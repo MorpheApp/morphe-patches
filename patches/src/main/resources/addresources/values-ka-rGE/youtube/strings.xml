@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">გამჭვირვალე</string>
   <string name="morphe_navigation_bar_style_entry_4">გაუმჭვირვალე</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">ეს სტილი შესაძლოა არ იყოს მხარდაჭერილი თქვენი მოწყობილობის ან YouTube-ის ვერსიის მიერ, რამაც შეიძლება გამოიწვიოს განლაგების პრობლემები ან გათიშვები</string>
-  <string name="morphe_navigation_buttons_order_title">ნავიგაციის ღილაკების თანმიმდევრობა</string>
-  <string name="morphe_navigation_buttons_order_summary">გადააადგილეთ ღილაკები ნავიგაციის პანელში მათი თანმიმდევრობის შესაცვლელად</string>
   <string name="morphe_show_search_button_title">აჩვენეთ ძიების ღილაკი</string>
   <string name="morphe_show_settings_button_type_summary">გააქტიურების შემთხვევაში, დაჭერა ხსნის Morphe-ის პარამეტრებს, ხოლო გრძელვადიანი დაჭერა - YouTube-ის პარამეტრებს; გასაწყვეტად გამორთეთ</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">ზედა ფენის ღილაკები</string>
   <string name="morphe_overlay_buttons_screen_summary">აირჩიეთ, რომელი ღილაკები გამოჩნდეს ვიდეო პლეერის თავზე</string>
+  <string name="morphe_player_buttons_layout_title">ღილაკების განლაგება</string>
+  <string name="morphe_player_buttons_layout_summary">გადააადგილეთ ღილაკები პლეერის ზედა ან ქვედა ნაწილში</string>
+  <string name="morphe_player_buttons_layout_empty">ჩართეთ ღილაკი მისი პოზიციის ასარჩევად</string>
+  <string name="morphe_player_buttons_layout_overlapping">ერთ 줄ში ძალიან ბევრი ღილაკია, ზოგიერთი მათგანი გადაკვეთილია</string>
+  <string name="morphe_player_buttons_layout_old_style">ძველი სტილის ღილაკების გადაადგილება შეუძლებელია</string>
+  <string name="morphe_player_buttons_layout_move_left">გადაადგილება მარცხნივ</string>
+  <string name="morphe_player_buttons_layout_move_right">გადაადგილება მარჯვნივ</string>
   <string name="morphe_hide_autoplay_button_title">დამალეთ ავტომატური დაკვრის ღილაკი</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">სუბტიტრების დამალვის ღილაკი</string>
@@ -1951,8 +1956,6 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_change_start_page_entry_your_clips">თქვენი კლიპები</string>
   <string name="morphe_change_start_page_entry_your_videos">თქვენი ვიდეოები</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">სტატუსის პანელის გამოსწორება, რომელიც ფარავს ზედა პანელებს</string>
-  <string name="morphe_fix_status_bar_layout_summary">ინარჩუნებს სტატუსის პანელის განლაგების თანმიმდევრულობას, რათა მან არ დაფაროს ზედა პანელები და არ დატოვოს ცარიელი სივრცე პლეერის ზემოთ. გამორთეთ ეს ფუნქცია, თუ აპლიკაცია ავარიულად იხურება ან ზედა პანელები არასწორად გამოიყურება</string>
   <string name="morphe_hide_status_bar_title">სტატუსის პანელის დამალვა</string>
   <string name="morphe_hide_status_bar_ai_hint">დამალეთ სისტემური ზოლი ზედა ნაწილში, სადაც განთავსებულია საათი, ელემენტი და შეტყობინებები</string>
   <string name="morphe_hide_status_bar_summary">მალავს სისტემის სტატუსის პანელს. მისი დროებითი გამოჩენისთვის ჩამოაცურეთ ზედა კიდიდან</string>

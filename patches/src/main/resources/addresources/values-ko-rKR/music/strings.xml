@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR 스캔</string>
   <string name="morphe_music_jam_invalid_invite">8자리 코드를 입력하거나 초대장을 붙여넣으세요</string>
   <string name="morphe_music_jam_join_your_jam">내 잼에 참여</string>
-  <string name="morphe_music_jam_code_clip">잼 코드</string>
   <string name="morphe_music_jam_show_qr">QR 보기</string>
   <string name="morphe_music_jam_done">완료</string>
   <string name="morphe_music_jam_invite_title">내 잼에 초대</string>
   <string name="morphe_music_jam_invite_message">스캔하여 이 재생목록에 참여하고 편집하세요. 잼을 종료하면 초대가 취소됩니다</string>
   <string name="morphe_music_jam_copy_link">링크 복사</string>
-  <string name="morphe_music_jam_invitation_clip">잼 초대</string>
   <string name="morphe_music_jam_reconnecting_toast">잼이 다시 연결되고 있습니다; 잠시 후 다시 시도하세요</string>
   <string name="morphe_music_jam_added_to_jam">잼에 추가되었습니다</string>
   <string name="morphe_music_jam_unavailable_toast">잼을 사용할 수 없습니다; 트랙이 추가되지 않았습니다</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">캐스트 기기, 광고 없음</string>
   <string name="morphe_music_casting_connection_failed">%s에 연결할 수 없습니다</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">재생 속도</string>
-  <string name="morphe_music_playback_speed_summary">모든 트랙에 사용되는 속도입니다. 100%로 설정하면 팟캐스트 재생 속도와 같은 앱 속도가 사용됩니다</string>
+  <string name="morphe_music_playback_speed_enabled_title">재생 속도 및 피치</string>
+  <string name="morphe_music_playback_speed_enabled_summary">플레이어 메뉴에 재생 속도 &amp; 피치를 추가합니다. 팟캐스트의 속도 버튼을 통해서도 열 수 있습니다</string>
+  <string name="morphe_music_playback_speed_sheet_title">재생 속도 &amp; 피치</string>
+  <string name="morphe_music_playback_speed_factor_title">재생 속도</string>
+  <string name="morphe_music_playback_pitch_factor_title">피치</string>
   <string name="morphe_music_playback_speed_change_pitch_title">속도에 따라 피치 변경하기</string>
+  <string name="morphe_music_playback_speed_apply">적용하기</string>
+  <string name="morphe_music_playback_factor_error">0.25x에서 3.00x 사이의 값을 입력하세요</string>
+  <string name="morphe_music_playback_factor_default">1.00x에서는 팟캐스트 재생 속도와 같이 앱 속도 및 피치가 사용됩니다</string>
+  <string name="morphe_music_playback_step_down">%s 감소</string>
+  <string name="morphe_music_playback_step_up">%s 증가</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">동영상이 재생되는 동안 플레이어 메뉴에 동영상 효과를 추가합니다</string>
   <string name="morphe_music_video_effect_next_video">다음 동영상부터 효과가 적용됩니다</string>
@@ -903,7 +909,6 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_share_photo_failed">선택한 이미지를 불러올 수 없습니다</string>
   <string name="morphe_music_lyrics_share_card_cta">카드 공유</string>
   <string name="morphe_music_lyrics_copy_text_cta">텍스트 복사하기</string>
-  <string name="morphe_music_lyrics_share_back">가사 선택으로 돌아가기</string>
   <string name="morphe_music_lyrics_share_loading_photo">사진을 불러오는 중...</string>
   <string name="morphe_music_lyrics_share_preparing">카드를 생성하는 중...</string>
   <string name="morphe_music_lyrics_share_color_swatch">색상 견본 %s</string>
@@ -927,6 +932,9 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_import_ttml">TTML 파일 가져오기</string>
   <string name="morphe_music_lyrics_import_ttml_success">파일에서 가사를 가져왔습니다</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">파일에 TTML 가사가 없습니다</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">가져온 가사가 삭제되었습니다</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">가져온 가사를 삭제할 수 없습니다</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">파일을 가져오는 동안 곡이 변경되었습니다</string>
   <string name="morphe_music_lyrics_saved">저장됨</string>
   <string name="morphe_music_lyrics_written_by">작성자: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">동기화된 단어 또는 음절 강조 표시하기</string>
@@ -997,6 +1005,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_text_color_preset_6">웜 화이트</string>
   <string name="morphe_music_lyrics_text_color_preset_7">검정</string>
   <string name="morphe_music_lyrics_duet_palette">듀엣 색상 편집</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">보컬 색상 구분</string>
   <string name="morphe_music_lyrics_duet_colors_title">듀엣 보컬 색상</string>
   <string name="morphe_music_lyrics_duet_colors_hint">에이전트를 탭하여 프리셋 색상을 변경하세요. 길게 누르면 사용자 정의 색상을 설정할 수 있습니다</string>
   <string name="morphe_music_lyrics_preview_line_active">현재 가사 줄</string>
@@ -1006,6 +1015,8 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">백그라운드 번역 또는 보조 라인</string>
   <string name="morphe_music_lyrics_mediasession_title">잠금 화면에 MediaSession 가사 표시하기</string>
   <string name="morphe_music_lyrics_mediasession_summary">잠금 화면, Android Auto 및 블루투스에서 현재 재생 중인 가사를 표시합니다</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">잠금 화면에 lyricInfo 가사 표시하기</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS(OPPO 시스템) 잠금 화면 가사 및 lyricInfo를 읽는 기타 앱 또는 모듈을 위해 lyricInfo 메타데이터에 시간 기반 가사를 게시합니다. 일부 시스템에서는 특정 패키지 이름에 대해 이 기능을 활성화해야 합니다</string>
   <string name="morphe_music_lyrics_miniplayer_title">미니 플레이어 가사 표시하기</string>
   <string name="morphe_music_lyrics_miniplayer_summary">미니 플레이어에 현재 가사 줄을 표시하고, 노래 정보를 제목 하단으로 이동합니다</string>
   <string name="morphe_music_lyrics_player_live_title">트랙 제목 아래에 실시간 가사 표시</string>
@@ -1034,7 +1045,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">여러 줄로 구성된 애니메이션에만 적용됩니다. 각 프레임은 최소 표시 시간 동안 유지됩니다. 최대 표시 시간에 도달하면 가사가 바뀌지 않더라도 아티스트 표시 줄로 넘어갑니다</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">최소값은 0 이상이어야 합니다. 최대값은 0보다 커야 하며, 최소값 이상이어야 합니다</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">줄 길이 제한</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">가사 및 아티스트 줄 제한, 전각 문자 가중치</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">미니 플레이어 및 MediaSession의 가사 및 아티스트 줄 제한, 그리고 전각 문자 가중치</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"가사 줄 제한
 긴 가사를 균형 잡힌 두 부분으로 나눕니다. 0으로 설정하면 분할 기능이 비활성화됩니다"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"아티스트 줄 제한

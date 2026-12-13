@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">شفاف</string>
   <string name="morphe_navigation_bar_style_entry_4">کدر</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">این استایل ممکن است توسط دستگاه شما یا نسخه YouTube پشتیبانی نشود و می‌تواند باعث بروز مشکلاتی در چیدمان یا کرش شود</string>
-  <string name="morphe_navigation_buttons_order_title">ترتیب دکمه‌های پیمایش</string>
-  <string name="morphe_navigation_buttons_order_summary">دکمه‌ها را بکشید تا ترتیب آن‌ها در نوار پیمایش تغییر کند</string>
   <string name="morphe_show_search_button_title">نمایش دکمهٔ جست‌وجو</string>
   <string name="morphe_show_settings_button_type_summary">وقتی فعال باشد، ضربه‌زدن تنظیمات Morphe و لمس طولانی تنظیمات YouTube را باز می‌کند؛ برای جابه‌جایی غیرفعال کنید</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">دکمه‌های روی‌هم‌افتاده</string>
   <string name="morphe_overlay_buttons_screen_summary">انتخاب کنید کدام دکمه‌ها روی پخش‌کنندهٔ ویدئو نمایش داده شوند</string>
+  <string name="morphe_player_buttons_layout_title">موقعیت دکمه‌ها</string>
+  <string name="morphe_player_buttons_layout_summary">دکمه‌ها را بکشید تا آن‌ها را به بالا یا پایین پخش‌کننده منتقل کنید</string>
+  <string name="morphe_player_buttons_layout_empty">یک دکمه را فعال کنید تا موقعیت آن را انتخاب کنید</string>
+  <string name="morphe_player_buttons_layout_overlapping">تعداد دکمه‌ها در یک ردیف بیش از حد است و برخی از آن‌ها روی هم قرار گرفته‌اند</string>
+  <string name="morphe_player_buttons_layout_old_style">دکمه‌های سبک قدیمی قابل جابه‌جایی نیستند</string>
+  <string name="morphe_player_buttons_layout_move_left">حرکت به چپ</string>
+  <string name="morphe_player_buttons_layout_move_right">حرکت به راست</string>
   <string name="morphe_hide_autoplay_button_title">پنهان‌کردن دکمهٔ پخش خودکار</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">پنهان‌کردن دکمهٔ زیرنویس</string>
@@ -1950,8 +1955,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_change_start_page_entry_your_clips">کلیپ‌های شما</string>
   <string name="morphe_change_start_page_entry_your_videos">ویدیوهای شما</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">رفع پوشانده شدن نوارهای بالا توسط نوار وضعیت</string>
-  <string name="morphe_fix_status_bar_layout_summary">چیدمان نوار وضعیت را یکپارچه نگه می‌دارد، بنابراین بر نوارهای بالایی پوشانده نمی‌شود و فضای خالی در بالای پخش‌کننده باقی نمی‌گذارد. اگر برنامه کرش کرد یا نوارهای بالایی به درستی نمایش داده نشدند، این گزینه را غیرفعال کنید</string>
   <string name="morphe_hide_status_bar_title">پنهان کردن نوار وضعیت</string>
   <string name="morphe_hide_status_bar_ai_hint">مخفی کردن نوار سیستم در بالا شامل ساعت، باتری و اعلان‌ها</string>
   <string name="morphe_hide_status_bar_summary">نوار وضعیت سیستم را پنهان می‌کند. برای نمایش لحظه‌ای آن، از لبه بالایی به پایین بکشید</string>

@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR স্কেন কৰক</string>
   <string name="morphe_music_jam_invalid_invite">আঠ-অক্ষৰৰ কোডটো লিখক অথবা আমন্ত্ৰণটো পেষ্ট কৰক</string>
   <string name="morphe_music_jam_join_your_jam">আপোনাৰ Jam-ত যোগ দিয়ক</string>
-  <string name="morphe_music_jam_code_clip">Jam কোড</string>
   <string name="morphe_music_jam_show_qr">QR দেখুৱাওক</string>
   <string name="morphe_music_jam_done">সম্পন্ন</string>
   <string name="morphe_music_jam_invite_title">আপোনাৰ Jam-লৈ আমন্ত্ৰণ জনাওক</string>
   <string name="morphe_music_jam_invite_message">এই কিউটোত যোগদান কৰিবলৈ আৰু সম্পাদনা কৰিবলৈ স্কেন কৰক। Jam শেষ কৰিলে আমন্ত্ৰণ বাতিল হ’ব</string>
   <string name="morphe_music_jam_copy_link">লিংক কপি কৰক</string>
-  <string name="morphe_music_jam_invitation_clip">Jam আমন্ত্ৰণ</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam পুনৰ সংযোগ হৈ আছে; কিছু সময় পিছত পুনৰ চেষ্টা কৰক</string>
   <string name="morphe_music_jam_added_to_jam">Jam-ত যোগ কৰা হৈছে</string>
   <string name="morphe_music_jam_unavailable_toast">Jam উপলব্ধ নহয়; ট্ৰেকটো যোগ কৰা হোৱা নাছিল</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">Cast ডিভাইচ, কোনো বিজ্ঞাপন নাই</string>
   <string name="morphe_music_casting_connection_failed">%s ৰ সৈতে সংযোগ কৰিব নোৱাৰিল</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">প্লেবেকৰ গতি</string>
-  <string name="morphe_music_playback_speed_summary">সকলো ট্ৰেকৰ বাবে ব্যৱহাৰ কৰা গতি। ১০০% ত এপৰ গতি ব্যৱহাৰ কৰা হয়, যেনে পডকাস্ট প্লেবেকৰ গতি</string>
+  <string name="morphe_music_playback_speed_enabled_title">প্লেবেক স্পীড আৰু পিচ</string>
+  <string name="morphe_music_playback_speed_enabled_summary">প্লেয়াৰ মেনুত Playback speed &amp; pitch যোগ কৰে। ই পডকাস্টৰ স্পীড বুটামৰ পৰাও খোলা হয়</string>
+  <string name="morphe_music_playback_speed_sheet_title">Playback speed &amp; pitch</string>
+  <string name="morphe_music_playback_speed_factor_title">প্লেবেকৰ গতি</string>
+  <string name="morphe_music_playback_pitch_factor_title">পিচ</string>
   <string name="morphe_music_playback_speed_change_pitch_title">গতিৰ সৈতে পিচ পৰিৱৰ্তন কৰক</string>
+  <string name="morphe_music_playback_speed_apply">প্ৰয়োগ কৰক</string>
+  <string name="morphe_music_playback_factor_error">০.২৫x ৰ পৰা ৩.০০x ৰ ভিতৰত এটা মান লিখক</string>
+  <string name="morphe_music_playback_factor_default">১.০০x ত এপৰ গতি আৰু পিচ ব্যৱহাৰ কৰা হয়, যেনে পডকাষ্ট প্লেবেকেৰ গতি</string>
+  <string name="morphe_music_playback_step_down">%s কম কৰক</string>
+  <string name="morphe_music_playback_step_up">%s বৃদ্ধি কৰক</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">ভিডিঅ’ এটা চলি থকাৰ সময়ত প্লেয়াৰ মেনুতো ভিডিঅ’ এফেক্ট যোগ কৰে</string>
   <string name="morphe_music_video_effect_next_video">পৰৱৰ্তী ভিডিঅ’ৰ পৰা এফেক্টটো দেখা যাব</string>
@@ -896,7 +902,6 @@ Rime Wordlist এ পঢ়িবলগীয়া তালিকা কেই
   <string name="morphe_music_lyrics_share_photo_failed">নিৰ্বাচিত ছবিখন লোড কৰিব পৰা নগ\'ল</string>
   <string name="morphe_music_lyrics_share_card_cta">শ্বেয়াৰ কাৰ্ড</string>
   <string name="morphe_music_lyrics_copy_text_cta">টেক্সট কপি কৰক</string>
-  <string name="morphe_music_lyrics_share_back">গীতৰ কথা নিৰ্বাচনলৈ উভতক</string>
   <string name="morphe_music_lyrics_share_loading_photo">ছবিখন লোড কৰি আছে...</string>
   <string name="morphe_music_lyrics_share_preparing">কাৰ্ড সৃষ্টি কৰা হৈছে...</string>
   <string name="morphe_music_lyrics_share_color_swatch">ৰংৰ নমুনা %s</string>
@@ -920,6 +925,9 @@ Rime Wordlist এ পঢ়িবলগীয়া তালিকা কেই
   <string name="morphe_music_lyrics_import_ttml">TTML ফাইল আমদানি কৰক</string>
   <string name="morphe_music_lyrics_import_ttml_success">ফাইলৰ পৰা গীতৰ কথা আমদানি কৰা হৈছে</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">ফাইলটোত কোনো TTML গীতৰ কথা নাই</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">আমদানিকৃত গীতসমূহ মচিলে হ\'ল</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">আমদানিকৃত গীতসমূহ মুছিব নোৱাৰিল</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">ফাইলটো আমদানি কৰাৰ সময়ত গানটো সলনি হ\'ল</string>
   <string name="morphe_music_lyrics_saved">সংৰক্ষিত</string>
   <string name="morphe_music_lyrics_written_by">লিখেছে: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">চিঙ্ক্ৰোনাইজ কৰা শব্দ বা শব্দাংশসমূহ হাইলাইট কৰক</string>
@@ -990,6 +998,7 @@ Rime Wordlist এ পঢ়িবলগীয়া তালিকা কেই
   <string name="morphe_music_lyrics_text_color_preset_6">উষ্ণ বগা</string>
   <string name="morphe_music_lyrics_text_color_preset_7">কলা</string>
   <string name="morphe_music_lyrics_duet_palette">ডুয়েটৰ ৰং সম্পাদনা কৰক</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">ভকেল ৰংবোৰ পৃথক কৰক</string>
   <string name="morphe_music_lyrics_duet_colors_title">ডুয়েট ভোকাল ৰং</string>
   <string name="morphe_music_lyrics_duet_colors_hint">প্ৰিছেট ৰঙবোৰ সলনি কৰিবলৈ এজন এজেন্টৰ ওপৰত ট্যাপ কৰক। কাস্টম ৰং নিৰ্ধাৰণ কৰিবলৈ দীৰ্ঘসময়ৰ বাবে টিপি ৰাখক</string>
   <string name="morphe_music_lyrics_preview_line_active">বৰ্তমানৰ গীতৰ লাইন</string>
@@ -999,6 +1008,8 @@ Rime Wordlist এ পঢ়িবলগীয়া তালিকা কেই
   <string name="morphe_music_lyrics_preview_line_background_translation">বেকগ্ৰাউণ্ড অনুবাদিত বা গৌণ পংক্তি</string>
   <string name="morphe_music_lyrics_mediasession_title">লক স্ক্ৰীনত MediaSession লৰিক্স দেখুৱাওক</string>
   <string name="morphe_music_lyrics_mediasession_summary">লক স্ক্ৰীন, Android Auto আৰু Bluetooth-ত বৰ্তমানৰ শাৰীটো দেখুৱায়</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">লক স্ক্ৰীনত lyricInfo গীতৰ কথা দেখুওক</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO চিষ্টেম) লক-স্ক্ৰীন গীতৰ কথা আৰু lyricInfo পঢ়িব পৰা অন্যান্য এপ বা মডিউলৰ বাবে lyricInfo মেটাডেটাতে সময়ৰ সৈতে সংগতি থকা গীতৰ কথা প্ৰকাশ কৰে; কিছুমান চিষ্টেমৰ বাবে ইয়াক এটা নিৰ্দিষ্ট প্যাকেজ নামৰ বাবে সক্ৰিয় কৰিবলৈ আৱশ্যক হয়</string>
   <string name="morphe_music_lyrics_miniplayer_title">মিনিপ্লেয়াৰৰ লৰিকছ দেখুৱাওক</string>
   <string name="morphe_music_lyrics_miniplayer_summary">মিনিপ্লেয়াৰত বৰ্তমানৰ শাৰীটো দেখুৱায়, য\'ত ট্ৰেকটো চাবটাইটললৈ স্থানান্তৰ কৰা হয়</string>
   <string name="morphe_music_lyrics_player_live_title">ট্ৰেকৰ শিৰোনামৰ তলত লাইভ লিপিৰিক দেখুৱাওক</string>
@@ -1027,7 +1038,7 @@ Rime Wordlist এ পঢ়িবলগীয়া তালিকা কেই
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">কেৱল বহু-শাৰীৰ এনিমেচনৰ বাবে। প্ৰতিটো ফ্ৰেমক অন্ততঃ নূন্যতম সময়ৰ বাবে ৰাখক। সৰ্বোচ্চ সময়ত, লৰিকৰ কথা একে থাকিলেও শিল্পীৰ শাৰীটো আগবঢ়াওক।</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">নূন্যতম ০ বা তাতকৈ অধিক হ\'ব লাগে। সৰ্বোচ্চ ০ তকৈ অধিক আৰু অন্ততঃ নূন্যতমৰ সমান হ\'ব লাগে।</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">লাইনৰ দৈৰ্ঘ্যৰ সীমা</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">গীতৰ কথা আৰু শিল্পীৰ লাইনৰ সীমা, আৰু সম্পূৰ্ণ-প্ৰস্থ চৰিত্ৰৰ ওজন</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">মিনিপ্লেয়াৰ আৰু MediaSession-ৰ বাবে গীতৰ কথা আৰু শিল্পীৰ শাৰীৰ সীমা, আৰু সম্পূৰ্ণ-বেৰৰ আখৰৰ ওজন</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"গীতৰ কথাৰ লাইনৰ সীমা
 দীঘল গীতৰ কথাবোৰক সন্তুলিত অৰ্ধত বিভক্ত কৰক। 0-এ বিভাজন নিষ্ক্ৰিয় কৰে।"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"শিল্পীৰ লাইনৰ সীমা

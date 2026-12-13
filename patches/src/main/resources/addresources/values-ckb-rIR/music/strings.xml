@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">سکانکردنی QR</string>
   <string name="morphe_music_jam_invalid_invite">کۆدی هەشت پیت بنوسە یان بانگهێشتنامەیەک لێرە دابنێ</string>
   <string name="morphe_music_jam_join_your_jam">بەشداربە لە Jam-ەکەتدا</string>
-  <string name="morphe_music_jam_code_clip">کۆدی Jam</string>
   <string name="morphe_music_jam_show_qr">نیشاندانی QR</string>
   <string name="morphe_music_jam_done">تەواو</string>
   <string name="morphe_music_jam_invite_title">بانگی کەس بکە بۆ Jam-ەکەت</string>
   <string name="morphe_music_jam_invite_message">سکان بکە بۆ بەشداربوون و دەستکاریکردنی ئەم ڕیزە. کۆتاییهێنان بە Jam بانگهێشتەکە هەڵدگرێتەوە</string>
   <string name="morphe_music_jam_copy_link">کۆپی لینکەکە</string>
-  <string name="morphe_music_jam_invitation_clip">بانگی Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam دووبارە دەبەسترێتەوە؛ دوای کەمێک دووبارە هەوڵ بدەرەوە</string>
   <string name="morphe_music_jam_added_to_jam">زیادکرا بۆ Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam بەردەست نییە؛ گۆرانییەکە زیاد نەکرا</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">ئامێری Cast، بێ ڕیکلام</string>
   <string name="morphe_music_casting_connection_failed">نەتوانرا پەیوەندی بە %s دروست بکرێت</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">خێرایی لێدانی موزیک</string>
-  <string name="morphe_music_playback_speed_summary">خێرایی بەکارهاتوو بۆ هەموو تراکەکان. لە ١٠٠٪ خێرایی ئەپەکە بەکاردێت، وەک خێرایی لێدانی پۆدکاست</string>
+  <string name="morphe_music_playback_speed_enabled_title">خێرایی لێدان و تۆنی دەنگ</string>
+  <string name="morphe_music_playback_speed_enabled_summary">خێرایی لێدان &amp; تۆنی دەنگ بۆ مێنۆی پلەیەر زیاد دەکات. هەروەها لە ڕێگەی دوگمەی خێرایی پادکاستەکانەوە دەکرێت بکرێتەوە</string>
+  <string name="morphe_music_playback_speed_sheet_title">خێرایی لێدان &amp; تۆنی دەنگ</string>
+  <string name="morphe_music_playback_speed_factor_title">خێرایی لێدان</string>
+  <string name="morphe_music_playback_pitch_factor_title">پیتچ</string>
   <string name="morphe_music_playback_speed_change_pitch_title">گۆڕینی تۆن لەگەڵ خێرایی</string>
+  <string name="morphe_music_playback_speed_apply">جێبەجێکردن</string>
+  <string name="morphe_music_playback_factor_error">نرخێک لە نێوان 0.25x تا 3.00x بنووسە</string>
+  <string name="morphe_music_playback_factor_default">لە 1.00x خێرایی و پیتچی ئەپەکە بەکاردێت، وەک خێرایی لێدانی پۆدکاست</string>
+  <string name="morphe_music_playback_step_down">کەمکردنەوەی %s</string>
+  <string name="morphe_music_playback_step_up">زیادکردنی %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">کاریگەری ڤیدیۆ بۆ مێنیۆی پلەیەر زیاد دەکات لە کاتی لێدانی ڤیدیۆیەکدا</string>
   <string name="morphe_music_video_effect_next_video">کاریگەرییەکە لە ڤیدیۆی داهاتووەوە دەردەکەوێت</string>
@@ -901,7 +907,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">نەتوانرا وێنەی هەڵبژێردراو باربکرێت</string>
   <string name="morphe_music_lyrics_share_card_cta">بەشکردنی کارت</string>
   <string name="morphe_music_lyrics_copy_text_cta">کۆپی کردنی دەق</string>
-  <string name="morphe_music_lyrics_share_back">گەڕانەوە بۆ هەڵبژاردنی تێکست</string>
   <string name="morphe_music_lyrics_share_loading_photo">بارکردنی وێنە...</string>
   <string name="morphe_music_lyrics_share_preparing">دروستکردنی کارت...</string>
   <string name="morphe_music_lyrics_share_color_swatch">نموونەی ڕەنگ %s</string>
@@ -925,6 +930,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_import_ttml">هاینەرتنی فایلی TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">تێکستی گۆرانییەکان لە فایلەکە هاینارت کران</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">فایلەکە هیچ تێکستی TTMLی تێدا نییە</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">تێکستی گۆرانییە هاوێژراوەکان پاککرانەوە</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">نەتوانرا تێکستی گۆرانییە هاوێژراوەکان پاکبکرێنەوە</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">گۆرانییەکە گۆڕدرا لە کاتی هاوێژاندنی فایلەکەدا</string>
   <string name="morphe_music_lyrics_saved">پاشکەوتکراو</string>
   <string name="morphe_music_lyrics_written_by">نووسراوە لەلایەن: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">دیاریکردنی وشە یان syllable-ە هاوکاتکراوەکان</string>
@@ -995,6 +1003,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_6">سپیی گەرم</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ڕەش</string>
   <string name="morphe_music_lyrics_duet_palette">دەستکاری ڕەنگەکانی دوێت</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">جیاکردنەوەی ڕەنگی دەنگەکان</string>
   <string name="morphe_music_lyrics_duet_colors_title">ڕەنگەکانی دەنگی دوێت</string>
   <string name="morphe_music_lyrics_duet_colors_hint">کلیک لەسەر ئەجێنتێک بکە بۆ گۆڕینی ڕەنگە پێشوەختەکان. پەستانی درێژ بکە بۆ دیاریکردنی ڕەنگێکی تایبەت</string>
   <string name="morphe_music_lyrics_preview_line_active">دێڕی ئێستای تێکستی گۆرانی</string>
@@ -1004,6 +1013,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">دێڕی وەرگێڕدراو یان دێڕی لاوەکی پاشخان</string>
   <string name="morphe_music_lyrics_mediasession_title">پیشاندانی تێکستی MediaSession لە شاشەی قفڵکراو</string>
   <string name="morphe_music_lyrics_mediasession_summary">دێڕی ئێستا لە شاشەی قفڵ، Android Auto و Bluetooth پیشان دەدات</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">نیشاندانی تێکستەکانی lyricInfo لە شاشەی قفڵ</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">تێکستە کاتبەستەکان لە داتای lyricInfo بڵاو دەکاتەوە بۆ تێکستەکانی شاشەی قفڵی ColorOS (سیستەمەکانی OPPO) و ئەپڵیکەیشن یان مۆدیولەکانی تر کە lyricInfo دەخوێننەوە؛ هەندێک سیستەم داوای چالاککردنی بۆ ناوی پاکێجێکی دیاریکراو دەکەن</string>
   <string name="morphe_music_lyrics_miniplayer_title">پیشاندانی تێکستی مینیپڵەیەر</string>
   <string name="morphe_music_lyrics_miniplayer_summary">هێڵی ئێستا لە مینیپڵەیەردا پیشان دەدات، لەگەڵ گواستنەوەی تڕاکەکە بۆ ژێرنووسەکە</string>
   <string name="morphe_music_lyrics_player_live_title">نیشاندانی تێکستی ڕاستەوخۆ لە خوار ناونیشانی گۆرانییەکە</string>
@@ -1032,7 +1043,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">تەنها بۆ ئەنیمەیشنی چەند دێڕی. هەر فریمێک بۆ کەمترین کات دابنێ. لە زۆرترین کاتدا، دێڕی هونەرمەندەکە پێببە تەنانەت ئەگەر تێکستی گۆرانییەکە هەمان شت بووبێت.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">کەمترین دەبێت 0 یان زیاتر بێت. زۆرترین دەبێت زیاتر بێت لە 0 و لانی کەم هەمان کاتی کەمترین بێت.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">سەنگەکانی درێژی دێڕ</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">سەنگەکانی دێڕی تێکست و هونەرمەند، و کێشی کارەکتەرە پانەکانیش</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">سەنگەکانی دێڕی تێکست و هونەرمەند بۆ Miniplayer و MediaSession، و کێشی کارەکتەرە پانەکانیش</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"سەنگی دێڕی تێکست
 تێکستە درێژەکان دابەش بکە بۆ دوو بەشی هاوسەنگ. 0 دابەشکردن ناچالاک دەکات."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"سەنگی دێڕی هونەرمەند

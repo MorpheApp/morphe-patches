@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">Թափանցիկ</string>
   <string name="morphe_navigation_bar_style_entry_4">Անթափանց</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Այս ոճը հնարավոր է չի աջակցվի ձեր սարքի կամ YouTube-ի տարբերակի կողմից, ինչը կարող է առաջացնել դասավորության խնդիրների կամ անսպասելի փակումների</string>
-  <string name="morphe_navigation_buttons_order_title">Նավիգացիոն կոճակների հերթականությունը</string>
-  <string name="morphe_navigation_buttons_order_summary">Քաշեք կոճակները՝ նավիգացիոն վահանակում դրանց հերթականությունը փոխելու համար</string>
   <string name="morphe_show_search_button_title">Ցուցադրել «Որոնում» կոճակը</string>
   <string name="morphe_show_settings_button_type_summary">Երբ ակտիվ է, հպումը բացում է Morphe-ի կարգավորումները, իսկ երկար սեղմելը՝ YouTube-ի կարգավորումները. անջատեք՝ փոխելու համար</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Վերադիր կոճակներ</string>
   <string name="morphe_overlay_buttons_screen_summary">Ընտրեք, թե որ կոճակները հայտնվեն տեսանյութի նվագարկիչի վրա</string>
+  <string name="morphe_player_buttons_layout_title">Կոճակների դիրքերը</string>
+  <string name="morphe_player_buttons_layout_summary">Քաշեք կոճակները՝ դրանք տեղափոխելու նվագարկիչի վերևի կամ ներքևի մասը</string>
+  <string name="morphe_player_buttons_layout_empty">Միացրեք կոճակը՝ դրա դիրքն ընտրելու համար</string>
+  <string name="morphe_player_buttons_layout_overlapping">Մեկ տողում չափազանց շատ կոճակներ կան, դրանց միasն մասը համընկնում են</string>
+  <string name="morphe_player_buttons_layout_old_style">Հին ոճի կոճակները հնարավոր չէ տեղափոխել</string>
+  <string name="morphe_player_buttons_layout_move_left">Տեղափոխել ձախ</string>
+  <string name="morphe_player_buttons_layout_move_right">Տեղափոխել աջ</string>
   <string name="morphe_hide_autoplay_button_title">Թաքցնել «Ավտոմատ միացում» կոճակը</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Թաքցնել «Ենթագրեր» կոճակը</string>
@@ -1951,8 +1956,6 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_change_start_page_entry_your_clips">Ձեր հատվածները</string>
   <string name="morphe_change_start_page_entry_your_videos">Ձեր տեսանյութերը</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Ուղղել կարգավիճակի տողը, որը ծածկում է վերին տողերը</string>
-  <string name="morphe_fix_status_bar_layout_summary">Պահպանում է կարգավիճակի տողի դասավորությունը հետևողական, որպեսզի այն չծածկի վերին տողերը և չթողնի դատարկ տարածք նվագարկիչի վերևում: Անջատեք սա, եթե հավելվածը փակվում է կամ վերին տողերը սխալ են երևում</string>
   <string name="morphe_hide_status_bar_title">Թաքցնել կարգավիճակի տողը</string>
   <string name="morphe_hide_status_bar_ai_hint">Թաքցրեք վերևի համակարգային տողը, որտեղ առկա են ժամացույցը, մարտկոցի մակարդակը և ծանուցումները</string>
   <string name="morphe_hide_status_bar_summary">Թաքցնում է համակարգի կարգավիճակի տողը: Սահեցրեք վերևից ներքև՝ այն մի պահ ցուցադրելու համար</string>

@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">Мөлдір</string>
   <string name="morphe_navigation_bar_style_entry_4">Мөлдір емес</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Бұл стиль сіздің құрылғыңызда немесе YouTube нұсқасында қолдау табылмауы мүмкін, сондай-ақ ол интерфейстің бұзылуына немесе қосымшаның жабылуына әкелуі мүмкін</string>
-  <string name="morphe_navigation_buttons_order_title">Навигациялық батырмалардың реті</string>
-  <string name="morphe_navigation_buttons_order_summary">Навигациялық панельдегі батырмалардың ретін өзгерту үшін оларды сүйреңіз</string>
   <string name="morphe_show_search_button_title">Іздеу түймесін көрсету</string>
   <string name="morphe_show_settings_button_type_summary">Қосылғанда, бір рет басу Morphe параметрлерін, ал ұзақ басу YouTube параметрлерін ашады; ауыстыру үшін өшіріңіз</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Үстінді батырмалар</string>
   <string name="morphe_overlay_buttons_screen_summary">Бейнеплеердің үстінде қай түймелер пайда болатынын таңдаңыз</string>
+  <string name="morphe_player_buttons_layout_title">Түймелердің орналасуы</string>
+  <string name="morphe_player_buttons_layout_summary">Түймелерді плеердің жоғарғы немесе төменгі жағына жылжыту үшін сүйреңіз</string>
+  <string name="morphe_player_buttons_layout_empty">Орнын таңдау үшін түймені қосыңыз</string>
+  <string name="morphe_player_buttons_layout_overlapping">Бір жолда тым көп түйме бар, кейбіреулері бір-бірінің үстіне түсіп тұр</string>
+  <string name="morphe_player_buttons_layout_old_style">Ескі стильдегі түймелерді жылжыту мүмкін емес</string>
+  <string name="morphe_player_buttons_layout_move_left">Солға жылжыту</string>
+  <string name="morphe_player_buttons_layout_move_right">Оңға жылжыту</string>
   <string name="morphe_hide_autoplay_button_title">Автоойнату түймесін жасыру</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Субтитрлер түймесін жасыру</string>
@@ -1951,8 +1956,6 @@ Android қолжетімділік параметрлері және жария�
   <string name="morphe_change_start_page_entry_your_clips">Сіздің клиптеріңіз</string>
   <string name="morphe_change_start_page_entry_your_videos">Сіздің видеоларыңыз</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Жоғарғы жолақтарды жауып тұрған күй жолағын түзету</string>
-  <string name="morphe_fix_status_bar_layout_summary">Күй жолағының макетін біркелкі сақтайды, сонда ол жоғарғы жолақтарды жаппайды және плеердің үстінде бос орын қалдырмайды. Қолданба қате берсе немесе жоғарғы жолақтар дұрыс көрінбесе, бұл функцияны өшіріңіз</string>
   <string name="morphe_hide_status_bar_title">Күй жолағын жасыру</string>
   <string name="morphe_hide_status_bar_ai_hint">Жоғарғы жағындағы сағат, батарея және хабарламалар орналасқан жүйелік жолақты жасырыңыз</string>
   <string name="morphe_hide_status_bar_summary">Жүйелік күй жолағын жасырады. Оны сәтке көрсету үшін жоғарғы жиектен төмен қарай сырғытыңыз</string>

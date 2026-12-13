@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR-ის სკანირება</string>
   <string name="morphe_music_jam_invalid_invite">შეიყვანეთ რვასიმბოლოიანი კოდი ან ჩასვით მოწვევა</string>
   <string name="morphe_music_jam_join_your_jam">შემოუერთდით თქვენს Jam-ს</string>
-  <string name="morphe_music_jam_code_clip">Jam-ის კოდი</string>
   <string name="morphe_music_jam_show_qr">QR-ის ჩვენება</string>
   <string name="morphe_music_jam_done">დასრულდა</string>
   <string name="morphe_music_jam_invite_title">მოიწვიეთ თქვენს Jam-ში</string>
   <string name="morphe_music_jam_invite_message">დაასკანერეთ მოსაწვევად და რედაქტირებისთვის. Jam-ის დასრულება აუქმებს მოწვევას</string>
   <string name="morphe_music_jam_copy_link">ბმულის კოპირება</string>
-  <string name="morphe_music_jam_invitation_clip">Jam-ის მოწვევა</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam ხელახლა უკავშირდება; სცადეთ მოგვიანებით</string>
   <string name="morphe_music_jam_added_to_jam">დაემატა Jam-ს</string>
   <string name="morphe_music_jam_unavailable_toast">Jam მიუწვდომელია; ტრეკი არ დაემატა</string>
@@ -266,9 +264,17 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_casting_cast_device">Cast მოწყობილობა, რეკლამების გარეშე</string>
   <string name="morphe_music_casting_connection_failed">ვერ მოხერხდა %s-თან დაკავშირება</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">დაკვრის სიჩქარე</string>
-  <string name="morphe_music_playback_speed_summary">სიჩქარე, რომელიც გამოიყენება ყველა ტრეკისთვის. 100%-ის შემთხვევაში გამოიყენება აპლიკაციის სიჩქარე, მაგალითად, პოდკასტის დაკვრის სიჩქარე</string>
+  <string name="morphe_music_playback_speed_enabled_title">დაკვრის სიჩქარე და ტონი</string>
+  <string name="morphe_music_playback_speed_enabled_summary">ამატებს დაკვრის სიჩქარესა და ტონს (&amp; pitch) დაკვრილის მენიუში. იგი ასევე იხსნება პოდკასტების სიჩქარის ღილაკიდან</string>
+  <string name="morphe_music_playback_speed_sheet_title">დაკვრის სიჩქარე &amp; ტონი</string>
+  <string name="morphe_music_playback_speed_factor_title">დაკვრის სიჩქარე</string>
+  <string name="morphe_music_playback_pitch_factor_title">ტონალობა</string>
   <string name="morphe_music_playback_speed_change_pitch_title">ტონალობის შეცვლა სიჩქარესთან ერთად</string>
+  <string name="morphe_music_playback_speed_apply">გამოყენება</string>
+  <string name="morphe_music_playback_factor_error">შეიყვანეთ მნიშვნელობა 0.25x-დან 3.00x-მდე</string>
+  <string name="morphe_music_playback_factor_default">1.00x-ის დროს გამოიყენება აპლიკაციის სიჩქარე და ტონალობა, როგორც პოდკასტის დაკვრის სიჩქარის შემთხვევაში</string>
+  <string name="morphe_music_playback_step_down">შემცირება %s</string>
+  <string name="morphe_music_playback_step_up">გაზრდა %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">ამატებს ვიდეოეფექტს ప్ლეერის მენიუში ვიდეოს დაკვრისას</string>
   <string name="morphe_music_video_effect_next_video">ეფექტი გამოჩნდება შემდეგი ვიდეოდან</string>
@@ -901,7 +907,6 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_share_photo_failed">არ მოხერხდა არჩეული სურათის ჩატვირთვა</string>
   <string name="morphe_music_lyrics_share_card_cta">ბარათის გაზიარება</string>
   <string name="morphe_music_lyrics_copy_text_cta">ტექსტის კოპირება</string>
-  <string name="morphe_music_lyrics_share_back">დაბრუნება ტექსტის შერჩევაზე remercie</string>
   <string name="morphe_music_lyrics_share_loading_photo">ფოტოს ჩატვირთვა...</string>
   <string name="morphe_music_lyrics_share_preparing">ბარათის შექმნა...</string>
   <string name="morphe_music_lyrics_share_color_swatch">ფერების პალიტრა %s</string>
@@ -925,6 +930,9 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_import_ttml">TTML ფაილის იმპორტი</string>
   <string name="morphe_music_lyrics_import_ttml_success">ტექსტი იმპორტირებულია ფაილიდან</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">ფაილს არ აქვს TTML ტექსტი</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">იმპორტირებული ტექსტი წაიშალა</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">იმპორტირებული ტექსტის წაშლა ვერ მოხერხდა</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">ფაილის იმპორტის დროს სიმღერა შეიცვალა</string>
   <string name="morphe_music_lyrics_saved">შენახულია</string>
   <string name="morphe_music_lyrics_written_by">დაწერა: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">სინქრონიზებული სიტყვების ან მარცვლების გამოკვეთა</string>
@@ -995,6 +1003,7 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_text_color_preset_6">თბილი თეთრი</string>
   <string name="morphe_music_lyrics_text_color_preset_7">შავი</string>
   <string name="morphe_music_lyrics_duet_palette">დუეტის ფერების რედაქტირება</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">ვოკალის ფერების გარჩევა</string>
   <string name="morphe_music_lyrics_duet_colors_title">დუეტის ვოკალის ფერები</string>
   <string name="morphe_music_lyrics_duet_colors_hint">შეეხეთ აგენტს წინასწარგანსაზღვრული ფერების შესაცვლელად. გრძლად დააჭირეთ სასურველი ფერის დასაყენებლად</string>
   <string name="morphe_music_lyrics_preview_line_active">ტექსტის მიმდინარე ხაზი</string>
@@ -1004,6 +1013,8 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_preview_line_background_translation">ფონური თარგმნილი ან მეორადი ხაზი</string>
   <string name="morphe_music_lyrics_mediasession_title">აჩვენეთ MediaSession-ის ტექსტები ჩაკეტილ ეკრანზე</string>
   <string name="morphe_music_lyrics_mediasession_summary">აჩვენებს მიმდინარე სტრიქონს ჩაკეტილი ეკრანის, Android Auto-ს და Bluetooth-ის რეჟიმში</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">აჩვენეთ lyricInfo ტექსტები ჩაკეტილ ეკრანზე</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">გამოაქვეყნებს დროში გასწორებულ ტექსტებს lyricInfo მეტამონაცემებში ColorOS-ის (OPPO სისტემები) ჩაკეტილი ეკრანის ტექსტებისთვის და სხვა აპლიკაციებისთვის ან მოდულებისთვის, რომლებიც კითხულობენ lyricInfo-ს; ზოგიერთ სისტემას სჭირდება მისი გააქტიურება კონკრეტული პაკეტის სახელისთვის</string>
   <string name="morphe_music_lyrics_miniplayer_title">აჩვენეთ მინიპლეიერის ტექსტები</string>
   <string name="morphe_music_lyrics_miniplayer_summary">აჩვენებს მიმდინარე ხაზს მინი-პლეიერში, ხოლო ტრეკი გადატანილია ქვესათაურში</string>
   <string name="morphe_music_lyrics_player_live_title">აჩვენოს სინქრონიზებული ტექსტი ტრეკის სათაურის ქვემოთ</string>
@@ -1032,7 +1043,7 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">მხოლოდ მრავალხაზიანი ანიმაციებისთვის. შეინარჩუნეთ თითოეული კადრი მინიმუმ მინიმალური დროის განმავლობაში. მაქსიმალურის შემთხვევაში, გადაიტანეთ არტისტის ხაზი მაშინაც კი, როდესაც ტექსტი იგივე რჩება.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">მინიმუმი უნდა იყოს 0 ან მეტი. მაქსიმუმი უნდა იყოს მეტი 0-ზე და მინიმუმ მინიმალურის ტოლი.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">ხაზის სიგრძის შეზღუდვები</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">ტექსტისა და არტისტის ხაზის შეზღუდვები და სრული სიგანის სიმბოლოების წონა</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">ტექსტისა და შემსრულებლის ხაზების ლიმიტები მინიპლეერისთვის და MediaSession-ისთვის, და სრული სიგანის სიმბოლოების წონა</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"ტექსტის ხაზის ლიმიტი
 გაყავით გრძელი ტექსტი დაბალანსებულ ნახევრებად. 0 გამორთავს გაყოფას."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"არტისტის ხაზის ლიმიტი

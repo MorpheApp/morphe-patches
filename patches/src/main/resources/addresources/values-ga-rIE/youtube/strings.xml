@@ -692,8 +692,6 @@ Chun rochtain a fháil ar na Socruithe, cuir an cnaipe Socruithe ar fáil trí N
   <string name="morphe_navigation_bar_style_entry_3">Trédhearcach</string>
   <string name="morphe_navigation_bar_style_entry_4">Teimhneach</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">D’fhéadfadh sé nach dtacaíonn do ghléas nó do leagan de YouTube leis an stíl seo, rud a d’fhéadfadh fadhbanna leagan amach nó tuairteanna a chruthú.</string>
-  <string name="morphe_navigation_buttons_order_title">Ord na cnaipí nascleanúna</string>
-  <string name="morphe_navigation_buttons_order_summary">Tarraing na cnaipí chun a n-ord a athrú sa bharr nascleanúna</string>
   <string name="morphe_show_search_button_title">Taispeáin an cnaipe Cuardaigh</string>
   <string name="morphe_show_settings_button_type_summary">Nuair a bhíonn sé cumasaithe, osclaíonn sconka socruithe Morphe agus osclaíonn brú fada socruithe YouTube; díchumasaigh é chun na feidhmeanna a mhalartú.</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Chun rochtain a fháil ar na Socruithe, cuir an cnaipe Socruithe ar fáil trí N
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Cnaipí forleagan</string>
   <string name="morphe_overlay_buttons_screen_summary">Roghnaigh cé na cnaipí a thaispeántar os cionn an seinnteora físe</string>
+  <string name="morphe_player_buttons_layout_title">Suíomha na gcnapaí</string>
+  <string name="morphe_player_buttons_layout_summary">Tarraing na cnapáin chun iad a bhogadh go dtí barr nó bun an seallóra</string>
+  <string name="morphe_player_buttons_layout_empty">Cuir cnaipe ar siúl chun a shuíomh a roghnú</string>
+  <string name="morphe_player_buttons_layout_overlapping">Roiscnaí ró-iléidithe cnapán, tá roinnt acu ag cur overlap</string>
+  <string name="morphe_player_buttons_layout_old_style">Ní féidir cnapáin den stíl shean a bhogadh</string>
+  <string name="morphe_player_buttons_layout_move_left">Bog chlé</string>
+  <string name="morphe_player_buttons_layout_move_right">Bog dheis</string>
   <string name="morphe_hide_autoplay_button_title">Folaigh an cnaipe Uath-imirt</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Folaigh an cnaipe Fotheidil</string>
@@ -1951,8 +1956,6 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_change_start_page_entry_your_clips">Do ghearrthóga</string>
   <string name="morphe_change_start_page_entry_your_videos">Do chuid físeán</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Ceartaigh an barra stádais a bhíonn ag clúdach na mbarraí uachtaracha</string>
-  <string name="morphe_fix_status_bar_layout_summary">Coinníonn sé leagan amach an bharra stádais comhsheasmhach, ionas nach gclúdaíonn sé na barraí uachtaracha agus nach bhfágann sé spás folamh os cionn an imreora. Múch an rogha seo má thuairteálann an aip nó má bhíonn cuma mhícheart ar na barraí uachtaracha.</string>
   <string name="morphe_hide_status_bar_title">Folaigh an barra stádais</string>
   <string name="morphe_hide_status_bar_ai_hint">Folaigh an barra córais ag an mbarr, ina bhfuil an clog, an ceallraí agus na fógraí</string>
   <string name="morphe_hide_status_bar_summary">Folaíonn sé barra stádais an chórais. Svaip anuas ón imeall uachtarach chun é a thaispeáint ar feadh tamaill</string>

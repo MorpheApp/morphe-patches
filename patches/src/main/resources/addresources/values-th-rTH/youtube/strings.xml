@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">โปร่งใส</string>
   <string name="morphe_navigation_bar_style_entry_4">ทึบแสง</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">สไตล์นี้อาจไม่รองรับโดยอุปกรณ์หรือ YouTube เวอร์ชันของคุณ และอาจทำให้เกิดปัญหาด้านเลย์เอาต์หรือแอปค้างได้</string>
-  <string name="morphe_navigation_buttons_order_title">ลำดับปุ่มนำทาง</string>
-  <string name="morphe_navigation_buttons_order_summary">ลากปุ่มเพื่อเปลี่ยนลำดับในแถบนำทาง</string>
   <string name="morphe_show_search_button_title">แสดงปุ่มค้นหา</string>
   <string name="morphe_show_settings_button_type_summary">เมื่อเปิดใช้งาน ให้แตะเพื่อเปิดการตั้งค่า Morphe และกดค้างเพื่อเปิดการตั้งค่า YouTube ปิดเพื่อสลับการทำงาน</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">ปุ่มซ้อนทับ</string>
   <string name="morphe_overlay_buttons_screen_summary">เลือกปุ่มที่จะแสดงบนเครื่องเล่นวิดีโอ</string>
+  <string name="morphe_player_buttons_layout_title">ตำแหน่งปุ่ม</string>
+  <string name="morphe_player_buttons_layout_summary">ลากปุ่มเพื่อย้ายไปไว้ที่ด้านบนหรือด้านล่างของเครื่องเล่น</string>
+  <string name="morphe_player_buttons_layout_empty">เปิดใช้งานปุ่มเพื่อเลือกตำแหน่งของปุ่มนั้น</string>
+  <string name="morphe_player_buttons_layout_overlapping">มีปุ่มในแถวเดียวมากเกินไป ทำให้ปุ่มบางส่วนซ้อนทับกัน</string>
+  <string name="morphe_player_buttons_layout_old_style">ปุ่มรูปแบบเก่าไม่สามารถย้ายได้</string>
+  <string name="morphe_player_buttons_layout_move_left">ย้ายไปทางซ้าย</string>
+  <string name="morphe_player_buttons_layout_move_right">ย้ายไปทางขวา</string>
   <string name="morphe_hide_autoplay_button_title">ซ่อนปุ่มเล่นอัตโนมัติ</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">ซ่อนปุ่มคำบรรยาย</string>
@@ -1951,8 +1956,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">คลิปของคุณ</string>
   <string name="morphe_change_start_page_entry_your_videos">วิดีโอของคุณ</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">แก้ไขแถบสถานะไม่ให้บังแถบด้านบน</string>
-  <string name="morphe_fix_status_bar_layout_summary">คงรูปแบบของแถบสถานะให้สอดคล้องกัน เพื่อไม่ให้เกิดการบังแถบด้านบนและเหลือพื้นที่ว่างเปล่าเหนือเครื่องเล่น เปิดการใช้งานนี้หากแอปค้างหรือแถบด้านบนแสดงผลผิดปกติ</string>
   <string name="morphe_hide_status_bar_title">ซ่อนแถบสถานะ</string>
   <string name="morphe_hide_status_bar_ai_hint">ซ่อนแถบระบบที่ด้านบนซึ่งมีนาฬิกา แบตเตอรี่ และการแจ้งเตือน</string>
   <string name="morphe_hide_status_bar_summary">ซ่อนแถบสถานะของระบบ ปัดลงจากขอบด้านบนเพื่อแสดงชั่วครู่</string>

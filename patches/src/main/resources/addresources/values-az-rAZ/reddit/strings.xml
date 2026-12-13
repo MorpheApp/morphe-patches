@@ -306,7 +306,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Media baxıcısında yuxarı sürüşdürmək növbəti post əvəzinə şərhləri açır. Növbəti post üçün yanlara sürüşdür</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Müasir əsas səhifə UI-ın qapat</string>
-  <string name="morphe_disable_modern_home_ai_hint">\"Sizin üçün\" və \"İzlənilənlər\" tabları olmadan klassik Ana səhifə feed düzənini bərpa edin</string>
+  <string name="morphe_disable_modern_home_ai_hint">\"Sizin üçün\" və \"İzlənilənlər\" səhifələri olmadan klassik Əsas səhifə lent tərtibatını bərpa et</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">İzlənilənlər səhifəsini gizlət</string>
   <string name="morphe_hide_following_tab_summary">Əsas lentin İzləmə səhifəsini gizlədir</string>
@@ -314,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">Əsas lentin Sizin üçün səhifəsini gizlədir, həmçinin Kəşf et və ya Araşdır adlana bilər</string>
   <string name="morphe_hide_popular_tab_title">Populyar səhifəsini gizlət</string>
   <string name="morphe_hide_popular_tab_summary">Əsas lentin Populyar səhifəsini gizlədir</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">Yadda saxlanılanlar tabını göstər</string>
+  <string name="morphe_home_saved_tab_summary">Daxil olduqda, ana xəbər axını tablar panelində yadda saxlanılan yazılarınızı açan Yadda saxlanılanlar tabını göstərir</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Ev lentinin sürüşdürülməsini qapat</string>
   <string name="morphe_disable_home_feed_swipe_summary">Əsas lent səhifələrini yana sürüşdürərək deyil, yalnız toxunaraq dəyiş</string>
@@ -500,6 +503,9 @@ Second \"item\" text"</string>
   <string name="morphe_nsfw_blocked_message">NSFW məzmunu həmişəlik bağlandığı üçün bu məzmun əlçatmazdır.</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW xəbərdarlıq dialoqunu sil</string>
   <string name="morphe_remove_nsfw_dialog_summary">Subreddit-i ziyarət etdikdə NSFW məzmun xəbərdarlığın birbaşa qəbul edir</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">Tətbiqdaxili bildirişləri gizlət</string>
+  <string name="morphe_hide_in_app_toasts_summary">Reddit-dəki postların yadda saxlanılması və ya şəkillərin yüklənməsi kimi təsdiq bildirişlərini gizlədir</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Dayandırma etiketini gizlət</string>
   <string name="morphe_hide_suspension_banner_summary">Hesabınız dayandırıldıqda və ya qadağan edildikdə Ev və Gələnlər qutusundakı etiketi gizlədir. Dayandırılma özü qüvvədə qalır</string>

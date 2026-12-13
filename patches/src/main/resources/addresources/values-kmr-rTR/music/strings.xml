@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR scan bike</string>
   <string name="morphe_music_jam_invalid_invite">Koda heşt-karakteran binivîse an jî daxwistinekî bikele</string>
   <string name="morphe_music_jam_join_your_jam">Tevlî Jamê xwe be</string>
-  <string name="morphe_music_jam_code_clip">Koda Jam</string>
   <string name="morphe_music_jam_show_qr">QR nîşan bide</string>
   <string name="morphe_music_jam_done">Tamam</string>
   <string name="morphe_music_jam_invite_title">Jam\'a xwe davet bike</string>
   <string name="morphe_music_jam_invite_message">Ji bo tebikirin û edîtkirina vê rêzê scan bike. Bi bidanîna Jamê, daxwîn tê betalkirin</string>
   <string name="morphe_music_jam_copy_link">Lînk kopî bike</string>
-  <string name="morphe_music_jam_invitation_clip">Daveta Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam dubare girêdide; pişt re dîsa biceribîne</string>
   <string name="morphe_music_jam_added_to_jam">Hat lêzêkirin Jam\'ê</string>
   <string name="morphe_music_jam_unavailable_toast">Jam bernim e; track nehat zêdekirin</string>
@@ -266,9 +264,17 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_casting_cast_device">Amûra Cast, bêyî reklamên</string>
   <string name="morphe_music_casting_connection_failed">Nexebitî girêdan bi %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Leza lêdanê</string>
-  <string name="morphe_music_playback_speed_summary">Leza ku ji bo hemû trakan tê bikaranîn. Li %100 leza sepanê tê bikaranîn, wekî leza lêdana podkastê</string>
+  <string name="morphe_music_playback_speed_enabled_title">Leza lêdanê û pitch</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Leza lêdanê &amp; pitch li menyuya lêyêrê zêde dike. Her wiha ji bişka leza podkastan ve tê vekirin</string>
+  <string name="morphe_music_playback_speed_sheet_title">Leza lêdanê &amp; pitch</string>
+  <string name="morphe_music_playback_speed_factor_title">Leza lêdanê</string>
+  <string name="morphe_music_playback_pitch_factor_title">Pitch</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Pitch bi lezê biguherîne</string>
+  <string name="morphe_music_playback_speed_apply">Bisepîne</string>
+  <string name="morphe_music_playback_factor_error">Nirxek ji 0.25x heta 3.00x binivîse</string>
+  <string name="morphe_music_playback_factor_default">Li 1.00x leza appê û pitch têne bikaranîn, wek leza lîstana podcastan</string>
+  <string name="morphe_music_playback_step_down">Kêm bike %s</string>
+  <string name="morphe_music_playback_step_up">Zêde bike %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Gava vîdyoyek lêdide, bandora vîdyoyê li menuyê playerî zêde dike</string>
   <string name="morphe_music_video_effect_next_video">Bandor ji vîdyoya bêyî pêş ve tê nîşandan</string>
@@ -901,7 +907,6 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_share_photo_failed">Wêna hatî seçkirin nehat barkirin</string>
   <string name="morphe_music_lyrics_share_card_cta">Karta parve bike</string>
   <string name="morphe_music_lyrics_copy_text_cta">Tekst kopî bike</string>
-  <string name="morphe_music_lyrics_share_back">Vegere ber bijartoya gotinan</string>
   <string name="morphe_music_lyrics_share_loading_photo">Barkirina wêneyî...</string>
   <string name="morphe_music_lyrics_share_preparing">Amadekirina kartê...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Rengê %s</string>
@@ -925,6 +930,9 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_import_ttml">Pelê TTML import bike</string>
   <string name="morphe_music_lyrics_import_ttml_success">Gotinên stranê ji pelî hatin importkirin</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Pel gotinên stranê yên TTML tune ne</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Gotincên gotinên împortkirî hatin paqijkirin</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Gotinên împortkirî nehatin paqijkirin</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Di dema împortkirina dosyeyê de stran guherî</string>
   <string name="morphe_music_lyrics_saved">Hat savekirin</string>
   <string name="morphe_music_lyrics_written_by">Ji rêveberê: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Peyv an heceyên senkronize kirî nîşan bide</string>
@@ -995,6 +1003,7 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_text_color_preset_6">Spîya germ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Reş</string>
   <string name="morphe_music_lyrics_duet_palette">Rengên duetê biguherîne</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Rengên dengan ji hev cuda bike</string>
   <string name="morphe_music_lyrics_duet_colors_title">Rengên dengên duêtan</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Ji bo guhertina rengên preset, li ajentekî bitapîne. Ji bo diyarkirina rengê custom, dirêj bitapîne</string>
   <string name="morphe_music_lyrics_preview_line_active">Hêla stranê ya niha</string>
@@ -1004,6 +1013,8 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_preview_line_background_translation">Xeta wergirtî an xeta duyem a paşzemîn</string>
   <string name="morphe_music_lyrics_mediasession_title">Gotinên MediaSession ên li ser ekranê ya qiflockê nîşan bide</string>
   <string name="morphe_music_lyrics_mediasession_summary">Xeta current li ser ekranê ya qulkirî, Android Auto û Bluetooth nîşan dide</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Gotincên lyricInfo Lyrics li ser ekrana qulkirî</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Lyricên bi demê di metadata ya lyricInfo de ji bo lyricên ekrana qulkirî ya ColorOS (sîstemên OPPO) û aplikasyon an modulên din ên ku lyricInfo dixwînin weş dike; hinek sîstem daxwaz dikin ku ew ji bo navekî pakêta taybet bê ektebikirin</string>
   <string name="morphe_music_lyrics_miniplayer_title">Gotinên miniplayer-î nîşan bide</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Xeta niha di miniplayer-ê de nîşan dide, û şop di beşa bin-nivîsan de tê nîşandan</string>
   <string name="morphe_music_lyrics_player_live_title">Gotincên zindeyî li bin nivîsa trakê nîşan bide</string>
@@ -1032,7 +1043,7 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Tenê ji bo animasyonên pir-rêyan. Her frame ji bo herî kêm demê minimum biparêze. Di demê maksimum de, rêya hunermend pêş bibe her çawa gotinên stranê wekî hev bin.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Kêmkirin divê 0 an meztir be. Zêdekirin divê ji 0 meztir be û herî kêm wekî kêmkirinê be.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Sînorên dirêjiya rêxê</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Sînorên rêxeya gotin û hunermend, û girêjkiya karakterên tam-berz</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Sînorên xeta lyric û hunermend ji bo miniplayer û MediaSession, û kîşana karakterên fireh</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Sînora rêxeya gotinan
 Gotinên dirêj li du nîvên hevseng dabeş bike. 0 dabeşkirinê radigire."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Sînora rêxeya hunermend

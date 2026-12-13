@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">I-scan ang QR</string>
   <string name="morphe_music_jam_invalid_invite">Ilagay ang walong karakter na code o i-paste ang isang imbitasyon</string>
   <string name="morphe_music_jam_join_your_jam">Sumali sa iyong Jam</string>
-  <string name="morphe_music_jam_code_clip">Code ng Jam</string>
   <string name="morphe_music_jam_show_qr">Ipakita ang QR</string>
   <string name="morphe_music_jam_done">Tapos</string>
   <string name="morphe_music_jam_invite_title">Mag-imbita sa iyong Jam</string>
   <string name="morphe_music_jam_invite_message">I-scan upang sumali at i-edit ang pila na ito. Ang pagtatapos ng Jam ay binabawi ang imbitasyon</string>
   <string name="morphe_music_jam_copy_link">Kopyahin ang link</string>
-  <string name="morphe_music_jam_invitation_clip">Imbitasyon sa Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Nagre-reconnect ang Jam; subukang muli sa ilang sandali</string>
   <string name="morphe_music_jam_added_to_jam">Naidagdag sa Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Hindi available ang Jam; hindi naidagdag ang track</string>
@@ -266,9 +264,17 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_casting_cast_device">Cast device, walang mga ad</string>
   <string name="morphe_music_casting_connection_failed">Hindi makakonekta sa %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Bilis ng pag-playback</string>
-  <string name="morphe_music_playback_speed_summary">Bilis na ginagamit para sa lahat ng mga track. Sa 100%, ginagamit ang bilis ng app, gaya ng bilis ng pag-playback ng podcast</string>
+  <string name="morphe_music_playback_speed_enabled_title">Bilis ng playback at pitch</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Nagdaragdag ng Bilis ng playback &amp; pitch sa menu ng player. Binubuksan din ito mula sa speed button ng mga podcast</string>
+  <string name="morphe_music_playback_speed_sheet_title">Bilis ng playback &amp; pitch</string>
+  <string name="morphe_music_playback_speed_factor_title">Bilis ng playback</string>
+  <string name="morphe_music_playback_pitch_factor_title">Pitch</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Baguhin ang pitch ayon sa bilis</string>
+  <string name="morphe_music_playback_speed_apply">I-apply</string>
+  <string name="morphe_music_playback_factor_error">Maglagay ng halaga mula 0.25x hanggang 3.00x</string>
+  <string name="morphe_music_playback_factor_default">Sa 1.00x, ginagamit ang bilis at pitch ng app, tulad ng bilis ng pagpapatugtog ng podcast</string>
+  <string name="morphe_music_playback_step_down">Bawasan ang %s</string>
+  <string name="morphe_music_playback_step_up">Dagdagan ang %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Nagdaragdag ng Video effect sa menu ng player habang may nagpe-play na video</string>
   <string name="morphe_music_video_effect_next_video">Ang effect ay magpapakita mula sa susunod na video</string>
@@ -896,7 +902,6 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_share_photo_failed">Hindi ma-load ang napiling larawan</string>
   <string name="morphe_music_lyrics_share_card_cta">Ibahagi ang card</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopyahin ang teksto</string>
-  <string name="morphe_music_lyrics_share_back">Bumalik sa pagpili ng liriko</string>
   <string name="morphe_music_lyrics_share_loading_photo">Inilo-load ang larawan...</string>
   <string name="morphe_music_lyrics_share_preparing">Gumagawa ng card...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Color swatch %s</string>
@@ -920,6 +925,9 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_import_ttml">I-import ang file na TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Na-import ang mga liriko mula sa file</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Walang liriko na TTML ang file</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Nabura na ang mga imported na lyrics</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Hindi mabura ang mga imported na lyrics</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Nagbago ang kanta habang ini-import ang file</string>
   <string name="morphe_music_lyrics_saved">Na-save</string>
   <string name="morphe_music_lyrics_written_by">Isinulat ni: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">I-highlight ang mga salita o pantig na naka-sync</string>
@@ -990,6 +998,7 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_text_color_preset_6">Warm white</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Itim</string>
   <string name="morphe_music_lyrics_duet_palette">I-edit ang mga kulay ng duet</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Ibahagi ang mga kulay ng boses</string>
   <string name="morphe_music_lyrics_duet_colors_title">Mga kulay ng boses sa duet</string>
   <string name="morphe_music_lyrics_duet_colors_hint">I-tap ang isang agent para magpalit ng preset colors. I-long-press para mag-set ng custom color</string>
   <string name="morphe_music_lyrics_preview_line_active">Kasalukuyang linya ng liriko</string>
@@ -999,6 +1008,8 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_preview_line_background_translation">Background na isinalin o pangalawang linya</string>
   <string name="morphe_music_lyrics_mediasession_title">Ipakita ang MediaSession Lyrics sa lock screen</string>
   <string name="morphe_music_lyrics_mediasession_summary">Ipinapakita ang kasalukuyang linya sa lock screen, Android Auto at Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Ipakita ang lyricInfo Lyrics sa lock screen</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Naglalathala ng timed lyrics sa lyricInfo metadata para sa lock-screen lyrics ng ColorOS (mga sistemang OPPO) at iba pang mga app o module na nagbabasa ng lyricInfo; ang ilang system ay nangangailangan ng pag-enable nito para sa isang partikular na package name</string>
   <string name="morphe_music_lyrics_miniplayer_title">Ipakita ang Lyrics sa Miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Ipinapakita ang kasalukuyang linya sa miniplayer, at ang track ay nasa subtitle</string>
   <string name="morphe_music_lyrics_player_live_title">Ipakita ang live lyrics sa ibaba ng pamagat ng track</string>
@@ -1027,7 +1038,7 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Para sa mga multiline animation lamang. Panatilihin ang bawat frame nang hindi bababa sa minimum na oras. Sa maximum, i-advance ang artist line kahit hindi nagbabago ang liriko.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Ang minimum ay dapat 0 o higit pa. Ang maximum ay dapat higit sa 0 at hindi bababa sa minimum.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Mga limitasyon sa haba ng linya</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Mga limitasyon sa linya ng liriko at artist, at full-width character weight</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Mga limitasyon sa linya ng liriko at artist para sa miniplayer at MediaSession, at bigat ng full-width character</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limitasyon sa linya ng liriko
 Hatiin ang mas mahahabang liriko sa balanseng kalahati. I-disable ang paghahati gamit ang 0."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Limit ng linya ng artist

@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Skandeer QR</string>
   <string name="morphe_music_jam_invalid_invite">Voer die agtkarakter-kode in of plak ’n uitnodiging</string>
   <string name="morphe_music_jam_join_your_jam">Sluit by jou Jam aan</string>
-  <string name="morphe_music_jam_code_clip">Jam-kode</string>
   <string name="morphe_music_jam_show_qr">Wys QR</string>
   <string name="morphe_music_jam_done">Klaar</string>
   <string name="morphe_music_jam_invite_title">Nooi na jou Jam</string>
   <string name="morphe_music_jam_invite_message">Skandeer om by hierdie tou aan te sluit en dit te wysig. Die beëindiging van die Jam trek die uitnodiging in</string>
   <string name="morphe_music_jam_copy_link">Kopieer skakel</string>
-  <string name="morphe_music_jam_invitation_clip">Jam-uitnodiging</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam is besig om weer te koppel; probeer binnekort weer.</string>
   <string name="morphe_music_jam_added_to_jam">Bygevoeg aan Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam is nie beskikbaar nie; die snit is nie bygevoeg nie.</string>
@@ -266,9 +264,17 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_casting_cast_device">Cast-toestel, geen advertensies</string>
   <string name="morphe_music_casting_connection_failed">Kon nie met %s verbind nie</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Afspeelspoed</string>
-  <string name="morphe_music_playback_speed_summary">Spoed wat vir alle snitte gebruik word. Teen 100% word die toepassing se spoed gebruik, soos die podcast-afspeelspoed</string>
+  <string name="morphe_music_playback_speed_enabled_title">Afspeelsnelheid en toonhoogte</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Voeg Afspeelsnelheid &amp; toonhoogte by die speler-spyskaart. Dit open ook vanaf die snelheid-knoppie van potgooie</string>
+  <string name="morphe_music_playback_speed_sheet_title">Afspeelsnelheid &amp; toonhoogte</string>
+  <string name="morphe_music_playback_speed_factor_title">Afspeelsnelheid</string>
+  <string name="morphe_music_playback_pitch_factor_title">Toonhoogte</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Verander toonhoogte saam met afspeelspoed</string>
+  <string name="morphe_music_playback_speed_apply">Pas toe</string>
+  <string name="morphe_music_playback_factor_error">Voer \'n waarde van 0.25x tot 3.00x in</string>
+  <string name="morphe_music_playback_factor_default">By 1.00x word die toepassing se spoed en toonhoogte gebruik, soos die podcast-terugspeelspoed</string>
+  <string name="morphe_music_playback_step_down">Verminder %s</string>
+  <string name="morphe_music_playback_step_up">Verhoog %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Voeg Video-effek by die speler-menu terwyl \'n video speel</string>
   <string name="morphe_music_video_effect_next_video">Die effek word vanaf die volgende video gewys</string>
@@ -901,7 +907,6 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_share_photo_failed">Kon nie die geselekteerde beeld laai nie</string>
   <string name="morphe_music_lyrics_share_card_cta">Deel kaart</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopieer teks</string>
-  <string name="morphe_music_lyrics_share_back">Terug na lirieke-keuse</string>
   <string name="morphe_music_lyrics_share_loading_photo">Foto laai...</string>
   <string name="morphe_music_lyrics_share_preparing">Kaart word geskep...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Kleursteekproef %s</string>
@@ -925,6 +930,9 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_import_ttml">Voer TTML-lêer in</string>
   <string name="morphe_music_lyrics_import_ttml_success">Liriek vanaf die lêer ingevoer</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Die lêer het geen TTML-liriek nie</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Geïmporteerde lirieke skoongemaak</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Kon nie die geïmporteerde lirieke skoonmaak nie</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Die liedjie het verander terwyl die lêer geïmporteer is</string>
   <string name="morphe_music_lyrics_saved">Gestoor</string>
   <string name="morphe_music_lyrics_written_by">Geskryf deur: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Beklemtoon gesinchroniseerde woorde of lettergrepe</string>
@@ -995,6 +1003,7 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_text_color_preset_6">Warm wit</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Swart</string>
   <string name="morphe_music_lyrics_duet_palette">Wysig duetkleure</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Onderskei vokale kleure</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet-vokaalkleure</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Tik \'n agent om voorafgestelde kleure te verander. Hou lank gedruk om \'n pasgemaakte kleur te stel</string>
   <string name="morphe_music_lyrics_preview_line_active">Huidige lirieke-lyn</string>
@@ -1004,6 +1013,8 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_preview_line_background_translation">Agtergrondvertaalde of sekondêre lyn</string>
   <string name="morphe_music_lyrics_mediasession_title">Wys MediaSession-lirieke op die sluitskerm</string>
   <string name="morphe_music_lyrics_mediasession_summary">Wys die huidige reël op die sluitskerm, Android Auto en Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Wys lyricInfo-lirieke op sluitskerm</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publiseer tydgebaseerde lirieke in die lyricInfo-metadata vir ColorOS (OPPO-stelsels) sluitskerm-lirieke en ander toepassings of modules wat lyricInfo lees; sommige stelsels vereis dat dit vir \'n spesifieke pakketnaam geaktiveer word</string>
   <string name="morphe_music_lyrics_miniplayer_title">Wys lirieke in miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Wys die huidige lyn in die minispeler, met die snit na die onderskrif verskuif</string>
   <string name="morphe_music_lyrics_player_live_title">Wys regstreekse lirieke onder snittitel</string>
@@ -1032,7 +1043,7 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Slegs vir multilyn-animasies. Hou elke raam vir ten minste die minimum tyd. By die maksimum, skuif die kunstenaarlyn selfs wanneer die lirieke dieselfde bly.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum moet 0 of groter wees. Maksimum moet groter as 0 en ten minste die minimum wees.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Lynlengte-beperkings</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Lirieke- en kunstenaarlyn-beperkings, en volle-breedte karaktergewig</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Lirieke- en kunstenaarreël-limiete vir die miniplayer en MediaSession, en volle-breedte karaktergewig</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Lirieke lynbeperking
 Verdeel langer lirieke in gebalanseerde helftes. 0 skakel verdeling af."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Kunstenaar lynlimiet

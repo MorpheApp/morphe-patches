@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Skeni QR</string>
   <string name="morphe_music_jam_invalid_invite">Ingiza nambari ya siri ya herufi nane au bandika mwaliko</string>
   <string name="morphe_music_jam_join_your_jam">Jiunge na Jam yako</string>
-  <string name="morphe_music_jam_code_clip">Msimbo wa Jam</string>
   <string name="morphe_music_jam_show_qr">Onyesha QR</string>
   <string name="morphe_music_jam_done">Tayari</string>
   <string name="morphe_music_jam_invite_title">Alika kwenye Jam yako</string>
   <string name="morphe_music_jam_invite_message">Skani ili kujiunga na kuhariri mfuatano huu. Kumaliza Jam kunafuta mwaliko</string>
   <string name="morphe_music_jam_copy_link">Nakili kiungo</string>
-  <string name="morphe_music_jam_invitation_clip">Mwaliko wa Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam inaunganishwa tena; jaribu tena baada ya muda mfupi</string>
   <string name="morphe_music_jam_added_to_jam">Imeongezwa kwenye Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam haipatikani; nyimbo haikuongezwa</string>
@@ -266,9 +264,17 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_casting_cast_device">Kifaa cha Cast, bila matangazo</string>
   <string name="morphe_music_casting_connection_failed">Hakuweza kuunganishwa na %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Kasi ya uchezaji</string>
-  <string name="morphe_music_playback_speed_summary">Kasi inayotumika kwa nyimbo zote. Katika 100% kasi ya programu hutumiwa, kama vile kasi ya uchezaji wa podcast</string>
+  <string name="morphe_music_playback_speed_enabled_title">Kasi ya uchezaji na sauti</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Huongeza Kasi ya uchezaji &amp; sauti kwenye menyu ya kichezaji. Pia hufunguka kutoka kwenye kitufe cha kasi cha podikasti</string>
+  <string name="morphe_music_playback_speed_sheet_title">Kasi ya uchezaji &amp; sauti</string>
+  <string name="morphe_music_playback_speed_factor_title">Kasi ya uchezaji</string>
+  <string name="morphe_music_playback_pitch_factor_title">Sauti</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Badilisha sauti kulingana na kasi</string>
+  <string name="morphe_music_playback_speed_apply">Tumia</string>
+  <string name="morphe_music_playback_factor_error">Ingiza thamani kuanzia 0.25x hadi 3.00x</string>
+  <string name="morphe_music_playback_factor_default">Katika 1.00x kasi ya programu na sauti hutumiwa, kama vile kasi ya uchezaji wa podcast</string>
+  <string name="morphe_music_playback_step_down">Punguza %s</string>
+  <string name="morphe_music_playback_step_up">Ongeza %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Huongeza athari za Video kwenye menyu ya kicheza wakati video inapocheza</string>
   <string name="morphe_music_video_effect_next_video">Athari itaonekana kuanzia video inayofuata</string>
@@ -901,7 +907,6 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_photo_failed">Imeshindwa kupakia picha iliyochaguliwa</string>
   <string name="morphe_music_lyrics_share_card_cta">Shiriki kadi</string>
   <string name="morphe_music_lyrics_copy_text_cta">Nakili maandishi</string>
-  <string name="morphe_music_lyrics_share_back">Rudi kwenye uteuzi wa mashairi</string>
   <string name="morphe_music_lyrics_share_loading_photo">Inapakia picha...</string>
   <string name="morphe_music_lyrics_share_preparing">Inatengeneza kadi...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Rangi %s</string>
@@ -925,6 +930,9 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_import_ttml">Ingiza faili la TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Mashairi yameingizwa kutoka kwenye faili</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Faili halina mashairi ya TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Mashairi yaliyoagizwa yamefutwa</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Imeshindwa kufuta mashairi yaliyoagizwa</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Wimbo ulibadilika wakati wa kuagiza faili</string>
   <string name="morphe_music_lyrics_saved">Imehifadhiwa</string>
   <string name="morphe_music_lyrics_written_by">Imeandikwa na: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Angazia maneno au silabi zilizooanishwa</string>
@@ -995,6 +1003,7 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_6">Nyeupe ya joto</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Nyeusi</string>
   <string name="morphe_music_lyrics_duet_palette">Hariri rangi za dueti</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Tofautisha rangi za sauti</string>
   <string name="morphe_music_lyrics_duet_colors_title">Rangi za sauti za waimbaji wa dueti</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Gusa wakala ili kubadilisha rangi zilizowekwa awali. Bonyeza kwa muda mrefu ili kuweka rangi ya kistaili</string>
   <string name="morphe_music_lyrics_preview_line_active">Mstari wa sasa wa mashairi</string>
@@ -1004,6 +1013,8 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_preview_line_background_translation">Mstari wa nyuma uliotafsiriwa au wa pili</string>
   <string name="morphe_music_lyrics_mediasession_title">Onyesha Mashairi ya MediaSession kwenye skrini ya kufunga</string>
   <string name="morphe_music_lyrics_mediasession_summary">Inaonyesha mstari wa sasa kwenye kioo cha kufunga, Android Auto na Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Onyesha Mashairi ya lyricInfo kwenye skrini ya kufulia</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Huchapisha mashairi ya muda katika metadata ya lyricInfo kwa ajili ya mashairi ya skrini ya kufulia ya ColorOS (mifumo ya OPPO) na programu au moduli nyingine zinazosoma lyricInfo; baadhi ya mifumo huhitaji kuiwezesha kwa jina mahususi la kifurushi</string>
   <string name="morphe_music_lyrics_miniplayer_title">Onyesha Mashairi ya Miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Inaonyesha mstari wa sasa katika miniplayer, huku wimbo ukihamishiwa kwenye kichwa kidogo</string>
   <string name="morphe_music_lyrics_player_live_title">Onyesha mashairi ya moja kwa moja chini ya kichwa cha wimbo</string>
@@ -1032,7 +1043,7 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Kwa uhuishaji wa mistari mingi pekee. Weka kila fremu kwa angalau muda wa chini. Katika kiwango cha juu, songesha mstari wa msanii hata kama mashairi yanabaki vile vile.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Kiwango cha chini lazima kiwe 0 au zaidi. Kiwango cha juu lazima kiwe zaidi ya 0 na angalau sawa na kiwango cha chini.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Mipaka ya urefu wa mstari</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Mipaka ya mistari ya mashairi na msanii, na uzito wa herufi pana</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Mipaka ya mistari ya mashairi na msanii kwa ajili ya miniplayer na MediaSession, na uzito wa herufi ya upana kamili</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Mpaka wa mstari wa shairi
 Gawanya mashairi marefu katika nusu zenye usawa. 0 huzima ugawanyaji."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Mpaka wa mstari wa msanii

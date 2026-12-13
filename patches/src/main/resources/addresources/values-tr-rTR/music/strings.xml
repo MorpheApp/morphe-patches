@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Karekodu tara</string>
   <string name="morphe_music_jam_invalid_invite">Sekiz karakterli kodu girin veya bir daveti yapıştırın</string>
   <string name="morphe_music_jam_join_your_jam">Jam’ine katılın</string>
-  <string name="morphe_music_jam_code_clip">Jam kodu</string>
   <string name="morphe_music_jam_show_qr">Karekodu göster</string>
   <string name="morphe_music_jam_done">Bitti</string>
   <string name="morphe_music_jam_invite_title">Jam\'inize davet edin</string>
   <string name="morphe_music_jam_invite_message">Bu sıraya katılmak ve düzenlemek için tarayın. Jam’in sona ermesi, daveti geçersiz kılar</string>
   <string name="morphe_music_jam_copy_link">Bağlantıyı kopyala</string>
-  <string name="morphe_music_jam_invitation_clip">Jam davetiyesi</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam yeniden bağlanıyor; biraz sonra tekrar deneyin</string>
   <string name="morphe_music_jam_added_to_jam">Jam\'e eklendi</string>
   <string name="morphe_music_jam_unavailable_toast">Jam mevcut değil; parça eklenmemiş</string>
@@ -266,9 +264,17 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <string name="morphe_music_casting_cast_device">Yansıtma cihazı, reklamsız</string>
   <string name="morphe_music_casting_connection_failed">%s cihazına bağlanılamadı</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Oynatma hızı</string>
-  <string name="morphe_music_playback_speed_summary">Tüm parçalar için kullanılan hız. Yüzde 100\'de uygulama hızı kullanılır, örneğin podcast oynatma hızı gibi</string>
+  <string name="morphe_music_playback_speed_enabled_title">Oynatma hızı ve perde</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Oynatıcı menüsüne Oynatma hızı &amp; perde ekler. Ayrıca podcast\'lerin hız düğmesinden de açılır</string>
+  <string name="morphe_music_playback_speed_sheet_title">Oynatma hızı &amp; perde</string>
+  <string name="morphe_music_playback_speed_factor_title">Oynatma hızı</string>
+  <string name="morphe_music_playback_pitch_factor_title">Perde</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Hızla birlikte perdeyi değiştir</string>
+  <string name="morphe_music_playback_speed_apply">Uygula</string>
+  <string name="morphe_music_playback_factor_error">0.25x ile 3.00x arasında bir değer girin</string>
+  <string name="morphe_music_playback_factor_default">1.00x hızında, podcast oynatma hızı gibi uygulama hızı ve perdesi kullanılır</string>
+  <string name="morphe_music_playback_step_down">%s Azalt</string>
+  <string name="morphe_music_playback_step_up">%s Artır</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Video oynatılırken oynatıcı menüsüne Video efekti ekler</string>
   <string name="morphe_music_video_effect_next_video">Efekt bir sonraki videodan itibaren görünür</string>
@@ -901,7 +907,6 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_share_photo_failed">Seçilen görsel yüklenemedi</string>
   <string name="morphe_music_lyrics_share_card_cta">Kartı paylaş</string>
   <string name="morphe_music_lyrics_copy_text_cta">Metni kopyala</string>
-  <string name="morphe_music_lyrics_share_back">Şarkı sözü seçimine geri dön</string>
   <string name="morphe_music_lyrics_share_loading_photo">Fotoğraf yükleniyor...</string>
   <string name="morphe_music_lyrics_share_preparing">Kart oluşturuluyor...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Renk örneği %s</string>
@@ -925,6 +930,9 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_import_ttml">TTML dosyasını içe aktar</string>
   <string name="morphe_music_lyrics_import_ttml_success">Şarkı sözleri dosyadan içe aktarıldı</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Dosyada TTML şarkı sözleri yok</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">İçe aktarılan şarkı sözleri temizlendi</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">İçe aktarılan şarkı sözleri temizlenemedi</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Dosya içe aktarılırken şarkı değişti</string>
   <string name="morphe_music_lyrics_saved">Kaydedildi</string>
   <string name="morphe_music_lyrics_written_by">Yazan: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Senkronize kelimeleri veya heceleri vurgula</string>
@@ -995,6 +1003,7 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_text_color_preset_6">Sıcak beyaz</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Siyah</string>
   <string name="morphe_music_lyrics_duet_palette">Düet renklerini düzenle</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Vokal renklerini ayırt et</string>
   <string name="morphe_music_lyrics_duet_colors_title">Düet vokal renkleri</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Hazır renkleri değiştirmek için bir temsilciye dokunun. Özel bir renk ayarlamak için uzun basın</string>
   <string name="morphe_music_lyrics_preview_line_active">Güncel şarkı sözü satırı</string>
@@ -1004,6 +1013,8 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_preview_line_background_translation">Arka plan çevirisi veya ikincil satır</string>
   <string name="morphe_music_lyrics_mediasession_title">Kilit ekranında MediaSession şarkı sözlerini göster</string>
   <string name="morphe_music_lyrics_mediasession_summary">Mevcut satırı kilit ekranında, Android Auto\'da ve Bluetooth\'ta gösterir</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Kilit ekranında lyricInfo Şarkı Sözlerini göster</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO sistemleri) kilit ekranı şarkı sözleri ve lyricInfo okuyan diğer uygulamalar veya modüller için lyricInfo meta verilerinde zamanlanmış şarkı sözlerini yayınlar; bazı sistemler bunun belirli bir paket adı için etkinleştirilmesini gerektirir</string>
   <string name="morphe_music_lyrics_miniplayer_title">Mini oynatıcıda şarkı sözlerini göster</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Mevcut satırı mini oynatıcıda gösterir, parça ismi ise alt başlığa taşınır</string>
   <string name="morphe_music_lyrics_player_live_title">Canlı şarkı sözlerini parça başlığının altında göster</string>
@@ -1032,7 +1043,7 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Yalnızca çok satırlı animasyonlar içindir. Her kareyi en az minimum süre boyunca tutun. Maksimum sürede, şarkı sözleri aynı kalsa bile sanatçı satırını ilerletin.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum değer 0 veya daha büyük olmalıdır. Maksimum değer 0\'dan büyük ve en az minimum değer kadar olmalıdır.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Satır uzunluğu sınırları</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Şarkı sözü ve sanatçı satırı sınırları ile tam genişlikteki karakter ağırlığı</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Mini oynatıcı ve MediaSession için şarkı sözü ve sanatçı satır sınırları ve tam genişlikteki karakter ağırlığı</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Şarkı sözü satırı sınırı
 Uzun şarkı sözlerini dengeli iki yarıya bölün. 0, bölmeyi devre dışı bırakır."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Sanatçı satır sınırı

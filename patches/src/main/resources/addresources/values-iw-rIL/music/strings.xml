@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">סרוק QR</string>
   <string name="morphe_music_jam_invalid_invite">הזן את הקוד בן שמונה התווים או הדבק הזמנה.</string>
   <string name="morphe_music_jam_join_your_jam">הצטרף ל-Jam שלך</string>
-  <string name="morphe_music_jam_code_clip">קוד Jam</string>
   <string name="morphe_music_jam_show_qr">הצג QR</string>
   <string name="morphe_music_jam_done">בוצע</string>
   <string name="morphe_music_jam_invite_title">הזמן ל-Jam שלך</string>
   <string name="morphe_music_jam_invite_message">סרוק כדי להצטרף ולערוך את התור הזה. סיום ה-Jam מבטל את ההזמנה</string>
   <string name="morphe_music_jam_copy_link">העתק קישור</string>
-  <string name="morphe_music_jam_invitation_clip">הזמנת Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">החיבור ל-Jam מתחדש; נסה שוב בקרוב.</string>
   <string name="morphe_music_jam_added_to_jam">נוסף ל-Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam אינו זמין; השיר לא נוסף.</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">מכשיר להזרמה, ללא פרסומות</string>
   <string name="morphe_music_casting_connection_failed">לא ניתן היה להתחבר ל-%s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">מהירות השמעה</string>
-  <string name="morphe_music_playback_speed_summary">המהירות המשמשת לכל הרצועות. ב-100% נעשה שימוש במהירות האפליקציה, כמו מהירות השמעת הפודקאסט</string>
+  <string name="morphe_music_playback_speed_enabled_title">מהירות הפעלה וגובה צליל</string>
+  <string name="morphe_music_playback_speed_enabled_summary">מוסיף מהירות הפעלה &amp; גובה צליל לתפריט הנגן. הוא נפתח גם מכפתור המהירות של פודקאסטים</string>
+  <string name="morphe_music_playback_speed_sheet_title">מהירות הפעלה &amp; גובה צליל</string>
+  <string name="morphe_music_playback_speed_factor_title">מהירות הפעלה</string>
+  <string name="morphe_music_playback_pitch_factor_title">גובה צליל</string>
   <string name="morphe_music_playback_speed_change_pitch_title">שנה גובה צליל עם המהירות</string>
+  <string name="morphe_music_playback_speed_apply">החל</string>
+  <string name="morphe_music_playback_factor_error">הזן ערך בין 0.25x ל-3.00x</string>
+  <string name="morphe_music_playback_factor_default">ב-1.00x נעשה שימוש במהירות ובגובה הצליל של האפליקציה, בדומה למהירות השמעה של פודקאסט</string>
+  <string name="morphe_music_playback_step_down">הפחת %s</string>
+  <string name="morphe_music_playback_step_up">הגדל %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">מוסיף אפקט וידאו לתפריט הנגן בזמן שסרטון פועל</string>
   <string name="morphe_music_video_effect_next_video">האפקט יופיע מהסרטון הבא</string>
@@ -901,7 +907,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">לא ניתן לטעון את התמונה שנבחרה</string>
   <string name="morphe_music_lyrics_share_card_cta">שתף כרטיס</string>
   <string name="morphe_music_lyrics_copy_text_cta">העתק טקסט</string>
-  <string name="morphe_music_lyrics_share_back">חזרה לבחירת מילים</string>
   <string name="morphe_music_lyrics_share_loading_photo">טוען תמונה...</string>
   <string name="morphe_music_lyrics_share_preparing">יוצר כרטיס...</string>
   <string name="morphe_music_lyrics_share_color_swatch">דגימת צבע %s</string>
@@ -925,6 +930,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_import_ttml">ייבוא קובץ TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">מילות השיר יובאו מהקובץ</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">הקובץ אינו מכיל מילות שיר בפורמט TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">מילות השיר המיובאות נמחקו</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">לא ניתן היה למחוק את מילות השיר המיובאות</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">השיר השתנה במהלך ייבוא הקובץ</string>
   <string name="morphe_music_lyrics_saved">נשמר</string>
   <string name="morphe_music_lyrics_written_by">נכתב על ידי: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">הדגש מילים או הברות מסונכרנות</string>
@@ -995,6 +1003,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_6">לבן חם</string>
   <string name="morphe_music_lyrics_text_color_preset_7">שחור</string>
   <string name="morphe_music_lyrics_duet_palette">עריכת צבעי דואט</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">הבחנה בין גווני קול</string>
   <string name="morphe_music_lyrics_duet_colors_title">צבעי שירה לדואט</string>
   <string name="morphe_music_lyrics_duet_colors_hint">הקישו על סוכן כדי להחליף צבעי הגדרה מראש. לחיצה ארוכה כדי להגדיר צבע מותאם אישית</string>
   <string name="morphe_music_lyrics_preview_line_active">שורת מילים נוכחית</string>
@@ -1004,6 +1013,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">שורה מתורגמת ברקע או שורה משנית</string>
   <string name="morphe_music_lyrics_mediasession_title">הצג מילות שיר של MediaSession במסך הנעילה</string>
   <string name="morphe_music_lyrics_mediasession_summary">מציג את השורה הנוכחית במסך הנעילה, ב-Android Auto ובבלוטות\'</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">הצג מילות שיר של lyricInfo במסך הנעילה</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">מפרסם מילות שיר תזומנות במטא-נתוני lyricInfo עבור מילות שיר במסך הנעילה של ColorOS (מערכות OPPO) ואפליקציות או מודולים אחרים הקוראים lyricInfo; חלק מהמערכות דורשות הפעלה עבור שם חבילה ספציפי</string>
   <string name="morphe_music_lyrics_miniplayer_title">הצג מילות שיר במיני-נגן</string>
   <string name="morphe_music_lyrics_miniplayer_summary">מציג את השורה הנוכחית במיני-נגן, עם הרצועה שהועברה לכותרת משנה</string>
   <string name="morphe_music_lyrics_player_live_title">הצג מילות שיר בשידור חי מתחת לכותרת הרצועה</string>
@@ -1032,7 +1043,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">עבור אנימציות רב-שוריות בלבד. השאר כל פריים למשך זמן מינימלי לפחות. בזמן המקסימלי, התקדם בשורת האמן גם כאשר המילים נשארות ללא שינוי.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">המינימום חייב להיות 0 או יותר. המקסימום חייב להיות גדול מ-0 ולפחות כמו המינימום.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">מגבלות אורך שורה</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">מגבלות שורות למילים ולאמן, ומשקל תווים ברוחב מלא</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">מגבלות שורות למילות שיר ולאמן עבור הנגן הממוזער ו-MediaSession, ומשקל תווים ברוחב מלא</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"מגבלת שורת מילים
 פצל מילים ארוכות לחצאים מאוזנים. 0 מבטל את הפיצול."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"מגבלת שורות לאמן

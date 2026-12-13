@@ -694,8 +694,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">투명</string>
   <string name="morphe_navigation_bar_style_entry_4">불투명</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">이 스타일은 사용자의 기기 또는 YouTube 버전에서 지원되지 않을 수 있으며, 레이아웃 문제나 충돌을 일으킬 수 있습니다</string>
-  <string name="morphe_navigation_buttons_order_title">하단바 버튼 순서</string>
-  <string name="morphe_navigation_buttons_order_summary">버튼을 드래그하여 하단바의 순서를 변경하세요</string>
   <string name="morphe_show_search_button_title">검색 버튼 표시하기</string>
   <string name="morphe_show_settings_button_type_summary">활성화하면 버튼을 탭했을 경우에 Morphe 설정이 열리고, 길게 탭했을 경우에 YouTube 설정이 열립니다. 비활성화하면 작업이 반대로 바뀝니다</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -710,6 +708,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">오버레이 버튼</string>
   <string name="morphe_overlay_buttons_screen_summary">동영상 플레이어에 표시할 버튼을 설정할 수 있습니다</string>
+  <string name="morphe_player_buttons_layout_title">버튼 위치</string>
+  <string name="morphe_player_buttons_layout_summary">버튼을 드래그하여 플레이어의 상단 또는 하단으로 이동하세요</string>
+  <string name="morphe_player_buttons_layout_empty">버튼을 켜서 위치를 선택하세요</string>
+  <string name="morphe_player_buttons_layout_overlapping">한 줄에 버튼이 너무 많아 일부가 겹칩니다</string>
+  <string name="morphe_player_buttons_layout_old_style">이전 스타일의 버튼은 이동할 수 없습니다</string>
+  <string name="morphe_player_buttons_layout_move_left">왼쪽으로 이동</string>
+  <string name="morphe_player_buttons_layout_move_right">오른쪽으로 이동</string>
   <string name="morphe_hide_autoplay_button_title">자동재생 버튼 숨기기</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">자막 버튼 숨기기</string>
@@ -1952,8 +1957,6 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_change_start_page_entry_your_clips">내 클립</string>
   <string name="morphe_change_start_page_entry_your_videos">내 동영상</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">상태바가 상단바를 가리는 문제 수정하기</string>
-  <string name="morphe_fix_status_bar_layout_summary">상태바 레이아웃을 일정하게 유지하여 상단바가 가려지지 않도록 하고, 플레이어 위쪽에 빈 공간이 생기지 않도록 합니다. 앱이 강제 종료되거나 상단바가 비정상적으로 표시되면 이 기능을 비활성화하세요</string>
   <string name="morphe_hide_status_bar_title">상태바 숨기기</string>
   <string name="morphe_hide_status_bar_ai_hint">시계, 배터리 및 알림이 표시되는 상단 시스템 바를 숨깁니다</string>
   <string name="morphe_hide_status_bar_summary">시스템 상태바를 숨깁니다. 상단 가장자리에서 아래로 스와이프하면 잠시 표시됩니다</string>

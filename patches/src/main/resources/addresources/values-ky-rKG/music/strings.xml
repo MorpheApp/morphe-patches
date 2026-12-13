@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR сканерлөө</string>
   <string name="morphe_music_jam_invalid_invite">Сегиз символдуу кодду киргизиңиз же чакырууну чаптаңыз</string>
   <string name="morphe_music_jam_join_your_jam">Jam-га кошулуңуз</string>
-  <string name="morphe_music_jam_code_clip">Jam коду</string>
   <string name="morphe_music_jam_show_qr">QR көрсөтүү</string>
   <string name="morphe_music_jam_done">Даяр</string>
   <string name="morphe_music_jam_invite_title">Jam-га чакыруу</string>
   <string name="morphe_music_jam_invite_message">Бул кезекке кошулуу жана аны түзөтүү үчүн сканерлеңиз. Jamды токтотуу чакырууну жокко чыгарат</string>
   <string name="morphe_music_jam_copy_link">Шилтемени көчүрүү</string>
-  <string name="morphe_music_jam_invitation_clip">Jam-га чакыруу</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam кайра туташууда; бир аздан кийин кайра аракет кылыңыз</string>
   <string name="morphe_music_jam_added_to_jam">Jam-га кошулду</string>
   <string name="morphe_music_jam_unavailable_toast">Jam жеткиликсиз; трек кошулган жок</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">Трансляциялоо түзүлүшү, жарнамасыз</string>
   <string name="morphe_music_casting_connection_failed">%s түзүлүшүнө туташа алган жок</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Ойнотуу ылдамдыгы</string>
-  <string name="morphe_music_playback_speed_summary">Бардык тректер үчүн колдонулган ылдамдык. 100% болгондо колдонмонун ылдамдыгы, мисалы, подкастты ойнотуу ылдамдыгы колдонулат</string>
+  <string name="morphe_music_playback_speed_enabled_title">Оynтуу ылдамдыгы жана тембри</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Плеер менюсуна Оynтуу ылдамдыгын &amp; тембрин кошот. Ошондой эле подкасттардын ылдамдык баскычынан ачылат</string>
+  <string name="morphe_music_playback_speed_sheet_title">Оynтуу ылдамдыгы &amp; тембри</string>
+  <string name="morphe_music_playback_speed_factor_title">Ойнотуу ылдамдыгы</string>
+  <string name="morphe_music_playback_pitch_factor_title">Тон</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Ылдамдык менен тембрди өзгөртүү</string>
+  <string name="morphe_music_playback_speed_apply">Колдонуу</string>
+  <string name="morphe_music_playback_factor_error">0.25x жана 3.00x аралыгындагы маанини киргизиңиз</string>
+  <string name="morphe_music_playback_factor_default">1.00x маанисинде тиркеменин ылдамдыгы жана тону колдонулат, мисалы, подкасттарды ойнотуу ылдамдыгы сыяктуу</string>
+  <string name="morphe_music_playback_step_down">%s азайтуу</string>
+  <string name="morphe_music_playback_step_up">%s көбөйтүү</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Видео ойнотулуп жаткан учурда плеер менюсуна видео эффектти кошот</string>
   <string name="morphe_music_video_effect_next_video">Эффект кийинки видеодон баштап көрсөтүлөт</string>
@@ -901,7 +907,6 @@ Spotify аккаунтун ушундай жол менен колдонуу Spo
   <string name="morphe_music_lyrics_share_photo_failed">Тандалган сүрөттү жүктөө мүмкүн болбоду</string>
   <string name="morphe_music_lyrics_share_card_cta">Карточканы бөлүшүү</string>
   <string name="morphe_music_lyrics_copy_text_cta">Текстти көчүрүү</string>
-  <string name="morphe_music_lyrics_share_back">Лириканы тандоо кайтуу</string>
   <string name="morphe_music_lyrics_share_loading_photo">Сүрөт жүктөлүүдө...</string>
   <string name="morphe_music_lyrics_share_preparing">Карточка түзүлүүдө...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Түс үлгүсү %s</string>
@@ -925,6 +930,9 @@ Spotify аккаунтун ушундай жол менен колдонуу Spo
   <string name="morphe_music_lyrics_import_ttml">TTML файлын импорттоо</string>
   <string name="morphe_music_lyrics_import_ttml_success">Файлдан тексттер импорттолду</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Файлда TTML тексттери жок</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Импорттолгон ырлардын сөздөрү тазаланды</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Импорттолгон ырлардын сөздөрүн тазалоо мүмкүн болгон жок</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Файлды импорттоо учурунда ыр өзгөрүп кетти</string>
   <string name="morphe_music_lyrics_saved">Сакталды</string>
   <string name="morphe_music_lyrics_written_by">Жазган: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Синхрондолгон сөздөрдү же муунду белгилөө</string>
@@ -995,6 +1003,7 @@ Spotify аккаунтун ушундай жол менен колдонуу Spo
   <string name="morphe_music_lyrics_text_color_preset_6">Жылуу ак</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Кара</string>
   <string name="morphe_music_lyrics_duet_palette">Дуэт түстөрүн түзөтүү</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Вокал түстөрүн айырмалоо</string>
   <string name="morphe_music_lyrics_duet_colors_title">Дуэт вокал түстөрү</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Пресет түстөрүн алмаштыруу үчүн агентти басыңыз. Өзүңүзгө ыңгайлуу түстү коюу үчүн узак басыңыз</string>
   <string name="morphe_music_lyrics_preview_line_active">Учурдагы ыр сабы</string>
@@ -1004,6 +1013,8 @@ Spotify аккаунтун ушундай жол менен колдонуу Spo
   <string name="morphe_music_lyrics_preview_line_background_translation">Фондук которулган же экинчи сап</string>
   <string name="morphe_music_lyrics_mediasession_title">Бөгөттүү экранда MediaSession текстинин сөздөрүн көрсөтүү</string>
   <string name="morphe_music_lyrics_mediasession_summary">Бү🔒ккөндөгү экранда, Android Auto жана Bluetooth-та учурдагы сапты көрсөтөт</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Бөбөлөк экранда lyricInfo текстинин сөздөрүн көрсөтүү</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO системалары) бөбөлөк экранындагы сөздөр жана lyricInfoну окуган башка колдонмолор же модулдар үчүн lyricInfo метамаалыматтарына убакыттары белгиленген сөздөрдү жарыялайт; айрым системалар үчүн аны конкреттүү пакеттин аты үчүн күйгүзүү талап кылынат</string>
   <string name="morphe_music_lyrics_miniplayer_title">Миниплеердин сөздөрүн көрсөтүү</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Учурдагы сапты миниплеерде көрсөтөт, ал эми трек субтитрге жылдырылат</string>
   <string name="morphe_music_lyrics_player_live_title">Тректин аталышынын астында түз эфирдеги тексттерди көрсөтүү</string>
@@ -1032,7 +1043,7 @@ Spotify аккаунтун ушундай жол менен колдонуу Spo
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Көп саптуу анимациялар үчүн гана. Ар бир кадрды кеминде минималдуу убакыт бою сактаңыз. Максималдуу убакытта, ыр сабы өзгөрбөсө да, артист сабын алдыга жылдырыңыз.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Минималдуу маани 0 же андан көп болушу керек. Максималдуу маани 0дөн көп жана кеминде минималдуу мааниден жогору болушу керек.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Саптын узундугунун чектөөлөрү</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Лириканын жана артисттин саптарынын чектөөлөрү, ошондой эле толук тууралуу белгилердин салмагы</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Мини-плеер жана MediaSession үчүн сөздөрдүн жана артисттин саптарынын чектөөлөрү, ошондой эле толук тууралуу белгилердин салмагы</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Лирика сабынын лимити
 Узун лирикаларды тең салмактуу экиге бөлүңүз. 0 бөлүүнү өчүрөт."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Аткаруучу сабынын лимити

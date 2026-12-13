@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">扫描二维码</string>
   <string name="morphe_music_jam_invalid_invite">输入八位代码或粘贴邀请</string>
   <string name="morphe_music_jam_join_your_jam">加入你的 Jam</string>
-  <string name="morphe_music_jam_code_clip">Jam 代码</string>
   <string name="morphe_music_jam_show_qr">显示二维码</string>
   <string name="morphe_music_jam_done">完成</string>
   <string name="morphe_music_jam_invite_title">邀请加入你的 Jam</string>
   <string name="morphe_music_jam_invite_message">扫描以加入并编辑此队列。结束 Jam 活动将撤销邀请</string>
   <string name="morphe_music_jam_copy_link">复制链接</string>
-  <string name="morphe_music_jam_invitation_clip">Jam 邀请</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam 正在重新连接，请稍后重试。</string>
   <string name="morphe_music_jam_added_to_jam">已添加到 Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam 不可用，未添加曲目。</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">投放设备，无广告</string>
   <string name="morphe_music_casting_connection_failed">无法连接到 %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">播放速度</string>
-  <string name="morphe_music_playback_speed_summary">用于所有曲目的速度。在 100% 时，使用应用速度，例如播客播放速度。</string>
+  <string name="morphe_music_playback_speed_enabled_title">播放速度和音高</string>
+  <string name="morphe_music_playback_speed_enabled_summary">将播放速度 &amp; 音高添加到播放器菜单中。它也可以通过播客的速度按钮打开</string>
+  <string name="morphe_music_playback_speed_sheet_title">播放速度 &amp; 音高</string>
+  <string name="morphe_music_playback_speed_factor_title">播放速度</string>
+  <string name="morphe_music_playback_pitch_factor_title">音高</string>
   <string name="morphe_music_playback_speed_change_pitch_title">随速度改变音调</string>
+  <string name="morphe_music_playback_speed_apply">应用</string>
+  <string name="morphe_music_playback_factor_error">请输入 0.25x 到 3.00x 之间的值</string>
+  <string name="morphe_music_playback_factor_default">在 1.00x 时将使用应用的速度和音高，例如播客的播放速度</string>
+  <string name="morphe_music_playback_step_down">降低 %s</string>
+  <string name="morphe_music_playback_step_up">提高 %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">在视频播放时，将视频效果添加到播放器菜单中</string>
   <string name="morphe_music_video_effect_next_video">效果将从下一个视频开始显示</string>
@@ -901,7 +907,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">无法加载所选图片</string>
   <string name="morphe_music_lyrics_share_card_cta">分享卡片</string>
   <string name="morphe_music_lyrics_copy_text_cta">复制文本</string>
-  <string name="morphe_music_lyrics_share_back">返回歌词选择</string>
   <string name="morphe_music_lyrics_share_loading_photo">正在加载照片……</string>
   <string name="morphe_music_lyrics_share_preparing">正在创建卡片……</string>
   <string name="morphe_music_lyrics_share_color_swatch">颜色样本 %s</string>
@@ -925,6 +930,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_import_ttml">导入 TTML 文件</string>
   <string name="morphe_music_lyrics_import_ttml_success">已从文件导入歌词</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">该文件不包含 TTML 歌词</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">已清除导入的歌词</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">无法清除导入的歌词</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">导入文件时歌曲发生了更改</string>
   <string name="morphe_music_lyrics_saved">已保存</string>
   <string name="morphe_music_lyrics_written_by">作者：%s</string>
   <string name="morphe_music_lyrics_word_sync_title">高亮显示同步的单词或音节</string>
@@ -995,6 +1003,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_6">暖白色</string>
   <string name="morphe_music_lyrics_text_color_preset_7">黑色</string>
   <string name="morphe_music_lyrics_duet_palette">编辑合唱颜色</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">区分人声色彩</string>
   <string name="morphe_music_lyrics_duet_colors_title">合唱人声颜色</string>
   <string name="morphe_music_lyrics_duet_colors_hint">点击代理以切换预设颜色。长按可设置自定义颜色</string>
   <string name="morphe_music_lyrics_preview_line_active">当前歌词行</string>
@@ -1004,6 +1013,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">背景翻译或次要行</string>
   <string name="morphe_music_lyrics_mediasession_title">在锁屏上显示媒体通知卡片歌词</string>
   <string name="morphe_music_lyrics_mediasession_summary">在锁屏、Android Auto 和蓝牙上显示当前行</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">在锁屏上显示 lyricInfo 歌词</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">在 lyricInfo 元数据中发布定时歌词，用于 ColorOS (OPPO 系统) 锁屏歌词以及其他读取 lyricInfo 的应用或模块；某些系统需要为特定的包名启用此功能</string>
   <string name="morphe_music_lyrics_miniplayer_title">显示迷你播放器歌词</string>
   <string name="morphe_music_lyrics_miniplayer_summary">在小播放器中显示当前行，并将曲目移至字幕</string>
   <string name="morphe_music_lyrics_player_live_title">在曲目标题下方显示实时歌词</string>
@@ -1032,7 +1043,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">仅适用于多行动画。每帧至少保留最短时间。达到最长时间时，即使歌词保持不变，也会推进艺术家行。</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">最小值必须为 0 或更大。最大值必须大于 0 且至少等于最小值。</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">行长度限制</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">歌词和艺术家行限制，以及全宽字符权重</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">迷你播放器和媒体会话的歌词及艺术家行数限制，以及全宽字符权重</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"歌词行限制
 将较长的歌词分成均衡的两半。0 为禁用拆分。"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"艺术家行限制

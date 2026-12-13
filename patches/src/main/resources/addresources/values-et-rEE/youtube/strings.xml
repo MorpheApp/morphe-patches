@@ -478,8 +478,8 @@ Info: Ei pruugi töötada otseülekannetele"</string>
   <string name="morphe_disable_precise_seeking_gesture_title">Keela täpse liigutamine</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Keelab täpse otsingurežiimi, mis aktiveerub otsimisriba esiletoomisel</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
-  <string name="morphe_feed_thumbnail_scrub_title">Liiguta pookile, et vaadata eelvaadet</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Hoidke lühitalt all feedi videopookil ja lohistage küljele, et vaadata videost eelvaadet ja avada see valitud ajakohal. Tühistamiseks lohistage pookist välja üles või all</string>
+  <string name="morphe_feed_thumbnail_scrub_title">Liiguta pisipiltide, et vaadata eelvaadet</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Hoidke lühidalt voovideo pisipildil ja lohistage külgsuunas, et videot eelvaadata ja avada see valitud ajal. Tühistamiseks lohistage pisipildist välja üles või all</string>
   <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Kiirevaatlus avab video</string>
   <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Avab video valitud ajakohal pärast kiirevaatluse lepistamist. Lülitage välja, et kasutada ainult eelvaatlust</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Lase lahti, et tühistada</string>
@@ -692,8 +692,6 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Navigeerimine → Töör
   <string name="morphe_navigation_bar_style_entry_3">Läbipaistev</string>
   <string name="morphe_navigation_bar_style_entry_4">Katteline</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Seda stiili ei pruugi teie seade või YouTube\'i versioon toetada, mis võib põhjustada paigutuse probleeme või rakenduse kokkujooksmisi</string>
-  <string name="morphe_navigation_buttons_order_title">Navigeerimisnuppude järjekord</string>
-  <string name="morphe_navigation_buttons_order_summary">Lohistage nuppe, et muudaksite nende järjekorda navigeerimisribal</string>
   <string name="morphe_show_search_button_title">Näita Otsi-nuppu</string>
   <string name="morphe_show_settings_button_type_summary">Kui see on sisse lülitatud, avab lühike puudutus Morphe seaded ja pikk vajutus YouTube\'i seaded. Funktsioonide vastupidiseks muutmiseks lülita see välja</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Navigeerimine → Töör
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Ülekattenupud</string>
   <string name="morphe_overlay_buttons_screen_summary">Valige, millised nupud kuvatakse üle videopleieri</string>
+  <string name="morphe_player_buttons_layout_title">Nuppude asendid</string>
+  <string name="morphe_player_buttons_layout_summary">Liigutage nuppe, et tõsta need mängija üla- või allosa</string>
+  <string name="morphe_player_buttons_layout_empty">Lülitage nupp sisse, et valida selle asend</string>
+  <string name="morphe_player_buttons_layout_overlapping">Ühes reas on liiga palju nuppe, mõned neist kattuvad</string>
+  <string name="morphe_player_buttons_layout_old_style">Vana stiili nuppe ei saa liigutada</string>
+  <string name="morphe_player_buttons_layout_move_left">Liiguta vasakule</string>
+  <string name="morphe_player_buttons_layout_move_right">Liiguta paremale</string>
   <string name="morphe_hide_autoplay_button_title">Peida nuppu \"Automaatne esitus\"</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Peida altekirjade nupp</string>
@@ -1111,8 +1116,8 @@ Muudatused hõlmavad:
   <string name="morphe_feed_view_count_title">Kuva vaatamiste arv miniatuurpiltedel</string>
   <string name="morphe_feed_view_count_summary">Vooguvideote vaatamiste arv kuvatakse nende miniatuurpilte vasakus alumises nurgas, mitte pealkirja all. Mõne video puhul, näiteks riiulitel, ei pruugida vaatamiste arvu kuvatada</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Klaasjased minipildi märgid</string>
-  <string name="morphe_feed_glass_badges_summary">Feed\'i videote minipiltide märgid, näiteks kestus, vaatamiskordade arv, meeldiste arv ja nupp \"Vaata hiljem\", on kujundatud kui matte klaasid. Järequires Android 12 või uuem</string>
+  <string name="morphe_feed_glass_badges_title">Klaasilaadsed pisipildi märgised</string>
+  <string name="morphe_feed_glass_badges_summary">Feed\'i videote minipiltide märgid, näiteks kestus, vaatamiskordade arv, meeldiste arv ja nupp \"Hiljem vaatamiseks\", on kujundatud kui matte klaas. Nõutav Android 12 või uuem</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Järjekorras pole midagi</string>
   <string name="morphe_local_queue_empty_hint">Kasutage funktsiooni \"Esita järgmisena\" mõnel või teisel videol</string>
@@ -1951,8 +1956,6 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_change_start_page_entry_your_clips">Sinu klipid</string>
   <string name="morphe_change_start_page_entry_your_videos">Sinu videod</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Paranda staatusriba asukoha, et see ei kataks ülaribasid</string>
-  <string name="morphe_fix_status_bar_layout_summary">Hoiab olekuriba paigutuse ühtsena, et see ei kataks ülemisi ribasid ega jätaks pleier kohale tühja ruumi. Lülita see välja, kui rakenduses esineb tõrkeid või kui ülemised ribad kuvatakse valesti.</string>
   <string name="morphe_hide_status_bar_title">Peida staatust riba</string>
   <string name="morphe_hide_status_bar_ai_hint">Peidage ülalest süsteemiriba, kus on kell, aku ja teavitused</string>
   <string name="morphe_hide_status_bar_summary">Peidab süsteemi olekuriba. Libistage ülevalt alla, et näidata seda hetkeks</string>

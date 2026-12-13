@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Skenirajte QR</string>
   <string name="morphe_music_jam_invalid_invite">Unesite kod od osam znakova ili zalijepite pozivnicu.</string>
   <string name="morphe_music_jam_join_your_jam">Pridružite se svom Jamu</string>
-  <string name="morphe_music_jam_code_clip">Jam kod</string>
   <string name="morphe_music_jam_show_qr">Prikažite QR</string>
   <string name="morphe_music_jam_done">Gotovo</string>
   <string name="morphe_music_jam_invite_title">Pozovite u svoj Jam</string>
   <string name="morphe_music_jam_invite_message">Skenirajte da biste se pridružili i uređivali ovaj red. Završavanje Jama povlači pozivnicu</string>
   <string name="morphe_music_jam_copy_link">Kopirajte poveznicu</string>
-  <string name="morphe_music_jam_invitation_clip">Pozivnica za Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam se ponovno povezuje; pokušajte ponovo za koji trenutak.</string>
   <string name="morphe_music_jam_added_to_jam">Dodano u Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam nije dostupan; pjesma nije dodana.</string>
@@ -266,9 +264,17 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
   <string name="morphe_music_casting_cast_device">Uređaj za prijenos, bez oglasa</string>
   <string name="morphe_music_casting_connection_failed">Nije moguće spojiti se na %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Brzina reprodukcije</string>
-  <string name="morphe_music_playback_speed_summary">Brzina koja se koristi za sve pjesme. Na 100 % koristi se brzina aplikacije, poput brzine reprodukcije podcasta</string>
+  <string name="morphe_music_playback_speed_enabled_title">Brzina i visina reprodukcije</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Dodaje Brzinu &amp; visinu reprodukcije u izbornik playera. Također se otvara putem gumba za brzinu u podcastima</string>
+  <string name="morphe_music_playback_speed_sheet_title">Brzina &amp; visina reprodukcije</string>
+  <string name="morphe_music_playback_speed_factor_title">Brzina reprodukcije</string>
+  <string name="morphe_music_playback_pitch_factor_title">Visina</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Promijeni visinu tona s brzinom</string>
+  <string name="morphe_music_playback_speed_apply">Primjeni</string>
+  <string name="morphe_music_playback_factor_error">Unesite vrijednost od 0,25x do 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Pri 1,00x koriste se brzina i visina aplikacije, kao što je brzina reprodukcije podcasta</string>
+  <string name="morphe_music_playback_step_down">Smanji %s</string>
+  <string name="morphe_music_playback_step_up">Povećaj %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Dodaje video efekt u izbornik playera tijekom reprodukcije videa</string>
   <string name="morphe_music_video_effect_next_video">Efekt će se prikazivati od sljedećeg videa</string>
@@ -901,7 +907,6 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_photo_failed">Nije moguće učitati odabranu sliku</string>
   <string name="morphe_music_lyrics_share_card_cta">Podijeli karticu</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopiraj tekst</string>
-  <string name="morphe_music_lyrics_share_back">Povratak na odabir teksta pjesme</string>
   <string name="morphe_music_lyrics_share_loading_photo">Učitavanje fotografije...</string>
   <string name="morphe_music_lyrics_share_preparing">Izrada kartice...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Uzorak boje %s</string>
@@ -925,6 +930,9 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_import_ttml">Uvezi TTML datoteku</string>
   <string name="morphe_music_lyrics_import_ttml_success">Tekst pjesme je uvezen iz datoteke</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Datoteka ne sadrži TTML tekst pjesme</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Uvezeni stihovi su obrisani</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Nije bilo moguće obrisati uvezione stihove</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Pjesma se promijenila tijekom uvoza datoteke</string>
   <string name="morphe_music_lyrics_saved">Spremljeno</string>
   <string name="morphe_music_lyrics_written_by">Napisao: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Istakni sinkronizirane riječi ili slogove</string>
@@ -995,6 +1003,7 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_6">Toplo bijela</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Crna</string>
   <string name="morphe_music_lyrics_duet_palette">Uredi boje dueta</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Razlikuj vokalne boje</string>
   <string name="morphe_music_lyrics_duet_colors_title">Boje vokala za duete</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Dodirnite agenta za promjenu preset boja. Dugo pritisnite za postavljanje prilagođene boje</string>
   <string name="morphe_music_lyrics_preview_line_active">Trenutni redak teksta</string>
@@ -1004,6 +1013,8 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_preview_line_background_translation">Pozadina prevedenog ili sekundarnog retka</string>
   <string name="morphe_music_lyrics_mediasession_title">Prikaži tekstove pjesama u MediaSessionu na zaključanom zaslonu.</string>
   <string name="morphe_music_lyrics_mediasession_summary">Prikazuje trenutni redak na zaključanom zaslonu, Android Auto i Bluetoothu</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Prikaži lyricInfo tekstove pjesama na zaključanom zaslonu</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Objavljuje vremenski sinkronizirane tekstove u lyricInfo metapodacima za ColorOS (OPPO sustavi) tekstove na zaključanom zaslonu i druge aplikacije ili module koji čitaju lyricInfo; neki sustavi zahtijevaju omogućavanje za određeno ime paketa</string>
   <string name="morphe_music_lyrics_miniplayer_title">Prikaži tekstove pjesama u miniplayeru.</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Prikazuje trenutni redak u minijaturnom playeru, s pjesmom premještenom u podnaslov</string>
   <string name="morphe_music_lyrics_player_live_title">Prikaži tekst uživo ispod naslova pjesme</string>
@@ -1032,7 +1043,7 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Samo za višeredne animacije. Zadržite svaki okvir barem minimalno vrijeme. Pri maksimalnom vremenu, pomaknite liniju izvođača čak i ako tekst pjesme ostaje isti.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimalno mora biti 0 ili više. Maksimalno mora biti veće od 0 i najmanje jednako minimalnom.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Ograničenja duljine linije</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Ograničenja linija teksta pjesme i izvođača te težina znakova pune širine</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Ograničenja redaka teksta i izvođača za minimizirani player i MediaSession, te težina znakova pune širine</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Ograničenje linije teksta pjesme
 Podijelite duže stihove u uravnotežene polovice. 0 onemogućuje dijeljenje."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Limit linija izvođača

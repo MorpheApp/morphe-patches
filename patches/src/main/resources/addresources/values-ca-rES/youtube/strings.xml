@@ -692,8 +692,6 @@ Per accedir a la Configuració, activa el botó de Configuració a través de Na
   <string name="morphe_navigation_bar_style_entry_3">Transparent</string>
   <string name="morphe_navigation_bar_style_entry_4">Opac</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">És possible que el vostre dispositiu o la versió de YouTube no admetin aquest estil, i això pot causar problemes de disposició o errors</string>
-  <string name="morphe_navigation_buttons_order_title">Ordre dels botons de navegació</string>
-  <string name="morphe_navigation_buttons_order_summary">Arrossega els botons per canviar l\'ordre a la barra de navegació</string>
   <string name="morphe_show_search_button_title">Mostra el botó de Cerca</string>
   <string name="morphe_show_settings_button_type_summary">Quan està activat, tocar obre els ajustos de Morphe i mantenir premut obre els ajustos de YouTube, desactiva per intercanviar</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Per accedir a la Configuració, activa el botó de Configuració a través de Na
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Botons de superposició</string>
   <string name="morphe_overlay_buttons_screen_summary">Tria quins botons apareixen sobre el reproductor de vídeo</string>
+  <string name="morphe_player_buttons_layout_title">Posicions dels botons</string>
+  <string name="morphe_player_buttons_layout_summary">Arrossega els botons per moure\'ls a la part superior o inferior del reproductor</string>
+  <string name="morphe_player_buttons_layout_empty">Activa un botó per triar-ne la posició</string>
+  <string name="morphe_player_buttons_layout_overlapping">Hi ha massa botons en una sola fila, alguns es solapen</string>
+  <string name="morphe_player_buttons_layout_old_style">Els botons de l\'estil antic no es poden moure</string>
+  <string name="morphe_player_buttons_layout_move_left">Moure a l\'esquerra</string>
+  <string name="morphe_player_buttons_layout_move_right">Moure a la dreta</string>
   <string name="morphe_hide_autoplay_button_title">Amaga el botó de Reproducció automàtica</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Amaga el botó de Subtítols</string>
@@ -1951,8 +1956,6 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_change_start_page_entry_your_clips">Els teus clips</string>
   <string name="morphe_change_start_page_entry_your_videos">Els teus vídeos</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Corregeix la barra d\'estat que cobreix les barres superiors</string>
-  <string name="morphe_fix_status_bar_layout_summary">Manté la disposició de la barra d\'estat coherent, de manera que no cobreixi les barres superiors i no deixi espai buit sobre el reproductor. Desactiva aquesta opció si l\'aplicació es tanca inesperadament o si les barres superiors no es veuen bé</string>
   <string name="morphe_hide_status_bar_title">Ocultar la barra d\'estat</string>
   <string name="morphe_hide_status_bar_ai_hint">Oculta la barra del sistema de la part superior amb el rellotge, la bateria i les notificacions</string>
   <string name="morphe_hide_status_bar_summary">Oculta la barra d\'estat del sistema. Desllisa cap avall des de la part superior per mostrar-la durant un moment</string>

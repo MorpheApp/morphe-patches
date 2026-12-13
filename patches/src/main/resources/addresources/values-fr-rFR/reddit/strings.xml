@@ -314,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">Masque l\'onglet \'Pour toi\' du flux d\'accueil, qui peut également être nommé \'Découvrir\' ou \'Explorer\'</string>
   <string name="morphe_hide_popular_tab_title">Masquer l\'onglet \'Populaires\'</string>
   <string name="morphe_hide_popular_tab_summary">Masque l\'onglet \'Populaires\' du flux d\'accueil</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">Afficher l\'onglet \'Enregistrés\'</string>
+  <string name="morphe_home_saved_tab_summary">Affiche un onglet \'Enregistrés\' dans la barre d\'onglets du flux d\'accueil qui ouvre vos publications enregistrées, lorsque vous êtes connecté</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Désactiver le balayage du flux d\'accueil</string>
   <string name="morphe_disable_home_feed_swipe_summary">Changez les onglets du flux d\'accueil uniquement en appuyant dessus, sans balayer latéralement</string>
@@ -500,6 +503,9 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_nsfw_blocked_message">Ce contenu est indisponible car le contenu NSFW est définitivement désactivé.</string>
   <string name="morphe_remove_nsfw_dialog_title">Supprimer la boîte de dialogue d\'avertissement NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Accepte automatiquement l\'avertissement de contenu NSFW lors de la visite d\'un subreddit</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">Masquer les notifications toast dans l\'application</string>
+  <string name="morphe_hide_in_app_toasts_summary">Masque les messages de Reddit comme les confirmations d\'enregistrement des publications ou de téléchargement des images</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Masquer la bannière de suspension</string>
   <string name="morphe_hide_suspension_banner_summary">Masque la bannière sur \'Accueil\' et la boîte de réception lorsque votre compte est suspendu ou banni. La suspension reste toutefois effective</string>

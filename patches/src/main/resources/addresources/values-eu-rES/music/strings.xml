@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Eskaneatu QR</string>
   <string name="morphe_music_jam_invalid_invite">Sartu zortzi karaktereko kodea edo itsatsi gonbidapena</string>
   <string name="morphe_music_jam_join_your_jam">Sartu zure Jam-ean</string>
-  <string name="morphe_music_jam_code_clip">Jam kodea</string>
   <string name="morphe_music_jam_show_qr">Erakutsi QR</string>
   <string name="morphe_music_jam_done">Eginda</string>
   <string name="morphe_music_jam_invite_title">Zure Jam-era gonbidatu</string>
   <string name="morphe_music_jam_invite_message">Eskaneatu sartzeko eta zerrenda hau editatzeko. Jam-a amaitzeak gonbidapena ezeztatzen du</string>
   <string name="morphe_music_jam_copy_link">Kopiatu esteka</string>
-  <string name="morphe_music_jam_invitation_clip">Jam-eko gonbidapena</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam berriz konektatzen ari da; saiatu laster berriro</string>
   <string name="morphe_music_jam_added_to_jam">Jam-era gehituta</string>
   <string name="morphe_music_jam_unavailable_toast">Jam ez dago eskuragarri; pista ez da gehitu</string>
@@ -266,9 +264,17 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_casting_cast_device">Cast gailua, iragarkirik gabe</string>
   <string name="morphe_music_casting_connection_failed">%s-rekin konektatu ezin da</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Erreprodukzio abiadura</string>
-  <string name="morphe_music_playback_speed_summary">Pista guztietan erabiltzen den abiadura. %100ean, aplikazioaren abiadura erabiltzen da, podcasten erreprodukzio abiadura bezalakoa</string>
+  <string name="morphe_music_playback_speed_enabled_title">Erreprodukzio-abiadura eta pitchea</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Erreprodukzio-abiadura &amp; pitchea gehitzen dituatzaileko menuera. Podcast-en abiadura botoiari sakatzean ere irekitzen da</string>
+  <string name="morphe_music_playback_speed_sheet_title">Erreprodukzio-abiadura &amp; pitch</string>
+  <string name="morphe_music_playback_speed_factor_title">Erreprodukzio-abiadura</string>
+  <string name="morphe_music_playback_pitch_factor_title">Tonua</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Aldatu tonua abiadurarekin</string>
+  <string name="morphe_music_playback_speed_apply">Aplikatu</string>
+  <string name="morphe_music_playback_factor_error">Sartu 0.25x eta 3.00x arteko balio bat</string>
+  <string name="morphe_music_playback_factor_default">1.00x-en, aplikazioaren abiadura eta tonua erabiltzen dira, podcasten erreprodukzio-abiaduraren moduan</string>
+  <string name="morphe_music_playback_step_down">%s gutxitu</string>
+  <string name="morphe_music_playback_step_up">%s handitu</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Bideo bat erreproduzitzen den bitartean, bideo-efektua gehitzen du sehailairen menuera</string>
   <string name="morphe_music_video_effect_next_video">Efektua hurrengo bideotik agertuko da</string>
@@ -901,7 +907,6 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_photo_failed">Ezin izan da hautatutako irudia kargatu</string>
   <string name="morphe_music_lyrics_share_card_cta">Karta partekatu</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopiatu testua</string>
-  <string name="morphe_music_lyrics_share_back">Letak hautatzenera itzuli</string>
   <string name="morphe_music_lyrics_share_loading_photo">Argazkia kargatzen...</string>
   <string name="morphe_music_lyrics_share_preparing">Karta sortzen...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Kolore-lagun %s</string>
@@ -925,6 +930,9 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_import_ttml">Importatu TTML fitxategia</string>
   <string name="morphe_music_lyrics_import_ttml_success">Letrak importatu dira fitxategitik</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Fitxategak ez ditu TTML letarik</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Importatutako letra garbitu dira</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Importatutako letra ezin izan dira garbitu</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Kantuak aldatu da fitxategia importatzen ari zenean</string>
   <string name="morphe_music_lyrics_saved">Gorde da</string>
   <string name="morphe_music_lyrics_written_by">Idatzi zuen: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Markatu sinkronizatutako hitzak edo silabak</string>
@@ -995,6 +1003,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_6">Zuri epela</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Beltza</string>
   <string name="morphe_music_lyrics_duet_palette">Editatu dueteen koloreak</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Ahots-koloreak bereiztu</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueteko ahotsen koloreak</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Sakatu agente bat preset koloreak aldatzeko. Luzean sakatu kolore pertsonalizatu bat ezartzeko</string>
   <string name="morphe_music_lyrics_preview_line_active">Letaren lerro gaur egungo</string>
@@ -1004,6 +1013,8 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_preview_line_background_translation">Atzeko planoko lerroka itzulitua edo segundaria</string>
   <string name="morphe_music_lyrics_mediasession_title">MediaSession letrak erakutsi blokeatutako pantailan</string>
   <string name="morphe_music_lyrics_mediasession_summary">Lock screen-ean, Android Auto-n eta Bluetooth-en gaur egungo lerroa erakusten du</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Erakutsi lyricInfo letrak blokeatutako pantailan</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publikatzen ditu denborizatutako letrak lyricInfo metadatan ColorOS (OPPO sistemak) blokeatutako pantailako letretek eta lyricInfo irakurtzen duten beste aplikazio edo moduluek; sistema batzuek pakete-izen zehatz batzuetarako aktibatzea eskatzen dute</string>
   <string name="morphe_music_lyrics_miniplayer_title">Erakutsi miniplayer-eko letrak</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Egungo lerroa miniplayer-en erakusten du, pista subtituluan mugituta</string>
   <string name="morphe_music_lyrics_player_live_title">Erakutsi letra zuzenak track izenaren azpian</string>
@@ -1032,7 +1043,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Animazio anitzetarako soilik. Mantendu frame bakoitza gutxienez denbora minimoan. Gehienezkoan, aurreratu artista-lerroa letra berdin geratzen denean ere</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimoa 0 edo handiagoa izan behar da. Maximoa 0 baino handiagoa eta gutxienez minimoa izan behar da.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Lerroen luzera mugak</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Letra eta artista lerroen mugak, eta zabalera osoko karakterearen pisua</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Letra eta artista lerroen mugak Miniplayer-erako eta MediaSession-erako, eta zabalera osoko karakterearen pisua</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Letra lerroen muga
 Luzeagoak diren letrak orekatutako erdietan banatu. 0-k banaketa desaktibatzen du."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Artista lerroaren muga

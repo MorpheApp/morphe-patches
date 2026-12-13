@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Skena i-QR</string>
   <string name="morphe_music_jam_invalid_invite">Faka ikhodi eyizinhlamvu eziyisishiyagalombili noma unamathelise isimemo</string>
   <string name="morphe_music_jam_join_your_jam">Joyina i-Jam yakho</string>
-  <string name="morphe_music_jam_code_clip">Ikhodi ye-Jam</string>
   <string name="morphe_music_jam_show_qr">Khombisa i-QR</string>
   <string name="morphe_music_jam_done">Kuqedile</string>
   <string name="morphe_music_jam_invite_title">Mema e-Jam yakho</string>
   <string name="morphe_music_jam_invite_message">Skena ukuze ujoyine uhlele lolu hlu. Ukuphela kwe-Jam kuhoxisa isimemo</string>
   <string name="morphe_music_jam_copy_link">Kopisha isixhumanisi</string>
-  <string name="morphe_music_jam_invitation_clip">Isimemo se-Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">I-Jam iyaxhumana kabusha; zama futhi maduze</string>
   <string name="morphe_music_jam_added_to_jam">Kwenyeziwe ku-Jam</string>
   <string name="morphe_music_jam_unavailable_toast">I-Jam ayitholakali; iculo alizange lengezwe</string>
@@ -266,9 +264,17 @@ Ukumisa i-crossfade ukuze ubuke ividiyo yomculo kungashiye amanye amavidiyo emny
   <string name="morphe_music_casting_cast_device">Idivayisi ye-Cast, azikho izikhangiso</string>
   <string name="morphe_music_casting_connection_failed">Akukwazanga ukuxhumana no %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Isivinini sokudlala</string>
-  <string name="morphe_music_playback_speed_summary">Isivinini esisetshenziswa kuzo zonke izingoma. Ku-100% isivinini se-app siyasetshenziswa, njengesivinini sokudlala i-podcast</string>
+  <string name="morphe_music_playback_speed_enabled_title">Isivinyelo sokudlala nephitshi</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Yenge Isivinyelo sokudlala &amp; iphitshi kumenyu yomdlali. Futhi ivulwa nginkinfa yesivinyelo ye-podcasts</string>
+  <string name="morphe_music_playback_speed_sheet_title">Isivinyelo sokudlala &amp; iphitshi</string>
+  <string name="morphe_music_playback_speed_factor_title">Isivinini sokudlala</string>
+  <string name="morphe_music_playback_pitch_factor_title">Iphitshi</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Shintsha ipitch ngesivinini</string>
+  <string name="morphe_music_playback_speed_apply">Faka</string>
+  <string name="morphe_music_playback_factor_error">Faka inani kusuka ku 0.25x kuya ku 3.00x</string>
+  <string name="morphe_music_playback_factor_default">Ku 1.00x isivinyelo nephitshi lohlelo lusebenzisa, njengesivinyelo sokudlala i-podcast</string>
+  <string name="morphe_music_playback_step_down">Yisize %s</string>
+  <string name="morphe_music_playback_step_up">Yandise %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Yengeza umphumela weVidio emenywini womdlali ngenkathi idlala ividio</string>
   <string name="morphe_music_video_effect_next_video">Umphumela ubonakala kusukela kuvidio elandelayo</string>
@@ -901,7 +907,6 @@ I-cookies ezidingekayo: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_share_photo_failed">Kungekenzeki ukulayisha isithombe esikhethiwe</string>
   <string name="morphe_music_lyrics_share_card_cta">Xhumana nekhadi</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopisha Umbhalo</string>
-  <string name="morphe_music_lyrics_share_back">Buyela ekukhetheni amazwi</string>
   <string name="morphe_music_lyrics_share_loading_photo">Kulayishwa isithombe...</string>
   <string name="morphe_music_lyrics_share_preparing">Kwakhiwa ikhadi...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Isampula sombala %s</string>
@@ -925,6 +930,9 @@ I-cookies ezidingekayo: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_import_ttml">Ngenisa ifayela le-TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Kungenisiwe amazwi engoma kusuka kufayela</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Ifayela alinawo amazwi engoma we-TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Amazwi acuthiwe afakwe</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Akukwazanga ukusula amazwi afakwe</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Icingo ishintshile ngenkathi kufakwa ifayela</string>
   <string name="morphe_music_lyrics_saved">Kugcinwe</string>
   <string name="morphe_music_lyrics_written_by">Ibhalwe ngu: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Gqamisa amagama noma iziluku ezihambisana nomculo</string>
@@ -995,6 +1003,7 @@ I-cookies ezidingekayo: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_text_color_preset_6">Umhlophe ofudumele</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Omnyama</string>
   <string name="morphe_music_lyrics_duet_palette">Hlela imibala ye-duet</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Hlukanisa imibala yezwi</string>
   <string name="morphe_music_lyrics_duet_colors_title">Imibala yezwi le-duet</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Thinta i-agent ukuze ushintshe imibala eyisampula. Cindezela isikhathi eside ukuze ubeke umbala owakho</string>
   <string name="morphe_music_lyrics_preview_line_active">Umgqa wamagama oculwayo samanje</string>
@@ -1004,6 +1013,8 @@ I-cookies ezidingekayo: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_preview_line_background_translation">Umbhali ohunyushwe noma umugqa wesibili ongasemuva</string>
   <string name="morphe_music_lyrics_mediasession_title">Khombisa Amazwi eMediaSession esikrinini sokukhiya</string>
   <string name="morphe_music_lyrics_mediasession_summary">Ikhombisa umugqa wamanje esikrinini sokukhiya, ku-Android Auto nakwi-Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Khombisa amazingi e-lyricInfo esikrinini sokukhiya</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Ishicilela amazingi anemikhathi ku-lyricInfo metadata ye-ColorOS (izinhlelo ze-OPPO) amazingi esikrinini sokukhiya kanye nezinye izinhlelo noma ama-module afunda i-lyricInfo; ezinye izinhlelo zidinga ukuthi kuvulwe igama le-package elithile</string>
   <string name="morphe_music_lyrics_miniplayer_title">Khombisa amazwi eMiniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Ikhombisa umugqa wamanje ku-miniplayer, kanti iculo liyiswa esikhonkweni sezincazelo</string>
   <string name="morphe_music_lyrics_player_live_title">Khombisa amagama engoma aphilayo ngaphansi kwesihloko somculo</string>
@@ -1032,7 +1043,7 @@ I-cookies ezidingekayo: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Kuphela kuma-animation emigqa emingi. Gcina ngalinye ifulemu okungenani isikhathi esincane. Ekufikeni kwesikhathi esiphezulu, qhubekisa umugqa womculi noma ngabe amazwi aqhubeka efanayo.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Isikhathi esincane kumele kube u-0 noma ngaphezulu. Isikhathi esiningi kumele sibe ngaphezulu kuka-0 futhi okungani isikhathi esincane.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Imingcele yobude bomugqa</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Imingcele yomugqa wezincwadi zomculo nomculi, kanye isisindo somlinganiswa ongaphelele</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Imingcele yemigqa yamazingamuzi nomculi ku-miniplayer ne-MediaSession, kanye nesisindo sezinhlamvu ezibanzi</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Umngcele womugqa wezincwadi zomculo
 Hlukanisa amazwi omculo amade babe izigcawu ezilinganayo. 0 kukhishwa ukuhlukanisa."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Umngcele womugqa womculi

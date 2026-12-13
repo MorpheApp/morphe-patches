@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">Прозорий</string>
   <string name="morphe_navigation_bar_style_entry_4">Непрозорий</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Цей стиль може не підтримуватися вашим пристроєм або версією YouTube і може спричинити проблеми з макетом або збої</string>
-  <string name="morphe_navigation_buttons_order_title">Порядок кнопок панелі навігації</string>
-  <string name="morphe_navigation_buttons_order_summary">Перетягуйте кнопки, щоб змінити їхній порядок на панелі навігації</string>
   <string name="morphe_show_search_button_title">Показувати кнопку \"Пошук\"</string>
   <string name="morphe_show_settings_button_type_summary">Якщо ввімкнено, натискання відкриває налаштування Morphe, а натискання й утримування відкриває налаштування YouTube. Вимкніть, щоб поміняти місцями</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Кнопки плеєра</string>
   <string name="morphe_overlay_buttons_screen_summary">Виберіть, які кнопки будуть показуватися поверх відеоплеєра</string>
+  <string name="morphe_player_buttons_layout_title">Положення кнопок</string>
+  <string name="morphe_player_buttons_layout_summary">Перетягніть кнопки, щоб перемістити їх у верхню або нижню частину плеєра</string>
+  <string name="morphe_player_buttons_layout_empty">Увімкніть кнопку, щоб вибрати її положення</string>
+  <string name="morphe_player_buttons_layout_overlapping">Занадто багато кнопок в одному рядку, деякі з них перекриваються</string>
+  <string name="morphe_player_buttons_layout_old_style">Кнопки старого стилю не можна переміщати</string>
+  <string name="morphe_player_buttons_layout_move_left">Перемістити ліворуч</string>
+  <string name="morphe_player_buttons_layout_move_right">Перемістити праворуч</string>
   <string name="morphe_hide_autoplay_button_title">Приховати кнопку \"Автовідтворення\"</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Приховати кнопку \"Субтитри\"</string>
@@ -1951,8 +1956,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">Ваші кліпи</string>
   <string name="morphe_change_start_page_entry_your_videos">Ваші відео</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Виправити перекриття верхніх панелей рядком стану</string>
-  <string name="morphe_fix_status_bar_layout_summary">Підтримує сталий макет рядка стану, щоб він не перекривав верхні панелі та не залишав порожнього місця над плеєром. Вимкніть це, якщо застосунок аварійно завершує роботу або верхні панелі виглядають неправильно</string>
   <string name="morphe_hide_status_bar_title">Приховати панель стану</string>
   <string name="morphe_hide_status_bar_ai_hint">Приховати системний рядок угорі з годинником, батареєю та сповіщеннями</string>
   <string name="morphe_hide_status_bar_summary">Приховує системну панель стану. Проведіть донизу від верхнього краю, щоб показати її на мить</string>

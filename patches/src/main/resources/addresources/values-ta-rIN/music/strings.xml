@@ -111,6 +111,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">காஸ்ட் சாதனம், விளம்பரங்கள் இல்லை</string>
   <string name="morphe_music_casting_connection_failed">%s உடன் இணைக்க முடியவில்லை</string>
   <!-- video.speed.playbackSpeedPatch -->
+  <string name="morphe_music_playback_speed_enabled_title">இயக்க வேகம் மற்றும் பிட்ச்</string>
+  <string name="morphe_music_playback_speed_enabled_summary">பிளேயர் மெனுவில் இயக்க வேகம் &amp; பிட்ச் சேர்க்கப்படும். இது பாட்காஸ்ட்களின் வேகப் பொத்தானிலிருந்தும் திறக்கப்படும்</string>
+  <string name="morphe_music_playback_speed_sheet_title">இயக்க வேகம் &amp; பிட்ச்</string>
+  <string name="morphe_music_playback_speed_factor_title">இயக்க வேகம்</string>
+  <string name="morphe_music_playback_pitch_factor_title">சுருதி</string>
+  <string name="morphe_music_playback_speed_apply">பயன்படுத்து</string>
+  <string name="morphe_music_playback_factor_error">0.25x முதல் 3.00x வரையிலான மதிப்பை உள்ளிடவும்</string>
+  <string name="morphe_music_playback_factor_default">1.00x இல், பாட்காஸ்ட் பிளேபேக் வேகத்தைப் போல, செயலியின் வேகமும் பிட்சும் பயன்படுத்தப்படும்</string>
+  <string name="morphe_music_playback_step_down">%s ஐக் குறைக்கவும்</string>
+  <string name="morphe_music_playback_step_up">%s ஐ அதிகரிக்கவும்</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">வீடியோ இயங்கும்போது பிளேயர் மெனுவில் வீடியோ எஃபெக்டைச் சேர்க்கிறது</string>
   <string name="morphe_music_video_effect_next_video">அடுத்த வீடியோவில் இருந்து எஃபெக்ட் காட்டப்படும்</string>
@@ -561,7 +571,6 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_share_photo_failed">தேர்ந்தெடுக்கப்பட்ட படத்தை ஏற்ற முடியவில்லை</string>
   <string name="morphe_music_lyrics_share_card_cta">கார்டைப் பகிரவும்</string>
   <string name="morphe_music_lyrics_copy_text_cta">உரையை நகலெடுக்கவும்</string>
-  <string name="morphe_music_lyrics_share_back">பாடலின் வரிகளைத் தேர்ந்தெடுக்கும் பகுதிக்குத் திரும்பவும்</string>
   <string name="morphe_music_lyrics_share_loading_photo">படம் ஏற்றப்படுகிறது...</string>
   <string name="morphe_music_lyrics_share_preparing">கார்டு உருவாக்கப்படுகிறது...</string>
   <string name="morphe_music_lyrics_share_color_swatch">நிறத் தட்டு %s</string>
@@ -578,6 +587,9 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_import_ttml">TTML கோப்பை இறக்குமதி செய்க</string>
   <string name="morphe_music_lyrics_import_ttml_success">கோப்பிலிருந்து பாடல் வரிகள் இறக்குமதி செய்யப்பட்டன</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">இந்தக் கோப்பில் TTML பாடல் வரிகள் இல்லை</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">இறக்குமதி செய்யப்பட்ட பாடல் வரிகள் நீக்கப்பட்டன</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">இறக்குமதி செய்யப்பட்ட பாடல் வரிகளை நீக்க முடியவில்லை</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">கோப்பை இறக்குமதி செய்யும் போது பாடல் மாறியது</string>
   <string name="morphe_music_lyrics_written_by">எழுதியவர்: %s</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">வார்த்தை சிறப்பம்ச நடை</string>
   <string name="morphe_music_lyrics_word_anim_style_label">ஹைலைட் ஸ்டைல்</string>
@@ -641,6 +653,7 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_text_color_preset_6">வெதுவெதுப்பான வெள்ளை</string>
   <string name="morphe_music_lyrics_text_color_preset_7">கருப்பு</string>
   <string name="morphe_music_lyrics_duet_palette">டூயட் நிறங்களைத் தொகுக்கவும்</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">குரல் வண்ணங்களை வேறுபடுத்திக் காட்டுங்கள்</string>
   <string name="morphe_music_lyrics_duet_colors_title">டூயட் குரல் நிறங்கள்</string>
   <string name="morphe_music_lyrics_duet_colors_hint">முன்பே தீர்மானிக்கப்பட்ட வண்ணங்களை மாற்ற ஏஜெண்டைத் தட்டவும். தனிப்பயன் வண்ணத்தை அமைக்க நீண்ட நேரம் அழுத்தவும்</string>
   <string name="morphe_music_lyrics_preview_line_active">தற்போதைய பாடல் வரி</string>
@@ -649,6 +662,8 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_preview_line_background">பின்னணி குரல்</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">பின்னணி மொழிபெயர்ப்பு அல்லது இரண்டாம் நிலை வரி</string>
   <string name="morphe_music_lyrics_mediasession_summary">லாக் ஸ்கிரீன், Android Auto மற்றும் ப்ளூடூத்தில் தற்போதைய வரியைக் காட்டுகிறது</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">லாக் ஸ்கிரீனில் lyricInfo வரிகளை displaying செய்யவும்</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO சிஸ்டம்கள்) லாக்-ஸ்கிரீன் வரிகள் மற்றும் lyricInfo-வை வாசிக்கும் பிற செயலிகள் அல்லது மாட்யூல்களுக்காக lyricInfo மெட்டாடேட்டாவில் காலநேரம் குறிப்பிடப்பட்ட வரிகளை வெளியிடுகிறது; சில சிஸ்டம்களுக்கு குறிப்பிட்ட பேக்கேஜ் பெயருக்கு இதை இயக்குவது அவசியம்</string>
   <string name="morphe_music_lyrics_player_live_title">பாடல் தலைப்பிற்கு கீழே நேரடி வரிகளைக் காட்டு</string>
   <string name="morphe_music_lyrics_player_live_summary">பாடல் தலைப்பு மற்றும் கலைஞருக்கு கீழே ஒத்திசைக்கப்பட்ட ஒற்றை வரி காரோக்கி முன்னோட்டத்தைக் காட்டுகிறது. செயலில் உள்ள மொழிபெயர்ப்பை மட்டும், ரோமானைசேஷனை மட்டும் அல்லது இரட்டை பயன்முறையைப் பின்பற்றுகிறது</string>
   <string name="morphe_music_lyrics_player_live_fetching">வரிகள் பெறப்படுகின்றன</string>
@@ -664,6 +679,7 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_player_live_gap_outro_2">பாடல் வரிகளின் முடிவு</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_3">இசைக்கருவி முடிவு</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_4">முடிவு</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">மினிபிளேயர் மற்றும் MediaSession-க்கான வரிகள் மற்றும் கலைஞர் வரி வரம்புகள், மற்றும் முழு அகல எழுத்து எடை</string>
   <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM ஒற்றுமை வடிகட்டியைப் பயன்படுத்தவும்</string>
   <string name="morphe_music_lyrics_embedding_filter_summary">பதிவிறக்கம் செய்யப்பட்ட சாதன உட்பொதிவு மாதிரியைப் பயன்படுத்தி, நீங்கள் சேமித்த வடிகட்டிகளுடன் பொருந்தும் வரிகள் மற்றும் தலைப்பு அலங்காரங்களையும் இது நீக்குகிறது. முறையான பெயர்ச்சொற்கள் மற்றும் நிறுத்த சொற்கள் மட்டுமே உரையைப் பாதுகாக்கும். இதற்கு AI தேடல் மாதிரி தேவை; அது பதிவிறக்கம் செய்யப்படும் வரை இதை இயக்க முடியாது.</string>
   <string name="morphe_music_lyrics_force_capitalize_title">உரை இயல்படுத்தல்</string>

@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">Διαφανές</string>
   <string name="morphe_navigation_bar_style_entry_4">Αδιαφανές</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Αυτό το στυλ ενδέχεται να μην υποστηρίζεται από τη συσκευή σας ή την έκδοση του YouTube και μπορεί να προκαλέσει προβλήματα στη διάταξη ή κατάρρευση της εφαρμογής</string>
-  <string name="morphe_navigation_buttons_order_title">Σειρά κουμπιών πλοήγησης</string>
-  <string name="morphe_navigation_buttons_order_summary">Σύρετε τα κουμπιά για να αλλάξετε τη σειρά τους στη γραμμή πλοήγησης</string>
   <string name="morphe_show_search_button_title">Εμφάνιση κουμπιού «Αναζήτηση»</string>
   <string name="morphe_show_settings_button_type_summary">Όταν είναι ενεργοποιημένο, το απλό πάτημα ανοίγει τις ρυθμίσεις Morphe και το παρατεταμένο πάτημα τις ρυθμίσεις YouTube. Απενεργοποιήστε για αντιστροφή</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Κουμπιά επικάλυψης</string>
   <string name="morphe_overlay_buttons_screen_summary">Επιλέξτε ποια κουμπιά εμφανίζονται πάνω από τον αναπαραγωγέα βίντεο</string>
+  <string name="morphe_player_buttons_layout_title">Θέσεις κουμπιών</string>
+  <string name="morphe_player_buttons_layout_summary">Σύρετε τα κουμπιά για να τα μετακινήσετε στο πάνω ή στο κάτω μέρος του παίκτη</string>
+  <string name="morphe_player_buttons_layout_empty">Ενεργοποιήστε ένα κουμπί για να επιλέξετε τη θέση του</string>
+  <string name="morphe_player_buttons_layout_overlapping">Πολλοί κουμπιά σε μία σειρά, ορισμένα από αυτά επικαλύπτονται</string>
+  <string name="morphe_player_buttons_layout_old_style">Κουμπιά του παλαιού τύπου δεν μπορούν να μετακινηθούν</string>
+  <string name="morphe_player_buttons_layout_move_left">Μετακίνηση αριστερά</string>
+  <string name="morphe_player_buttons_layout_move_right">Μετακίνηση δεξιά</string>
   <string name="morphe_hide_autoplay_button_title">Κουμπί αυτόματης αναπαραγωγής</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Κουμπί υπότιτλων</string>
@@ -1951,8 +1956,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">Τα κλιπ σας</string>
   <string name="morphe_change_start_page_entry_your_videos">Τα βίντεό σας</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Διόρθωση της μπάρας κατάστασης που καλύπτει τις πάνω μπάρες</string>
-  <string name="morphe_fix_status_bar_layout_summary">Διατηρεί τη διάταξη της μπάρας κατάστασης συνεπή, ώστε να μην καλύπτει τις πάνω μπάρες και δεν αφήνει κενό χώρο πάνω από το πρόγραμμα αναπαραγωγής. Απενεργοποιήστε αυτό αν η εφαρμογή καταρρεύσει ή οι πάνω μπάρες φαίνονται λάθος</string>
   <string name="morphe_hide_status_bar_title">Απόκρυψη γραμμής κατάστασης</string>
   <string name="morphe_hide_status_bar_ai_hint">Κρύψτε τη γραμμή συστήματος στο πάνω μέρος με το ρολόι, την μπαταρία και τις ειδοποιήσεις</string>
   <string name="morphe_hide_status_bar_summary">Αποκρύπτει τη γραμμή κατάστασης του συστήματος. Σύρετε προς τα κάτω από το πάνω άκρο για να εμφανιστεί για μια στιγμή</string>

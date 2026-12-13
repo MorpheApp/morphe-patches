@@ -314,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">隐藏主 feed 的“为你推荐”标签页，该标签页也可能被命名为“发现”或“探索”</string>
   <string name="morphe_hide_popular_tab_title">隐藏热门标签页</string>
   <string name="morphe_hide_popular_tab_summary">隐藏主页 feed 的热门标签页</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">显示“已保存”标签页</string>
+  <string name="morphe_home_saved_tab_summary">登录后，在主 feed 标签栏中显示“已保存”标签页，点击即可打开您保存的帖子</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">禁用首页 Feed 滑动</string>
   <string name="morphe_disable_home_feed_swipe_summary">仅通过点击来切换首页 Feed 标签页，而非通过向两侧滑动</string>
@@ -500,6 +503,9 @@ Second \"item\" text"</string>
   <string name="morphe_nsfw_blocked_message">由于 NSFW 内容已被永久禁用，该内容不可用。</string>
   <string name="morphe_remove_nsfw_dialog_title">移除 NSFW 警告对话框</string>
   <string name="morphe_remove_nsfw_dialog_summary">访问 subreddit 时自动接受 NSFW 内容警告</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">隐藏应用内弹出通知</string>
+  <string name="morphe_hide_in_app_toasts_summary">隐藏 Reddit 消息，例如保存帖子或下载图像的确认通知</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">隐藏停用横幅</string>
   <string name="morphe_hide_suspension_banner_summary">在您的帐户被停用或封禁时，隐藏首页和收件箱中的横幅。停用状态本身仍然有效</string>

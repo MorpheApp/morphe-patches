@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR-code scannen</string>
   <string name="morphe_music_jam_invalid_invite">Voer de code van acht tekens in of plak een uitnodiging</string>
   <string name="morphe_music_jam_join_your_jam">Neem deel aan je Jam</string>
-  <string name="morphe_music_jam_code_clip">Jam-code</string>
   <string name="morphe_music_jam_show_qr">QR-code tonen</string>
   <string name="morphe_music_jam_done">Klaar</string>
   <string name="morphe_music_jam_invite_title">Uitnodigen voor je Jam</string>
   <string name="morphe_music_jam_invite_message">Scan om deel te nemen aan deze wachtrij en hem te bewerken. Het beëindigen van de Jam trekt de uitnodiging in</string>
   <string name="morphe_music_jam_copy_link">Link kopiëren</string>
-  <string name="morphe_music_jam_invitation_clip">Jam-uitnodiging</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam maakt opnieuw verbinding; probeer het straks opnieuw</string>
   <string name="morphe_music_jam_added_to_jam">Toegevoegd aan Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam is niet beschikbaar; het nummer is niet toegevoegd</string>
@@ -266,9 +264,17 @@ Crossfade pauzeren om een muziekvideo te bekijken kan sommige video's zwart acht
   <string name="morphe_music_casting_cast_device">Cast-apparaat, geen advertenties</string>
   <string name="morphe_music_casting_connection_failed">Kon geen verbinding maken met %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Afspeelsnelheid</string>
-  <string name="morphe_music_playback_speed_summary">Snelheid gebruikt voor alle nummers. Bij 100% wordt de app-snelheid gebruikt, zoals de afspeelsnelheid van podcasts.</string>
+  <string name="morphe_music_playback_speed_enabled_title">Afspeelsnelheid en toonhoogte</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Voegt Afspeelsnelheid &amp; toonhoogte toe aan het spelersmenu. Het opent ook via de snelheidsknop van podcasts</string>
+  <string name="morphe_music_playback_speed_sheet_title">Afspeelsnelheid &amp; toonhoogte</string>
+  <string name="morphe_music_playback_speed_factor_title">Afspeelsnelheid</string>
+  <string name="morphe_music_playback_pitch_factor_title">Toonhoogte</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Toonhoogte wijzigen met snelheid</string>
+  <string name="morphe_music_playback_speed_apply">Toepassen</string>
+  <string name="morphe_music_playback_factor_error">Voer een waarde in van 0,25x tot 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Bij 1,00x worden de snelheid en toonhoogte van de app gebruikt, zoals de afspeelsnelheid van de podcast</string>
+  <string name="morphe_music_playback_step_down">Verlaag %s</string>
+  <string name="morphe_music_playback_step_up">Verhoog %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Voegt een video-effect toe aan het spelermenu terwijl een video wordt afgespeeld</string>
   <string name="morphe_music_video_effect_next_video">Het effect is zichtbaar vanaf de volgende video</string>
@@ -901,7 +907,6 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_share_photo_failed">Geselecteerde afbeelding kon niet worden geladen</string>
   <string name="morphe_music_lyrics_share_card_cta">Kaart delen</string>
   <string name="morphe_music_lyrics_copy_text_cta">Tekst kopiëren</string>
-  <string name="morphe_music_lyrics_share_back">Terug naar songtekstselectie</string>
   <string name="morphe_music_lyrics_share_loading_photo">Foto laden...</string>
   <string name="morphe_music_lyrics_share_preparing">Kaart maken...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Kleurstaal %s</string>
@@ -925,6 +930,9 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_import_ttml">Importeer TTML-bestand</string>
   <string name="morphe_music_lyrics_import_ttml_success">Songteksten uit het bestand geïmporteerd</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Het bestand bevat geen TTML-songteksten</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Geïmporteerde songteksten gewist</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Geïmporteerde songteksten konden niet worden gewist</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Het nummer is gewijzigd tijdens het importeren van het bestand</string>
   <string name="morphe_music_lyrics_saved">Opgeslagen</string>
   <string name="morphe_music_lyrics_written_by">Geschreven door: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Gesynchroniseerde woorden of lettergrepen markeren</string>
@@ -995,6 +1003,7 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_text_color_preset_6">Warm wit</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Zwart</string>
   <string name="morphe_music_lyrics_duet_palette">Duetkleuren bewerken</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Vocaalkleuren onderscheiden</string>
   <string name="morphe_music_lyrics_duet_colors_title">Kleuren duetzang</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Tik op een agent om van vooraf ingestelde kleuren te wisselen. Houd lang ingedrukt om een aangepaste kleur in te stellen</string>
   <string name="morphe_music_lyrics_preview_line_active">Huidige tekstregel</string>
@@ -1004,6 +1013,8 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_preview_line_background_translation">Achtergrond van vertaalde of secundaire regel</string>
   <string name="morphe_music_lyrics_mediasession_title">MediaSession-songteksten op het vergrendelscherm weergeven</string>
   <string name="morphe_music_lyrics_mediasession_summary">Toont de huidige regel op het vergrendelscherm, Android Auto en Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Toon lyricInfo-songteksten op vergrendelscherm</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publiceert gesynchroniseerde songteksten in de lyricInfo-metadata voor ColorOS (OPPO-systemen) vergrendelschermsongteksten en andere apps of modules die lyricInfo lezen; sommige systemen vereisen dat dit wordt ingeschakeld voor een specifieke pakketnaam</string>
   <string name="morphe_music_lyrics_miniplayer_title">Toon miniplayer-songteksten</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Toont de huidige regel in de minispeler, waarbij het nummer naar de ondertiteling is verplaatst</string>
   <string name="morphe_music_lyrics_player_live_title">Toon live songteksten onder de tracktitel</string>
@@ -1032,7 +1043,7 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Alleen voor animaties met meerdere regels. Houd elk frame minstens de minimale tijd vast. Bij de maximale tijd wordt de artiestenregel doorgeschoven, zelfs als de songtekst hetzelfde blijft.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum moet 0 of hoger zijn. Maximum moet groter zijn dan 0 en minstens gelijk aan het minimum.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Limieten voor regellengte</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Limieten voor tekst- en artiestenregels, en gewicht van tekens met volledige breedte</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Limieten voor songtekst- en artiestregels voor de miniplayer en MediaSession, en het gewicht van tekens met volledige breedte</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limiet voor tekstregel
 Splits langere teksten in gebalanceerde helften. 0 schakelt splitsen uit."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Regellimiet artiest

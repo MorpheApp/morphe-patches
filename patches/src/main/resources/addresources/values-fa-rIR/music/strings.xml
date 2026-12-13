@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">اسکن QR</string>
   <string name="morphe_music_jam_invalid_invite">کد هشت‌کاراکتری را وارد کنید یا یک دعوت‌نامه را جای‌گذاری کنید</string>
   <string name="morphe_music_jam_join_your_jam">به Jam خود بپیوندید</string>
-  <string name="morphe_music_jam_code_clip">کد Jam</string>
   <string name="morphe_music_jam_show_qr">نمایش QR</string>
   <string name="morphe_music_jam_done">انجام شد</string>
   <string name="morphe_music_jam_invite_title">دعوت به Jam شما</string>
   <string name="morphe_music_jam_invite_message">اسکن کنید تا به این صف بپیوندید و آن را ویرایش کنید. پایان Jam دعوتنامه را لغو می‌کند</string>
   <string name="morphe_music_jam_copy_link">کپی پیوند</string>
-  <string name="morphe_music_jam_invitation_clip">دعوت‌نامهٔ Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam در حال اتصال مجدد است؛ کمی بعد دوباره تلاش کنید</string>
   <string name="morphe_music_jam_added_to_jam">به Jam اضافه شد</string>
   <string name="morphe_music_jam_unavailable_toast">Jam در دسترس نیست؛ آهنگ اضافه نشد</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">دستگاه Cast، بدون تبلیغات</string>
   <string name="morphe_music_casting_connection_failed">امکان اتصال به %s وجود ندارد</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">سرعت پخش</string>
-  <string name="morphe_music_playback_speed_summary">سرعت استفاده‌شده برای همهٔ آهنگ‌ها. در ۱۰۰٪ از سرعت برنامه استفاده می‌شود، مانند سرعت پخش پادکست</string>
+  <string name="morphe_music_playback_speed_enabled_title">سرعت و گام پخش</string>
+  <string name="morphe_music_playback_speed_enabled_summary">سرعت &amp; گام پخش را به منوی پخش‌کننده اضافه می‌کند. همچنین از طریق دکمه سرعت پادکست‌ها باز می‌شود</string>
+  <string name="morphe_music_playback_speed_sheet_title">سرعت &amp; گام پخش</string>
+  <string name="morphe_music_playback_speed_factor_title">سرعت پخش</string>
+  <string name="morphe_music_playback_pitch_factor_title">گام</string>
   <string name="morphe_music_playback_speed_change_pitch_title">تغییر زیروبمی با سرعت</string>
+  <string name="morphe_music_playback_speed_apply">اعمال</string>
+  <string name="morphe_music_playback_factor_error">مقداری بین 0.25x تا 3.00x وارد کنید</string>
+  <string name="morphe_music_playback_factor_default">در مقدار 1.00x، سرعت و گام برنامه استفاده می‌شود، مانند سرعت پخش پادکست</string>
+  <string name="morphe_music_playback_step_down">کاهش %s</string>
+  <string name="morphe_music_playback_step_up">افزایش %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">هنگام پخش ویدئو، جلوه ویدئویی را به منوی پخش‌کننده اضافه می‌کند</string>
   <string name="morphe_music_video_effect_next_video">جلوه از ویدئوی بعدی نمایش داده می‌شود</string>
@@ -901,7 +907,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">بارگذاری تصویر انتخاب شده امکان‌پذیر نبود</string>
   <string name="morphe_music_lyrics_share_card_cta">اشتراک‌گذاری کارت</string>
   <string name="morphe_music_lyrics_copy_text_cta">کپی متن</string>
-  <string name="morphe_music_lyrics_share_back">بازگشت به انتخاب متن ترانه</string>
   <string name="morphe_music_lyrics_share_loading_photo">در حال بارگذاری عکس...</string>
   <string name="morphe_music_lyrics_share_preparing">در حال ساخت کارت...</string>
   <string name="morphe_music_lyrics_share_color_swatch">پالت رنگ %s</string>
@@ -925,6 +930,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_import_ttml">وارد کردن فایل TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">متن ترانه از فایل وارد شد</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">فایل شامل متن ترانه TTML نیست</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">متن ترانه‌های وارد شده پاک شد</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">پاک کردن متن ترانه‌های وارد شده امکان‌پذیر نبود</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">در هنگام وارد کردن فایل، آهنگ تغییر کرد</string>
   <string name="morphe_music_lyrics_saved">ذخیره‌شده</string>
   <string name="morphe_music_lyrics_written_by">نوشته شده توسط: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">برجسته‌کردن واژه‌ها یا هجاهای همگام‌شده</string>
@@ -995,6 +1003,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_6">سفید گرم</string>
   <string name="morphe_music_lyrics_text_color_preset_7">مشکی</string>
   <string name="morphe_music_lyrics_duet_palette">ویرایش رنگ‌های دوئت</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">تمایز رنگ‌های صوتی</string>
   <string name="morphe_music_lyrics_duet_colors_title">رنگ‌های صدای دوئت</string>
   <string name="morphe_music_lyrics_duet_colors_hint">برای تغییر رنگ‌های پیش‌فرض روی یک عامل ضرب کنید. برای تنظیم رنگ سفارشی، فشار طولانی دهید</string>
   <string name="morphe_music_lyrics_preview_line_active">خط فعلی متن ترانه</string>
@@ -1004,6 +1013,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">خط ترجمه‌شده یا ثانویه در پس‌زمینه</string>
   <string name="morphe_music_lyrics_mediasession_title">نمایش متن ترانه در MediaSession در صفحهٔ قفل</string>
   <string name="morphe_music_lyrics_mediasession_summary">نمایش خط فعلی در صفحه قفل، اندروید اتو و بلوتوث</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">نمایش متن آهنگ‌های lyricInfo در صفحه قفل</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">متون آهنگ‌های زمان‌بندی شده را در متادیتای lyricInfo برای متن آهنگ‌های صفحه قفل ColorOS (سیستم‌های OPPO) و سایر برنامه‌ها یا ماژول‌هایی که lyricInfo را می‌خوانند منتشر می‌کند؛ برخی سیستم‌ها برای فعال‌سازی آن به نام بسته خاصی نیاز دارند</string>
   <string name="morphe_music_lyrics_miniplayer_title">نمایش متن ترانه در پخش‌کنندهٔ کوچک‌شده</string>
   <string name="morphe_music_lyrics_miniplayer_summary">خط فعلی را در پخش‌کننده کوچک نشان می‌دهد، با حرکت ترانه به زیرنویس</string>
   <string name="morphe_music_lyrics_player_live_title">نمایش متن ترانه زنده در زیر عنوان آهنگ</string>
@@ -1032,7 +1043,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">فقط برای انیمیشن‌های چندخطی. هر فریم را حداقل به اندازه زمان مینیمم نگه دارید. در زمان حداکثر، حتی اگر متن ترانه ثابت بماند، خط هنرمند جلو می‌رود.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">حداقل باید 0 یا بیشتر باشد. حداکثر باید بیشتر از 0 و حداقل برابر با مقدار مینیمم باشد.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">محدودیت‌های طول خط</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">محدودیت‌های خط ترانه و هنرمند، و وزن نویسه‌های تمام-عرض</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">محدودیت خطوط متن آهنگ و هنرمند برای پخش‌کننده کوچک‌شده و MediaSession، و وزن نویسه‌های تمام‌عرض</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"محدودیت خط ترانه
 ترانه‌های بلندتر را به دو نیمه متوازن تقسیم کنید. 0 تقسیم‌بندی را غیرفعال می‌کند."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"محدودیت خطوط هنرمند

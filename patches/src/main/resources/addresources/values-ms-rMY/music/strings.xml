@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Imbas QR</string>
   <string name="morphe_music_jam_invalid_invite">Masukkan kod lapan aksara atau tampal jemputan</string>
   <string name="morphe_music_jam_join_your_jam">Sertai Jam anda</string>
-  <string name="morphe_music_jam_code_clip">Kod Jam</string>
   <string name="morphe_music_jam_show_qr">Tunjuk QR</string>
   <string name="morphe_music_jam_done">Selesai</string>
   <string name="morphe_music_jam_invite_title">Jemput ke Jam anda</string>
   <string name="morphe_music_jam_invite_message">Imbas untuk menyertai dan mengedit barisan ini. Menamatkan Jam akan membatalkan jemputan</string>
   <string name="morphe_music_jam_copy_link">Salin pautan</string>
-  <string name="morphe_music_jam_invitation_clip">Jemputan Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam sedang menyambung semula; cuba lagi sebentar lagi</string>
   <string name="morphe_music_jam_added_to_jam">Ditambah ke Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam tidak tersedia; trek tidak ditambah</string>
@@ -266,9 +264,17 @@ Menjeda crossfade untuk menonton video muzik boleh menyebabkan beberapa video me
   <string name="morphe_music_casting_cast_device">Peranti Cast, tiada iklan</string>
   <string name="morphe_music_casting_connection_failed">Tidak dapat menyambung ke %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Kelajuan main balik</string>
-  <string name="morphe_music_playback_speed_summary">Kelajuan yang digunakan untuk semua trek. Pada 100%, kelajuan aplikasi digunakan, seperti kelajuan main balik podcast</string>
+  <string name="morphe_music_playback_speed_enabled_title">Kelajuan main balik dan pic</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Menambah Kelajuan main balik &amp; pic ke menu pemain. Ia juga dibuka daripada butang kelajuan podcast</string>
+  <string name="morphe_music_playback_speed_sheet_title">Kelajuan main balik &amp; pic</string>
+  <string name="morphe_music_playback_speed_factor_title">Kelajuan main balik</string>
+  <string name="morphe_music_playback_pitch_factor_title">Pic</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Tukar pic dengan kelajuan</string>
+  <string name="morphe_music_playback_speed_apply">Gunakan</string>
+  <string name="morphe_music_playback_factor_error">Masukkan nilai dari 0.25x hingga 3.00x</string>
+  <string name="morphe_music_playback_factor_default">Pada 1.00x kelajuan dan pic apl digunakan, seperti kelajuan main balik podcast</string>
+  <string name="morphe_music_playback_step_down">Kurangkan %s</string>
+  <string name="morphe_music_playback_step_up">Tingkatkan %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Menambah kesan Video ke menu pemain semasa video dimainkan</string>
   <string name="morphe_music_video_effect_next_video">Kesan akan dipaparkan bermula dari video seterusnya</string>
@@ -901,7 +907,6 @@ Kuki yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_photo_failed">Tidak dapat memuat imej yang dipilih</string>
   <string name="morphe_music_lyrics_share_card_cta">Kongsi kad</string>
   <string name="morphe_music_lyrics_copy_text_cta">Salin teks</string>
-  <string name="morphe_music_lyrics_share_back">Kembali ke pemilihan lirik</string>
   <string name="morphe_music_lyrics_share_loading_photo">Memuatkan foto...</string>
   <string name="morphe_music_lyrics_share_preparing">Mencipta kad...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Sampel warna %s</string>
@@ -925,6 +930,9 @@ Kuki yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_import_ttml">Import fail TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Lirik telah diimport daripada fail</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Fail tidak mempunyai lirik TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Lirik yang diimport telah dikosongkan</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Tidak dapat mengosongkan lirik yang diimport</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Lagu telah berubah semasa mengimport fail</string>
   <string name="morphe_music_lyrics_saved">Disimpan</string>
   <string name="morphe_music_lyrics_written_by">Ditulis oleh: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Serlahkan perkataan atau suku kata yang disinkronkan</string>
@@ -995,6 +1003,7 @@ Kuki yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_6">Putih hangat</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Hitam</string>
   <string name="morphe_music_lyrics_duet_palette">Edit warna duet</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Bezakan warna vokal</string>
   <string name="morphe_music_lyrics_duet_colors_title">Warna vokal duet</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Ketik ejen untuk menukar warna pratetap. Tekan lama untuk menetapkan warna tersuai</string>
   <string name="morphe_music_lyrics_preview_line_active">Baris lirik semasa</string>
@@ -1004,6 +1013,8 @@ Kuki yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_preview_line_background_translation">Baris terjemahan latar belakang atau baris sekunder</string>
   <string name="morphe_music_lyrics_mediasession_title">Tunjukkan Lirik MediaSession pada skrin kunci</string>
   <string name="morphe_music_lyrics_mediasession_summary">Menunjukkan baris semasa pada skrin kunci, Android Auto dan Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Tunjukkan lirik lyricInfo pada skrin kunci</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Menerbitkan lirik bermasa dalam metadata lyricInfo untuk lirik skrin kunci ColorOS (sistem OPPO) dan aplikasi atau modul lain yang membaca lyricInfo; sesetengah sistem memerlukan pengaktifan untuk nama pakej tertentu</string>
   <string name="morphe_music_lyrics_miniplayer_title">Tunjukkan Lirik miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Menunjukkan baris semasa dalam pemain mini, dengan trek dipindahkan ke sari kata</string>
   <string name="morphe_music_lyrics_player_live_title">Tunjukkan lirik langsung di bawah tajuk trek</string>
@@ -1032,7 +1043,7 @@ Kuki yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Untuk animasi pelbagai baris sahaja. Kekalkan setiap bingkai selama sekurang-kurangnya masa minimum. Pada tahap maksimum, majukan baris artis walaupun lirik kekal sama.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum mestilah 0 atau lebih besar. Maksimum mestilah lebih besar daripada 0 dan sekurang-kurangnya nilai minimum.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Had panjang baris</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Had baris lirik dan artis, serta pemberat aksara lebar penuh</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Had baris lirik dan artis untuk pemain mini dan MediaSession, serta pemberat aksara lebar penuh</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Had baris lirik
 Bahagikan lirik yang lebih panjang kepada dua bahagian yang seimbang. 0 menyahaktifkan pembahagian."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Had baris artis

@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Escaneja el QR</string>
   <string name="morphe_music_jam_invalid_invite">Introdueix el codi de vuit caràcters o enganxa una invitació</string>
   <string name="morphe_music_jam_join_your_jam">Uneix-te al teu Jam</string>
-  <string name="morphe_music_jam_code_clip">Codi del Jam</string>
   <string name="morphe_music_jam_show_qr">Mostra el QR</string>
   <string name="morphe_music_jam_done">Fet</string>
   <string name="morphe_music_jam_invite_title">Convida al teu Jam</string>
   <string name="morphe_music_jam_invite_message">Escaneja per unir-te i editar aquesta cua. Finalitzar la Jam revoca la invitació</string>
   <string name="morphe_music_jam_copy_link">Copiar enllaç</string>
-  <string name="morphe_music_jam_invitation_clip">Invitació a Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">La Jam s\'està reconnectant; torna-ho a intentar d\'aquí a poc</string>
   <string name="morphe_music_jam_added_to_jam">Afegit a Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam no està disponible; la pista no s\'ha afegit</string>
@@ -266,9 +264,17 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_casting_cast_device">Dispositiu de retransmissió, sense anuncis</string>
   <string name="morphe_music_casting_connection_failed">No s\'ha pogut connectar a %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Velocitat de reproducció</string>
-  <string name="morphe_music_playback_speed_summary">Velocitat utilitzada per a totes les pistes. Al 100% s\'utilitza la velocitat de l\'aplicació, com la velocitat de reproducció del podcast</string>
+  <string name="morphe_music_playback_speed_enabled_title">Velocitat de reproducció i ton</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Afegeix la velocitat de reproducció &amp; el ton al menú del reproductor. També s\'obre des del botó de velocitat dels podcasts</string>
+  <string name="morphe_music_playback_speed_sheet_title">Velocitat de reproducció &amp; ton</string>
+  <string name="morphe_music_playback_speed_factor_title">Velocitat de reproducció</string>
+  <string name="morphe_music_playback_pitch_factor_title">Tonalitat</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Canvia l\'afinació amb la velocitat </string>
+  <string name="morphe_music_playback_speed_apply">Aplicar</string>
+  <string name="morphe_music_playback_factor_error">Introduïu un valor des de 0,25x fins a 3,00x</string>
+  <string name="morphe_music_playback_factor_default">A 1,00x s\'utilitzen la velocitat i la tonalitat de l\'aplicació, com la velocitat de reproducció del podcast</string>
+  <string name="morphe_music_playback_step_down">Disminuir %s</string>
+  <string name="morphe_music_playback_step_up">Augmentar %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Afegeix l\'efecte de vídeo al menú del reproductor mentre es reprodua un vídeo</string>
   <string name="morphe_music_video_effect_next_video">L\'efecte s\'aplicarà a partir del proper vídeo</string>
@@ -901,7 +907,6 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_share_photo_failed">No s\'ha pogut carregar la imatge seleccionada</string>
   <string name="morphe_music_lyrics_share_card_cta">Compartir targeta</string>
   <string name="morphe_music_lyrics_copy_text_cta">Copiar text</string>
-  <string name="morphe_music_lyrics_share_back">Tornar a la selecció de lets</string>
   <string name="morphe_music_lyrics_share_loading_photo">Carregant foto...</string>
   <string name="morphe_music_lyrics_share_preparing">Creant la targeta...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Mostrari de color %s</string>
@@ -925,6 +930,9 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_import_ttml">Importa fitxer TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Lletra importada del fitxer</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">El fitxer no té lletres TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Letres importades esborrades</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">No s\'han pogut esborrar les letres importades</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">La cançó ha canviat mentre s\'importava el fitxer</string>
   <string name="morphe_music_lyrics_saved">Desat</string>
   <string name="morphe_music_lyrics_written_by">Escrit per: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Ressaltar paraules o síl·labes sincronitzades</string>
@@ -995,6 +1003,7 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_text_color_preset_6">Blanc càlid</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Negre</string>
   <string name="morphe_music_lyrics_duet_palette">Edita els colors del duet</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Distingir els colors vocals</string>
   <string name="morphe_music_lyrics_duet_colors_title">Colors de veus de duet</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Toca un agent per canviar els colors predefinits. Manté premut per establir un color personalitzat</string>
   <string name="morphe_music_lyrics_preview_line_active">Línia de lletra actual</string>
@@ -1004,6 +1013,8 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_preview_line_background_translation">Línia secundària o traduïda de fons</string>
   <string name="morphe_music_lyrics_mediasession_title">Mostrar les lletres de MediaSession a la pantalla de bloqueig</string>
   <string name="morphe_music_lyrics_mediasession_summary">Mostra la línia actual a la pantalla de bloqueig, Android Auto i Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Mostrar les lletres de lyricInfo a la pantalla de bloqueig</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publica lletres sincronitzades a les metadades de lyricInfo per a les lletres de la pantalla de bloqueig de ColorOS (sistemes OPPO) i altres aplicacions o mòduls que llegeixin lyricInfo; alguns sistemes requereixen habilitar-ho per a un nom de paquet específic</string>
   <string name="morphe_music_lyrics_miniplayer_title">Mostrar lletres al miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Mostra la línia actual al reproductor minimitzat, amb la pista moguda al subtítol</string>
   <string name="morphe_music_lyrics_player_live_title">Mostra les lletres en directe sota el títol de la cançó</string>
@@ -1032,7 +1043,7 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Només per a animacions de diverses línies. Mantén cada quadre durant almenys el temps mínim. Al màxim, avança la línia de l\'artista encara que la lletra es mantingui igual.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">El mínim ha de ser 0 o superior. El màxim ha de ser superior a 0 i, com a mínim, el valor del mínim.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Límits de longitud de línia</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Límits de línia de la lletra i de l\'artista, i pes dels caràcters de ple ampleur</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Límits de línia de la lletra i de l\'artista per al reproductor minimitzat i MediaSession, i pes dels caràcters de ple ampleur</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Límit de línia de la lletra
 Divideix les lletres més llargues en meitats equilibrades. El 0 desactiva la divisió."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Límit de línia de l'artista

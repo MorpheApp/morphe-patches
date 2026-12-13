@@ -692,8 +692,6 @@ Para acceder aos Axustes, activa o botón de Axustes a través de Navegación �
   <string name="morphe_navigation_bar_style_entry_3">Transparente</string>
   <string name="morphe_navigation_bar_style_entry_4">Opaco</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Pode que este estilo non sexa compatible co teu dispositivo ou coa versión de YouTube, e pode causar problemas de disposición ou fallos</string>
-  <string name="morphe_navigation_buttons_order_title">Orde dos botóns de navegación</string>
-  <string name="morphe_navigation_buttons_order_summary">Arrastra os botóns para cambiar a súa orde na barra de navegación</string>
   <string name="morphe_show_search_button_title">Mostrar botón de busca</string>
   <string name="morphe_show_settings_button_type_summary">Cando está activado, o toque abre os axustes de Morphe e a pulsación longa abre os axustes de YouTube, desactívaa para trocalos</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Para acceder aos Axustes, activa o botón de Axustes a través de Navegación �
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Botóns de superposición</string>
   <string name="morphe_overlay_buttons_screen_summary">Elixe que botóns aparecen sobre o reprodutor de vídeo</string>
+  <string name="morphe_player_buttons_layout_title">Posicións dos botóns</string>
+  <string name="morphe_player_buttons_layout_summary">Arrastra os botóns para movelos á parte superior ou inferior do reproductor</string>
+  <string name="morphe_player_buttons_layout_empty">Activa un botón para elixir a súa posición</string>
+  <string name="morphe_player_buttons_layout_overlapping">Hai demasiados botóns nunha fila, algúns deles solapanse</string>
+  <string name="morphe_player_buttons_layout_old_style">Os botóns do estilo antigo non se poden mover</string>
+  <string name="morphe_player_buttons_layout_move_left">Mover á esquerda</string>
+  <string name="morphe_player_buttons_layout_move_right">Mover á dereita</string>
   <string name="morphe_hide_autoplay_button_title">Ocultar o botón de Reprodución automática</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Ocultar o botón de Subtítulos</string>
@@ -1951,8 +1956,6 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_change_start_page_entry_your_clips">Os teus clips</string>
   <string name="morphe_change_start_page_entry_your_videos">Os teus vídeos</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Corrixir que a barra de estado cubra as barras superiores</string>
-  <string name="morphe_fix_status_bar_layout_summary">Mantén a disposición da barra de estado consistente, para que non cubra as barras superiores e non deixe espazo vacío sobre o reprodutor. Desactiva isto se a aplicación falla ou as barras superiores se ven mal</string>
   <string name="morphe_hide_status_bar_title">Ocultar barra de estado</string>
   <string name="morphe_hide_status_bar_ai_hint">Oculta a barra do sistema na parte superior coa hora, a batería e as notificacións</string>
   <string name="morphe_hide_status_bar_summary">Oculta a barra de estado do sistema. Desliza cara baixo desde a borda superior para amosala por un momento</string>

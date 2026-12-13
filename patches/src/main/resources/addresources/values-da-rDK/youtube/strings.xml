@@ -692,8 +692,6 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via N
   <string name="morphe_navigation_bar_style_entry_3">Transparent</string>
   <string name="morphe_navigation_bar_style_entry_4">Uigennemsigtig</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Denne stil understøttes muligvis ikke af din enhed eller YouTube-version og kan forårsage layoutproblemer eller nedbrud</string>
-  <string name="morphe_navigation_buttons_order_title">Rækkefølge for navigationsknapper</string>
-  <string name="morphe_navigation_buttons_order_summary">Træk i knapperne for at ændre deres rækkefølge i navigationslinjen</string>
   <string name="morphe_show_search_button_title">Vis Søg-knappen</string>
   <string name="morphe_show_settings_button_type_summary">Når den er aktiveret, åbner et tryk Morphe-indstillinger, og tryk længe åbner YouTube-indstillinger; deaktiver for at ombytte</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via N
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Overlay-knapper</string>
   <string name="morphe_overlay_buttons_screen_summary">Vælg, hvilke knapper der vises over videospilleren</string>
+  <string name="morphe_player_buttons_layout_title">Knappositioner</string>
+  <string name="morphe_player_buttons_layout_summary">Træk knapperne for at flytte dem til toppen eller bunden af afspilleren</string>
+  <string name="morphe_player_buttons_layout_empty">Slå en knap til for at vælge dens position</string>
+  <string name="morphe_player_buttons_layout_overlapping">For mange knapper i én række, nogle af dem overlapper</string>
+  <string name="morphe_player_buttons_layout_old_style">Knapper af den gamle stil kan ikke flyttes</string>
+  <string name="morphe_player_buttons_layout_move_left">Flyt til venstre</string>
+  <string name="morphe_player_buttons_layout_move_right">Flyt til højre</string>
   <string name="morphe_hide_autoplay_button_title">Skjul knappen Automatisk afspilning</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Skjul Undertekstknappen</string>
@@ -1951,8 +1956,6 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_change_start_page_entry_your_clips">Dine klip</string>
   <string name="morphe_change_start_page_entry_your_videos">Dine videoer</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Fixér statuslinjen, så den ikke dækker de øverste felter</string>
-  <string name="morphe_fix_status_bar_layout_summary">Gør layoutet af statuslinjen konsistent, så det ikke dækker de øverste felter og ikke efterlader tom plads over afspilleren. Slå fra, hvis appen krascher, eller de øverste felter ser forkerte ud</string>
   <string name="morphe_hide_status_bar_title">Skjul statuslinjen</string>
   <string name="morphe_hide_status_bar_ai_hint">Skjul systemlinjen øverst med ur, batteri og meddelelser</string>
   <string name="morphe_hide_status_bar_summary">Skjuler systemets statuslinje. Stryg ned fra den øverste kant for at vise den et øjeblik</string>

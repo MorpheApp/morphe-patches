@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">Тунгалаг</string>
   <string name="morphe_navigation_bar_style_entry_4">Тунгалаг бус</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Энэхүү загварыг таны төхөөрөмж эсвэл YouTube-ийн хувилбар дэмжихгүй байж болох бөгөөд энэ нь бүтцийн алдаа эсвэл програм гацахад хүргэж болзошгүй</string>
-  <string name="morphe_navigation_buttons_order_title">Навигацийн товчлууруудын дараалал</string>
-  <string name="morphe_navigation_buttons_order_summary">Навигацийн хэсэг дэх товчлууруудын дарааллыг өөрчлөхийн тулд чирж зөөж тохируулна уу</string>
   <string name="morphe_show_search_button_title">Хайлт товчийг харуулах</string>
   <string name="morphe_show_settings_button_type_summary">Идэвхжүүлсэн үед товшихад Morphe-ийн тохиргоо, удаан дарахад YouTube-ийн тохиргоог нээнэ; солихын тулд идэвхгүй болгоно уу</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Давхарлагдсан товчнууд</string>
   <string name="morphe_overlay_buttons_screen_summary">Видео тоглуулагчийн дээр аль товчнуудыг харуулахыг сонгоно уу</string>
+  <string name="morphe_player_buttons_layout_title">Товчлуурын байрлал</string>
+  <string name="morphe_player_buttons_layout_summary">Товчлууруудыг тоглуулагчийн дээд эсвэл доод хэсэгт зөөхдөө чирж шилжүүлнэ үү</string>
+  <string name="morphe_player_buttons_layout_empty">Байрлалыг нь сонгохын тулд товчлуурыг идэвхжүүлнэ үү</string>
+  <string name="morphe_player_buttons_layout_overlapping">Нэг мөрөнд хэт олон товчлуур байна, зарим нь давхцаж байна</string>
+  <string name="morphe_player_buttons_layout_old_style">Хуучин загварын товчлууруудыг зөөж болногүй</string>
+  <string name="morphe_player_buttons_layout_move_left">Зүүн тийш зөөх</string>
+  <string name="morphe_player_buttons_layout_move_right">Баруун тийш зөөх</string>
   <string name="morphe_hide_autoplay_button_title">Автоматаар тоглуулах товчийг нуух</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Хадмал орчуулгын товчийг нуух</string>
@@ -1951,8 +1956,6 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_change_start_page_entry_your_clips">Таны клипүүд</string>
   <string name="morphe_change_start_page_entry_your_videos">Таны видеонууд</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Статус баар дээд хэсгийг халхлахыг засах</string>
-  <string name="morphe_fix_status_bar_layout_summary">Статус баарыг тогтмол байлгаж, дээд хэсгийг халхлахгүй, тоглуулагчийн дээр хоосон зай үлдээхгүй болгоно. Хэрэв апп гацах эсвэл дээд хэсэг буруу харагдах бол үүнийг унтраагаарай</string>
   <string name="morphe_hide_status_bar_title">Төлөвийн мэдэгдлийн зургийг нуух</string>
   <string name="morphe_hide_status_bar_ai_hint">Цаг, батерей болон мэдэгдэл бүхий дээд талын системийн мөрийг нуух</string>
   <string name="morphe_hide_status_bar_summary">Системийн төлөвийн мэдэгдлийн зургийг нууна. Түр зуур харахын тулд дээд ирмэгээс доошоо гүйлгээрэй</string>

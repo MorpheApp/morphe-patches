@@ -314,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">ホームフィードの「おすすめ」タブ（「発見」または「探索」と呼ばれる場合もあります）を非表示にします</string>
   <string name="morphe_hide_popular_tab_title">「人気」タブを非表示</string>
   <string name="morphe_hide_popular_tab_summary">ホームフィードの「人気」タブを非表示にします</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">「保存済み」タブを表示</string>
+  <string name="morphe_home_saved_tab_summary">サインイン時に、保存した投稿を開く「保存済み」タブをホームフィードのタブバーに表示します</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">ホームフィードのスワイプを無効にする</string>
   <string name="morphe_disable_home_feed_swipe_summary">横方向へのスワイプではなく、タップのみでホームフィードのタブを切り替えます</string>
@@ -500,6 +503,9 @@ Second \"item\" text"</string>
   <string name="morphe_nsfw_blocked_message">NSFWコンテンツが完全に無効になっているため、このコンテンツは利用できません。</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW 警告ダイアログを削除</string>
   <string name="morphe_remove_nsfw_dialog_summary">subreddit を開いたときに表示される NSFW コンテンツ警告に自動で同意します</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">アプリ内トーストを非表示にする</string>
+  <string name="morphe_hide_in_app_toasts_summary">投稿の保存や画像のダウンロードの確認など、Redditのメッセージを非表示にします</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">停止バナーを非表示</string>
   <string name="morphe_hide_suspension_banner_summary">アカウントが停止または禁止されている間、ホームと受信トレイのバナーを非表示にします。停止状態自体は引き続き適用されます</string>

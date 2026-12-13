@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">مسح رمز QR</string>
   <string name="morphe_music_jam_invalid_invite">أدخل الرمز المكوّن من ثماني أحرف أو الصق رابط دعوة</string>
   <string name="morphe_music_jam_join_your_jam">انضم إلى جلسة Jam الخاصة بك</string>
-  <string name="morphe_music_jam_code_clip">رمز Jam</string>
   <string name="morphe_music_jam_show_qr">عرض رمز QR</string>
   <string name="morphe_music_jam_done">تم</string>
   <string name="morphe_music_jam_invite_title">دعوة الآخرين إلى جلسة Jam الخاصة بك</string>
   <string name="morphe_music_jam_invite_message">امسح الرمز للانضمام وتعديل قائمة الانتظار هذه. يؤدي إنهاء جلسة Jam إلى إلغاء الدعوة</string>
   <string name="morphe_music_jam_copy_link">نسخ الرابط</string>
-  <string name="morphe_music_jam_invitation_clip">دعوة Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">جارٍ إعادة اتصال Jam؛ حاول مرة أخرى بعد قليل</string>
   <string name="morphe_music_jam_added_to_jam">تمت الإضافة إلى Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam غير متاح؛ لم تتم إضافة المقطع.</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">جهاز بث، بدون إعلانات</string>
   <string name="morphe_music_casting_connection_failed">تعذر الاتصال بـ %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">سرعة التشغيل</string>
-  <string name="morphe_music_playback_speed_summary">السرعة المستخدمة لجميع المسارات. عند 100%، تُستخدم سرعة التطبيق، مثل سرعة تشغيل البودكاست</string>
+  <string name="morphe_music_playback_speed_enabled_title">سرعة التشغيل وطبقة الصوت</string>
+  <string name="morphe_music_playback_speed_enabled_summary">يضيف سرعة التشغيل &amp; طبقة الصوت إلى قائمة المشغل. كما يتم فتحه من زر السرعة في البودكاست</string>
+  <string name="morphe_music_playback_speed_sheet_title">سرعة التشغيل &amp; طبقة الصوت</string>
+  <string name="morphe_music_playback_speed_factor_title">سرعة التشغيل</string>
+  <string name="morphe_music_playback_pitch_factor_title">طبقة الصوت</string>
   <string name="morphe_music_playback_speed_change_pitch_title">تغيير درجة الصوت مع السرعة</string>
+  <string name="morphe_music_playback_speed_apply">تطبيق</string>
+  <string name="morphe_music_playback_factor_error">أدخل قيمة من 0.25x إلى 3.00x</string>
+  <string name="morphe_music_playback_factor_default">عند 1.00x يتم استخدام سرعة التطبيق وطبقة الصوت، مثل سرعة تشغيل البودكاست</string>
+  <string name="morphe_music_playback_step_down">تقليل %s</string>
+  <string name="morphe_music_playback_step_up">زيادة %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">يضيف تأثير الفيديو إلى قائمة المشغل أثناء تشغيل الفيديو</string>
   <string name="morphe_music_video_effect_next_video">يظهر التأثير بدءاً من الفيديو التالي</string>
@@ -901,7 +907,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">تعذر تحميل الصورة المختارة</string>
   <string name="morphe_music_lyrics_share_card_cta">بطاقة مشاركة</string>
   <string name="morphe_music_lyrics_copy_text_cta">نسخ النص</string>
-  <string name="morphe_music_lyrics_share_back">العودة إلى اختيار كلمات الأغنية</string>
   <string name="morphe_music_lyrics_share_loading_photo">جارٍ تحميل الصورة...</string>
   <string name="morphe_music_lyrics_share_preparing">جارٍ إنشاء البطاقة...</string>
   <string name="morphe_music_lyrics_share_color_swatch">عينة اللون %s</string>
@@ -925,6 +930,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_import_ttml">استيراد ملف TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">تم استيراد كلمات الأغاني من الملف</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">الملف لا يحتوي على كلمات أغاني بتنسيق TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">تم مسح كلمات الأغاني المستوردة</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">تعذر مسح كلمات الأغاني المستوردة</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">تغيرت الأغنية أثناء استيراد الملف</string>
   <string name="morphe_music_lyrics_saved">محفوظة</string>
   <string name="morphe_music_lyrics_written_by">تأليف: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">قم بتمييز الكلمات والمقاطع اللفظية المتزامنة</string>
@@ -995,6 +1003,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_6">أبيض دافئ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">أسود</string>
   <string name="morphe_music_lyrics_duet_palette">تعديل ألوان الدويتو</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">تمييز ألوان الأصوات الغنائية</string>
   <string name="morphe_music_lyrics_duet_colors_title">ألوان صوت الدويتو</string>
   <string name="morphe_music_lyrics_duet_colors_hint">اضغط على وكيل لتبديل الألوان المحددة مسبقًا. اضغط مطولًا لتعيين لون مخصص</string>
   <string name="morphe_music_lyrics_preview_line_active">سطر كلمات الأغنية الحالي</string>
@@ -1004,6 +1013,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">سطر مترجم في الخلفية أو سطر ثانوي</string>
   <string name="morphe_music_lyrics_mediasession_title">أظهار كلمات \"MediaSession\" في شاشة القفل</string>
   <string name="morphe_music_lyrics_mediasession_summary">يعرض السطر الحالي على شاشة القفل، وAndroid Auto والبلوتوث</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">إظهار كلمات lyricInfo في شاشة القفل</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ينشر كلمات مجهزة بتوقيت في بيانات lyricInfo الوصفية لكلمات شاشة القفل في ColorOS (أنظمة OPPO) والتطبيقات أو الوحدات الأخرى التي تقرأ lyricInfo؛ تتطلب بعض الأنظمة تمكينها لاسم حزمة محدد</string>
   <string name="morphe_music_lyrics_miniplayer_title">إظهار الكلمات في المشغّل المصغّر</string>
   <string name="morphe_music_lyrics_miniplayer_summary">يعرض السطر الحالي في المشغل المصغر، مع تحريك المسار إلى العنوان الفرعي</string>
   <string name="morphe_music_lyrics_player_live_title">إظهار كلمات الأغاني المباشرة أسفل عنوان المسار</string>
@@ -1032,7 +1043,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">للرسوم المتحركة متعددة الأسطر فقط. احتفظ بكل إطار لمدة لا تقل عن الحد الأدنى من الوقت. عند الحد الأقصى، يتم تقديم سطر الفنان حتى لو ظلت كلمات الأغنية كما هي.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">يجب أن يكون الحد الأدنى 0 أو أكبر. يجب أن يكون الحد الأقصى أكبر من 0 وبحد أدنى مساوٍ للحد الأدنى.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">حدود طول السطر</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">حدود سطر الكلمات وسطر الفنان، ووزن الأحرف كاملة العرض</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">حدود أسطر الكلمات والفنان للمشغل المصغر و MediaSession، ووزن الأحرف كاملة العرض</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"حد سطر كلمات الأغاني
 تقسيم الكلمات الطويلة إلى نصفين متوازنين. 0 لتعطيل التقسيم."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"حد أسطر الفنان

@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">透明</string>
   <string name="morphe_navigation_bar_style_entry_4">全く透けない</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">このスタイルは、デバイスや YouTube のバージョンによってはサポートされていない場合があり、レイアウトの問題やクラッシュを引き起こす可能性があります</string>
-  <string name="morphe_navigation_buttons_order_title">ナビゲーション ボタンの順序</string>
-  <string name="morphe_navigation_buttons_order_summary">ボタンをドラッグして、ナビゲーション バー内の順序を変更します</string>
   <string name="morphe_show_search_button_title">検索ボタンを表示</string>
   <string name="morphe_show_settings_button_type_summary">この設定がオンの場合、タップすると Morphe の設定を、長押しすると YouTube の設定を開きます。オフの場合は動作が入れ替わります</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">オーバーレイ ボタン</string>
   <string name="morphe_overlay_buttons_screen_summary">動画プレーヤーの画面を覆うプレーヤー オーバーレイに表示するボタンを設定します</string>
+  <string name="morphe_player_buttons_layout_title">ボタンの位置</string>
+  <string name="morphe_player_buttons_layout_summary">ボタンをドラッグして、プレイヤーの上部または下部に移動します</string>
+  <string name="morphe_player_buttons_layout_empty">ボタンをオンにして位置を選択してください</string>
+  <string name="morphe_player_buttons_layout_overlapping">1行にボタンが多すぎるため、一部が重なっています</string>
+  <string name="morphe_player_buttons_layout_old_style">旧スタイルのボタンは移動できません</string>
+  <string name="morphe_player_buttons_layout_move_left">左に移動</string>
+  <string name="morphe_player_buttons_layout_move_right">右に移動</string>
   <string name="morphe_hide_autoplay_button_title">自動再生ボタンを非表示</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">字幕ボタンを非表示</string>
@@ -1951,8 +1956,6 @@ Automotive レイアウト
   <string name="morphe_change_start_page_entry_your_clips">クリップ</string>
   <string name="morphe_change_start_page_entry_your_videos">自分の動画</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">ステータスバーが上部のバーを覆っている問題を修正</string>
-  <string name="morphe_fix_status_bar_layout_summary">ステータスバーのレイアウトを統一し、上部のバーが覆われないようにして、プレイヤーの上に空白ができないようにします。アプリがクラッシュしたり、上部のバーの表示がおかしい場合は、これをオフにしてください</string>
   <string name="morphe_hide_status_bar_title">ステータスバーを非表示</string>
   <string name="morphe_hide_status_bar_ai_hint">時計、バッテリー、通知が表示される上部のシステムバーを非表示にします</string>
   <string name="morphe_hide_status_bar_summary">システムのステータスバーを非表示にします。上端から下にスワイプすると、一時的に表示できます</string>

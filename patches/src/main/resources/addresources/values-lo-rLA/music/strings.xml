@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">ສະແກນ QR</string>
   <string name="morphe_music_jam_invalid_invite">ປ້ອນລະຫັດແປດຕົວອັກສອນ ຫຼື ວາງຄຳເຊີນ</string>
   <string name="morphe_music_jam_join_your_jam">ເຂົ້າຮ່ວມ Jam ຂອງທ່ານ</string>
-  <string name="morphe_music_jam_code_clip">ລະຫັດ Jam</string>
   <string name="morphe_music_jam_show_qr">ສະແດງ QR</string>
   <string name="morphe_music_jam_done">ສຳເລັດ</string>
   <string name="morphe_music_jam_invite_title">ເຊີນເຂົ້າຮ່ວມ Jam ຂອງທ່ານ</string>
   <string name="morphe_music_jam_invite_message">ສະແກນເພື່ອເຂົ້າຮ່ວມ ແລະ ແກ້ໄຂລາຍການຄິວນີ້. ການສິ້ນສຸດການ Jam ຈະຍົກເລີກຄຳເຊີນ</string>
   <string name="morphe_music_jam_copy_link">ຄັດລອກລິ້ງ</string>
-  <string name="morphe_music_jam_invitation_clip">ຄຳເຊີນ Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam ກຳລັງເຊື່ອມຕໍ່ຄືນ; ກະລຸນາລອງໃໝ່ໃນອີກສັກຄາວ</string>
   <string name="morphe_music_jam_added_to_jam">ເພີ່ມເຂົ້າໃນ Jam ແລ້ວ</string>
   <string name="morphe_music_jam_unavailable_toast">Jam ບໍ່ສາມາດນຳໃຊ້ໄດ້; ແທຣັກບໍ່ຖືກເພີ່ມເຂົ້າ</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">ອຸປະກອນ Cast, ບໍ່ມີໂຄສະນາ</string>
   <string name="morphe_music_casting_connection_failed">ບໍ່ສາມາດເຊື່ອມຕໍ່ກັບ %s ໄດ້</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">ຄວາມໄວໃນການຫຼິ້ນ</string>
-  <string name="morphe_music_playback_speed_summary">ຄວາມໄວທີ່ໃຊ້ສຳລັບທຸກແທຣັກ. ທີ່ 100% ຈະໃຊ້ຄວາມໄວຂອງແອັບ, ເຊັ່ນ ຄວາມໄວໃນການຫຼິ້ນພອດແຄສ</string>
+  <string name="morphe_music_playback_speed_enabled_title">ຄວາມໄວໃນການຫຼິ້ນ ແລະ ລະດັບສຽງ</string>
+  <string name="morphe_music_playback_speed_enabled_summary">ເພີ່ມຄວາມໄວໃນການຫຼິ້ນ &amp; ລະດັບສຽງ ໄປยังເມນູຂອງເຄື່ອງຫຼິ້ນ. ມັນຍັງສາມາດເປີດໄດ້ຈາກປຸ່ມຄວາມໄວຂອງພອດແຄສ</string>
+  <string name="morphe_music_playback_speed_sheet_title">ຄວາມໄວໃນການຫຼິ້ນ &amp; ລະດັບສຽງ</string>
+  <string name="morphe_music_playback_speed_factor_title">ຄວາມໄວໃນການຫຼິ້ນ</string>
+  <string name="morphe_music_playback_pitch_factor_title">ລະດັບສຽງ</string>
   <string name="morphe_music_playback_speed_change_pitch_title">ປ່ຽນລະດັບສຽງຕາມຄວາມໄວ</string>
+  <string name="morphe_music_playback_speed_apply">ນຳໃຊ້</string>
+  <string name="morphe_music_playback_factor_error">ປ້ອນຄ່າລະຫວ່າງ 0.25x ຫາ 3.00x</string>
+  <string name="morphe_music_playback_factor_default">ທີ່ 1.00x ຈະໃຊ້ຄວາມໄວ ແລະ ລະດັບສຽງຂອງແອັບ, ເຊັ່ນ: ຄວາມໄວໃນການຫຼິ້ນພອດແຄສ</string>
+  <string name="morphe_music_playback_step_down">ຫຼຸດ %s</string>
+  <string name="morphe_music_playback_step_up">ເພີ່ມ %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">ເພີ່ມເອັບເຟັກວິດີໂອລົງໃນເມນູເຄື່ອງຫຼິ້ນໃນຂະນະທີ່ວິດີໂອກຳລັງຫຼິ້ນ</string>
   <string name="morphe_music_video_effect_next_video">ເອັບເຟັກຈະສະແດງตั้งแต่ວິດີໂອຖັດໄປ</string>
@@ -883,7 +889,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">ບໍ່ສາມາດໂຫຼດຮູບພາບທີ່ເລືອກໄດ້</string>
   <string name="morphe_music_lyrics_share_card_cta">ແຊຣ໌ບັດ</string>
   <string name="morphe_music_lyrics_copy_text_cta">ຄັດລອກຂໍ້ຄວາມ</string>
-  <string name="morphe_music_lyrics_share_back">ກັບຄືນໄປທີ່ການເລືອກເນື້ອເພງ</string>
   <string name="morphe_music_lyrics_share_loading_photo">ກຳລັງໂຫຼດຮູບພາບ...</string>
   <string name="morphe_music_lyrics_share_preparing">ກຳລັງສ້າງບັດ...</string>
   <string name="morphe_music_lyrics_share_color_swatch">ຕົວຢ່າງສີ %s</string>
@@ -907,6 +912,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_import_ttml">ນຳເຂົ້າໄຟລ໌ TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">ນຳເຂົ້າເນື້ອເພງຈາກໄຟລ໌ສຳເລັດແລ້ວ</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">ໄຟລ໌ນີ້ບໍ່ມີເນື້ອເພງ TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">ລ້າງເນື້ອເພງທີ່ນຳເຂົ້າມາແລ້ວ</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">ບໍ່ສາມາດລ້າງເນື້ອເພງທີ່ນຳເຂົ້າມາໄດ້</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">ເພງໄດ້ປ່ຽນແປງໃນຂະນະທີ່ກຳລັງນຳເຂົ້າໄຟລ໌</string>
   <string name="morphe_music_lyrics_saved">ບັນທຶກແລ້ວ</string>
   <string name="morphe_music_lyrics_written_by">ຂຽນໂດຍ: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">ເນັ້ນຄຳສັບ ຫຼື ພະຍາງທີ່ຊິງຄ໌ແລ້ວ</string>
@@ -977,6 +985,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_6">ສີຂາວອົບອຸ່ນ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ສີດຳ</string>
   <string name="morphe_music_lyrics_duet_palette">ແກ້ໄຂສີຂອງການຮ້ອງປະສົມ</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">ແຍກສີຂອງສຽງຮ້ອງ</string>
   <string name="morphe_music_lyrics_duet_colors_title">ສີສຽງຮ້ອງແບບຮ້ອງຄູ່</string>
   <string name="morphe_music_lyrics_duet_colors_hint">ແຕະທີ່ຕົວຕົນເພື່ອປ່ຽນສີທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ. ກົດຄ້າງໄວ້ເພື່ອຕັ້ງສີທີ່ກຳນົດເອງ</string>
   <string name="morphe_music_lyrics_preview_line_active">ແຖວເນື້ອເພງປັດຈຸບັນ</string>
@@ -986,6 +995,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">ແຖວທີ່ຖືກແປ ຫຼື ແຖວສຳຮອງພື້ນຫຼັງ</string>
   <string name="morphe_music_lyrics_mediasession_title">ສະແດງເນື້ອເພງ MediaSession ຢູ່ໃນໜ້າຈໍລັອກ</string>
   <string name="morphe_music_lyrics_mediasession_summary">ສະແດງແຖວປັດຈຸບັນໃນໜ້າຈໍລັອກ, Android Auto ແລະ Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">ສະແດງເນື້ອເພງ lyricInfo ໃນໜ້າຈໍລັອກ</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ເຜີຍແຜ່ເນື້ອເພງຕາມເວລາໃນ metadata ຂອງ lyricInfo ສຳລັບເນື້ອເພງໃນໜ້າຈໍລັອກຂອງ ColorOS (ລະບົບ OPPO) ແລະ ແອັບ ຫຼື મોດູນອື່ນໆ ທີ່ອ່ານ lyricInfo; ບາງລະບົບຕ້ອງເປີດໃຊ້ງານສຳລັບຊື່ package ສະເພາະ</string>
   <string name="morphe_music_lyrics_miniplayer_title">ສະແດງເນື້ອເພງໃນ Miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">ສະແດງແຖວປັດຈຸບັນໃນເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ, ໂດຍຍ້າຍຊື່ເພງໄປໄວ້ທີ່ຄຳບັນຍາຍຍ່ອຍ</string>
   <string name="morphe_music_lyrics_player_live_title">ສະແດງເນື້ອເພງສົດລຸ່ມຊື່ເພງ</string>
@@ -1014,7 +1025,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">ສຳລັບການເຄື່ອນໄຫວແບບຫຼາຍແຖວເທົ່ານັ້ນ. ຮັກສາແຕ່ລະເຟຣມໄວ້ຢ່າງໜ້ອຍຕາມເວລາຕ່ຳສຸດ. ໃນເວລາສູງສຸດ, ໃຫ້ເລື່ອນແຖວສິລະປິນຕໍ່ໄປ ເຖິງແມ່ນວ່າເນື້ອເພງຈະຍັງຄືເກົ່າ.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">ຄ່າຕ່ຳສຸດຕ້ອງເປັນ 0 ຫຼື ຫຼາຍກວ່າ. ຄ່າສູງສຸດຕ້ອງຫຼາຍກວ່າ 0 ແລະ ຢ່າງໜ້ອຍຕ້ອງເທົ່າກັບຄ່າຕ່ຳສຸດ.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">ຂີດຈຳກັດຄວາມຍາວຂອງແຖວ</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">ຂີດຈຳກັດແຖວຂອງເນື້ອເພງ ແລະ ສິລະປິນ, ແລະ ນ້ຳໜັກຂອງຕົວອັກສອນຄວາມກວ້າງເຕັມ</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">ຂີດຈຳກັດແຖວຂອງເນື້ອເພງ ແລະ ສິລະປິນ ສຳລັບເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ ແລະ MediaSession, ແລະ ນ້ຳໜັກຂອງຕົວອັກສອນຄວາມກວ້າງເຕັມ</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"ຂີດຈຳກັດແຖວຂອງເນື້ອເພງ
 ແບ່ງເນື້ອເພງທີ່ຍາວເກີນໄປໃຫ້ເປັນສອງສ່ວນທີ່ສົມດຸນ. 0 ແມ່ນປິດການແບ່ງ."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"ຂີດຈຳກັດແຖວຂອງສິລະປິນ

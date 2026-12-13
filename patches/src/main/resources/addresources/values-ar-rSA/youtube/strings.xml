@@ -693,8 +693,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">شفاف</string>
   <string name="morphe_navigation_bar_style_entry_4">معتم</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">قد لا يكون هذا النمط مدعومًا من قبل جهازك أو إصدار YouTube، ويمكن أن يتسبب في مشكلات في التخطيط أو توقف التطبيق عن العمل</string>
-  <string name="morphe_navigation_buttons_order_title">ترتيب أزرار التنقل</string>
-  <string name="morphe_navigation_buttons_order_summary">اسحب الأزرار لتغيير ترتيبها في شريط التنقل</string>
   <string name="morphe_show_search_button_title">عرض زر البحث</string>
   <string name="morphe_show_settings_button_type_summary">عند التفعيل، يفتح النقر إعدادات Morphe، ويفتح الضغط المطوّل إعدادات YouTube، قم بتعطيله للتبديل بينهما</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -709,6 +707,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">أزرار الواجهة</string>
   <string name="morphe_overlay_buttons_screen_summary">اختر الأزرار التي تظهر فوق مشغل الفيديو</string>
+  <string name="morphe_player_buttons_layout_title">مواضع الأزرار</string>
+  <string name="morphe_player_buttons_layout_summary">اسحب الأزرار لنقلها إلى أعلى أو أسفل المشغل</string>
+  <string name="morphe_player_buttons_layout_empty">قم بتفعيل الزر لاختيار موضعه</string>
+  <string name="morphe_player_buttons_layout_overlapping">هناك الكثير من الأزرار في صف واحد، وبعضها يتداخل</string>
+  <string name="morphe_player_buttons_layout_old_style">لا يمكن نقل الأزرار ذات النمط القديم</string>
+  <string name="morphe_player_buttons_layout_move_left">تحريك لليسار</string>
+  <string name="morphe_player_buttons_layout_move_right">تحريك لليمين</string>
   <string name="morphe_hide_autoplay_button_title">إخفاء زر التشغيل التلقائي</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">إخفاء زر الترجمة</string>
@@ -1952,8 +1957,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">فيديوهاتك</string>
   <string name="morphe_change_start_page_entry_your_videos">فيديوهاتك</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">إصلاح شريط الحالة بحيث لا يغطي الشريط العلوي</string>
-  <string name="morphe_fix_status_bar_layout_summary">يحافظ على تخطيط شريط الحالة بشكل متسق، بحيث لا يغطي الأشرطة العلوية ولا يترك مساحة فارغة فوق المشغل. قم بإيقاف تشغيل هذا إذا تعطل التطبيق أو ظهرت الأشرطة العلوية بشكل خاطئ</string>
   <string name="morphe_hide_status_bar_title">إخفاء شريط الحالة</string>
   <string name="morphe_hide_status_bar_ai_hint">إخفاء شريط النظام في الأعلى الذي يحتوي على الساعة والبطارية والإشعارات</string>
   <string name="morphe_hide_status_bar_summary">يخفي شريط حالة النظام. اسحب لأسفل من الحافة العلوية لإظهاره للحظة</string>

@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR унших</string>
   <string name="morphe_music_jam_invalid_invite">Найман тэмдэгттэй код оруулна уу эсвэл урилгыг хуулж тавина уу</string>
   <string name="morphe_music_jam_join_your_jam">Jam-д нэгдэх</string>
-  <string name="morphe_music_jam_code_clip">Jam код</string>
   <string name="morphe_music_jam_show_qr">QR кодыг харуулах</string>
   <string name="morphe_music_jam_done">Дууссан</string>
   <string name="morphe_music_jam_invite_title">Jam-даа урих</string>
   <string name="morphe_music_jam_invite_message">Энэ дарааллад нэгдэж засварлахын тулд скан хийнэ үү. Jam-ыг зогсоовол урилга хүчингүй болно</string>
   <string name="morphe_music_jam_copy_link">Холбоосыг хуулах</string>
-  <string name="morphe_music_jam_invitation_clip">Jam урилга</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam-ыг дахин холбож байна; түр хугацааны дараа дахин оролдоно уу</string>
   <string name="morphe_music_jam_added_to_jam">Jam-д нэмэгдлээ</string>
   <string name="morphe_music_jam_unavailable_toast">Jam-ыг ашиглах боломжгүй; трекийг нэмж чадсангүй</string>
@@ -266,9 +264,17 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_casting_cast_device">Cast төхөөрөмж, зар сурталчилгаагүй</string>
   <string name="morphe_music_casting_connection_failed">%s-тэй холбогдож чадсангүй</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Тоглуулах хурд</string>
-  <string name="morphe_music_playback_speed_summary">Бүх трект ашиглагдах хурд. 100% дээр аппликейшны хурд, жишээ нь подкаст тоглуулах хурдыг ашиглана</string>
+  <string name="morphe_music_playback_speed_enabled_title">Тоглуулах хурд болон өнгө</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Тоглуулагчийн цэсэнд Тоглуулах хурд &amp; өнгө-г нэмнэ. Мөн подкастуудын хурдны товчлуураас нээгдэнэ</string>
+  <string name="morphe_music_playback_speed_sheet_title">Тоглуулах хурд &amp; өнгө</string>
+  <string name="morphe_music_playback_speed_factor_title">Тоглуулах хурд</string>
+  <string name="morphe_music_playback_pitch_factor_title">Өнгө</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Хурдтай хамт өнгийг өөрчлөх</string>
+  <string name="morphe_music_playback_speed_apply">Хэрэглэх</string>
+  <string name="morphe_music_playback_factor_error">0.25x-оос 3.00x хүртэлх утга оруулна уу</string>
+  <string name="morphe_music_playback_factor_default">1.00x дээр аппликейшний хурд болон өнгө ашиглагддаг, жишээлбэл подкаст тоглуулах хурд</string>
+  <string name="morphe_music_playback_step_down">%s-ийг бууруулах</string>
+  <string name="morphe_music_playback_step_up">%s-ийг нэмэгдүүлэх</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Видео тоглон байгаа үед тоглуулагчийн цэсэнд видео эффект нэмнэ</string>
   <string name="morphe_music_video_effect_next_video">Эффект дараагийн видеоноос эхлэн харагдана</string>
@@ -901,7 +907,6 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_share_photo_failed">Сонгосон зургийг ачаалж чадсангүй</string>
   <string name="morphe_music_lyrics_share_card_cta">Картыг хуваалцах</string>
   <string name="morphe_music_lyrics_copy_text_cta">Текстийг хуулах</string>
-  <string name="morphe_music_lyrics_share_back">Дууны үг сонгох хэсэг рүү буцах</string>
   <string name="morphe_music_lyrics_share_loading_photo">Зураг ачаалж байна...</string>
   <string name="morphe_music_lyrics_share_preparing">Карт үүсгэж байна...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Өнгөний дээж %s</string>
@@ -925,6 +930,9 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_import_ttml">TTML файл импортлох</string>
   <string name="morphe_music_lyrics_import_ttml_success">Файлаас дууны үгийг импортлолоо</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Файлд TTML дууны үг байхгүй байна</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Импорт хийсэн дууны үг арилгалаа</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Импорт хийсэн дууны үгийг арилгаж чадсангүй</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Файлыг импортлох явцад дуу өөрчлөгдлөө</string>
   <string name="morphe_music_lyrics_saved">Хадгалагдсан</string>
   <string name="morphe_music_lyrics_written_by">Зохиолч: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Цаг хугацааны синхрончлолтой үг эсвэл үеийг тодруулах</string>
@@ -995,6 +1003,7 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_text_color_preset_6">Дулаан цагаан</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Хар</string>
   <string name="morphe_music_lyrics_duet_palette">Дуэт өнгөнүүдийг засах</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Дуучин бүрийн өнгийг ялгах</string>
   <string name="morphe_music_lyrics_duet_colors_title">Дуэтийн хоолойны өнгө</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Урьдчилан тохируулсан өнгө рүү шилжүүлэхийн тулд агент дээр товшоорой. Өөрийн өнгийг тохируулахын тулд удаан дарна уу</string>
   <string name="morphe_music_lyrics_preview_line_active">Одоогийн дууны мөр</string>
@@ -1004,6 +1013,8 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_preview_line_background_translation">Арын орчуулга эсвэл туслах мөр</string>
   <string name="morphe_music_lyrics_mediasession_title">Түгжээний дэлгэц дээр MediaSession-ий дууны үгийг харуулах</string>
   <string name="morphe_music_lyrics_mediasession_summary">Түгжээтэй дэлгэц, Android Auto болон Bluetooth дээр одоогийн мөрийг харуулна</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Түгжээний дэлгэц дээр lyricInfo дууны үгийг харуулах</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO системүүд)-ийн түгжээний дэлгэцийн дууны үг болон lyricInfo-г уншдаг бусад апп, модулиудад зориулж lyricInfo мета өгөгдөлд хугацаагаар тохируулсан дууны үгийг нийтэлнэ; зарим системүүдэд үүнийг тодорхой багцын нэрээр идэвхжүүлэх шаардлагатай байдаг</string>
   <string name="morphe_music_lyrics_miniplayer_title">Мини-тоглуулагчийн дууны үгийг харуулах</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Мини-плейер дээр одоогийн мөрийг харуулна, трек нь дэд гарчиг руу шилжинэ</string>
   <string name="morphe_music_lyrics_player_live_title">Дууны нэрний доор шууд дууны үгийг харуулах</string>
@@ -1032,7 +1043,7 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Зөвхөн олон мөр бүхий хөдөлгөөнд зориулсан. Фрэйм бүрийг хамгийн багадаа заасан хугацаагаар харуулах. Хамгийн их хугацаандаа хүрмэгц дууны үг хэвээр байсан ч уран бүтээгчийн мөрийг урагшлуулах.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Хамгийн бага утга нь 0 эсвэл түүнээс их байх ёстой. Хамгийн их утга нь 0-ээс их бөгөөд хамгийн бага утгаас багагүй байх ёстой.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Мөрний уртын хязгаар</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Дууны үг болон уран бүтээлчийн мөрний хязгаар, мөн бүтэн өргөн тэмдэгтийн жин</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Мини-тоглуулагч болон MediaSession-ийн дууны үг, уран бүтээлчийн мөрийн хязгаарлалт болон бүтэн өргөн тэмдэгтийн жин</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Дууны үгний мөрний хязгаар
 Урт дууны үгийг тэнцвэртэй хоёр хувааж зааглана. 0 нь хуваах үйлдлийг идэвхгүй болгоно."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Уран бүтээлчийн мөрний хязгаар

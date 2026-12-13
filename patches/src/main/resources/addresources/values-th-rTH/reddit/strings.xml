@@ -314,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">ซ่อนแท็บ \'สำหรับคุณ\' ของฟีดหน้าหลัก ซึ่งอาจใช้ชื่อว่า \'ค้นพบ\' หรือ \'สำรวจ\' ได้เช่นกัน</string>
   <string name="morphe_hide_popular_tab_title">ซ่อนแท็บยอดนิยม</string>
   <string name="morphe_hide_popular_tab_summary">ซ่อนแท็บยอดนิยมของฟีดหน้าแรก</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">แสดงแท็บที่บันทึกไว้</string>
+  <string name="morphe_home_saved_tab_summary">แสดงแท็บที่บันทึกไว้ในแถบแท็บของฟีดหน้าหลัก ซึ่งจะเปิดโพสต์ที่คุณบันทึกไว้เมื่อลงชื่อเข้าใช้</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">ปิดใช้งานการปัดฟีดหน้าแรก</string>
   <string name="morphe_disable_home_feed_swipe_summary">สลับแท็บฟีดหน้าแรกโดยการแตะเท่านั้น ไม่ใช่การปัดไปทางด้านข้าง</string>
@@ -500,6 +503,9 @@ Second \"item\" text"</string>
   <string name="morphe_nsfw_blocked_message">ไม่สามารถแสดงเนื้อหานี้ได้เนื่องจากเนื้อหา NSFW ถูกปิดใช้งานอย่างถาวร</string>
   <string name="morphe_remove_nsfw_dialog_title">นำกล่องโต้ตอบคำเตือน NSFW ออก</string>
   <string name="morphe_remove_nsfw_dialog_summary">ยอมรับคำเตือนเนื้อหา NSFW โดยอัตโนมัติเมื่อเข้าชม subreddit</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">ซ่อนการแจ้งเตือน toast ในแอป</string>
+  <string name="morphe_hide_in_app_toasts_summary">ซ่อนข้อความของ Reddit เช่น การยืนยันการบันทึกโพสต์หรือการดาวน์โหลดรูปภาพ</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">ซ่อนแบนเนอร์การระงับบัญชี</string>
   <string name="morphe_hide_suspension_banner_summary">ซ่อนแบนเนอร์ในหน้าหลักและกล่องข้อความขณะที่บัญชีของคุณถูกระงับหรือถูกแบน โดยที่การระงับบัญชียังคงมีผลอยู่</string>

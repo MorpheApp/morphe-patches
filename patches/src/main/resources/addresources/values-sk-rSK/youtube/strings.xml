@@ -692,8 +692,6 @@ Ak chcete pristúpiť k Nastaveniam, povollte tlačidlo Nastavenia cez Navigáci
   <string name="morphe_navigation_bar_style_entry_3">Priehľadný</string>
   <string name="morphe_navigation_bar_style_entry_4">Nepriehľadný</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Tento štýl nemusí byť podporovaný vaším zariadením alebo verziou YouTube, čo môže spôsobiť problémy s rozložením alebo pády</string>
-  <string name="morphe_navigation_buttons_order_title">Poradie navigačných tlačidiel</string>
-  <string name="morphe_navigation_buttons_order_summary">Ťahajte tlačidlá, aby ste zmenili ich poradie v navigačnom paneli</string>
   <string name="morphe_show_search_button_title">Zobraziť tlačidlo Hľadať</string>
   <string name="morphe_show_settings_button_type_summary">Keď je táto možnosť zapnutá, klepnutie otvorí nastavenia Morphe a dlhé stlačenie otvorí nastavenia YouTube; vypnite pre prepnutie</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Ak chcete pristúpiť k Nastaveniam, povollte tlačidlo Nastavenia cez Navigáci
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Tlačidlá prekryvu</string>
   <string name="morphe_overlay_buttons_screen_summary">Vyberte si, ktoré tlačidlá sa zobrazia nad prehrávačom videa</string>
+  <string name="morphe_player_buttons_layout_title">Pozície tlačidiel</string>
+  <string name="morphe_player_buttons_layout_summary">Tlačidlá môžete presunúť na hornú alebo dolnú časť prehrávača</string>
+  <string name="morphe_player_buttons_layout_empty">Zapnite tlačidlo, aby ste si mohli vybrať jeho pozíciu</string>
+  <string name="morphe_player_buttons_layout_overlapping">V jednom riadku je príliš veľa tlačidiel, niektoré z nich sa prekrývajú</string>
+  <string name="morphe_player_buttons_layout_old_style">Tlačidlá starého štýlu sa nedajú presunúť</string>
+  <string name="morphe_player_buttons_layout_move_left">Posun doľava</string>
+  <string name="morphe_player_buttons_layout_move_right">Posun doprava</string>
   <string name="morphe_hide_autoplay_button_title">Skryť tlačidlo automatického prehrávania</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Skryť tlačidlo Titulky</string>
@@ -1951,8 +1956,6 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_change_start_page_entry_your_clips">Vaše videá</string>
   <string name="morphe_change_start_page_entry_your_videos">Vaše videá</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Opraviť stavový riadok, ktorý zakrýva horné panely</string>
-  <string name="morphe_fix_status_bar_layout_summary">Udržuje konzistentné rozloženie stavového riadka, takže nezakrýva horné panely a nenecháva prázdny priestor nad prehrávačom. Toto vypnite, ak sa aplikácia zrúti alebo horné panely vyzerajú nesprávne</string>
   <string name="morphe_hide_status_bar_title">Skryť stavový riadok</string>
   <string name="morphe_hide_status_bar_ai_hint">Skryte systémový panel v hornej časti s hodinami, batériou a oznámeniami</string>
   <string name="morphe_hide_status_bar_summary">Skryje systémový stavový riadok. Potiahnite prstom nadol z horného okraja, aby sa na chvíľu zobrazil</string>

@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">สแกน QR</string>
   <string name="morphe_music_jam_invalid_invite">ป้อนรหัสแปดตัวอักษรหรือวางคำเชิญ</string>
   <string name="morphe_music_jam_join_your_jam">เข้าร่วม Jam ของคุณ</string>
-  <string name="morphe_music_jam_code_clip">รหัส Jam</string>
   <string name="morphe_music_jam_show_qr">แสดง QR</string>
   <string name="morphe_music_jam_done">เสร็จสิ้น</string>
   <string name="morphe_music_jam_invite_title">เชิญเข้าร่วม Jam ของคุณ</string>
   <string name="morphe_music_jam_invite_message">สแกนเพื่อเข้าร่วมและแก้ไขคิวนี้ การจบ Jam จะยกเลิกคำเชิญ</string>
   <string name="morphe_music_jam_copy_link">คัดลอกลิงก์</string>
-  <string name="morphe_music_jam_invitation_clip">คำเชิญ Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam กำลังเชื่อมต่อใหม่ โปรดลองอีกครั้งในอีกสักครู่</string>
   <string name="morphe_music_jam_added_to_jam">เพิ่มใน Jam แล้ว</string>
   <string name="morphe_music_jam_unavailable_toast">Jam ไม่พร้อมใช้งาน จึงไม่ได้เพิ่มเพลงนี้</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">อุปกรณ์แคสต์, ไม่มีโฆษณา</string>
   <string name="morphe_music_casting_connection_failed">ไม่สามารถเชื่อมต่อกับ %s ได้</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">ความเร็วในการเล่น</string>
-  <string name="morphe_music_playback_speed_summary">ความเร็วที่ใช้สำหรับทุกแทร็ก ที่ 100% จะใช้ความเร็วของแอป เช่น ความเร็วในการเล่นพอดแคสต์</string>
+  <string name="morphe_music_playback_speed_enabled_title">ความเร็วและระดับเสียงในการเล่น</string>
+  <string name="morphe_music_playback_speed_enabled_summary">เพิ่มความเร็ว &amp; ระดับเสียงในการเล่นในเมนูผู้เล่น และจะเปิดขึ้นจากปุ่มความเร็วของพอดแคสต์ด้วย</string>
+  <string name="morphe_music_playback_speed_sheet_title">ความเร็ว &amp; ระดับเสียงในการเล่น</string>
+  <string name="morphe_music_playback_speed_factor_title">ความเร็วในการเล่น</string>
+  <string name="morphe_music_playback_pitch_factor_title">ระดับเสียง</string>
   <string name="morphe_music_playback_speed_change_pitch_title">เปลี่ยนระดับเสียงตามความเร็ว</string>
+  <string name="morphe_music_playback_speed_apply">นำไปใช้</string>
+  <string name="morphe_music_playback_factor_error">กรุณาใส่ค่าตั้งแต่ 0.25x ถึง 3.00x</string>
+  <string name="morphe_music_playback_factor_default">ที่ค่า 1.00x จะใช้ความเร็วและระดับเสียงของแอป เช่น ความเร็วในการเล่นพอดแคสต์</string>
+  <string name="morphe_music_playback_step_down">ลด %s</string>
+  <string name="morphe_music_playback_step_up">เพิ่ม %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">เพิ่มเอฟเฟกต์วิดีโอลงในเมนูเครื่องเล่นขณะที่วิดีโอกำลังเล่น</string>
   <string name="morphe_music_video_effect_next_video">เอฟเฟกต์จะแสดงตั้งแต่ในวิดีโอถัดไป</string>
@@ -901,7 +907,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">ไม่สามารถโหลดรูปภาพที่เลือกได้</string>
   <string name="morphe_music_lyrics_share_card_cta">แชร์การ์ด</string>
   <string name="morphe_music_lyrics_copy_text_cta">คัดลอกข้อความ</string>
-  <string name="morphe_music_lyrics_share_back">กลับไปยังการเลือกเนื้อเพลง</string>
   <string name="morphe_music_lyrics_share_loading_photo">กำลังโหลดรูปภาพ...</string>
   <string name="morphe_music_lyrics_share_preparing">กำลังสร้างการ์ด...</string>
   <string name="morphe_music_lyrics_share_color_swatch">แถบสี %s</string>
@@ -925,6 +930,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_import_ttml">นำเข้าไฟล์ TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">นำเข้าเนื้อเพลงจากไฟล์แล้ว</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">ไฟล์นี้ไม่มีเนื้อเพลง TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">ล้างเนื้อเพลงที่นำเข้าแล้ว</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">ไม่สามารถล้างเนื้อเพลงที่นำเข้าได้</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">เพลงเปลี่ยนไปในขณะที่กำลังนำเข้าไฟล์</string>
   <string name="morphe_music_lyrics_saved">บันทึกแล้ว</string>
   <string name="morphe_music_lyrics_written_by">เขียนโดย: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">ไฮไลต์คำหรือพยางค์ที่ซิงก์</string>
@@ -995,6 +1003,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_6">สีขาววอร์มไวท์</string>
   <string name="morphe_music_lyrics_text_color_preset_7">สีดำ</string>
   <string name="morphe_music_lyrics_duet_palette">แก้ไขสีสำหรับการร้องคู่</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">แยกแยะสีของเสียงร้อง</string>
   <string name="morphe_music_lyrics_duet_colors_title">สีเสียงร้องสำหรับการร้องคู่</string>
   <string name="morphe_music_lyrics_duet_colors_hint">แตะที่ตัวแทนเพื่อเปลี่ยนสีที่ตั้งค่าไว้ กดค้างเพื่อตั้งค่าสีที่กำหนดเอง</string>
   <string name="morphe_music_lyrics_preview_line_active">บรรทัดเนื้อเพลงปัจจุบัน</string>
@@ -1004,6 +1013,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">บรรทัดแปลพื้นหลังหรือบรรทัดรอง</string>
   <string name="morphe_music_lyrics_mediasession_title">แสดงเนื้อเพลง MediaSession บนหน้าจอล็อก</string>
   <string name="morphe_music_lyrics_mediasession_summary">แสดงบรรทัดปัจจุบันบนหน้าจอล็อก, Android Auto และ Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">แสดงเนื้อเพลง lyricInfo บนหน้าจอล็อก</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">เผยแพร่เนื้อเพลงแบบกำหนดเวลาในเมทาดาตา lyricInfo สำหรับเนื้อเพลงบนหน้าจอล็อกของ ColorOS (ระบบ OPPO) และแอปหรือโมดูลอื่นๆ ที่อ่าน lyricInfo โดยบางระบบจำเป็นต้องเปิดใช้งานสำหรับชื่อแพ็กเกจที่ระบุ</string>
   <string name="morphe_music_lyrics_miniplayer_title">แสดงเนื้อเพลงในมินิเพลเยอร์</string>
   <string name="morphe_music_lyrics_miniplayer_summary">แสดงบรรทัดปัจจุบันในมินิเพลเยอร์ โดยย้ายแทร็กไปยังส่วนบรรยาย</string>
   <string name="morphe_music_lyrics_player_live_title">แสดงเนื้อเพลงแบบเรียลไทม์ใต้ชื่อแทร็ก</string>
@@ -1032,7 +1043,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">สำหรับแอนิเมชันแบบหลายบรรทัดเท่านั้น ให้แสดงแต่ละเฟรมไว้อย่างน้อยตามเวลาขั้นต่ำ และเมื่อถึงเวลาสูงสุด ให้เลื่อนบรรทัดศิลปินต่อไปแม้ว่าเนื้อเพลงจะยังคงเดิม</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">ค่าขั้นต่ำต้องเป็น 0 หรือมากกว่า ค่าสูงสุดต้องมากกว่า 0 และไม่น้อยกว่าค่าขั้นต่ำ</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">ขีดจำกัดความยาวบรรทัด</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">ขีดจำกัดบรรทัดเนื้อเพลงและศิลปิน และน้ำหนักของตัวอักษรแบบเต็มความกว้าง</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">ขีดจำกัดบรรทัดของเนื้อเพลงและศิลปินสำหรับ Miniplayer และ MediaSession รวมถึงน้ำหนักของตัวอักษรความกว้างเต็ม</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"ขีดจำกัดบรรทัดเนื้อเพลง
 แบ่งเนื้อเพลงที่ยาวเกินไปให้เป็นสองส่วนที่สมดุล กำหนดเป็น 0 เพื่อปิดการแบ่งบรรทัด"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"ขีดจำกัดบรรทัดของศิลปิน

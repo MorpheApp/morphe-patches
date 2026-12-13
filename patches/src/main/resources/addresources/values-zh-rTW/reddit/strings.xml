@@ -314,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">隱藏主饋送的「為你推薦」分頁，該分頁也可能被命名為「探索」或「發現」</string>
   <string name="morphe_hide_popular_tab_title">隱藏「熱門」分頁</string>
   <string name="morphe_hide_popular_tab_summary">隱藏首頁動態消息的「熱門」分頁</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">顯示「已儲存」分頁</string>
+  <string name="morphe_home_saved_tab_summary">登入後，在首頁內容饋送的分頁欄中顯示「已儲存」分頁，點擊可開啟您儲存的貼文</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">停用首頁動態消息滑動</string>
   <string name="morphe_disable_home_feed_swipe_summary">僅透過點擊來切換首頁動態消息分頁，而非透過左右滑動</string>
@@ -500,6 +503,9 @@ Second \"item\" text"</string>
   <string name="morphe_nsfw_blocked_message">由於 NSFW 內容已永久停用，因此無法顯示此內容。</string>
   <string name="morphe_remove_nsfw_dialog_title">移除 NSFW 警告對話框</string>
   <string name="morphe_remove_nsfw_dialog_summary">在造訪 subreddit 時，自動接受 NSFW 內容警告</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">隱藏應用程式內快顯通知</string>
+  <string name="morphe_hide_in_app_toasts_summary">隱藏 Reddit 訊息，例如儲存貼文或下載圖片的確認通知</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">隱藏停權橫幅</string>
   <string name="morphe_hide_suspension_banner_summary">當您的帳號被停權或封禁時，隱藏主頁和收件箱中的橫幅。停權狀態本身仍然有效</string>

@@ -692,8 +692,6 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_navigation_bar_style_entry_3">Transparentno</string>
   <string name="morphe_navigation_bar_style_entry_4">Neprozorno</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Ta slog morda ni podprt v vaši napravi ali različici YouTube, kar lahko povzroči težave s postavitvijo ali sesutja</string>
-  <string name="morphe_navigation_buttons_order_title">Vrstni red navigacijskih gumbov</string>
-  <string name="morphe_navigation_buttons_order_summary">Povlecite gumbe, da spremenite njihov vrstni red v navigacijski vrstici</string>
   <string name="morphe_show_search_button_title">Prikaži gumb za iskanje</string>
   <string name="morphe_show_settings_button_type_summary">Ko je omogočeno, tap odpre nastavitve Morphe in dolg pritisk odpre nastavitve YouTube; onemogoči za zamenjavo</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Gumbi na prekritju</string>
   <string name="morphe_overlay_buttons_screen_summary">Izberite, kateri gumbi se pojavijo nad predvajalnikom videa</string>
+  <string name="morphe_player_buttons_layout_title">Pozicije gumbov</string>
+  <string name="morphe_player_buttons_layout_summary">Povlecite gumbe, da jih premaknete na vrh ali dno predvajalnika</string>
+  <string name="morphe_player_buttons_layout_empty">Vklopite gumb, da izberete njegovo pozicijo</string>
+  <string name="morphe_player_buttons_layout_overlapping">Preveč gumbov v enem vrstici, nekateri se prekrivajo</string>
+  <string name="morphe_player_buttons_layout_old_style">Gumbov starega sloga ni mogoče premakniti</string>
+  <string name="morphe_player_buttons_layout_move_left">Premakni levo</string>
+  <string name="morphe_player_buttons_layout_move_right">Premakni desno</string>
   <string name="morphe_hide_autoplay_button_title">Skrij gumb za samodejno predvajanje</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Skrij gumb za podnapise</string>
@@ -1951,8 +1956,6 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_change_start_page_entry_your_clips">Vaši posnetki</string>
   <string name="morphe_change_start_page_entry_your_videos">Vaši videoposnetki</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Odpravi pokritje zgornjih vrstic s strani vrstice stanja</string>
-  <string name="morphe_fix_status_bar_layout_summary">Ohranja dosledno zasnovo vrstice stanja, tako da ne prekriva zgornjih vrstic in ne pušča praznega prostora nad predvajalnikom. To funkcijo izklopite, če se aplikacija sesuje ali zgornje vrstice ne izgledajo pravilno</string>
   <string name="morphe_hide_status_bar_title">Skrij statusno vrstico</string>
   <string name="morphe_hide_status_bar_ai_hint">Skrijte sistemsko vrstico na vrhu z uro, baterijo in obvestili</string>
   <string name="morphe_hide_status_bar_summary">Skrije sistemsko statusno vrstico. Povlecite navzdol z zgornjega roba, da se za trenutek prikaže</string>

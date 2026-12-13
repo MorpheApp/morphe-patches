@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Skanni QR</string>
   <string name="morphe_music_jam_invalid_invite">Sisesta kaheksamärgiline kood või kleebi kutse</string>
   <string name="morphe_music_jam_join_your_jam">Liitu oma Jamiga</string>
-  <string name="morphe_music_jam_code_clip">Jami kood</string>
   <string name="morphe_music_jam_show_qr">Näita QR</string>
   <string name="morphe_music_jam_done">Valmis</string>
   <string name="morphe_music_jam_invite_title">Kutsu oma Jamisse</string>
   <string name="morphe_music_jam_invite_message">Skanni, et selle järjekorraga liituda ja seda muuta. Jami lõpetamine tühistab kutse</string>
   <string name="morphe_music_jam_copy_link">Kopeeri link</string>
-  <string name="morphe_music_jam_invitation_clip">Jami kutse</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam loob uuesti ühendust; proovi varsti uuesti</string>
   <string name="morphe_music_jam_added_to_jam">Lisatud Jamisse</string>
   <string name="morphe_music_jam_unavailable_toast">Jami ei pole saadaval; loo ei lisatud</string>
@@ -245,8 +243,8 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Jäta segamisolek meelde</string>
   <!-- interaction.remember.shufflestate.albumShufflePatch -->
-  <string name="morphe_music_shuffle_unplayed_albums_title">Segi ainult mängimata albumiradad</string>
-  <string name="morphe_music_shuffle_unplayed_albums_summary">Segamise sisselülitamine albumi kuulamise ajal jätab alles radad, mis on juba aktualiseeritud radast enne, ning segab ainult ülejäänud</string>
+  <string name="morphe_music_shuffle_unplayed_albums_title">Segi ainult mängimata albumilood</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Segamise sisselülitamine albumi kuulamise ajal jätab alles radad, mis on juba praegusest radast enne mängitud, ning segab ainult ülejäänud</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Peata, kui heli on vaigistatud</string>
   <string name="morphe_music_pause_when_muted_summary">Peatab taespelutuse, kui süsteemi heli on vaigistatud, ja jätkab seda, kui heli tõstetakse</string>
@@ -266,9 +264,17 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_casting_cast_device">Teisendusseade, ilma reklaamideta</string>
   <string name="morphe_music_casting_connection_failed">Ei saanud ühendada seadmega %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Taasesituskiirus</string>
-  <string name="morphe_music_playback_speed_summary">Kiirus, mida rakendatakse kõigi lugude puhul. 100% juures kasutatakse rakenduse kiirust, näiteks taskuhäälingusaadete taasesituskiirust</string>
+  <string name="morphe_music_playback_speed_enabled_title">Taasesituskiirus ja kõrgus</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Lisab taasesituskiiruse &amp; kõrguse mängijamenüüsse. See avaneb ka podkastide kiirnupult)</string>
+  <string name="morphe_music_playback_speed_sheet_title">Taasesituskiirus &amp; kõrgus</string>
+  <string name="morphe_music_playback_speed_factor_title">Taasesituskiirus</string>
+  <string name="morphe_music_playback_pitch_factor_title">Kõrgus</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Muuda helikõrgust koos kiirusega</string>
+  <string name="morphe_music_playback_speed_apply">Rakenda</string>
+  <string name="morphe_music_playback_factor_error">Sisestage väärtus vahemikus 0,25x kuni 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Väärtusega 1,00x kasutatakse rakenduse kiirust ja kõrgust, nagu näiteks podcastide taespase kiirust</string>
+  <string name="morphe_music_playback_step_down">Vähendage %s</string>
+  <string name="morphe_music_playback_step_up">Kasvatage %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Lisab videofiltrite menüü pleierisse video esituse ajal</string>
   <string name="morphe_music_video_effect_next_video">Efekt kuvatakse alates järgmisest videost</string>
@@ -902,7 +908,6 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_photo_failed">Valitud pilti ei õnnestunud laadida</string>
   <string name="morphe_music_lyrics_share_card_cta">Jaga kaarti kujundust</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopeeri tekst</string>
-  <string name="morphe_music_lyrics_share_back">Tagasi laulusõnade valimisse</string>
   <string name="morphe_music_lyrics_share_loading_photo">Laaditakse fotot...</string>
   <string name="morphe_music_lyrics_share_preparing">Kaarti luues...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Värvinäide %s</string>
@@ -923,9 +928,12 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Sisestage laulu pealkiri ja esitaja</string>
   <string name="morphe_music_lyrics_search_google">Otsi Google\'iga</string>
   <string name="morphe_music_lyrics_search_no_providers">Ükski lubatud teenusepakkuja ei saa otsida teisi laule</string>
-  <string name="morphe_music_lyrics_import_ttml">Importi TTML fail</string>
-  <string name="morphe_music_lyrics_import_ttml_success">Laulutekst failist importeeritud</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML-faili importimine</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Laulusõnad failist importeeritud</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Failil puuduvad TTML lauluteksided</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Imporditud laulusõnad kustutati</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Imporditud laulusõnade kustutamine ebaõnnestus</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Faili importimise ajal muutus lugus</string>
   <string name="morphe_music_lyrics_saved">Salvestatud</string>
   <string name="morphe_music_lyrics_written_by">Kirjutaja: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Tõsta esile sünkroonitud sõnad või silbid</string>
@@ -967,7 +975,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dünamiline</string>
   <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animeeritud kunstiteos</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Kasutab YouTube Musici lihtsat vaikimisi tausttaust ilma dünaamilise tausta või kohandatud vihmeteta</string>
-  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Esitab laulu animeeritud albumikuni, kui animeeritud albumikunst on sisse lülitatud ja laulul on selline. Vastand aed kasutatakse dünaamilist tausta</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Esitab laulu animeeritud albumikunsti, kui animeeritud albumikunst on sisse lülitatud ja laulul on selline. Vastandol kasutatakse dünaamilist tausta</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Kasutab aktiivse loo albumikuningut koos tumeda loetavuse vihmega lüürika taga</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Taustavärv</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Kohandatud foto</string>
@@ -996,8 +1004,9 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_6">Soe valge</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Must</string>
   <string name="morphe_music_lyrics_duet_palette">Muuda dueti värve</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Erista vokaalivärve</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueti vokaali värvid</string>
-  <string name="morphe_music_lyrics_duet_colors_hint">Puudutage agenti, et vahetada eelse팅itud värve. Pikaajaline vajutus määrab kohandatud värvi</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Puudutage agenti, et vahetada eelselitud värve. Pikaajaline vajutus määrab kohandatud värvi</string>
   <string name="morphe_music_lyrics_preview_line_active">Käesolev lüürika liin</string>
   <string name="morphe_music_lyrics_preview_line_translation">Tõlgitud või sekundaarne liin</string>
   <string name="morphe_music_lyrics_preview_line_next">Järgmine lüürika liin</string>
@@ -1005,6 +1014,8 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_preview_line_background_translation">Taustal olev tõlgitud või sekundaarne rida</string>
   <string name="morphe_music_lyrics_mediasession_title">Kuva lukustuskuval MediaSessioni laulusõnu</string>
   <string name="morphe_music_lyrics_mediasession_summary">Kuvab praegust rida lukustuskuval, Android Autos ja Bluetoothi kaudu</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Kuva lyricInfo laulusõnu lukustuskuval</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publitseerib ajastatud laulusõnu lyricInfo metandandmetes ColorOS-i (OPPO süsteemid) lukustuskuva laulusõnade ning teiste rakenduste või moodulite jaoks, mis loevad lyricInfo; mõned süsteemid nõuavad selle aktiveerimist konkreetse paketi nime jaoks</string>
   <string name="morphe_music_lyrics_miniplayer_title">Kuva minipleieri laulusõnad</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Kuvab minipleieris praegust rida, kusjuures lugu on nihutatud subtiitri kohale</string>
   <string name="morphe_music_lyrics_player_live_title">Kuva reaalajas lüürike loo pealkirja all</string>
@@ -1033,7 +1044,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Ainult mitmerealiste animatsioonide puhul. Hoia iga kaadrit vähemalt minimaalse kestuse vältel. Maksimaalse kestuse korral liigu edasi järgmisele reale, isegi kui laulusõnad jäävad samaks.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Miinimum peab olema 0 või suurem. Maksimum peab olema suurem kui 0 ja vähemalt võrdne miinimumiga.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Reapikkuse piirangud</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Laulusõnade ja esitajate ridade piirarvud ning täislaiusega märkide kaal</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Laulusõnade ja esitajate ridade piirarvud Minisõltjale ja MediaSessionile ning täislaiusega märkide kaal</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Laulusõnade ridade piirmäär
 Jaga pikemad laulusõnad tasakaalustatud poolteks. Väärtus 0 lülitab jagamise välja."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Esitajate rea piirang

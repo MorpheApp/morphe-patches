@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Սկանավորել QR-ը</string>
   <string name="morphe_music_jam_invalid_invite">Մուտքագրեք ութնիշանոց կոդը կամ տեղադրեք հրավերը</string>
   <string name="morphe_music_jam_join_your_jam">Միացեք ձեր Jam-ին</string>
-  <string name="morphe_music_jam_code_clip">Jam-ի կոդ</string>
   <string name="morphe_music_jam_show_qr">Ցույց տալ QR-ը</string>
   <string name="morphe_music_jam_done">Պատրաստ է</string>
   <string name="morphe_music_jam_invite_title">Հրավիրեք ձեր Jam-ին</string>
   <string name="morphe_music_jam_invite_message">Սկանավորեք՝ միանալու և խմբագրելու այս հերթը: Jam-ի ավարտը չեղարկում է հրավերը</string>
   <string name="morphe_music_jam_copy_link">Պատճենել հղումը</string>
-  <string name="morphe_music_jam_invitation_clip">Jam-ի հրավեր</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam-ը վերամիանում է. փորձեք նորից մի փոքր ուշ</string>
   <string name="morphe_music_jam_added_to_jam">Ավելացված է Jam-ին</string>
   <string name="morphe_music_jam_unavailable_toast">Jam-ը հասանելի չէ. տրեկը չավելացվեց</string>
@@ -266,9 +264,17 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_casting_cast_device">Cast սարք, առանց գովազդների</string>
   <string name="morphe_music_casting_connection_failed">Չհաջողվեց միանալ %s-ին</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Վերարտադրման արագություն</string>
-  <string name="morphe_music_playback_speed_summary">Արագությունը, որն օգտագործվում է բոլոր թրեկների համար: 100%-ի դեպքում օգտագործվում է հավելվածի արագությունը, օրինակ՝ փոդքասթի վերարտադրման արագությունը</string>
+  <string name="morphe_music_playback_speed_enabled_title">Վերարտադրման արագություն և տոնայնություն</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Ավելացնում է վերարտադրման արագությունը &amp; տոնայնությունը նվագարկիչի մենյուին: Այն բացվում է նաև փոդքասթների արագության կոճակից։</string>
+  <string name="morphe_music_playback_speed_sheet_title">Վերարտադրման արագություն &amp; տոնայնություն</string>
+  <string name="morphe_music_playback_speed_factor_title">Վերարտադրման արագություն</string>
+  <string name="morphe_music_playback_pitch_factor_title">Տոնայնություն</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Փոխել տոնայնությունը արագության հետ</string>
+  <string name="morphe_music_playback_speed_apply">Կիրառել</string>
+  <string name="morphe_music_playback_factor_error">Մուտքագրեք արժեք 0.25x-ից մինչև 3.00x</string>
+  <string name="morphe_music_playback_factor_default">1.00x-ի դեպքում օգտագործվում են հավելվածի արագությունն ու տոնայնությունը, ինչպես փոդքաստի հետտարման արագությունը</string>
+  <string name="morphe_music_playback_step_down">Նվազեցնել %s</string>
+  <string name="morphe_music_playback_step_up">Բարձրացնել %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Ավելացնում է տեսանյութի էֆեկտը նվագարկիչի մենյուին տեսանյութի ընթացքում</string>
   <string name="morphe_music_video_effect_next_video">Էֆեկտը կցուցադրվի հաջորդ տեսանյութից սկսած</string>
@@ -901,7 +907,6 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_share_photo_failed">Չհաջողվեց բեռնել ընտրված պատկերը</string>
   <string name="morphe_music_lyrics_share_card_cta">Կիսվել քարտով</string>
   <string name="morphe_music_lyrics_copy_text_cta">Պատճենել տեքստը</string>
-  <string name="morphe_music_lyrics_share_back">Վերադառնալ տեքստի ընտրության էջ</string>
   <string name="morphe_music_lyrics_share_loading_photo">Լուսանկարի բեռնում...</string>
   <string name="morphe_music_lyrics_share_preparing">Քարտի ստեղծում...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Գույնի նմուշ %s</string>
@@ -925,6 +930,9 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_import_ttml">Ներմուծել TTML ֆայլը</string>
   <string name="morphe_music_lyrics_import_ttml_success">Բառերը ներմուծվեցին ֆայլից</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Ֆայլը չունի TTML բառեր</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Ներմուծված տեքստերը մաքրվեցին</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Չհաջողվեց մաքրել ներմուծված տեքստերը</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Ֆայլի ներմուծման ընթացքում երգը փոխվել է</string>
   <string name="morphe_music_lyrics_saved">Պահպանված է</string>
   <string name="morphe_music_lyrics_written_by">Գրված է՝ %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Ընդգծել սինխրոնացված բառերը կամ վանկերը</string>
@@ -995,6 +1003,7 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_text_color_preset_6">Տաք սպիտակ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Սև</string>
   <string name="morphe_music_lyrics_duet_palette">Խմբագրել դուետի գույները</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Տարբերակել ձայնի գույները</string>
   <string name="morphe_music_lyrics_duet_colors_title">Դուետի վոկալի գույները</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Հպեք գործակալին՝ նախապես սահմանված գույները փոխելու համար: Սեղմած պահեք՝ հատուկ գույն սահմանելու համար</string>
   <string name="morphe_music_lyrics_preview_line_active">Տեքստի ընթացիկ տողը</string>
@@ -1004,6 +1013,8 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_preview_line_background_translation">Ֆոնային թարգմանված կամ լրացուցիչ տող</string>
   <string name="morphe_music_lyrics_mediasession_title">Ցուցադրել MediaSession-ի տեքստերը կողպված էկրանին</string>
   <string name="morphe_music_lyrics_mediasession_summary">Ցուցադրում է ընթացիկ տողը կողպելու էկրանին, Android Auto-ում և Bluetooth-ով</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Ցուցադրել lyricInfo տեքստերը կողպեքի էկրանին</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Հրապարակում է ժամանակավոր տեքստերը lyricInfo մետատվյալներում ColorOS (OPPO համակարգեր) կողպեքի էկրանի տեքստերի և lyricInfo կարդացող այլ հավելվածների կամ մոդուլների համար. որոշ համակարգեր պահանջում են միացնել այն կոնկրետ փաթեթի անվան համար</string>
   <string name="morphe_music_lyrics_miniplayer_title">Ցուցադրել մինի-նվագարկիչի տեքստերը</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Ցուցադրում է ընթացիկ տողը մինիպլայերում, իսկ թրեքը տեղափոխվում է ենթավերնագրի տող</string>
   <string name="morphe_music_lyrics_player_live_title">Ցուցադրել կենդանի տեքստերը թրեքի վերնագրի ներքևում</string>
@@ -1032,7 +1043,7 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Միայն բազմատող անիմացիաների համար: Պահպանեք յուրաքանչյուր կադրը առնվազն նվազագույն ժամանակի ընթացքում: Առավելագույնի դեպքում, առաջացնեք արտիստի տողը, նույնիսկ եթե լիրիկան մնում է նույնը:</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Նվազագույնը պետք է լինի 0 կամ ավելի: Առավելագույնը պետք է լինի ավելի մեծ, քան 0-ն, և առնվազն հավասար նվազագույնին:</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Տողի երկարության սահմանափակումներ</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Բառերի և արտիստի տողի սահմանափակումներ, և լրիվ լայնությամբ նիշի կշիռը</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Տեքստի և արտիստի տողերի սահմանափակումները մինի-նվագարկիչի և MediaSession-ի համար, ինչպես նաև լրիվ լայնությամբ նիշերի կշիռը</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Բառերի տողի սահմանափակում
 Բաժանել ավելի երկար բառերը հավասար կեսերի: 0-ն անջատում է բաժանումը:"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Արտիստի տողի սահմանափակում

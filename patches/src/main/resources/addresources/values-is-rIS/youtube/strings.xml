@@ -692,8 +692,6 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_navigation_bar_style_entry_3">Gagnsætt</string>
   <string name="morphe_navigation_bar_style_entry_4">Ógagnsætt</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Þessi stíll gæti ekki verið studdur af tækinu þínu eða YouTube-útgáfunni og getur valdið vandamálum í uppsetningu eða hruni</string>
-  <string name="morphe_navigation_buttons_order_title">Röð leiðsögutakka</string>
-  <string name="morphe_navigation_buttons_order_summary">Dragðu hnappana til að breyta röð þeirra í leiðsögustikunni</string>
   <string name="morphe_show_search_button_title">Sýna Leit-hnappinn</string>
   <string name="morphe_show_settings_button_type_summary">Þegar virkt, opnar stutt ýtt Morphe-stillingar en langt ýtt YouTube-stillingar; slökktu á til að skipta</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Hnappar á yfirlagi</string>
   <string name="morphe_overlay_buttons_screen_summary">Veldu hvaða hnappar birtast yfir myndbandsspilaranum</string>
+  <string name="morphe_player_buttons_layout_title">Staða hnappa</string>
+  <string name="morphe_player_buttons_layout_summary">Dragið hnappana til að færa þá efst eða neðst á spilara</string>
+  <string name="morphe_player_buttons_layout_empty">Kveikið á hnappa til að velja staðsetningu hans</string>
+  <string name="morphe_player_buttons_layout_overlapping">Of margir hnappar í einni röð, sumir þeir overlapa</string>
+  <string name="morphe_player_buttons_layout_old_style">Hnappar gamla stílsins má ekki færa</string>
+  <string name="morphe_player_buttons_layout_move_left">Færa til vinstra</string>
+  <string name="morphe_player_buttons_layout_move_right">Færa til hægra</string>
   <string name="morphe_hide_autoplay_button_title">Fela sjálfvirka spilunarhnappinn</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Fela Skjátextar-hnappinn</string>
@@ -1951,8 +1956,6 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_change_start_page_entry_your_clips">Klippurnar þínar</string>
   <string name="morphe_change_start_page_entry_your_videos">Vídeón þín</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Laga stöðustiku sem þekur efstu stikurnar</string>
-  <string name="morphe_fix_status_bar_layout_summary">Heldur útliti stöðustikunnar samræmdu, svo hún þeki ekki efstu stikurnar og skilji ekki eftir tómt svæði fyrir ofan spilarann. Slökktu á þessu ef forritið hrynur eða efstu stikurnar líta rangt út</string>
   <string name="morphe_hide_status_bar_title">Fela stöðustikuna</string>
   <string name="morphe_hide_status_bar_ai_hint">Fela kerfisstanguna efst þar sem klukkan, rafhlaðan og tilkynningar eru</string>
   <string name="morphe_hide_status_bar_summary">Felur stöðustiku kerfisins. Strjúktu niður frá efri brúninni til að sýna hana í smá stund</string>

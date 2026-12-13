@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR-kodni skanerlash</string>
   <string name="morphe_music_jam_invalid_invite">Sakkiz belgili kodni kiriting yoki taklifnomani joylang</string>
   <string name="morphe_music_jam_join_your_jam">Jam-ga qo\'shiling</string>
-  <string name="morphe_music_jam_code_clip">Jam kodi</string>
   <string name="morphe_music_jam_show_qr">QR-kodni ko\"rsatish</string>
   <string name="morphe_music_jam_done">Tayyor</string>
   <string name="morphe_music_jam_invite_title">Jam sessiyangizga taklif qilish</string>
   <string name="morphe_music_jam_invite_message">Ushbu navbatga qo\'shilish va uni tahrirlash uchun skaner qiling. Jam sessiyasini yakunlash taklifnomani bekor qiladi</string>
   <string name="morphe_music_jam_copy_link">Havolani nusxalash</string>
-  <string name="morphe_music_jam_invitation_clip">Jam taklifi</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam qayta ulanmoqda; birozdan keyin qayta urinib ko\'ring</string>
   <string name="morphe_music_jam_added_to_jam">Jamga qo\'shildi</string>
   <string name="morphe_music_jam_unavailable_toast">Jam mavjud emas; trek qo\'shilmadi</string>
@@ -266,9 +264,17 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <string name="morphe_music_casting_cast_device">Cast qurilmasi, reklamasiz</string>
   <string name="morphe_music_casting_connection_failed">%s ga ulanib bo\"lib iloj qilmadi</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Ijro tezligi</string>
-  <string name="morphe_music_playback_speed_summary">Barcha treklar uchun foydalaniladigan tezlik. 100% da ilova tezligi, masalan, podkast ijro tezligi ishlatiladi</string>
+  <string name="morphe_music_playback_speed_enabled_title">Ijro tezligi va ohangi</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Pleer menyusiga Ijro tezligi &amp; ohangini qo\'shadi. Shuningdek, u podkastlarning tezlik tugmasidan ochiladi</string>
+  <string name="morphe_music_playback_speed_sheet_title">Ijro tezligi &amp; ohangi</string>
+  <string name="morphe_music_playback_speed_factor_title">Ijro tezligi</string>
+  <string name="morphe_music_playback_pitch_factor_title">Pitch</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Tezlik bilan ohangni o\'zgartirish</string>
+  <string name="morphe_music_playback_speed_apply">Qo\'llash</string>
+  <string name="morphe_music_playback_factor_error">0.25x dan 3.00x gacha bo\'lgan qiymatni kiriting</string>
+  <string name="morphe_music_playback_factor_default">1.00x da ilovaning tezligi va pitchi ishlatiladi, masalan, podkastni ijro etish tezligi kabi</string>
+  <string name="morphe_music_playback_step_down">%s ni kamaytirish</string>
+  <string name="morphe_music_playback_step_up">%s ni oshirish</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Video ijro etilayotganda pleyer menyusiga Video effektni qo\'shadi</string>
   <string name="morphe_music_video_effect_next_video">Effekt keyingi videodan boshlab ko\'rsatiladi</string>
@@ -901,7 +907,6 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_share_photo_failed">Tanlangan tasvirni yuklab bo\'lmadi</string>
   <string name="morphe_music_lyrics_share_card_cta">Kartani ulashish</string>
   <string name="morphe_music_lyrics_copy_text_cta">Matnni nusxalash</string>
-  <string name="morphe_music_lyrics_share_back">Matn tanloviga qaytish</string>
   <string name="morphe_music_lyrics_share_loading_photo">Foto yuklanmoqda...</string>
   <string name="morphe_music_lyrics_share_preparing">Karta yaratilmoqda...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Rang namunasi %s</string>
@@ -925,6 +930,9 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_import_ttml">TTML faylni import qilish</string>
   <string name="morphe_music_lyrics_import_ttml_success">Fayldan matnlar import qilindi</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Faylda TTML matnlari mavjud emas</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Import qilingan matnlar tozalandi</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Import qilingan matnlarni tozalab bo\"lib bo\"lmadi</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Fayl import qilinayotganda qo\"shiq o\"zgardi</string>
   <string name="morphe_music_lyrics_saved">Saqlandi</string>
   <string name="morphe_music_lyrics_written_by">Yozuvchi: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">So\'zlarni yoki bo\'g\'inlarni belgilash</string>
@@ -995,6 +1003,7 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_text_color_preset_6">Iliq oq</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Qora</string>
   <string name="morphe_music_lyrics_duet_palette">Duet ranglarini tahrirlash</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Vokal ranglarini farqlash</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet vokal ranglari</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Tayyor ranglarni almashtirish uchun agentni bosing. Maxsus rangni o\'rnatish uchun uzoq bosib turing</string>
   <string name="morphe_music_lyrics_preview_line_active">Hozirgi matn satri</string>
@@ -1004,6 +1013,8 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_preview_line_background_translation">Fon tarjimasi yoki ikkilamchi satr</string>
   <string name="morphe_music_lyrics_mediasession_title">Qulflangan ekranda MediaSession matnlarini ko\'rsatish</string>
   <string name="morphe_music_lyrics_mediasession_summary">Bloklash ekrani, Android Auto va Bluetooth-da joriy satrni ko\'rsatadi</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Qulflangan ekranda lyricInfo matnlarini ko\'rsatish</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO tizimlari) qulflangan ekranda matnlarini va lyricInfo\'ni o\'qiydigan boshqa ilovalar yoki modullar uchun lyricInfo metadata\'sida vaqtga moslangan matnlarni nashr etadi; ba\'zi tizimlar buni maxsus paket nomi uchun yoqishni talab qiladi</string>
   <string name="morphe_music_lyrics_miniplayer_title">Miniplayer matnlarini ko\'rsatish</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Miniplayerda joriy satrni ko\'rsatadi, trek subtitle qismiga ko\'chirilgan</string>
   <string name="morphe_music_lyrics_player_live_title">Jonlar matnini trek nomining ostida ko\'rsatish</string>
@@ -1032,7 +1043,7 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Faqat ko\'p qatorli animatsiyalar uchun. Har bir kadrni kamida minimal vaqt davomida saqlang. Maksimal vaqtda, hatto matn o\'zgarmasa ham, artist qatorini oldinga suring.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimal qiymat 0 yoki undan katta bo\'lishi kerak. Maksimal qiymat 0 dan katta va kamida minimal qiymatga teng bo\'lishi kerak.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Satr uzunligi chegaralari</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Lirika va ijrochi satri chegaralari hamda to\'liq kenglikdagi belgilarning vazni</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Miniplayer va MediaSession uchun matn va ijrochi qatorlari chegaralari hamda to\'liq kenglikdagi belgilar vazni</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Lirika satri chegarasi
 Uzunroq lirikani muvozanatli ikkita qismga bo'lish. 0 bo'lishni o'chiradi."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Ijrochi satri chegarasi

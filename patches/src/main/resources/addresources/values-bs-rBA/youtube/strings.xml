@@ -692,8 +692,6 @@ Da biste pristupili Postavkama, omogućite gumb Postavke putem Navigacija $\righ
   <string name="morphe_navigation_bar_style_entry_3">Transparentno</string>
   <string name="morphe_navigation_bar_style_entry_4">Neprozirno</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Ovaj stil možda nije podržan od strane vašeg uređaja ili verzije YouTube-a, i može uzrokovati probleme s izgledom ili rušenje aplikacije</string>
-  <string name="morphe_navigation_buttons_order_title">Redoslijed navigacijskih dugmadi</string>
-  <string name="morphe_navigation_buttons_order_summary">Prevucite dugmad kako biste promijenili njihov redoslijed u navigacijskoj traci</string>
   <string name="morphe_show_search_button_title">Prikaži dugme Pretraga</string>
   <string name="morphe_show_settings_button_type_summary">Kada je omogućeno, dodir otvara Morphe postavke, a dugi pritisak YouTube postavke; onemogućite da zamijenite</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Da biste pristupili Postavkama, omogućite gumb Postavke putem Navigacija $\righ
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Overlay dugmad</string>
   <string name="morphe_overlay_buttons_screen_summary">Odaberite koje se dugmad prikazuju preko video playera</string>
+  <string name="morphe_player_buttons_layout_title">Pozicije dugmadi</string>
+  <string name="morphe_player_buttons_layout_summary">Prevucite dugmad kako biste ih pomjerili na vrh ili dno plejera</string>
+  <string name="morphe_player_buttons_layout_empty">Ukljucite dugme da biste izabrali njegovu poziciju</string>
+  <string name="morphe_player_buttons_layout_overlapping">Previse dugmadi u jednom redu, neki od njih se preklapaju</string>
+  <string name="morphe_player_buttons_layout_old_style">Dugmad starog stila se ne mogu pomjerati</string>
+  <string name="morphe_player_buttons_layout_move_left">Pomjeri lijevo</string>
+  <string name="morphe_player_buttons_layout_move_right">Pomjeri desno</string>
   <string name="morphe_hide_autoplay_button_title">Sakrij dugme za automatsko puštanje</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Sakrij dugme za titlove</string>
@@ -1951,8 +1956,6 @@ Da biste prikazali meni 'Audio Track', promijenite 'Spoof video streams' na bilo
   <string name="morphe_change_start_page_entry_your_clips">Vaši isječci</string>
   <string name="morphe_change_start_page_entry_your_videos">Vaši videozapisi</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Popravi statusnu traku koja prekriva gornje trake</string>
-  <string name="morphe_fix_status_bar_layout_summary">Održava konzistentan izgled statusne trake, tako da ne prekriva gornje trake i ne ostavlja prazan prostor iznad plejera. Isključite ovo ako aplikacija puca ili ako gornje trake izgledaju pogrešno</string>
   <string name="morphe_hide_status_bar_title">Sakrij statusnu traku</string>
   <string name="morphe_hide_status_bar_ai_hint">Sakrijte sistemsku traku na vrhu s satom, baterijom i obavještenjima</string>
   <string name="morphe_hide_status_bar_summary">Skriva sistemsku traku stanja. Prevucite prema dolje s gornjeg ruba da je nakratko prikažete</string>

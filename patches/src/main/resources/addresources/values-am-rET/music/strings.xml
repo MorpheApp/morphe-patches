@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR ስካን አድርግ</string>
   <string name="morphe_music_jam_invalid_invite">ስምንት-ፊደላት ኮዱን ያስገቡ ወይም የግብዣ መልእክቱን ይለጥፉ</string>
   <string name="morphe_music_jam_join_your_jam">ጃምዎን ይቀላቀሉ</string>
-  <string name="morphe_music_jam_code_clip">የጃም ኮድ</string>
   <string name="morphe_music_jam_show_qr">QR አሳይ</string>
   <string name="morphe_music_jam_done">ተጠናቅቋል</string>
   <string name="morphe_music_jam_invite_title">ወደ ጃምዎ ይጋብዙ</string>
   <string name="morphe_music_jam_invite_message">ይህንን ተረኛ ለመቀላቀል እና ለማስተካከል ስካን ያድርጉ። ጃሙን ማቆም ግብዣውን ይሰርዘዋል</string>
   <string name="morphe_music_jam_copy_link">ሊንኩን ኮፒ አድርግ</string>
-  <string name="morphe_music_jam_invitation_clip">የጃም ግብዣ</string>
   <string name="morphe_music_jam_reconnecting_toast">ጃም እንደገና እየተገናኘ ነው፤ በቅርቡ እንደገና ይሞክሩ</string>
   <string name="morphe_music_jam_added_to_jam">ወደ ጃም ተጨምሯል</string>
   <string name="morphe_music_jam_unavailable_toast">ጃም አይገኝም፤ ትራኩ አልተጨመረም</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">የካስት መሳሪያ፣ ማስታወቂያዎች የሉትም</string>
   <string name="morphe_music_casting_connection_failed">ከ%s ጋር መገናኘት አልተቻለም</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">የማጫወት ፍጥነት</string>
-  <string name="morphe_music_playback_speed_summary">ለሁሉም ትራኮች የሚያገለግል ፍጥነት። በ100% ላይ የመተግበሪያው ፍጥነት ጥቅም ላይ ይውላል፣ ለምሳሌ የፖድካስት ማጫወቻ ፍጥነት</string>
+  <string name="morphe_music_playback_speed_enabled_title">የመልሶ ማጫወት ፍጥነት እና ፒች</string>
+  <string name="morphe_music_playback_speed_enabled_summary">የመልሶ ማጫወት ፍጥነት &amp; ፒችን ወደ ተጫዋቹ ሜኑ ይጨምራል። እንዲሁም ከፖድካስቶች የፍጥነት ቁልፍ ይከፈታል</string>
+  <string name="morphe_music_playback_speed_sheet_title">የመልሶ ማጫወት ፍጥነት &amp; ፒች</string>
+  <string name="morphe_music_playback_speed_factor_title">የመልሶ ማጫወት ፍጥነት</string>
+  <string name="morphe_music_playback_pitch_factor_title">ፒች</string>
   <string name="morphe_music_playback_speed_change_pitch_title">ፒችን በፍጥነት ይቀይሩ</string>
+  <string name="morphe_music_playback_speed_apply">ተግብር</string>
+  <string name="morphe_music_playback_factor_error">ከ 0.25x እስከ 3.00x ያለ ዋጋ ያስገቡ</string>
+  <string name="morphe_music_playback_factor_default">በ 1.00x ላይ እንደ ፖድካስት ማጫወቻ ፍጥነት፣ የ probabilities ፍጥነት እና ፒች ጥቅም ላይ ይውላሉ</string>
+  <string name="morphe_music_playback_step_down">%s ቀንስ</string>
+  <string name="morphe_music_playback_step_up">%s ጨምር</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">ቪዲዮ በሚጫወትበት ጊዜ በተጫዋቹ ሜኑ ላይ የቪዲዮ ውጤትን ይጨምራል</string>
   <string name="morphe_music_video_effect_next_video">ውጤቱ ከሚቀጥለው ቪዲዮ ጀምሮ ይታያል</string>
@@ -901,7 +907,6 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_share_photo_failed">የተመረጠው ምስል መጫን አልቻለም</string>
   <string name="morphe_music_lyrics_share_card_cta">ካርዱን አጋራ</string>
   <string name="morphe_music_lyrics_copy_text_cta">ጽሑፉን ቅዳ</string>
-  <string name="morphe_music_lyrics_share_back">ወደ ግጥም ምርጫ ተመለስ</string>
   <string name="morphe_music_lyrics_share_loading_photo">ፎቶ እየተጫነ ነው...</string>
   <string name="morphe_music_lyrics_share_preparing">ካርዱ እየተዘጋጀ ነው...</string>
   <string name="morphe_music_lyrics_share_color_swatch">የቀለም ናሙና %s</string>
@@ -925,6 +930,9 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_import_ttml">የTTML ፋይል ያስመጡ</string>
   <string name="morphe_music_lyrics_import_ttml_success">ግጥሞች ከፋይሉ ውስጥ ተሳብተዋል</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">ፋይሉ ምንም ዓይነት የTTML ግጥሞች የሉትም</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">የተጫኑት ግጥሞች ተሰርዘዋል</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">የተጫኑትን ግጥሞች መሰረዝ አልተቻለም</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">ፋይሉ እየተጫነ ሳለ ዘፈኑ ተቀይሯል</string>
   <string name="morphe_music_lyrics_saved">ተቀምጧል</string>
   <string name="morphe_music_lyrics_written_by">በ%s የተጻፈ</string>
   <string name="morphe_music_lyrics_word_sync_title">የተቀናጁ ቃላትን ወይም የድምፅ ክፍሎችን አድምቀው ያሳዩ</string>
@@ -995,6 +1003,7 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_text_color_preset_6">ሞቅ ያለ ነጭ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ጥቁር</string>
   <string name="morphe_music_lyrics_duet_palette">የዱエット ቀለሞችን ያርሙ</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">የድምፅ ቀለሞችን ለይ</string>
   <string name="morphe_music_lyrics_duet_colors_title">የዱኤት የድምፅ ቀለሞች</string>
   <string name="morphe_music_lyrics_duet_colors_hint">ቅድመ-ተክሊያ ቀለሞችን ለመቀየር ወኪልን ይንኩ። የራስዎን ቀለም ለመወሰን አጥብቀው ይጫኑ</string>
   <string name="morphe_music_lyrics_preview_line_active">የአሁኑ የዘፈን ግጥም መስመር</string>
@@ -1004,6 +1013,8 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_preview_line_background_translation">የጀርባ የተተረጎመ ወይም ሁለተኛ መስመር</string>
   <string name="morphe_music_lyrics_mediasession_title">የ MediaSession ግጥሞችን በቁልፍ ስክሪን ላይ ያሳዩ</string>
   <string name="morphe_music_lyrics_mediasession_summary">የአሁኑን መስመር በቁልፍ ስክሪን፣ በAndroid Auto እና በብሉቱዝ ላይ ያሳያል</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">የlyricInfo ግጥሞችን በቁልፍ ስክሪን ላይ አሳይ</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ለColorOS (የOPPO ስርዓቶች) የቁልፍ-ስክሪን ግጥሞች እና lyricInfoን ለሚያነቡ ሌሎች መተግበሪያዎች ወይም ሞጁሎች በlyricInfo ሜታዳታ ውስጥ የጊዜ ገደብ ያላቸውን ግጥሞች ያትማል፤ አንዳንድ ስርዓቶች ለተወሰነ የጥቅል ስም ማስቻል ይጠይቃሉ</string>
   <string name="morphe_music_lyrics_miniplayer_title">የሚኒ ፕሌየር ግጥሞችን አሳይ</string>
   <string name="morphe_music_lyrics_miniplayer_summary">የአሁኑን ስንኝ በትንሽ ተጫዋች ውስጥ ያሳያል፣ ትራኩ ወደ ንዑስ ርዕስ ተዛውሯል</string>
   <string name="morphe_music_lyrics_player_live_title">ቀጥታ ግጥሞችን ከትራኩ ርዕስ በታች አሳይ</string>
@@ -1032,7 +1043,7 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">ለብዙ መስመር አኒሜሽኖች ብቻ። እያንዳንዱን ፍሬም ቢያንስ ለዝቅተኛው ጊዜ ያቆዩት። በከፍተኛው ደረጃ፣ ግጥሙ ተመሳሳይ ሆኖ ቢቆይም የአርቲስት መስመሩን ይቀይሩት።</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">ዝቅተኛው 0 ወይም ከዚያ በላይ መሆን አለበት። ከፍተኛው ከ 0 በላይ እና ቢያንስ ከዝቅተኛው ጋር እኩል መሆን አለበት።</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">የመስመር ርዝመት ገደቦች</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">የግጥም እና የአርቲስት መስመር ገደቦች፣ እና ሙሉ-ስፋት የፊደል ክብደት</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">ለትንሹ ተጫዋች እና ለMediaSession የግጥም እና የአርቲስት መስመር ገደቦች፣ እና ሙሉ-ስፋት የፊደል ክብደት</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"የግጥም መስመር ገደብ
 ረጅም ግጥሞችን ወደ ተመጣጠኑ ግማሾች ይከፋፍሉ። 0 ክፍፍልን ያጠፋል።"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"የአርቲስት መስመር ገደብ

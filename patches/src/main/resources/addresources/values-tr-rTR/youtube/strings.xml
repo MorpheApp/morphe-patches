@@ -692,8 +692,6 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_navigation_bar_style_entry_3">Şeffaf</string>
   <string name="morphe_navigation_bar_style_entry_4">Opak</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Bu stil, cihazınız veya YouTube sürümünüz tarafından desteklenmiyor olabilir; bu durum yerleşim sorunlarına veya çökmelere neden olabilir</string>
-  <string name="morphe_navigation_buttons_order_title">Gezinme düğmeleri sırası</string>
-  <string name="morphe_navigation_buttons_order_summary">Gezinme çubuğundaki sırasını değiştirmek için düğmeleri sürükleyin</string>
   <string name="morphe_show_search_button_title">Arama düğmesini göster</string>
   <string name="morphe_show_settings_button_type_summary">Etkinleştirildiğinde dokunma Morphe ayarlarını uzun basma YouTube ayarlarını açar, devre dışı bırakmak davranışı değiştirir</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Katman düğmeleri</string>
   <string name="morphe_overlay_buttons_screen_summary">Video oynatıcıda hangi düğmelerin görüneceğini seçin</string>
+  <string name="morphe_player_buttons_layout_title">Buton konumları</string>
+  <string name="morphe_player_buttons_layout_summary">Butonları oynatıcının üstüne veya altına taşımak için sürükleyin</string>
+  <string name="morphe_player_buttons_layout_empty">Konumunu seçmek için bir butonu açın</string>
+  <string name="morphe_player_buttons_layout_overlapping">Bir satırda çok fazla buton var, bazıları üst üste biniyor</string>
+  <string name="morphe_player_buttons_layout_old_style">Eski stildeki butonlar taşınamaz</string>
+  <string name="morphe_player_buttons_layout_move_left">Sola taşı</string>
+  <string name="morphe_player_buttons_layout_move_right">Sağa taşı</string>
   <string name="morphe_hide_autoplay_button_title">Otomatik oynatma düğmesini gizle</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Altyazılar düğmesini gizle</string>
@@ -1951,8 +1956,6 @@ Sınırlamalar:
   <string name="morphe_change_start_page_entry_your_clips">Klipleriniz</string>
   <string name="morphe_change_start_page_entry_your_videos">Videolarınız</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Durum çubuğunun üst barları kapatmasını düzelt</string>
-  <string name="morphe_fix_status_bar_layout_summary">Üst barları kapatmaması ve oynatıcının üzerinde boş alan bırakmaması için durum çubuğu düzenini tutarlı hale getirir. Uygulama çöktüğünde veya üst barlar yanlış göründüğünde bu özelliği kapatın</string>
   <string name="morphe_hide_status_bar_title">Durum çubuğunu gizle</string>
   <string name="morphe_hide_status_bar_ai_hint">Üst kısımdaki saat, pil ve bildirimlerin bulunduğu sistem çubuğunu gizle</string>
   <string name="morphe_hide_status_bar_summary">Sistem durum çubuğunu gizler. Bir anlığına göstermek için üst kenardan aşağı kaydırın</string>

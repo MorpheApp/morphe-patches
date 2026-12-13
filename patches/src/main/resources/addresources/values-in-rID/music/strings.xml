@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Pindai QR</string>
   <string name="morphe_music_jam_invalid_invite">Masukkan kode delapan karakter atau tempelkan undangan</string>
   <string name="morphe_music_jam_join_your_jam">Gabung dengan Jam Anda</string>
-  <string name="morphe_music_jam_code_clip">Kode Jam</string>
   <string name="morphe_music_jam_show_qr">Tampilkan QR</string>
   <string name="morphe_music_jam_done">Selesai</string>
   <string name="morphe_music_jam_invite_title">Undang ke Jam Anda</string>
   <string name="morphe_music_jam_invite_message">Pindai untuk bergabung dan mengedit antrean ini. Mengakhiri Jam akan membatalkan undangan</string>
   <string name="morphe_music_jam_copy_link">Salin tautan</string>
-  <string name="morphe_music_jam_invitation_clip">Undangan Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam sedang menghubungkan ulang; coba lagi sebentar lagi</string>
   <string name="morphe_music_jam_added_to_jam">Ditambahkan ke Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam tidak tersedia; trek tidak ditambahkan.</string>
@@ -245,8 +243,8 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Ingat status acak</string>
   <!-- interaction.remember.shufflestate.albumShufflePatch -->
-  <string name="morphe_music_shuffle_unplayed_albums_title">Kocok hanya trek album yang belum diputar</string>
-  <string name="morphe_music_shuffle_unplayed_albums_summary">Mengaktifkan kocok saat memutar album akan mempertahankan trek yang sudah diputar sebelum trek saat ini, dan hanya mengocok sisanya</string>
+  <string name="morphe_music_shuffle_unplayed_albums_title">Acak hanya trek album yang belum diputar</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Mengaktifkan acak saat memutar album akan mempertahankan trek yang sudah diputar sebelum trek saat ini, dan hanya mengacak sisanya</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Jeda saat dibisukan</string>
   <string name="morphe_music_pause_when_muted_summary">Menjeda pemutaran saat volume sistem dibisukan dan melanjutkannya saat volume dinaikkan</string>
@@ -266,9 +264,17 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_casting_cast_device">Perangkat Cast, tanpa iklan</string>
   <string name="morphe_music_casting_connection_failed">Tidak dapat terhubung ke %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Kecepatan pemutaran</string>
-  <string name="morphe_music_playback_speed_summary">Kecepatan yang digunakan untuk semua trek. Pada 100%, kecepatan aplikasi digunakan, seperti kecepatan pemutaran podcast.</string>
+  <string name="morphe_music_playback_speed_enabled_title">Kecepatan pemutaran dan nada</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Menambahkan kecepatan pemutaran &amp; nada ke menu pemutar. Ini juga terbuka dari tombol kecepatan podcast</string>
+  <string name="morphe_music_playback_speed_sheet_title">Kecepatan pemutaran &amp; nada</string>
+  <string name="morphe_music_playback_speed_factor_title">Kecepatan pemutaran</string>
+  <string name="morphe_music_playback_pitch_factor_title">Nada</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Ubah nada sesuai kecepatan</string>
+  <string name="morphe_music_playback_speed_apply">Terapkan</string>
+  <string name="morphe_music_playback_factor_error">Masukkan nilai dari 0,25x sampai 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Pada 1,00x kecepatan dan pitch aplikasi digunakan, seperti kecepatan pemutaran podcast</string>
+  <string name="morphe_music_playback_step_down">Kurangi %s</string>
+  <string name="morphe_music_playback_step_up">Tingkatkan %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Menambahkan efek Video ke menu pemutar saat video diputar</string>
   <string name="morphe_music_video_effect_next_video">Efek akan muncul mulai dari video berikutnya</string>
@@ -901,7 +907,6 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_share_photo_failed">Tidak dapat memuat gambar yang dipilih</string>
   <string name="morphe_music_lyrics_share_card_cta">Bagikan kartu</string>
   <string name="morphe_music_lyrics_copy_text_cta">Salin teks</string>
-  <string name="morphe_music_lyrics_share_back">Kembali ke pemilihan lirik</string>
   <string name="morphe_music_lyrics_share_loading_photo">Memuat foto...</string>
   <string name="morphe_music_lyrics_share_preparing">Membuat kartu...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Sampel warna %s</string>
@@ -925,6 +930,9 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_import_ttml">Impor file TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Lirik telah diimpor dari file</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">File tidak memiliki lirik TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Lirik yang diimpor telah dihapus</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Tidak dapat menghapus lirik yang diimpor</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Lagu berubah saat mengimpor berkas</string>
   <string name="morphe_music_lyrics_saved">Tersimpan</string>
   <string name="morphe_music_lyrics_written_by">Ditulis oleh: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Sorot kata atau suku kata yang disinkronkan</string>
@@ -995,6 +1003,7 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_text_color_preset_6">Putih hangat</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Hitam</string>
   <string name="morphe_music_lyrics_duet_palette">Edit warna duet</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Bedakan warna vokal</string>
   <string name="morphe_music_lyrics_duet_colors_title">Warna vokal duet</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Ketuk agen untuk mengganti warna prasetel. Tekan lama untuk menetapkan warna khusus</string>
   <string name="morphe_music_lyrics_preview_line_active">Lini lirik saat ini</string>
@@ -1004,6 +1013,8 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_preview_line_background_translation">Baris terjemahan latar belakang atau baris sekunder</string>
   <string name="morphe_music_lyrics_mediasession_title">Tampilkan lirik MediaSession di layar kunci</string>
   <string name="morphe_music_lyrics_mediasession_summary">Menampilkan baris saat ini pada layar kunci, Android Auto dan Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Tampilkan Lirik lyricInfo pada layar kunci</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Mempublikasikan lirik terukur waktu dalam metadata lyricInfo untuk lirik layar kunci ColorOS (sistem OPPO) dan aplikasi atau modul lain yang membaca lyricInfo; beberapa sistem mengharuskan pengaktifannya untuk nama paket tertentu</string>
   <string name="morphe_music_lyrics_miniplayer_title">Tampilkan lirik Pemutar mini</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Menampilkan baris saat ini di pemutar mini, dengan trek dipindahkan ke subjudul</string>
   <string name="morphe_music_lyrics_player_live_title">Tampilkan lirik langsung di bawah judul trek</string>
@@ -1032,7 +1043,7 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Hanya untuk animasi multibaris. Pertahankan setiap bingkai setidaknya selama waktu minimum. Pada batas maksimum, majukan baris artis meskipun lirik tetap sama.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum harus 0 atau lebih besar. Maksimum harus lebih besar dari 0 dan setidaknya sama dengan minimum.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Batas panjang baris</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Batas baris lirik dan artis, serta bobot karakter lebar penuh</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Batas baris lirik dan artis untuk miniplayer dan MediaSession, serta bobot karakter lebar penuh</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Batas baris lirik
 Pecah lirik yang lebih panjang menjadi dua bagian yang seimbang. 0 menonaktifkan pemisahan."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Batas baris Artis

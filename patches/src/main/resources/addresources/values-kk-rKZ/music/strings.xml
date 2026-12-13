@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR-кодты сканерлеу</string>
   <string name="morphe_music_jam_invalid_invite">Секіз таңбалы кодты енгізіңіз немесе шақыруды қойыңыз</string>
   <string name="morphe_music_jam_join_your_jam">Jam-ге қосылыңыз</string>
-  <string name="morphe_music_jam_code_clip">Джем коды</string>
   <string name="morphe_music_jam_show_qr">QR көрсету</string>
   <string name="morphe_music_jam_done">Дайын</string>
   <string name="morphe_music_jam_invite_title">Джемге шақыру</string>
   <string name="morphe_music_jam_invite_message">Бұл кезекке қосылу және оны өңдеу үшін сканерлеңіз. Jam-ді аяқтау шақыруды жояды</string>
   <string name="morphe_music_jam_copy_link">Сілтемені көшіру</string>
-  <string name="morphe_music_jam_invitation_clip">Джемге шақыру</string>
   <string name="morphe_music_jam_reconnecting_toast">Джем қайта қосылуда; сәлден кейін қайталаңыз</string>
   <string name="morphe_music_jam_added_to_jam">Джемге қосылды</string>
   <string name="morphe_music_jam_unavailable_toast">Джем қолжетімсіз; трек қосылмады</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">Трансляция құрылғысы, жарнамасыз</string>
   <string name="morphe_music_casting_connection_failed">%s құрылғысына қосылу мүмкін болмады</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Ойнату жылдамдығы</string>
-  <string name="morphe_music_playback_speed_summary">Барлық тректер үшін қолданылатын жылдамдық. 100% кезінде қолданбаның жылдамдығы, мысалы, подкастты ойнату жылдамдығы қолданылады</string>
+  <string name="morphe_music_playback_speed_enabled_title">Ойнату жылдамдығы мен тоны</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Плеер мәзіріне Ойнату жылдамдығы &amp; тоны бөлімін қосады. Сондай-ақ ол подкасттардың жылдамдық батырмасынан ашылады</string>
+  <string name="morphe_music_playback_speed_sheet_title">Ойнату жылдамдығы &amp; тоны</string>
+  <string name="morphe_music_playback_speed_factor_title">Ойнату жылдамдығы</string>
+  <string name="morphe_music_playback_pitch_factor_title">Тон</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Жылдамдықпен бірге тонды өзгерту</string>
+  <string name="morphe_music_playback_speed_apply">Қолдану</string>
+  <string name="morphe_music_playback_factor_error">0.25x пен 3.00x аралығындағы мәнді енгізіңіз</string>
+  <string name="morphe_music_playback_factor_default">1.00x кезінде қосымша жылдамдығы мен тоны қолданылады, мысалы, подкастты ойнату жылдамдығы сияқты</string>
+  <string name="morphe_music_playback_step_down">%s азайту</string>
+  <string name="morphe_music_playback_step_up">%s көбейту</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Бейне ойнатылып жатқанда плеер мәзіріне бейне эффектісін қосады</string>
   <string name="morphe_music_video_effect_next_video">Эффект келесі бейнеден бастап көрсетіледі</string>
@@ -901,7 +907,6 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_share_photo_failed">Таңдалған кескінді жүктеу мүмкін болмады</string>
   <string name="morphe_music_lyrics_share_card_cta">Карточканы бөлісу</string>
   <string name="morphe_music_lyrics_copy_text_cta">Мәтінді көшіру</string>
-  <string name="morphe_music_lyrics_share_back">Лириканы таңдауға қайту</string>
   <string name="morphe_music_lyrics_share_loading_photo">Фото жүктелуде...</string>
   <string name="morphe_music_lyrics_share_preparing">Карточка жасалуда...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Түс палитрасы %s</string>
@@ -925,6 +930,9 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_import_ttml">TTML файлын импорттау</string>
   <string name="morphe_music_lyrics_import_ttml_success">Файлдан мәтіндер импортталды</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Файлда TTML мәтіндері жоқ</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Импортталған мәтіндер тазартылды</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Импортталған мәтіндерді тазарту мүмкін болмады</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Файлды импорттау кезінде ән өзгертілді</string>
   <string name="morphe_music_lyrics_saved">Сақталды</string>
   <string name="morphe_music_lyrics_written_by">Жазған: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Синхрондалған сөздерді немесе буындарды ерекшелеу</string>
@@ -995,6 +1003,7 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_text_color_preset_6">Жылы ақ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Қара</string>
   <string name="morphe_music_lyrics_duet_palette">Дуэт түстерін өңдеу</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Дауыс түстерін ажырату</string>
   <string name="morphe_music_lyrics_duet_colors_title">Дуэт вокал түстері</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Пресет түстерін ауыстыру үшін агентті түртіңіз. Жеке түсті орнату үшін ұзақ басып тұрыңыз</string>
   <string name="morphe_music_lyrics_preview_line_active">Ағымдағы мәтін жолы</string>
@@ -1004,6 +1013,8 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_preview_line_background_translation">Фондық аударылған немесе қосалқы жол</string>
   <string name="morphe_music_lyrics_mediasession_title">Бұғатталған экранда MediaSession мәтінін көрсету</string>
   <string name="morphe_music_lyrics_mediasession_summary">Блоктау экранында, Android Auto және Bluetooth-та ағымдағы жолды көрсетеді</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Блокировка экранында lyricInfo мәтіндерін көрсету</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO жүйелері) блокировка экранындағы мәтіндері және lyricInfo-ны оқитын басқа қолданбалар немесе модульдер үшін lyricInfo метадеректерінде уақытқа байланысты мәтіндерді жариялайды; кейбір жүйелер үшін оны нақты пакет атауына қосу қажет হয়ды</string>
   <string name="morphe_music_lyrics_miniplayer_title">Миниплеер мәтіндерін көрсету</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Миниплеерде ағымдағы жолды көрсетеді, ал трек субтитрге ауысады</string>
   <string name="morphe_music_lyrics_player_live_title">Трек атауының астында тікелей мәтінді көрсету</string>
@@ -1032,7 +1043,7 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Тек көп жолды анимациялар үшін. Әр кадрды кемінде минималды уақыт бойы сақтаңыз. Максималды уақытта, мәтін өзгермесе де, орындаушы жолын алға жылжытыңыз.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Минималды мән 0 немесе одан көп болуы тиіс. Максималды мән 0-ден үлкен және кемінде минималды мәнге тең болуы тиіс.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Жол ұзындығының шектеулері</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Лирика мен орындаушы жолының шектеулері және толық енді символдардың салмағы</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Миниплеер және MediaSession үшін мәтін мен әртіс жолдарының шектеулері, сондай-ақ толық енді символдардың салмағы</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Лирика жолының шектеуі
 Ұзын лирикаларды тең бөліктерге бөліңіз. 0 бөлуді өшіреді."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Орындаушы жолының шектеуі

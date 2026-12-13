@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Scanner le QR code</string>
   <string name="morphe_music_jam_invalid_invite">Entrez le code à huit caractères ou collez une invitation</string>
   <string name="morphe_music_jam_join_your_jam">Rejoignez votre Jam</string>
-  <string name="morphe_music_jam_code_clip">Code Jam</string>
   <string name="morphe_music_jam_show_qr">Afficher le QR</string>
   <string name="morphe_music_jam_done">Terminé</string>
   <string name="morphe_music_jam_invite_title">Inviter à votre Jam</string>
   <string name="morphe_music_jam_invite_message">Scannez pour rejoindre et modifier cette file d\'attente. Mettre fin au Jam révoque l\'invitation</string>
   <string name="morphe_music_jam_copy_link">Copier le lien</string>
-  <string name="morphe_music_jam_invitation_clip">Invitation Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam se reconnecte ; réessayez dans quelques instants</string>
   <string name="morphe_music_jam_added_to_jam">Ajouté au Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam est indisponible ; le morceau n\'a pas été ajouté</string>
@@ -266,9 +264,17 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_casting_cast_device">Appareil Cast, sans publicités</string>
   <string name="morphe_music_casting_connection_failed">Impossible de se connecter à %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Vitesse de lecture</string>
-  <string name="morphe_music_playback_speed_summary">Vitesse utilisée pour tous les morceaux. À 100% la vitesse de l\'application est utilisée, comme pour la vitesse de lecture des podcasts</string>
-  <string name="morphe_music_playback_speed_change_pitch_title">Changer la hauteur du son avec la vitesse</string>
+  <string name="morphe_music_playback_speed_enabled_title">Vitesse de lecture et hauteur tonale</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Ajoute \'Vitesse de lecture &amp; hauteur tonale\' au menu du lecteur. S\'ouvre également depuis le bouton de vitesse des podcasts</string>
+  <string name="morphe_music_playback_speed_sheet_title">Vitesse de lecture &amp; hauteur tonale</string>
+  <string name="morphe_music_playback_speed_factor_title">Vitesse de lecture</string>
+  <string name="morphe_music_playback_pitch_factor_title">Hauteur tonale</string>
+  <string name="morphe_music_playback_speed_change_pitch_title">Changer la hauteur tonale avec la vitesse</string>
+  <string name="morphe_music_playback_speed_apply">Appliquer</string>
+  <string name="morphe_music_playback_factor_error">Entrez une valeur comprise entre 0,25x et 3,00x</string>
+  <string name="morphe_music_playback_factor_default">À 1,00× la vitesse et la hauteur tonale de l\'application sont utilisées, comme pour la vitesse de lecture des podcasts</string>
+  <string name="morphe_music_playback_step_down">Diminuer %s</string>
+  <string name="morphe_music_playback_step_up">Augmenter %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Ajoute \'Effet vidéo\' au menu du lecteur pendant la lecture d\'une vidéo</string>
   <string name="morphe_music_video_effect_next_video">L\'effet s\'affiche à partir de la prochaine vidéo</string>
@@ -438,7 +444,7 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Masquer le bouton \'S\'abonner\'</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_show_navigation_bar_downloads_button_title">Afficher le bouton Téléchargements</string>
+  <string name="morphe_music_show_navigation_bar_downloads_button_title">Afficher le bouton \'Téléchargements\'</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Lorsque activée, un appui ouvre les paramètres Morphe et un appui long ouvre les paramètres YouTube Music, désactivez-la pour inverser le comportement</string>
   <string name="morphe_music_navigation_bar_glass_summary">Affiche la barre de navigation sous forme d\'une capsule flottante, arrondie et translucide</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Taille et style de la barre de navigation en verre</string>
@@ -901,7 +907,6 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_share_photo_failed">Impossible de charger l\'image sélectionnée</string>
   <string name="morphe_music_lyrics_share_card_cta">Carte de partage</string>
   <string name="morphe_music_lyrics_copy_text_cta">Copier le texte</string>
-  <string name="morphe_music_lyrics_share_back">Retour à la sélection des paroles</string>
   <string name="morphe_music_lyrics_share_loading_photo">Chargement de la photo...</string>
   <string name="morphe_music_lyrics_share_preparing">Création de la carte...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Nuancier de couleurs %s</string>
@@ -925,6 +930,9 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_import_ttml">Importer un fichier TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Paroles importées depuis le fichier</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Le fichier ne contient pas de paroles TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Paroles importées effacées</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Impossible d\'effacer les paroles importées</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">La chanson a changé pendant l\'importation du fichier</string>
   <string name="morphe_music_lyrics_saved">Enregistré</string>
   <string name="morphe_music_lyrics_written_by">Écrit par : %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Mettre en surbrillance les mots ou les syllabes synchronisés</string>
@@ -995,6 +1003,7 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_text_color_preset_6">Blanc chaud</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Noir</string>
   <string name="morphe_music_lyrics_duet_palette">Modifier les couleurs du duo</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Distinguer les couleurs des voix</string>
   <string name="morphe_music_lyrics_duet_colors_title">Couleurs des voix en duo</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Appuyez sur un agent pour changer de couleur prédéfinie. Appuyez longuement pour définir une couleur personnalisée</string>
   <string name="morphe_music_lyrics_preview_line_active">Ligne de paroles actuelle</string>
@@ -1004,6 +1013,8 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_preview_line_background_translation">Ligne traduite ou secondaire en arrière-plan</string>
   <string name="morphe_music_lyrics_mediasession_title">Afficher les paroles MediaSession sur l\'écran de verrouillage</string>
   <string name="morphe_music_lyrics_mediasession_summary">Affiche la ligne en cours sur l\'écran de verrouillage, Android Auto et Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Afficher les paroles lyricInfo sur l\'écran de verrouillage</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publie les paroles synchronisées dans les métadonnées lyricInfo pour l\'affichage sur l\'écran de verrouillage de ColorOS (systèmes OPPO) ainsi que pour d\'autres applications ou modules qui lisent lyricInfo ; certains systèmes nécessitent de l\'activer pour un nom de paquet spécifique</string>
   <string name="morphe_music_lyrics_miniplayer_title">Afficher les paroles dans le mini-lecteur</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Affiche la ligne en cours dans le mini-lecteur, avec le titre déplacé vers le sous-titre</string>
   <string name="morphe_music_lyrics_player_live_title">Afficher les paroles en direct sous le titre du morceau</string>
@@ -1032,7 +1043,7 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Uniquement pour les animations multilignes. Gardez chaque image pendant au moins le temps minimum. Au maximum, passez à la ligne de l\'artiste même si les paroles restent les mêmes.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Le minimum doit être égal ou supérieur à 0. Le maximum doit être supérieur à 0 et supérieur ou égal au minimum.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Limites de longueur des lignes</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Limites des lignes de paroles et d\'artiste, et pondération des caractères pleine largeur</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Limites de lignes pour les paroles et l\'artiste pour le \'Mini-lecteur\' et \'MediaSession\', ainsi que pondération des caractères pleine largeur</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limite des lignes de paroles 
 Divise les paroles trop longues en deux parties équilibrées. 0 désactive la division."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Limite des lignes d'artiste 

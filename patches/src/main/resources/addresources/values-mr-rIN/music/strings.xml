@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR स्कॅन करा</string>
   <string name="morphe_music_jam_invalid_invite">आठ अक्षरी कोड प्रविष्ट करा किंवा आमंत्रण पेस्ट करा</string>
   <string name="morphe_music_jam_join_your_jam">तुमच्या Jam मध्ये सामील व्हा</string>
-  <string name="morphe_music_jam_code_clip">Jam कोड</string>
   <string name="morphe_music_jam_show_qr">QR दाखवा</string>
   <string name="morphe_music_jam_done">पूर्ण झाले</string>
   <string name="morphe_music_jam_invite_title">तुमच्या Jam मध्ये आमंत्रित करा</string>
   <string name="morphe_music_jam_invite_message">जॉइन करण्यासाठी आणि हा क्यू एडिट करण्यासाठी स्कॅन करा. Jam संपवल्यास आमंत्रण रद्द होईल</string>
   <string name="morphe_music_jam_copy_link">लिंक कॉपी करा</string>
-  <string name="morphe_music_jam_invitation_clip">Jam आमंत्रण</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam पुन्हा कनेक्ट होत आहे; थोड्या वेळात पुन्हा प्रयत्न करा</string>
   <string name="morphe_music_jam_added_to_jam">Jam मध्ये जोडले</string>
   <string name="morphe_music_jam_unavailable_toast">Jam उपलब्ध नाही; ट्रॅक जोडला गेला नाही</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">कास्ट डिव्हाइस, जाहिराती नाहीत</string>
   <string name="morphe_music_casting_connection_failed">%s शी कनेक्ट होऊ शकले नाही</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">प्लेबॅक वेग</string>
-  <string name="morphe_music_playback_speed_summary">सर्व ट्रॅकसाठी वापरला जाणारा वेग. १००% वर ॲपचा वेग वापरला जातो, जसे की पॉडकास्ट प्लेबॅक वेग</string>
+  <string name="morphe_music_playback_speed_enabled_title">प्लेबॅक वेग आणि पिच</string>
+  <string name="morphe_music_playback_speed_enabled_summary">प्लेयर मेनूमध्ये Playback speed &amp; pitch जोडते. हे पॉडकास्टच्या स्पीड बटणातून देखील उघडते</string>
+  <string name="morphe_music_playback_speed_sheet_title">Playback speed &amp; pitch</string>
+  <string name="morphe_music_playback_speed_factor_title">प्लेबॅक वेग</string>
+  <string name="morphe_music_playback_pitch_factor_title">पिच</string>
   <string name="morphe_music_playback_speed_change_pitch_title">गतीसह पिच बदला</string>
+  <string name="morphe_music_playback_speed_apply">लागू करा</string>
+  <string name="morphe_music_playback_factor_error">0.25x ते 3.00x पर्यंतची किंमत प्रविष्ट करा</string>
+  <string name="morphe_music_playback_factor_default">1.00x वर ॲपचा वेग आणि पिच वापरले जातात, जसे की पॉडकास्ट प्लेबॅक वेग</string>
+  <string name="morphe_music_playback_step_down">%s कमी करा</string>
+  <string name="morphe_music_playback_step_up">%s वाढवा</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">व्हिडिओ चालू असताना प्लेअर मेनूमध्ये व्हिडिओ इफेक्ट जोडते</string>
   <string name="morphe_music_video_effect_next_video">पुढच्या व्हिडिओपासून इफेक्ट दिसेल</string>
@@ -899,7 +905,6 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_share_photo_failed">निवडलेली प्रतिमा लोड होऊ शकली नाही</string>
   <string name="morphe_music_lyrics_share_card_cta">शेअर कार्ड</string>
   <string name="morphe_music_lyrics_copy_text_cta">मजकूर कॉपी करा</string>
-  <string name="morphe_music_lyrics_share_back">लिरिक्स निवडीवर परत जा</string>
   <string name="morphe_music_lyrics_share_loading_photo">फोटो लोड होत आहे...</string>
   <string name="morphe_music_lyrics_share_preparing">कार्ड तयार होत आहे...</string>
   <string name="morphe_music_lyrics_share_color_swatch">कलर स्वॅच %s</string>
@@ -923,6 +928,9 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_import_ttml">TTML फाईल इम्पोर्ट करा</string>
   <string name="morphe_music_lyrics_import_ttml_success">फाईल मधून लिरिक्स इम्पोर्ट केले</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">फाईलमध्ये TTML लिरिक्स नाहीत</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">इम्पोर्ट केलेले लिरिक्स हटवले</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">इम्पोर्ट केलेले लिरिक्स हटवता आले नाहीत</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">फाईल इम्पोर्ट होत असताना गाणे बदलले</string>
   <string name="morphe_music_lyrics_saved">जतन केले</string>
   <string name="morphe_music_lyrics_written_by">लेखक: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">सिंक केलेले शब्द किंवा शब्दांश हायलाइट करा</string>
@@ -993,6 +1001,7 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_text_color_preset_6">वॉर्म व्हाईट</string>
   <string name="morphe_music_lyrics_text_color_preset_7">काळा</string>
   <string name="morphe_music_lyrics_duet_palette">ड्युएट रंग संपादित करा</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">व्होकल कलर्स वेगळे करा</string>
   <string name="morphe_music_lyrics_duet_colors_title">ड्युएट व्होकल रंग</string>
   <string name="morphe_music_lyrics_duet_colors_hint">प्रीसेट रंग बदलण्यासाठी एजंटवर टॅप करा. कस्टम रंग सेट करण्यासाठी लाँग-प्रेस करा</string>
   <string name="morphe_music_lyrics_preview_line_active">सध्याची गीताची ओळ</string>
@@ -1002,6 +1011,8 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_preview_line_background_translation">पार्श्वभूमी अनुवादित किंवा दुय्यम ओळ</string>
   <string name="morphe_music_lyrics_mediasession_title">लॉक स्क्रीनवर MediaSession लिरिक्स दाखवा</string>
   <string name="morphe_music_lyrics_mediasession_summary">लॉक स्क्रीन, Android Auto आणि ब्लूटूथवर सध्याची ओळ दर्शवते</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">लॉक स्क्रीनवर lyricInfo लिरिक्स दाखवा</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO सिस्टम्स) लॉक-स्क्रीन लिरिक्स आणि lyricInfo वाचणाऱ्या इतर ॲप्स किंवा मॉड्यूल्ससाठी lyricInfo मेटाडेटा मध्ये वेळेनुसार लिरिक्स प्रकाशित करते; काही सिस्टम्ससाठी विशिष्ट पॅकेज नावासाठी हे सक्षम करणे आवश्यक असते</string>
   <string name="morphe_music_lyrics_miniplayer_title">मिनीप्लेअर लिरिक्स दाखवा</string>
   <string name="morphe_music_lyrics_miniplayer_summary">मिनीप्लेयरमध्ये सध्याची ओळ दर्शवते, ज्यामध्ये ट्रॅक उपशीर्षकावर हलवला जातो</string>
   <string name="morphe_music_lyrics_player_live_title">ट्रॅक शीर्षकाच्या खाली थेट लिरिक्स दाखवा</string>
@@ -1030,7 +1041,7 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">केवळ मल्टिलाइन अ‍ॅनिमेशनसाठी. प्रत्येक फ्रेम किमान वेळेसाठी ठेवा. कमाल वेळेला, लिरिक्स सारखे असतानाही कलाकार ओळ पुढे सरकवा.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">किमान 0 किंवा त्यापेक्षा जास्त असावे. कमाल 0 पेक्षा जास्त आणि किमान मूल्याइतके किंवा त्यापेक्षा जास्त असावे.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">ओळीच्या लांबीची मर्यादा</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">गीत आणि कलाकार ओळ मर्यादा, आणि पूर्ण-रुंदीच्या कॅरेक्टरचे वजन</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">मिनीप्लेयर आणि MediaSession साठी लिरिक्स आणि कलाकार ओळींची मर्यादा, आणि पूर्ण-रुंदीच्या अक्षरांचे वजन</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"गीतांच्या ओळींची मर्यादा
 लांब गीतांना संतुलित अर्ध्या भागात विभाजित करा. 0 विभाजन बंद करते."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"कलाकार ओळ मर्यादा

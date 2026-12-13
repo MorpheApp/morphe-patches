@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Zeskanuj kod QR</string>
   <string name="morphe_music_jam_invalid_invite">Wprowadź ośmioznakowy kod lub wklej zaproszenie</string>
   <string name="morphe_music_jam_join_your_jam">Dołącz do swojego Jam</string>
-  <string name="morphe_music_jam_code_clip">Kod Jam</string>
   <string name="morphe_music_jam_show_qr">Pokaż kod QR</string>
   <string name="morphe_music_jam_done">Gotowe</string>
   <string name="morphe_music_jam_invite_title">Zaproś do swojego Jam</string>
   <string name="morphe_music_jam_invite_message">Zeskanuj, aby dołączyć i edytować tę kolejkę. Zakończenie Jamu unieważnia zaproszenie</string>
   <string name="morphe_music_jam_copy_link">Skopiuj link</string>
-  <string name="morphe_music_jam_invitation_clip">Zaproszenie Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Ponowne łączenie z Jam, spróbuj ponownie za chwilę</string>
   <string name="morphe_music_jam_added_to_jam">Dodano do Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam jest niedostępny, utwór nie został dodany</string>
@@ -245,8 +243,8 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Zapamiętaj stan odtwarzania losowego</string>
   <!-- interaction.remember.shufflestate.albumShufflePatch -->
-  <string name="morphe_music_shuffle_unplayed_albums_title">Przetasuj tylko nieodtwarzane utwory z albumu</string>
-  <string name="morphe_music_shuffle_unplayed_albums_summary">Włączenie funkcji przetasuj podczas odtwarzania albumu zachowuje utwory, które zostały już odtworzone przed bieżącym utworem, i przetasowuje tylko pozostałe</string>
+  <string name="morphe_music_shuffle_unplayed_albums_title">Losuj tylko nieodtworzone utwory z albumu</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Włączenie losowania podczas odtwarzania albumu zachowuje utwory odtworzone przed bieżącym i losuje tylko pozostałe</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Wstrzymaj po wyciszeniu</string>
   <string name="morphe_music_pause_when_muted_summary">Wstrzymuje odtwarzanie po wyciszeniu głośności systemowej i wznawia je po jej zwiększeniu</string>
@@ -266,9 +264,17 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_casting_cast_device">Urządzenie Cast, bez reklam</string>
   <string name="morphe_music_casting_connection_failed">Nie udało się połączyć z %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Prędkość odtwarzania</string>
-  <string name="morphe_music_playback_speed_summary">Prędkość stosowana dla wszystkich utworów. Przy 100% używana jest prędkość aplikacji, np. prędkość odtwarzania podcastów</string>
+  <string name="morphe_music_playback_speed_enabled_title">Prędkość odtwarzania i wysokość dźwięku</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Dodaje opcję \"Prędkość odtwarzania i wysokość dźwięku\" do menu odtwarzacza. Otwiera się również po naciśnięciu przycisku prędkości w podcastach</string>
+  <string name="morphe_music_playback_speed_sheet_title">Prędkość odtwarzania i wysokość dźwięku</string>
+  <string name="morphe_music_playback_speed_factor_title">Prędkość odtwarzania</string>
+  <string name="morphe_music_playback_pitch_factor_title">Wysokość dźwięku</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Zmieniaj tonację wraz z prędkością</string>
+  <string name="morphe_music_playback_speed_apply">Zastosuj</string>
+  <string name="morphe_music_playback_factor_error">Wprowadź wartość od 0,25x do 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Przy wartości 1,00x używane są domyślne ustawienia prędkości i wysokości dźwięku aplikacji, np. prędkość odtwarzania podcastów</string>
+  <string name="morphe_music_playback_step_down">Zmniejsz: %s</string>
+  <string name="morphe_music_playback_step_up">Zwiększ: %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Dodaje opcję \"Efekt filmu\" do menu odtwarzacza podczas odtwarzania filmu</string>
   <string name="morphe_music_video_effect_next_video">Efekt będzie widoczny od następnego filmu</string>
@@ -901,7 +907,6 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_photo_failed">Nie udało się wczytać wybranego obrazu</string>
   <string name="morphe_music_lyrics_share_card_cta">Udostępnij kartę</string>
   <string name="morphe_music_lyrics_copy_text_cta">Skopiuj tekst</string>
-  <string name="morphe_music_lyrics_share_back">Wróć do wyboru tekstu</string>
   <string name="morphe_music_lyrics_share_loading_photo">Wczytywanie zdjęcia...</string>
   <string name="morphe_music_lyrics_share_preparing">Tworzenie karty...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Próbka koloru %s</string>
@@ -923,8 +928,11 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_google">Szukaj w Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Żaden z włączonych dostawców nie obsługuje wyszukiwania innych utworów</string>
   <string name="morphe_music_lyrics_import_ttml">Importuj plik TTML</string>
-  <string name="morphe_music_lyrics_import_ttml_success">Zaimportowano teksty piosenek z pliku</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">Plik nie zawiera tekstów TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Zaimportowano tekst utworu z pliku</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Plik nie zawiera tekstu w formacie TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Wycofano zaimportowane teksty piosenek</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Nie udało się wycofać zaimportowanych tekstów piosenek</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Utwór zmienił się podczas importowania pliku</string>
   <string name="morphe_music_lyrics_saved">Zapisano</string>
   <string name="morphe_music_lyrics_written_by">Tekst: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Podświetlaj zsynchronizowane słowa lub sylaby</string>
@@ -995,6 +1003,7 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_6">Ciepła biel</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Czarny</string>
   <string name="morphe_music_lyrics_duet_palette">Edytuj kolory duetu</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Rozróżniaj kolory wokali</string>
   <string name="morphe_music_lyrics_duet_colors_title">Kolory wokali w duetach</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Dotknij agenta, aby przełączyć predefiniowane kolory. Przytrzymaj, aby ustawić własny kolor</string>
   <string name="morphe_music_lyrics_preview_line_active">Bieżący wers tekstu</string>
@@ -1004,6 +1013,8 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_preview_line_background_translation">Przetłumaczony lub dodatkowy wers w tle</string>
   <string name="morphe_music_lyrics_mediasession_title">Pokaż teksty MediaSession na ekranie blokady</string>
   <string name="morphe_music_lyrics_mediasession_summary">Wyświetla bieżący wers na ekranie blokady, w Android Auto i przez Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Pokaż teksty lyricInfo na ekranie blokady</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publikuje teksty z czasem w metadanych lyricInfo dla tekstów na ekranie blokady ColorOS (systemy OPPO) oraz innych aplikacji lub modułów odczytujących lyricInfo; niektóre systemy wymagają włączenia tej opcji dla konkretnej nazwy pakietu</string>
   <string name="morphe_music_lyrics_miniplayer_title">Pokaż teksty w miniodtwarzaczu</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Wyświetla bieżący wers w miniodtwarzaczu, przenosząc nazwę utworu do podtytułu</string>
   <string name="morphe_music_lyrics_player_live_title">Pokaż tekst na żywo pod tytułem utworu</string>
@@ -1032,7 +1043,7 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Tylko dla animacji wielowierszowych. Wyświetlaj każdą klatkę co najmniej przez czas minimalny. Po osiągnięciu czasu maksymalnego przejdź do kolejnego wiersza wykonawcy, nawet jeśli wers tekstu się nie zmienił</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Wartość minimalna musi wynosić co najmniej 0. Wartość maksymalna musi być większa od 0 i nie mniejsza niż wartość minimalna</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Limity długości wierszy</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Limity wiersza tekstu i wykonawcy oraz waga znaków pełnej szerokości</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Limity wierszy tekstu i wykonawcy dla zminimalizowanego odtwarzacza i MediaSession oraz waga znaków pełnej szerokości</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limit wiersza tekstu
 Dzieli dłuższe wersy na równe połowy. Wartość 0 wyłącza dzielenie"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Limit wiersza wykonawcy

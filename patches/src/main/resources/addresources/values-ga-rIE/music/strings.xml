@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Scanáil QR</string>
   <string name="morphe_music_jam_invalid_invite">Cuir isteach an cód ocht gcarachtar nó greamaigh cuireadh.</string>
   <string name="morphe_music_jam_join_your_jam">Glac páirt i do Jam</string>
-  <string name="morphe_music_jam_code_clip">Cód Jam</string>
   <string name="morphe_music_jam_show_qr">Taispeáin QR</string>
   <string name="morphe_music_jam_done">Déanta</string>
   <string name="morphe_music_jam_invite_title">Tabhair cuireadh chuig do Jam</string>
   <string name="morphe_music_jam_invite_message">Déan scanadh chun páirt a ghlacadh sa scuaine seo agus í a chur in eagar. Má chuirtear deireadh leis an Jam, cuirfear an cuireadh ar ceal</string>
   <string name="morphe_music_jam_copy_link">Cóipeáil nasc</string>
-  <string name="morphe_music_jam_invitation_clip">Cuireadh Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Tá an Jam ag athnascadh; bain triail as arís go luath</string>
   <string name="morphe_music_jam_added_to_jam">Curtha le Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Níl an Jam ar fáil; níor cuireadh an rian leis.</string>
@@ -266,9 +264,17 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_casting_cast_device">Gléas teilgthe, gan fógraí</string>
   <string name="morphe_music_casting_connection_failed">Níorbh fhéidir ceangal a dhéanamh le %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Luas athsheinm</string>
-  <string name="morphe_music_playback_speed_summary">An luas a úsáidtear do gach rian. Ag 100%, úsáidtear luas an aip, mar shampla luas athsheinm an phodchraolta.</string>
+  <string name="morphe_music_playback_speed_enabled_title">Luas athsheinm agus pitch</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Cuireann Luas athsheinm &amp; pitch leis an rhizosphere menu. Osclaíonn sé ó an cnaipe luas podcasta freis</string>
+  <string name="morphe_music_playback_speed_sheet_title">Luas athsheinm &amp; pitch</string>
+  <string name="morphe_music_playback_speed_factor_title">Luas athsheinm</string>
+  <string name="morphe_music_playback_pitch_factor_title">Ardú</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Athraigh an airde le luas</string>
+  <string name="morphe_music_playback_speed_apply">Cuir i bhfeidhm</string>
+  <string name="morphe_music_playback_factor_error">Cuir isteach luach ó 0.25x go 3.00x</string>
+  <string name="morphe_music_playback_factor_default">Ag 1.00x, úsáidtear luas agus pitch an app, mar shampla luas seallta podcasts</string>
+  <string name="morphe_music_playback_step_down">Laghaigh %s</string>
+  <string name="morphe_music_playback_step_up">Méadaigh %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Cuireann sé éifeacht físe le roghchlár an imreora fad is atá físeán á sheinm</string>
   <string name="morphe_music_video_effect_next_video">Tá an éifeacht le feiceáil ón gcéad fhíseán eile</string>
@@ -901,7 +907,6 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_share_photo_failed">Níorbh fhéidir an íomhá roghnaithe a luchtú</string>
   <string name="morphe_music_lyrics_share_card_cta">Comhroinn cárta</string>
   <string name="morphe_music_lyrics_copy_text_cta">Cóipeáil téacs</string>
-  <string name="morphe_music_lyrics_share_back">Ar ais chuig roghnú na liricí</string>
   <string name="morphe_music_lyrics_share_loading_photo">Grianghraf á luchtú...</string>
   <string name="morphe_music_lyrics_share_preparing">Cárta á chruthú...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Sampla datha %s</string>
@@ -925,6 +930,9 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_import_ttml">Iompórtáil comhad TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Iompórtáladh lirics ón comhad</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Níl lirics TTML sa comhad</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Glanta na liriceanna a importationaíodh</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Níorbh fhéidir na liriceanna a importationaíodh a ghlanadh</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">ɾíon an amhrán agus an comhad ag a bheith á importationú</string>
   <string name="morphe_music_lyrics_saved">Sábháilte</string>
   <string name="morphe_music_lyrics_written_by">Scríofa ag: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Aibhsigh focail nó siollaí sioncronaithe</string>
@@ -995,6 +1003,7 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_text_color_preset_6">Bán te</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Dubh</string>
   <string name="morphe_music_lyrics_duet_palette">Cuir dathanna duet in eagar</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Déan sainiú ar dhathanna gutha</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dathanna gutha i nduét</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Tapáil gníomhaire chun dathanna réamhshocraithe a athrú. Brúigh fada chun dath saincheaptha a shocrú</string>
   <string name="morphe_music_lyrics_preview_line_active">Líne lirice reatha</string>
@@ -1004,6 +1013,8 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_preview_line_background_translation">Cúlra aistrithe nó líne thánaisteach</string>
   <string name="morphe_music_lyrics_mediasession_title">Taispeáin liricí MediaSession ar an scáileán glasála</string>
   <string name="morphe_music_lyrics_mediasession_summary">Taispeánann sé an líne reatha ar an scáileán glasála, ar Android Auto agus trí Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Taispeáin liricí lyricInfo ar an scáileán glasála</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Foilsíonn liricí timed sa meata-shonra lyricInfo do liricí scáileán glasála ColorOS (córais OPPO) agus apps nó modúil eile a léann lyricInfo; teastaíonn cumasú air do ainm pacáiste sonrasta ó chuid de chórais</string>
   <string name="morphe_music_lyrics_miniplayer_title">Taispeáin liricí an mhionimreora</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Taispeánann sé an líne reatha sa mhionsheinnteoir, agus an rian bogtha go dtí an fotheideal</string>
   <string name="morphe_music_lyrics_player_live_title">Taispeáin liricí beo faoi bhun theideal an riain</string>
@@ -1032,7 +1043,7 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">I gcás beochan il-líne amháin. Coinnigh gach fráma ar feadh an íosfhad ama ar a laghad. Ar a mhéad, bog an líne ealaíontóra ar aghaidh fiú nuair a fhanann an liric mar an gcéanna.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Caithfidh an t-íosmhéid a bheith 0 nó níos mó. Caithfidh an t-uasmhéid a bheith níos mó ná 0 agus ar a laghad cothrom leis an íosmhéid.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Teorainneacha ar fhad líne</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Teorainneacha línte do liricí agus d’ealaíontóirí, agus tiús carachtar ar leithead iomlán</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Teorainneacha línte do liricí agus d’ealaíontóirí don Miniplayer agus don MediaSession, agus tiús carachtar ar leithead iomlán</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Teorainn le líon na línte liricí
 Roinn liricí níos faide ina dhá leath chothromaithe. Má shocraítear ar 0 é, ní dhéanfar aon roinnt."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Teorainn líne an ealaíontóra

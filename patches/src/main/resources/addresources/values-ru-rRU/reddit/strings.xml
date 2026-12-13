@@ -314,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">Скрывает вкладку \"Для вас\" в ленте главной страницы, которая также может называться \"Интересное\" или \"Обзор\"</string>
   <string name="morphe_hide_popular_tab_title">Скрыть вкладку \"Популярное\"</string>
   <string name="morphe_hide_popular_tab_summary">Скрывает вкладку \"Популярное\" в ленте главной страницы</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">Показывать вкладку \"Сохранённое\"</string>
+  <string name="morphe_home_saved_tab_summary">При входе в аккаунт в панели вкладок ленты на главной странице отображается вкладка \"Сохранённое\", которая открывает ваши сохранённые посты</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Отключить смахивание в главной ленте</string>
   <string name="morphe_disable_home_feed_swipe_summary">Переключать вкладки главной ленты только нажатием, а не смахиванием в стороны</string>
@@ -500,6 +503,9 @@ Second \"item\" text"</string>
   <string name="morphe_nsfw_blocked_message">Этот контент недоступен, так как контент NSFW отключен безвозвратно.</string>
   <string name="morphe_remove_nsfw_dialog_title">Удалить диалоговое окно предупреждения о NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Автоматически принимает предупреждение о контенте для взрослых при посещении сабреддита</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">Скрыть уведомления в приложении</string>
+  <string name="morphe_hide_in_app_toasts_summary">Скрывает уведомления Reddit, такие как подтверждения сохранения постов или загрузки изображений</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Скрыть баннер о блокировке</string>
   <string name="morphe_hide_suspension_banner_summary">Скрывает баннер на главной странице и во входящих, пока ваш аккаунт заблокирован или забанен. Сама блокировка при этом продолжает действовать</string>

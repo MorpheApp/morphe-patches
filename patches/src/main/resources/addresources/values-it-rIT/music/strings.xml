@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Scansiona QR</string>
   <string name="morphe_music_jam_invalid_invite">Inserisci il codice di otto caratteri o incolla un invito</string>
   <string name="morphe_music_jam_join_your_jam">Unisciti alla tua Jam</string>
-  <string name="morphe_music_jam_code_clip">Codice Jam</string>
   <string name="morphe_music_jam_show_qr">Mostra QR</string>
   <string name="morphe_music_jam_done">Fatto</string>
   <string name="morphe_music_jam_invite_title">Invita alla tua Jam</string>
   <string name="morphe_music_jam_invite_message">Scansiona per unirti e modificare questa coda. Terminare la Jam revoca l\'invito</string>
   <string name="morphe_music_jam_copy_link">Copia link</string>
-  <string name="morphe_music_jam_invitation_clip">Invito alla Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">La Jam si sta riconnettendo; riprova tra poco</string>
   <string name="morphe_music_jam_added_to_jam">Aggiunto alla Jam</string>
   <string name="morphe_music_jam_unavailable_toast">La Jam non è disponibile; il brano non è stato aggiunto</string>
@@ -266,9 +264,17 @@ Mettere in pausa il crossfade per guardare un video musicale può lasciare neri 
   <string name="morphe_music_casting_cast_device">Dispositivo Cast, senza annunci</string>
   <string name="morphe_music_casting_connection_failed">Impossibile connettersi a %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Velocità di riproduzione</string>
-  <string name="morphe_music_playback_speed_summary">Velocità usata per tutti i brani. Al 100% viene utilizzata la velocità dell\'app, come la velocità di riproduzione dei podcast</string>
+  <string name="morphe_music_playback_speed_enabled_title">Velocità di riproduzione e tonalità</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Aggiunge Velocità di riproduzione &amp; tonalità al menu del player. Si apre anche dal pulsante di velocità dei podcast</string>
+  <string name="morphe_music_playback_speed_sheet_title">Velocità di riproduzione &amp; tonalità</string>
+  <string name="morphe_music_playback_speed_factor_title">Velocità di riproduzione</string>
+  <string name="morphe_music_playback_pitch_factor_title">Intonazione</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Cambia il tono con la velocità</string>
+  <string name="morphe_music_playback_speed_apply">Applica</string>
+  <string name="morphe_music_playback_factor_error">Inserisci un valore da 0,25x a 3,00x</string>
+  <string name="morphe_music_playback_factor_default">A 1,00x vengono utilizzati la velocità e l\'intonazione dell\'app, come la velocità di riproduzione del podcast</string>
+  <string name="morphe_music_playback_step_down">Diminuisci %s</string>
+  <string name="morphe_music_playback_step_up">Aumenta %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Aggiunge l\'effetto video al menu del lettore durante la riproduzione di un video</string>
   <string name="morphe_music_video_effect_next_video">L\'effetto verrà mostrato a partire dal prossimo video</string>
@@ -896,7 +902,6 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_share_photo_failed">Impossibile caricare l\'immagine selezionata</string>
   <string name="morphe_music_lyrics_share_card_cta">Scheda di condivisione</string>
   <string name="morphe_music_lyrics_copy_text_cta">Copia testo</string>
-  <string name="morphe_music_lyrics_share_back">Torna alla selezione del testo</string>
   <string name="morphe_music_lyrics_share_loading_photo">Caricamento foto...</string>
   <string name="morphe_music_lyrics_share_preparing">Creazione scheda...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Campione di colore %s</string>
@@ -920,6 +925,9 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_import_ttml">Importa file TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Testi importati dal file</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Il file non contiene testi TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Testi importati cancellati</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Impossibile cancellare i testi importati</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">La canzone è cambiata durante l\'importazione del file</string>
   <string name="morphe_music_lyrics_saved">Salvato</string>
   <string name="morphe_music_lyrics_written_by">Scritto da: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Evidenzia le parole o le sillabe sincronizzate</string>
@@ -990,6 +998,7 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_text_color_preset_6">Bianco caldo</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Nero</string>
   <string name="morphe_music_lyrics_duet_palette">Modifica colori duetto</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Distingui i colori vocali</string>
   <string name="morphe_music_lyrics_duet_colors_title">Colori voci duetto</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Tocca un agente per cambiare i colori predefiniti. Tieni premuto per impostare un colore personalizzato</string>
   <string name="morphe_music_lyrics_preview_line_active">Riga del testo corrente</string>
@@ -999,6 +1008,8 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_preview_line_background_translation">Linea tradotta o secondaria di sottofondo</string>
   <string name="morphe_music_lyrics_mediasession_title">Mostra i testi di MediaSession sulla schermata di blocco</string>
   <string name="morphe_music_lyrics_mediasession_summary">Mostra la riga corrente nella schermata di blocco, in Android Auto e via Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Mostra i testi di lyricInfo sulla schermata di blocco</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Pubblica i testi sincronizzati nei metadati lyricInfo per i testi della schermata di blocco di ColorOS (sistemi OPPO) e altre app o moduli che leggono lyricInfo; alcuni sistemi richiedono l\'abilitazione per un nome pacchetto specifico</string>
   <string name="morphe_music_lyrics_miniplayer_title">Mostra i testi nel mini-player</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Mostra la riga corrente nel miniplayer, con il brano spostato nei sottotitoli</string>
   <string name="morphe_music_lyrics_player_live_title">Mostra i testi in tempo reale sotto il titolo della traccia</string>
@@ -1027,7 +1038,7 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Solo per animazioni multilinea. Mantieni ogni fotogramma per almeno il tempo minimo. Al massimo, fai avanzare la riga dell\'artista anche quando il testo del brano rimane lo stesso.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Il valore minimo deve essere 0 o superiore. Il valore massimo deve essere superiore a 0 e almeno pari al minimo.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Limiti della lunghezza della riga</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Limiti della riga del brano e dell\'artista, e peso dei caratteri a larghezza intera</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Limiti di righe per testo e artista per il miniplayer e MediaSession, e peso dei caratteri a larghezza intera</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limite riga brano
 Dividi i testi più lunghi in metà equilibrate. 0 disabilita la divisione."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Limite righe artista

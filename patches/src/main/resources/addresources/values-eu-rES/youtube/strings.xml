@@ -692,8 +692,6 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Nabigazioa â†’ Tresna-barra â
   <string name="morphe_navigation_bar_style_entry_3">Gardena</string>
   <string name="morphe_navigation_bar_style_entry_4">Opakoa</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Estilo hau zure gailuak edo YouTube bertsioak onartzen ez badu, diseinu-arazoak edo huts egiteak eragin ditzake</string>
-  <string name="morphe_navigation_buttons_order_title">Nabigazio botoien ordena</string>
-  <string name="morphe_navigation_buttons_order_summary">Arrastatu botoiak nabigazio barrako ordena aldatzeko</string>
   <string name="morphe_show_search_button_title">Erakutsi Bilatu botoia</string>
   <string name="morphe_show_settings_button_type_summary">Gaituta dagoenean, ukitzean Morphe konfigurazioa irekitzen da eta luze sakatzean YouTube konfigurazioa; desgaitu trukatzeko</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Nabigazioa â†’ Tresna-barra â
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Gainjarriaren botoiak</string>
   <string name="morphe_overlay_buttons_screen_summary">Aukeratu zein botoi agertzen diren bideo erreproduktorearen gainean</string>
+  <string name="morphe_player_buttons_layout_title">Botoien posizioak</string>
+  <string name="morphe_player_buttons_layout_summary">Arrastatu botoiak sekoialdiko goialdera edo behera mugitzeko</string>
+  <string name="morphe_player_buttons_layout_empty">Aktibatu botoi bat haren posizioa aukeratzeko</string>
+  <string name="morphe_player_buttons_layout_overlapping">Botoi gehiegi daude lerro batean, batzuk gainiklyen dira</string>
+  <string name="morphe_player_buttons_layout_old_style">Estilo zaharkituetako botoiak ezin dira mugitu</string>
+  <string name="morphe_player_buttons_layout_move_left">Ezkerera mugitu</string>
+  <string name="morphe_player_buttons_layout_move_right">Eskuinean mugitu</string>
   <string name="morphe_hide_autoplay_button_title">Ezkutatu Autoplay botoia</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Ezkutatu Azpitituluak botoia</string>
@@ -1951,8 +1956,6 @@ Mugaak:
   <string name="morphe_change_start_page_entry_your_clips">Zure klipak</string>
   <string name="morphe_change_start_page_entry_your_videos">Zure bideoak</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Konpondu egoera-barrak goiko barrak estaltzea</string>
-  <string name="morphe_fix_status_bar_layout_summary">Egoera-barraren diseinu koherentea mantentzen du, goiko barrak ez estaltzeko eta erreproduzigailuaren gainean hutsune bat ez uzteko. Desaktibatu aukera hau aplikazioak huts egiten badu edo goiko barrak gaizki agertzen badira</string>
   <string name="morphe_hide_status_bar_title">Egoera-barra ezkutatu</string>
   <string name="morphe_hide_status_bar_ai_hint">Ezkututuko pantailaren goiko barra sistema, erlojua, bateria eta jakinarazpenak dituen barra</string>
   <string name="morphe_hide_status_bar_summary">Sistemaren egoera-barra ezkutatzen du. Goiko ertzetik behera irristatu une batez agertzeko</string>

@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR-kód beolvasása</string>
   <string name="morphe_music_jam_invalid_invite">Add meg a nyolc karakterből álló kódot, vagy illessz be egy meghívót.</string>
   <string name="morphe_music_jam_join_your_jam">Csatlakozz a Jamedhez.</string>
-  <string name="morphe_music_jam_code_clip">Jam-kód</string>
   <string name="morphe_music_jam_show_qr">QR-kód megjelenítése</string>
   <string name="morphe_music_jam_done">Kész</string>
   <string name="morphe_music_jam_invite_title">Meghívás a Jamedbe</string>
   <string name="morphe_music_jam_invite_message">Szkennelje a kódot, hogy hozzácsatlakozzon és szerkessze ezt a sorban állást. A Jam lezárása visszavonja a meghívót</string>
   <string name="morphe_music_jam_copy_link">Hivatkozás másolása</string>
-  <string name="morphe_music_jam_invitation_clip">Jam-meghívó</string>
   <string name="morphe_music_jam_reconnecting_toast">A Jam újracsatlakozik; próbáld újra hamarosan.</string>
   <string name="morphe_music_jam_added_to_jam">Hozzáadva a Jamhez.</string>
   <string name="morphe_music_jam_unavailable_toast">A Jam nem érhető el; a szám nem lett hozzáadva.</string>
@@ -266,9 +264,17 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_casting_cast_device">Cast eszköz, hirdetések nélkül</string>
   <string name="morphe_music_casting_connection_failed">Nem sikerült csatlakozni a(z) %s eszközhöz</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Lejátszási sebesség</string>
-  <string name="morphe_music_playback_speed_summary">Az összes számra használt sebesség. 100%-nál az alkalmazás sebessége használatos, például a podcast lejátszási sebessége</string>
+  <string name="morphe_music_playback_speed_enabled_title">Lejátszási sebesség és hangmagasság</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Hozzáadja a lejátszási sebességet &amp; hangmagasságot a lejátszó menühöz. Podcastok esetében a sebesség gombján keresztül is megnyitható</string>
+  <string name="morphe_music_playback_speed_sheet_title">Lejátszási sebesség &amp; hangmagasság</string>
+  <string name="morphe_music_playback_speed_factor_title">Lejátszási sebesség</string>
+  <string name="morphe_music_playback_pitch_factor_title">Magasság</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Hangmagasság változtatása a sebességgel</string>
+  <string name="morphe_music_playback_speed_apply">Alkalmaz</string>
+  <string name="morphe_music_playback_factor_error">Adjon meg egy értéket 0,25x és 3,00x között</string>
+  <string name="morphe_music_playback_factor_default">Az 1,00x értéknél az alkalmazás sebessége és magassága kerül használatra, hasonlóan a podcast lejátszási sebességhez</string>
+  <string name="morphe_music_playback_step_down">%s csökkentése</string>
+  <string name="morphe_music_playback_step_up">%s növelése</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Videóeffektet ad a lejátszó menühöz a videó lejátszása közben</string>
   <string name="morphe_music_video_effect_next_video">Az effekt a következő videótól kezdve jelenik meg</string>
@@ -896,7 +902,6 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_photo_failed">Nem sikerült betölteni a kiválasztott képet</string>
   <string name="morphe_music_lyrics_share_card_cta">Kártya megosztása</string>
   <string name="morphe_music_lyrics_copy_text_cta">Szöveg másolása</string>
-  <string name="morphe_music_lyrics_share_back">Vissza a dalszöveg kiválasztásához</string>
   <string name="morphe_music_lyrics_share_loading_photo">Fotó betöltése...</string>
   <string name="morphe_music_lyrics_share_preparing">Kártya készítése...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Színminta %s</string>
@@ -920,6 +925,9 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_import_ttml">TTML fájl importálása</string>
   <string name="morphe_music_lyrics_import_ttml_success">Szöveg importálása a fájlból sikerült</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">A fájl nem tartalmaz TTML szöveget</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Az importált dalszövegek törölve</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Nem sikerült törölni az importált dalszövegeket</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">A fájl importálása közben váltak a számok</string>
   <string name="morphe_music_lyrics_saved">Mentett</string>
   <string name="morphe_music_lyrics_written_by">Szerző: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Szinkronizált szavak vagy szótagok kiemelése</string>
@@ -990,6 +998,7 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_6">Meleg fehér</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Fekete</string>
   <string name="morphe_music_lyrics_duet_palette">Duett színek szerkesztése</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Énekhangok megkülönböztetése</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duett énekesek színei</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Koppintson egy ügynökre az előre beállított színek váltásához. Tartsa hosszan nyomva egy egyedi szín beállításához</string>
   <string name="morphe_music_lyrics_preview_line_active">Aktuális dalszabály sor</string>
@@ -999,6 +1008,8 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_preview_line_background_translation">Fordított vagy másodlagos háttérsor</string>
   <string name="morphe_music_lyrics_mediasession_title">MediaSession-dalszövegek megjelenítése a lezáróképernyőn</string>
   <string name="morphe_music_lyrics_mediasession_summary">Megjeleníti az aktuális sort a zárolt képernyőn, az Android Auto-ban és Bluetooth eszközökön</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">LyricInfo dalszövegek megjelenítése a zárolt képernyőn</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Időzített dalszövegeket publikál a lyricInfo metaadatokban a ColorOS (OPPO rendszerek) zárolt képernyős dalszövegeihez és más, a lyricInfo-t olvasó alkalmazásokhoz vagy modulokhoz; egyes rendszerek egy konkrét csomagnévhez igényelnek engedélyezést</string>
   <string name="morphe_music_lyrics_miniplayer_title">Dalszöveg megjelenítése a minilejátszóban</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Jelenlegi sor megjelenítése a miniLejátszóban, a szám áthelyezésével az alfejlécbe</string>
   <string name="morphe_music_lyrics_player_live_title">Élő dalszövegek megjelenítése a szám címe alatt</string>
@@ -1027,7 +1038,7 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Csak több soros animációkhoz. Minden képkeretet tartsa legalább a minimum időig. A maximum elérésekor a művészsor halad tovább, még akkor is, ha a dalszöveg változatlan marad.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">A minimumnak 0 vagy annál nagyobb értéknek kell lennie. A maximumnak 0-nál nagyobbnak kell lennie, és legalább akkorának, mint a minimum.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Sorhosszúság korlátok</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Dalszöveg és művészsor korlátok, valamint a teljes szélességű karakterek súlya</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Dalszöveg és elővođa sorlimitek a minimalizált lejátszóhoz és a MediaSession-hez, valamint a teljes szélességű karakter súlya</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Dalszöveg sorhosszúság korláta
 Bontsa a hosszabb dalszövegeket egyensúlyozott felekre. A 0 érték kikapcsolja a bontást."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Művész sorlimit

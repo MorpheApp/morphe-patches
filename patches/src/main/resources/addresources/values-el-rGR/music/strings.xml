@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Σάρωση QR</string>
   <string name="morphe_music_jam_invalid_invite">Εισαγάγετε τον κωδικό των οκτώ χαρακτήρων ή επικολλήστε μια πρόσκληση</string>
   <string name="morphe_music_jam_join_your_jam">Συμμετοχή στο Jam σας</string>
-  <string name="morphe_music_jam_code_clip">Κωδικός Jam</string>
   <string name="morphe_music_jam_show_qr">Εμφάνιση QR</string>
   <string name="morphe_music_jam_done">Τέλος</string>
   <string name="morphe_music_jam_invite_title">Πρόσκληση στο Jam σας</string>
   <string name="morphe_music_jam_invite_message">Σκανάρετε για να συμμετάσχετε και να επεξεργαστείτε αυτή την ουρά. Ο τερματισμός του Jam ακυρώνει την πρόσκληση</string>
   <string name="morphe_music_jam_copy_link">Αντιγραφή συνδέσμου</string>
-  <string name="morphe_music_jam_invitation_clip">Πρόσκληση Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Το Jam επανασυνδέεται· δοκιμάστε ξανά σύντομα</string>
   <string name="morphe_music_jam_added_to_jam">Προστέθηκε στο Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Το Jam δεν είναι διαθέσιμο· το κομμάτι δεν προστέθηκε</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">Συσκευή Cast, χωρίς διαφημίσεις</string>
   <string name="morphe_music_casting_connection_failed">Δεν ήταν δυνατή η σύνδεση στο %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Ταχύτητα αναπαραγωγής</string>
-  <string name="morphe_music_playback_speed_summary">Ταχύτητα που χρησιμοποιείται για όλα τα κομμάτια. Στο 100% χρησιμοποιείται η ταχύτητα της εφαρμογής, όπως η ταχύτητα αναπαραγωγής podcast</string>
+  <string name="morphe_music_playback_speed_enabled_title">Ταχύτητα αναπαραγωγής και ύψος τόνου</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Προσθέτει την Ταχύτητα αναπαραγωγής &amp; το ύψος τόνου στο μενού του παίκτη. Ανοίγει επίσης από το κουμπί ταχύτητας των podcast</string>
+  <string name="morphe_music_playback_speed_sheet_title">Ταχύτητα αναπαραγωγής &amp; ύψος τόνου</string>
+  <string name="morphe_music_playback_speed_factor_title">Ταχύτητα αναπαραγωγής</string>
+  <string name="morphe_music_playback_pitch_factor_title">Ύψος τόνου</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Αλλαγή τόνου με την ταχύτητα</string>
+  <string name="morphe_music_playback_speed_apply">Εφαρμογή</string>
+  <string name="morphe_music_playback_factor_error">Εισαγάγετε μια τιμή από 0,25x έως 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Στις 1,00x χρησιμοποιούνται η ταχύτητα και το ύψος τόνου της εφαρμογής, όπως η ταχύτητα αναπαραγωγής του podcast</string>
+  <string name="morphe_music_playback_step_down">Μείωση %s</string>
+  <string name="morphe_music_playback_step_up">Αύξηση %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Προσθέτει εφέ βίντεο στο μενού του παίκτη κατά την αναπαραγωγή βίντεο</string>
   <string name="morphe_music_video_effect_next_video">Το εφέ εμφανίζεται από το επόμενο βίντεο</string>
@@ -894,7 +900,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">Δεν ήταν δυνατή η φόρτωση της επιλεγμένης εικόνας</string>
   <string name="morphe_music_lyrics_share_card_cta">Κοινοποίηση κάρτας</string>
   <string name="morphe_music_lyrics_copy_text_cta">Αντιγραφή κειμένου</string>
-  <string name="morphe_music_lyrics_share_back">Επιστροφή στην επιλογή στίχων</string>
   <string name="morphe_music_lyrics_share_loading_photo">Φόρτωση φωτογραφίας...</string>
   <string name="morphe_music_lyrics_share_preparing">Δημιουργία κάρτας...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Δείγμα χρώματος %s</string>
@@ -918,6 +923,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_import_ttml">Εισαγωγή αρχείου TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Οι στίχοι εισήχθησαν από το αρχείο</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Το αρχείο δεν περιέχει στίχους TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Οι εισαγόμενοι στίχοι διαγράφηκαν</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Δεν ήταν δυνατή η διαγραφή των εισαγόμενων στίχων</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Το τραγούδι άλλαξε κατά την εισαγωγή του αρχείου</string>
   <string name="morphe_music_lyrics_saved">Αποθηκεύτηκε</string>
   <string name="morphe_music_lyrics_written_by">Γράφτηκε από: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Επισήμανση συγχρονισμένων λέξεων ή συλλαβών</string>
@@ -988,6 +996,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Θερμό λευκό</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Μαύρο</string>
   <string name="morphe_music_lyrics_duet_palette">Επεξεργασία χρωμάτων ντουέτου</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Διαχωρισμός φωνητικών χρωμάτων</string>
   <string name="morphe_music_lyrics_duet_colors_title">Χρώματα φωνητικών για ντουέτο</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Πατήξτε έναν πράκτορα για να αλλάξετε τα προεπιλεγμένα χρώματα. Πατήξτε παρατεταμένα για να ορίσετε ένα προσαρμοσμένο χρώμα</string>
   <string name="morphe_music_lyrics_preview_line_active">Τρέχουσα γραμμή στίχων</string>
@@ -997,6 +1006,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">Φόντο μεταφρασμένης ή δευτερεύουσας γραμμής</string>
   <string name="morphe_music_lyrics_mediasession_title">Εμφάνιση στίχων MediaSession στην οθόνη κλειδώματος</string>
   <string name="morphe_music_lyrics_mediasession_summary">Εμφανίζει την τρέχουσα γραμμή στην οθόνη κλειδώματος, στο Android Auto και στο Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Εμφάνιση στίχων lyricInfo στην οθόνη κλειδώματος</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Δημοσιεύει χρονισμένους στίχους στα μεταδεδομένα lyricInfo για τους στίχους της οθόνης κλειδώματος του ColorOS (συστήματα OPPO) και άλλες εφαρμογές ή ε module που αναγνωσчитыζουν το lyricInfo· ορισμένα συστήματα απαιτούν την ενεργοποίησή του για ένα συγκεκριμένο όνομα πακέτου</string>
   <string name="morphe_music_lyrics_miniplayer_title">Εμφάνιση στίχων στο Miniplayer.</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Εμφάνιση της τρέχουσας γραμμής στο μίνι παίκτη, με το κομμάτι να μεταφέρεται στον υπότιτλο</string>
   <string name="morphe_music_lyrics_player_live_title">Εμφάνιση στίχων σε πραγματικό χρόνο κάτω από τον τίτλο του κομματιού</string>
@@ -1025,7 +1036,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Μόνο για animations πολλαπλών γραμμών. Διατηρήστε κάθε frame για τουλάχιστον τον ελάχιστο χρόνο. Στο μέγιστο, προχωρήστε τη γραμμή του καλλιτέχνη ακόμα και όταν ο στίχος παραμένει ο ίδιος.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Το ελάχιστο πρέπει να είναι 0 ή μεγαλύτερο. Το μέγιστο πρέπει να είναι μεγαλύτερο από 0 και τουλάχιστον ίσο με το ελάχιστο.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Όρια μήκους γραμμής</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Όρια γραμμής στίχου και καλλιτέχνη, και βάρος χαρακτήρων πλήρους πλάτους</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Όρια γραμμών στίχων και καλλιτέχνη για τον μινιπαίκτη και το MediaSession, καθώς και το βάρος χαρακτήρων πλήρους πλάτους</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Όριο γραμμής στίχου
 Χωρίστε τους μακρύτερους στίχους σε ισορροπημένα μισά. Το 0 απενεργοποιεί τη διάσπαση."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Όριο γραμμών καλλιτέχνη

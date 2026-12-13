@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">Прозирно</string>
   <string name="morphe_navigation_bar_style_entry_4">Непрозирно</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Овај стил можда није подржан на вашем уређају или верзији YouTube-а и може изазвати проблеме са изгледом или рушење апликације</string>
-  <string name="morphe_navigation_buttons_order_title">Редослед дугмади навигације</string>
-  <string name="morphe_navigation_buttons_order_summary">Превуците дугмад да промените њихов редослед у оквиру навигационе траке</string>
   <string name="morphe_show_search_button_title">Прикажи дугме „Претрага“</string>
   <string name="morphe_show_settings_button_type_summary">Када је омогућено, додиром се отварају подешавања Morphe-а, а дугим притиском подешавања YouTube-а. Онемогућите да бисте их заменили.</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Дугмад преклапања</string>
   <string name="morphe_overlay_buttons_screen_summary">Изаберите дугмад која се појављују изнад плејера видеа</string>
+  <string name="morphe_player_buttons_layout_title">Позиције дугмади</string>
+  <string name="morphe_player_buttons_layout_summary">Превуците дугмад да бисте их померили на врх или дно плеера</string>
+  <string name="morphe_player_buttons_layout_empty">Укључите дугме да бисте одабрали његову позицију</string>
+  <string name="morphe_player_buttons_layout_overlapping">Превише дугмади у једном реду, неки од њих се преклапају</string>
+  <string name="morphe_player_buttons_layout_old_style">Дугмад старог стила се не могу померити</string>
+  <string name="morphe_player_buttons_layout_move_left">Помери лево</string>
+  <string name="morphe_player_buttons_layout_move_right">Помери десно</string>
   <string name="morphe_hide_autoplay_button_title">Сакриј дугме „Аутоплеј”</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Сакриј дугме „Титл”</string>
@@ -1951,8 +1956,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">Ваши клипови</string>
   <string name="morphe_change_start_page_entry_your_videos">Ваши видео записи</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Поправи статусну траку која прекрива горње траке</string>
-  <string name="morphe_fix_status_bar_layout_summary">Одржава конзистентан распоред статусне траке, тако да не прекрива горње траке и не оставља празан простор изнад плејера. Искључите ово ако се апликација сруши или горње траке изгледају лоше</string>
   <string name="morphe_hide_status_bar_title">Сакриј статусну траку</string>
   <string name="morphe_hide_status_bar_ai_hint">Сакријте системну траку на врху са сатом, батеријом и обавештењима</string>
   <string name="morphe_hide_status_bar_summary">Сакрива системску статусну траку. Превуците прстом надоле са горње ивице да бисте је накратко приказали</string>

@@ -692,8 +692,6 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Navi
   <string name="morphe_navigation_bar_style_entry_3">Transparent</string>
   <string name="morphe_navigation_bar_style_entry_4">Opaque</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Maaaring hindi suportado ang istilong ito ng iyong device o bersyon ng YouTube, at maaaring magdulot ng mga isyu sa layout o crash</string>
-  <string name="morphe_navigation_buttons_order_title">Pagkakasunod-sunod ng mga button ng nabigasyon</string>
-  <string name="morphe_navigation_buttons_order_summary">I-drag ang mga button upang baguhin ang pagkakasunod-sunod ng mga ito sa navigation bar</string>
   <string name="morphe_show_search_button_title">Ipakita ang Search button</string>
   <string name="morphe_show_settings_button_type_summary">Kapag naka-enable, ang pag-tap ay magbubukas ng mga setting ng Morphe at ang long press ay magbubukas ng mga setting ng YouTube, i-disable para pagpalitin</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Navi
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Mga button sa overlay</string>
   <string name="morphe_overlay_buttons_screen_summary">Pumili kung aling mga button ang lalabas sa ibabaw ng video player</string>
+  <string name="morphe_player_buttons_layout_title">Mga posisyon ng button</string>
+  <string name="morphe_player_buttons_layout_summary">I-drag ang mga button para ilipat ang mga ito sa itaas o ibaba ng player</string>
+  <string name="morphe_player_buttons_layout_empty">I-on ang isang button para piliin ang posisyon nito</string>
+  <string name="morphe_player_buttons_layout_overlapping">Masyadong maraming button sa isang row, ang ilan sa mga ito ay nagpapatong-patong</string>
+  <string name="morphe_player_buttons_layout_old_style">Ang mga button ng lumang style ay hindi maaaring ilipat</string>
+  <string name="morphe_player_buttons_layout_move_left">Ilipat sa kaliwa</string>
+  <string name="morphe_player_buttons_layout_move_right">Ilipat sa kanan</string>
   <string name="morphe_hide_autoplay_button_title">Itago ang button na Autoplay</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Itago ang button na Captions</string>
@@ -1951,8 +1956,6 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_change_start_page_entry_your_clips">Mga clip mo</string>
   <string name="morphe_change_start_page_entry_your_videos">Iyong mga video</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Ayusin ang layout ng status bar na sumasakop sa mga itaas na bar</string>
-  <string name="morphe_fix_status_bar_layout_summary">Pinapanatiling pare-pareho ang layout ng status bar upang hindi ito sumakop sa mga itaas na bar at walang bakanteng espasyo sa itaas ng player. I-off ito kung nagka-crash ang app o mali ang itsura ng mga itaas na bar</string>
   <string name="morphe_hide_status_bar_title">Itago ang status bar</string>
   <string name="morphe_hide_status_bar_ai_hint">Itago ang system bar sa itaas kung nasaan ang oras, baterya at mga notification</string>
   <string name="morphe_hide_status_bar_summary">Itinatago ang system status bar. Mag-swipe pababa mula sa tuktok na gilid upang maipakita ito sandali</string>

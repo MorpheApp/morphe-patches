@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">Тунук</string>
   <string name="morphe_navigation_bar_style_entry_4">Жыткыч</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Бул стиль сиздин түзмөгүңүз же YouTube версиясы тарабынан колдоого алынбашы мүмкүн жана бул макеттеги каталарга же колдонмонун иштебей калышына алып келиши мүмкүн</string>
-  <string name="morphe_navigation_buttons_order_title">Навигациялык баскычтардын тартиби</string>
-  <string name="morphe_navigation_buttons_order_summary">Навигациялык панелдеги баскычтардын тартибин өзгөртүү үчүн аларды сүйрөңүз</string>
   <string name="morphe_show_search_button_title">Издөө баскычын көрсөтүү</string>
   <string name="morphe_show_settings_button_type_summary">Ишкерленогениңде, басуу Morphe жөндөөлөрүн, ал эми узак басуу YouTube жөндөөлөрүн ачат; алмаштыруу үчүн өчүрүңүз</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Үстүңкү баскычтар</string>
   <string name="morphe_overlay_buttons_screen_summary">Видео плеердин үстүндө кайсы баскычтар пайда болорун тандаңыз</string>
+  <string name="morphe_player_buttons_layout_title">Баскычтардын жайгашуусу</string>
+  <string name="morphe_player_buttons_layout_summary">Баскычтарды плеердин жогору жагына же төмөн жагына жылдыруу үчүн сүйрөңүз</string>
+  <string name="morphe_player_buttons_layout_empty">Жайгашуусун тандоо үчүн баскычты күйгүзүңүз</string>
+  <string name="morphe_player_buttons_layout_overlapping">Бир катарда өтө көп баскычтар бар, алардын айрымдары бири-биринин үстүнө түшүп жатат</string>
+  <string name="morphe_player_buttons_layout_old_style">Эски стильдеги баскычтарды жылдыруу мүмкүн эмес</string>
+  <string name="morphe_player_buttons_layout_move_left">Солго жылдыруу</string>
+  <string name="morphe_player_buttons_layout_move_right">Оңго жылдыруу</string>
   <string name="morphe_hide_autoplay_button_title">Автоплей баскычын жашыруу</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Субтитрлер баскычын жашыруу</string>
@@ -1947,8 +1952,6 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_change_start_page_entry_your_clips">Сиздин клиптериңиз</string>
   <string name="morphe_change_start_page_entry_your_videos">Сиздин видеолоруңуз</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Статус барынын жогорку панелдерди жаап алганын оңдоо</string>
-  <string name="morphe_fix_status_bar_layout_summary">Статус барынын түзүлүшүн бирдей сактайт, ошондо ал жогорку панелдерди жабабыз жана плеердин үстүндө боштук калбайт. Эгер колдонмо ката берип жабылса же жогорку панелдер туура эмес көрүнсө, бул функцияны өчүрүңүз</string>
   <string name="morphe_hide_status_bar_title">Статус балкасын жашыруу</string>
   <string name="morphe_hide_status_bar_ai_hint">Жогору жактагы саат, батарея жана билдирүүлөр бар системалык тилкени жашырыңыз</string>
   <string name="morphe_hide_status_bar_summary">Системалык статус балкасын жашырат. Аны убактылуу көрсөтүү үчүн жогорку четинен төмөн сүрүңүз</string>

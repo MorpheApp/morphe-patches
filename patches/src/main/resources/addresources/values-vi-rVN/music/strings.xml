@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Quét mã QR</string>
   <string name="morphe_music_jam_invalid_invite">Nhập mã gồm tám ký tự hoặc dán lời mời</string>
   <string name="morphe_music_jam_join_your_jam">Tham gia Jam của bạn</string>
-  <string name="morphe_music_jam_code_clip">Mã Jam</string>
   <string name="morphe_music_jam_show_qr">Hiển thị mã QR</string>
   <string name="morphe_music_jam_done">Xong</string>
   <string name="morphe_music_jam_invite_title">Mời tham gia Jam của bạn</string>
   <string name="morphe_music_jam_invite_message">Quét để tham gia và chỉnh sửa hàng đợi này. Kết thúc Jam sẽ thu hồi lời mời</string>
   <string name="morphe_music_jam_copy_link">Sao chép liên kết</string>
-  <string name="morphe_music_jam_invitation_clip">Lời mời Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam đang kết nối lại; hãy thử lại trong giây lát</string>
   <string name="morphe_music_jam_added_to_jam">Đã thêm vào Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam không khả dụng; bài hát đã không được thêm</string>
@@ -266,9 +264,17 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_casting_cast_device">Thiết bị truyền, không quảng cáo</string>
   <string name="morphe_music_casting_connection_failed">Không thể kết nối với %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Tốc độ phát</string>
-  <string name="morphe_music_playback_speed_summary">Tốc độ dùng cho tất cả các bản nhạc. Ở mức 100%, tốc độ của ứng dụng sẽ được dùng, chẳng hạn như tốc độ phát podcast</string>
+  <string name="morphe_music_playback_speed_enabled_title">Tốc độ phát và cao độ</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Thêm Tốc độ phát &amp; cao độ vào menu trình phát. Nó cũng mở từ nút tốc độ của podcast</string>
+  <string name="morphe_music_playback_speed_sheet_title">Tốc độ phát &amp; cao độ</string>
+  <string name="morphe_music_playback_speed_factor_title">Tốc độ phát</string>
+  <string name="morphe_music_playback_pitch_factor_title">Cao độ</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Thay đổi cao độ theo tốc độ</string>
+  <string name="morphe_music_playback_speed_apply">Áp dụng</string>
+  <string name="morphe_music_playback_factor_error">Nhập giá trị từ 0.25x đến 3.00x</string>
+  <string name="morphe_music_playback_factor_default">Tại mức 1.00x, tốc độ và cao độ của ứng dụng sẽ được sử dụng, chẳng hạn như tốc độ phát podcast</string>
+  <string name="morphe_music_playback_step_down">Giảm %s</string>
+  <string name="morphe_music_playback_step_up">Tăng %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Thêm hiệu ứng Video vào menu trình phát khi đang phát video</string>
   <string name="morphe_music_video_effect_next_video">Hiệu ứng sẽ hiển thị từ video tiếp theo</string>
@@ -901,7 +907,6 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_photo_failed">Không thể tải hình ảnh đã chọn</string>
   <string name="morphe_music_lyrics_share_card_cta">Chia sẻ thẻ</string>
   <string name="morphe_music_lyrics_copy_text_cta">Sao chép văn bản</string>
-  <string name="morphe_music_lyrics_share_back">Quay lại lựa chọn lời bài hát</string>
   <string name="morphe_music_lyrics_share_loading_photo">Đang tải ảnh...</string>
   <string name="morphe_music_lyrics_share_preparing">Đang tạo thẻ...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Mẫu màu %s</string>
@@ -925,6 +930,9 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_import_ttml">Nhập tệp TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Đã nhập lời bài hát từ tệp</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Tệp không có lời bài hát TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Đã xóa lời bài hát được nhập</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Không thể xóa lời bài hát được nhập</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Bài hát đã thay đổi trong khi đang nhập tệp</string>
   <string name="morphe_music_lyrics_saved">Đã lưu</string>
   <string name="morphe_music_lyrics_written_by">Viết bởi: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Đánh dấu các từ hoặc âm tiết đồng bộ</string>
@@ -995,6 +1003,7 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_6">Trắng ấm</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Đen</string>
   <string name="morphe_music_lyrics_duet_palette">Chỉnh sửa màu song ca</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Phân biệt màu sắc giọng hát</string>
   <string name="morphe_music_lyrics_duet_colors_title">Màu giọng hát song ca</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Nhấn vào một tác nhân để chuyển đổi màu cài đặt sẵn. Nhấn giữ để thiết lập màu tùy chỉnh</string>
   <string name="morphe_music_lyrics_preview_line_active">Dòng lời bài hát hiện tại</string>
@@ -1004,6 +1013,8 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_preview_line_background_translation">Dòng dịch hoặc dòng phụ ở nền</string>
   <string name="morphe_music_lyrics_mediasession_title">Hiển thị Lời bài hát MediaSession trên màn hình khóa</string>
   <string name="morphe_music_lyrics_mediasession_summary">Hiển thị dòng hiện tại trên màn hình khóa, Android Auto và Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Hiển thị lời bài hát lyricInfo trên màn hình khóa</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Xuất lời bài hát theo thời gian trong siêu dữ liệu lyricInfo cho lời bài hát trên màn hình khóa ColorOS (hệ thống OPPO) và các ứng dụng hoặc mô-đun khác đọc lyricInfo; một số hệ thống yêu cầu bật tính năng này cho một tên gói cụ thể</string>
   <string name="morphe_music_lyrics_miniplayer_title">Hiển thị Lời bài hát trong Miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Hiển thị dòng hiện tại trong trình phát nhỏ, với tiêu đề bài hát được chuyển xuống phần phụ đề</string>
   <string name="morphe_music_lyrics_player_live_title">Hiển thị lời bài hát trực tiếp bên dưới tiêu đề bài hát</string>
@@ -1032,7 +1043,7 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Chỉ dành cho hoạt ảnh nhiều dòng. Giữ mỗi khung hình trong ít nhất thời gian tối thiểu. Ở mức tối đa, chuyển dòng nghệ sĩ ngay cả khi lời bài hát không thay đổi.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Giá trị tối thiểu phải từ 0 trở lên. Giá trị tối đa phải lớn hơn 0 và ít nhất bằng giá trị tối thiểu.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Giới hạn độ dài dòng</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Giới hạn dòng lời bài hát và nghệ sĩ, và trọng số ký tự toàn chiều rộng</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Giới hạn dòng lời bài hát và nghệ sĩ cho miniplayer và MediaSession, cùng với trọng số ký tự toàn chiều rộng</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Giới hạn dòng lời bài hát
 Chia lời bài hát dài thành hai nửa cân đối. 0 để tắt tính năng chia."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Giới hạn dòng của nghệ sĩ

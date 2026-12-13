@@ -405,8 +405,6 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_navigation_bar_glass_round_summary">கண்ணாடி மினி பிளேயரைப் போன்ற மூலைகளுக்குப் பதிலாக, கண்ணாடி வழிசெலுத்தல் பட்டையின் முனைகளை வட்டமாக்குகிறது</string>
   <string name="morphe_navigation_bar_glass_size_title">கண்ணாடி நேவிகேஷன் பார் அளவு</string>
   <string name="morphe_navigation_bar_glass_size_summary">கண்ணாடி நேவிகேஷன் பாரின் உயரம், அகலம் மற்றும் பொத்தான் இடைவெளியை முன்னோட்டத்துடன் சரிசெய்யவும். திரையின் அகலத்திற்குள் பொருந்தாத பொத்தான்கள் மறைக்கப்படும்</string>
-  <string name="morphe_navigation_buttons_order_title">வழிசெலுத்தல் பொத்தான்களின் வரிசை</string>
-  <string name="morphe_navigation_buttons_order_summary">வழிசெலுத்தல் பட்டையில் பொத்தான்களின் வரிசையை மாற்ற அவற்றை இழுக்கவும்</string>
   <string name="morphe_show_settings_button_type_summary">இயக்குவதற்கு, தட்டினால் Morphe அமைப்புகள் திறக்கும் மற்றும் நீண்ட நேரம் அழுத்தினால் YouTube அமைப்புகள் திறக்கும், இதை மாற்ற முடக்கவும்</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">\'பின்னாளும் பாருங்கள்\' பொத்தானைக் காட்டு</string>
@@ -417,6 +415,13 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">கணக்கு மாற்றியைத் திறக்க \'நீங்கள்\' பொத்தானை நீண்ட நேரம் அழுத்தவும்</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
+  <string name="morphe_player_buttons_layout_title">பொத்தானங்களின் நிலைகள்</string>
+  <string name="morphe_player_buttons_layout_summary">பொத்தான்களை பிளேயரின் மேல் அல்லது கீழ் பகுதிக்கு நகர்த்த அவற்றை இழுக்கவும்</string>
+  <string name="morphe_player_buttons_layout_empty">அதன் நிலையைத் தேர்வு செய்ய ஒரு பொத்தானை ஆன் செய்யவும்</string>
+  <string name="morphe_player_buttons_layout_overlapping">ஒரு வரிசையில் அதிகப்படியான பொத்தான்கள் உள்ளன, அவற்றில் சில ஒன்றின் மேல் ஒன்றாக அமைந்துள்ளன</string>
+  <string name="morphe_player_buttons_layout_old_style">பழைய பாணி பொத்தான்களை நகர்த்த முடியாது</string>
+  <string name="morphe_player_buttons_layout_move_left">இடதுபுறம் நகர்த்தவும்</string>
+  <string name="morphe_player_buttons_layout_move_right">வலதுபுறம் நகர்த்தவும்</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">தானியங்கி தலைப்புகள்</string>

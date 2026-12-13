@@ -692,8 +692,6 @@ Settings तक पहुँचने के लिए, निम्न के �
   <string name="morphe_navigation_bar_style_entry_3">पारदर्शी</string>
   <string name="morphe_navigation_bar_style_entry_4">अपारदर्शी</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">हो सकता है कि यह स्टाइल आपके डिवाइस या YouTube वर्ज़न द्वारा समर्थित न हो, और इससे लेआउट संबंधी समस्याएं या क्रैश हो सकते हैं</string>
-  <string name="morphe_navigation_buttons_order_title">नविगेशन बटन का क्रम</string>
-  <string name="morphe_navigation_buttons_order_summary">नविगेशन बार में उनका क्रम बदलने के लिए बटनों को ड्रैग करें</string>
   <string name="morphe_show_search_button_title">खोज बटन दिखाएं</string>
   <string name="morphe_show_settings_button_type_summary">सक्षम होने पर, टैप करने से Morphe सेटिंग्स खुलती हैं और लॉन्ग प्रेस करने से YouTube सेटिंग्स खुलती हैं, बदलने के लिए अक्षम करें</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Settings तक पहुँचने के लिए, निम्न के �
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">ओवरले बटन</string>
   <string name="morphe_overlay_buttons_screen_summary">चुनें कि वीडियो प्लेयर पर कौन से बटन दिखाई दें</string>
+  <string name="morphe_player_buttons_layout_title">बटन की स्थिति</string>
+  <string name="morphe_player_buttons_layout_summary">बटनों को प्लेयर के ऊपर या नीचे ले जाने के लिए उन्हें खींचें</string>
+  <string name="morphe_player_buttons_layout_empty">स्थिति चुनने के लिए एक बटन चालू करें</string>
+  <string name="morphe_player_buttons_layout_overlapping">एक पंक्ति में बहुत अधिक बटन हैं, उनमें से कुछ ओवरलैप हो रहे हैं</string>
+  <string name="morphe_player_buttons_layout_old_style">पुराने स्टाइल के बटनों को हटाया नहीं जा सकता</string>
+  <string name="morphe_player_buttons_layout_move_left">बाएं चलें</string>
+  <string name="morphe_player_buttons_layout_move_right">दाएं चलें</string>
   <string name="morphe_hide_autoplay_button_title">ऑटोप्ले बटन छुपाएं</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">कैप्शन बटन छुपाएं</string>
@@ -1951,8 +1956,6 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_change_start_page_entry_your_clips">आपके क्लिप</string>
   <string name="morphe_change_start_page_entry_your_videos">आपके वीडियो</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">स्टेटस बार से टॉप बार्स ढकने की समस्या ठीक करें</string>
-  <string name="morphe_fix_status_bar_layout_summary">स्टेटस बार की लेआउट को स्थिर रखता है, ताकि यह टॉप बार्स को न कवर करे और प्लेयर के ऊपर खाली जगह न छोड़े। अगर ऐप क्रैश हो जाए या टॉप बार्स गलत दिखें तो इसे बंद करें</string>
   <string name="morphe_hide_status_bar_title">स्टेटस बार छिपाएँ</string>
   <string name="morphe_hide_status_bar_ai_hint">घड़ी, बैटरी और नोटिफिकेशन वाले सिस्टम बार को छिपाएं</string>
   <string name="morphe_hide_status_bar_summary">सिस्टम स्टेटस बार छिपाता है। इसे एक पल के लिए दिखाने के लिए ऊपरी किनारे से नीचे की ओर स्वाइप करें</string>

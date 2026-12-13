@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Skenēt QR</string>
   <string name="morphe_music_jam_invalid_invite">Ievadiet astoņu rakstzīmju kodu vai ielīmējiet ielūgumu</string>
   <string name="morphe_music_jam_join_your_jam">Pievienojieties savam Jam</string>
-  <string name="morphe_music_jam_code_clip">Jam kods</string>
   <string name="morphe_music_jam_show_qr">Rādīt QR</string>
   <string name="morphe_music_jam_done">Gatavs</string>
   <string name="morphe_music_jam_invite_title">Uzaicināt uz savu Jam</string>
   <string name="morphe_music_jam_invite_message">Noskenējiet, lai pievienotos un redzētu šo rindu. Beidzot Jam sesiju atceļ ielūgumu</string>
   <string name="morphe_music_jam_copy_link">Kopēt saiti</string>
-  <string name="morphe_music_jam_invitation_clip">Jam uzaicinājums</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam tiek atkārtoti savienots; mēģiniet vēlreiz pēc brīža</string>
   <string name="morphe_music_jam_added_to_jam">Pievienots Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam nav pieejams; treks netika pievienots</string>
@@ -266,9 +264,17 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_casting_cast_device">Pārraidīt uz ierīci, bez reklāmām</string>
   <string name="morphe_music_casting_connection_failed">Neizdevās savienoties ar %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Atskaņošanas ātrums</string>
-  <string name="morphe_music_playback_speed_summary">Ātrums, ko izmanto visiem trekiem. Pie 100% tiek izmantots lietotnes ātrums, piemēram, podkāstu atskaņošanas ātrums</string>
+  <string name="morphe_music_playback_speed_enabled_title">Atskaņošanas ātrums un augstums</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Pievieno atskaņošanas ātrumu &amp; augstumu spēlētāja izvēlnei. Tas atveras arī no podkāstu ātruma pogas</string>
+  <string name="morphe_music_playback_speed_sheet_title">Atskaņošanas ātrums &amp; augstums</string>
+  <string name="morphe_music_playback_speed_factor_title">Atskaņošanas ātrums</string>
+  <string name="morphe_music_playback_pitch_factor_title">Tons</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Mainīt toni līdz ar ātrumu</string>
+  <string name="morphe_music_playback_speed_apply">Pielietot</string>
+  <string name="morphe_music_playback_factor_error">Ievadiet vērtību no 0,25x līdz 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Pie 1,00x tiek izmantoti lietotnes ātrums un tons, līdzīgi kā podkāstu atskaņošanas ātrums</string>
+  <string name="morphe_music_playback_step_down">Samazināt %s</string>
+  <string name="morphe_music_playback_step_up">Palielināt %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Pievieno video efektu sūtītāja izvēlnei video atskaņošanas laikā</string>
   <string name="morphe_music_video_effect_next_video">Efekts tiks rādīts sākotnēji nākamajā video</string>
@@ -901,7 +907,6 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_photo_failed">Neizdevās ielādēt atlasīto attēlu</string>
   <string name="morphe_music_lyrics_share_card_cta">Kopīgot karti</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopēt tekstu</string>
-  <string name="morphe_music_lyrics_share_back">Atpakaļ uz dziesmu izvēli</string>
   <string name="morphe_music_lyrics_share_loading_photo">Ielādē foto...</string>
   <string name="morphe_music_lyrics_share_preparing">Veido karti...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Krāsas paraugs %s</string>
@@ -925,6 +930,9 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_import_ttml">Importēt TTML failu</string>
   <string name="morphe_music_lyrics_import_ttml_success">Dziesmu vārdi importēti no faila</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Failā nav TTML dziesmu vārdiem</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Importētās dziesmas vārdi izdzēsti</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Neizdevās izdzēst importētos dziesmas vārdus</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Faila importēšanas laikā dziesma tika mainīta</string>
   <string name="morphe_music_lyrics_saved">Saglabāts</string>
   <string name="morphe_music_lyrics_written_by">Rakstījis: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Izcelt sinhronizētos vārdus vai zilbes</string>
@@ -995,6 +1003,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_6">Silta baltā</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Melnā</string>
   <string name="morphe_music_lyrics_duet_palette">Rediģēt dueta krāsas</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Izšķirt vokālo krāsu</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueta vokāla krāsas</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Krāsojamais agents — pieskarieties, lai mainītu sagatavotās krāsas. Ilgi nospiediet, lai iestatītu pielāgotu krāsu</string>
   <string name="morphe_music_lyrics_preview_line_active">Pašreizējā dziesmas teksta līnija</string>
@@ -1004,6 +1013,8 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_preview_line_background_translation">Fona tulkojumā vai sekundārā rinda</string>
   <string name="morphe_music_lyrics_mediasession_title">Rādīt MediaSession tekstu bloķēšanas ekrānā</string>
   <string name="morphe_music_lyrics_mediasession_summary">Rāda pašreizējo rindu bloķētā ekrānā, Android Auto un Bluetooth režīmā</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Rādīt lyricInfo dziesmu tekstus ekrāna bloķētājā</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publicē laikotādos tekstus lyricInfo metadatumos ColorOS (OPPO sistēmām) ekrāna bloķētāja tekstiem un citām lietotnēm vai moduļiem, kas nolasa lyricInfo; dažām sistēmām tas ir jāaktivizē konkrētam pakaujumam</string>
   <string name="morphe_music_lyrics_miniplayer_title">Rādīt dziesmu tekstus miniatskaņotājā</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Rāda pašreizējo rindu minimālais spēlētājā, pārvietojot izpildījumu uz apakštitru sadaļu</string>
   <string name="morphe_music_lyrics_player_live_title">Rādīt tiešraides dziesmu tekstus zem trekā nosaukuma</string>
@@ -1032,7 +1043,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Tikai daudzrindu animācijām. Saglabājiet katru kadru vismaz minimālo laiku. Pie maksimālā laika virziet mākslinieka rindu tālāk pat tad, ja dziesmas teksts paliek nemainīgs.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimālajai vērtībai jābūt 0 vai lielākai. Maksimālajai vērtībai jābūt lielākai par 0 un vismaz minimālajai vērtībai.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Līnijas garuma ierobežojumi</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Dziesmas teksta un izpildītāja līnijas ierobežojumi un pilna platuma rakstzīmju svars</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Dziesmu teksta un izpildītāja rindu ierobežojumi miniplejerim un MediaSession, kā arī pilna platuma rakstzīmju svars</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Dziesmas teksta līnijas ierobežojums
 Sadalīt garāku tekstu līdzsvarotās pusēs. 0 izslēdz sadalīšanu."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Izpildītāja līnijas ierobežojums

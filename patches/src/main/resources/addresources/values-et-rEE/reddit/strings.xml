@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_corner_summary">Kui ümarad kaardi nurgad on. Väärtus 0 annab ruudikujulised kaardid</string>
   <string name="morphe_feed_cards_spacing_title">Kaartide vahemaa</string>
   <string name="morphe_feed_cards_spacing_summary">Vahe iga kaardi ümber</string>
-  <string name="morphe_feed_cards_stacked_title">Võrjadud kaardid</string>
+  <string name="morphe_feed_cards_stacked_title">Viredas kaardid</string>
   <string name="morphe_feed_cards_stacked_summary_on">Avalehe voogudes kogunevad tulevad postitused alumise riba kohale kui kaardipakk pehmete varjudega</string>
   <string name="morphe_feed_cards_stacked_summary_off">Tulevad postitused kuvatakse tavalise nimekirjana</string>
   <string name="morphe_feed_cards_stack_count_title">Kaartide arv pakis</string>
@@ -105,7 +105,7 @@ Second \"item\" text"</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Kuvatab navigatsiooni riba valimata nupud ja ülemised tabid heledas režiimis mustana ja tumedas režiimis valgena, selle asemel et oleksid need hallid</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Labeli suurus</string>
-  <string name="morphe_navigation_label_size_summary">Navigeerimisriba nuppide nimede teksti suurus. Nimed, mis ei mahu, lõppevad märgiidiga \"…\"</string>
+  <string name="morphe_navigation_label_size_summary">Navigeerimisriba nuppide nimede teksti suurus. Nimed, mis ei mahu, lõppevad märgiga \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Nupp kõik kommentaarid</string>
   <string name="morphe_collapse_all_comments_summary">Kuvab postituse kommentaaride arvu kõrval nupu, mis sulgeb või laiendab kõik kommentaarid</string>
@@ -314,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">Peidab avalehe voo \"Sinu jaoks\" vahelehe, mille nimi võib olla ka \"Avasta\" või \"Uuri\"</string>
   <string name="morphe_hide_popular_tab_title">Peida vaheleht Popular</string>
   <string name="morphe_hide_popular_tab_summary">Peidab avaliku voo vahelehe Popular</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">Kuva salvestatud vaheleht</string>
+  <string name="morphe_home_saved_tab_summary">Kuvab avalehe voo vahelehtide riba salvestatud vaheleast, mis avab sisselogitud olekul teie salvestatud postitused</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Keela avalehe voo libistamine</string>
   <string name="morphe_disable_home_feed_swipe_summary">Vahetage avalehe voo vahekaarte ainult puudutades neid, mitte küljepühkimisega</string>
@@ -500,6 +503,9 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_nsfw_blocked_message">See sisu pole saadaval, kuna NSFW-sisu on püsivalt keelatud.</string>
   <string name="morphe_remove_nsfw_dialog_title">Eemaldage NSFW hoiatuse dialoog</string>
   <string name="morphe_remove_nsfw_dialog_summary">Nõustub automaatselt NSFW sisu hoiatusega subredditis külastamisel</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">Peida rakenduse sisesed teavitused</string>
+  <string name="morphe_hide_in_app_toasts_summary">Peidab Redditis teavitused, näiteks postituste salvestamise või piltide allalaadimise kinnitused</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Peida suspendimise bänner</string>
   <string name="morphe_hide_suspension_banner_summary">Peidab bänneri Avalehel ja Postitlaast, kui teie konto on suspendeeritud või blokeeritud. Suspendimine ise jääb kevigjõudiseks</string>

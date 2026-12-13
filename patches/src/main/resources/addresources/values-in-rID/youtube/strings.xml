@@ -692,8 +692,6 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Navigasi → Bilah Alat
   <string name="morphe_navigation_bar_style_entry_3">Transparan</string>
   <string name="morphe_navigation_bar_style_entry_4">Solid</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Gaya ini mungkin tidak didukung oleh perangkat atau versi YouTube Anda, dan dapat menyebabkan masalah tata letak atau crash</string>
-  <string name="morphe_navigation_buttons_order_title">Urutan tombol navigasi</string>
-  <string name="morphe_navigation_buttons_order_summary">Seret tombol untuk mengubah urutannya di bilah navigasi</string>
   <string name="morphe_show_search_button_title">Tampilkan tombol Telusuri</string>
   <string name="morphe_show_settings_button_type_summary">Saat diaktifkan, ketuk membuka setelan Morphe dan tahan membuka setelan YouTube, nonaktifkan untuk menukarnya</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Navigasi → Bilah Alat
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Tombol hamparan</string>
   <string name="morphe_overlay_buttons_screen_summary">Pilih tombol mana yang muncul di atas pemutar video</string>
+  <string name="morphe_player_buttons_layout_title">Posisi tombol</string>
+  <string name="morphe_player_buttons_layout_summary">Seret tombol untuk memindahkannya ke bagian atas atau bawah pemutar</string>
+  <string name="morphe_player_buttons_layout_empty">Aktifkan tombol untuk memilih posisinya</string>
+  <string name="morphe_player_buttons_layout_overlapping">Terlalu banyak tombol dalam satu baris, beberapa di antaranya saling tumpang tindih</string>
+  <string name="morphe_player_buttons_layout_old_style">Tombol gaya lama tidak dapat dipindahkan</string>
+  <string name="morphe_player_buttons_layout_move_left">Geser ke kiri</string>
+  <string name="morphe_player_buttons_layout_move_right">Geser ke kanan</string>
   <string name="morphe_hide_autoplay_button_title">Sembunyikan tombol Putar Otomatis</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Sembunyikan tombol Teks</string>
@@ -1951,8 +1956,6 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_change_start_page_entry_your_clips">Klip Anda</string>
   <string name="morphe_change_start_page_entry_your_videos">Video Anda</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Perbaiki status bar yang menutupi bar atas</string>
-  <string name="morphe_fix_status_bar_layout_summary">Menjaga tata letak status bar konsisten, sehingga tidak menutupi bar atas dan tidak meninggalkan ruang kosong di atas pemutar. Matikan ini jika aplikasi mengalami crash atau bar atas terlihat salah</string>
   <string name="morphe_hide_status_bar_title">Sembunyikan bilah status</string>
   <string name="morphe_hide_status_bar_ai_hint">Sembunyikan bilah sistem di bagian atas yang berisi jam, baterai, dan notifikasi</string>
   <string name="morphe_hide_status_bar_summary">Menyembunyikan bilah status sistem. Geser ke bawah dari tepi atas untuk menampilkannya sesaat</string>

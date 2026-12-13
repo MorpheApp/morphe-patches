@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Nuskaityti QR</string>
   <string name="morphe_music_jam_invalid_invite">Įveskite aštuonių simbolių kodą arba įklijuokite pakvietimą</string>
   <string name="morphe_music_jam_join_your_jam">Prisijunkite prie savo „Jam“</string>
-  <string name="morphe_music_jam_code_clip">„Jam“ kodas</string>
   <string name="morphe_music_jam_show_qr">Rodyti QR</string>
   <string name="morphe_music_jam_done">Atlikta</string>
   <string name="morphe_music_jam_invite_title">Pakviesti į savo „Jam“</string>
   <string name="morphe_music_jam_invite_message">Skenuokite, kad prisijungtumėte ir redaguotumėte šią eilę. Baigus „Jam“, kvietimas panaikinamas</string>
   <string name="morphe_music_jam_copy_link">Kopijuoti nuorodą</string>
-  <string name="morphe_music_jam_invitation_clip">„Jam“ kvietimas</string>
   <string name="morphe_music_jam_reconnecting_toast">„Jam“ vėl jungiasi; bandykite dar kartą po akimirkos</string>
   <string name="morphe_music_jam_added_to_jam">Pridėta prie „Jam“</string>
   <string name="morphe_music_jam_unavailable_toast">„Jam“ neprieinama; kūrinys nebuvo pridėtas</string>
@@ -266,9 +264,17 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_casting_cast_device">Transliuoti į įrenginį, be reklamų</string>
   <string name="morphe_music_casting_connection_failed">Nepavyko prisijungti prie %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Atkūrimo greitis</string>
-  <string name="morphe_music_playback_speed_summary">Greitis taikomas visiems kūriniams. Esant 100 % naudojamas programėlės greitis, pvz., tinklalaidės atkūrimo greitis</string>
+  <string name="morphe_music_playback_speed_enabled_title">Atkūrimo greitis ir tonas</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Prideda atkūrimo greitį &amp; toną į grotuvo meniu. Taip pat atsidaro paspaudus greities mygtuką podkastuose</string>
+  <string name="morphe_music_playback_speed_sheet_title">Atkūrimo greitis &amp; tonas</string>
+  <string name="morphe_music_playback_speed_factor_title">Atkūrimo greitis</string>
+  <string name="morphe_music_playback_pitch_factor_title">Tonas</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Keisti garso aukštį kartu su greičiu</string>
+  <string name="morphe_music_playback_speed_apply">Taikyti</string>
+  <string name="morphe_music_playback_factor_error">Įveskite reikšmę nuo 0,25x iki 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Nurodyta 1,00x naudojamas programos greitis ir tonas, pavyzdžiui, podkastų atkūrimo greitis</string>
+  <string name="morphe_music_playback_step_down">Sumažinti %s</string>
+  <string name="morphe_music_playback_step_up">Padidinti %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Prideda vaizdo efektą į grotuvo meniu vaizdo įrašo paleidimo metu</string>
   <string name="morphe_music_video_effect_next_video">Efektas bus rodomas nuo kito vaizdo įrašo</string>
@@ -901,7 +907,6 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_photo_failed">Nepavyko įkrauti pasirinktos nuotraukos</string>
   <string name="morphe_music_lyrics_share_card_cta">Bendrinti kortelę</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopijuoti tekstą</string>
-  <string name="morphe_music_lyrics_share_back">Atgal į dainų žodžių pasirinkimą</string>
   <string name="morphe_music_lyrics_share_loading_photo">Keliama nuotrauka...</string>
   <string name="morphe_music_lyrics_share_preparing">Kuriamas kortelis...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Spalvų paletė %s</string>
@@ -925,6 +930,9 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_import_ttml">Importuoti TTML failą</string>
   <string name="morphe_music_lyrics_import_ttml_success">Dainos žodžiai iš failo importuoti</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Faile nėra TTML dainos žodžių</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Importuotos dainos žodžiai ištrinti</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Nepavyko ištrinti importuotų dainos žodžių</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Importuojant failą daina buvo pakeista</string>
   <string name="morphe_music_lyrics_saved">Išsaugota</string>
   <string name="morphe_music_lyrics_written_by">Parašė: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Paryškinti sinchronizuotus žodžius ar skiemenis</string>
@@ -995,6 +1003,7 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_6">Šiltos baltos</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Juoda</string>
   <string name="morphe_music_lyrics_duet_palette">Redaguoti dueto spalvas</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Iškirštite vokalo spalvas</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueto vokalo spalvos</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Bakstelėkite agentą, kad pakeistumėte preset spalvas. Paspauskite ilgiau, kad nustatytumėte savo spalvą</string>
   <string name="morphe_music_lyrics_preview_line_active">Dabartinė dainos eilutė</string>
@@ -1004,6 +1013,8 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_preview_line_background_translation">Fono išversta arba papildoma eilutė</string>
   <string name="morphe_music_lyrics_mediasession_title">Rodyti „MediaSession“ dainų tekstus užrakintame ekrane</string>
   <string name="morphe_music_lyrics_mediasession_summary">Rodo dabartinę eilutę užrakinimo ekrane, „Android Auto“ ir „Bluetooth“ įrenginiuose</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Rodyti lyricInfo teksto dainų užrakinimo ekrane</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publikuoja laiko žymas turinčias dainų žodžius lyricInfo metaduomenyse ColorOS (OPPO sistemų) užrakinimo ekrano dainų žodžiams ir kitoms programėms ar moduliams, kurie skaityto lyricInfo; kai kurioms sistemoms reikia įjungti šią funkciją konkrečiam paketo pavadinimui</string>
   <string name="morphe_music_lyrics_miniplayer_title">Rodyti mini grotuvo dainų tekstus</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Rodo esamą eilutę mini grotuve, perkeliant takelį į subtitrą</string>
   <string name="morphe_music_lyrics_player_live_title">Rodyti tiesiogines dainos žodžius po taknio pavadinimo</string>
@@ -1032,7 +1043,7 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Tik daugiaeilinėms animacijoms. Kiekvieną kadrą rodyti bent minimalų laiką. Pasiekus maksimalų laiką, atlikėjo eilutė slenka toliau net ir jei dainos žodžiai išlieka tie patys.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimali reikšmė turi būti 0 arba didesnė. Maksimali reikšmė turi būti didesnė už 0 ir ne mažiau nei minimali.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Eilutės ilgio apribojimai</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Dainos žodžių ir atlikėjo eilutės apribojimai bei viso pločio simbolių svoris</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Dainų žodžių ir atlikėjo eilučių apribojimai minižiedyklio ir MediaSession, bei pilno pločio simbolių svoris</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Dainos žodžių eilutės riba
 Ilgesni žodžiai bus padalinti į subalansuotas puses. 0 išjungia skaldymą."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Atlikėjo eilutės riba

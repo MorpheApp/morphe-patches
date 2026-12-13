@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Escanear QR</string>
   <string name="morphe_music_jam_invalid_invite">Introduza o código de oito caracteres ou cole um convite.</string>
   <string name="morphe_music_jam_join_your_jam">Entrar no seu Jam</string>
-  <string name="morphe_music_jam_code_clip">Código do Jam</string>
   <string name="morphe_music_jam_show_qr">Mostrar QR</string>
   <string name="morphe_music_jam_done">Concluído</string>
   <string name="morphe_music_jam_invite_title">Convidar para o seu Jam</string>
   <string name="morphe_music_jam_invite_message">Digitalize para entrar e editar esta fila. Encerrar a Sessão revoga o convite</string>
   <string name="morphe_music_jam_copy_link">Copiar link</string>
-  <string name="morphe_music_jam_invitation_clip">Convite do Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">O Jam está a restabelecer a ligação; tentar novamente em breve</string>
   <string name="morphe_music_jam_added_to_jam">Adicionado ao Jam</string>
   <string name="morphe_music_jam_unavailable_toast">O Jam está indisponível; a faixa não foi adicionada.</string>
@@ -266,9 +264,17 @@ Pausar o crossfade para ver um videoclipe pode deixar alguns vídeos a preto. Pa
   <string name="morphe_music_casting_cast_device">Transmitir dispositivo, sem anúncios</string>
   <string name="morphe_music_casting_connection_failed">Não foi possível conectar a %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Velocidade de reprodução</string>
-  <string name="morphe_music_playback_speed_summary">Velocidade usada em todas as faixas. A 100%, é usada a velocidade da aplicação, como a velocidade de reprodução de podcasts</string>
+  <string name="morphe_music_playback_speed_enabled_title">Velocidade de reprodução e tom</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Adiciona Velocidade de reprodução &amp; tom ao menu do player. Também abre a partir do botão de velocidade de podcasts</string>
+  <string name="morphe_music_playback_speed_sheet_title">Velocidade de reprodução &amp; tom</string>
+  <string name="morphe_music_playback_speed_factor_title">Velocidade de reprodução</string>
+  <string name="morphe_music_playback_pitch_factor_title">Tom</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Alterar o tom com a velocidade</string>
+  <string name="morphe_music_playback_speed_apply">Aplicar</string>
+  <string name="morphe_music_playback_factor_error">Introduza um valor de 0,25x a 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Em 1,00x são utilizados a velocidade e o tom da aplicação, tal como a velocidade de reprodução do podcast</string>
+  <string name="morphe_music_playback_step_down">Diminuir %s</string>
+  <string name="morphe_music_playback_step_up">Aumentar %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Adiciona efeito de vídeo ao menu do player enquanto um vídeo é reproduzido</string>
   <string name="morphe_music_video_effect_next_video">O efeito será exibido a partir do próximo vídeo</string>
@@ -901,7 +907,6 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_photo_failed">Não foi possível carregar a imagem selecionada</string>
   <string name="morphe_music_lyrics_share_card_cta">Compartilhar cartão</string>
   <string name="morphe_music_lyrics_copy_text_cta">Copiar texto</string>
-  <string name="morphe_music_lyrics_share_back">Voltar para a seleção de letras</string>
   <string name="morphe_music_lyrics_share_loading_photo">A carregar foto...</string>
   <string name="morphe_music_lyrics_share_preparing">Criando cartão...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Amostra de cor %s</string>
@@ -925,6 +930,9 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_import_ttml">Importar arquivo TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Letras importadas do arquivo</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">O arquivo não possui letras TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Letras importadas apagadas</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Não foi possível apagar as letras importadas</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">A música mudou durante a importação do arquivo</string>
   <string name="morphe_music_lyrics_saved">Guardado</string>
   <string name="morphe_music_lyrics_written_by">Escrito por: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Destacar palavras ou sílabas sincronizadas</string>
@@ -995,6 +1003,7 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_6">Branco quente</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Preto</string>
   <string name="morphe_music_lyrics_duet_palette">Editar cores do dueto</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Distinguir cores vocais</string>
   <string name="morphe_music_lyrics_duet_colors_title">Cores vocais de dueto</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Toque em um agente para alternar as cores predefinidas. Pressione e segure para definir uma cor personalizada</string>
   <string name="morphe_music_lyrics_preview_line_active">Linha de letra atual</string>
@@ -1004,6 +1013,8 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_preview_line_background_translation">Linha traduzida ou secundária de apoio</string>
   <string name="morphe_music_lyrics_mediasession_title">Mostrar letras da MediaSession na tela de bloqueio</string>
   <string name="morphe_music_lyrics_mediasession_summary">Mostra a linha atual na tela de bloqueio, Android Auto e Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Mostrar letras do lyricInfo na tela de bloqueio</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publica letras sincronizadas nos metadados do lyricInfo para letras na tela de bloqueio do ColorOS (sistemas OPPO) e outros aplicativos ou módulos que leem o lyricInfo; alguns sistemas exigem a ativação para um nome de pacote específico</string>
   <string name="morphe_music_lyrics_miniplayer_title">Mostrar letras do miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Mostra a linha atual no miniplayer, com a faixa movida para a legenda</string>
   <string name="morphe_music_lyrics_player_live_title">Mostrar letras ao vivo abaixo do título da faixa</string>
@@ -1032,7 +1043,7 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Apenas para animações de várias linhas. Manter cada quadro por pelo menos o tempo mínimo. No máximo, avançar a linha do artista mesmo quando a letra se mantém igual.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">O mínimo deve ser 0 ou superior. O máximo deve ser maior que 0 e pelo menos o valor do mínimo.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Limites de comprimento de linha</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Limites de linha de letra e do artista, e peso de caractere de largura total</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Limites de linhas de letra e artista para o miniplayer e MediaSession, e peso de caracteres de largura total</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limite de linha da letra
 Dividir letras mais longas em metades equilibradas. 0 desativa a divisão."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Limite de linha do artista

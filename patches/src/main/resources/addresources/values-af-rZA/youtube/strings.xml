@@ -692,8 +692,6 @@ Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightar
   <string name="morphe_navigation_bar_style_entry_3">Deursigtig</string>
   <string name="morphe_navigation_bar_style_entry_4">Opaak</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Hierdie styl word moontlik nie deur jou toestel of YouTube-weergawe ondersteun nie, en kan uitlegprobleme of crashes veroorsaak</string>
-  <string name="morphe_navigation_buttons_order_title">Navigasieknoppies se volgorde</string>
-  <string name="morphe_navigation_buttons_order_summary">Sleep die knoppies om hul volgorde in die navigasiebalk te verander</string>
   <string name="morphe_show_search_button_title">Wys Soek-knoppie</string>
   <string name="morphe_show_settings_button_type_summary">Wanneer geaktiveer, maak tik Morphe-instellings oop en lang druk maak YouTube-instellings oop; deaktiveer om om te ruil</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightar
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Oorlegknoppies</string>
   <string name="morphe_overlay_buttons_screen_summary">Kies watter knoppies oor die videospeler verskyn</string>
+  <string name="morphe_player_buttons_layout_title">Knoppieposisies</string>
+  <string name="morphe_player_buttons_layout_summary">Sleep die knoppies om hulle na bo of onder van die speler te skuif</string>
+  <string name="morphe_player_buttons_layout_empty">Skakel \'n knoppie aan om sy posisie te kies</string>
+  <string name="morphe_player_buttons_layout_overlapping">Te veel knoppies in een ry, sommige daarvan overlap</string>
+  <string name="morphe_player_buttons_layout_old_style">Knoppies van die ou styl kan nie geskuif word nie</string>
+  <string name="morphe_player_buttons_layout_move_left">Skuif links</string>
+  <string name="morphe_player_buttons_layout_move_right">Skuif regs</string>
   <string name="morphe_hide_autoplay_button_title">Verberg Outospeel-knoppie</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Verberg Ondertitels-knoppie</string>
@@ -1951,8 +1956,6 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_change_start_page_entry_your_clips">Jou knippe</string>
   <string name="morphe_change_start_page_entry_your_videos">Jou video\'s</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Maak reg dat die statusbalk nie die boonste balke bedek nie</string>
-  <string name="morphe_fix_status_bar_layout_summary">Hou die uitleg van die statusbalk konsekwent, sodat dit nie die boonste balke bedek nie en geen spasie bo die speler los nie. Skakel dit af as die app ineenstort of die boonste balke verkeerd lyk</string>
   <string name="morphe_hide_status_bar_title">Versteek statusbalk</string>
   <string name="morphe_hide_status_bar_ai_hint">Verstek die stelselbalk bo aan met die horlosie, battery en kennisgewings</string>
   <string name="morphe_hide_status_bar_summary">Versteek die stelselstatusbalk. Vee af van die boonste rand om dit vir \'n oomblik te wys</string>

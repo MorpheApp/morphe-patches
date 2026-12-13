@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Scanați codul QR</string>
   <string name="morphe_music_jam_invalid_invite">Introduceți codul de opt caractere sau lipiți o invitație</string>
   <string name="morphe_music_jam_join_your_jam">Alăturați-vă sesiunii Jam</string>
-  <string name="morphe_music_jam_code_clip">Cod Jam</string>
   <string name="morphe_music_jam_show_qr">Arată codul QR</string>
   <string name="morphe_music_jam_done">Gata</string>
   <string name="morphe_music_jam_invite_title">Invitați în sesiunea Jam</string>
   <string name="morphe_music_jam_invite_message">Scanați pentru a vă alătura și a edita această coadă. Încheierea sesiunii revocă invitația</string>
   <string name="morphe_music_jam_copy_link">Copiați linkul</string>
-  <string name="morphe_music_jam_invitation_clip">Invitație Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam se reconectează; încercați din nou în scurt timp</string>
   <string name="morphe_music_jam_added_to_jam">Adăugat la Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam este indisponibil; melodia nu a fost adăugată.</string>
@@ -266,9 +264,17 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <string name="morphe_music_casting_cast_device">Dispozitiv de streaming, fără reclame</string>
   <string name="morphe_music_casting_connection_failed">Nu s-a putut stabili conexiunea cu %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Viteza de redare</string>
-  <string name="morphe_music_playback_speed_summary">Viteza folosită pentru toate melodiile. La 100% se folosește viteza aplicației, cum ar fi viteza de redare a podcastului.</string>
+  <string name="morphe_music_playback_speed_enabled_title">Viteza de redare și tonalitatea</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Adaugă Viteza de redare &amp; tonalitatea în meniul playerului. De asemenea, se deschide din butonul de viteză al podcasturilor</string>
+  <string name="morphe_music_playback_speed_sheet_title">Viteza de redare &amp; tonalitatea</string>
+  <string name="morphe_music_playback_speed_factor_title">Viteza de redare</string>
+  <string name="morphe_music_playback_pitch_factor_title">Înălțime</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Schimbă tonalitatea odată cu viteza</string>
+  <string name="morphe_music_playback_speed_apply">Aplică</string>
+  <string name="morphe_music_playback_factor_error">Introdu o valoare între 0,25x și 3,00x</string>
+  <string name="morphe_music_playback_factor_default">La 1,00x sunt utilizate viteza și înălțimea aplicației, cum ar fi viteza de redare a podcastului</string>
+  <string name="morphe_music_playback_step_down">Scade %s</string>
+  <string name="morphe_music_playback_step_up">Crește %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Adaugă efectul video în meniul playerului în timp ce se redă un videoclip</string>
   <string name="morphe_music_video_effect_next_video">Efectul va fi afișat începând cu următorul videoclip</string>
@@ -896,7 +902,6 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_photo_failed">Imaginea selectată nu a putut fi încărcată</string>
   <string name="morphe_music_lyrics_share_card_cta">Distribuie cardul</string>
   <string name="morphe_music_lyrics_copy_text_cta">Copiază textul</string>
-  <string name="morphe_music_lyrics_share_back">Înapoi la selecția versurilor</string>
   <string name="morphe_music_lyrics_share_loading_photo">Se încarcă fotografia...</string>
   <string name="morphe_music_lyrics_share_preparing">Se creează cardul...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Mostra de culoare %s</string>
@@ -920,6 +925,9 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_import_ttml">Importă fișier TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Versurile au fost importate din fișier</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Fișierul nu conține versuri TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Versurile importate au fost șterse</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Nu s-au putut șterge versurile importate</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Melodia s-a schimbat în timpul importării fișierului</string>
   <string name="morphe_music_lyrics_saved">Salvat</string>
   <string name="morphe_music_lyrics_written_by">Scris de: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Evidențiați cuvintele sau silabele sincronizate</string>
@@ -990,6 +998,7 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_6">Alb cald</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Negru</string>
   <string name="morphe_music_lyrics_duet_palette">Editează culorile pentru duet</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Distingerea culorilor vocale</string>
   <string name="morphe_music_lyrics_duet_colors_title">Culori vocale pentru duet</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Atinge un agent pentru a schimba culorile presetate. Apasă lung pentru a seta o culoare personalizată</string>
   <string name="morphe_music_lyrics_preview_line_active">Linia curentă de versuri</string>
@@ -999,6 +1008,8 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_preview_line_background_translation">Linie secundară sau tradusă de fundal</string>
   <string name="morphe_music_lyrics_mediasession_title">Afișați versurile MediaSession pe ecranul de blocare.</string>
   <string name="morphe_music_lyrics_mediasession_summary">Afișează linia curentă pe ecranul de blocare, Android Auto și Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Afișează versurile lyricInfo pe ecranul de blocare</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publică versuri temporizate în metadatele lyricInfo pentru versurile de pe ecranul de blocare ColorOS (sisteme OPPO) și alte aplicații sau module care citesc lyricInfo; unele sisteme necesită activarea acesteia pentru un nume de pachet specific</string>
   <string name="morphe_music_lyrics_miniplayer_title">Afișați versurile în miniplayer.</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Afișează linia curentă în miniplayer, cu piesa mutată în subtitlu</string>
   <string name="morphe_music_lyrics_player_live_title">Afișează versurile în timp real sub titlul piesei</string>
@@ -1027,7 +1038,7 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Doar pentru animații multilinie. Mențineți fiecare cadru pentru cel puțin timpul minim. La valoarea maximă, avansați linia artistului chiar dacă versul rămâne același.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Valoarea minimă trebuie să fie 0 sau mai mare. Valoarea maximă trebuie să fie mai mare de 0 și cel puțin egală cu cea minimă.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Limite lungime linie</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Limite linie vers și artist, și ponderea caracterelor cu lățime completă</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Limite de linii pentru versuri și artist în miniplayer și MediaSession, și ponderea caracterelor cu lățime completă</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limită linie vers
 Împărțiți versurile mai lungi în jumătăți echilibrate. 0 dezactivează împărțirea."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Limită linii artist

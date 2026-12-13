@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Skanna QR</string>
   <string name="morphe_music_jam_invalid_invite">Ange den åtta tecken långa koden eller klistra in en inbjudan</string>
   <string name="morphe_music_jam_join_your_jam">Gå med i din Jam</string>
-  <string name="morphe_music_jam_code_clip">Jam-kod</string>
   <string name="morphe_music_jam_show_qr">Visa QR</string>
   <string name="morphe_music_jam_done">Klart</string>
   <string name="morphe_music_jam_invite_title">Bjud in till din Jam</string>
   <string name="morphe_music_jam_invite_message">Skanna för att gå med och redigera den här kön. Att avsluta Jam upphäver inbjudan</string>
   <string name="morphe_music_jam_copy_link">Kopiera länk</string>
-  <string name="morphe_music_jam_invitation_clip">Jam-inbjudan</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam återansluter; försök igen om en liten stund</string>
   <string name="morphe_music_jam_added_to_jam">Tillagd i Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam är inte tillgänglig; låten lades inte till</string>
@@ -266,9 +264,17 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_casting_cast_device">Cast-enhet, inga annonser</string>
   <string name="morphe_music_casting_connection_failed">Kunde inte ansluta till %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Uppspelningshastighet</string>
-  <string name="morphe_music_playback_speed_summary">Hastighet som används för alla spår. Vid 100 % används appens hastighet, till exempel uppspelningshastigheten för poddar.</string>
+  <string name="morphe_music_playback_speed_enabled_title">Uppspelningshastighet och tonhöjd</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Lägger till Uppspelningshastighet &amp; tonhöjd i spelarmenyn. Den öppnas även från hastighetsknappen i poddar</string>
+  <string name="morphe_music_playback_speed_sheet_title">Uppspelningshastighet &amp; tonhöjd</string>
+  <string name="morphe_music_playback_speed_factor_title">Uppspelningshastighet</string>
+  <string name="morphe_music_playback_pitch_factor_title">Tonhöjd</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Ändra tonhöjd med hastigheten</string>
+  <string name="morphe_music_playback_speed_apply">Tillämpa</string>
+  <string name="morphe_music_playback_factor_error">Ange ett värde från 0,25x till 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Vid 1,00x används appens hastighet och tonhöjd, som t.ex. podcast-uppspelningshastigheten</string>
+  <string name="morphe_music_playback_step_down">Minska %s</string>
+  <string name="morphe_music_playback_step_up">Öka %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Lägger till videoeffekt i spelarmenyn medan en video spelas</string>
   <string name="morphe_music_video_effect_next_video">Effekten visas från nästa video</string>
@@ -896,7 +902,6 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_share_photo_failed">Kunde inte ladda vald bild</string>
   <string name="morphe_music_lyrics_share_card_cta">Dela kort</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopiera text</string>
-  <string name="morphe_music_lyrics_share_back">Tillbaka till val av text</string>
   <string name="morphe_music_lyrics_share_loading_photo">Läser in foto...</string>
   <string name="morphe_music_lyrics_share_preparing">Skapar kort...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Färgprov %s</string>
@@ -920,6 +925,9 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_import_ttml">Importera TTML-fil</string>
   <string name="morphe_music_lyrics_import_ttml_success">Texter importerades från filen</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Filen innehåller inga TTML-texter</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Importerad låttext rensad</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Kunde inte rensa den importerade låttexten</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Låten ändrades under importeringen av filen</string>
   <string name="morphe_music_lyrics_saved">Sparad</string>
   <string name="morphe_music_lyrics_written_by">Skriven av: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Markera synkroniserade ord eller stavelser</string>
@@ -990,6 +998,7 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_text_color_preset_6">Varmvit</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Svart</string>
   <string name="morphe_music_lyrics_duet_palette">Redigera färger för duett</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Åtskillnad på röstfärger</string>
   <string name="morphe_music_lyrics_duet_colors_title">Vokalfärger för duett</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Tryck på en agent för att byta förinställda färger. Håll ned för att ställa in en anpassad färg</string>
   <string name="morphe_music_lyrics_preview_line_active">Aktuell textrad</string>
@@ -999,6 +1008,8 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_preview_line_background_translation">Bakgrund för översatt eller sekundär rad</string>
   <string name="morphe_music_lyrics_mediasession_title">Visa MediaSession-text på låsskärmen</string>
   <string name="morphe_music_lyrics_mediasession_summary">Visar den aktuella raden på låsskärmen, Android Auto och Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Visa lyricInfo-texter på låsskärmen</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publicerar tidsbestämda texter i lyricInfo-metadata för låsskärmstexter i ColorOS (OPPO-system) och andra appar eller moduler som läser lyricInfo; vissa system kräver att det aktiveras för ett specifikt paketnamn</string>
   <string name="morphe_music_lyrics_miniplayer_title">Visa text i minispelaren</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Visar nuvarande rad i minispelaren, med spåret flyttat till undertexten</string>
   <string name="morphe_music_lyrics_player_live_title">Visa texter i realtid under låttiteln</string>
@@ -1027,7 +1038,7 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Endast för flerradiga animationer. Behåll varje bildruta i minst den minsta tiden. Vid den maximala tiden går artistraden vidare även om texten förblir densamma.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minsta måste vara 0 eller högre. Maximala måste vara större än 0 och minst lika med det minsta värdet.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Gränser för radlängd</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Gränser för text- och artistrader, samt vikt för helbreddstecken</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Radgränser för text och artist för miniplayer och MediaSession, samt vikt för tecken med full bredd</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Gräns för textrad
 Dela upp längre texter i balanserade halvor. 0 inaktiverar uppdelning."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Gräns för artistrad

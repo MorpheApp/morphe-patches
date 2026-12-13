@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Сканиране на QR</string>
   <string name="morphe_music_jam_invalid_invite">Въведете кода от осем знака или поставете покана</string>
   <string name="morphe_music_jam_join_your_jam">Присъединете се към вашия Jam</string>
-  <string name="morphe_music_jam_code_clip">Код за Jam</string>
   <string name="morphe_music_jam_show_qr">Показване на QR</string>
   <string name="morphe_music_jam_done">Готово</string>
   <string name="morphe_music_jam_invite_title">Поканете във вашия Jam</string>
   <string name="morphe_music_jam_invite_message">Сканирайте, за да се присъедините и редактирате тази опашка. Приключването на Jam отменя поканата</string>
   <string name="morphe_music_jam_copy_link">Копиране на връзката</string>
-  <string name="morphe_music_jam_invitation_clip">Покана за Jam</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam се свързва отново; опитайте отново след малко</string>
   <string name="morphe_music_jam_added_to_jam">Добавено към Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam не е наличен; песента не беше добавена</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">Cast устройство, без реклами</string>
   <string name="morphe_music_casting_connection_failed">Не успя да се свърже с %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Скорост на възпроизвеждане</string>
-  <string name="morphe_music_playback_speed_summary">Скорост, използвана за всички песни. При 100% се използва скоростта на приложението, като скоростта на възпроизвеждане на подкаст.</string>
+  <string name="morphe_music_playback_speed_enabled_title">Скорост на възпроизвеждане и височина на тона</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Добавя „Скорост на възпроизвеждане &amp; височина на тона“ към менюто на плейъра. Отваря се също така от бутона за скорост на подкастите</string>
+  <string name="morphe_music_playback_speed_sheet_title">Скорост на възпроизвеждане &amp; височина на тона</string>
+  <string name="morphe_music_playback_speed_factor_title">Скорост на възпроизвеждане</string>
+  <string name="morphe_music_playback_pitch_factor_title">Височина на тона</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Промяна на височината на тона със скоростта</string>
+  <string name="morphe_music_playback_speed_apply">Приложи</string>
+  <string name="morphe_music_playback_factor_error">Въведете стойност от 0.25x до 3.00x</string>
+  <string name="morphe_music_playback_factor_default">При 1.00x се използват скоростта и височината на тона на приложението, подобно на скоростта на възпроизвеждане на подкасти</string>
+  <string name="morphe_music_playback_step_down">Намали %s</string>
+  <string name="morphe_music_playback_step_up">Увеличи %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Добавя видео ефект към менюто на плейъра, докато се възпроизвежда видео</string>
   <string name="morphe_music_video_effect_next_video">Ефектът ще се покаже от следващото видео</string>
@@ -901,7 +907,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">Избраната снимка не можа да бъде заредена</string>
   <string name="morphe_music_lyrics_share_card_cta">Сподели карта</string>
   <string name="morphe_music_lyrics_copy_text_cta">Копирай текст</string>
-  <string name="morphe_music_lyrics_share_back">Назад към избора на текст</string>
   <string name="morphe_music_lyrics_share_loading_photo">Зареждане на снимка...</string>
   <string name="morphe_music_lyrics_share_preparing">Създаване на карта...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Цветова палитра %s</string>
@@ -925,6 +930,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_import_ttml">Импортиране на TTML файл</string>
   <string name="morphe_music_lyrics_import_ttml_success">Текстове импортирани от файла</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Файлът не съдържа TTML текстове</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Импортираните текстове бяха изтрити</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Импортираните текстове не можаха да бъдат изтрити</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Песента се промени по време на импортирането на файла</string>
   <string name="morphe_music_lyrics_saved">Запазено</string>
   <string name="morphe_music_lyrics_written_by">Написано от: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Открояване на синхронизираните думи или срички</string>
@@ -995,6 +1003,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Топло бяло</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Черно</string>
   <string name="morphe_music_lyrics_duet_palette">Редактиране на цветовете за дуети</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Различаване на вокалните цветове</string>
   <string name="morphe_music_lyrics_duet_colors_title">Цветове на вокалите при дуети</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Докоснете агент, за да смените предварително зададените цветове. Задръжте, за да зададете персонализиран цвят</string>
   <string name="morphe_music_lyrics_preview_line_active">Текущ ред от текста</string>
@@ -1004,6 +1013,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">Фонов преведен или вторичен ред</string>
   <string name="morphe_music_lyrics_mediasession_title">Показване на текстовете от MediaSession на заключения екран.</string>
   <string name="morphe_music_lyrics_mediasession_summary">Показва текущия ред на екрана за заключване, Android Auto и Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Показване на lyricInfo текстове на заключения екран</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Публикува синхронизирани текстове в метаданните на lyricInfo за текстове на заключения екран на ColorOS (системи на OPPO) и други приложения или модули, които четат lyricInfo; някои системи изискват активирането му за конкретно име на пакет</string>
   <string name="morphe_music_lyrics_miniplayer_title">Показване на текстовете в миниплейъра.</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Показва текущия ред в мини плейъра, като парчето се премества в субтитрите</string>
   <string name="morphe_music_lyrics_player_live_title">Показване на текстове на живо под заглавието на песента</string>
@@ -1032,7 +1043,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Само за многоредни анимации. Запазете всеки кадър за поне минималното време. При достигане на максималното, превъртете реда на изпълнителя, дори текстът на песента да остане същият.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Минималната стойност трябва да бъде 0 или по-голяма. Максималната трябва да бъде по-голяма от 0 и поне колкото минималната.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Ограничения за дължина на реда</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Ограничения за редовете на текста и изпълнителя и тегло на пълноширинни символи</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Лимити на редовете за текст и изпълнител за миниплеера и MediaSession, както и тегло на символи с пълна ширина</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Ограничение за реда на текста
 Разделете по-дългите текстове на балансирани половини. 0 изключва разделянето."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Ограничение за реда на изпълнителя

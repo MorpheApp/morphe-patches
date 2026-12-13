@@ -692,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">透明</string>
   <string name="morphe_navigation_bar_style_entry_4">不透明</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">您的设备或 YouTube 版本可能不支持此样式，这可能会导致布局问题或崩溃</string>
-  <string name="morphe_navigation_buttons_order_title">导航栏按钮顺序</string>
-  <string name="morphe_navigation_buttons_order_summary">拖动按钮以更改它们在导航栏中的顺序</string>
   <string name="morphe_show_search_button_title">显示搜索按钮</string>
   <string name="morphe_show_settings_button_type_summary">启用时，点击打开 Morphe 设置，长按打开 YouTube 设置，禁用以交换两者</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">悬浮按钮</string>
   <string name="morphe_overlay_buttons_screen_summary">选择要在视频播放器上显示的按钮</string>
+  <string name="morphe_player_buttons_layout_title">按钮位置</string>
+  <string name="morphe_player_buttons_layout_summary">拖动按钮将其移动到播放器的顶部或底部</string>
+  <string name="morphe_player_buttons_layout_empty">开启按钮以选择其位置</string>
+  <string name="morphe_player_buttons_layout_overlapping">单行内按钮过多，部分按钮重叠</string>
+  <string name="morphe_player_buttons_layout_old_style">旧款样式的按钮无法移动</string>
+  <string name="morphe_player_buttons_layout_move_left">向左移动</string>
+  <string name="morphe_player_buttons_layout_move_right">向右移动</string>
   <string name="morphe_hide_autoplay_button_title">隐藏“自动播放”按钮</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">隐藏“字幕”按钮</string>
@@ -1951,8 +1956,6 @@ Android 辅助功能设置和发布商的刻意放置可能会优先生效。通
   <string name="morphe_change_start_page_entry_your_clips">你的剪辑</string>
   <string name="morphe_change_start_page_entry_your_videos">您的视频</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">修复状态栏覆盖顶部栏的问题</string>
-  <string name="morphe_fix_status_bar_layout_summary">保持状态栏布局一致，使其不覆盖顶部栏且播放器上方无空白区域。如果应用崩溃或顶部栏显示异常，请关闭此选项</string>
   <string name="morphe_hide_status_bar_title">隐藏状态栏</string>
   <string name="morphe_hide_status_bar_ai_hint">隐藏顶部包含时钟、电池和通知的系统栏</string>
   <string name="morphe_hide_status_bar_summary">隐藏系统状态栏。从顶部边缘向下滑动可短暂显示它</string>

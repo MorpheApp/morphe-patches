@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR-ı Skanla</string>
   <string name="morphe_music_jam_invalid_invite">Səkkiz simvollu kodu daxil et və ya dəvəti yapışdır</string>
   <string name="morphe_music_jam_join_your_jam">Jam-inizə qoşulun</string>
-  <string name="morphe_music_jam_code_clip">Jam kodu</string>
   <string name="morphe_music_jam_show_qr">QR-ı Göstər</string>
   <string name="morphe_music_jam_done">Bitdi</string>
   <string name="morphe_music_jam_invite_title">Jam-inizə dəvət edin</string>
   <string name="morphe_music_jam_invite_message">Bu növbəyə qoşulmaq və düzəliş etmək üçün skanla. Jam-i bitirmək dəvəti ləğv edir</string>
   <string name="morphe_music_jam_copy_link">Linki köçür</string>
-  <string name="morphe_music_jam_invitation_clip">Jam dəvəti</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam yenidən qoşulur; bir az sonra təkrar sına</string>
   <string name="morphe_music_jam_added_to_jam">Jam-ə Əlavə Edildi</string>
   <string name="morphe_music_jam_unavailable_toast">Jam əlçatmazdır; trek əlavə olunmadı</string>
@@ -179,12 +177,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_new_button_title">Yeni düyməsini gizlət</string>
   <string name="morphe_music_hide_new_button_summary">Kitabxana panelində Yeni düyməsini gizlədir</string>
   <string name="morphe_music_hide_list_shelves_title">Siyahı bölmələrini gizlət</string>
-  <string name="morphe_music_hide_list_shelves_ai_hint">Ana səhifə və kəşf xəbər axınlarından şaquli mahnı və siyahı sətirlərini silir</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">Əsas səhifə və kəşf xəbər axınlarından şaquli mahnı və siyahı sətirlərini silir</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Mahnı sözləri paneli</string>
   <string name="morphe_music_hide_new_from_shelf_title">\'Kanalından yeni\' bölməsini gizlət</string>
   <string name="morphe_music_hide_playlist_shelves_title">Pleylist bölmələrini gizlət</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\'Sürətli yığım\' bölməsini gizlət</string>
-  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Ana səhifənin yuxarı hissəsindəki sevimli mahnılar və sənətçilərin sürətli seçim toruncuğunu silir</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Əsas səhifənin yuxarı hissəsindəki sevimli mahnılar və sənətçilərin sürətli seçim toruncuğunu silir</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\"Bunu da bəyənə bilərsiniz\" bölməsini gizlət</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\"Yükləmələriniz\" bölməsini gizlət</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Səs / Video keçiricisini gizlət</string>
@@ -266,25 +264,33 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">Yayımla cihazı, reklamsız</string>
   <string name="morphe_music_casting_connection_failed">%s ilə əlaqə qurmaq olmadı</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Oynatma sürəti</string>
-  <string name="morphe_music_playback_speed_summary">Bütün treklər üçün istifadə olunan sürət. 100% olduqda tətbiqin sürəti, məsələn, podkastın oynatma sürəti istifadə olunur</string>
+  <string name="morphe_music_playback_speed_enabled_title">Oynatma sürəti və tonu</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Pleyer menyusuna Oynatma sürəti &amp; tonu bölməsini əlavə edir. Həmçinin podkastların sürət düyməsindən də açılır</string>
+  <string name="morphe_music_playback_speed_sheet_title">Oynatma sürəti &amp; tonu</string>
+  <string name="morphe_music_playback_speed_factor_title">Oynatma sürəti</string>
+  <string name="morphe_music_playback_pitch_factor_title">Səs tonu</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Ucalığı sürət ilə dəyiş</string>
+  <string name="morphe_music_playback_speed_apply">Tətbiq et</string>
+  <string name="morphe_music_playback_factor_error">0.25x-dən 3.00x-ə qədər dəyər daxil et</string>
+  <string name="morphe_music_playback_factor_default">1.00x-də tətbiqin sürəti və pitch-i istifadə olunur, məsələn, podkast oxutma sürəti kimi</string>
+  <string name="morphe_music_playback_step_down">%s azalt</string>
+  <string name="morphe_music_playback_step_up">%s artır</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Video oynadılarkən oynadıcı menyusuna video effekti əlavə edir</string>
   <string name="morphe_music_video_effect_next_video">Effekt növbəti videodan göstərilir</string>
   <!-- video.quality.modernVideoQualityMenuPatch -->
   <string name="morphe_music_modern_video_quality_menu_title">Müasir keyfiyyət menyusu</string>
-  <string name="morphe_music_modern_video_quality_menu_summary">Video keyfiyyətlərini pleyer menyusu ilə eyni üslubda olan menyuda göstərir</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Video keyfiyyətlərini oynadıcı menyusu ilə eyni üslubda olan menyuda göstərir</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Avtomatik titrləri qapat</string>
   <string name="morphe_music_disable_auto_captions_summary">Video başladıqda standart aktiv olanlar da daxil olmaqla, titrlər avtomatik açılmır</string>
   <!-- layout.gradienteffects.gradientEffectsPatch -->
   <string name="morphe_music_gradient_effects_screen_title">Qradient effektləri</string>
-  <string name="morphe_music_gradient_effects_screen_summary">Pleyerin, Ana səhifə tabının və başlıqların qradient arxa planlarını söndürün</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Oynadıcının, Əsas səhifə panelinin və başlıqların qradient arxa planlarını söndür</string>
   <string name="morphe_music_disable_player_background_gradient_title">Pleyerin arxa plan qradientini söndür</string>
   <string name="morphe_music_disable_player_background_gradient_summary">Pleyerin arxa planı albom şəklinin rəng qradienti əvəzinə tətbiqin arxa plan rəngi olur</string>
-  <string name="morphe_music_disable_home_tab_gradient_title">Ana səhifə tabının qradientini söndür</string>
-  <string name="morphe_music_disable_home_tab_gradient_summary">Ana səhifə tabının yuxarı hissəsindəki rəngli qradient gizlədilir</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Əsas səhifə panelinin qradientini söndür</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Əsas səhifə tabının yuxarı hissəsindəki rəngli qradient gizlədilir</string>
   <string name="morphe_music_disable_header_gradient_title">Pleylist və albom başlığının qradientini söndür</string>
   <string name="morphe_music_disable_header_gradient_summary">Pleylist və albom başlıqlarının arxasındakı bulanıq təsvir və qradient gizlədilir</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
@@ -901,7 +907,6 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_share_photo_failed">Seçilmiş şəkli yükləmək olmadı</string>
   <string name="morphe_music_lyrics_share_card_cta">Kartı paylaş</string>
   <string name="morphe_music_lyrics_copy_text_cta">Mətni köçür</string>
-  <string name="morphe_music_lyrics_share_back">Mahnı sözü seçiminə qayıt</string>
   <string name="morphe_music_lyrics_share_loading_photo">Şəkili yükləyir...</string>
   <string name="morphe_music_lyrics_share_preparing">Kartı yaradır...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Rəng nümunəsi %s</string>
@@ -925,6 +930,9 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_import_ttml">TTML faylını idxal et</string>
   <string name="morphe_music_lyrics_import_ttml_success">Mahnı sözləri fayldan idxal edildi</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Faylda TTML formatında mahnı sözləri yoxdur</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">İdxal edilmiş mahnı sözləri təmizləndi</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">İdxal edilmiş mahnı sözlərini təmizləmək olmadı</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Fayl idxal edilərkən mahnı dəyişdi</string>
   <string name="morphe_music_lyrics_saved">Saxlanıldı</string>
   <string name="morphe_music_lyrics_written_by">Müəllif: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Sinxronlaşdırılmış sözləri və ya hecaları vurğula</string>
@@ -995,6 +1003,7 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_text_color_preset_6">İsti ağ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Qara</string>
   <string name="morphe_music_lyrics_duet_palette">Duet rənglərini redaktə edin</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Vokal rənglərini fərqləndirin</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet vokal rəngləri</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Hazır rəngləri dəyişmək üçün agentə toxunun. Xüsusi rəng təyin etmək üçün basıb saxlayın</string>
   <string name="morphe_music_lyrics_preview_line_active">Hazırkı söz sətri</string>
@@ -1004,6 +1013,8 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_preview_line_background_translation">Arxa plan tərcüməsi və ya ikinci sətir</string>
   <string name="morphe_music_lyrics_mediasession_title">Kilid ekranında MediaSession Sözlərini göstər</string>
   <string name="morphe_music_lyrics_mediasession_summary">Cari sətri kilid ekranında, Android Auto-da və Bluetooth-da göstərir</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Kilid ekranında lyricInfo Sözlərini göstər</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO sistemləri) kilid ekranı sözləri və lyricInfo oxuyan digər tətbiqlər və ya modullar üçün lyricInfo metadata-da vaxtla sinxronlaşdırılmış sözləri dərc edir; bəzi sistemlər bunu konkret paket adı üçün aktivləşdirməyi tələb edir</string>
   <string name="morphe_music_lyrics_miniplayer_title">Kiçik Səsləndirici Sözlərini Göstər</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Cari sətri kiçik oynadıcıda göstərir, trek altyazıya keçirilir</string>
   <string name="morphe_music_lyrics_player_live_title">Canlı mahnı sözlərini trekin başlığının altında göstər</string>
@@ -1032,7 +1043,7 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Yalnız çox sətirli animasiyalar üçün. Hər bir kadrı ən azı minimum müddət saxla. Maksimumda isə sözlər eyni qalsa belə, ifaçı sətrini irəli apar.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Ən az 0 və ya daha çox olmalıdır. Ən çox 0-dan böyük və ən azı minimum olmalıdır.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Sətir uzunluğu limitləri</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Söz və ifaçı sətri limitləri və tam enli simvolun ağırlığı</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Mini pleyer və MediaSession üçün söz və ifaçı sətri limitləri və tam enli simvolun ağırlığı</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Söz sətri limiti
 Daha uzun sözləri balansı qorumaqla iki bərabər hissəyə böl. 0 bölünməni qapadır."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"İfaçı sətri limiti

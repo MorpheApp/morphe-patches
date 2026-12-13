@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Naskenovať QR</string>
   <string name="morphe_music_jam_invalid_invite">Zadajte osemznakový kód alebo prilepte pozvánku</string>
   <string name="morphe_music_jam_join_your_jam">Pripojiť sa k vášmu Jamu</string>
-  <string name="morphe_music_jam_code_clip">Kód Jam</string>
   <string name="morphe_music_jam_show_qr">Zobraziť QR</string>
   <string name="morphe_music_jam_done">Hotovo</string>
   <string name="morphe_music_jam_invite_title">Pozvať do vášho Jamu</string>
   <string name="morphe_music_jam_invite_message">Naskenujte na pripojenie a úpravu tohto poradia. Ukončením Jamu sa zruší pozvánka</string>
   <string name="morphe_music_jam_copy_link">Kopírovať odkaz</string>
-  <string name="morphe_music_jam_invitation_clip">Pozvánka do Jamu</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam sa znova pripája; skúste to čoskoro znova</string>
   <string name="morphe_music_jam_added_to_jam">Pridané do Jamu</string>
   <string name="morphe_music_jam_unavailable_toast">Jam nie je k dispozícii; skladba nebola pridaná</string>
@@ -266,9 +264,17 @@ Pozastavenie crossfade kvôli sledovaniu hudobného videa môže spôsobiť, že
   <string name="morphe_music_casting_cast_device">Stremovacie zariadenie, bez reklám</string>
   <string name="morphe_music_casting_connection_failed">Nepodarilo sa pripojiť k %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Rýchlosť prehrávania</string>
-  <string name="morphe_music_playback_speed_summary">Rýchlosť použitá pre všetky skladby. Pri 100 % sa použije rýchlosť aplikácie, ako je rýchlosť prehrávania podcastu</string>
+  <string name="morphe_music_playback_speed_enabled_title">Rýchlosť a výška prehrávania</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Pridáva Rýchlosť &amp; výšku prehrávania do menu prehrávača. Otvára sa aj z tlačidla rýchlosti podcastov</string>
+  <string name="morphe_music_playback_speed_sheet_title">Rýchlosť &amp; výška prehrávania</string>
+  <string name="morphe_music_playback_speed_factor_title">Rýchlosť prehrávania</string>
+  <string name="morphe_music_playback_pitch_factor_title">Výška</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Zmeniť výšku tónu s rýchlosťou</string>
+  <string name="morphe_music_playback_speed_apply">Použiť</string>
+  <string name="morphe_music_playback_factor_error">Zadajte hodnotu od 0,25x do 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Pri 1,00x sa používa rýchlosť a výška aplikácie, napríklad rýchlosť prehrávania podcastov</string>
+  <string name="morphe_music_playback_step_down">Znížiť %s</string>
+  <string name="morphe_music_playback_step_up">Zvýšiť %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Pridá efekt videa do ponuky prehrávača počas prehrávania videa</string>
   <string name="morphe_music_video_effect_next_video">Efekt sa zobrazí od nasledujúceho videa</string>
@@ -901,7 +907,6 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_photo_failed">Nepodarilo sa načítať vybraný obrázok</string>
   <string name="morphe_music_lyrics_share_card_cta">Zdieľať kartu</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopírovať text</string>
-  <string name="morphe_music_lyrics_share_back">Späť k výberu textu</string>
   <string name="morphe_music_lyrics_share_loading_photo">Načítavam fotografiu...</string>
   <string name="morphe_music_lyrics_share_preparing">Vytváram kartu...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Farebný vzor %s</string>
@@ -925,6 +930,9 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_import_ttml">Importovať TTML súbor</string>
   <string name="morphe_music_lyrics_import_ttml_success">Text piesne bol importovaný zo súboru</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Súbor neobsahuje TTML text piesne</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Importovaný text piesne bol vymazaný</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Nepodarilo sa vymazať importovaný text piesne</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Počas importu súboru došlo k zmene piesne</string>
   <string name="morphe_music_lyrics_saved">Uložené</string>
   <string name="morphe_music_lyrics_written_by">Text napísal: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Zvýrazniť synchronizované slová alebo slabiky</string>
@@ -995,6 +1003,7 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_6">Teplá biela</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Čierna</string>
   <string name="morphe_music_lyrics_duet_palette">Upraviť farby duetov</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Rozlíšiť vokálne farby</string>
   <string name="morphe_music_lyrics_duet_colors_title">Farby vokálov v duete</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Ťuknite na agenta a prepnite prednastavené farby. Dlhým stlačením nastavte vlastnú farbu</string>
   <string name="morphe_music_lyrics_preview_line_active">Aktuálny riadok textu</string>
@@ -1004,6 +1013,8 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_preview_line_background_translation">Pozadie preloženého alebo sekundárneho riadku</string>
   <string name="morphe_music_lyrics_mediasession_title">Zobraziť text piesne v MediaSession na uzamknutej obrazovke</string>
   <string name="morphe_music_lyrics_mediasession_summary">Zobrazuje aktuálny riadok na uzamknutej obrazovke, v Android Auto a cez Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Zobraziť text piesne lyricInfo na uzamknutej obrazovke</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publikuje časované texty v metadátoch lyricInfo pre texty piesní na uzamknutej obrazovke ColorOS (systémy OPPO) a ďalšie aplikácie alebo moduly, ktoré čítajú lyricInfo; niektoré systémy vyžadujú jeho povolenie pre konkrétne meno balíka</string>
   <string name="morphe_music_lyrics_miniplayer_title">Zobraziť text piesne v mini prehrávači</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Zobrazuje aktuálny riadok v mini prehrávači, so stopou presunutou do titulkov</string>
   <string name="morphe_music_lyrics_player_live_title">Zobrazovať texty piesní v reálnom čase pod názvom skladby</string>
@@ -1032,7 +1043,7 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Len pre viacriadkové animácie. Každý snímok ponechajte aspoň minimálny čas. Pri maximálnom čase posuňte riadok s umelcom, aj keď zostáva text piesne rovnaký.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum musí byť 0 alebo viac. Maximum musí byť viac ako 0 a aspoň rovné minimu.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Limity dĺžky riadku</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Limity riadkov textu piesne a umelca a váha znakov s plnou šírkou</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Limity riadkov textu a Künstlera pre miniplayer a MediaSession, ako aj váha znakov plnej šírky</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limit riadku textu piesne
 Rozdeľte dlhší text piesne na vyvážené polovice. Hodnota 0 vypne rozdeľovanie."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Limit riadkov umelca

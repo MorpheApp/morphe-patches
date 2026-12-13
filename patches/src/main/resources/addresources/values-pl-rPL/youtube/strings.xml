@@ -480,8 +480,8 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Przewijaj miniaturki, aby zobaczyć podgląd</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Przytrzymaj krótko miniaturkę filmu w karcie i przeciągnij w bok, aby zobaczyć podgląd filmu i otworzyć go w wybranym momencie. Przesuń w górę lub w dół poza miniaturką, aby anulować</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Przewijanie otwiera wideo</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Otwórz wideo w wybranym momencie po zwolnieniu miniatury podczas przewijania. Wyłącz, aby korzystać tylko z podglądu</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Przewijanie otwiera film</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Otwórz film w wybranym momencie po puszczeniu przewijanej miniaturki. Wyłącz, aby wyświetlać tylko podgląd</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Puść, aby anulować</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Włącz przewijanie przesunięciem palca</string>
@@ -692,8 +692,6 @@ Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzęd
   <string name="morphe_navigation_bar_style_entry_3">Przezroczysty</string>
   <string name="morphe_navigation_bar_style_entry_4">Nieprzezroczysty</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Ten styl może nie być obsługiwany przez Twoje urządzenie lub wersję YouTube i może powodować błędy układu lub awarie aplikacji</string>
-  <string name="morphe_navigation_buttons_order_title">Kolejność przycisków nawigacji</string>
-  <string name="morphe_navigation_buttons_order_summary">Przeciągnij przyciski, aby zmienić ich kolejność na pasku nawigacji</string>
   <string name="morphe_show_search_button_title">Pokaż przycisk Szukaj</string>
   <string name="morphe_show_settings_button_type_summary">Gdy włączone, dotknięcie otwiera ustawienia Morphe, a przytrzymanie ustawienia YouTube. Wyłącz, aby odwrócić te akcje</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzęd
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Przyciski odtwarzacza</string>
   <string name="morphe_overlay_buttons_screen_summary">Zdecyduj, które przyciski będą wyświetlane na odtwarzaczu</string>
+  <string name="morphe_player_buttons_layout_title">Pozycje przycisków</string>
+  <string name="morphe_player_buttons_layout_summary">Przeciągnij przyciski, aby przenieść je na górę lub dół odtwarzacza</string>
+  <string name="morphe_player_buttons_layout_empty">Włącz przycisk, aby wybrać jego pozycję</string>
+  <string name="morphe_player_buttons_layout_overlapping">Zbyt wiele przycisków w jednym rzędzie, niektóre z nich na siebie nachodzą</string>
+  <string name="morphe_player_buttons_layout_old_style">Przyciski w starym stylu nie mogą być przenoszone</string>
+  <string name="morphe_player_buttons_layout_move_left">Przesuń w lewo</string>
+  <string name="morphe_player_buttons_layout_move_right">Przesuń w prawo</string>
   <string name="morphe_hide_autoplay_button_title">Ukryj przycisk Autoodtwarzanie</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Ukryj przycisk Napisy</string>
@@ -1950,8 +1955,6 @@ Ograniczenia:
   <string name="morphe_change_start_page_entry_your_clips">Klipy</string>
   <string name="morphe_change_start_page_entry_your_videos">Twoje filmy</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Napraw pasek stanu zasłaniający górne paski</string>
-  <string name="morphe_fix_status_bar_layout_summary">Utrzymuje spójny układ paska stanu, dzięki czemu nie zasłania on górnych pasków ani nie zostawia pustego miejsca nad odtwarzaczem. Wyłącz tę opcję, jeśli aplikacja ulega awarii lub górne paski wyświetlają się nieprawidłowo</string>
   <string name="morphe_hide_status_bar_title">Ukryj pasek stanu</string>
   <string name="morphe_hide_status_bar_ai_hint">Ukryj systemowy pasek u góry z zegarem, baterią i powiadomieniami</string>
   <string name="morphe_hide_status_bar_summary">Ukrywa systemowy pasek stanu. Przesuń w dół od górnej krawędzi, aby na chwilę go wyświetlić</string>

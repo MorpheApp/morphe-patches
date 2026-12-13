@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">QR コードをスキャン</string>
   <string name="morphe_music_jam_invalid_invite">8 文字のコードを入力するか、招待を貼り付けてください</string>
   <string name="morphe_music_jam_join_your_jam">あなたの Jam に参加</string>
-  <string name="morphe_music_jam_code_clip">Jam コード</string>
   <string name="morphe_music_jam_show_qr">QR コードを表示</string>
   <string name="morphe_music_jam_done">完了</string>
   <string name="morphe_music_jam_invite_title">あなたの Jam に招待</string>
   <string name="morphe_music_jam_invite_message">スキャンして参加し、このキューを編集してください。Jam を終了すると、招待が取り消されます</string>
   <string name="morphe_music_jam_copy_link">リンクをコピー</string>
-  <string name="morphe_music_jam_invitation_clip">Jam の招待</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam は再接続中です。しばらくしてもう一度お試しください</string>
   <string name="morphe_music_jam_added_to_jam">Jam に追加しました</string>
   <string name="morphe_music_jam_unavailable_toast">Jam を利用できないため、トラックは追加されませんでした</string>
@@ -266,9 +264,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_device">キャスト デバイス、広告なし</string>
   <string name="morphe_music_casting_connection_failed">%s に接続できませんでした</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">再生速度</string>
-  <string name="morphe_music_playback_speed_summary">すべてのトラックに使用される速度です。100%の場合、ポッドキャストの再生速度など、アプリの速度が使用されます</string>
+  <string name="morphe_music_playback_speed_enabled_title">再生速度とピッチ</string>
+  <string name="morphe_music_playback_speed_enabled_summary">プレーヤーメニューに再生速度 &amp; ピッチを追加します。また、ポッドキャストの速度ボタンからも開くことができます</string>
+  <string name="morphe_music_playback_speed_sheet_title">再生速度 &amp; ピッチ</string>
+  <string name="morphe_music_playback_speed_factor_title">再生速度</string>
+  <string name="morphe_music_playback_pitch_factor_title">ピッチ</string>
   <string name="morphe_music_playback_speed_change_pitch_title">速度に合わせてピッチを変更</string>
+  <string name="morphe_music_playback_speed_apply">適用</string>
+  <string name="morphe_music_playback_factor_error">0.25倍から3.00倍までの値を入力してください</string>
+  <string name="morphe_music_playback_factor_default">1.00倍では、ポッドキャストの再生速度などのアプリの速度とピッチが使用されます</string>
+  <string name="morphe_music_playback_step_down">%s を下げる</string>
+  <string name="morphe_music_playback_step_up">%s を上げる</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">動画再生中にプレーヤー メニューに動画エフェクトを追加します</string>
   <string name="morphe_music_video_effect_next_video">エフェクトは次のビデオから適用されます</string>
@@ -901,7 +907,6 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_share_photo_failed">選択した画像を読み込めませんでした</string>
   <string name="morphe_music_lyrics_share_card_cta">カードを共有</string>
   <string name="morphe_music_lyrics_copy_text_cta">テキストをコピー</string>
-  <string name="morphe_music_lyrics_share_back">歌詞選択に戻る</string>
   <string name="morphe_music_lyrics_share_loading_photo">写真を読み込み中…</string>
   <string name="morphe_music_lyrics_share_preparing">カードを作成中…</string>
   <string name="morphe_music_lyrics_share_color_swatch">カラーースウォッチ %s</string>
@@ -925,6 +930,9 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_import_ttml">TTMLファイルをインポート</string>
   <string name="morphe_music_lyrics_import_ttml_success">ファイルから歌詞をインポートしました</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">ファイルにTTML形式の歌詞が含まれていません</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">インポートした歌詞を消去しました</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">インポートした歌詞を消去できませんでした</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">ファイルのインポート中に曲が変更されました</string>
   <string name="morphe_music_lyrics_saved">保存しました</string>
   <string name="morphe_music_lyrics_written_by">作詞: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">同期中の単語や音節をハイライト表示</string>
@@ -995,6 +1003,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_text_color_preset_6">ウォームホワイト</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ブラック</string>
   <string name="morphe_music_lyrics_duet_palette">デュエット色の編集</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">ボーカルの色を区別する</string>
   <string name="morphe_music_lyrics_duet_colors_title">デュエットボーカルの色</string>
   <string name="morphe_music_lyrics_duet_colors_hint">エージェントをタップしてプリセット色を切り替えます。長押しするとカスタム色を設定できます</string>
   <string name="morphe_music_lyrics_preview_line_active">現在の歌詞行</string>
@@ -1004,6 +1013,8 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_preview_line_background_translation">背景の翻訳またはセカンダリライン</string>
   <string name="morphe_music_lyrics_mediasession_title">ロック画面に MediaSession の歌詞を表示する</string>
   <string name="morphe_music_lyrics_mediasession_summary">ロック画面、Android Auto、およびBluetoothに現在の行を表示します</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">ロック画面にlyricInfoの歌詞を表示</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS（OPPOシステム）のロック画面歌詞や、lyricInfoを読み取るその他のアプリやモジュール向けに、lyricInfoメタデータにタイムスタンプ付き歌詞を公開します。システムによっては、特定のパッケージ名に対して有効にする必要があります</string>
   <string name="morphe_music_lyrics_miniplayer_title">ミニプレーヤーに歌詞を表示</string>
   <string name="morphe_music_lyrics_miniplayer_summary">ミニプレーヤーに現在の行を表示し、トラックを字幕の位置に移動します</string>
   <string name="morphe_music_lyrics_player_live_title">トラックタイトルの下にライブ歌詞を表示</string>
@@ -1032,7 +1043,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">複数の行を一行ずつ巡回しながら表示する場合にのみ適用されます。表示時間が下限値に達するまでの間は、歌詞行の歌詞が更新された場合でも、次の行に切り替えることなく同じ行を表示し続けます。表示時間が上限値に達した場合は、歌詞行の歌詞が更新されるのを待たずに、即座に次の行に切り替えます。</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">下限値は 0 以上である必要があります。上限値は 0 より大きく下限値以上である必要があります。</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">行の文字数制限</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">歌詞行と曲 / アーティスト行の文字数制限と全角文字を半角文字に換算する比率を設定します</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">ミニプレイヤーとMediaSessionの歌詞およびアーティスト行の制限、および全角文字の重み付け</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"歌詞行の文字数制限
 この値を超える文字数の歌詞をなるべく均等に 2 つに分割します。0 を指定すると分割処理自体が無効になります。"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"曲 / アーティスト行の文字数制限

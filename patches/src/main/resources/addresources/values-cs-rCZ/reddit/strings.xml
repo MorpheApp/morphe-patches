@@ -314,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">Skryje kartu Pro vás v domovském feedu, která může být také pojmenována Objevujte nebo Prozkoumejte</string>
   <string name="morphe_hide_popular_tab_title">Skrýt kartu Populární</string>
   <string name="morphe_hide_popular_tab_summary">Skryje kartu Populární v hlavním feedu</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">Zobrazit kartu Uložené</string>
+  <string name="morphe_home_saved_tab_summary">Po přihlášení zobrazí v liště karet domovského feedu kartu Uložené, která otevře vaše uložené příspěvky</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Zakázat přejíždění v domovském feedu</string>
   <string name="morphe_disable_home_feed_swipe_summary">Přepínejte karty domovského feedu pouze klepnutím, nikoli přejížděním do stran</string>
@@ -500,6 +503,9 @@ V aplikaci již nebude možné tuto funkci vypnout. Změna je možná pouze vyma
   <string name="morphe_nsfw_blocked_message">Tento obsah není k dispozici, protože je obsah NSFW trvale zakázán.</string>
   <string name="morphe_remove_nsfw_dialog_title">Odstranit dialogové okno s upozorněním NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Automaticky akceptuje upozornění na obsah NSFW při návštěvě subredditu</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">Skrýt oznámení v aplikaci</string>
+  <string name="morphe_hide_in_app_toasts_summary">Skryje zprávy z Redditu, jako jsou potvrzení o uložení příspěvků nebo stažení obrázků</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Skrýt banner o pozastavení</string>
   <string name="morphe_hide_suspension_banner_summary">Skryje banner na Domovské obrazovce a v Poštovní schránce, zatímco je váš účet pozastaven nebo zablokován. Samotné pozastavení zůstává v platnosti</string>

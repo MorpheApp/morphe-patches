@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Skannaa QR</string>
   <string name="morphe_music_jam_invalid_invite">Anna kahdeksanmerkkinen koodi tai liitä kutsu</string>
   <string name="morphe_music_jam_join_your_jam">Liity Jamiisi</string>
-  <string name="morphe_music_jam_code_clip">Jam-koodi</string>
   <string name="morphe_music_jam_show_qr">Näytä QR</string>
   <string name="morphe_music_jam_done">Valmis</string>
   <string name="morphe_music_jam_invite_title">Kutsu Jamiisi</string>
   <string name="morphe_music_jam_invite_message">Skannaa liittyäksesi ja muokataksesi tätä jonoa. Jamin lopettaminen peruuttaa kutsun</string>
   <string name="morphe_music_jam_copy_link">Kopioi linkki</string>
-  <string name="morphe_music_jam_invitation_clip">Jam-kutsu</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam muodostaa yhteyttä uudelleen; yritä hetken kuluttua</string>
   <string name="morphe_music_jam_added_to_jam">Lisätty Jamiin</string>
   <string name="morphe_music_jam_unavailable_toast">Jam ei ole käytettävissä; kappaletta ei lisätty</string>
@@ -266,9 +264,17 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
   <string name="morphe_music_casting_cast_device">Cast-laite, ei mainoksia</string>
   <string name="morphe_music_casting_connection_failed">Yhteyden muodostaminen kohteeseen %s epäonnistui</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Toistonopeus</string>
-  <string name="morphe_music_playback_speed_summary">Nopeus, jota käytetään kaikille kappaleille. 100 %:n kohdalla käytetään sovelluksen nopeutta, kuten podcastin toistonopeutta.</string>
+  <string name="morphe_music_playback_speed_enabled_title">Toistonopeus ja sävelkorkeus</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Lisää toistonopeus &amp; sävelkorkeus soittimen valikkoon. Se avautuu myös podcastien nopeuspainikkeesta</string>
+  <string name="morphe_music_playback_speed_sheet_title">Toistonopeus &amp; sävelkorkeus</string>
+  <string name="morphe_music_playback_speed_factor_title">Toistonopeus</string>
+  <string name="morphe_music_playback_pitch_factor_title">Sävelkorkeus</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Muuta sävelkorkeutta nopeuden mukaan</string>
+  <string name="morphe_music_playback_speed_apply">Käytä</string>
+  <string name="morphe_music_playback_factor_error">Syötä arvo väliltä 0,25x - 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Arvolla 1,00x käytetään sovelluksen nopeutta ja sävelkorkeutta, kuten podcastien toistonopeutta</string>
+  <string name="morphe_music_playback_step_down">Vähennä %s</string>
+  <string name="morphe_music_playback_step_up">Lisää %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Lisää videotehosteen soittimen valikkoon videon toiston aikana</string>
   <string name="morphe_music_video_effect_next_video">Tehoste näkyy seuraavasta videosta alkaen</string>
@@ -901,7 +907,6 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_share_photo_failed">Valittua kuvaa ei voitu ladata</string>
   <string name="morphe_music_lyrics_share_card_cta">Jaa kortti</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopioi teksti</string>
-  <string name="morphe_music_lyrics_share_back">Takaisin lyriikoiden valintaan</string>
   <string name="morphe_music_lyrics_share_loading_photo">Ladataan kuvaa...</string>
   <string name="morphe_music_lyrics_share_preparing">Luodaan korttia...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Värinäyte %s</string>
@@ -925,6 +930,9 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_import_ttml">Tuo TTML-tiedosto</string>
   <string name="morphe_music_lyrics_import_ttml_success">Sanoitukset tuotiin tiedostosta</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Tiedostossa ei ole TTML-sanoituksia</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Tuodut sanoitukset tyhjennetty</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Tuotujen sanoitusten tyhjentäminen epäonnistui</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Kappale vaihtui tiedoston tuonnin aikana</string>
   <string name="morphe_music_lyrics_saved">Tallennettu</string>
   <string name="morphe_music_lyrics_written_by">Kirjoittanut: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Korosta synkronoidut sanat tai tavut</string>
@@ -995,6 +1003,7 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_text_color_preset_6">Lämmin valkoinen</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Musta</string>
   <string name="morphe_music_lyrics_duet_palette">Muokkaa duettin värejä</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Erottele vokaalivärit</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet-vokaalivärit</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Napauta agenttia vaihtaaksesi esiasetettuja värejä. Paina pitkään asettaaksesi mukautetun värin</string>
   <string name="morphe_music_lyrics_preview_line_active">Nykyinen sanoitusrivi</string>
@@ -1004,6 +1013,8 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_preview_line_background_translation">Käännetty taustarivi tai toissijainen rivi</string>
   <string name="morphe_music_lyrics_mediasession_title">Näytä MediaSession-lyriikat lukitusnäytöllä</string>
   <string name="morphe_music_lyrics_mediasession_summary">Näyttää nykyisen rivin lukitusnäytöllä, Android Autossa ja Bluetoothissa</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Näytä lyricInfo-lyriikat lukitusnäytöllä</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Julkaisee ajoitetut lyriikat lyricInfo-metatiedoissa ColorOS- (OPPO-järjestelmät) lukitusnäytön lyriikoita ja muita lyricInfo-tietoja lukevia sovelluksia tai moduuleja varten; jotkin järjestelmät vaativat sen ottamista käyttöön tietylle pakettinimelle</string>
   <string name="morphe_music_lyrics_miniplayer_title">Näytä minisoittimen lyriikat</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Näyttää nykyisen rivin mini-soittimessa, jossa kappale siirretty tekstitykseen</string>
   <string name="morphe_music_lyrics_player_live_title">Näytä reaaliaikaiset sanoitukset kappaleen nimen alla</string>
@@ -1032,7 +1043,7 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Vain monirivisille animaatioille. Pidä kukin ruutu näkyvissä vähintään minimiajan. Maksimiajan kohdalla artistirivi vaihtuu, vaikka lyriikka pysyisi samana.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimin on oltava 0 tai suurempi. Maksimin on oltava suurempi kuin 0 ja vähintään minimin arvoinen.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Rivin pituuden rajoitukset</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Lyriikka- ja artistirivien rajoitukset sekä täyslevymerkkien painotus</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Lyriikkojen ja artistin rivirajat minimisoidulle soittimelle ja MediaSessionille sekä täyslevymerkkien painotus</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Lyriikkarivin rajoitus
 Jaa pidemmät lyriikat tasapainoiseksi puolikkaiksi. 0 poistaa jaon."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Artistirivin rajat

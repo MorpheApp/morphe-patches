@@ -692,8 +692,6 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_navigation_bar_style_entry_3">Uwazi</string>
   <string name="morphe_navigation_bar_style_entry_4">Isiyopitisha mwanga</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Mtindo huu huenda usiungwe mkono na kifaa chako au toleo la YouTube, na unaweza kusababisha matatizo ya mpangilio au kufunga kwa programu</string>
-  <string name="morphe_navigation_buttons_order_title">Mpangilio wa vitufe vya urambazaji</string>
-  <string name="morphe_navigation_buttons_order_summary">Buruta vitufe ili kubadilisha mpangilio wake kwenye baa ya urambazaji</string>
   <string name="morphe_show_search_button_title">Onyesha kitufe cha Tafuta</string>
   <string name="morphe_show_settings_button_type_summary">Inapowashwa, kugusa hufungua mipangilio ya Morphe na kubonyeza kwa muda mrefu hufungua mipangilio ya YouTube, zima ili kubadilisha</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -708,6 +706,13 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Vitufe vya overlay</string>
   <string name="morphe_overlay_buttons_screen_summary">Chagua vitufe gani vionekane juu ya kicheza video</string>
+  <string name="morphe_player_buttons_layout_title">Nafasi za vitufe</string>
+  <string name="morphe_player_buttons_layout_summary">Buruta vitufe ili kuvisogeza juu au chini ya kicheza</string>
+  <string name="morphe_player_buttons_layout_empty">Washa kitufe ili kuchagua nafasi yake</string>
+  <string name="morphe_player_buttons_layout_overlapping">Vitufe vingi sana katika mstari mmoja, baadhi yake vinaingiliana</string>
+  <string name="morphe_player_buttons_layout_old_style">Vitufe vya mtindo wa zamani haviwezi kusogeswa</string>
+  <string name="morphe_player_buttons_layout_move_left">Sogeza kushoto</string>
+  <string name="morphe_player_buttons_layout_move_right">Sogeza kulia</string>
   <string name="morphe_hide_autoplay_button_title">Ficha kitufe cha Autoplay</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Ficha kitufe cha Maelezo</string>
@@ -1951,8 +1956,6 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_change_start_page_entry_your_clips">Vipande vyako</string>
   <string name="morphe_change_start_page_entry_your_videos">Video zako</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Rekebisha upau wa hali unaofunika upau wa juu</string>
-  <string name="morphe_fix_status_bar_layout_summary">Huifanya mpangilio ya upau wa hali kuwa thabiti, ili isifunike upau wa juu na isiache nafasi tupu juu ya kichezaji. Zima hii ikiwa programu itafunga ghafla au upau wa juu ukionekana vibaya</string>
   <string name="morphe_hide_status_bar_title">Ficha upau wa hali</string>
   <string name="morphe_hide_status_bar_ai_hint">Ficha upau wa mfumo wa juu wenye saa, betri na arifa</string>
   <string name="morphe_hide_status_bar_summary">Huficha upau wa hali wa mfumo. Teleza chini kutoka ukingo wa juu ili kuuonyesha kwa muda</string>

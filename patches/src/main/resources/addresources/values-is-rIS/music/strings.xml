@@ -59,13 +59,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Skanna QR</string>
   <string name="morphe_music_jam_invalid_invite">Sláðu inn átta stafa kóðann eða límdu inn boð.</string>
   <string name="morphe_music_jam_join_your_jam">Tengdu þig við Jam-ið þitt</string>
-  <string name="morphe_music_jam_code_clip">Jam-kóði</string>
   <string name="morphe_music_jam_show_qr">Sýna QR</string>
   <string name="morphe_music_jam_done">Lokið</string>
   <string name="morphe_music_jam_invite_title">Bjóða í Jam-ið þitt</string>
   <string name="morphe_music_jam_invite_message">Skannaðu til að taka þátt og breyta í biðröðinni. Að ljúka Jam-tilrauninni skerðir boðið</string>
   <string name="morphe_music_jam_copy_link">Afrita tengil</string>
-  <string name="morphe_music_jam_invitation_clip">Jam-boð</string>
   <string name="morphe_music_jam_reconnecting_toast">Jam er að endurtengjast; reyndu aftur fljótlega.</string>
   <string name="morphe_music_jam_added_to_jam">Bætt í Jam</string>
   <string name="morphe_music_jam_unavailable_toast">Jam er ekki tiltækt; lagið var ekki bætt við.</string>
@@ -266,9 +264,17 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_casting_cast_device">Senda á tæki, engar auglýsingar</string>
   <string name="morphe_music_casting_connection_failed">Gat ekki tengt við %s</string>
   <!-- video.speed.playbackSpeedPatch -->
-  <string name="morphe_music_playback_speed_title">Spilunarhraði</string>
-  <string name="morphe_music_playback_speed_summary">Hraði sem notaður er fyrir öll lög. Við 100% er hraði forritsins notaður, eins og spilunarhraði hlaðvarpsins.</string>
+  <string name="morphe_music_playback_speed_enabled_title">Spilunarhraði og tónhæð</string>
+  <string name="morphe_music_playback_speed_enabled_summary">Bætir spilunarhraða &amp; tónhæð í valmynd spilara. Það opnast einnig frá hraðahnappi podcasta</string>
+  <string name="morphe_music_playback_speed_sheet_title">Spilunarhraði &amp; tónhæð</string>
+  <string name="morphe_music_playback_speed_factor_title">Spilunarhraði</string>
+  <string name="morphe_music_playback_pitch_factor_title">Tónhæð</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Breyta tónhæð með hraðanum</string>
+  <string name="morphe_music_playback_speed_apply">Nota</string>
+  <string name="morphe_music_playback_factor_error">Sláðu inn gildi frá 0,25x til 3,00x</string>
+  <string name="morphe_music_playback_factor_default">Við 1,00x er hraði og tónhæð appsins notuð, eins og hraðinn við spilun podcasta</string>
+  <string name="morphe_music_playback_step_down">Minnka %s</string>
+  <string name="morphe_music_playback_step_up">Auka %s</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Bætir myndbandaáhrifum við valmynd spilara á meðan myndband spilar</string>
   <string name="morphe_music_video_effect_next_video">Áhrifin sýnast frá næsta myndbandi</string>
@@ -901,7 +907,6 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_share_photo_failed">Tókst ekki að hlaða valda mynd</string>
   <string name="morphe_music_lyrics_share_card_cta">Deila korti</string>
   <string name="morphe_music_lyrics_copy_text_cta">Afrita texta</string>
-  <string name="morphe_music_lyrics_share_back">Tilbaka í val lágstafa</string>
   <string name="morphe_music_lyrics_share_loading_photo">Hleður mynd...</string>
   <string name="morphe_music_lyrics_share_preparing">Býr til kort...</string>
   <string name="morphe_music_lyrics_share_color_swatch">Litasýni %s</string>
@@ -925,6 +930,9 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_import_ttml">Flytja TTML-skrá inn</string>
   <string name="morphe_music_lyrics_import_ttml_success">Fluttst texti frá skrá</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">Skráin inniheldur engar TTML-lög</string>
+  <string name="morphe_music_lyrics_import_ttml_cleared">Innfluttum textum eytt</string>
+  <string name="morphe_music_lyrics_import_ttml_clear_failed">Tókst ekki að eyða innfluttum textum</string>
+  <string name="morphe_music_lyrics_import_ttml_stale">Lagið breyttist á meðan skráin var að flytja inn</string>
   <string name="morphe_music_lyrics_saved">Vistað</string>
   <string name="morphe_music_lyrics_written_by">Ritið af: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Auðkenna samstillt orð eða atkvæði</string>
@@ -995,6 +1003,7 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_text_color_preset_6">Hitaður hvítur</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Svartur</string>
   <string name="morphe_music_lyrics_duet_palette">Breyta litum duetta</string>
+  <string name="morphe_music_lyrics_duet_palette_flash">Greina raddir</string>
   <string name="morphe_music_lyrics_duet_colors_title">Litur radda í dg. söng</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Tappaðu á umboðsmann til að skipta um forstillta liti. Ýttu og haltu niðri til að stilla sérsniðinn lit</string>
   <string name="morphe_music_lyrics_preview_line_active">Núverandi textalína</string>
@@ -1004,6 +1013,8 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_preview_line_background_translation">Þýdd lína í bakgrunni eða secondary lína</string>
   <string name="morphe_music_lyrics_mediasession_title">Sýna MediaSession-texta á læsisskjánum</string>
   <string name="morphe_music_lyrics_mediasession_summary">Sýnir núverandi línuna á lásaðum skjá, Android Auto og Bluetooth</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Sýna lyricInfo texta á læsingarskjá</string>
+  <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Birtir tímasetta texta í lyricInfo gagnafylgju fyrir læsingarskjá ColorOS (OPPO kerfa) og aðra forrit eða einingar sem lesa lyricInfo; sum kerfi krefjast þess að þessu sé virkað fyrir tiltekið pakkanafn</string>
   <string name="morphe_music_lyrics_miniplayer_title">Sýna texta í smáspilara</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Sýnir núverandi línu í smaspilara, með lagi flyttri í undirtexta</string>
   <string name="morphe_music_lyrics_player_live_title">Sýna texta í rauntíma undir titli lagsins</string>
@@ -1032,7 +1043,7 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Aðeins fyrir hreyfingar með margar línur. Halda hverjum ramma í að minnsta kosti lágmarkstíma. Við hámarkstíma er listamannalínan færð áfram jafnvel þótt textinn sé sá sami.</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Lágmark verður að vera 0 eða hærra. Hámark verður að vera hærra en 0 og að minnsta kosti jafnt og lágmark.</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Takmörk á lengd lína</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Takmörk á lengd lína og þyngd fullbreiddarstafa</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Takmörk á lengd lína fyrir texta og listamann í lágmarkaspilaranum og MediaSession, ásamt þyngd fullbreiddarstafa</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Takmark á lengd texta
 Skiptir lengri texta í jafnstóra hluta. 0 slekkur á skiptingu."</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Takmark á lengd línu listamanns
