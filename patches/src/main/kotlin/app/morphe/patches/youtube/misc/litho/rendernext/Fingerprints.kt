@@ -57,6 +57,31 @@ internal object PaintUnitOwnerOnDrawFingerprint : Fingerprint(
 )
 
 /**
+ * Draws the single paint unit of a RenderNext node view, after the paint units it draws as a node view,
+ * such as a text with links or a "Read more" button.
+ */
+internal object SinglePaintUnitOwnerOnDrawFingerprint : Fingerprint(
+    name = "onDraw",
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Canvas;"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_SUPER,
+            name = "onDraw"
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = PAINT_UNIT_CLASS
+        ),
+        methodCall(
+            definingClass = PAINT_UNIT_CLASS,
+            parameters = listOf("Landroid/graphics/Canvas;")
+        )
+    )
+)
+
+/**
  * Sets the text layout of the RenderNext text paint unit, and the callback of the images in the text.
  */
 internal object TextPaintUnitSetLayoutFingerprint : Fingerprint(

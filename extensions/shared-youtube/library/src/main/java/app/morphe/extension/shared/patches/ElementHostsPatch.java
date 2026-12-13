@@ -63,6 +63,18 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * Interface added during patching to the RenderNext views that draw a single paint unit
+     * after their other paint units, such as a text with links or a "Read more" button.
+     */
+    public interface SinglePaintUnitInterface {
+        /**
+         * @return The paint unit drawn after the other paint units of the view.
+         */
+        @Nullable
+        Object patch_getPaintUnit();
+    }
+
+    /**
      * Interface added to the RenderNext paint unit interface during patching,
      * so every paint unit has it.
      */
@@ -417,8 +429,30 @@ public final class ElementHostsPatch {
                 : new Rect(0, 0, view.getWidth(), view.getHeight());
     }
 
-    private static void addDrawnTexts(View view, PaintUnitsInterface paintUnits, List<DrawnText> drawnTexts) {
+    /**
+     * @return The paint units drawn by a RenderNext view or layer, in drawing order, or null if none.
+     */
+    @Nullable
+    private static List<?> getPaintUnits(PaintUnitsInterface paintUnits) {
         List<?> units = paintUnits.patch_getPaintUnits();
+        if (!(paintUnits instanceof SinglePaintUnitInterface single)) {
+            return units;
+        }
+        Object unit = single.patch_getPaintUnit();
+        if (unit == null) {
+            return units;
+        }
+        if (units == null || units.isEmpty()) {
+            return Collections.singletonList(unit);
+        }
+        List<Object> allUnits = new ArrayList<>(units.size() + 1);
+        allUnits.addAll(units);
+        allUnits.add(unit);
+        return allUnits;
+    }
+
+    private static void addDrawnTexts(View view, PaintUnitsInterface paintUnits, List<DrawnText> drawnTexts) {
+        List<?> units = getPaintUnits(paintUnits);
         if (units == null) {
             return;
         }
@@ -436,7 +470,7 @@ public final class ElementHostsPatch {
     }
 
     private static void addDrawnImages(View view, PaintUnitsInterface paintUnits, List<DrawnImage> drawnImages) {
-        List<?> units = paintUnits.patch_getPaintUnits();
+        List<?> units = getPaintUnits(paintUnits);
         if (units == null) {
             return;
         }
@@ -450,7 +484,7 @@ public final class ElementHostsPatch {
     }
 
     private static void addDrawnUnits(PaintUnitsInterface paintUnits, List<Object> drawnUnits) {
-        List<?> units = paintUnits.patch_getPaintUnits();
+        List<?> units = getPaintUnits(paintUnits);
         if (units == null) {
             return;
         }
@@ -464,7 +498,7 @@ public final class ElementHostsPatch {
     }
 
     private static boolean isDrawnBy(PaintUnitsInterface paintUnits, Object unit) {
-        List<?> units = paintUnits.patch_getPaintUnits();
+        List<?> units = getPaintUnits(paintUnits);
         if (units == null) {
             return false;
         }
@@ -477,7 +511,7 @@ public final class ElementHostsPatch {
     }
 
     private static void addPaintUnitTexts(PaintUnitsInterface paintUnits, List<CharSequence> texts) {
-        List<?> units = paintUnits.patch_getPaintUnits();
+        List<?> units = getPaintUnits(paintUnits);
         if (units == null) {
             return;
         }

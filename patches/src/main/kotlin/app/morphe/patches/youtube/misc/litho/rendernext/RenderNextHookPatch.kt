@@ -43,6 +43,9 @@ private const val EXTENSION_IMAGE_PAINT_UNIT_INTERFACE =
 private const val EXTENSION_NODE_VIEW_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$NodeViewInterface;"
 
+private const val EXTENSION_SINGLE_PAINT_UNIT_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$SinglePaintUnitInterface;"
+
 private const val EXTENSION_TEXT_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$TextPaintUnitInterface;"
 
@@ -65,6 +68,15 @@ val renderNextHookPatch = patch(
                 EXTENSION_PAINT_UNITS_INTERFACE,
                 "patch_getPaintUnits",
                 it.instructionMatches.first().fieldReference
+            )
+        }
+
+        // Some node views draw a single paint unit of their own after their other paint units.
+        SinglePaintUnitOwnerOnDrawFingerprint.matchAll().forEach {
+            it.classDef.addPatchInterface(
+                EXTENSION_SINGLE_PAINT_UNIT_INTERFACE,
+                "patch_getPaintUnit",
+                it.instructionMatches[1].fieldReference
             )
         }
 
@@ -220,6 +232,15 @@ val renderNextHookPatch = patch(
             val getProcessor = NodeViewGetProcessorFingerprint.method
             val getKeyPath = NodeViewGetKeyPathFingerprint.method
             NodeViewOnLayoutFingerprint.matchAll().forEach {
+                // The node view of a leaf node (a View and not a ViewGroup) has no key path:
+                // its implementation only throws.
+                val keyPathImplementation = it.classDef.methods.firstOrNull { method ->
+                    method.name == getKeyPath.name && method.parameters.map { p -> p.type } == getKeyPath.parameters.map { p -> p.type }
+                }?.implementation
+                if (keyPathImplementation?.instructions?.any { instruction -> instruction.opcode == Opcode.THROW } == true) {
+                    return@forEach
+                }
+
                 it.classDef.addPatchInterface(
                     EXTENSION_NODE_VIEW_INTERFACE,
                     "patch_getElementKeyPath",
