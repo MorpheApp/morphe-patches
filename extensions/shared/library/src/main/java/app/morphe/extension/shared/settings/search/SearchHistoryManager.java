@@ -104,7 +104,11 @@ public class SearchHistoryManager {
         if (showSettingsSearchHistory) {
             String entries = SharedSettings.SETTINGS_SEARCH_ENTRIES.get();
             if (!entries.isBlank()) {
-                searchHistory.addAll(Arrays.asList(entries.split("\n")));
+                // Imports can carry far more than the saved size limit. Entries are
+                // newest first, so keep only the first MAX_HISTORY_SIZE of them.
+                String[] loadedEntries = entries.split("\n");
+                searchHistory.addAll(Arrays.asList(loadedEntries).subList(0,
+                        Math.min(MAX_HISTORY_SIZE, loadedEntries.length)));
             }
         } else {
             // Clear old saved history if the feature is disabled.
