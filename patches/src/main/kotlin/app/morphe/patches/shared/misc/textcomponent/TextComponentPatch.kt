@@ -238,7 +238,10 @@ internal fun hookSpannableStringResult(
 }
 
 // TODO RenderNext: the texts of RenderNext are not built here, so the patches that change texts
-//  (Return YouTube Username, Copy text) do nothing on RenderNext. Find where RenderNext builds its texts.
+//  (Return YouTube Username, Copy text) do nothing on RenderNext. RenderNext builds its texts when it lays out
+//  a Paragraph (elements.text.experimental.Paragraph, from the TextType proto): the method that makes the Layout
+//  of a paragraph gets its plain text with Paragraph.t() (21.49), then the text with its spans from a static method
+//  that takes the paragraph and that text, and makes a StaticLayout with it.
 internal fun hookLithoSpannableString(
     classDescriptor: String,
     methodName: String = "onLithoTextLoaded",
