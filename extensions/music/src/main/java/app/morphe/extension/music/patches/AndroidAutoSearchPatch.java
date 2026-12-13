@@ -127,8 +127,7 @@ public final class AndroidAutoSearchPatch {
             pendingSearch = load = new SearchLoad(request, client, query);
         }
         if (previous != null) previous.finish(Collections.emptyList());
-        // YTM can complete a pending search after connectivity returns, even on a different network.
-        // Allow the original request to finish or time out.
+        // YTM can finish a pending search even after switching networks.
         mainHandler.postDelayed(load.timeout, REQUEST_TIMEOUT_MS);
         mainHandler.postDelayed(load.submit, TYPING_DELAY_MS);
         return true;

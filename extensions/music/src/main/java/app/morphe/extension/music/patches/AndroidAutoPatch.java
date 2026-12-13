@@ -290,9 +290,6 @@ public final class AndroidAutoPatch {
     private static final String HOME_TITLE_RESOURCE_NAME = "pivot_home";
     private static final String LIBRARY_TITLE_RESOURCE_NAME = "pivot_library";
 
-    // YTM can return the first page of Home while subsequent pages are still needed,
-    // or return no matching uploads while the catalog search is still pending.
-    // Shortening the timeout after either response can discard results that are still loading.
     static final int REQUEST_TIMEOUT_MS = 30_000;
     private static final int LIBRARY_REFRESH_DELAY_MS = 5_000;
 
@@ -432,9 +429,7 @@ public final class AndroidAutoPatch {
                 Utils.runOnMainThread(() -> request.patch_deliverBrowseItems(settingsItems(request, requestedMediaId)));
                 return true;
             }
-            // YTM doesn't recognize our Podcasts tab ID, so forwarding the request to YTM
-            // can leave Android Auto loading indefinitely. Return the cached folders even if
-            // empty and refresh the tab when YTM supplies the podcast folders through Home.
+            // YTM doesn't recognize our Podcasts tab ID. Home supplies the folders.
             if (PODCASTS_MEDIA_ID.equals(requestedMediaId)) {
                 List<MediaBrowserCompat.MediaItem> folders;
                 synchronized (AndroidAutoPatch.class) {
@@ -743,8 +738,6 @@ public final class AndroidAutoPatch {
             return false;
         }
 
-        // Android Auto can reopen Home and Library before YTM returns the tabs.
-        // Loading Home then can give us music in place of the podcast folders.
         // Other clients use the same container types with different media IDs.
         if (homeMediaId == null && settingsSubscription != null
                 && settingsSubscription.connection.get() == connection && !isCustomMediaId(parentMediaId)) {
@@ -752,6 +745,7 @@ public final class AndroidAutoPatch {
                 case HOME -> {
                     // Auto can still be showing the previous list when it reconnects to Music.
                     homePages.putIfAbsent(connection, new HomeItems());
+                    // Requesting Home before the tabs load can return music instead of podcast folders.
                     homeSubscription = new FolderSubscription(browserService, parentMediaId, connection);
                     return true;
                 }
@@ -1136,7 +1130,6 @@ public final class AndroidAutoPatch {
         }
     }
 
-    /** Loads phone Home for previews and restored shelves. Speed dial has its own page. */
     private static final class HomeLoad extends Load {
         private enum Mode { HOME, SHELF, SPEED_DIAL }
 
@@ -1161,7 +1154,8 @@ public final class AndroidAutoPatch {
             this.mode = mode;
             synchronized (AndroidAutoPatch.class) {
                 subscription = mode == Mode.HOME ? homeSubscriptionFor(request) : null;
-                // Replacing a full list with just the first page moves the user's scroll position.
+                // The user may have scrolled past the first page. Keep the current list visible
+                // during a refresh so a shorter preview doesn't move them back up.
                 previewAllowed = subscription != null && !homePages.containsKey(request.patch_getBrowserConnection());
             }
             browseId = mode == Mode.SPEED_DIAL ? SPEED_DIAL_BROWSE_ID : "FEmusic_home";
@@ -1207,7 +1201,6 @@ public final class AndroidAutoPatch {
                     preview = first;
                     sendHome(request, first, client);
 
-                    // Once Auto has the first page, give all remaining pages one shared timeout.
                     mainHandler.removeCallbacks(timeout);
                     mainHandler.postDelayed(timeout, REQUEST_TIMEOUT_MS);
                     if (finished.get()) mainHandler.removeCallbacks(timeout);
@@ -1250,7 +1243,7 @@ public final class AndroidAutoPatch {
                 return;
             }
             HomeItems home = items instanceof HomeItems page ? page : new HomeItems();
-            // Append podcast folders only after the last page so later music doesn't move them down.
+            // Keep podcast folders below the music recommendations when Home updates.
             if (current(client)) home.addAll(podcastFolders);
             if (preview == null) {
                 sendHome(request, home, client);
@@ -1258,7 +1251,9 @@ public final class AndroidAutoPatch {
             }
             synchronized (AndroidAutoPatch.class) {
                 if (subscription != homeSubscription || home.size() <= preview.size()) return;
-                // Updating Home under an open group makes Android Auto scroll to the top on Back.
+                // If Home updates while a section like Song mixes is open, pressing Back takes
+                // the user to the top of Home. Wait for onFolderClosed() so Android Auto can
+                // restore the user's scroll position first.
                 preview.update = home;
                 if (preview.openFolder == null) postReload(subscription);
             }
