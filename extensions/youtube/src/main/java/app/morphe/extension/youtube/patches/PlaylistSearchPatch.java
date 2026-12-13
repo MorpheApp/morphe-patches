@@ -101,7 +101,7 @@ public final class PlaylistSearchPatch {
                 Logger.printException(() -> "addSearchMenuItem drawable not found");
                 return;
             }
-            icon.setTint(ThemeUtils.getAppForegroundColor());
+            icon.mutate().setTint(ThemeUtils.getAppForegroundColor());
 
             // Placed before the search item of YouTube.
             MenuItem menuItem = menu.add(Menu.NONE, MENU_ITEM_ID, searchItem.getOrder() - 1,

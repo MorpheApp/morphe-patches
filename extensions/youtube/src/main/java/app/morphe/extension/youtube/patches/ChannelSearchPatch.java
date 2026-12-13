@@ -307,7 +307,7 @@ public final class ChannelSearchPatch {
                 Logger.printException(() -> "updateChannelSearchButton drawable not found");
                 return;
             }
-            searchIcon.setTint(ThemeUtils.getAppForegroundColor());
+            searchIcon.mutate().setTint(ThemeUtils.getAppForegroundColor());
             icon.setImageDrawable(searchIcon);
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
             channelButton.addView(icon, new FrameLayout.LayoutParams(Dim.dp24, Dim.dp24, Gravity.CENTER));
