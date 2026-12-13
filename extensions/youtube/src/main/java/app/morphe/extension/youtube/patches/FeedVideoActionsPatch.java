@@ -300,7 +300,6 @@ public final class FeedVideoActionsPatch {
         /**
          * An image of RenderNext is not a view, so it is tapped where it is drawn.
          */
-        // TODO RenderNext: test the long press of the cards of RenderNext, which taps the menu image.
         void click() {
             if (unit == null) {
                 view.performClick();
@@ -1016,23 +1015,29 @@ public final class FeedVideoActionsPatch {
 
     /**
      * RenderNext draws the menu button as an image, which has no description, so the image
-     * is used only if no view of the card is the menu button.
+     * is used only if no view of the card is the menu button, and only if no other image is in its row,
+     * such as the save button of the cards of the "Feed card layout" patch, as nothing tells which one is the menu.
      */
+    // TODO RenderNext: find the menu image by what it is, so the cards with more buttons in its row have the long press.
     @Nullable
     private static MenuButton findMenuButton(ViewGroup root, String learned, @Nullable Rect sideThumbnail) {
         List<String> videoTexts = learned.isEmpty() ? List.of() : collectVideoTexts(root);
-        MenuButton[] bestMatch = new MenuButton[2];
-        if (findMenuButton(root, root, learned, videoTexts, new Rect(), bestMatch, sideThumbnail)) {
+        MenuButton[] bestMatch = new MenuButton[3];
+        Rect rect = new Rect();
+        // The root of RenderNext can draw the whole card itself, without node views.
+        findMenuImage(root, root, rect, bestMatch, sideThumbnail);
+        if (findMenuButton(root, root, learned, videoTexts, rect, bestMatch, sideThumbnail)) {
             return bestMatch[0];
         }
         if (learned.isEmpty() && bestMatch[0] != null) {
             return bestMatch[0];
         }
-        return bestMatch[1];
+        return bestMatch[2] == null ? bestMatch[1] : null;
     }
 
     /**
-     * @param bestMatch The button found, and the topmost image of a menu button of RenderNext.
+     * @param bestMatch The button found, the topmost image of a menu button of RenderNext,
+     *                  and another image of that shape in the same row.
      * @return If a button with the learned pattern was found,
      *         otherwise the first button of the right shape is kept.
      */
@@ -1055,21 +1060,7 @@ public final class FeedVideoActionsPatch {
                     bestMatch[0] = new MenuButton(child, null);
                 }
             }
-            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(child)) {
-                MenuButton button = new MenuButton(child, image.unit());
-                button.getRect(root, rect);
-                if (isMenuButtonShaped(root, rect, sideThumbnail, true)) {
-                    final int top = rect.top;
-                    if (bestMatch[1] == null) {
-                        bestMatch[1] = button;
-                    } else {
-                        bestMatch[1].getRect(root, rect);
-                        if (top < rect.top) {
-                            bestMatch[1] = button;
-                        }
-                    }
-                }
-            }
+            findMenuImage(root, child, rect, bestMatch, sideThumbnail);
             // The buttons of a list in the card, such as the cards of a shelf, are of its items.
             if (child instanceof ViewGroup childGroup && !(child instanceof RecyclerView)
                     && !FeedVideoCardsPatch.isHorizontalList(child)
@@ -1078,6 +1069,33 @@ public final class FeedVideoActionsPatch {
             }
         }
         return false;
+    }
+
+    /**
+     * Keeps the topmost image of a menu button that RenderNext draws on the view,
+     * and another image of that shape in the same row.
+     */
+    private static void findMenuImage(ViewGroup root, View view, Rect rect, MenuButton[] bestMatch,
+                                      @Nullable Rect sideThumbnail) {
+        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            MenuButton button = new MenuButton(view, image.unit());
+            button.getRect(root, rect);
+            if (!isMenuButtonShaped(root, rect, sideThumbnail, true)) {
+                continue;
+            }
+            final int top = rect.top;
+            if (bestMatch[1] == null) {
+                bestMatch[1] = button;
+                continue;
+            }
+            bestMatch[1].getRect(root, rect);
+            if (top < rect.top) {
+                bestMatch[1] = button;
+                bestMatch[2] = null;
+            } else if (top == rect.top) {
+                bestMatch[2] = button;
+            }
+        }
     }
 
     /**
@@ -1093,7 +1111,12 @@ public final class FeedVideoActionsPatch {
                 || FeedVideoCardsPatch.isInDialog(root)) {
             return null;
         }
-        return findSideCard(root, root, getLearnedPattern(root), new Rect(), new Rect());
+        String learned = getLearnedPattern(root);
+        Rect bounds = new Rect();
+        Rect rect = new Rect();
+        // The root of RenderNext can draw the whole card itself, without node views.
+        SideCard card = findSideCardImage(root, root, learned, bounds, rect);
+        return card != null ? card : findSideCard(root, root, learned, bounds, rect);
     }
 
     @Nullable
@@ -1112,19 +1135,32 @@ public final class FeedVideoActionsPatch {
                     return card;
                 }
             }
-            // RenderNext draws the thumbnail as an image of the view.
-            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(child)) {
-                if (isSideThumbnailShaped(root, image.bounds().height())) {
-                    bounds.set(image.bounds());
-                    root.offsetDescendantRectToMyCoords(child, bounds);
-                    SideCard card = findSideCard(root, child, image.bounds(), learned, bounds, rect);
-                    if (card != null) {
-                        return card;
-                    }
-                }
+            SideCard card = findSideCardImage(root, child, learned, bounds, rect);
+            if (card != null) {
+                return card;
             }
             if (child instanceof ViewGroup children) {
-                SideCard card = findSideCard(root, children, learned, bounds, rect);
+                card = findSideCard(root, children, learned, bounds, rect);
+                if (card != null) {
+                    return card;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * RenderNext draws the thumbnail as an image of the view.
+     */
+    @Nullable
+    private static SideCard findSideCardImage(ViewGroup root, View view, String learned, Rect bounds, Rect rect) {
+        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            if (isSideThumbnailShaped(root, image.bounds().height())) {
+                bounds.set(image.bounds());
+                if (view != root) {
+                    root.offsetDescendantRectToMyCoords(view, bounds);
+                }
+                SideCard card = findSideCard(root, view, image.bounds(), learned, bounds, rect);
                 if (card != null) {
                     return card;
                 }
