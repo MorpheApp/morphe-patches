@@ -367,6 +367,9 @@ public final class AndroidAutoPatch {
     // Remember which load last updated each folder on each Android Auto connection.
     @GuardedBy("itself")
     private static final WeakHashMap<Object, Map<String, FolderDelivery>> folderDeliveries = new WeakHashMap<>();
+    // Fetching Home again can return different recommendations or omit the shelf the user opened.
+    @GuardedBy("AndroidAutoPatch.class")
+    private static final Map<Object, Map<String, PreparedItems>> homeShelves = new WeakHashMap<>();
     // Most recently opened Library folder, podcast show, or Home shelf to refresh after Library changes.
     @Nullable
     @GuardedBy("AndroidAutoPatch.class")
@@ -445,9 +448,16 @@ public final class AndroidAutoPatch {
                 return true;
             }
             if (requestedMediaId.startsWith(HOME_SHELF_PREFIX)) {
-                // An expanded shelf's media ID contains its title. Fetch phone Home again and select that shelf.
                 String shelfTitle = Uri.decode(requestedMediaId.substring(HOME_SHELF_PREFIX.length()));
-                new HomeLoad(request, HomeLoad.Mode.SHELF, shelfTitle, Collections.emptyList()).start();
+                var load = new HomeLoad(request, HomeLoad.Mode.SHELF, shelfTitle, Collections.emptyList());
+                PreparedItems shelf;
+                synchronized (AndroidAutoPatch.class) {
+                    var shelves = homeShelves.get(request.patch_getBrowserConnection());
+                    shelf = shelves == null ? null : shelves.get(requestedMediaId);
+                }
+                // Android Auto can restore a shelf before it requests Home on this connection.
+                if (shelf == null) load.start();
+                else load.finish(shelf);
                 return true;
             }
             if (AndroidAutoThirdPartyAppsPatch.isAllowedMediaBrowser(requestedMediaId)) {
@@ -1005,6 +1015,7 @@ public final class AndroidAutoPatch {
         librarySubscription = null;
         podcastsSubscription = null;
         homeSubscription = null;
+        homeShelves.clear();
         cachedPodcastFolders = Collections.emptyList();
         mainHandler.removeCallbacks(REFRESH_LIBRARY);
     }
@@ -1074,7 +1085,7 @@ public final class AndroidAutoPatch {
 
     // Home: recommendations, Speed dial, and expanded groups
 
-    /** Home spans multiple phone responses; both its previews and expanded shelves need pagination. */
+    /** Loads phone Home for previews and restored shelves. Speed dial has its own page. */
     private static final class HomeLoad extends Load {
         private enum Mode { HOME, SHELF, SPEED_DIAL }
 
@@ -1150,11 +1161,21 @@ public final class AndroidAutoPatch {
                 home.addAll(podcastFolders);
             }
             request.patch_deliverBrowseItems(home);
+            Object connection = request.patch_getBrowserConnection();
+            synchronized (AndroidAutoPatch.class) {
+                if (connection != null && current(client)) {
+                    homeShelves.put(connection, items instanceof HomeItems page ? page.shelves : Collections.emptyMap());
+                }
+            }
         }
     }
 
-    private static PreparedItems homeMediaItems(List<BrowseItem> phoneItems) {
-        PreparedItems homeItems = new PreparedItems(CONTENT_STYLE_GRID);
+    private static final class HomeItems extends ArrayList<MediaBrowserCompat.MediaItem> {
+        final Map<String, PreparedItems> shelves = new HashMap<>();
+    }
+
+    private static HomeItems homeMediaItems(List<BrowseItem> phoneItems) {
+        HomeItems homeItems = new HomeItems();
         Map<String, List<BrowseItem>> shelves = new LinkedHashMap<>();
         for (var item : phoneItems) shelves.computeIfAbsent(item.shelfTitle(), ignored -> new ArrayList<>()).add(item);
         for (var shelf : shelves.entrySet()) {
@@ -1174,8 +1195,9 @@ public final class AndroidAutoPatch {
                     shelfMediaId, shelfTitle, null, null, null, null, extras, null),
                     MediaBrowserCompat.MediaItem.FLAG_BROWSABLE));
             // Keep recommendations playable from Android Auto Home without opening each shelf.
-            var preview = homePlayableItems(shelfItems, CONTENT_STYLE_GRID);
-            homeItems.addAll(preview.subList(0, Math.min(3, preview.size())));
+            var playable = homePlayableItems(shelfItems, CONTENT_STYLE_GRID);
+            if (!speedDial) homeItems.shelves.put(shelfMediaId, playable);
+            homeItems.addAll(playable.subList(0, Math.min(3, playable.size())));
         }
         return homeItems;
     }
