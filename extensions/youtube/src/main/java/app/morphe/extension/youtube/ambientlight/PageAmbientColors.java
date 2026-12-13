@@ -253,7 +253,10 @@ public final class PageAmbientColors {
                     field.setAccessible(true);
                     if (!(field.get(view) instanceof ColorDrawable color) || color == view.getBackground()) continue;
                     if (Color.alpha(color.getColor()) == 255 && distance(color.getColor(), pageColor) <= PAGE_COLOR_DISTANCE) {
-                        color.setAlpha(0);
+                        // The state of a color drawable of a resource is shared with every other
+                        // drawable of the same color, such as the window background of an
+                        // activity that opens later, which would show nothing.
+                        color.mutate().setAlpha(0);
                     }
                 }
             }
