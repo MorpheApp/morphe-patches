@@ -78,7 +78,11 @@ public class SponsorBlockSettings {
                 JSONObject categorySelectionObject = categorySelectionsArray.getJSONObject(i);
                 // Unknown categories are skipped when applying, so their option is not read either.
                 if (SegmentCategory.byCategoryKey(categorySelectionObject.getString("name")) != null) {
-                    categorySelectionObject.getInt("option");
+                    // getInt would silently narrow NaN to 0 and huge values to Integer.MAX_VALUE.
+                    double option = categorySelectionObject.getDouble("option");
+                    if (!Double.isFinite(option) || option < Integer.MIN_VALUE || option > Integer.MAX_VALUE) {
+                        throw new IllegalArgumentException("invalid option: " + option);
+                    }
                 }
             }
 
@@ -96,10 +100,13 @@ public class SponsorBlockSettings {
 
             @Nullable Integer skipCount = null;
             if (settingsJson.has("skipCount")) {
-                skipCount = settingsJson.getInt("skipCount");
-                if (skipCount < 0) {
-                    throw new IllegalArgumentException("invalid skipCount: " + skipCount);
+                // getInt would silently narrow NaN to 0 and huge values to Integer.MAX_VALUE.
+                double skipCountValue = settingsJson.getDouble("skipCount");
+                if (!Double.isFinite(skipCountValue) || skipCountValue < 0
+                        || skipCountValue > Integer.MAX_VALUE) {
+                    throw new IllegalArgumentException("invalid skipCount: " + skipCountValue);
                 }
+                skipCount = (int) skipCountValue;
             }
 
             @Nullable Double minutesSaved = null;
