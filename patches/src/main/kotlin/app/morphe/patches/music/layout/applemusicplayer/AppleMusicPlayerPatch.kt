@@ -36,8 +36,7 @@ val appleMusicPlayerPatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_apple_music_player", summary = true),
-            SwitchPreference("morphe_music_apple_music_player_hide_status_bar", summary = true)
+            SwitchPreference("morphe_music_apple_music_player", summary = true)
         )
 
         PlayerThumbnailFingerprint.let {
