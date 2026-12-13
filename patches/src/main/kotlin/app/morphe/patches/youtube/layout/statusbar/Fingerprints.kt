@@ -147,6 +147,18 @@ internal object SystemWindowInsetsChangedFingerprint : Fingerprint(
 )
 
 /**
+ * Display cutout handed to the views of the edge to edge layout, with its safe insets.
+ */
+internal object DisplayCutoutConstructorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Rect;", "L"),
+    filters = listOf(
+        string("Null boundingRects")
+    )
+)
+
+/**
  * Insets handed to the views of the edge to edge layout: system window insets,
  * display cutout, mandatory system gesture insets and stable insets.
  */

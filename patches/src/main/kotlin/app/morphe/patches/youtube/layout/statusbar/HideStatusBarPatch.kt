@@ -93,6 +93,11 @@ val hideStatusBarPatch = patch(
                 0,
                 "invoke-static { p1, p4 }, $EXTENSION_CLASS->setWindowInsetsTop(Landroid/graphics/Rect;Landroid/graphics/Rect;)V"
             )
+            // The top bars also make room for the display cutout.
+            DisplayCutoutConstructorFingerprint.method.addInstruction(
+                0,
+                "invoke-static { p1 }, $EXTENSION_CLASS->setDisplayCutoutInsetTop(Landroid/graphics/Rect;)V"
+            )
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

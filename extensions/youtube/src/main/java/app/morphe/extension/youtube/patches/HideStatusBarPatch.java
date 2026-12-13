@@ -182,6 +182,17 @@ public final class HideStatusBarPatch {
     private static volatile int maxWindowInsetTop = -1;
 
     /**
+     * Height of the status bar background view last logged, see {@link #hideStatusBarBackground(View)}.
+     */
+    private static int lastStatusBarBackgroundHeight = -1;
+
+    /**
+     * Last top inset logged as kept within the status bar over the window, see {@link #limitInsetTop(Rect, String)}.
+     */
+    @Nullable
+    private static volatile String lastLimitedInsetTop;
+
+    /**
      * Changed during patching since this class is also
      * used by {@link NavigationBarPatch}.
      */
@@ -402,11 +413,14 @@ public final class HideStatusBarPatch {
                 }
                 final int windowBottom = windowTop + height;
                 final int displayHeight = activity.getWindowManager().getMaximumWindowMetrics().getBounds().height();
+                DisplayCutout cutout = insets.getDisplayCutout();
                 Logger.printDebug(() -> "Window top: " + windowTop + " bottom: " + windowBottom
                         + " display height: " + displayHeight
                         + " status bar inset: " + insets.getInsets(WindowInsets.Type.statusBars()).top
                         + " stable: " + insets.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top
                         + " cutout: " + insets.getInsets(WindowInsets.Type.displayCutout()).top
+                        + " cutout safe inset: " + (cutout == null ? 0 : cutout.getSafeInsetTop())
+                        + " system bars stable: " + insets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars()).top
                         + " navigation bar inset: " + insets.getInsets(WindowInsets.Type.navigationBars()).bottom);
 
                 // Without the edge to edge top bar the app itself can lay the window out below
@@ -659,6 +673,13 @@ public final class HideStatusBarPatch {
      * so when the status bar is hidden it covers the search bar and channel page top bar.
      */
     public static void hideStatusBarBackground(View view) {
+        final int height = view.getHeight();
+        if (height != lastStatusBarBackgroundHeight) {
+            lastStatusBarBackgroundHeight = height;
+            Logger.printDebug(() -> "Status bar background height: " + height
+                    + " (largest window inset top: " + maxWindowInsetTop + ")");
+        }
+
         if (HIDE_STATUS_BAR) {
             view.setVisibility(View.INVISIBLE);
             return;
@@ -738,15 +759,33 @@ public final class HideStatusBarPatch {
      * see {@link #watchWindowPosition(Activity)}.
      */
     public static void setWindowInsetsTop(Rect systemWindowInsets, Rect stableInsets) {
+        limitInsetTop(systemWindowInsets, "system window");
+        limitInsetTop(stableInsets, "stable");
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The top bars also make room for the display cutout, and on some devices the cutout of a window
+     * kept below the status bar still reaches into the window, the same as the insets of
+     * {@link #setWindowInsetsTop(Rect, Rect)}. The cutout can't be lower than the status bar,
+     * so its top is kept within the part of the status bar over the window.
+     */
+    public static void setDisplayCutoutInsetTop(@Nullable Rect safeInsets) {
+        if (safeInsets != null) {
+            limitInsetTop(safeInsets, "display cutout");
+        }
+    }
+
+    private static void limitInsetTop(Rect insets, String name) {
         final int maxInsetTop = maxWindowInsetTop;
-        if (maxInsetTop < 0) {
-            return;
-        }
-        if (systemWindowInsets.top > maxInsetTop) {
-            systemWindowInsets.top = maxInsetTop;
-        }
-        if (stableInsets.top > maxInsetTop) {
-            stableInsets.top = maxInsetTop;
+        if (maxInsetTop >= 0 && insets.top > maxInsetTop) {
+            final String limited = name + " inset top limited: " + insets.top + " -> " + maxInsetTop;
+            if (!limited.equals(lastLimitedInsetTop)) {
+                lastLimitedInsetTop = limited;
+                Logger.printDebug(() -> limited);
+            }
+            insets.top = maxInsetTop;
         }
     }
 
