@@ -329,7 +329,7 @@ public final class AppleMusicPlayerPatch {
                     && now - thumbnailHiddenTime < SWIPE_SETTLE_MS;
             if (moved) {
                 lastSwipeTime = now;
-            } else if ((thumbnail.isShown() && getSquareArtwork() != null)
+            } else if ((thumbnail.isShown() && thumbnail.getAlpha() >= 0.99f && getSquareArtwork() != null)
                     || (!justHidden && now - lastSwipeTime > SWIPE_SETTLE_MS)) {
                 return false;
             } else {
@@ -357,6 +357,8 @@ public final class AppleMusicPlayerPatch {
             view.setPages(swipeBitmaps, swipeOffsets, width, artworkHeight(width, top));
             swipingArtwork = new WeakReference<>(thumbnail);
             ParentClipping.disable(view, pager, null);
+            // The black box behind the artwork must not show while swiping.
+            hideViewsBehind(view);
             clearViewsAbove();
 
             hidePagerImages();
@@ -405,17 +407,27 @@ public final class AppleMusicPlayerPatch {
         }
 
         /**
-         * The pages of the app would otherwise show for a moment when a swipe starts or ends.
+         * Hides every image of the app that has the size of the player artwork, such as the
+         * pages of the track pager. They would show through the faded edge for a moment.
          */
         private void hidePagerImages() {
-            if (!(playerPage.findViewById(PLAYER_VIEW_PAGER_ID) instanceof ViewGroup pager)
-                    || pager.getWidth() == 0) {
-                return;
-            }
-            pagerImages.clear();
-            findPagerImages(pager, pager.getWidth() / 2);
-            for (ImageView image : pagerImages) {
-                if (image.getImageAlpha() != 0) {
+            hideArtworkImages(playerPage);
+        }
+
+        private void hideArtworkImages(ViewGroup group) {
+            final int width = thumbnail.getWidth();
+            final int height = thumbnail.getHeight();
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                // Views added by patches, including the artwork itself, are kept.
+                if (child.getClass().getName().startsWith("app.morphe.")) continue;
+
+                if (child instanceof ViewGroup childGroup) {
+                    hideArtworkImages(childGroup);
+                } else if (child instanceof ImageView image && image.getImageAlpha() != 0
+                        // A page can still be hidden, so its position is not checked.
+                        && Math.abs(image.getWidth() - width) <= width * BOUNDS_TOLERANCE
+                        && Math.abs(image.getHeight() - height) <= height * BOUNDS_TOLERANCE) {
                     image.setImageAlpha(0);
                     hiddenPagerImages.add(image);
                 }
@@ -441,6 +453,10 @@ public final class AppleMusicPlayerPatch {
             }
         }
 
+        /**
+         * The images of the app stay hidden, as the artwork replaces them in the same frame.
+         * {@link #deactivate()} restores them if it does not.
+         */
         private void endSwipe() {
             ArtworkView view = swipeView;
             if (view == null || view.getVisibility() != View.VISIBLE) return;
@@ -448,10 +464,6 @@ public final class AppleMusicPlayerPatch {
 
             view.setVisibility(View.INVISIBLE);
             ParentClipping.restore(view);
-            restoreViewsBehind();
-            restorePagerImages();
-            clearReplacedArtwork();
-            thumbnail.setImageAlpha(255);
         }
 
         /**
@@ -664,7 +676,15 @@ public final class AppleMusicPlayerPatch {
 
         private void deactivate() {
             restorePagerImages();
-            if (!active) return;
+            if (!active) {
+                // Left hidden by the end of a swipe.
+                if (!hiddenAlphas.isEmpty() || !hiddenBackgrounds.isEmpty()) restoreViewsBehind();
+                if (replacedArtwork.get() == thumbnail) {
+                    clearReplacedArtwork();
+                    thumbnail.setImageAlpha(255);
+                }
+                return;
+            }
             active = false;
             clearReplacedArtwork();
 
