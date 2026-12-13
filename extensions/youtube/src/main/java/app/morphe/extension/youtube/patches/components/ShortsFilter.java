@@ -4,6 +4,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/654
  * https://github.com/MorpheApp/morphe-patches/pull/4696
  * https://github.com/MorpheApp/morphe-patches/pull/4422
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -58,8 +59,6 @@ import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
-// TODO RenderNext: check if these views can be RenderNext views and support them with ElementHostsPatch
-//  (texts, images and their bounds), as the feed patches do.
 @SuppressWarnings("unused")
 public final class ShortsFilter extends Filter {
     private static final int CONTENT_TYPE_FIELD = 1;
@@ -1058,6 +1057,8 @@ public final class ShortsFilter extends Filter {
                     }
                     // A text or a view other than an empty Litho host, such as the bar of another feature.
                     // A Litho host without children or texts is what is left of a hidden bar.
+                    // RenderNext draws the texts and images of its views, and a RenderNext view
+                    // that draws neither, such as a background, is empty too.
                     ArrayDeque<View> views = new ArrayDeque<>();
                     views.add(container);
                     while (!views.isEmpty()) {
@@ -1065,10 +1066,19 @@ public final class ShortsFilter extends Filter {
                         if (view.getVisibility() != View.VISIBLE) {
                             continue;
                         }
-                        if (!(view instanceof ViewGroup) || !ElementHostsPatch.getTexts(view).isEmpty()) {
+                        final boolean renderNextView = ElementHostsPatch.isElementHost(view)
+                                && !ElementHostsPatch.isLithoHost(view);
+                        if (renderNextView) {
+                            if (!ElementHostsPatch.getTexts(view).isEmpty()
+                                    || !ElementHostsPatch.getDrawnImages(view).isEmpty()) {
+                                return true;
+                            }
+                        } else if (!(view instanceof ViewGroup) || !ElementHostsPatch.getTexts(view).isEmpty()) {
                             return true;
                         }
-                        ViewGroup group = (ViewGroup) view;
+                        if (!(view instanceof ViewGroup group)) {
+                            continue;
+                        }
                         for (int i = 0, count = group.getChildCount(); i < count; i++) {
                             views.add(group.getChildAt(i));
                         }
