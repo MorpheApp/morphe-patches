@@ -169,7 +169,7 @@ val ambientModePatch = patch(
         // Enhanced Ambient mode.
         //
         lithoDrawableColorHook("$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->getLithoColor(Landroid/graphics/drawable/Drawable;I)I")
-        hookRenderNextBackgroundColor("$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->getRenderNextColor(Ljava/lang/Object;I)I")
+        hookRenderNextBackgroundColor("$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->getRenderNextColor(Ljava/lang/Object;I)I")
         hookRenderNextImageDraw("$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->isRenderNextImageHidden(Ljava/lang/Object;Landroid/graphics/Canvas;)Z")
         videoTimeHook(EXTENSION_ENHANCED_AMBIENT_MODE_CLASS, "setVideoTime")
 

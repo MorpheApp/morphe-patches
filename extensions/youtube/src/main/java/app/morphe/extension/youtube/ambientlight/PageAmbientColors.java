@@ -839,15 +839,13 @@ public final class PageAmbientColors {
     }
 
     /**
-     * Injection point.
-     * <p>
      * RenderNext draws the backgrounds of its elements itself, without a drawable, so their color
      * is chosen every time they are drawn. See {@link #getLithoColor(Drawable, int)}.
      *
      * @param unit The RenderNext paint unit that draws the background.
      * @return The color to draw the background with.
      */
-    public static int getRenderNextColor(Object unit, int color) {
+    static int getRenderNextColor(Object unit, int color) {
         if (!ENABLED) return color;
         try {
             final int replacement = seeThroughColor(color);
@@ -864,28 +862,43 @@ public final class PageAmbientColors {
             if (!inPage) {
                 // Another background of the view can already show the glow.
                 renderNextViews.putIfAbsent(view, Boolean.FALSE);
-                renderNextSeeThrough.remove(unit);
-                hideRenderNextImages(view, ElementHostsPatch.getBounds(view, unit), false);
+                keepRenderNextColor(view, unit, ElementHostsPatch.getBounds(view, unit));
                 return color;
             }
             // Not the small backgrounds of buttons.
             Rect bounds = ElementHostsPatch.getBounds(view, unit);
             if (bounds.width() < paneWidth(view, root) / 2) return color;
             renderNextViews.put(view, Boolean.TRUE);
-            // A background over another one, such as below the avatar glow of a card, would add to its color.
-            for (Object other : ElementHostsPatch.getDrawnUnits(view)) {
-                if (other != unit && renderNextSeeThrough.containsKey(other)
-                        && ElementHostsPatch.getBounds(view, other).contains(bounds)) {
-                    return color & 0x00FFFFFF;
-                }
-            }
-            renderNextSeeThrough.put(unit, Boolean.TRUE);
-            hideRenderNextImages(view, bounds, true);
-            return AmbientColorMath.seeThroughLithoColor(color, replacement);
+            return seeThroughRenderNextColor(view, unit, bounds, color, replacement);
         } catch (Exception ex) {
             Logger.printException(() -> "getRenderNextColor failure", ex);
             return color;
         }
+    }
+
+    /**
+     * @param replacement A translucent color that replaces the color, or 0 if it is made transparent.
+     * @return The color to draw a RenderNext background with, that the light below it shows through.
+     */
+    static int seeThroughRenderNextColor(View view, Object unit, Rect bounds, int color, int replacement) {
+        // A background over another one, such as below the avatar glow of a card, would add to its color.
+        for (Object other : ElementHostsPatch.getDrawnUnits(view)) {
+            if (other != unit && renderNextSeeThrough.containsKey(other)
+                    && ElementHostsPatch.getBounds(view, other).contains(bounds)) {
+                return color & 0x00FFFFFF;
+            }
+        }
+        renderNextSeeThrough.put(unit, Boolean.TRUE);
+        hideRenderNextImages(view, bounds, true);
+        return AmbientColorMath.seeThroughLithoColor(color, replacement);
+    }
+
+    /**
+     * The background is drawn with its own color, and the images over it are shown.
+     */
+    static void keepRenderNextColor(View view, Object unit, Rect bounds) {
+        renderNextSeeThrough.remove(unit);
+        hideRenderNextImages(view, bounds, false);
     }
 
     /**
