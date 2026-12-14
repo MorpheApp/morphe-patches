@@ -73,6 +73,9 @@ import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.lock.SettingsLockDialog;
+import app.morphe.extension.shared.settings.lock.SettingsLockManager;
+import app.morphe.extension.shared.settings.lock.SettingsLockMode.LockScope;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NoTitlePreferenceCategory;
@@ -587,6 +590,20 @@ public abstract class BaseSearchViewController {
                     ? null
                     : screen.findPreference(BaseSettings.MORPHE_LANGUAGE.key);
             if (language != null) {
+                String targetKey = SettingsLockManager.findChallengeTargetKey(language, screen);
+                if (targetKey != null) {
+                    CharSequence rawTitle = NewIndicatorSpan.removeFrom(language.getTitle());
+                    SettingsLockDialog.showUnlockDialog(
+                            activity,
+                            rawTitle != null ? rawTitle.toString() : null,
+                            () -> {
+                                SettingsLockManager.markKeyUnlocked(targetKey);
+                                AbstractPreferenceFragment.performClick(language, screen);
+                            },
+                            null
+                    );
+                    return;
+                }
                 AbstractPreferenceFragment.performClick(language, screen);
             }
         } catch (Exception ex) {
@@ -969,6 +986,11 @@ public abstract class BaseSearchViewController {
      * Configures the UI for search mode, shows the keyboard, and displays search suggestions.
      */
     public void openSearch() {
+        if (SettingsLockManager.isLockActive()
+                && SettingsLockManager.getLockScope() == LockScope.FULL_SETTINGS
+                && !SettingsLockManager.isFullSettingsUnlocked()) {
+            return;
+        }
         if (isSearchActive) {
             return;
         }

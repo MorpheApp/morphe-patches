@@ -16,6 +16,7 @@ package app.morphe.extension.shared.settings.search;
 import android.animation.AnimatorSet;
 import android.animation.ArgbEvaluator;
 import android.animation.ObjectAnimator;
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Handler;
@@ -47,6 +48,8 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.lock.SettingsLockDialog;
+import app.morphe.extension.shared.settings.lock.SettingsLockManager;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
@@ -281,18 +284,30 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         }
         setupPreferenceView(view, holder.titleView, holder.summaryView, switchPref,
                 () -> {
-                    boolean newState = !switchPref.isChecked();
-                    switchPref.setChecked(newState);
-                    holder.switchWidget.setChecked(newState);
-                    if (switchPref.getOnPreferenceChangeListener() != null) {
-                        switchPref.getOnPreferenceChangeListener().onPreferenceChange(switchPref, newState);
+                    String targetKey = findChallengeTargetKey(switchPref, item.navigationKeys);
+                    if (targetKey != null) {
+                        holder.switchWidget.setChecked(switchPref.isChecked());
+                        showUnlockChallenge(switchPref, targetKey,
+                                () -> applySwitchToggle(switchPref, holder),
+                                () -> holder.switchWidget.setChecked(switchPref.isChecked()));
+                        return;
                     }
-                    // Toggled without a click on the preference.
-                    NewSettingsIndicator.markSeen(switchPref);
-                    notifyDataSetChanged();
+                    applySwitchToggle(switchPref, holder);
                 },
                 () -> navigateAndScrollToPreference(item));
         holder.switchWidget.setEnabled(switchPref.isEnabled());
+    }
+
+    private void applySwitchToggle(SwitchPreference switchPref, SwitchViewHolder holder) {
+        final boolean newState = !switchPref.isChecked();
+        switchPref.setChecked(newState);
+        holder.switchWidget.setChecked(newState);
+        if (switchPref.getOnPreferenceChangeListener() != null) {
+            switchPref.getOnPreferenceChangeListener().onPreferenceChange(switchPref, newState);
+        }
+        // Toggled without a click on the preference.
+        NewSettingsIndicator.markSeen(switchPref);
+        notifyDataSetChanged();
     }
 
     protected void bindColorViewHolder(BaseSearchResultItem item, ColorViewHolder holder, View view) {
@@ -360,7 +375,8 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         // No navigation for URL_LINK items.
         if (item.preferenceType == BaseSearchResultItem.ViewType.URL_LINK) return;
 
-        PreferenceScreen targetScreen = navigateToTargetScreen(item);
+        PreferenceScreen targetScreen = navigateToTargetScreen(item,
+                () -> navigateAndScrollToPreference(item, accurateScrolling));
         if (targetScreen == null) return;
         if (!(item instanceof BaseSearchResultItem.PreferenceSearchItem prefItem)) return;
 
@@ -476,6 +492,10 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
      * Navigates to the final PreferenceScreen using preference keys or titles as fallback.
      */
     protected PreferenceScreen navigateToTargetScreen(BaseSearchResultItem item) {
+        return navigateToTargetScreen(item, null);
+    }
+
+    private PreferenceScreen navigateToTargetScreen(BaseSearchResultItem item, @Nullable Runnable onUnlocked) {
         PreferenceScreen currentScreen = fragment.getPreferenceScreenForSearch();
         Preference targetPref = null;
 
@@ -497,6 +517,13 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         if (targetPref instanceof PreferenceScreen targetScreen) {
             // The sub-page of the search is already open.
             if (targetScreen != searchViewController.getSubPage()) {
+                String targetKey = findChallengeTargetKey(targetScreen, item.navigationKeys);
+                if (targetKey != null) {
+                    showUnlockChallenge(targetScreen, targetKey,
+                            onUnlocked != null ? onUnlocked : () -> handlePreferenceClick(targetScreen),
+                            null);
+                    return null;
+                }
                 handlePreferenceClick(targetScreen);
             }
             return targetScreen;
@@ -676,6 +703,15 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
      * Clicks the preference of a result row, carrying the query highlighting into a list dialog.
      */
     private void handlePreferenceClick(BaseSearchResultItem.PreferenceSearchItem item) {
+        String targetKey = findChallengeTargetKey(item.preference, item.navigationKeys);
+        if (targetKey != null) {
+            showUnlockChallenge(item.preference, targetKey, () -> executePreferenceClick(item), null);
+            return;
+        }
+        executePreferenceClick(item);
+    }
+
+    private void executePreferenceClick(BaseSearchResultItem.PreferenceSearchItem item) {
         if (item.preference instanceof CustomDialogListPreference listPref) {
             // Cleared by the preference itself once its dialog is dismissed.
             CharSequence[] highlightedEntries =
@@ -688,6 +724,36 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         handlePreferenceClick(item.preference);
         // The click can remove the new setting dot of the title.
         notifyDataSetChanged();
+    }
+
+    @Nullable
+    private String findChallengeTargetKey(Preference preference, @Nullable List<String> navigationKeys) {
+        if (!SettingsLockManager.isLockActive()) {
+            return null;
+        }
+        return SettingsLockManager.findChallengeTargetKey(
+                preference, fragment.getPreferenceScreenForSearch(), navigationKeys);
+    }
+
+    private void showUnlockChallenge(Preference preference,
+                                     String targetKey,
+                                     Runnable onUnlocked,
+                                     @Nullable Runnable onCancelled) {
+        Activity activity = fragment.getActivity();
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            if (onCancelled != null) {
+                onCancelled.run();
+            }
+            return;
+        }
+        CharSequence rawTitle = NewIndicatorSpan.removeFrom(preference.getTitle());
+        String title = rawTitle != null ? rawTitle.toString() : null;
+        SettingsLockDialog.showUnlockDialog(activity, title, () -> {
+            SettingsLockManager.markKeyUnlocked(targetKey);
+            if (!activity.isFinishing() && !activity.isDestroyed()) {
+                onUnlocked.run();
+            }
+        }, onCancelled);
     }
 
     private void handlePreferenceClick(Preference preference) {

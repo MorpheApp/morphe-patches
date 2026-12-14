@@ -24,6 +24,7 @@ import java.util.Set;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.LockScope;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.UnlockMethod;
+import app.morphe.extension.shared.settings.preference.ImportExportPreference;
 
 /**
  * Central state, persistence, and session-unlock manager for Settings Lock / Parental Control.
@@ -253,11 +254,25 @@ public final class SettingsLockManager {
      */
     @Nullable
     public static String findChallengeTargetKey(@Nullable Preference pref, @Nullable PreferenceScreen root) {
+        return findChallengeTargetKey(pref, root, null);
+    }
+
+    /**
+     * Returns the key that triggers an unlock challenge for {@code pref}, additionally checking any
+     * pre-collected {@code navigationKeys} (such as from settings search), or {@code null} if unlocked.
+     */
+    @Nullable
+    public static String findChallengeTargetKey(@Nullable Preference pref,
+                                                @Nullable PreferenceScreen root,
+                                                @Nullable List<String> navigationKeys) {
         if (!isLockActive() || pref == null) {
             return null;
         }
         if (isFullSettingsUnlocked()) {
             return null;
+        }
+        if (pref instanceof ImportExportPreference) {
+            return IMPORT_EXPORT_KEY;
         }
 
         String key = pref.getKey();
@@ -270,6 +285,14 @@ public final class SettingsLockManager {
         }
         if (isKeyLocked(key) && !isKeyUnlocked(key)) {
             return normalizeKey(key);
+        }
+
+        if (navigationKeys != null) {
+            for (String navKey : navigationKeys) {
+                if (requiresChallengeForKey(navKey)) {
+                    return normalizeKey(navKey);
+                }
+            }
         }
 
         if (root != null) {

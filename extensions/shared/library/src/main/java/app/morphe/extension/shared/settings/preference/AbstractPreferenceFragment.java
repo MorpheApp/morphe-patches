@@ -90,6 +90,9 @@ import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.lock.SettingsLockDialog;
+import app.morphe.extension.shared.settings.lock.SettingsLockManager;
+import app.morphe.extension.shared.settings.lock.SettingsLockMode.LockScope;
 import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -123,9 +126,12 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
     private static class DebouncedListView extends ListView {
         private final ClickDebouncer debouncer = new ClickDebouncer();
+        @Nullable
+        private final AbstractPreferenceFragment fragment;
 
-        public DebouncedListView(Context context) {
+        public DebouncedListView(Context context, @Nullable AbstractPreferenceFragment fragment) {
             super(context);
+            this.fragment = fragment;
 
             setId(android.R.id.list); // Required so PreferenceFragment recognizes it.
 
@@ -139,6 +145,17 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         @Override
         public boolean performItemClick(View view, int position, long id) {
             Object item = getAdapter().getItem(position);
+
+            if (SettingsLockManager.isLockActive() && fragment != null && item instanceof Preference pref) {
+                if (fragment.interceptLockedPreferenceClick(pref, () -> {
+                    if (item instanceof TwoStatePreference twoState) {
+                        performToggleHaptic(view, twoState);
+                    }
+                    super.performItemClick(view, position, id);
+                })) {
+                    return true;
+                }
+            }
 
             if (item instanceof TwoStatePreference twoState) {
                 performToggleHaptic(view, twoState);
@@ -154,15 +171,37 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     private static class DebouncedItemClickListener implements AdapterView.OnItemClickListener {
         private final AdapterView.OnItemClickListener originalListener;
         private final ClickDebouncer debouncer = new ClickDebouncer();
+        @Nullable
+        private final AbstractPreferenceFragment fragment;
 
-        DebouncedItemClickListener(AdapterView.OnItemClickListener originalListener) {
+        DebouncedItemClickListener(AdapterView.OnItemClickListener originalListener,
+                                   @Nullable AbstractPreferenceFragment fragment) {
             this.originalListener = originalListener;
+            this.fragment = fragment;
         }
 
         @Override
         public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
             Object item = parent.getAdapter().getItem(position);
 
+            if (SettingsLockManager.isLockActive() && fragment != null && item instanceof Preference pref) {
+                if (fragment.interceptLockedPreferenceClick(pref, () -> {
+                    dispatchItemClick(parent, view, position, id, item);
+                    if (item instanceof PreferenceScreen nestedScreen) {
+                        fragment.attachSubScreenListListeners(nestedScreen);
+                    }
+                })) {
+                    return;
+                }
+            }
+
+            dispatchItemClick(parent, view, position, id, item);
+            if (SettingsLockManager.isLockActive() && fragment != null && item instanceof PreferenceScreen nestedScreen) {
+                fragment.attachSubScreenListListeners(nestedScreen);
+            }
+        }
+
+        private void dispatchItemClick(AdapterView<?> parent, View view, int position, long id, Object item) {
             if (item instanceof TwoStatePreference twoState) {
                 performToggleHaptic(view, twoState);
                 originalListener.onItemClick(parent, view, position, id);
@@ -175,22 +214,49 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
     }
 
+    private void attachSubScreenListListeners(PreferenceScreen screen) {
+        Dialog dialog = screen.getDialog();
+        if (dialog == null) {
+            return;
+        }
+        ListView listView = dialog.findViewById(android.R.id.list);
+        if (listView != null) {
+            AdapterView.OnItemClickListener originalListener = listView.getOnItemClickListener();
+            if (originalListener != null && !(originalListener instanceof DebouncedItemClickListener)) {
+                listView.setOnItemClickListener(new DebouncedItemClickListener(originalListener, this));
+            }
+            if (listView.getOnItemLongClickListener() == null) {
+                listView.setOnItemLongClickListener(this::onPreferenceLongClick);
+            }
+        }
+    }
+
+    private boolean interceptLockedPreferenceClick(Preference pref, Runnable replayClick) {
+        String targetKey = SettingsLockManager.findChallengeTargetKey(pref, getPreferenceScreen());
+        if (targetKey == null) {
+            return false;
+        }
+
+        Activity activity = getActivity();
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return true;
+        }
+
+        CharSequence rawTitle = NewIndicatorSpan.removeFrom(pref.getTitle());
+        String title = rawTitle != null ? rawTitle.toString() : null;
+        SettingsLockDialog.showUnlockDialog(activity, title, () -> {
+            SettingsLockManager.markKeyUnlocked(targetKey);
+            if (!activity.isFinishing() && !activity.isDestroyed()) {
+                replayClick.run();
+            }
+        }, null);
+        return true;
+    }
+
     @Override
     public boolean onPreferenceTreeClick(PreferenceScreen preferenceScreen, Preference preference) {
         if (preference instanceof PreferenceScreen screen) {
-            Dialog dialog = screen.getDialog();
-            if (dialog != null) {
-                ListView listView = dialog.findViewById(android.R.id.list);
-                if (listView != null) {
-                    AdapterView.OnItemClickListener originalListener = listView.getOnItemClickListener();
-                    if (originalListener != null && !(originalListener instanceof DebouncedItemClickListener)) {
-                        listView.setOnItemClickListener(new DebouncedItemClickListener(originalListener));
-                    }
-                    if (listView.getOnItemLongClickListener() == null) {
-                        listView.setOnItemLongClickListener(this::onPreferenceLongClick);
-                    }
-                }
-            }
+            attachSubScreenListListeners(screen);
         }
         return super.onPreferenceTreeClick(preferenceScreen, preference);
     }
@@ -297,6 +363,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     private EditText currentImportExportEditText;
     private Dialog currentImportExportDialog = null;
     private Dialog currentLogDialog = null;
+    private boolean entryUnlockPrompted;
 
     /**
      * The preferences save the settings, and so does other code, such as an import. Whatever saved
@@ -450,6 +517,21 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
      */
     public void showImportExportTextDialog() {
         try {
+            if (SettingsLockManager.isLockActive() && !SettingsLockManager.isFullSettingsUnlocked()) {
+                Activity activity = getActivity();
+                if (activity != null) {
+                    SettingsLockDialog.showUnlockDialog(
+                            activity,
+                            str("morphe_pref_import_export_title"),
+                            () -> {
+                                SettingsLockManager.markFullSettingsUnlocked();
+                                showImportExportTextDialog();
+                            },
+                            null
+                    );
+                }
+                return;
+            }
             if (currentImportExportDialog != null && currentImportExportDialog.isShowing()) {
                 return;
             }
@@ -1033,10 +1115,57 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        DebouncedListView listView = new DebouncedListView(getActivity());
+        DebouncedListView listView = new DebouncedListView(getActivity(), this);
         listView.setOnItemLongClickListener(this::onPreferenceLongClick);
         LanguageDirection.apply(listView);
+        if (SettingsLockManager.isLockActive()
+                && SettingsLockManager.getLockScope() == LockScope.FULL_SETTINGS
+                && !SettingsLockManager.isFullSettingsUnlocked()) {
+            listView.setVisibility(View.INVISIBLE);
+            listView.setEnabled(false);
+        }
         return listView;
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        if (!SettingsLockManager.isLockActive()) {
+            return;
+        }
+        if (SettingsLockManager.getLockScope() == LockScope.FULL_SETTINGS
+                && !SettingsLockManager.isFullSettingsUnlocked()
+                && !entryUnlockPrompted) {
+            entryUnlockPrompted = true;
+            Activity activity = getActivity();
+            if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+                return;
+            }
+            SettingsLockDialog.showUnlockDialog(
+                    activity,
+                    null,
+                    () -> {
+                        SettingsLockManager.markFullSettingsUnlocked();
+                        View listView = view.findViewById(android.R.id.list);
+                        if (listView != null) {
+                            listView.setVisibility(View.VISIBLE);
+                            listView.setEnabled(true);
+                        }
+                        onEntryUnlocked();
+                    },
+                    () -> {
+                        if (!activity.isFinishing()) {
+                            activity.finish();
+                        }
+                    }
+            );
+        }
+    }
+
+    /**
+     * Called after the {@code FULL_SETTINGS} entry unlock challenge succeeds.
+     */
+    protected void onEntryUnlocked() {
     }
 
     @Override
@@ -1066,7 +1195,11 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
     private void importSettingsText(String replacementSettings) {
         try {
+            if (SettingsLockManager.isLockActive() && !SettingsLockManager.isFullSettingsUnlocked()) {
+                return;
+            }
             replacementSettings = prepareImportedSettings(replacementSettings);
+            replacementSettings = sanitizeImportedLockSettings(replacementSettings);
             existingSettings = Setting.exportToJson(null);
             if (replacementSettings.equals(existingSettings)) {
                 return;
@@ -1077,6 +1210,40 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "importSettingsText failure", ex);
+        }
+    }
+
+    private static String sanitizeImportedLockSettings(String replacementSettings) {
+        if (replacementSettings.trim().isEmpty()) {
+            return replacementSettings;
+        }
+        JSONObject json = parseSettingsText(replacementSettings);
+        if (json == null) {
+            return replacementSettings;
+        }
+
+        boolean modified = json.remove(SharedSettings.SETTINGS_LOCK_PIN_HASH.key) != null;
+        if (SettingsLockManager.isLockActive() && !SettingsLockManager.isFullSettingsUnlocked()) {
+            List<String> keysToRemove = new ArrayList<>();
+            for (Iterator<String> it = json.keys(); it.hasNext(); ) {
+                String key = it.next();
+                if (key.startsWith(SettingsLockManager.LOCK_KEY_PREFIX)) {
+                    keysToRemove.add(key);
+                }
+            }
+            for (String key : keysToRemove) {
+                json.remove(key);
+                modified = true;
+            }
+        }
+        if (!modified) {
+            return replacementSettings;
+        }
+        try {
+            return formatSettingsJson(json);
+        } catch (JSONException ex) {
+            Logger.printException(() -> "sanitizeImportedLockSettings failure", ex);
+            return replacementSettings;
         }
     }
 
@@ -1139,6 +1306,9 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
     @Override
     public void onDestroy() {
+        if (SettingsLockManager.isLockActive()) {
+            SettingsLockManager.lockSession();
+        }
         if (instance.get() == this) {
             instance = new WeakReference<>(null);
         }

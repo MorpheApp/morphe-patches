@@ -13,13 +13,21 @@ package app.morphe.extension.youtube.settings.preference;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.os.Bundle;
 import android.preference.PreferenceScreen;
+import android.view.View;
 import android.widget.Toolbar;
+
+import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.settings.lock.SettingsLockDialog;
+import app.morphe.extension.shared.settings.lock.SettingsLockManager;
+import app.morphe.extension.shared.settings.lock.SettingsLockMode.LockScope;
+import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
@@ -44,6 +52,9 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
      * The main PreferenceScreen used to display the current set of preferences.
      */
     private PreferenceScreen preferenceScreen;
+
+    @Nullable
+    private PreferenceScreen pendingDeepLinkScreen;
 
     /**
      * Initializes the preference fragment.
@@ -82,20 +93,84 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
             // Removed so recreating the activity, such as for a theme change, shows the main screen.
             intent.removeExtra(YouTubeActivityHook.EXTRA_SCREEN_KEY);
             if (screenKey != null && findPreference(screenKey) instanceof PreferenceScreen screen) {
-                performClick(screen, preferenceScreen);
-                // Opened from outside the settings, so closing the screen goes straight back.
-                Dialog dialog = screen.getDialog();
-                if (dialog != null) {
-                    dialog.setOnDismissListener(d -> {
-                        screen.onDismiss(d);
-                        if (!activity.isFinishing()) {
-                            YouTubeActivityHook.closeSettings(activity);
-                        }
-                    });
+                if (!SettingsLockManager.isLockActive()) {
+                    openDeepLinkedScreen(activity, screen);
+                } else {
+                    pendingDeepLinkScreen = screen;
                 }
             }
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
+        }
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        if (!SettingsLockManager.isLockActive() || pendingDeepLinkScreen == null) {
+            return;
+        }
+        if (SettingsLockManager.getLockScope() == LockScope.FULL_SETTINGS
+                && !SettingsLockManager.isFullSettingsUnlocked()) {
+            return;
+        }
+
+        PreferenceScreen screen = pendingDeepLinkScreen;
+        pendingDeepLinkScreen = null;
+        Activity activity = getActivity();
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+
+        String targetKey = SettingsLockManager.findChallengeTargetKey(screen, preferenceScreen);
+        if (targetKey == null) {
+            openDeepLinkedScreen(activity, screen);
+            return;
+        }
+
+        CharSequence rawTitle = NewIndicatorSpan.removeFrom(screen.getTitle());
+        String title = rawTitle != null ? rawTitle.toString() : null;
+        SettingsLockDialog.showUnlockDialog(
+                activity,
+                title,
+                () -> {
+                    SettingsLockManager.markKeyUnlocked(targetKey);
+                    if (!activity.isFinishing() && !activity.isDestroyed()) {
+                        openDeepLinkedScreen(activity, screen);
+                    }
+                },
+                () -> {
+                    if (!activity.isFinishing()) {
+                        YouTubeActivityHook.closeSettings(activity);
+                    }
+                }
+        );
+    }
+
+    @Override
+    protected void onEntryUnlocked() {
+        if (pendingDeepLinkScreen == null) {
+            return;
+        }
+        PreferenceScreen screen = pendingDeepLinkScreen;
+        pendingDeepLinkScreen = null;
+        Activity activity = getActivity();
+        if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
+            openDeepLinkedScreen(activity, screen);
+        }
+    }
+
+    private void openDeepLinkedScreen(Activity activity, PreferenceScreen screen) {
+        performClick(screen, preferenceScreen);
+        // Opened from outside the settings, so closing the screen goes straight back.
+        Dialog dialog = screen.getDialog();
+        if (dialog != null) {
+            dialog.setOnDismissListener(d -> {
+                screen.onDismiss(d);
+                if (!activity.isFinishing()) {
+                    YouTubeActivityHook.closeSettings(activity);
+                }
+            });
         }
     }
 
