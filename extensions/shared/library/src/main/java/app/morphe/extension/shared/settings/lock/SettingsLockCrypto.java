@@ -32,10 +32,23 @@ public final class SettingsLockCrypto {
     }
 
     /**
-     * Validates that a PIN meets the length constraints (4 to 16 characters).
+     * Validates that a PIN consists of 4 to 16 ASCII digits (0-9).
      */
     public static boolean isValidPinFormat(@Nullable String pin) {
-        return pin != null && pin.length() >= MIN_PIN_LENGTH && pin.length() <= MAX_PIN_LENGTH;
+        if (pin == null) {
+            return false;
+        }
+        final int length = pin.length();
+        if (length < MIN_PIN_LENGTH || length > MAX_PIN_LENGTH) {
+            return false;
+        }
+        for (int i = 0; i < length; i++) {
+            final char ch = pin.charAt(i);
+            if (ch < '0' || ch > '9') {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -43,7 +56,7 @@ public final class SettingsLockCrypto {
      */
     public static String hashPin(String pin) {
         if (!isValidPinFormat(pin)) {
-            throw new IllegalArgumentException("PIN must be between " + MIN_PIN_LENGTH + " and " + MAX_PIN_LENGTH + " characters");
+            throw new IllegalArgumentException("PIN must be " + MIN_PIN_LENGTH + " to " + MAX_PIN_LENGTH + " digits");
         }
 
         byte[] salt = new byte[SALT_BYTES];

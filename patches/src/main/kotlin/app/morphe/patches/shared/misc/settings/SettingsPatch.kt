@@ -52,7 +52,10 @@ internal fun settingsLockPreferenceScreen() = PreferenceScreenPreference(
             tag = "app.morphe.extension.shared.settings.lock.SettingsLockSetPinPreference",
             selectable = true
         ),
-        ListPreference("morphe_settings_lock_delay_seconds"),
+        ListPreference(
+            key = "morphe_settings_lock_delay_seconds",
+            tag = "app.morphe.extension.shared.settings.lock.SettingsLockDelayPreference"
+        ),
         NonInteractivePreference(
             key = "morphe_settings_lock_manage_keys",
             summaryKey = null,

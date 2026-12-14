@@ -250,7 +250,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
         CharSequence rawTitle = NewIndicatorSpan.removeFrom(pref.getTitle());
         String title = rawTitle != null ? rawTitle.toString() : null;
-        SettingsLockDialog.showUnlockDialog(activity, title, () -> {
+        SettingsLockDialog.showUnlockDialog(activity, title, targetKey, () -> {
             SettingsLockManager.markKeyUnlocked(targetKey);
             if (!activity.isFinishing() && !activity.isDestroyed()) {
                 replayClick.run();
@@ -529,6 +529,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                     SettingsLockDialog.showUnlockDialog(
                             activity,
                             str("morphe_pref_import_export_title"),
+                            SettingsLockManager.IMPORT_EXPORT_KEY,
                             () -> {
                                 SettingsLockManager.markFullSettingsUnlocked();
                                 showImportExportTextDialog();
@@ -1150,6 +1151,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             SettingsLockDialog.showUnlockDialog(
                     activity,
                     null,
+                    SettingsLockManager.LOCK_SCREEN_KEY,
                     () -> {
                         SettingsLockManager.markFullSettingsUnlocked();
                         View listView = view.findViewById(android.R.id.list);
@@ -1230,6 +1232,9 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
 
         boolean modified = json.remove(SharedSettings.SETTINGS_LOCK_PIN_HASH.key) != null;
+        if (json.remove(SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.key) != null) {
+            modified = true;
+        }
         String importedScope = json.optString(SharedSettings.SETTINGS_LOCK_SCOPE.key, "");
         if (!importedScope.isEmpty() && !"OFF".equals(importedScope)) {
             String importedMethod = json.optString(SharedSettings.SETTINGS_LOCK_METHOD.key,

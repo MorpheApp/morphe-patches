@@ -7,6 +7,8 @@
 
 package app.morphe.extension.shared.settings.lock;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
@@ -17,10 +19,13 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.LockScope;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.UnlockMethod;
@@ -42,7 +47,13 @@ public final class SettingsLockManager {
     public static final String PREF_KEY_LOCK_NOW = "morphe_settings_lock_now";
     public static final String IMPORT_EXPORT_KEY = "morphe_pref_import_export";
 
-    private static final int MIN_DELAY_SECONDS = 1;
+    public static final int MIN_DELAY_SECONDS = 5;
+    public static final int MAX_DELAY_SECONDS = 7 * 24 * 60 * 60;
+    public static final int PERSISTENT_DELAY_THRESHOLD_SECONDS = 120;
+    public static final long SECONDS_PER_MINUTE = 60L;
+    public static final long SECONDS_PER_HOUR = 3600L;
+    public static final long SECONDS_PER_DAY = 86400L;
+    private static final long MILLIS_PER_SECOND = 1000L;
     private static final String[] SORT_SUFFIXES = {
             "_sort_by_title",
             "_sort_by_key",
@@ -57,10 +68,39 @@ public final class SettingsLockManager {
             SharedSettings.SETTINGS_LOCK_PIN_HASH.key,
             SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.key,
             SharedSettings.SETTINGS_LOCK_KEYS.key,
+            SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.key,
             PREF_KEY_SET_PIN,
             PREF_KEY_MANAGE_KEYS,
             PREF_KEY_LOCK_NOW
     );
+
+    /**
+     * Status of a persistent pending unlock timer for a locked target key.
+     */
+    public enum PendingUnlockStatus {
+        NONE,
+        PENDING,
+        ELAPSED
+    }
+
+    /**
+     * Localized format strings used by {@link #formatDuration(long, DurationLabels)}.
+     */
+    public record DurationLabels(
+            String secondSingular,
+            String secondsPlural,
+            String minuteSingular,
+            String minutesPlural,
+            String hourSingular,
+            String hoursPlural,
+            String daySingular,
+            String daysPlural,
+            String shortDay,
+            String shortHour,
+            String shortMinute,
+            String shortSecond
+    ) {
+    }
 
     private static volatile boolean fullSettingsUnlocked;
     private static final Set<String> unlockedPreferenceKeys = Collections.synchronizedSet(new HashSet<>());
@@ -88,7 +128,141 @@ public final class SettingsLockManager {
     }
 
     public static int getDelaySeconds() {
-        return Math.max(MIN_DELAY_SECONDS, SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.get());
+        return clampDelaySeconds(SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.get());
+    }
+
+    public static int clampDelaySeconds(int seconds) {
+        return Math.max(MIN_DELAY_SECONDS, Math.min(MAX_DELAY_SECONDS, seconds));
+    }
+
+    public static boolean isPersistentDelay() {
+        return getDelaySeconds() > PERSISTENT_DELAY_THRESHOLD_SECONDS;
+    }
+
+    /**
+     * Formats a duration in seconds using localized string resources.
+     */
+    public static String formatDuration(long totalSeconds) {
+        DurationLabels labels = new DurationLabels(
+                str("morphe_settings_lock_duration_second"),
+                str("morphe_settings_lock_duration_seconds"),
+                str("morphe_settings_lock_duration_minute"),
+                str("morphe_settings_lock_duration_minutes"),
+                str("morphe_settings_lock_duration_hour"),
+                str("morphe_settings_lock_duration_hours"),
+                str("morphe_settings_lock_duration_day"),
+                str("morphe_settings_lock_duration_days"),
+                str("morphe_settings_lock_unit_days_short"),
+                str("morphe_settings_lock_unit_hours_short"),
+                str("morphe_settings_lock_unit_minutes_short"),
+                str("morphe_settings_lock_unit_seconds_short")
+        );
+        return formatDuration(totalSeconds, labels);
+    }
+
+    /**
+     * Pure human-readable formatter: exact single-unit values use full labels (e.g., "30 seconds",
+     * "5 minutes", "2 hours", "3 days"), and compound values use compact units (e.g., "1d 12h",
+     * "2d 14h 30m 12s").
+     */
+    public static String formatDuration(long totalSeconds, DurationLabels labels) {
+        final long clamped = Math.max(0L, totalSeconds);
+        final long days = clamped / SECONDS_PER_DAY;
+        final long hours = (clamped % SECONDS_PER_DAY) / SECONDS_PER_HOUR;
+        final long minutes = (clamped % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE;
+        final long seconds = clamped % SECONDS_PER_MINUTE;
+
+        if (days > 0L && hours == 0L && minutes == 0L && seconds == 0L) {
+            return days == 1L
+                    ? labels.daySingular()
+                    : String.format(labels.daysPlural(), days);
+        }
+        if (hours > 0L && days == 0L && minutes == 0L && seconds == 0L) {
+            return hours == 1L
+                    ? labels.hourSingular()
+                    : String.format(labels.hoursPlural(), hours);
+        }
+        if (minutes > 0L && days == 0L && hours == 0L && seconds == 0L) {
+            return minutes == 1L
+                    ? labels.minuteSingular()
+                    : String.format(labels.minutesPlural(), minutes);
+        }
+        if (days == 0L && hours == 0L && minutes == 0L) {
+            return seconds == 1L
+                    ? labels.secondSingular()
+                    : String.format(labels.secondsPlural(), seconds);
+        }
+
+        List<String> parts = new ArrayList<>(4);
+        if (days > 0L) {
+            parts.add(String.format(labels.shortDay(), days));
+        }
+        if (hours > 0L) {
+            parts.add(String.format(labels.shortHour(), hours));
+        }
+        if (minutes > 0L) {
+            parts.add(String.format(labels.shortMinute(), minutes));
+        }
+        if (seconds > 0L) {
+            parts.add(String.format(labels.shortSecond(), seconds));
+        }
+        return String.join(" ", parts);
+    }
+
+    public static synchronized PendingUnlockStatus getPendingUnlockStatus(@Nullable String targetKey, long nowMs) {
+        final long remainingMs = getPendingUnlockRemainingMs(targetKey, nowMs);
+        if (remainingMs < 0L) {
+            return PendingUnlockStatus.NONE;
+        }
+        return remainingMs == 0L ? PendingUnlockStatus.ELAPSED : PendingUnlockStatus.PENDING;
+    }
+
+    /**
+     * @return Remaining milliseconds until unlock, {@code 0} if elapsed, or {@code -1} if no timer
+     *         has been started for {@code targetKey}. Clamps backward clock jumps so remaining time
+     *         never exceeds the configured delay.
+     */
+    public static synchronized long getPendingUnlockRemainingMs(@Nullable String targetKey, long nowMs) {
+        String key = resolvePendingKey(targetKey);
+        Map<String, Long> pending = parsePendingUnlocks(SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.get());
+        Long unlockAtMs = pending.get(key);
+        if (unlockAtMs == null) {
+            return -1L;
+        }
+        if (nowMs >= unlockAtMs) {
+            return 0L;
+        }
+        final long maxDelayMs = getDelaySeconds() * MILLIS_PER_SECOND;
+        final long remainingMs = unlockAtMs - nowMs;
+        if (remainingMs > maxDelayMs) {
+            pending.put(key, nowMs + maxDelayMs);
+            savePendingUnlocks(pending);
+            return maxDelayMs;
+        }
+        return remainingMs;
+    }
+
+    public static synchronized void startPendingUnlock(@Nullable String targetKey, long nowMs) {
+        String key = resolvePendingKey(targetKey);
+        Map<String, Long> pending = parsePendingUnlocks(SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.get());
+        final long unlockAtMs = nowMs + getDelaySeconds() * MILLIS_PER_SECOND;
+        pending.put(key, unlockAtMs);
+        savePendingUnlocks(pending);
+    }
+
+    public static synchronized void clearPendingUnlock(@Nullable String targetKey) {
+        String key = resolvePendingKey(targetKey);
+        Map<String, Long> pending = parsePendingUnlocks(SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.get());
+        if (pending.remove(key) != null) {
+            savePendingUnlocks(pending);
+        }
+    }
+
+    public static synchronized void clearAllPendingUnlocks() {
+        String current = SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.get();
+        if (current != null && !current.isEmpty()) {
+            SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.save("");
+        }
     }
 
     public static boolean hasPin() {
@@ -395,5 +569,49 @@ public final class SettingsLockManager {
         cachedRawLockedKeys = raw;
         cachedLockedKeys = Collections.unmodifiableSet(new LinkedHashSet<>(keys));
         SharedSettings.SETTINGS_LOCK_KEYS.save(raw);
+    }
+
+    private static String resolvePendingKey(@Nullable String targetKey) {
+        String normalized = normalizeKey(targetKey);
+        return normalized != null ? normalized : LOCK_SCREEN_KEY;
+    }
+
+    private static Map<String, Long> parsePendingUnlocks(@Nullable String raw) {
+        Map<String, Long> map = new LinkedHashMap<>();
+        if (raw == null || raw.isEmpty()) {
+            return map;
+        }
+        for (String line : raw.split("[\r\n]+")) {
+            final int separator = line.lastIndexOf('=');
+            if (separator <= 0 || separator >= line.length() - 1) {
+                continue;
+            }
+            String key = normalizeKey(line.substring(0, separator).trim());
+            if (key == null) {
+                continue;
+            }
+            String valueText = line.substring(separator + 1).trim();
+            try {
+                final long unlockAtMs = Long.parseLong(valueText);
+                if (unlockAtMs > 0L) {
+                    map.put(key, unlockAtMs);
+                }
+            } catch (NumberFormatException ex) {
+                Logger.printException(() -> "Invalid pending unlock timestamp for key: " + key, ex);
+            }
+        }
+        return map;
+    }
+
+    private static void savePendingUnlocks(Map<String, Long> pending) {
+        if (pending.isEmpty()) {
+            SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.save("");
+            return;
+        }
+        List<String> lines = new ArrayList<>(pending.size());
+        for (Map.Entry<String, Long> entry : pending.entrySet()) {
+            lines.add(entry.getKey() + "=" + entry.getValue());
+        }
+        SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.save(String.join("\n", lines));
     }
 }

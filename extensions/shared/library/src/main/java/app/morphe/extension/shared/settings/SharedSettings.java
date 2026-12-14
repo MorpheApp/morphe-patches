@@ -51,6 +51,7 @@ public class SharedSettings extends BaseSettings {
     public static final StringSetting SETTINGS_LOCK_PIN_HASH = new StringSetting("morphe_settings_lock_pin_hash", "", false, false);
     public static final IntegerSetting SETTINGS_LOCK_DELAY_SECONDS = new IntegerSetting("morphe_settings_lock_delay_seconds", 30, false, parentNot(SETTINGS_LOCK_METHOD, UnlockMethod.PIN));
     public static final StringSetting SETTINGS_LOCK_KEYS = new StringSetting("morphe_settings_lock_keys", "");
+    public static final StringSetting SETTINGS_LOCK_PENDING_UNLOCKS = new StringSetting("morphe_settings_lock_pending_unlocks", "", false, false);
 
     // Feature flags manager. Used by YouTube, YouTube Music and Reddit.
     public static final StringSetting DISABLED_FEATURE_FLAGS = new StringSetting("morphe_disabled_feature_flags", "", true, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));

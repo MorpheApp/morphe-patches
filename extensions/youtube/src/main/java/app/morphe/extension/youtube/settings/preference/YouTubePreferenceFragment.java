@@ -136,6 +136,7 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         SettingsLockDialog.showUnlockDialog(
                 activity,
                 title,
+                targetKey,
                 () -> {
                     SettingsLockManager.markKeyUnlocked(targetKey);
                     if (!activity.isFinishing() && !activity.isDestroyed()) {

@@ -34,6 +34,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.lock.SettingsLockDelayPreference;
 import app.morphe.extension.shared.settings.lock.SettingsLockManageKeysPreference;
 import app.morphe.extension.shared.settings.lock.SettingsLockManager;
 import app.morphe.extension.shared.settings.lock.SettingsLockMethodPreference;
@@ -96,7 +97,7 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
         lockScreen.addPreference(new SettingsLockScopePreference(context));
         lockScreen.addPreference(new SettingsLockMethodPreference(context));
         lockScreen.addPreference(new SettingsLockSetPinPreference(context));
-        lockScreen.addPreference(new CustomDialogListPreference(context, SharedSettings.SETTINGS_LOCK_DELAY_SECONDS));
+        lockScreen.addPreference(new SettingsLockDelayPreference(context));
         lockScreen.addPreference(new SettingsLockManageKeysPreference(context));
         lockScreen.addPreference(new SettingsLockNowPreference(context));
 

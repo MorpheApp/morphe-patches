@@ -76,6 +76,7 @@ public class SettingsLockScopePreference extends CustomDialogListPreference {
         final boolean persisted = super.persistString(value);
         if (SettingsLockManager.getLockScope() == LockScope.OFF) {
             SettingsLockManager.lockSession();
+            SettingsLockManager.clearAllPendingUnlocks();
         } else if (!wasActive) {
             SettingsLockManager.markFullSettingsUnlocked();
         }

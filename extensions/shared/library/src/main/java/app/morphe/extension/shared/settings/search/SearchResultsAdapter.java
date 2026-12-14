@@ -748,7 +748,7 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         }
         CharSequence rawTitle = NewIndicatorSpan.removeFrom(preference.getTitle());
         String title = rawTitle != null ? rawTitle.toString() : null;
-        SettingsLockDialog.showUnlockDialog(activity, title, () -> {
+        SettingsLockDialog.showUnlockDialog(activity, title, targetKey, () -> {
             SettingsLockManager.markKeyUnlocked(targetKey);
             if (!activity.isFinishing() && !activity.isDestroyed()) {
                 onUnlocked.run();

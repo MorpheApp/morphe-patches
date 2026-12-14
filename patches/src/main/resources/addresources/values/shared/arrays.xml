@@ -259,13 +259,23 @@
     <string-array name="morphe_settings_lock_delay_seconds_entries">
         <item>@string/morphe_settings_lock_delay_15s</item>
         <item>@string/morphe_settings_lock_delay_30s</item>
-        <item>@string/morphe_settings_lock_delay_60s</item>
-        <item>@string/morphe_settings_lock_delay_120s</item>
+        <item>@string/morphe_settings_lock_delay_1m</item>
+        <item>@string/morphe_settings_lock_delay_5m</item>
+        <item>@string/morphe_settings_lock_delay_1h</item>
+        <item>@string/morphe_settings_lock_delay_1d</item>
+        <item>@string/morphe_settings_lock_delay_3d</item>
+        <item>@string/morphe_settings_lock_delay_7d</item>
+        <item>@string/morphe_settings_lock_delay_custom</item>
     </string-array>
     <string-array name="morphe_settings_lock_delay_seconds_entry_values" translatable="false">
         <item>15</item>
         <item>30</item>
         <item>60</item>
-        <item>120</item>
+        <item>300</item>
+        <item>3600</item>
+        <item>86400</item>
+        <item>259200</item>
+        <item>604800</item>
+        <item>CUSTOM</item>
     </string-array>
 </resources>

@@ -600,6 +600,7 @@ public abstract class BaseSearchViewController {
                         SettingsLockDialog.showUnlockDialog(
                                 activity,
                                 rawTitle != null ? rawTitle.toString() : null,
+                                targetKey,
                                 () -> {
                                     SettingsLockManager.markKeyUnlocked(targetKey);
                                     if (!activity.isFinishing() && !activity.isDestroyed()) {

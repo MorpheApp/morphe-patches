@@ -25,21 +25,30 @@ public class SettingsLockCryptoTest {
             Pattern.compile("^[0-9a-f]{32}:[0-9a-f]{64}$");
 
     @Test
-    public void isValidPinFormatBoundaries() {
+    public void isValidPinFormatRequires4To16AsciiDigits() {
         assertFalse(SettingsLockCrypto.isValidPinFormat(null));
         assertFalse(SettingsLockCrypto.isValidPinFormat(""));
         assertFalse(SettingsLockCrypto.isValidPinFormat("123"));
+        assertTrue(SettingsLockCrypto.isValidPinFormat("0000"));
         assertTrue(SettingsLockCrypto.isValidPinFormat("1234"));
         assertTrue(SettingsLockCrypto.isValidPinFormat("1234567890123456"));
         assertFalse(SettingsLockCrypto.isValidPinFormat("12345678901234567"));
+
+        // Non-digit and non-ASCII-digit characters must be rejected.
+        assertFalse(SettingsLockCrypto.isValidPinFormat("123a"));
+        assertFalse(SettingsLockCrypto.isValidPinFormat("abcd"));
+        assertFalse(SettingsLockCrypto.isValidPinFormat("12 4"));
+        assertFalse(SettingsLockCrypto.isValidPinFormat("12-4"));
+        assertFalse(SettingsLockCrypto.isValidPinFormat("\u0661\u0662\u0663\u0664"));
     }
 
     @Test
-    public void hashPinRejectsInvalidLengths() {
+    public void hashPinRejectsInvalidPins() {
         assertThrows(IllegalArgumentException.class, () -> SettingsLockCrypto.hashPin(null));
         assertThrows(IllegalArgumentException.class, () -> SettingsLockCrypto.hashPin(""));
         assertThrows(IllegalArgumentException.class, () -> SettingsLockCrypto.hashPin("123"));
         assertThrows(IllegalArgumentException.class, () -> SettingsLockCrypto.hashPin("12345678901234567"));
+        assertThrows(IllegalArgumentException.class, () -> SettingsLockCrypto.hashPin("12a4"));
     }
 
     @Test
@@ -64,21 +73,18 @@ public class SettingsLockCryptoTest {
     @Test
     public void verifyPinValidatesCorrectAndIncorrectPins() {
         String minPin = "0000";
-        String maxPin = "aB3$efGH90!@#xyz";
-        String unicodePin = "p@ss-\u00e9\u00fc";
+        String maxPin = "0123456789654321";
 
         String minHash = SettingsLockCrypto.hashPin(minPin);
         String maxHash = SettingsLockCrypto.hashPin(maxPin);
-        String unicodeHash = SettingsLockCrypto.hashPin(unicodePin);
 
         assertTrue(SettingsLockCrypto.verifyPin(minPin, minHash));
         assertTrue(SettingsLockCrypto.verifyPin(maxPin, maxHash));
-        assertTrue(SettingsLockCrypto.verifyPin(unicodePin, unicodeHash));
 
         assertFalse(SettingsLockCrypto.verifyPin("0001", minHash));
         assertFalse(SettingsLockCrypto.verifyPin("000", minHash));
         assertFalse(SettingsLockCrypto.verifyPin("0000 ", minHash));
-        assertFalse(SettingsLockCrypto.verifyPin("AB3$efGH90!@#xyz", maxHash));
+        assertFalse(SettingsLockCrypto.verifyPin("0123456789654320", maxHash));
     }
 
     @Test

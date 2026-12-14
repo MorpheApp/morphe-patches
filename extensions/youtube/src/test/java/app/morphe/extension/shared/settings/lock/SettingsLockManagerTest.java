@@ -36,6 +36,8 @@ import java.util.Set;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.lock.SettingsLockManager.DurationLabels;
+import app.morphe.extension.shared.settings.lock.SettingsLockManager.PendingUnlockStatus;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.LockScope;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.UnlockMethod;
 
@@ -88,6 +90,7 @@ public class SettingsLockManagerTest {
         SharedSettings.SETTINGS_LOCK_PIN_HASH.save("");
         SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(30);
         SharedSettings.SETTINGS_LOCK_KEYS.save("");
+        SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.save("");
     }
 
     @Test
@@ -238,12 +241,93 @@ public class SettingsLockManagerTest {
     }
 
     @Test
-    public void delaySecondsClampsMinimum() {
+    public void delaySecondsClampsBoundsAndDetectsPersistentThreshold() {
         SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(0);
-        assertEquals(1, SettingsLockManager.getDelaySeconds());
+        assertEquals(SettingsLockManager.MIN_DELAY_SECONDS, SettingsLockManager.getDelaySeconds());
+        assertFalse(SettingsLockManager.isPersistentDelay());
 
-        SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(60);
-        assertEquals(60, SettingsLockManager.getDelaySeconds());
+        SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(120);
+        assertEquals(120, SettingsLockManager.getDelaySeconds());
+        assertFalse(SettingsLockManager.isPersistentDelay());
+
+        SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(121);
+        assertEquals(121, SettingsLockManager.getDelaySeconds());
+        assertTrue(SettingsLockManager.isPersistentDelay());
+
+        SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(SettingsLockManager.MAX_DELAY_SECONDS + 1000);
+        assertEquals(SettingsLockManager.MAX_DELAY_SECONDS, SettingsLockManager.getDelaySeconds());
+        assertTrue(SettingsLockManager.isPersistentDelay());
+    }
+
+    @Test
+    public void formatDurationProducesHumanReadableLabels() {
+        DurationLabels labels = new DurationLabels(
+                "1 second", "%s seconds",
+                "1 minute", "%s minutes",
+                "1 hour", "%s hours",
+                "1 day", "%s days",
+                "%sd", "%sh", "%sm", "%ss"
+        );
+
+        assertEquals("1 second", SettingsLockManager.formatDuration(1, labels));
+        assertEquals("30 seconds", SettingsLockManager.formatDuration(30, labels));
+        assertEquals("1 minute", SettingsLockManager.formatDuration(60, labels));
+        assertEquals("5 minutes", SettingsLockManager.formatDuration(300, labels));
+        assertEquals("1 hour", SettingsLockManager.formatDuration(3600, labels));
+        assertEquals("2 hours", SettingsLockManager.formatDuration(7200, labels));
+        assertEquals("1 day", SettingsLockManager.formatDuration(86400, labels));
+        assertEquals("3 days", SettingsLockManager.formatDuration(259200, labels));
+        assertEquals("7 days", SettingsLockManager.formatDuration(604800, labels));
+        assertEquals("1d 12h", SettingsLockManager.formatDuration(86400 + 12 * 3600, labels));
+        assertEquals("2d 14h 30m 12s",
+                SettingsLockManager.formatDuration(2 * 86400 + 14 * 3600 + 30 * 60 + 12, labels));
+    }
+
+    @Test
+    public void persistentPendingUnlockLifecycleAndClockRollbackClamp() {
+        final long startMs = 1_700_000_000_000L;
+        final int delaySec = 3600;
+        final long delayMs = delaySec * 1000L;
+        SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(delaySec);
+
+        // State A: Not started.
+        assertEquals(PendingUnlockStatus.NONE,
+                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen", startMs));
+        assertEquals(-1L,
+                SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen", startMs));
+
+        // Start timer and verify normalization of sort suffixes.
+        SettingsLockManager.startPendingUnlock("morphe_shorts_screen_sort_by_title", startMs);
+        assertEquals(PendingUnlockStatus.PENDING,
+                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen", startMs + 5_000L));
+        assertEquals(delayMs - 5_000L,
+                SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen", startMs + 5_000L));
+        assertEquals(PendingUnlockStatus.NONE,
+                SettingsLockManager.getPendingUnlockStatus("morphe_other_screen", startMs + 5_000L));
+
+        // Backward clock jump must clamp remaining time to configured delayMs.
+        final long rolledBackNowMs = startMs - 600_000L;
+        assertEquals(delayMs,
+                SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen", rolledBackNowMs));
+        // After clamping at rolledBackNowMs, advancing past rolledBackNowMs + delayMs elapses.
+        assertEquals(PendingUnlockStatus.ELAPSED,
+                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen", rolledBackNowMs + delayMs));
+        assertEquals(0L,
+                SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen", rolledBackNowMs + delayMs));
+
+        // Cancel single timer.
+        SettingsLockManager.clearPendingUnlock("morphe_shorts_screen_sort_by_key");
+        assertEquals(PendingUnlockStatus.NONE,
+                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen", startMs));
+
+        // Clear all timers.
+        SettingsLockManager.startPendingUnlock("key_a", startMs);
+        SettingsLockManager.startPendingUnlock("key_b", startMs);
+        SettingsLockManager.clearAllPendingUnlocks();
+        assertEquals(PendingUnlockStatus.NONE,
+                SettingsLockManager.getPendingUnlockStatus("key_a", startMs));
+        assertEquals(PendingUnlockStatus.NONE,
+                SettingsLockManager.getPendingUnlockStatus("key_b", startMs));
     }
 
     private static final class FakeContext extends ContextWrapper {
