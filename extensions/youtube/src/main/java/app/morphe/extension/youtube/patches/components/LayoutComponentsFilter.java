@@ -705,7 +705,8 @@ public final class LayoutComponentsFilter extends Filter {
 
         communityPostsNewBuffer = new ByteArrayFilterGroup(
                 null,
-                "FEpost_home"
+                "FEpost_home",
+                "post_poll_attachment"
         );
 
         // Shelf of the latest posts of a channel in the search results, such as "Latest posts from ...".
@@ -1243,6 +1244,15 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPostsNew) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and hidden there if a community post setting applies to where it is shown.
+                return !isCommunityPostPage()
+                        && (Settings.HIDE_COMMUNITY_POSTS_HOME.get()
+                            || Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get()
+                            || Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get())
+                        && communityPostsNewBuffer.check(buffer).isFiltered();
+            }
             // Only the root lockup holds the post endpoint, and the identifier is shared with
             // other feed items, such as videos.
             return isLockupRoot(path)
@@ -1251,6 +1261,13 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPostsShelf) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole shelf. The element is then
+                // drawn with Litho, and hidden there.
+                return Settings.HIDE_COMMUNITY_POSTS_HOME.get()
+                        && NavigationBar.isSearchBarActive()
+                        && communityPostsShelfBuffer.check(buffer).isFiltered();
+            }
             // Search results are a vertical list like the Home feed, so the shelf follows the same setting as their single posts.
             // The posts of the shelf are in a horizontal list, which is not a context where posts
             // are hidden, and hiding them would leave the header of the shelf.
@@ -1292,6 +1309,11 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == libraryItem) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and hidden there only in the Library tab.
+                return libraryItemGroupList.check(buffer).isFiltered();
+            }
             // Only check the whole lockup, for the same reason as the live streams.
             return isLockupRoot(path)
                     && NavigationButton.getSelectedNavigationButton(contextInterface) == NavigationButton.LIBRARY
@@ -1318,12 +1340,22 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == liveStream) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and hidden there.
+                return liveStreamBuffer.check(buffer).isFiltered();
+            }
             // Only check the whole lockup. The buffers of its nested components include
             // a shared list of icon names that also has the 'LIVE' badge icon.
             return isLockupRoot(path) && liveStreamBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == membersOnlyShelfHeader) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and hidden there.
+                return membersOnlyShelfHeaderBuffer.check(buffer).isFiltered();
+            }
             // The title of the shelf is localized, so the shelf is found by the playlist it links to.
             return isLockupRoot(path) && membersOnlyShelfHeaderBuffer.check(buffer).isFiltered();
         }
