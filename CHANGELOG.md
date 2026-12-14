@@ -1,3 +1,12 @@
+## [2.6.0-dev.15](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.14...v2.6.0-dev.15) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **YouTube - Add to queue:** Open the native queue from the player overlay ([#6393](https://github.com/MorpheApp/morphe-patches/issues/6393)) ([fe81b9b](https://github.com/MorpheApp/morphe-patches/commit/fe81b9babc588f3d280746e749c0f7883fd073bf))
+* **YouTube - Hide ads:** History shelf of the You tab is hidden when it shows a playlist and "Hide YouTube Premium promotions" is on ([b3a2b23](https://github.com/MorpheApp/morphe-patches/commit/b3a2b2317f953772bc2474f156c15b014bf1437c))
+* **YouTube / YouTube Music - Glass menus:** Wide buttons of the sheets have no background ([86d624d](https://github.com/MorpheApp/morphe-patches/commit/86d624d76e7b53c212e70c203676805d102c27ac))
+* **YouTube Music - SponsorBlock:** Show segments over the played part and in the miniplayer ([#6377](https://github.com/MorpheApp/morphe-patches/issues/6377)) ([cd41691](https://github.com/MorpheApp/morphe-patches/commit/cd4169119ff1bb08534dc83310f5ebc2549848f6))
+
 ## [2.6.0-dev.14](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.13...v2.6.0-dev.14) (2026-12-14)
 
 ### ✨ New Features
