@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/4316
+ * https://github.com/MorpheApp/morphe-patches/pull/6439
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -13,9 +14,12 @@ import com.google.protobuf.CodedInputStream;
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.WireFormat;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Locale;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 /**
  * The body of a SABR media request (VideoPlaybackAbrRequest), which the app makes for itself
@@ -39,7 +43,47 @@ public final class SabrRequestBody {
     static final int CLIENT_INFO_HL_FIELD = 21;
     static final int CLIENT_INFO_GL_FIELD = 22;
 
+    private static final int GZIP_MAGIC_FIRST_BYTE = 0x1F;
+    private static final int GZIP_MAGIC_SECOND_BYTE = 0x8B;
+
     private SabrRequestBody() {
+    }
+
+    /**
+     * The app compresses some request bodies, and then sends them with a gzip content encoding header.
+     *
+     * @return If the body is compressed with gzip.
+     */
+    static boolean isGzip(byte[] body) {
+        return body.length > 1
+                && (body[0] & 0xFF) == GZIP_MAGIC_FIRST_BYTE
+                && (body[1] & 0xFF) == GZIP_MAGIC_SECOND_BYTE;
+    }
+
+    /**
+     * @return The message of the body, decompressed if the body is compressed with gzip.
+     */
+    static byte[] readMessage(byte[] body) throws IOException {
+        return isGzip(body) ? decompress(body) : body;
+    }
+
+    private static byte[] decompress(byte[] body) throws IOException {
+        try (GZIPInputStream input = new GZIPInputStream(new ByteArrayInputStream(body))) {
+            ByteArrayOutputStream output = new ByteArrayOutputStream(body.length * 4);
+            byte[] buffer = new byte[8192];
+            for (int read; (read = input.read(buffer)) > 0; ) {
+                output.write(buffer, 0, read);
+            }
+            return output.toByteArray();
+        }
+    }
+
+    static byte[] compress(byte[] message) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream(message.length / 2);
+        try (GZIPOutputStream output = new GZIPOutputStream(bytes)) {
+            output.write(message);
+        }
+        return bytes.toByteArray();
     }
 
     /**
