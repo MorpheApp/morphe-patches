@@ -19,13 +19,13 @@ import com.android.tools.smali.dexlib2.Opcode
 
 internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/ChatBubblesPatch;"
-internal const val MAIN_ACTIVITY_TYPE = "Lcom/reddit/launch/main/MainActivity;"
-internal const val BUBBLE_ACTIVITY_TYPE =
-    "Lapp/morphe/extension/reddit/patches/ChatBubbleActivity;"
-internal const val QUICK_ACTION_TYPE =
+private const val QUICK_ACTION_TYPE =
     "Lcom/reddit/matrix/feature/chats/actions/QuickActionType;"
 private const val CHAT_SCREEN_TYPE = "Lcom/reddit/matrix/feature/chat/ChatScreen;"
 
+/**
+ * Constructor of the chat long-press menu that reads its list of quick actions.
+ */
 internal object ChatQuickActionsSheetConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/matrix/feature/chats/sheets/quickactions/ChatQuickActionsBottomSheetScreen;",
     name = "<init>",
@@ -39,6 +39,9 @@ internal object ChatQuickActionsSheetConstructorFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Label of a quick action.
+ */
 internal object ChatQuickActionLabelFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "Ljava/lang/String;",
@@ -49,6 +52,9 @@ internal object ChatQuickActionLabelFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Icon of a quick action.
+ */
 internal object ChatQuickActionIconFingerprint : Fingerprint(
     classFingerprint = ChatQuickActionLabelFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
@@ -66,41 +72,36 @@ internal object ChatQuickActionIconFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Constructor of the icon class that [ChatQuickActionIconFingerprint] returns.
+ */
 internal object IconConstructorFingerprint : Fingerprint(
     name = "<init>",
     returnType = "V",
     parameters = listOf("J", "I", "Z")
 )
 
+/**
+ * Handles a quick action tap in the chats tab.
+ */
 internal object ChatsScreenQuickActionFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/matrix/feature/chats/ChatsScreen;",
     returnType = "V",
     parameters = listOf("Ljava/lang/String;", QUICK_ACTION_TYPE)
 )
 
+/**
+ * Handles a quick action tap in the unread chats list.
+ */
 internal object UnreadChatsScreenQuickActionFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/matrix/feature/chats/unread/UnreadChatsScreen;",
     returnType = "V",
     parameters = listOf("Ljava/lang/String;", QUICK_ACTION_TYPE)
 )
 
-internal object ChatScreenPermissionResultFingerprint : Fingerprint(
-    definingClass = CHAT_SCREEN_TYPE,
-    returnType = "V",
-    parameters = listOf("I", "[Ljava/lang/String;", "[I"),
-    filters = listOf(
-        string("arg_image_selection_state"),
-        methodCall(
-            returnType = "Landroid/app/Activity;",
-            parameters = listOf()
-        ),
-        fieldAccess(
-            definingClass = "Lcom/reddit/screen/util/PermissionUtil\$Permission;",
-            name = "STORAGE"
-        )
-    )
-)
-
+/**
+ * Called when a chat screen is closed.
+ */
 internal object ChatScreenDestroyFingerprint : Fingerprint(
     definingClass = CHAT_SCREEN_TYPE,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -113,34 +114,4 @@ internal object ChatScreenDestroyFingerprint : Fingerprint(
             name = "uptimeMillis"
         )
     )
-)
-
-internal object MatrixChatIntentFingerprint : Fingerprint(
-    definingClass = "Lcom/reddit/matrix/deeplink/MatrixDeepLinkModule;",
-    name = "matrixChat",
-    isStatic = true,
-    parameters = listOf("Landroid/content/Context;", "Landroid/os/Bundle;"),
-    returnType = "Landroid/content/Intent;"
-)
-
-internal object MainActivityConstructorFingerprint : Fingerprint(
-    definingClass = MAIN_ACTIVITY_TYPE,
-    name = "<init>",
-    parameters = listOf()
-)
-
-internal object ChatBubbleActivityConstructorFingerprint : Fingerprint(
-    definingClass = BUBBLE_ACTIVITY_TYPE,
-    name = "<init>",
-    filters = listOf(
-        methodCall(
-            definingClass = "Landroid/app/Activity;",
-            name = "<init>"
-        )
-    )
-)
-
-internal object ChatBubbleIntentStubFingerprint : Fingerprint(
-    definingClass = EXTENSION_CLASS,
-    name = "createMatrixChatIntent"
 )

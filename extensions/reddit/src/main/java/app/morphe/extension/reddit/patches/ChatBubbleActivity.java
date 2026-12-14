@@ -7,7 +7,11 @@
 
 package app.morphe.extension.reddit.patches;
 
-import android.app.Activity;
+import com.reddit.launch.main.MainActivity;
 
-// Superclass is changed to Reddit's MainActivity during patching.
-public class ChatBubbleActivity extends Activity {}
+/**
+ * Activity that hosts a chat in a bubble.
+ * MainActivity is singleTop, so bubbles need their own activity with documentLaunchMode=always.
+ */
+public final class ChatBubbleActivity extends MainActivity {
+}

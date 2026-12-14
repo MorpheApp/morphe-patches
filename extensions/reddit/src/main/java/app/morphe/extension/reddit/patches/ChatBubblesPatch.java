@@ -33,11 +33,15 @@ import android.os.Bundle;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import com.reddit.matrix.deeplink.MatrixDeepLinkModule;
+
 import java.util.ArrayList;
 import java.util.Collections;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
@@ -45,108 +49,136 @@ public final class ChatBubblesPatch {
 
     private static final String CHANNEL_ID = "morphe_chat_bubbles";
     private static final String SHORTCUT_PREFIX = "morphe_chat_bubble_";
-    private static final String CONVERSATION_CATEGORY = "android.shortcut.conversation";
     private static final String CHAT_ROOM_URI_PREFIX = "https://chat.reddit.com/room/";
     private static final String EXTRA_ROOM_ID = "room_id";
     private static final int BUBBLE_DESIRED_HEIGHT_DP = 600;
 
-    @Nullable
-    private static Object marker;
-    @Nullable
-    private static Boolean bubbleActivityAvailable;
+    /**
+     * Quick actions of a chat request. A bubble is not offered for requests.
+     */
+    private static final String[] CHAT_REQUEST_ACTION_SUFFIXES = {
+            "$Accept", "$Ignore", "$ReportSpam"
+    };
 
-    private ChatBubblesPatch() {
-    }
+    private static final int NOTIFICATION_ICON =
+            ResourceUtils.getIdentifierOrThrow(ResourceType.DRAWABLE, "notification_icon");
+
+    /**
+     * Quick action instance that is the bubble action, compared by identity.
+     */
+    @Nullable
+    private static Object bubbleAction;
+
+    @Nullable
+    private static Boolean bubbleActivityRegistered;
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
     }
 
+    /**
+     * Injection point.
+     *
+     * @param newBubbleAction A new quick action instance that is not used by the app.
+     */
     @SuppressWarnings({"rawtypes", "unchecked"})
     @Nullable
-    public static ArrayList addBubbleAction(@Nullable ArrayList actions, @Nullable Object newMarker) {
+    public static ArrayList addBubbleAction(@Nullable ArrayList actions, Object newBubbleAction) {
         try {
-            if (actions == null || newMarker == null
+            if (actions == null
+                    || !Settings.CHAT_BUBBLES.get()
                     || Build.VERSION.SDK_INT < Build.VERSION_CODES.S
-                    || !Settings.CHAT_BUBBLES.get()) {
+                    || !isBubbleActivityRegistered()) {
                 return actions;
             }
-            Context ctx = Utils.getContext();
-            if (ctx == null || !isBubbleActivityAvailable(ctx)) {
-                return actions;
-            }
-            for (Object item : actions) {
-                if (item == null) {
-                    continue;
-                }
-                String name = item.getClass().getName();
-                if (name.endsWith("$Accept")
-                        || name.endsWith("$Ignore")
-                        || name.endsWith("$ReportSpam")) {
-                    return actions;
+
+            for (Object action : actions) {
+                String name = action.getClass().getName();
+                for (String suffix : CHAT_REQUEST_ACTION_SUFFIXES) {
+                    if (name.endsWith(suffix)) {
+                        return actions;
+                    }
                 }
             }
-            if (marker == null) {
-                marker = newMarker;
+
+            if (bubbleAction == null) {
+                bubbleAction = newBubbleAction;
             }
-            // Return a fresh list so the non-parcelable marker identity is never saved into args.
+
+            // Return a new list so the bubble action is not added to the screen arguments.
             ArrayList updated = new ArrayList(actions.size() + 1);
-            updated.add(marker);
+            updated.add(bubbleAction);
             updated.addAll(actions);
             return updated;
-        } catch (Throwable ex) {
+        } catch (Exception ex) {
             Logger.printException(() -> "addBubbleAction failure", ex);
             return actions;
         }
     }
 
-    @SuppressWarnings("deprecation")
-    private static boolean isBubbleActivityAvailable(Context ctx) {
-        if (bubbleActivityAvailable == null) {
+    private static boolean isBubbleActivityRegistered() {
+        if (bubbleActivityRegistered == null) {
+            Context context = Utils.getContext();
             try {
-                ctx.getPackageManager().getActivityInfo(
-                        new ComponentName(ctx, ChatBubbleActivity.class), 0);
-                bubbleActivityAvailable = Boolean.TRUE;
+                context.getPackageManager().getActivityInfo(
+                        new ComponentName(context, ChatBubbleActivity.class), 0);
+                bubbleActivityRegistered = true;
             } catch (PackageManager.NameNotFoundException ex) {
-                // Root installs mount over the original APK and keep its unmodified manifest.
-                Logger.printInfo(() -> "ChatBubbleActivity is not registered in the manifest", ex);
-                bubbleActivityAvailable = Boolean.FALSE;
+                // Root installs mount over the original apk and keep its unmodified manifest.
+                Logger.printInfo(() -> "Chat bubble activity is not in the manifest", ex);
+                bubbleActivityRegistered = false;
             }
         }
-        return bubbleActivityAvailable;
+        return bubbleActivityRegistered;
     }
 
-    public static boolean isBubbleAction(@Nullable Object type) {
-        return type != null && type == marker;
+    /**
+     * Injection point.
+     */
+    public static boolean isBubbleAction(@Nullable Object action) {
+        return action != null && action == bubbleAction;
     }
 
+    /**
+     * Injection point.
+     *
+     * @return The label of the bubble action, or null if the action is not the bubble action.
+     */
     @Nullable
-    public static String getActionLabel(@Nullable Object type) {
-        try {
-            if (!isBubbleAction(type)) {
-                return null;
-            }
-            return str("morphe_chat_bubbles_action");
-        } catch (Throwable ex) {
-            Logger.printException(() -> "getActionLabel failure", ex);
-            return null;
-        }
+    public static String getActionLabel(@Nullable Object action) {
+        return isBubbleAction(action)
+                ? str("morphe_chat_bubbles_action")
+                : null;
     }
 
-    public static boolean onQuickAction(@Nullable String chatId, @Nullable Object type) {
+    /**
+     * Injection point.
+     *
+     * @return If the action is the bubble action and was handled.
+     */
+    public static boolean onQuickAction(@Nullable String roomId, @Nullable Object action) {
+        if (!isBubbleAction(action)) {
+            return false;
+        }
+
         try {
-            if (!isBubbleAction(type)) {
-                return false;
+            if (roomId == null || roomId.isEmpty() || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+                Utils.showToastShort(str("morphe_chat_bubbles_failed"));
+            } else {
+                showBubble(Utils.getContext(), roomId);
             }
-            openBubble(chatId);
-            return true;
-        } catch (Throwable ex) {
+        } catch (Exception ex) {
             Logger.printException(() -> "onQuickAction failure", ex);
-            return isBubbleAction(type);
+            Utils.showToastShort(str("morphe_chat_bubbles_failed"));
         }
+        return true;
     }
 
+    /**
+     * Injection point.
+     * Closes the bubble when its chat screen is closed.
+     */
     public static void onChatScreenClosed(@Nullable Activity activity) {
         try {
             if (activity instanceof ChatBubbleActivity
@@ -154,152 +186,109 @@ public final class ChatBubblesPatch {
                     && !activity.isChangingConfigurations()) {
                 activity.finish();
             }
-        } catch (Throwable ex) {
+        } catch (Exception ex) {
             Logger.printException(() -> "onChatScreenClosed failure", ex);
         }
     }
 
-    private static void openBubble(@Nullable String roomId) {
-        Context ctx = Utils.getContext();
-        if (ctx == null) {
+    @RequiresApi(Build.VERSION_CODES.S)
+    private static void showBubble(Context context, String roomId) {
+        NotificationManager notificationManager = context.getSystemService(NotificationManager.class);
+        if (!notificationManager.areNotificationsEnabled()) {
+            Utils.showToastShort(str("morphe_chat_bubbles_notifications"));
+            openAppSettings(context, ACTION_APP_NOTIFICATION_SETTINGS);
             return;
         }
-        if (roomId == null || roomId.isEmpty() || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-            Utils.showToastShort(str("morphe_chat_bubbles_failed"));
+
+        final int notificationId = roomId.hashCode();
+        String shortcutId = SHORTCUT_PREFIX + Integer.toHexString(notificationId);
+
+        NotificationChannel channel = new NotificationChannel(
+                CHANNEL_ID, str("morphe_chat_bubbles_channel"), NotificationManager.IMPORTANCE_HIGH);
+        channel.setAllowBubbles(true);
+        notificationManager.createNotificationChannel(channel);
+
+        Icon icon = Icon.createWithResource(context, context.getApplicationInfo().icon);
+        String title = str("morphe_chat_bubbles_conversation_title");
+        Person person = new Person.Builder()
+                .setName(title)
+                .setIcon(icon)
+                .setImportant(true)
+                .build();
+
+        // Bubbles require a long lived conversation shortcut.
+        String encodedRoomId = Uri.encode(roomId);
+        Intent shortcutIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(CHAT_ROOM_URI_PREFIX + encodedRoomId))
+                .setPackage(context.getPackageName());
+        ShortcutInfo shortcut = new ShortcutInfo.Builder(context, shortcutId)
+                .setShortLabel(title)
+                .setLongLived(true)
+                .setPerson(person)
+                .setIcon(icon)
+                .setCategories(Collections.singleton(ShortcutInfo.SHORTCUT_CATEGORY_CONVERSATION))
+                .setIntent(shortcutIntent)
+                .build();
+        context.getSystemService(ShortcutManager.class).pushDynamicShortcut(shortcut);
+
+        if (!canBubble(notificationManager, shortcutId)) {
+            Utils.showToastShort(str("morphe_chat_bubbles_allow"));
+            openAppSettings(context, ACTION_APP_NOTIFICATION_BUBBLE_SETTINGS);
             return;
         }
-        postBubbleNotification(ctx, roomId);
+
+        PendingIntent pendingIntent = PendingIntent.getActivity(
+                context,
+                notificationId,
+                createChatIntent(context, encodedRoomId),
+                // Bubbles require a mutable intent.
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE
+        );
+
+        Notification.BubbleMetadata bubbleMetadata = new Notification.BubbleMetadata.Builder(pendingIntent, icon)
+                .setDesiredHeight(BUBBLE_DESIRED_HEIGHT_DP)
+                .setAutoExpandBubble(true)
+                .setSuppressNotification(true)
+                .build();
+        Notification notification = new Notification.Builder(context, CHANNEL_ID)
+                .setSmallIcon(NOTIFICATION_ICON)
+                .setShortcutId(shortcutId)
+                .setLocusId(new LocusId(shortcutId))
+                .setCategory(Notification.CATEGORY_MESSAGE)
+                .setStyle(new Notification.MessagingStyle(person).setConversationTitle(title))
+                .setContentIntent(pendingIntent)
+                .setBubbleMetadata(bubbleMetadata)
+                .build();
+        notificationManager.notify(notificationId, notification);
     }
 
     @RequiresApi(Build.VERSION_CODES.S)
-    private static void postBubbleNotification(Context ctx, String roomId) {
-        try {
-            NotificationManager nm = ctx.getSystemService(NotificationManager.class);
-            if (nm == null) {
-                Utils.showToastShort(str("morphe_chat_bubbles_failed"));
-                return;
-            }
-            if (!nm.areNotificationsEnabled()) {
-                Utils.showToastShort(str("morphe_chat_bubbles_notifications"));
-                openAppSettings(ctx, ACTION_APP_NOTIFICATION_SETTINGS);
-                return;
-            }
-
-            final int notificationId = roomId.hashCode();
-            String shortcutId = SHORTCUT_PREFIX + Integer.toHexString(notificationId);
-
-            NotificationChannel channel = new NotificationChannel(
-                    CHANNEL_ID, str("morphe_chat_bubbles_channel"), NotificationManager.IMPORTANCE_HIGH);
-            channel.setAllowBubbles(true);
-            nm.createNotificationChannel(channel);
-
-            final int appIconRes = ctx.getApplicationInfo().icon;
-            Icon icon = Icon.createWithResource(ctx, appIconRes);
-            String title = str("morphe_chat_bubbles_conversation_title");
-            Person person = new Person.Builder()
-                    .setName(title)
-                    .setIcon(icon)
-                    .setImportant(true)
-                    .build();
-
-            ShortcutManager shortcutManager = ctx.getSystemService(ShortcutManager.class);
-            if (shortcutManager == null) {
-                Utils.showToastShort(str("morphe_chat_bubbles_failed"));
-                return;
-            }
-            String encodedRoomId = Uri.encode(roomId);
-            Intent shortcutIntent = new Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse(CHAT_ROOM_URI_PREFIX + encodedRoomId))
-                    .setPackage(ctx.getPackageName());
-            ShortcutInfo shortcut = new ShortcutInfo.Builder(ctx, shortcutId)
-                    .setShortLabel(title)
-                    .setLongLived(true)
-                    .setPerson(person)
-                    .setIcon(icon)
-                    .setCategories(Collections.singleton(CONVERSATION_CATEGORY))
-                    .setIntent(shortcutIntent)
-                    .build();
-            shortcutManager.pushDynamicShortcut(shortcut);
-
-            if (!canBubble(nm, shortcutId)) {
-                Utils.showToastShort(str("morphe_chat_bubbles_allow"));
-                openAppSettings(ctx, ACTION_APP_NOTIFICATION_BUBBLE_SETTINGS);
-                return;
-            }
-
-            Intent chatIntent = createChatIntent(ctx, encodedRoomId);
-            if (chatIntent == null) {
-                Utils.showToastShort(str("morphe_chat_bubbles_failed"));
-                return;
-            }
-            final int pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE;
-            PendingIntent pendingIntent =
-                    PendingIntent.getActivity(ctx, notificationId, chatIntent, pendingFlags);
-
-            int smallIcon = ctx.getResources()
-                    .getIdentifier("notification_icon", "drawable", ctx.getPackageName());
-            if (smallIcon == 0) {
-                smallIcon = appIconRes;
-            }
-            Notification.BubbleMetadata bubbleMetadata =
-                    new Notification.BubbleMetadata.Builder(pendingIntent, icon)
-                            .setDesiredHeight(BUBBLE_DESIRED_HEIGHT_DP)
-                            .setAutoExpandBubble(true)
-                            .setSuppressNotification(true)
-                            .build();
-            Notification notification = new Notification.Builder(ctx, CHANNEL_ID)
-                    .setSmallIcon(smallIcon)
-                    .setShortcutId(shortcutId)
-                    .setLocusId(new LocusId(shortcutId))
-                    .setCategory(Notification.CATEGORY_MESSAGE)
-                    .setStyle(new Notification.MessagingStyle(person).setConversationTitle(title))
-                    .setContentIntent(pendingIntent)
-                    .setBubbleMetadata(bubbleMetadata)
-                    .build();
-            nm.notify(notificationId, notification);
-        } catch (Throwable ex) {
-            Logger.printException(() -> "openBubble failure", ex);
-            Utils.showToastShort(str("morphe_chat_bubbles_failed"));
-        }
-    }
-
-    @RequiresApi(Build.VERSION_CODES.S)
-    private static boolean canBubble(NotificationManager nm, String shortcutId) {
-        final int pref = nm.getBubblePreference();
-        if (pref == NotificationManager.BUBBLE_PREFERENCE_ALL) {
+    private static boolean canBubble(NotificationManager notificationManager, String shortcutId) {
+        final int preference = notificationManager.getBubblePreference();
+        if (preference == NotificationManager.BUBBLE_PREFERENCE_ALL) {
             return true;
         }
-        if (pref == NotificationManager.BUBBLE_PREFERENCE_SELECTED) {
-            NotificationChannel conv = nm.getNotificationChannel(CHANNEL_ID, shortcutId);
-            return conv != null && conv.canBubble();
+        if (preference == NotificationManager.BUBBLE_PREFERENCE_SELECTED) {
+            NotificationChannel conversation = notificationManager.getNotificationChannel(CHANNEL_ID, shortcutId);
+            return conversation != null && conversation.canBubble();
         }
         return false;
     }
 
-    @Nullable
-    private static Intent createChatIntent(Context ctx, String encodedRoomId) {
-        Bundle bundle = new Bundle();
-        bundle.putString(EXTRA_ROOM_ID, encodedRoomId);
-        Intent intent = createMatrixChatIntent(ctx, bundle);
-        if (intent == null) {
-            return null;
-        }
+    private static Intent createChatIntent(Context context, String encodedRoomId) {
+        Bundle extras = new Bundle();
+        extras.putString(EXTRA_ROOM_ID, encodedRoomId);
+
+        Intent intent = MatrixDeepLinkModule.matrixChat(context, extras);
         intent.removeFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
-        intent.setClassName(ctx, ChatBubbleActivity.class.getName());
+        intent.setClassName(context, ChatBubbleActivity.class.getName());
         return intent;
     }
 
-    @Nullable
-    private static Intent createMatrixChatIntent(Context context, Bundle args) {
-        return null; // Modified during patching.
-    }
-
-    private static void openAppSettings(Context ctx, String action) {
+    private static void openAppSettings(Context context, String action) {
         Intent intent = new Intent(action)
-                .putExtra(EXTRA_APP_PACKAGE, ctx.getPackageName())
+                .putExtra(EXTRA_APP_PACKAGE, context.getPackageName())
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        ctx.startActivity(intent);
+        context.startActivity(intent);
     }
 }
