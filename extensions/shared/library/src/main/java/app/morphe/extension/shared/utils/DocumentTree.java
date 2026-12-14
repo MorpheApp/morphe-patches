@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.reddit.utils;
+package app.morphe.extension.shared.utils;
 
 import android.content.ContentResolver;
 import android.content.Intent;
@@ -18,9 +18,12 @@ import android.webkit.MimeTypeMap;
 
 import androidx.annotation.Nullable;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Collection;
 import java.util.Locale;
@@ -120,18 +123,84 @@ public final class DocumentTree {
         }
     }
 
-    private static String findOrCreateFolder(ContentResolver resolver, Uri treeUri, String parentId, String name)
+    /**
+     * Releases the permission of a folder that is no longer used.
+     */
+    public static void releasePermission(String tree) {
+        getResolver().releasePersistableUriPermission(Uri.parse(tree),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+    }
+
+    /**
+     * @return The file with the name in the top folder of the tree, or null if there is none.
+     */
+    @Nullable
+    public static Uri findFile(String tree, String name) throws IOException {
+        Uri treeUri = Uri.parse(tree);
+        String documentId = findChild(getResolver(), treeUri, DocumentsContract.getTreeDocumentId(treeUri), name, false);
+        return documentId == null ? null : DocumentsContract.buildDocumentUriUsingTree(treeUri, documentId);
+    }
+
+    /**
+     * @return The file with the name in the top folder of the tree, which is created if there is none.
+     */
+    public static Uri findOrCreateFile(String tree, String name) throws IOException {
+        Uri file = findFile(tree, name);
+        return file != null ? file : createFile(tree, null, name, null);
+    }
+
+    /**
+     * @return The content of the file.
+     */
+    public static String readText(Uri document) throws IOException {
+        try (InputStream input = getResolver().openInputStream(document)) {
+            if (input == null) throw new IOException("Could not open: " + document);
+
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int read;
+            while ((read = input.read(chunk)) != -1) {
+                buffer.write(chunk, 0, read);
+            }
+            return buffer.toString(StandardCharsets.UTF_8.name());
+        }
+    }
+
+    /**
+     * Writes the text to the file, replacing the content the file had.
+     */
+    public static void writeText(Uri document, String text) throws IOException {
+        try (OutputStream output = getResolver().openOutputStream(document, "rwt")) {
+            if (output == null) throw new IOException("Could not open: " + document);
+            output.write(text.getBytes(StandardCharsets.UTF_8));
+        }
+    }
+
+    /**
+     * Documents providers ignore query selections, so the children are compared here.
+     *
+     * @return The document id of the child with the name, or null if there is none.
+     */
+    @Nullable
+    private static String findChild(ContentResolver resolver, Uri treeUri, String parentId, String name, boolean folder)
             throws IOException {
         Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentId);
         try (Cursor cursor = resolver.query(children, new String[]{
                 Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE
         }, null, null, null)) {
             while (cursor != null && cursor.moveToNext()) {
-                if (name.equals(cursor.getString(1)) && Document.MIME_TYPE_DIR.equals(cursor.getString(2))) {
+                if (name.equals(cursor.getString(1)) && folder == Document.MIME_TYPE_DIR.equals(cursor.getString(2))) {
                     return cursor.getString(0);
                 }
             }
         }
+        return null;
+    }
+
+    private static String findOrCreateFolder(ContentResolver resolver, Uri treeUri, String parentId, String name)
+            throws IOException {
+        String existing = findChild(resolver, treeUri, parentId, name, true);
+        if (existing != null) return existing;
 
         Uri folder = DocumentsContract.createDocument(resolver,
                 DocumentsContract.buildDocumentUriUsingTree(treeUri, parentId), Document.MIME_TYPE_DIR, name);

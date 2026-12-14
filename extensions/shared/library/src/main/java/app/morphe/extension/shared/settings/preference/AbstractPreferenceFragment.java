@@ -628,7 +628,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
      * @return The settings text as JSON, or null if the text is not valid JSON.
      */
     @Nullable
-    private static JSONObject parseSettingsText(String settingsText) {
+    public static JSONObject parseSettingsText(String settingsText) {
         // Same parsing as Setting.importFromJSON(), which accepts the text without outer braces.
         String text = settingsText.trim();
         if (text.endsWith(",")) {
