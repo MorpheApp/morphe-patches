@@ -2224,6 +2224,9 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_daily_video_limit_reached_message">Daily video limit reached (%1$s / %2$s)</string>
 
     <!-- misc.debugging.enableDebuggingPatch -->
+    <string name="morphe_debug_render_next_title">RenderNext logging</string>
+    <string name="morphe_debug_render_next_summary">Logs the views, texts and images that RenderNext draws for each layout component. This can help find the inner parts of components that Litho logging does not show</string>
+    <string name="morphe_debug_render_next_user_dialog_message">"Logs the texts drawn on screen, which can include user data such as your channel name and comments"</string>
     <string name="morphe_debug_save_push_notifications_title">Save push notifications</string>
     <string name="morphe_debug_save_push_notifications_summary">Saves received push notifications to a file in the app data. The file can include private information, such as notification texts and channel names</string>
     <string name="morphe_debug_saved_push_notifications_title">Export saved push notifications</string>
