@@ -614,6 +614,8 @@ val hideLayoutComponentsPatch = patch(
         addSpanFilter(SANITIZE_VIDEO_SUBTITLE_FILTER)
         addSpanFilter(SEARCH_LINKS_FILTER)
         hookElement("$KEYWORD_FILTER->onElementLoaded")
+        // The labels of the elements that RenderNext draws are not parts of their own.
+        hookElement("$LAYOUT_COMPONENTS_FILTER->hideVideoLabels")
         hookTreeNodeResult("$COMMENTS_FILTER->hideCommentsFilterBarOptions")
 
         // region hide mix playlists
