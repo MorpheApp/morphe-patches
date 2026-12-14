@@ -111,7 +111,8 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Field path of the badge of the metadata of a video: badge model, view model holder, badge view model.
      */
-    private static final int[] BADGE_VIEW_MODEL_PATH = {194476615, 7, 1147};
+    private static final int BADGE_VIEW_MODEL_FIELD = 1147;
+    private static final int[] BADGE_VIEW_MODEL_PATH = {194476615, 7, BADGE_VIEW_MODEL_FIELD};
     private static final int BADGE_ICON_FIELD = 7;
 
     /**
@@ -154,11 +155,35 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private static final int METADATA_PART_ICON_FIELD = 6;
     private static final int METADATA_PART_ICON_NAME_FIELD = 1;
+
     /**
      * Icon of the view count of the cards, such as 'yt_outline_experimental_play_black_24'.
      * The parts after it in its row are the upload time.
      */
     private static final String VIEW_COUNT_ICON = "_play_";
+
+    /**
+     * Field path of the label badges of the cards (lockup.e) and of the Shorts of the Shorts shelf,
+     * for the elements that RenderNext draws, where the badge is not a part of its own that a filter can hide.
+     * Metadata of a card, its row, badge of the row, badge view model, such as 'Auto-dubbed'.
+     */
+    private static final int METADATA_ROW_BADGE_FIELD = 2;
+    private static final int[] CARD_METADATA_BADGE_PATH = {CONTENT_METADATA_FIELD, METADATA_ROW_FIELD,
+            METADATA_ROW_BADGE_FIELD, BADGE_VIEW_MODEL_FIELD};
+    /**
+     * Bottom overlay of the thumbnail of a card, its badge, thumbnail badge view model,
+     * such as 'Earns commission' and the duration of the video.
+     */
+    private static final int[] CARD_THUMBNAIL_BADGE_PATH = {1214, 4, 1128};
+    /**
+     * Short of the Shorts shelf (shorts_video_cell.e), its data, badge, badge view model, such as 'New'.
+     */
+    private static final int[] SHORTS_CELL_BADGE_PATH = {519005951, 17, 12, BADGE_VIEW_MODEL_FIELD};
+    private static final String SHORTS_CELL_TEMPLATE = "shorts_video_cell.e";
+    /**
+     * Icon of the 'Earns commission' badge of the thumbnail.
+     */
+    private static final String COMMISSION_BADGE_ICON = "_bag_black";
 
     private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
@@ -2011,6 +2036,105 @@ public final class LayoutComponentsFilter extends Filter {
             }
         }
         return labels;
+    }
+
+    /**
+     * Injection point.
+     * Removes the labels from the cards (lockup.e) and from the Shorts of the Shorts shelf. When RenderNext
+     * draws these elements, the labels are not parts of their own that the filters can hide.
+     * The same labels are hidden as when the elements are drawn with Litho.
+     */
+    public static byte[] hideVideoLabels(byte[] bytes) {
+        try {
+            if (!Settings.HIDE_VIDEO_LABELS.get()) {
+                return bytes;
+            }
+
+            final String elementText = FeedVideoCardsPatch.getElementText(bytes);
+            final boolean isCard = elementText.contains(LOCKUP_TEMPLATE);
+            if (!isCard && !elementText.contains(SHORTS_CELL_TEMPLATE)) {
+                return bytes;
+            }
+
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
+            }
+
+            boolean modified = false;
+            if (isCard) {
+                // Only labels with an icon. Badges without an icon, such as 'Featured', are not labels.
+                for (ProtoNode badge : ProtoNode.findMessages(element, CARD_METADATA_BADGE_PATH)) {
+                    String icon = badgeIcon(badge);
+                    if (icon == null || isMembersOnlyBadge(icon)
+                            || !Utils.startsWithAny(icon, "yt_fill_", "yt_outline_")) {
+                        continue;
+                    }
+                    ProtoNode row = removeBadge(badge);
+                    // A row without parts is still laid out as an empty line.
+                    if (row != null && row.children != null && row.children.isEmpty()) {
+                        row.remove();
+                    }
+                    modified = true;
+                }
+
+                for (ProtoNode badge : ProtoNode.findMessages(element, CARD_THUMBNAIL_BADGE_PATH)) {
+                    for (String text : ProtoNode.texts(badge.children)) {
+                        if (text.contains(COMMISSION_BADGE_ICON)) {
+                            removeBadge(badge);
+                            modified = true;
+                            break;
+                        }
+                    }
+                }
+            } else {
+                // Labels of Shorts such as 'New' have no icon, so all badges are hidden except 'Members only'.
+                for (ProtoNode badge : ProtoNode.findMessages(element, SHORTS_CELL_BADGE_PATH)) {
+                    if (!isMembersOnlyBadge(badgeIcon(badge))) {
+                        removeBadge(badge);
+                        modified = true;
+                    }
+                }
+            }
+
+            if (modified) {
+                Logger.printDebug(() -> "Removed video labels");
+                return ProtoNode.write(element);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideVideoLabels failure", ex);
+        }
+
+        return bytes;
+    }
+
+    /**
+     * @return The icon of a badge view model, or null if it has none.
+     */
+    @Nullable
+    private static String badgeIcon(ProtoNode badge) {
+        ProtoNode icon = ProtoNode.field(badge.children, BADGE_ICON_FIELD);
+        return icon != null && icon.isText() ? icon.getText() : null;
+    }
+
+    private static boolean isMembersOnlyBadge(@Nullable String icon) {
+        return icon != null && Utils.startsWithAny(icon, MEMBERS_ONLY_BADGE_ICON, MEMBERS_ONLY_BADGE_LEGACY_ICON);
+    }
+
+    /**
+     * Removes the field that holds the badge view model.
+     *
+     * @return The message the badge was removed from.
+     */
+    @Nullable
+    private static ProtoNode removeBadge(ProtoNode badge) {
+        ProtoNode holder = badge.getParent();
+        if (holder == null) {
+            return null;
+        }
+        ProtoNode parent = holder.getParent();
+        holder.remove();
+        return parent;
     }
 
     /**
