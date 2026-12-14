@@ -32,6 +32,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.utils.LocalQueueSheet;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRoutes;
+import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch.MediaControls;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -83,6 +84,8 @@ public final class LocalQueuePatch {
     @GuardedBy("LOCK")
     private static final Set<String> metadataLoading = new HashSet<>();
     private static volatile long lastAdvanceTime;
+    @Nullable
+    private static volatile String pendingNotificationVideoId;
 
     @Nullable
     private static volatile Runnable changeListener;
@@ -282,6 +285,53 @@ public final class LocalQueuePatch {
     }
 
     /**
+     * Routes notification Next to the head of the Local Queue before YouTube's native queue
+     * handler can consume the action. The queued item remains until that video actually loads.
+     */
+    public static boolean onNotificationNext(MediaControls controls) {
+        if (!isEnabled()) {
+            return false;
+        }
+
+        final String videoId;
+        synchronized (LOCK) {
+            load();
+            if (pendingNotificationVideoId != null) {
+                return true;
+            }
+            if (items.isEmpty()) {
+                return false;
+            }
+            videoId = items.get(0).videoId;
+            pendingNotificationVideoId = videoId;
+        }
+
+        if (Utils.isCurrentlyOnMainThread()) {
+            startNotificationPlayback(videoId);
+        } else {
+            Utils.runOnMainThread(() -> startNotificationPlayback(videoId));
+        }
+        // The queue owns this action now. Never let YouTube advance its unrelated native/mix queue.
+        return true;
+    }
+
+    private static void startNotificationPlayback(String videoId) {
+        try {
+            if (LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false)) {
+                return;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Local Queue notification Next failure", ex);
+        }
+
+        synchronized (LOCK) {
+            if (videoId.equals(pendingNotificationVideoId)) {
+                pendingNotificationVideoId = null;
+            }
+        }
+    }
+
+    /**
      * Injection point.
      *
      * @return If the end of the video was handled by starting the next queued video.
@@ -408,30 +458,27 @@ public final class LocalQueuePatch {
             Item item = take(items, videoId);
             if (item == null) return;
 
+            played.removeIf(playedItem -> playedItem.videoId.equals(item.videoId));
             played.add(item);
-            if (played.size() > MAX_PLAYED_ITEMS) {
+            while (played.size() > MAX_PLAYED_ITEMS) {
                 played.remove(0);
             }
             save();
         }
     }
 
-    /**
-     * Called when the video of a player changes.
-     * A queued video that starts playing is moved to the played videos.
-     */
     public static void onVideoChanged(String videoId) {
-        try {
-            if (!isEnabled()) return;
-
-            // A preview in the feed does not count as playing the video.
-            if (PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL) {
-                moveToPlayed(videoId);
+        synchronized (LOCK) {
+            if (isEnabled()) {
+                if (pendingNotificationVideoId == null || videoId.equals(pendingNotificationVideoId)) {
+                    moveToPlayed(videoId);
+                }
             }
-            notifyChanged();
-        } catch (Exception ex) {
-            Logger.printException(() -> "onVideoChanged failure", ex);
+            if (videoId != null && videoId.equals(pendingNotificationVideoId)) {
+                pendingNotificationVideoId = null;
+            }
         }
+        notifyChanged();
     }
 
     /**
