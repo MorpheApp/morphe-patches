@@ -28,6 +28,10 @@ public class CaptionsInPipPatch {
         return !(Settings.CAPTIONS_IN_PIP.get() && CAPTIONS_OVERLAY.equals(overlayName));
     }
 
+    static boolean shouldHideInPip(String overlayName, boolean pipActive, boolean captionsInPip) {
+        return false;
+    }
+
     /**
      * Injection point. Used by versions before 21.41 that also give overlays the player type.
      *
