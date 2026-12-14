@@ -29,10 +29,11 @@ final class AskMusicData {
     private AskMusicData() {
     }
 
-    record Track(String title, String artist) {
-        /**
-         * @return The search of the song on YouTube Music.
-         */
+    record Track(String title, String artist, String videoId) {
+        Track(String title, String artist) {
+            this(title, artist, "");
+        }
+
         String query() {
             return artist.isEmpty() ? title : title + " " + artist;
         }
@@ -42,14 +43,17 @@ final class AskMusicData {
         }
 
         JSONObject toJson() throws JSONException {
-            return new JSONObject().put("title", title).put("artist", artist);
+            JSONObject json = new JSONObject().put("title", title).put("artist", artist);
+            if (!videoId.isEmpty()) json.put("videoId", videoId);
+            return json;
         }
 
         @Nullable
         static Track fromJson(@Nullable JSONObject json) {
             if (json == null) return null;
             String title = json.optString("title").trim();
-            return title.isEmpty() ? null : new Track(title, json.optString("artist").trim());
+            return title.isEmpty() ? null
+                    : new Track(title, json.optString("artist").trim(), json.optString("videoId").trim());
         }
     }
 
@@ -70,9 +74,6 @@ final class AskMusicData {
     record Question(String question, List<String> options) {
     }
 
-    /**
-     * Lyrics found by the lyrics providers, with their meaning written by the AI.
-     */
     record LyricsCard(String title, String artist, String provider, String lyrics,
                       String meaning, boolean meaningFirst) {
         JSONObject toJson() throws JSONException {
@@ -141,11 +142,6 @@ final class AskMusicData {
         }
     }
 
-    /**
-     * @param image A JPEG image sent with the message as Base64, or null for none.
-     *              Not saved, as it can be large.
-     * @param reply The reply of the AI, or null for a message of the user.
-     */
     record Turn(String text, @Nullable String image, @Nullable Reply reply) {
         boolean isUser() {
             return reply == null;
