@@ -18,12 +18,14 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.discordrpc.DiscordAuth;
 import app.morphe.extension.shared.discordrpc.DiscordLoginActivity;
 import app.morphe.extension.shared.discordrpc.DiscordRpcPatch;
+import app.morphe.extension.shared.discordrpc.DiscordWebViewLogin;
+import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
- * Logs in to Discord with OAuth2 in the browser, and logs out.
+ * Logs in to Discord with OAuth2 in the browser, or in a WebView if root mounted, and logs out.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public class DiscordAccountPreference extends Preference {
@@ -86,7 +88,12 @@ public class DiscordAccountPreference extends Preference {
     @Override
     protected void onClick() {
         if (!DiscordAuth.isLoggedIn()) {
-            DiscordLoginActivity.start(getContext());
+            if (GmsCoreSupportPatch.isPackageNameOriginal()) {
+                // Root mounted, the login activities are not declared in the manifest.
+                DiscordWebViewLogin.show(getContext());
+            } else {
+                DiscordLoginActivity.start(getContext());
+            }
             return;
         }
 
