@@ -2183,7 +2183,10 @@ public class FeedCardLayoutPatch {
 
                         fitShelfHeaders(current);
 
-                        final boolean feed = current.getId() == getFeedId();
+                        // The containers of the inline players are shared by every list. A list that is not shown,
+                        // such as the Home feed below a search, has no card under the player, so it would remove
+                        // the outline that the list that is shown set.
+                        final boolean feed = current.getId() == getFeedId() && current.isShown();
                         if (feed) {
                             // The autoplay of a Short shows the player in a container above the Short, outside
                             // the list, which clips the player with its own rounded background. It has the clip
