@@ -250,6 +250,13 @@ public final class NavigationShortcutHighlight {
         }
     }
 
+    /**
+     * The profile avatar is drawn separately and never represents a shortcut.
+     */
+    public static boolean isProfileSelected(boolean selected) {
+        return isTabSelected(null, selected);
+    }
+
     private static boolean isExpectedScreen(Object screen) {
         if (expectedScreenClasses != null) {
             String className = screen.getClass().getName();
