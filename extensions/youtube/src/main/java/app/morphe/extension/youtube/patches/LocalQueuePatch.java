@@ -294,8 +294,9 @@ public final class LocalQueuePatch {
                 return false;
             }
 
-            next = items.remove(0);
-            save();
+            // The video stays in the queue until it is playing, see onVideoChanged().
+            // In the background the video may not start, and the queue must not be consumed then.
+            next = items.get(0);
         }
 
         lastAdvanceTime = System.currentTimeMillis();
@@ -303,7 +304,7 @@ public final class LocalQueuePatch {
             return startNext(next);
         }
 
-        // The result is not known yet. The video is put back in the queue if it does not start.
+        // The result is not known yet.
         Utils.runOnMainThread(() -> startNext(next));
         return true;
     }
@@ -311,13 +312,8 @@ public final class LocalQueuePatch {
     private static boolean startNext(Item next) {
         final boolean started = startPlayback(next.videoId);
         if (!started) {
-            synchronized (LOCK) {
-                items.add(0, next);
-                save();
-            }
             lastAdvanceTime = 0;
         }
-        notifyChanged();
         return started;
     }
 
