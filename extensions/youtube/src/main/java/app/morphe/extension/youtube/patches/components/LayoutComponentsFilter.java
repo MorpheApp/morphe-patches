@@ -163,8 +163,9 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String VIEW_COUNT_ICON = "_play_";
 
     /**
-     * Field path of the label badges of the cards (lockup.e) and of the Shorts of the Shorts shelf,
-     * for the elements that RenderNext draws, where the badge is not a part of its own that a filter can hide.
+     * Field path of the label badges of the cards (lockup.e), of the videos of the classic layout
+     * (video_lockup_with_attachment.e) and of the Shorts of the Shorts shelf, for the elements that RenderNext
+     * draws, where the badge is not a part of its own that a filter can hide.
      * Metadata of a card, its row, badge of the row, badge view model, such as 'Auto-dubbed'.
      */
     private static final int METADATA_ROW_BADGE_FIELD = 2;
@@ -2142,8 +2143,9 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
-     * Removes the labels from the cards (lockup.e) and from the Shorts of the Shorts shelf. When RenderNext
-     * draws these elements, the labels are not parts of their own that the filters can hide.
+     * Removes the labels from the cards (lockup.e), from the videos of the classic layout
+     * (video_lockup_with_attachment.e), such as the search results, and from the Shorts of the Shorts shelf.
+     * When RenderNext draws these elements, the labels are not parts of their own that the filters can hide.
      * The same labels are hidden as when the elements are drawn with Litho.
      */
     public static byte[] hideVideoLabels(byte[] bytes) {
@@ -2153,8 +2155,9 @@ public final class LayoutComponentsFilter extends Filter {
             }
 
             final String elementText = FeedVideoCardsPatch.getElementText(bytes);
-            final boolean isCard = elementText.contains(LOCKUP_TEMPLATE);
-            if (!isCard && !elementText.contains(SHORTS_CELL_TEMPLATE)) {
+            final boolean isLockup = elementText.contains(LOCKUP_TEMPLATE)
+                    || elementText.contains(VIDEO_LOCKUP_TEMPLATE);
+            if (!isLockup && !elementText.contains(SHORTS_CELL_TEMPLATE)) {
                 return bytes;
             }
 
@@ -2164,7 +2167,7 @@ public final class LayoutComponentsFilter extends Filter {
             }
 
             boolean modified = false;
-            if (isCard) {
+            if (isLockup) {
                 // Only labels with an icon. Badges without an icon, such as 'Featured', are not labels.
                 for (ProtoNode badge : ProtoNode.findMessages(element, CARD_METADATA_BADGE_PATH)) {
                     String icon = badgeIcon(badge);
