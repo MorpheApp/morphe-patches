@@ -598,6 +598,10 @@ public final class FlyoutUtils {
             getAsciiBytes(".ytimg.com/vi_webp/")
     );
     /**
+     * Marks the cards of the new feed layout. They have no description to find the video by.
+     */
+    private static final byte[] LOCKUP_ELEMENT_BYTES = getAsciiBytes("lockup.e");
+    /**
      * The icon names of the Save to playlist item, by preference.
      * The item uses the icon of a playlist or of a bookmark, depending on the app version.
      */
@@ -1953,6 +1957,16 @@ public final class FlyoutUtils {
                     }
                 }
                 parent = parent.getParent();
+            }
+        }
+
+        // A card of the new feed layout has no description. Its buffer is of a single video,
+        // so its first thumbnail is of that video.
+        if (flyoutVideoId.isEmpty() && byteIndexOf(flyoutBuffer, LOCKUP_ELEMENT_BYTES) >= 0) {
+            flyoutVideoId = getFlyoutThumbnailVideoId();
+            if (!flyoutVideoId.isEmpty()) {
+                Logger.printDebug(() -> "Flyout Video ID found by thumbnail: " + flyoutVideoId);
+                flyoutChannelIdRequest = ChannelIdRequest.fetchRequestIfNeeded(flyoutVideoId);
             }
         }
     }
