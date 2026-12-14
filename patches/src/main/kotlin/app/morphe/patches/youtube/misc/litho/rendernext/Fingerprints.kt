@@ -179,6 +179,7 @@ internal object PaintUnitDrawFingerprint : Fingerprint(
  * Draws the background color of a RenderNext node, such as the background of a card.
  */
 internal object BackgroundPaintUnitDrawFingerprint : Fingerprint(
+    interfaces = listOf(PAINT_UNIT_CLASS),
     returnType = "V",
     parameters = listOf("Landroid/graphics/Canvas;"),
     filters = listOf(
@@ -194,8 +195,7 @@ internal object BackgroundPaintUnitDrawFingerprint : Fingerprint(
         )
     ),
     custom = { _, classDef ->
-        classDef.interfaces.contains(PAINT_UNIT_CLASS)
-                && classDef.instanceFields.any { it.type == PAINT_UNIT_OWNER_CLASS }
+        classDef.instanceFields.any { it.type == PAINT_UNIT_OWNER_CLASS }
     }
 )
 
@@ -204,6 +204,7 @@ internal object BackgroundPaintUnitDrawFingerprint : Fingerprint(
  * 21.38+ has two of them, one for the images that are loaded and one for the animated images.
  */
 internal object ImagePaintUnitDrawFingerprint : Fingerprint(
+    interfaces = listOf("Landroid/graphics/drawable/Drawable\$Callback;"),
     returnType = "V",
     parameters = listOf("Landroid/graphics/Canvas;"),
     filters = listOf(
@@ -218,8 +219,7 @@ internal object ImagePaintUnitDrawFingerprint : Fingerprint(
         )
     ),
     custom = { _, classDef ->
-        classDef.interfaces.contains("Landroid/graphics/drawable/Drawable\$Callback;")
-                && classDef.fields.any { it.type == "Landroid/widget/ImageView\$ScaleType;" }
+        classDef.fields.any { it.type == $$"Landroid/widget/ImageView$ScaleType;" }
     }
 )
 
@@ -248,22 +248,22 @@ internal object ImageSourceIconFingerprint : Fingerprint(
  * Lays out a RenderNext view group: the root view of an element, or a node view group in it.
  */
 internal object PaintUnitOwnerLayoutFingerprint : Fingerprint(
+    superclass = "Landroid/view/ViewGroup;",
     interfaces = listOf(PAINT_UNIT_OWNER_CLASS),
     name = "onLayout",
     returnType = "V",
-    parameters = listOf("Z", "I", "I", "I", "I"),
-    custom = { _, classDef -> classDef.superclass == "Landroid/view/ViewGroup;" }
+    parameters = listOf("Z", "I", "I", "I", "I")
 )
 
 /**
  * Dispatches the touches of a RenderNext view group: the root view of an element, or a node view group in it.
  */
 internal object PaintUnitOwnerTouchFingerprint : Fingerprint(
+    superclass = "Landroid/view/ViewGroup;",
     interfaces = listOf(PAINT_UNIT_OWNER_CLASS),
     name = "dispatchTouchEvent",
     returnType = "Z",
-    parameters = listOf("Landroid/view/MotionEvent;"),
-    custom = { _, classDef -> classDef.superclass == "Landroid/view/ViewGroup;" }
+    parameters = listOf("Landroid/view/MotionEvent;")
 )
 
 private const val ELEMENTS_PACKAGE = "Lcom/google/android/libraries/multiplatform/elements"
