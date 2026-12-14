@@ -783,7 +783,10 @@ final class AskMusicStudioDialog {
             TextView bubble = text(context, turn.text(), TEXT, 15, false);
             bubble.setPadding(Dim.dp16, Dim.dp12, Dim.dp16, Dim.dp12);
             bubble.setBackground(rounded(0xFF201830, 18, 0xFF5B21B6));
-            bubble.setTextIsSelectable(true);
+            bubble.setOnLongClickListener(v -> {
+                Utils.setClipboard(turn.text());
+                return true;
+            });
             chatLayout.addView(bubble, matchWidth(6, 12));
             scrollToEnd();
             return;
@@ -792,7 +795,10 @@ final class AskMusicStudioDialog {
         if (!reply.message().isEmpty()) {
             TextView message = text(context, reply.message(), TEXT_SOFT, 15, false);
             message.setLineSpacing(0, 1.25f);
-            message.setTextIsSelectable(true);
+            message.setOnLongClickListener(v -> {
+                Utils.setClipboard(reply.message());
+                return true;
+            });
             chatLayout.addView(message, matchWidth(0, 8));
         }
 
@@ -804,7 +810,7 @@ final class AskMusicStudioDialog {
             memory.setEllipsize(TextUtils.TruncateAt.END);
             memory.setOnClickListener(v -> AskMusicPanelDialogs.showMemory(context, this::onMemoryChanged));
             LinearLayout.LayoutParams memoryParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             memoryParams.bottomMargin = Dim.dp10;
             chatLayout.addView(memory, memoryParams);
         }
