@@ -14,26 +14,13 @@
                 android:pivotY="12">
                 <path
                     android:fillColor="@android:color/transparent"
-                    android:strokeAlpha="0.75"
                     android:strokeColor="@android:color/white"
-                    android:strokeLineCap="round"
                     android:strokeLineJoin="round"
-                    android:strokeWidth="2.0"
-                    android:pathData="M12,3.2C7.8,3.2 4.4,6.6 4.4,10.8v8.0c0,0.56 0.64,0.88 1.08,0.54L7.5,17.8c0.33,-0.26 0.8,-0.26 1.13,0l1.8,1.42c0.33,0.26 0.8,0.26 1.14,0l1.8,-1.42c0.33,-0.26 0.8,-0.26 1.13,0l2.02,1.54c0.44,0.34 1.08,0.02 1.08,-0.54v-8.0C19.6,6.6 16.2,3.2 12,3.2z" />
+                    android:strokeWidth="2"
+                    android:pathData="M4.5,11a7.5,7.5 0 0,1 15,0v9.5l-2.5,-2l-2.5,2l-2.5,-2l-2.5,2l-2.5,-2l-2.5,2z" />
                 <path
-                    android:fillColor="@android:color/transparent"
-                    android:strokeAlpha="0.75"
-                    android:strokeColor="@android:color/white"
-                    android:strokeLineCap="round"
-                    android:strokeWidth="1.75"
-                    android:pathData="M8.5,11.2c0.45,0.6 1.35,0.6 1.8,0M13.7,11.2c0.45,0.6 1.35,0.6 1.8,0" />
-                <path
-                    android:fillColor="@android:color/transparent"
-                    android:strokeAlpha="0.92"
-                    android:strokeColor="@android:color/white"
-                    android:strokeLineCap="round"
-                    android:strokeWidth="2.1"
-                    android:pathData="M3.5,20.5L20.5,3.5" />
+                    android:fillColor="@android:color/white"
+                    android:pathData="M8.15,11a1.35,1.35 0 1,0 2.7,0a1.35,1.35 0 1,0 -2.7,0zM13.15,11a1.35,1.35 0 1,0 2.7,0a1.35,1.35 0 1,0 -2.7,0z" />
             </group>
         </vector>
     </aapt:attr>
