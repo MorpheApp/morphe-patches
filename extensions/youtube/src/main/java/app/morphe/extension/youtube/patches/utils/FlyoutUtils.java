@@ -43,8 +43,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
@@ -56,6 +58,8 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.BaseVideoInformation;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.VideoEffectsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.LithoFilterPatch.LithoLogging;
@@ -63,9 +67,15 @@ import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.GridVideoModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModelHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoThumbnail;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextData;
+import app.morphe.extension.youtube.innertube.WatchProgress;
 import app.morphe.extension.youtube.patches.AddToQueuePatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
@@ -81,6 +91,7 @@ import app.morphe.extension.youtube.patches.VideoDelayPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CopyTranscriptPatch;
 import app.morphe.extension.youtube.patches.components.PlayerFlyoutMenuComponentsFilter;
+import app.morphe.extension.youtube.patches.dearrow.DeArrowTitleIcon;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
 import app.morphe.extension.youtube.patches.onthego.OnTheGoPatch;
 import app.morphe.extension.youtube.patches.playback.speed.ShortsPlaybackSpeedFlyoutPatch;
@@ -590,10 +601,6 @@ public final class FlyoutUtils {
 
     private static final byte[] PLAYLIST_ID_PREFIX_BYTES =
             getAsciiBytes("playlist?list=");
-    private static final List<byte[]> VIDEO_ID_PREFIXES_BYTES = List.of(
-            getAsciiBytes(".ytimg.com/vi/"),
-            getAsciiBytes("youtube.com/watch?v=")
-    );
     /**
      * Thumbnail urls of a video. Some thumbnails are webp images, such as the
      * thumbnails of videos saved from the recommended downloads.
@@ -602,19 +609,6 @@ public final class FlyoutUtils {
             getAsciiBytes(".ytimg.com/vi/"),
             getAsciiBytes(".ytimg.com/vi_webp/")
     );
-    /**
-     * Template of the cards of the new feed layout. They have no description to find the video by.
-     */
-    private static final byte[] LOCKUP_ELEMENT_BYTES = getAsciiBytes("lockup.e");
-    /**
-     * Template of the classic cards, drawn by RenderNext when they have no description either.
-     */
-    private static final byte[] CLASSIC_LOCKUP_ELEMENT_BYTES = getAsciiBytes("video_lockup_with_attachment.e");
-    /**
-     * Content type of a card of the new feed layout that is a video,
-     * and not a playlist, a mix or a Short.
-     */
-    private static final int LOCKUP_CONTENT_TYPE_VIDEO = 1;
     /**
      * The icon names of the Save to playlist item, by preference.
      * The item uses the icon of a playlist or of a bookmark, depending on the app version.
@@ -1890,7 +1884,8 @@ public final class FlyoutUtils {
                     (View) map.get("com.google.android.libraries.youtube.rendering.elements.sender_view")
             );
             extractFlyoutIdFromObject(
-                    map.get("com.google.android.libraries.youtube.innertube.endpoint.tag")
+                    map.get("com.google.android.libraries.youtube.innertube.endpoint.tag"),
+                    true
             );
             FeedVideoActionsPatch.onFlyoutSender(senderViewRef.get());
         } catch (Exception ex) {
@@ -1902,19 +1897,37 @@ public final class FlyoutUtils {
      * Injection point.
      */
     public static void extractFlyoutIdFromObject(@Nullable Object bufferObject) {
-        byte[] flyoutBuffer = bufferObject instanceof ProtocolBufferFieldInterface bufferInterface
-                && !(bufferObject instanceof FlyoutMenuVideoIdInterface)
-                ? bufferInterface.patch_getBuffer()
-                : null;
+        senderViewRef = new WeakReference<>(null);
+        extractFlyoutIdFromObject(bufferObject, false);
+    }
+
+    private static void extractFlyoutIdFromObject(@Nullable Object bufferObject, boolean fromElementsMap) {
+        View senderView = fromElementsMap ? senderViewRef.get() : null;
+        byte[] resolvedBuffer = null;
+        if (!(bufferObject instanceof FlyoutMenuVideoIdInterface)) {
+            if (bufferObject instanceof ProtocolBufferFieldInterface bufferInterface) {
+                resolvedBuffer = bufferInterface.patch_getBuffer();
+            }
+            if (resolvedBuffer == null && senderView != null) {
+                resolvedBuffer = findRenderNextRootElement(senderView);
+            }
+        }
+        byte[] flyoutBuffer = resolvedBuffer;
         FlyoutUtils.flyoutBuffer = flyoutBuffer;
+        ElementVideo.Resolution bufferResolution = ElementVideo.resolve(flyoutBuffer);
         // Set before the queue reads the source. A Short has no duration badge,
         // so the queue would otherwise treat its card as a playlist.
-        isShortFlyout = flyoutBuffer != null && byteIndexesOf(flyoutBuffer, SHORTS_VIDEO_ELEMENT_BYTES).size() == 1;
+        isShortFlyout = flyoutBuffer != null
+                && (bufferResolution.shortVideo()
+                || byteIndexesOf(flyoutBuffer, SHORTS_VIDEO_ELEMENT_BYTES).size() == 1);
         isVideoFlyoutWithoutSaveItem = flyoutBuffer != null
                 && (isShortFlyout || byteIndexOf(flyoutBuffer, WATCH_RELATED_MENU_BYTES) >= 0)
                 && byteIndexOf(flyoutBuffer, ADD_TO_PLAYLIST_COMMAND_BYTES) < 0;
         if (AddToQueuePatch.isPatchIncluded() && AddToQueuePatch.isNativeQueueEnabled()) {
-            nativeQueuePlaylistSource = QueueFlyoutActions.playlistSource(bufferObject, senderViewRef.get());
+            Object playlistBufferSource = bufferObject != null || flyoutBuffer == null
+                    ? bufferObject
+                    : (ProtocolBufferFieldInterface) () -> flyoutBuffer;
+            nativeQueuePlaylistSource = QueueFlyoutActions.playlistSource(playlistBufferSource, senderView);
         }
         Logger.printDebug(() -> "Flyout buffer class: " + ((bufferObject == null)
                 ? null : bufferObject.getClass()));
@@ -1946,14 +1959,24 @@ public final class FlyoutUtils {
 
         setFlyoutPlaylistId(flyoutBuffer);
 
-        View senderView = senderViewRef.get();
+        final boolean nonVideoFlyout = bufferResolution.nonVideo()
+                || !getFlyoutPlaylistIdOfMenu().isEmpty()
+                || isNativeQueuePlaylistMenu();
+        if (!nonVideoFlyout && !bufferResolution.videoId().isEmpty()) {
+            flyoutVideoId = bufferResolution.videoId();
+            Logger.printDebug(() -> "Flyout Video ID found in card: " + flyoutVideoId);
+            flyoutChannelIdRequest = ChannelIdRequest.fetchRequestIfNeeded(flyoutVideoId);
+            return;
+        }
+
         Logger.printDebug(() -> "Flyout sender view object: " + (senderView != null));
-        if (senderView != null) {
+        if (senderView != null && !nonVideoFlyout) {
             // Long pressing an item, such as a Short in the Shorts tab of a channel, sends the flyout
             // from the item itself, which has the description. The item is still pressed, unlike
             // a button of the item that opens the flyout when released.
             ViewParent parent = senderView instanceof ViewGroup senderViewGroup
-                    && senderView.isPressed() && senderView.getContentDescription() != null
+                    && senderView.isPressed()
+                    && (senderView.getContentDescription() != null || ElementHostsPatch.isRenderNextView(senderViewGroup))
                     ? senderViewGroup
                     : senderView.getParent();
             int parentCount = 0;
@@ -1970,7 +1993,7 @@ public final class FlyoutUtils {
 
                 if (parent instanceof ViewGroup viewGroupParent) {
                     CharSequence description = viewGroupParent.getContentDescription();
-                    boolean descriptionNull = description == null;
+                    final boolean descriptionNull = description == null;
 
                     Logger.printDebug(() -> "Flyout viewGroupParent description is null: " +
                             descriptionNull
@@ -1991,140 +2014,435 @@ public final class FlyoutUtils {
                         if (!flyoutVideoId.isEmpty()) {
                             flyoutChannelIdRequest = ChannelIdRequest.fetchRequestIfNeeded(flyoutVideoId);
                         }
+                    } else if (flyoutVideoId.isEmpty() && isRenderNextCardBoundary(viewGroupParent)) {
+                        // RenderNext keeps accessibility labels in native code, so resolve from
+                        // the tapped card's root element or its drawn texts.
+                        byte[] cardElement = ElementHostsPatch.getRootViewElement(viewGroupParent);
+                        if (cardElement != null && cardElement != flyoutBuffer) {
+                            ElementVideo.Resolution cardResolution = ElementVideo.resolve(cardElement);
+                            if (cardResolution.nonVideo()) {
+                                break;
+                            }
+                            if (cardResolution.shortVideo()) {
+                                isShortFlyout = true;
+                            }
+                            if (!cardResolution.videoId().isEmpty()) {
+                                flyoutVideoId = cardResolution.videoId();
+                            } else if (!cardResolution.accessibilityText().isEmpty()) {
+                                setFlyoutVideoId(flyoutBuffer, cardResolution.accessibilityText());
+                            }
+                        }
+                        if (flyoutVideoId.isEmpty()) {
+                            setFlyoutVideoIdFromRenderNextView(flyoutBuffer, viewGroupParent);
+                        }
+                        if (!flyoutVideoId.isEmpty()) {
+                            Logger.printDebug(() -> "Flyout RenderNext Video ID found: " + flyoutVideoId);
+                            flyoutChannelIdRequest = ChannelIdRequest.fetchRequestIfNeeded(flyoutVideoId);
+                            break;
+                        }
                     }
                 }
                 parent = parent.getParent();
             }
         }
+    }
 
-        if (flyoutVideoId.isEmpty()) {
-            flyoutVideoId = getLockupVideoId(flyoutBuffer);
+    @Nullable
+    private static byte[] findRenderNextRootElement(View senderView) {
+        View current = senderView;
+        while (current != null && !current.toString().contains("results")) {
+            View root = ElementHostsPatch.getRootView(current);
+            if (root != null) {
+                byte[] element = ElementHostsPatch.getRootViewElement(root);
+                if (element != null) {
+                    return element;
+                }
+                current = root;
+            }
+            current = current.getParent() instanceof View parentView ? parentView : null;
+        }
+        return null;
+    }
+
+    /**
+     * @return If {@code group} is the outermost RenderNext view of a single tapped card,
+     *         below any horizontal shelf list or multi-column row.
+     */
+    private static boolean isRenderNextCardBoundary(ViewGroup group) {
+        if (!ElementHostsPatch.isRenderNextView(group)
+                || Utils.getChildView(group, true, FeedVideoCardsPatch::isHorizontalList) != null) {
+            return false;
+        }
+        if (!(group.getParent() instanceof ViewGroup parentGroup)
+                || !ElementHostsPatch.isRenderNextView(parentGroup)
+                || Utils.getChildView(parentGroup, true, FeedVideoCardsPatch::isHorizontalList) != null) {
+            return true;
+        }
+        return group.getWidth() >= parentGroup.getWidth() / 4
+                && parentGroup.getWidth() >= group.getWidth() * 2
+                && group.getHeight() > parentGroup.getHeight() / 2
+                && hasRenderNextTitleCandidate(group);
+    }
+
+    private static boolean hasRenderNextTitleCandidate(ViewGroup group) {
+        List<String> titles = new ArrayList<>();
+        collectRenderNextTextCandidates(group, titles, null);
+        return !titles.isEmpty();
+    }
+
+    private static void setFlyoutVideoIdFromRenderNextView(byte[] buffer, ViewGroup group) {
+        List<String> titles = new ArrayList<>();
+        List<String> metadata = new ArrayList<>();
+        collectRenderNextTextCandidates(group, titles, metadata);
+        for (String candidate : titles) {
+            setFlyoutVideoId(buffer, candidate);
             if (!flyoutVideoId.isEmpty()) {
-                Logger.printDebug(() -> "Flyout Video ID found in card: " + flyoutVideoId);
-                flyoutChannelIdRequest = ChannelIdRequest.fetchRequestIfNeeded(flyoutVideoId);
+                return;
+            }
+        }
+        for (String candidate : metadata) {
+            setFlyoutVideoId(buffer, candidate);
+            if (!flyoutVideoId.isEmpty()) {
+                return;
             }
         }
     }
 
-    /**
-     * The cards of the new feed layout have no description to find the video by,
-     * and the buffer of their menu is the element of the card. The classic cards
-     * have no description either when RenderNext draws them, and their element
-     * has no lockup model, so the lockup check alone misses them.
-     *
-     * @return The video of the card, or an empty string if the buffer is not of the card
-     *         of a video, such as the card of a playlist or a mix.
-     */
-    private static String getLockupVideoId(byte[] buffer) {
-        if (byteIndexOf(buffer, LOCKUP_ELEMENT_BYTES) < 0
-                && byteIndexOf(buffer, CLASSIC_LOCKUP_ELEMENT_BYTES) < 0) {
-            return "";
+    private static void collectRenderNextTextCandidates(View view, List<String> titles,
+                                                        @Nullable List<String> metadata) {
+        for (CharSequence text : ElementHostsPatch.getTexts(view)) {
+            if (text == null) {
+                continue;
+            }
+            String candidate = DeArrowTitleIcon.removeIcon(text).toString().trim();
+            if (candidate.isEmpty() || FeedVideoCardsPatch.isVideoBadgeText(candidate)
+                    || !ElementVideo.hasLettersOrDigits(candidate)) {
+                continue;
+            }
+            if (candidate.indexOf('\u2022') < 0 && candidate.indexOf('\u00B7') < 0) {
+                titles.add(candidate);
+            } else if (metadata != null) {
+                metadata.add(candidate);
+            }
         }
-        try {
-            ElementModel model = Element.parseFrom(buffer).getType().getComponentType().getModel();
-            if (model.hasLockupModel()) {
-                LockupViewModel card = model.getLockupModel().getViewModel().getLockupViewModel();
-                return card.getContentType() == LOCKUP_CONTENT_TYPE_VIDEO ? card.getContentId() : "";
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() == View.VISIBLE && !FeedVideoCardsPatch.isHorizontalList(child)) {
+                    collectRenderNextTextCandidates(child, titles, metadata);
+                }
             }
-            if (!model.hasVideoWithContextModel()) {
-                return "";
-            }
-
-            var thumbnail = model.getVideoWithContextModel().getData().getVideoData().getThumbnail();
-            // Playlists and mixes link their first video, so their thumbnail is not the card's video.
-            // A single classic card's buffer has no other video thumbnail, unlike a shelf.
-            if (thumbnail.getIsPlaylist() || thumbnail.getIsMix() || !thumbnail.getVideoCountText().isEmpty()) {
-                return "";
-            }
-            return getFlyoutThumbnailVideoId();
-        } catch (InvalidProtocolBufferException ex) {
-            Logger.printDebug(() -> "Flyout buffer is not an element", ex);
-            return "";
         }
     }
 
     public static void setFlyoutVideoId(byte[] buffer, String rawDescription) {
-        if (buffer == null || rawDescription == null || rawDescription.isEmpty()) {
-            return;
+        String videoId = ElementVideo.findAfterTitle(buffer, rawDescription);
+        if (!videoId.isEmpty()) {
+            flyoutVideoId = videoId;
+            Logger.printDebug(() -> "Flyout Video ID found: " + flyoutVideoId);
+        }
+    }
+
+    /**
+     * Resolves video IDs from single-item Element buffers and shelf buffers without requiring
+     * Android view or resource initialization.
+     */
+    static final class ElementVideo {
+        record Resolution(String videoId, String accessibilityText, boolean shortVideo, boolean nonVideo) {
+            static final Resolution UNKNOWN = new Resolution("", "", false, false);
+            static final Resolution NON_VIDEO = new Resolution("", "", false, true);
         }
 
-        String cleanDescription = rawDescription.replaceAll(
-                "[^\\p{L}\\p{N}\\p{M}]",
-                " "
-        );
-        String[] tokens = cleanDescription.split("\\s+");
+        private static final int LOCKUP_CONTENT_TYPE_VIDEO = 1;
+        private static final int LOCKUP_CONTENT_TYPE_SHORT = 3;
+        private static final int WATCH_ENDPOINT = 48687757;
+        private static final int REEL_WATCH_ENDPOINT = 139608561;
 
-        List<String> words = new ArrayList<>();
-        for (String token : tokens) {
-            String trimmed = token.trim();
-            if (!trimmed.isEmpty()) {
-                words.add(trimmed);
+        private static final String SHORTS_ITEM_PREFIX = "shorts-shelf-item-";
+        private static final String[] THUMBNAIL_PREFIXES = {
+                ".ytimg.com/vi/",
+                ".ytimg.com/vi_webp/",
+        };
+        private static final String[] VIDEO_ID_PREFIXES = {
+                ".ytimg.com/vi/",
+                ".ytimg.com/vi_webp/",
+                "youtube.com/watch?v=",
+                SHORTS_ITEM_PREFIX,
+        };
+
+        static Resolution resolve(@Nullable byte[] buffer) {
+            if (buffer == null || buffer.length == 0) {
+                return Resolution.UNKNOWN;
             }
+            String rawText = new String(buffer, StandardCharsets.ISO_8859_1);
+            if (rawText.contains("posts_lockup") || rawText.contains("FEpost_home")) {
+                return Resolution.NON_VIDEO;
+            }
+            try {
+                Element element = Element.parseFrom(buffer);
+                if (!element.hasType() || !element.getType().hasComponentType()) {
+                    return Resolution.UNKNOWN;
+                }
+                ComponentType componentType = element.getType().getComponentType();
+                String template = componentType.getTemplateConfig().getUriTemplateConfig().getUri();
+                if (template.isEmpty()) {
+                    template = element.getProperties().getIdentifierProperties().getIdentifier();
+                }
+                if (template.contains("post") || template.contains("comment")) {
+                    return Resolution.NON_VIDEO;
+                }
+
+                ElementModel model = componentType.getModel();
+                if (model.hasLockupModel()) {
+                    LockupViewModelHolder holder = model.getLockupModel().getViewModel();
+                    if (!holder.hasLockupViewModel()) {
+                        return Resolution.NON_VIDEO;
+                    }
+                    LockupViewModel card = holder.getLockupViewModel();
+                    final int contentType = card.getContentType();
+                    String contentId = card.getContentId();
+                    if (card.getContentImage().hasCollectionThumbnailViewModel()
+                            || (contentType != LOCKUP_CONTENT_TYPE_VIDEO
+                            && contentType != LOCKUP_CONTENT_TYPE_SHORT)
+                            || (!contentId.isEmpty() && !BaseVideoInformation.isVideoId(contentId))) {
+                        return Resolution.NON_VIDEO;
+                    }
+                    String videoId = !contentId.isEmpty() ? contentId : findSingleVideoId(buffer, rawText);
+                    String label = card.getRendererContext().getAccessibilityContext().getLabel();
+                    return new Resolution(videoId, label, contentType == LOCKUP_CONTENT_TYPE_SHORT, false);
+                }
+
+                if (model.hasVideoWithContextModel()) {
+                    VideoWithContextData data = model.getVideoWithContextModel().getData();
+                    VideoThumbnail thumbnail = data.getVideoData().getThumbnail();
+                    if (thumbnail.getIsPlaylist() || thumbnail.getIsMix()
+                            || !thumbnail.getVideoCountText().isEmpty()
+                            || data.getCollectionStack() != 0) {
+                        return Resolution.NON_VIDEO;
+                    }
+                    String videoId = findSingleEndpointVideoId(data.getOnTap().toByteArray());
+                    if (videoId.isEmpty()) {
+                        String thumbText = new String(thumbnail.getImage().toByteArray(), StandardCharsets.ISO_8859_1);
+                        videoId = findSinglePrefixedVideoId(thumbText, THUMBNAIL_PREFIXES);
+                    }
+                    if (videoId.isEmpty()) {
+                        videoId = findSingleVideoId(buffer, rawText);
+                    }
+                    return new Resolution(videoId, data.getAccessibilityText(), false, false);
+                }
+
+                if (model.hasShortsVideoCellModel() || model.hasShortsPivotItemModel()) {
+                    String label = model.hasShortsVideoCellModel()
+                            ? model.getShortsVideoCellModel().getData().getAccessibilityText()
+                            : model.getShortsPivotItemModel().getData().getAccessibilityText();
+                    String videoId = findSinglePrefixedVideoId(rawText, new String[]{SHORTS_ITEM_PREFIX});
+                    if (videoId.isEmpty()) {
+                        videoId = findSingleVideoId(buffer, rawText);
+                    }
+                    return new Resolution(videoId, label, true, false);
+                }
+
+                if (model.hasGridVideoModel()) {
+                    GridVideoModel grid = model.getGridVideoModel();
+                    WatchProgress.VideoThumbnail watchThumbnail = WatchProgress.Element.parseFrom(buffer)
+                            .getType().getComponentType().getModel().getGridVideoModel()
+                            .getData().getThumbnail();
+                    if (!grid.getData().getThumbnail().getCollectionCountText().isEmpty()
+                            || watchThumbnail.getIsPlaylist()
+                            || watchThumbnail.getIsMix()
+                            || (template.contains("grid_video.e") && !template.contains("grid_video_wrapper.e"))) {
+                        return Resolution.NON_VIDEO;
+                    }
+                    return new Resolution(findSingleVideoId(buffer, rawText), grid.getAccessibilityText(), false, false);
+                }
+
+                if (model.hasCompactPlaylistModel()
+                        || model.hasVideoActionBarModel()
+                        || model.hasCompactChannelBarModel()
+                        || model.hasQuickActionsModel()
+                        || model.hasShelfHeaderModel()) {
+                    return Resolution.NON_VIDEO;
+                }
+
+                if (model.hasShortsShelfModel()) {
+                    return new Resolution("", "", true, false);
+                }
+
+                if (model.hasHorizontalShelfModel()) {
+                    return Resolution.UNKNOWN;
+                }
+
+                WatchProgress.ElementModel watchModel = WatchProgress.Element.parseFrom(buffer)
+                        .getType().getComponentType().getModel();
+                if (watchModel.hasCompactVideoModel()) {
+                    WatchProgress.VideoThumbnail thumbnail = watchModel.getCompactVideoModel()
+                            .getData().getVideoData().getThumbnail();
+                    if (thumbnail.getIsPlaylist() || thumbnail.getIsMix()) {
+                        return Resolution.NON_VIDEO;
+                    }
+                    return new Resolution(findSingleVideoId(buffer, rawText), "", false, false);
+                }
+            } catch (InvalidProtocolBufferException ex) {
+                Logger.printDebug(() -> "Flyout buffer is not an element", ex);
+            }
+            return Resolution.UNKNOWN;
         }
 
-        int targetWordCount = Math.min(words.size(), 3);
-        if (targetWordCount == 0) {
-            return;
-        }
+        static String findAfterTitle(@Nullable byte[] buffer, @Nullable String rawDescription) {
+            if (buffer == null || rawDescription == null || rawDescription.isEmpty()) {
+                return "";
+            }
 
-        byte[][] wordsBytes = new byte[targetWordCount][];
-        for (int i = 0; i < targetWordCount; i++) {
-            wordsBytes[i] = words.get(i).getBytes(StandardCharsets.UTF_8);
-        }
+            String cleanDescription = rawDescription.replaceAll("[^\\p{L}\\p{N}\\p{M}]", " ");
+            String[] tokens = cleanDescription.split("\\s+");
 
-        int byteTitleStartIndex = -1;
-        byte[] firstWordBytes = wordsBytes[0];
-        int fromIndex = 0;
+            List<String> words = new ArrayList<>();
+            for (String token : tokens) {
+                String trimmed = token.trim();
+                if (!trimmed.isEmpty()) {
+                    words.add(trimmed);
+                }
+            }
 
-        while ((fromIndex = byteIndexOf(buffer, firstWordBytes, fromIndex)) != -1) {
-            int candidateStart = fromIndex;
-            int currentPos = candidateStart + firstWordBytes.length;
-            boolean fullMatch = true;
+            final int targetWordCount = Math.min(words.size(), 3);
+            if (targetWordCount == 0) {
+                return "";
+            }
 
-            for (int i = 1; i < wordsBytes.length; i++) {
-                byte[] nextWordBytes = wordsBytes[i];
-                int nextWordIndex = byteIndexOf(buffer, nextWordBytes, currentPos);
+            String rawText = new String(buffer, StandardCharsets.ISO_8859_1);
+            String[] wordNeedles = new String[targetWordCount];
+            for (int i = 0; i < targetWordCount; i++) {
+                wordNeedles[i] = new String(words.get(i).getBytes(StandardCharsets.UTF_8), StandardCharsets.ISO_8859_1);
+            }
 
-                if (nextWordIndex != -1 && (nextWordIndex - currentPos) <= 30) {
-                    currentPos = nextWordIndex + nextWordBytes.length;
-                } else {
-                    fullMatch = false;
+            int titleStartIndex = -1;
+            String firstWord = wordNeedles[0];
+            int fromIndex = 0;
+            while ((fromIndex = rawText.indexOf(firstWord, fromIndex)) != -1) {
+                final int candidateStart = fromIndex;
+                int currentPos = candidateStart + firstWord.length();
+                boolean fullMatch = true;
+
+                for (int i = 1; i < wordNeedles.length; i++) {
+                    String nextWord = wordNeedles[i];
+                    final int nextWordIndex = rawText.indexOf(nextWord, currentPos);
+                    if (nextWordIndex != -1 && (nextWordIndex - currentPos) <= 30) {
+                        currentPos = nextWordIndex + nextWord.length();
+                    } else {
+                        fullMatch = false;
+                        break;
+                    }
+                }
+
+                if (fullMatch) {
+                    titleStartIndex = candidateStart;
                     break;
                 }
+                fromIndex++;
             }
 
-            if (fullMatch) {
-                byteTitleStartIndex = candidateStart;
-                break;
+            if (titleStartIndex == -1) {
+                return "";
             }
 
-            fromIndex++;
-        }
-
-        if (byteTitleStartIndex == -1) {
-            return;
-        }
-
-        for (byte[] VIDEO_ID_PREFIX_BYTES : VIDEO_ID_PREFIXES_BYTES) {
-            int index = byteIndexOf(buffer, VIDEO_ID_PREFIX_BYTES, byteTitleStartIndex);
-
-            if (index >= 0) {
-                final int videoIdStart = index + VIDEO_ID_PREFIX_BYTES.length;
-                final int videoIdEnd = videoIdStart + VideoInformation.VIDEO_ID_LENGTH;
-                if (videoIdEnd <= buffer.length) {
-                    flyoutVideoId = new String(
-                            buffer,
-                            videoIdStart,
-                            VideoInformation.VIDEO_ID_LENGTH,
-                            StandardCharsets.US_ASCII
-                    );
-
-                    Logger.printDebug(() -> "Flyout Video ID found: " +
-                            flyoutVideoId
-                    );
+            int earliestIndex = -1;
+            String earliestVideoId = "";
+            for (String prefix : VIDEO_ID_PREFIXES) {
+                int searchFrom = titleStartIndex;
+                while ((searchFrom = rawText.indexOf(prefix, searchFrom)) != -1) {
+                    final int idStart = searchFrom + prefix.length();
+                    final int idEnd = idStart + BaseVideoInformation.VIDEO_ID_LENGTH;
+                    if (idEnd <= rawText.length()) {
+                        String candidate = rawText.substring(idStart, idEnd);
+                        if (BaseVideoInformation.isVideoId(candidate)) {
+                            if (earliestIndex < 0 || searchFrom < earliestIndex) {
+                                earliestIndex = searchFrom;
+                                earliestVideoId = candidate;
+                            }
+                            break;
+                        }
+                    }
+                    searchFrom++;
                 }
-                return;
             }
+            return earliestVideoId;
+        }
+
+        static boolean hasLettersOrDigits(String text) {
+            int score = 0;
+            for (int i = 0, length = text.length(); i < length; i++) {
+                final char ch = text.charAt(i);
+                if (Character.isLetter(ch)) {
+                    score += 2;
+                } else if (Character.isDigit(ch)) {
+                    score++;
+                }
+                if (score >= 2) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static String findSingleVideoId(byte[] bytes, String rawText) {
+            String videoId = findSingleEndpointVideoId(bytes);
+            return !videoId.isEmpty() ? videoId : findSinglePrefixedVideoId(rawText, THUMBNAIL_PREFIXES);
+        }
+
+        private static String findSingleEndpointVideoId(byte[] bytes) {
+            if (bytes.length == 0) {
+                return "";
+            }
+            List<ProtoNode> nodes = ProtoNode.parse(bytes);
+            if (nodes == null) {
+                return "";
+            }
+            Set<String> ids = new HashSet<>();
+            collectEndpointVideoIds(nodes, ids);
+            return ids.size() == 1 ? ids.iterator().next() : "";
+        }
+
+        private static void collectEndpointVideoIds(List<ProtoNode> nodes, Set<String> ids) {
+            for (ProtoNode node : nodes) {
+                if (node.children == null) {
+                    continue;
+                }
+                final int field = node.getFieldNumber();
+                if (field == WATCH_ENDPOINT || field == REEL_WATCH_ENDPOINT) {
+                    for (ProtoNode child : node.children) {
+                        if (child.getFieldNumber() == 1 && child.isText()
+                                && BaseVideoInformation.isVideoId(child.getText())) {
+                            ids.add(child.getText());
+                        }
+                    }
+                }
+                collectEndpointVideoIds(node.children, ids);
+            }
+        }
+
+        private static String findSinglePrefixedVideoId(String rawText, String[] prefixes) {
+            String singleId = "";
+            for (String prefix : prefixes) {
+                int index = 0;
+                while ((index = rawText.indexOf(prefix, index)) != -1) {
+                    final int idStart = index + prefix.length();
+                    final int idEnd = idStart + BaseVideoInformation.VIDEO_ID_LENGTH;
+                    if (idEnd <= rawText.length()) {
+                        String found = rawText.substring(idStart, idEnd);
+                        if (BaseVideoInformation.isVideoId(found)) {
+                            if (singleId.isEmpty()) {
+                                singleId = found;
+                            } else if (!singleId.equals(found)) {
+                                return "";
+                            }
+                            index = idEnd;
+                            continue;
+                        }
+                    }
+                    index++;
+                }
+            }
+            return singleId;
         }
     }
 
