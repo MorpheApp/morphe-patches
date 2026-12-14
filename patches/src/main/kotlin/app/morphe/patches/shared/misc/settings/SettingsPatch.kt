@@ -20,13 +20,52 @@ import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.layout.branding.addLicensePatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patcher.xml.XmlElement
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 
 const val MORPHE_SETTINGS_INTENT = "morphe_settings_intent"
+
+/**
+ * Shared "Settings lock" sub-screen added to Morphe settings across apps.
+ */
+internal fun settingsLockPreferenceScreen() = PreferenceScreenPreference(
+    key = "morphe_settings_lock_screen",
+    sorting = Sorting.UNSORTED,
+    preferences = setOf(
+        ListPreference(
+            key = "morphe_settings_lock_scope",
+            tag = "app.morphe.extension.shared.settings.lock.SettingsLockScopePreference"
+        ),
+        ListPreference(
+            key = "morphe_settings_lock_method",
+            tag = "app.morphe.extension.shared.settings.lock.SettingsLockMethodPreference"
+        ),
+        NonInteractivePreference(
+            key = "morphe_settings_lock_set_pin",
+            summaryKey = "morphe_settings_lock_set_pin_summary_unset",
+            tag = "app.morphe.extension.shared.settings.lock.SettingsLockSetPinPreference",
+            selectable = true
+        ),
+        ListPreference("morphe_settings_lock_delay_seconds"),
+        NonInteractivePreference(
+            key = "morphe_settings_lock_manage_keys",
+            summaryKey = null,
+            tag = "app.morphe.extension.shared.settings.lock.SettingsLockManageKeysPreference",
+            selectable = true
+        ),
+        NonInteractivePreference(
+            key = "morphe_settings_lock_now",
+            tag = "app.morphe.extension.shared.settings.lock.SettingsLockNowPreference",
+            selectable = true
+        )
+    )
+)
 
 private var lightThemeColor : String? = null
 private var darkThemeColor : String? = null

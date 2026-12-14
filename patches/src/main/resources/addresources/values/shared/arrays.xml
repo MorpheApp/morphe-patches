@@ -234,4 +234,38 @@
         <item>240</item>
         <item>144</item>
     </string-array>
+
+    <!-- Settings lock / parental control -->
+    <string-array name="morphe_settings_lock_scope_entries">
+        <item>@string/morphe_settings_lock_scope_entry_off</item>
+        <item>@string/morphe_settings_lock_scope_entry_full</item>
+        <item>@string/morphe_settings_lock_scope_entry_selected</item>
+    </string-array>
+    <string-array name="morphe_settings_lock_scope_entry_values" translatable="false">
+        <item>OFF</item>
+        <item>FULL_SETTINGS</item>
+        <item>SELECTED_SETTINGS</item>
+    </string-array>
+    <string-array name="morphe_settings_lock_method_entries">
+        <item>@string/morphe_settings_lock_method_entry_pin</item>
+        <item>@string/morphe_settings_lock_method_entry_delay</item>
+        <item>@string/morphe_settings_lock_method_entry_pin_and_delay</item>
+    </string-array>
+    <string-array name="morphe_settings_lock_method_entry_values" translatable="false">
+        <item>PIN</item>
+        <item>DELAY</item>
+        <item>PIN_AND_DELAY</item>
+    </string-array>
+    <string-array name="morphe_settings_lock_delay_seconds_entries">
+        <item>@string/morphe_settings_lock_delay_15s</item>
+        <item>@string/morphe_settings_lock_delay_30s</item>
+        <item>@string/morphe_settings_lock_delay_60s</item>
+        <item>@string/morphe_settings_lock_delay_120s</item>
+    </string-array>
+    <string-array name="morphe_settings_lock_delay_seconds_entry_values" translatable="false">
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+        <item>120</item>
+    </string-array>
 </resources>

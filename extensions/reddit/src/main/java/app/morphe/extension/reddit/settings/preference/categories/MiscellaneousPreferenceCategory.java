@@ -34,6 +34,12 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.lock.SettingsLockManageKeysPreference;
+import app.morphe.extension.shared.settings.lock.SettingsLockManager;
+import app.morphe.extension.shared.settings.lock.SettingsLockMethodPreference;
+import app.morphe.extension.shared.settings.lock.SettingsLockNowPreference;
+import app.morphe.extension.shared.settings.lock.SettingsLockScopePreference;
+import app.morphe.extension.shared.settings.lock.SettingsLockSetPinPreference;
 import app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.ExportLogToClipboardPreference;
@@ -72,6 +78,27 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
         importPref.setTitle(str("morphe_pref_import_export_title"));
         importPref.setSummary(str("morphe_pref_import_export_summary"));
         addPreference(importPref);
+
+        PreferenceScreen lockScreen = RedditSettingsStyle.isModernStyle()
+                ? RedditSettingsStyle.createSubPage(
+                        getPreferenceManager(),
+                        context,
+                        SettingsLockManager.LOCK_SCREEN_KEY,
+                        str("morphe_settings_lock_screen_title"),
+                        str("morphe_settings_lock_screen_summary"))
+                : getPreferenceManager().createPreferenceScreen(context);
+        if (!RedditSettingsStyle.isModernStyle()) {
+            lockScreen.setKey(SettingsLockManager.LOCK_SCREEN_KEY);
+            lockScreen.setTitle(str("morphe_settings_lock_screen_title"));
+            lockScreen.setSummary(str("morphe_settings_lock_screen_summary"));
+        }
+        addPreference(lockScreen);
+        lockScreen.addPreference(new SettingsLockScopePreference(context));
+        lockScreen.addPreference(new SettingsLockMethodPreference(context));
+        lockScreen.addPreference(new SettingsLockSetPinPreference(context));
+        lockScreen.addPreference(new CustomDialogListPreference(context, SharedSettings.SETTINGS_LOCK_DELAY_SECONDS));
+        lockScreen.addPreference(new SettingsLockManageKeysPreference(context));
+        lockScreen.addPreference(new SettingsLockNowPreference(context));
 
         addPreference(new SortedListPreference(context, BaseSettings.MORPHE_LANGUAGE));
         addPreference(new CustomDialogListPreference(context, SharedSettings.PATCHES_UPDATE_NOTICE));

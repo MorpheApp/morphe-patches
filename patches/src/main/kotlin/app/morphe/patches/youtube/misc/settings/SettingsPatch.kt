@@ -49,6 +49,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
+import app.morphe.patches.shared.misc.settings.settingsLockPreferenceScreen
 import app.morphe.patches.shared.misc.settings.settingsPatch
 import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
@@ -255,6 +256,7 @@ val settingsPatch = patch(
         }
 
         PreferenceScreen.MORPHE_SETTINGS.addPreferences(
+            settingsLockPreferenceScreen(),
             SwitchPreference("morphe_settings_search_bar", summary = true),
             SwitchPreference("morphe_settings_search_history"),
             SwitchPreference("morphe_show_menu_icons"),

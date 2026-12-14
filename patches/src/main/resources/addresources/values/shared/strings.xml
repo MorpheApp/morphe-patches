@@ -392,4 +392,27 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_lock_search_hint">Filter settings</string>
     <string name="morphe_settings_lock_picker_empty">No matching settings</string>
     <string name="morphe_settings_lock_item_screen">Sub-menu</string>
+    <string name="morphe_settings_lock_screen_title">Settings lock</string>
+    <string name="morphe_settings_lock_screen_summary">Protect Morphe settings with a PIN or countdown delay</string>
+    <string name="morphe_settings_lock_scope_title">Lock scope</string>
+    <string name="morphe_settings_lock_scope_entry_off">Off</string>
+    <string name="morphe_settings_lock_scope_entry_full">Full settings</string>
+    <string name="morphe_settings_lock_scope_entry_selected">Selected settings</string>
+    <string name="morphe_settings_lock_method_title">Unlock method</string>
+    <string name="morphe_settings_lock_method_entry_pin">PIN</string>
+    <string name="morphe_settings_lock_method_entry_delay">Countdown delay</string>
+    <string name="morphe_settings_lock_method_entry_pin_and_delay">PIN and countdown delay</string>
+    <string name="morphe_settings_lock_set_pin_summary_set">PIN is set (tap to change)</string>
+    <string name="morphe_settings_lock_set_pin_summary_unset">No PIN set</string>
+    <string name="morphe_settings_lock_pin_saved">PIN saved</string>
+    <string name="morphe_settings_lock_pin_required_toast">Please set a PIN first</string>
+    <string name="morphe_settings_lock_delay_seconds_title">Countdown duration</string>
+    <string name="morphe_settings_lock_delay_15s">15 seconds</string>
+    <string name="morphe_settings_lock_delay_30s">30 seconds</string>
+    <string name="morphe_settings_lock_delay_60s">60 seconds</string>
+    <string name="morphe_settings_lock_delay_120s">120 seconds</string>
+    <string name="morphe_settings_lock_manage_keys_summary">Locked items: %s</string>
+    <string name="morphe_settings_lock_now_title">Lock now</string>
+    <string name="morphe_settings_lock_now_summary">Lock settings immediately for this session</string>
+    <string name="morphe_settings_lock_now_toast">Settings locked</string>
 </resources>
