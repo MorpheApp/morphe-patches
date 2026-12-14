@@ -12,15 +12,29 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import java.io.File;
+import java.lang.reflect.Field;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
-import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.LockScope;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.UnlockMethod;
@@ -29,11 +43,41 @@ import app.morphe.extension.shared.settings.lock.SettingsLockMode.UnlockMethod;
  * Unit tests for {@link SettingsLockManager} key normalization, protected-key checks,
  * session unlock state, scope activation, locked-key persistence, and challenge resolution.
  */
+@SuppressWarnings({"deprecation", "unchecked"})
 public class SettingsLockManagerTest {
 
+    private static Context previousContext;
+    private static boolean contextOverridden;
+
     @BeforeClass
-    public static void bootstrapSettings() {
-        LyricsTestEnv.bootstrap();
+    public static synchronized void bootstrapSettings() throws Exception {
+        Field contextField = Utils.class.getDeclaredField("context");
+        contextField.setAccessible(true);
+        previousContext = (Context) contextField.get(null);
+        if (previousContext == null) {
+            File filesDir = Files.createTempDirectory("morphe-settings-lock-test").toFile();
+            FakeContext fakeContext = new FakeContext(filesDir);
+            // Pre-set Utils.context before Utils.setContext() so BaseSettings/Setting static init
+            // has a live SharedPreferences context without NPE.
+            contextField.set(null, fakeContext);
+            Utils.setContext(fakeContext);
+            Utils.setIsDarkModeEnabled(false);
+            contextOverridden = true;
+        }
+        // Prevent Logger.printException in later tests in this JVM from attempting to show a Toast
+        // (Looper.getMainLooper() is null in the mockable android.jar).
+        BaseSettings.DEBUG_TOAST_ON_ERROR.save(false);
+        SharedSettings.SETTINGS_LOCK_SCOPE.get();
+    }
+
+    @AfterClass
+    public static synchronized void restoreContext() throws Exception {
+        if (contextOverridden) {
+            Field contextField = Utils.class.getDeclaredField("context");
+            contextField.setAccessible(true);
+            contextField.set(null, previousContext);
+            contextOverridden = false;
+        }
     }
 
     @Before
@@ -200,5 +244,193 @@ public class SettingsLockManagerTest {
 
         SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(60);
         assertEquals(60, SettingsLockManager.getDelaySeconds());
+    }
+
+    private static final class FakeContext extends ContextWrapper {
+        private final File filesDir;
+        private final Map<String, FakeSharedPreferences> prefs = new HashMap<>();
+
+        FakeContext(File filesDir) {
+            super(null);
+            this.filesDir = filesDir;
+        }
+
+        @Override
+        public SharedPreferences getSharedPreferences(String name, int mode) {
+            return prefs.computeIfAbsent(name, key -> new FakeSharedPreferences());
+        }
+
+        @Override
+        public File getFilesDir() {
+            return filesDir;
+        }
+
+        @Override
+        public Context getApplicationContext() {
+            return this;
+        }
+
+        @Override
+        public Context createConfigurationContext(Configuration overrideConfig) {
+            return this;
+        }
+
+        @Override
+        public Resources getResources() {
+            return new Resources(null, null, null);
+        }
+    }
+
+    private static final class FakeSharedPreferences implements SharedPreferences {
+        private final Map<String, Object> map = new HashMap<>();
+        private final Set<OnSharedPreferenceChangeListener> listeners = new HashSet<>();
+
+        @Override
+        public String getString(String key, String defValue) {
+            Object value = map.get(key);
+            return value instanceof String s ? s : defValue;
+        }
+
+        @Override
+        public Set<String> getStringSet(String key, Set<String> defValues) {
+            Object value = map.get(key);
+            return value instanceof Set ? (Set<String>) value : defValues;
+        }
+
+        @Override
+        public int getInt(String key, int defValue) {
+            Object value = map.get(key);
+            return value instanceof Integer i ? i : defValue;
+        }
+
+        @Override
+        public long getLong(String key, long defValue) {
+            Object value = map.get(key);
+            return value instanceof Long l ? l : defValue;
+        }
+
+        @Override
+        public float getFloat(String key, float defValue) {
+            Object value = map.get(key);
+            return value instanceof Float f ? f : defValue;
+        }
+
+        @Override
+        public boolean getBoolean(String key, boolean defValue) {
+            Object value = map.get(key);
+            return value instanceof Boolean b ? b : defValue;
+        }
+
+        @Override
+        public Map<String, ?> getAll() {
+            return new HashMap<>(map);
+        }
+
+        @Override
+        public boolean contains(String key) {
+            return map.containsKey(key);
+        }
+
+        @Override
+        public Editor edit() {
+            return new FakeEditor(this);
+        }
+
+        @Override
+        public void registerOnSharedPreferenceChangeListener(OnSharedPreferenceChangeListener listener) {
+            listeners.add(listener);
+        }
+
+        @Override
+        public void unregisterOnSharedPreferenceChangeListener(OnSharedPreferenceChangeListener listener) {
+            listeners.remove(listener);
+        }
+
+        void applyChanges(Map<String, Object> changes, Set<String> removals, boolean cleared) {
+            if (cleared) {
+                map.clear();
+            }
+            map.putAll(changes);
+            removals.forEach(map::remove);
+        }
+    }
+
+    private static final class FakeEditor implements SharedPreferences.Editor {
+        private final FakeSharedPreferences owner;
+        private final Map<String, Object> changes = new HashMap<>();
+        private final Set<String> removals = new HashSet<>();
+        private boolean cleared;
+
+        FakeEditor(FakeSharedPreferences owner) {
+            this.owner = owner;
+        }
+
+        @Override
+        public SharedPreferences.Editor putString(String key, String value) {
+            changes.put(key, value);
+            removals.remove(key);
+            return this;
+        }
+
+        @Override
+        public SharedPreferences.Editor putStringSet(String key, Set<String> values) {
+            changes.put(key, values);
+            removals.remove(key);
+            return this;
+        }
+
+        @Override
+        public SharedPreferences.Editor putInt(String key, int value) {
+            changes.put(key, value);
+            removals.remove(key);
+            return this;
+        }
+
+        @Override
+        public SharedPreferences.Editor putLong(String key, long value) {
+            changes.put(key, value);
+            removals.remove(key);
+            return this;
+        }
+
+        @Override
+        public SharedPreferences.Editor putFloat(String key, float value) {
+            changes.put(key, value);
+            removals.remove(key);
+            return this;
+        }
+
+        @Override
+        public SharedPreferences.Editor putBoolean(String key, boolean value) {
+            changes.put(key, value);
+            removals.remove(key);
+            return this;
+        }
+
+        @Override
+        public SharedPreferences.Editor remove(String key) {
+            removals.add(key);
+            changes.remove(key);
+            return this;
+        }
+
+        @Override
+        public SharedPreferences.Editor clear() {
+            cleared = true;
+            changes.clear();
+            removals.clear();
+            return this;
+        }
+
+        @Override
+        public boolean commit() {
+            owner.applyChanges(changes, removals, cleared);
+            return true;
+        }
+
+        @Override
+        public void apply() {
+            commit();
+        }
     }
 }
