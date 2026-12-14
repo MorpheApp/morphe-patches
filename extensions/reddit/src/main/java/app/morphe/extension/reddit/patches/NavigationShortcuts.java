@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch.ShortcutIconInterface;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
@@ -173,12 +174,18 @@ public final class NavigationShortcuts {
      * Icon content of a shortcut tab, called by the app as a composable lambda.
      */
     private record IconContent(
-            HideNavigationButtonsPatch.ShortcutIconInterface icon) implements Function2<Object, Object, Object> {
+            ShortcutIconInterface icon,
+            @Nullable ShortcutIconInterface selectedIcon,
+            int labelId) implements Function2<Object, Object, Object> {
 
         @Override
         public Object invoke(Object composer, Object changed) {
             try {
-                icon.patch_drawIcon(composer);
+                if (selectedIcon != null && NavigationShortcutHighlight.isIconSelected(labelId)) {
+                    selectedIcon.patch_drawIcon(composer);
+                } else {
+                    icon.patch_drawIcon(composer);
+                }
             } catch (Exception ex) {
                 Logger.printException(() -> "IconContent failure", ex);
             }
@@ -190,8 +197,8 @@ public final class NavigationShortcuts {
      * Icon content of the auto-scroll shortcut tab. Reading the state recomposes the icon when it changes.
      */
     private record AutoScrollIconContent(
-            HideNavigationButtonsPatch.ShortcutIconInterface playIcon,
-            HideNavigationButtonsPatch.ShortcutIconInterface pauseIcon,
+            ShortcutIconInterface playIcon,
+            ShortcutIconInterface pauseIcon,
             MutableState scrolling) implements Function2<Object, Object, Object> {
 
         @Override
@@ -241,6 +248,11 @@ public final class NavigationShortcuts {
         return label;
     }
 
+    @Nullable
+    private static ShortcutIconInterface getIcon(Map<?, ?> icons, String name) {
+        return icons.get(name) instanceof ShortcutIconInterface icon ? icon : null;
+    }
+
     /**
      * @param anyTabModel Any tab UI model. Its class creates the shortcut tab UI models.
      * @return The shortcut tab UI models, or an empty list if the app version has no shortcuts.
@@ -264,23 +276,25 @@ public final class NavigationShortcuts {
             if (isAutoScroll && !FeedAutoScrollPatch.isTrackingFeeds()) {
                 continue;
             }
-            Object icon = icons.get(shortcut.iconName);
-            if (!(icon instanceof HideNavigationButtonsPatch.ShortcutIconInterface shortcutIcon)) {
+            ShortcutIconInterface shortcutIcon = getIcon(icons, shortcut.iconName);
+            if (shortcutIcon == null) {
                 Logger.printException(() -> "Icon not found: " + shortcut.iconName);
                 continue;
             }
             Function2<Object, Object, Object> iconContent;
             if (isAutoScroll) {
-                Object pauseIcon = icons.get(AUTO_SCROLL_PAUSE_ICON_NAME);
-                if (!(pauseIcon instanceof HideNavigationButtonsPatch.ShortcutIconInterface pauseShortcutIcon)) {
+                ShortcutIconInterface pauseIcon = getIcon(icons, AUTO_SCROLL_PAUSE_ICON_NAME);
+                if (pauseIcon == null) {
                     Logger.printException(() -> "Icon not found: " + AUTO_SCROLL_PAUSE_ICON_NAME);
                     continue;
                 }
                 MutableState state = (MutableState) ComposeUtils.newMutableState(Boolean.FALSE);
                 autoScrollState = state;
-                iconContent = new AutoScrollIconContent(shortcutIcon, pauseShortcutIcon, state);
+                iconContent = new AutoScrollIconContent(shortcutIcon, pauseIcon, state);
             } else {
-                iconContent = new IconContent(shortcutIcon);
+                ShortcutIconInterface selectedIcon = shortcut.screenClasses.length == 0
+                        ? null : getIcon(icons, shortcut.iconName + "-fill");
+                iconContent = new IconContent(shortcutIcon, selectedIcon, shortcut.labelId);
             }
             Object model = factory.patch_newShortcutTab(
                     shortcut.labelId,

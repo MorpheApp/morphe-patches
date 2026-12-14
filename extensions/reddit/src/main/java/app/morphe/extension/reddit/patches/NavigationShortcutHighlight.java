@@ -134,6 +134,11 @@ public final class NavigationShortcutHighlight {
         return labelResId != 0 && selectedLabelResId == labelResId;
     }
 
+    static boolean isIconSelected(int labelResId) {
+        // Read the same Compose state as the tab tint so the icon redraws when selection changes.
+        return getSelectedLabel().patch_getValue() != null && isSelected(labelResId);
+    }
+
     /**
      * Called after a shortcut opened a page.
      *
