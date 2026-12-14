@@ -349,7 +349,23 @@ public final class LocalQueuePatch {
         return -1;
     }
 
-    public static void onVideoChanged() {
+    /**
+     * Injection point.
+     * A queued video that starts playing is no longer part of the queue.
+     */
+    public static void onVideoChanged(String videoId) {
+        if (!isEnabled()) return;
+
+        try {
+            synchronized (LOCK) {
+                load();
+                if (items.removeIf(item -> item.videoId.equals(videoId))) {
+                    save();
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onVideoChanged failure", ex);
+        }
         notifyChanged();
     }
 

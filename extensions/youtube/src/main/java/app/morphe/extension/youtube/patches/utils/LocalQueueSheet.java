@@ -210,11 +210,17 @@ public final class LocalQueueSheet {
 
         List<LocalQueuePatch.Item> items = LocalQueuePatch.getItems();
 
+        final String nowPlayingId = VideoInformation.getVideoId();
+        final boolean showNowPlaying = !PlayerType.getCurrent().isNoneOrHidden() && !nowPlayingId.isEmpty();
+        if (showNowPlaying) {
+            // The playing video is shown as "Now playing", not a second time as a queued video.
+            items.removeIf(item -> item.videoId.equals(nowPlayingId));
+        }
+
         countView.setText(items.isEmpty() ? "" : String.valueOf(items.size()));
         clearButton.setVisibility(!items.isEmpty() ? View.VISIBLE : View.GONE);
 
-        String nowPlayingId = VideoInformation.getVideoId();
-        if (!PlayerType.getCurrent().isNoneOrHidden() && !nowPlayingId.isEmpty()) {
+        if (showNowPlaying) {
             nowPlayingRow = buildRow(nowPlayingId, -1, null);
             list.addView(nowPlayingRow.root);
         }
