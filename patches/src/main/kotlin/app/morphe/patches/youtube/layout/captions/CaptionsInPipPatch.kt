@@ -73,6 +73,30 @@ internal val captionsInPipPatch = patch(
                     check(overlayCall.registerCount == 2 && overlayCall.registerD == args.first() &&
                             overlayCall.registerC !in args) { "Unexpected overlay state receiver mapping" }
                     val overlayType = overlayCall.getReference<MethodReference>()!!.definingClass
+                    val overlayResultRegister =
+                        getInstruction<OneRegisterInstruction>(stateIndex + 2).registerA
+
+                    // Keep the native call and its result, but hide the captions overlay in
+                    // picture-in-picture while the setting is off, even if it ignores isPipActive.
+                    // The move-result may reuse the receiver or pip register, so preserve both first.
+                    replaceInstructionsAtControlFlowLabel(
+                        stateIndex + 1,
+                        2,
+                        """
+                            move-object t1, v${overlayCall.registerC}
+                            move t2, v$pipRegister
+                            invoke-interface { v${overlayCall.registerC}, v${overlayCall.registerD} }, ${overlayCall.getReference<MethodReference>()}
+                            move-result v$overlayResultRegister
+                            invoke-interface { t1 }, $overlayType->$overlayNameMethodName()Ljava/lang/String;
+                            move-result-object t0
+                            invoke-static { t0, t2 }, $EXTENSION_CLASS->hideInPipState(Ljava/lang/String;Z)Z
+                            move-result t0
+                            if-eqz t0, :pip_visible
+                            const/4 v$overlayResultRegister, 0x0
+                            :pip_visible
+                            nop
+                        """
+                    )
 
                     // Placed on the branch target where isPipActive is set, so it runs for both values.
                     addInstructionsAtControlFlowLabel(
@@ -93,7 +117,7 @@ internal val captionsInPipPatch = patch(
 
         // Before 21.41, overlays are also given the player type, which can be picture-in-picture.
         // 21.05+ only uses it depending on a server flag.
-        // Show the captions overlay anyway.
+        // Show the captions overlay anyway, and hide it in picture-in-picture while the setting is off.
         if (!is_21_41_or_greater) {
             // 21.28+ also uses the player type to remove the captions overlay from the miniplayer.
             if (is_21_28_or_greater) {
@@ -110,18 +134,30 @@ internal val captionsInPipPatch = patch(
                         val resultRegister = getInstruction<OneRegisterInstruction>(callIndex + 1).registerA
                         check(overlayCall.registerCount == 2) { "Unexpected overlay visibility call arguments" }
 
-                        // Keep the native call and its result, and also show the overlay if the extension allows it.
+                        // Keep the native call and its result, also show the overlay if the extension allows it,
+                        // but hide the captions overlay in picture-in-picture while the setting is off.
+                        // The move-result may reuse the receiver or player type register, so preserve both first.
                         replaceInstructionsAtControlFlowLabel(
                             callIndex,
                             2,
                             """
-                                invoke-interface { v${overlayCall.registerC} }, $overlayType->$overlayNameMethodName()Ljava/lang/String;
+                                move-object t1, v${overlayCall.registerC}
+                                move-object t2, v${overlayCall.registerD}
+                                invoke-interface { t1 }, $overlayType->$overlayNameMethodName()Ljava/lang/String;
                                 move-result-object t0
-                                invoke-static { t0, v${overlayCall.registerD} }, $EXTENSION_CLASS->showInPip(Ljava/lang/String;Ljava/lang/Enum;)Z
+                                invoke-static { t0, t2 }, $EXTENSION_CLASS->showInPip(Ljava/lang/String;Ljava/lang/Enum;)Z
                                 move-result t0
                                 invoke-interface { v${overlayCall.registerC}, v${overlayCall.registerD} }, ${overlayCall.getReference<MethodReference>()}
                                 move-result v$resultRegister
                                 or-int/2addr v$resultRegister, t0
+                                invoke-interface { t1 }, $overlayType->$overlayNameMethodName()Ljava/lang/String;
+                                move-result-object t0
+                                invoke-static { t0, t2 }, $EXTENSION_CLASS->hideInPip(Ljava/lang/String;Ljava/lang/Enum;)Z
+                                move-result t0
+                                if-eqz t0, :pip_visible
+                                const/4 v$resultRegister, 0x0
+                                :pip_visible
+                                nop
                             """
                         )
                     }
