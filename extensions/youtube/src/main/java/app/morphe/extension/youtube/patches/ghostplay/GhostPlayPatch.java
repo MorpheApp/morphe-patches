@@ -673,6 +673,15 @@ public final class GhostPlayPatch {
                 }
             }
             if (!protect) {
+                if (!anonymousWatchPageVideoIds.isEmpty() && isNativeWatchPageUrl(url)) {
+                    byte[] body = request.patch_getBody();
+                    String watchVideoId = body != null && body.length > 0
+                            ? readVideoIdFromBody(body, true)
+                            : null;
+                    if (watchVideoId != null && !watchVideoId.isEmpty()) {
+                        anonymousWatchPageVideoIds.remove(watchVideoId);
+                    }
+                }
                 return request;
             }
             ArrayList<HttpHeader> headers = request.patch_getHeaders();
@@ -681,10 +690,14 @@ public final class GhostPlayPatch {
             }
             ArrayList<HttpHeader> filtered = new ArrayList<>(headers.size());
             boolean modified = false;
+            boolean hadAuthorization = false;
             for (HttpHeader h : headers) {
                 if (h instanceof MediaHttpHeader mh) {
                     String name = mh.patch_getName();
                     if (name != null && isAuthOrVisitorHeader(name)) {
+                        if (HEADER_AUTHORIZATION.equalsIgnoreCase(name)) {
+                            hadAuthorization = true;
+                        }
                         modified = true;
                         continue;
                     }
@@ -695,6 +708,16 @@ public final class GhostPlayPatch {
                 return request;
             }
             byte[] body = request.patch_getBody();
+            if (hadAuthorization && isNativeWatchPageUrl(url)) {
+                String watchVideoId = body != null && body.length > 0
+                        ? readVideoIdFromBody(body, true)
+                        : null;
+                if (watchVideoId != null && !watchVideoId.isEmpty()) {
+                    anonymousWatchPageVideoIds.add(watchVideoId);
+                } else if (url.contains("/youtubei/v1/reel/reel_item_watch")) {
+                    anonymousShortsWithoutVideoId.incrementAndGet();
+                }
+            }
             if (body != null) {
                 byte[] anonymizedBody = removeAccountFromBody(url, body);
                 if (anonymizedBody != body) {
@@ -709,6 +732,11 @@ public final class GhostPlayPatch {
             Logger.printException(() -> "GhostPlayPatch.onMediaRequest failure", ex);
             return request;
         }
+    }
+
+    private static boolean isNativeWatchPageUrl(String url) {
+        return url.contains("/youtubei/v1/get_watch")
+                || url.contains("/youtubei/v1/reel/reel_item_watch");
     }
 
     static boolean isNativeGhostTargetUrl(String url) {
@@ -800,7 +828,7 @@ public final class GhostPlayPatch {
             boolean pendingGhostActive
     ) {
         if (!sessionActive && !autoShorts && !autoSearchNow && !currentVideoGhost
-                && !pendingGhostActive && ghostVideoIds.isEmpty()) {
+                && !pendingGhostActive && ghostVideoIds.isEmpty() && anonymousWatchPageVideoIds.isEmpty()) {
             return headers;
         }
 
@@ -876,6 +904,9 @@ public final class GhostPlayPatch {
                 || (isReelWatch && autoShorts)
                 || (pendingGhostActive && (videoId == null || videoId.isEmpty()));
         if (!shouldAnonymize) {
+            if ((isNext || isGetWatch || isReelWatch) && videoId != null && !videoId.isEmpty()) {
+                anonymousWatchPageVideoIds.remove(videoId);
+            }
             return headers;
         }
 
@@ -885,6 +916,31 @@ public final class GhostPlayPatch {
             anonymousShortsWithoutVideoId.incrementAndGet();
         }
         return stripAuthHeaders(headers);
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Anonymized /next and /get_watch responses carry the signed-out default autoplay state
+     * (enabled = true), which would overwrite the user's autoplay setting.
+     */
+    public static boolean shouldIgnoreServerAutoplayState(@Nullable String videoId) {
+        if (anonymousWatchPageVideoIds.isEmpty()) {
+            return false;
+        }
+        try {
+            if (Utils.isNotEmpty(videoId)) {
+                final boolean ignore = anonymousWatchPageVideoIds.contains(videoId);
+                if (ignore) {
+                    Logger.printDebug(() -> "Ignoring server autoplay state for anonymized video: " + videoId);
+                }
+                return ignore;
+            }
+            return isEnabled() && Settings.GHOST_PLAY_ANONYMIZE_REQUESTS.get() && isCurrentVideoGhost();
+        } catch (Exception ex) {
+            Logger.printException(() -> "shouldIgnoreServerAutoplayState failure", ex);
+            return false;
+        }
     }
 
     private static boolean hasAuthorizationHeader(Map<String, String> headers) {
