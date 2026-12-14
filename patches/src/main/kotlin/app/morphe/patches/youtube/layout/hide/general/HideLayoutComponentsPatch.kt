@@ -786,6 +786,12 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
+        // region hide expandable card of the videos
+
+        hookElement("$LAYOUT_COMPONENTS_FILTER->hideVideoExpandableCard")
+
+        // endregion
+
         // region hide view count and upload time of the cards
 
         // The cards show the view count and the upload time in parts of their own, which are removed from the element.
