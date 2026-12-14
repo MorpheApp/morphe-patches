@@ -21,15 +21,21 @@ public final class DisableNotificationSwipeDeletePatch {
     }
 
     /**
-     * Injection point for the row's swipe-to-delete flag and the menu's swipe-origin flag.
+     * Injection point.
+     *
+     * @param flag Inbox row flag that adds the swipe to delete action,
+     *             or menu flag that More was opened by swiping (which hides Delete).
      */
     public static boolean filterSwipeFlag(boolean flag) {
         return flag && !Settings.DISABLE_NOTIFICATION_SWIPE_DELETE.get();
     }
 
     /**
-     * Older Inbox rows can be swiped based on showHideNotificationOption
-     * instead of the DELETE action. Let Reddit check that flag in More too.
+     * Injection point. Menu before 2026.40.
+     * <p>
+     * Older Inbox rows can be swiped to hide based on showHideNotificationOption
+     * instead of the DELETE action. If More was opened by swiping, check that flag too
+     * so the swipe action is still in the menu.
      */
     public static boolean checkHideOption(boolean checkHide, boolean useDelete, boolean fromSwipe) {
         return checkHide || (!useDelete && fromSwipe && Settings.DISABLE_NOTIFICATION_SWIPE_DELETE.get());
