@@ -705,7 +705,8 @@ public final class LayoutComponentsFilter extends Filter {
 
         communityPostsNewBuffer = new ByteArrayFilterGroup(
                 null,
-                "FEpost_home"
+                "FEpost_home",
+                "post_poll_attachment"
         );
 
         // Shelf of the latest posts of a channel in the search results, such as "Latest posts from ...".
