@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/4163
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -12,6 +13,9 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.text.Layout;
@@ -27,13 +31,13 @@ import android.text.style.MetricAffectingSpan;
 import android.text.style.ReplacementSpan;
 import android.view.View;
 import android.view.ViewParent;
+import android.view.ViewGroup;
 
 import androidx.annotation.GuardedBy;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
-import com.facebook.litho.TextContent;
-
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -47,6 +51,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.translation.TextTranslator;
@@ -71,6 +76,9 @@ import app.morphe.extension.youtube.settings.Settings;
  * Texts that Litho creates again are replaced with their translation as well.
  * <p>
  * If the text can not be translated, it is sent to the translation app of the device.
+ * <p>
+ * RenderNext draws a post with its own root view, and its texts as paint units. The translation is shown
+ * by giving the text paint unit a layout of the translation, see {@link RenderNextTextDrawable}.
  */
 @SuppressWarnings("unused")
 public final class PostTranslatePatch {
@@ -404,7 +412,12 @@ public final class PostTranslatePatch {
     /**
      * Collects the texts of the host and its child hosts, with the drawables that show them.
      */
-    private static void collectShownTexts(ComponentHost root, ComponentHost host, List<ShownText> texts) {
+    private static void collectShownTexts(ViewGroup root, ViewGroup host, List<ShownText> texts) {
+        if (ElementHostsPatch.isRenderNextView(host)) {
+            collectRenderNextShownTexts(root, host, texts);
+            return;
+        }
+
         List<CharSequence> drawableTexts = new ArrayList<>();
         for (Object content : ((ComponentHostInterface) host).patch_getMountedContents()) {
             if (!(content instanceof TextDrawableInterface drawable)) {
@@ -421,20 +434,127 @@ public final class PostTranslatePatch {
         }
 
         // Texts whose drawable was not found.
-        TextContent textContent = host.getTextContent();
-        if (textContent != null) {
-            for (CharSequence text : textContent.getTextItems()) {
-                if (text != null && !drawableTexts.contains(text)) {
-                    texts.add(new ShownText(text.toString(), null, null));
-                }
+        for (CharSequence text : ElementHostsPatch.getTexts(host)) {
+            if (text != null && !drawableTexts.contains(text)) {
+                texts.add(new ShownText(text.toString(), null, null));
             }
         }
 
         for (int i = 0, count = host.getChildCount(); i < count; i++) {
             View child = host.getChildAt(i);
-            if (child.getVisibility() == View.VISIBLE && child instanceof ComponentHost childHost) {
+            if (child.getVisibility() == View.VISIBLE && child instanceof ViewGroup childHost
+                    && ElementHostsPatch.isLithoHost(childHost)) {
                 collectShownTexts(root, childHost, texts);
             }
+        }
+    }
+
+    /**
+     * RenderNext draws the texts as paint units of the view and its child views,
+     * which are shown through {@link RenderNextTextDrawable}.
+     */
+    private static void collectRenderNextShownTexts(ViewGroup root, View view, List<ShownText> texts) {
+        for (ElementHostsPatch.DrawnText drawnText : ElementHostsPatch.getDrawnTexts(view)) {
+            Rect bounds = new Rect(drawnText.bounds());
+            root.offsetDescendantRectToMyCoords(view, bounds);
+            Object unit = drawnText.unit();
+            texts.add(new ShownText(drawnText.text().toString(),
+                    unit == null ? null : RenderNextTextDrawable.of(unit, view), bounds));
+        }
+
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() == View.VISIBLE && ElementHostsPatch.isRenderNextView(child)) {
+                    collectRenderNextShownTexts(root, child, texts);
+                }
+            }
+        }
+    }
+
+    /**
+     * Shows a RenderNext text paint unit as a text drawable, so a translation is shown
+     * by giving the paint unit a layout of the translation, like the text drawables of Litho.
+     * Each paint unit has one, so it is found again in {@link #translatedDrawables}.
+     * Used only on the main thread.
+     */
+    private static final class RenderNextTextDrawable extends Drawable implements TextDrawableInterface {
+        /** Paint units -> their drawable. */
+        private static final Map<Object, RenderNextTextDrawable> drawables = new WeakHashMap<>();
+
+        private final WeakReference<Object> unitRef;
+        private WeakReference<View> viewRef;
+
+        private RenderNextTextDrawable(Object unit, View view) {
+            unitRef = new WeakReference<>(unit);
+            viewRef = new WeakReference<>(view);
+        }
+
+        static RenderNextTextDrawable of(Object unit, View view) {
+            RenderNextTextDrawable drawable = drawables.get(unit);
+            if (drawable == null) {
+                drawable = new RenderNextTextDrawable(unit, view);
+                drawables.put(unit, drawable);
+            } else {
+                drawable.viewRef = new WeakReference<>(view);
+            }
+            return drawable;
+        }
+
+        @Nullable
+        @Override
+        public Layout patch_getLayout() {
+            return ElementHostsPatch.getTextLayout(unitRef.get());
+        }
+
+        @Override
+        public void patch_setLayout(Layout layout) {
+            ElementHostsPatch.setTextLayout(unitRef.get(), layout);
+        }
+
+        @Nullable
+        @Override
+        public CharSequence patch_getText() {
+            Layout layout = patch_getLayout();
+            return layout == null ? null : layout.getText();
+        }
+
+        /**
+         * The paint unit draws the text of its layout.
+         */
+        @Override
+        public void patch_setText(CharSequence text) {
+        }
+
+        /**
+         * The view that draws the paint unit draws it again.
+         */
+        @Override
+        public void invalidateSelf() {
+            View view = viewRef.get();
+            if (view != null) {
+                view.invalidate();
+            }
+        }
+
+        /**
+         * Not drawn itself: the paint unit is drawn by its view.
+         */
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+        }
+
+        @Override
+        public void setColorFilter(@Nullable ColorFilter colorFilter) {
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
         }
     }
 
@@ -517,12 +637,13 @@ public final class PostTranslatePatch {
      * @return The text of the post that contains the view, or null if the post has no text.
      */
     @Nullable
-    private static PostText findPostText(View sender, ComponentHost root) {
+    private static PostText findPostText(View sender, ViewGroup root) {
         // The hosts around the view are checked from the inside out, as a root host
         // can show many posts, such as a shelf of posts.
-        ViewParent parent = sender instanceof ComponentHost host ? host : sender.getParent();
+        ViewParent parent = sender instanceof ViewGroup host && ElementHostsPatch.isElementHost(host)
+                ? host : sender.getParent();
         while (parent instanceof View view) {
-            if (view instanceof ComponentHost host) {
+            if (view instanceof ViewGroup host && ElementHostsPatch.isElementHost(host)) {
                 PostText postText = findPostTextOfHost(host);
                 if (postText != null || host == root) {
                     return postText;
@@ -537,7 +658,7 @@ public final class PostTranslatePatch {
      * @return The text of the post the host shows, or null if it does not show the text of a post.
      */
     @Nullable
-    private static PostText findPostTextOfHost(ComponentHost root) {
+    private static PostText findPostTextOfHost(ViewGroup root) {
         List<ShownText> shownTexts = new ArrayList<>();
         collectShownTexts(root, root, shownTexts);
 
@@ -620,7 +741,7 @@ public final class PostTranslatePatch {
      * Shows the translations again, as Litho can mount the drawables of the post again.
      * Must be called on the main thread.
      */
-    public static void onRootLaidOut(ComponentHost root) {
+    public static void onRootLaidOut(ViewGroup root) {
         if (!ENABLED || !hasTranslations()) {
             return;
         }
@@ -651,22 +772,24 @@ public final class PostTranslatePatch {
 
     /**
      * @return If the host or its child hosts show an original text that has a translation.
+     *         The child views of a RenderNext view show texts too.
      */
-    private static boolean showsTranslatedText(ComponentHost host) {
-        TextContent textContent = host.getTextContent();
-        if (textContent != null) {
-            for (CharSequence text : textContent.getTextItems()) {
-                if (text == null || text.length() < MIN_TEXT_LENGTH) {
-                    continue;
-                }
-                String original = findPostText(text.toString());
-                if (original != null && getTranslation(normalize(original)) != null) {
-                    return true;
-                }
+    private static boolean showsTranslatedText(View host) {
+        for (CharSequence text : ElementHostsPatch.getTexts(host)) {
+            if (text == null || text.length() < MIN_TEXT_LENGTH) {
+                continue;
+            }
+            String original = findPostText(text.toString());
+            if (original != null && getTranslation(normalize(original)) != null) {
+                return true;
             }
         }
-        for (int i = 0, count = host.getChildCount(); i < count; i++) {
-            if (host.getChildAt(i) instanceof ComponentHost child && showsTranslatedText(child)) {
+        if (!(host instanceof ViewGroup group)) {
+            return false;
+        }
+        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+            View child = group.getChildAt(i);
+            if (ElementHostsPatch.isElementHost(child) && showsTranslatedText(child)) {
                 return true;
             }
         }
@@ -711,7 +834,7 @@ public final class PostTranslatePatch {
                 return index;
             }
 
-            ComponentHost root = FeedVideoCardsPatch.findTappedRootHost(sender);
+            ViewGroup root = FeedVideoCardsPatch.findTappedRootHost(sender);
             if (root == null) {
                 return index;
             }

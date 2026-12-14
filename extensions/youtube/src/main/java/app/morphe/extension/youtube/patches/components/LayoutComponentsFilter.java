@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -40,6 +41,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -1327,6 +1329,11 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == membersOnlyVideo) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and its first container is hidden below.
+                return hasMembersOnlyBadge(buffer);
+            }
             // The text of the badge is localized, so the video is found by the icon of the badge.
             // Only newer app versions have the icon in the root of the video, but all have it
             // in the first container below the root, which holds the whole video.
@@ -2502,6 +2509,40 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         return original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when a RenderNext text is created. Removes the view count and the upload time from the texts
+     * below the titles of the RenderNext cards, such as "Channel   1.2M   3d ago",
+     * which are not created by {@link #modifyFeedSubtitleSpan(SpannableString, float)}.
+     */
+    public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
+        try {
+            final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get();
+            final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
+            if ((!hideViewCount && !hideUploadTime) || text == null
+                    || !ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                return text;
+            }
+
+            int[] sections = FeedViewCountPatch.findSubtitleSections(text);
+            if (sections == null) {
+                return text;
+            }
+
+            // Before the view count is hidden, so the Feed view count patch can still find it.
+            SpannableString original = FeedViewCountPatch.onFeedSubtitleCreated(new SpannableString(text));
+            SpannableString replacement = new SpannableString(
+                    removeSubtitleSections(original, sections, hideViewCount, hideUploadTime));
+            Logger.printDebug(() -> "Replacing RenderNext subtitle: " + original + " with: " + replacement);
+            return replacement;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onLithoTextLoaded failure", ex);
+        }
+
+        return text;
     }
 
     /**

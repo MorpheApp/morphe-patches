@@ -478,6 +478,8 @@ message ThumbnailOverlay {
     // Only the badges are shown by lockup_thumbnail.e.
     ThumbnailBottomOverlayViewModel thumbnailBottomOverlayViewModel = 1214;
     ThumbnailOverlayBadgeViewModel thumbnailOverlayBadgeViewModel = 1295; // Badges of playlists and mixes.
+    // Badges of playlists, mixes and courses of a newer A/B test of the cards.
+    ThumbnailOverlayBadgeViewModel thumbnailNewOverlayBadgeViewModel = 36841;
     ThumbnailElementOverlay thumbnailElementOverlay = 36905;
 }
 

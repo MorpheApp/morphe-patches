@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5173
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -16,6 +17,8 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -33,6 +36,7 @@ val returnYouTubeUsernamePatch = patch(
         settingsPatch,
         addResourcesPatch,
         lithoSpannableStringPatch,
+        renderNextHookPatch,
         // Shows the channel name once it is fetched.
         lithoRelayoutPatch,
     )
@@ -53,5 +57,6 @@ val returnYouTubeUsernamePatch = patch(
 
         // Handles of channels are replaced with the channel name.
         hookLithoSpannableString(EXTENSION_CLASS)
+        hookRenderNextSpannableString(EXTENSION_CLASS)
     }
 }

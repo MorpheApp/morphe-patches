@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5173
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -10,10 +11,12 @@ package app.morphe.extension.youtube.patches.returnyoutubeusername;
 import android.text.BidiFormatter;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.TextUtils;
 
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.youtube.settings.Settings;
@@ -24,6 +27,9 @@ import app.morphe.extension.youtube.settings.Settings;
  * Comments and some other layouts include only the handle of the channel, which is shown as
  * its own text. When the text is laid out, the channel name of the handle is fetched. Until it is
  * fetched, the handle is shown, and the text is laid out again once the name is fetched.
+ * <p>
+ * RenderNext does not lay out a text again, so its text is drawn again with the name, in the bounds of the handle.
+ * A name that does not fit is shown once RenderNext lays out the element again, such as after restarting the app.
  */
 @SuppressWarnings("unused")
 public final class ReturnYouTubeUsernamePatch {
@@ -73,6 +79,13 @@ public final class ReturnYouTubeUsernamePatch {
      */
     private static final String COMMENT_TEASER_PATH = "|comments_entry_point_teaser.e";
 
+    /**
+     * Identifiers of the elements that RenderNext draws.
+     */
+    private static final String RENDER_NEXT_COMMENT_THREAD = "comment_thread.e";
+    private static final String RENDER_NEXT_COMMENT = "comment.e";
+    private static final String RENDER_NEXT_LOCKUP = "lockup";
+
     static {
         if (ENABLED) {
             // Names shown before are shown right away.
@@ -87,6 +100,19 @@ public final class ReturnYouTubeUsernamePatch {
         @Override
         public boolean isOutdated() {
             return !ChannelNameRequest.isPending(handle);
+        }
+
+        @Nullable
+        @Override
+        public CharSequence getUpdatedText(Spanned text) {
+            String name = ChannelNameRequest.fetch(handle).getNow(null);
+            if (name == null || !TextUtils.regionMatches(text, 0, handle, 0, handle.length())) {
+                return null;
+            }
+            SpannableStringBuilder updated = new SpannableStringBuilder(text);
+            updated.removeSpan(this);
+            updated.replace(0, handle.length(), formatName(handle, name));
+            return updated;
         }
     }
 
@@ -109,9 +135,15 @@ public final class ReturnYouTubeUsernamePatch {
             if (handleLength == 0) {
                 return original;
             }
-            StringBuilder path = contextInterface.patch_getPathBuilder();
-            if (!(isOnlyHandle(original, handleLength) ? showsHandle(path) : showsHandleAndText(path))) {
-                return original;
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                if (!showsRenderNextHandle(contextInterface.patch_getIdentifier(), original, handleLength)) {
+                    return original;
+                }
+            } else {
+                StringBuilder path = contextInterface.patch_getPathBuilder();
+                if (!(isOnlyHandle(original, handleLength) ? showsHandle(path) : showsHandleAndText(path))) {
+                    return original;
+                }
             }
 
             String handle = original.subSequence(0, handleLength).toString();
@@ -181,6 +213,25 @@ public final class ReturnYouTubeUsernamePatch {
                 || (path.indexOf(VIDEO_SUBTITLE_PATH) >= 0 && path.indexOf(VIDEO_METADATA_PATH) >= 0)
                 || path.indexOf(SHORTS_CHANNEL_BAR_PATH) >= 0
                 || (path.indexOf(CONTENT_METADATA_PATH) >= 0 && path.indexOf(LOCKUP_METADATA_PATH) >= 0);
+    }
+
+    /**
+     * RenderNext gives only the identifier of the whole element, so the texts are told apart by what they show.
+     *
+     * @return If a text that RenderNext lays out for the element shows the handle of a channel.
+     */
+    private static boolean showsRenderNextHandle(@Nullable String identifier, CharSequence text, int handleLength) {
+        if (identifier == null) {
+            return false;
+        }
+        // The author of a comment, and not a comment that starts with a handle of another channel.
+        if (identifier.startsWith(RENDER_NEXT_COMMENT_THREAD) || identifier.startsWith(RENDER_NEXT_COMMENT)
+                // The channel below the title of the video.
+                || identifier.startsWith(VIDEO_METADATA_PATH)) {
+            return isOnlyHandle(text, handleLength);
+        }
+        // The channel of a video in a list, followed by the view count and the date.
+        return identifier.contains(RENDER_NEXT_LOCKUP);
     }
 
     /**
