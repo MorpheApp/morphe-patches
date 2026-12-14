@@ -672,6 +672,16 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_disable_home_feed_auto_refresh_title">Disable home feed auto-refresh</string>
     <string name="morphe_disable_home_feed_auto_refresh_summary">Returning to the app after a while no longer reloads the home feed and moves it to the top. Pull to refresh still works</string>
 
+    <!-- misc.chatbubbles.chatBubblesPatch -->
+    <string name="morphe_chat_bubbles_title">Open chats as bubbles</string>
+    <string name="morphe_chat_bubbles_summary">Long-press a chat in Inbox → Chats and tap Open as bubble to keep it in a floating window over other apps. The first time, choose All conversations can bubble in the Android page that opens</string>
+    <string name="morphe_chat_bubbles_action">Open as bubble</string>
+    <string name="morphe_chat_bubbles_allow">Choose All conversations can bubble, then tap Open as bubble again</string>
+    <string name="morphe_chat_bubbles_notifications">Turn on Reddit notifications to use chat bubbles</string>
+    <string name="morphe_chat_bubbles_failed">Could not open this chat as a bubble</string>
+    <string name="morphe_chat_bubbles_conversation_title">Reddit chat</string>
+    <string name="morphe_chat_bubbles_channel">Chat bubbles</string>
+
     <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
     <string name="morphe_remember_collapsed_comments_title">Remember collapsed comments</string>
     <string name="morphe_remember_collapsed_comments_summary">Comments you collapse stay collapsed when you reopen the post</string>
@@ -785,6 +795,7 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_misc_section_links_title">Links</string>
     <string name="morphe_misc_section_privacy_title">Privacy</string>
     <string name="morphe_misc_section_sharing_title">Sharing</string>
+    <string name="morphe_misc_section_chat_title">Chat</string>
     <string name="morphe_navigation_screen_title">Navigation</string>
     <string name="morphe_navigation_screen_summary">Navigation bar, top bar and sidebar</string>
     <string name="morphe_navigation_bar_category_behavior">Behavior</string>
