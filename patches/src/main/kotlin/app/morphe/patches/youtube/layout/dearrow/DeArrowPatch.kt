@@ -37,6 +37,7 @@ import app.morphe.patches.youtube.misc.imageurlhook.addImageURLErrorCallbackHook
 import app.morphe.patches.youtube.misc.imageurlhook.addImageURLHook
 import app.morphe.patches.youtube.misc.imageurlhook.addImageURLSuccessCallbackHook
 import app.morphe.patches.youtube.misc.imageurlhook.cronetImageURLHookPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
 import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
@@ -269,6 +270,12 @@ val deArrowPatch = patch(
                 move-result-object v1
                 move-object/from16 p1, v1
             """
+        )
+
+        // RenderNext draws its texts as paint units and handles touches itself,
+        // so taps of the DeArrow icon are detected in its view groups instead.
+        hookRenderNextTouch(
+            "$EXTENSION_TITLE_ICON->onRenderNextTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z"
         )
 
         copyPlayerButtonIcons("dearrowbutton", "morphe_yt_dearrow")
