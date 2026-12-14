@@ -10,7 +10,7 @@ pluginManagement {
 }
 
 plugins {
-    id("software.morphe.patches") version "2.3.0"
+    id("software.morphe.patches") version "2.3.1"
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
