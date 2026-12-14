@@ -113,6 +113,11 @@ public final class LocalQueueSheet {
 
     private final List<Row> rows = new ArrayList<>();
     /**
+     * Rows of the videos that played, shown above the playing video. They are not part of {@link #rows},
+     * which are the queued videos that can be reordered.
+     */
+    private final List<Row> playedRows = new ArrayList<>();
+    /**
      * Videos this sheet requested the thumbnail and metadata of.
      * Failed requests are retried the next time the queue is opened.
      */
@@ -126,6 +131,7 @@ public final class LocalQueueSheet {
 
     private int interactions;
     private boolean renderPending;
+    private boolean scrolledToPlaying;
     @Nullable
     private DragSession drag;
 
@@ -206,22 +212,32 @@ public final class LocalQueueSheet {
         renderPending = false;
         list.removeAllViews();
         rows.clear();
+        playedRows.clear();
         nowPlayingRow = null;
 
         List<LocalQueuePatch.Item> items = LocalQueuePatch.getItems();
+        List<LocalQueuePatch.Item> played = LocalQueuePatch.getPlayed();
 
         final String nowPlayingId = VideoInformation.getVideoId();
         final boolean showNowPlaying = !PlayerType.getCurrent().isNoneOrHidden() && !nowPlayingId.isEmpty();
         if (showNowPlaying) {
-            // The playing video is shown as "Now playing", not a second time as a queued video.
+            // The playing video is shown as "Now playing", not a second time as a queued or played video.
             items.removeIf(item -> item.videoId.equals(nowPlayingId));
+            played.removeIf(item -> item.videoId.equals(nowPlayingId));
         }
 
         countView.setText(items.isEmpty() ? "" : String.valueOf(items.size()));
-        clearButton.setVisibility(!items.isEmpty() ? View.VISIBLE : View.GONE);
+        clearButton.setVisibility(!items.isEmpty() || !played.isEmpty() ? View.VISIBLE : View.GONE);
+
+        for (int i = 0, size = played.size(); i < size; i++) {
+            LocalQueuePatch.Item item = played.get(i);
+            Row row = buildRow(item.videoId, i, item, true);
+            playedRows.add(row);
+            list.addView(row.root);
+        }
 
         if (showNowPlaying) {
-            nowPlayingRow = buildRow(nowPlayingId, -1, null);
+            nowPlayingRow = buildRow(nowPlayingId, -1, null, false);
             list.addView(nowPlayingRow.root);
         }
 
@@ -231,12 +247,19 @@ public final class LocalQueueSheet {
 
         for (int i = 0, size = items.size(); i < size; i++) {
             LocalQueuePatch.Item item = items.get(i);
-            Row row = buildRow(item.videoId, i, item);
+            Row row = buildRow(item.videoId, i, item, false);
             rows.add(row);
             list.addView(row.root);
         }
 
-        scrollView.post(this::loadVisibleRows);
+        scrollView.post(() -> {
+            // The played videos are above the playing video. Open the sheet at the playing video.
+            if (!scrolledToPlaying && nowPlayingRow != null && !playedRows.isEmpty()) {
+                scrolledToPlaying = true;
+                scrollView.scrollTo(0, nowPlayingRow.root.getTop());
+            }
+            loadVisibleRows();
+        });
     }
 
     private View createEmptyState() {
@@ -309,7 +332,7 @@ public final class LocalQueueSheet {
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    private Row buildRow(String videoId, int index, @Nullable LocalQueuePatch.Item item) {
+    private Row buildRow(String videoId, int index, @Nullable LocalQueuePatch.Item item, boolean played) {
         final boolean nowPlaying = item == null;
         final int rowColor = nowPlaying ? blend(backgroundColor, foregroundColor) : backgroundColor;
 
@@ -407,6 +430,19 @@ public final class LocalQueueSheet {
 
         row.bindText(item.title, item.author);
 
+        if (played) {
+            // Played videos look dimmed, can not be reordered, and go back to the video when tapped.
+            thumbnail.setAlpha(0.5f);
+            titleView.setTextColor(mutedColor);
+            foreground.addView(new View(context), new LinearLayout.LayoutParams(Dim.dp(44), Dim.dp(44)));
+            foreground.setOnClickListener(v -> {
+                dialog.dismiss();
+                LocalQueuePatch.playPlayed(row.videoId);
+            });
+            root.configure(foreground, reveal, () -> LocalQueuePatch.removePlayed(row.videoId));
+            return row;
+        }
+
         DragHandleView handle = new DragHandleView(context, mutedColor);
         handle.setContentDescription(str("morphe_local_queue_reorder"));
         handle.setOnTouchListener((v, event) -> onHandleTouch(row, event));
@@ -442,6 +478,11 @@ public final class LocalQueueSheet {
                 row.bindText(row.item.title, row.item.author);
             }
         }
+        for (Row row : playedRows) {
+            if (row.videoId.equals(videoId) && row.item != null) {
+                row.bindText(row.item.title, row.item.author);
+            }
+        }
     }
 
     private void loadVisibleRows() {
@@ -458,6 +499,12 @@ public final class LocalQueueSheet {
                     ? row.index < INITIAL_THUMBNAIL_ROWS
                     : row.root.getBottom() >= top && row.root.getTop() <= bottom;
             if (visible) {
+                loadRow(row);
+            }
+        }
+        // The played rows are above the viewport at first, and load once they are scrolled to.
+        for (Row row : playedRows) {
+            if (height != 0 && row.root.getBottom() >= top && row.root.getTop() <= bottom) {
                 loadRow(row);
             }
         }
@@ -504,6 +551,11 @@ public final class LocalQueueSheet {
             nowPlayingRow.thumbnail.setImageBitmap(bitmap);
         }
         for (Row row : rows) {
+            if (row.videoId.equals(videoId)) {
+                row.thumbnail.setImageBitmap(bitmap);
+            }
+        }
+        for (Row row : playedRows) {
             if (row.videoId.equals(videoId)) {
                 row.thumbnail.setImageBitmap(bitmap);
             }
