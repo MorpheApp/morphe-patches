@@ -25,10 +25,19 @@ private const val EXTENSION_CLASS =
 private const val VIEW_COUNT_VIEW_TAG =
     "app.morphe.extension.music.patches.PlayerViewCountView"
 
-private val playerViewCountResourcePatch = patch(
-    description = "Adds the view that shows the view count beside the action bar of the player."
+@Suppress("unused")
+val playerViewCountPatch = patch(
+    name = "Player view count",
+    description = "Adds an option to show the view count of the song or video before the like button of the player.",
 ) {
-    dependsOn(versionCheckPatch)
+    dependsOn(
+        sharedExtensionPatch,
+        settingsPatch,
+        musicVideoInformationPatch,
+        versionCheckPatch
+    )
+
+    compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
         val playerLayouts = mutableListOf("res/layout/watch_while_layout.xml")
@@ -47,24 +56,7 @@ private val playerViewCountResourcePatch = patch(
                 }
             }
         }
-    }
-}
 
-@Suppress("unused")
-val playerViewCountPatch = patch(
-    name = "Player view count",
-    description = "Adds an option to show the view count of the song or video before the like button of the player.",
-) {
-    dependsOn(
-        sharedExtensionPatch,
-        settingsPatch,
-        musicVideoInformationPatch,
-        playerViewCountResourcePatch,
-    )
-
-    compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
-
-    execute {
         PreferenceScreen.PLAYER.addPreferences(
             SwitchPreference("morphe_music_player_view_count", summary = true),
         )

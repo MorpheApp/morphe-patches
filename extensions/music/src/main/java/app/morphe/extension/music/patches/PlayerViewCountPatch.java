@@ -9,22 +9,17 @@ package app.morphe.extension.music.patches;
 
 import androidx.annotation.Nullable;
 
-import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.IOException;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.WebRequests;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike;
 
 /**
@@ -36,9 +31,6 @@ public final class PlayerViewCountPatch {
     static final boolean ENABLED = Settings.PLAYER_VIEW_COUNT.get();
 
     private static final String PLAYER_URL = "https://music.youtube.com/youtubei/v1/player?prettyPrint=false";
-    private static final String CLIENT_NAME = "WEB_REMIX";
-    private static final String CLIENT_VERSION = "1.20260914.01.00";
-    private static final int TIMEOUT_MILLISECONDS = 8_000;
     private static final int MAX_CACHED_COUNTS = 100;
 
     private static final Map<String, Long> viewCounts = Collections.synchronizedMap(
@@ -122,35 +114,9 @@ public final class PlayerViewCountPatch {
     private static Long fetchViewCount(String videoId) {
         Utils.verifyOffMainThread();
         try {
-            HttpURLConnection connection = Requester.openConnection(PLAYER_URL);
-            connection.setRequestMethod("POST");
-            connection.setDoOutput(true);
-            connection.setConnectTimeout(TIMEOUT_MILLISECONDS);
-            connection.setReadTimeout(TIMEOUT_MILLISECONDS);
-            connection.setRequestProperty("Content-Type", "application/json");
-
-            JSONObject client = new JSONObject()
-                    .put("clientName", CLIENT_NAME)
-                    .put("clientVersion", CLIENT_VERSION);
-            byte[] body = new JSONObject()
-                    .put("videoId", videoId)
-                    .put("context", new JSONObject().put("client", client))
-                    .toString()
-                    .getBytes(StandardCharsets.UTF_8);
-            try (OutputStream out = connection.getOutputStream()) {
-                out.write(body);
-            }
-
-            final int status = connection.getResponseCode();
-            if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {
-                Logger.printDebug(() -> "View count request failed with HTTP " + status);
-                connection.disconnect();
-                return null;
-            }
-
             // The track does not have to be playable with this client, the details are still there.
-            JSONObject details = Requester.parseJSONObjectAndDisconnect(connection)
-                    .optJSONObject("videoDetails");
+            JSONObject details = WebRequests.requestWebRemix(PLAYER_URL,
+                    new JSONObject().put("videoId", videoId)).optJSONObject("videoDetails");
             if (details == null || !details.has("viewCount")) {
                 Logger.printDebug(() -> "No view count for " + videoId);
                 return null;
@@ -158,8 +124,8 @@ public final class PlayerViewCountPatch {
             final long count = details.getLong("viewCount");
             Logger.printDebug(() -> "View count of " + videoId + ": " + count);
             return count;
-        } catch (IOException | JSONException ex) {
-            Logger.printDebug(() -> "View count request failed", ex);
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "View count request failed for " + videoId, ex);
         }
         return null;
     }
