@@ -20,7 +20,6 @@ import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.os.IBinder;
-import android.os.PowerManager;
 
 import androidx.annotation.Nullable;
 
@@ -40,6 +39,9 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.cast.CastConnection;
+import app.morphe.extension.shared.cast.CastDeviceFinder;
+import app.morphe.extension.shared.cast.StreamingLocks;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -76,7 +78,7 @@ public final class CastAdFreeService extends Service {
     private static final int NOTIFICATION_ID = NOTIFICATION_CHANNEL.hashCode();
     private static final int PROGRESS_MAX = 100;
     private static final String CAST_FOLDER = "morphe_cast";
-    private static final String WAKE_LOCK_TAG = "Morphe:CastAdFree";
+    private static final String LOCK_TAG = "Morphe:CastAdFree";
     /**
      * The stream urls expire after about 6 hours, so no cast lasts longer.
      */
@@ -138,7 +140,7 @@ public final class CastAdFreeService extends Service {
     @Nullable
     private volatile CastMediaSession mediaSession;
     @Nullable
-    private PowerManager.WakeLock wakeLock;
+    private StreamingLocks locks;
     private String deviceName = "";
     private volatile boolean paused;
     private int lastProgress = -1;
@@ -213,9 +215,8 @@ public final class CastAdFreeService extends Service {
             startForeground(NOTIFICATION_ID, notification);
         }
 
-        PowerManager powerManager = (PowerManager) getSystemService(Context.POWER_SERVICE);
-        wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, WAKE_LOCK_TAG);
-        wakeLock.acquire(MAX_CAST_MILLISECONDS);
+        locks = new StreamingLocks(this, LOCK_TAG);
+        locks.acquire(MAX_CAST_MILLISECONDS);
 
         Thread thread = new Thread(() -> runCast(new Video(videoId, startSeconds), host, port), "Morphe cast");
         worker = thread;
@@ -234,7 +235,7 @@ public final class CastAdFreeService extends Service {
                     connection = castConnection;
                     castConnection.launch();
 
-                    streamServer = new CastStreamServer(castConnection.getLocalAddress(), host);
+                    streamServer = new CastStreamServer(host);
                     server = streamServer;
                 }
 
@@ -313,8 +314,8 @@ public final class CastAdFreeService extends Service {
         session.setVolume(castConnection.getVolumeLevel());
         paused = false;
         CastConnection.Listener listener = createListener(castConnection, streams.title);
-        CastConnection.Media media = new CastConnection.Media(streams.title, thumbnailUrl(video.id()),
-                video.startSeconds(), textTracks, captionsTrackId(streams.captionsIndex(captionsVssId)));
+        CastConnection.Media media = new CastConnection.Media(streams.title, null, thumbnailUrl(video.id()),
+                video.startSeconds(), false, textTracks, captionsTrackId(streams.captionsIndex(captionsVssId)));
 
         // DASH plays the qualities of one codec, and adapts to the network.
         // Receivers without a DASH player get one file instead.
@@ -505,10 +506,10 @@ public final class CastAdFreeService extends Service {
             }
         }
 
-        if (wakeLock != null && wakeLock.isHeld()) {
-            wakeLock.release();
+        if (locks != null) {
+            locks.release();
+            locks = null;
         }
-        wakeLock = null;
         paused = false;
         lastProgress = -1;
 

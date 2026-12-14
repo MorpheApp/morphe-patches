@@ -14,8 +14,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.ShapeDrawable;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.Selection;
@@ -28,8 +26,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
-
+import java.lang.ref.WeakReference;
 import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
@@ -44,14 +41,7 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public class LoopVideoButton {
 
-    static {
-        if (Settings.LOOP_VIDEO_BUTTON.get()) {
-            LegacyPlayerControlButton.incrementUpperButtonCount();
-        }
-    }
-
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
+    private static WeakReference<ImageView> buttonRef = new WeakReference<>(null);
 
     private static final int LOOP_VIDEO_ON = PlayerIcons.id("morphe_loop_video_button_on");
     private static final int LOOP_VIDEO_OFF = PlayerIcons.id("morphe_loop_video_button_off");
@@ -62,23 +52,21 @@ public class LoopVideoButton {
     /**
      * Injection point.
      */
-    public static void initializeLegacyButton(View controlsView) {
+    public static void initializeTopButton(View controlsView) {
         try {
-            legacy = new LegacyPlayerControlButton(
+            buttonRef = new WeakReference<>(PlayerTopButtons.add(
                     controlsView,
-                    "morphe_loop_video_button",
-                    null,
-                    null,
-                    Settings.LOOP_VIDEO_BUTTON,
+                    PlayerButton.LOOP_VIDEO,
+                    Settings.LOOP_VIDEO_BUTTON::get,
                     LoopVideoButton::handleShortClick,
                     v -> {
                         showRangeDialog(v.getContext());
                         return true;
                     }
-            );
+            ));
             updateButtonIcon();
         } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 
@@ -106,7 +94,6 @@ public class LoopVideoButton {
      * Short click: toggle loop on/off. Turning off also clears any active range.
      */
     private static void handleShortClick(View buttonView) {
-        if (legacy == null) return;
         Utils.verifyOnMainThread();
 
         toggleLoopState();
@@ -228,9 +215,10 @@ public class LoopVideoButton {
     }
 
     private static void updateButtonIcon() {
-        LegacyPlayerControlButton localInstance = legacy;
-        if (localInstance == null) return;
-        localInstance.setIcon(getTargetIcon());
+        ImageView button = buttonRef.get();
+        if (button != null) {
+            button.setImageResource(getTargetIcon());
+        }
     }
 
     /**
@@ -241,22 +229,14 @@ public class LoopVideoButton {
     }
 
     private static void animateButtonTransition(View buttonView, int newIcon) {
-        LegacyPlayerControlButton localInstance = legacy;
-        if (localInstance == null) return;
-
-        if (!(buttonView instanceof ImageView imageView)) {
-            localInstance.setIcon(newIcon);
-            return;
-        }
-
-        imageView.animate()
+        buttonView.animate()
                 .alpha(0.3f)
                 .scaleX(1.15f)
                 .scaleY(1.15f)
                 .setDuration(100)
                 .withEndAction(() -> {
-                    localInstance.setIcon(newIcon);
-                    imageView.animate()
+                    ((ImageView) buttonView).setImageResource(newIcon);
+                    buttonView.animate()
                             .alpha(1.0f)
                             .scaleX(1.0f)
                             .scaleY(1.0f)
@@ -287,7 +267,7 @@ public class LoopVideoButton {
         try {
             long totalSeconds;
             if (parts.length == 1) {
-                // Bare digits without colon — treat as seconds (e.g. "30" → 30s).
+                // Bare digits without colon - treat as seconds (e.g. "30" -> 30s).
                 totalSeconds = Long.parseLong(parts[0]);
             } else if (parts.length == 2) {
                 totalSeconds = Long.parseLong(parts[0]) * 60 + Long.parseLong(parts[1]);
@@ -305,16 +285,12 @@ public class LoopVideoButton {
     }
 
     private static EditText buildTimeEditText(Context context, String hint, String prefilledText) {
-        EditText editText = new EditText(context);
+        EditText editText = CustomDialog.createEditText(context);
         editText.setHint(hint);
         editText.setInputType(InputType.TYPE_CLASS_NUMBER);
-        // Override the DigitsKeyListener that TYPE_CLASS_NUMBER installs — it strips ':',
+        // Override the DigitsKeyListener that TYPE_CLASS_NUMBER installs - it strips ':',
         // which breaks the TextWatcher colon auto-insertion.
         editText.setKeyListener(DigitsKeyListener.getInstance("0123456789:"));
-        editText.setTextColor(ThemeUtils.getAppForegroundColor());
-        editText.setHintTextColor(Color.GRAY);
-        editText.setBackgroundColor(Color.TRANSPARENT);
-        editText.setPadding(0, 0, 0, 0);
         addAutoColonWatcher(editText);
         if (!prefilledText.isEmpty()) {
             editText.setText(prefilledText);
@@ -390,23 +366,8 @@ public class LoopVideoButton {
         labelParams.setMargins(Dim.dp4, 0, 0, Dim.dp4);
         labelView.setLayoutParams(labelParams);
 
-        ShapeDrawable fieldBackground = CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground());
-
-        LinearLayout fieldBox = new LinearLayout(context);
-        fieldBox.setBackground(fieldBackground);
-        fieldBox.setClipToOutline(true);
-        fieldBox.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
-        fieldBox.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        field.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-        fieldBox.addView(field);
-
         column.addView(labelView);
-        column.addView(fieldBox);
+        column.addView(field);
         return column;
     }
 }

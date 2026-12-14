@@ -37,7 +37,6 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 
 import androidx.annotation.ColorInt;
 
@@ -120,11 +119,13 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
      * @return #RRGGBB or #AARRGGBB hex color string
      */
     public static String getColorString(@ColorInt int color, boolean includeAlpha) {
+        // Must not be the locale of the device, which formats the digits of some languages with
+        // non ASCII characters, and Color.parseColor() would then reject the saved color.
         if (includeAlpha) {
-            return String.format("#%08X", color);
+            return String.format(Locale.US, "#%08X", color);
         }
         color = color & 0x00FFFFFF; // Mask to strip alpha.
-        return String.format("#%06X", color);
+        return String.format(Locale.US, "#%06X", color);
     }
 
     /**
@@ -356,18 +357,6 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
 
         contentContainer.addView(inputLayout);
 
-        // Create ScrollView to wrap the content container.
-        ScrollView contentScrollView = new ScrollView(context);
-        contentScrollView.setVerticalScrollBarEnabled(false);
-        contentScrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        LinearLayout.LayoutParams scrollViewParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                0,
-                1.0f
-        );
-        contentScrollView.setLayoutParams(scrollViewParams);
-        contentScrollView.addView(contentContainer);
-
         final int originalColor = currentColor;
         CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(getTitle() != null ? getTitle().toString() : str("morphe_settings_color_picker_title"))
@@ -400,8 +389,7 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
                 .keepOpenOnNeutralClick()
                 .build();
 
-        // Add the ScrollView to the dialog's main layout.
-        customDialog.addContent(contentScrollView);
+        customDialog.addScrollableContent(contentContainer);
 
         // Set up color picker listener with debouncing.
         // Add listener last to prevent callbacks from set calls above.

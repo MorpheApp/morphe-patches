@@ -58,7 +58,7 @@ val disableBottomBarAutoHidePatch = patch(
         if (is_2026_47_0_or_greater) {
             NavScreenContentStateConstructorFingerprint.method.addInstruction(
                 0,
-                "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->setShowBottomNav(Z)V"
+                "invoke-static { p1 }, $EXTENSION_CLASS->setShowBottomNav(Z)V"
             )
         }
 
@@ -70,7 +70,7 @@ val disableBottomBarAutoHidePatch = patch(
 
         screenAttachFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->onScreenAttached(Ljava/lang/Object;Landroid/view/View;)V"
+            "invoke-static { p0, p1 }, $EXTENSION_CLASS->onScreenAttached(Ljava/lang/Object;Landroid/view/View;)V"
         )
 
         // endregion

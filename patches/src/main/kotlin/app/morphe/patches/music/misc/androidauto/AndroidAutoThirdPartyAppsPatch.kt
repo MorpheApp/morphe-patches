@@ -60,7 +60,7 @@ private fun MutableMethod.alsoAllowThirdPartyApps(packageNameHolderType: String,
             move-result p0
             if-nez p0, :allowed
             iget-object p0, p1, $packageNameField
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->$extensionMethodName(Ljava/lang/String;)Z
+            invoke-static { p0 }, $EXTENSION_CLASS->$extensionMethodName(Ljava/lang/String;)Z
             move-result p0
             :allowed
             return p0

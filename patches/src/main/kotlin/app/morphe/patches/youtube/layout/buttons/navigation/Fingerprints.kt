@@ -26,6 +26,7 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patches.youtube.misc.navigation.ImageEnumConstructorFingerprint
+import app.morphe.patches.youtube.misc.navigation.SearchFragmentOnCreateViewFingerprint
 import app.morphe.patches.youtube.shared.ToolBarButtonFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -223,6 +224,25 @@ internal object CommentReplyPaddingFeatureFlagFingerprint : Fingerprint(
 )
 
 /**
+ * 21.30+ Lays out the pane on the side of a page with two panes, such as the channel list of the
+ * subscriptions on a tablet. With the navigation bar covering the system navigation buttons and
+ * this flag, the pane is given the room for the navigation bar as bottom padding.
+ */
+internal object SidePaneBottomPaddingFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        resourceLiteral(ResourceType.DIMEN, "parent_view_width_in_wide_mode"),
+        literal(45700803L),
+        methodCall(
+            definingClass = "Landroid/widget/FrameLayout;",
+            name = "setPadding",
+            location = MatchAfterWithin(15)
+        )
+    )
+)
+
+/**
  * Feature flags of the translucent navigation bar. 21.29 and older read each of them with a single
  * accessor method, newer targets read them inline in many classes, sometimes more than once in
  * the same method.
@@ -408,16 +428,8 @@ internal object SearchResultButtonVisibilityFingerprint : Fingerprint(
     )
 )
 
-private object SearchFragmentFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Landroid/view/View;",
-    filters = listOf(
-        string("search-lens-button")
-    )
-)
-
 internal object SearchButtonsVisibilityFingerprint : Fingerprint(
-    classFingerprint = SearchFragmentFingerprint,
+    classFingerprint = SearchFragmentOnCreateViewFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Ljava/lang/String;"),
@@ -659,34 +671,17 @@ internal object PivotBarRendererListFingerprint : Fingerprint(
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
             parameters = listOf("L"),
-            returnType = "L"
+            returnType = "L",
+            location = MatchAfterWithin(5)
         ),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
-            type = "L"
+            type = "L",
+            location = MatchAfterWithin(5)
         ),
         // The new list is compared to the previous list.
         methodCall(smali = "Ljava/lang/Class;->isInstance(Ljava/lang/Object;)Z")
-    )
-)
-
-/**
- * Tabs of the browse response (singleColumnBrowseResultsRenderer).
- * The tab protos are converted to tab items, that are cached in a field of the class.
- */
-internal object BrowseResponseTabsFingerprint : Fingerprint(
-    interfaces = listOf("Landroid/os/Parcelable;"),
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL, AccessFlags.DECLARED_SYNCHRONIZED),
-    returnType = "L",
-    parameters = listOf(),
-    filters = listOf(
-        literal(58173949L),
-        methodCall(name = "stream"),
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this"
-        )
     )
 )
 

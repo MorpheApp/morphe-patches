@@ -9,13 +9,10 @@ package app.morphe.extension.youtube.patches.spoof;
 
 import android.content.pm.PackageManager;
 
-import androidx.annotation.NonNull;
-
 import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
 public class SpoofOSNamePatch {
-    @NonNull
     private static String osName = "";
 
     private static String getOSName() {

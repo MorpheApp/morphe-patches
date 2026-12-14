@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -84,6 +85,7 @@ public final class PlayAlbumSongsPatch {
      */
     private static final int PLAYLIST_PANEL_CONTENTS_FIELD = 2;
     private static final int PLAYLIST_PANEL_PLAYLIST_ID_FIELD = 5;
+    private static final int PLAYLIST_PANEL_CONTINUATIONS_FIELD = 15;
     private static final int PLAYLIST_PANEL_VIDEO_RENDERER_FIELD = 51779701;
 
     /**
@@ -162,15 +164,54 @@ public final class PlayAlbumSongsPatch {
     }
 
     /**
-     * The music video an album queue holds for a track, and the song of the track.
+     * An entry of an album queue.
      */
-    private record TrackSong(String videoId, String songVideoId) {
+    private record AlbumEntry(String playlistId, String entryId) {
     }
+
+    /**
+     * The music video an album queue holds for a track, the song of the track, and the entry of
+     * the track in the album queue.
+     */
+    private record TrackSong(String videoId, String songVideoId, String entryId) {
+    }
+
+    /**
+     * A track of an album queue, as a request for the album queue at that track names it.
+     */
+    record QueueTrack(String videoId, long index, String entryId) {
+    }
+
+    /**
+     * @param songVideoIds The video ids of the songs of the music videos of the page.
+     * @param next         The track to request the album queue at for the tracks after the page,
+     *                     or null if there are none.
+     */
+    record AlbumQueuePage(List<String> songVideoIds, @Nullable QueueTrack next) {
+    }
+
+    private static final AlbumQueuePage NO_ALBUM_QUEUE_PAGE = new AlbumQueuePage(
+            Collections.emptyList(), null);
 
     /**
      * Album tracks seen in album queues, so a tapped track can be changed before it plays.
      */
     private static final Map<AlbumTrack, TrackSong> trackSongs = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(NUMBER_OF_ALBUM_TRACKS_TO_TRACK));
+
+    /**
+     * Music video entries of the first page of album queues. The server answers a song of an
+     * album, which is not in the album queue it knows, with this page.
+     */
+    private static final Set<AlbumEntry> firstPageEntries = Collections.synchronizedSet(
+            Collections.newSetFromMap(Utils.createSizeRestrictedMap(NUMBER_OF_ALBUM_TRACKS_TO_TRACK)));
+
+    /**
+     * Album queues that hold music video entries past the first page, by those entries. One stands
+     * in for the first page the server answers the song of such an entry with. The entries of a
+     * page share its bytes.
+     */
+    private static final Map<AlbumEntry, byte[]> savedQueues = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(NUMBER_OF_ALBUM_TRACKS_TO_TRACK));
 
     private PlayAlbumSongsPatch() {
@@ -210,7 +251,7 @@ public final class PlayAlbumSongsPatch {
             fetchAlbumOf(serializedCommand);
 
             byte[] rewritten = AlbumProto.rewritePath(serializedCommand,
-                    new int[]{WATCH_ENDPOINT_FIELD}, 0, PlayAlbumSongsPatch::rewriteTappedTrack);
+                    new int[]{WATCH_ENDPOINT_FIELD}, PlayAlbumSongsPatch::rewriteTappedTrack);
             return rewritten == null
                     ? command
                     : parseMessage(commandDefaultInstance(), rewritten, extensionRegistry());
@@ -242,19 +283,22 @@ public final class PlayAlbumSongsPatch {
     /**
      * Remembers the song of each music video of an album queue, from a watch next response.
      *
-     * @return The video ids of the songs of the music videos.
+     * @param isFirstPage If the response is the first page of the album queue. Any other page
+     *                    must have the whole entries, as it is saved to stand in for the first page.
      */
-    static List<String> rememberAlbumQueue(byte[] response) {
-        List<String> songVideoIds = new ArrayList<>();
-        AlbumProto.rewritePath(response, PLAYLIST_PANEL_PATH, 0, panel -> {
+    static AlbumQueuePage rememberAlbumQueue(byte[] response, boolean isFirstPage) {
+        AlbumQueuePage[] page = {NO_ALBUM_QUEUE_PAGE};
+        AlbumProto.rewritePath(response, PLAYLIST_PANEL_PATH, panel -> {
             String playlistId = AlbumProto.stringField(panel, PLAYLIST_PANEL_PLAYLIST_ID_FIELD);
             if (playlistId.startsWith(YOUTUBE_MUSIC_ALBUM_PREFIX)) {
-                songVideoIds.addAll(rememberTrackSongs(playlistId, panel, AlbumProto.parse(panel)));
+                List<AlbumProto.Field> fields = AlbumProto.parse(panel);
+                page[0] = rememberTrackSongs(playlistId, panel, fields, readEntries(panel, fields),
+                        isFirstPage);
             }
             // Only read.
             return null;
         });
-        return songVideoIds;
+        return page[0];
     }
 
     @Nullable
@@ -264,15 +308,22 @@ public final class PlayAlbumSongsPatch {
                         response, CURRENT_VIDEO_ENDPOINT_FIELD), WATCH_ENDPOINT_FIELD),
                 WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD);
         long[] currentIndex = {NO_INDEX};
+        boolean[] hasRewrittenQueue = {false};
 
-        byte[] withSongs = AlbumProto.rewritePath(response, PLAYLIST_PANEL_PATH, 0,
-                panel -> rewritePlaylistPanel(panel, currentEntryId, currentIndex));
-        if (withSongs == null) return null;
-
-        byte[] withCurrentSong = AlbumProto.rewritePath(withSongs,
-                new int[]{CURRENT_VIDEO_ENDPOINT_FIELD, WATCH_ENDPOINT_FIELD}, 0,
-                watchEndpoint -> rewriteCurrentTrack(watchEndpoint, currentIndex[0]));
-        return withCurrentSong == null ? withSongs : withCurrentSong;
+        // Both are rewritten in one pass, so the large response is copied only once. The album
+        // queue is rewritten first, as the current track needs its album position.
+        return AlbumProto.rewritePaths(response,
+                new int[][]{PLAYLIST_PANEL_PATH, {CURRENT_VIDEO_ENDPOINT_FIELD, WATCH_ENDPOINT_FIELD}},
+                new AlbumProto.Transform[]{
+                        panel -> {
+                            byte[] rewritten = rewritePlaylistPanel(panel, currentEntryId, currentIndex);
+                            if (rewritten != null) hasRewrittenQueue[0] = true;
+                            return rewritten;
+                        },
+                        watchEndpoint -> hasRewrittenQueue[0]
+                                ? rewriteCurrentTrack(watchEndpoint, currentIndex[0])
+                                : null
+                });
     }
 
     /**
@@ -303,22 +354,28 @@ public final class PlayAlbumSongsPatch {
         if (!playlistId.startsWith(YOUTUBE_MUSIC_ALBUM_PREFIX)) return null;
 
         List<AlbumProto.Field> fields = AlbumProto.parse(panel);
-        List<String> songVideoIds = rememberTrackSongs(playlistId, panel, fields);
-
-        // A tapped track played as its song is not in the album queue the server knows which
-        // then selects the first entry. The entry id of the track still names its entry.
-        String selectedEntryId = null;
-        for (AlbumProto.Field field : fields) {
-            if (field.number != PLAYLIST_PANEL_CONTENTS_FIELD || !field.isMessage()) continue;
-            byte[] renderer = AlbumProto.bytesField(
-                    AlbumProto.value(panel, field), PLAYLIST_PANEL_VIDEO_RENDERER_FIELD);
-            if (!currentEntryId.isEmpty() && currentEntryId.equals(
-                    AlbumProto.stringField(renderer, RENDERER_PLAYLIST_SET_VIDEO_ID_FIELD))) {
-                selectedEntryId = currentEntryId;
-                currentIndex[0] = AlbumProto.varintField(watchEndpointOf(renderer), WATCH_ENDPOINT_INDEX_FIELD);
-                break;
+        List<QueueEntry> entries = readEntries(panel, fields);
+        long index = indexOfEntry(entries, currentEntryId);
+        boolean isSavedQueue = false;
+        if (index == NO_INDEX && !currentEntryId.isEmpty()) {
+            // A tapped track played as its song is not in the album queue the server knows, which
+            // then answers with the first page of the album queue. A track past it plays in a
+            // saved album queue that holds it.
+            byte[] savedQueue = savedQueues.get(new AlbumEntry(playlistId, currentEntryId));
+            if (savedQueue != null) {
+                panel = savedQueue;
+                fields = AlbumProto.parse(panel);
+                entries = readEntries(panel, fields);
+                index = indexOfEntry(entries, currentEntryId);
+                isSavedQueue = true;
             }
         }
+        currentIndex[0] = index;
+        // The server selects the first entry, but the entry id of the track still names its entry.
+        String selectedEntryId = index == NO_INDEX ? null : currentEntryId;
+
+        List<String> songVideoIds = rememberTrackSongs(playlistId, panel, fields, entries,
+                false).songVideoIds();
         if (songVideoIds.isEmpty() && selectedEntryId == null) return null;
 
         final long startTime = System.currentTimeMillis();
@@ -329,11 +386,13 @@ public final class PlayAlbumSongsPatch {
 
         ByteArrayOutputStream out = new ByteArrayOutputStream(panel.length);
         int[] replaced = {0};
-        boolean changed = false;
+        boolean changed = isSavedQueue;
+        int nextEntry = 0;
         for (AlbumProto.Field field : fields) {
-            byte[] entry = field.number == PLAYLIST_PANEL_CONTENTS_FIELD && field.isMessage()
-                    ? rewriteEntry(AlbumProto.value(panel, field), songs, selectedEntryId, replaced)
-                    : null;
+            byte[] entry = null;
+            if (nextEntry < entries.size() && entries.get(nextEntry).field() == field) {
+                entry = rewriteEntry(panel, entries.get(nextEntry++), songs, selectedEntryId, replaced);
+            }
             if (entry == null) {
                 AlbumProto.writeRaw(out, panel, field);
             } else {
@@ -343,38 +402,108 @@ public final class PlayAlbumSongsPatch {
         }
 
         final int replacedCount = replaced[0];
-        final long selectedIndex = currentIndex[0];
+        final long selectedIndex = index;
+        final boolean usedSavedQueue = isSavedQueue;
         Logger.printDebug(() -> "Album " + playlistId + ": replaced " + replacedCount + " of "
                 + songVideoIds.size() + " music videos with their songs, current index: " + selectedIndex
+                + (usedSavedQueue ? " in a saved album queue" : "")
                 + ", waited: " + (System.currentTimeMillis() - startTime) + "ms on: "
                 + Thread.currentThread().getName());
         return changed ? out.toByteArray() : null;
     }
 
     /**
-     * Remembers the song of each music video of an album queue, so a tapped track of the album
-     * can be played as its song.
+     * A video entry of an album queue, read once.
      *
-     * @return The video ids of the songs of the music videos.
+     * @param field         The entry, a contents field of the album queue.
+     * @param rendererField The video renderer field of the entry.
      */
-    static List<String> rememberTrackSongs(String playlistId, byte[] panel, List<AlbumProto.Field> fields) {
-        List<String> songVideoIds = new ArrayList<>();
+    private record QueueEntry(AlbumProto.Field field, AlbumProto.Field rendererField, byte[] renderer,
+                              @Nullable byte[] watchEndpoint, String entryId,
+                              @Nullable String songVideoId) {
+    }
+
+    private static List<QueueEntry> readEntries(byte[] panel, List<AlbumProto.Field> fields) {
+        List<QueueEntry> entries = new ArrayList<>();
         for (AlbumProto.Field field : fields) {
             if (field.number != PLAYLIST_PANEL_CONTENTS_FIELD || !field.isMessage()) continue;
 
-            byte[] renderer = AlbumProto.bytesField(
-                    AlbumProto.value(panel, field), PLAYLIST_PANEL_VIDEO_RENDERER_FIELD);
-            byte[] watchEndpoint = watchEndpointOf(renderer);
-            String songVideoId = songVideoIdOf(watchEndpoint);
+            for (AlbumProto.Field entryField : AlbumProto.parse(panel, field)) {
+                if (entryField.number != PLAYLIST_PANEL_VIDEO_RENDERER_FIELD || !entryField.isMessage()) {
+                    continue;
+                }
+                byte[] renderer = AlbumProto.value(panel, entryField);
+                byte[] watchEndpoint = watchEndpointOf(renderer);
+                entries.add(new QueueEntry(field, entryField, renderer, watchEndpoint,
+                        AlbumProto.stringField(renderer, RENDERER_PLAYLIST_SET_VIDEO_ID_FIELD),
+                        songVideoIdOf(watchEndpoint)));
+                break;
+            }
+        }
+        return entries;
+    }
+
+    /**
+     * @return The album position of the entry, or NO_INDEX if the album queue does not hold it.
+     */
+    private static long indexOfEntry(List<QueueEntry> entries, String entryId) {
+        if (entryId.isEmpty()) return NO_INDEX;
+
+        for (QueueEntry entry : entries) {
+            if (entryId.equals(entry.entryId())) {
+                return AlbumProto.varintField(entry.watchEndpoint(), WATCH_ENDPOINT_INDEX_FIELD);
+            }
+        }
+        return NO_INDEX;
+    }
+
+    /**
+     * Remembers the song of each music video of an album queue, so a tapped track of the album
+     * can be played as its song.
+     *
+     * @param isFirstPage If the album queue is its first page. Otherwise it is saved for its
+     *                    music videos past the first page.
+     */
+    private static AlbumQueuePage rememberTrackSongs(String playlistId, byte[] panel,
+                                                     List<AlbumProto.Field> fields,
+                                                     List<QueueEntry> entries, boolean isFirstPage) {
+        boolean hasMore = false;
+        for (AlbumProto.Field field : fields) {
+            if (field.number == PLAYLIST_PANEL_CONTINUATIONS_FIELD) {
+                hasMore = true;
+                break;
+            }
+        }
+
+        List<String> songVideoIds = new ArrayList<>();
+        QueueTrack lastTrack = null;
+        for (QueueEntry queueEntry : entries) {
+            byte[] watchEndpoint = queueEntry.watchEndpoint();
+            if (watchEndpoint == null) continue;
+
+            QueueTrack track = new QueueTrack(
+                    AlbumProto.stringField(watchEndpoint, WATCH_ENDPOINT_VIDEO_ID_FIELD),
+                    AlbumProto.varintField(watchEndpoint, WATCH_ENDPOINT_INDEX_FIELD),
+                    queueEntry.entryId());
+            lastTrack = track;
+
+            String songVideoId = queueEntry.songVideoId();
             if (songVideoId == null) continue;
 
             songVideoIds.add(songVideoId);
-            trackSongs.put(new AlbumTrack(playlistId,
-                            AlbumProto.varintField(watchEndpoint, WATCH_ENDPOINT_INDEX_FIELD)),
-                    new TrackSong(AlbumProto.stringField(watchEndpoint, WATCH_ENDPOINT_VIDEO_ID_FIELD),
-                            songVideoId));
+            trackSongs.put(new AlbumTrack(playlistId, track.index()),
+                    new TrackSong(track.videoId(), songVideoId, track.entryId()));
+
+            AlbumEntry entry = new AlbumEntry(playlistId, track.entryId());
+            if (isFirstPage) {
+                firstPageEntries.add(entry);
+            } else if (!firstPageEntries.contains(entry)) {
+                // Each later page starts further into the album, so the first page that holds
+                // the entry keeps the most tracks before it.
+                savedQueues.putIfAbsent(entry, panel);
+            }
         }
-        return songVideoIds;
+        return new AlbumQueuePage(songVideoIds, hasMore ? lastTrack : null);
     }
 
     /**
@@ -384,48 +513,39 @@ public final class PlayAlbumSongsPatch {
      *         if it is left as is.
      */
     @Nullable
-    private static byte[] rewriteEntry(byte[] entry, Map<String, byte[]> songs,
+    private static byte[] rewriteEntry(byte[] panel, QueueEntry entry, Map<String, byte[]> songs,
                                        @Nullable String selectedEntryId, int[] replaced) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream(entry.length);
-        boolean changed = false;
-        for (AlbumProto.Field field : AlbumProto.parse(entry)) {
-            if (field.number != PLAYLIST_PANEL_VIDEO_RENDERER_FIELD || !field.isMessage()) {
-                AlbumProto.writeRaw(out, entry, field);
-                continue;
-            }
-            byte[] renderer = AlbumProto.value(entry, field);
-            byte[] rewritten = renderer;
+        byte[] renderer = entry.renderer();
+        byte[] rewritten = renderer;
 
-            String songVideoId = songVideoIdOf(watchEndpointOf(renderer));
-            byte[] songRenderer = songVideoId == null ? null : songs.get(songVideoId);
-            if (songRenderer != null) {
-                rewritten = songEntry(renderer, songRenderer);
-                replaced[0]++;
-            }
-            if (selectedEntryId != null) {
-                final long selected = selectedEntryId.equals(
-                        AlbumProto.stringField(renderer, RENDERER_PLAYLIST_SET_VIDEO_ID_FIELD)) ? 1 : 0;
-                if (AlbumProto.varintField(rewritten, RENDERER_SELECTED_FIELD) != selected) {
-                    rewritten = AlbumProto.withVarintField(rewritten, RENDERER_SELECTED_FIELD, selected);
-                }
-            }
-
-            if (rewritten == renderer) {
-                AlbumProto.writeRaw(out, entry, field);
-            } else {
-                AlbumProto.writeBytes(out, field.number, rewritten);
-                changed = true;
+        byte[] songRenderer = entry.songVideoId() == null ? null : songs.get(entry.songVideoId());
+        if (songRenderer != null) {
+            rewritten = songEntry(renderer, entry.watchEndpoint(), songRenderer);
+            replaced[0]++;
+        }
+        if (selectedEntryId != null) {
+            final long selected = selectedEntryId.equals(entry.entryId()) ? 1 : 0;
+            if (AlbumProto.varintField(rewritten, RENDERER_SELECTED_FIELD) != selected) {
+                rewritten = AlbumProto.withVarintField(rewritten, RENDERER_SELECTED_FIELD, selected);
             }
         }
-        return changed ? out.toByteArray() : null;
+        if (rewritten == renderer) return null;
+
+        // The entry with only its video renderer replaced.
+        AlbumProto.Field field = entry.field();
+        AlbumProto.Field rendererField = entry.rendererField();
+        ByteArrayOutputStream out = new ByteArrayOutputStream(field.end - field.valueStart + rewritten.length);
+        out.write(panel, field.valueStart, rendererField.start - field.valueStart);
+        AlbumProto.writeBytes(out, rendererField.number, rewritten);
+        out.write(panel, rendererField.end, field.end - rendererField.end);
+        return out.toByteArray();
     }
 
     /**
      * @return The queue entry of the song, at the place of the music video in the album queue.
      */
-    private static byte[] songEntry(byte[] videoRenderer, byte[] songRenderer) {
-        byte[] videoWatchEndpoint = watchEndpointOf(videoRenderer);
-
+    private static byte[] songEntry(byte[] videoRenderer, @Nullable byte[] videoWatchEndpoint,
+                                    byte[] songRenderer) {
         ByteArrayOutputStream out = new ByteArrayOutputStream(songRenderer.length);
         for (AlbumProto.Field field : AlbumProto.parse(songRenderer)) {
             if (field.number == RENDERER_SELECTED_FIELD
@@ -510,21 +630,30 @@ public final class PlayAlbumSongsPatch {
                 AlbumProto.varintField(watchEndpoint, WATCH_ENDPOINT_INDEX_FIELD)));
         String videoId = AlbumProto.stringField(watchEndpoint, WATCH_ENDPOINT_VIDEO_ID_FIELD);
         if (track == null || !track.videoId().equals(videoId) || isDownloaded(videoId)) return null;
+        // The server answers the song with the first page of the album queue. A track past it
+        // would play the first track instead, unless a saved album queue holds it.
+        AlbumEntry entry = new AlbumEntry(playlistId, track.entryId());
+        if (!firstPageEntries.contains(entry) && !savedQueues.containsKey(entry)) return null;
         // Otherwise the album queue still holds the music video of the track.
         if (!AlbumRequests.isSongAvailable(track.songVideoId())) return null;
 
-        return songWatchEndpoint(watchEndpoint, track.songVideoId());
+        return songWatchEndpoint(watchEndpoint, track);
     }
 
     /**
      * @return The watch endpoint with the song in place of the music video.
      */
-    private static byte[] songWatchEndpoint(byte[] watchEndpoint, String songVideoId) {
+    private static byte[] songWatchEndpoint(byte[] watchEndpoint, TrackSong track) {
         ByteArrayOutputStream out = new ByteArrayOutputStream(watchEndpoint.length);
+        boolean hasEntryId = false;
         for (AlbumProto.Field field : AlbumProto.parse(watchEndpoint)) {
             switch (field.number) {
                 case WATCH_ENDPOINT_VIDEO_ID_FIELD ->
-                        AlbumProto.writeString(out, field.number, songVideoId);
+                        AlbumProto.writeString(out, field.number, track.songVideoId());
+                case WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD -> {
+                    hasEntryId = true;
+                    AlbumProto.writeRaw(out, watchEndpoint, field);
+                }
                 // The streams it prefetches are the ones of the music video.
                 case WATCH_ENDPOINT_ONESIE_CONFIG_FIELD -> {
                 }
@@ -534,6 +663,10 @@ public final class PlayAlbumSongsPatch {
                         withSongVideoType(AlbumProto.value(watchEndpoint, field)));
                 default -> AlbumProto.writeRaw(out, watchEndpoint, field);
             }
+        }
+        // The server names the entry of the track in its answer only if the request names it.
+        if (!hasEntryId && !track.entryId().isEmpty()) {
+            AlbumProto.writeString(out, WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD, track.entryId());
         }
         return out.toByteArray();
     }

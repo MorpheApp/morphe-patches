@@ -19,6 +19,7 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.StringSetting;
 
 /**
  * Chosen feed of the Custom feed navigation bar shortcut, and the custom feeds the app loaded.
@@ -34,16 +35,27 @@ public final class CustomFeedShortcut {
         String patch_getPath();
 
         String patch_getDisplayName();
+
+        @Nullable
+        String patch_getIconUrl();
     }
 
     public static final class FeedEntry {
         public final String path;
         public final String displayName;
+        @Nullable
+        public final String iconUrl;
 
         FeedEntry(String path, @Nullable String displayName) {
+            this(path, displayName, null);
+        }
+
+        FeedEntry(String path, @Nullable String displayName, @Nullable String iconUrl) {
             this.path = path;
             String name = sanitizeName(displayName);
             this.displayName = name.isEmpty() ? nameFromPath(path) : name;
+            String url = sanitizeName(iconUrl);
+            this.iconUrl = url.isEmpty() ? null : url;
         }
     }
 
@@ -62,67 +74,120 @@ public final class CustomFeedShortcut {
     }
 
     /**
+     * @return If the Custom feed navigation bar button is included, which offers the loaded feeds.
+     */
+    @SuppressWarnings("SameReturnValue")
+    private static boolean isShortcutIncluded() {
+        return false; // Modified during patching.
+    }
+
+    /**
      * Injection point.
      *
-     * @param feeds Custom feeds the app loaded for the signed-in user.
+     * @param feeds Custom feeds the signed-in user created.
      */
     public static void rememberFeeds(@Nullable List<?> feeds) {
         try {
-            if (feeds == null || feeds.isEmpty()) {
-                return;
-            }
-
-            List<FeedEntry> entries = new ArrayList<>(feeds.size());
-            for (Object feed : feeds) {
-                if (feed instanceof CustomFeedInterface customFeed) {
-                    String path = normalizePath(customFeed.patch_getPath());
-                    if (path != null) {
-                        entries.add(new FeedEntry(path, customFeed.patch_getDisplayName()));
-                    }
-                }
-            }
-            if (!entries.isEmpty()) {
-                addKnownFeeds(entries);
+            if (feeds != null && isShortcutIncluded()) {
+                addKnownFeeds(getEntries(feeds));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "rememberFeeds failure", ex);
         }
     }
 
+    /**
+     * Injection point.
+     *
+     * @param feeds All custom feeds of the signed-in user.
+     */
+    public static void rememberAllFeeds(@Nullable List<?> feeds) {
+        try {
+            if (feeds == null) {
+                return;
+            }
+            List<FeedEntry> entries = getEntries(feeds);
+            if (isShortcutIncluded()) {
+                addKnownFeeds(entries);
+            }
+            if (CustomFeedsSidebarRowPatch.isSectionEnabled()) {
+                // Replaced, so feeds the user removed are no longer shown.
+                saveFeeds(Settings.CUSTOM_FEEDS_SIDEBAR_FEEDS, entries);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "rememberAllFeeds failure", ex);
+        }
+    }
+
+    private static List<FeedEntry> getEntries(List<?> feeds) {
+        List<FeedEntry> entries = new ArrayList<>(feeds.size());
+        for (Object feed : feeds) {
+            if (feed instanceof CustomFeedInterface customFeed) {
+                String path = normalizePath(customFeed.patch_getPath());
+                if (path != null) {
+                    entries.add(new FeedEntry(
+                            path,
+                            customFeed.patch_getDisplayName(),
+                            customFeed.patch_getIconUrl()
+                    ));
+                }
+            }
+        }
+        return entries;
+    }
+
     private static synchronized void addKnownFeeds(List<FeedEntry> entries) {
         // Newly loaded feeds go first, and replace the saved entries of the same feeds.
         List<FeedEntry> feeds = new ArrayList<>(entries);
         feeds.addAll(getKnownFeeds());
-        saveKnownFeeds(feeds);
+        saveFeeds(Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN, feeds);
     }
 
     /**
      * @return Custom feeds the app loaded, most recently loaded first.
      */
     public static synchronized List<FeedEntry> getKnownFeeds() {
-        List<FeedEntry> feeds = new ArrayList<>();
-        String saved = Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN.get();
-        if (saved.isEmpty()) {
-            return feeds;
-        }
+        return readFeeds(Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN);
+    }
 
-        for (String line : saved.split(String.valueOf(ENTRY_SEPARATOR))) {
-            int separator = line.indexOf(NAME_SEPARATOR);
-            String path = normalizePath(separator < 0 ? line : line.substring(0, separator));
-            if (path != null) {
-                feeds.add(new FeedEntry(path, separator < 0 ? null : line.substring(separator + 1)));
-            }
-        }
-        return feeds;
+    /**
+     * @return All custom feeds of the user, in the order the app last loaded them.
+     */
+    public static synchronized List<FeedEntry> getSidebarFeeds() {
+        return readFeeds(Settings.CUSTOM_FEEDS_SIDEBAR_FEEDS);
     }
 
     public static synchronized void forgetFeed(String path) {
         List<FeedEntry> feeds = getKnownFeeds();
         feeds.removeIf(entry -> entry.path.equalsIgnoreCase(path));
-        saveKnownFeeds(feeds);
+        saveFeeds(Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN, feeds);
     }
 
-    private static void saveKnownFeeds(List<FeedEntry> feeds) {
+    /**
+     * Each line of the setting is the path, name and icon url of a feed. The icon url is optional.
+     */
+    private static List<FeedEntry> readFeeds(StringSetting setting) {
+        List<FeedEntry> feeds = new ArrayList<>();
+        String saved = setting.get();
+        if (saved.isEmpty()) {
+            return feeds;
+        }
+
+        for (String line : saved.split(String.valueOf(ENTRY_SEPARATOR))) {
+            String[] fields = line.split(String.valueOf(NAME_SEPARATOR), 3);
+            String path = normalizePath(fields[0]);
+            if (path != null) {
+                feeds.add(new FeedEntry(
+                        path,
+                        fields.length > 1 ? fields[1] : null,
+                        fields.length > 2 ? fields[2] : null
+                ));
+            }
+        }
+        return feeds;
+    }
+
+    private static synchronized void saveFeeds(StringSetting setting, List<FeedEntry> feeds) {
         StringBuilder builder = new StringBuilder();
         Set<String> savedPaths = new HashSet<>();
         for (FeedEntry entry : feeds) {
@@ -134,12 +199,15 @@ public final class CustomFeedShortcut {
                     builder.append(ENTRY_SEPARATOR);
                 }
                 builder.append(entry.path).append(NAME_SEPARATOR).append(entry.displayName);
+                if (entry.iconUrl != null) {
+                    builder.append(NAME_SEPARATOR).append(entry.iconUrl);
+                }
             }
         }
 
         String value = builder.toString();
-        if (!value.equals(Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN.get())) {
-            Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN.save(value);
+        if (!value.equals(setting.get())) {
+            setting.save(value);
         }
     }
 
@@ -206,7 +274,14 @@ public final class CustomFeedShortcut {
     @Nullable
     static String getLink() {
         String path = getChosenPath();
-        return path == null ? null : "reddit://reddit/" + path;
+        return path == null ? null : getLink(path);
+    }
+
+    /**
+     * @param path Normalized feed path.
+     */
+    static String getLink(String path) {
+        return "reddit://reddit/" + path;
     }
 
     private static String sanitizeName(@Nullable String name) {

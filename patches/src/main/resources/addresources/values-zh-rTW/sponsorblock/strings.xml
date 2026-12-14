@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">啟用 SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">自動跳過贊助商、片頭、片尾和其他片段</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock 是一個社區外包系統，用於跳過 YouTube 影片中惱人的部份</string>
-  <string name="morphe_sb_voting_button_title">顯示「投票」按鈕</string>
-  <string name="morphe_sb_voting_button_summary">新增按鈕以對影片片段投下贊成或反對票</string>
+  <string name="morphe_sb_player_button_title">顯示 SponsorBlock 按鈕</string>
+  <string name="morphe_sb_player_button_summary">在影片播放器中新增一個按鈕，用於對 SponsorBlock 片段進行投票或提交新片段</string>
   <string name="morphe_sb_square_layout_title">使用方形版面配置</string>
   <string name="morphe_sb_square_layout_summary">SponsorBlock 按鈕和控制項使用方角</string>
   <string name="morphe_sb_compact_skip_button_title">使用精簡「跳過」按鈕</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">章節</string>
   <string name="morphe_sb_create_segment_category_title">建立新片段</string>
-  <string name="morphe_sb_create_new_segment_title">顯示「建立新片段」按鈕</string>
-  <string name="morphe_sb_create_new_segment_summary">在影片播放器中新增按鈕，讓您可以提交新的 SponsorBlock 片段</string>
   <string name="morphe_sb_create_new_segment_step_summary">時間調整按鈕的尋找量（以毫秒為單位）</string>
   <string name="morphe_sb_guidelines_title">提交指南</string>
   <string name="morphe_sb_guidelines_summary">規範包含有關送出片段的提示和規則</string>
@@ -74,6 +77,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_settings_ie_summary_warning">"這是你的 SponsorBlock JSON 設定檔，可以匯入/匯出到 Morphe 和其他 SponsorBlock 平台。這包含你的私人使用者 ID。請務必謹慎分享。"</string>
   <string name="morphe_sb_settings_import_successful">設定匯入成功</string>
   <string name="morphe_sb_settings_import_failed">無法匯入：%s</string>
+  <string name="morphe_sb_settings_import_partial">"部分設定無法匯入：
+%s"</string>
   <string name="morphe_sb_settings_export_failed">無法匯出：%s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"您的設定包含私人的 SponsorBlock 使用者 ID。
 
@@ -161,28 +166,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">選擇片段的類別</string>
   <string name="morphe_sb_new_segment_disabled_category">設定中已停用分類。啟用分類以提交。</string>
   <string name="morphe_sb_new_segment_title">新 SponsorBlock 片段</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">將 %s 設為新片段的開始或結束？</string>
+  <string name="morphe_sb_new_segment_create">建立新片段</string>
+  <string name="morphe_sb_new_segment_rewind">後退</string>
+  <string name="morphe_sb_new_segment_forward">前進</string>
+  <string name="morphe_sb_new_segment_preview">預覽片段</string>
   <string name="morphe_sb_new_segment_mark_start">開始</string>
   <string name="morphe_sb_new_segment_mark_end">結束</string>
-  <string name="morphe_sb_new_segment_now">現在</string>
   <string name="morphe_sb_new_segment_time_start">片段開始時間</string>
   <string name="morphe_sb_new_segment_time_end">片段結束時間</string>
-  <string name="morphe_sb_new_segment_confirm_title">時間是否正確？</string>
-  <string name="morphe_sb_new_segment_confirm_content">"片段選取範圍
-
-從
-%1$s
-到
-%2$s
-
-(%3$s)
-
-準備提交？"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">起始點必須在終點之前</string>
   <string name="morphe_sb_new_segment_mark_locations_first">首先在時間軸上標記一個位置</string>
   <string name="morphe_sb_new_segment_preview_segment_first">預覽片段，確保能順利跳過</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">手動編輯片段的時間</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">您想編輯片段開始或結束的時間嗎？</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">所選的時間無效</string>
   <string name="morphe_sb_new_segment_highlight_title">提交重點</string>
   <string name="morphe_sb_new_segment_highlight_content">"高光時段是否正確？

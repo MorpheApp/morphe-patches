@@ -28,7 +28,7 @@ public class LyricsRequestsHelpersTest {
         LyricsTestEnv.bootstrap();
     }
 
-    // ── splitArtistHits ──
+    // -- splitArtistHits --
 
     @Test
     public void splitArtistHitsExactPart() {
@@ -81,7 +81,7 @@ public class LyricsRequestsHelpersTest {
         assertTrue(LyricsRequests.splitArtistHits("AB & CD", "AB"));
     }
 
-    // ── foldPunctuation ──
+    // -- foldPunctuation --
 
     @Test
     public void foldPunctuationFoldsFullwidthExclamation() {
@@ -124,7 +124,7 @@ public class LyricsRequestsHelpersTest {
         assertEquals("你好,世界", LyricsRequests.foldPunctuation("你好，世界"));
     }
 
-    // ── stripDecorations ──
+    // -- stripDecorations --
 
     @Test
     public void stripDecorationsEmptyRegex() {
@@ -144,7 +144,7 @@ public class LyricsRequestsHelpersTest {
         assertEquals("Hello (Live)", LyricsRequests.stripDecorations("Hello (Live)"));
     }
 
-    // ── declaredScript ──
+    // -- declaredScript --
 
     @Test
     public void declaredScriptFindsFourLetterScript() {
@@ -171,7 +171,7 @@ public class LyricsRequestsHelpersTest {
         assertEquals("Hant", LyricsRequests.declaredScript("zh_Hant"));
     }
 
-    // ── regionSubtag ──
+    // -- regionSubtag --
 
     @Test
     public void regionSubtagFindsTwoLetterRegion() {
@@ -193,7 +193,7 @@ public class LyricsRequestsHelpersTest {
         assertEquals("TW", LyricsRequests.regionSubtag("zh_Hant_TW"));
     }
 
-    // ── chineseScriptOfRegion ──
+    // -- chineseScriptOfRegion --
 
     @Test
     public void chineseScriptOfRegionTaiwan() {
@@ -235,7 +235,7 @@ public class LyricsRequestsHelpersTest {
         assertEquals("", LyricsRequests.chineseScriptOfRegion(null));
     }
 
-    // ── isScriptSpelling ──
+    // -- isScriptSpelling --
 
     @Test
     public void isScriptSpellingTrueForLetters() {
@@ -252,7 +252,7 @@ public class LyricsRequestsHelpersTest {
         assertFalse(LyricsRequests.isScriptSpelling("Han-t"));
     }
 
-    // ── tokens ──
+    // -- tokens --
 
     @Test
     public void tokensSimpleWords() {

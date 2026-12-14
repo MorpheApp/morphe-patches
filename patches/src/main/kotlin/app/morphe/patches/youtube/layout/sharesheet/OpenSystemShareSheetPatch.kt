@@ -76,7 +76,7 @@ internal fun openSystemShareSheetPatch(
 
             it.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setActionSheetController($EXTENSION_ACTION_SHEET_CONTROLLER_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->setActionSheetController($EXTENSION_ACTION_SHEET_CONTROLLER_INTERFACE)V"
             )
         }
 
@@ -84,9 +84,9 @@ internal fun openSystemShareSheetPatch(
             addInstructions(
                 index,
                 """
-                    invoke-interface/range { v$endpointRegister .. v$endpointRegister }, Lcom/google/protobuf/MessageLite;->toByteArray()[B
+                    invoke-interface { v$endpointRegister }, Lcom/google/protobuf/MessageLite;->toByteArray()[B
                     move-result-object t0
-                    invoke-static/range { t0 .. t0 }, $EXTENSION_CLASS->openSystemShareSheet([B)Z
+                    invoke-static { t0 }, $EXTENSION_CLASS->openSystemShareSheet([B)Z
                     move-result t0
                     if-eqz t0, :open_in_app_share_sheet
                     return-void

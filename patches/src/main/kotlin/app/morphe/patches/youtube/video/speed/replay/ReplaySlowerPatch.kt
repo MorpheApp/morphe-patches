@@ -21,9 +21,6 @@ import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.SeekFingerprint
@@ -45,7 +42,6 @@ val replaySlowerPatch = patch(
         videoInformationPatch,
         playerOverlayButtonsSettingsPatch,
         playerOverlayButtonsHookPatch,
-        legacyPlayerControlsPatch,
         swipeControlsPatch,
     )
 
@@ -72,7 +68,6 @@ val replaySlowerPatch = patch(
         )
 
         addPlayerBottomButton(EXTENSION_CLASS)
-        initializeLegacyBottomControl(EXTENSION_CLASS)
 
         // A seek by the user ends the replay.
         listOf(
@@ -86,7 +81,5 @@ val replaySlowerPatch = patch(
         onCreateHook(EXTENSION_CLASS, "newVideoStarted")
 
         copyPlayerButtonIcons("replayvideobutton", "morphe_replay_video_button", "morphe_replay_video_button_active")
-
-        addLegacyBottomControl("replayvideobutton")
     }
 }

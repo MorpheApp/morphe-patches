@@ -120,7 +120,7 @@ val seekbarColorPatch = patch(
         LithoLinearGradientFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p4 .. p5 },  $EXTENSION_CLASS->getLithoLinearGradient([I[F)[I
+                invoke-static { p4, p5 },  $EXTENSION_CLASS->getLithoLinearGradient([I[F)[I
                 move-result-object p4   
             """
         )

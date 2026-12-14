@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
+import app.morphe.extension.shared.Logger;
+
 /**
  * Defers connection selection until request I/O and charges it to the connect timeout.
  */
@@ -55,7 +57,8 @@ public final class DeferredHttpURLConnection extends DelegatingHttpURLConnection
             if (elapsedMilliseconds >= connectTimeout) {
                 try {
                     selectedConnection.disconnect();
-                } catch (RuntimeException ignored) {
+                } catch (RuntimeException ex) {
+                    Logger.printDebug(() -> "selectConnection failure", ex);
                     // Preserve the timeout.
                 }
                 throw new SocketTimeoutException(

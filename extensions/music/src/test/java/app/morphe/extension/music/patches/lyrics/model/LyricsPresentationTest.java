@@ -76,6 +76,93 @@ public class LyricsPresentationTest {
     }
 
     @Test
+    public void capitalizeStandaloneIAndContractions() {
+        assertEquals("I love you", LyricsTextFormatter.format("i love you", true, false).text());
+        assertEquals("And I've, I’m, I'll, I'd", LyricsTextFormatter.format(
+                "and i've, i’m, i'll, i'd", true, false).text());
+        assertEquals("Island is not I", LyricsTextFormatter.format("island is not i", true, false).text());
+        assertEquals("i love you", LyricsTextFormatter.format("i love you", false, false).text());
+        LyricsTextFormatter.Result result = LyricsTextFormatter.format("i've i", true, false);
+        assertEquals("I've I", result.text());
+        assertEquals(4, result.offset(4));
+        assertEquals(5, result.offset(5));
+    }
+
+    @Test
+    public void keepLoneIOfOtherLanguages() {
+        assertEquals("I ty i ja", LyricsTextFormatter.format("i ty i ja", true, false).text());
+        assertEquals("Amo i ragazzi", LyricsTextFormatter.format("amo i ragazzi", true, false).text());
+        assertEquals("Dni i noce", LyricsTextFormatter.format("dni i noce", true, false).text());
+    }
+
+    @Test
+    public void normalizeCommonLatinAbbreviations() {
+        assertEquals("I love my TV and DJ", LyricsTextFormatter.format(
+                "i love my tv and dj", true, false).text());
+        assertEquals("OK, U.S.A., UK", LyricsTextFormatter.format(
+                "ok, u.s.a., uk", true, false).text());
+        assertEquals("I'd've and I'ma", LyricsTextFormatter.format(
+                "i'd've and i'ma", true, false).text());
+        LyricsTextFormatter.Result result = LyricsTextFormatter.format("my tv", true, false);
+        assertEquals("My TV", result.text());
+        assertEquals(3, result.offset(3));
+        assertEquals(4, result.offset(4));
+    }
+
+    @Test
+    public void keepLatinAbbreviationsAndBrandCase() {
+        assertEquals("i.e. this\ne.g. that", LyricsTextFormatter.format(
+                "i.e. this\ne.g. that", true, false).text());
+        assertEquals("etc. and a.m.", LyricsTextFormatter.format(
+                "etc. and a.m.", true, false).text());
+        assertEquals("iPhone and eBay", LyricsTextFormatter.format(
+                "iPhone and eBay", true, false).text());
+        assertEquals("I don't know", LyricsTextFormatter.format(
+                "i don't know", true, false).text());
+        assertEquals("i love my tv", LyricsTextFormatter.format(
+                "i love my tv", false, false).text());
+    }
+
+    @Test
+    public void normalizeCyrillicAbbreviations() {
+        assertEquals("т.д. и т.п.", LyricsTextFormatter.format(
+                "т.д. и т.п.", true, false).text());
+        assertEquals("н.э.", LyricsTextFormatter.format("н.э.", true, false).text());
+        assertEquals("Я смотрел ТВ", LyricsTextFormatter.format(
+                "я смотрел тв", true, false).text());
+        assertEquals("США, россия, ООН", LyricsTextFormatter.format(
+                "сша, россия, оон", true, false).text());
+        assertEquals("Вуз", LyricsTextFormatter.format("вуз", true, false).text());
+    }
+
+    @Test
+    public void normalizeGreekAbbreviations() {
+        assertEquals("π.χ. αυτό", LyricsTextFormatter.format(
+                "π.χ. αυτό", true, false).text());
+        assertEquals("π.Χ. και μ.Χ.", LyricsTextFormatter.format(
+                "π.Χ. και μ.Χ.", true, false).text());
+        assertEquals("κ.λπ. κ.ο.κ.", LyricsTextFormatter.format(
+                "κ.λπ. κ.ο.κ.", true, false).text());
+        assertEquals("Η ΕΕ και ο ΟΗΕ", LyricsTextFormatter.format(
+                "η εε και ο οηε", true, false).text());
+        assertEquals("Ελληνικά", LyricsTextFormatter.format(
+                "ελληνικά", true, false).text());
+    }
+
+    @Test
+    public void normalizeLowRiskRomanceAbbreviations() {
+        assertEquals("La ONG y la OTAN", LyricsTextFormatter.format(
+                "la ong y la otan", true, false).text());
+        assertEquals("La OMS y el FMI", LyricsTextFormatter.format(
+                "la oms y el fmi", true, false).text());
+        assertEquals("EUA y CEO", LyricsTextFormatter.format("eua y ceo", true, false).text());
+        assertEquals("ej. algo", LyricsTextFormatter.format("ej. algo", true, false).text());
+        assertEquals("p.ej. esto", LyricsTextFormatter.format("p.ej. esto", true, false).text());
+        assertEquals("Nato", LyricsTextFormatter.format("nato", true, false).text());
+        assertEquals("Onu", LyricsTextFormatter.format("onu", true, false).text());
+    }
+
+    @Test
     public void offsetMapFollowsCaseExpansionAndDeletion() {
         LyricsTextFormatter.Result result = LyricsTextFormatter.format("ßong.\nhi.", true, true);
         assertEquals("SSong\nHi", result.text());

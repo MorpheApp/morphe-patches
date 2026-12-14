@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.patches.utils.requests.CaptionTrackRequest;
+import app.morphe.extension.youtube.patches.captions.CaptionTrackRequest;
 
 /**
  * Pulls the video's caption track (Innertube preferred, direct timedtext as fallback),

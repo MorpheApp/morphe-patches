@@ -14,8 +14,6 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.ActionMode;
@@ -31,12 +29,14 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -81,7 +81,7 @@ final class CarNavigationBar {
     private float swipeStartY;
 
     static void install(View bottomBarContainer) {
-        Activity activity = findActivity(bottomBarContainer.getContext());
+        Activity activity = Utils.findActivity(bottomBarContainer.getContext());
         if (activity == null || activity.getWindow() == null) {
             Logger.printDebug(() -> "Bottom bar container is not in an activity");
             return;
@@ -127,15 +127,6 @@ final class CarNavigationBar {
         density = container.getResources().getDisplayMetrics().density;
         ViewGroup.LayoutParams params = container.getLayoutParams();
         originalLayoutHeight = params == null ? ViewGroup.LayoutParams.WRAP_CONTENT : params.height;
-    }
-
-    @Nullable
-    private static Activity findActivity(Context context) {
-        while (context instanceof ContextWrapper wrapper) {
-            if (context instanceof Activity activity) return activity;
-            context = wrapper.getBaseContext();
-        }
-        return null;
     }
 
     private void scheduleHide() {
@@ -295,16 +286,16 @@ final class CarNavigationBar {
         @Override public boolean dispatchGenericMotionEvent(MotionEvent event) { return original.dispatchGenericMotionEvent(event); }
         @Override public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent event) { return original.dispatchPopulateAccessibilityEvent(event); }
         @Override public View onCreatePanelView(int featureId) { return original.onCreatePanelView(featureId); }
-        @Override public boolean onCreatePanelMenu(int featureId, Menu menu) { return original.onCreatePanelMenu(featureId, menu); }
-        @Override public boolean onPreparePanel(int featureId, View view, Menu menu) { return original.onPreparePanel(featureId, view, menu); }
-        @Override public boolean onMenuOpened(int featureId, Menu menu) { return original.onMenuOpened(featureId, menu); }
-        @Override public boolean onMenuItemSelected(int featureId, MenuItem item) { return original.onMenuItemSelected(featureId, item); }
+        @Override public boolean onCreatePanelMenu(int featureId, @NonNull Menu menu) { return original.onCreatePanelMenu(featureId, menu); }
+        @Override public boolean onPreparePanel(int featureId, @Nullable View view, @NonNull Menu menu) { return original.onPreparePanel(featureId, view, menu); }
+        @Override public boolean onMenuOpened(int featureId, @NonNull Menu menu) { return original.onMenuOpened(featureId, menu); }
+        @Override public boolean onMenuItemSelected(int featureId, @NonNull MenuItem item) { return original.onMenuItemSelected(featureId, item); }
         @Override public void onWindowAttributesChanged(WindowManager.LayoutParams attrs) { original.onWindowAttributesChanged(attrs); }
         @Override public void onContentChanged() { original.onContentChanged(); }
         @Override public void onWindowFocusChanged(boolean hasFocus) { original.onWindowFocusChanged(hasFocus); }
         @Override public void onAttachedToWindow() { original.onAttachedToWindow(); }
         @Override public void onDetachedFromWindow() { original.onDetachedFromWindow(); }
-        @Override public void onPanelClosed(int featureId, Menu menu) { original.onPanelClosed(featureId, menu); }
+        @Override public void onPanelClosed(int featureId, @NonNull Menu menu) { original.onPanelClosed(featureId, menu); }
         @Override public boolean onSearchRequested() { return original.onSearchRequested(); }
         @Override public boolean onSearchRequested(SearchEvent searchEvent) { return original.onSearchRequested(searchEvent); }
         @Override public ActionMode onWindowStartingActionMode(ActionMode.Callback callback) { return original.onWindowStartingActionMode(callback); }

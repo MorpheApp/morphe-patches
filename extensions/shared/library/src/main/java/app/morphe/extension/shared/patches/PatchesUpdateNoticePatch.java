@@ -386,15 +386,13 @@ public final class PatchesUpdateNoticePatch {
                 message.setSpan(new RelativeSizeSpan(MORE_TEXT_SCALE), start, message.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
 
-            CustomDialog customDialog = new CustomDialog.Builder(activity)
+            new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_patches_update_notice_dialog_title"))
                     .setMessage(message)
                     .setOkButton(str("morphe_settings_update"), () -> openManager(activity))
                     .setNeutralButton(str("morphe_patches_update_notice_dialog_dismiss"),
                             () -> SharedSettings.PATCHES_UPDATE_NOTICE_DISMISSED_VERSION.save(info.latestVersion))
-                    .build();
-
-            Utils.showDialog(activity, customDialog.getDialog());
+                    .show();
         } catch (Exception ex) {
             Logger.printException(() -> "Failed to show patches update dialog", ex);
         }

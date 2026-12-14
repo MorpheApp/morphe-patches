@@ -175,7 +175,7 @@ internal val customPlaybackSpeedPatch = patch(
             )
             it.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+                "invoke-static { p0 }, $EXTENSION_CLASS->" +
                         "setOldPlaybackSpeedMenu($EXTENSION_OLD_PLAYBACK_SPEED_MENU_INTERFACE)V"
             )
         }

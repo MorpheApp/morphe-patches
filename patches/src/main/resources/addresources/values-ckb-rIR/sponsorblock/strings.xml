@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock چالاک بکە</string>
+  <string name="morphe_sb_enabled_ai_hint">بە شێوەیەکی ئۆتۆماتیکی سپۆنسەرەکان، پێشەکییەکان، کۆتایییەکان و بەشەکانی تری تێپەڕاندن</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock سیستەمێکی کۆمەڵ-بەشییە بۆ بازدان بەسەر بەشە بێزارکەرەکانی ڤیدیۆکانی یوتیوب</string>
-  <string name="morphe_sb_voting_button_title">نیشاندانی دوگمەی دەنگدان</string>
-  <string name="morphe_sb_voting_button_summary">دوگمەیەک زیاد دەکات بۆ دەنگدان بە پەسەندکردن یان ناپەسەندکردنی بەشەکان</string>
+  <string name="morphe_sb_player_button_title">پشتڕێکردنی دوگمەی SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">دوگمەیەک زیاد دەکات بۆ د মৃদەدای ڤیدیۆکە بۆ دەنگدان لەسەر بەشەکانی SponsorBlock، یان ناردنی بەشێکی نوێ</string>
   <string name="morphe_sb_square_layout_title">شێوازی چوارگۆشە بەکاربهێنە</string>
   <string name="morphe_sb_square_layout_summary">بەکارهێنانی گۆشە چوارگۆشەییەکان بۆ دووگمەکان و کۆنترۆڵەکانی SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">بەکارهێنانی دوگمەی Skipی بچووککراوە</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">بەشەکان</string>
   <string name="morphe_sb_create_segment_category_title">دروستکردنی بەشە نوێیەکان</string>
-  <string name="morphe_sb_create_new_segment_title">دوگمەی \'دروستکردنی بەشی نوێ\' پیشان بدە</string>
-  <string name="morphe_sb_create_new_segment_summary">دوگمەیەک زیاد دەکات بۆ ڤیدیۆ پلەیەر کە ڕێگەت پێدەدات بەشە نوێیەکانی SponsorBlock پێشکەش بکەیت</string>
   <string name="morphe_sb_create_new_segment_step_summary">بڕی دوگمەکانی ڕێکخستنی کات (بە میلی چرکە) بدۆزەرەوە</string>
   <string name="morphe_sb_guidelines_title">ڕێنماییەکانی پێشکەشکردن</string>
   <string name="morphe_sb_guidelines_summary">ڕێنماییەکان یاسا و ئامۆژگاری بۆ دروستکردنی سێگمێنتی نوێ لەخۆدەگرن</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 ئەمە ناسنامەی بەکارهێنەری تایبەتی تۆ لەخۆدەگرێت. دڵنیابە لەوەی ئەمە بە ژیری هاوبەش بکەیت"</string>
   <string name="morphe_sb_settings_import_successful">ڕێکخستنەکان بە سەرکەوتوویی هاوردەکران</string>
   <string name="morphe_sb_settings_import_failed">هاواردنی %s سەرکەوتوو نەبوو</string>
+  <string name="morphe_sb_settings_import_partial">"هەندێک لە ڕێکخستنەکان نەتوانرا 가져بکڕدرێن:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">هەناردەکردن سەرکەوتوو نەبوو: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"ڕێکخستنەکانت ناسنامەی بەکارهێنەری تایبەتی SponsorBlock تێدایە.
 
@@ -163,25 +168,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">جۆری بەشەکە هەڵبژێرە</string>
   <string name="morphe_sb_new_segment_disabled_category">کاتەگۆری لە ڕێکخستنەکاندا ناچالاکە. جۆرەکە چالاک بکە بۆ پێشکەشکردن</string>
   <string name="morphe_sb_new_segment_title">بەشی نوێی SponsorBlock</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">%s وەک سەرەتا یان کۆتایی بەشێکی نوێ دابنرێت؟</string>
+  <string name="morphe_sb_new_segment_create">دروستکردنی بەشێکی نوێ</string>
+  <string name="morphe_sb_new_segment_rewind">گەڕانەوە بۆ دواوە</string>
+  <string name="morphe_sb_new_segment_forward">ڕۆشتن بۆ پێشەوە</string>
+  <string name="morphe_sb_new_segment_preview">پێشبینینی بەشی</string>
   <string name="morphe_sb_new_segment_mark_start">دەستپێکردن</string>
   <string name="morphe_sb_new_segment_mark_end">کۆتایی</string>
-  <string name="morphe_sb_new_segment_now">ئێستا</string>
   <string name="morphe_sb_new_segment_time_start">کاتی دەستپێکردنی بەشەکە</string>
   <string name="morphe_sb_new_segment_time_end">کاتێک بەشەکە کۆتایی دێت</string>
-  <string name="morphe_sb_new_segment_confirm_title">ئایا کاتەکان ڕاستن؟</string>
-  <string name="morphe_sb_new_segment_confirm_content">"بەشەکە لە %1$s
-
-تا %2$s
-
-(%3$s)
-
-ئامادەیە بۆ ناردن؟"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">دەستپێکردن دەبێت پێش کۆتایی بێت</string>
   <string name="morphe_sb_new_segment_mark_locations_first">سەرەتا شوێنێک لەسەر شریتی کات نیشانە بکە.</string>
   <string name="morphe_sb_new_segment_preview_segment_first">پێشوەختە سەیری بەشەکە بکە و دڵنیابە لەوەی بەبێ کێشە بازدەدات.</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">بە شێوەی دەستی کاتی بەشەکە دەستکاری بکە</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">ئایا دەتەوێت کاتی دەستپێک یان کۆتاییی بەشەکە دەستکاری بکەیت؟</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">کاتێکی نادروست دراوە</string>
   <string name="morphe_sb_new_segment_highlight_title">ناردنی هایلایت</string>
   <string name="morphe_sb_new_segment_highlight_content">"ئایا کاتی هایلایتەکە دروستە؟

@@ -14,8 +14,6 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.findInstructionIndicesReversed
 import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
@@ -55,7 +53,7 @@ val disableSwipeToChangeTrackPatch = patch(
 
         // The controller turns the swipe of each pager on whenever it shows the pager.
         // The extension decides it instead, from the pager and the value the app sets.
-        // The value is put in a free register, as the app can use the register of the value again after the call.
+        // The value is passed in a temporary register, as the app can use the register of the value again after the call.
         val setUserInputEnabledMethod = ViewPagerSetUserInputEnabledFingerprint.originalMethod
         var hookCount = 0
 
@@ -64,20 +62,16 @@ val disableSwipeToChangeTrackPatch = patch(
                 val call = method.getInstruction<FiveRegisterInstruction>(index)
                 val pagerRegister = call.registerC
                 val enabledRegister = call.registerD
-                val freeRegister = method.findFreeRegister(index, pagerRegister, enabledRegister)
-                if (freeRegister > 15) {
-                    throw PatchException("No 4-bit free register to change the swipe of the track pager in $method")
-                }
-
                 method.replaceInstruction(
                     index,
-                    "invoke-virtual { v$pagerRegister, v$freeRegister }, $setUserInputEnabledMethod"
+                    "invoke-static { v$pagerRegister, v$enabledRegister }, " +
+                            "$EXTENSION_CLASS->isUserInputEnabled(Landroid/view/View;Z)Z"
                 )
-                method.addInstructionsAtControlFlowLabel(
-                    index,
+                method.addInstructions(
+                    index + 1,
                     """
-                        invoke-static { v$pagerRegister, v$enabledRegister }, $EXTENSION_CLASS->isUserInputEnabled(Landroid/view/View;Z)Z
-                        move-result v$freeRegister
+                        move-result t0
+                        invoke-virtual { v$pagerRegister, t0 }, $setUserInputEnabledMethod
                     """
                 )
                 hookCount++

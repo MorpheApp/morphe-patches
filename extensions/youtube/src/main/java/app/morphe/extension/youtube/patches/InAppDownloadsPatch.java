@@ -429,7 +429,9 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
      */
     public static byte[] addPlaylistDownloadButton(byte[] bytes) {
         try {
-            if (Settings.DOWNLOAD_MODE.get() == DownloadMode.DEFAULT
+            // Playlists can't be downloaded to documents.
+            DownloadMode mode = Settings.DOWNLOAD_MODE.get();
+            if ((mode != DownloadMode.IN_APP && mode != DownloadMode.EXTERNAL)
                     || !FeedVideoCardsPatch.contains(bytes, PAGE_HEADER_TEMPLATE)) {
                 return bytes;
             }

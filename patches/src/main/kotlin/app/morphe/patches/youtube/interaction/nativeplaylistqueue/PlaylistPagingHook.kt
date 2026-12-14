@@ -70,7 +70,7 @@ internal fun installPlaylistPaging() {
     val receiver = read.getInstruction<TwoRegisterInstruction>().registerA
     scroll.method.addInstruction(
         read.index + 1,
-        "invoke-static/range {v$receiver .. v$receiver}, " +
+        "invoke-static { v$receiver }, " +
                 "$EXTENSION_CLASS->onNativePlaylistScroll(Ljava/lang/Object;)V"
     )
 }

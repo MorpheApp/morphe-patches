@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Ota SponsorBlock käyttöön</string>
+  <string name="morphe_sb_enabled_ai_hint">Ohita sponsorit, introt, outrot ja muut segmentit automaattisesti</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock on joukkoistettu järjestelmä, jolla voidaan ohittaa YouTube-videoiden ärsyttäviä osia</string>
-  <string name="morphe_sb_voting_button_title">Näytä äänestyspainike</string>
-  <string name="morphe_sb_voting_button_summary">Lisää painike segmenttien arvioimiseksi ylös- tai alaspäin</string>
+  <string name="morphe_sb_player_button_title">Näytä SponsorBlock-painike</string>
+  <string name="morphe_sb_player_button_summary">Lisää videosoittimeen painike SponsorBlock-osioiden äänestämiseen tai uusien lähettämiseen</string>
   <string name="morphe_sb_square_layout_title">Käytä nelikulmaista asettelua</string>
   <string name="morphe_sb_square_layout_summary">Käyttää neliömäisiä kulmia SponsorBlock-painikkeissa ja -säätimissä</string>
   <string name="morphe_sb_compact_skip_button_title">Käytä kompaktia ohita-painiketta</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Luvut</string>
   <string name="morphe_sb_create_segment_category_title">Uusien osioiden luominen</string>
-  <string name="morphe_sb_create_new_segment_title">Näytä ”Luo uusi segmentti” -painike</string>
-  <string name="morphe_sb_create_new_segment_summary">Lisää videon toistajaan painike, jonka avulla voit lähettää uusia SponsorBlock-segmenttejä</string>
   <string name="morphe_sb_create_new_segment_step_summary">Ajan säätämisen painikkeiden etsimismäärä (millisekunneissa)</string>
   <string name="morphe_sb_guidelines_title">Lähetyssuuntaviivat</string>
   <string name="morphe_sb_guidelines_summary">Ohjeet sisältävät sääntöjä ja vinkkejä uusien osioiden luomiseen</string>
@@ -74,6 +77,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_settings_ie_summary_warning">"SponsorBlockin JSON-konfiguraatiosi, joka voidaan tuoda/viedä Morpheiin ja muihin SponsorBlock-alustoihin. Tämä sisältää yksityisen UserID:si. Jaa tämä harkiten"</string>
   <string name="morphe_sb_settings_import_successful">Asetusten tuonti onnistui</string>
   <string name="morphe_sb_settings_import_failed">Tuonti epäonnistui: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Joitakin asetuksia ei voitu tuoda:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Vienti epäonnistui: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Asetuksissasi on yksityinen SponsorBlock-käyttäjä ID.
 
@@ -161,27 +166,17 @@ On jo olemassa"</string>
   <string name="morphe_sb_new_segment_choose_category">Valitse osion kategoria</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategoria on poistettu käytöstä asetuksissa. Salli kategoria lähettääksesi</string>
   <string name="morphe_sb_new_segment_title">Uusi SponsorBlock-osio</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Asetetaanko %s uuden osion aluksi vai lopuksi?</string>
+  <string name="morphe_sb_new_segment_create">Luo uusi osio</string>
+  <string name="morphe_sb_new_segment_rewind">Siirry taaksepäin</string>
+  <string name="morphe_sb_new_segment_forward">Siirry eteenpäin</string>
+  <string name="morphe_sb_new_segment_preview">Esikatsele osio</string>
   <string name="morphe_sb_new_segment_mark_start">Alku</string>
   <string name="morphe_sb_new_segment_mark_end">Loppu</string>
-  <string name="morphe_sb_new_segment_now">Nyt</string>
   <string name="morphe_sb_new_segment_time_start">Aika, jolloin osio alkaa</string>
   <string name="morphe_sb_new_segment_time_end">Aika, jolloin osio päättyy</string>
-  <string name="morphe_sb_new_segment_confirm_title">Ovatko ajat oikein?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Osio alkaa
-
-%1$s
-ja päättyy
-%2$s
-
-(%3$s)
-
-Oletko valmis lähettämään?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Alun on oltava ennen loppua</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Merkitse ensin sijainti aikajanalle</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Esikatsele osio ja varmista, että se ohitetaan sujuvasti</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Muokkaa osion ajoitusta manuaalisesti</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Haluatko muokata osion alku- vai loppuaikaa?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Annettu aika on virheellinen</string>
   <string name="morphe_sb_new_segment_highlight_title">Lähetä korostus</string>
   <string name="morphe_sb_new_segment_highlight_content">"Onko korostuksen ajankohta oikea?

@@ -124,7 +124,6 @@ public class IconListPreference extends CustomDialogListPreference {
      * {@code morphe_adaptive_background_{value}} and {@code morphe_adaptive_foreground_{value}}.
      * Falls back to the app's launcher icon for unrecognized entries (e.g. ORIGINAL).
      */
-    @NonNull
     protected Drawable[] resolveIconDrawables() {
         CharSequence[] values = getEntryValues();
         if (values == null) return new Drawable[0];
@@ -181,7 +180,6 @@ public class IconListPreference extends CustomDialogListPreference {
         return resId;
     }
 
-    @NonNull
     static Drawable renderToRounded(
             Resources res, Drawable source, int sizePx, float cornerRadius, boolean isAdaptive) {
         Bitmap bmp = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888);

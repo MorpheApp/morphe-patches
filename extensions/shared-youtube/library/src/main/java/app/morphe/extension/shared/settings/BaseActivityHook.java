@@ -31,8 +31,8 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.LanguageDirection;
 
 /**
  * Base class for hooking activities to inject a custom PreferenceFragment with a toolbar.
@@ -76,6 +76,7 @@ public abstract class BaseActivityHook extends Activity {
         try {
             hook.customizeActivityTheme(activity);
             activity.setContentView(hook.getContentViewResourceId());
+            LanguageDirection.apply(activity.findViewById(android.R.id.content));
 
             // Sanity check.
             String dataString = activity.getIntent().getDataString();
@@ -153,8 +154,7 @@ public abstract class BaseActivityHook extends Activity {
         toolbar.setTitleMarginEnd(Dim.dp16);
         TextView toolbarTextView = Utils.getChildView(toolbar, false, view -> view instanceof TextView);
         if (toolbarTextView != null) {
-            toolbarTextView.setTextColor(ThemeUtils.getAppForegroundColor());
-            toolbarTextView.setTextSize(20);
+            ToolbarPreferenceFragment.applyToolbarTitleStyle(toolbarTextView);
         }
         setToolbarLayoutParams(toolbar);
 

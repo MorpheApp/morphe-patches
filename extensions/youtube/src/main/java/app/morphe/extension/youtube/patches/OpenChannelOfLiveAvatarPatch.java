@@ -9,17 +9,46 @@ package app.morphe.extension.youtube.patches;
 
 import android.content.Intent;
 import android.net.Uri;
-import android.util.DisplayMetrics;
 import android.util.Pair;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
 
+import androidx.annotation.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
+import com.google.protobuf.ByteString;
+import com.google.protobuf.InvalidProtocolBufferException;
+
+import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AccessibilityContext;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.BrowseEndpoint;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ChannelAvatar;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ChannelBarHeaderViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.DecoratedAvatarViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommand;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommandHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupImage;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupMetadataViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.RendererContext;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarData;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItem;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItemContent;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoData;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextData;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextModel;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRequest;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -28,9 +57,238 @@ public final class OpenChannelOfLiveAvatarPatch {
 
     private static final String ELEMENTS_SENDER_VIEW =
             "com.google.android.libraries.youtube.rendering.elements.sender_view";
-    private static final String VIDEO_THUMBNAIL_VIEW_KEY =
-            "VideoPresenterConstants.VIDEO_THUMBNAIL_VIEW_KEY";
+    /**
+     * Invisible character at the end of the accessibility label of the live ring of the feed videos
+     * and of the channel bar of the watch page.
+     * The live ring of the channel header opens the live video too, and its label has no marker.
+     */
+    private static final char LIVE_AVATAR_LABEL_MARKER = '\u180E';
+    /**
+     * Templates of the feed videos (the cards and the classic layout) and of the channel bar of the watch page:
+     * beside the buttons of the action bar (also compactify_video_action_bar.e) or in its own row.
+     */
+    private static final ByteTrieSearch liveAvatarTemplateSearch = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("lockup.e", "video_lockup_with_attachment.e",
+                    "video_action_bar.e", "compact_channel_bar.e"));
     private static volatile ChannelIdRequest channelIdRequest;
+
+    /**
+     * Injection point.
+     * <p>
+     * The live ring of the avatar of the feed videos and of the channel bar of the watch page
+     * opens the live video or the live tab of the channel.
+     * The live tab is changed to the home of the channel. The label of the live ring that opens the live video
+     * ends with the marker, so a tap on it is told apart from the other views that open the live video,
+     * and the channel of the live video is fetched at once, so the tap does not wait for it.
+     */
+    public static byte[] onElementLoaded(byte[] bytes) {
+        if (!Settings.OPEN_CHANNEL_OF_LIVE_AVATAR.get() || !liveAvatarTemplateSearch.matches(bytes)) {
+            return bytes;
+        }
+        try {
+            Element element = Element.parseFrom(bytes);
+            ComponentType componentType = element.getType().getComponentType();
+            ElementModel model = componentType.getModel();
+            ElementModel.Builder markedModel = null;
+
+            LockupModel card = model.getLockupModel();
+            LockupViewModel lockup = card.getViewModel().getLockupViewModel();
+            LockupMetadataViewModel cardMetadata = lockup.getMetadata().getLockupMetadataViewModel();
+            LockupImage cardAvatar = markLiveAvatar(cardMetadata.getImage());
+            if (cardAvatar != null) {
+                markedModel = model.toBuilder().setLockupModel(card.toBuilder()
+                        .setViewModel(card.getViewModel().toBuilder()
+                                .setLockupViewModel(lockup.toBuilder()
+                                        .setMetadata(lockup.getMetadata().toBuilder()
+                                                .setLockupMetadataViewModel(cardMetadata.toBuilder()
+                                                        .setImage(cardAvatar))))));
+            }
+
+            // The channel bar is beside the buttons, or one of the buttons with the classic layouts.
+            VideoActionBarViewModel actionBar = card.getViewModel().getVideoActionBarViewModel();
+            VideoActionBarItemContent actionBarChannel = actionBar.getSubscribeButton();
+            ByteString markedActionBarChannel = markChannelBar(actionBarChannel.getSubscribeButton());
+            List<VideoActionBarItem> actionBarItems = markChannelBar(actionBar.getActionsList());
+            if (markedActionBarChannel != null || actionBarItems != null) {
+                VideoActionBarViewModel.Builder markedActionBar = actionBar.toBuilder();
+                if (markedActionBarChannel != null) {
+                    markedActionBar.setSubscribeButton(actionBarChannel.toBuilder()
+                            .setSubscribeButton(markedActionBarChannel));
+                }
+                if (actionBarItems != null) {
+                    markedActionBar.clearActions().addAllActions(actionBarItems);
+                }
+                markedModel = model.toBuilder().setLockupModel(card.toBuilder()
+                        .setViewModel(card.getViewModel().toBuilder().setVideoActionBarViewModel(markedActionBar)));
+            }
+
+            // Action bar of the large screens.
+            VideoActionBarModel largeScreenActionBar = model.getVideoActionBarModel();
+            VideoActionBarData largeScreenActionBarData = largeScreenActionBar.getVideoActionBarData();
+            List<VideoActionBarItem> largeScreenItems = markChannelBar(largeScreenActionBarData.getActionsList());
+            if (largeScreenItems != null) {
+                markedModel = model.toBuilder().setVideoActionBarModel(largeScreenActionBar.toBuilder()
+                        .setVideoActionBarData(largeScreenActionBarData.toBuilder()
+                                .clearActions().addAllActions(largeScreenItems)));
+            }
+
+            // Channel bar in its own row above the action bar.
+            CompactChannelBarModel channelRow = model.getCompactChannelBarModel();
+            CompactChannelBarViewModel markedChannelRow = markChannelBar(
+                    channelRow.getViewModel().getCompactChannelBarViewModel());
+            if (markedChannelRow != null) {
+                markedModel = model.toBuilder().setCompactChannelBarModel(channelRow.toBuilder()
+                        .setViewModel(channelRow.getViewModel().toBuilder()
+                                .setCompactChannelBarViewModel(markedChannelRow)));
+            }
+
+            VideoWithContextModel classic = model.getVideoWithContextModel();
+            VideoWithContextData classicData = classic.getData();
+            VideoData videoData = classicData.getVideoData();
+            VideoData.Builder markedVideoData = null;
+            LockupImage classicAvatar = markLiveAvatar(videoData.getDecoratedAvatar());
+            if (classicAvatar != null) {
+                markedVideoData = videoData.toBuilder().setDecoratedAvatar(classicAvatar);
+            } else if (videoData.hasAvatar()) {
+                // The cards changed to the classic layout by the feed card layout patch have the avatar
+                // of the live channels without the live ring, and the avatar still opens the live video
+                // or the live tab of the channel. The other avatars open the home of the channel.
+                ChannelAvatar avatar = videoData.getAvatar();
+                InnertubeCommandHolder onTap = InnertubeCommandHolder.parseFrom(avatar.getEndpoint());
+                InnertubeCommand command = onTap.getInnertubeCommand();
+                if (!command.getBrowseEndpoint().getParams().isEmpty()) {
+                    markedVideoData = videoData.toBuilder().setAvatar(avatar.toBuilder()
+                            .setEndpoint(openChannelHome(onTap)));
+                } else if (command.hasWatchEndpoint() || command.hasReelWatchEndpoint()) {
+                    fetchChannelId(command);
+                    markedVideoData = videoData.toBuilder().setAvatar(avatar.toBuilder()
+                            .setAccessibilityText(avatar.getAccessibilityText() + LIVE_AVATAR_LABEL_MARKER));
+                }
+            }
+            if (markedVideoData != null) {
+                markedModel = model.toBuilder().setVideoWithContextModel(classic.toBuilder()
+                        .setData(classicData.toBuilder().setVideoData(markedVideoData)));
+            }
+
+            if (markedModel != null) {
+                return element.toBuilder().setType(element.getType().toBuilder()
+                        .setComponentType(componentType.toBuilder().setModel(markedModel))).build().toByteArray();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onElementLoaded failure", ex);
+        }
+
+        return bytes;
+    }
+
+    /**
+     * @return The avatar that opens the home of the channel or with the marker at the end of its labels,
+     * or null if it is not the avatar of a live channel.
+     * The feed card layout patch can change the card to the classic layout after this hook,
+     * and the avatar of the classic layout has the command and the accessibility label of the avatar of the card.
+     */
+    @Nullable
+    private static LockupImage markLiveAvatar(LockupImage image) throws InvalidProtocolBufferException {
+        DecoratedAvatarViewModel avatar = image.getDecoratedAvatarViewModel();
+        if (!avatar.hasLiveData()) {
+            return null;
+        }
+
+        RendererContext context = avatar.getRendererContext();
+        InnertubeCommandHolder onTap = InnertubeCommandHolder.parseFrom(context.getCommandContext().getOnTap());
+        InnertubeCommand command = onTap.getInnertubeCommand();
+        if (command.hasBrowseEndpoint()) {
+            return image.toBuilder().setDecoratedAvatarViewModel(avatar.toBuilder()
+                    .setRendererContext(context.toBuilder()
+                            .setCommandContext(context.getCommandContext().toBuilder()
+                                    .setOnTap(openChannelHome(onTap))))).build();
+        }
+
+        fetchChannelId(command);
+        AccessibilityContext accessibility = context.getAccessibilityContext();
+        DecoratedAvatarViewModel.Builder markedAvatar = avatar.toBuilder()
+                .setRendererContext(context.toBuilder()
+                        .setAccessibilityContext(accessibility.toBuilder()
+                                .setLabel(accessibility.getLabel() + LIVE_AVATAR_LABEL_MARKER)));
+        // The avatar of the channel bar of the watch page has only the label of the accessibility context.
+        if (!avatar.getA11YLabel().isEmpty()) {
+            markedAvatar.setA11YLabel(avatar.getA11YLabel() + LIVE_AVATAR_LABEL_MARKER);
+        }
+        return image.toBuilder().setDecoratedAvatarViewModel(markedAvatar).build();
+    }
+
+    /**
+     * @return The channel bar with the avatar of {@link #markLiveAvatar(LockupImage)},
+     * or null if it is not the channel bar of a live channel.
+     */
+    @Nullable
+    private static CompactChannelBarViewModel markChannelBar(CompactChannelBarViewModel channelBar)
+            throws InvalidProtocolBufferException {
+        ChannelBarHeaderViewModel header = channelBar.getChannelBarHeader().getChannelBarHeaderViewModel();
+        LockupImage avatar = markLiveAvatar(header.getAvatar());
+        if (avatar == null) {
+            return null;
+        }
+        return channelBar.toBuilder().setChannelBarHeader(channelBar.getChannelBarHeader().toBuilder()
+                .setChannelBarHeaderViewModel(header.toBuilder().setAvatar(avatar))).build();
+    }
+
+    /**
+     * @return The bytes of the channel bar of the action bar with the avatar of {@link #markLiveAvatar(LockupImage)},
+     * or null if they are not the channel bar of a live channel.
+     */
+    @Nullable
+    private static ByteString markChannelBar(ByteString channelBar) throws InvalidProtocolBufferException {
+        if (channelBar.isEmpty()) {
+            return null;
+        }
+        CompactChannelBarViewModel marked = markChannelBar(CompactChannelBarViewModel.parseFrom(channelBar));
+        return marked == null ? null : marked.toByteString();
+    }
+
+    /**
+     * @return The buttons of the action bar with the channel bar of {@link #markChannelBar(ByteString)},
+     * or null if none is the channel bar of a live channel.
+     */
+    @Nullable
+    private static List<VideoActionBarItem> markChannelBar(List<VideoActionBarItem> items)
+            throws InvalidProtocolBufferException {
+        List<VideoActionBarItem> markedItems = null;
+        for (int i = 0, size = items.size(); i < size; i++) {
+            VideoActionBarItemContent content = items.get(i).getContent();
+            ByteString channelBar = markChannelBar(content.getSubscribeButton());
+            if (channelBar != null) {
+                if (markedItems == null) {
+                    markedItems = new ArrayList<>(items);
+                }
+                markedItems.set(i, items.get(i).toBuilder()
+                        .setContent(content.toBuilder().setSubscribeButton(channelBar)).build());
+            }
+        }
+        return markedItems;
+    }
+
+    /**
+     * @return The command that opens the home of the channel instead of the tab of the params, such as the live tab.
+     */
+    private static ByteString openChannelHome(InnertubeCommandHolder onTap) {
+        InnertubeCommand command = onTap.getInnertubeCommand();
+        BrowseEndpoint browseEndpoint = command.getBrowseEndpoint();
+        return onTap.toBuilder().setInnertubeCommand(command.toBuilder()
+                .setBrowseEndpoint(browseEndpoint.toBuilder().clearParams())).build().toByteString();
+    }
+
+    /**
+     * Starts the request of the channel of the live video opened by the avatar, if it was not started yet.
+     */
+    private static void fetchChannelId(InnertubeCommand command) {
+        String videoId = command.hasReelWatchEndpoint()
+                ? command.getReelWatchEndpoint().getVideoId()
+                : command.getWatchEndpoint().getVideoId();
+        if (!videoId.isEmpty()) {
+            ChannelIdRequest.fetchRequestIfNeeded(videoId);
+        }
+    }
 
     /**
      * Injection point.
@@ -40,69 +298,29 @@ public final class OpenChannelOfLiveAvatarPatch {
             return false;
         }
         try {
-            // Prevent a new request until the previous (if exists) is not done.
-            if (channelIdRequest != null && !channelIdRequest.fetchIsDone()) {
-                return false;
-            }
-            // Video was opened by clicking a playlist thumbnail.
-            if (playbackStartDescriptorMap.containsKey(VIDEO_THUMBNAIL_VIEW_KEY)) {
-                return false;
-            }
-            // Acquire the View that open the video (Live ring or Thumbnail).
             if (!(playbackStartDescriptorMap.get(ELEMENTS_SENDER_VIEW) instanceof View senderView)) {
                 return false;
             }
-            // Verifies that a parent is of type Litho, ensuring that its description is not null.
-            ViewParent parent = senderView.getParent();
-            int parentCount = 0;
-            boolean isLiveAvatar = false;
-            while (parent != null && !parent.toString().contains("results")) {
-                parentCount++;
-
-                ViewParent loggingParent = parent;
-                final int loggingParentCount = parentCount;
-                Logger.printDebug(() -> "Live Avatar senderView parent " +
-                        loggingParentCount +
-                        ": " +
-                        loggingParent
-                );
-
-                if (parent instanceof ViewGroup viewGroupParent) {
-                    CharSequence description = viewGroupParent.getContentDescription();
-                    boolean descriptionNull = description == null;
-
-                    Logger.printDebug(() -> "Live Avatar viewGroupParent description is null: " +
-                            descriptionNull
-                    );
-
-                    if (!descriptionNull) {
-                        isLiveAvatar = true;
-
-                        break;
-                    }
-                }
-                parent = parent.getParent();
-            }
-            if (!isLiveAvatar) {
+            CharSequence description = senderView.getContentDescription();
+            if (description == null || description.toString().indexOf(LIVE_AVATAR_LABEL_MARKER) < 0) {
                 return false;
             }
-            // The Live ring object takes up a small portion of the screen and an equivalent
-            // height and width, compared to thumbnails or the header channel avatar.
-            // This check will avoid any false positives.
-            final int width = senderView.getWidth();
-            final int height = senderView.getHeight();
-            // The getDisplayMetrics() properties must be retrieved dynamically to avoid false positives when
-            // switching between the inner and outer screens (or vice versa) on foldable devices.
-            DisplayMetrics currentMetrics = Dim.getMetrics();
-            boolean isLandscapeOrTablet = currentMetrics.widthPixels > currentMetrics.heightPixels;
-            int maxAllowedWidth = isLandscapeOrTablet ? Dim.dp40 : Dim.dp48;
-            if (width == 0 || width != height || width > maxAllowedWidth) {
-                return false;
+            // The channel of a previous tap is still being fetched, and opens when it is done.
+            if (channelIdRequest != null && !channelIdRequest.fetchIsDone()) {
+                return true;
             }
 
+            // Fetched when the avatar was loaded: the tap waits for the request only if it is not done yet.
+            ChannelIdRequest request = ChannelIdRequest.fetchRequestIfNeeded(videoId);
+            channelIdRequest = request;
             Utils.runOnBackgroundThread(() -> {
-                channelIdRequest = ChannelIdRequest.fetchRequestIfNeeded(videoId);
-                Pair<String, String> channelInfo = channelIdRequest.getChannelInfo();
+                Pair<String, String> channelInfo;
+                try {
+                    channelInfo = request.getFuture().get();
+                } catch (Exception ex) {
+                    Logger.printInfo(() -> "Could not get channel ID of video: " + videoId, ex);
+                    return;
+                }
                 if (channelInfo != null) {
                     String channelId = channelInfo.second;
                     if (Utils.isNotEmpty(channelId)) {

@@ -12,6 +12,15 @@ import androidx.annotation.Nullable;
 /** Offset-ruler and SponsorBlock-recording modes of the lyrics panel. */
 final class OffsetModeState {
 
+    enum UiMode {
+        IDLE,
+        DRAGGING,
+        RECORDING
+    }
+
+    record Ui(boolean showRuler, boolean showHint, boolean hideButtonRow) {
+    }
+
     private boolean offsetAdjusting;
     private boolean buttonRowHiddenForOffset;
     private float offsetSwipeStartX;
@@ -72,8 +81,22 @@ final class OffsetModeState {
         return buttonRowHiddenForOffset;
     }
 
-    boolean shouldAutoHideRuler(boolean hasTemporaryOffset) {
-        return !sbRecording && !hasTemporaryOffset;
+    UiMode mode() {
+        if (offsetAdjusting) {
+            return UiMode.DRAGGING;
+        }
+        if (sbRecording) {
+            return UiMode.RECORDING;
+        }
+        return UiMode.IDLE;
+    }
+
+    Ui ui(boolean hasTemporaryOffset) {
+        return switch (mode()) {
+            case DRAGGING -> new Ui(true, true, true);
+            case RECORDING -> new Ui(true, false, false);
+            case IDLE -> new Ui(hasTemporaryOffset, false, false);
+        };
     }
 
     void startRecording(@Nullable String videoId, long startMs) {

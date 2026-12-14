@@ -24,12 +24,16 @@ import android.preference.PreferenceFragment;
 import android.view.View;
 import android.widget.Toolbar;
 
+import androidx.annotation.Nullable;
+
+import app.morphe.extension.music.settings.assistant.MusicSettingsAssistantHost;
 import app.morphe.extension.music.settings.preference.MusicPreferenceFragment;
 import app.morphe.extension.music.settings.search.MusicSearchViewController;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.settings.BaseActivityHook;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
@@ -98,10 +102,17 @@ public class MusicActivityHook extends BaseActivityHook {
      * Opens the Morphe settings.
      */
     public static void openSettings(Context context) {
+        openSettings(context, null);
+    }
+
+    public static void openSettings(Context context, @Nullable String preferenceKey) {
         try {
             Intent intent = new Intent(Intent.ACTION_MAIN);
             intent.setData(Uri.parse(MORPHE_SETTINGS_INTENT));
             intent.setClassName(context, GOOGLE_API_ACTIVITY_CLASS);
+            if (preferenceKey != null) {
+                MusicPreferenceFragment.requestPreferenceNavigation(preferenceKey);
+            }
             context.startActivity(intent);
         } catch (Exception ex) {
             Logger.printException(() -> "Failed to open Morphe settings", ex);
@@ -184,6 +195,9 @@ public class MusicActivityHook extends BaseActivityHook {
         if (fragment instanceof MusicPreferenceFragment) {
             searchViewController = MusicSearchViewController.addSearchViewComponents(
                     activity, toolbar, (MusicPreferenceFragment) fragment);
+            if (SettingsAssistantPatch.isPatchIncluded()) {
+                MusicSettingsAssistantHost.attach(activity, searchViewController);
+            }
         }
     }
 

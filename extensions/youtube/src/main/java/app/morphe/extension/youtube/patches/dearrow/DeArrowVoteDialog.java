@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/4840
+ * https://github.com/MorpheApp/morphe-patches/pull/6374
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -13,14 +14,10 @@ import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputFilter;
 import android.text.InputType;
-import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.PixelCopy;
 import android.view.SurfaceView;
 import android.view.TextureView;
@@ -33,10 +30,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
@@ -67,10 +62,12 @@ import app.morphe.extension.youtube.patches.dearrow.DeArrowVoteRequest.Branding;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowVoteRequest.ThumbnailSubmission;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowVoteRequest.TitleSubmission;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
+import app.morphe.extension.youtube.patches.utils.SearchResultsSheet;
+import app.morphe.extension.youtube.patches.utils.ThumbnailLoader;
+import app.morphe.extension.youtube.patches.utils.VoteRow;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
 import app.morphe.extension.youtube.shared.VideoState;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 
 /**
  * Sheet of the DeArrow titles and thumbnails of the video in the player, to vote on them
@@ -81,26 +78,15 @@ import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
  */
 final class DeArrowVoteDialog {
 
-    private static final int UPVOTE_ICON = getVoteIcon("thumb_up");
-    private static final int DOWNVOTE_ICON = getVoteIcon("thumb_down");
-
-    /**
-     * Opacity of the line under each title, which shows its score.
-     */
-    private static final float DETAILS_ALPHA = 0.7f;
-
     /**
      * Lines shown of a new title, before the text field scrolls.
      */
     private static final int NEW_TITLE_MAX_LINES = 4;
 
-    private static final int THUMBNAIL_WIDTH = Dim.dp(112);
-    private static final int THUMBNAIL_HEIGHT = Dim.dp(63);
-
     private static final int THUMBNAIL_TIMEOUT_MILLISECONDS = 10_000;
 
     /**
-     * Width the current frame is copied at, which is enough for the dialog.
+     * Width the current frame is copied at, which is enough for the sheet.
      */
     private static final int FRAME_PREVIEW_MAX_WIDTH = 640;
     private static final int FRAME_PREVIEW_MAX_HEIGHT = Dim.dp(180);
@@ -121,7 +107,7 @@ final class DeArrowVoteDialog {
     private static final long FRAME_STEP_COPY_DELAY_MILLISECONDS = 400;
 
     /**
-     * The frame chosen in the new thumbnail dialog. Only used on the main thread.
+     * The frame chosen in the new thumbnail sheet. Only used on the main thread.
      */
     private static final class ChosenFrame {
         long videoTime;
@@ -222,31 +208,16 @@ final class DeArrowVoteDialog {
             return;
         }
         final long videoLength = VideoInformation.getVideoLength();
-        final int foregroundColor = ThemeUtils.getAppForegroundColor();
 
-        SheetBottomDialog.DraggableLinearLayout mainLayout = SheetBottomDialog.createMainLayout(
-                context, LegacyPlayerControlButton.getDialogBackgroundColor());
-
-        LinearLayout contentLayout = new LinearLayout(context);
-        contentLayout.setOrientation(LinearLayout.VERTICAL);
-        contentLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
-        contentLayout.addView(SheetBottomDialog.createTitle(context,
-                str("morphe_dearrow_vote_title"), foregroundColor));
+        LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context, str("morphe_dearrow_vote_title"));
 
         LinearLayout listLayout = new LinearLayout(context);
         listLayout.setOrientation(LinearLayout.VERTICAL);
-        listLayout.addView(createMessage(context, str("morphe_loading"), foregroundColor));
+        listLayout.addView(CustomDialog.createEmptyText(context, str("morphe_loading")));
 
-        ScrollView scrollView = SheetBottomDialog.createCappedScrollView(context);
-        scrollView.addView(listLayout);
-        // The weight shrinks the list when the sheet does not fit on screen, such as in landscape,
-        // so the buttons below it stay visible.
-        contentLayout.addView(scrollView, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
-        mainLayout.addView(contentLayout);
+        SheetBottomDialog.addScrollableContent(mainLayout, listLayout);
 
-        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
         MissingFrames missingFrames = new MissingFrames(playerButton, videoId, videoLength);
         // Voting also closes the sheet, which moves the video back.
         PipDismissHelper.dismissOnPip(dialog, missingFrames::cancel);
@@ -258,21 +229,11 @@ final class DeArrowVoteDialog {
                 () -> showNewTitleDialog(context, dialog, videoId, originalTitle[0], videoLength));
         Button newThumbnailButton = CustomDialog.createButton(context,
                 str("morphe_dearrow_vote_new_thumbnail"),
-                () -> showNewThumbnailDialog(context, dialog, playerButton, videoId, videoLength));
-        // The new thumbnail dialog shows the frame in the player, which is elsewhere while missing frames are copied.
+                () -> showNewThumbnailSheet(context, dialog, playerButton, videoId, videoLength));
+        // The new thumbnail sheet shows the frame in the player, which is elsewhere while missing frames are copied.
         missingFrames.setDisabledWhileCopying(newThumbnailButton);
 
-        LinearLayout buttonsLayout = new LinearLayout(context);
-        buttonsLayout.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams newTitleParams = new LinearLayout.LayoutParams(0, Dim.dp36, 1.0f);
-        newTitleParams.setMarginEnd(Dim.dp8);
-        buttonsLayout.addView(newTitleButton, newTitleParams);
-        buttonsLayout.addView(newThumbnailButton, new LinearLayout.LayoutParams(0, Dim.dp36, 1.0f));
-
-        LinearLayout.LayoutParams buttonsParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        buttonsParams.setMargins(0, Dim.dp16, 0, 0);
-        contentLayout.addView(buttonsLayout, buttonsParams);
+        mainLayout.addView(CustomDialog.createButtonRow(context, newTitleButton, newThumbnailButton));
 
         dialog.show();
 
@@ -284,8 +245,8 @@ final class DeArrowVoteDialog {
                 Logger.printInfo(() -> "Could not fetch DeArrow submissions of: " + videoId, ex);
                 Utils.runOnMainThread(() -> {
                     listLayout.removeAllViews();
-                    listLayout.addView(createMessage(context,
-                            str("morphe_dearrow_vote_fetch_failed"), foregroundColor));
+                    listLayout.addView(CustomDialog.createEmptyText(context,
+                            str("morphe_dearrow_vote_fetch_failed")));
                 });
                 return;
             }
@@ -304,20 +265,20 @@ final class DeArrowVoteDialog {
                 originalTitle[0] = fetchedOriginal;
                 listLayout.removeAllViews();
 
-                listLayout.addView(createSectionHeader(context, str("morphe_dearrow_vote_titles"), foregroundColor));
+                listLayout.addView(CustomDialog.createSectionTitle(context, str("morphe_dearrow_vote_titles")));
                 if (titles.isEmpty()) {
-                    listLayout.addView(createMessage(context,
-                            str("morphe_dearrow_vote_no_titles"), foregroundColor));
+                    listLayout.addView(CustomDialog.createEmptyText(context,
+                            str("morphe_dearrow_vote_no_titles")));
                 }
                 for (ListedTitle title : titles) {
                     listLayout.addView(createTitleRow(context, dialog, videoId, title,
-                            videoLength, foregroundColor));
+                            videoLength));
                 }
 
-                listLayout.addView(createSectionHeader(context, str("morphe_dearrow_vote_thumbnails"), foregroundColor));
+                listLayout.addView(CustomDialog.createSectionTitle(context, str("morphe_dearrow_vote_thumbnails")));
                 for (ListedThumbnail thumbnail : thumbnails) {
                     listLayout.addView(createThumbnailRow(context, dialog, videoId, thumbnail,
-                            videoLength, foregroundColor, missingFrames));
+                            videoLength, missingFrames));
                 }
                 missingFrames.allRowsAdded();
             });
@@ -374,29 +335,8 @@ final class DeArrowVoteDialog {
         return thumbnails;
     }
 
-    private static TextView createSectionHeader(Context context, String text, int foregroundColor) {
-        TextView view = new TextView(context);
-        view.setText(text);
-        view.setTextSize(14);
-        view.setTypeface(Typeface.DEFAULT_BOLD);
-        view.setTextColor(foregroundColor);
-        view.setAlpha(DETAILS_ALPHA);
-        view.setPadding(0, Dim.dp16, 0, Dim.dp4);
-        return view;
-    }
-
-    private static TextView createMessage(Context context, String message, int foregroundColor) {
-        TextView view = new TextView(context);
-        view.setText(message);
-        view.setTextSize(14);
-        view.setTextColor(foregroundColor);
-        view.setGravity(Gravity.CENTER);
-        view.setPadding(0, Dim.dp16, 0, Dim.dp16);
-        return view;
-    }
-
     private static View createTitleRow(Context context, SheetBottomDialog.SlideDialog dialog, String videoId,
-                                       ListedTitle title, long videoLength, int foregroundColor) {
+                                       ListedTitle title, long videoLength) {
         List<String> details = new ArrayList<>(3);
         if (title.original()) {
             details.add(str("morphe_dearrow_vote_original_title"));
@@ -409,22 +349,21 @@ final class DeArrowVoteDialog {
             addVoteDetails(details, title.submitted(), title.score(), title.locked());
         }
 
-        return createRow(context, null, title.shownTitle(), details, title.submitted(), foregroundColor,
+        return VoteRow.create(context, null, title.shownTitle(), details, title.submitted(),
                 downvote -> vote(context, dialog, videoId, downvote, () -> DeArrowVoteRequest.voteTitle(
                         videoId, title.title(), title.original(), downvote, videoLength)));
     }
 
     private static View createThumbnailRow(Context context, SheetBottomDialog.SlideDialog dialog, String videoId,
-                                           ListedThumbnail thumbnail, long videoLength, int foregroundColor,
+                                           ListedThumbnail thumbnail, long videoLength,
                                            MissingFrames missingFrames) {
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        ImageView imageView = SearchResultsSheet.createThumbnailView(context);
         // Shown until the image loads, and if the thumbnail cache has no image of the frame yet.
-        imageView.setBackgroundColor(foregroundColor);
+        imageView.setBackgroundColor(ThemeUtils.getDialogTextColor());
         imageView.getBackground().setAlpha(0x20);
         imageView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         if (thumbnail.original()) {
-            loadImage(imageView, "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg", null);
+            ThumbnailLoader.load(imageView, videoId);
         } else {
             Bitmap localFrame = localFrames.get(new LocalFrame(videoId, thumbnail.timestamp()));
             if (localFrame != null) {
@@ -442,7 +381,7 @@ final class DeArrowVoteDialog {
         List<String> details = new ArrayList<>(2);
         addVoteDetails(details, thumbnail.submitted(), thumbnail.score(), thumbnail.locked());
 
-        return createRow(context, imageView, text, details, thumbnail.submitted(), foregroundColor,
+        return VoteRow.create(context, imageView, text, details, thumbnail.submitted(),
                 downvote -> vote(context, dialog, videoId, downvote, () -> DeArrowVoteRequest.voteThumbnail(
                         videoId, thumbnail.original(), thumbnail.timestamp(), downvote, videoLength)));
     }
@@ -456,62 +395,12 @@ final class DeArrowVoteDialog {
         }
     }
 
-    private interface VoteAction {
-        void vote(boolean downvote);
-    }
-
-    /**
-     * @param image       Image shown at the start of the row, or null for none.
-     * @param details     Shown under the text.
-     * @param canDownvote If the row has a downvote button, which only submitted titles and thumbnails have.
-     */
-    private static View createRow(Context context, @Nullable View image, String text, List<String> details,
-                                  boolean canDownvote, int foregroundColor, VoteAction voteAction) {
-        LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, Dim.dp8, 0, Dim.dp8);
-
-        if (image != null) {
-            LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(THUMBNAIL_WIDTH, THUMBNAIL_HEIGHT);
-            imageParams.setMarginEnd(Dim.dp12);
-            row.addView(image, imageParams);
-        }
-
-        LinearLayout textLayout = new LinearLayout(context);
-        textLayout.setOrientation(LinearLayout.VERTICAL);
-        row.addView(textLayout, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
-
-        TextView textView = new TextView(context);
-        textView.setText(text);
-        textView.setTextSize(16);
-        textView.setTextColor(foregroundColor);
-        textLayout.addView(textView);
-
-        if (!details.isEmpty()) {
-            TextView detailsView = new TextView(context);
-            detailsView.setText(TextUtils.join(" · ", details));
-            detailsView.setTextSize(13);
-            detailsView.setTextColor(foregroundColor);
-            detailsView.setAlpha(DETAILS_ALPHA);
-            textLayout.addView(detailsView);
-        }
-
-        row.addView(createVoteButton(context, UPVOTE_ICON, str("morphe_vote_upvote"), foregroundColor,
-                () -> voteAction.vote(false)));
-        if (canDownvote) {
-            row.addView(createVoteButton(context, DOWNVOTE_ICON, str("morphe_vote_downvote"), foregroundColor,
-                    () -> voteAction.vote(true)));
-        }
-        return row;
-    }
-
     /**
      * Loads the image on a background thread. Nothing is shown if the server has no image.
      *
-     * @param onFinished Called on the main thread with true if the image was shown, or null.
+     * @param onFinished Called on the main thread with true if the image was shown.
      */
-    private static void loadImage(ImageView imageView, String url, @Nullable Consumer<Boolean> onFinished) {
+    private static void loadImage(ImageView imageView, String url, Consumer<Boolean> onFinished) {
         Utils.runOnBackgroundThread(() -> {
             boolean loaded = false;
             try {
@@ -541,10 +430,8 @@ final class DeArrowVoteDialog {
             } catch (Exception ex) {
                 Logger.printException(() -> "loadImage failure", ex);
             } finally {
-                if (onFinished != null) {
-                    final boolean result = loaded;
-                    Utils.runOnMainThread(() -> onFinished.accept(result));
-                }
+                final boolean result = loaded;
+                Utils.runOnMainThread(() -> onFinished.accept(result));
             }
         });
     }
@@ -562,37 +449,6 @@ final class DeArrowVoteDialog {
             return String.format(Locale.US, "%d:%02d:%05.2f", hours, minutes, secondsOfMinute);
         }
         return String.format(Locale.US, "%d:%05.2f", minutes, secondsOfMinute);
-    }
-
-    /**
-     * @param name "thumb_up" or "thumb_down".
-     * @return The bold icon if the app uses bold icons and has it, otherwise the regular icon.
-     */
-    private static int getVoteIcon(String name) {
-        if (Utils.appIsUsingBoldIcons()) {
-            final int boldIcon = ResourceUtils.getDrawableIdentifier("yt_outline_experimental_" + name + "_black_24");
-            if (boldIcon != 0) {
-                return boldIcon;
-            }
-        }
-        return ResourceUtils.getDrawableIdentifier("yt_outline_" + name + "_black_24");
-    }
-
-    private static ImageView createVoteButton(Context context, int icon, String description,
-                                              int foregroundColor, Runnable onClick) {
-        ImageView button = new ImageView(context);
-        button.setImageResource(icon);
-        Drawable drawable = button.getDrawable();
-        if (drawable != null) {
-            drawable.mutate().setTint(foregroundColor);
-        }
-        button.setContentDescription(description);
-        button.setScaleType(ImageView.ScaleType.CENTER);
-        button.setBackgroundResource(ThemeUtils.getThemeResourceId(context,
-                android.R.attr.selectableItemBackgroundBorderless));
-        button.setOnClickListener(v -> onClick.run());
-        button.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp48, Dim.dp48));
-        return button;
     }
 
     /**
@@ -643,10 +499,10 @@ final class DeArrowVoteDialog {
     /**
      * Submits the time of the frame shown in the player as a new thumbnail.
      * The time is read when the button is tapped, so a playing video is submitted at that moment.
-     * The step buttons of the dialog move the video to a nearby frame.
+     * The step buttons of the sheet move the video to a nearby frame.
      */
-    private static void showNewThumbnailDialog(Context context, SheetBottomDialog.SlideDialog sheet,
-                                               View playerButton, String videoId, long videoLength) {
+    private static void showNewThumbnailSheet(Context context, SheetBottomDialog.SlideDialog sheet,
+                                              View playerButton, String videoId, long videoLength) {
         try {
             final long videoTime = VideoInformation.getVideoTime();
             if (videoTime < 0) {
@@ -660,17 +516,11 @@ final class DeArrowVoteDialog {
                     chosen.videoTime = videoTime;
                     chosen.image = image;
 
-                    CustomDialog dialog = new CustomDialog.Builder(context)
-                            .setTitle(str("morphe_dearrow_vote_new_thumbnail"))
-                            .setOkButton(str("morphe_submit"),
-                                    () -> submitFrame(context, sheet, videoId, videoLength,
-                                            chosen.videoTime, chosen.image))
-                            .setCancelButton()
-                            .build();
+                    LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context,
+                            str("morphe_dearrow_vote_new_thumbnail"));
+                    SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
 
-                    TextView messageView = new TextView(context);
-                    messageView.setTextSize(16);
-                    messageView.setTextColor(ThemeUtils.getDialogTextColor());
+                    TextView messageView = CustomDialog.createText(context, "", 16);
 
                     ImageView imageView = new ImageView(context);
                     imageView.setAdjustViewBounds(true);
@@ -685,46 +535,40 @@ final class DeArrowVoteDialog {
                     final long fineStep = Settings.DEARROW_VOTE_TIME_STEP.get();
                     final long[] steps = {-FRAME_STEP_LARGE_MILLISECONDS, -fineStep,
                             fineStep, FRAME_STEP_LARGE_MILLISECONDS};
-                    LinearLayout stepRow = new LinearLayout(context);
-                    stepRow.setOrientation(LinearLayout.HORIZONTAL);
-                    for (int i = 0, count = steps.length; i < count; i++) {
+                    Button[] stepButtons = new Button[steps.length];
+                    for (int i = 0; i < steps.length; i++) {
                         final long step = steps[i];
-                        Button button = CustomDialog.createButton(context, formatFrameStep(step),
+                        stepButtons[i] = CustomDialog.createButton(context, formatFrameStep(step),
                                 () -> stepFrame(playerButton, chosen, step, videoLength, updateViews));
-                        LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(0, Dim.dp36, 1.0f);
-                        buttonParams.setMargins(i == 0 ? 0 : Dim.dp4, 0, i == count - 1 ? 0 : Dim.dp4, 0);
-                        stepRow.addView(button, buttonParams);
                     }
-                    LinearLayout.LayoutParams stepRowParams = new LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-                    // Extra space below, so a step tap does not hit Cancel or Submit by mistake.
-                    stepRowParams.setMargins(0, Dim.dp16, 0, Dim.dp32);
-
                     LinearLayout contentLayout = new LinearLayout(context);
                     contentLayout.setOrientation(LinearLayout.VERTICAL);
                     contentLayout.addView(messageView);
                     contentLayout.addView(imageView, imageParams);
-                    contentLayout.addView(stepRow, stepRowParams);
+                    SheetBottomDialog.addScrollableContent(mainLayout, contentLayout);
 
-                    // Scrolls if the dialog does not fit on screen, as the content of other dialogs does.
-                    ScrollView scrollView = new ScrollView(context);
-                    scrollView.setVerticalScrollBarEnabled(false);
-                    scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-                    scrollView.addView(contentLayout);
+                    LinearLayout stepRow = CustomDialog.createButtonRow(context, stepButtons);
+                    // Extra space below, so a step tap does not hit Submit by mistake.
+                    stepRow.setPadding(0, 0, 0, Dim.dp16);
+                    mainLayout.addView(stepRow);
 
-                    dialog.addContent(scrollView,
-                            new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
+                    mainLayout.addView(CustomDialog.createButtonRow(context,
+                            CustomDialog.createAccentButton(context, str("morphe_submit"), () -> {
+                                dialog.dismiss();
+                                submitFrame(context, sheet, videoId, videoLength, chosen.videoTime, chosen.image);
+                            })));
+
+                    PipDismissHelper.dismissOnPip(dialog);
                     dialog.show();
                 } catch (Exception ex) {
-                    Logger.printException(() -> "showNewThumbnailDialog result failure", ex);
+                    Logger.printException(() -> "showNewThumbnailSheet result failure", ex);
                 }
             });
         } catch (Exception ex) {
-            Logger.printException(() -> "showNewThumbnailDialog failure", ex);
+            Logger.printException(() -> "showNewThumbnailSheet failure", ex);
         }
     }
 
-    @NonNull
     private static Runnable getUpdateViews(ChosenFrame chosen, TextView messageView, ImageView imageView) {
         Runnable updateViews = () -> {
             String message = str("morphe_dearrow_vote_current_frame_content",
@@ -1133,8 +977,7 @@ final class DeArrowVoteDialog {
 
         private void setDisabledViewEnabled(boolean enabled) {
             if (disabledWhileCopying != null) {
-                disabledWhileCopying.setEnabled(enabled);
-                disabledWhileCopying.setAlpha(enabled ? 1 : DETAILS_ALPHA);
+                CustomDialog.setEnabled(disabledWhileCopying, enabled);
             }
         }
 

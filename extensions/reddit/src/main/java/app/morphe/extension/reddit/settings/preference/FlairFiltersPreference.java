@@ -76,7 +76,6 @@ public final class FlairFiltersPreference extends Preference {
         dialog.show();
     }
 
-    @NonNull
     private ListView createListView(Context context, List<String> rules, Dialog dialog) {
         ListView listView = new ListView(context);
         listView.setAdapter(new ArrayAdapter<>(context, 0, rules) {

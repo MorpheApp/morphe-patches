@@ -28,6 +28,7 @@ import org.json.JSONObject;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.ui.Dim;
 
 /** A real child of YTM's player bottom sheet, never an overlay. */
 @SuppressWarnings("unused")
@@ -53,9 +54,9 @@ public final class JamBar extends LinearLayout {
             return;
         }
         setGravity(Gravity.CENTER_VERTICAL);
-        setPadding(JamUI.dp(c, 16), 0, JamUI.dp(c, 8), 0);
+        setPadding(Dim.dp16, 0, Dim.dp8, 0);
         FrameLayout icon = new FrameLayout(c);
-        addView(icon, new LayoutParams(JamUI.dp(c, 24), JamUI.dp(c, 24)));
+        addView(icon, new LayoutParams(Dim.dp24, Dim.dp24));
         people = new ImageView(c);
 
         int id = ResourceUtils.getDrawableIdentifier("yt_outline_people_vd_theme_24");
@@ -71,7 +72,7 @@ public final class JamBar extends LinearLayout {
         LinearLayout labels = new LinearLayout(c);
         labels.setOrientation(VERTICAL);
         labels.setGravity(Gravity.CENTER_VERTICAL);
-        labels.setPadding(JamUI.dp(c, 12), 0, JamUI.dp(c, 8), 0);
+        labels.setPadding(Dim.dp12, 0, Dim.dp8, 0);
         addView(labels, new LayoutParams(0, -1, 1));
         title = new TextView(c);
         title.setTextColor(0xffeeeeee);
@@ -90,7 +91,7 @@ public final class JamBar extends LinearLayout {
         action.setTextSize(13);
         action.setTextColor(0xffeeeeee);
         action.setGravity(Gravity.CENTER);
-        action.setPadding(JamUI.dp(c, 12), 0, JamUI.dp(c, 12), 0);
+        action.setPadding(Dim.dp12, 0, Dim.dp12, 0);
         addView(action, new LayoutParams(-2, -1));
         TypedValue selectable = new TypedValue();
         c.getTheme().resolveAttribute(
@@ -151,6 +152,6 @@ public final class JamBar extends LinearLayout {
      */
     public static int getBottomSheetPeekHeight(View watchWhileLayout, int original) {
         if (!JamUI.enabled()) return original;
-        return original + JamUI.dp(watchWhileLayout.getContext(), HEIGHT_DP);
+        return original + Dim.dp(HEIGHT_DP);
     }
 }

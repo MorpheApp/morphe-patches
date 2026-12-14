@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
 import android.content.Context;
 
@@ -31,7 +33,7 @@ final class PlayerSeriesAction {
     }
 
     static void open(Context context) {
-        Activity activity = HistoryUi.activity(context);
+        Activity activity = Utils.findActivity(context);
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         if (pending.get() == activity) return;
         String video = activeVideo();
@@ -57,7 +59,7 @@ final class PlayerSeriesAction {
                     }
                     Consumer<String> done =
                             id ->
-                                    Utils.showSnackbarShort(UiText.get("morphe_series_tracker_followed"));
+                                    Utils.showSnackbarShort(str("morphe_series_tracker_followed"));
                     if (playlist.isEmpty()) {
                         List<PlaylistDiscovery.Match> saved =
                                 new ArrayList<>();
@@ -77,7 +79,7 @@ final class PlayerSeriesAction {
                 message -> {
                     pending.clear();
                     if (!activity.isFinishing() && !activity.isDestroyed())
-                        Utils.showSnackbarLong(UiText.get(message));
+                        Utils.showSnackbarLong(str(message));
                 });
     }
 

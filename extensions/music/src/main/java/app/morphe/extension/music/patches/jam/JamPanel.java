@@ -24,6 +24,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
 import java.util.function.Consumer;
 import org.json.JSONObject;
 
@@ -107,7 +108,7 @@ final class JamPanel {
         if (activity == null || activity.isFinishing()) return;
         LinearLayout body = new LinearLayout(activity);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(0, JamUI.dp(activity, 4), 0, JamUI.dp(activity, 8));
+        body.setPadding(0, Dim.dp4, 0, Dim.dp8);
         TextView heading = new TextView(activity);
         heading.setTextSize(24);
         heading.setTypeface(null, Typeface.BOLD);
@@ -116,7 +117,7 @@ final class JamPanel {
         TextView status = new TextView(activity);
         status.setTextSize(14);
         status.setTextColor(ThemeUtils.getAppForegroundColor());
-        status.setPadding(0, JamUI.dp(activity, 8), 0, JamUI.dp(activity, 20));
+        status.setPadding(0, Dim.dp8, 0, Dim.dp20);
         status.setAccessibilityLiveRegion(
             View.ACCESSIBILITY_LIVE_REGION_POLITE
         );
@@ -129,7 +130,7 @@ final class JamPanel {
         progress.setIndeterminate(true);
         body.addView(
             progress,
-            new LinearLayout.LayoutParams(-1, JamUI.dp(activity, 3))
+            new LinearLayout.LayoutParams(-1, Dim.dp(3))
         );
         LinearLayout actions = new LinearLayout(activity);
         actions.setOrientation(LinearLayout.VERTICAL);
@@ -168,12 +169,8 @@ final class JamPanel {
                     !busy,
                     () -> JamUI.invite(activity)
                 );
-                Switch edits = new Switch(activity);
-                edits.setText(str("morphe_music_jam_guest_edits"));
-                edits.setTextColor(ThemeUtils.getAppForegroundColor());
-                edits.setTextSize(15);
-                edits.setMinHeight(JamUI.dp(activity, 56));
-                edits.setChecked(allowed);
+                Switch edits = CustomDialog.createSwitch(
+                        activity, str("morphe_music_jam_guest_edits"), allowed);
                 edits.setEnabled(!busy);
                 actions.addView(edits, new LinearLayout.LayoutParams(-1, -2));
                 edits.setOnCheckedChangeListener((b, checked) -> {
@@ -208,7 +205,7 @@ final class JamPanel {
                 );
                 help.setTextColor(ThemeUtils.getAppForegroundColor());
                 help.setTextSize(14);
-                help.setPadding(0, JamUI.dp(activity, 16), 0, JamUI.dp(activity, 12));
+                help.setPadding(0, Dim.dp16, 0, Dim.dp12);
                 actions.addView(help);
                 button(
                         activity,
@@ -273,17 +270,17 @@ final class JamPanel {
             action);
         b.setSingleLine(false);
         b.setEllipsize(null);
-        b.setMinHeight(JamUI.dp(c, 52));
+        b.setMinHeight(Dim.dp(52));
         b.setTextSize(15);
         if (destructive) b.setTextColor(
             Utils.isDarkModeEnabled() ? 0xffffb4ab : 0xffa4262c
         );
         b.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-        b.setPadding(JamUI.dp(c, 16), 0, JamUI.dp(c, 16), 0);
+        b.setPadding(Dim.dp16, 0, Dim.dp16, 0);
         b.setEnabled(enabled);
         b.setAlpha(enabled ? 1f : .45f);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.topMargin = JamUI.dp(c, 8);
+        p.topMargin = Dim.dp8;
         parent.addView(b, p);
     }
 }

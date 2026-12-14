@@ -27,6 +27,8 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
@@ -35,6 +37,7 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.Collections;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -48,7 +51,8 @@ import kotlin.jvm.functions.Function0;
 
 /**
  * Round search button next to the floating navigation bar of {@link GlassNavigationBarPatch}.
- * It is a view above all screens, so it is hidden on screens without the navigation bar.
+ * It is a view above all screens, so it is hidden on screens without the navigation bar
+ * and while a side drawer is over the navigation bar.
  */
 final class GlassNavigationBarSearchButton extends View {
 
@@ -58,6 +62,11 @@ final class GlassNavigationBarSearchButton extends View {
     private static final String BUTTON_TAG = "morphe_glass_navigation_bar_search_button";
 
     private static final String SEARCH_LINK = "reddit://reddit/search";
+
+    /**
+     * Layout of the side drawers, which open over the navigation bar.
+     */
+    private static final String DRAWER_LAYOUT_CLASS = "androidx.drawerlayout.widget.DrawerLayout";
 
     private static final int RIPPLE_COLOR = 0x33888888;
     private static final int ICON_COLOR_LIGHT = 0xFF1C1C1E;
@@ -73,7 +82,11 @@ final class GlassNavigationBarSearchButton extends View {
     private static final int SHADOW_MARGIN = GlassNavigationBarEdge.getShadowMargin();
 
     private static WeakReference<GlassNavigationBarSearchButton> buttonRef = new WeakReference<>(null);
-    private static boolean isBottomNavAttached;
+    /**
+     * Attached navigation bar views. A link opens another activity, so there can be more than one window.
+     * Weak keys ensure a missed detach cannot keep a view here.
+     */
+    private static final Set<View> bottomNavViews = Collections.newSetFromMap(new WeakHashMap<>());
     // Weak keys ensure a missed detach cannot keep the search button hidden forever.
     private static final Set<Object> openSheets = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -83,6 +96,38 @@ final class GlassNavigationBarSearchButton extends View {
      */
     private static boolean showBottomNav = true;
 
+    /**
+     * Navigation bar state of a screen in the navigation stack.
+     */
+    private static final class ScreenState {
+        final boolean showBottomNav;
+        /**
+         * Higher for states built later, or for screens attached later.
+         */
+        long order;
+        boolean attached = true;
+
+        ScreenState(boolean showBottomNav, long order) {
+            this.showBottomNav = showBottomNav;
+            this.order = order;
+        }
+    }
+
+    /**
+     * During a transition between screens, the app builds the state of both screens,
+     * and the last built state can be of the screen that is closing. The state of the
+     * front screen is then found again when the closing screen is detached.
+     * Weak keys ensure a missed detach cannot keep a screen here.
+     */
+    private static final Map<Object, ScreenState> screenStates = new WeakHashMap<>();
+    private static long stateOrder;
+
+    /**
+     * Screen whose state the app builds next.
+     */
+    @Nullable
+    private static Object composingScreen;
+
     @Nullable
     private static Function0<?> searchAction;
 
@@ -90,7 +135,7 @@ final class GlassNavigationBarSearchButton extends View {
      * Position of the button, in pixels. Set when the navigation bar or side rail is drawn.
      */
     private static boolean isOnRail;
-    private static int buttonSize, startMargin, endMargin, bottomMargin;
+    private static int buttonSize, startMargin, sideMargin, bottomMargin;
 
     private static int barOffset;
     private static boolean isBarHidden;
@@ -100,6 +145,28 @@ final class GlassNavigationBarSearchButton extends View {
     private final int[] parentLocation = new int[2];
 
     private final Drawable icon;
+
+    /**
+     * Drawer layout of the window, and its child with the navigation bar. Its other children are the drawers,
+     * which the drawer layout hides while they are closed.
+     */
+    private WeakReference<ViewGroup> drawerLayoutRef = new WeakReference<>(null);
+    private WeakReference<View> drawerContentRef = new WeakReference<>(null);
+    private boolean isDrawerShown;
+
+    // A drawer moves without a layout pass, so it is checked before each frame is drawn.
+    private final ViewTreeObserver.OnPreDrawListener drawerListener = () -> {
+        try {
+            final boolean shown = isDrawerShown();
+            if (isDrawerShown != shown) {
+                isDrawerShown = shown;
+                update();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "drawerListener failure", ex);
+        }
+        return true;
+    };
 
     private GlassNavigationBarSearchButton(Context context) {
         super(context);
@@ -116,6 +183,63 @@ final class GlassNavigationBarSearchButton extends View {
         });
 
         icon = Objects.requireNonNull(context.getDrawable(SEARCH_ICON)).mutate();
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(drawerListener);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(drawerListener);
+        super.onDetachedFromWindow();
+    }
+
+    /**
+     * Finds the drawer layout that the navigation bar is in.
+     */
+    private void setDrawerLayout(View bottomNavView) {
+        View child = bottomNavView;
+        ViewParent parent = child.getParent();
+        while (parent instanceof ViewGroup group) {
+            if (isDrawerLayout(group)) {
+                drawerLayoutRef = new WeakReference<>(group);
+                drawerContentRef = new WeakReference<>(child);
+                return;
+            }
+            child = group;
+            parent = group.getParent();
+        }
+    }
+
+    private static boolean isDrawerLayout(View view) {
+        for (Class<?> type = view.getClass(); type != null; type = type.getSuperclass()) {
+            if (DRAWER_LAYOUT_CLASS.equals(type.getName())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return If a side drawer is open or moving.
+     */
+    private boolean isDrawerShown() {
+        ViewGroup drawerLayout = drawerLayoutRef.get();
+        View content = drawerContentRef.get();
+        if (drawerLayout == null || content == null || content.getParent() != drawerLayout) {
+            return false;
+        }
+
+        for (int i = 0, count = drawerLayout.getChildCount(); i < count; i++) {
+            View child = drawerLayout.getChildAt(i);
+            if (child != content && child.getVisibility() == VISIBLE) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -171,33 +295,51 @@ final class GlassNavigationBarSearchButton extends View {
         }
     }
 
-    /**
-     * Adds the button to the window of the screen with the navigation bar.
-     */
     static void onBottomNavAttached(@Nullable View bottomNavView) {
-        isBottomNavAttached = true;
-
-        // The activity can be new.
-        ViewGroup content = bottomNavView == null
-                ? null
-                : bottomNavView.getRootView().findViewById(android.R.id.content);
-        if (content == null) {
-            Logger.printDebug(() -> "No content view");
-        } else {
-            GlassNavigationBarSearchButton button = content.findViewWithTag(BUTTON_TAG);
-            if (button == null) {
-                button = new GlassNavigationBarSearchButton(content.getContext());
-                content.addView(button, new FrameLayout.LayoutParams(0, 0, Gravity.BOTTOM | Gravity.END));
-            }
-            buttonRef = new WeakReference<>(button);
+        if (bottomNavView != null) {
+            bottomNavViews.add(bottomNavView);
+            // The activity can be new.
+            useWindowOf(bottomNavView);
         }
-
         update();
     }
 
-    static void onBottomNavDetached() {
-        isBottomNavAttached = false;
+    static void onBottomNavDetached(@Nullable View bottomNavView) {
+        if (bottomNavView != null) {
+            bottomNavViews.remove(bottomNavView);
+
+            // A link opens another activity, which takes the button. When it closes,
+            // use the button of a window that still shows its navigation bar again.
+            GlassNavigationBarSearchButton button = buttonRef.get();
+            if (button != null && button.getRootView() == bottomNavView.getRootView()) {
+                for (View view : bottomNavViews) {
+                    if (view.isAttachedToWindow()) {
+                        useWindowOf(view);
+                        break;
+                    }
+                }
+            }
+        }
         update();
+    }
+
+    /**
+     * Uses the button in the window of the navigation bar, and adds it if needed.
+     */
+    private static void useWindowOf(View bottomNavView) {
+        ViewGroup content = bottomNavView.getRootView().findViewById(android.R.id.content);
+        if (content == null) {
+            Logger.printDebug(() -> "No content view");
+            return;
+        }
+
+        GlassNavigationBarSearchButton button = content.findViewWithTag(BUTTON_TAG);
+        if (button == null) {
+            button = new GlassNavigationBarSearchButton(content.getContext());
+            content.addView(button, new FrameLayout.LayoutParams(0, 0, Gravity.BOTTOM | Gravity.END));
+        }
+        button.setDrawerLayout(bottomNavView);
+        buttonRef = new WeakReference<>(button);
     }
 
     static void onBottomSheetAttached(Object sheet) {
@@ -210,7 +352,51 @@ final class GlassNavigationBarSearchButton extends View {
         update();
     }
 
+    static void setComposingScreen(@Nullable Object screen) {
+        composingScreen = screen;
+    }
+
     static void setShowBottomNav(boolean show) {
+        Object screen = composingScreen;
+        composingScreen = null;
+        if (screen != null) {
+            screenStates.put(screen, new ScreenState(show, ++stateOrder));
+        }
+
+        applyShowBottomNav(show);
+    }
+
+    static void onScreenAttached(Object screen) {
+        ScreenState state = screenStates.get(screen);
+        if (state != null) {
+            state.attached = true;
+            state.order = ++stateOrder;
+            applyShowBottomNav(state.showBottomNav);
+        }
+    }
+
+    /**
+     * Uses the state of the attached screen that was built or attached last.
+     */
+    static void onScreenDetached(Object screen) {
+        ScreenState detached = screenStates.get(screen);
+        if (detached == null) {
+            return;
+        }
+        detached.attached = false;
+
+        ScreenState latest = null;
+        for (ScreenState state : screenStates.values()) {
+            if (state.attached && (latest == null || state.order > latest.order)) {
+                latest = state;
+            }
+        }
+        if (latest != null) {
+            applyShowBottomNav(latest.showBottomNav);
+        }
+    }
+
+    private static void applyShowBottomNav(boolean show) {
         if (showBottomNav != show) {
             showBottomNav = show;
             update();
@@ -247,17 +433,17 @@ final class GlassNavigationBarSearchButton extends View {
 
     /**
      * @param size         Diameter of the button.
-     * @param endMargin    Space between the button and the end of the screen.
+     * @param sideMargin   Space between the button and its side of the screen.
      * @param bottomMargin Space between the button and the bottom of the navigation bar.
      */
-    static void setBounds(int size, int endMargin, int bottomMargin) {
+    static void setBounds(int size, int sideMargin, int bottomMargin) {
         if (isOnRail
                 || buttonSize != size
-                || GlassNavigationBarSearchButton.endMargin != endMargin
+                || GlassNavigationBarSearchButton.sideMargin != sideMargin
                 || GlassNavigationBarSearchButton.bottomMargin != bottomMargin) {
             isOnRail = false;
             buttonSize = size;
-            GlassNavigationBarSearchButton.endMargin = endMargin;
+            GlassNavigationBarSearchButton.sideMargin = sideMargin;
             GlassNavigationBarSearchButton.bottomMargin = bottomMargin;
             // Called while the navigation bar draws.
             Utils.runOnMainThread(GlassNavigationBarSearchButton::update);
@@ -344,6 +530,19 @@ final class GlassNavigationBarSearchButton extends View {
         return insets.getSystemWindowInsetBottom();
     }
 
+    /**
+     * If a navigation bar is attached to the window of the button.
+     */
+    private static boolean isBottomNavInWindow(View button) {
+        View root = button.getRootView();
+        for (View bottomNavView : bottomNavViews) {
+            if (bottomNavView.isAttachedToWindow() && bottomNavView.getRootView() == root) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     static void update() {
         GlassNavigationBarSearchButton button = buttonRef.get();
         if (button == null) {
@@ -352,10 +551,11 @@ final class GlassNavigationBarSearchButton extends View {
 
         final boolean show = GlassNavigationBarPatch.isSearchButtonShown()
                 && buttonSize > 0
-                && isBottomNavAttached
+                && isBottomNavInWindow(button)
                 && showBottomNav
                 && !isBarHidden
-                && openSheets.isEmpty();
+                && openSheets.isEmpty()
+                && !button.isDrawerShown;
         final int visibility = show ? VISIBLE : GONE;
         final boolean visibilityChanged = button.getVisibility() != visibility;
         button.setVisibility(visibility);
@@ -378,9 +578,15 @@ final class GlassNavigationBarSearchButton extends View {
             viewEndMargin = 0;
             viewBottomMargin = getNavigationBarInset(button) + RAIL_BOTTOM_MARGIN - SHADOW_MARGIN;
         } else {
-            gravity = Gravity.BOTTOM | Gravity.END;
-            viewStartMargin = 0;
-            viewEndMargin = endMargin - SHADOW_MARGIN;
+            if (GlassNavigationBarPatch.isSearchButtonAtStart()) {
+                gravity = Gravity.BOTTOM | Gravity.START;
+                viewStartMargin = sideMargin - SHADOW_MARGIN;
+                viewEndMargin = 0;
+            } else {
+                gravity = Gravity.BOTTOM | Gravity.END;
+                viewStartMargin = 0;
+                viewEndMargin = sideMargin - SHADOW_MARGIN;
+            }
             viewBottomMargin = bottomMargin - SHADOW_MARGIN;
         }
 

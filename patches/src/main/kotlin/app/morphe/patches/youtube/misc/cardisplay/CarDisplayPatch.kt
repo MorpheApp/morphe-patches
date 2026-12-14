@@ -70,7 +70,7 @@ internal val carDisplayPatch = patch(
         // Before the activity makes its first requests.
         YouTubeActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onMainActivityCreate(Landroid/app/Activity;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS->onMainActivityCreate(Landroid/app/Activity;)V",
         )
 
         // The container of the navigation bar is laid out again when the activity moves to another display.

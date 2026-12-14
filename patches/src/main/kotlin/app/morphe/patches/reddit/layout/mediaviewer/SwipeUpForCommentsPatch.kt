@@ -53,7 +53,7 @@ val swipeUpForCommentsPatch = patch(
                 it.method.addInstructionsAtControlFlowLabel(
                     valueOf.index,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->allowVerticalChaining(Z)Z
+                        invoke-static { v$register }, $EXTENSION_CLASS->allowVerticalChaining(Z)Z
                         move-result v$register
                     """
                 )
@@ -65,7 +65,7 @@ val swipeUpForCommentsPatch = patch(
                     addInstructions(
                         index,
                         """
-                            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->allowVerticalChaining(Z)Z
+                            invoke-static { v$register }, $EXTENSION_CLASS->allowVerticalChaining(Z)Z
                             move-result v$register
                         """
                     )

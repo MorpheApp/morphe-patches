@@ -14,14 +14,18 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Typeface;
 import android.net.Uri;
+import android.os.Build;
 
 import androidx.annotation.Nullable;
+
+import org.lsposed.hiddenapibypass.HiddenApiBypass;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
@@ -210,6 +214,7 @@ public final class CustomFontPatch {
             replaceStaticField("DEFAULT", regular);
             replaceStaticField("DEFAULT_BOLD", bold);
             replaceStaticField("SANS_SERIF", regular);
+            replaceDefaultTypeface(regular);
         } catch (Exception ex) {
             Logger.printException(() -> "applyCustomFont failure", ex);
         }
@@ -289,6 +294,25 @@ public final class CustomFontPatch {
             Logger.printDebug(() -> "Replaced typeface field: " + name);
         } catch (Exception ex) {
             Logger.printInfo(() -> "Could not replace typeface field: " + name, ex);
+        }
+    }
+
+    /**
+     * Text without any typeface, such as text drawn with a new paint, uses the default typeface
+     * of the system, which is not one of the fields above.
+     */
+    @SuppressLint({"DiscouragedPrivateApi", "SoonBlockedPrivateApi"})
+    private static void replaceDefaultTypeface(Typeface typeface) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                HiddenApiBypass.addHiddenApiExemptions("Landroid/graphics/Typeface;->setDefault");
+            }
+            Method method = Typeface.class.getDeclaredMethod("setDefault", Typeface.class);
+            method.setAccessible(true);
+            method.invoke(null, typeface);
+            Logger.printDebug(() -> "Replaced default typeface");
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not replace default typeface", ex);
         }
     }
 
@@ -426,18 +450,19 @@ public final class CustomFontPatch {
      * Injection point.
      *
      * @param original Typeface from the font provider.
+     * @param fontName Name of the font of the provider, such as youtube_sans or press-start-2p.
      * @return The custom font or the system font, or the original typeface if it should not be replaced.
      */
     @Nullable
-    public static Typeface getCustomTypeface(@Nullable Typeface original, int weight, int style,
-                                             @Nullable String fontSettings) {
+    public static Typeface getCustomTypeface(@Nullable Typeface original, @Nullable String fontName,
+                                             int weight, int style) {
         try {
-            if (!isFontReplaced()) {
+            if (!isFontReplaced() || fontName == null) {
                 return original;
             }
 
-            // Other fonts are chosen by the user, such as the Shorts text styles.
-            if (fontSettings != null && !fontSettings.isEmpty() && !fontSettings.contains("YouTube Sans")) {
+            // Display fonts keep their look, such as the Shorts text styles.
+            if (!"sans-serif".equals(fontName) && !isReplacedFontName(fontName.replace("-", ""))) {
                 return original;
             }
 

@@ -10,7 +10,6 @@ package app.morphe.extension.music.patches.lyrics.utils;
 import android.icu.text.Transliterator;
 import android.os.Build;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -65,18 +64,15 @@ public final class CharactersConverter {
         return null;
     }
 
-    @NonNull
-    public static String toTraditional(@NonNull String text) {
+    public static String toTraditional(String text) {
         return transliterate(TO_TRADITIONAL, text);
     }
 
-    @NonNull
-    public static String toSimplified(@NonNull String text) {
+    public static String toSimplified(String text) {
         return transliterate(TO_SIMPLIFIED, text);
     }
 
-    @NonNull
-    private static String transliterate(@Nullable Transliterator transliterator, @NonNull String text) {
+    private static String transliterate(@Nullable Transliterator transliterator, String text) {
         if (transliterator == null) {
             return text;
         }
@@ -95,8 +91,7 @@ public final class CharactersConverter {
      * Folds text to one form so a user's regex matches whatever variant the source used.
      * Order matters: fullwidth and case before NFKC, then diacritics, then whitespace.
      */
-    @NonNull
-    public static String normalize(@NonNull String text) {
+    public static String normalize(String text) {
         String result = text;
         result = transliterate(TO_HALFWIDTH, result);
         result = transliterate(TO_LOWER, result);
@@ -106,8 +101,7 @@ public final class CharactersConverter {
         return result;
     }
 
-    @NonNull
-    public static String normalizePreserveCase(@NonNull String text) {
+    public static String normalizePreserveCase(String text) {
         String result = text;
         result = transliterate(TO_HALFWIDTH, result);
         result = transliterate(TO_NFKC, result);
@@ -121,8 +115,7 @@ public final class CharactersConverter {
      * Traditional Chinese, fullwidth, NFKC, Latin to ASCII, Hiragana to Katakana. Applied
      * independently rather than chained, to keep the count manageable; duplicates dropped.
      */
-    @NonNull
-    public static List<TrackInfo> variants(@NonNull TrackInfo track) {
+    public static List<TrackInfo> variants(TrackInfo track) {
         Set<TrackInfo> variants = new LinkedHashSet<>();
 
         addVariant(variants, track, TO_TRADITIONAL);
@@ -136,8 +129,7 @@ public final class CharactersConverter {
         return new ArrayList<>(variants);
     }
 
-    @NonNull
-    public static List<String> variants(@NonNull String text) {
+    public static List<String> variants(String text) {
         Set<String> variants = new LinkedHashSet<>();
         variants.add(text);
         variants.add(toTraditional(text));
@@ -149,7 +141,7 @@ public final class CharactersConverter {
         return new ArrayList<>(variants);
     }
 
-    private static void addVariant(@NonNull Set<TrackInfo> variants, @NonNull TrackInfo track,
+    private static void addVariant(Set<TrackInfo> variants, TrackInfo track,
                                    @Nullable Transliterator transliterator) {
         if (transliterator == null) {
             return;

@@ -19,6 +19,7 @@ import android.widget.ListView;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -49,6 +50,10 @@ public class SettingsNamePreference extends CustomDialogListPreference {
 
     public SettingsNamePreference(Context context) {
         super(context);
+    }
+
+    public SettingsNamePreference(Context context, Setting<?> setting) {
+        super(context, setting);
     }
 
     private String currentValue() {

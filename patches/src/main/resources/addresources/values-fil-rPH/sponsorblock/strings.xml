@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">I-enable ang SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Awtomatikong laktawan ang mga sponsor, intro, outro at iba pang mga segment</string>
   <string name="morphe_sb_enabled_summary">Ang SponsorBlock ay isang sistemang batay sa kontribusyon ng mga gumagamit para laktawan ang mga nakakainis na bahagi ng mga video sa YouTube</string>
-  <string name="morphe_sb_voting_button_title">Ipakita ang button na bumoto</string>
-  <string name="morphe_sb_voting_button_summary">Nagdaragdag ng button para bumoto ng pabor o hindi pabor sa mga segment</string>
+  <string name="morphe_sb_player_button_title">Ipakita ang button ng SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Nagdaragdag ng button sa video player para bumoto sa mga segment ng SponsorBlock, o magsumite ng mga bago</string>
   <string name="morphe_sb_square_layout_title">Gumamit ng square layout</string>
   <string name="morphe_sb_square_layout_summary">Gumagamit ng parisukat na mga sulok para sa mga button at kontrol ng SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Gumamit ng compact Skip button</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Mga Kabanata</string>
   <string name="morphe_sb_create_segment_category_title">Lumilikha ng mga bagong segment</string>
-  <string name="morphe_sb_create_new_segment_title">Ipakita ang \'Lumikha ng bagong segment\' button</string>
-  <string name="morphe_sb_create_new_segment_summary">Nagdaragdag ng button sa video player na nagbibigay-daan sa iyong magsumite ng mga bagong segment ng SponsorBlock</string>
   <string name="morphe_sb_create_new_segment_step_summary">Hanapin ang halaga ng mga button para sa pagsasaayos ng oras (sa milliseconds)</string>
   <string name="morphe_sb_guidelines_title">Mga alituntunin sa pagsusumite</string>
   <string name="morphe_sb_guidelines_summary">Naglalaman ang mga alituntunin ng mga patakaran at tip para sa paglikha ng mga bagong segment</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 Kabilang dito ang iyong pribadong user ID. Siguraduhing ibahagi ito nang may pag-iingat"</string>
   <string name="morphe_sb_settings_import_successful">Matagumpay na na-import ang mga setting</string>
   <string name="morphe_sb_settings_import_failed">Nabigong i-import: %s</string>
+  <string name="morphe_sb_settings_import_partial">"May ilang mga setting ang hindi maimport:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Nabigong i-export: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Ang iyong mga setting ay naglalaman ng pribadong SponsorBlock user ID.
 
@@ -163,27 +168,17 @@ Na umiiral na"</string>
   <string name="morphe_sb_new_segment_choose_category">Pumili ng kategorya para sa segment</string>
   <string name="morphe_sb_new_segment_disabled_category">Ang kategorya ay hindi pinagana sa mga setting. Paganahin ang kategorya upang makapagsumite</string>
   <string name="morphe_sb_new_segment_title">Bagong segment ng SponsorBlock</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Itakda ang %s bilang simula o dulo ng bagong segment?</string>
+  <string name="morphe_sb_new_segment_create">Gumawa ng bagong segment</string>
+  <string name="morphe_sb_new_segment_rewind">Umatras</string>
+  <string name="morphe_sb_new_segment_forward">Umusad</string>
+  <string name="morphe_sb_new_segment_preview">I-preview ang segment</string>
   <string name="morphe_sb_new_segment_mark_start">Simula</string>
   <string name="morphe_sb_new_segment_mark_end">Dulo</string>
-  <string name="morphe_sb_new_segment_now">Ngayon</string>
   <string name="morphe_sb_new_segment_time_start">Kailan nagsisimula ang segment</string>
   <string name="morphe_sb_new_segment_time_end">Kailan nagtatapos ang segment</string>
-  <string name="morphe_sb_new_segment_confirm_title">Tama ba ang mga oras?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Ang segment ay mula
-
-%1$s
- hanggang
-%2$s
-
-(%3$s)
-
-Handa nang isumite?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Dapat mas maaga ang simula kaysa sa dulo</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Magmarka muna ng lokasyon sa time bar</string>
   <string name="morphe_sb_new_segment_preview_segment_first">I-preview ang segment, at tiyakin na ito ay maayos na nag-skip</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">I-edit ng mano-mano ang timing ng segment</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Gusto mo bang i-edit ang timing para sa simula o dulo ng segment?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Hindi wastong oras ang ibinigay</string>
   <string name="morphe_sb_new_segment_highlight_title">Isumite ang highlight</string>
   <string name="morphe_sb_new_segment_highlight_content">"Tama ba ang oras ng highlight?

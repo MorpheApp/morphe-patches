@@ -21,7 +21,6 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 
 import androidx.annotation.ColorInt;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -129,7 +128,6 @@ public enum SegmentCategory {
      * Filtered by {@link SponsorBlockApi.Configuration#includesHighlight()}; {@link #UNSUBMITTED}
      * is always excluded (used internally only).
      */
-    @NonNull
     public static SegmentCategory[] activeCategories() {
         SponsorBlockApi.Configuration config = SponsorBlockApi.config();
         List<SegmentCategory> active = new ArrayList<>(categoriesWithoutUnsubmitted.length);
@@ -144,7 +142,7 @@ public enum SegmentCategory {
      * Retrieves a category by its key.
      */
     @Nullable
-    public static SegmentCategory byCategoryKey(@NonNull String key) {
+    public static SegmentCategory byCategoryKey(String key) {
         return mValuesMap.get(key);
     }
 
@@ -222,7 +220,7 @@ public enum SegmentCategory {
     /**
      * Lazily-resolved StringSetting backing this category's behavior. Cached so that the hot
      * playback loops do not pay for the {@code SponsorBlockApi.config().categorySettings()} chain
-     * on every access. Enum constants are singletons, so the cache lives for the app's lifetime —
+     * on every access. Enum constants are singletons, so the cache lives for the app's lifetime -
      * configure() is called once per APK launch and never replaced.
      */
     @Nullable
@@ -273,7 +271,6 @@ public enum SegmentCategory {
     /**
      * @return The host app's behavior {@link StringSetting} backing this category.
      */
-    @NonNull
     public StringSetting behaviorSetting() {
         StringSetting s = cachedBehaviorSetting;
         if (s == null) {
@@ -286,7 +283,6 @@ public enum SegmentCategory {
     /**
      * @return The host app's color {@link StringSetting} backing this category.
      */
-    @NonNull
     public StringSetting colorSetting() {
         StringSetting s = cachedColorSetting;
         if (s == null) {

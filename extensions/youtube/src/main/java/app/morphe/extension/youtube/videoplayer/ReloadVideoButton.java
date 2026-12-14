@@ -19,28 +19,20 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public class ReloadVideoButton {
 
-    static {
-        if (Settings.RELOAD_VIDEO_BUTTON.get()) {
-            LegacyPlayerControlButton.incrementUpperButtonCount();
-        }
-    }
-
     /**
      * Injection point.
      */
-    public static void initializeLegacyButton(View controlsView) {
+    public static void initializeTopButton(View controlsView) {
         try {
-            new LegacyPlayerControlButton(
+            PlayerTopButtons.add(
                     controlsView,
-                    "morphe_reload_video_button",
-                    null,
-                    "morphe_reload_video_button",
-                    Settings.RELOAD_VIDEO_BUTTON,
+                    PlayerButton.RELOAD_VIDEO,
+                    Settings.RELOAD_VIDEO_BUTTON::get,
                     v -> LoadVideoPatch.initializeReloadVideo(),
                     null
             );
         } catch (Exception ex) {
-            Logger.printException(() -> "initialize failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 }

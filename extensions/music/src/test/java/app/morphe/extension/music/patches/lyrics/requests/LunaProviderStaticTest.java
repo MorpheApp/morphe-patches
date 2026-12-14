@@ -19,7 +19,7 @@ import org.junit.Test;
 /** Unit tests for the static helpers of {@link LunaProvider}: firstArtistName and isOriginalTrack. */
 public class LunaProviderStaticTest {
 
-    // ── firstArtistName ──
+    // -- firstArtistName --
 
     @Test
     public void firstArtistNameExtracts() throws JSONException {
@@ -29,7 +29,7 @@ public class LunaProviderStaticTest {
     }
 
     @Test
-    public void firstArtistNameNoArtistsReturnsEmpty() throws JSONException {
+    public void firstArtistNameNoArtistsReturnsEmpty() {
         JSONObject trackObj = new JSONObject();
         assertEquals("", LunaProvider.firstArtistName(trackObj));
     }
@@ -62,7 +62,7 @@ public class LunaProviderStaticTest {
         assertEquals("First", LunaProvider.firstArtistName(trackObj));
     }
 
-    // ── isOriginalTrack ──
+    // -- isOriginalTrack --
 
     @Test
     public void isOriginalTrackTrue() throws JSONException {
@@ -79,7 +79,7 @@ public class LunaProviderStaticTest {
     }
 
     @Test
-    public void isOriginalTrackMissingLabelInfo() throws JSONException {
+    public void isOriginalTrackMissingLabelInfo() {
         JSONObject trackObj = new JSONObject();
         assertFalse(LunaProvider.isOriginalTrack(trackObj));
     }

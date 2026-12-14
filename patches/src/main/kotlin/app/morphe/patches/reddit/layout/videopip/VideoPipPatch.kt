@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.reddit.layout.mediaviewer.FullBleedChromeStateToStringFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -38,6 +39,11 @@ private const val VIDEO_DIMENSIONS_INTERFACE =
 private const val CHROME_STATE_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/VideoPipPatch$ChromeState;"
 
+private const val LEGACY_VIDEO_PAGE_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/VideoPipPatch$LegacyVideoPage;"
+private const val LEGACY_POST_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/VideoPipPatch$LegacyPost;"
+
 private const val PLAYER_ACTIVITY_NAME = "com.reddit.fullbleedplayer.common.FbpActivity"
 private const val BACKGROUND_SERVICE_NAME = "app.morphe.extension.reddit.patches.VideoBackgroundService"
 private const val PERMISSION_FOREGROUND_SERVICE_MEDIA_PLAYBACK =
@@ -58,16 +64,16 @@ private val PIP_CONFIG_CHANGES = listOf(
 val videoPipPatch = patch(
     name = "Video picture-in-picture",
     description = "Adds options to continue a playing full screen video in a small window " +
-            "or in the background when you leave the app. This patch works with Reddit 2026.45.0 and newer."
+            "or in the background when you leave the app. This patch works with Reddit 2026.40.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
     dependsOn(settingsPatch, versionCheckPatch)
 
     execute {
-        if (!is_2026_45_0_or_greater) {
+        if (!is_2026_40_0_or_greater) {
             return@execute Logger.getLogger(this::class.java.name).warning(
-                "'Video picture-in-picture' requires Reddit 2026.45.0 or newer"
+                "'Video picture-in-picture' requires Reddit 2026.40.0 or newer"
             )
         }
 
@@ -75,12 +81,12 @@ val videoPipPatch = patch(
 
         UserLeaveHintFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onUserLeaveHint(Landroid/app/Activity;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->onUserLeaveHint(Landroid/app/Activity;)V"
         )
 
         PictureInPictureModeChangedFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p1 }, " +
+            "invoke-static { p0, p1 }, " +
                     "$EXTENSION_CLASS->onPictureInPictureModeChanged(Landroid/app/Activity;Z)V"
         )
 
@@ -91,12 +97,49 @@ val videoPipPatch = patch(
         val applyModificationMethod = toggleMatches[6].methodReference
         val chromeProducerField = FullBleedCurrentPageFingerprint.instructionMatches.first().fieldReference
 
-        FullBleedUpdateActiveFingerprint.classDef.apply {
-            addPatchInterface(
+        if (is_2026_45_0_or_greater) {
+            FullBleedUpdateActiveFingerprint.classDef.addPatchInterface(
                 PLAYER_INTERFACE,
                 "patch_refreshActive",
                 FullBleedUpdateActiveFingerprint.originalMethod
             )
+
+            // Keep the player active while in picture-in-picture or in the background.
+            FullBleedUpdateActiveFingerprint.let {
+                // The combined result of the conditions is stored in the register of the second to last condition.
+                val activeRegister = it.instructionMatches[2].getInstruction<OneRegisterInstruction>().registerA
+
+                it.method.addInstructions(
+                    it.instructionMatches.last().index + 1,
+                    """
+                        invoke-static { p0, v$activeRegister }, $EXTENSION_CLASS->resolveActive(${PLAYER_INTERFACE}Z)Z
+                        move-result v$activeRegister
+                    """
+                )
+            }
+        } else {
+            // The callers pass if the player is active, such as false when the screen pauses.
+            LegacyFullBleedSetActiveFingerprint.classDef.addPatchInterface(
+                PLAYER_INTERFACE,
+                "patch_refreshActive",
+                """
+                    invoke-static { }, $EXTENSION_CLASS->isAppActive()Z
+                    move-result v0
+                    invoke-virtual { p0, v0 }, ${LegacyFullBleedSetActiveFingerprint.originalMethod}
+                    return-void
+                """
+            )
+
+            LegacyFullBleedSetActiveFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->resolveActive(${PLAYER_INTERFACE}Z)Z
+                    move-result p1
+                """
+            )
+        }
+
+        FullBleedCurrentPageFingerprint.classDef.apply {
             addPatchInterface(
                 PLAYER_INTERFACE,
                 "patch_getCurrentPage",
@@ -115,20 +158,6 @@ val videoPipPatch = patch(
                     invoke-direct { v1, v2 }, $modificationType-><init>(Lkotlin/jvm/functions/Function1;)V
                     invoke-virtual { v0, v1 }, $applyModificationMethod
                     return-void
-                """
-            )
-        }
-
-        // Keep the player active while in picture-in-picture or in the background.
-        FullBleedUpdateActiveFingerprint.let {
-            // The combined result of the conditions is stored in the register of the second to last condition.
-            val activeRegister = it.instructionMatches[2].getInstruction<OneRegisterInstruction>().registerA
-
-            it.method.addInstructions(
-                it.instructionMatches.last().index + 1,
-                """
-                    invoke-static { p0, v$activeRegister }, $EXTENSION_CLASS->resolveActive(${PLAYER_INTERFACE}Z)Z
-                    move-result v$activeRegister
                 """
             )
         }
@@ -172,12 +201,47 @@ val videoPipPatch = patch(
             }
         }
 
-        // Both fingerprints match the same toString method of the chrome state.
-        val visibleField = FullBleedChromeStateToStringFingerprint.instructionMatches.last().fieldReference
-        val nsfwField = ChromeStateNsfwFingerprint.instructionMatches.last().fieldReference
-        ChromeStateNsfwFingerprint.classDef.apply {
-            addPatchInterface(CHROME_STATE_INTERFACE, "patch_isVisible", visibleField)
-            addPatchInterface(CHROME_STATE_INTERFACE, "patch_isNsfw", nsfwField)
+        if (is_2026_45_0_or_greater) {
+            // Both fingerprints match the same toString method of the chrome state.
+            val visibleField = FullBleedChromeStateToStringFingerprint.instructionMatches.last().fieldReference
+            val nsfwField = ChromeStateNsfwFingerprint.instructionMatches.last().fieldReference
+            ChromeStateNsfwFingerprint.classDef.apply {
+                addPatchInterface(CHROME_STATE_INTERFACE, "patch_isVisible", visibleField)
+                addPatchInterface(CHROME_STATE_INTERFACE, "patch_isNsfw", nsfwField)
+            }
+        } else {
+            FullBleedChromeStateToStringFingerprint.classDef.apply {
+                addPatchInterface(
+                    CHROME_STATE_INTERFACE,
+                    "patch_isVisible",
+                    FullBleedChromeStateToStringFingerprint.instructionMatches.last().fieldReference
+                )
+                // The chrome state has no NSFW flag, which is read from the video page instead.
+                addPatchInterface(
+                    CHROME_STATE_INTERFACE,
+                    "patch_isNsfw",
+                    """
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
+
+            LegacyVideoPagePostToStringFingerprint.let {
+                it.classDef.addPatchInterface(
+                    LEGACY_VIDEO_PAGE_INTERFACE,
+                    "patch_getPost",
+                    it.instructionMatches.last().fieldReference
+                )
+            }
+
+            LegacyPostNsfwToStringFingerprint.let {
+                it.classDef.addPatchInterface(
+                    LEGACY_POST_INTERFACE,
+                    "patch_getNsfw",
+                    it.instructionMatches.last().fieldReference
+                )
+            }
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

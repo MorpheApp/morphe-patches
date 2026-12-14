@@ -304,6 +304,7 @@ public final class DownloadLocationPatch {
     /**
      * Injection point. Replaces {@link DownloadManager#enqueue(DownloadManager.Request)} of video downloads.
      */
+    @SuppressWarnings("UnusedReturnValue")
     public static long enqueue(DownloadManager downloadManager, DownloadManager.Request request) {
         return PickedFolderVideos.enqueue(downloadManager, request);
     }
@@ -328,7 +329,7 @@ public final class DownloadLocationPatch {
     }
 
     /**
-     * Inserts a gallery item saved by the Download all from gallery patch,
+     * Inserts a gallery item saved by DownloadAllFromGalleryPatch,
      * which uses the options of images saved by Reddit.
      */
     @Nullable
@@ -623,7 +624,7 @@ public final class DownloadLocationPatch {
     }
 
     /**
-     * @return The video id of a Reddit video url, such as v.redd.it/[id]/... or packaged-media.redd.it/[id]/...
+     * @return The video id of a Reddit video url, such as abc in v.redd.it/abc/... or packaged-media.redd.it/abc/...
      */
     @Nullable
     private static String getVideoName(@Nullable Uri uri) {
@@ -633,7 +634,7 @@ public final class DownloadLocationPatch {
     }
 
     /**
-     * @return The file name of an image url without an extension, such as i.redd.it/[name].jpg
+     * @return The file name of an image url without an extension, such as abc in i.redd.it/abc.jpg
      */
     @Nullable
     private static String getImageName(@Nullable String url) {

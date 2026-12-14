@@ -53,7 +53,8 @@ public class ExperimentalAppNoticePatch {
                             () -> SharedSettings.EXPERIMENTAL_APP_CONFIRMED.save(appVersionName))
                     .build();
 
-            Utils.showDialog(activity, dialog.getDialog(), false, null);
+            dialog.getDialog().setCancelable(false);
+            dialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showExperimentalNoticeIfNeeded failure", ex);
         }

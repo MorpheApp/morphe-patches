@@ -67,7 +67,7 @@ val commentEmojiReplyPatch = patch(
         // The shared extension prepends its context hook during finalization.
         redditApplicationOnCreateHook.fingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Application;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Application;)V"
         )
 
         if (is_2026_49_0_or_greater) {
@@ -78,7 +78,7 @@ val commentEmojiReplyPatch = patch(
                 it.method.addInstructions(
                     handlerMatch.index,
                     """
-                        invoke-static/range { v$longPressRegister .. v$longPressRegister }, $EXTENSION_CLASS->wrapLongPress(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+                        invoke-static { v$longPressRegister }, $EXTENSION_CLASS->wrapLongPress(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
                         move-result-object v$longPressRegister
                     """
                 )
@@ -87,7 +87,7 @@ val commentEmojiReplyPatch = patch(
             CommentGestureConstructorFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->wrapLongPress(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+                    invoke-static { p3 }, $EXTENSION_CLASS->wrapLongPress(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
                     move-result-object p3
                 """
             )
@@ -104,7 +104,7 @@ private fun hookReplyPosting() {
     RepositoryConstructorFingerprint.let {
         it.method.addInstruction(
             it.instructionMatches.first().index + 1,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+            "invoke-static { p0 }, $EXTENSION_CLASS->" +
                     $$"setCommentRepository(Lapp/morphe/extension/reddit/patches/CommentEmojiReplyPatch$CommentRepository;)V"
         )
     }

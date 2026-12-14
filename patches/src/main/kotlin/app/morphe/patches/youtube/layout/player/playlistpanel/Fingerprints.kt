@@ -51,10 +51,11 @@ internal object PanelModeFingerprint : Fingerprint(
             opcode(Opcode.MOVE_RESULT),
             fieldAccess(opcode = Opcode.IGET_BOOLEAN)
         ),
+        // 21.50+ sets constants before the check.
         anyInstruction(
             opcode(Opcode.IF_EQZ),
             opcode(Opcode.IF_NEZ),
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(3)
         ),
         // The fullscreen state.
         literal(3, location = MatchAfterWithin(10)),
@@ -74,15 +75,26 @@ internal object PanelModeFingerprint : Fingerprint(
 )
 
 /**
- * YouTube's rule whether a panel is refused for the current mode. Over the fullscreen player it
- * refuses most panels unless a server config allows them (the boolean read after the config call).
+ * YouTube's rule whether a panel is refused for the current mode.
  */
 internal object PanelRefusedFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Z",
     parameters = listOf("L", "L", "L", "L", "L"),
     filters = listOf(
-        literal(45673598L),
+        literal(45673598L)
+    )
+)
+
+/**
+ * Over the fullscreen player, [PanelRefusedFingerprint] refuses most panels unless a server config
+ * allows them (the boolean read after the config call). 21.50+ moves this part to another method.
+ */
+internal object PanelRefusedConfigFingerprint : Fingerprint(
+    classFingerprint = PanelRefusedFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Z",
+    filters = listOf(
         methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("L"), returnType = "L"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         fieldAccess(opcode = Opcode.IGET_BOOLEAN, location = MatchAfterImmediately())

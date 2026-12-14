@@ -132,7 +132,7 @@ internal val videoTitlesHookPatch = patch(
 
                 addInstruction(
                     index + 1,
-                    "invoke-static { v$register }, $EXTENSION_CLASS->restoreKnownTitles(Landroid/widget/TextView;)V"
+                    "invoke-static { v$register }, $EXTENSION_CLASS->restoreLoadingVideoTitle(Landroid/widget/TextView;)V"
                 )
             }
         }

@@ -305,24 +305,35 @@ public class AmbientLightMathTest {
     @Test
     public void encodingIsTheSquareRootAndReportsTheLargestChange() {
         float[] light = {0.25f, 4f, 0f};
-        float[] encoded = new float[3];
-        float[] presented = {0.5f, 0.75f, 0f};
-        float change = AmbientLightMath.encode(light, encoded, presented, 1, 1, new float[]{5f, 5f, 6f, 6f});
+        short[] halfFloats = new short[4];
+        short[] presented = {AmbientLightMath.encodeHalf(0.5f), AmbientLightMath.encodeHalf(0.75f), 0, 0};
+        float change = AmbientLightMath.encodeToHalfFloats(light, halfFloats, presented, 1, 1,
+                new float[]{5f, 5f, 6f, 6f});
 
-        assertEquals(0.5f, encoded[0], 0f);
-        assertEquals(1f, encoded[1], 0f);
+        assertEquals(AmbientLightMath.encodeHalf(0.5f), halfFloats[0]);
+        assertEquals(AmbientLightMath.encodeHalf(1f), halfFloats[1]);
+        assertEquals(0, halfFloats[2]);
         assertEquals(0.25f, change, 0.0001f);
+    }
+
+    @Test
+    public void encodingTakesLightBelowZeroAsZero() {
+        float[] light = {-0f, -0.0001f, -1f};
+        short[] halfFloats = new short[4];
+        AmbientLightMath.encodeToHalfFloats(light, halfFloats, new short[4], 1, 1, new float[]{5f, 5f, 6f, 6f});
+
+        assertArrayEquals(new short[4], halfFloats);
     }
 
     @Test
     public void hiddenCellsDoNotCountAsAChange() {
         float[] light = new float[3 * 10 * 10];
         Arrays.fill(light, 1f);
-        float[] presented = new float[light.length];
-        Arrays.fill(presented, 1f);
+        short[] presented = new short[10 * 10 * 4];
+        Arrays.fill(presented, AmbientLightMath.encodeHalf(1f));
         // Only the middle cell is hidden behind this picture.
-        presented[(5 * 10 + 5) * 3] = 0f;
-        float change = AmbientLightMath.encode(light, new float[light.length], presented, 10, 10,
+        presented[(5 * 10 + 5) * 4] = 0;
+        float change = AmbientLightMath.encodeToHalfFloats(light, new short[presented.length], presented, 10, 10,
                 new float[]{2f, 2f, 8f, 8f});
 
         assertEquals(0f, change, 0f);
@@ -332,11 +343,12 @@ public class AmbientLightMathTest {
     public void hiddenCellsAreEncodedToo() {
         float[] light = new float[3 * 10 * 10];
         Arrays.fill(light, 0.25f);
-        float[] encoded = new float[light.length];
-        AmbientLightMath.encode(light, encoded, new float[light.length], 10, 10, new float[]{2f, 2f, 8f, 8f});
+        short[] halfFloats = new short[10 * 10 * 4];
+        AmbientLightMath.encodeToHalfFloats(light, halfFloats, new short[halfFloats.length], 10, 10,
+                new float[]{2f, 2f, 8f, 8f});
 
         // The middle cell is behind the picture, and comes into view when the picture moves.
-        assertEquals(0.5f, encoded[(5 * 10 + 5) * 3], 0f);
+        assertEquals(AmbientLightMath.encodeHalf(0.5f), halfFloats[(5 * 10 + 5) * 4]);
     }
 
     /** A picture with dark and bright parts, where every channel is different. */
@@ -448,5 +460,79 @@ public class AmbientLightMathTest {
         assertEquals(RED, AmbientLightMath.seeThroughColor(RED, DARK_PAGE, DARK_PAGE));
         assertEquals(LIGHT_PAGE, AmbientLightMath.seeThroughColor(LIGHT_PAGE, DARK_PAGE, DARK_PAGE));
         assertEquals(0x80000000, AmbientLightMath.seeThroughColor(0x80000000, DARK_PAGE, DARK_PAGE));
+    }
+
+    @Test
+    public void singleColorToLinearMatchesArrayOverload() {
+        float[] fromArray = new float[3];
+        float[] fromSingle = new float[3];
+        AmbientLightMath.toLinear(new int[]{0xFF3A7BC8}, fromArray);
+        AmbientLightMath.toLinear(0xFF3A7BC8, fromSingle);
+        assertArrayEquals(fromArray, fromSingle, 0f);
+    }
+
+    @Test
+    public void fastTwoByTwoDownsampleMatchesGeneralPath() {
+        int[] src = new int[8 * 4];
+        for (int i = 0; i < src.length; i++) {
+            src[i] = 0xFF000000 | ((i * 7) & 0xFF) << 16 | ((i * 13) & 0xFF) << 8 | ((i * 19) & 0xFF);
+        }
+        int[] fast = new int[4 * 2];
+        AmbientLightMath.downsample(src, 8, new int[]{0, 0, 8, 4}, fast, 4, 2);
+        // Check cell (0,0) = average of (0,0), (1,0), (0,1), (1,1).
+        int r = (((src[0] >> 16) & 0xFF) + ((src[1] >> 16) & 0xFF) + ((src[8] >> 16) & 0xFF) + ((src[9] >> 16) & 0xFF)) / 4;
+        int g = (((src[0] >> 8) & 0xFF) + ((src[1] >> 8) & 0xFF) + ((src[8] >> 8) & 0xFF) + ((src[9] >> 8) & 0xFF)) / 4;
+        int b = ((src[0] & 0xFF) + (src[1] & 0xFF) + (src[8] & 0xFF) + (src[9] & 0xFF)) / 4;
+        assertEquals(0xFF000000 | r << 16 | g << 8 | b, fast[0]);
+    }
+
+    @Test
+    public void softenCompressesBrightHighlightsOnDarkPageOnly() {
+        // Pure white on dark page is smoothly rolled off below 0.70 linear.
+        float[] darkWhite = new float[3 * 4 * 8];
+        Arrays.fill(darkWhite, 1f);
+        soften(darkWhite, 4, 8, new float[]{0f, 0f, 4f, 8f});
+        float expectedWhite = 0.35f + 0.35f * 0.65f / (0.65f + 0.35f);
+        assertEquals(expectedWhite, darkWhite[0], 0.002f);
+        assertEquals(darkWhite[0], darkWhite[1], 0.0001f);
+        assertEquals(darkWhite[0], darkWhite[2], 0.0001f);
+
+        // Pure white on light page is untouched.
+        float[] lightWhite = new float[3 * 4 * 8];
+        Arrays.fill(lightWhite, 1f);
+        AmbientLightMath.soften(lightWhite, new float[lightWhite.length], new float[lightWhite.length],
+                4, 8, new float[]{0f, 0f, 4f, 8f}, new float[]{1f, 1f, 1f}, 0f);
+        assertEquals(1f, lightWhite[0], 0.001f);
+
+        // Saturated mid-dark colors below the knee (luma <= 0.35) are untouched on dark page.
+        float[] neonCyan = new float[3 * 4 * 8];
+        for (int i = 0; i < neonCyan.length; i += 3) {
+            neonCyan[i] = 0.05f;
+            neonCyan[i + 1] = 0.30f;
+            neonCyan[i + 2] = 0.50f;
+        }
+        soften(neonCyan, 4, 8, new float[]{0f, 0f, 4f, 8f});
+        float gray = 0.2126f * 0.05f + 0.7152f * 0.30f + 0.0722f * 0.50f;
+        assertEquals(gray + (0.30f - gray) * 1.25f, neonCyan[1], 0.002f);
+        assertEquals(gray + (0.50f - gray) * 1.25f, neonCyan[2], 0.002f);
+    }
+
+    @Test
+    public void softenHighlightCompressionPreservesHue() {
+        float[] brightWarm = new float[3 * 4 * 8];
+        for (int i = 0; i < brightWarm.length; i += 3) {
+            brightWarm[i] = 1.0f;
+            brightWarm[i + 1] = 0.8f;
+            brightWarm[i + 2] = 0.5f;
+        }
+        soften(brightWarm, 4, 8, new float[]{0f, 0f, 4f, 8f});
+        float gray = 0.2126f * 1.0f + 0.7152f * 0.8f + 0.0722f * 0.5f;
+        float satR = gray + (1.0f - gray) * 1.25f;
+        float satG = gray + (0.8f - gray) * 1.25f;
+        float satB = gray + (0.5f - gray) * 1.25f;
+        // Uniform scaling keeps exact R:G and G:B ratios.
+        assertEquals(satR / satG, brightWarm[0] / brightWarm[1], 0.002f);
+        assertEquals(satG / satB, brightWarm[1] / brightWarm[2], 0.002f);
+        assertTrue(brightWarm[0] < satR);
     }
 }

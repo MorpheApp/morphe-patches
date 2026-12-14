@@ -10,8 +10,6 @@
 
 package app.morphe.extension.youtube.patches.components;
 
-import androidx.annotation.NonNull;
-
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -58,7 +56,10 @@ public final class VideoActionButtonsFilter extends Filter {
         ),
         CONNECT(Settings.HIDE_CONNECT_BUTTON.get()),
         DISLIKE(Settings.HIDE_LIKE_DISLIKE_BUTTON.get()),
-        DOWNLOAD(Settings.HIDE_DOWNLOAD_BUTTON.get()),
+        DOWNLOAD(
+                Settings.HIDE_DOWNLOAD_BUTTON.get(),
+                150
+        ),
         HYPE(
                 Settings.HIDE_HYPE_BUTTON.get(),
                 "yt_outline_experimental_hype",
@@ -103,6 +104,7 @@ public final class VideoActionButtonsFilter extends Filter {
         ),
         THANKS(
                 Settings.HIDE_THANKS_BUTTON.get(),
+                148,
                 "yt_outline_experimental_dollar_sign_heart",
                 "yt_outline_dollar_sign_heart"
         );
@@ -113,18 +115,17 @@ public final class VideoActionButtonsFilter extends Filter {
          * or 0 if not known.
          */
         public final int iconNumber;
-        @NonNull
         public final List<String> iconNames;
 
         ActionButton(boolean shouldHide) {
             this(shouldHide, 0);
         }
 
-        ActionButton(boolean shouldHide, @NonNull String... iconNames) {
+        ActionButton(boolean shouldHide, String... iconNames) {
             this(shouldHide, 0, iconNames);
         }
 
-        ActionButton(boolean shouldHide, int iconNumber, @NonNull String... iconNames) {
+        ActionButton(boolean shouldHide, int iconNumber, String... iconNames) {
             this.shouldHide = shouldHide;
             this.iconNumber = iconNumber;
             this.iconNames = Arrays.asList(iconNames);

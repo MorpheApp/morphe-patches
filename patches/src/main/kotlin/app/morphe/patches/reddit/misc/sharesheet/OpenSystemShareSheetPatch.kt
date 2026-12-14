@@ -64,7 +64,7 @@ val openSystemShareSheetPatch = patch(
         }.distinct().single()
         val shareableDataClass = nonShareableTextMatches.first().method.parameterTypes.first().toString()
 
-        val actionClickedClasses = ShareSheetActionClickedToStringFingerprint.matchAll().map { it.classDef }
+        val actionClickedClasses = ShareSheetActionClickedToStringFingerprint.matchAllClasses()
 
         /**
          * Adds the extension interface to the event handler of the share sheet, and replaces the event that loads

@@ -58,6 +58,7 @@ public final class JamArtwork {
 
     @SuppressWarnings("unused")
     public static Bitmap choose(ImageView view, Bitmap local) {
+        if (!JamUI.enabled()) return local;
         views.add(view);
         if (!"Participant".equals(JamPanel.role(JamUI.latest))) {
             localArtwork.put(

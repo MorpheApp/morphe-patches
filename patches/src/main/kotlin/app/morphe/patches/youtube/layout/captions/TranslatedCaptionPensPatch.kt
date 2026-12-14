@@ -3,25 +3,36 @@
  * https://github.com/MorpheApp/morphe-patches/pull/3566
  * https://github.com/MorpheApp/morphe-patches/pull/3837
  * https://github.com/MorpheApp/morphe-patches/pull/3891
+ * Additional adaptations from https://github.com/itolkien/morphe-universal-captions
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.patches.youtube.layout.captions
 
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/TranslatedCaptionPensPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/TranslatedCaptionPensPatch;"
 private const val EXTENSION_CAPTION_REQUEST_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/TranslatedCaptionPensPatch$CaptionRequestInterface;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/TranslatedCaptionPensPatch$CaptionRequestInterface;"
 
 /**
  * Auto-translated captions keep the pen (text style) ids of the original track, but the translated
@@ -29,13 +40,13 @@ private const val EXTENSION_CAPTION_REQUEST_INTERFACE =
  * (such as using an invisible pen for padding characters) can end up with the entire translated
  * line drawn with an invisible or black pen, so only the caption background is shown.
  *
- * Ignore all pens of auto-translated tracks so the translation uses the user caption style.
+ * Keep the user caption style unless the delivered translation proves a visible cue-wide pen.
  */
 internal val translatedCaptionPensPatch = patch(
     description = "Fixes auto-translated captions of styled caption tracks showing an empty background.",
 ) {
     // Adds the caption track interface.
-    dependsOn(sharedExtensionPatch, autoTranslateCaptionsPatch)
+    dependsOn(sharedExtensionPatch, autoTranslateCaptionsPatch, versionCheckPatch)
 
     execute {
         // Track whether the caption track that is parsed is auto-translated.
@@ -44,13 +55,11 @@ internal val translatedCaptionPensPatch = patch(
         CaptionFileParserFingerprint.let {
             val trackField = it.instructionMatches[1].fieldReference
 
-            mutableClassDefBy(trackField.definingClass).apply {
-                addPatchInterface(
-                    EXTENSION_CAPTION_REQUEST_INTERFACE,
-                    "patch_getCaptionTrack",
-                    trackField
-                )
-            }
+            mutableClassDefBy(trackField.definingClass).addPatchInterface(
+                EXTENSION_CAPTION_REQUEST_INTERFACE,
+                "patch_getCaptionTrack",
+                trackField
+            )
 
             it.method.addInstruction(
                 0,
@@ -65,7 +74,7 @@ internal val translatedCaptionPensPatch = patch(
                 0,
                 """
                     iget-object t0, p0, ${requestMatch.instruction.getReference<FieldReference>()}
-                    invoke-static { t0 }, $EXTENSION_CLASS->setParsedRequest(Ljava/lang/Object;)V
+                    invoke-static { t0 }, $EXTENSION_CLASS->setResponseParsedRequest(Ljava/lang/Object;)V
                 """
             )
         }
@@ -75,18 +84,59 @@ internal val translatedCaptionPensPatch = patch(
         CaptionFileParserFingerprint.instructionMatches.last().getMethodCalled().addInstructions(
             0,
             """
-                invoke-static { p1 }, $EXTENSION_CLASS->repairInput(Ljava/io/InputStream;)Ljava/io/InputStream;
+                invoke-static { p1 }, $EXTENSION_CLASS->repairPublisherInput(Ljava/io/InputStream;)Ljava/io/InputStream;
                 move-result-object p1
             """
         )
 
         // Every pen lookup of the timed text parser (<pen>, <p> and <s> elements) uses the same method.
-        TimedTextSegmentElementFingerprint.instructionMatches[2].getMethodCalled().addInstructions(
+        val penLookup = TimedTextSegmentElementFingerprint.instructionMatches[2].getMethodCalled()
+        penLookup.addInstructions(
             0,
             """
                 invoke-static { p1 }, $EXTENSION_CLASS->getPenId(I)I
                 move-result p1
             """
         )
+        // Publisher pen colors and script offsets are restored by the span builder of 21.15+.
+        if (is_21_15_or_greater) {
+            val parser = TimedTextPenDefinitionFingerprint
+            val fields = parser.instructionMatches
+            val offset = fields[1].fieldReference
+            val color = fields[5].getInstruction<OneRegisterInstruction>().registerA
+            val attributes = fields[4].getInstruction<FiveRegisterInstruction>().registerC
+
+            // 21.49+ moved the span builder to a static method of another class.
+            val spans = Fingerprint(
+                filters = listOf(
+                    methodCall(smali = "Landroid/text/style/RelativeSizeSpan;-><init>(F)V"),
+                    methodCall(parameters = listOf("Landroid/text/SpannableStringBuilder;", "Ljava/lang/Object;"),
+                        returnType = "V", location = MatchAfterImmediately()),
+                    methodCall(parameters = listOf(penLookup.returnType), returnType = "I",
+                        location = MatchAfterImmediately()),
+                    opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+                )
+            )
+            val spanFields = spans.instructionMatches
+            val builder = spanFields[1].getInstruction<FiveRegisterInstruction>().registerC
+            val pen = spanFields[2].getInstruction<FiveRegisterInstruction>().registerC
+            val scratch = spanFields[3].getInstruction<OneRegisterInstruction>().registerA
+            check(setOf(scratch, pen, builder).size == 3) { "Caption offset scratch aliases a live object" }
+
+            parser.method.addInstructions(
+                fields[6].index,
+                """
+                    invoke-static { v$color, v$attributes }, $EXTENSION_CLASS->explicitForegroundColor(Ljava/lang/String;Lorg/xml/sax/Attributes;)Ljava/lang/String;
+                    move-result-object v$color
+                """
+            )
+            spans.method.addInstructionsAtControlFlowLabel(
+                spanFields[2].index,
+                """
+                    iget v$scratch, v$pen, $offset
+                    invoke-static { v$builder, v$scratch }, $EXTENSION_CLASS->applyScriptOffset(Landroid/text/SpannableStringBuilder;I)V
+                """
+            )
+        }
     }
 }

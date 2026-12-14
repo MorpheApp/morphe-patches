@@ -7,7 +7,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.view.View;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
@@ -33,12 +32,11 @@ public class PlayAllButton {
         MEMBERSHIPS_SHORTS_ONLY("UUMS", true),
         MEMBERSHIPS_LIVE_STREAMS_ONLY("UUMV", true);
 
-        @NonNull
         public final String prefixId;
 
         public final boolean useChannelId;
 
-        PlaylistIDPrefix(@NonNull String prefixId, boolean useChannelId) {
+        PlaylistIDPrefix(String prefixId, boolean useChannelId) {
             this.prefixId = prefixId;
             this.useChannelId = useChannelId;
         }
@@ -49,12 +47,6 @@ public class PlayAllButton {
      */
     @Nullable
     private static volatile String reversePlaylistId;
-
-    static {
-        if (Settings.PLAY_ALL_BUTTON.get()) {
-            LegacyPlayerControlButton.incrementUpperButtonCount();
-        }
-    }
 
     /**
      * @return If the playlist was generated with Reverse order on.
@@ -67,14 +59,12 @@ public class PlayAllButton {
     /**
      * Injection point.
      */
-    public static void initializeLegacyButton(View controlsView) {
+    public static void initializeTopButton(View controlsView) {
         try {
-            new LegacyPlayerControlButton(
+            PlayerTopButtons.add(
                     controlsView,
-                    "morphe_play_all_button",
-                    null,
-                    "morphe_play_all_button",
-                    Settings.PLAY_ALL_BUTTON,
+                    PlayerButton.PLAY_ALL,
+                    Settings.PLAY_ALL_BUTTON::get,
                     view -> openVideo(view, Settings.PLAY_ALL_BUTTON_TYPE.get()),
                     view -> {
                         openVideo(view, null);
@@ -82,7 +72,7 @@ public class PlayAllButton {
                     }
             );
         } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 

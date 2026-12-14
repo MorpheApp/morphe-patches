@@ -134,7 +134,7 @@ public final class ExportMenuItem {
      * @return The song or video of the menu, or null if the menu has none.
      */
     @Nullable
-    private static String getVideoId(MenuRenderer menu) {
+    public static String getVideoId(MenuRenderer menu) {
         String queueVideoId = null;
         for (MenuItem item : menu.getItemsList()) {
             MenuCommand command = menuCommand(item);

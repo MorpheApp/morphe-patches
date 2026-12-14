@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -30,6 +29,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
@@ -96,7 +96,7 @@ public final class SkipSegments {
         }
     }
 
-    public static void invalidate(@NonNull String videoId) {
+    public static void invalidate(String videoId) {
         synchronized (LOCK) {
             CACHE.remove(videoId);
             TASKS.remove(videoId);
@@ -132,11 +132,13 @@ public final class SkipSegments {
         if (task != null) {
             try {
                 segs = task.get(AWAIT_TIMEOUT_MS, TimeUnit.MILLISECONDS);
-            } catch (TimeoutException ignored) {
+            } catch (TimeoutException ex) {
+                Logger.printDebug(() -> "await failure", ex);
                 // Still running; the next await picks it up.
             } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
-            } catch (ExecutionException ignored) {
+            } catch (ExecutionException ex) {
+                Logger.printDebug(() -> "await failure", ex);
                 // Safety net only.
             }
         }
@@ -216,7 +218,7 @@ public final class SkipSegments {
         return videoMs - skipped;
     }
 
-    private static long unionMs(@NonNull List<Seg> segs) {
+    private static long unionMs(List<Seg> segs) {
         long union = 0;
         for (Seg seg : segs) {
             union += seg.endMs() - seg.startMs();
@@ -271,7 +273,7 @@ public final class SkipSegments {
      * refreshes it when its own fetch lands.
      */
     @Nullable
-    private static List<Seg> fromController(@NonNull String videoId) {
+    private static List<Seg> fromController(String videoId) {
         if (!videoId.equals(SegmentPlaybackController.getCurrentVideoId())) {
             return null;
         }
@@ -312,8 +314,9 @@ public final class SkipSegments {
         List<Seg> result = null;
         try {
             result = fetch(videoId);
-        } catch (Exception ignored) {
-            // Silent by design: no toast, no log spam - the lyrics lookup must not notice.
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "fetchFor failure", ex);
+            // No toast: the lyrics lookup must not notice.
         }
         synchronized (LOCK) {
             if (FETCH_EPOCH.getOrDefault(videoId, 0) != epoch) {
@@ -375,8 +378,7 @@ public final class SkipSegments {
      * cache. A null or empty base leaves only the extra segment. Used by the submit dialog to
      * preview its candidate before submission.
      */
-    @NonNull
-    public static List<Seg> withSegment(@Nullable List<Seg> base, @NonNull Seg extra) {
+    public static List<Seg> withSegment(@Nullable List<Seg> base, Seg extra) {
         if (base == null || base.isEmpty()) {
             return List.of(extra);
         }
@@ -387,8 +389,7 @@ public final class SkipSegments {
         return merge(sorted);
     }
 
-    @NonNull
-    private static List<Seg> merge(@NonNull List<Seg> sorted) {
+    private static List<Seg> merge(List<Seg> sorted) {
         if (sorted.isEmpty()) {
             return List.of();
         }
@@ -410,7 +411,7 @@ public final class SkipSegments {
         return Collections.unmodifiableList(merged);
     }
 
-    public record Seg(long startMs, long endMs, @NonNull String category,
+    public record Seg(long startMs, long endMs, String category,
                       long reportedDurationMs) {
     }
 }

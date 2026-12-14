@@ -1,26 +1,26 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3907
+ * Additional adaptations from https://github.com/itolkien/morphe-universal-captions
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.patches.youtube.layout.captions
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -31,7 +31,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CaptionsInPipPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/CaptionsInPipPatch;"
 
 internal val captionsInPipPatch = patch(
     description = "Adds an option to show captions in picture-in-picture mode.",
@@ -62,8 +62,16 @@ internal val captionsInPipPatch = patch(
             PlayerOverlayVisibilityFingerprint.matchAll().forEach {
                 it.method.apply {
                     val stateIndex = it.instructionMatches.first().index
-                    val pipRegister = getInstruction(stateIndex).registersUsed[pipArgument]
+                    val constructor = it.instructionMatches.first().methodReference
+                    val args = getInstruction(stateIndex).registersUsed
+                    check(constructor.parameterTypes.size == fieldNames.size &&
+                            constructor.parameterTypes.none { type -> type == "J" || type == "D" } &&
+                            constructor.parameterTypes[pipArgument - 1] == "Z" &&
+                            args.size == fieldNames.size + 1) { "Unexpected overlay state constructor operands" }
+                    val pipRegister = args[pipArgument]
                     val overlayCall = getInstruction<FiveRegisterInstruction>(stateIndex + 1)
+                    check(overlayCall.registerCount == 2 && overlayCall.registerD == args.first() &&
+                            overlayCall.registerC !in args) { "Unexpected overlay state receiver mapping" }
                     val overlayType = overlayCall.getReference<MethodReference>()!!.definingClass
 
                     // Placed on the branch target where isPipActive is set, so it runs for both values.
@@ -87,6 +95,11 @@ internal val captionsInPipPatch = patch(
         // 21.05+ only uses it depending on a server flag.
         // Show the captions overlay anyway.
         if (!is_21_41_or_greater) {
+            // 21.28+ also uses the player type to remove the captions overlay from the miniplayer.
+            if (is_21_28_or_greater) {
+                installMiniplayerCaptionHooks()
+            }
+
             PlayerTypeOverlayVisibilityFingerprint
                 .matchAll()
                 .forEach {
@@ -95,16 +108,20 @@ internal val captionsInPipPatch = patch(
                         val overlayCall = getInstruction<FiveRegisterInstruction>(callIndex)
                         val overlayType = overlayCall.getReference<MethodReference>()!!.definingClass
                         val resultRegister = getInstruction<OneRegisterInstruction>(callIndex + 1).registerA
-                        val showRegister = findFreeRegister(callIndex, overlayCall.registerC, overlayCall.registerD)
+                        check(overlayCall.registerCount == 2) { "Unexpected overlay visibility call arguments" }
 
-                        addInstruction(callIndex + 2, "or-int/2addr v$resultRegister, v$showRegister")
-                        addInstructionsAtControlFlowLabel(
+                        // Keep the native call and its result, and also show the overlay if the extension allows it.
+                        replaceInstructionsAtControlFlowLabel(
                             callIndex,
+                            2,
                             """
                                 invoke-interface { v${overlayCall.registerC} }, $overlayType->$overlayNameMethodName()Ljava/lang/String;
-                                move-result-object v$showRegister
-                                invoke-static { v$showRegister, v${overlayCall.registerD} }, $EXTENSION_CLASS->showInPip(Ljava/lang/String;Ljava/lang/Enum;)Z
-                                move-result v$showRegister
+                                move-result-object t0
+                                invoke-static { t0, v${overlayCall.registerD} }, $EXTENSION_CLASS->showInPip(Ljava/lang/String;Ljava/lang/Enum;)Z
+                                move-result t0
+                                invoke-interface { v${overlayCall.registerC}, v${overlayCall.registerD} }, ${overlayCall.getReference<MethodReference>()}
+                                move-result v$resultRegister
+                                or-int/2addr v$resultRegister, t0
                             """
                         )
                     }

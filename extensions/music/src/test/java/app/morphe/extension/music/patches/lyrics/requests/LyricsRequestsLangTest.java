@@ -25,7 +25,7 @@ public class LyricsRequestsLangTest {
         LyricsTestEnv.bootstrap();
     }
 
-    // ── translationLanguage ──
+    // -- translationLanguage --
 
     @Test
     public void translationLanguageExplicitValue() {
@@ -39,7 +39,7 @@ public class LyricsRequestsLangTest {
         assertEquals("ja", LyricsRequests.translationLanguage());
     }
 
-    // ── romanizationLanguage ──
+    // -- romanizationLanguage --
 
     @Test
     public void romanizationLanguageExplicitValue() {
@@ -47,7 +47,7 @@ public class LyricsRequestsLangTest {
         assertEquals("zh", LyricsRequests.romanizationLanguage());
     }
 
-    // ── rubyLanguage ──
+    // -- rubyLanguage --
 
     @Test
     public void rubyLanguageExplicitValue() {
@@ -55,7 +55,7 @@ public class LyricsRequestsLangTest {
         assertEquals("ja", LyricsRequests.rubyLanguage());
     }
 
-    // ── isDefaultRomanizationLanguage ──
+    // -- isDefaultRomanizationLanguage --
 
     @Test
     public void isDefaultRomanizationLanguageTrue() {
@@ -75,7 +75,7 @@ public class LyricsRequestsLangTest {
         assertTrue(LyricsRequests.isDefaultRomanizationLanguage());
     }
 
-    // ── resolvedScript ──
+    // -- resolvedScript --
 
     @Test
     public void resolvedScriptDeclaredScript() {
@@ -129,7 +129,7 @@ public class LyricsRequestsLangTest {
         assertEquals("", LyricsRequests.resolvedScript("zh_TW"));
     }
 
-    // ── isSimplifiedChinese ──
+    // -- isSimplifiedChinese --
 
     @Test
     public void isSimplifiedChineseWithZhCn() {
@@ -149,7 +149,7 @@ public class LyricsRequestsLangTest {
         assertFalse(LyricsRequests.isSimplifiedChinese());
     }
 
-    // ── primarySubtag ──
+    // -- primarySubtag --
 
     @Test
     public void primarySubtagBasic() {

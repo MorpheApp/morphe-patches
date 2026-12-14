@@ -787,7 +787,8 @@ final class HoldGestureOverlayView extends View {
     }
 
     private float topMargin() {
-        return topInset + dp(fullscreen ? 16 : 10);
+        // The badge must keep the same top offset in portrait and in fullscreen.
+        return topInset + dp(10);
     }
 
     private float dp(float value) {

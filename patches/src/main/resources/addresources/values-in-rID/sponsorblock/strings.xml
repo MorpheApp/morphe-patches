@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Aktifkan SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Lewati sponsor, intro, outro dan segmen lainnya secara otomatis</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock adalah sistem yang bersumber dari banyak orang untuk melewatkan bagian video YouTube yang mengganggu</string>
-  <string name="morphe_sb_voting_button_title">Tampilkan tombol voting</string>
-  <string name="morphe_sb_voting_button_summary">Menambahkan tombol untuk memberikan suara setuju atau tidak setuju pada segmen tertentu</string>
+  <string name="morphe_sb_player_button_title">Tampilkan tombol SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Menambahkan tombol ke pemutar video untuk memberikan suara pada segmen SponsorBlock, atau mengirimkan segmen baru</string>
   <string name="morphe_sb_square_layout_title">Gunakan tata letak persegi</string>
   <string name="morphe_sb_square_layout_summary">Menggunakan sudut menyiku untuk tombol dan kontrol SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Gunakan tombol Lewati ringkas</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Bab</string>
   <string name="morphe_sb_create_segment_category_title">Membuat segmen baru</string>
-  <string name="morphe_sb_create_new_segment_title">Tampilkan tombol \'Buat segmen baru\'</string>
-  <string name="morphe_sb_create_new_segment_summary">Menambahkan tombol ke pemutar video yang memungkinkan Anda mengirimkan segmen SponsorBlock baru</string>
   <string name="morphe_sb_create_new_segment_step_summary">Jumlah pencarian dari tombol penyesuaian waktu (dalam milidetik)</string>
   <string name="morphe_sb_guidelines_title">Pedoman pengiriman</string>
   <string name="morphe_sb_guidelines_summary">Pedoman berisi aturan dan saran untuk membuat segmen baru</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 Ini termasuk ID pengguna pribadi Anda. Pastikan untuk membagikannya dengan bijak"</string>
   <string name="morphe_sb_settings_import_successful">Setelan berhasil diimpor</string>
   <string name="morphe_sb_settings_import_failed">Gagal mengimpor: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Beberapa pengaturan tidak dapat diimpor:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Gagal mengekspor: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Pengaturan Anda berisi ID pengguna pribadi SponsorBlock.
 
@@ -163,27 +168,17 @@ Sudah ada"</string>
   <string name="morphe_sb_new_segment_choose_category">Pilih kategori segmen</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategori dinonaktifkan di setelan. Aktifkan kategori untuk dikirim</string>
   <string name="morphe_sb_new_segment_title">Segmen SponsorBlock Baru</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Tetapkan %s sebagai awal atau akhir segmen baru?</string>
+  <string name="morphe_sb_new_segment_create">Buat segmen baru</string>
+  <string name="morphe_sb_new_segment_rewind">Mundur</string>
+  <string name="morphe_sb_new_segment_forward">Maju</string>
+  <string name="morphe_sb_new_segment_preview">Pratinjau segmen</string>
   <string name="morphe_sb_new_segment_mark_start">Mulai</string>
   <string name="morphe_sb_new_segment_mark_end">Akhir</string>
-  <string name="morphe_sb_new_segment_now">Sekarang</string>
   <string name="morphe_sb_new_segment_time_start">Waktu segmen dimulai pada</string>
   <string name="morphe_sb_new_segment_time_end">Waktu segmen diakhiri pada</string>
-  <string name="morphe_sb_new_segment_confirm_title">Apakah waktunya benar?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Bagian ini terdiri dari
-
-%1$s
-sampai
-%2$s
-
-(%3$s)
-
-Siap mengirim?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Awal harus sebelum akhir</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Tandai lokasi terlebih dahulu di bilah waktu</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Pratinjau segmen, dan pastikan segmen dilewati dengan lancar</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Ubah waktu segmen secara manual</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Apakah Anda ingin mengubah waktu awal atau akhir segmen?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Waktu yang diberikan tidak sah</string>
   <string name="morphe_sb_new_segment_highlight_title">Kirim sorotan</string>
   <string name="morphe_sb_new_segment_highlight_content">"Apakah waktu sorotan sudah benar?

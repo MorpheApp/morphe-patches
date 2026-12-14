@@ -3,11 +3,22 @@ package app.morphe.patches.shared.misc.settings.preference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import java.io.Closeable
 
+private const val SCREEN_ICON_PREFIX = "@drawable/morphe_settings_screen_"
+
+// Info icons of the app, found in both YouTube and YouTube Music.
+private const val APP_INFO_ICON = "@drawable/yt_outline_info_circle_vd_theme_24"
+private const val APP_INFO_ICON_BOLD = "@drawable/yt_outline_experimental_info_circle_vd_theme_24"
+
 abstract class BasePreferenceScreen(
     // Layout of the screens of the root screen, which show an icon.
     private val rootScreenLayout: String,
     // Class of the titled sections of the root screen.
     private val groupTag: String = "app.morphe.extension.shared.settings.preference.SettingsGroupCategory",
+    // Layout of the titles of the sections, or null for the platform category layout.
+    private val groupLayout: String? = null,
+    // If the app has the bold drawables that screens name as their bold app icon.
+    // Called once the app version is known.
+    private val hasAppBoldIcons: () -> Boolean = { true },
     private val root: MutableSet<Screen> = mutableSetOf(),
 ) : Closeable {
     private val declaredScreens = mutableListOf<Screen>()
@@ -44,6 +55,8 @@ abstract class BasePreferenceScreen(
      */
     val screenIconFiles: Array<String>
         get() = declaredScreens.flatMap { listOfNotNull(it.icon, it.iconBold) }
+            // Drawables of the app are not copied.
+            .filter { it.startsWith(SCREEN_ICON_PREFIX) }
             .map { it.removePrefix("@drawable/") + ".xml" }
             .distinct()
             .toTypedArray()
@@ -56,25 +69,43 @@ abstract class BasePreferenceScreen(
     /**
      * A screen of the root screen, shown with its icon in a group.
      * The icon names the drawables `morphe_settings_screen_<icon>` and `..._bold`.
+     * [appIcon] and [appIconBold] instead show drawables of the app, such as the icon the app
+     * shows for a similar setting.
      */
     protected fun rootScreen(
         key: String,
-        icon: String,
         group: Group,
+        icon: String? = null,
+        appIcon: String? = null,
+        appIconBold: String? = null,
         titleKey: String = "${key}_title",
         sorting: Sorting = Sorting.BY_TITLE,
         legacyKey: String? = null,
-    ) = Screen(
-        key = key,
-        titleKey = titleKey,
-        summaryKey = null,
-        icon = "@drawable/morphe_settings_screen_$icon",
-        iconBold = "@drawable/morphe_settings_screen_${icon}_bold",
-        layout = rootScreenLayout,
-        sorting = sorting,
-        group = group,
-        legacyKey = legacyKey,
-    )
+    ): Screen {
+        require(icon != null || (appIcon != null && appIconBold != null)) {
+            "Screen $key has no icon"
+        }
+        val normalIcon = appIcon ?: "$SCREEN_ICON_PREFIX$icon"
+
+        return object : Screen(
+            key = key,
+            titleKey = titleKey,
+            summaryKey = null,
+            icon = normalIcon,
+            layout = rootScreenLayout,
+            sorting = sorting,
+            group = group,
+            legacyKey = legacyKey,
+        ) {
+            override val iconBold: String
+                get() = when {
+                    appIconBold == null -> "$SCREEN_ICON_PREFIX${icon}_bold"
+                    hasAppBoldIcons() -> appIconBold
+                    // The app shows no bold icons, but the bold preferences still name a drawable.
+                    else -> normalIcon
+                }
+        }
+    }
 
     /**
      * Adds the About dialog to the end of a group, shown with an icon like the screens of the root screen.
@@ -86,8 +117,8 @@ abstract class BasePreferenceScreen(
                 key = "morphe_about",
                 titleKey = "morphe_about_screen_title",
                 summaryKey = null,
-                icon = "@drawable/morphe_settings_screen_about",
-                iconBold = "@drawable/morphe_settings_screen_about_bold",
+                icon = APP_INFO_ICON,
+                iconBold = if (hasAppBoldIcons()) APP_INFO_ICON_BOLD else APP_INFO_ICON,
                 layout = rootScreenLayout,
                 tag = "app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference",
                 selectable = true
@@ -125,6 +156,7 @@ abstract class BasePreferenceScreen(
         fun transform(screens: List<Screen>) = PreferenceCategory(
             key = key,
             titleKey = titleKey,
+            layout = groupLayout,
             sorting = Sorting.UNSORTED,
             tag = groupTag,
             preferences = (screens.map { it.transform() } + preferences).toCollection(linkedSetOf()),
@@ -225,7 +257,7 @@ abstract class BasePreferenceScreen(
         val key: String? = null,
         val titleKey: String = "${key}_title",
         val icon: String? = null,
-        val iconBold: String? = null,
+        open val iconBold: String? = null,
         val layout: String? = null,
         val preferences: MutableSet<BasePreference> = mutableSetOf(),
     ) {

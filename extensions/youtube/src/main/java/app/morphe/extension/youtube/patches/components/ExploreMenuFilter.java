@@ -7,18 +7,45 @@
 
 package app.morphe.extension.youtube.patches.components;
 
+import com.google.protobuf.MessageLite;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.BrowseResponseOuterClass.BrowseTab;
+import app.morphe.extension.shared.innertube.BrowseResponseOuterClass.TabRenderer;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
+import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
 public final class ExploreMenuFilter extends Filter {
+
+    /**
+     * Tab identifiers of the items of the explore menu that the A/B layout with tabs at the top of Home
+     * shows as tabs, such as "Home, Music, Live, Podcasts, More", and the settings that hide them.
+     * The "More" tab has the other items of the explore menu, so it is hidden with the Explore button.
+     */
+    private static final Map<String, BooleanSetting> EXPLORE_TABS = new HashMap<>();
+
+    static {
+        EXPLORE_TABS.put("ATTRIBUTE_FILTER_TYPE_MUSIC_BROAD", Settings.HIDE_MUSIC_MENU);
+        EXPLORE_TABS.put("ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_LIVE", Settings.HIDE_LIVE_MENU);
+        EXPLORE_TABS.put("ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_PODCASTS", Settings.HIDE_PODCASTS_MENU);
+        // Not seen in a response yet. Named as the other tabs of the explore menu.
+        EXPLORE_TABS.put("ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_POSTS", Settings.HIDE_POSTS_MENU);
+        EXPLORE_TABS.put("ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_MORE", Settings.HIDE_EXPLORE_BUTTON);
+    }
 
     private final StringFilterGroup divider;
     private final StringFilterGroup exploreMenu;
@@ -193,6 +220,49 @@ public final class ExploreMenuFilter extends Filter {
                 moreTabItem,
                 searchBarMicrophoneButton
         );
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Removes the tabs of the hidden items of the explore menu from the tabs at the top of Home.
+     * All of them are hidden with the Explore button, as the items of the explore menu.
+     * The selected tab is always shown.
+     *
+     * @param tabs Tab protos of the browse response.
+     * @return The tabs that are shown.
+     */
+    public static List<Object> filterBrowseTabs(List<Object> tabs) {
+        if (tabs == null || tabs.size() <= 1) return tabs;
+
+        boolean hideAnyTab = false;
+        for (BooleanSetting setting : EXPLORE_TABS.values()) {
+            hideAnyTab |= setting.get();
+        }
+        if (!hideAnyTab) return tabs;
+
+        try {
+            final boolean hideExploreButton = Settings.HIDE_EXPLORE_BUTTON.get();
+            List<Object> filtered = new ArrayList<>(tabs.size());
+            for (Object tab : tabs) {
+                TabRenderer tabRenderer = BrowseTab.parseFrom(
+                        ((MessageLite) tab).toByteArray()
+                ).getTabRenderer();
+
+                String tabIdentifier = tabRenderer.getTabIdentifier();
+                BooleanSetting setting = EXPLORE_TABS.get(tabIdentifier);
+                if (setting != null && !tabRenderer.getSelected() && (hideExploreButton || setting.get())) {
+                    Logger.printDebug(() -> "Hiding explore menu tab: " + tabIdentifier);
+                    continue;
+                }
+                filtered.add(tab);
+            }
+            return filtered;
+        } catch (Exception ex) {
+            Logger.printException(() -> "filterBrowseTabs failure", ex);
+        }
+
+        return tabs;
     }
 
     @Override

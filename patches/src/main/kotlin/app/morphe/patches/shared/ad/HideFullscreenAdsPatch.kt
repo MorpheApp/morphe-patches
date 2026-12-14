@@ -61,8 +61,7 @@ internal fun hideFullscreenAdsPatch(
                 addInstructionsAtControlFlowLabel(
                     insertIndex,
                     """
-                        move-object/from16 t0, p1
-                        invoke-static { v$insertRegister, t0 }, $EXTENSION_CLASS->closeFullscreenAd(Ljava/lang/Object;[B)V
+                        invoke-static { v$insertRegister, p1 }, $EXTENSION_CLASS->closeFullscreenAd(Ljava/lang/Object;[B)V
                     """
                 )
 

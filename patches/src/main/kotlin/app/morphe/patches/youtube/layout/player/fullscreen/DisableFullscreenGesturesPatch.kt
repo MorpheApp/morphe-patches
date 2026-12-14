@@ -157,13 +157,7 @@ val disableFullscreenGesturesPatch = patch(
                     )
                 }
             }
-            YouTubePlayerViewOnLayoutFingerprint.let {
-                it.method.addInstructionsAtControlFlowLabel(
-                    it.instructionMatches.first().index,
-                    "invoke-static { p0 }, $DISABLE_FULLSCREEN_GESTURES_CLASS->" +
-                        "onPlayerViewLayout(Landroid/view/View;)V"
-                )
-            }
+            hookWatchPlayerViewLayout(DISABLE_FULLSCREEN_GESTURES_CLASS)
             YouTubePlayerOverlaysLayoutConstructorFingerprint.matchAll().forEach {
                 it.method.addInstruction(
                     it.instructionMatches.first().index,

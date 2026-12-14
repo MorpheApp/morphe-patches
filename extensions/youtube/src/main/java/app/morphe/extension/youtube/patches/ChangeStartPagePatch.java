@@ -15,7 +15,6 @@ import static java.lang.Boolean.TRUE;
 
 import android.content.Intent;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
@@ -41,8 +40,11 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
         MOVIE("FEstorefront", TRUE),
         NOTIFICATIONS("FEactivity", TRUE),
         PLAYLISTS("FEplaylist_aggregation", TRUE),
+        PREMIUM_MEMBER_HUB("FEpremium_member_hub", TRUE),
+        PURCHASES("FEpurchases", TRUE),
         SUBSCRIPTIONS("FEsubscriptions", TRUE),
         YOUR_CLIPS("FEclips", TRUE),
+        YOUR_VIDEOS("FEmy_videos", TRUE),
 
         /**
          * Channel ID, this can be used as a browseId.
@@ -69,13 +71,12 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
         SEARCH("com.google.android.youtube.action.open.search", FALSE),
         SHORTS("com.google.android.youtube.action.open.shorts", FALSE);
 
-        @NonNull
         final String id;
 
         @Nullable
         final Boolean isBrowseId;
 
-        StartPage(@NonNull String id, @Nullable Boolean isBrowseId) {
+        StartPage(String id, @Nullable Boolean isBrowseId) {
             this.id = id;
             this.isBrowseId = isBrowseId;
         }
@@ -97,7 +98,7 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
      */
     private static final int GUIDE_MILESTONE_NOT_HOMEPAGE = 1;
 
-    public static String overrideBrowseId(@NonNull String original) {
+    public static String overrideBrowseId(String original) {
         return processBrowseId(original, TRUE.equals(START_PAGE.isBrowseId), START_PAGE.id, START_PAGE.id);
     }
 
@@ -113,7 +114,7 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
         return TRUE.equals(START_PAGE.isBrowseId) ? GUIDE_MILESTONE_NOT_HOMEPAGE : original;
     }
 
-    public static void overrideIntentAction(@NonNull Intent intent) {
+    public static void overrideIntentAction(Intent intent) {
         if (!FALSE.equals(START_PAGE.isBrowseId)) {
             return;
         }

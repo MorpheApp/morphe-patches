@@ -28,30 +28,23 @@ private val targetResourceDirectoryNames = mapOf(
 private val variants = arrayOf("dark")
 private val logoResourceNames = arrayOf("morphe_header_dark")
 
-private val headerDrawableNames = arrayOf(
-    "action_bar_logo_ringo2",
-    "ytm_logo_ringo2"
-)
-
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/ChangeHeaderPatch;"
 
 private val changeHeaderBytecodePatch = patch {
     execute {
-        headerDrawableNames.forEach { drawableName ->
-            resourceLiteral(
-                ResourceType.DRAWABLE, drawableName
-            ).matchAllMethodIndicesForEach(requireMatches = false) { index ->
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
+        resourceLiteral(
+            ResourceType.DRAWABLE, "action_bar_logo_ringo2"
+        ).matchAllMethodIndicesForEach { index ->
+            val register = getInstruction<OneRegisterInstruction>(index).registerA
 
-                addInstructions(
-                    index + 1,
-                    """
-                        invoke-static { v$register }, $EXTENSION_CLASS->getHeaderDrawableId(I)I
-                        move-result v$register
-                    """
-                )
-            }
+            addInstructions(
+                index + 1,
+                """
+                    invoke-static { v$register }, $EXTENSION_CLASS->getHeaderDrawableId(I)I
+                    move-result v$register
+                """
+            )
         }
     }
 }

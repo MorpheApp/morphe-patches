@@ -28,11 +28,13 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.settings.BaseActivityHook;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
+import app.morphe.extension.youtube.settings.assistant.YouTubeSettingsAssistantHost;
 import app.morphe.extension.youtube.settings.preference.YouTubePreferenceFragment;
 import app.morphe.extension.youtube.settings.search.YouTubeSearchViewController;
 
@@ -159,6 +161,9 @@ public class YouTubeActivityHook extends BaseActivityHook {
         if (fragment instanceof YouTubePreferenceFragment) {
             searchViewController = YouTubeSearchViewController.addSearchViewComponents(
                     activity, toolbar, (YouTubePreferenceFragment) fragment);
+            if (SettingsAssistantPatch.isPatchIncluded()) {
+                YouTubeSettingsAssistantHost.attach(activity, searchViewController);
+            }
         }
     }
 

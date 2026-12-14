@@ -168,8 +168,8 @@ final class LyricsWordBoundaries {
     private static Locale wordLocale(String text) {
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
-            if (c >= 0x0E00 && c <= 0x0E7F) return new Locale("th");
-            if (c >= 0x0E80 && c <= 0x0EFF) return new Locale("lo");
+            if (c >= 0x0E00 && c <= 0x0E7F) return Locale.forLanguageTag("th");
+            if (c >= 0x0E80 && c <= 0x0EFF) return Locale.forLanguageTag("lo");
         }
         return Locale.ROOT;
     }
@@ -254,7 +254,7 @@ final class LyricsWordBoundaries {
         return ScriptDetector.isCjkCodePoint(codePoint);
     }
 
-    /** A CJK glyph spells a word on its own, so a neighbouring one is not part of a longer word. */
+    /** A CJK glyph spells a word on its own, so a neighboring one is not part of a longer word. */
     static boolean isWordContinuation(char c) {
         return Character.isLetterOrDigit(c) && !isCjkCodePoint(c);
     }

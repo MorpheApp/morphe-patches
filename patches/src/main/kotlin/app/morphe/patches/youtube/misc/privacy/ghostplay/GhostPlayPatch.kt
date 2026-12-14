@@ -17,7 +17,6 @@ import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.request.buildRequestPatch
 import app.morphe.patches.shared.misc.request.hookBuildRequest
 import app.morphe.patches.shared.misc.request.hookMediaRequest
-import app.morphe.patches.shared.misc.request.mediaRequestPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -29,13 +28,12 @@ import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
+import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
-import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
+import app.morphe.patches.youtube.misc.request.mediaRequestPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -99,6 +97,8 @@ val ghostPlayPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        // Save-to-history requests are sent with the signed-in account.
+        authHookPatch,
         buildRequestPatch,
         mediaRequestPatch,
         flyoutPatch,
@@ -109,7 +109,6 @@ val ghostPlayPatch = patch(
         navigationBarHookPatch,
         playerOverlayButtonsSettingsPatch,
         playerOverlayButtonsHookPatch,
-        legacyPlayerControlsPatch,
         fixProtoLibraryPatch,
         elementProtoParserHookPatch,
     )
@@ -137,7 +136,8 @@ val ghostPlayPatch = patch(
                         sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_ghost_play_toolbar_button", summary = true),
-                            SwitchPreference("morphe_ghost_play_flyout_button", summary = true)
+                            SwitchPreference("morphe_ghost_play_flyout_button", summary = true),
+                            ListPreference("morphe_ghost_play_player_button_action")
                         )
                     ),
                     PreferenceCategory(
@@ -186,7 +186,9 @@ val ghostPlayPatch = patch(
         copyPlayerButtonIcons(
             "ghostplay",
             "morphe_ghost_play_button_off",
-            "morphe_ghost_play_button_on"
+            "morphe_ghost_play_button_on",
+            "morphe_ghost_play_button_save",
+            "morphe_ghost_play_button_saved"
         )
 
         copyResources(
@@ -197,7 +199,12 @@ val ghostPlayPatch = patch(
                 "morphe_ghost_play_timer.xml",
                 "morphe_ghost_play_power.xml",
                 "morphe_ghost_play_channels.xml",
-                "morphe_ghost_play_open_normally.xml"
+                "morphe_ghost_play_open_normally.xml",
+                "morphe_ghost_play_save_history.xml",
+                "morphe_ghost_play_saved.xml",
+                "morphe_ghost_play_history.xml",
+                "morphe_ghost_play_chevron.xml",
+                "morphe_ghost_play_thumb_placeholder.xml"
             )
         )
 
@@ -249,6 +256,14 @@ val ghostPlayPatch = patch(
             )
         }
 
+        // Removes the account from the body of requests sent without it. Both hooks are added
+        // first, so this one is added before the headers hook to run after it.
+        hookBuildRequest(
+            "$EXTENSION_CLASS->overrideRequestBody",
+            hookBody = true,
+            first = true
+        )
+
         // Before the other hooks, so they also use the headers without the account.
         hookBuildRequest(
             "$EXTENSION_CLASS->overrideRequestHeaders",
@@ -285,10 +300,7 @@ val ghostPlayPatch = patch(
         // Block the playback tracking pings.
         PtrackingSendFingerprint.method.addStatsGuard()
 
-        // Player overlay button (modern + legacy).
+        // Player overlay button.
         addPlayerBottomButton(EXTENSION_BUTTON)
-        initializeLegacyBottomControl(EXTENSION_BUTTON)
-
-        addLegacyBottomControl("ghostplay")
     }
 }

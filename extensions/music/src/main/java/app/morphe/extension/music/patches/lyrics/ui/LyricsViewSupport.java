@@ -48,7 +48,7 @@ import app.morphe.extension.music.settings.preference.LyricsTargetLanguagePrefer
 import app.morphe.extension.shared.ui.Dim;
 
 /** All of it is static and reads no state of its own, which is why it lives outside the view. */
-final class LyricsViewSupport {
+public final class LyricsViewSupport {
 
     /** Lines other than the active one shrink a little, on top of dimming. */
     static float ACTIVE_LINE_SCALE = 1.0f;
@@ -138,7 +138,7 @@ final class LyricsViewSupport {
         if (result.showSyllableRomanization() || only) {
             return Collections.emptyList();
         }
-        return withReading(lineTimings, result,
+        return withReading(result,
                 withMainWordGroups(result.readingSpans(), lineTimings));
     }
 
@@ -181,28 +181,6 @@ final class LyricsViewSupport {
             }
         }
         return bestGroup;
-    }
-
-    /**
-     /** Merge by word id, keeping main and reading spans apart so they cannot merge into one. */
-    static List<WordTiming> legacyWordTimings(
-            List<WordTiming> timings, int origStart, int romaStart, int romaEnd) {
-        List<WordTiming> main = new ArrayList<>(timings.size());
-        List<WordTiming> reading = new ArrayList<>();
-        for (int i = 0; i < timings.size(); i++) {
-            WordTiming wt = timings.get(i);
-            final int s = wt.start() + origStart;
-            if (romaStart >= 0 && s >= romaStart
-                    && (romaEnd <= romaStart || s < romaEnd)) {
-                reading.add(wt);
-            } else {
-                main.add(wt);
-            }
-        }
-        List<WordTiming> out = new ArrayList<>(timings.size());
-        out.addAll(mergeByWordGroup(main));
-        out.addAll(mergeByWordGroup(reading));
-        return out;
     }
 
     static List<WordTiming> combinedWordTimings(
@@ -257,13 +235,6 @@ final class LyricsViewSupport {
      * difference.
      */
     static List<WordTiming> withReading(
-            List<WordTiming> lineTimings,
-            LyricsSpanBuilder.BuildResult result) {
-        return withReading(lineTimings, result, result.readingSpans());
-    }
-
-    static List<WordTiming> withReading(
-            List<WordTiming> lineTimings,
             LyricsSpanBuilder.BuildResult result,
             @Nullable List<WordTiming> readingSpans) {
         if (readingSpans == null || readingSpans.isEmpty() || result.romaStart() < 0) {
@@ -280,6 +251,43 @@ final class LyricsViewSupport {
     }
 
     /* Eases the highlight between lines the way the built-in panel does, shrinking the dimmed ones. */
+
+    /**
+     * {@return true while a word-synced line should paint unswept text at the dimmed unsung alpha}
+     *
+     * <p>Karaoke highlights only the word currently being sung, so completed lines keep their
+     * unsung alpha through completion and deactivation fade-out instead of snapping to
+     * {@code lookCurAlpha}.</p>
+     */
+    static boolean shouldDimBaseForWordSweep(
+            int unsungColor,
+            boolean hasTimings,
+            boolean sweepEnabled,
+            boolean allSung,
+            boolean activeLine,
+            boolean lookAnimating,
+            boolean karaokeMode) {
+        return unsungColor != 0
+                && hasTimings
+                && sweepEnabled
+                && (!allSung || karaokeMode)
+                && (activeLine || lookAnimating);
+    }
+
+    /** {@return main text alpha for base layout rendering on a word-synced line} */
+    static float resolveUnsungMainAlpha(
+            boolean lineLookInitialized,
+            boolean hasWordSweep,
+            float lookCurUnsungAlpha,
+            float lookCurAlpha,
+            boolean dimUninitialized,
+            float baseTextAlpha,
+            float lineAlpha) {
+        if (lineLookInitialized) {
+            return hasWordSweep ? lookCurUnsungAlpha : lookCurAlpha;
+        }
+        return (dimUninitialized ? LyricsColors.UNSUNG_ALPHA : baseTextAlpha / 255f) * lineAlpha;
+    }
 
     /** {@return the alpha of an inactive line this many lines from the sung one, in spotlight mode} */
     static float spotlightAlpha(int distance) {
@@ -304,12 +312,8 @@ final class LyricsViewSupport {
     static float spotlightScale(int distance) {
         LyricsTuningConfig.Scale sc = LyricsTuningConfig.get().scale();
         float[] s = sc.spotlightScales();
-        // Keep the original mapping: distance 0/1 -> first two, 2/3 -> next two, 4 -> fifth, rest -> last.
-        int idx;
-        if (distance <= 1) idx = Math.min(distance, 1);
-        else if (distance <= 3) idx = 2 + Math.min(distance - 2, 1);
-        else if (distance == 4) idx = 4;
-        else idx = s.length - 1;
+        // Distances 0 to 4 pick the scale at that index; farther lines use the last one.
+        int idx = distance <= 4 ? distance : s.length - 1;
         if (idx >= s.length) idx = s.length - 1;
         if (idx < 0) idx = 0;
         return s[idx];
@@ -440,27 +444,44 @@ final class LyricsViewSupport {
         return Math.max(0, Math.min(maxScroll, rawTargetY));
     }
 
-    static int lineTextSizeSp(boolean isBackground, int textSize) {
+    public static int lineTextSizeSp(boolean isBackground, int textSize) {
         return isBackground
                 ? Math.round(textSize * BACKGROUND_TEXT_SIZE_FACTOR)
                 : textSize;
     }
 
-    static int sectionTagTextSizeSp() {
-        return Math.round(Settings.LYRICS_TEXT_SIZE.get() * SECTION_TAG_TEXT_SIZE_FACTOR);
+    static int currentTextSizeSp(boolean fullscreen) {
+        boolean separate = Settings.LYRICS_TEXT_COLOR_SEPARATE.get();
+        return (fullscreen && separate ? Settings.LYRICS_FULLSCREEN_TEXT_SIZE : Settings.LYRICS_TEXT_SIZE).get();
     }
 
-    static int scaledPixels(@NonNull Context context, float factor) {
+    static int sectionTagTextSizeSp() {
+        return sectionTagTextSizeSp(Settings.LYRICS_TEXT_SIZE.get());
+    }
+
+    static int sectionTagTextSizeSp(int textSizeSp) {
+        return Math.round(textSizeSp * SECTION_TAG_TEXT_SIZE_FACTOR);
+    }
+
+    static int scaledPixels(Context context, float factor) {
+        return scaledPixels(context, factor, Settings.LYRICS_TEXT_SIZE.get());
+    }
+
+    static int scaledPixels(Context context, float factor, int textSizeSp) {
         return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
-                Settings.LYRICS_TEXT_SIZE.get() * factor,
+                textSizeSp * factor,
                 context.getResources().getDisplayMetrics()));
     }
 
-    static int sectionTagPaddingHorizontal(@NonNull Context context) {
+    static int sectionTagPaddingHorizontal(Context context) {
         return scaledPixels(context, LyricsPanelView.SECTION_TAG_PADDING_HORIZONTAL_FACTOR);
     }
 
-    static int sectionDotInset(@NonNull Context context) {
+    static int sectionTagPaddingHorizontal(Context context, int textSizeSp) {
+        return scaledPixels(context, LyricsPanelView.SECTION_TAG_PADDING_HORIZONTAL_FACTOR, textSizeSp);
+    }
+
+    static int sectionDotInset(Context context) {
         return scaledPixels(context, SECTION_DOT_INSET_FACTOR);
     }
 
@@ -531,7 +552,7 @@ final class LyricsViewSupport {
     }
 
     static void setButtonColors(TextView button, GradientDrawable pill,
-                                @NonNull Drawable[] icons, int background, int foreground) {
+                                Drawable[] icons, int background, int foreground) {
         pill.setColor(background);
         button.setTextColor(foreground);
         for (Drawable icon : icons) {
@@ -556,6 +577,11 @@ final class LyricsViewSupport {
         return false;
     }
 
+    static String displayProviderName(@Nullable String providerName) {
+        if (providerName == null) return null;
+        return "SpicyLyrics".equals(providerName) ? "Spicy Lyrics" : providerName;
+    }
+
     static CharSequence sourceText(String providerName, boolean translated,
                                    boolean translatedFromGoogle, boolean translatedFromAI, @Nullable String translatedAiModel,
                                    boolean romanized, boolean romanizedFromGoogle, boolean romanizedFromAI, boolean romanizedFromEmbedded,
@@ -565,7 +591,7 @@ final class LyricsViewSupport {
                                    @Nullable Runnable onRomanizationLanguage,
                                    @Nullable Runnable onSourceClicked) {
         SpannableStringBuilder text = new SpannableStringBuilder();
-        appendSourceLine(text, String.format(str(LYRICS_SOURCE_KEY), providerName), onSourceClicked);
+        appendSourceLine(text, String.format(str(LYRICS_SOURCE_KEY), displayProviderName(providerName)), onSourceClicked);
 
         if (onlyMode != OnlyModeState.Mode.ROMA) {
             if (translated && translatedFromGoogle) {

@@ -13,7 +13,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.Settings;
@@ -27,23 +26,29 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
     public enum StartPage {
         DEFAULT("", null),
         CHARTS("FEmusic_charts", TRUE),
+        DEVICE_FILES("FEmusic_library_sideloaded_tracks", TRUE),
+        DOWNLOADS("FEmusic_offline", TRUE),
         EXPLORE("FEmusic_explore", TRUE),
         HISTORY("FEmusic_history", TRUE),
         LIBRARY("FEmusic_library_landing", TRUE),
+        MOODS_AND_GENRES("FEmusic_moods_and_genres", TRUE),
+        NEW_RELEASES("FEmusic_new_releases", TRUE),
+        NEW_RELEASES_ALBUMS("FEmusic_new_releases_albums", TRUE),
+        NEW_RELEASES_VIDEOS("FEmusic_new_releases_videos", TRUE),
         PLAYLISTS("FEmusic_liked_playlists", TRUE),
         PODCASTS("FEmusic_non_music_audio", TRUE),
         SUBSCRIPTIONS("FEmusic_library_corpus_artists", TRUE),
+        UPLOADS("FEmusic_library_privately_owned_landing", TRUE),
         EPISODES_FOR_LATER("VLSE", TRUE),
         LIKED_MUSIC("VLLM", TRUE),
         SEARCH("", false);
 
-        @NonNull
         final String id;
 
         @Nullable
         final Boolean isBrowseId;
 
-        StartPage(@NonNull String id, @Nullable Boolean isBrowseId) {
+        StartPage(String id, @Nullable Boolean isBrowseId) {
             this.id = id;
             this.isBrowseId = isBrowseId;
         }
@@ -118,7 +123,7 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
         return activeRootTag;
     }
 
-    public static void overrideIntentActionOnCreate(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
+    public static void overrideIntentActionOnCreate(Activity activity, @Nullable Bundle savedInstanceState) {
         if (savedInstanceState != null) return;
 
         StartPage startPage = Settings.CHANGE_START_PAGE.get();

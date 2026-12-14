@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">ເປີດໃຊ້ງານ SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">ຂ້າມຜູ້ສະໜັບສະໜູນ, ບົດນຳ, ບົດປິດ ແລະ ສ່ວນອື່ນໆໂດຍອັດຕະໂນມັດ</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock ແມ່ນລະບົບທີ່ມາຈາກການຮ່ວມມືຂອງຜູ້ໃຊ້ ເພື່ອຂ້າມສ່ວນທີ່ໜ້າລຳຄານຂອງວິດີໂອ YouTube</string>
-  <string name="morphe_sb_voting_button_title">ສະແດງປຸ່ມລົງຄະແນນ</string>
-  <string name="morphe_sb_voting_button_summary">ເພີ່ມປຸ່ມເພື່ອລົງຄະແນນໃຫ້ ຫຼື ຕັດຄະແນນສ່ວນຕ່າງໆ</string>
+  <string name="morphe_sb_player_button_title">ສະແດງປຸ່ມ SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">ເພີ່ມປຸ່ມໃນເຄື່ອງຫຼິ້ນວິດີໂອ ເພື່ອລົງຄະແນນໃຫ້ກັບຊ່ວງຂອງ SponsorBlock, ຫຼື ສົ່ງຊ່ວງໃໝ່</string>
   <string name="morphe_sb_square_layout_title">ໃຊ້ຮູບແບບຈັດວາງແບບຈະຕຸລັດ</string>
   <string name="morphe_sb_square_layout_summary">ໃຊ້ມຸມສີ່ຫຼ່ຽມສຳລັບປຸ່ມ ແລະ ຕົວຄວບຄຸມຂອງ SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">ໃຊ້ປຸ່ມຂ້າມແບບກະທັດຮັດ</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">ບົດ</string>
   <string name="morphe_sb_create_segment_category_title">ກໍາລັງສ້າງສ່ວນທີ່ຖືກຕັດອອກໃໝ່</string>
-  <string name="morphe_sb_create_new_segment_title">ສະແດງປຸ່ມ \'ສ້າງສ່ວນໃໝ່\'</string>
-  <string name="morphe_sb_create_new_segment_summary">ເພີ່ມປຸ່ມເຂົ້າໃນເຄື່ອງຫຼິ້ນວິດີໂອ ເພື່ອໃຫ້ທ່ານສາມາດສົ່ງສ່ວນ SponsorBlock ໃໝ່ໄດ້</string>
   <string name="morphe_sb_create_new_segment_step_summary">ຈຳນວນການເລື່ອນຂອງປຸ່ມປັບເວລາ (ເປັນມິນລິວິນາທີ)</string>
   <string name="morphe_sb_guidelines_title">ຄຳແນະນຳໃນການສົ່ງ</string>
   <string name="morphe_sb_guidelines_summary">ຄຳແນະນຳປະກອບດ້ວຍກົດລະບຽບ ແລະ ເຄັດລັບໃນການສ້າງສ່ວນໃໝ່</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 ເຊິ່ງລວມມີ ID ຜູ້ໃຊ້ສ່ວນຕົວຂອງທ່ານ. ກະລຸນາແບ່ງປັນຂໍ້ມູນນີ້ຢ່າງລະມັດລະວັງ"</string>
   <string name="morphe_sb_settings_import_successful">ນຳເຂົ້າການຕັ້ງຄ່າສຳເລັດແລ້ວ</string>
   <string name="morphe_sb_settings_import_failed">ນຳເຂົ້າບໍ່ສຳເລັດ: %s</string>
+  <string name="morphe_sb_settings_import_partial">"ບາງການຕັ້ງຄ່າບໍ່ສາມາດນຳເຂົ້າມາໄດ້:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">ສົ່ງອອກບໍ່ສຳເລັດ: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"ການຕັ້ງຄ່າຂອງທ່ານມີ ID ຜູ້ໃຊ້ SponsorBlock ສ່ວນຕົວ.
 
@@ -163,27 +168,17 @@ ID ຜູ້ໃຊ້ຂອງທ່ານປຽບດັ່ງລະຫັດ�
   <string name="morphe_sb_new_segment_choose_category">ເລືອກໝວດໝູ່ຂອງຊ່ວງວິດີໂອ</string>
   <string name="morphe_sb_new_segment_disabled_category">ໝວດໝູ່ຖືກປິດໃຊ້ງານໃນການຕັ້ງຄ່າ. ກະລຸນາເປີດໃຊ້ງານໝວດໝູ່ເພື່ອສົ່ງຂໍ້ມູນ</string>
   <string name="morphe_sb_new_segment_title">ສ່ວນ SponsorBlock ໃໝ່</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">ຕັ້ງຄ່າ %s ເປັນຈຸດເລີ່ມຕົ້ນ ຫຼື ຈຸດສິ້ນສຸດຂອງສ່ວນໃໝ່?</string>
+  <string name="morphe_sb_new_segment_create">ສ້າງຊ່ວງໃໝ່</string>
+  <string name="morphe_sb_new_segment_rewind">ຖອຍຫຼັງ</string>
+  <string name="morphe_sb_new_segment_forward">ໄປທາງໜ້າ</string>
+  <string name="morphe_sb_new_segment_preview">ຕົວຢ່າງສ່ວນຂອງວິດີໂອ</string>
   <string name="morphe_sb_new_segment_mark_start">ເລີ່ມຕົ້ນ</string>
   <string name="morphe_sb_new_segment_mark_end">ສິ້ນສຸດ</string>
-  <string name="morphe_sb_new_segment_now">ຕອນນີ້</string>
   <string name="morphe_sb_new_segment_time_start">ເວລາທີ່ສ່ວນເລີ່ມຕົ້ນ</string>
   <string name="morphe_sb_new_segment_time_end">ເວລາທີ່ສ່ວນສິ້ນສຸດ</string>
-  <string name="morphe_sb_new_segment_confirm_title">ເວລາຖືກຕ້ອງແລ້ວບໍ?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"ສ່ວນນີ້ແມ່ນຕັ້ງແຕ່
-
-%1$s
-ຫາ
-%2$s
-
-(%3$s)
-
-ພ້ອມທີ່ຈະສົ່ງແລ້ວບໍ?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">ເວລາເລີ່ມຕົ້ນຕ້ອງມາກ່ອນເວລາສິ້ນສຸດ</string>
   <string name="morphe_sb_new_segment_mark_locations_first">ກະລຸນາໝາຍຕຳແໜ່ງໃນແຖບເວລາທຳອິດ</string>
   <string name="morphe_sb_new_segment_preview_segment_first">ເບິ່ງຕົວຢ່າງຂອງສ່ວນທີ່ເລືອກ, ແລະ ໃຫ້ແນ່ໃຈວ່າມັນຂ້າມໄປຢ່າງລຽບງ່າຍ</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">ແກ້ໄຂເວລາຂອງສ່ວນທີ່ເລືອກດ້ວຍຕົນເອງ</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">ທ່ານຕ້ອງການແກ້ໄຂເວລາເລີ່ມຕົ້ນ ຫຼື ເວລາສິ້ນສຸດຂອງສ່ວນທີ່ເລືອກບໍ?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">ເວລາທີ່ປ້ອນເຂົ້າມາບໍ່ຖືກຕ້ອງ</string>
   <string name="morphe_sb_new_segment_highlight_title">ສົ່ງຈຸດເດັ່ນ</string>
   <string name="morphe_sb_new_segment_highlight_content">"ເວລາຂອງຈຸດເດັ່ນຖືກຕ້ອງແລ້ວບໍ?

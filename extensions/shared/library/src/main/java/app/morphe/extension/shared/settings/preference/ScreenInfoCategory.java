@@ -9,16 +9,19 @@ package app.morphe.extension.shared.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
+import android.text.Html;
+import android.text.SpannableString;
+import android.text.style.URLSpan;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.morphe.extension.shared.Utils;
@@ -67,7 +70,6 @@ public class ScreenInfoCategory extends PreferenceCategory {
                         linkPreference == null ? null : () -> linkPreference
                                 .getOnPreferenceClickListener().onPreferenceClick(linkPreference))
                 .build();
-        Dialog dialog = customDialog.getDialog();
 
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -82,16 +84,8 @@ public class ScreenInfoCategory extends PreferenceCategory {
             content.addView(section, params);
         }
 
-        ScrollView scrollView = new ScrollView(context);
-        scrollView.setVerticalScrollBarEnabled(false);
-        scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        scrollView.addView(content);
-
-        // Between the title and the buttons, which are the last child.
-        customDialog.addContent(scrollView,
-                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f));
-
-        dialog.show();
+        customDialog.addScrollableContent(content);
+        customDialog.show();
     }
 
     private static View createSection(Context context, Preference preference) {
@@ -113,9 +107,33 @@ public class ScreenInfoCategory extends PreferenceCategory {
 
         if (Utils.isNotEmpty(summary)) {
             TextView summaryView = new TextView(context);
+            // Inline links retain the TextView theme's link color and accessibility behavior.
+            if (summary.toString().contains("<a ")) {
+                summary = Html.fromHtml(summary.toString());
+            }
+            if (summary instanceof Spanned spanned) {
+                SpannableString links = new SpannableString(summary);
+                for (URLSpan link : spanned.getSpans(0, spanned.length(), URLSpan.class)) {
+                    int start = spanned.getSpanStart(link);
+                    int end = spanned.getSpanEnd(link);
+                    int flags = spanned.getSpanFlags(link);
+                    links.removeSpan(link);
+                    links.setSpan(new URLSpan(link.getURL()) {
+                        @Override
+                        public void onClick(View widget) {
+                            Utils.openLink(getURL());
+                        }
+                    }, start, end, flags);
+                }
+                summary = links;
+                summaryView.setMovementMethod(LinkMovementMethod.getInstance());
+            }
             summaryView.setText(summary);
             summaryView.setTextSize(14);
             summaryView.setTextColor(ThemeUtils.getAppForegroundColor());
+            if (summary instanceof Spanned) {
+                summaryView.setMovementMethod(LinkMovementMethod.getInstance());
+            }
             if (hasTitle) {
                 summaryView.setPadding(0, Dim.dp4, 0, 0);
             }

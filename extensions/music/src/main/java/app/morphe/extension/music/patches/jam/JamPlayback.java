@@ -53,11 +53,13 @@ public final class JamPlayback {
     }
 
     public static void capture(Router value) {
+        if (!JamUI.enabled()) return;
         router = new WeakReference<>(value);
     }
 
     @SuppressWarnings("unused")
     public static void observe(NowUi value) {
+        if (!JamUI.enabled()) return;
         if (views.add(value) && JamMirror.active()) refresh();
     }
 
@@ -244,7 +246,8 @@ public final class JamPlayback {
         if (view == null) return "";
         try {
             return view.getResources().getResourceEntryName(view.getId());
-        } catch (Resources.NotFoundException ignored) {
+        } catch (Resources.NotFoundException ex) {
+            Logger.printDebug(() -> "buttonName failure", ex);
             // Some native controls have IDs without a resource entry name.
         }
         return "";

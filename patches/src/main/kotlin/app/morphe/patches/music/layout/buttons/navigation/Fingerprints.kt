@@ -102,13 +102,14 @@ internal object NavigationButtonsListFingerprint : Fingerprint(
  * Matches the method that makes the navigation buttons shown before the guide response is loaded.
  * The last filter is the call of the factory of the navigation button protos,
  * which takes the browse id, the label and the icon type.
+ * The factory is static before 9.50, and a private instance method since 9.50.
  */
 internal object DefaultNavigationButtonsFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.STRING, "pivot_home"),
         string("FEmusic_home"),
         methodCall(
-            opcode = Opcode.INVOKE_STATIC,
+            opcodes = listOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_DIRECT),
             parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;", "L"),
             location = MatchAfterWithin(5)
         )
@@ -297,5 +298,28 @@ internal object TopBarMenuItemImageViewFingerprint : Fingerprint(
             definingClass = "this",
             type = "Lj$/util/Optional;"
         )
+    )
+)
+
+/**
+ * Sets the icon of every navigation button, the filled icon for the selected one. The app shows which button
+ * is selected only with its icon, and the tab layout selects a tab only when it is tapped,
+ * so no tab is selected after the app starts.
+ */
+internal object NavigationButtonIconsFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;"),
+    filters = listOf(
+        methodCall(smali = "Ljava/lang/String;->equals(Ljava/lang/Object;)Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        resourceLiteral(ResourceType.ID, "icon"),
+        methodCall(
+            smali = "Landroid/view/View;->findViewById(I)Landroid/view/View;",
+            location = MatchAfterWithin(5)
+        ),
+        checkCast("Landroid/widget/ImageView;", location = MatchAfterWithin(5)),
+        methodCall(smali = "Ljava/util/EnumMap;->containsKey(Ljava/lang/Object;)Z"),
+        methodCall(smali = "Landroid/widget/ImageView;->setImageResource(I)V")
     )
 )

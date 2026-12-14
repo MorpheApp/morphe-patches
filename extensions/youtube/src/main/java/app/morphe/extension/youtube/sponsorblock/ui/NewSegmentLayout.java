@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6374
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -10,21 +10,37 @@
 
 package app.morphe.extension.youtube.sponsorblock.ui;
 
+import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.settings.preference.ColorPickerPreference.DISABLED_ALPHA;
+
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.AbsoluteSizeSpan;
+import android.text.style.StyleSpan;
 import android.util.AttributeSet;
-import android.view.LayoutInflater;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.MotionEvent;
+import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceType;
+import androidx.annotation.Nullable;
+
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewAnimations;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -44,8 +60,10 @@ public final class NewSegmentLayout extends FrameLayout {
             new int[]{0x33ffffff} // Ripple effect color (semi-transparent white)
     );
 
-    final int defaultBottomMargin;
-    final int ctaBottomMargin;
+    private static final String NO_TIME_TEXT = "-:--";
+
+    private final TextView startView, endView;
+    private final ImageButton previewButton, publishButton;
 
     private float dragStartX, dragStartY;
     private float initialTransX, initialTransY;
@@ -72,88 +90,114 @@ public final class NewSegmentLayout extends FrameLayout {
         final int touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
         touchSlopSquare = touchSlop * touchSlop;
 
-        LayoutInflater.from(context).inflate(ResourceUtils.getIdentifierOrThrow(context,
-                ResourceType.LAYOUT,  "morphe_sb_new_segment"), this, true
-        );
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        // The same order in all languages, as the seekbar goes from left to right too.
+        //noinspection WrongConstant
+        row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        row.setPadding(Dim.dp4, Dim.dp4, Dim.dp4, Dim.dp4);
+        addView(row);
 
-        initializeButton(
-                context,
-                "morphe_sb_new_segment_rewind",
+        startView = addTimeView(row, true);
+        endView = addTimeView(row, false);
+
+        addButton(
+                row,
                 "morphe_sb_backward",
-                () -> VideoInformation.seekToRelative(-Settings.SB_CREATE_NEW_SEGMENT_STEP.get()),
-                "Rewind button clicked"
+                "morphe_sb_new_segment_rewind",
+                () -> VideoInformation.seekToRelative(-Settings.SB_CREATE_NEW_SEGMENT_STEP.get())
         );
-
-        initializeButton(
-                context,
-                "morphe_sb_new_segment_forward",
+        addButton(
+                row,
                 "morphe_sb_forward",
-                () -> VideoInformation.seekToRelative(Settings.SB_CREATE_NEW_SEGMENT_STEP.get()),
-                "Forward button clicked"
+                "morphe_sb_new_segment_forward",
+                () -> VideoInformation.seekToRelative(Settings.SB_CREATE_NEW_SEGMENT_STEP.get())
         );
-
-        initializeButton(
-                context,
-                "morphe_sb_new_segment_adjust",
-                "morphe_sb_adjust",
-                SponsorBlockUtils::onMarkLocationClicked,
-                "Adjust button clicked"
-        );
-
-        initializeButton(
-                context,
-                "morphe_sb_new_segment_compare",
+        previewButton = addButton(
+                row,
                 "morphe_sb_compare",
-                SponsorBlockUtils::onPreviewClicked,
-                "Compare button clicked"
+                "morphe_sb_new_segment_preview",
+                SponsorBlockUtils::onPreviewClicked
         );
-
-        initializeButton(
-                context,
-                "morphe_sb_new_segment_edit",
-                "morphe_sb_edit",
-                SponsorBlockUtils::onEditByHandClicked,
-                "Edit button clicked"
-        );
-
-        initializeButton(
-                context,
-                "morphe_sb_new_segment_publish",
+        publishButton = addButton(
+                row,
                 "morphe_sb_publish",
-                SponsorBlockUtils::onPublishClicked,
-                "Publish button clicked"
+                "morphe_submit",
+                SponsorBlockUtils::onPublishClicked
         );
 
-        defaultBottomMargin = ResourceUtils.getDimensionPixelSize("brand_interaction_default_bottom_margin")
-                + SkipSponsorButton.SB_BUTTON_EXTRA_VERTICAL_PADDING;
-        ctaBottomMargin = ResourceUtils.getDimensionPixelSize("brand_interaction_cta_bottom_margin");
+        updateTimes();
     }
 
     /**
-     * Initializes a segment button with the given resource identifier name with the given handler and a ripple effect.
-     *
-     * @param context                The context.
-     * @param resourceIdentifierName The resource identifier name for the button.
-     * @param handler                The handler for the button's click event.
-     * @param debugMessage           The debug message to print when the button is clicked.
+     * @param iconName Base name of the icon.
+     * @param labelKey String shown when the button is held, and read by accessibility services.
      */
-    private void initializeButton(Context context,
-                                  String resourceIdentifierName,
-                                  String imageResourceName,
-                                  ButtonOnClickHandlerFunction handler,
-                                  String debugMessage) {
-        ImageButton button = findViewById(ResourceUtils.getIdentifierOrThrow(
-                context, ResourceType.ID, resourceIdentifierName));
-
-        button.setImageResource(PlayerIcons.id(imageResourceName));
-
-        // Add ripple effect
+    private static ImageButton addButton(LinearLayout row, String iconName, String labelKey, Runnable onClick) {
+        ImageButton button = new ImageButton(row.getContext());
+        button.setImageResource(PlayerIcons.id(iconName));
+        button.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        button.setPadding(Dim.dp6, Dim.dp6, Dim.dp6, Dim.dp6);
         button.setBackground(new RippleDrawable(rippleColorStateList, null, null));
-        button.setOnClickListener(v -> {
-            handler.apply();
-            PlayerIcons.animate(button);
-            Logger.printDebug(() -> debugMessage);
+        String label = str(labelKey);
+        button.setContentDescription(label);
+        button.setTooltipText(label);
+        PlayerIcons.setClickListeners(button, v -> onClick.run(), null);
+        row.addView(button, new LinearLayout.LayoutParams(Dim.dp40, Dim.dp36));
+        return button;
+    }
+
+    /**
+     * A tap marks the current time of the video, and tap and hold edits the time by hand.
+     */
+    private static TextView addTimeView(LinearLayout row, boolean isStart) {
+        TextView view = new TextView(row.getContext());
+        view.setGravity(Gravity.CENTER);
+        view.setTextColor(Color.WHITE);
+        // Fixed size regardless of the system font size, since the panel has no room to grow.
+        view.setTextSize(TypedValue.COMPLEX_UNIT_PX, Dim.dp(13));
+        view.setMaxLines(2);
+        view.setEllipsize(TextUtils.TruncateAt.END);
+        view.setMinWidth(Dim.dp(84));
+        view.setMaxWidth(Dim.dp(104));
+        view.setPadding(Dim.dp8, 0, Dim.dp8, 0);
+        view.setOnClickListener(v -> SponsorBlockUtils.onMarkTimeClicked(isStart));
+        view.setOnLongClickListener(v -> {
+            SponsorBlockUtils.onEditTimeClicked(isStart);
+            return true;
         });
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp36);
+        params.setMarginEnd(Dim.dp4);
+        row.addView(view, params);
+        return view;
+    }
+
+    /**
+     * Shows the marked times, and which buttons can be used with them.
+     */
+    void updateTimes() {
+        String start = SponsorBlockUtils.getNewSegmentTimeText(true);
+        String end = SponsorBlockUtils.getNewSegmentTimeText(false);
+        setTime(startView, "morphe_sb_new_segment_mark_start", start);
+        setTime(endView, "morphe_sb_new_segment_mark_end", end);
+
+        // The buttons can still be tapped, and then show what is missing.
+        previewButton.setAlpha(start != null && end != null ? 1f : DISABLED_ALPHA);
+        // Only the start is the time of a highlight.
+        publishButton.setAlpha(start != null && (end == null || SponsorBlockUtils.isNewSegmentPreviewed())
+                ? 1f : DISABLED_ALPHA);
+    }
+
+    private static void setTime(TextView view, String labelKey, @Nullable String time) {
+        String label = str(labelKey);
+        SpannableStringBuilder text = new SpannableStringBuilder(label)
+                .append('\n')
+                .append(time == null ? NO_TIME_TEXT : time);
+        text.setSpan(new AbsoluteSizeSpan(Dim.dp(11)), 0, label.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new StyleSpan(Typeface.BOLD), label.length(), text.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        view.setText(text);
     }
 
     /**
@@ -174,6 +218,11 @@ public final class NewSegmentLayout extends FrameLayout {
         final float cornerRadius = squareLayout ? 0f : Dim.dp16;
         backgroundDrawable.setCornerRadius(cornerRadius);
         setBackground(backgroundDrawable);
+
+        for (TextView view : new TextView[]{startView, endView}) {
+            view.setBackground(new RippleDrawable(rippleColorStateList,
+                    CustomDialog.createRoundedBackground(squareLayout ? 0 : 12, 0x33FFFFFF), null));
+        }
     }
 
     @Override
@@ -188,7 +237,7 @@ public final class NewSegmentLayout extends FrameLayout {
             if (parent != null && parent.getWidth() > 0 && parent.getHeight() > 0) {
                 final long saved = Settings.SB_NEW_SEGMENT_PANEL_POSITION.get();
                 // Position is packed as two 32-bit float bit patterns: X fraction in the upper
-                // 32 bits, Y fraction in the lower 32 bits. Default 0L → (0f, 0f) → no translation.
+                // 32 bits, Y fraction in the lower 32 bits. Default 0L -> (0f, 0f) -> no translation.
                 setTranslationX(Float.intBitsToFloat((int) (saved >> 32)) * parent.getWidth());
                 setTranslationY(Float.intBitsToFloat((int) saved) * parent.getHeight());
                 clampTranslationToBounds();
@@ -208,51 +257,65 @@ public final class NewSegmentLayout extends FrameLayout {
     @Override
     public boolean onInterceptTouchEvent(MotionEvent ev) {
         switch (ev.getActionMasked()) {
-            case MotionEvent.ACTION_DOWN:
+            case MotionEvent.ACTION_DOWN -> {
                 dragStartX = ev.getRawX();
                 dragStartY = ev.getRawY();
                 initialTransX = getTranslationX();
                 initialTransY = getTranslationY();
                 isDragging = false;
-                return false;
-            case MotionEvent.ACTION_MOVE:
-                if (!isDragging) {
-                    float dx = ev.getRawX() - dragStartX;
-                    float dy = ev.getRawY() - dragStartY;
-                    if (dx * dx + dy * dy > touchSlopSquare) {
-                        isDragging = true;
-                        // Prevent ancestor scrollable views from stealing subsequent events.
-                        if (getParent() != null) {
-                            getParent().requestDisallowInterceptTouchEvent(true);
-                        }
-                        return true;
-                    }
+                // Otherwise a fast drag down minimizes the player before the panel starts to move.
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
                 }
-                return isDragging;
-            case MotionEvent.ACTION_UP:
-            case MotionEvent.ACTION_CANCEL:
-                isDragging = false;
-                return false;
+            }
+            case MotionEvent.ACTION_MOVE -> {
+                return updateDragging(ev);
+            }
+            case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> isDragging = false;
         }
         return false;
+    }
+
+    /**
+     * @return If the finger has moved far enough to drag the panel.
+     */
+    private boolean updateDragging(MotionEvent ev) {
+        if (!isDragging) {
+            final float dx = ev.getRawX() - dragStartX;
+            final float dy = ev.getRawY() - dragStartY;
+            isDragging = dx * dx + dy * dy > touchSlopSquare;
+        }
+        return isDragging;
     }
 
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
         switch (ev.getActionMasked()) {
-            case MotionEvent.ACTION_MOVE:
-                setTranslationX(initialTransX + (ev.getRawX() - dragStartX));
-                setTranslationY(initialTransY + (ev.getRawY() - dragStartY));
+            case MotionEvent.ACTION_DOWN -> {
+                // A tap between the buttons must not reach the player below the panel.
                 return true;
-            case MotionEvent.ACTION_UP:
+            }
+            case MotionEvent.ACTION_MOVE -> {
+                if (updateDragging(ev)) {
+                    setTranslationX(initialTransX + (ev.getRawX() - dragStartX));
+                    setTranslationY(initialTransY + (ev.getRawY() - dragStartY));
+                    clampTranslationToBounds();
+                }
+                return true;
+            }
+            case MotionEvent.ACTION_UP -> {
+                if (isDragging) {
+                    isDragging = false;
+                    saveRelativePosition();
+                } else {
+                    performClick();
+                }
+                return true;
+            }
+            case MotionEvent.ACTION_CANCEL -> {
                 isDragging = false;
-                clampTranslationToBounds();
-                saveRelativePosition();
-                performClick();
                 return true;
-            case MotionEvent.ACTION_CANCEL:
-                isDragging = false;
-                return true;
+            }
         }
         return false;
     }
@@ -260,20 +323,20 @@ public final class NewSegmentLayout extends FrameLayout {
     /**
      * Clamps the panel's translation so all four edges stay within the parent's bounds,
      * preventing the panel from becoming unreachable after a screen rotation or resize.
+     * The panel starts right above the seekbar, and cannot be moved lower, so it never covers the seekbar.
      * No-op if the parent is unavailable or the view has not completed its first layout pass.
      */
     private void clampTranslationToBounds() {
         ViewGroup parent = (ViewGroup) getParent();
         if (parent == null) return;
 
-        final int height = getHeight();
         final int width = getWidth();
-        if (width == 0 || height == 0) return;
+        if (width == 0 || getHeight() == 0) return;
 
         final int top = getTop();
         final int left = getLeft();
         final float transX = Math.max(-left, Math.min(getTranslationX(), parent.getWidth() - left - width));
-        final float transY = Math.max(-top, Math.min(getTranslationY(), parent.getHeight() - top - height));
+        final float transY = Math.max(-top, Math.min(getTranslationY(), 0));
         setTranslationX(transX);
         setTranslationY(transY);
     }
@@ -294,10 +357,5 @@ public final class NewSegmentLayout extends FrameLayout {
 
     void hideWithAnimation() {
         ViewAnimations.fadeOut(this, 100);
-    }
-
-    @FunctionalInterface
-    private interface ButtonOnClickHandlerFunction {
-        void apply();
     }
 }

@@ -36,6 +36,8 @@ public final class LocalRomanizer {
     private static final String PINYIN = "UniDict, pinyin-pro";
     private static final String RULE = "Built-in Romanization";
     private static final String JAPANESE = "SudachiDict";
+    private static final String THAI_DICT = "PyThaiNLP words_th + RTGS";
+    private static final String THAI_RULE = "Built-in Thai RTGS";
     /** No syllables at all, and a word said with none of them. */
     private static final int[][] NO_TOKENS = new int[0][];
     private static final int[] NO_SYLLABLES = {0, 0};
@@ -50,7 +52,13 @@ public final class LocalRomanizer {
     /** Null when nothing here applies, which tells the caller to leave the lyrics alone. */
     @Nullable
     public static Result romanize(List<String> lines) {
-        return romanize(lines, false);
+        return romanizeTrack(lines, false, null);
+    }
+
+    /** The same reading, with background lines classified on their own in a mixed-language song. */
+    @Nullable
+    public static Result romanize(List<String> lines, @Nullable boolean[] background) {
+        return romanizeTrack(lines, false, background);
     }
 
     /**
@@ -60,7 +68,7 @@ public final class LocalRomanizer {
      */
     @Nullable
     public static Result romanizeRime(List<String> lines) {
-        return romanize(lines, true);
+        return romanizeTrack(lines, true, null);
     }
 
     /**
@@ -138,7 +146,8 @@ public final class LocalRomanizer {
     }
 
     @Nullable
-    private static Result romanize(List<String> lines, boolean rime) {
+    private static Result romanizeTrack(List<String> lines, boolean rime,
+                                        @Nullable boolean[] background) {
         if (lines == null || lines.isEmpty()) return null;
         final Script songScript = ScriptDetector.detect(lines);
         if (songScript == Script.OTHER) return null;
@@ -147,9 +156,13 @@ public final class LocalRomanizer {
         String dictionary = null;
         List<String> result = new ArrayList<>(lines.size());
 
-        for (String line : lines) {
+        for (int i = 0; i < lines.size(); i++) {
+            final String line = lines.get(i);
             Script lineScript = ScriptDetector.detect(line);
-            if (!rime && songScript == Script.JAPANESE && lineScript == Script.HAN) {
+            final boolean backgroundLine = background != null
+                    && i < background.length && background[i];
+            if (!rime && !backgroundLine
+                    && songScript == Script.JAPANESE && lineScript == Script.HAN) {
                 lineScript = Script.JAPANESE;
             }
             final Read read = readAs(line, lineScript, rime);
@@ -184,9 +197,12 @@ public final class LocalRomanizer {
 
         for (int i = 0; i < lines.size(); i++) {
             final LyricsLine line = lines.get(i);
-            // Kana marks a line Japanese; a pure-kanji line inside a Japanese song is Japanese too.
+            // Kana marks a line Japanese; a pure-kanji sung line inside a Japanese song is Japanese too.
+            // Background lines in another language keep their own script; a Chinese BG vocal in a
+            // Japanese song must not inherit Japanese readings merely because the song is Japanese.
             Script script = ScriptDetector.detect(line.text());
-            if (!rime && songScript == Script.JAPANESE && script == Script.HAN) {
+            if (!rime && !line.isBG()
+                    && songScript == Script.JAPANESE && script == Script.HAN) {
                 script = Script.JAPANESE;
             }
             List<Word> read = null;
@@ -901,6 +917,14 @@ public final class LocalRomanizer {
             case ARABIC -> new Read(transliterate(text, "arabic"), RULE);
             case ETHIOPIC -> new Read(transliterate(text, "amharic"), RULE);
             case SYRIAC -> new Read(transliterate(text, "syriac"), RULE);
+            case INDIC -> new Read(transliterate(text, indicScript(text)), RULE);
+            case THAI -> {
+                // Local dictionary segmentation + RTGS, emitted per syllable so one short
+                // reading lands on each syllable display slot (no horizontal overlap).
+                final String reading = ThaiRomanizer.romanize(text);
+                yield new Read(reading.isEmpty() ? text : reading,
+                        ThaiDictionaryStore.isReady() ? THAI_DICT : THAI_RULE);
+            }
             default -> new Read(text, null);
         };
     }
@@ -910,8 +934,33 @@ public final class LocalRomanizer {
      * it needs are still being fetched.
      */
     private static String transliterate(String text, String script) {
+        // Prefer the full contextual + `::`-chained CLDR engine; fall back to literal + passthrough.
+        String rich = CldrTransforms.transliterate(script, text);
+        if (rich != null) return rich;
         AlphabetRomanizer reader = CldrTransforms.reader(script);
         return reader != null ? reader.romanize(text) : text;
+    }
+
+    /** The CLDR script key for the Indic script a line is written in. */
+    private static String indicScript(String text) {
+        for (int i = 0; i < text.length(); ) {
+            int cp = text.codePointAt(i);
+            String key = switch (Character.UnicodeScript.of(cp)) {
+                case DEVANAGARI -> "devanagari";
+                case BENGALI -> "bengali";
+                case GUJARATI -> "gujarati";
+                case GURMUKHI -> "gurmukhi";
+                case KANNADA -> "kannada";
+                case MALAYALAM -> "malayalam";
+                case ORIYA -> "oriya";
+                case TAMIL -> "tamil";
+                case TELUGU -> "telugu";
+                default -> null;
+            };
+            if (key != null) return key;
+            i += Character.charCount(cp);
+        }
+        return "devanagari";
     }
 
     /**

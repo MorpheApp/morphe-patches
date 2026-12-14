@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Vula iSponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Skipha abaxhasi, izingeniso, iziphetho kanye nezinye izigaba ngokuzenzakalela</string>
   <string name="morphe_sb_enabled_summary">iSponsorBlock uhlelo olusebenzisana nabantu ukuze kugwenywe izingxenye eziphazamisayo zemividiyo yeYouTube</string>
-  <string name="morphe_sb_voting_button_title">Khombisa inkinobho yokuvota</string>
-  <string name="morphe_sb_voting_button_summary">Yengeza inkinobho yokuvota ngenhla noma ngaphansi kwezingxenye</string>
+  <string name="morphe_sb_player_button_title">Khombisa inkinobho yeSponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Yengeza inkinobho kudlala amavidiyo ukuze uvote ezigaba zeSponsorBlock, noma uthumele ezintsha</string>
   <string name="morphe_sb_square_layout_title">Sebenzisa uhlelo oluyisikwele</string>
   <string name="morphe_sb_square_layout_summary">Usebenzisa amakhona ane-square kuma-button kanye nokulawula kuka-SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Sebenzisa inkinobho yeSkip encane</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Izahluko</string>
   <string name="morphe_sb_create_segment_category_title">Ukudala izingxenye ezintsha</string>
-  <string name="morphe_sb_create_new_segment_title">Khombisa inkinobho ethi \'Dala isigaba esisha\'</string>
-  <string name="morphe_sb_create_new_segment_summary">Yenza inkinobho kumdlali wevidiyo evumela ukuthi uthumele izigaba ezintsha ze-SponsorBlock</string>
   <string name="morphe_sb_create_new_segment_step_summary">Inani lokufuna lezinkinobho zokulungisa isikhathi (ngama-milliseconds)</string>
   <string name="morphe_sb_guidelines_title">Imigomo yokuthumela</string>
   <string name="morphe_sb_guidelines_summary">Imigomo iqukethe imithetho namacebo okwakha izigaba ezintsha</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 Lokhu kufaka i-user ID yakho eyimfihlo. Qiniseka ukuthi uyihlanganyela ngokuhlakanipha"</string>
   <string name="morphe_sb_settings_import_successful">Izilungiselelo zenziwe ngempumelelo</string>
   <string name="morphe_sb_settings_import_failed">Kuhleleke ukungenisa: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Izinto ezithile zezilungiselelo azikwazanga ukungeniswa:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Sihlulekile ukukhipha: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Izilungiselelo zakho ziqukethe i-SponsorBlock user ID eyimfihlo.
 
@@ -163,27 +168,17 @@ Sekukhona"</string>
   <string name="morphe_sb_new_segment_choose_category">Khetha uhlobo lwesigaba</string>
   <string name="morphe_sb_new_segment_disabled_category">Uhlobo lucishiwe ezilungiselelweni. Vula uhlobo ukuze uthumele</string>
   <string name="morphe_sb_new_segment_title">Isigaba esisha se-SponsorBlock</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Beka u-%s njengesiqalo noma isiphetho sesigaba esisha?</string>
+  <string name="morphe_sb_new_segment_create">Dala isigaba esisha</string>
+  <string name="morphe_sb_new_segment_rewind">Buyela emuva</string>
+  <string name="morphe_sb_new_segment_forward">Qhubeka phambili</string>
+  <string name="morphe_sb_new_segment_preview">Buka isiqeshana</string>
   <string name="morphe_sb_new_segment_mark_start">Ukuqala</string>
   <string name="morphe_sb_new_segment_mark_end">Isiphetho</string>
-  <string name="morphe_sb_new_segment_now">Manje</string>
   <string name="morphe_sb_new_segment_time_start">Isikhathi isigaba esiqalayo</string>
   <string name="morphe_sb_new_segment_time_end">Isikhathi isigaba esiphelayo</string>
-  <string name="morphe_sb_new_segment_confirm_title">Izikhathi zilungile yini?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Isigaba isuka ku
-
-%1$s
-uya ku
-%2$s
-
-(%3$s)
-
-Ukulungele ukuthumela?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Isiqalo kumele sibe ngaphambi kokuphela</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Kuqala markha indawo kubha yesikhathi</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Buka isiqeshana, futhi uqinisekise ukuthi sihamba ngokulula</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Hlela isikhathi sesiqeshana ngesandla</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Uyafuna ukuhlela isikhathi sokuqala noma sokuphela kwesiqeshana?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Isikhathi esingafanele esinikeziwe</string>
   <string name="morphe_sb_new_segment_highlight_title">Thumela ukugqamisa</string>
   <string name="morphe_sb_new_segment_highlight_content">"Isikhathi sokugqamisa siyashuqa?

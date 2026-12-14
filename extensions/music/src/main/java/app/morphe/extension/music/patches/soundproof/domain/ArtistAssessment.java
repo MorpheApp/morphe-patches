@@ -33,6 +33,10 @@ public final class ArtistAssessment {
         return new ArtistAssessment(ArtistStatus.AI, artist);
     }
 
+    public static ArtistAssessment whitelisted(ArtistRecord artist) {
+        return new ArtistAssessment(ArtistStatus.WHITELISTED, artist);
+    }
+
     public static ArtistAssessment human(ArtistRecord artist) {
         return new ArtistAssessment(ArtistStatus.HUMAN, artist);
     }

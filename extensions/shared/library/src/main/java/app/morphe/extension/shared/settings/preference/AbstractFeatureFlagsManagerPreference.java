@@ -27,8 +27,6 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.BaseAdapter;
 import android.widget.Button;
@@ -237,19 +235,8 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         View contentView = createContentView(context, dialog);
         customDialog.addContent(contentView, contentParams);
 
-        dialog.show();
-
-        Window window = dialog.getWindow();
-        if (window != null) {
-            WindowManager.LayoutParams params = window.getAttributes();
-            params.height = WindowManager.LayoutParams.MATCH_PARENT;
-            window.setAttributes(params);
-
-            // Keep the buttons reachable while the keyboard is open, and do not
-            // open the keyboard until the search box is tapped.
-            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN
-                    | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-        }
+        // Do not open the keyboard until the search box is tapped.
+        customDialog.showFullHeight(true);
     }
 
     /**
@@ -374,24 +361,14 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
     }
 
     private TextView createChip(Context context, FlagFilter chipFilter) {
-        TextView chip = new TextView(context);
-        chip.setTextSize(13);
-        chip.setSingleLine(true);
-        chip.setGravity(Gravity.CENTER);
-        chip.setPadding(Dim.dp12, Dim.dp6, Dim.dp12, Dim.dp6);
-        chip.setOnClickListener(v -> {
+        Button chip = CustomDialog.createButton(context, "", () -> {
             filter = chipFilter;
             listView.clearChoices();
             adapter.refresh();
             updateChips();
             updateBottomBar();
         });
-
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.setMargins(0, 0, Dim.dp8, 0);
-        chip.setLayoutParams(params);
-
+        ((LinearLayout.LayoutParams) chip.getLayoutParams()).setMarginEnd(Dim.dp8);
         return chip;
     }
 
@@ -408,15 +385,8 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
                 if (chipFilter.matches(flagEntry.getValue(), loggedFlagStates.get(flagEntry.getKey()))) flagCount++;
             }
 
-            final boolean selected = chipFilter == filter;
             chip.setText(str(chipFilter.stringKey, flagCount));
-            chip.setTextColor(selected
-                    ? (Utils.isDarkModeEnabled() ? Color.BLACK : Color.WHITE)
-                    : ThemeUtils.getAppForegroundColor());
-
-            chip.setBackground(CustomDialog.createRoundedBackground(16, selected
-                    ? ThemeUtils.getOkButtonBackgroundColor()
-                    : ThemeUtils.getEditTextBackground()));
+            CustomDialog.setButtonColors(chip, chipFilter == filter);
         }
     }
 
@@ -431,7 +401,7 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         list.setAdapter(adapter);
         list.setPadding(0, Dim.dp4, 0, Dim.dp4);
         list.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        list.setBackground(CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground()));
+        list.setBackground(CustomDialog.createCardBackground());
 
         final ListViewSelectionState state = new ListViewSelectionState();
 

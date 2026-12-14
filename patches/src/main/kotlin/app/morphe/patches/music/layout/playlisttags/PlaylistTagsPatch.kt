@@ -122,7 +122,7 @@ val playlistTagsPatch = patch(
 
                 addInstruction(
                     viewIndex + 1,
-                    "invoke-static/range { v$viewRegister .. v$viewRegister }, " +
+                    "invoke-static { v$viewRegister }, " +
                             "$EXTENSION_CLASS->onSortFilterButtonCreated(Landroid/view/View;)V"
                 )
             }
@@ -142,7 +142,7 @@ private fun MutableMethod.filterReturnedItems(filterMethod: String) {
         addInstructionsAtControlFlowLabel(
             index,
             """
-                invoke-static/range { v$listRegister .. v$listRegister }, $filterMethod
+                invoke-static { v$listRegister }, $filterMethod
                 move-result-object v$listRegister
             """
         )
@@ -170,7 +170,7 @@ private fun registerLibraryPresenter(
                     addInstructions(
                         index,
                         """
-                            invoke-static/range { v$listRegister .. v$listRegister }, $FILTER_LIBRARY_ITEMS
+                            invoke-static { v$listRegister }, $FILTER_LIBRARY_ITEMS
                             move-result-object v$listRegister
                         """
                     )
@@ -183,7 +183,7 @@ private fun registerLibraryPresenter(
             val thisRegister = superInitMatch.instruction.registersUsed.first()
             addInstruction(
                 superInitMatch.index + 1,
-                "invoke-static/range { v$thisRegister .. v$thisRegister }, " +
+                "invoke-static { v$thisRegister }, " +
                         "$EXTENSION_CLASS->registerLibraryPresenter(Ljava/lang/Object;)V"
             )
         }
@@ -232,7 +232,7 @@ private fun hookLibraryGridPresenter() {
         filterReturnedItems(FILTER_GRID_ITEMS)
         addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onGridItemsBuilding(Ljava/lang/Object;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->onGridItemsBuilding(Ljava/lang/Object;)V"
         )
     }
 
@@ -254,11 +254,11 @@ private fun hookLibraryGridPresenter() {
     // Items built after the rows are cleared replace the kept items, and later pages are added to them.
     clearRowsMatch.getMethodCalled().addInstruction(
         0,
-        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onGridItemsReset(Ljava/lang/Object;)V"
+        "invoke-static { p0 }, $EXTENSION_CLASS->onGridItemsReset(Ljava/lang/Object;)V"
     )
     layOutRowsMatch.getMethodCalled().addInstruction(
         0,
-        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onGridItemsBound(Ljava/lang/Object;)V"
+        "invoke-static { p0 }, $EXTENSION_CLASS->onGridItemsBound(Ljava/lang/Object;)V"
     )
 
     val presenterClass = LibraryGridItemsFingerprint.classDef

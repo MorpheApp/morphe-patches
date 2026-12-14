@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Bật SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Tự động bỏ qua nhà tài trợ, giới thiệu, kết thúc và các phân đoạn khác</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock là một hệ thống dựa trên đóng góp bởi cộng đồng để bỏ qua các phần gây khó chịu trong video YouTube</string>
-  <string name="morphe_sb_voting_button_title">Hiện nút bỏ phiếu</string>
-  <string name="morphe_sb_voting_button_summary">Thêm nút để bình chọn cho các phân đoạn</string>
+  <string name="morphe_sb_player_button_title">Hiện nút SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Thêm một nút vào trình phát video để bình chọn cho các phân đoạn SponsorBlock hoặc gửi phân đoạn mới</string>
   <string name="morphe_sb_square_layout_title">Dùng bố cục vuông</string>
   <string name="morphe_sb_square_layout_summary">Sử dụng các nút và trình điều khiển SponsorBlock kiểu vuông vức</string>
   <string name="morphe_sb_compact_skip_button_title">Dùng nút Bỏ qua thu gọn</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Các chương</string>
   <string name="morphe_sb_create_segment_category_title">Tạo phân đoạn mới</string>
-  <string name="morphe_sb_create_new_segment_title">Hiện nút \'Tạo phân đoạn mới\'</string>
-  <string name="morphe_sb_create_new_segment_summary">Thêm nút vào trình phát video cho phép bạn gửi các phân đoạn SponsorBlock mới</string>
   <string name="morphe_sb_create_new_segment_step_summary">Mức tua của các nút tua thời gian (tính bằng mili giây)</string>
   <string name="morphe_sb_guidelines_title">Hướng dẫn gửi bài</string>
   <string name="morphe_sb_guidelines_summary">Hướng dẫn bao gồm các quy tắc và mẹo về cách tạo phân đoạn mới</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 Điều này bao gồm ID người dùng riêng tư của bạn. Hãy đảm bảo chia sẻ điều này một cách khôn ngoan"</string>
   <string name="morphe_sb_settings_import_successful">Cài đặt đã được nhập thành công</string>
   <string name="morphe_sb_settings_import_failed">Nhập thất bại: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Một số cài đặt không thể nhập được:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Xuất thất bại: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Cài đặt của bạn chứa mã định danh người dùng SponsorBlock riêng tư.
 
@@ -162,27 +167,17 @@ Mã định danh người dùng giống như mật khẩu, và nó không bao gi
   <string name="morphe_sb_new_segment_choose_category">Chọn danh mục phân đoạn</string>
   <string name="morphe_sb_new_segment_disabled_category">Danh mục này bị tắt trong cài đặt. Bật danh mục để gửi</string>
   <string name="morphe_sb_new_segment_title">Tạo phân đoạn SponsorBlock mới</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Đặt %s là bắt đầu hoặc là kết thúc của một phân đoạn mới?</string>
+  <string name="morphe_sb_new_segment_create">Tạo phân đoạn mới</string>
+  <string name="morphe_sb_new_segment_rewind">Lùi lại</string>
+  <string name="morphe_sb_new_segment_forward">Tiến lên</string>
+  <string name="morphe_sb_new_segment_preview">Xem trước phân đoạn</string>
   <string name="morphe_sb_new_segment_mark_start">Bắt đầu</string>
   <string name="morphe_sb_new_segment_mark_end">Kết thúc</string>
-  <string name="morphe_sb_new_segment_now">Bây giờ</string>
   <string name="morphe_sb_new_segment_time_start">Thời gian phân đoạn bắt đầu lúc</string>
   <string name="morphe_sb_new_segment_time_end">Thời gian phân đoạn kết thúc lúc</string>
-  <string name="morphe_sb_new_segment_confirm_title">Thời gian đã đúng chưa?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Phân đoạn này bắt đầu từ
-
-%1$s
-đến
-%2$s
-
-(%3$s)
-
-Bạn đã sẵn sàng gửi?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Thời gian bắt đầu phải trước thời gian kết thúc</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Trước tiên, hãy đánh dấu một vị trí trên thanh thời gian</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Hãy xem trước phân đoạn để đảm bảo rằng nó bỏ qua suôn sẻ</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Chỉnh sửa thời gian của phân đoạn thủ công</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Bạn có muốn thay đổi thời gian bắt đầu hoặc kết thúc của phân đoạn không?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Thời gian đã đặt không hợp lệ</string>
   <string name="morphe_sb_new_segment_highlight_title">Gửi đoạn nổi bật</string>
   <string name="morphe_sb_new_segment_highlight_content">"Mốc thời gian của đoạn nổi bật đã đúng chưa?

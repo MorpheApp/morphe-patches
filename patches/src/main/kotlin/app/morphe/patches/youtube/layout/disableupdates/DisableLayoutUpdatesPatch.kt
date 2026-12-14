@@ -14,6 +14,9 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.patches.youtube.shared.ModernRelateVideoOverlayFingerprint
+import app.morphe.patches.youtube.shared.RelateVideoOverlayLayoutParamFingerprint
+import app.morphe.util.insertLiteralOverride
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/DisableLayoutUpdatesPatch;"
@@ -45,6 +48,19 @@ val disableLayoutUpdatesPatch = patch(
                         move-result-object p2
                     """
                 )
+            }
+        }
+
+        // The server can send the related videos of fullscreen for an older layout, such as without the cold
+        // config data, and the modern related video overlay is then shown half open over the seekbar (#5871).
+        // So the modern overlay is always turned off, whether the layout updates are disabled or not.
+        listOf(
+            ModernRelateVideoOverlayFingerprint,
+            RelateVideoOverlayLayoutParamFingerprint
+        ).forEach { fingerprint ->
+            fingerprint.clearMatch()
+            fingerprint.matchAll().forEach {
+                it.method.insertLiteralOverride(it.instructionMatches.first().index, false)
             }
         }
     }

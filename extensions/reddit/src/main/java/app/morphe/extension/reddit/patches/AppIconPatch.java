@@ -46,7 +46,7 @@ import app.morphe.extension.shared.ui.CustomDialog;
  * Uses the exact activity-alias component names extracted from
  * AndroidManifest.xml in Reddit 2026.32.0.
  * <p>
- * IMPORTANT — component name format:
+ * IMPORTANT - component name format:
  *   The manifest registers aliases with short names (no leading dot, no package prefix):
  *     android:name="launcher.classic"
  *   Android stores these RAW in PackageManager. setComponentEnabledSetting must be called
@@ -54,14 +54,14 @@ import app.morphe.extension.shared.ui.CustomDialog;
  *   "com.reddit.frontpage.launcher.classic"). The fully-qualified form is rejected with
  *   "Component class ... does not exist in com.reddit.frontpage".
  * <p>
- * IMPORTANT — icon loading:
+ * IMPORTANT - icon loading:
  *   All aliases are disabled (android:enabled="false") in the manifest, so
  *   getActivityIcon() throws NameNotFoundException. Instead, we query
  *   GET_ACTIVITIES | GET_DISABLED_COMPONENTS and load icons directly from the
  *   app's Resources via ActivityInfo.icon. The per-alias webp files are confirmed
  *   present in res/mipmap-xxhdpi-v4/ in base.apk.
  * <p>
- * IMPORTANT — process restart:
+ * IMPORTANT - process restart:
  *   Android kills and restarts the app process when a launcher alias's enabled state
  *   changes. We show a confirmation dialog before applying so the user is not surprised.
  */
@@ -247,7 +247,7 @@ public class AppIconPatch {
     /**
      * Switch the active launcher alias.
      * <p>
-     * Component names are passed RAW (as in the manifest) to ComponentName —
+     * Component names are passed RAW (as in the manifest) to ComponentName -
      * e.g. "launcher.classic", NOT "com.reddit.frontpage.launcher.classic".
      * Passing the fully-qualified form causes:
      *   "Component class com.reddit.frontpage.launcher.classic does not exist in com.reddit.frontpage"

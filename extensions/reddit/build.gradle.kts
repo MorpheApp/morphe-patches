@@ -1,6 +1,7 @@
 import com.android.build.api.dsl.ApplicationExtension
 
 dependencies {
+    compileOnly(project(":extensions:assistant:library"))
     compileOnly(project(":extensions:shared:library"))
     compileOnly(project(":extensions:reddit:stub"))
     compileOnly(libs.morphe.extensions.library)
@@ -13,7 +14,7 @@ dependencies {
 }
 
 configure<ApplicationExtension> {
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 28

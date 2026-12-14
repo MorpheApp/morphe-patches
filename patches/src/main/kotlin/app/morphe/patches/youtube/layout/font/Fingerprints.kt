@@ -25,6 +25,12 @@ internal object TypefaceRegistryFingerprint : Fingerprint(
             opcode = Opcode.INVOKE_INTERFACE,
             parameters = listOf("Landroid/content/Context;", "I", "I", "Ljava/lang/String;"),
             returnType = "Landroid/graphics/Typeface;"
+        ),
+        // Font name of the font type, used if the provider has no typeface.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("I"),
+            returnType = "Ljava/lang/String;"
         )
     )
 )

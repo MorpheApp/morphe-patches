@@ -36,7 +36,7 @@ val forcePortraitOrientationPatch = patch(
 
         MusicActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setRequestedOrientation(Landroid/app/Activity;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->setRequestedOrientation(Landroid/app/Activity;)V"
         )
     }
 }

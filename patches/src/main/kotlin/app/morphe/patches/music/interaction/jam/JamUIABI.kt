@@ -7,21 +7,14 @@
 
 package app.morphe.patches.music.interaction.jam
 
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
+import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.music.misc.playservice.is_9_35_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_43_or_greater
-import app.morphe.util.findInstructionIndicesReversed
-import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
-import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -131,11 +124,11 @@ internal data class PlaybackIconAbi(
 internal fun resolveJamUiAbi(queue: JamQueueAbi): JamUiAbi {
     val clock = resolveClock()
     val palette = resolvePalette()
-    val playback = resolvePlayback()
+    val playback = resolvePlayback(queue.command)
     val currentItem = resolveCurrentItem()
     val artwork = resolveArtwork()
-    val nowPlaying = resolveNowPlaying(currentItem, queue.item)
-    val queueRow = resolveQueueRow(queue.item, nowPlaying.menuEntry)
+    val nowPlaying = resolveNowPlaying()
+    val queueRow = resolveQueueRow()
     val buttons = resolveButtons()
     return JamUiAbi(
         clock,
@@ -154,52 +147,37 @@ internal fun resolveJamUiAbi(queue: JamQueueAbi): JamUiAbi {
 private fun resolveClock(): ClockAbi {
     val mediaState = MediaSessionStateFingerprint.originalMethod
     val timeBar = PlaybackTimeBarFingerprint.originalClassDef
-    val setModel = clockModelSetterFingerprint(timeBar.type)
-        .matchAll().singleOrNull { match ->
-            clockModelTimestampFingerprint(match.originalMethod.parameterTypes[0].toString())
-                .matchAllOrNull()
-                .orEmpty()
-                .size >= 3
-        }
-        ?.originalMethod ?: error("Missing or ambiguous Jam clock model setter")
-    val timeBase = classDefBy(setModel.definingClass)
-    val dragging = clockDraggingFingerprint(timeBase.type).originalMethod
-    val model = classDefBy(setModel.parameters().single())
-    val modelMatch = clockMutableModelFingerprint(model.type).match()
-    val concrete = modelMatch.originalClassDef to modelMatch.originalMethod
-    val setter = concrete.second
-    val writes = setter.findInstructionIndicesReversedOrThrow(
-        fieldAccess(definingClass = concrete.first.type, type = "J", opcode = Opcode.IPUT_WIDE)
-    )
+    val timeBase = classDefBy(timeBar.superclass ?: error("Jam clock time bar has no base view"))
+    val setModel = ClockModelSetterFingerprint.originalMethod
+    val dragging = ClockDraggingFingerprint.originalMethod
+    val model = classDefBy(setModel.parameterTypes.single().toString())
+    val modelMatch = ClockMutableModelFingerprint.match()
+    val concreteType = modelMatch.originalClassDef.type
+    val setter = modelMatch.originalMethod
 
-    fun timestamp(parameterRegister: Int): FieldReference {
-        val write = writes.singleOrNull {
-            setter.getInstruction<TwoRegisterInstruction>(it).registerA ==
-                    setter.p0Register + parameterRegister
-        } ?: error(
-            "Missing or ambiguous â€“ Jam clock timestamp parameter p$parameterRegister"
+    // Each timestamp write stores one wide parameter of the (JJJJ)V setter.
+    fun timestamp(parameterRegister: Int): FieldReference =
+        modelMatch.instructionMatches.singleOrNull {
+            it.instruction.registersUsed[0] == setter.p0Register + parameterRegister
+        }?.fieldReference ?: error(
+            "Missing or ambiguous Jam clock timestamp parameter p$parameterRegister"
         )
-        return requireNotNull(setter.getInstruction(write).getReference<FieldReference>())
-    }
 
-    val colorBinding = clockOverrideColorsFingerprint(timeBar.type, model.type).match()
+    val colorBinding = ClockOverrideColorsFingerprint.match()
     val overrideColors =
         listOf(2, 4).map { index ->
             val accessor =
                 colorBinding.instructionMatches[index].methodReference
-            clockModelFieldFingerprint(concrete.first.type, accessor)
+            clockModelFieldFingerprint(concreteType, accessor)
                 .instructionMatches[0]
                 .fieldReference
         }
     require(overrideColors.distinct().size == 2) {
         "Jam clock override colors must be distinct fields"
     }
-    val activeGetter =
-        clockLabelEnabledFingerprint(timeBar.type, model.type, dragging)
-            .instructionMatches[0]
-            .methodReference
+    val activeGetter = ClockLabelEnabledFingerprint.instructionMatches[0].methodReference
     val active =
-        clockModelFieldFingerprint(concrete.first.type, activeGetter)
+        clockModelFieldFingerprint(concreteType, activeGetter)
             .instructionMatches[0]
             .fieldReference
     val seek = resolveSeek(timeBar)
@@ -210,7 +188,7 @@ private fun resolveClock(): ClockAbi {
         setModel,
         dragging,
         model.type,
-        concrete.first.type,
+        concreteType,
         timestamp(1),
         timestamp(5),
         timestamp(7),
@@ -220,9 +198,10 @@ private fun resolveClock(): ClockAbi {
     )
 }
 
+@Suppress("unused")
 private fun resolveSeek(timeBar: ClassDef): MethodReference {
     val controls =
-        timeBarOwnerFingerprint(timeBar.type)
+        TimeBarOwnerFingerprint
             .matchAll()
             .map { it.originalClassDef }
             .distinctBy { it.type }
@@ -230,14 +209,7 @@ private fun resolveSeek(timeBar: ClassDef): MethodReference {
     require(controlInterfaces.isNotEmpty()) {
         "Unable to resolve Jam playback-control listener interfaces"
     }
-    return SeekForwarderFingerprint
-        .matchAll().singleOrNull { match ->
-            val owner = match.originalClassDef
-            owner.fields.any { it.type in controlInterfaces } ||
-                    seekForwarderConstructorFingerprint(owner.type, controlInterfaces)
-                        .matchAllOrNull(owner) != null
-        }
-        ?.originalMethod ?: error("Missing or ambiguous Jam seek forwarder")
+    return seekForwarderFingerprint(controlInterfaces).originalMethod
 }
 
 private fun resolvePalette(): PaletteAbi {
@@ -245,17 +217,17 @@ private fun resolvePalette(): PaletteAbi {
     val source = match.originalClassDef
     val publish = match.instructionMatches[0].methodReference
     val local = match.instructionMatches[1].methodReference
-    val extract = paletteExtractorFingerprint(local.parameterTypes[0].toString()).originalMethod
+    val extract = PaletteExtractorFingerprint.originalMethod
     val extractor =
         if (is_9_43_or_greater) {
             null
         } else {
             source.fields.singleOrNull { it.type == extract.definingClass }
-                ?: error("Missing or ambiguous â€“ Jam palette extractor field")
+                ?: error("Missing or ambiguous Jam palette extractor field")
         }
     val publisher =
         source.fields.singleOrNull { it.type == publish.definingClass }
-            ?: error("Missing or ambiguous â€“ Jam palette publisher field")
+            ?: error("Missing or ambiguous Jam palette publisher field")
     return PaletteAbi(
         source.type,
         match.originalMethod,
@@ -267,24 +239,13 @@ private fun resolvePalette(): PaletteAbi {
     )
 }
 
-private fun resolvePlayback(): PlaybackAbi {
-    val anchor = AccountScopedCommandRouterFingerprint.match()
-    val outer = anchor.originalClassDef
-    val peer = classDefBy(anchor.originalMethod.returnType)
-    val dispatchMatch = accountRouterDispatchFingerprint(outer.type).match()
-    val outerDispatch = dispatchMatch.originalMethod
-    val forwarder =
-        dispatchMatch.instructionMatches[0].methodReference
-    require(forwarder.parameterTypes == outerDispatch.parameterTypes) {
-        "Jam router changes endpoint parameters"
-    }
-    val peerDispatch =
-        accountPeerDispatchFingerprint(peer.type, forwarder).originalMethod
-    val command = resolveProto(outerDispatch.parameters()[0], "account command-router endpoint")
-    fun router(owner: ClassDef, dispatch: Method): PlaybackRouterAbi {
-        return PlaybackRouterAbi(owner.type, dispatch)
-    }
-    return PlaybackAbi(command, listOf(router(outer, outerDispatch), router(peer, peerDispatch)))
+private fun resolvePlayback(command: ProtoAbi): PlaybackAbi {
+    // The fragment router and the peer router it resolves both dispatch the command.
+    val routers =
+        listOf(AccountRouterDispatchFingerprint, AccountPeerDispatchFingerprint).map {
+            PlaybackRouterAbi(it.originalClassDef.type, it.originalMethod)
+        }
+    return PlaybackAbi(command, routers)
 }
 
 private fun resolveCurrentItem(): CurrentItemAbi {
@@ -296,34 +257,34 @@ private fun resolveCurrentItem(): CurrentItemAbi {
     return CurrentItemAbi(accessor.definingClass, accessor)
 }
 
-private fun resolveNowPlaying(
-    current: CurrentItemAbi,
-    item: QueueItemAbi,
-): NowPlayingAbi {
-    val watchPage = WatchPageStateFingerprint.originalClassDef
-    val menuMatch = nowPlayingMenuEntryFingerprint(
-        watchPage.type, current.type, current.accessor
-    ).match()
-    val menuEntry = menuMatch.originalMethod
-    val presenterMatch = nowPlayingRefreshFingerprint(current.accessor).match()
+private fun resolveNowPlaying(): NowPlayingAbi {
+    val menuEntry = NowPlayingMenuEntryFingerprint.originalMethod
+    val presenterMatch = NowPlayingRefreshFingerprint.match()
     val presenter =
         NowPlayingPresenterAbi(presenterMatch.originalClassDef.type, presenterMatch.originalMethod)
-    val bindings = queueBindingFingerprint(item.videoId.definingClass).matchAll()
-        .mapNotNull { match ->
-            val candidate = match.originalClassDef
-            val entry = match.originalMethod
-            run {
-                val lookup =
-                    match.instructionMatches[0].methodReference
-                val ownerTypes = interfaceClosure(candidate.type)
-                val refresh =
-                    queuePresenterRefreshFingerprint(ownerTypes, candidate.methods)
-                        .matchAll(0..1)
-                        .singleOrNull()
-                        ?.originalMethod ?: return@mapNotNull null
-                QueueBindingAbi(candidate.type, entry, lookup, refresh)
-            }
-        }
+    val candidates = QueueBindingFingerprint.matchAll()
+    val adapterType =
+        candidates.map { it.originalClassDef.superclass }.distinct().singleOrNull()
+            ?: error("Jam queue item binders do not share one adapter base class")
+    // Only the now-playing queue binder refreshes its adapter when its item limit changes.
+    val refreshes =
+        queueBindingRefreshFingerprint(
+                candidates.map { it.originalClassDef.type }.toSet(),
+                adapterType,
+            )
+            .matchAll()
+            .groupBy { it.originalClassDef.type }
+    val bindings = candidates.mapNotNull { candidate ->
+        val type = candidate.originalClassDef.type
+        val refresh = refreshes[type] ?: return@mapNotNull null
+        QueueBindingAbi(
+            type,
+            candidate.originalMethod,
+            candidate.instructionMatches[0].methodReference,
+            refresh.singleOrNull()?.instructionMatches?.get(0)?.methodReference
+                ?: error("Ambiguous Jam queue binding refresh in $type"),
+        )
+    }
     require(bindings.isNotEmpty()) { "Unable to resolve Jam queue item binding presenters" }
     return NowPlayingAbi(presenter, menuEntry, bindings)
 }
@@ -334,106 +295,48 @@ private fun resolveArtwork(): ArtworkAbi {
     return ArtworkAbi(match.originalClassDef.type, match.originalMethod, image)
 }
 
-private fun resolveQueueRow(
-    item: QueueItemAbi,
-    nowPlayingEntry: MethodReference,
-): QueueRowAbi {
-    val menuMatch = nowPlayingMenuDispatchFingerprint(nowPlayingEntry).match()
-    val nowPlayingMethod = menuMatch.originalMethod
-    val menuDispatch = menuMatch.instructionMatches[0].methodReference
-    val itemTypes = (listOf(item.type) + item.implementations.map { it.type }).distinct()
-    val candidates =
-        itemTypes
-            .flatMap { itemType -> queueRowBindingFingerprint(itemType).matchAllOrNull().orEmpty() }
-            .mapNotNull { match ->
-                val row = match.originalClassDef
-                val bind = match.originalMethod
-                val itemField = match.instructionMatches[0].fieldReference
-                val root =
-                    queueRowRootFingerprint(row.type).matchAll(0..1).singleOrNull()?.originalMethod
-                        ?: return@mapNotNull null
-                val click =
-                    queueRowLongClickFingerprint(row.type)
-                        .matchAll(0..1)
-                        .singleOrNull()
-                        ?.originalMethod ?: return@mapNotNull null
-                val menuAccessor = queueMenuAccessorFingerprint(
-                    item.metadataType,
-                    menuDispatch.parameterTypes[0].toString(),
-                ).originalMethod
-                val menuPayload =
-                    nowPlayingMethod
-                        .findInstructionIndicesReversed(
-                            methodCall(
-                                parameters = emptyList(),
-                                returnType = menuAccessor.returnType,
-                            )
-                        )
-                        .map {
-                            nowPlayingMethod.getInstruction(it).getReference<MethodReference>()!!
-                        }
-                        .filter { method ->
-                            method.parameters().isEmpty() &&
-                                method.returnType == menuAccessor.returnType &&
-                                classDefByOrNull(method.definingClass)?.let {
-                                    AccessFlags.INTERFACE.isSet(it.accessFlags)
-                                } == true &&
-                                item.implementations.all { implementation ->
-                                    implementsType(implementation.type, method.definingClass)
-                                }
-                        }
-                        .distinctBy { it.toString() }
-                        .map { QueueItemMenuPayloadAbi(it.definingClass) }
-                        .also { require(it.size <= 1) { "Ambiguous Jam queue menu payload: $it" } }
-                        .singleOrNull() ?: return@mapNotNull null
-                val presenter =
-                    row.fields
-                        .filter { it.type == menuDispatch.definingClass }
-                        .also {
-                            require(it.size <= 1) { "Ambiguous Jam row presenter in ${row.type}" }
-                        }
-                        .singleOrNull() ?: return@mapNotNull null
-                val context =
-                    row.fields
-                        .filter { it.type == menuDispatch.parameters()[3] }
-                        .also {
-                            require(it.size <= 1) { "Ambiguous Jam row context in ${row.type}" }
-                        }
-                        .singleOrNull() ?: return@mapNotNull null
-                QueueRowAbi(
-                    row.type,
-                    itemField,
-                    root,
-                    bind,
-                    click,
-                    menuAccessor,
-                    presenter,
-                    context,
-                    menuPayload,
-                    menuDispatch,
-                )
-            }
-            .distinctBy { it.type to it.bind.toString() }
-    return candidates.singleOrNull()
-        ?: error("Missing or ambiguous â€“ Jam queue row and menu presenter")
+private fun resolveQueueRow(): QueueRowAbi {
+    val menuDispatch = NowPlayingMenuEntryFingerprint.instructionMatches[4].methodReference
+    val rowMatch = QueueRowBindingFingerprint.match()
+    val row = rowMatch.originalClassDef
+    val menuAccessor = QueueMenuAccessorFingerprint.originalMethod
+    val presenter =
+        row.fields.singleOrNull { it.type == menuDispatch.definingClass }
+            ?: error("Missing or ambiguous Jam row menu presenter in ${row.type}")
+    val context =
+        row.fields.singleOrNull { it.type == menuDispatch.parameters()[3] }
+            ?: error("Missing or ambiguous Jam row menu context in ${row.type}")
+    return QueueRowAbi(
+        row.type,
+        rowMatch.instructionMatches[0].fieldReference,
+        QueueRowRootFingerprint.originalMethod,
+        rowMatch.originalMethod,
+        QueueRowLongClickFingerprint.originalMethod,
+        menuAccessor,
+        presenter,
+        context,
+        // The metadata contract declares the menu accessor, so it is the menu payload.
+        QueueItemMenuPayloadAbi(menuAccessor.definingClass),
+        menuDispatch,
+    )
 }
 
 private fun resolveButtons(): List<ButtonAbi> {
-    val controls = PlaybackControlViewsFingerprint.originalClassDef
-    val presenter = PlayerMetadataViewsFingerprint.originalClassDef
-    return (PlaybackControlsClickFingerprint.matchAll() +
-            playbackButtonClickFingerprint(controls.type).matchAll() +
-            playbackButtonClickFingerprint(presenter.type).matchAll())
+    // 9.35+ merges the click listeners, which then store their target as Object and cast it.
+    val wrappers =
+        if (is_9_35_or_greater) {
+            listOf(PlaybackControlsCastClickFingerprint, PlayerMetadataCastClickFingerprint)
+        } else {
+            listOf(PlaybackControlsFieldClickFingerprint, PlayerMetadataFieldClickFingerprint)
+        }
+    return (PlaybackControlsClickFingerprint.matchAll() + wrappers.flatMap { it.matchAll() })
         .map { match -> ButtonAbi(match.originalClassDef.type, match.originalMethod) }
         .distinctBy { it.type }
 }
 
 private fun resolvePlaybackIcon(): PlaybackIconAbi {
-    val controls = PlaybackControlViewsFingerprint.originalClassDef
-    val render = playbackIconFingerprint(controls.fields.map { it.type }.toSet()).match()
-    val constructor = playbackIconModelConstructorFingerprint(
-        render.originalMethod.parameterTypes.single().toString()
-    ).originalMethod
+    val render = PlaybackIconFingerprint.match()
+    val constructor = PlaybackIconModelConstructorFingerprint.originalMethod
     val stateType = constructor.parameterTypes[0].toString()
     require(AccessFlags.ENUM.isSet(classDefBy(stateType).accessFlags)) {
         "Jam playback icon state must be an enum"
@@ -441,16 +344,12 @@ private fun resolvePlaybackIcon(): PlaybackIconAbi {
     val view =
         render.originalClassDef.fields.singleOrNull { it.type == "Landroid/widget/ImageView;" }
             ?: error("Missing or ambiguous Jam playback icon view")
-    fun state(name: String) =
-        playbackIconStateFingerprint(stateType, name)
-            .instructionMatches[1]
-            .fieldReference
     return PlaybackIconAbi(
         render.originalMethod,
         view,
         constructor,
-        state("PLAYING"),
-        state("PAUSED"),
+        PlaybackIconPlayingStateFingerprint.instructionMatches[1].fieldReference,
+        PlaybackIconPausedStateFingerprint.instructionMatches[1].fieldReference,
     )
 }
 
@@ -465,42 +364,29 @@ private fun implementedInterfaces(type: String): Set<String> {
     return interfaces
 }
 
-private fun Method.parameters(): List<String> = parameterTypes.map { it.toString() }
-
 private fun MethodReference.parameters(): List<String> = parameterTypes.map { it.toString() }
 
 private fun resolveAutoplayUi(queue: JamQueueAbi): AutoplayUiAbi {
-    val owner = autoplaySectionOwnerFingerprint(
-        queue.managerType, queue.displays.autoplay.type
-    ).originalClassDef
-    val refresh = autoplaySectionRefreshFingerprint(owner.type).match()
+    val lanes = AutoplaySectionOwnerFingerprint.instructionMatches[0].methodReference
+    require(lanes.returnType == queue.displays.autoplay.type) {
+        "Unable to confirm Jam autoplay section lane adapter"
+    }
+    val refresh = AutoplaySectionRefreshFingerprint.match()
     val visibilityCheck = refresh.instructionMatches[1].index
     val setLimitMatch = refresh.instructionMatches[2]
     val setLimit = setLimitMatch.methodReference
-    val method = refresh.originalMethod
-    val limiter = method.findInstructionIndicesReversedOrThrow(
-        fieldAccess(
-            definingClass = owner.type,
-            type = setLimit.definingClass,
-            opcode = Opcode.IGET_OBJECT,
-        )
-    ).map { method.getInstruction(it).getReference<FieldReference>()!! }
-        .distinct()
-        .singleOrNull() ?: error("Missing or ambiguous Jam autoplay display limiter")
-    val clear = refresh.instructionMatches[3]
-    val headerInstruction = method.getInstruction(clear.index - 1)
-    val header =
-        headerInstruction.getReference<FieldReference>()
-            ?: error("Missing Jam autoplay header field")
-    check(headerInstruction.opcode == Opcode.IGET_OBJECT && header.definingClass == owner.type) {
-        "Unexpected Jam autoplay header access"
+    val limiter = refresh.instructionMatches[3].fieldReference
+    val clear = refresh.instructionMatches[4].methodReference
+    val header = refresh.instructionMatches[5].fieldReference
+    require(limiter.type == setLimit.definingClass) {
+        "Unable to confirm Jam autoplay display limiter"
     }
     return AutoplayUiAbi(
-        method,
+        refresh.originalMethod,
         limiter,
         setLimit,
         header,
-        clear.methodReference,
+        clear,
         visibilityCheck,
         setLimitMatch.index,
     )

@@ -107,19 +107,18 @@ public final class AiSListSubmitDialog {
 
     private static void showConfirmDialog(String videoId, String handle, String username) {
         Activity activity = Utils.getActivity();
-        if (activity == null) {
+        // Finding the channel takes time, and the activity can be closed meanwhile.
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
 
-        CustomDialog dialog = new CustomDialog.Builder(activity)
+        new CustomDialog.Builder(activity)
                 .setTitle(str("morphe_aislist_submit_title"))
                 .setMessage(BulletPointPreference.formatIntoBulletPoints(
                         str("morphe_aislist_submit_dialog_message", handle)))
                 .setOkButton(str("morphe_aislist_submit_dialog_confirm"), () -> submit(videoId, handle, username))
                 .setCancelButton()
-                .build();
-
-        Utils.showDialog(activity, dialog.getDialog(), false, null);
+                .show();
     }
 
     private static void submit(String videoId, String handle, String username) {

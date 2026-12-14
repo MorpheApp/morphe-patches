@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import com.google.protobuf.MessageLite;
 
 import java.util.ArrayList;
@@ -49,7 +51,7 @@ public final class HistoryNavigation {
             String kind = NavigationProto.kind(data);
             kinds.put(nativeItem, kind);
             if (kind.equals("home")) {
-                String title = UiText.get("morphe_series_tracker_ui_series");
+                String title = str("morphe_series_tracker_ui_series");
                 // A language/theme change can recreate the Activity without restarting the process.
                 if (series == null || !title.equals(seriesTitle) || !Arrays.equals(home, data)) {
                     Object replacement = buildNative(NavigationProto.series(data, title));

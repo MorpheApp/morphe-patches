@@ -58,8 +58,7 @@ internal fun navigationIntentHook(
         method.addInstructions(
             0,
             """
-                move-object/from16 t0, p1
-                iget-object t0, t0, $enumField
+                iget-object t0, p1, $enumField
                 invoke-static { t0 }, $extensionClass->$extensionMethod(Ljava/lang/Enum;)Z
                 move-result t0
                 if-eqz t0, :continue

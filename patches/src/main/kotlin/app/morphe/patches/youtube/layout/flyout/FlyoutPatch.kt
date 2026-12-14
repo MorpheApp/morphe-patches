@@ -109,7 +109,7 @@ val flyoutPatch = patch(
 
         FeedFlyoutBufferObjectFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p2 .. p2 }, $EXTENSION_UTILS_CLASS->" +
+            "invoke-static { p2 }, $EXTENSION_UTILS_CLASS->" +
                     "extractFlyoutIdFromMap(Ljava/util/Map;)V"
         )
 

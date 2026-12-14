@@ -26,4 +26,13 @@ public class NiconicoCommentsOverlayViewTest {
         assertEquals(0.5f, NiconicoCommentsOverlayView.getPictureInPictureScale(324, 1080, 20), 0.001f);
         assertEquals(10f / 12, NiconicoCommentsOverlayView.getPictureInPictureScale(648, 1080, 12), 0.001f);
     }
+
+    @Test
+    public void choosesContrastingStrokeColor() {
+        assertEquals(0xFF000000, NiconicoCommentsOverlayView.strokeColorFor(0xFFFFFFFF));
+        assertEquals(0xFF000000, NiconicoCommentsOverlayView.strokeColorFor(0xFFFFEE00));
+        assertEquals(0xFF000000, NiconicoCommentsOverlayView.strokeColorFor(0xFF2BA640));
+        assertEquals(0xFFFFFFFF, NiconicoCommentsOverlayView.strokeColorFor(0xFF000000));
+        assertEquals(0xFFFFFFFF, NiconicoCommentsOverlayView.strokeColorFor(0xFF000040));
+    }
 }

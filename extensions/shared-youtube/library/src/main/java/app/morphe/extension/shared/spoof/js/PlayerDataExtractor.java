@@ -2,7 +2,6 @@ package app.morphe.extension.shared.spoof.js;
 
 import android.util.Pair;
 
-import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -56,7 +55,6 @@ public class PlayerDataExtractor {
         return new Pair<>(nProcessed, sProcessed);
     }
 
-    @NonNull
     @SuppressWarnings("ExtractMethodRecommender")
     private static List<JsChallengeRequest> getJsChallengeRequests(List<String> nParams, List<String> sParams) {
         JsChallengeRequest nRequest = null;

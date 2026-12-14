@@ -25,6 +25,7 @@ import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringRef;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -82,7 +83,7 @@ public class SeekBarPreference extends Preference {
             Logger.printException(() -> "No seek bar range registered for: " + setting.key);
             return value;
         }
-        return Math.max(config.min(), Math.min(config.max(), value));
+        return Utils.clamp(value, config.min(), config.max());
     }
 
     public SeekBarPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
@@ -165,7 +166,7 @@ public class SeekBarPreference extends Preference {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
 
-        // SeekBar row: min label — [value label + seekbar] — max label, all bottom-aligned.
+        // SeekBar row: min label - [value label + seekbar] - max label, all bottom-aligned.
         LinearLayout seekRow = new LinearLayout(context);
         seekRow.setOrientation(LinearLayout.HORIZONTAL);
         seekRow.setGravity(Gravity.BOTTOM);
@@ -241,7 +242,7 @@ public class SeekBarPreference extends Preference {
     }
 
     public static int valueToProgress(SeekBarConfig config, int value) {
-        return (Math.max(config.min, Math.min(config.max, value)) - config.min) / config.step;
+        return (Utils.clamp(value, config.min, config.max) - config.min) / config.step;
     }
 
     public static int progressToValue(SeekBarConfig config, int progress) {

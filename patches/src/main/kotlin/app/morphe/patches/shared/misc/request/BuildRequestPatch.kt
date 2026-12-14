@@ -41,27 +41,34 @@ internal val buildRequestPatch = patch(
 /**
  * @param hookHeader If the hook returns the headers to send.
  * @param includeBody If the hook is also given the body of the request, which is null if it has none.
- * @param first If the hook is called before the hooks added before it, so they are given the headers it returns.
+ * @param hookBody If the hook returns the request body bytes to send.
+ * @param first If the hook is called before the hooks added before it, so they are given the values it returns.
  */
 internal fun hookBuildRequest(
     descriptor: String,
     hookHeader: Boolean = false,
     includeBody: Boolean = false,
+    hookBody: Boolean = false,
     first: Boolean = false
 ) {
-    val registers = if (includeBody) "v$urlRegister, v$mapRegister, v$bodyRegister" else "v$urlRegister, v$mapRegister"
-    val parameters = if (includeBody) "Ljava/lang/String;Ljava/util/Map;[B" else "Ljava/lang/String;Ljava/util/Map;"
+    require(!(hookHeader && hookBody)) { "hookHeader and hookBody cannot both be true" }
+    val withBody = includeBody || hookBody
+    val registers = if (withBody) "v$urlRegister, v$mapRegister, v$bodyRegister" else "v$urlRegister, v$mapRegister"
+    val parameters = if (withBody) "Ljava/lang/String;Ljava/util/Map;[B" else "Ljava/lang/String;Ljava/util/Map;"
 
     buildRequestMethod.get()!!.addInstructions(
         if (first) firstBuilderIndex else builderIndex,
-        if (hookHeader) {
-            """
+        when {
+            hookHeader -> """
                 invoke-static { $registers }, $descriptor($parameters)Ljava/util/Map;
                 move-result-object v$mapRegister
             """
-        } else {
-            "invoke-static { $registers }, $descriptor($parameters)V"
+            hookBody -> """
+                invoke-static { $registers }, $descriptor($parameters)[B
+                move-result-object v$bodyRegister
+            """
+            else -> "invoke-static { $registers }, $descriptor($parameters)V"
         }
     )
-    builderIndex += if (hookHeader) 2 else 1
+    builderIndex += if (hookHeader || hookBody) 2 else 1
 }

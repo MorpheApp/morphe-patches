@@ -2,7 +2,6 @@ package app.morphe.extension.shared.sponsorblock.objects;
 
 import static app.morphe.extension.shared.StringRef.sf;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Objects;
@@ -19,13 +18,11 @@ public enum CategoryBehaviour {
     IGNORE("ignore", -1, false, sf("morphe_sb_skip_ignore"));
 
     /** Morphe specific value. */
-    @NonNull
     public final String morpheKeyValue;
     /** Desktop specific value. */
     public final int desktopKeyValue;
     /** If the segment should skip automatically. */
     public final boolean skipAutomatically;
-    @NonNull
     public final StringRef description;
 
     CategoryBehaviour(String morpheKeyValue, int desktopKeyValue, boolean skipAutomatically, StringRef description) {
@@ -36,7 +33,7 @@ public enum CategoryBehaviour {
     }
 
     @Nullable
-    public static CategoryBehaviour byMorpheKeyValue(@NonNull String keyValue) {
+    public static CategoryBehaviour byMorpheKeyValue(String keyValue) {
         for (CategoryBehaviour behaviour : values()){
             if (behaviour.morpheKeyValue.equals(keyValue)) {
                 return behaviour;

@@ -13,9 +13,6 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import androidx.annotation.Nullable;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
@@ -24,7 +21,6 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.Locale;
@@ -37,7 +33,6 @@ import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.CacheBucket
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.CacheStats;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -156,13 +151,7 @@ public class LyricsClearCachePreference extends Preference {
             final CardViews totalCard = addTotalCard(context, cardsContainer,
                     str("morphe_music_lyrics_cache_total_category_title"));
 
-            final ScrollView scrollView = new ScrollView(context);
-            scrollView.setVerticalScrollBarEnabled(false);
-            scrollView.setOverScrollMode(ScrollView.OVER_SCROLL_NEVER);
-            scrollView.addView(cardsContainer);
-            LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f);
-            customDialog.addContent(scrollView, scrollParams);
+            customDialog.addScrollableContent(cardsContainer);
 
             final Button clearAllBtn = customDialog.getNeutralButton();
 
@@ -315,14 +304,11 @@ public class LyricsClearCachePreference extends Preference {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(Dim.dp16, Dim.dp12, Dim.dp12, Dim.dp12);
-        card.setBackground(roundedSurface(ThemeUtils.getEditTextBackground(), Dim.dp(14),
-                withAlpha(ThemeUtils.getDialogTextColor(), 0x1A)));
-        card.setClipToOutline(true);
+        CustomDialog.styleCard(card);
 
         LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cardParams.bottomMargin = Dim.dp(10);
+        cardParams.bottomMargin = Dim.dp8;
         parent.addView(card, cardParams);
 
         LinearLayout textCol = new LinearLayout(context);
@@ -332,31 +318,16 @@ public class LyricsClearCachePreference extends Preference {
         textParams.setMarginEnd(Dim.dp12);
         card.addView(textCol, textParams);
 
-        TextView titleView = new TextView(context);
-        titleView.setText(title);
-        titleView.setTextSize(15);
-        titleView.setTypeface(Typeface.DEFAULT_BOLD);
-        titleView.setTextColor(ThemeUtils.getDialogTitleColor());
-        textCol.addView(titleView);
+        textCol.addView(CustomDialog.createBoldText(context, title, 14));
 
-        TextView summaryView = new TextView(context);
-        summaryView.setTextSize(13);
-        summaryView.setTextColor(withAlpha(ThemeUtils.getDialogTextColor(), 0xBF));
+        TextView summaryView = CustomDialog.createSecondaryText(context, "", 12);
         LinearLayout.LayoutParams summaryParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         summaryParams.topMargin = Dim.dp(2);
         textCol.addView(summaryView, summaryParams);
 
-        Button clearBtn;
-        clearBtn = CustomDialog.createButton(
-                context, str("morphe_settings_clear"),
-                null);
-        clearBtn.setTextSize(13);
-        clearBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        clearBtn.setPadding(Dim.dp16, Dim.dp(6), Dim.dp16, Dim.dp(6));
-        LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, Dim.dp(34));
-        card.addView(clearBtn, btnParams);
+        Button clearBtn = CustomDialog.createButton(context, str("morphe_settings_clear"), null);
+        card.addView(clearBtn);
 
         return new CardViews(summaryView, clearBtn);
     }
@@ -364,27 +335,15 @@ public class LyricsClearCachePreference extends Preference {
     private static CardViews addTotalCard(Context context, LinearLayout parent, String title) {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(Dim.dp16, Dim.dp12, Dim.dp16, Dim.dp12);
-        card.setBackground(roundedSurface(
-                withAlpha(ThemeUtils.getEditTextBackground(), 0xB0), Dim.dp(14),
-                withAlpha(ThemeUtils.getDialogTextColor(), 0x26)));
-        card.setClipToOutline(true);
+        CustomDialog.styleCard(card);
 
         LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cardParams.topMargin = Dim.dp(2);
         parent.addView(card, cardParams);
 
-        TextView titleView = new TextView(context);
-        titleView.setText(title);
-        titleView.setTextSize(14);
-        titleView.setTypeface(Typeface.DEFAULT_BOLD);
-        titleView.setTextColor(ThemeUtils.getDialogTitleColor());
-        card.addView(titleView);
+        card.addView(CustomDialog.createBoldText(context, title, 14));
 
-        TextView summaryView = new TextView(context);
-        summaryView.setTextSize(14);
-        summaryView.setTextColor(ThemeUtils.getDialogTextColor());
+        TextView summaryView = CustomDialog.createText(context, "", 14);
         LinearLayout.LayoutParams summaryParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         summaryParams.topMargin = Dim.dp(2);
@@ -411,18 +370,6 @@ public class LyricsClearCachePreference extends Preference {
             card.clearButton.setAlpha(enabled ? 1f : 0.4f);
             card.clearButton.setOnClickListener(v -> onClearClick.run());
         }
-    }
-
-    private static GradientDrawable roundedSurface(int fillColor, int radiusPx, int strokeColor) {
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(fillColor);
-        d.setCornerRadius(radiusPx);
-        d.setStroke(Dim.dp(1), strokeColor);
-        return d;
-    }
-
-    private static int withAlpha(int color, int alpha) {
-        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
     }
 
     /** A byte count formatted to two decimal megabytes. */

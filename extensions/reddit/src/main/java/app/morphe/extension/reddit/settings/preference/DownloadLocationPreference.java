@@ -14,7 +14,6 @@ import android.app.Dialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Environment;
 import android.preference.Preference;
@@ -31,7 +30,6 @@ import android.widget.EditText;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -223,10 +221,8 @@ public final class DownloadLocationPreference extends Preference {
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
 
-        Switch ownLocation = new Switch(context);
-        ownLocation.setText(str("morphe_download_location_own_title"));
-        ownLocation.setTextColor(ThemeUtils.getAppForegroundColor());
-        ownLocation.setChecked(account != null && DownloadLocationPatch.isAccountEnabled(account));
+        Switch ownLocation = CustomDialog.createSwitch(context, str("morphe_download_location_own_title"),
+                account != null && DownloadLocationPatch.isAccountEnabled(account));
         if (account != null) {
             content.addView(ownLocation);
         }
@@ -427,10 +423,7 @@ public final class DownloadLocationPreference extends Preference {
                 .build();
         locationDialog[0] = customDialog.getDialog();
 
-        ScrollView scrollView = new ScrollView(context);
-        scrollView.addView(content);
-        customDialog.addContent(scrollView,
-                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
+        customDialog.addScrollableContent(content);
 
         customDialog.getDialog().setOnDismissListener(dialog -> {
             if (pendingFolderPick.get() == onFolderPicked) {
@@ -510,10 +503,7 @@ public final class DownloadLocationPreference extends Preference {
      * Uses the style of the OK button for the selected chip.
      */
     private static void setChipSelected(TextView chip, boolean selected) {
-        chip.setBackground(CustomDialog.createRoundedBackground(20, selected
-                ? ThemeUtils.getOkButtonBackgroundColor()
-                : ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
-        chip.setTextColor(Utils.isDarkModeEnabled() == selected ? Color.BLACK : Color.WHITE);
+        CustomDialog.setButtonColors(chip, selected);
     }
 
     private static void setEnabledRecursive(View view, boolean enabled) {

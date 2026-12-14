@@ -34,7 +34,6 @@ import android.support.v4.media.MediaDescriptionCompat;
 import android.util.Base64;
 
 import androidx.annotation.GuardedBy;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.common.util.concurrent.ListenableFuture;
@@ -293,7 +292,6 @@ public final class AndroidAutoPatch {
     // Return collected playlists when this timeout expires.
     private static final int PLAYLIST_TIMEOUT_MS = 30_000;
     private static final int LIBRARY_REFRESH_DELAY_MS = 5_000;
-    static final long DEADLINE_MS = 8_000;
 
     private static final int MAX_COMMAND_BYTES = 16 * 1024;
     static final int MAX_MEDIA_ID_LENGTH = 24 * 1024;
@@ -342,7 +340,6 @@ public final class AndroidAutoPatch {
                     Uri.parse(artworkUri()), extras, null), MediaBrowserCompat.MediaItem.FLAG_BROWSABLE);
         }
 
-        @NonNull
         private Bundle createExtras() {
             Bundle extras = new Bundle();
             boolean uploads = this == UPLOADED_ALBUMS || this == UPLOADED_SONGS || this == UPLOADED_ARTISTS;
@@ -1293,7 +1290,8 @@ public final class AndroidAutoPatch {
         final AtomicBoolean finished = new AtomicBoolean();
         @Nullable
         volatile ListenableFuture<?> pending;
-        final Runnable timeout = this::timedOut;
+        // YTM may answer a browse request from what it has stored, so the lack of a network does not end it.
+        final AndroidAutoDeadline deadline = new AndroidAutoDeadline(false, this::timedOut);
 
         Load(BrowseRequest request) {
             this.request = request;
@@ -1302,7 +1300,7 @@ public final class AndroidAutoPatch {
         }
 
         final void start() {
-            mainHandler.postDelayed(timeout, DEADLINE_MS);
+            deadline.start();
             BACKGROUND_EXECUTOR.execute(() -> {
                 try { load(); }
                 catch (Exception ex) {
@@ -1333,7 +1331,9 @@ public final class AndroidAutoPatch {
                 future.addListener(() -> {
                     if (finished.get()) return;
                     try {
-                        receive.accept(BrowseResponse.parseFrom(future.get().patch_getResponse().toByteArray()));
+                        var response = BrowseResponse.parseFrom(future.get().patch_getResponse().toByteArray());
+                        deadline.answerArrived();
+                        receive.accept(response);
                     } catch (Exception ex) {
                         Logger.printException(() -> "Could not read Android Auto page", ex);
                         timedOut();
@@ -1347,7 +1347,7 @@ public final class AndroidAutoPatch {
 
         void finish(List<MediaBrowserCompat.MediaItem> items) {
             if (!finished.compareAndSet(false, true)) return;
-            mainHandler.removeCallbacks(timeout);
+            deadline.cancel();
             var future = pending;
             if (future != null) future.cancel(true);
             mainHandler.post(() -> folderDelivery.deliver(loadNumber,

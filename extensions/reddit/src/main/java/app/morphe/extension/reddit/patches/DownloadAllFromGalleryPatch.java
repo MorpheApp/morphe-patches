@@ -243,7 +243,7 @@ public final class DownloadAllFromGalleryPatch {
     }
 
     /**
-     * Saves an item where Reddit saves images, or where the Download location patch saves them.
+     * Saves an item where Reddit saves images, or where DownloadLocationPatch saves them.
      */
     private static void saveItem(ContentResolver resolver, Link post, String url, int itemNumber) throws IOException {
         HttpURLConnection conn = PostMedia.openConnection(url);

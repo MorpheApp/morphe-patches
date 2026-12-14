@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Уключыць SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Аўтаматычна прапускаць спонсараў, уступы, застаўкі і іншыя сегменты</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock — гэта сістэма краудсорсінгу для прапускання раздражальных частак відэа на YouTube</string>
-  <string name="morphe_sb_voting_button_title">Паказваць кнопку галасавання</string>
-  <string name="morphe_sb_voting_button_summary">Дадае кнопку для пазітыўнага або негатыўнага галасавання за сегменты</string>
+  <string name="morphe_sb_player_button_title">Паказваць кнопку SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Дадае ў відэаплеер кнопку для галасавання за сегменты SponsorBlock або дадання новых</string>
   <string name="morphe_sb_square_layout_title">Выкарыстоўваць квадратны макет</string>
   <string name="morphe_sb_square_layout_summary">Выкарыстоўваць квадратныя куты для кнопак і элементаў кіравання SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Выкарыстоўваць кампактную кнопку «Прапусціць»</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Главы</string>
   <string name="morphe_sb_create_segment_category_title">Стварэнне новых сегментаў</string>
-  <string name="morphe_sb_create_new_segment_title">Паказаць кнопку \"Стварыць новы сегмент\"</string>
-  <string name="morphe_sb_create_new_segment_summary">Дадае кнопку ў відэаплеер, якая дазваляе адпраўляць новыя сегменты SponsorBlock</string>
   <string name="morphe_sb_create_new_segment_step_summary">Значэнне перамоткі для кнопак карэкціроўкі часу (у мілісекундах)</string>
   <string name="morphe_sb_guidelines_title">Рэкамендацыі па адпраўцы</string>
   <string name="morphe_sb_guidelines_summary">Рэкамендацыі ўключаюць правілы і парады па стварэнні новых сегментаў</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 Гэта ўключае ваш прыватны ідэнтыфікатар карыстальніка. Будзьце ўважлівыя пры яго перадачы"</string>
   <string name="morphe_sb_settings_import_successful">Налады паспяхова імпартаваны</string>
   <string name="morphe_sb_settings_import_failed">Не ўдалося імпартаваць: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Некаторыя налады не ўдалося імпартаваць:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Не ўдалося экспартаваць: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Вашы налады змяшчаюць прыватны ідэнтыфікатар карыстальніка SponsorBlock.
 
@@ -163,27 +168,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">Выберыце катэгорыю сегмента</string>
   <string name="morphe_sb_new_segment_disabled_category">Катэгорыя адключана ў наладках. Уключыце катэгорыю, каб адправіць сегмент</string>
   <string name="morphe_sb_new_segment_title">Новы сегмент SponsorBlock</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Усталяваць %s як пачатак або канец новага сегмента?</string>
+  <string name="morphe_sb_new_segment_create">Стварыць новы сегмент</string>
+  <string name="morphe_sb_new_segment_rewind">Крок назад</string>
+  <string name="morphe_sb_new_segment_forward">Крок наперад</string>
+  <string name="morphe_sb_new_segment_preview">Папярэдні прагляд сегмента</string>
   <string name="morphe_sb_new_segment_mark_start">Пачатак</string>
   <string name="morphe_sb_new_segment_mark_end">Канец</string>
-  <string name="morphe_sb_new_segment_now">Цяпер</string>
   <string name="morphe_sb_new_segment_time_start">Час пачатку сегмента</string>
   <string name="morphe_sb_new_segment_time_end">Час заканчэння сегмента</string>
-  <string name="morphe_sb_new_segment_confirm_title">Ці правільны час?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Сегмент з
-
-%1$s
-па
-%2$s
-
-(%3$s)
-
-Гатовы адправіць?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Пачатак павінен быць перад канцом</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Спачатку пазначце месца на часавой панэлі</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Прагледзіце сегмент і пераканайцеся, што ён прапускаецца плаўна</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Рэдагаваць час сегмента ўручную</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Вы хочаце зрэдагаваць час пачатку ці канца сегмента?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Пададзены час няправільны</string>
   <string name="morphe_sb_new_segment_highlight_title">Адправіць выдзяленне</string>
   <string name="morphe_sb_new_segment_highlight_content">"Ці правільны час выдзялення?

@@ -115,7 +115,7 @@ val mediaViewerFadePatch = patch(
                 addInstructions(
                     index,
                     """
-                        invoke-static/range { v$alphaRegister .. v$alphaRegister }, $EXTENSION_CLASS->scaleFadeAlpha(F)F
+                        invoke-static { v$alphaRegister }, $EXTENSION_CLASS->scaleFadeAlpha(F)F
                         move-result v$alphaRegister
                     """
                 )

@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">启用 SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">自动跳过赞助内容、片头、片尾及其他片段</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock 是一个众包平台，旨在帮助人们跳过 YouTube 视频中烦人的部分</string>
-  <string name="morphe_sb_voting_button_title">显示投票按钮</string>
-  <string name="morphe_sb_voting_button_summary">添加一个按钮来对 SponsorBlock 片段进行点赞或点踩</string>
+  <string name="morphe_sb_player_button_title">显示 SponsorBlock 按钮</string>
+  <string name="morphe_sb_player_button_summary">在视频播放器中添加一个按钮，用于对 SponsorBlock 片段进行投票或提交新片段</string>
   <string name="morphe_sb_square_layout_title">使用方形控件</string>
   <string name="morphe_sb_square_layout_summary">显示 SponsorBlock 按钮和控件时使用方角</string>
   <string name="morphe_sb_compact_skip_button_title">使用紧凑的跳过按钮</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">章节</string>
   <string name="morphe_sb_create_segment_category_title">创建新片段</string>
-  <string name="morphe_sb_create_new_segment_title">显示“创建新片段”按钮</string>
-  <string name="morphe_sb_create_new_segment_summary">为视频播放器添加一个按钮，允许您提交新的 SponsorBlock 片段</string>
   <string name="morphe_sb_create_new_segment_step_summary">单次快进/倒退改变的时长（以毫秒为单位）</string>
   <string name="morphe_sb_guidelines_title">提交指南</string>
   <string name="morphe_sb_guidelines_summary">指南包含创建新片段的规则和技巧</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 配置中包含您的私人用户 ID。请务必谨慎共享"</string>
   <string name="morphe_sb_settings_import_successful">设置导入成功</string>
   <string name="morphe_sb_settings_import_failed">导入失败：%s</string>
+  <string name="morphe_sb_settings_import_partial">"部分设置无法导入：
+%s"</string>
   <string name="morphe_sb_settings_export_failed">导出失败：%s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"您的设置包含 SponsorBlock 私人用户 ID。
 
@@ -163,27 +168,17 @@ SponsorBlock 私人用户 ID 就和密码一样，绝不应分享"</string>
   <string name="morphe_sb_new_segment_choose_category">选择片段的类别</string>
   <string name="morphe_sb_new_segment_disabled_category">此类别在设置中被禁用。启用此类别以继续提交</string>
   <string name="morphe_sb_new_segment_title">新的 SponsorBlock 片段</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">将 %s 设置为新片段的开始或结束？</string>
+  <string name="morphe_sb_new_segment_create">创建新片段</string>
+  <string name="morphe_sb_new_segment_rewind">后退</string>
+  <string name="morphe_sb_new_segment_forward">前进</string>
+  <string name="morphe_sb_new_segment_preview">预览片段</string>
   <string name="morphe_sb_new_segment_mark_start">开始</string>
   <string name="morphe_sb_new_segment_mark_end">结束</string>
-  <string name="morphe_sb_new_segment_now">现在</string>
   <string name="morphe_sb_new_segment_time_start">片段起始于</string>
   <string name="morphe_sb_new_segment_time_end">片段结束于</string>
-  <string name="morphe_sb_new_segment_confirm_title">时间是否正确？</string>
-  <string name="morphe_sb_new_segment_confirm_content">"片段从
-
-%1$s
-到
-%2$s
-
-(%3$s)
-
-准备好提交了吗？"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">起始点必须在结束点前</string>
   <string name="morphe_sb_new_segment_mark_locations_first">首先在进度条上标记一个时间点</string>
   <string name="morphe_sb_new_segment_preview_segment_first">请先预览片段，以确保片段跳过时过渡自然</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">手动编辑片段时间</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">您想要编辑片段起始或结束点吗？</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">给定的时间无效</string>
   <string name="morphe_sb_new_segment_highlight_title">提交重点</string>
   <string name="morphe_sb_new_segment_highlight_content">"重点所在的时间是否正确？

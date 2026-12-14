@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     https://github.com/ionic-team/ionicons/blob/d1e2c48641fd5f4910ee42a144dc1c84b1a9a4ee/src/svg/play-outline.svg
-    Changes made: Converted to a vector drawable.
+    Changes made: Converted to a vector drawable, moved right to look centered like the app's play icon.
 
     The MIT License (MIT)
 
@@ -31,11 +31,13 @@
     android:viewportWidth="512"
     android:viewportHeight="512">
 
-    <path
-        android:strokeColor="@android:color/white"
-        android:strokeWidth="32"
-        android:strokeLineCap="butt"
-        android:strokeLineJoin="miter"
-        android:strokeMiterLimit="10"
-        android:pathData="M112,111V401c0,17.44,17,28.52,31,20.16l247.9-148.37c12.12-7.25,12.12-26.33,0-33.58L143,90.84C129,82.48,112,93.56,112,111Z" />
+    <group android:translateX="32">
+        <path
+            android:strokeColor="@android:color/white"
+            android:strokeWidth="32"
+            android:strokeLineCap="butt"
+            android:strokeLineJoin="miter"
+            android:strokeMiterLimit="10"
+            android:pathData="M112,111V401c0,17.44,17,28.52,31,20.16l247.9-148.37c12.12-7.25,12.12-26.33,0-33.58L143,90.84C129,82.48,112,93.56,112,111Z" />
+    </group>
 </vector>

@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -83,7 +82,7 @@ public class EnableSwipeToDismissMiniplayerPatch {
      * Injection point.
      * Called each time the watch while layout changes the player state.
      */
-    public static void onPlayerStateChanged(@NonNull Enum<?> state) {
+    public static void onPlayerStateChanged(Enum<?> state) {
         if (!"DISMISSED".equals(state.name()) && isMiniplayerDismissed()) {
             // The player was opened again, such as by playing a song from a list.
             Logger.printDebug(() -> "Player shown again: " + state);
@@ -97,8 +96,8 @@ public class EnableSwipeToDismissMiniplayerPatch {
      *
      * @return If the state request must be ignored.
      */
-    public static boolean ignorePlayerStateRequest(@NonNull WatchWhileLayoutAccess watchWhileLayout,
-                                                   @NonNull Enum<?> requestedState) {
+    public static boolean ignorePlayerStateRequest(WatchWhileLayoutAccess watchWhileLayout,
+                                                   Enum<?> requestedState) {
         if (!"MINIMIZED".equals(requestedState.name()) || !isMiniplayerDismissed()) {
             return false;
         }
@@ -113,7 +112,7 @@ public class EnableSwipeToDismissMiniplayerPatch {
      * Injection point.
      * A song or video was loaded. If a miniplayer request was ignored, request it again now.
      */
-    public static void newVideoLoaded(@NonNull String videoId) {
+    public static void newVideoLoaded(String videoId) {
         if (!isMiniplayerDismissed()) return;
         final Enum<?> request = ignoredPlayerStateRequest;
         setMiniplayerDismissed(false);

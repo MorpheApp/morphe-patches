@@ -22,9 +22,11 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.support.v7.widget.RecyclerView;
 import android.util.SparseArray;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -39,7 +41,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -47,17 +48,11 @@ import com.google.android.apps.youtube.app.application.Shell_SettingsActivity;
 import com.google.protobuf.ExtensionRegistryLite;
 import com.google.protobuf.MessageLite;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
-
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -69,7 +64,6 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
-import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Accessibility;
@@ -98,6 +92,7 @@ import app.morphe.extension.shared.innertube.GuideResponseOuterClass.SignInEndpo
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Title;
 import app.morphe.extension.shared.innertube.IconOuterClass.Icon;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
+import app.morphe.extension.shared.patches.ButtonsOrder;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
@@ -116,6 +111,7 @@ public final class NavigationBarPatch {
             put(NavigationBar.NavigationButton.NOTIFICATIONS, Settings.HIDE_NOTIFICATIONS_BUTTON.get());
             put(NavigationBar.NavigationButton.SHORTS, Settings.HIDE_SHORTS_BUTTON.get());
             put(NavigationBar.NavigationButton.SUBSCRIPTIONS, Settings.HIDE_SUBSCRIPTIONS_BUTTON.get());
+            put(NavigationBar.NavigationButton.LIBRARY, Settings.HIDE_YOU_BUTTON.get());
         }
     };
 
@@ -142,6 +138,18 @@ public final class NavigationBarPatch {
         @Override
         public List<Setting<?>> getParentSettings() {
             return List.of(Settings.HIDE_NAVIGATION_BAR, Settings.SWAP_CREATE_WITH_NOTIFICATIONS_BUTTON);
+        }
+    }
+
+    public static final class YouButtonAccountSwitcherAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return !Settings.HIDE_NAVIGATION_BAR.get() && !Settings.HIDE_YOU_BUTTON.get();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.HIDE_NAVIGATION_BAR, Settings.HIDE_YOU_BUTTON);
         }
     }
 
@@ -530,6 +538,7 @@ public final class NavigationBarPatch {
         ObjectAnimator animator = ObjectAnimator.ofFloat(container, View.TRANSLATION_Y,
                 hide ? container.getHeight() : 0);
         animator.setDuration(NAVIGATION_BAR_SCROLL_ANIMATION_MILLISECONDS);
+        animator.addUpdateListener(animation -> drawNavigationBarBlurAgain());
         animator.addListener(new AnimatorListenerAdapter() {
             private boolean cancelled;
 
@@ -572,9 +581,29 @@ public final class NavigationBarPatch {
                 container.setTranslationY(0);
                 container.setVisibility(View.VISIBLE);
             }
+            drawNavigationBarBlurAgain();
         } catch (Exception ex) {
             Logger.printException(() -> "showNavigationBarHiddenOnScroll failure", ex);
         }
+    }
+
+    /**
+     * Draws again the blur of the bar, a copy moved back by the slide ({@link #drawNavigationBarBlurSource(View, Canvas)}),
+     * which a slide alone does not draw again. Depending on the account, the app keeps the copy it recorded
+     * until the size of the page changes, and drops it only when the background of the bar is hidden, so the
+     * background is hidden and shown again. Otherwise, the copy recorded while the bar slid in, moved back by the
+     * slide, stays once the bar is in place, and the blur shows the page below the bar, which is empty.
+     */
+    private static void drawNavigationBarBlurAgain() {
+        View navigationBar = blurNavigationBarRef.get();
+        if (navigationBar == null) return;
+
+        Drawable background = navigationBar.getBackground();
+        if (background != null && background.isVisible()) {
+            background.setVisible(false, false);
+            background.setVisible(true, false);
+        }
+        navigationBar.invalidate();
     }
 
     /**
@@ -953,6 +982,82 @@ public final class NavigationBarPatch {
     }
 
     /**
+     * The room for the navigation bar the app gave each pane on the side of a two pane page.
+     */
+    private static final Map<View, Integer> sidePaneRooms = new WeakHashMap<>();
+
+    /**
+     * Injection point.
+     * <p>
+     * On a page with two panes, such as the subscriptions on a tablet, the pane on the side is given
+     * the room for the navigation bar as bottom padding, so its list ends above the bar, and the room
+     * beside the bar is left empty (<a href="https://github.com/MorpheApp/morphe-patches/issues/5911">...</a>).
+     * With the pages laid out behind the navigation bar, the room is given to the list instead,
+     * which draws into its padding, as the feed beside it. The list is created later, and the app
+     * also sets the padding when the room changes, so the room is moved whenever the pane is laid out.
+     *
+     * @return The bottom padding of the pane.
+     */
+    public static int getSidePaneBottomPadding(@Nullable View pane, int room) {
+        if (!translucentNavigationBarBackgroundForced || pane == null) {
+            return room;
+        }
+        try {
+            if (sidePaneRooms.put(pane, room) == null) {
+                // A padding set while the pane is laid out is only used in the next layout, so it is set right after.
+                pane.addOnLayoutChangeListener((view, left, top, right, bottom,
+                                                oldLeft, oldTop, oldRight, oldBottom) -> view.post(() -> {
+                    try {
+                        moveSidePaneRoom(view);
+                    } catch (Exception ex) {
+                        Logger.printException(() -> "moveSidePaneRoom failure", ex);
+                    }
+                }));
+            }
+            moveSidePaneRoom(pane);
+            return 0;
+        } catch (Exception ex) {
+            Logger.printException(() -> "getSidePaneBottomPadding failure", ex);
+            return room;
+        }
+    }
+
+    private static void moveSidePaneRoom(View pane) {
+        // The app also sets the padding of the pane when the room changes.
+        final int padding = pane.getPaddingBottom();
+        if (padding != 0) {
+            sidePaneRooms.put(pane, padding);
+            pane.setPadding(pane.getPaddingLeft(), pane.getPaddingTop(), pane.getPaddingRight(), 0);
+        }
+
+        Integer room = sidePaneRooms.get(pane);
+        RecyclerView list = findSidePaneList(pane);
+        if (room != null && list != null && list.getPaddingBottom() != room) {
+            list.setClipToPadding(false);
+            list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(), room);
+        }
+    }
+
+    /**
+     * @return The list of a pane on the side of a two pane page.
+     */
+    @Nullable
+    private static RecyclerView findSidePaneList(View view) {
+        if (view instanceof RecyclerView list) {
+            return list;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                RecyclerView list = findSidePaneList(group.getChildAt(i));
+                if (list != null) {
+                    return list;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * The blurred background of the navigation bar draws a copy of the watch layout. Android 12 and 13
      * crash if the player surface is drawn there too, as the two positions of the surface are sent to it
      * from two threads at the same time while the player moves
@@ -964,7 +1069,8 @@ public final class NavigationBarPatch {
             && Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
 
     /**
-     * The navigation bar, which draws the blur again when the copied views change. Android 12 and 13 only.
+     * The navigation bar, which draws the blur again while it slides on scroll,
+     * and on Android 12 and 13 when the copied views change.
      */
     private static WeakReference<View> blurNavigationBarRef = new WeakReference<>(null);
 
@@ -1005,12 +1111,19 @@ public final class NavigationBarPatch {
      * when they change ({@link BlurSourceWatcher}).
      */
     public static void drawNavigationBarBlurSource(View source, Canvas canvas) {
-        if (!BLUR_WITHOUT_SURFACES) {
-            source.draw(canvas);
-            return;
-        }
+        // The app places the copy for the laid out bar, so while the bar slides on scroll the copy is
+        // moved back by the slide. Otherwise, the player surface drawn in the copy is moved with the bar.
+        View container = bottomBarContainerRef.get();
+        final float slide = container == null ? 0 : container.getTranslationY();
+        final int saveCount = canvas.save();
+        canvas.translate(0, -slide);
 
         try {
+            if (!BLUR_WITHOUT_SURFACES) {
+                source.draw(canvas);
+                return;
+            }
+
             // The watch layout holds glass views that draw a blurred copy of the page.
             // Inside such a copy, the blur of the bar is left out.
             if (GlassBackdrop.isRecording()) return;
@@ -1022,6 +1135,8 @@ public final class NavigationBarPatch {
             GlassBackdrop.drawWithoutSurfaceViews(canvas, source);
         } catch (Exception ex) {
             Logger.printException(() -> "drawNavigationBarBlurSource failure", ex);
+        } finally {
+            canvas.restoreToCount(saveCount);
         }
     }
 
@@ -1321,7 +1436,7 @@ public final class NavigationBarPatch {
      * Called whenever the navigation bar is measured.
      */
     public static int getNavigationBarHeightMeasureSpec(View navigationBar, int heightMeasureSpec) {
-        if (BLUR_WITHOUT_SURFACES && blurNavigationBarRef.get() != navigationBar) {
+        if (blurNavigationBarRef.get() != navigationBar) {
             blurNavigationBarRef = new WeakReference<>(navigationBar);
         }
         return YouTubeGlassNavigationBar.getHeightMeasureSpec(navigationBar, heightMeasureSpec);
@@ -1405,7 +1520,8 @@ public final class NavigationBarPatch {
     private static volatile WeakReference<View> settingsTabRef = new WeakReference<>(null);
 
     // 'You' button account switcher
-    private static final boolean YOU_BUTTON_ACCOUNT_SWITCHER = Settings.YOU_BUTTON_ACCOUNT_SWITCHER.get();
+    private static final boolean YOU_BUTTON_ACCOUNT_SWITCHER = Settings.YOU_BUTTON_ACCOUNT_SWITCHER.get()
+            && Settings.YOU_BUTTON_ACCOUNT_SWITCHER.isAvailable();
 
     /**
      * The server rejects the request of versions before 21.35 for the content of the lite account
@@ -1652,59 +1768,19 @@ public final class NavigationBarPatch {
     /**
      * Order of the navigation buttons, as their pivot identifiers. Empty to keep the order of the server.
      */
-    private static final List<String> NAVIGATION_BUTTONS_ORDER = Settings.NAVIGATION_BUTTONS_ORDER.get().isEmpty()
-            ? Collections.emptyList()
-            : Arrays.asList(Settings.NAVIGATION_BUTTONS_ORDER.get().split(","));
+    private static final List<String> NAVIGATION_BUTTONS_ORDER = ButtonsOrder.parseOrder(Settings.NAVIGATION_BUTTONS_ORDER);
 
     /**
      * Navigation buttons seen in the navigation bar, as id and label, in the order they were seen.
      * Synchronized on itself.
      */
     public static final Map<String, String> discoveredNavigationButtons =
-            loadDiscoveredButtons(Settings.NAVIGATION_BUTTONS_DISCOVERED);
+            ButtonsOrder.loadDiscovered(Settings.NAVIGATION_BUTTONS_DISCOVERED);
 
     /**
      * Ids of the navigation buttons of the last navigation bar, in their order.
      */
     public static volatile List<String> navigationButtons = Collections.emptyList();
-
-    private static Map<String, String> loadDiscoveredButtons(StringSetting setting) {
-        Map<String, String> buttons = new LinkedHashMap<>();
-        if (setting.get().isEmpty()) return buttons;
-
-        try {
-            JSONArray array = new JSONArray(setting.get());
-            for (int i = 0, length = array.length(); i < length; i++) {
-                JSONObject button = array.getJSONObject(i);
-                buttons.put(button.getString("id"), button.getString("label"));
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "loadDiscoveredButtons failure", ex);
-        }
-        return buttons;
-    }
-
-    /**
-     * Saves a button that is seen for the first time, or whose label changed,
-     * so the order setting can show it.
-     * The caller holds the lock of {@code buttons}, which the settings also lock to read it.
-     */
-    private static void discoverButton(StringSetting setting, Map<String, String> buttons,
-                                       String id, @Nullable String label) {
-        if (label == null || label.isEmpty()) label = id;
-        if (label.equals(buttons.get(id))) return;
-        buttons.put(id, label);
-
-        try {
-            JSONArray array = new JSONArray();
-            for (Map.Entry<String, String> button : buttons.entrySet()) {
-                array.put(new JSONObject().put("id", button.getKey()).put("label", button.getValue()));
-            }
-            setting.save(array.toString());
-        } catch (Exception ex) {
-            Logger.printException(() -> "discoverButton failure", ex);
-        }
-    }
 
     /**
      * Injection point.
@@ -1735,36 +1811,10 @@ public final class NavigationBarPatch {
             if (info == null || info.id().isEmpty()) continue;
 
             ids[i] = info.id();
-            synchronized (discoveredNavigationButtons) {
-                discoverButton(Settings.NAVIGATION_BUTTONS_DISCOVERED, discoveredNavigationButtons, info.id(), info.label());
-            }
+            ButtonsOrder.discover(Settings.NAVIGATION_BUTTONS_DISCOVERED, discoveredNavigationButtons, info.id(), info.label());
         }
 
-        // The buttons in the order setting are sorted in the positions they take in the list.
-        // Other buttons, such as the buttons of other patches, stay in their position.
-        List<Integer> positions = new ArrayList<>(ids.length);
-        for (int i = 0; i < ids.length; i++) {
-            if (ids[i] != null && NAVIGATION_BUTTONS_ORDER.contains(ids[i])) {
-                positions.add(i);
-            }
-        }
-        if (!positions.isEmpty()) {
-            List<Integer> sortedPositions = new ArrayList<>(positions);
-            sortedPositions.sort(Comparator.comparingInt(i -> NAVIGATION_BUTTONS_ORDER.indexOf(ids[i])));
-
-            List<Object> items = new ArrayList<>(newList);
-            String[] originalIds = ids.clone();
-            for (int i = 0, count = positions.size(); i < count; i++) {
-                newList.set(positions.get(i), items.get(sortedPositions.get(i)));
-                ids[positions.get(i)] = originalIds[sortedPositions.get(i)];
-            }
-        }
-
-        List<String> buttons = new ArrayList<>(ids.length);
-        for (String id : ids) {
-            if (id != null) buttons.add(id);
-        }
-        navigationButtons = buttons;
+        navigationButtons = ButtonsOrder.sort(newList, ids, NAVIGATION_BUTTONS_ORDER);
 
         return newList;
     }
@@ -1971,6 +2021,8 @@ public final class NavigationBarPatch {
 
     private static final boolean HIDE_TOOLBAR_SEARCH_BUTTON = Settings.HIDE_TOOLBAR_SEARCH_BUTTON.get();
 
+    private static final boolean WIDE_SEARCHBAR_ENABLED = Settings.SEARCHBAR_TYPE.get().isEnabled();
+
     private static final boolean HIDE_TOOLBAR_MICROPHONE_BUTTON = Settings.HIDE_TOOLBAR_MICROPHONE_BUTTON.get();
 
     private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON = Settings.SHOW_TOOLBAR_SETTINGS_BUTTON.get();
@@ -1978,16 +2030,14 @@ public final class NavigationBarPatch {
     /**
      * Order of the toolbar buttons, as their ids. Empty to keep the order of the server.
      */
-    private static final List<String> TOOLBAR_BUTTONS_ORDER = Settings.TOOLBAR_BUTTONS_ORDER.get().isEmpty()
-            ? Collections.emptyList()
-            : Arrays.asList(Settings.TOOLBAR_BUTTONS_ORDER.get().split(","));
+    private static final List<String> TOOLBAR_BUTTONS_ORDER = ButtonsOrder.parseOrder(Settings.TOOLBAR_BUTTONS_ORDER);
 
     /**
      * Toolbar buttons seen in the toolbars, as id and label, in the order they were seen.
      * Synchronized on itself.
      */
     public static final Map<String, String> discoveredToolbarButtons =
-            loadDiscoveredButtons(Settings.TOOLBAR_BUTTONS_DISCOVERED);
+            ButtonsOrder.loadDiscovered(Settings.TOOLBAR_BUTTONS_DISCOVERED);
 
     /**
      * Ids of the buttons of the last toolbar, in their order.
@@ -2231,7 +2281,7 @@ public final class NavigationBarPatch {
     /**
      * Injection point.
      */
-    public static void setSettingsController(@NonNull SettingsController settingsController) {
+    public static void setSettingsController(SettingsController settingsController) {
         if (SHOW_TOOLBAR_SETTINGS_BUTTON || SHOW_SETTINGS_BUTTON) {
             settingsControllerRef = new WeakReference<>(settingsController);
         }
@@ -2378,9 +2428,12 @@ public final class NavigationBarPatch {
                     boolean isNotification = Utils.equalsAny(iconName, NOTIFICATION_BUTTON_ENUMS);
                     boolean isSearch = NavigationBar.NavigationButton.SEARCH.ytEnumNames.contains(iconName);
 
+                    // The wide search bar opens the search with a click on this button, which is hidden
+                    // by its view. Without the button the search is opened with an intent, and then
+                    // the back arrow of the search does nothing.
                     if ((HIDE_TOOLBAR_CREATE_BUTTON && isCreate) ||
                             (HIDE_TOOLBAR_NOTIFICATION_BUTTON && isNotification) ||
-                            (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch)) {
+                            (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch && !WIDE_SEARCHBAR_ENABLED)) {
                         rawButtonList.remove(i);
                     }
                 }
@@ -2485,10 +2538,8 @@ public final class NavigationBarPatch {
         try {
             ButtonRenderer renderer = ButtonRenderer.parseFrom(buttonRenderer.toByteArray());
             String id = getToolbarButtonId(renderer);
-            synchronized (discoveredToolbarButtons) {
-                discoverButton(Settings.TOOLBAR_BUTTONS_DISCOVERED, discoveredToolbarButtons,
-                        id, renderer.getButtonRendererAccessibilityData().getLabel());
-            }
+            ButtonsOrder.discover(Settings.TOOLBAR_BUTTONS_DISCOVERED, discoveredToolbarButtons,
+                    id, renderer.getButtonRendererAccessibilityData().getLabel());
 
             final int rank = TOOLBAR_BUTTONS_ORDER.indexOf(id);
             if (rank >= 0) {

@@ -123,7 +123,7 @@ internal fun installPlaylistRepeat(
     press.addInstructionsAtControlFlowLabel(
         pressIndex,
         """
-            invoke-static/range {v$headerRegister .. v$headerRegister}, $EXTENSION_CLASS->onQueueShuffle($REPEAT_HEADER_INTERFACE)Z
+            invoke-static { v$headerRegister }, $EXTENSION_CLASS->onQueueShuffle($REPEAT_HEADER_INTERFACE)Z
             move-result t0
             if-eqz t0, :native_shuffle
             return-void
@@ -138,7 +138,7 @@ internal fun installPlaylistRepeat(
         findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             addInstructionsAtControlFlowLabel(
                 index,
-                "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->onRepeatHeaderBound($REPEAT_HEADER_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onRepeatHeaderBound($REPEAT_HEADER_INTERFACE)V"
             )
         }
     }

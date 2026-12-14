@@ -13,9 +13,11 @@ package app.morphe.extension.youtube.patches.components;
 import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.shared.patches.TextComponentPatch.newSpanUsingStylingOfAnotherSpan;
 
+import android.net.Uri;
 import android.support.v7.widget.RecyclerView;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -55,6 +57,16 @@ public class CommentsFilter extends Filter {
      * Type of the entity that tells if the channel guidelines must be acknowledged before commenting.
      */
     private static final int CHANNEL_GUIDELINES_STATE_ENTITY_TYPE = 263;
+    /**
+     * Field of the live chat parameters with the chat filter.
+     */
+    private static final int CHAT_FILTER_FIELD = 16;
+    private static final long CHAT_FILTER_MODE_ALL_MESSAGES = 1;
+    /**
+     * Field of the chat filter with the filter mode.
+     */
+    private static final int CHAT_FILTER_MODE_FIELD = 1;
+    private static final long CHAT_FILTER_MODE_TOP_MESSAGES = 4;
     private static final String CHIP_BAR_PATH_PREFIX = "chip_bar.e";
     private static final String COMMENT_COMPOSER_PATH = "comment_composer.e";
     private static final String COMMENT_PATH = "|comment.e";
@@ -63,8 +75,13 @@ public class CommentsFilter extends Filter {
      */
     private static final int COMMENT_THREAD_COMMANDS_ENTITY_TYPE = 79;
     private static final String COMMENT_THREAD_PATH = "comment_thread.e";
+    private static final int CONTINUATION_BASE64_FLAGS = Base64.URL_SAFE | Base64.NO_WRAP;
     private static final int ID_LIVE_CHAT_ACTION_PANEL =
             ResourceUtils.getIdentifierOrThrow(ResourceType.ID, "live_chat_action_panel");
+    /**
+     * Field of the continuation with the parameters of the live chat.
+     */
+    private static final int LIVE_CHAT_PARAMETERS_FIELD = 119693434;
     /**
      * Icon types of the Shop button in the header of the live chat panel.
      */
@@ -337,6 +354,38 @@ public class CommentsFilter extends Filter {
     }
 
     /**
+     * Hides a button container of the chat input bar, including its size and margins.
+     * The app can show the container again later, so its size stays zero.
+     */
+    private static void collapseLiveChatButtonContainer(@Nullable View view) {
+        if (view == null) {
+            return;
+        }
+
+        ViewGroup.LayoutParams lp = view.getLayoutParams();
+        // Can be called each time the app gets the button container, so it is hidden only once.
+        if (view.getVisibility() == View.GONE && lp != null && lp.width == 0 && lp.height == 0) {
+            return;
+        }
+
+        if (lp != null) {
+            lp.width = 0;
+            lp.height = 0;
+
+            if (lp instanceof ViewGroup.MarginLayoutParams marginLp) {
+                marginLp.setMargins(0, 0, 0, 0);
+                marginLp.setMarginStart(0);
+                marginLp.setMarginEnd(0);
+            }
+
+            view.setLayoutParams(lp);
+        }
+
+        view.setPadding(0, 0, 0, 0);
+        view.setVisibility(View.GONE);
+    }
+
+    /**
      * Injection point.
      */
     public static void hideCommentsFilterBarOptions(CharSequence path, List<Object> treeNodeResultList) {
@@ -391,43 +440,6 @@ public class CommentsFilter extends Filter {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "hideGuidelinesSheet failure", ex);
-        }
-
-        return payload;
-    }
-
-    /**
-     * Injection point.
-     * <p>
-     * Tapping a comment of the comment threads changed by {@link CommentsElements#removeReplyShortening(NewElement)}
-     * opens its replies on their own page, with the commands of the thread. These commands are removed,
-     * so tapping the comment does nothing, and the replies are still shown below the comment by its replies button.
-     *
-     * @param entityType Field number of the payload in its mutation, the type of the entity.
-     */
-    public static byte[] removeRepliesPageCommands(int entityType, byte[] payload) {
-        if (entityType != COMMENT_THREAD_COMMANDS_ENTITY_TYPE || !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get()) {
-            return payload;
-        }
-
-        try {
-            List<ProtoNode> entity = ProtoNode.parse(payload);
-            if (entity == null) {
-                return payload;
-            }
-
-            List<ProtoNode> withoutCommands = new ArrayList<>(entity.size());
-            for (ProtoNode field : entity) {
-                if (field.children == null || !new String(field.getPayload(), StandardCharsets.ISO_8859_1)
-                        .contains(REPLIES_PAGE_BROWSE_ID)) {
-                    withoutCommands.add(field);
-                }
-            }
-            if (withoutCommands.size() != entity.size()) {
-                return ProtoNode.write(withoutCommands);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "removeRepliesPageCommands failure", ex);
         }
 
         return payload;
@@ -490,28 +502,8 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static void hideLiveChatGiftButton(@Nullable View view) {
-        if (Settings.HIDE_LIVE_CHAT_GIFT_BUTTON.get() && view != null) {
-            ViewGroup.LayoutParams lp = view.getLayoutParams();
-            // Called each time the app gets the button container, so it is hidden only once.
-            if (view.getVisibility() == View.GONE && lp != null && lp.width == 0 && lp.height == 0) {
-                return;
-            }
-
-            if (lp != null) {
-                lp.width = 0;
-                lp.height = 0;
-
-                if (lp instanceof ViewGroup.MarginLayoutParams marginLp) {
-                    marginLp.setMargins(0, 0, 0, 0);
-                    marginLp.setMarginStart(0);
-                    marginLp.setMarginEnd(0);
-                }
-
-                view.setLayoutParams(lp);
-            }
-
-            view.setPadding(0, 0, 0, 0);
-            view.setVisibility(View.GONE);
+        if (Settings.HIDE_LIVE_CHAT_GIFT_BUTTON.get()) {
+            collapseLiveChatButtonContainer(view);
         }
     }
 
@@ -539,6 +531,17 @@ public class CommentsFilter extends Filter {
     public static void hideLiveChatShopButton(ImageView view, Enum<?> iconType) {
         if (Settings.HIDE_LIVE_CHAT_SHOP_BUTTON.get() && SHOP_BUTTON_ICON_TYPES.contains(iconType.name())) {
             view.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The reactions button that opens the timed reactions panel in the chat input bar.
+     */
+    public static void hideLiveChatTimedReactionsButton(@Nullable View view) {
+        if (Settings.HIDE_LIVE_CHAT_TIMED_REACTIONS.get()) {
+            collapseLiveChatButtonContainer(view);
         }
     }
 
@@ -640,6 +643,87 @@ public class CommentsFilter extends Filter {
             Logger.printException(() -> "onLithoTextLoaded failure", ex);
         }
         return original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Tapping a comment of the comment threads changed by {@link CommentsElements#removeReplyShortening(NewElement)}
+     * opens its replies on their own page, with the commands of the thread. These commands are removed,
+     * so tapping the comment does nothing, and the replies are still shown below the comment by its replies button.
+     *
+     * @param entityType Field number of the payload in its mutation, the type of the entity.
+     */
+    public static byte[] removeRepliesPageCommands(int entityType, byte[] payload) {
+        if (entityType != COMMENT_THREAD_COMMANDS_ENTITY_TYPE || !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get()) {
+            return payload;
+        }
+
+        try {
+            List<ProtoNode> entity = ProtoNode.parse(payload);
+            if (entity == null) {
+                return payload;
+            }
+
+            List<ProtoNode> withoutCommands = new ArrayList<>(entity.size());
+            for (ProtoNode field : entity) {
+                if (field.children == null || !new String(field.getPayload(), StandardCharsets.ISO_8859_1)
+                        .contains(REPLIES_PAGE_BROWSE_ID)) {
+                    withoutCommands.add(field);
+                }
+            }
+            if (withoutCommands.size() != entity.size()) {
+                return ProtoNode.write(withoutCommands);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "removeRepliesPageCommands failure", ex);
+        }
+
+        return payload;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param continuation The continuation the live chat starts with.
+     * @return The continuation of all messages, if the continuation is of top messages.
+     */
+    public static String setLiveChatInitialFilter(String continuation) {
+        if (!Settings.SHOW_LIVE_CHAT_ALL_MESSAGES.get() || continuation.isEmpty()) {
+            return continuation;
+        }
+
+        try {
+            // The padding of some continuations is URL encoded.
+            final boolean urlEncoded = continuation.indexOf('%') >= 0;
+            String base64 = urlEncoded ? Uri.decode(continuation) : continuation;
+            List<ProtoNode> message = ProtoNode.parse(Base64.decode(base64, CONTINUATION_BASE64_FLAGS));
+            if (message == null) {
+                return continuation;
+            }
+
+            ProtoNode filterMode = ProtoNode.field(
+                    ProtoNode.message(message, LIVE_CHAT_PARAMETERS_FIELD, CHAT_FILTER_FIELD),
+                    CHAT_FILTER_MODE_FIELD
+            );
+            Long mode = filterMode == null ? null : filterMode.getVarint();
+            if (mode == null || mode != CHAT_FILTER_MODE_TOP_MESSAGES) {
+                return continuation;
+            }
+            // The patch sets the result on the app's proto. Both modes are one byte varints,
+            // so the continuation keeps its length and any cached serialized size stays valid.
+            filterMode.setVarint(CHAT_FILTER_MODE_ALL_MESSAGES);
+
+            final int flags = base64.endsWith("=")
+                    ? CONTINUATION_BASE64_FLAGS
+                    : CONTINUATION_BASE64_FLAGS | Base64.NO_PADDING;
+            String allMessages = Base64.encodeToString(ProtoNode.write(message), flags);
+            Logger.printDebug(() -> "Live chat starts with all messages");
+            return urlEncoded ? Uri.encode(allMessages) : allMessages;
+        } catch (Exception ex) {
+            Logger.printException(() -> "setLiveChatInitialFilter failure", ex);
+            return continuation;
+        }
     }
 
     /**

@@ -59,6 +59,11 @@ public final class ComposeUtils {
         Object patch_padding(float start, float top, float end, float bottom);
 
         /**
+         * @return This modifier followed by the other modifier.
+         */
+        Object patch_then(Object other);
+
+        /**
          * Available only with 2026.43.0+
          */
         Object patch_windowInsetsPadding(WindowInsets insets);
@@ -128,6 +133,15 @@ public final class ComposeUtils {
     @SuppressWarnings("SameReturnValue")
     @Nullable
     public static Object newWeightModifier(float weight, boolean fill) {
+        return null; // Modified during patching.
+    }
+
+    /**
+     * @return RoundedCornerShape(dp). Available only with 2026.45.0+
+     */
+    @SuppressWarnings("SameReturnValue")
+    @Nullable
+    public static Object newRoundedCornerShape(float dp) {
         return null; // Modified during patching.
     }
 

@@ -15,30 +15,26 @@ internal object Constants {
         ),
         targets = listOf(
             AppTarget(
+                version = "2026.50.0",
+                minSdk = 29,
+                isExperimental = true
+            ),
+            AppTarget(
                 version = "2026.49.0",
-                minSdk = 32,
+                minSdk = 29,
                 isExperimental = true
             ),
             AppTarget(
-                version = "2026.48.0",
-                minSdk = 32,
-                isExperimental = true
-            ),
-            AppTarget(
-                version = "2026.47.0",
-                minSdk = 32,
+                version = "2026.48.2",
+                minSdk = 29,
                 isExperimental = true
             ),
             AppTarget(
                 version = "2026.40.0",
-                minSdk = 32
-            ),
-            AppTarget(
-                version = "2026.37.0", // Last version with universal support for Android 10
                 minSdk = 29
             ),
             AppTarget(
-                version = "2026.24.0", // Last version with disable modern home.
+                version = "2026.24.0", // Last version with full disable modern home.
                 minSdk = 29
             ),
             AppTarget(

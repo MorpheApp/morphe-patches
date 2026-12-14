@@ -12,8 +12,10 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.pm.PackageInfo;
 import android.graphics.Bitmap;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -35,14 +37,23 @@ import android.webkit.WebViewClient;
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.CodedInputStream;
+import com.google.protobuf.WireFormat;
+
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
+import java.lang.reflect.InvocationHandler;
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -89,6 +100,13 @@ public final class WebsiteSession {
      * Other videos are not changed.
      */
     private static final String WATCH_URL_VERIFIED_PARAMETERS = "&has_verified=1&bpctr=9999999999";
+
+    /**
+     * Playability statuses of the age and content checks, which the watch page opens past
+     * ({@link #WATCH_URL_VERIFIED_PARAMETERS}), or which the account cannot pass.
+     */
+    private static final Set<String> CHECK_PLAYABILITY_STATUSES = Set.of(
+            "LOGIN_REQUIRED", "AGE_CHECK_REQUIRED", "AGE_VERIFICATION_REQUIRED", "CONTENT_CHECK_REQUIRED");
 
     /**
      * The desktop website opens its page again with this parameter when the dark theme of the browser
@@ -143,11 +161,11 @@ public final class WebsiteSession {
      * The held media requests are given up first, so the player does not wait for them.
      * The page address gets the new video, as the requests of the player are checked with it,
      * and keeps {@link #DESKTOP_THEME_REFRESH_PARAMETER} in a page of the desktop website.
-     * If the ads are removed from the player response and the video id (twice) are added with String.format.
+     * The video id (twice) is added with String.format.
      */
     private static final String LOAD_IN_PAGE_SCRIPT = "(function(){" + PLAYER_FUNCTIONS + "var p=player();"
             + "if(!window.__morpheRelease||!p||!p.loadVideoById)return 'no player';"
-            + "window.__morphePruneAds=%s;window.__morphePlay=false;window.__morpheRelease();"
+            + "window.__morphePlay=false;window.__morpheRelease();"
             + SET_PAGE_ADDRESS_SCRIPT
             + "p.loadVideoById('%s');return 'ok';})();";
 
@@ -160,13 +178,15 @@ public final class WebsiteSession {
 
     /**
      * Starts the player of the page, or reports a video that the player of the page cannot play.
+     * The player response may be older than the last player request, so it is not blamed on the ad rule
+     * of that request: the hook of the page reports a player response of an ad rule that is not playable.
      * The player of a page of the desktop website can fetch the media before the hook of the page is installed,
      * and a short video then plays with no more requests, so it is loaded again in the player.
      */
     private static final String START_PLAYER_SCRIPT = "(function(){" + PLAYER_FUNCTIONS + "var p=player();"
             + "var r=null;try{r=p&&p.getPlayerResponse&&p.getPlayerResponse();}catch(e){}"
             + "var s=r&&r.playabilityStatus&&r.playabilityStatus.status;"
-            + "if(s&&s!=='OK'){" + JS_INTERFACE + ".onUnplayable(String(s),pageVideoId());}"
+            + "if(s&&s!=='OK'){" + JS_INTERFACE + ".onUnplayable(String(s),pageVideoId(),'');}"
             + "else if(window.__morpheDesktop&&p&&p.getPlayerState&&p.getPlayerState()===1&&p.loadVideoById){"
             + "p.loadVideoById(pageVideoId());" + JS_INTERFACE + ".onLog('player plays without requests, loading the video again');}"
             + "else if(p&&p.playVideo){p.playVideo();" + JS_INTERFACE + ".onLog('player started');}"
@@ -199,7 +219,10 @@ public final class WebsiteSession {
     private static final long STARTED_FETCH_MAX_AGE_MILLISECONDS = 60 * 1000;
 
     /**
-     * Pages not used for this long are closed.
+     * Pages not used for this long are closed, unless the server has attested a stream of the page.
+     * The server does not attest most new pages, but once it has attested one, the videos loaded in its player
+     * are attested as well, and start at once, so that page is kept until a session of it fails,
+     * or its renderer is gone.
      */
     private static final long IDLE_CLOSE_MILLISECONDS = 5 * 60 * 1000;
 
@@ -287,12 +310,67 @@ public final class WebsiteSession {
     private static final String NO_PLAYER_RESPONSE = "none";
 
     /**
-     * Parameters of a player request of the desktop website whose response has no ads,
+     * Parameters of a player request whose response has no ads,
      * with the same formats as the response of a request without parameters.
-     * Signed in, the server otherwise keeps the ads of the video in the streaming session, and its first
-     * media response tells the player to wait for most of their length (2 to 20 seconds) before asking again.
+     * Otherwise, the server keeps the ads of the video in the streaming session, and its first
+     * media response tells the player to wait for most of their length (4 to 24 seconds) before asking again.
      */
-    private static final String DESKTOP_NO_ADS_PLAYER_PARAMETERS = "eAFgAQ";
+    private static final String NO_ADS_PLAYER_PARAMETERS = "eAFgAQ";
+
+    /**
+     * Other parameters of a player request whose response has no ads, see {@link #NO_ADS_PLAYER_PARAMETERS}.
+     */
+    private static final String OTHER_NO_ADS_PLAYER_PARAMETERS = "YAF4AaIGAS4";
+
+    /**
+     * Ad rule with the parameters of a player request, which follow it.
+     */
+    private static final String AD_RULE_PARAMETERS = "params:";
+
+    /**
+     * Ad rule of a player request for the playback of a video ad (playbackContext.adPlaybackContext.pyv).
+     * The desktop website answers it with an unplayable video.
+     */
+    private static final String AD_RULE_VIDEO_AD = "pyv";
+
+    /**
+     * Ad rule of a player request of a user who has not used the page for a long time
+     * (playbackContext.contentPlaybackContext.lactMilliseconds, the time since the last activity).
+     */
+    private static final String AD_RULE_INACTIVE_USER = "lact";
+
+    /**
+     * The ways the player requests of the desktop website ask for no ads (the ad rules), in the order they are tried.
+     * Adblockers of the website ask for no ads the same ways. An ad rule only makes the stream start sooner,
+     * and the server can honor one and not another, or stop honoring one: it then puts ads in the session,
+     * or refuses the stream (the stream is not attested, or the video is unplayable).
+     * So the next rule is tried, and the last one that worked is used first, see {@link #adRuleIndexes}.
+     * After all were tried the video is loaded without one, which plays the stream as the website does,
+     * after the server waits for its ads. The ad rules are then left out until the app is restarted,
+     * unless the page also fails without them.
+     */
+    private static final String[] DESKTOP_AD_RULES = {
+            AD_RULE_PARAMETERS + NO_ADS_PLAYER_PARAMETERS,
+            AD_RULE_PARAMETERS + OTHER_NO_ADS_PLAYER_PARAMETERS,
+            AD_RULE_INACTIVE_USER,
+    };
+
+    /**
+     * The ad rules of the mobile website, see {@link #DESKTOP_AD_RULES}.
+     */
+    private static final String[] MOBILE_AD_RULES = {
+            AD_RULE_VIDEO_AD,
+            AD_RULE_PARAMETERS + NO_ADS_PLAYER_PARAMETERS,
+            AD_RULE_PARAMETERS + OTHER_NO_ADS_PLAYER_PARAMETERS,
+            AD_RULE_INACTIVE_USER,
+    };
+
+    /**
+     * How long before {@link #TIMEOUT_MILLISECONDS} a page that has a session with ads can still load the video again
+     * with the next ad rule, instead of giving that session. A page that has made a session makes the next one
+     * in about a second. A page without a session loads the video again while there is time.
+     */
+    private static final long AD_RULE_RETRY_MARGIN_MILLISECONDS = 3000;
 
     /**
      * Requests the page makes once BotGuard has run, after which its player can make the PoTokens:
@@ -313,31 +391,48 @@ public final class WebsiteSession {
     private static final long BOTGUARD_DONE_RETRY_MILLISECONDS = 1500;
 
     /**
+     * State of a page of the desktop website when it makes the request of a session, logged with the stream
+     * protection status of the session. It has no identifier of the visitor or of the account.
+     */
+    private static final String PAGE_STATE_FUNCTION = "function pageState(){var o={};"
+            + "try{o.loggedIn=ytcfg.get('LOGGED_IN');o.dataSyncId=!!ytcfg.get('DATASYNC_ID');"
+            + "o.clientVersion=ytcfg.get('INNERTUBE_CLIENT_VERSION');"
+            + "var j=ytcfg.get('PLAYER_JS_URL')||'';var m=j.match(/\\/player\\/(\\w+)\\//);o.playerJs=m?m[1]:j?'?':'';}catch(e){o.ytcfg=String(e);}"
+            + "try{var p=player();o.playerState=p&&p.getPlayerState?p.getPlayerState():'none';"
+            + "var r=p&&p.getPlayerResponse&&p.getPlayerResponse();"
+            + "o.playability=r&&r.playabilityStatus?r.playabilityStatus.status:'';o.attestation=!!(r&&r.attestation);"
+            + "o.sabr=!!(r&&r.streamingData&&r.streamingData.serverAbrStreamingUrl);}catch(e){o.player=String(e);}"
+            + "o.visibility=document.visibilityState;o.focus=document.hasFocus();o.window=innerWidth+'x'+innerHeight;"
+            + "var c=navigator.userAgent.match(/Chrome\\/(\\d+)/);o.chrome=c?c[1]:'';"
+            + "return JSON.stringify(o);}";
+
+    /**
      * Wraps fetch and XMLHttpRequest of the page, and sends its SABR requests to Java.
      * The media requests of the page fail, so the player makes them again, until the session is taken.
      * Then they are held, so the player waits and makes no more requests, until the next video is loaded
      * in the page, which gives them up.
      * <p>
-     * The player requests of the page ask for no ads (playbackContext.adPlaybackContext.pyv, as for the playback
-     * of a video ad). Otherwise, the server puts the ads of the video in the streaming session, and as they are
+     * The player requests of the page ask for no ads with an ad rule, see {@link #DESKTOP_AD_RULES}.
+     * Otherwise, the server puts the ads of the video in the streaming session, and as they are
      * never played, the streams wait for most of their length (4 to 24 seconds) before the server sends any media.
      * The page sends its requests as JSON compressed with gzip, so the request is changed when it is turned
      * into JSON. Premium accounts of the web sign in have no ads, and these requests would not get their Premium
      * formats, so the requests are not changed when the page names a Premium membership, as the website reads it.
-     * The desktop website answers such a request with an unplayable video, so the player requests of its pages
-     * have {@link #DESKTOP_NO_ADS_PLAYER_PARAMETERS} instead, unless they have their own parameters.
-     * They also confirm the age and content checks, as {@link #WATCH_URL_VERIFIED_PARAMETERS} do for the watch
-     * page, so an age-restricted video loaded in the player of the page plays without opening its watch page.
+     * A request that has its own parameters keeps them. The player requests of the desktop website also confirm
+     * the age and content checks, as {@link #WATCH_URL_VERIFIED_PARAMETERS} do for the watch page,
+     * so an age-restricted video loaded in the player of the page plays without opening its watch page.
+     * The page remembers the ad rule its last player request had.
      * <p>
-     * When the page shows an ad anyway, which the watch page has in its player response, the ads are removed
-     * from the next player responses of the page: the media requests of the page fail, so the ad never ends
-     * and the player never asks for the video.
+     * The ads are removed from the player responses of the page, and from the one the watch page has in its HTML:
+     * the media requests of the page fail, so an ad would never end and the player would never ask for the video.
+     * Without the ad rules nearly every player response has ads. When the page shows an ad anyway,
+     * the video is loaded again in the player of the page.
      * <p>
      * A new page sends the placeholder PoToken until BotGuard has run ({@link #BOTGUARD_DONE_REQUEST_PATTERN}),
      * and its media requests fail, so its player waits 4 to 5 seconds before it asks for the video again,
      * even though it can make the PoToken as soon as BotGuard has run. So the video is loaded again
      * in the player then, unless the page has made its session, and once more if the player still has not sent
-     * the PoToken. The watch page can have ads in its player response, so they are removed from the next one.
+     * the PoToken.
      * <p>
      * It runs with evaluateJavascript, which the content security policy of the page does not limit.
      * The player loads after the page has started, so it uses the wrapped functions.
@@ -354,27 +449,42 @@ public final class WebsiteSession {
             + "function isPremium(){var m=premiumMembership();return m!==''&&!/^non/i.test(m);}"
             + "var oj=JSON.stringify;JSON.stringify=function(v){var a=Array.prototype.slice.call(arguments);"
             + "try{var pc=v&&v.context&&v.videoId&&v.playbackContext;"
-            + "if(pc&&pc.contentPlaybackContext&&!pc.adPlaybackContext&&!window.__morpheDesktop&&!isPremium()){var c=Object.assign({},v);"
-            + "c.playbackContext=Object.assign({},pc,{adPlaybackContext:{pyv:true}});a[0]=c;}"
-            + "if(pc&&pc.contentPlaybackContext&&window.__morpheDesktop){"
-            + "var d=Object.assign({},v,{contentCheckOk:true,racyCheckOk:true});"
-            + "if(!v.params&&!isPremium())d.params='" + DESKTOP_NO_ADS_PLAYER_PARAMETERS + "';a[0]=d;}}catch(e){}"
+            + "if(pc&&pc.contentPlaybackContext){var rule=isPremium()?'':" + JS_INTERFACE + ".adRule();"
+            + "var d=Object.assign({},v);window.__morpheAdRule='';"
+            + "if(window.__morpheDesktop){d.contentCheckOk=true;d.racyCheckOk=true;}"
+            + "if(rule.indexOf('" + AD_RULE_PARAMETERS + "')===0){if(!v.params){d.params=rule.substring(" + AD_RULE_PARAMETERS.length() + ");window.__morpheAdRule=rule;}}"
+            + "else if(rule==='" + AD_RULE_VIDEO_AD + "'){if(!pc.adPlaybackContext){"
+            + "d.playbackContext=Object.assign({},pc,{adPlaybackContext:{pyv:true}});window.__morpheAdRule=rule;}}"
+            + "else if(rule==='" + AD_RULE_INACTIVE_USER + "'){d.playbackContext=Object.assign({},pc,{contentPlaybackContext:"
+            + "Object.assign({},pc.contentPlaybackContext,{lactMilliseconds:String(Date.now())})});window.__morpheAdRule=rule;}"
+            + "a[0]=d;}}catch(e){}"
             + "return oj.apply(this,a);};"
             + "function isMedia(url){return typeof url==='string'&&url.indexOf('googlevideo.com/videoplayback')>=0;}"
             + "function isPlayerRequest(url){return typeof url==='string'&&/\\/youtubei\\/v1\\/player(\\?|$)/.test(url);}"
-            + "function withoutAds(r){return r.clone().json().then(function(j){"
-            + "if(!j||!(j.adPlacements||j.playerAds||j.adSlots))return r;"
-            + "delete j.adPlacements;delete j.playerAds;delete j.adSlots;"
+            + "function hasAds(j){return !!(j&&(j.adPlacements||j.playerAds||j.adSlots));}"
+            + "function pruneAds(j){if(hasAds(j)){"
+            + "delete j.adPlacements;delete j.playerAds;delete j.adSlots;}return j;}"
+            // A player response of a request with an ad rule that is not playable, which the server can answer
+            // to an ad rule, is reported at once: the player may not ask for the video again.
+            + "function checkPlayable(j){var rule=window.__morpheAdRule||'';var s=j&&j.playabilityStatus&&j.playabilityStatus.status;"
+            + "if(rule&&s&&s!=='OK'){" + JS_INTERFACE + ".onUnplayable(String(s),pageVideoId(),rule);}}"
+            + "function withoutAds(r){return r.clone().json().then(function(j){checkPlayable(j);if(!hasAds(j))return r;pruneAds(j);"
             + "var h=new Headers(r.headers);h.delete('content-length');"
             + "return new Response(JSON.stringify(j),{status:r.status,statusText:r.statusText,headers:h});"
             + "}).catch(function(){return r;});}"
+            // The player response the watch page has in its HTML, which the player reads when the page loads.
+            + "try{var ipr=pruneAds(window.ytInitialPlayerResponse);Object.defineProperty(window,'ytInitialPlayerResponse',"
+            + "{configurable:true,get:function(){return ipr;},set:function(x){ipr=pruneAds(x);}});}catch(e){}"
             + PLAYER_FUNCTIONS
             + "function isBotGuardDoneRequest(url){return typeof url==='string'&&/" + BOTGUARD_DONE_REQUEST_PATTERN + "/.test(url);}"
             + "function loadAfterBotGuard(retries){if(window.__morphePlay||window.__morpheHold)return;"
-            + "var p=player(),v=pageVideoId();if(p&&p.loadVideoById&&v){window.__morphePruneAds=true;p.loadVideoById(v);"
+            + "var p=player(),v=pageVideoId();if(p&&p.loadVideoById&&v){p.loadVideoById(v);"
             + JS_INTERFACE + ".onLog('BotGuard has run, loading the video again');}"
             + "if(retries>0)setTimeout(function(){loadAfterBotGuard(retries-1);}," + BOTGUARD_DONE_RETRY_MILLISECONDS + ");}"
             + "function botGuardDone(){setTimeout(function(){loadAfterBotGuard(1);}," + BOTGUARD_DONE_DELAY_MILLISECONDS + ");}"
+            // The status of the request that ends BotGuard is logged: without it the page cannot make the PoToken.
+            + "function botGuardResult(url,s,ok){" + JS_INTERFACE + ".onLog('BotGuard request '"
+            + "+(String(url).match(/" + BOTGUARD_DONE_REQUEST_PATTERN + "/)||[''])[0]+' status: '+s);if(ok)botGuardDone();}"
             + "function adShowing(){var p=player();return !!(p&&p.classList&&(p.classList.contains('ad-showing')||p.classList.contains('ad-interrupting')));}"
             + "function playerVideoId(){try{var p=player();var d=p&&p.getVideoData&&p.getVideoData();return (d&&d.video_id)||'';}catch(e){return '';}}"
             + "function playerResponse(){var p=player();if(!p||!p.getPlayerResponse)return undefined;"
@@ -384,17 +494,22 @@ public final class WebsiteSession {
             + "function responseStreamId(r){try{var u=r&&r.streamingData&&r.streamingData.serverAbrStreamingUrl;"
             + "return u?(new URL(u).searchParams.get('id')||''):'';}catch(e){return '';}}"
             + "function visitorData(){try{return ytcfg.get('INNERTUBE_CONTEXT').client.visitorData||'';}catch(e){return '';}}"
+            + PAGE_STATE_FUNCTION
             + "function send(url,body){try{var u8=body instanceof Uint8Array?body:new Uint8Array(body instanceof ArrayBuffer?body:body.buffer);"
             + "var r=playerResponse();"
-            + JS_INTERFACE + ".onSabrRequest(url,b64(u8),pageVideoId(),playerVideoId(),responseVideoId(r),responseStreamId(r),adShowing(),visitorData());}catch(e){"
+            + JS_INTERFACE + ".onSabrRequest(url,b64(u8),pageVideoId(),playerVideoId(),responseVideoId(r),responseStreamId(r),adShowing(),visitorData(),"
+            + "window.__morpheAdRule||'',window.__morpheDesktop?pageState():'');}catch(e){"
             + JS_INTERFACE + ".onLog('send failed: '+e);}}"
-            // The media response of the page is given to Java while it streams in, until it has the stream status.
+            // The media response of the page is given to Java while it streams in, until Java has read its stream
+            // status, and its end.
             + "function watch(f){return f.then(function(r){try{if(r.body&&" + JS_INTERFACE + ".watchesResponse()){"
             + "var rd=r.clone().body.getReader(),parts=[],n=0;var step=function(){rd.read().then(function(x){"
-            + "if(x.done||!" + JS_INTERFACE + ".watchesResponse()){rd.cancel().catch(function(){});return;}"
+            + "if(x.done||!" + JS_INTERFACE + ".watchesResponse()){rd.cancel().catch(function(){});"
+            + "if(x.done)" + JS_INTERFACE + ".onPageResponseEnd();return;}"
             + "parts.push(x.value);n+=x.value.length;var all=new Uint8Array(n),o=0;"
             + "for(var i=0;i<parts.length;i++){all.set(parts[i],o);o+=parts[i].length;}"
-            + JS_INTERFACE + ".onPageResponse(b64(all));step();}).catch(function(){});};step();}}"
+            + "if(!" + JS_INTERFACE + ".onPageResponse(b64(all))){rd.cancel().catch(function(){});return;}"
+            + "step();}).catch(function(){});};step();}}"
             + "catch(e){}return r;});}"
             + "function plays(){if(!" + JS_INTERFACE + ".playsUntilAttested())return false;"
             + "window.__morphePlay=true;try{var p=player();if(p&&p.mute)p.mute();}catch(e){}return true;}"
@@ -412,9 +527,9 @@ public final class WebsiteSession {
             + ".then(function(a){if(a.byteLength){send(url,a);}return plays()?watch(of.call(self,input)):refuse();});}"
             + "else if(input instanceof Request){input.clone().arrayBuffer().then(function(a){if(a.byteLength)send(url,a);});}}"
             + "return refuse();}"
-            + "if(window.__morphePruneAds&&isPlayerRequest(url)){return of.apply(this,arguments).then(withoutAds);}"
+            + "if(isPlayerRequest(url)){return of.apply(this,arguments).then(withoutAds);}"
             + "if(isBotGuardDoneRequest(url)){var t=of.apply(this,arguments);"
-            + "t.then(function(r){if(r.ok)botGuardDone();},function(){});return t;}"
+            + "t.then(function(r){botGuardResult(url,r.status,r.ok);},function(e){botGuardResult(url,'failed: '+e,false);});return t;}"
             + "return of.apply(this,arguments);};"
             + "var oo=XMLHttpRequest.prototype.open,os=XMLHttpRequest.prototype.send;"
             + "XMLHttpRequest.prototype.open=function(m,url){this.__u=String(url);return oo.apply(this,arguments);};"
@@ -422,7 +537,8 @@ public final class WebsiteSession {
             + "if(window.__morphePlay&&!window.__morpheHold){return os.apply(this,arguments);}"
             + "if(window.__morpheHold){var x=this;window.__morpheHeld.push(function(){x.abort();});}"
             + "else{if(body){send(this.__u,body);if(plays()){return os.apply(this,arguments);}}this.abort();}return;}"
-            + "if(isBotGuardDoneRequest(this.__u)){this.addEventListener('load',function(){if(this.status===200)botGuardDone();});}"
+            + "if(isBotGuardDoneRequest(this.__u)){var bu=this.__u;this.addEventListener('load',function(){botGuardResult(bu,this.status,this.status===200);});"
+            + "this.addEventListener('error',function(){botGuardResult(bu,'failed',false);});}"
             + "return os.apply(this,arguments);};"
             + JS_INTERFACE + ".onLog('hook installed');"
             + "})();";
@@ -472,7 +588,11 @@ public final class WebsiteSession {
      * Another page, with another visitor, is usually attested. So the session of a page of the desktop website
      * is given only when the media responses of the page have an OK stream protection status,
      * and otherwise the page fails, and another page is opened. The page also fails if it gives no status
-     * in this time.
+     * in this time, unless the server waits for the ads of the session, see {@link Bridge#onPageResponseEnd()}.
+     * <p>
+     * The first media responses of a stream can have the pending status, which turns OK once the player
+     * has sent the attestation of the playback ({@link #ATTESTATION_REPORT_PATH}), one second after the playback
+     * has started. So after a pending status the page keeps playing, and fails if the status is not OK in this time.
      */
     private static final long PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS = 5000;
 
@@ -513,6 +633,11 @@ public final class WebsiteSession {
          * The page that made the session. A stream is kept for hours, so the page is not kept by the session.
          */
         private final WeakReference<Page> page;
+        private final ClientType client;
+        /**
+         * The ad rule of the player request of the session, or empty, see {@link #DESKTOP_AD_RULES}.
+         */
+        private final String adRule;
 
         /**
          * @param page        The page that made the session.
@@ -522,6 +647,8 @@ public final class WebsiteSession {
          */
         Session(Page page, String requestUrl, byte[] requestBody, String visitorData) throws IOException {
             this.page = new WeakReference<>(page);
+            this.client = page.client;
+            this.adRule = page.sessionAdRule;
             this.visitorData = visitorData.isEmpty() ? null : visitorData;
             // The number of the request is added by each player to its own requests.
             Uri uri = Uri.parse(requestUrl);
@@ -553,6 +680,12 @@ public final class WebsiteSession {
         }
     }
 
+    /**
+     * The index of the ad rule each web client uses first, 0 if absent, see {@link #DESKTOP_AD_RULES}.
+     * The number of ad rules if all failed, and the player requests have none.
+     */
+    private static final Map<ClientType, Integer> adRuleIndexes = new ConcurrentHashMap<>();
+
     private record StartedFetch(Future<Session> future, long startTime) {
     }
 
@@ -573,7 +706,7 @@ public final class WebsiteSession {
 
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
 
-    private static final Runnable closeIdlePages = WebsiteSession::closeFreePages;
+    private static final Runnable closeIdlePages = WebsiteSession::closeUnattestedFreePages;
 
     /**
      * Pages that are open and not used.
@@ -603,7 +736,95 @@ public final class WebsiteSession {
      */
     private static long lastCookieRotationTime = -ROTATE_COOKIES_INTERVAL_MILLISECONDS;
 
+    /**
+     * The number of the last page made, which names the page in the logs.
+     */
+    private static final AtomicInteger pageCount = new AtomicInteger();
+
+    /**
+     * The visitor of the last page of a web client that gave a stream protection status, as a hash that is never
+     * logged, so the logs tell if a new page has another visitor.
+     */
+    private record PageVisitor(int pageNumber, int visitorHash) {
+    }
+
+    private static final Map<ClientType, PageVisitor> lastPageVisitors = new ConcurrentHashMap<>();
+
+    /**
+     * @return The package and version of the WebView of the device, for the logs.
+     */
+    private static String getWebViewVersion() {
+        try {
+            PackageInfo info = WebView.getCurrentWebViewPackage();
+            return info == null ? "none" : info.packageName + " " + info.versionName;
+        } catch (Exception ex) {
+            return "unknown";
+        }
+    }
+
     private WebsiteSession() {
+    }
+
+    /**
+     * Client hints of Edge on Linux, as the user agent of the desktop website names it
+     * (see {@link ClientType#getUserAgent()}). The WebView names itself Android WebView on a phone
+     * in navigator.userAgentData and in the Sec-CH-UA headers, whatever its user agent is.
+     * They are set through the WebView support library of the WebView, as androidx.webkit does,
+     * since the app does not have androidx.webkit under a known name.
+     */
+    private static void setDesktopUserAgentMetadata(WebSettings settings) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+            return;
+        }
+        try {
+            PackageInfo info = WebView.getCurrentWebViewPackage();
+            String fullVersion = info == null ? null : info.versionName;
+            if (fullVersion == null || !fullVersion.matches("\\d+(\\.\\d+){3}")) {
+                Logger.printDebug(() -> "Website session: unknown WebView version, the client hints are not set");
+                return;
+            }
+            String majorVersion = fullVersion.substring(0, fullVersion.indexOf('.'));
+            Map<String, Object> metadata = new HashMap<>();
+            metadata.put("BRAND_VERSION_LIST", new String[][]{
+                    {"Not:A-Brand", "99", "99.0.0.0"},
+                    {"Microsoft Edge", majorVersion, majorVersion + ".0.0.0"},
+                    {"Chromium", majorVersion, fullVersion},
+            });
+            metadata.put("FULL_VERSION", fullVersion);
+            metadata.put("PLATFORM", "Linux");
+            metadata.put("PLATFORM_VERSION", "");
+            metadata.put("ARCHITECTURE", "x86");
+            metadata.put("MODEL", "");
+            metadata.put("MOBILE", false);
+            metadata.put("BITNESS", 64);
+            metadata.put("WOW64", false);
+            metadata.put("FORM_FACTORS", new String[]{"Desktop"});
+
+            ClassLoader loader = WebView.getWebViewClassLoader();
+            InvocationHandler factory = (InvocationHandler) Class.forName(
+                            "org.chromium.support_lib_glue.SupportLibReflectionUtil", false, loader)
+                    .getMethod("createWebViewProviderFactory").invoke(null);
+            Class<?> factoryInterface = Class.forName(
+                    "org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface", false, loader);
+            String[] features = (String[]) factory.invoke(null,
+                    factoryInterface.getMethod("getSupportedFeatures"), null);
+            if (features == null || !Arrays.asList(features).contains("USER_AGENT_METADATA")) {
+                Logger.printDebug(() -> "Website session: the WebView cannot set the client hints");
+                return;
+            }
+            InvocationHandler converter = (InvocationHandler) factory.invoke(null,
+                    factoryInterface.getMethod("getWebkitToCompatConverter"), null);
+            Class<?> converterInterface = Class.forName(
+                    "org.chromium.support_lib_boundary.WebkitToCompatConverterBoundaryInterface", false, loader);
+            InvocationHandler compatSettings = (InvocationHandler) converter.invoke(null,
+                    converterInterface.getMethod("convertSettings", WebSettings.class), new Object[]{settings});
+            Class<?> settingsInterface = Class.forName(
+                    "org.chromium.support_lib_boundary.WebSettingsBoundaryInterface", false, loader);
+            compatSettings.invoke(null, settingsInterface.getMethod("setUserAgentMetadataFromMap", Map.class),
+                    new Object[]{metadata});
+        } catch (Throwable ex) {
+            Logger.printInfo(() -> "Website session: could not set the client hints", new Exception(ex));
+        }
     }
 
     /**
@@ -613,6 +834,8 @@ public final class WebsiteSession {
         generation.incrementAndGet();
         WebsiteStream.clear();
         startedFetches.clear();
+        // The server can honor an ad rule for one account and not for another.
+        adRuleIndexes.clear();
         Utils.runOnMainThread(() -> {
             closeFreePages();
             Page page = warmUpPage.getAndSet(null);
@@ -663,7 +886,8 @@ public final class WebsiteSession {
                 Logger.printDebug(() -> "Website session: making a page while the app starts");
                 Page page = new Page(generation.get(), client);
                 attachToCurrentActivity(page.webView);
-                CompletableFuture<Session> future = page.load(WARM_UP_VIDEO_ID);
+                CompletableFuture<Session> future = page.load(WARM_UP_VIDEO_ID,
+                        SystemClock.elapsedRealtime() + TIMEOUT_MILLISECONDS);
                 page.warmUp = true;
                 warmUpPage.set(page);
                 future.whenComplete((session, ex) -> Utils.runOnMainThread(() -> {
@@ -673,11 +897,15 @@ public final class WebsiteSession {
                     }
                     page.warmUp = false;
                     page.finishLoad();
+                    // A page that is only slow, as on a slow device, has started BotGuard and its player,
+                    // so the next video is loaded in it. A new page would start the renderer of the WebView again,
+                    // which can take most of the time the session of the video is waited for.
+                    final boolean keep = ex == null || ex instanceof TimeoutException;
                     if (ex != null) {
                         Logger.printInfo(() -> "Website session: the page made while the app starts"
-                                + " gave no session: " + ex);
+                                + " gave no session: " + ex + (keep ? ", the page is kept for the next video" : ""));
                     }
-                    addToFreePagesOrClose(page, ex == null);
+                    addToFreePagesOrClose(page, keep);
                     if (client == ClientType.WEB && ex instanceof PageFailedException
                             && attempt < MAX_PAGE_ATTEMPTS && page.generation == generation.get()) {
                         warmUp(client, attempt + 1);
@@ -769,13 +997,14 @@ public final class WebsiteSession {
     @Nullable
     private static Session load(String videoId, ClientType client) {
         final long start = System.currentTimeMillis();
+        final long deadline = SystemClock.elapsedRealtime() + TIMEOUT_MILLISECONDS;
         for (int attempt = 1; ; attempt++) {
             CompletableFuture<PageLoad> pageLoadFuture = new CompletableFuture<>();
             Utils.runOnMainThread(() -> {
                 Page page = null;
                 try {
                     page = takePage(client);
-                    pageLoadFuture.complete(new PageLoad(page, page.load(videoId)));
+                    pageLoadFuture.complete(new PageLoad(page, page.load(videoId, deadline)));
                 } catch (Exception ex) {
                     if (page != null) {
                         releasePage(page, false);
@@ -794,13 +1023,19 @@ public final class WebsiteSession {
                 pageWorks = true;
                 final int blocked = page.blockedRequests.getAndSet(0);
                 final boolean inPage = page.loadedInPage;
+                final String adRule = session.adRule;
+                final long backoffMs = page.sessionBackoffMs;
+                final String pageName = page.logName();
+                final int pageAttempt = attempt;
                 Logger.printDebug(() -> "Website session of " + videoId + " in "
                         + (System.currentTimeMillis() - start) + " ms" + (inPage ? " (loaded in the page)" : "")
                         + ", PoToken bytes: "
                         + (session.poToken == null ? 0 : session.poToken.length)
                         + ", ustreamer config: " + (session.ustreamerConfig != null)
                         + ", client: " + (session.clientInfo != null)
-                        + ", blocked page requests: " + blocked);
+                        + ", ad rule: " + (adRule.isEmpty() ? "none" : adRule)
+                        + (backoffMs > 0 ? ", server waits for ads: " + backoffMs + " ms" : "")
+                        + ", blocked page requests: " + blocked + ", " + pageName + ", attempt: " + pageAttempt);
                 return session;
             } catch (Exception ex) {
                 Logger.printInfo(() -> "The website gave no session for " + videoId + " in "
@@ -823,7 +1058,86 @@ public final class WebsiteSession {
                             Utils.runOnMainThread(() -> releasePage(pageLoad.page, false)));
                 }
             }
-            Logger.printDebug(() -> "Website session: opening another page for " + videoId);
+            final int nextAttempt = attempt + 1;
+            Logger.printDebug(() -> "Website session: loading the video again for " + videoId + ", attempt: "
+                    + nextAttempt + ", time left: " + (TIMEOUT_MILLISECONDS - (System.currentTimeMillis() - start)) + " ms");
+        }
+    }
+
+    private static String[] getAdRules(ClientType client) {
+        return client == ClientType.WEB ? DESKTOP_AD_RULES : MOBILE_AD_RULES;
+    }
+
+    /**
+     * The server honored an ad rule of a web client, which is then used first.
+     */
+    private static void onAdRuleWorked(ClientType client, String adRule) {
+        final int index = Arrays.asList(getAdRules(client)).indexOf(adRule);
+        if (index >= 0 && adRuleIndexes.getOrDefault(client, 0) != index) {
+            adRuleIndexes.put(client, index);
+            Logger.printInfo(() -> "Website session: the ad rule " + adRule + " works, it is used first");
+        }
+    }
+
+    /**
+     * The server did not honor an ad rule of a web client, or refused it, so the next one is used first.
+     * If the player requests had no ad rule, the server refused the stream for another reason,
+     * so the ad rules are used again if they were left out.
+     */
+    private static void onAdRuleFailed(ClientType client, String adRule, String reason) {
+        String[] adRules = getAdRules(client);
+        if (adRule.isEmpty()) {
+            if (adRuleIndexes.remove(client, adRules.length)) {
+                Logger.printInfo(() -> "Website session: " + reason + " without an ad rule, the ad rules are used again");
+            }
+            return;
+        }
+        final int index = Arrays.asList(adRules).indexOf(adRule);
+        if (index >= 0 && adRuleIndexes.getOrDefault(client, 0) == index) {
+            String next = adRules[(index + 1) % adRules.length];
+            adRuleIndexes.put(client, (index + 1) % adRules.length);
+            Logger.printInfo(() -> "Website session: " + reason + " with the ad rule " + adRule
+                    + ", the ad rule " + next + " is used first");
+        }
+    }
+
+    /**
+     * Called with the first stream protection status of the stream of a session.
+     *
+     * @param attested If the status is OK.
+     */
+    static void onSessionStatus(Session session, boolean attested) {
+        if (attested) {
+            onAdRuleWorked(session.client, session.adRule);
+        } else {
+            onAdRuleFailed(session.client, session.adRule, "the stream is not attested");
+        }
+    }
+
+    /**
+     * Called when the server attests the stream of a session, so the page that made it is kept,
+     * see {@link #IDLE_CLOSE_MILLISECONDS}.
+     */
+    static void onSessionAttested(Session session) {
+        Utils.runOnMainThread(() -> {
+            Page page = session.page.get();
+            if (page != null && !page.attested) {
+                Logger.printDebug(() -> "Website session: the server attests the streams of "
+                        + page.logName() + ", the page is kept");
+                page.attested = true;
+            }
+        });
+    }
+
+    /**
+     * Called when the server waits for the ads of the session of a stream before it sends any media,
+     * so it did not honor the ad rule of the session. A page of the mobile website gives its session
+     * without a media response, so this is how it finds that out.
+     */
+    static void onSessionAds(Session session) {
+        // Without an ad rule, the server puts ads in nearly every session.
+        if (!session.adRule.isEmpty()) {
+            onAdRuleFailed(session.client, session.adRule, "the server put ads in the session");
         }
     }
 
@@ -832,11 +1146,21 @@ public final class WebsiteSession {
      */
     private static Page takePage(ClientType client) {
         mainHandler.removeCallbacks(closeIdlePages);
-        Page page;
+        Page page = null;
         synchronized (freePages) {
-            // The renderer is shared by all pages, so pages that are not used can be gone as well.
-            while ((page = freePages.poll()) != null && page.rendererGone) {
-                page.close();
+            for (Iterator<Page> iterator = freePages.iterator(); iterator.hasNext(); ) {
+                Page free = iterator.next();
+                // The renderer is shared by all pages, so pages that are not used can be gone as well.
+                if (free.rendererGone) {
+                    iterator.remove();
+                    free.close();
+                } else if (page == null || (free.attested && !page.attested)) {
+                    // A page whose streams the server attests is used first.
+                    page = free;
+                }
+            }
+            if (page != null) {
+                freePages.remove(page);
             }
         }
         if (page == null) {
@@ -904,6 +1228,22 @@ public final class WebsiteSession {
     }
 
     /**
+     * Closes the pages that are not used, except those whose streams the server attests,
+     * see {@link #IDLE_CLOSE_MILLISECONDS}. Main thread only.
+     */
+    private static void closeUnattestedFreePages() {
+        synchronized (freePages) {
+            for (Iterator<Page> iterator = freePages.iterator(); iterator.hasNext(); ) {
+                Page page = iterator.next();
+                if (!page.attested || page.rendererGone) {
+                    iterator.remove();
+                    page.close();
+                }
+            }
+        }
+    }
+
+    /**
      * Main thread only.
      */
     private static void closeFreePages() {
@@ -942,16 +1282,18 @@ public final class WebsiteSession {
      * The frame that the desktop website adds to its pages is added to a page of the desktop website made here,
      * and the frame rotates the cookies in the cookie store of the WebView. It does not wait for the rotation,
      * and the next requests use the rotated cookies.
+     * <p>
+     * The web sign in is checked on the main thread: off it, the cookies are read only after the main thread
+     * has found the profile of the WebView, which can take too long while the app starts,
+     * and the cookies were then rotated by the first video, while its page makes the session.
      */
     @SuppressLint("SetJavaScriptEnabled")
     static void rotateCookiesIfDue() {
-        if (!WebsiteSignIn.of(ClientType.WEB).isSignedIn()) {
-            return;
-        }
         Utils.runOnMainThread(() -> {
             final long start = SystemClock.elapsedRealtime();
             final WebView activeView = cookieRotationViewRef != null ? cookieRotationViewRef.get() : null;
-            if (activeView != null || start - lastCookieRotationTime < ROTATE_COOKIES_INTERVAL_MILLISECONDS) {
+            if (activeView != null || start - lastCookieRotationTime < ROTATE_COOKIES_INTERVAL_MILLISECONDS
+                    || !WebsiteSignIn.of(ClientType.WEB).isSignedIn()) {
                 return;
             }
             lastCookieRotationTime = start;
@@ -962,6 +1304,7 @@ public final class WebsiteSession {
                 settings.setJavaScriptEnabled(true);
                 settings.setLoadsImagesAutomatically(false);
                 settings.setUserAgentString(ClientType.WEB.getUserAgent());
+                setDesktopUserAgentMetadata(settings);
                 webView.setVisibility(View.INVISIBLE);
                 webView.setWebViewClient(new WebViewClient() {
                     @Override
@@ -976,12 +1319,44 @@ public final class WebsiteSession {
                         // Never leave the website, for example to open the app.
                         return !"https".equals(request.getUrl().getScheme());
                     }
+
+                    @Nullable
+                    @Override
+                    public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
+                        Uri uri = request.getUrl();
+                        if (isCookieRotationUrl(uri)) {
+                            // Only the host and the path, since the query can name the account.
+                            Logger.printDebug(() -> "Cookie rotation request: " + uri.getHost() + uri.getPath()
+                                    + " after " + (SystemClock.elapsedRealtime() - start) + " ms");
+                        }
+                        return null;
+                    }
+
+                    @Override
+                    public void onReceivedHttpError(WebView v, WebResourceRequest request,
+                                                    WebResourceResponse response) {
+                        Uri uri = request.getUrl();
+                        if (isCookieRotationUrl(uri)) {
+                            Logger.printDebug(() -> "Cookie rotation: HTTP status " + response.getStatusCode()
+                                    + " of " + uri.getHost() + uri.getPath());
+                        }
+                    }
+
+                    @Override
+                    public void onReceivedError(WebView v, WebResourceRequest request, WebResourceError error) {
+                        Uri uri = request.getUrl();
+                        if (isCookieRotationUrl(uri)) {
+                            Logger.printDebug(() -> "Cookie rotation: error " + error.getErrorCode()
+                                    + " of " + uri.getHost() + uri.getPath());
+                        }
+                    }
                 });
                 attachToCurrentActivity(webView);
                 cookieRotationViewRef = new WeakReference<>(webView);
 
                 String cookiesBefore = getRotatedCookies();
-                Logger.printDebug(() -> "Rotating the cookies of the web sign in");
+                Logger.printDebug(() -> "Rotating the cookies of the web sign in, cookies present: "
+                        + getRotatedCookieNames());
                 webView.loadDataWithBaseURL(ClientType.WEB.getWebsiteOrigin() + "/", ROTATE_COOKIES_PAGE,
                         "text/html", "utf-8", null);
                 mainHandler.postDelayed(new Runnable() {
@@ -1018,6 +1393,28 @@ public final class WebsiteSession {
     }
 
     /**
+     * @return The names of the cookies that are rotated that the web sign in has, for the logs.
+     */
+    private static String getRotatedCookieNames() {
+        String cookies = WebsiteSignIn.of(ClientType.WEB).getCookies();
+        StringBuilder names = new StringBuilder();
+        for (String name : ROTATED_COOKIES) {
+            if (WebsiteSignIn.getCookieValue(cookies, name) != null) {
+                names.append(names.length() == 0 ? "" : ", ").append(name);
+            }
+        }
+        return names.length() == 0 ? "none" : names.toString();
+    }
+
+    /**
+     * @return If a request of the page that rotates the cookies is logged: the requests of the accounts site.
+     */
+    private static boolean isCookieRotationUrl(Uri uri) {
+        String host = uri.getHost();
+        return host != null && host.startsWith("accounts.");
+    }
+
+    /**
      * Main thread only.
      */
     private static void finishCookieRotation(WebView webView, boolean rotated) {
@@ -1025,9 +1422,11 @@ public final class WebsiteSession {
             return;
         }
         cookieRotationViewRef = null;
-        Logger.printDebug(() -> rotated
+        final long elapsed = SystemClock.elapsedRealtime() - lastCookieRotationTime;
+        Logger.printDebug(() -> (rotated
                 ? "Cookies of the web sign in rotated"
-                : "Cookies of the web sign in were not rotated");
+                : "Cookies of the web sign in were not rotated") + " after " + elapsed + " ms,"
+                + " cookies present: " + getRotatedCookieNames());
         if (webView.getParent() instanceof ViewGroup parent) {
             parent.removeView(webView);
         }
@@ -1036,6 +1435,21 @@ public final class WebsiteSession {
         if (cookieManager != null) {
             cookieManager.flush();
         }
+    }
+
+    /**
+     * @return The value of a header of a request, whatever the case of its name, or null if it has none.
+     */
+    @Nullable
+    private static String getHeader(@Nullable Map<String, String> headers, String name) {
+        if (headers != null) {
+            for (Map.Entry<String, String> header : headers.entrySet()) {
+                if (name.equalsIgnoreCase(header.getKey())) {
+                    return header.getValue();
+                }
+            }
+        }
+        return null;
     }
 
     private static boolean isBlocked(String url) {
@@ -1072,6 +1486,51 @@ public final class WebsiteSession {
          */
         @Nullable
         volatile Session unconfirmedSession;
+
+        /**
+         * If a media response of the page gave the pending stream protection status for {@link #unconfirmedSession},
+         * so the page plays until the server attests its playback, see {@link #PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS}.
+         */
+        volatile boolean attestationPending;
+
+        /**
+         * If the page has sent the attestation of the playback for {@link #unconfirmedSession}, for the logs.
+         */
+        volatile boolean attestationReportSent;
+
+        /**
+         * The ad rule of the player request of the last session of the page, or empty.
+         */
+        volatile String sessionAdRule = "";
+
+        /**
+         * How long the server waits for the ads of the session of a page of the desktop website, as the last
+         * media response of the page without the stream protection status gave it, or 0.
+         */
+        volatile long pageResponseBackoffMs;
+
+        /**
+         * The ad rule of the player requests of the page for the pending video, or empty,
+         * see {@link #DESKTOP_AD_RULES}.
+         */
+        volatile String adRule = "";
+
+        /**
+         * The index of the first ad rule tried for the pending video, and how many were tried.
+         */
+        volatile int firstAdRuleIndex;
+        volatile int adRulesTried;
+
+        /**
+         * {@link SystemClock#elapsedRealtime()} when the session of the pending video is no longer waited for.
+         */
+        volatile long deadline;
+
+        /**
+         * How long the server waits for the ads of the session of the pending video before it sends the media,
+         * or 0 if it does not wait.
+         */
+        volatile long sessionBackoffMs;
 
         /**
          * Fails the page if it gave no stream protection status in time. Main thread only.
@@ -1121,6 +1580,12 @@ public final class WebsiteSession {
         boolean madeSession;
 
         /**
+         * If the server has attested a stream of a session of the page, see {@link #IDLE_CLOSE_MILLISECONDS}.
+         * Main thread only.
+         */
+        boolean attested;
+
+        /**
          * If the stream of a session of the page could not be played, so the page is not used again.
          * Main thread only.
          */
@@ -1147,6 +1612,26 @@ public final class WebsiteSession {
         final Runnable watchdog = this::checkPlayer;
 
         /**
+         * The number of the page and {@link SystemClock#elapsedRealtime()} when it was made, for the logs.
+         */
+        final int number = pageCount.incrementAndGet();
+        final long madeTime = SystemClock.elapsedRealtime();
+
+        /**
+         * {@link SystemClock#elapsedRealtime()} when the page made the request of its unconfirmed session,
+         * and the state of the page then, for the logs.
+         */
+        volatile long unconfirmedSessionTime;
+        volatile String unconfirmedSessionState = "";
+
+        /**
+         * @return The page in the logs: its number, and how long ago it was made.
+         */
+        String logName() {
+            return "page " + number + " (" + (SystemClock.elapsedRealtime() - madeTime) + " ms)";
+        }
+
+        /**
          * Main thread only.
          */
         @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
@@ -1154,6 +1639,11 @@ public final class WebsiteSession {
             this.generation = generation;
             this.client = client;
             hookScript = client == ClientType.WEB ? DESKTOP_PAGE_SCRIPT + HOOK_SCRIPT : HOOK_SCRIPT;
+            final boolean rotatingCookies = cookieRotationViewRef != null && cookieRotationViewRef.get() != null;
+            final long sinceRotation = SystemClock.elapsedRealtime() - lastCookieRotationTime;
+            Logger.printDebug(() -> "Website session: made page " + number + ", client: " + client
+                    + ", WebView: " + getWebViewVersion() + ", rotating the cookies: " + rotatingCookies
+                    + ", cookies last rotated: " + sinceRotation + " ms ago");
             webView = new WebView(Utils.getContext());
             WebViewProfiles.setProfile(webView, client);
             WebSettings settings = webView.getSettings();
@@ -1162,6 +1652,9 @@ public final class WebsiteSession {
             settings.setMediaPlaybackRequiresUserGesture(false);
             settings.setLoadsImagesAutomatically(false);
             settings.setUserAgentString(client.getUserAgent());
+            if (client == ClientType.WEB) {
+                setDesktopUserAgentMetadata(settings);
+            }
             webView.addJavascriptInterface(new Bridge(this), JS_INTERFACE);
             //noinspection WrongConstant
             webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
@@ -1181,9 +1674,15 @@ public final class WebsiteSession {
                 public void onPageStarted(WebView v, String url, Bitmap favicon) {
                     // Only the host and the path, since the query can name the account.
                     Uri uri = Uri.parse(url);
-                    Logger.printDebug(() -> "Website session: page " + uri.getHost() + uri.getPath());
+                    Logger.printDebug(() -> "Website session: " + logName() + ": loading " + uri.getHost() + uri.getPath());
                     v.evaluateJavascript(hookScript, null);
                     runScriptlets(v, false);
+                }
+
+                @Override
+                public void onPageFinished(WebView v, String url) {
+                    Uri uri = Uri.parse(url);
+                    Logger.printDebug(() -> "Website session: " + logName() + ": loaded " + uri.getHost() + uri.getPath());
                 }
 
                 @Override
@@ -1244,6 +1743,9 @@ public final class WebsiteSession {
                 public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
                     String url = request.getUrl().toString();
                     if (client == ClientType.WEB && url.contains(ATTESTATION_REPORT_PATH)) {
+                        attestationReportSent = true;
+                        Logger.printDebug(() -> "Website session: " + logName() + ": attestation report sent,"
+                                + " plays until attested: " + playsUntilAttested);
                         if (playsUntilAttested) {
                             Logger.printDebug(() -> "Website session: the playback of the page is attested");
                             mainHandler.post(holdAfterAttestation);
@@ -1252,10 +1754,28 @@ public final class WebsiteSession {
                     }
                     if (isBlocked(url)) {
                         blockedRequests.incrementAndGet();
-                        // The page can fetch them from its own origin, so the empty response allows it.
+                        // The page fetches some of them from its own origin, with credentials, such as the ad id
+                        // request that the desktop website makes to find adblockers, and the browser refuses
+                        // the wildcard origin for them: the request then fails as if an adblocker blocked it.
+                        // So the empty response allows the origin of the request, its credentials, and the method
+                        // and headers of its preflight. A request redirected from another origin has the origin
+                        // 'null', which is allowed as well.
+                        Map<String, String> requestHeaders = request.getRequestHeaders();
+                        String origin = getHeader(requestHeaders, "Origin");
+                        String method = getHeader(requestHeaders, "Access-Control-Request-Method");
+                        String headers = getHeader(requestHeaders, "Access-Control-Request-Headers");
+                        Map<String, String> responseHeaders = new HashMap<>();
+                        responseHeaders.put("Access-Control-Allow-Origin",
+                                origin == null ? client.getWebsiteOrigin() : origin);
+                        responseHeaders.put("Access-Control-Allow-Credentials", "true");
+                        responseHeaders.put("Access-Control-Allow-Methods",
+                                method == null ? request.getMethod() : method);
+                        if (headers != null) {
+                            responseHeaders.put("Access-Control-Allow-Headers", headers);
+                        }
+                        responseHeaders.put("Vary", "Origin");
                         return new WebResourceResponse("text/plain", "utf-8", 204, "No Content",
-                                Collections.singletonMap("Access-Control-Allow-Origin", "*"),
-                                new ByteArrayInputStream(new byte[0]));
+                                responseHeaders, new ByteArrayInputStream(new byte[0]));
                     }
                     return null;
                 }
@@ -1309,11 +1829,23 @@ public final class WebsiteSession {
         /**
          * Loads a video in the player of the page if the page has made a session,
          * or opens the watch page of the video. Main thread only.
+         *
+         * @param deadline {@link SystemClock#elapsedRealtime()} when the session is no longer waited for.
          */
-        CompletableFuture<Session> load(String videoId) {
+        CompletableFuture<Session> load(String videoId, long deadline) {
             adShown = false;
             playsUntilAttested = false;
             unconfirmedSession = null;
+            attestationPending = false;
+            pageResponseBackoffMs = 0;
+            sessionBackoffMs = 0;
+            String[] adRules = getAdRules(client);
+            final int index = adRuleIndexes.getOrDefault(client, 0);
+            final boolean withoutAdRules = index >= adRules.length;
+            firstAdRuleIndex = withoutAdRules ? 0 : index;
+            adRulesTried = withoutAdRules ? adRules.length : 0;
+            adRule = withoutAdRules ? "" : adRules[index];
+            this.deadline = deadline;
             mainHandler.removeCallbacks(holdAfterAttestation);
             mainHandler.removeCallbacks(giveUnconfirmedSession);
             CompletableFuture<Session> future = new CompletableFuture<>();
@@ -1340,8 +1872,8 @@ public final class WebsiteSession {
 
         /**
          * Loads the pending video in the player of the page, if it is still pending. Main thread only.
-         * If the video is loaded again because the page showed an ad, the ads are removed from its player response,
-         * and the watch page is not opened if the player cannot load it, as the watch page would show the ad again.
+         * If the video is loaded again because the page showed an ad,
+         * the watch page is not opened if the player cannot load it, as the watch page would show the ad again.
          *
          * @param adShown If the page showed an ad for the video.
          */
@@ -1353,7 +1885,7 @@ public final class WebsiteSession {
             loadedInPage = true;
             sabrRequestSeen = false;
             openTime = SystemClock.elapsedRealtime();
-            webView.evaluateJavascript(String.format(LOAD_IN_PAGE_SCRIPT, adShown, videoId, videoId), result -> {
+            webView.evaluateJavascript(String.format(LOAD_IN_PAGE_SCRIPT, videoId, videoId), result -> {
                 if (!LOAD_IN_PAGE_RESULT_OK.equals(result) && pending == future) {
                     Logger.printDebug(() -> "Website session: the video cannot be loaded in the page: " + result);
                     if (!adShown) {
@@ -1384,19 +1916,63 @@ public final class WebsiteSession {
         }
 
         /**
+         * The server did not honor the ad rule of the last player request of the page, or refused it.
+         * Loads the pending video again in the player of the page with the next ad rule, or without one
+         * after all were tried, if there is still time. The page has made the PoToken of the video,
+         * so it makes the next session in about a second.
+         *
+         * @param hasSession If the page has a session with ads, which is given if the video is not loaded again.
+         * @return If the video is loaded again.
+         */
+        boolean loadWithNextAdRule(String failedAdRule, String reason, boolean hasSession) {
+            onAdRuleFailed(client, failedAdRule, reason);
+            String videoId = pendingVideoId;
+            final long retryDeadline = deadline - (hasSession ? AD_RULE_RETRY_MARGIN_MILLISECONDS : 0);
+            if (failedAdRule.isEmpty() || !failedAdRule.equals(adRule) || pending == null || videoId == null
+                    || rendererGone || SystemClock.elapsedRealtime() >= retryDeadline) {
+                return false;
+            }
+            String[] adRules = getAdRules(client);
+            final int tried = adRulesTried + 1;
+            adRulesTried = tried;
+            String next = tried < adRules.length ? adRules[(firstAdRuleIndex + tried) % adRules.length] : "";
+            if (next.isEmpty()) {
+                adRuleIndexes.put(client, adRules.length);
+                Logger.printInfo(() -> "Website session: no ad rule works, they are left out until the app is restarted");
+            }
+            adRule = next;
+            unconfirmedSession = null;
+            attestationPending = false;
+            playsUntilAttested = false;
+            mainHandler.removeCallbacks(giveUnconfirmedSession);
+            Logger.printDebug(() -> "Website session: " + reason + " with the ad rule " + failedAdRule
+                    + ", loading the video again with the ad rule: " + (next.isEmpty() ? "none" : next));
+            CompletableFuture<Session> future = pending;
+            mainHandler.post(() -> {
+                // The page may have been given another video meanwhile.
+                if (pending == future && !future.isDone()) {
+                    loadInPage(videoId, false);
+                }
+            });
+            return true;
+        }
+
+        /**
          * Main thread only.
          */
         void finishLoad() {
             mainHandler.removeCallbacks(watchdog);
             mainHandler.removeCallbacks(giveUnconfirmedSession);
             unconfirmedSession = null;
+            attestationPending = false;
             pending = null;
             pendingVideoId = null;
             if (rendererGone) {
                 return;
             }
             if (playsUntilAttested) {
-                mainHandler.postDelayed(holdAfterAttestation, ATTESTATION_TIMEOUT_MILLISECONDS);
+                // The player of the page plays the video only after the server has waited for the ads.
+                mainHandler.postDelayed(holdAfterAttestation, ATTESTATION_TIMEOUT_MILLISECONDS + sessionBackoffMs);
                 return;
             }
             // The player of the page waits, and makes no more requests.
@@ -1409,10 +1985,19 @@ public final class WebsiteSession {
         private void onPageStreamStatusTimeout() {
             Session session = unconfirmedSession;
             CompletableFuture<Session> future = pending;
+            final boolean wasPending = attestationPending;
             unconfirmedSession = null;
+            attestationPending = false;
             if (session != null && future != null) {
-                Logger.printDebug(() -> "Website session: the page gave no stream protection status");
                 playsUntilAttested = false;
+                if (wasPending) {
+                    Logger.printDebug(() -> "Website session: " + logName()
+                            + ": the server did not attest the playback of the page in time, attestation report sent: "
+                            + attestationReportSent);
+                    future.completeExceptionally(new PageFailedException("The playback of the page is not attested"));
+                    return;
+                }
+                Logger.printDebug(() -> "Website session: the page gave no stream protection status");
                 future.completeExceptionally(new PageFailedException("The page gave no stream protection status"));
             }
         }
@@ -1435,7 +2020,7 @@ public final class WebsiteSession {
          * Main thread only.
          */
         void close() {
-            Logger.printDebug(() -> "Website session: closing a page");
+            Logger.printDebug(() -> "Website session: closing " + logName());
             mainHandler.removeCallbacks(watchdog);
             mainHandler.removeCallbacks(holdAfterAttestation);
             mainHandler.removeCallbacks(giveUnconfirmedSession);
@@ -1458,11 +2043,14 @@ public final class WebsiteSession {
              *                         or empty.
              * @param adShowing        If the player of the page shows an ad.
              * @param visitorData      The visitor of the page, or empty.
+             * @param adRule           The ad rule of the last player request of the page, or empty.
+             * @param pageState        The state of a page of the desktop website for the logs, or empty,
+             *                         see {@link #PAGE_STATE_FUNCTION}.
              */
             @JavascriptInterface
             public void onSabrRequest(String url, String bodyBase64, String pageVideoId, String playerVideoId,
                                       String responseVideoId, String responseStreamId, boolean adShowing,
-                                      String visitorData) {
+                                      String visitorData, String adRule, String pageState) {
                 CompletableFuture<Session> future = page.pending;
                 String videoId = page.pendingVideoId;
                 if (future == null || future.isDone() || videoId == null) {
@@ -1474,9 +2062,8 @@ public final class WebsiteSession {
                     if (adShowing) {
                         if (!page.adShown) {
                             page.adShown = true;
-                            // The media requests of the page fail, so the ad never ends. The player of the page loads
-                            // the video again, and the ads are removed from its player response.
-                            // The watch page of the video has its player response in the page, with the ads.
+                            // The media requests of the page fail, so the ad never ends.
+                            // The player of the page loads the video again, without the ads in its player response.
                             Logger.printDebug(() -> "Website session: the page shows an ad, loading the video again");
                             mainHandler.post(() -> page.loadInPage(videoId, true));
                         }
@@ -1510,19 +2097,30 @@ public final class WebsiteSession {
                                 + requestStreamId + " response: " + responseStreamId + " video: " + videoId);
                         return;
                     }
+                    page.sessionAdRule = adRule;
                     Session session = new Session(page, url, Base64.decode(bodyBase64, Base64.DEFAULT), visitorData);
                     final int poTokenLength = session.poToken == null ? 0 : session.poToken.length;
                     if (poTokenLength < MIN_PO_TOKEN_LENGTH) {
                         // No PoToken, or the placeholder that a new page sends until BotGuard makes the PoToken.
                         // The player sends the PoToken with the next requests,
                         // which it makes again since the media requests fail.
-                        Logger.printDebug(() -> "Website session: waiting for the PoToken, request PoToken bytes: "
-                                + poTokenLength);
+                        Logger.printDebug(() -> "Website session: " + page.logName()
+                                + ": waiting for the PoToken, request PoToken bytes: " + poTokenLength);
                         return;
                     }
                     if (page.client == ClientType.WEB) {
+                        if (page.attestationPending && page.unconfirmedSession != null) {
+                            // The page plays until the server attests its playback, and its requests are of the
+                            // same stream: the session is the one of the request that got the pending status.
+                            return;
+                        }
                         // The request is made, and the session is given with the first media response of the page.
+                        page.attestationPending = false;
+                        page.attestationReportSent = false;
                         page.unconfirmedSession = session;
+                        page.unconfirmedSessionTime = SystemClock.elapsedRealtime();
+                        page.unconfirmedSessionState = pageState;
+                        page.pageResponseBackoffMs = 0;
                         page.playsUntilAttested = true;
                         mainHandler.postDelayed(page.giveUnconfirmedSession, PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS);
                         return;
@@ -1540,11 +2138,19 @@ public final class WebsiteSession {
              *
              * @param status      Playability status of the player of the page.
              * @param pageVideoId Video of the page address, or empty.
+             * @param adRule      The ad rule of the last player request of the page, or empty.
              */
             @JavascriptInterface
-            public void onUnplayable(String status, String pageVideoId) {
+            public void onUnplayable(String status, String pageVideoId, String adRule) {
                 CompletableFuture<Session> future = page.pending;
                 if (future == null || future.isDone() || !pageVideoId.equals(page.pendingVideoId)) {
+                    return;
+                }
+                // The desktop website answers a player request that asks for no ads in another way
+                // with an unplayable video, and the server can answer the ad rules the same way.
+                // The age and content checks are not caused by them.
+                if (!CHECK_PLAYABILITY_STATUSES.contains(status) && page.loadWithNextAdRule(adRule,
+                        "the player of the page cannot play the video, status: " + status, false)) {
                     return;
                 }
                 if (page.loadedInPage) {
@@ -1570,6 +2176,14 @@ public final class WebsiteSession {
             }
 
             /**
+             * @return The ad rule of the player requests of the page, or empty, see {@link #DESKTOP_AD_RULES}.
+             */
+            @JavascriptInterface
+            public String adRule() {
+                return page.adRule;
+            }
+
+            /**
              * @return If the media responses of the page are given to {@link #onPageResponse(String)}.
              */
             @JavascriptInterface
@@ -1580,36 +2194,133 @@ public final class WebsiteSession {
             /**
              * A media response of the page of the desktop website, which gives the session of the page
              * if the server attests its playback, see {@link #PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS}.
+             *
+             * @return If more of the response is wanted: the response has no stream protection status yet.
+             *         Once it has one, the page stops reading it, and the next media responses give the next status.
              */
             @JavascriptInterface
-            public void onPageResponse(String bodyBase64) {
+            public boolean onPageResponse(String bodyBase64) {
                 Session session = page.unconfirmedSession;
                 CompletableFuture<Session> future = page.pending;
                 if (session == null || future == null || future.isDone()) {
-                    return;
+                    return false;
                 }
-                final int status = new SabrResponseReader().read(
+                final long[] backoffMs = {0};
+                final int status = new SabrResponseReader((partType, part) -> {
+                    try {
+                        CodedInputStream input = CodedInputStream.newInstance(part);
+                        for (int tag; (tag = input.readTag()) != 0; ) {
+                            if (WireFormat.getTagFieldNumber(tag) == SabrReadaheadLimit.POLICY_BACKOFF_TIME_MS_FIELD
+                                    && WireFormat.getTagWireType(tag) == WireFormat.WIRETYPE_VARINT) {
+                                backoffMs[0] = input.readInt64();
+                            } else {
+                                input.skipField(tag);
+                            }
+                        }
+                    } catch (IOException ex) {
+                        Logger.printInfo(() -> "Could not read the next request policy of the page", ex);
+                    }
+                }, SabrReadaheadLimit.PART_NEXT_REQUEST_POLICY).read(
                         ByteBuffer.wrap(Base64.decode(bodyBase64, Base64.DEFAULT)));
                 if (status < 0) {
-                    // The status is in a later response.
+                    // The status is in a later response, or after the server has waited for the ads of the session.
+                    page.pageResponseBackoffMs = backoffMs[0];
+                    return true;
+                }
+                final boolean wasPending = page.attestationPending;
+                if (status == WebsiteStream.STATUS_ATTESTATION_PENDING) {
+                    if (wasPending) {
+                        return false;
+                    }
+                    // The status turns OK once the player has sent the attestation of the playback,
+                    // so the page keeps playing, and its next media responses are watched.
+                    logPageState(session, status);
+                    Logger.printDebug(() -> "Website session: " + page.logName()
+                            + ": the attestation of the playback is pending, the page plays until it is attested");
+                    page.attestationPending = true;
+                    mainHandler.removeCallbacks(page.giveUnconfirmedSession);
+                    mainHandler.postDelayed(page.giveUnconfirmedSession, PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS);
+                    return false;
+                }
+                page.unconfirmedSession = null;
+                page.attestationPending = false;
+                mainHandler.removeCallbacks(page.giveUnconfirmedSession);
+                if (wasPending) {
+                    final long attestedMs = SystemClock.elapsedRealtime() - page.unconfirmedSessionTime;
+                    Logger.printDebug(() -> "Website session: " + page.logName()
+                            + ": stream protection status: " + status + " after the pending status, "
+                            + attestedMs + " ms after the request of the session");
+                } else {
+                    logPageState(session, status);
+                }
+                if (status == WebsiteStream.STATUS_OK) {
+                    future.complete(session);
+                    return false;
+                }
+                Logger.printDebug(() -> "Website session: " + page.logName()
+                        + ": the server does not attest the playback of the page,"
+                        + " stream protection status: " + status + ", PoToken bytes: "
+                        + (session.poToken == null ? 0 : session.poToken.length)
+                        + ", ad rule: " + session.adRule);
+                // The server does not attest a page whatever its ad rule is, with each of them and without one,
+                // so the video is not loaded again in the page with the next one: another page makes the session.
+                page.playsUntilAttested = false;
+                future.completeExceptionally(new PageFailedException("The playback of the page is not attested"));
+                return false;
+            }
+
+            /**
+             * The end of a media response of the page of the desktop website that gave no stream protection status.
+             * If the server put ads in the session, as when it does not honor the ad rules, it gives the status
+             * only after it has waited for the ads (the backoff of the response), which can be longer than
+             * the session is waited for. The session is then given now: the player of the app waits as well,
+             * and its stream checks the status, see {@link WebsiteStream}. The stream starts later,
+             * but with this client.
+             */
+            @JavascriptInterface
+            public void onPageResponseEnd() {
+                Session session = page.unconfirmedSession;
+                CompletableFuture<Session> future = page.pending;
+                final long backoffMs = page.pageResponseBackoffMs;
+                // A pending status was given, so the server did not wait for ads.
+                if (session == null || future == null || future.isDone() || backoffMs <= 0
+                        || page.attestationPending) {
+                    return;
+                }
+                // Without an ad rule, the server puts ads in nearly every session.
+                if (!session.adRule.isEmpty()
+                        && page.loadWithNextAdRule(session.adRule, "the server put ads in the session", true)) {
                     return;
                 }
                 page.unconfirmedSession = null;
                 mainHandler.removeCallbacks(page.giveUnconfirmedSession);
-                if (status == WebsiteStream.STATUS_OK) {
-                    future.complete(session);
-                    return;
-                }
-                Logger.printDebug(() -> "Website session: the server does not attest the playback of the page,"
-                        + " stream protection status: " + status + ", PoToken bytes: "
-                        + (session.poToken == null ? 0 : session.poToken.length));
-                page.playsUntilAttested = false;
-                future.completeExceptionally(new PageFailedException("The playback of the page is not attested"));
+                page.sessionBackoffMs = backoffMs;
+                Logger.printDebug(() -> "Website session: the server waits " + backoffMs
+                        + " ms for the ads of the session, ad rule: " + session.adRule);
+                future.complete(session);
+            }
+
+            /**
+             * Logs the stream protection status of the page, with the state of the page and if its visitor
+             * is the one of the last page, as the server attests some pages and not others.
+             */
+            private void logPageState(Session session, int status) {
+                final long statusMs = SystemClock.elapsedRealtime() - page.unconfirmedSessionTime;
+                final int visitorHash = session.visitorData == null ? 0 : session.visitorData.hashCode();
+                PageVisitor last = lastPageVisitors.put(page.client, new PageVisitor(page.number, visitorHash));
+                final String visitor = (session.visitorData == null ? "none" : "present")
+                        + (last == null || last.pageNumber == page.number ? ""
+                        : ", same as page " + last.pageNumber + ": " + (last.visitorHash == visitorHash));
+                final String state = page.unconfirmedSessionState;
+                Logger.printDebug(() -> "Website session: " + page.logName()
+                        + ": stream protection status: " + status + " after " + statusMs + " ms"
+                        + ", loaded in the page: " + page.loadedInPage + ", visitor: " + visitor
+                        + ", page state: " + state);
             }
 
             @JavascriptInterface
             public void onLog(String message) {
-                Logger.printDebug(() -> "Website session: " + message);
+                Logger.printDebug(() -> "Website session: " + page.logName() + ": " + message);
             }
         }
 }

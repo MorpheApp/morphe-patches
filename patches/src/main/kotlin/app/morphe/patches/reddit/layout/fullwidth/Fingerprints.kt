@@ -292,32 +292,46 @@ private val POST_DETAIL_GALLERY_PARAMETERS = listOf(
 )
 
 /**
- * Gallery in the post details, since 2026.49.0.
+ * Leading parameters of the gallery in the post details, since 2026.49.0.
  * Its 13th parameter insets the gallery with side padding and rounded corners.
+ */
+private val POST_DETAIL_GALLERY_2026_49_PARAMETERS = listOf(
+    "L",
+    "Z",
+    "Lkotlin/jvm/functions/Function1;",
+    "Ljava/lang/String;",
+    "L",
+    "I",
+    "Z",
+    "Z",
+    "Z",
+    "Z",
+    "Z",
+    "Lkotlin/jvm/functions/Function0;",
+    "Z",
+    "Ljava/lang/Float;",
+    "Z"
+)
+
+/**
+ * Gallery in the post details, since 2026.50.0.
  */
 internal object PostDetailGalleryFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
-    parameters = listOf(
-        "L",
-        "Z",
-        "Lkotlin/jvm/functions/Function1;",
-        "Ljava/lang/String;",
-        "L",
-        "I",
-        "Z",
-        "Z",
-        "Z",
-        "Z",
-        "Z",
-        "Lkotlin/jvm/functions/Function0;",
-        "Z",
-        "Ljava/lang/Float;",
-        "Z",
-        "L",
-        "I",
-        "I"
-    ),
+    parameters = POST_DETAIL_GALLERY_2026_49_PARAMETERS + listOf("L", "Z", "L", "I", "I"),
+    filters = listOf(
+        string("post_media_gallery_content")
+    )
+)
+
+/**
+ * Gallery in the post details, 2026.49.0.
+ */
+internal object PostDetailGallery_2026_49_Fingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = POST_DETAIL_GALLERY_2026_49_PARAMETERS + listOf("L", "I", "I"),
     filters = listOf(
         string("post_media_gallery_content")
     )

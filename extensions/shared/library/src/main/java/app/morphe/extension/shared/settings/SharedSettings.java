@@ -8,6 +8,8 @@ import static app.morphe.extension.shared.settings.Setting.parentNot;
 import app.morphe.extension.shared.patches.PatchesUpdateNoticePatch.UpdateNoticeType;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
+import app.morphe.extension.shared.settings.search.AiSearchAvailability;
+import app.morphe.extension.shared.settings.search.AiSearchType;
 
 public class SharedSettings extends BaseSettings {
     public static final IntegerSetting CHECK_ENVIRONMENT_WARNINGS_ISSUED = new IntegerSetting("morphe_check_environment_warnings_issued", 0, true, false);
@@ -19,7 +21,13 @@ public class SharedSettings extends BaseSettings {
     public static final StringSetting SETTINGS_NAME = new StringSetting("morphe_settings_name", "DEFAULT", true);
 
     public static final BooleanSetting SETTINGS_SEARCH_HISTORY = new BooleanSetting("morphe_settings_search_history", TRUE, true);
+    /** The main settings screen shows a search bar with Language and About buttons, instead of the settings name and a search button. */
+    public static final BooleanSetting SETTINGS_SEARCH_BAR = new BooleanSetting("morphe_settings_search_bar", TRUE, true);
     public static final StringSetting SETTINGS_SEARCH_ENTRIES = new StringSetting("morphe_settings_search_entries", "");
+    /** What settings search uses to also find settings by meaning. Used by the Settings assistant patch. */
+    public static final EnumSetting<AiSearchType> SETTINGS_AI_SEARCH_TYPE = new EnumSetting<>("morphe_settings_ai_search_type", AiSearchType.DEFAULT, new AiSearchAvailability());
+    /** If the user closed the AI search guide under the search bar. Not in the UI, but exported so it stays hidden after an import. */
+    public static final BooleanSetting SETTINGS_AI_SEARCH_GUIDE_DISMISSED = new BooleanSetting("morphe_settings_ai_search_guide_dismissed", FALSE);
 
     /** Days a dot is shown next to new settings. Used by YouTube, YouTube Music and Reddit. */
     public static final IntegerSetting SETTINGS_NEW_INDICATOR_DAYS = new IntegerSetting("morphe_settings_new_indicator_days", 2);

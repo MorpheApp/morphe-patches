@@ -16,6 +16,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.fix.bitmap.fixRecycledBitmapPatch
 import app.morphe.patches.music.misc.gms.Constants.MUSIC_MAIN_ACTIVITY_NAME
 import app.morphe.patches.music.misc.gms.Constants.MUSIC_PACKAGE_NAME
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -89,7 +90,8 @@ val customBrandingPatch = baseCustomBrandingPatch(
     block = {
         dependsOn(
             sharedExtensionPatch,
-            startupAnimationPatch
+            startupAnimationPatch,
+            fixRecycledBitmapPatch
         )
 
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)

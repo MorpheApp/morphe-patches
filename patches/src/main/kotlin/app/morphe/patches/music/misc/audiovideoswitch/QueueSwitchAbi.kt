@@ -9,13 +9,12 @@ package app.morphe.patches.music.misc.audiovideoswitch
 
 import app.morphe.patches.music.interaction.jam.ProtoAbi
 import app.morphe.patches.music.interaction.jam.QueueEnqueueFingerprint
+import app.morphe.patches.music.interaction.jam.QueueRemovalFingerprint
 import app.morphe.patches.music.interaction.jam.QueueStorageAbi
-import app.morphe.patches.music.interaction.jam.interfaceClosure
-import app.morphe.patches.music.interaction.jam.queueManagerConstructorFingerprint
-import app.morphe.patches.music.interaction.jam.queueRemovalFingerprint
-import app.morphe.patches.music.interaction.jam.queueVideoIdFingerprint
-import app.morphe.patches.music.interaction.jam.resolveDisplays
+import app.morphe.patches.music.interaction.jam.QueueVideoIdFingerprint
+import app.morphe.patches.music.interaction.jam.queueItemType
 import app.morphe.patches.music.interaction.jam.resolveProto
+import app.morphe.patches.music.interaction.jam.resolveQueueManagerConstructor
 import app.morphe.patches.music.interaction.jam.resolveStorage
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -43,29 +42,14 @@ internal fun resolveAudioVideoQueue(): AudioVideoQueueAbi {
     val queueMatch = QueueEnqueueFingerprint.match()
     val manager = queueMatch.originalClassDef
     val enqueue = queueMatch.originalMethod
-    val command = resolveProto(
-        enqueue.parameterTypes.singleOrNull()?.toString(),
-        "queue command",
-    )
-    val constructor = queueManagerConstructorFingerprint(manager.type).originalMethod
+    val command = resolveProto(enqueue.parameterTypes.single().toString(), "queue command")
+    val constructor = resolveQueueManagerConstructor()
     val executor = manager.fields.singleOrNull { it.type == EXECUTOR }
         ?: error("Missing or ambiguous audio/video switch queue executor")
     val storage = resolveStorage(manager)
-    val displays = resolveDisplays(manager, constructor, storage)
-    val remove = queueRemovalFingerprint(manager.type, displays).originalMethod
-    val itemType = remove.parameterTypes.singleOrNull()?.toString()
-    require(!itemType.isNullOrBlank() && itemType.startsWith("L")) {
-        "Unable to resolve audio/video switch queue item type"
-    }
-    val videoId =
-        queueVideoIdFingerprint(interfaceClosure(itemType))
-            .matchAll()
-            .groupBy { it.originalClassDef.type }
-            .values
-            .singleOrNull { it.size == 1 }
-            ?.single()
-            ?.originalMethod
-            ?: error("Missing or ambiguous audio/video switch queue video ID")
+    val remove = QueueRemovalFingerprint.originalMethod
+    val itemType = queueItemType()
+    val videoId = QueueVideoIdFingerprint.originalMethod
 
     return AudioVideoQueueAbi(
         managerType = manager.type,

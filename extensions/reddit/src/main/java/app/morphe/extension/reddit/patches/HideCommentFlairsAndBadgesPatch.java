@@ -27,6 +27,13 @@ public final class HideCommentFlairsAndBadgesPatch {
     /**
      * Injection point.
      */
+    public static boolean hideAvatar() {
+        return Settings.HIDE_COMMENT_AVATARS.get();
+    }
+
+    /**
+     * Injection point.
+     */
     @Nullable
     public static String getUserFlairText(@Nullable String flairText) {
         return Settings.HIDE_COMMENT_USER_FLAIRS.get() ? null : flairText;

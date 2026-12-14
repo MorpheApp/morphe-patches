@@ -8,7 +8,6 @@
 package app.morphe.extension.music.patches;
 
 import android.content.Context;
-import android.content.pm.ResolveInfo;
 import android.media.MediaRoute2Info;
 import android.media.MediaRouter;
 import android.os.Build;
@@ -28,37 +27,9 @@ import app.morphe.extension.shared.Utils;
 public final class CastFixesPatch {
 
     /**
-     * Built at runtime, because the GmsCore patch replaces every
-     * {@code "com.google.android.gms"} string constant with the GmsCore package.
-     */
-    private static final String PLAY_SERVICES_PACKAGE = String.join(".", "com", "google", "android", "gms");
-
-    /**
      * MediaRouter2 route ids start with the provider component.
      */
-    private static final String PLAY_SERVICES_ROUTE_ID_PREFIX = PLAY_SERVICES_PACKAGE + "/";
-
-    /**
-     * Injection point.
-     * <p>
-     * Removes the real Play Services' media route provider services. On a phone that has it
-     * next to GmsCore, it offers the same cast devices, and picking one of its routes makes it
-     * connect to the device as well as GmsCore.
-     */
-    public static List<ResolveInfo> filterRouteProviderServices(List<ResolveInfo> services) {
-        try {
-            List<ResolveInfo> filtered = new ArrayList<>(services.size());
-            for (ResolveInfo info : services) {
-                if (info.serviceInfo == null || !PLAY_SERVICES_PACKAGE.equals(info.serviceInfo.packageName)) {
-                    filtered.add(info);
-                }
-            }
-            return filtered;
-        } catch (Exception ex) {
-            Logger.printException(() -> "filterRouteProviderServices failure", ex);
-            return services;
-        }
-    }
+    private static final String PLAY_SERVICES_ROUTE_ID_PREFIX = "com.google.android.gms/";
 
     /**
      * Injection point.

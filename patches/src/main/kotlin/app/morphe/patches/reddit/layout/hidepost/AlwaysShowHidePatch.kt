@@ -55,7 +55,7 @@ val alwaysShowHidePatch = patch(
                 addInstructions(
                     index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->isHideReplaced(Z)Z
+                        invoke-static { v$register }, $EXTENSION_CLASS->isHideReplaced(Z)Z
                         move-result v$register
                     """
                 )

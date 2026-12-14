@@ -20,6 +20,8 @@ import org.lsposed.hiddenapibypass.HiddenApiBypass;
 import java.lang.reflect.Field;
 import java.util.Map;
 
+import app.morphe.extension.shared.Logger;
+
 //
 // Adapted from:
 // https://github.com/L-JINBIN/ApkSignatureKillerEx/blob/3e6a8dc7de1b108dc70647f62bc499d7b68852b2/killer/src/main/java/bin/mt/signature/KillerApplication.java
@@ -71,21 +73,24 @@ public class SpoofSignaturePatch extends Application {
             if (cache != null) {
                 cache.getClass().getMethod("clear").invoke(cache);
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "Could not clear the package info cache: " + ex);
         }
         try {
             Map<?, ?> mCreators = (Map<?, ?>) findField(Parcel.class, "mCreators").get(null);
             if (mCreators != null) {
                 mCreators.clear();
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "Could not clear the Parcel creators: " + ex);
         }
         try {
             Map<?, ?> sPairedCreators = (Map<?, ?>) findField(Parcel.class, "sPairedCreators").get(null);
             if (sPairedCreators != null) {
                 sPairedCreators.clear();
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "Could not clear the paired Parcel creators: " + ex);
         }
     }
 
@@ -104,7 +109,8 @@ public class SpoofSignaturePatch extends Application {
                     Field field = clazz.getDeclaredField(fieldName);
                     field.setAccessible(true);
                     return field;
-                } catch (NoSuchFieldException ignored) {
+                } catch (NoSuchFieldException ex) {
+                    Logger.printDebug(() -> "findField failure", ex);
                 }
             }
             throw e;

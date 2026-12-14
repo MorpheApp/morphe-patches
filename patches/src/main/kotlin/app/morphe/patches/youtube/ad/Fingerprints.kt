@@ -48,6 +48,9 @@ internal object FullScreenEngagementAdContainerFingerprint : Fingerprint(
     )
 )
 
+/**
+ * 21.48 and older.
+ */
 internal object GetPremiumViewFingerprint : Fingerprint(
     definingClass = "Lcom/google/android/apps/youtube/app/red/presenter/CompactYpcOfferModuleView;",
     name = "onMeasure",

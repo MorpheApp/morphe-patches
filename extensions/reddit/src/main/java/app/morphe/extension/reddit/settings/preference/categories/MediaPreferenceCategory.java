@@ -13,6 +13,10 @@ import android.content.Context;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import app.morphe.extension.reddit.patches.AllowVideoDownloadsPatch;
 import app.morphe.extension.reddit.patches.DefaultVideoQualityPatch;
 import app.morphe.extension.reddit.patches.DownloadAllFromGalleryPatch;
 import app.morphe.extension.reddit.patches.DownloadLocationPatch;
@@ -23,6 +27,7 @@ import app.morphe.extension.reddit.patches.MediaViewerFadePatch;
 import app.morphe.extension.reddit.patches.RedgifsAudioPatch;
 import app.morphe.extension.reddit.patches.VideoPipPatch;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch;
+import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch.PlaybackSpeedControls;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.DownloadLocationPreference;
@@ -48,6 +53,7 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
                 DefaultVideoQualityPatch.isPatchIncluded() ||
                 RedgifsAudioPatch.isPatchIncluded() ||
                 VideoPipPatch.isPatchIncluded() ||
+                AllowVideoDownloadsPatch.isPatchIncluded() ||
                 DownloadAllFromGalleryPatch.isPatchIncluded() ||
                 DownloadLocationPatch.isPatchIncluded();
     }
@@ -108,10 +114,7 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
 
     private void addVideoPreferences(Context context, PreferenceGroup group) {
         if (VideoPlaybackSpeedPatch.isPatchIncluded()) {
-            group.addPreference(new CustomDialogListPreference(
-                    context,
-                    Settings.VIDEO_PLAYBACK_SPEED_CONTROLS
-            ));
+            group.addPreference(createPlaybackSpeedControlsPreference(context));
         }
 
         if (DefaultVideoQualityPatch.isPatchIncluded()) {
@@ -153,6 +156,13 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addDownloadsPreferences(Context context, PreferenceGroup group) {
+        if (AllowVideoDownloadsPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.ALLOW_VIDEO_DOWNLOADS
+            ));
+        }
+
         if (DownloadAllFromGalleryPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,
@@ -163,6 +173,40 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
         if (DownloadLocationPatch.isPatchIncluded()) {
             group.addPreference(new DownloadLocationPreference(context));
         }
+    }
+
+    /**
+     * Older app versions cannot speed up a video while it is held, so they only offer the menu.
+     */
+    private static CustomDialogListPreference createPlaybackSpeedControlsPreference(Context context) {
+        CustomDialogListPreference preference = new CustomDialogListPreference(
+                context,
+                Settings.VIDEO_PLAYBACK_SPEED_CONTROLS
+        );
+        if (VideoPlaybackSpeedPatch.isHoldToSpeedSupported()) {
+            return preference;
+        }
+
+        // Without holding, it works the same as the menu.
+        if (Settings.VIDEO_PLAYBACK_SPEED_CONTROLS.get() == PlaybackSpeedControls.MENU_AND_HOLD) {
+            Settings.VIDEO_PLAYBACK_SPEED_CONTROLS.save(PlaybackSpeedControls.MENU);
+        }
+
+        final String holdValue = PlaybackSpeedControls.MENU_AND_HOLD.name();
+        final CharSequence[] entries = preference.getEntries();
+        final CharSequence[] values = preference.getEntryValues();
+        List<CharSequence> keptEntries = new ArrayList<>();
+        List<CharSequence> keptValues = new ArrayList<>();
+        for (int i = 0; i < values.length; i++) {
+            if (!holdValue.contentEquals(values[i])) {
+                keptEntries.add(entries[i]);
+                keptValues.add(values[i]);
+            }
+        }
+        preference.setEntries(keptEntries.toArray(new CharSequence[0]));
+        preference.setEntryValues(keptValues.toArray(new CharSequence[0]));
+
+        return preference;
     }
 
     /**

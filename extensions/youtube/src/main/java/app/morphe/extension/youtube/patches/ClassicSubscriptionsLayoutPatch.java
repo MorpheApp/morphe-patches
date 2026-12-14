@@ -72,9 +72,6 @@ public final class ClassicSubscriptionsLayoutPatch {
      */
     record PivotBarItemInfo(String id, String label) {}
 
-    private static final boolean DISABLE_ICON_ONLY_NAVIGATION_BUTTONS =
-            Settings.DISABLE_ICON_ONLY_NAVIGATION_BUTTONS.get();
-
     private static final boolean DISABLE_TOOLBAR_NAVIGATION_TABS =
             Settings.DISABLE_TOOLBAR_NAVIGATION_TABS.get();
 
@@ -170,8 +167,6 @@ public final class ClassicSubscriptionsLayoutPatch {
      */
     @Nullable
     public static byte[] convertIconOnlyPivotBarItem(MessageLite pivotBarItem) {
-        if (!DISABLE_ICON_ONLY_NAVIGATION_BUTTONS) return null;
-
         try {
             PivotBarItemBytes item = PivotBarItemBytes.parseFrom(pivotBarItem.toByteArray());
             if (!item.hasPivotBarIconOnlyItemRenderer()) return null;

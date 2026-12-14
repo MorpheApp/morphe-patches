@@ -24,30 +24,20 @@ public class PictureinPictureButton {
 
     private static final String pipButtonName = str("morphe_pip_button_flyout_name");
 
-    static {
-        if (Settings.PIP_OVERLAY_BUTTON.get() && PictureinPictureButtonPatch.isPipSupported()) {
-            LegacyPlayerControlButton.incrementUpperButtonCount();
-        }
-    }
-
     /**
      * Injection point.
      */
-    public static void initializeLegacyButton(View controlsView) {
+    public static void initializeTopButton(View controlsView) {
         try {
-            new LegacyPlayerControlButton(
+            PlayerTopButtons.add(
                     controlsView,
-                    "morphe_pip_button",
-                    null,
-                    "morphe_pip_button",
-                    () -> (Settings.PIP_OVERLAY_BUTTON.get() && PictureinPictureButtonPatch.isPipSupported())
-                            ? LegacyPlayerControlButton.ButtonVisibility.ENABLED
-                            : LegacyPlayerControlButton.ButtonVisibility.DISABLED,
+                    PlayerButton.PICTURE_IN_PICTURE,
+                    () -> Settings.PIP_OVERLAY_BUTTON.get() && PictureinPictureButtonPatch.isPipSupported(),
                     v -> PictureinPictureButtonPatch.enterPictureInPicture(),
                     null
             );
         } catch (Exception ex) {
-            Logger.printException(() -> "initialize failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 
@@ -55,8 +45,8 @@ public class PictureinPictureButton {
         if (Settings.PIP_FLYOUT_BUTTON.get() && (isTopFlyout || isShortFlyout)) {
 
             Drawable icon = ResourceUtils.getDrawable(Utils.appIsUsingBoldIcons()
-                    ? "morphe_pip_button_bold"
-                    : "morphe_pip_button");
+                    ? "yt_outline_experimental_picture_in_picture_vd_theme_24"
+                    : "yt_outline_picture_in_picture_black_24");
 
             nextButtonIndex = FlyoutUtils.addFlyoutButton(
                     flyoutPanel,

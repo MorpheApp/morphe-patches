@@ -17,6 +17,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
@@ -24,6 +28,7 @@ Second \"item\" text"</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <!-- layout.theme.baseThemePatch -->
   <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_export_video_download_button">ដោនឡូដ</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
@@ -38,6 +43,7 @@ Second \"item\" text"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
   <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
@@ -78,4 +84,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_like_dislike_button_title">លាក់ប៊ូតុង Like និង Dislike</string>
   <string name="morphe_hide_video_ads_title">លាក់វីដេអូពាណិជ្ជកម្មតាមវីដេអូ</string>
   <string name="morphe_rename">ប្ដូរឈ្មោះ</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
 </resources>

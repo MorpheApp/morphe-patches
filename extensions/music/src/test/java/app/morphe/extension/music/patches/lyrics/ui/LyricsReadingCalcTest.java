@@ -289,6 +289,24 @@ public class LyricsReadingCalcTest {
     }
 
     @Test
+    public void syllableTimingsNullForJoiningScriptLineWithCombiningMarks() {
+        String main = "चाँद में";
+        LyricsLine line = new LyricsLine(0, main);
+        List<LyricsLine> romanized = List.of(new LyricsLine(0, "chaand mein"));
+        assertNull(LyricsReadingCalc.buildSyllableRomanizedTimings(
+                line, 0, romanized, false, perCharacterTimings(main), main, false));
+    }
+
+    @Test
+    public void syllableTimingsKeptForLineWithoutCombiningMarks() {
+        String main = "तरह कल";
+        LyricsLine line = new LyricsLine(0, main);
+        List<LyricsLine> romanized = List.of(new LyricsLine(0, "tarah kal"));
+        assertNotNull(LyricsReadingCalc.buildSyllableRomanizedTimings(
+                line, 0, romanized, false, perCharacterTimings(main), main, false));
+    }
+
+    @Test
     public void syllableTimingsSplitWholeReadingAcrossCharacters() {
         LyricsLine line = new LyricsLine(0, "遠回りしてでも");
         List<LyricsLine> romanized = List.of(new LyricsLine(0, "Toomawari shite demo"));

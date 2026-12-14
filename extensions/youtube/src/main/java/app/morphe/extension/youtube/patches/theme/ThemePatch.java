@@ -15,8 +15,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.youtube.shared.LithoDrawables.getDrawableView;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
@@ -72,6 +70,7 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.BaseThemePatch;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.youtube.ambientlight.PageAmbientColors;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
 import app.morphe.extension.youtube.settings.Settings;
@@ -123,6 +122,29 @@ public class ThemePatch extends BaseThemePatch {
      * The container of the navigation bar whose system bars of the Shorts player are colored.
      */
     private static WeakReference<View> shortsSystemBarsContainer = new WeakReference<>(null);
+
+    /**
+     * Injection point.
+     * <p>
+     * The background color the server sends for a page, such as the gray of the home feed with the light theme,
+     * replaces the color of the theme. With the color of the app itself, the page keeps it as unpatched,
+     * and the feed video cards stand out from it. A white light theme keeps it too, because the white feed
+     * video cards that YouTube sends with it would not stand out from a white page.
+     */
+    public static boolean usePageServerBackgroundColor(boolean original) {
+        return original && (ThemeColorPatch.isAppDefaultColor() || ThemeColorPatch.isWhiteLightColor());
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The flags that leave the top bar, the tabs bar and the header of a page without the background
+     * of the theme. On a feed page that glows with Interface ambient colors, the glow goes
+     * on below them, as the app has it. Other pages keep the background of the theme.
+     */
+    public static boolean useTransparentTopBar(boolean original) {
+        return original && PageAmbientColors.hasTransparentTopBar();
+    }
 
     /**
      * Injection point.
@@ -1030,14 +1052,11 @@ public class ThemePatch extends BaseThemePatch {
                 return;
             }
 
-            Context context = animationView.getContext();
-            while (context instanceof ContextWrapper wrapper && !(context instanceof Activity)) {
-                context = wrapper.getBaseContext();
-            }
+            Activity activity = Utils.findActivity(animationView.getContext());
 
             // The glow animation is drawn on the color of the splash screen, so it continues
             // it. The Rive file is changed to use the color when it is read.
-            int color = context instanceof Activity activity
+            int color = activity != null
                     ? getSplashScreenBackgroundColor(activity)
                     : 0;
             if (Color.alpha(color) != 0xFF) {
@@ -1051,7 +1070,7 @@ public class ThemePatch extends BaseThemePatch {
             float artboardWidth = 0;
             float artboardHeight = 0;
             ViewGroup.LayoutParams params = animationView.getLayoutParams();
-            if (context instanceof Activity activity && params.width > 0) {
+            if (activity != null && params.width > 0) {
                 final float originalArtboardWidth = isRiveGlowLayout()
                         ? RIVE_GLOW_ARTBOARD_WIDTH
                         : RIVE_GLOW_MORPHE_2_ARTBOARD_WIDTH;
@@ -1072,7 +1091,7 @@ public class ThemePatch extends BaseThemePatch {
             riveGlowBackgroundColor = color;
             parent.setBackgroundColor(color);
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && context instanceof Activity activity) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && activity != null) {
                 keepSplashScreenUntilRiveFrame(activity);
             }
 

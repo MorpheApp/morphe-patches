@@ -1,6 +1,9 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/4
+ * https://github.com/MorpheApp/morphe-patches/pull/654
+ * https://github.com/MorpheApp/morphe-patches/pull/4696
+ * https://github.com/MorpheApp/morphe-patches/pull/4422
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -104,6 +107,12 @@ public final class ShortsFilter extends Filter {
      * Videos of the modern home feed layout. The Shorts tab of a channel uses the same element.
      */
     private static final String MODERN_FEED_LOCKUP_PATH = "lockup.e";
+    /**
+     * Path from the ReelWatchEndpoint to the command that only promotions of YouTube itself have,
+     * such as the 'Get Premium' page of the YouTube channel. The Shorts player runs the command
+     * when it shows the page, and the command marks the promotion as seen.
+     */
+    private static final int[] PROMOTION_COMMAND_PATH = {22, 174116574, 1, 204158123};
     private static final String REEL_CHANNEL_BAR_PATH = "reel_channel_bar.e";
     /**
      * For paid promotion label and subscribe button that appears in the channel bar.
@@ -828,7 +837,21 @@ public final class ShortsFilter extends Filter {
 
     /**
      * Injection point.
-     * Removes the live streams, posts and surveys from the Shorts sequence, because hiding
+     *
+     * @param originalValue If the layout manager of the Shorts pager can scroll vertically.
+     * @return If a touch can drag or fling the Shorts pager vertically.
+     */
+    public static boolean allowVerticalSwiping(boolean originalValue) {
+        return originalValue && !Settings.DISABLE_SHORTS_VERTICAL_SWIPING.get();
+    }
+
+    public static boolean disablePullToRefresh() {
+        return Settings.DISABLE_SHORTS_VERTICAL_SWIPING.get();
+    }
+
+    /**
+     * Injection point.
+     * Removes the live streams, posts, promotions and surveys from the Shorts sequence, because hiding
      * their components would leave empty pages. Removes the params of the horizontal carousels,
      * so these Shorts are regular Shorts.
      *
@@ -841,9 +864,11 @@ public final class ShortsFilter extends Filter {
             final boolean disableHorizontalSwiping = Settings.DISABLE_SHORTS_HORIZONTAL_SWIPING.get();
             final boolean hideLive = Settings.HIDE_SHORTS_LIVE_STREAMS.get();
             final boolean hidePosts = Settings.HIDE_SHORTS_POSTS.get();
+            // The setting is from Hide ads.
+            final boolean hidePromotions = AdsFilter.isPatchIncluded() && Settings.HIDE_YOUTUBE_PREMIUM_PROMOTIONS.get();
             // The setting is from Hide layout components.
             final boolean hideSurveys = LayoutComponentsFilter.isPatchIncluded() && Settings.HIDE_SURVEYS.get();
-            if (response == null || !(disableHorizontalSwiping || hideLive || hidePosts || hideSurveys)) {
+            if (response == null || !(disableHorizontalSwiping || hideLive || hidePosts || hidePromotions || hideSurveys)) {
                 return null;
             }
 
@@ -863,7 +888,7 @@ public final class ShortsFilter extends Filter {
 
                 byte[] entry = field.getPayload();
                 List<ProtoNode> endpoint = getMessage(entry);
-                final String removedPageType = getRemovedPageType(entry, endpoint, hideLive, hidePosts, hideSurveys);
+                final String removedPageType = getRemovedPageType(entry, endpoint, hideLive, hidePosts, hidePromotions, hideSurveys);
                 if (removedPageType != null) {
                     Logger.printDebug(() -> "Removing " + removedPageType + " from Shorts sequence response");
                     iterator.remove();
@@ -895,11 +920,7 @@ public final class ShortsFilter extends Filter {
      */
     @Nullable
     private static List<ProtoNode> getMessage(byte[] message) {
-        List<ProtoNode> fields = ProtoNode.parse(message);
-        for (int fieldNumber : REEL_WATCH_ENDPOINT_PATH) {
-            fields = parseMessageField(fields, fieldNumber);
-        }
-        return fields;
+        return parseMessagePath(ProtoNode.parse(message), REEL_WATCH_ENDPOINT_PATH);
     }
 
     /**
@@ -907,8 +928,13 @@ public final class ShortsFilter extends Filter {
      * @return The type of page to remove, or null to keep the entry.
      */
     @Nullable
-    private static String getRemovedPageType(byte[] entry, @Nullable List<ProtoNode> endpoint,
-                                             boolean hideLive, boolean hidePosts, boolean hideSurveys) {
+    private static String getRemovedPageType(byte[] entry, @Nullable List<ProtoNode> endpoint, boolean hideLive,
+                                             boolean hidePosts, boolean hidePromotions, boolean hideSurveys) {
+        // Promotions have the content type of a regular Short.
+        if (hidePromotions && parseMessagePath(endpoint, PROMOTION_COMMAND_PATH) != null) {
+            return "promotion";
+        }
+
         ProtoNode contentTypeField = ProtoNode.field(parseMessageField(endpoint, ENDPOINT_CONTENT_FIELD), CONTENT_TYPE_FIELD);
         Long contentType = contentTypeField == null ? null : contentTypeField.getVarint();
         if (contentType == null) {
@@ -936,6 +962,17 @@ public final class ShortsFilter extends Filter {
     private static List<ProtoNode> parseMessageField(@Nullable List<ProtoNode> message, int fieldNumber) {
         ProtoNode field = ProtoNode.field(message, fieldNumber);
         return field == null ? null : ProtoNode.parse(field.getPayload());
+    }
+
+    /**
+     * @return The fields of the message at the path, or null if there is no such message.
+     */
+    @Nullable
+    private static List<ProtoNode> parseMessagePath(@Nullable List<ProtoNode> message, int[] path) {
+        for (int fieldNumber : path) {
+            message = parseMessageField(message, fieldNumber);
+        }
+        return message;
     }
 
     /**
@@ -1144,6 +1181,19 @@ public final class ShortsFilter extends Filter {
 
     public static boolean isHideShortsActionButtonLabelsEnabled() {
         return HIDE_SHORTS_ACTION_BUTTON_LABELS;
+    }
+
+    /**
+     * @return If all action buttons of the Shorts player that have a setting to hide them are hidden.
+     */
+    public static boolean areAllShortsActionButtonsHidden() {
+        return isPatchIncluded()
+                && Settings.HIDE_SHORTS_LIKE_BUTTON.get()
+                && Settings.HIDE_SHORTS_COMMENTS_BUTTON.get()
+                && Settings.HIDE_SHORTS_SAVE_BUTTON.get()
+                && Settings.HIDE_SHORTS_SHARE_BUTTON.get()
+                && Settings.HIDE_SHORTS_REMIX_BUTTON.get()
+                && Settings.HIDE_SHORTS_SOUND_BUTTON.get();
     }
 
     @SuppressWarnings("SameReturnValue")

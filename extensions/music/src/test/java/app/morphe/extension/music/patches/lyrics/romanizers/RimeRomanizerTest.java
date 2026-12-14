@@ -23,7 +23,7 @@ public class RimeRomanizerTest {
 
     @Test
     public void romanizeHanPassesThrough() {
-        // No dictionary configured → Han characters pass through unchanged
+        // No dictionary configured -> Han characters pass through unchanged
         assertEquals("你好", RimeRomanizer.romanize("你好"));
     }
 

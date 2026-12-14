@@ -40,7 +40,7 @@ val redgifsAudioPatch = patch(
         LinkConstructorFingerprint.method.apply {
             addInstruction(
                 indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onLinkCreated(Lcom/reddit/domain/model/Link;)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onLinkCreated(Lcom/reddit/domain/model/Link;)V"
             )
         }
 
@@ -121,7 +121,7 @@ val redgifsAudioPatch = patch(
             it.method.addInstructions(
                 requestMatch.index,
                 """
-                    invoke-static/range { v$uriRegister .. v$uriRegister }, $EXTENSION_CLASS->getDownloadUri(Landroid/net/Uri;)Landroid/net/Uri;
+                    invoke-static { v$uriRegister }, $EXTENSION_CLASS->getDownloadUri(Landroid/net/Uri;)Landroid/net/Uri;
                     move-result-object v$uriRegister
                 """
             )
@@ -131,7 +131,7 @@ val redgifsAudioPatch = patch(
         DataSpecConstructorFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->resolvePlaceholderUri(Landroid/net/Uri;)Landroid/net/Uri;
+                invoke-static { p1 }, $EXTENSION_CLASS->resolvePlaceholderUri(Landroid/net/Uri;)Landroid/net/Uri;
                 move-result-object p1
             """
         )

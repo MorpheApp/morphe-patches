@@ -9,7 +9,11 @@ package app.morphe.extension.reddit.patches;
 
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.shared.Logger;
 
 /**
  * Hides the username, the user avatar, the subreddit icon and the mod badge in the header of posts
@@ -18,7 +22,8 @@ import app.morphe.extension.reddit.settings.Settings;
  * The header shows the subreddit with its icon, or in feeds such as a subreddit feed,
  * the author with their avatar. The compact view shows the subreddit name or username
  * without an icon. The post age of a hidden username is hidden too, as it looks out of place
- * on its own.
+ * on its own. The website of a link post that follows a hidden username is shown without
+ * the separator before it.
  * <p>
  * Reddit 2026.47.0 and newer show the header of some feeds, such as subreddit feeds,
  * with another layout (credit bar). While any element is hidden, these feeds use the header
@@ -34,6 +39,9 @@ public final class HidePostHeaderElementsPatch {
     }
 
     private static final String USERNAME_PREFIX = "u/";
+
+    private static final String MOD_BADGE = "MODERATOR";
+    private static final String ADMIN_BADGE = "ADMIN";
 
     private HidePostHeaderElementsPatch() {
     }
@@ -81,14 +89,30 @@ public final class HidePostHeaderElementsPatch {
     }
 
     /**
-     * Injection point.
+     * Injection point. Called by the constructors of the data of post headers in the feeds,
+     * whichever data the app loaded the post from.
      *
-     * @param badge Mod or admin badge of the author of a post in the feeds.
-     * @return The badge, or null to not show it.
+     * @param badges Badges of the author of a post in the feeds, such as the mod and admin badges.
+     * @return The badges without the mod and admin badges if they are hidden.
      */
-    @Nullable
-    public static Object getModBadge(Object badge) {
-        return Settings.HIDE_FEED_POST_MOD_BADGE.get() ? null : badge;
+    public static List<?> getModRoleIndicators(List<?> badges) {
+        try {
+            if (!Settings.HIDE_FEED_POST_MOD_BADGE.get() || badges.isEmpty()) {
+                return badges;
+            }
+
+            List<Object> shownBadges = new ArrayList<>(badges.size());
+            for (Object badge : badges) {
+                String name = ((Enum<?>) badge).name();
+                if (!MOD_BADGE.equals(name) && !ADMIN_BADGE.equals(name)) {
+                    shownBadges.add(badge);
+                }
+            }
+            return shownBadges;
+        } catch (Exception ex) {
+            Logger.printException(() -> "getModRoleIndicators failure", ex);
+            return badges;
+        }
     }
 
     /**
@@ -151,6 +175,19 @@ public final class HidePostHeaderElementsPatch {
         return Settings.HIDE_FEED_POST_USERNAME.get()
                 && !Settings.HIDE_FEED_POST_HEADER.get()
                 && isUsername(label);
+    }
+
+    /**
+     * Injection point. Called by the header of a post in the compact view before it shows
+     * the website of a link post.
+     *
+     * @param label Subreddit name or username that the header shows before the website.
+     *              Empty if the username is hidden.
+     * @return If the website is shown without the separator before it, as the header shows
+     *         no label before it.
+     */
+    public static boolean hideCompactWebsiteSeparator(@Nullable String label) {
+        return Settings.HIDE_FEED_POST_USERNAME.get() && (label == null || label.isEmpty());
     }
 
     private static boolean isUsername(@Nullable String label) {

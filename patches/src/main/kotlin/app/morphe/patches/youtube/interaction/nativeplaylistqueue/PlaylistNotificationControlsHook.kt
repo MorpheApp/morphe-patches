@@ -64,7 +64,7 @@ internal fun installPlaylistNotificationControls(ownerType: String) {
         constructor.method.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             constructor.method.addInstructionsAtControlFlowLabel(
                 index,
-                "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->onNotificationControlsCreated($NOTIFICATION_CONTROLS_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onNotificationControlsCreated($NOTIFICATION_CONTROLS_INTERFACE)V"
             )
         }
 
@@ -77,7 +77,7 @@ internal fun installPlaylistNotificationControls(ownerType: String) {
         stateMethod.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             stateMethod.addInstructionsAtControlFlowLabel(
                 index,
-                "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->onNotificationPlaybackChanged($NOTIFICATION_CONTROLS_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onNotificationPlaybackChanged($NOTIFICATION_CONTROLS_INTERFACE)V"
             )
         }
 
@@ -93,7 +93,7 @@ internal fun installPlaylistNotificationControls(ownerType: String) {
         method.addInstructionsAtControlFlowLabel(
             index,
             """
-                invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->notificationNavigationAvailability($NOTIFICATION_CONTROLS_INTERFACE)I
+                invoke-static { p0 }, $EXTENSION_CLASS->notificationNavigationAvailability($NOTIFICATION_CONTROLS_INTERFACE)I
                 move-result t0
                 if-ltz t0, :native_capabilities
                 and-int/lit8 v$previous, t0, 0x1

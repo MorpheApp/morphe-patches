@@ -20,6 +20,7 @@ import java.util.Set;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsRetiming;
+import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsActiveLines.Context;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsActiveLines.LineSecondary;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsActiveLines.SecondaryMap;
@@ -33,6 +34,11 @@ public class LyricsActiveLinesTest {
 
     private static LyricsLine line(long startMs, long endMs, String text, boolean isBG) {
         return new LyricsLine(startMs, endMs, text, List.of(), null, false, isBG, null);
+    }
+
+    private static LyricsLine lineWithWords(
+            long startMs, long endMs, String text, boolean isBG, List<Word> words) {
+        return new LyricsLine(startMs, endMs, text, words, null, false, isBG, null);
     }
 
     private static LyricsRetiming.RetimedEntry entry(
@@ -318,5 +324,139 @@ public class LyricsActiveLinesTest {
         Context c = ctx(List.of(entry(0, 5000, 5000, false)),
                 new LineSecondary[]{ls(true, false, -1)});
         assertEquals(Long.MIN_VALUE, LyricsActiveLines.currentPauseAfterLineMs(6000, 0, c));
+    }
+
+    @Test
+    public void consecutiveSecondaryWithActiveMainWordsEvictsPreviousOnTransition() {
+        List<Word> lead1Words = List.of(
+                new Word(1000, 4000, "hello", null, false, null));
+        List<LyricsRetiming.RetimedEntry> entries = List.of(
+                new LyricsRetiming.RetimedEntry(
+                        lineWithWords(1000, 4000, "hello", false, lead1Words), 1000, 4000, 4000, false),
+                entry(1200, 4000, 4000, true),
+                entry(3950, 7000, 7000, false),
+                entry(4100, 7000, 7000, true));
+        Context c = ctx(entries, new LineSecondary[]{
+                ls(true, false, -1), ls(true, true, 0),
+                ls(true, false, -1), ls(true, true, 2)});
+
+        // At 3850, line 2 enters via look-ahead while line 1's main word is still active;
+        // both lines have secondary vocals, so line 1 + sec 1 deactivate atomically.
+        Set<Integer> active = LyricsActiveLines.computeActiveLines(3850, c);
+        assertFalse(active.contains(0));
+        assertFalse(active.contains(1));
+        assertTrue(active.contains(2));
+        assertTrue(active.contains(3));
+    }
+
+    @Test
+    public void consecutiveSecondaryKeepsPreviousWhenOnlyOneHasBackground() {
+        List<Word> lead1Words = List.of(
+                new Word(1000, 4000, "hello", null, false, null));
+        List<LyricsRetiming.RetimedEntry> entries = List.of(
+                new LyricsRetiming.RetimedEntry(
+                        lineWithWords(1000, 4000, "hello", false, lead1Words), 1000, 4000, 4000, false),
+                entry(1200, 4000, 4000, true),
+                entry(3950, 7000, 7000, false));
+        Context c = ctx(entries, new LineSecondary[]{
+                ls(true, false, -1), ls(true, true, 0), ls(true, false, -1)});
+
+        Set<Integer> active = LyricsActiveLines.computeActiveLines(3850, c);
+        assertTrue(active.contains(0));
+        assertTrue(active.contains(1));
+        assertTrue(active.contains(2));
+    }
+
+    @Test
+    public void consecutiveSecondaryKeepsPreviousWhenMainWordsFinishedAndBgEchoes() {
+        List<Word> lead1Words = List.of(
+                new Word(1000, 3200, "hello", null, false, null));
+        List<LyricsRetiming.RetimedEntry> entries = List.of(
+                new LyricsRetiming.RetimedEntry(
+                        lineWithWords(1000, 4800, "hello", false, lead1Words), 1000, 4800, 4800, false),
+                entry(3300, 4800, 4800, true),
+                entry(4000, 7000, 7000, false),
+                entry(4100, 7000, 7000, true));
+        Context c = ctx(entries, new LineSecondary[]{
+                ls(true, false, -1), ls(true, true, 0),
+                ls(true, false, -1), ls(true, true, 2)});
+
+        // At 4100, lead 1's main word ended at 3200 while its trailing bg echo is still singing.
+        Set<Integer> active = LyricsActiveLines.computeActiveLines(4100, c);
+        assertTrue(active.contains(0));
+        assertTrue(active.contains(1));
+        assertTrue(active.contains(2));
+        assertTrue(active.contains(3));
+    }
+
+    @Test
+    public void consecutiveSecondaryDoesNotReopenAfterMainWordEndsInsideOverlapTail() {
+        List<Word> lead1Words = List.of(
+                new Word(1000, 3950, "hello", null, false, null));
+        List<LyricsRetiming.RetimedEntry> entries = List.of(
+                new LyricsRetiming.RetimedEntry(
+                        lineWithWords(1000, 4200, "hello", false, lead1Words), 1000, 4200, 4200, false),
+                entry(1200, 4200, 4200, true),
+                entry(4000, 7000, 7000, false),
+                entry(4100, 7000, 7000, true));
+        Context c = ctx(entries, new LineSecondary[]{
+                ls(true, false, -1), ls(true, true, 0),
+                ls(true, false, -1), ls(true, true, 2)});
+
+        // At 3850, lead 1's main word overlaps look-ahead of lead 2, so lead 1 + sec 1 evict.
+        Set<Integer> atEnter = LyricsActiveLines.computeActiveLines(3850, c);
+        assertFalse(atEnter.contains(0));
+        assertFalse(atEnter.contains(1));
+
+        // At 4020, lead 1's main word finished at 3950 while retimed end extends to 4200;
+        // lead 1 + sec 1 must remain evicted instead of popping back open.
+        Set<Integer> afterWordEnd = LyricsActiveLines.computeActiveLines(4020, c);
+        assertFalse(afterWordEnd.contains(0));
+        assertFalse(afterWordEnd.contains(1));
+        assertTrue(afterWordEnd.contains(2));
+        assertTrue(afterWordEnd.contains(3));
+    }
+
+    @Test
+    public void consecutiveSecondaryKeepsGenuineOverlapWhenBothMainVocalsOverlap() {
+        List<Word> lead1Words = List.of(
+                new Word(1000, 4900, "hello", null, false, null));
+        List<Word> lead2Words = List.of(
+                new Word(3500, 6800, "world", null, false, null));
+        List<LyricsRetiming.RetimedEntry> entries = List.of(
+                new LyricsRetiming.RetimedEntry(
+                        lineWithWords(1000, 5000, "hello", false, lead1Words), 1000, 5000, 5000, false),
+                entry(1200, 4950, 4950, true),
+                new LyricsRetiming.RetimedEntry(
+                        lineWithWords(3500, 7000, "world", false, lead2Words), 3500, 7000, 7000, false),
+                entry(3600, 6900, 6900, true));
+        Context c = ctx(entries, new LineSecondary[]{
+                ls(true, false, -1), ls(true, true, 0),
+                ls(true, false, -1), ls(true, true, 2)});
+
+        // Overlap is 1500ms (> 250ms), so both lines and their secondaries stay active together.
+        Set<Integer> duringOverlap = LyricsActiveLines.computeActiveLines(3650, c);
+        assertTrue(duringOverlap.contains(0));
+        assertTrue(duringOverlap.contains(1));
+        assertTrue(duringOverlap.contains(2));
+        assertTrue(duringOverlap.contains(3));
+    }
+
+    @Test
+    public void consecutiveSecondaryKeepsGenuineOverlapForLineSyncedLyrics() {
+        List<LyricsRetiming.RetimedEntry> entries = List.of(
+                entry(1000, 5000, 5000, false),
+                entry(1200, 4950, 4950, true),
+                entry(3500, 7000, 7000, false),
+                entry(3600, 6900, 6900, true));
+        Context c = ctx(entries, new LineSecondary[]{
+                ls(true, false, -1), ls(true, true, 0),
+                ls(true, false, -1), ls(true, true, 2)});
+
+        Set<Integer> duringOverlap = LyricsActiveLines.computeActiveLines(3650, c);
+        assertTrue(duringOverlap.contains(0));
+        assertTrue(duringOverlap.contains(1));
+        assertTrue(duringOverlap.contains(2));
+        assertTrue(duringOverlap.contains(3));
     }
 }

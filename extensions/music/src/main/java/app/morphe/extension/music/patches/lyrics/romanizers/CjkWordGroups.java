@@ -32,6 +32,9 @@ public final class CjkWordGroups {
         if (script == ScriptDetector.Script.KOREAN) {
             return HangulRomanizer.wordGroups(line);
         }
+        if (script == ScriptDetector.Script.THAI) {
+            return ThaiSegmenter.wordGroups(line);
+        }
         return null;
     }
 }

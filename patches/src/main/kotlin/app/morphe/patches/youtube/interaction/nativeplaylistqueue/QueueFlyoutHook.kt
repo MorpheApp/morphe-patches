@@ -63,16 +63,16 @@ internal fun installQueueFlyout() {
             read.index + 1,
             """
                 if-eqz v$item, :native_queue_command
-                invoke-static/range {v$item .. v$item}, $ACTIONS->onPlaylistQueueItemClick($MESSAGE)Z
+                invoke-static { v$item }, $ACTIONS->onPlaylistQueueItemClick($MESSAGE)Z
                 move-result t0
                 if-nez t0, :native_queue_dismiss
-                invoke-static/range {v$item .. v$item}, $iconGetter
+                invoke-static { v$item }, $iconGetter
                 move-result-object t0
                 if-eqz t0, :native_queue_command
                 iget t0, t0, $iconField
-                invoke-static/range {t0 .. t0}, $iconEnum
+                invoke-static { t0 }, $iconEnum
                 move-result-object t0
-                invoke-static/range {t0 .. t0}, $ACTIONS->onStockQueueItemClick(Ljava/lang/Enum;)Z
+                invoke-static { t0 }, $ACTIONS->onStockQueueItemClick(Ljava/lang/Enum;)Z
                 move-result t0
                 if-nez t0, :native_queue_dismiss
                 :native_queue_command
@@ -100,7 +100,7 @@ internal fun installQueueFlyout() {
         sheet.method.addInstructions(
             read.index + 1,
             """
-                invoke-static/range {v$register .. v$register}, $ACTIONS->completeQueueMenu($MESSAGE)$MESSAGE
+                invoke-static { v$register }, $ACTIONS->completeQueueMenu($MESSAGE)$MESSAGE
                 move-result-object v$register
                 check-cast v$register, $menuType
             """
@@ -110,7 +110,7 @@ internal fun installQueueFlyout() {
     popup.method.addInstructions(
         0,
         """
-            invoke-static/range {p0 .. p0}, $ACTIONS->completeQueueMenu($MESSAGE)$MESSAGE
+            invoke-static { p0 }, $ACTIONS->completeQueueMenu($MESSAGE)$MESSAGE
             move-result-object p0
             check-cast p0, $menuType
         """
@@ -135,7 +135,7 @@ private fun installPlaylistPageToolbar(menuType: String, items: FieldReference) 
         it.method.addInstructionsAtControlFlowLabel(
             read.index,
             """
-                invoke-static/range { v$menu .. v$menu }, $ACTIONS->preparePlaylistPageMenu($MESSAGE)$MESSAGE
+                invoke-static { v$menu }, $ACTIONS->preparePlaylistPageMenu($MESSAGE)$MESSAGE
                 move-result-object v$menu
                 check-cast v$menu, $menuType
             """
@@ -146,7 +146,7 @@ private fun installPlaylistPageToolbar(menuType: String, items: FieldReference) 
     AccountScopedCommandRouterExecuteCommandFingerprint.method.addInstructions(
         0,
         """
-            invoke-static/range { p1 .. p1 }, $ACTIONS->onPlaylistPageCommand($MESSAGE)Z
+            invoke-static { p1 }, $ACTIONS->onPlaylistPageCommand($MESSAGE)Z
             move-result v0
             if-eqz v0, :run_command
             return-void

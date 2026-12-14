@@ -17,6 +17,7 @@ import android.graphics.Color;
 import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.SwitchPreference;
+import android.view.View;
 import android.text.SpannableStringBuilder;
 import android.text.style.BackgroundColorSpan;
 
@@ -53,7 +54,8 @@ public abstract class BaseSearchResultItem {
         COLOR_PICKER,
         GROUP_HEADER,
         NO_RESULTS,
-        URL_LINK;
+        URL_LINK,
+        CUSTOM_VIEW;
 
         public int getLayoutResourceId() {
             return switch (this) {
@@ -61,7 +63,7 @@ public abstract class BaseSearchResultItem {
                 case SWITCH ->              getResourceIdentifier("morphe_preference_search_result_switch");
                 case LIST   ->              getResourceIdentifier("morphe_preference_search_result_list");
                 case COLOR_PICKER ->        getResourceIdentifier("morphe_preference_search_result_color");
-                case GROUP_HEADER ->        throw new IllegalStateException("Created in code");
+                case GROUP_HEADER, CUSTOM_VIEW -> throw new IllegalStateException("Created in code");
                 case NO_RESULTS   ->        getResourceIdentifier("morphe_preference_search_no_result");
             };
         }
@@ -79,6 +81,14 @@ public abstract class BaseSearchResultItem {
         this.navigationPath = navPath;
         this.navigationKeys = new ArrayList<>(navKeys != null ? navKeys : Collections.emptyList());
         this.preferenceType = type;
+    }
+
+    public String getNavigationPath() {
+        return navigationPath;
+    }
+
+    public List<String> getNavigationKeys() {
+        return Collections.unmodifiableList(navigationKeys);
     }
 
     abstract boolean matchesQuery(String query);
@@ -127,6 +137,29 @@ public abstract class BaseSearchResultItem {
         @Override
         CharSequence getDisplayTitle(@Nullable Pattern queryPattern) {
             return navigationPath;
+        }
+    }
+
+    /**
+     * A row that is a view of its own, such as the heading of the search assistant results.
+     * The view is never recycled for another row.
+     */
+    public static class ViewItem extends BaseSearchResultItem {
+        public final View view;
+
+        ViewItem(View view) {
+            super("", null, ViewType.CUSTOM_VIEW);
+            this.view = view;
+        }
+
+        @Override
+        boolean matchesQuery(String query) {
+            return false;
+        }
+
+        @Override
+        CharSequence getDisplayTitle(@Nullable Pattern queryPattern) {
+            return "";
         }
     }
 

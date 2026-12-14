@@ -11,6 +11,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.InstructionLocation.MatchBeforeWithin
+import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -33,7 +34,11 @@ internal object PlaybackStartDescriptorToStringFingerprint : Fingerprint(
             returnType = "Ljava/lang/String;",
             location = MatchAfterWithin(5)
         ),
-        string("PlaybackStartDescriptor:\n  VideoId:%s\n  PlaylistId:%s\n  Index:%d\n  VideoIds:%s")
+        // 9.49+ appends the embedded player mode.
+        string(
+            "PlaybackStartDescriptor:\n  VideoId:%s\n  PlaylistId:%s\n  Index:%d\n  VideoIds:%s",
+            StringComparisonType.STARTS_WITH
+        )
     )
 )
 

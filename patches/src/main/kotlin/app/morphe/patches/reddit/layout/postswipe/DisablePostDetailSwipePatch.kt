@@ -36,7 +36,7 @@ val disablePostDetailSwipePatch = patch(
 
                 addInstructions(
                     lastIndex + 1,
-                    "invoke-static/range { v$pagerRegister .. v$pagerRegister }, " +
+                    "invoke-static { v$pagerRegister }, " +
                         "$EXTENSION_CLASS->onPostDetailPagerCreated(Landroid/view/View;)V"
                 )
             }

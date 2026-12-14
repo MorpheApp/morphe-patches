@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock-ийг идэвхжүүлэх</string>
+  <string name="morphe_sb_enabled_ai_hint">Ивээн тэтгэгч, эхлэл, төгсгөл болон бусад хэсгүүдийг автоматаар алгасах</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock нь YouTube видеоны төвөгтэй хэсгүүдийг алгасах олон нийтийн систем юм</string>
-  <string name="morphe_sb_voting_button_title">Саналын товчлуурыг харуулах</string>
-  <string name="morphe_sb_voting_button_summary">Хэсгүүдийг дэмжих эсвэл эсэргүүцэх товчлуурыг нэмнэ</string>
+  <string name="morphe_sb_player_button_title">SponsorBlock товчийг харуулах</string>
+  <string name="morphe_sb_player_button_summary">SponsorBlock хэсгүүдэд санал өгөх эсвэл шинээр нэмэхийн тулд видео тоглуулагчид товч нэмнэ</string>
   <string name="morphe_sb_square_layout_title">Дөрвөлжин бүтэц ашиглах</string>
   <string name="morphe_sb_square_layout_summary">SponsorBlock товчлуур болон хянах хэрэгслүүдэд дөрвөлжин булан ашиглана</string>
   <string name="morphe_sb_compact_skip_button_title">Товч \"Алгасах\" товчлуурыг ашиглах</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Бүлгүүд</string>
   <string name="morphe_sb_create_segment_category_title">Шинэ хэсгүүд үүсгэх</string>
-  <string name="morphe_sb_create_new_segment_title">\'Шинэ сегмент үүсгэх\' товчийг харуулах</string>
-  <string name="morphe_sb_create_new_segment_summary">Видео тоглуулагчид SponsorBlock-ийн шинэ сегмент илгээх боломжтой товч нэмнэ</string>
   <string name="morphe_sb_create_new_segment_step_summary">Цаг хугацааг тохируулах товчнуудын шилжлэг (миллисекундээр)</string>
   <string name="morphe_sb_guidelines_title">Илгээх заавар</string>
   <string name="morphe_sb_guidelines_summary">Зааварт шинэ сегмент үүсгэхэд баримтлах дүрэм, зөвлөмжүүдийг багтаасан болно</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 Үүнд таны хувийн хэрэглэгчийн ID багтсан байгаа. Үүнийг болгоомжтой хуваалцаарай"</string>
   <string name="morphe_sb_settings_import_successful">Тохиргоог амжилттай импортлолоо</string>
   <string name="morphe_sb_settings_import_failed">Импортлоход алдаа гарлаа: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Зарим тохиргоог импортлож чадсангүй:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Экспортлоход алдаа гарлаа: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Таны тохиргоонд SponsorBlock-ийн хувийн хэрэглэгчийн ID багтсан байна.
 
@@ -163,26 +168,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">Хэсгийн ангиллыг сонгоно уу</string>
   <string name="morphe_sb_new_segment_disabled_category">Тохиргоонд ангилал идэвхгүй байна. Илгээхийн тулд ангиллыг идэвхжүүлнэ үү</string>
   <string name="morphe_sb_new_segment_title">SponsorBlock-ийн шинэ хэсэг</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">%s-ийг шинэ сегментийн эхлэл эсвэл төгсгөл болгох уу?</string>
+  <string name="morphe_sb_new_segment_create">Шинэ хэсэг үүсгэх</string>
+  <string name="morphe_sb_new_segment_rewind">Буцаах</string>
+  <string name="morphe_sb_new_segment_forward">Урагшлуулах</string>
+  <string name="morphe_sb_new_segment_preview">Сегментийг урьдчилан харах</string>
   <string name="morphe_sb_new_segment_mark_start">Эхлэл</string>
   <string name="morphe_sb_new_segment_mark_end">Төгсгөл</string>
-  <string name="morphe_sb_new_segment_now">Одоо</string>
   <string name="morphe_sb_new_segment_time_start">Сегментийн эхлэх цаг</string>
   <string name="morphe_sb_new_segment_time_end">Сегментийн төгсөх цаг</string>
-  <string name="morphe_sb_new_segment_confirm_title">Цаг хугацаа зөв байна уу?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Сегмент нь
-
-%1$s-аас
-%2$s хүртэл
-
-(%3$s)
-
-Илгээхэд бэлэн үү?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Эхлэл нь төгсгөлөөс өмнө байх ёстой</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Эхлээд хугацааны хэмжүүр дээр байршлыг тэмдэглэнэ үү</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Хэсгийг урьдчилан харан, зөв алгасаж байгаа эсэхийг шалгана уу</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Хэсгийн хугацааг гараар засах</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Та хэсгийн эхлэх эсвэл төгсгөл хугацааг засахыг хүсэж байна уу?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Буруу хугацаа орууллаа</string>
   <string name="morphe_sb_new_segment_highlight_title">Онцлох хэсгийг илгээх</string>
   <string name="morphe_sb_new_segment_highlight_content">"Онцлох хугацаа зөв байна уу?

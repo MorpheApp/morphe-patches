@@ -37,6 +37,7 @@ public final class JamMirror {
             Collections.newSetFromMap(new WeakHashMap<>());
 
     public static void autoplayUi(AutoplayUi view) {
+        if (!JamUI.enabled()) return;
         autoplayViews.add(view);
         NativeQueueList lane = autoplay;
         if (mirror != null && lane != null) view.patch_jamAutoplayLimit(

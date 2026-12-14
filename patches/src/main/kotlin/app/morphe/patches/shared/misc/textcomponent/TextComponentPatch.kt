@@ -55,6 +55,13 @@ private var lithoSpannableStringCreationCharSequenceRegister = -1
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/shared/patches/TextComponentPatch;"
 
+private fun matchMutableSpannableStringBuilder() = SpannableStringBuilderFingerprint.let {
+    val method = it.method
+    // The mutable DEX builder can normalize instructions and shift the original match indexes.
+    it.clearMatch()
+    it.match(method)
+}
+
 val textComponentPatch = patch(
     description = "Provides hooks into text components for extension filtering."
 ) {
@@ -63,7 +70,7 @@ val textComponentPatch = patch(
     )
 
     execute {
-        SpannableStringBuilderFingerprint.let {
+        matchMutableSpannableStringBuilder().let {
             it.method.apply {
                 val spannedIndex = it.instructionMatches.first().index
                 val spannedRegister = getInstruction<FiveRegisterInstruction>(spannedIndex).registerC
@@ -185,10 +192,7 @@ internal fun hookSpannableString(
     classDescriptor: String,
     methodName: String = "onLithoTextLoaded",
     overrideSpan: Boolean = false
-) = SpannableStringBuilderFingerprint.let {
-    // Hooks of the same method, such as hookSpannableStringResult, can shift the instructions.
-    it.clearMatch()
-
+) = matchMutableSpannableStringBuilder().let {
     it.method.apply {
         val spannedIndex = it.instructionMatches.first().index
         val spannedRegister = getInstruction<FiveRegisterInstruction>(spannedIndex).registerC
@@ -226,8 +230,7 @@ internal fun hookSpannableStringResult(
         addInstructionsAtControlFlowLabel(
             returnIndex,
             """
-                move-object/from16 t0, p0
-                invoke-static { t0, v$textRegister }, $classDescriptor->$methodName(${EXTENSION_CONTEXT_INTERFACE}Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+                invoke-static { p0, v$textRegister }, $classDescriptor->$methodName(${EXTENSION_CONTEXT_INTERFACE}Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
                 move-result-object v$textRegister
             """
         )

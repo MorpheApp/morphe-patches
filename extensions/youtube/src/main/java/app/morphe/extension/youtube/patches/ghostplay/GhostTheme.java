@@ -10,7 +10,7 @@ package app.morphe.extension.youtube.patches.ghostplay;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.provider.Settings;
 import android.view.View;
@@ -19,121 +19,35 @@ import android.view.animation.OvershootInterpolator;
 
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
- * Colors, shapes and animations of the Ghost mode dialogs and buttons.
+ * The round Ghost mode icon and the animations of the Ghost mode dialogs and buttons.
  */
 public final class GhostTheme {
 
     // Morphe icon colors.
     private static final int MORPHE_BLUE = 0xFF1E5AA8;
     private static final int MORPHE_TEAL = 0xFF00AFAE;
-    private static final int ACCENT_DARK = 0xFF19C6C4;
-    private static final int ACCENT_LIGHT = 0xFF008F8E;
-    private static final int ON_ACCENT = 0xFFFFFFFF;
-    private static final int DANGER_COLOR = 0xFFEF5350;
 
     private GhostTheme() {
     }
 
-    public static int accent() {
-        return Utils.isDarkModeEnabled() ? ACCENT_DARK : ACCENT_LIGHT;
-    }
-
-    public static int onAccent() {
-        return ON_ACCENT;
-    }
-
-    public static int accentSoft() {
-        return adjustAlpha(MORPHE_TEAL, Utils.isDarkModeEnabled() ? 0.20f : 0.14f);
-    }
-
-    public static int accentBorder() {
-        return adjustAlpha(accent(), Utils.isDarkModeEnabled() ? 0.52f : 0.42f);
-    }
-
-    public static int cardSurface() {
-        return adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.07f);
-    }
-
-    public static int subtleSurface() {
-        return adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.11f);
-    }
-
-    public static int subtleBorder() {
-        return adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.14f);
-    }
-
-    public static int mutedText() {
-        return adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.66f);
-    }
-
-    public static int danger() {
-        return DANGER_COLOR;
-    }
-
-    public static int dangerSoft() {
-        return adjustAlpha(DANGER_COLOR, 0.16f);
-    }
-
-    public static int adjustAlpha(int color, float factor) {
-        int alpha = Math.round(Color.alpha(color) * factor);
-        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
-    }
-
-    public static GradientDrawable roundedRect(float radiusPx, int fillColor) {
-        GradientDrawable d = new GradientDrawable();
-        d.setShape(GradientDrawable.RECTANGLE);
-        d.setCornerRadius(radiusPx);
-        d.setColor(fillColor);
-        return d;
-    }
-
-    public static GradientDrawable outlinedRect(float radiusPx, int fillColor, int strokePx, int strokeColor) {
-        GradientDrawable d = roundedRect(radiusPx, fillColor);
-        d.setStroke(strokePx, strokeColor);
-        return d;
-    }
-
     /**
-     * Rounded rectangle with the gradient of the Morphe icon.
+     * @return Background of the round Ghost mode icon, with the gradient of the Morphe icon while
+     *         Ghost mode is on.
      */
-    public static GradientDrawable morpheGradientRect(float radiusPx) {
-        GradientDrawable d = new GradientDrawable(
+    public static Drawable iconBackground(boolean active) {
+        if (!active) return CustomDialog.createCircleBackground(ThemeUtils.getDialogFaintColor());
+
+        GradientDrawable circle = new GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
                 new int[]{MORPHE_BLUE, MORPHE_TEAL}
         );
-        d.setShape(GradientDrawable.RECTANGLE);
-        d.setCornerRadius(radiusPx);
-        return d;
-    }
-
-    /**
-     * Circle with the gradient of the Morphe icon.
-     */
-    public static GradientDrawable morpheGradientCircle(int strokePx, int strokeColor) {
-        GradientDrawable d = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{MORPHE_BLUE, MORPHE_TEAL}
-        );
-        d.setShape(GradientDrawable.OVAL);
-        if (strokePx > 0) {
-            d.setStroke(strokePx, strokeColor);
-        }
-        return d;
-    }
-
-    public static GradientDrawable circle(int fillColor, int strokePx, int strokeColor) {
-        GradientDrawable d = new GradientDrawable();
-        d.setShape(GradientDrawable.OVAL);
-        d.setColor(fillColor);
-        if (strokePx > 0) {
-            d.setStroke(strokePx, strokeColor);
-        }
-        return d;
+        circle.setShape(GradientDrawable.OVAL);
+        return circle;
     }
 
     public static boolean areAnimationsEnabled(Context context) {

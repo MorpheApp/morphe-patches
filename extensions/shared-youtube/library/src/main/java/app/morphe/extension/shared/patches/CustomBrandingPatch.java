@@ -18,7 +18,6 @@ import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.view.View;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -95,7 +94,7 @@ public class CustomBrandingPatch {
                 case ORIGINAL, YOUTUBE_ICON1, YOUTUBE_ICON2, YOUTUBE_ICON3,
                      YOUTUBE_ICON4, YOUTUBE_ICON5, YOUTUBE_ICON6, YOUTUBE_ICON7 -> null;
                 case CUSTOM -> "morphe_notification_icon_custom";
-                // LIGHT, DARK, BLACK, PLAY – each has its own bundled XML.
+                // LIGHT, DARK, BLACK, PLAY - each has its own bundled XML.
                 default ->"morphe_notification_icon_" + name().toLowerCase(Locale.US);
             };
         }
@@ -164,7 +163,6 @@ public class CustomBrandingPatch {
          * Resolves the effective {@link BrandingTheme} to use for the notification icon.
          * When {@link #FOLLOW}, delegates to the current launcher icon setting.
          */
-        @NonNull
         BrandingTheme resolveNotificationBrandingTheme() {
             if (this == FOLLOW) {
                 return SharedYouTubeSettings.CUSTOM_BRANDING_ICON.get();

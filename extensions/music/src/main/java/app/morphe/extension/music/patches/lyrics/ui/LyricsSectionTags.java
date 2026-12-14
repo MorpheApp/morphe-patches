@@ -14,8 +14,8 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 
 /**
- * Classifies each lyric line as a secondary line — a background vocal or an echo of the line it
- * follows — and decides whether a background vocal sings before its lead line rather than after.
+ * Classifies each lyric line as a secondary line - a background vocal or an echo of the line it
+ * follows - and decides whether a background vocal sings before its lead line rather than after.
  */
 final class LyricsSectionTags {
 

@@ -80,7 +80,7 @@ internal fun wireNativeHistory(account: NativeAccountContract) {
     )
     contract.capture.getMutableMethod().addInstructions(
         0,
-        "invoke-static/range {p0 .. p0}, $TRANSPORT->attach($HISTORY_SOURCE)V",
+        "invoke-static { p0 }, $TRANSPORT->attach($HISTORY_SOURCE)V",
     )
     val requestClass = mutableClassDefBy(request.type)
     // The fields can be declared by a superclass, which the field getter of

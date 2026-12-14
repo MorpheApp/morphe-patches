@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock সক্ৰিয় কৰক</string>
+  <string name="morphe_sb_enabled_ai_hint">স্পনছৰ, ইন্ট্ৰো, আউট্ৰো আৰু অন্যান্য খণ্ডসমূহ স্বয়ংক্ৰিয়ভাৱে স্কিপ কৰক</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock হৈছে YouTube ভিডিঅ\'ৰ বিৰক্তিকৰ অংশসমূহ স্কিপ কৰিবলৈ এটা জনসাধাৰণৰ দ্বাৰা সংগ্ৰহ কৰা প্ৰণালী</string>
-  <string name="morphe_sb_voting_button_title">ভোটদান বুটাম দেখুৱাওক</string>
-  <string name="morphe_sb_voting_button_summary">খণ্ডসমূহক আপভোট বা ডাউনভোট দিবলৈ এটা বুটাম যোগ কৰে</string>
+  <string name="morphe_sb_player_button_title">SponsorBlock বুটামটো দেখুৱাওক</string>
+  <string name="morphe_sb_player_button_summary">ভিডিঅ’ প্লেয়াৰত SponsorBlock ছেগমেণ্টৰ বাবে ভোট দিবলৈ বা নতুন ছেগমেণ্ট জমা দিবলৈ এটা বুটাম যোগ কৰে</string>
   <string name="morphe_sb_square_layout_title">বৰ্গাকৃতি লেআউট ব্যৱহাৰ কৰক</string>
   <string name="morphe_sb_square_layout_summary">SponsorBlock বুটাম আৰু কন্ট্ৰলৰ বাবে বৰ্গাকাৰ কোণ ব্যৱহাৰ কৰে</string>
   <string name="morphe_sb_compact_skip_button_title">কম্পেক্ট Skip বুটাম ব্যৱহাৰ কৰক</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">অধ্যায়সমূহ</string>
   <string name="morphe_sb_create_segment_category_title">নতুন ছেগমেন্ট সৃষ্টি কৰা</string>
-  <string name="morphe_sb_create_new_segment_title">\'নতুন ছেগমেণ্ট সৃষ্টি কৰক\' বুটামটো দেখুৱাওক</string>
-  <string name="morphe_sb_create_new_segment_summary">ভিডিঅ\' প্লেয়াৰত এটা বুটাম যোগ কৰে যাৰ জৰিয়তে আপুনি নতুন SponsorBlock ছেগমেণ্ট জমা দিব পাৰিব</string>
   <string name="morphe_sb_create_new_segment_step_summary">সময়ৰ সামঞ্জস্যৰ বুটামবোৰৰ ছিকৰ পৰিমাণ (মিলিসেকণ্ডত)</string>
   <string name="morphe_sb_guidelines_title">জমা দিয়াৰ নিৰ্দেশাৱলী</string>
   <string name="morphe_sb_guidelines_summary">নিৰ্দেশাৱলীসমূহত নতুন ছেগমেণ্ট সৃষ্টি কৰাৰ বাবে নিয়ম আৰু পৰামৰ্শ থাকে</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 ইয়াত আপোনাৰ ব্যক্তিগত ইউজাৰ ID অন্তৰ্ভুক্ত থাকে। ইয়াক সাৱধানে শ্বেয়াৰ কৰক"</string>
   <string name="morphe_sb_settings_import_successful">ছেটিংছসমূহ সফলতাৰে আমদানি কৰা হৈছে</string>
   <string name="morphe_sb_settings_import_failed">আমদানি কৰাত ব্যৰ্থ হৈছে: %s</string>
+  <string name="morphe_sb_settings_import_partial">"কিছু ছেটিং ইমপোর্ট কৰিব পৰা নগ’ল:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">এক্সপোর্ট কৰাত ব্যৰ্থ হৈছে: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"আপোনাৰ ছেটিংছত এটা ব্যক্তিগত SponsorBlock ব্যৱহাৰকাৰী ID আছে।
 
@@ -163,28 +168,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">ছেগমেণ্ট শ্ৰেণীটো বাছনি কৰক</string>
   <string name="morphe_sb_new_segment_disabled_category">ছেটিংছত কেটেগৰীটো নিষ্ক্ৰীয় কৰা হৈছে। জমা কৰিবলৈ কেটেগৰীটো সক্ৰীয় কৰক</string>
   <string name="morphe_sb_new_segment_title">নতুন SponsorBlock খণ্ড</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">%s-ক এটা নতুন খণ্ডৰ আৰম্ভণি বা শেষ হিচাপে নিৰ্ধাৰণ কৰিমনে?</string>
+  <string name="morphe_sb_new_segment_create">নতুন ছেগমেণ্ট সৃষ্টি কৰক</string>
+  <string name="morphe_sb_new_segment_rewind">পাছলৈ যাওক</string>
+  <string name="morphe_sb_new_segment_forward">আগলৈ যাওক</string>
+  <string name="morphe_sb_new_segment_preview">খণ্ডটোৰ আগবঢ়ুৱা দৃশ্য</string>
   <string name="morphe_sb_new_segment_mark_start">আৰম্ভণি</string>
   <string name="morphe_sb_new_segment_mark_end">শেষ</string>
-  <string name="morphe_sb_new_segment_now">এতিয়াই</string>
   <string name="morphe_sb_new_segment_time_start">খণ্ডটো আৰম্ভ হোৱা সময়</string>
   <string name="morphe_sb_new_segment_time_end">খণ্ডটো শেষ হোৱা সময়</string>
-  <string name="morphe_sb_new_segment_confirm_title">সময়বোৰ শুদ্ধ নে?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"খণ্ডটো
-
-%1$s
-ৰ পৰা
-%2$s
-লৈ
-
-(%3$s)
-
-দাখিল কৰিবলৈ সাজু নে?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">আৰম্ভটো শেষৰ আগতে হ\'ব লাগিব</string>
   <string name="morphe_sb_new_segment_mark_locations_first">প্ৰথমে টাইম বাৰত এটা স্থান চিহ্নিত কৰক</string>
   <string name="morphe_sb_new_segment_preview_segment_first">ছেগমেন্টটোৰ প্ৰিভিউ কৰক, আৰু ই মসৃণভাৱে স্কিপ কৰা নিশ্চিত কৰক</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">ছেগমেন্টটোৰ টাইমিংটো হাতেৰে সম্পাদনা কৰক</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">আপুনি ছেগমেন্টটোৰ আৰম্ভণি বা শেষৰ টাইমিংটো সম্পাদনা কৰিব বিচাৰে নেকি?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">দিয়া সময়টো অবৈধ</string>
   <string name="morphe_sb_new_segment_highlight_title">হাইলাইট জমা দিয়ক</string>
   <string name="morphe_sb_new_segment_highlight_content">"হাইলাইটৰ সময়টো শুদ্ধ নে?

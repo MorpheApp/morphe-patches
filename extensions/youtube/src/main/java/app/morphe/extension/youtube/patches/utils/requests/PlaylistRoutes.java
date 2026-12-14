@@ -18,6 +18,7 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
+import java.util.Collection;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
@@ -53,6 +54,13 @@ public final class PlaylistRoutes {
 
     public static final Route.CompiledRoute EDIT_PLAYLIST = new Route(
             Route.Method.POST, "browse/edit_playlist?fields=status,playlistEditResults"
+    ).compile();
+
+    /**
+     * Removes the like of a video, which also removes the video from the liked videos.
+     */
+    public static final Route.CompiledRoute REMOVE_LIKE = new Route(
+            Route.Method.POST, "like/removelike?prettyPrint=false"
     ).compile();
 
     public static final Route.CompiledRoute GET_PLAYLISTS = new Route(
@@ -95,6 +103,25 @@ public final class PlaylistRoutes {
                     + ",continuationContents.playlistVideoListContinuation(" + PLAYLIST_SEARCH_VIDEO_FIELDS + ")&prettyPrint=false"
     ).compile();
 
+    // A field the renderer does not have fails the whole request with code 400.
+    private static final String PLAYLIST_CLEANUP_VIDEO_FIELDS =
+            "contents.playlistVideoRenderer(videoId,setVideoId,isPlayable,navigationEndpoint,thumbnailOverlays)"
+                    + ",continuations";
+    private static final String PLAYLIST_CLEANUP_VIDEO_LIST_FIELDS =
+            "playlistVideoListRenderer(" + PLAYLIST_CLEANUP_VIDEO_FIELDS + ")";
+
+    /**
+     * The header of a playlist, with its title and whether the user owns it,
+     * and the fields of each video that the playlist cleanup decides by.
+     */
+    public static final Route.CompiledRoute BROWSE_PLAYLIST_CLEANUP_VIDEOS = new Route(
+            Route.Method.POST,
+            "browse?fields=header"
+                    + ",contents.singleColumnBrowseResultsRenderer.tabs.tabRenderer.content.sectionListRenderer"
+                    + ".contents(" + PLAYLIST_CLEANUP_VIDEO_LIST_FIELDS + ",itemSectionRenderer.contents." + PLAYLIST_CLEANUP_VIDEO_LIST_FIELDS + ")"
+                    + ",continuationContents.playlistVideoListContinuation(" + PLAYLIST_CLEANUP_VIDEO_FIELDS + ")&prettyPrint=false"
+    ).compile();
+
     public static final Route.CompiledRoute GET_MIX_PLAYLIST = new Route(
             Route.Method.POST,
             "next" +
@@ -112,7 +139,7 @@ public final class PlaylistRoutes {
      * The urls that report the playback of a video, which add the video to the watch history.
      */
     public static final Route.CompiledRoute GET_PLAYBACK_TRACKING = new Route(
-            Route.Method.POST, "player?fields=playbackTracking&prettyPrint=false"
+            Route.Method.POST, "player?fields=playbackTracking,videoDetails.lengthSeconds&prettyPrint=false"
     ).compile();
 
     private PlaylistRoutes() {
@@ -200,6 +227,51 @@ public final class PlaylistRoutes {
             return body.toString().getBytes(StandardCharsets.UTF_8);
         } catch (JSONException ex) {
             Logger.printException(() -> "editPlaylistBody failed", ex);
+        }
+        return new byte[0];
+    }
+
+    /**
+     * Removes several entries of a playlist with one request.
+     *
+     * @param setVideoIds Entries to remove by their id in the playlist.
+     * @param videoIds    Videos to remove whose entry id is not known. Every entry of such a video is removed.
+     */
+    public static byte[] removeVideosBody(String playlistId, Collection<String> setVideoIds, Collection<String> videoIds) {
+        try {
+            JSONObject body = getBaseContentJson();
+            body.put("playlistId", playlistId);
+
+            JSONArray actions = new JSONArray();
+            for (String setVideoId : setVideoIds) {
+                JSONObject action = new JSONObject();
+                action.put("action", "ACTION_REMOVE_VIDEO");
+                action.put("setVideoId", setVideoId);
+                actions.put(action);
+            }
+            for (String videoId : videoIds) {
+                JSONObject action = new JSONObject();
+                action.put("action", "ACTION_REMOVE_VIDEO_BY_VIDEO_ID");
+                action.put("removedVideoId", videoId);
+                actions.put(action);
+            }
+            body.put("actions", actions);
+            return body.toString().getBytes(StandardCharsets.UTF_8);
+        } catch (JSONException ex) {
+            Logger.printException(() -> "removeVideosBody failed", ex);
+        }
+        return new byte[0];
+    }
+
+    public static byte[] removeLikeBody(String videoId) {
+        try {
+            JSONObject body = getBaseContentJson();
+            JSONObject target = new JSONObject();
+            target.put("videoId", videoId);
+            body.put("target", target);
+            return body.toString().getBytes(StandardCharsets.UTF_8);
+        } catch (JSONException ex) {
+            Logger.printException(() -> "removeLikeBody failed", ex);
         }
         return new byte[0];
     }

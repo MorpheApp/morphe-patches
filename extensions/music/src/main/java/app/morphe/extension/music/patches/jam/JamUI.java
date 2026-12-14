@@ -11,11 +11,8 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.ComponentName;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.graphics.BitmapFactory;
@@ -31,7 +28,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -41,6 +37,7 @@ import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.music.patches.jam.ipc.BridgeProtocol;
 import app.morphe.extension.music.patches.jam.ipc.IJamCompanion;
 import app.morphe.extension.music.patches.jam.ipc.Trust;
+import app.morphe.extension.shared.ui.Dim;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -116,10 +113,6 @@ public final class JamUI {
             COMPANION_SERVICE = ".JamService",
             COMPANION_ACTIVITY = ".MainActivity";
 
-    static int dp(Context c, int value) {
-        return Math.round(value * c.getResources().getDisplayMetrics().density);
-    }
-
     static String capability(Context c) {
         return c.getSharedPreferences("jam", 0).getString("cap", "");
     }
@@ -150,9 +143,9 @@ public final class JamUI {
         input.setSelectAllOnFocus(true);
         input.setHint(str("morphe_music_jam_package_example"));
         input.setPadding(
-                dp(c, 24),
+                Dim.dp24,
                 input.getPaddingTop(),
-                dp(c, 24),
+                Dim.dp24,
                 input.getPaddingBottom()
         );
         CustomDialog ui = createDialog(
@@ -197,11 +190,8 @@ public final class JamUI {
     }
 
     static Activity activity(Context c) {
-        while (c instanceof ContextWrapper) {
-            if (c instanceof Activity) return (Activity) c;
-            c = ((ContextWrapper) c).getBaseContext();
-        }
-        return Utils.getActivity();
+        Activity activity = Utils.findActivity(c);
+        return activity != null ? activity : Utils.getActivity();
     }
 
     public static boolean enabled() {
@@ -510,10 +500,7 @@ public final class JamUI {
                 .setMessage(message)
                 .setOkButton(closeLabel);
         if (content != null) {
-            ScrollView scroll = new ScrollView(c);
-            scroll.setFillViewport(true);
-            scroll.addView(content);
-            builder.addContent(scroll);
+            builder.addScrollableContent(content);
         }
         return builder.build();
     }
@@ -528,14 +515,14 @@ public final class JamUI {
             action.run();
             if (dismiss) ui.dismiss();
         });
-        button.setMinHeight(dp(ui.getContext(), 48));
+        button.setMinHeight(Dim.dp48);
         button.setSingleLine(false);
         button.setEllipsize(null);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 -1,
                 -2
         );
-        params.topMargin = dp(ui.getContext(), 8);
+        params.topMargin = Dim.dp8;
         ui.addContent(button, params);
     }
 
@@ -628,12 +615,12 @@ public final class JamUI {
     static void join(Context c) {
         LinearLayout content = new LinearLayout(c);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(0, dp(c, 8), 0, 0);
+        content.setPadding(0, Dim.dp8, 0, 0);
         TextView hint = new TextView(c);
         hint.setText(str("morphe_music_jam_join_hint"));
         hint.setTextSize(14);
         hint.setTextColor(ThemeUtils.getAppForegroundColor());
-        hint.setPadding(0, 0, 0, dp(c, 16));
+        hint.setPadding(0, 0, 0, Dim.dp16);
         content.addView(hint);
         EditText input = CustomDialog.createEditText(c);
         input.setHint(str("morphe_music_jam_code_example"));
@@ -644,7 +631,7 @@ public final class JamUI {
         input.setFilters(new InputFilter[] {
                 new InputFilter.LengthFilter(512),
         });
-        content.addView(input, new LinearLayout.LayoutParams(-1, dp(c, 56)));
+        content.addView(input, new LinearLayout.LayoutParams(-1, Dim.dp(56)));
         CustomDialog ui = createDialog(
                 c,
                 str("morphe_music_jam_join_with_code"),
@@ -732,17 +719,7 @@ public final class JamUI {
                         ui,
                         str("morphe_copy_code"),
                         true,
-                        () ->
-                                (
-                                        (ClipboardManager) c.getSystemService(
-                                                Context.CLIPBOARD_SERVICE
-                                        )
-                                ).setPrimaryClip(
-                                        ClipData.newPlainText(
-                                                str("morphe_music_jam_code_clip"),
-                                                code
-                                        )
-                                )
+                        () -> Utils.setClipboard(code)
                 );
                 addDialogButton(ui, str("morphe_music_jam_show_qr"), true, () ->
                         showQr(c, r)
@@ -771,14 +748,7 @@ public final class JamUI {
                 str("morphe_music_jam_done")
         );
         addDialogButton(ui, str("morphe_music_jam_copy_link"), true, () ->
-                (
-                        (ClipboardManager) c.getSystemService(Context.CLIPBOARD_SERVICE)
-                ).setPrimaryClip(
-                        ClipData.newPlainText(
-                                str("morphe_music_jam_invitation_clip"),
-                                r.optString("invite")
-                        )
-                )
+                Utils.setClipboard(r.optString("invite"))
         );
         ui.show();
     }

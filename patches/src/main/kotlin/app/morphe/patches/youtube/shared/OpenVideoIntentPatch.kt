@@ -100,7 +100,7 @@ val openVideoIntentPatch = patch(
                 shortsPlaybackIntentMethod.get()!!.addInstructionsAtControlFlowLabel(
                     0,
                     """
-                        invoke-static/range {p1 .. p2}, $classDescriptor->$shortsMethod(Ljava/lang/Object;Ljava/util/Map;)V
+                        invoke-static { p1, p2 }, $classDescriptor->$shortsMethod(Ljava/lang/Object;Ljava/util/Map;)V
                     """
                 )
             }
@@ -109,7 +109,7 @@ val openVideoIntentPatch = patch(
             method.addInstructionsAtControlFlowLabel(
                 0,
                 """
-                    invoke-static/range {p1 .. p2}, $classDescriptor->$methodName(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Ljava/util/Map;
+                    invoke-static { p1, p2 }, $classDescriptor->$methodName(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Ljava/util/Map;
                     move-result-object p2
                 """
             )
@@ -118,7 +118,7 @@ val openVideoIntentPatch = patch(
             method.addInstructionsAtControlFlowLabel(
                 0,
                 """
-                    invoke-static/range {p1 .. p2}, $classDescriptor->$methodName(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Z
+                    invoke-static { p1, p2 }, $classDescriptor->$methodName(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Z
                     move-result t0
                     if-eqz t0, :continue_video_intent
                     return-void
@@ -133,7 +133,7 @@ val openVideoIntentPatch = patch(
             method.addInstructionsAtControlFlowLabel(
                 0,
                 """
-                    invoke-static/range {p1 .. p2}, $classDescriptor->$methodName(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Lcom/google/protobuf/MessageLite;
+                    invoke-static { p1, p2 }, $classDescriptor->$methodName(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Lcom/google/protobuf/MessageLite;
                     move-result-object p1
                     check-cast p1, ${method.parameterTypes.first()}
                 """

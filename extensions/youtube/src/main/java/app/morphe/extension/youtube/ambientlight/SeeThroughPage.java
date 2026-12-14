@@ -32,6 +32,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.IdentityHashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -108,6 +109,9 @@ final class SeeThroughPage {
     }
 
     private record Saved(Drawable drawable, int alpha) {
+        void restore() {
+            drawable.setAlpha(alpha);
+        }
     }
 
     private static final IdentityHashMap<View, Saved> cleared = new IdentityHashMap<>();
@@ -163,19 +167,40 @@ final class SeeThroughPage {
     private static final Rect contentLightBounds = new Rect();
     private static final Rect backdropBounds = new Rect();
     private static final Rect listClipBounds = new Rect();
+    private static final Rect listClipScratch = new Rect();
 
     /**
      * Clears the page around {@code player}. Run again when the page has changed.
      */
     static void apply(View page, View player, int pageColor, int appPageColor) {
-        if (hostRef.get() != page) {
+        // A new color of the theme clears the page again, as what was cleared was chosen for the old color.
+        if (hostRef.get() != page || pageColor != SeeThroughPage.pageColor
+                || appPageColor != SeeThroughPage.appPageColor) {
             restore();
             hostRef = new WeakReference<>(page);
             hostBackground = page.getBackground();
             page.setBackground(new LightDrawable(page));
         }
-        cleared.keySet().removeIf(view -> !view.isAttachedToWindow());
-        panelBackgrounds.keySet().removeIf(view -> !view.isAttachedToWindow());
+        // Views can detach when a panel moves between the watch page and fullscreen, and reattach
+        // later. Restoring their drawables before dropping them lets them be lit again if they return.
+        for (Iterator<Map.Entry<View, Saved>> iterator = cleared.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Saved> entry = iterator.next();
+            if (!entry.getKey().isAttachedToWindow()) {
+                entry.getValue().restore();
+                iterator.remove();
+            }
+        }
+        for (Iterator<Map.Entry<View, Drawable>> iterator = panelBackgrounds.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Drawable> entry = iterator.next();
+            View view = entry.getKey();
+            if (!view.isAttachedToWindow()) {
+                Drawable background = view.getBackground();
+                if (background instanceof PanelLight || background instanceof RoundLight) {
+                    view.setBackground(entry.getValue());
+                }
+                iterator.remove();
+            }
+        }
         panelRowLights.keySet().removeIf(view -> !view.isAttachedToWindow());
         SeeThroughPage.pageColor = pageColor;
         SeeThroughPage.appPageColor = appPageColor;
@@ -358,9 +383,10 @@ final class SeeThroughPage {
      */
     static int panelWidth(@Nullable View view) {
         ViewGroup wrapper = panelWrapperRef.get();
-        for (int depth = 0; wrapper != null && view != null && depth <= MAX_DEPTH; depth++) {
+        ViewGroup playerPanelHolder = playerPanelHolderRef.get();
+        for (int depth = 0; (wrapper != null || playerPanelHolder != null) && view != null && depth <= MAX_DEPTH; depth++) {
             ViewParent parent = view.getParent();
-            if (parent == wrapper) return view.getWidth();
+            if (parent != null && (parent == wrapper || parent == playerPanelHolder)) return view.getWidth();
             view = parent instanceof View parentView ? parentView : null;
         }
         return 0;
@@ -788,10 +814,24 @@ final class SeeThroughPage {
             pageLightAlpha = alpha;
             AmbientLightController.invalidateWindowLight();
         }
-        for (Map.Entry<View, Saved> entry : cleared.entrySet()) {
-            Drawable drawable = entry.getValue().drawable;
-            if (entry.getKey().getBackground() == drawable && drawable.getAlpha() != 0) {
-                drawable.setAlpha(0);
+        View page = hostRef.get();
+        final int minPageWidth = page == null ? 0 : page.getWidth() / 3;
+        for (Iterator<Map.Entry<View, Saved>> iterator = cleared.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Saved> entry = iterator.next();
+            View view = entry.getKey();
+            Saved saved = entry.getValue();
+            Drawable background = view.getBackground();
+            if (background == saved.drawable) {
+                if (background.getAlpha() != 0) background.setAlpha(0);
+                continue;
+            }
+            // The view has another background now. The old one gets its alpha back, as YouTube
+            // can use it again, and the new one is cleared if it has the color of the page.
+            saved.restore();
+            if (page != null && background != null && isPageBackground(view, background, minPageWidth, pageColor)) {
+                entry.setValue(hide(view, background));
+            } else {
+                iterator.remove();
             }
         }
         // A panel opens, and changes what it shows, while the page stays as it is.
@@ -825,7 +865,7 @@ final class SeeThroughPage {
         listItemsBefore = before;
         listItems.clear();
         for (int i = 0; i < list.getChildCount(); i++) {
-            clearIfNew(list.getChildAt(i));
+            clearIfNew(list.getChildAt(i), page, minPageWidth);
         }
 
         final float listTop = list.getY();
@@ -833,7 +873,7 @@ final class SeeThroughPage {
         for (int i = 0; i < container.getChildCount(); i++) {
             View header = container.getChildAt(i);
             if (header == list || header.getVisibility() != View.VISIBLE || header.getHeight() == 0) continue;
-            clearIfNew(header);
+            clearIfNew(header, page, minPageWidth);
             final float top = header.getY();
             // Only a header that sticks to the top covers the list. A header that scrolls
             // with the list is drawn over its own empty item.
@@ -845,18 +885,17 @@ final class SeeThroughPage {
         return contentAppeared;
     }
 
-    private static void clearIfNew(View item) {
+    private static void clearIfNew(View item, @Nullable View page, int minPageWidth) {
         if (item.getVisibility() != View.VISIBLE) return;
 
         listItems.add(item);
-        View page = hostRef.get();
         if (page != null && !listItemsBefore.contains(item)) {
-            clearBackgrounds(item, null, page.getWidth() / 3, pageColor, 0);
+            clearBackgrounds(item, null, minPageWidth, pageColor, 0);
         }
     }
 
     /**
-     * Runs for every frame, so nothing is allocated while the clip stays the same.
+     * Runs for every frame, so nothing is allocated.
      */
     private static void setListClip(@Nullable View list, int top) {
         View clippedList = clippedListRef.get();
@@ -868,7 +907,9 @@ final class SeeThroughPage {
 
         if (!list.getClipBounds(listClipBounds) || listClipBounds.top != top
                 || listClipBounds.right != list.getWidth() || listClipBounds.bottom != list.getHeight()) {
-            list.setClipBounds(new Rect(0, top, list.getWidth(), list.getHeight()));
+            // The view copies the bounds.
+            listClipScratch.set(0, top, list.getWidth(), list.getHeight());
+            list.setClipBounds(listClipScratch);
         }
         if (clippedList != list) {
             clippedListRef = new WeakReference<>(list);
@@ -877,7 +918,7 @@ final class SeeThroughPage {
 
     static void restore() {
         for (Map.Entry<View, Saved> entry : cleared.entrySet()) {
-            entry.getValue().drawable.setAlpha(entry.getValue().alpha);
+            entry.getValue().restore();
             entry.getKey().invalidate();
         }
         cleared.clear();
@@ -937,12 +978,20 @@ final class SeeThroughPage {
         if (background == null) return;
 
         Saved saved = cleared.get(view);
-        if (saved != null && saved.drawable == background) return;
+        if (saved != null) {
+            if (saved.drawable == background) return;
+            // The background that was cleared before is no longer shown, and gets its alpha back.
+            saved.restore();
+        }
+        cleared.put(view, hide(view, background));
+    }
 
+    private static Saved hide(View view, Drawable background) {
         Drawable mutable = background.mutate();
-        cleared.put(view, new Saved(mutable, mutable.getAlpha()));
+        Saved saved = new Saved(mutable, mutable.getAlpha());
         mutable.setAlpha(0);
         view.invalidate();
+        return saved;
     }
 
     /**

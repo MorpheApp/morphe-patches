@@ -8,8 +8,10 @@
 package app.morphe.patches.shared.misc.downloads
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
@@ -62,16 +64,25 @@ internal object FormatTypeLabelFingerprint : Fingerprint(
 
 /**
  * Constructor of the streaming data, which first sets the list of every stream of the video.
+ * Some versions first set other list fields to null (21.35), so the list is found by the
+ * unmodifiable copy of the streams that the constructor saves in it.
  */
 internal object StreamingDataFormatStreamsFingerprint : Fingerprint(
     classFingerprint = VideoStreamingDataToStringFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     returnType = "V",
     filters = listOf(
+        methodCall(
+            name = "unmodifiableList",
+            parameters = listOf("Ljava/util/List;"),
+            returnType = "Ljava/util/List;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
-            type = "Ljava/util/List;"
+            type = "Ljava/util/List;",
+            location = MatchAfterImmediately()
         )
     )
 )

@@ -27,7 +27,7 @@ import app.morphe.extension.music.patches.lyrics.model.Word;
 /** Unit tests for the static helpers of {@link PetitLyricsProvider}: classifyPayload, xmlRootPrefix, indexOf, containsNul, isValidUtf8, isWhitespaceToken, hasOpen, hasClose, indexOfAny, lastIndexOfAny, addSanitizedLine, parseWsy, parseLong, decodeLsyTimings, deriveLsyKey, zipLineSync, buildLrc, toUtf8, toUtf8Raw. */
 public class PetitLyricsProviderStaticTest {
 
-    // ── parseLong ──
+    // -- parseLong --
 
     @Test
     public void parseLongValid() {
@@ -49,7 +49,7 @@ public class PetitLyricsProviderStaticTest {
         assertEquals(0L, PetitLyricsProvider.parseLong(""));
     }
 
-    // ── containsNul ──
+    // -- containsNul --
 
     @Test
     public void containsNulTrue() {
@@ -66,7 +66,7 @@ public class PetitLyricsProviderStaticTest {
         assertFalse(PetitLyricsProvider.containsNul(new byte[]{}));
     }
 
-    // ── isValidUtf8 ──
+    // -- isValidUtf8 --
 
     @Test
     public void isValidUtf8Valid() {
@@ -85,7 +85,7 @@ public class PetitLyricsProviderStaticTest {
         assertTrue(PetitLyricsProvider.isValidUtf8(new byte[]{(byte) 0xFF, (byte) 0xFE, (byte) 0xFD}));
     }
 
-    // ── indexOf (byte[]) ──
+    // -- indexOf (byte[]) --
 
     @Test
     public void indexOfFound() {
@@ -115,7 +115,7 @@ public class PetitLyricsProviderStaticTest {
         assertEquals(-1, PetitLyricsProvider.indexOf(hay, needle, 0));
     }
 
-    // ── xmlRootPrefix ──
+    // -- xmlRootPrefix --
 
     @Test
     public void xmlRootPrefixSimple() {
@@ -158,7 +158,7 @@ public class PetitLyricsProviderStaticTest {
         assertEquals("<wsy>data", new String(result, StandardCharsets.US_ASCII));
     }
 
-    // ── classifyPayload ──
+    // -- classifyPayload --
 
     @Test
     public void classifyPayloadWordSync() {
@@ -178,7 +178,7 @@ public class PetitLyricsProviderStaticTest {
         assertEquals(1, PetitLyricsProvider.classifyPayload(raw));
     }
 
-    // ── isWhitespaceToken ──
+    // -- isWhitespaceToken --
 
     @Test
     public void isWhitespaceTokenNullReturnsTrue() {
@@ -210,7 +210,7 @@ public class PetitLyricsProviderStaticTest {
         assertFalse(PetitLyricsProvider.isWhitespaceToken("a"));
     }
 
-    // ── hasOpen / hasClose ──
+    // -- hasOpen / hasClose --
 
     @Test
     public void hasOpenAsciiParen() {
@@ -262,7 +262,7 @@ public class PetitLyricsProviderStaticTest {
         assertFalse(PetitLyricsProvider.hasClose(null));
     }
 
-    // ── indexOfAny / lastIndexOfAny ──
+    // -- indexOfAny / lastIndexOfAny --
 
     @Test
     public void indexOfAnyFound() {
@@ -295,7 +295,7 @@ public class PetitLyricsProviderStaticTest {
         assertEquals(-1, PetitLyricsProvider.lastIndexOfAny(null, "a"));
     }
 
-    // ── addSanitizedLine ──
+    // -- addSanitizedLine --
 
     @Test
     public void addSanitizedLineNonBgAddsLine() {
@@ -333,7 +333,7 @@ public class PetitLyricsProviderStaticTest {
         assertTrue(lines.get(0).isBG());
     }
 
-    // ── deriveLsyKey ──
+    // -- deriveLsyKey --
 
     @Test
     public void deriveLsyKeyNoSwitch() {
@@ -348,7 +348,7 @@ public class PetitLyricsProviderStaticTest {
         assertNotEquals(0x1234, result);
     }
 
-    // ── decodeLsyTimings ──
+    // -- decodeLsyTimings --
 
     @Test
     public void decodeLsyTimingsTooShort() {
@@ -428,7 +428,7 @@ public class PetitLyricsProviderStaticTest {
         ByteBuffer.wrap(arr).order(ByteOrder.LITTLE_ENDIAN).putShort(offset, (short) value);
     }
 
-    // ── zipLineSync ──
+    // -- zipLineSync --
 
     @Test
     public void zipLineSyncMatchingCounts() {
@@ -471,7 +471,7 @@ public class PetitLyricsProviderStaticTest {
         assertEquals("background", lines.get(0).text());
     }
 
-    // ── buildLrc ──
+    // -- buildLrc --
 
     @Test
     public void buildLrcEmptyList() {
@@ -496,7 +496,7 @@ public class PetitLyricsProviderStaticTest {
         assertTrue(result.contains("Second"));
     }
 
-    // ── toUtf8 / toUtf8Raw ──
+    // -- toUtf8 / toUtf8Raw --
 
     @Test
     public void toUtf8Trims() {
@@ -518,7 +518,7 @@ public class PetitLyricsProviderStaticTest {
         assertEquals("", PetitLyricsProvider.toUtf8Raw(new byte[0]));
     }
 
-    // ── sourceUrl ──
+    // -- sourceUrl --
 
     @Test
     public void sourceUrlValid() {
@@ -542,7 +542,7 @@ public class PetitLyricsProviderStaticTest {
                 PetitLyricsProvider.sourceUrl("  abc  "));
     }
 
-    // ── addCredit ──
+    // -- addCredit --
 
     @Test
     public void addCreditAddsLabel() {
@@ -565,7 +565,7 @@ public class PetitLyricsProviderStaticTest {
         assertTrue(credits.isEmpty());
     }
 
-    // ── mergeCredits ──
+    // -- mergeCredits --
 
     @Test
     public void mergeCreditsBothPresent() {
@@ -598,7 +598,7 @@ public class PetitLyricsProviderStaticTest {
         assertEquals(List.of("A", "B"), result);
     }
 
-    // ── songwritersOf ──
+    // -- songwritersOf --
 
     @Test
     public void songwritersOfSplitsByComma() {
@@ -609,7 +609,7 @@ public class PetitLyricsProviderStaticTest {
         assertEquals(List.of("Writer1"), result);
     }
 
-    // ── parseWsy ──
+    // -- parseWsy --
 
     @Test
     public void parseWsyEmptyInputReturnsEmpty() {

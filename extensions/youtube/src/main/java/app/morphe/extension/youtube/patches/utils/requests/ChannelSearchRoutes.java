@@ -9,7 +9,6 @@ package app.morphe.extension.youtube.patches.utils.requests;
 
 import android.util.Base64;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONException;
@@ -354,7 +353,6 @@ public final class ChannelSearchRoutes {
      * {2: "search", 5: query, 23: 0, 50: "", 110: {1: {11: {}}}}.
      * The web shape of these params is a different one, which this backend ignores.
      */
-    @NonNull
     private static String createSearchTabParams(String query) {
         byte[] queryBytes = query.getBytes(StandardCharsets.UTF_8);
         ByteArrayOutputStream params = new ByteArrayOutputStream();

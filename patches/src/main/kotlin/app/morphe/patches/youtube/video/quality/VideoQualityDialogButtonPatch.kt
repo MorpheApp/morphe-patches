@@ -18,18 +18,7 @@ import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSet
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
-
-private val videoQualityButtonResourcePatch = patch {
-    dependsOn(legacyPlayerControlsPatch)
-
-    execute {
-        addLegacyBottomControl("qualitybutton")
-    }
-}
 
 private const val EXTENSION_BUTTON =
     "Lapp/morphe/extension/youtube/videoplayer/VideoQualityDialogButton;"
@@ -42,9 +31,7 @@ val videoQualityDialogButtonPatch = patch(
         settingsPatch,
         playerOverlayButtonsSettingsPatch,
         rememberVideoQualityPatch,
-        videoQualityButtonResourcePatch,
         playerOverlayButtonsHookPatch,
-        legacyPlayerControlsPatch,
     )
 
     execute {
@@ -56,7 +43,5 @@ val videoQualityDialogButtonPatch = patch(
         )
 
         addPlayerBottomButton(EXTENSION_BUTTON)
-
-        initializeLegacyBottomControl(EXTENSION_BUTTON)
     }
 }

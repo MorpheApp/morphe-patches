@@ -123,6 +123,16 @@ public final class CollapseAllCommentsPatch {
 
     /**
      * Injection point.
+     *
+     * @return If a spacer is drawn before the button in the comment row of the action bar.
+     *         The comment row already spaces its buttons if the vote buttons are moved into it.
+     */
+    public static boolean addCommentRowSpacer() {
+        return !FlipPostActionBarPatch.isPatchIncluded() || !FlipPostActionBarPatch.moveVoteButtons();
+    }
+
+    /**
+     * Injection point.
      */
     public static int getCollapseAllIcon() {
         return ICON_CARET_UP_DOWN;

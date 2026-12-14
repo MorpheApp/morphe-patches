@@ -8,6 +8,7 @@
 package app.morphe.patches.reddit.layout.tabletgrid
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
@@ -81,6 +82,50 @@ internal object CalculateCrossAxisCellSizesFingerprint : Fingerprint(
             opcode = Opcode.IGET,
             definingClass = "this",
             type = "I"
+        )
+    )
+)
+
+/**
+ * List feed content, which passes the nested scroll interop connection to the feed scroll
+ * connection of community feeds, so the community header collapses and expands.
+ */
+internal object ListFeedContentFingerprint : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        string("feed_lazy_column"),
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = FEED_TYPE_CLASS,
+            name = "SUBREDDIT"
+        ),
+        // Nested scroll interop connection.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Landroid/view/View;", "L", "I")
+        )
+    )
+)
+
+/**
+ * Grid feed content, which creates the feed scroll connection with no interop connection.
+ */
+internal object GridFeedContentFingerprint : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        string("feed_staggered_grid"),
+        // Feed scroll connection.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC_RANGE,
+            definingClass = "Lcom/reddit/feeds/ui/composables/feed/"
+        ),
+        methodCall(
+            definingClass = "Landroidx/compose/ui/input/nestedscroll/",
+            location = MatchAfterWithin(8)
         )
     )
 )

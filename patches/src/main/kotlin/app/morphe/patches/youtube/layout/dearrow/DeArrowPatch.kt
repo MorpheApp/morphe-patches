@@ -38,9 +38,8 @@ import app.morphe.patches.youtube.misc.imageurlhook.addImageURLHook
 import app.morphe.patches.youtube.misc.imageurlhook.addImageURLSuccessCallbackHook
 import app.morphe.patches.youtube.misc.imageurlhook.cronetImageURLHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
-import app.morphe.patches.youtube.misc.playercontrols.addTopControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeTopControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
+import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -73,10 +72,8 @@ val deArrowPatch = patch(
         lithoRelayoutPatch,
         // Titles are replaced by the same hooks that restore the original titles.
         videoTitlesHookPatch,
-        legacyPlayerControlsPatch,
-        videoInformationPatch,
-        settingsPatch,
-        legacyPlayerControlsPatch
+        playerTopButtonsPatch,
+        videoInformationPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -122,7 +119,8 @@ val deArrowPatch = patch(
                     thumbnailPreference("morphe_dearrow_thumbnail_player", "morphe_dearrow_titles_player_title"),
                     thumbnailPreference("morphe_dearrow_thumbnail_search", "morphe_dearrow_titles_search_title"),
                     NonInteractivePreference("morphe_dearrow_thumbnail_stills_about"),
-                    ListPreference("morphe_dearrow_thumbnail_stills_time")
+                    ListPreference("morphe_dearrow_thumbnail_stills_time"),
+                    SwitchPreference("morphe_dearrow_unblur_thumbnails", summary = true)
                 )
             ),
             PreferenceCategory(
@@ -178,7 +176,7 @@ val deArrowPatch = patch(
         // Other patches use DeArrow only if this patch is included.
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
 
-        initializeTopControl(EXTENSION_VOTE_BUTTON)
+        addPlayerTopButton(EXTENSION_VOTE_BUTTON)
 
         addImageURLHook(EXTENSION_CLASS)
         addImageURLSuccessCallbackHook(EXTENSION_CLASS)
@@ -274,11 +272,5 @@ val deArrowPatch = patch(
         )
 
         copyPlayerButtonIcons("dearrowbutton", "morphe_yt_dearrow")
-
-        addTopControl(
-            "dearrowbutton",
-            "@+id/morphe_dearrow_vote_button",
-            "@+id/morphe_dearrow_vote_button"
-        )
     }
 }

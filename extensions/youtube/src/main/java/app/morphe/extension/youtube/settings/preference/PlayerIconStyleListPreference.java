@@ -16,7 +16,6 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
@@ -83,7 +82,6 @@ public class PlayerIconStyleListPreference extends IconListPreference {
         super(context);
     }
 
-    @NonNull
     @Override
     protected Drawable[] resolveIconDrawables() {
         CharSequence[] values = getEntryValues();

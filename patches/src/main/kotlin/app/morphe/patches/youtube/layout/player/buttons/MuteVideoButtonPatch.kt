@@ -11,32 +11,19 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPreferences
 import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSettingsPatch
-import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
+import app.morphe.patches.youtube.layout.player.icons.copyPlayerIconStyles
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.hookVideoStarted
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
 import app.morphe.patches.youtube.video.volume.playerVolumeHookPatch
+import app.morphe.util.insertLiteralOverride
 
 private const val EXTENSION_BUTTON =
     "Lapp/morphe/extension/youtube/videoplayer/MuteVideoButton;"
-
-private val muteVideoButtonResourcePatch = patch {
-    dependsOn(
-        settingsPatch,
-        legacyPlayerControlsPatch
-    )
-
-    execute {
-        copyPlayerButtonIcons("mutevideobutton", "morphe_mute_video_button_off", "morphe_mute_video_button_on")
-
-        addLegacyBottomControl("mutevideobutton")
-    }
-}
 
 val muteVideoButtonPatch = patch(
     name = "Mute button",
@@ -45,25 +32,36 @@ val muteVideoButtonPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        versionCheckPatch,
         startVideoInformerPatch,
         playerOverlayButtonsSettingsPatch,
         playerOverlayButtonsHookPatch,
-        legacyPlayerControlsPatch,
         playerVolumeHookPatch,
-        muteVideoButtonResourcePatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        // The thin and bold icons are in the app.
+        copyPlayerIconStyles("mutevideobutton", "morphe_mute_video_button_off", "morphe_mute_video_button_on")
+
         addPlayerOverlayPreferences(
             SwitchPreference("morphe_mute_video_button")
         )
 
         addPlayerBottomButton(EXTENSION_BUTTON)
-        initializeLegacyBottomControl(EXTENSION_BUTTON)
 
         // Mute is per video, not a saved setting.
         hookVideoStarted("$EXTENSION_BUTTON->resetMuteButton()V")
+
+        if (is_21_44_or_greater) {
+            NativeMuteButtonFeatureFlagFingerprint.matchAll().forEach {
+                // Overrides every read of the flag in the method.
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_BUTTON->useNativeMuteButton(Z)Z"
+                )
+            }
+        }
     }
 }

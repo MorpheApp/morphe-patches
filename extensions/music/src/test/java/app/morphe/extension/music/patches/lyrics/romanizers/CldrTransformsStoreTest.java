@@ -28,6 +28,16 @@ public class CldrTransformsStoreTest {
     }
 
     @Test
+    public void bgnVariantExistsForOnlyScriptsWithAcademicTables() {
+        assertEquals("Greek-Latin-BGN", CldrTransformsStore.bgnTransform("greek"));
+        assertEquals("Hebrew-Latin-BGN", CldrTransformsStore.bgnTransform("hebrew"));
+        assertEquals("Arabic-Latin-BGN", CldrTransformsStore.bgnTransform("arabic"));
+        assertEquals("Georgian-Latin-BGN", CldrTransformsStore.bgnTransform("georgian"));
+        assertNull(CldrTransformsStore.bgnTransform("russian"));
+        assertNull(CldrTransformsStore.bgnTransform("devanagari"));
+    }
+
+    @Test
     public void arrowFindsRightArrow() throws Exception {
         assertEquals(1, callArrow("a→b"));
     }

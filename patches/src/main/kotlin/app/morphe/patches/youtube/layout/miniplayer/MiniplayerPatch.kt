@@ -790,7 +790,7 @@ val miniplayerPatch = patch(
         // The progress bar under the glass bar is cut to the straight bottom edge of the glass.
         SeekbarOnDrawFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p1 }, $MINIMAL_EXTENSION_CLASS->" +
+            "invoke-static { p0, p1 }, $MINIMAL_EXTENSION_CLASS->" +
                     "clipSeekbar(Landroid/view/View;Landroid/graphics/Canvas;)V"
         )
 

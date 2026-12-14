@@ -1,0 +1,112 @@
+syntax = "proto3";
+
+package app.morphe.extension.youtube.innertube.watchprogress;
+
+option optimize_for = LITE_RUNTIME;
+option java_package = "app.morphe.extension.youtube.innertube";
+option java_outer_classname = "WatchProgress";
+
+// Bytes of a Litho element (the newElement of an elementRenderer), with only the watch progress
+// of the videos. The field numbers are the same as in feed_card_layout.proto.
+// It has no texts, as some elements have messages in the fields that are texts in others,
+// such as the duration in the thumbnail of compact_video.e.
+message Element {
+    ElementType type = 1;
+}
+
+message ElementType {
+    ComponentType componentType = 168777401;
+}
+
+message ComponentType {
+    ElementModel model = 5;
+}
+
+message ElementModel {
+    // Classic feed video (video_lockup_with_attachment.e).
+    VideoWithContextModel videoWithContextModel = 232954548;
+    // Feed card video (lockup.e).
+    LockupModel lockupModel = 413471385;
+    // Video in a row of a list, such as in the Videos tab of a channel (compact_video.e).
+    CompactVideoModel compactVideoModel = 232971250;
+    // Video of the vertical shelves of the channel home (grid_video_wrapper.e).
+    GridVideoModel gridVideoModel = 234662488;
+}
+
+message VideoWithContextModel {
+    VideoWithContextData data = 18;
+}
+
+message CompactVideoModel {
+    VideoWithContextData data = 25;
+}
+
+message VideoWithContextData {
+    VideoData videoData = 1;
+}
+
+message VideoData {
+    VideoThumbnail thumbnail = 1;
+}
+
+message VideoThumbnail {
+    float progress = 5; // Watched fraction, from 0 to 1.
+    // Playlists and mixes can have the progress of a video in them.
+    bool isPlaylist = 7;
+    bool isMix = 8;
+}
+
+message GridVideoModel {
+    GridVideoData data = 1;
+}
+
+message GridVideoData {
+    VideoThumbnail thumbnail = 1;
+}
+
+message LockupModel {
+    LockupViewModelHolder viewModel = 1;
+}
+
+message LockupViewModelHolder {
+    LockupViewModel lockupViewModel = 8179;
+    // Model of thumbnail_bottom_overlay.e.
+    ThumbnailBottomOverlayViewModel thumbnailBottomOverlayViewModel = 1214;
+}
+
+message LockupViewModel {
+    ContentImage contentImage = 2;
+}
+
+message ContentImage {
+    ThumbnailViewModel thumbnailViewModel = 1036; // Playlists and mixes have another view model.
+}
+
+message ThumbnailViewModel {
+    repeated ThumbnailOverlay overlays = 2;
+}
+
+message ThumbnailOverlay {
+    ThumbnailBottomOverlayViewModel thumbnailBottomOverlayViewModel = 1214;
+    // Element drawn over the thumbnail, such as the progress bar that Feed card layout adds
+    // to a classic video converted to a card.
+    ThumbnailElementOverlay thumbnailElementOverlay = 36905;
+}
+
+message ThumbnailElementOverlay {
+    Element element = 1;
+}
+
+message ThumbnailBottomOverlayViewModel {
+    ThumbnailOverlayProgressBar progressBar = 2;
+}
+
+message ThumbnailOverlayProgressBar {
+    ThumbnailOverlayProgressBarViewModel thumbnailOverlayProgressBarViewModel = 1222;
+}
+
+message ThumbnailOverlayProgressBarViewModel {
+    // Watched percentage, from 0 to 100, in the thumbnail of a card,
+    // and watched fraction, from 0 to 1, in thumbnail_bottom_overlay.e.
+    float progress = 1;
+}

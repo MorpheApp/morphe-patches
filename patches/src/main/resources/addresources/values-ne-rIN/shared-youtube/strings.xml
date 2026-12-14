@@ -17,6 +17,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
@@ -38,6 +42,7 @@ Second \"item\" text"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
   <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
@@ -81,4 +86,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_like_dislike_buttons_title">लाइक र डिसलाइक बटनहरू लुकाउनुहोस्</string>
   <string name="morphe_hide_translate_button_title">अनुवाद गर्नुहोस् बटन लुकाउनुहोस्</string>
   <string name="morphe_toast_on_connection_error_title">সংযোগ त्रुटि अलर्टहरू देखाउनुहोस्</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
 </resources>

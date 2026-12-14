@@ -14,7 +14,9 @@ import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,6 +39,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
+import app.morphe.extension.youtube.patches.UnwatchedVideosButton;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayToolbarButton;
@@ -58,6 +61,21 @@ public final class NavigationBar {
     public interface BrowsePage {
         @Nullable
         String patch_getBrowseId();
+
+        /**
+         * Calls the hooks of the browse id with the browse id of this page, as when the page is opened.
+         */
+        void patch_showBrowseId();
+    }
+
+    /**
+     * Implemented on the fragment of the search results.
+     */
+    public interface SearchResultsPage {
+        /**
+         * Calls the hooks of the search results, as when the search results are opened.
+         */
+        void patch_showSearchResults();
     }
 
     /**
@@ -102,6 +120,7 @@ public final class NavigationBar {
     public static void searchBarResultsViewLoaded(View searchbarResults) {
         searchBarResultsRef = new WeakReference<>(searchbarResults);
         isSearchBarAttached = searchbarResults.isAttachedToWindow();
+        UnwatchedVideosButton.refresh();
 
         searchbarResults.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override
@@ -112,6 +131,7 @@ public final class NavigationBar {
                 }
                 if (view == searchBarResultsRef.get()) {
                     isSearchBarAttached = true;
+                    UnwatchedVideosButton.refresh();
                     Logger.printVerbose(() -> "Search bar shown");
                 }
             }
@@ -125,10 +145,21 @@ public final class NavigationBar {
                 if (view == searchBarResultsRef.get()) {
                     // View#isShown() is still true while the detach listeners are called.
                     isSearchBarAttached = false;
+                    UnwatchedVideosButton.refresh();
                     Logger.printVerbose(() -> "Search bar hidden");
                 }
             }
         });
+    }
+
+    private static volatile WeakReference<FrameLayout> toolbarLayoutRef = new WeakReference<>(null);
+
+    /**
+     * @return The layout of the toolbar at the top of the browse pages, or null if not yet created.
+     */
+    @Nullable
+    public static FrameLayout getToolbarLayout() {
+        return toolbarLayoutRef.get();
     }
 
     /**
@@ -145,6 +176,7 @@ public final class NavigationBar {
         }
 
         toolbarResultsRef = new WeakReference<>(toolbar);
+        toolbarLayoutRef = new WeakReference<>(layout);
 
         if (GhostPlayPatch.isPatchIncluded()) {
             GhostPlayToolbarButton.attachToToolbar(layout);
@@ -158,10 +190,26 @@ public final class NavigationBar {
      */
     public static boolean isSearchBarActive() {
         View searchbarResults = searchBarResultsRef.get();
-        return searchbarResults != null
-                && searchbarResults != closingSearchBarResultsRef.get()
-                && isSearchBarAttached
-                && searchbarResults.isShown();
+        if (searchbarResults == null || !isSearchBarAttached) {
+            return false;
+        }
+        if (!searchbarResults.isShown()) {
+            clearSearchBarClosingIfHidden(searchbarResults);
+            return false;
+        }
+        return searchbarResults != closingSearchBarResultsRef.get();
+    }
+
+    /**
+     * The search results are kept hidden under the page opened from them (see DisableAutoFeedRefreshPatch),
+     * so the search bar of the closing search can stay attached but hidden instead of detaching.
+     * Then it is no longer closing, and it is active as soon as the search results are shown again.
+     */
+    private static void clearSearchBarClosingIfHidden(View searchbarResults) {
+        if (searchbarResults == closingSearchBarResultsRef.get()) {
+            closingSearchBarResultsRef = new WeakReference<>(null);
+            Logger.printDebug(() -> "Search bar hidden under the page");
+        }
     }
 
     /**
@@ -195,7 +243,7 @@ public final class NavigationBar {
      * <p>
      * Only this search bar is considered closed, so a search bar loaded again
      * (such as going back to the previous search) is active as soon as it is shown.
-     * Cleared when this search bar is detached (closed) or attached again.
+     * Cleared when this search bar is detached (closed), attached again, or hidden.
      */
     private static volatile WeakReference<View> closingSearchBarResultsRef = new WeakReference<>(null);
 
@@ -221,16 +269,89 @@ public final class NavigationBar {
         closingSearchBarResultsRef = new WeakReference<>(searchbarResults);
 
         Utils.runOnMainThreadDelayed(() -> {
-            if (closingSearchBarResultsRef.get() == searchbarResults) {
+            if (!searchbarResults.isShown()) {
+                clearSearchBarClosingIfHidden(searchbarResults);
+            } else if (closingSearchBarResultsRef.get() == searchbarResults) {
                 Logger.printExceptionIfDebug(() -> "Search bar was not closed");
                 closingSearchBarResultsRef = new WeakReference<>(null);
             }
         }, SEARCH_BAR_CLOSING_TIMEOUT_MILLISECONDS);
     }
 
+    /**
+     * @return If the toolbar shows the back button of the shown page. The back button of the previous page,
+     * which stays a moment after a kept page is shown again (see {@link #keptPageShown()}), is not counted.
+     */
     public static boolean isBackButtonVisible() {
         AppCompatToolbarPatchInterface toolbar = toolbarResultsRef.get();
-        return toolbar != null && toolbar.patch_getNavigationIcon() != null;
+        if (toolbar == null || toolbar.patch_getNavigationIcon() == null) {
+            return false;
+        }
+        View previousPageBackButton = previousPageBackButtonRef.get();
+        return previousPageBackButton == null || getBackButton() != previousPageBackButton;
+    }
+
+    /**
+     * Back button of the page that was shown before a kept page was shown again, until the toolbar removes it.
+     */
+    private static volatile WeakReference<View> previousPageBackButtonRef = new WeakReference<>(null);
+
+    private static final View.OnAttachStateChangeListener previousPageBackButtonRemovedListener =
+            new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(@NonNull View view) {
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(@NonNull View view) {
+                    view.removeOnAttachStateChangeListener(this);
+                    if (view == previousPageBackButtonRef.get()) {
+                        previousPageBackButtonRef = new WeakReference<>(null);
+                    }
+                }
+            };
+
+    /**
+     * Called when a kept page that shows no back button, Home or Subscriptions, is shown again
+     * (see DisableAutoFeedRefreshPatch).
+     * The page sets its toolbar buttons at once, but the toolbar removes the back button of the previous page
+     * later, so until then the back button is not the one of the shown page.
+     */
+    public static void keptPageShown() {
+        View backButton = getBackButton();
+        if (backButton != null && backButton != previousPageBackButtonRef.get()) {
+            previousPageBackButtonRef = new WeakReference<>(backButton);
+            backButton.addOnAttachStateChangeListener(previousPageBackButtonRemovedListener);
+        }
+    }
+
+    /**
+     * Called when a page is opened, and not a kept page shown again (see DisableAutoFeedRefreshPatch).
+     */
+    public static void pageOpened() {
+        previousPageBackButtonRef = new WeakReference<>(null);
+    }
+
+    /**
+     * @return The back button of the toolbar, the button that shows the navigation icon, or null if it is not shown.
+     */
+    @Nullable
+    private static View getBackButton() {
+        AppCompatToolbarPatchInterface toolbar = toolbarResultsRef.get();
+        if (!(toolbar instanceof ViewGroup toolbarView)) {
+            return null;
+        }
+        Drawable icon = toolbar.patch_getNavigationIcon();
+        if (icon == null) {
+            return null;
+        }
+        for (int i = 0, count = toolbarView.getChildCount(); i < count; i++) {
+            View child = toolbarView.getChildAt(i);
+            if (child instanceof ImageView button && button.getDrawable() == icon) {
+                return child;
+            }
+        }
+        return null;
     }
 
     //

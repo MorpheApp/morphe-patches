@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -19,6 +21,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
+
+import app.morphe.extension.youtube.patches.utils.ThumbnailLoader;
 
 /** The player stays in place while public matches are found and explicitly selected. */
 final class PlaylistDiscoverySheet {
@@ -49,10 +53,10 @@ final class PlaylistDiscoverySheet {
         this.activity = activity;
         this.video = video;
         this.done = done;
-        sheet = new NativeSheet(activity, "morphe_series_tracker_follow");
-        sheet.message("morphe_series_tracker_finding_playlists");
-        sheet.action("morphe_cancel", this::dismiss, false);
-        sheet.action("morphe_series_tracker_paste_playlist", () -> choose(""), false);
+        sheet = new NativeSheet(activity, str("morphe_series_tracker_follow"));
+        sheet.message(str("morphe_series_tracker_finding_playlists"));
+        sheet.action(str("morphe_cancel"), this::dismiss, false);
+        sheet.action(str("morphe_series_tracker_paste_playlist"), () -> choose(""), false);
         sheet.onDismiss(
                 () -> {
                     finished = true;

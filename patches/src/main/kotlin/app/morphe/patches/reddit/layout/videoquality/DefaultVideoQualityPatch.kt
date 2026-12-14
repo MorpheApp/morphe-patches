@@ -69,7 +69,7 @@ val defaultVideoQualityPatch = patch(
 
             replaceInstruction(
                 index,
-                "invoke-static/range { v$formatRegister .. v$formatRegister }, " +
+                "invoke-static { v$formatRegister }, " +
                         "$EXTENSION_CLASS->getTrackBitrate($EXTENSION_VIDEO_FORMAT_INTERFACE)I"
             )
             addInstruction(
@@ -87,7 +87,7 @@ val defaultVideoQualityPatch = patch(
                 addInstructions(
                     index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->isDataSaverVideoLimitEnabled(Z)Z
+                        invoke-static { v$register }, $EXTENSION_CLASS->isDataSaverVideoLimitEnabled(Z)Z
                         move-result v$register
                     """
                 )

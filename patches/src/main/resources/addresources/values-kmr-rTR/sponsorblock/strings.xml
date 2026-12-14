@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock\'ê bidarixe</string>
+  <string name="morphe_sb_enabled_ai_hint">Sponsor, intro, outro û segmendên din bi awayekî otomatîk derbas bike</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock ji hêla gel ve hatî çêkirin ku beşên tûj ên vîdyoyên YouTube\'ê derbas bike</string>
-  <string name="morphe_sb_voting_button_title">Nîşanê bi kurtike bide</string>
-  <string name="morphe_sb_voting_button_summary">Bi kurtike rojkirin an kêmkirina beşan deşt bike</string>
+  <string name="morphe_sb_player_button_title">Bişkoja SponsorBlock nîşan bide</string>
+  <string name="morphe_sb_player_button_summary">Bişkojekê li playera vîdyoyê zêde dike da ku li ser beşên SponsorBlock vote bike, an jî yên nû bişîne</string>
   <string name="morphe_sb_square_layout_title">Layouta qereqîşan bikar bîne</string>
   <string name="morphe_sb_square_layout_summary">Ji bo bişkojên SponsorBlock û kontrolan goşeyên çargoşe bikar tîne</string>
   <string name="morphe_sb_compact_skip_button_title">Butona bi kurtike ya kompak bikar bîne</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Beşav</string>
   <string name="morphe_sb_create_segment_category_title">Çêkirina beşên nû</string>
-  <string name="morphe_sb_create_new_segment_title">Butona \'Çêkirina beşa nû\' nîşan bide</string>
-  <string name="morphe_sb_create_new_segment_summary">Butonekê li ser lîstikvanê vîdyoyê zêde bike ku bihêle hûn beşên nû yên SponsorBlock\'ê bidin</string>
   <string name="morphe_sb_create_new_segment_step_summary">Mîqdarê sererastkirina demê ya butonên sererastkirinê (bi milîsekundan)</string>
   <string name="morphe_sb_guidelines_title">Rêbernameya şandinê</string>
   <string name="morphe_sb_guidelines_summary">Rêbernameyê rêgez û şîretên çêkirina beşên nû dihewîne</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 Ev ID-ya bikarhênerê we ya taybet dihewîne. Bi baldarî parve bike"</string>
   <string name="morphe_sb_settings_import_successful">Mîheng bi serkeftî hatin importkirin</string>
   <string name="morphe_sb_settings_import_failed">Importkirin neserket: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Hinek mînasandin nekarin werin împortkirin:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Exportkirin neserket: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Mîhengên we ID-ya bikarhênerê SponsorBlock ya taybet dihewîne.
 
@@ -163,28 +168,17 @@ Jixwe heye"</string>
   <string name="morphe_sb_new_segment_choose_category">Kategoriyê ji bo segmenta nû hilbijêre</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategorî di mîhengan de neçalak e. Ji bo şandinê kategoriyê çalak bike</string>
   <string name="morphe_sb_new_segment_title">Segmenta SponsorBlock a nû</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Ma %s wekî destpêk an dawiya segmenta nû were nîşankirin?</string>
+  <string name="morphe_sb_new_segment_create">Beşeke nû çêbike</string>
+  <string name="morphe_sb_new_segment_rewind">Paşve gere</string>
+  <string name="morphe_sb_new_segment_forward">Pêşve were</string>
+  <string name="morphe_sb_new_segment_preview">Pêşnezîra beşê</string>
   <string name="morphe_sb_new_segment_mark_start">Destpêk</string>
   <string name="morphe_sb_new_segment_mark_end">Dawî</string>
-  <string name="morphe_sb_new_segment_now">Nihêwe</string>
   <string name="morphe_sb_new_segment_time_start">Dema destpêka segmentê</string>
   <string name="morphe_sb_new_segment_time_end">Dema dawiya segmentê</string>
-  <string name="morphe_sb_new_segment_confirm_title">Dem rast e?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Segment ji
-
-%1$s
-
-heta
-%2$s
-
-(%3$s)
-
-Amade ye ji bo weşandinê?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Destpêk divê berî dawiyê be</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Pêşî li ser darika demê cihekî nîşan bike</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Segmentê pêşdîtin bike û piştrast be ku bi awayekî hêsan derbas dibe</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Demê segmentê bi destan biguherîne</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Tu dixwazî dema destpêk an dawiya segmentê biguherînî?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Dema nederbasdar hat dayîn</string>
   <string name="morphe_sb_new_segment_highlight_title">Şandina ronahîkirinê</string>
   <string name="morphe_sb_new_segment_highlight_content">"Ma dema ronahîkirinê rast e?

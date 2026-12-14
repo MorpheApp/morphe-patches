@@ -92,7 +92,7 @@ val lithoRelayoutPatch = patch(
             // Remember the Litho views, so all shown views can be mounted again.
             it.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, " +
+                "invoke-static { p0 }, " +
                         "$EXTENSION_CLASS->onLithoViewMeasured(Landroid/view/View;)V"
             )
         }

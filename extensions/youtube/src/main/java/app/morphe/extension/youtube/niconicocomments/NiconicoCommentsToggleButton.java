@@ -18,24 +18,18 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
-
-import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
-import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
+import app.morphe.extension.youtube.videoplayer.PlayerButton;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerOverlayButton;
 
@@ -44,9 +38,6 @@ import app.morphe.extension.youtube.videoplayer.PlayerOverlayButton;
  */
 @SuppressWarnings("unused")
 public final class NiconicoCommentsToggleButton {
-
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
 
     private static WeakReference<ImageView> overlayButtonRef = new WeakReference<>(null);
     private static WeakReference<SheetBottomDialog.SlideDialog> quickSettingsRef = new WeakReference<>(null);
@@ -59,15 +50,22 @@ public final class NiconicoCommentsToggleButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS || !Settings.NICONICO_COMMENTS.get()) {
+            if (!Settings.NICONICO_COMMENTS.get()) {
                 return;
             }
 
             ImageView button = PlayerOverlayButton.addButton(
                     controlsView,
+                    PlayerButton.NICONICO_COMMENTS,
                     PlayerIcons.name(getIconBaseName()),
-                    getOnClickListener(),
-                    getOnLongClickListener()
+                    view -> {
+                        NiconicoCommentsController.toggleCommentsShown();
+                        updateButtonIcon();
+                    },
+                    view -> {
+                        showQuickSettings(view.getContext());
+                        return true;
+                    }
             );
             if (button != null) {
                 button.setContentDescription(str("morphe_niconico_comments_screen_title"));
@@ -80,47 +78,6 @@ public final class NiconicoCommentsToggleButton {
         }
     }
 
-    /**
-     * Injection point.
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-
-            legacy = new LegacyPlayerControlButton(
-                    controlsView,
-                    "morphe_niconico_comments_button",
-                    null,
-                    PlayerIcons.name(getIconBaseName()),
-                    Settings.NICONICO_COMMENTS,
-                    getOnClickListener(),
-                    getOnLongClickListener()
-            );
-            View legacyButton = Utils.getChildViewByResourceName(controlsView, "morphe_niconico_comments_button");
-            legacyButton.setContentDescription(str("morphe_niconico_comments_screen_title"));
-            PlayerOverlayButton.setToggleAccessibilityDelegate(
-                    legacyButton, Settings.NICONICO_COMMENTS_SHOWN::get);
-        } catch (Exception ex) {
-            Logger.printException(() -> "initializeLegacyButton failure", ex);
-        }
-    }
-
-    private static View.OnClickListener getOnClickListener() {
-        return view -> {
-            NiconicoCommentsController.toggleCommentsShown();
-            updateButtonIcon();
-        };
-    }
-
-    private static View.OnLongClickListener getOnLongClickListener() {
-        return view -> {
-            showQuickSettings(view.getContext());
-            return true;
-        };
-    }
-
     private static void updateButtonIcon() {
         Utils.verifyOnMainThread();
 
@@ -129,10 +86,6 @@ public final class NiconicoCommentsToggleButton {
         ImageView overlayButton = overlayButtonRef.get();
         if (overlayButton != null) {
             overlayButton.setImageResource(icon);
-        }
-
-        if (legacy != null) {
-            legacy.setIcon(icon);
         }
     }
 
@@ -156,71 +109,57 @@ public final class NiconicoCommentsToggleButton {
      */
     private static void showQuickSettings(Context context) {
         try {
-            final int foregroundColor = ThemeUtils.getAppForegroundColor();
+            LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context,
+                    str("morphe_niconico_comments_screen_title"));
 
-            SheetBottomDialog.DraggableLinearLayout mainLayout = SheetBottomDialog.createMainLayout(
-                    context, LegacyPlayerControlButton.getDialogBackgroundColor());
-
-            LinearLayout contentLayout = new LinearLayout(context);
-            contentLayout.setOrientation(LinearLayout.VERTICAL);
-            contentLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
-            contentLayout.addView(SheetBottomDialog.createTitle(context,
-                    str("morphe_niconico_comments_screen_title"), foregroundColor));
+            LinearLayout sliders = new LinearLayout(context);
+            sliders.setOrientation(LinearLayout.VERTICAL);
             final boolean portrait = NiconicoCommentsController.usesPortraitSettings();
             IntegerSetting fontSize = NiconicoCommentsController.getFontSizeSetting();
             IntegerSetting travelDuration = NiconicoCommentsController.getTravelDurationSetting();
             IntegerSetting displayArea = NiconicoCommentsController.getDisplayAreaSetting();
-            contentLayout.addView(SheetBottomDialog.createSliderRow(context,
+            sliders.addView(SheetBottomDialog.createSliderRow(context,
                     str(portrait
                             ? "morphe_niconico_comments_portrait_font_size_title"
                             : "morphe_niconico_comments_font_size_title"),
                     fontSize,
-                    foregroundColor,
                     value -> {
                         fontSize.save(value);
                         NiconicoCommentsController.updateViewState();
                     }));
-            contentLayout.addView(SheetBottomDialog.createSliderRow(context,
+            sliders.addView(SheetBottomDialog.createSliderRow(context,
                     str("morphe_niconico_comments_opacity_title"),
                     Settings.NICONICO_COMMENTS_OPACITY,
-                    foregroundColor,
                     value -> {
                         Settings.NICONICO_COMMENTS_OPACITY.save(value);
                         NiconicoCommentsController.updateViewState();
                     }));
-            contentLayout.addView(SheetBottomDialog.createSliderRow(context,
+            sliders.addView(SheetBottomDialog.createSliderRow(context,
                     str(portrait
                             ? "morphe_niconico_comments_portrait_travel_duration_title"
                             : "morphe_niconico_comments_travel_duration_title"),
                     travelDuration,
-                    foregroundColor,
                     value -> {
                         travelDuration.save(value);
                         NiconicoCommentsController.updateViewState();
                     }));
-            contentLayout.addView(SheetBottomDialog.createSliderRow(context,
+            sliders.addView(SheetBottomDialog.createSliderRow(context,
                     str(portrait
                             ? "morphe_niconico_comments_portrait_display_area_title"
                             : "morphe_niconico_comments_display_area_title"),
                     displayArea,
-                    foregroundColor,
                     value -> {
                         displayArea.save(value);
                         NiconicoCommentsController.updateViewState();
                     }));
-            contentLayout.addView(SheetBottomDialog.createSliderRow(context,
+            sliders.addView(SheetBottomDialog.createSliderRow(context,
                     str("morphe_niconico_comments_max_length_title"),
                     Settings.NICONICO_COMMENTS_MAX_LENGTH,
-                    foregroundColor,
                     Settings.NICONICO_COMMENTS_MAX_LENGTH::save));
 
-            // Capped so every slider stays reachable in landscape, where height is limited.
-            ScrollView scrollView = SheetBottomDialog.createCappedScrollView(context);
-            scrollView.addView(contentLayout);
-            mainLayout.addView(scrollView);
+            SheetBottomDialog.addScrollableContent(mainLayout, sliders);
 
-            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                    context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
             PipDismissHelper.dismissOnPip(dialog);
 
             Button settingsButton = CustomDialog.createButton(context,
@@ -250,7 +189,7 @@ public final class NiconicoCommentsToggleButton {
                             })
                             .setCancelButton()
                             .show());
-            contentLayout.addView(CustomDialog.createButtonRow(context, settingsButton, resetButton));
+            mainLayout.addView(CustomDialog.createButtonRow(context, settingsButton, resetButton));
 
             quickSettingsRef = new WeakReference<>(dialog);
             dialog.show();

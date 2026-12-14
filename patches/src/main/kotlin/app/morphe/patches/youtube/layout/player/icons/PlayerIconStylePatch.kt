@@ -2,6 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3287
  * https://github.com/MorpheApp/morphe-patches/pull/3451
+ * https://github.com/MorpheApp/morphe-patches/pull/6157
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -24,8 +25,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.filePathOption
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.util.resource.copyXmlResource
-import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.resource.resourceId
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -39,13 +39,9 @@ import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.fiveRegisters
-import app.morphe.util.indexOfFirstInstructionReversed
 import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import java.io.File
 import java.util.logging.Logger
@@ -227,31 +223,65 @@ internal fun customIconsOptionDescription(example: String) = """
     Icons missing from the file keep the 'Automatic' style.
 """
 
-private const val APP_PLAYER_ICON_DRAWABLE =
-    "app.morphe.extension.youtube.videoplayer.AppPlayerIconDrawable"
+/**
+ * The wrapper that takes the place of an app icon and shows the selected style instead,
+ * AppPlayerIconDrawable in the extension.
+ *
+ * @param styleIcon Base name of the style icons.
+ * @param originalIcon The app icon under its new name, which the default style shows.
+ * @param shortsSize Size in dp of a Shorts icon, or null for a player icon.
+ */
+internal class AppIconWrapper(
+    val styleIcon: String,
+    val originalIcon: String,
+    val shortsSize: Int? = null,
+) {
+    /**
+     * @param disabled Draws the icon faded, for the disabled item of an app selector.
+     * @param appIcon The app icon the wrapper keeps for the default style, instead of [originalIcon].
+     */
+    fun attributes(disabled: Boolean = false, appIcon: String? = null) = buildMap {
+        put("class", "app.morphe.extension.youtube.videoplayer.AppPlayerIconDrawable")
+        put("styleIcon", styleIcon)
+        put("originalIcon", originalIcon)
+        shortsSize?.let { put("shortsSize", it.toString()) }
+        if (disabled) put("disabled", "true")
+        appIcon?.let { put("android:drawable", it) }
+    }
 
-// App icon, the name its original is moved to, and the wrapper that takes its place.
+    fun xml(appIcon: String? = null): String {
+        val attributes = attributes(appIcon = appIcon).entries.joinToString(" ") { (name, value) -> "$name=\"$value\"" }
+        return """
+            <?xml version="1.0" encoding="utf-8"?>
+            <drawable xmlns:android="http://schemas.android.com/apk/res/android" $attributes />
+        """.trimIndent()
+    }
+}
+
+private fun fullscreenWrapper(styleIcon: String, appIcon: String) = AppIconWrapper(styleIcon, "morphe_yt_player_$appIcon")
+
+// App icon and the wrapper that takes its place. The original is moved to the wrapper's original icon.
 private val appPlayerIcons = listOf(
-    Triple("yt_outline_experimental_player_full_enter_vd_theme_24", "morphe_yt_player_full_enter", "FullscreenEnter"),
-    Triple("yt_outline_experimental_player_full_enter_alt_vd_theme_24", "morphe_yt_player_full_enter_alt", "FullscreenEnterAlt"),
-    Triple("yt_outline_experimental_player_full_enter_portrait_vd_theme_24", "morphe_yt_player_full_enter_portrait", "FullscreenEnterPortrait"),
-    Triple("yt_outline_experimental_player_full_exit_vd_theme_24", "morphe_yt_player_full_exit", "FullscreenExit"),
-    Triple("yt_outline_experimental_player_full_exit_alt_vd_theme_24", "morphe_yt_player_full_exit_alt", "FullscreenExitAlt"),
+    "yt_outline_experimental_player_full_enter_vd_theme_24" to fullscreenWrapper("morphe_fullscreen_enter", "full_enter"),
+    "yt_outline_experimental_player_full_enter_alt_vd_theme_24" to fullscreenWrapper("morphe_fullscreen_enter", "full_enter_alt"),
+    "yt_outline_experimental_player_full_enter_portrait_vd_theme_24" to fullscreenWrapper("morphe_fullscreen_enter", "full_enter_portrait"),
+    "yt_outline_experimental_player_full_exit_vd_theme_24" to fullscreenWrapper("morphe_fullscreen_exit", "full_exit"),
+    "yt_outline_experimental_player_full_exit_alt_vd_theme_24" to fullscreenWrapper("morphe_fullscreen_exit", "full_exit_alt"),
 )
 
 // Bitmap versions of the same icons, the bold player shows these. The wrapper falls back to the vector above.
 private val appPlayerBitmapIcons = listOf(
-    "yt_outline_experimental_player_full_enter_black_24" to "FullscreenEnter",
-    "yt_outline_experimental_player_full_enter_alt_black_24" to "FullscreenEnterAlt",
-    "yt_outline_experimental_player_full_enter_portrait_black_24" to "FullscreenEnterPortrait",
-    "yt_outline_experimental_player_full_exit_black_24" to "FullscreenExit",
-    "yt_outline_experimental_player_full_exit_alt_black_24" to "FullscreenExitAlt",
+    "yt_outline_experimental_player_full_enter_black_24" to fullscreenWrapper("morphe_fullscreen_enter", "full_enter"),
+    "yt_outline_experimental_player_full_enter_alt_black_24" to fullscreenWrapper("morphe_fullscreen_enter", "full_enter_alt"),
+    "yt_outline_experimental_player_full_enter_portrait_black_24" to fullscreenWrapper("morphe_fullscreen_enter", "full_enter_portrait"),
+    "yt_outline_experimental_player_full_exit_black_24" to fullscreenWrapper("morphe_fullscreen_exit", "full_exit"),
+    "yt_outline_experimental_player_full_exit_alt_black_24" to fullscreenWrapper("morphe_fullscreen_exit", "full_exit_alt"),
 )
 
 // Selectors the skip buttons show without the bold player, and the wrapper of their icons.
 private val appSkipSelectors = listOf(
-    "player_next" to "SkipNext",
-    "player_prev" to "SkipPrevious",
+    "player_next" to AppIconWrapper("morphe_player_next", "quantum_ic_skip_next_white_36"),
+    "player_prev" to AppIconWrapper("morphe_player_previous", "quantum_ic_skip_previous_white_36"),
 )
 
 /**
@@ -259,44 +289,32 @@ private val appSkipSelectors = listOf(
  * A density specific bitmap wins over a default drawable, so every bitmap is removed.
  * An icon the app does not have is left out.
  *
- * @param icons The app icon names, each with its wrapper class.
- * @param originalNamePrefix Prefix of the name to keep the original bitmaps under, or null to drop them.
+ * @param icons The app icon names, each with its wrapper.
+ * @param keepOriginals Keeps the original bitmaps under the original icon name of the wrapper.
  */
 internal fun wrapAppBitmapIcons(
-    icons: List<Pair<String, String>>,
-    originalNamePrefix: String? = null,
+    icons: List<Pair<String, AppIconWrapper>>,
+    keepOriginals: Boolean = false,
 ) {
     // Decoded together, since each decode searches every drawable of the app.
     val bitmapsByName = decode(*icons.map { (appName, _) -> "res/drawable*/$appName.*" }.toTypedArray())
         .map { path -> resourceFile(path, false) }
         .groupBy { it.name }
 
-    icons.forEach { (appName, wrapperClass) ->
+    icons.forEach { (appName, wrapper) ->
         val bitmaps = listOf("png", "webp").flatMap { extension -> bitmapsByName["$appName.$extension"].orEmpty() }
         if (bitmaps.isEmpty()) return@forEach
 
         bitmaps.forEach { bitmap ->
             val directory = bitmap.parentFile.name
-            if (originalNamePrefix != null) {
-                bitmap.copyTo(resourceFile("res/$directory/$originalNamePrefix$appName.${bitmap.extension}"), overwrite = true)
+            if (keepOriginals) {
+                bitmap.copyTo(resourceFile("res/$directory/${wrapper.originalIcon}.${bitmap.extension}"), overwrite = true)
             }
             deleteResource("res/$directory/${bitmap.name}")
         }
         // Replaces the file without decoding it.
-        resourceFile("res/drawable/$appName.xml", false).writeText(appPlayerIconWrapper(wrapperClass))
+        resourceFile("res/drawable/$appName.xml", false).writeText(wrapper.xml())
     }
-}
-
-/**
- * @param appIcon The app icon the wrapper keeps for the default style, or null if the wrapper class names it.
- */
-private fun appPlayerIconWrapper(wrapperClass: String, appIcon: String? = null): String {
-    val drawable = appIcon?.let { " android:drawable=\"$it\"" }.orEmpty()
-    return $$"""
-    <?xml version="1.0" encoding="utf-8"?>
-    <drawable xmlns:android="http://schemas.android.com/apk/res/android"
-        class="$${APP_PLAYER_ICON_DRAWABLE}$$${wrapperClass}"$$drawable />
-    """.trimIndent()
 }
 
 /**
@@ -305,7 +323,7 @@ private fun appPlayerIconWrapper(wrapperClass: String, appIcon: String? = null):
  *
  * @param selectorPaths The paths of the selector in each configuration.
  */
-private fun wrapAppSelectorIcons(selectorPaths: List<String>, wrapperClass: String) {
+private fun wrapAppSelectorIcons(selectorPaths: List<String>, wrapper: AppIconWrapper) {
     selectorPaths.forEach { path ->
         resourceXml(path).use { selector ->
             selector.elements("item").toList().forEach { item ->
@@ -318,10 +336,9 @@ private fun wrapAppSelectorIcons(selectorPaths: List<String>, wrapperClass: Stri
 
                 item.removeAttribute("android:drawable")
                 bitmap?.remove()
-                val disabled = if (item.attribute("android:state_enabled") == "false") "Disabled" else ""
+                val disabled = item.attribute("android:state_enabled") == "false"
                 item.appendChild("drawable") {
-                    setAttribute("class", $$"$${APP_PLAYER_ICON_DRAWABLE}$$${wrapperClass}$${disabled}")
-                    setAttribute("android:drawable", icon)
+                    wrapper.attributes(disabled, icon).forEach { (name, value) -> setAttribute(name, value) }
                 }
             }
         }
@@ -437,49 +454,16 @@ private val playerButtonIconStylePatch = patch {
         PlayerCaptionsButtonFingerprint.classDef.hookIconsSetFromCode()
         mutableClassDefBy(MDX_ENTRY_POINT_BUTTON_CLASS).hookIconsSetFromCode()
 
-        PlayPauseButtonStateFingerprint.method.apply {
-            val play = resourceId(ResourceType.STRING, "accessibility_play")
-            val pause = resourceId(ResourceType.STRING, "accessibility_pause")
-            val replay = resourceId(ResourceType.STRING, "accessibility_replay")
-            val states = setOf(play, pause, replay)
-
-            findInstructionIndicesReversed(
-                methodCall(
-                    opcode = Opcode.INVOKE_VIRTUAL,
-                    definingClass = "Landroid/widget/ImageView;",
-                    name = "setImageDrawable"
-                )
-            ).forEach { index ->
-                // Every state first sets its content description, which tells what the button shows.
-                val stateIndex = indexOfFirstInstructionReversed(index) {
-                    this is WideLiteralInstruction && wideLiteral in states
-                }
-                if (stateIndex < 0) return@forEach
-                val state = getInstruction<WideLiteralInstruction>(stateIndex).wideLiteral
-                val call = getInstruction<FiveRegisterInstruction>(index)
-
-                // The morph animations are animated vector drawables, the still icons are plain drawables.
-                fun animated(): Boolean {
-                    val fieldIndex = indexOfFirstInstructionReversed(index) {
-                        opcode == Opcode.IGET_OBJECT && (this as TwoRegisterInstruction).registerA == call.registerD
-                    }
-                    return fieldIndex >= 0 && getInstruction(fieldIndex).getReference<FieldReference>()?.type !=
-                            "Landroid/graphics/drawable/Drawable;"
-                }
-
-                val hook = when (state) {
-                    play -> if (animated()) "setPauseToPlay" else "setPlay"
-                    pause -> if (animated()) "setPlayToPause" else "setPause"
-                    else -> "setReplay"
-                }
-
-                // The app may use the drawable register again after this call, so it is left untouched.
-                replaceInstruction(
-                    index,
-                    "invoke-static { ${fiveRegisters(index)} }, $EXTENSION_PLAY_PAUSE_ICONS->$hook" +
-                            "(Landroid/widget/ImageView;Landroid/graphics/drawable/Drawable;)V"
-                )
-            }
+        PlayPauseButtonStateFingerprint.let {
+            val imageViewField = it.instructionMatches.first().instruction.getReference<FieldReference>()
+            // Older targets set the icon here and newer ones in a helper, so storing the state covers both.
+            it.method.addInstructionsAtControlFlowLabel(
+                it.instructionMatches.last().index,
+                """
+                    iget-object t0, p0, $imageViewField
+                    invoke-static { t0 }, $EXTENSION_PLAY_PAUSE_ICONS->onStateChanged(Landroid/widget/ImageView;)V
+                """
+            )
         }
     }
 }
@@ -531,19 +515,19 @@ val playerIconStylePatch = patch(
 
         // The app loads these by resource id from code, so the wrapper replaces the resource itself.
         val decodableDrawables = listDecodableFiles("res/drawable/*.xml").toSet()
-        val wrapped = appPlayerIcons.filter { (appName, originalName, wrapperClass) ->
+        val vectorCopies = appPlayerIcons.filter { (appName, wrapper) ->
             val appIconPath = "res/drawable/$appName.xml"
             // Targets before the bold player do not have these icons.
             if (appIconPath !in decodableDrawables) return@filter false
 
-            copyXmlResource(appIconPath, "res/drawable/$originalName.xml")
+            copyXmlResource(appIconPath, "res/drawable/${wrapper.originalIcon}.xml")
             // Replaces the file without decoding it.
-            resourceFile(appIconPath, false).writeText(appPlayerIconWrapper(wrapperClass))
+            resourceFile(appIconPath, false).writeText(wrapper.xml())
             true
-        }.map { it.third }
+        }.map { (_, wrapper) -> wrapper.originalIcon }.toSet()
 
         // A bitmap wrapper falls back to the vector copy, so it is only safe where that copy exists.
-        wrapAppBitmapIcons(appPlayerBitmapIcons.filter { (_, wrapperClass) -> wrapperClass in wrapped })
+        wrapAppBitmapIcons(appPlayerBitmapIcons.filter { (_, wrapper) -> wrapper.originalIcon in vectorCopies })
 
         // The app has its own icons for these in every style, so only the style variants are copied.
         copyPlayerIconStyles(
@@ -565,8 +549,8 @@ val playerIconStylePatch = patch(
         val selectorPaths = appSkipSelectors.flatMap { (selectorName, _) ->
             listDecodableFiles("res/drawable*/$selectorName.xml")
         }.sorted()
-        appSkipSelectors.forEach { (selectorName, wrapperClass) ->
-            wrapAppSelectorIcons(selectorPaths.filter { it.endsWith("/$selectorName.xml") }, wrapperClass)
+        appSkipSelectors.forEach { (selectorName, wrapper) ->
+            wrapAppSelectorIcons(selectorPaths.filter { it.endsWith("/$selectorName.xml") }, wrapper)
         }
 
         // Without the bold player the settings button keeps the gear of its layout, which other screens share,
@@ -587,7 +571,9 @@ val playerIconStylePatch = patch(
                 }
             }
         settingsIcon?.let {
-            resourceFile("res/drawable/morphe_player_settings_app.xml").writeText(appPlayerIconWrapper("Settings", it))
+            resourceFile("res/drawable/morphe_player_settings_app.xml").writeText(
+                AppIconWrapper("morphe_player_settings", "yt_outline_gear_white_24").xml(appIcon = it)
+            )
         }
     }
 

@@ -17,7 +17,6 @@ import app.morphe.extension.shared.Logger;
  * So these values may lag behind what YouTube shows.
  */
 public final class RYDVoteData {
-    @NonNull
     public final String videoId;
 
     /**
@@ -54,7 +53,7 @@ public final class RYDVoteData {
     /**
      * @throws JSONException if JSON parse error occurs, or if the values make no sense (ie: negative values)
      */
-    public RYDVoteData(@NonNull JSONObject json) throws JSONException {
+    public RYDVoteData(JSONObject json) throws JSONException {
         videoId = json.getString("id");
         viewCount = json.getLong("viewCount");
 

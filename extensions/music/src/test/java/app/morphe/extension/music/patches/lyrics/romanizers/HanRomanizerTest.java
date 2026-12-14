@@ -48,7 +48,7 @@ public class HanRomanizerTest {
         return map;
     }
 
-    // ── word hits ──
+    // -- word hits --
 
     @Test
     public void romanizeWordHit() {
@@ -77,7 +77,7 @@ public class HanRomanizerTest {
         assertEquals("", HanRomanizer.romanize("你", r));
     }
 
-    // ── per-character fallback ──
+    // -- per-character fallback --
 
     @Test
     public void romanizePerCharacterFallback() {
@@ -93,7 +93,7 @@ public class HanRomanizerTest {
         assertEquals("你", HanRomanizer.romanize("你", r));
     }
 
-    // ── kana runs ──
+    // -- kana runs --
 
     @Test
     public void romanizeKanaRun() {
@@ -102,7 +102,7 @@ public class HanRomanizerTest {
         assertEquals("konnichiha", HanRomanizer.romanize("こんにちは", r));
     }
 
-    // ── mixed scripts and passthrough ──
+    // -- mixed scripts and passthrough --
 
     @Test
     public void romanizeMixedScripts() {
@@ -123,7 +123,7 @@ public class HanRomanizerTest {
         assertEquals("", HanRomanizer.romanize("", r));
     }
 
-    // ── word followed by character ──
+    // -- word followed by character --
 
     @Test
     public void romanizeWordThenCharacter() {

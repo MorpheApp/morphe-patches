@@ -31,10 +31,10 @@ import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * Populated at runtime with four rows:
- *   • videos hidden in the last 24 hours (total + per-source breakdown; tap resets the 24h tracker)
- *   • videos hidden all time (total + per-source breakdown; tap resets counters and 24h tracker)
- *   • blocklist channels loaded
- *   • warnlist channels loaded
+ *   - videos hidden in the last 24 hours (total + per-source breakdown; tap resets the 24h tracker)
+ *   - videos hidden all time (total + per-source breakdown; tap resets counters and 24h tracker)
+ *   - blocklist channels loaded
+ *   - warnlist channels loaded
  */
 @SuppressWarnings({"deprecation", "unused"})
 public class AiSListStatsPreferenceCategory extends TitledPreferenceCategory {

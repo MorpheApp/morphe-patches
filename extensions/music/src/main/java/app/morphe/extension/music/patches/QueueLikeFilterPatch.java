@@ -7,6 +7,7 @@
 
 package app.morphe.extension.music.patches;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -149,7 +150,7 @@ public final class QueueLikeFilterPatch {
     /**
      * Injection point. Called when the app queue manager is created.
      */
-    public static void setQueue(QueueAccess queue) {
+    public static void setQueue(@NonNull QueueAccess queue) {
         queueRef = new WeakReference<>(queue);
     }
 

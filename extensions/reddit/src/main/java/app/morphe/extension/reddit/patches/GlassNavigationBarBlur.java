@@ -22,11 +22,14 @@ import android.graphics.RenderNode;
 import android.graphics.Shader;
 import android.os.Build;
 
+import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.ColorInt;
 import androidx.annotation.RequiresApi;
 
+import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils.ComposeCanvas;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import kotlin.jvm.functions.Function1;
 
 /**
@@ -120,6 +123,17 @@ final class GlassNavigationBarBlur {
      */
     private static final float SATURATION = 1.4f;
 
+    /**
+     * How far the page colors move toward black or white at a readability of 100%.
+     */
+    private static final float MAX_READABILITY = 0.45f;
+    private static final int READABILITY_PERCENT =
+            SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_READABILITY);
+
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.TIRAMISU)
+    private static final boolean REFRACTION_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+            && SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_REFRACTION) > 0;
+
     private static final RenderNode PAGE_NODE = new RenderNode("morphe_glass_page");
     private static final RenderNode FEED_NODE = new RenderNode("morphe_glass_feed");
     private static final RenderNode BLUR_NODE = new RenderNode("morphe_glass_blur");
@@ -167,6 +181,12 @@ final class GlassNavigationBarBlur {
     private static boolean feedRecorded;
     private static boolean topBarRecorded;
 
+    /**
+     * Effects for light and dark glass, which differ only with readability.
+     */
+    private static final RenderEffect LIGHT_EFFECT, DARK_EFFECT;
+    private static boolean effectDark;
+
     static {
         // Same as without the render node.
         PAGE_NODE.setClipToBounds(false);
@@ -174,17 +194,57 @@ final class GlassNavigationBarBlur {
 
         final float density = getDensity();
         BLUR_RADIUS = GlassNavigationBarPatch.BLUR_PERCENT * MAX_BLUR_RADIUS_DP * density / 100;
-        BLUR_MARGIN = (int) Math.ceil(BLUR_RADIUS);
+        // Refraction shows the page from a little outside the shape near its edges.
+        BLUR_MARGIN = (int) Math.ceil(BLUR_RADIUS)
+                + (REFRACTION_ENABLED ? GlassNavigationBarRefraction.getMarginPx() : 0);
 
-        RenderEffect effect = createRenderEffect();
+        LIGHT_EFFECT = createRenderEffect(false);
+        DARK_EFFECT = READABILITY_PERCENT > 0 ? createRenderEffect(true) : LIGHT_EFFECT;
+        effectDark = GlassNavigationBarPatch.isGlassDark();
+        setRenderEffect(getEffect());
+    }
+
+    private static RenderEffect getEffect() {
+        return effectDark ? DARK_EFFECT : LIGHT_EFFECT;
+    }
+
+    private static void setRenderEffect(RenderEffect effect) {
         BLUR_NODE.setRenderEffect(effect);
         BUTTON_BLUR_NODE.setRenderEffect(effect);
         TOP_BAR_BLUR_NODE.setRenderEffect(effect);
     }
 
-    private static RenderEffect createRenderEffect() {
+    /**
+     * Uses the effect for the current glass color, if it differs between light and dark.
+     */
+    private static void updateEffect() {
+        if (READABILITY_PERCENT > 0) {
+            final boolean dark = GlassNavigationBarPatch.isGlassDark();
+            if (effectDark != dark) {
+                effectDark = dark;
+                setRenderEffect(getEffect());
+            }
+        }
+    }
+
+    /**
+     * @param dark If the glass is dark. With readability, the page colors move toward
+     *             black behind dark glass and toward white behind light glass.
+     */
+    private static RenderEffect createRenderEffect(boolean dark) {
         ColorMatrix colors = new ColorMatrix();
         colors.setSaturation(SATURATION);
+        if (READABILITY_PERCENT > 0) {
+            final float amount = READABILITY_PERCENT * MAX_READABILITY / 100;
+            final float scale = 1 - amount;
+            final float offset = dark ? 0 : 255 * amount;
+            colors.postConcat(new ColorMatrix(new float[]{
+                    scale, 0, 0, 0, offset,
+                    0, scale, 0, 0, offset,
+                    0, 0, scale, 0, offset,
+                    0, 0, 0, 1, 0
+            }));
+        }
         return RenderEffect.createChainEffect(
                 RenderEffect.createBlurEffect(BLUR_RADIUS, BLUR_RADIUS, Shader.TileMode.CLAMP),
                 RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colors))
@@ -213,6 +273,7 @@ final class GlassNavigationBarBlur {
      */
     static void drawBackdrop(ContentDrawScope scope, float left, float top, float width, float height,
                              float cornerRadius, @ColorInt int color) {
+        updateEffect();
         Canvas canvas = scope.patch_getCanvas().patch_getNativeCanvas();
         if (!canvas.isHardwareAccelerated()) {
             return;
@@ -236,7 +297,14 @@ final class GlassNavigationBarBlur {
         final int saveCount = canvas.save();
         canvas.clipPath(CAPSULE_PATH);
         canvas.translate(blurLeft, capsuleTop - BLUR_MARGIN);
-        canvas.drawRenderNode(BLUR_NODE);
+        if (REFRACTION_ENABLED) {
+            GlassNavigationBarRefraction.BAR.draw(canvas, BLUR_NODE,
+                    BLUR_MARGIN + (left - capsuleLeft),
+                    BLUR_MARGIN + (top - capsuleTop),
+                    width, height, cornerRadius);
+        } else {
+            canvas.drawRenderNode(BLUR_NODE);
+        }
         canvas.restoreToCount(saveCount);
     }
 
@@ -248,6 +316,7 @@ final class GlassNavigationBarBlur {
     @SuppressWarnings("deprecation")
     static void drawTopBarBackdrop(ContentDrawScope scope, float left, float top,
                                    float width, float height, float cornerRadius) {
+        updateEffect();
         Canvas canvas = scope.patch_getCanvas().patch_getNativeCanvas();
         if (!topBarRecorded || !canvas.isHardwareAccelerated()) {
             return;
@@ -266,7 +335,13 @@ final class GlassNavigationBarBlur {
         final int saveCount = canvas.save();
         canvas.clipPath(TOP_BAR_PATH);
         canvas.translate(-x - BLUR_MARGIN, -y - BLUR_MARGIN);
-        canvas.drawRenderNode(TOP_BAR_BLUR_NODE);
+        if (REFRACTION_ENABLED) {
+            GlassNavigationBarRefraction.drawTopBar(canvas, TOP_BAR_BLUR_NODE,
+                    x + BLUR_MARGIN + left, y + BLUR_MARGIN + top,
+                    width, height, cornerRadius);
+        } else {
+            canvas.drawRenderNode(TOP_BAR_BLUR_NODE);
+        }
         canvas.restoreToCount(saveCount);
     }
 
@@ -280,6 +355,7 @@ final class GlassNavigationBarBlur {
      */
     static void drawButtonBackdrop(Canvas canvas, int left, int topFromBottom, int size,
                                    @ColorInt int color) {
+        updateEffect();
         if (!canvas.isHardwareAccelerated()) {
             return;
         }
@@ -297,7 +373,12 @@ final class GlassNavigationBarBlur {
         final int saveCount = canvas.save();
         canvas.clipPath(BUTTON_PATH);
         canvas.translate(-BLUR_MARGIN, -BLUR_MARGIN);
-        canvas.drawRenderNode(BUTTON_BLUR_NODE);
+        if (REFRACTION_ENABLED) {
+            GlassNavigationBarRefraction.BUTTON.draw(canvas, BUTTON_BLUR_NODE,
+                    BLUR_MARGIN, BLUR_MARGIN, size, size, radius);
+        } else {
+            canvas.drawRenderNode(BUTTON_BLUR_NODE);
+        }
         canvas.restoreToCount(saveCount);
     }
 
@@ -371,7 +452,7 @@ final class GlassNavigationBarBlur {
         }
         // Android 12.0 can keep showing the old blurred content until the node gets a new effect.
         if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S) {
-            target.setRenderEffect(createRenderEffect());
+            target.setRenderEffect(createRenderEffect(effectDark));
         }
     }
 }

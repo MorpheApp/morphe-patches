@@ -409,6 +409,15 @@ public class LocalRomanizerTest {
     }
 
     @Test
+    public void backgroundHanInJapaneseSongIsNotForcedToJapanese() {
+        final String background = "為你彈奏";
+        LocalRomanizer.Result result = LocalRomanizer.romanize(
+                List.of("こんにちは", background), new boolean[]{false, true});
+        assertNotNull(result);
+        assertEquals(background, result.lines.get(1));
+    }
+
+    @Test
     public void contextualPinyinNullAndNonHanInputs() throws Exception {
         WordReadingTable table = pinyinTable(new String[]{"成长"}, new String[]{"chéng zhǎng"});
         assertNull(LocalRomanizer.contextualPinyinSyllableReading(null, "成长", table));

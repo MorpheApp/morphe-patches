@@ -12,7 +12,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 
-import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,7 +65,6 @@ public final class ThemePresetPreference extends ThemeIconListPreference {
         };
     }
 
-    @NonNull
     @Override
     protected Drawable[] resolveIconDrawables() {
         Context context = getContext();

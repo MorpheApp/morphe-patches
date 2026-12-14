@@ -27,7 +27,6 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.util.Base64;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.nio.charset.StandardCharsets;
@@ -99,7 +98,6 @@ public final class CheckEnvironmentPatch {
         @Nullable
         InstallationType installerFound;
 
-        @NonNull
         @Override
         protected Boolean check() {
             final var context = Utils.getContext();
@@ -202,7 +200,6 @@ public final class CheckEnvironmentPatch {
          */
         long durationBetweenPatchingAndInstallation;
 
-        @NonNull
         @Override
         protected Boolean check() {
             try {

@@ -3,7 +3,7 @@ package com.reddit.domain.model;
 import java.util.List;
 
 @SuppressWarnings("unused")
-public final class Link extends ILink {
+public class Link extends ILink {
     public String getAuthor() {
         throw new UnsupportedOperationException("Stub");
     }
@@ -60,6 +60,10 @@ public final class Link extends ILink {
         throw new UnsupportedOperationException("Stub");
     }
 
+    public String getSubredditNamePrefixed() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
     public String getLinkFlairText() {
         throw new UnsupportedOperationException("Stub");
     }
@@ -76,7 +80,15 @@ public final class Link extends ILink {
         throw new UnsupportedOperationException("Stub");
     }
 
-    public boolean getFollowed() {
+    public boolean getSubscribed() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean getSpoiler() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean getQuarantine() {
         throw new UnsupportedOperationException("Stub");
     }
 }

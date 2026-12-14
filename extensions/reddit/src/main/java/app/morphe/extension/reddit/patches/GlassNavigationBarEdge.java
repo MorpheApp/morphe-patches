@@ -109,29 +109,49 @@ final class GlassNavigationBarEdge {
     }
 
     /**
-     * Draws the edges of the capsule or the search button.
+     * Draws the surface effects and edges of the capsule or the search button.
      */
     static void drawEdges(Canvas canvas, float left, float top, float width, float height,
                           float radius, boolean dark) {
+        drawSurfaceAndEdge(canvas, left, top, width, height, radius, dark, FROSTED_ENABLED);
+    }
+
+    /**
+     * Draws the surface effects, a light edge inside and a thin outline outside a shape,
+     * if the glass strength or shine has them.
+     */
+    static void drawOutline(Canvas canvas, float left, float top, float width, float height,
+                            float radius, boolean dark) {
+        drawSurfaceAndEdge(canvas, left, top, width, height, radius, dark, false);
+    }
+
+    /**
+     * @param clearEdge If clear glass has a light edge.
+     */
+    private static void drawSurfaceAndEdge(Canvas canvas, float left, float top, float width,
+                                           float height, float radius, boolean dark,
+                                           boolean clearEdge) {
+        GlassNavigationBarShine.drawSurface(canvas, left, top, width, height, radius, dark);
+
+        // The rim replaces the light edge.
+        if (GlassNavigationBarShine.SHINE_ENABLED) {
+            GlassNavigationBarShine.drawRim(canvas, left, top, width, height, radius, dark);
+            if (STRENGTH != GlassStrength.CLEAR) {
+                drawHairline(canvas, left, top, width, height, radius, dark);
+            }
+            return;
+        }
+
         if (STRENGTH != GlassStrength.CLEAR) {
-            drawOutline(canvas, left, top, width, height, radius, dark);
-        } else if (FROSTED_ENABLED) {
+            drawLightEdge(canvas, left, top, width, height, radius, dark);
+            drawHairline(canvas, left, top, width, height, radius, dark);
+        } else if (clearEdge) {
             drawLightEdge(canvas, left, top, width, height, radius, dark);
         }
     }
 
-    /**
-     * Draws a light edge inside and a thin outline outside a shape,
-     * if the glass strength has them.
-     */
-    static void drawOutline(Canvas canvas, float left, float top, float width, float height,
-                            float radius, boolean dark) {
-        if (STRENGTH == GlassStrength.CLEAR) {
-            return;
-        }
-
-        drawLightEdge(canvas, left, top, width, height, radius, dark);
-
+    private static void drawHairline(Canvas canvas, float left, float top, float width,
+                                     float height, float radius, boolean dark) {
         final int color = STRENGTH == GlassStrength.SOLID
                 ? (dark ? SOLID_OUTLINE_DARK : SOLID_OUTLINE_LIGHT)
                 : (dark ? BALANCED_OUTLINE_DARK : BALANCED_OUTLINE_LIGHT);

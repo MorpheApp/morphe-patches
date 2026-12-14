@@ -14,19 +14,19 @@ package app.morphe.patches.youtube.layout.niconicocomments
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.misc.settings.preference.InputType
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -43,19 +43,6 @@ private const val EXTENSION_CLASS =
 private const val EXTENSION_BUTTON =
     "Lapp/morphe/extension/youtube/niconicocomments/NiconicoCommentsToggleButton;"
 
-private val niconicoCommentsResourcePatch = patch {
-    dependsOn(legacyPlayerControlsPatch)
-
-    execute {
-        copyPlayerButtonIcons(
-            "niconicocommentsbutton",
-            "morphe_niconico_comments_button_on",
-            "morphe_niconico_comments_button_off"
-        )
-        addLegacyBottomControl("niconicocommentsbutton")
-    }
-}
-
 val niconicoCommentsPatch = patch(
     name = "Niconico comments",
     description = "Adds an option to show live chat and chat replay as comments that scroll across the video."
@@ -67,13 +54,17 @@ val niconicoCommentsPatch = patch(
         videoIdPatch,
         videoInformationPatch,
         playerOverlayButtonsHookPatch,
-        legacyPlayerControlsPatch,
-        niconicoCommentsResourcePatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        copyPlayerButtonIcons(
+            "niconicocommentsbutton",
+            "morphe_niconico_comments_button_on",
+            "morphe_niconico_comments_button_off"
+        )
+
         PreferenceScreen.PLAYER.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_niconico_comments_screen",
@@ -95,6 +86,11 @@ val niconicoCommentsPatch = patch(
                                 tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                                 selectable = true
                             ),
+                            TextPreference(
+                                "morphe_niconico_comments_font_color",
+                                tag = "app.morphe.extension.shared.settings.preference.ColorPickerPreference",
+                                inputType = InputType.TEXT_CAP_CHARACTERS,
+                            ),
                             NonInteractivePreference(
                                 "morphe_niconico_comments_opacity",
                                 tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
@@ -111,6 +107,7 @@ val niconicoCommentsPatch = patch(
                                 selectable = true
                             ),
                             SwitchPreference("morphe_niconico_comments_hide_crowded", summary = true),
+                            ListPreference("morphe_niconico_comments_filter"),
                             NonInteractivePreference(
                                 "morphe_niconico_comments_max_length",
                                 tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
@@ -121,6 +118,42 @@ val niconicoCommentsPatch = patch(
                                 tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                                 selectable = true
                             )
+                        )
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_niconico_comments_translation_category",
+                        titleKey = "morphe_niconico_comments_translation_title",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_niconico_comments_translate", summary = true),
+                            ListPreference(
+                                "morphe_niconico_comments_translate_language",
+                                titleKey = "morphe_translation_language_title",
+                                entriesKey = "morphe_post_translate_language_entries",
+                                entryValuesKey = "morphe_post_translate_language_entry_values",
+                            ),
+                            TextPreference(
+                                "morphe_niconico_comments_translate_exclude",
+                                titleKey = "morphe_live_chat_translate_exclude_title",
+                                summaryKey = "morphe_live_chat_translate_exclude_summary",
+                            ),
+                            ListPreference(
+                                "morphe_niconico_comments_translate_provider",
+                                titleKey = "morphe_vot_translation_service_title",
+                                entriesKey = "morphe_live_chat_translate_provider_entries",
+                                entryValuesKey = "morphe_live_chat_translate_provider_entry_values",
+                            ),
+                            TextPreference(
+                                "morphe_niconico_comments_translate_deepl_api_key",
+                                titleKey = "morphe_live_chat_translate_deepl_api_key_title",
+                                summaryKey = "morphe_live_chat_translate_deepl_api_key_summary",
+                            ),
+                            ListPreference(
+                                "morphe_niconico_comments_translate_style",
+                                titleKey = "morphe_live_chat_translate_style_title",
+                                entriesKey = "morphe_live_chat_translate_style_entries",
+                                entryValuesKey = "morphe_live_chat_translate_style_entry_values",
+                            ),
                         )
                     ),
                     PreferenceCategory(
@@ -171,7 +204,6 @@ val niconicoCommentsPatch = patch(
         videoTimeHook(EXTENSION_CLASS, "setVideoTime")
 
         addPlayerBottomButton(EXTENSION_BUTTON)
-        initializeLegacyBottomControl(EXTENSION_BUTTON)
 
         // Add the comments overlay to the same player layout as the SponsorBlock overlay.
         ControlsOverlayFingerprint.let {

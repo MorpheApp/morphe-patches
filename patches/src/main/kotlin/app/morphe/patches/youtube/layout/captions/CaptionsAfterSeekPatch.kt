@@ -15,7 +15,7 @@ import app.morphe.util.cloneMutable
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CaptionsAfterSeekPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/CaptionsAfterSeekPatch;"
 
 /**
  * Captions are timed cues that replace the caption on screen when they start.
@@ -40,6 +40,7 @@ internal val captionsAfterSeekPatch = patch(
             val loadChunkMethod = it.method.cloneMutable(name = "patch_loadCaptionChunk")
             it.classDef.methods.add(loadChunkMethod)
 
+            // Preserve the seek time until the previous cue time has been compared.
             it.method.addInstructions(
                 0,
                 """
@@ -47,8 +48,12 @@ internal val captionsAfterSeekPatch = patch(
                     iget-object t0, p0, $captionWindowsField
                     iget-object t0, t0, $captionTimesField
                     invoke-static { t0, p1, p2 }, $EXTENSION_CLASS->getCaptionStartTime(Ljava/util/List;J)J
-                    move-result-wide p1
+                    move-result-wide t0
+                    cmp-long t2, p1, t0
+                    if-eqz t2, :done
+                    move-wide p1, t0
                     invoke-virtual { p0, p1, p2 }, $loadChunkMethod
+                    :done
                     return-void
                 """
             )

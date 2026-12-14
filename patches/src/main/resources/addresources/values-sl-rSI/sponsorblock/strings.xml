@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Omogoči SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Samodejno preskoči sponzorje, uvode, zaključke in druge segmente</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock je sistem, ki ga vzdržujejo uporabniki za preskakovanje nadležnih delov videoposnetkov na YouTubu</string>
-  <string name="morphe_sb_voting_button_title">Pokaži gumb za glasovanje</string>
-  <string name="morphe_sb_voting_button_summary">Dodaja gumb za pozitivno ali negativno oceno segmentov</string>
+  <string name="morphe_sb_player_button_title">Prikaži gumb SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">K videovoszalovalniku doda gumb za glasovanje o segmentih SponsorBlock ali za oddajo novih</string>
   <string name="morphe_sb_square_layout_title">Uporabi kvadratno obliko</string>
   <string name="morphe_sb_square_layout_summary">Uporablja kvadratne robove za gumbe in kontrole SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Uporabi kompakten gumb za preskok</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Poglavja</string>
   <string name="morphe_sb_create_segment_category_title">Ustvarjanje novih segmentov</string>
-  <string name="morphe_sb_create_new_segment_title">Pokaži gumb \'Ustvari nov segment\'</string>
-  <string name="morphe_sb_create_new_segment_summary">Dodaja gumb predvajalniku videoposnetka, ki omogoča oddajo novih segmentov SponsorBlock</string>
   <string name="morphe_sb_create_new_segment_step_summary">Količina premika gumbov za prilagoditev časa (v milisekundah)</string>
   <string name="morphe_sb_guidelines_title">Smernice za oddajo</string>
   <string name="morphe_sb_guidelines_summary">Smernice vsebujejo pravila in nasvete za ustvarjanje novih segmentov</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 To vključuje vaš zasebni ID uporabnika. Bodite previdni pri delitvi tega"</string>
   <string name="morphe_sb_settings_import_successful">Nastavitve so bile uspešno uvožene</string>
   <string name="morphe_sb_settings_import_failed">Uvoz je spodletel: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Nekatere nastavitve niso bile uvožene:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Izvoz je spodletel: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Vaše nastavitve vsebujejo zasebni uporabniški ID SponsorBlock.
 
@@ -163,27 +168,17 @@ Vaš uporabniški ID je kot geslo in ga nikoli ne smete deliti"</string>
   <string name="morphe_sb_new_segment_choose_category">Izberi kategorijo segmenta</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategorija je onemogočena v nastavitvah. Omogoči kategorijo za oddajo</string>
   <string name="morphe_sb_new_segment_title">Nov segment SponsorBlock</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Označiti %s kot začetek ali konec novega segmenta?</string>
+  <string name="morphe_sb_new_segment_create">Ustvari nov segment</string>
+  <string name="morphe_sb_new_segment_rewind">Korak nazaj</string>
+  <string name="morphe_sb_new_segment_forward">Korak naprej</string>
+  <string name="morphe_sb_new_segment_preview">Predogled segmenta</string>
   <string name="morphe_sb_new_segment_mark_start">Začetek</string>
   <string name="morphe_sb_new_segment_mark_end">Konec</string>
-  <string name="morphe_sb_new_segment_now">Zdaj</string>
   <string name="morphe_sb_new_segment_time_start">Čas, kdaj se segment začne</string>
   <string name="morphe_sb_new_segment_time_end">Čas, kdaj se segment konča</string>
-  <string name="morphe_sb_new_segment_confirm_title">Ali sta časa pravilna?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Segment poteka od
-
-%1$s
-do
-%2$s
-
-(%3$s)
-
-Pripravljeni na oddajo?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Začetek mora biti pred koncem</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Najprej označite lokacijo na časovni vrstici</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Predogled segmenta in zagotovite, da se gladko preskoči</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Ročno uredite čas segmenta</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Želite urediti čas za začetek ali konec segmenta?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Napačen čas</string>
   <string name="morphe_sb_new_segment_highlight_title">Potrdi izpostavljanje</string>
   <string name="morphe_sb_new_segment_highlight_content">"Je čas osvetlitve pravilen?

@@ -1,6 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/654
+ * https://github.com/MorpheApp/morphe-patches/pull/1275
+ * https://github.com/MorpheApp/morphe-patches/pull/4696
+ * https://github.com/MorpheApp/morphe-patches/pull/5546
+ * https://github.com/MorpheApp/morphe-patches/pull/6164
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -60,6 +64,22 @@ internal object ShortsNavigationBarModeFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Sets up the Shorts player when its layout is created. The first parameter is the layout.
+ */
+internal object ShortsPlayerViewCreatedFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        string("r_pfvc")
+    )
+)
+
+/**
+ * Reads the height of the navigation bar, the bottom bar container, for the room below the Shorts player.
+ * 21.48 and older read it in the method of [ShortsPlayerViewCreatedFingerprint].
+ */
 internal object ShortsBottomBarContainerFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
@@ -69,6 +89,20 @@ internal object ShortsBottomBarContainerFingerprint : Fingerprint(
         resourceLiteral(ResourceType.ID, "bottom_bar_container"),
         methodCall(name = "getHeight"),
         opcode(Opcode.MOVE_RESULT)
+    )
+)
+
+/**
+ * 21.49+ reads the height of [ShortsBottomBarContainerFingerprint] in its own method.
+ */
+internal object ShortsBottomBarContainerHeightFingerprint : Fingerprint(
+    classFingerprint = ShortsPlayerViewCreatedFingerprint,
+    returnType = "I",
+    parameters = listOf(),
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "bottom_bar_container"),
+        methodCall(name = "getHeight", location = MatchAfterWithin(5)),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
     )
 )
 
@@ -254,5 +288,62 @@ internal object ReelSequenceResponseLegacyFingerprint : Fingerprint(
             definingClass = "Ljava/util/concurrent/Executor;",
             name = "execute"
         )
+    )
+)
+
+internal const val REEL_RECYCLER_VIEW_CLASS =
+    "Lcom/google/android/libraries/youtube/reel/internal/pager/ReelRecyclerView;"
+
+private const val RECYCLER_VIEW_CLASS = "Landroid/support/v7/widget/RecyclerView;"
+
+/**
+ * Reads canScrollHorizontally() and canScrollVertically() of the layout manager before handling a touch.
+ */
+private fun layoutManagerCanScrollFilters() = listOf(
+    // canScrollHorizontally()
+    methodCall(opcode = Opcode.INVOKE_VIRTUAL, returnType = "Z", parameters = listOf()),
+    opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+    // The layout manager field, read from this RecyclerView.
+    fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(5)),
+    // canScrollVertically()
+    methodCall(opcode = Opcode.INVOKE_VIRTUAL, returnType = "Z", parameters = listOf(), location = MatchAfterImmediately()),
+    opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+    fieldAccess(
+        opcode = Opcode.IGET_OBJECT,
+        definingClass = "this",
+        type = "Landroid/view/VelocityTracker;",
+        location = MatchAfterWithin(5)
+    )
+)
+
+internal object RecyclerViewOnInterceptTouchEventFingerprint : Fingerprint(
+    definingClass = RECYCLER_VIEW_CLASS,
+    name = "onInterceptTouchEvent",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+    filters = layoutManagerCanScrollFilters()
+)
+
+internal object RecyclerViewOnTouchEventFingerprint : Fingerprint(
+    definingClass = RECYCLER_VIEW_CLASS,
+    name = "onTouchEvent",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+    filters = layoutManagerCanScrollFilters()
+)
+
+internal object SwipeRefreshLayoutCanChildScrollUpFingerprint : Fingerprint(
+    definingClass = "Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/view/View;"
+        ),
+        methodCall(smali = "Landroid/widget/ListView;->canScrollList(I)Z"),
+        methodCall(smali = "Landroid/view/View;->canScrollVertically(I)Z")
     )
 )

@@ -191,7 +191,6 @@ public abstract class BaseCustomFilter extends Filter {
     /**
      * @return the parsed objects
      */
-    @NonNull
     @SuppressWarnings("ConstantConditions")
     private Collection<CustomFilterGroup> parseCustomFilterGroups() {
         String rawCustomFilterText = filterStringsSetting.get();

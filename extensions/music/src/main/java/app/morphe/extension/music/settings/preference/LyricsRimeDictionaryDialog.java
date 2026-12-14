@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.text.InputType;
 import android.util.Pair;
 import android.view.WindowManager;
@@ -19,7 +18,6 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -128,36 +126,31 @@ public final class LyricsRimeDictionaryDialog {
 
         // The shipped lists come first, unticked: a table is a download, not an arrival.
         for (String code : builtinCodes) {
-            final CheckBox box = checkBox(context, fg,
+            final CheckBox box = CustomDialog.createCheckBox(context,
                     label(RimeDictionaryStore.builtinLabel(code), code),
                     RimeDictionaryStore.isBuiltinRowSelected(code));
             content.addView(box);
-            addNote(context, fg, content, RimeDictionaryStore.summaryFor(code));
+            addNote(context, content, RimeDictionaryStore.summaryFor(code));
             rows.boxes.put(code, box);
         }
         // A stored row was asked for, so it opens ticked; unticking it is what removes it.
         for (String code : customCodes) {
             final LinearLayout row = new LinearLayout(context);
             row.setOrientation(LinearLayout.VERTICAL);
-            final CheckBox box = checkBox(context, fg,
+            final CheckBox box = CustomDialog.createCheckBox(context,
                     label(RimeDictionaryStore.customLabel(code), code), true);
             row.addView(box);
             if (RimeDictionaryStore.isReserved(code)) {
-                addNote(context, fg, row,
+                addNote(context, row,
                         str("morphe_music_lyrics_rime_dict_reserved_row"));
             } else {
-                addNote(context, fg, row, RimeDictionaryStore.summaryFor(code));
+                addNote(context, row, RimeDictionaryStore.summaryFor(code));
             }
             content.addView(row);
             rows.boxes.put(code, box);
         }
 
-        ScrollView scroll = new ScrollView(context);
-        scroll.addView(content);
-        LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
-        scrollParams.bottomMargin = Dim.dp12;
-        customDialog.addContent(scroll, scrollParams);
+        customDialog.addScrollableContent(content);
 
         // Save writes the choice and closes; the fetch runs in the background and answers with a
         // toast, the same model the Local dictionary dialog uses.
@@ -177,38 +170,20 @@ public final class LyricsRimeDictionaryDialog {
         customDialog.show();
     }
 
-    /** A ticked row, in the app's own colors rather than the dialog theme's. */
-    private static CheckBox checkBox(Context context, int fg, CharSequence text, boolean checked) {
-        CheckBox box = new CheckBox(context);
-        box.setText(text);
-        box.setChecked(checked);
-        box.setTextColor(fg);
-        final int[][] states = {{android.R.attr.state_checked}, {}};
-        box.setButtonTintList(new ColorStateList(states, new int[]{fg, withAlpha(fg, 0x66)}));
-        return box;
-    }
-
     /** A name, with the code beside it when the two differ, so two lists stay distinguishable. */
     private static CharSequence label(@Nullable String name, String code) {
         return name == null ? code : code + "|" + name;
     }
 
     /** A second line under a row, smaller and dimmed, for the notes about what a row is. */
-    private static void addNote(Context context, int fg, LinearLayout parent,
+    private static void addNote(Context context, LinearLayout parent,
                                 @Nullable CharSequence text) {
         if (Utils.isEmpty(text)) {
             return;
         }
-        TextView note = new TextView(context);
-        note.setText(text);
-        note.setTextSize(12);
-        note.setTextColor(withAlpha(fg, 0x99));
+        TextView note = CustomDialog.createSecondaryText(context, text, 12);
         note.setPadding(Dim.dp12, 0, 0, Dim.dp8);
         parent.addView(note);
-    }
-
-    private static int withAlpha(int color, int alpha) {
-        return (alpha << 24) | (color & 0x00FFFFFF);
     }
 
     /**
@@ -407,7 +382,8 @@ public final class LyricsRimeDictionaryDialog {
             charSource[0] = nextCharSource(charSource[0]);
             charSourceValue.setText(charSourceLabel(charSource[0]));
         });
-        addLabel(context, content, "morphe_music_lyrics_rime_dict_field_char_source");
+        content.addView(ThemedInput.createLabel(context,
+                str("morphe_music_lyrics_rime_dict_field_char_source")));
         content.addView(charSourceValue);
 
         // The accent button saves and closes; a refusal toasts the faulty field and reopens the
@@ -426,12 +402,7 @@ public final class LyricsRimeDictionaryDialog {
                 .build();
         dialogBox[0] = customDialog.getDialog();
 
-        ScrollView scroll = new ScrollView(context);
-        scroll.addView(content);
-        LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
-        scrollParams.bottomMargin = Dim.dp12;
-        customDialog.addContent(scroll, scrollParams);
+        customDialog.addScrollableContent(content);
 
         customDialog.getDialog().setOnDismissListener(d -> {
             if (outcome[0] == 1) {
@@ -459,20 +430,11 @@ public final class LyricsRimeDictionaryDialog {
 
     private static EditText addField(Context context, LinearLayout content, String labelKey,
             String hintKey) {
-        addLabel(context, content, labelKey);
+        content.addView(ThemedInput.createLabel(context, str(labelKey)));
         EditText input = ThemedInput.create(context);
         input.setHint(str(hintKey));
         content.addView(input);
         return input;
-    }
-
-    private static void addLabel(Context context, LinearLayout content, String key) {
-        TextView label = new TextView(context);
-        label.setText(str(key));
-        label.setTextSize(14);
-        label.setTextColor(ThemeUtils.getAppForegroundColor());
-        label.setPadding(0, Dim.dp12, 0, Dim.dp8);
-        content.addView(label);
     }
 
     /**

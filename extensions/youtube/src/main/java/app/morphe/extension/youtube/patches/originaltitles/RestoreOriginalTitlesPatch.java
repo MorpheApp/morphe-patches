@@ -130,6 +130,11 @@ public final class RestoreOriginalTitlesPatch {
     private static final String PLAYER_OVERLAY_IDENTIFIER = "player_overlay_video_heading.e";
 
     /**
+     * Title of the description panel of the opened video, which is shown with the player.
+     */
+    private static final String DESCRIPTION_PANEL_TITLE_IDENTIFIER = "video_title_header.e";
+
+    /**
      * Header of the channel page, with the first line of the channel description.
      */
     private static final String CHANNEL_HEADER_IDENTIFIER = "page_header.e";
@@ -383,6 +388,22 @@ public final class RestoreOriginalTitlesPatch {
      * Accessed only on the main thread.
      */
     private static final Map<TextView, String> playerTitleViewVideoIds = new WeakHashMap<>();
+
+    /**
+     * Litho components of the elements of the opened video that include no video id, such as the title
+     * of the watch page and of the player overlay. They show no thumbnail, as the player shows the video,
+     * so their titles have the DeArrow icon only before a DeArrow title, and not for a replaced thumbnail.
+     * A component is found again by the elements that include a video id.
+     */
+    private static final Set<String> playerComponents = ConcurrentHashMap.newKeySet();
+
+    /**
+     * Component and video id of the titles that expand the description, which are the titles of the opened video
+     * shown with the player, such as the watch page title of an element that includes the video id.
+     * They show no thumbnail, so their titles have the DeArrow icon only before a DeArrow title.
+     */
+    private static final Set<String> playerTitles =
+            Collections.newSetFromMap(Collections.synchronizedMap(Utils.createSizeRestrictedMap(100)));
 
     /**
      * Translated title -> video ids of the videos with the title, of the titles that are verified.
@@ -751,10 +772,13 @@ public final class RestoreOriginalTitlesPatch {
             boolean modified = restoreVideoTitles(root, messageVideoIds, component);
             if (Objects.requireNonNull(messageVideoIds.get(root)).isEmpty()) {
                 // Elements of the opened video that do not include the video id, such as the watch page title.
+                playerComponents.add(component);
                 String videoId = openedVideoId;
                 if (videoId != null) {
                     modified |= restoreVideoTitle(root, videoId, false, component);
                 }
+            } else {
+                playerComponents.remove(component);
             }
             modified |= restoreLinkedVideoTitles(textNodes, component);
 
@@ -816,6 +840,12 @@ public final class RestoreOriginalTitlesPatch {
                 return channelPreview;
             }
 
+            // The component is the name of the element, such as 'video_lockup_with_attachment.eml-fe'.
+            String component = contextInterface == null ? null : contextInterface.patch_getIdentifier();
+            if (component != null && component.indexOf('|') >= 0) {
+                component = component.substring(0, component.indexOf('|'));
+            }
+
             CharSequence translatedText = text;
             Set<String> videoIds = null;
             String markedVideoId = null;
@@ -837,7 +867,8 @@ public final class RestoreOriginalTitlesPatch {
                 if (replacement != null && replacement.trim().equals(trimmedText)) {
                     // The title was replaced when the element was parsed,
                     // and is marked to show the DeArrow icon of the thumbnail.
-                    return titleText(translatedText, translatedText.toString(), markedVideoId);
+                    return titleText(translatedText, translatedText.toString(),
+                            showsThumbnail(component, markedVideoId) ? markedVideoId : null);
                 }
             }
             if (markerStart < 0 && DeArrowTitleIcon.isShown(trimmedText)) {
@@ -876,7 +907,8 @@ public final class RestoreOriginalTitlesPatch {
                                 ? OriginalTitleRequest.getIfAvailable(layoutVideoId, trimmedText)
                                 : null;
                         if (replacement != null && !replacement.trim().equals(trimmedText)) {
-                            return titleText(translatedText, replacement, layoutVideoId);
+                            return titleText(translatedText, replacement,
+                                    showsThumbnail(component, layoutVideoId) ? layoutVideoId : null);
                         }
                     }
                 }
@@ -889,11 +921,6 @@ public final class RestoreOriginalTitlesPatch {
             if (videoId == null) {
                 // The text can be the title of an element whose title was not yet verified,
                 // which is found in the same component for short texts.
-                // The component is the name of the element, such as 'video_lockup_with_attachment.eml-fe'.
-                String component = contextInterface == null ? null : contextInterface.patch_getIdentifier();
-                if (component != null && component.indexOf('|') >= 0) {
-                    component = component.substring(0, component.indexOf('|'));
-                }
                 if (component == null && length < MIN_TITLE_LENGTH) {
                     return translatedText;
                 }
@@ -922,26 +949,39 @@ public final class RestoreOriginalTitlesPatch {
             }
             String originalTitle = OriginalTitleRequest.getIfAvailable(videoId, translatedTitle);
             final boolean loading = originalTitle == null;
+            final boolean showsThumbnail = showsThumbnail(component, videoId);
             if (loading) {
                 if (!OriginalTitleRequest.isPending(videoId)) {
                     // The title is not replaced.
-                    return thumbnailIconText(translatedText, videoId);
+                    return showsThumbnail ? thumbnailIconText(translatedText, videoId) : translatedText;
                 }
                 originalTitle = LOADING_TITLE.toString();
                 relayoutWhenFetched(OriginalTitleRequest.fetch(videoId));
             }
             if (originalTitle.trim().equals(translatedTitle.trim())) {
-                return loading ? translatedText : thumbnailIconText(translatedText, videoId);
+                return loading || !showsThumbnail ? translatedText : thumbnailIconText(translatedText, videoId);
             }
 
             return loading
                     ? spannedText(translatedText, originalTitle, new LoadingTitleSpan(videoId))
-                    : titleText(translatedText, originalTitle, videoId);
+                    : titleText(translatedText, originalTitle, showsThumbnail ? videoId : null);
         } catch (Exception ex) {
             Logger.printException(() -> "onLithoTextLoaded failure", ex);
         }
 
         return text;
+    }
+
+    /**
+     * @param component Name of the Litho component of the title, or null if not known.
+     * @return If the title of the video is shown with the thumbnail of the video, so the DeArrow icon is also shown
+     *         for a replaced thumbnail. The elements of the player show the video instead, so their titles have
+     *         the DeArrow icon only before a DeArrow title.
+     */
+    private static boolean showsThumbnail(@Nullable String component, String videoId) {
+        return component == null
+                || !(playerComponents.contains(component) || playerTitles.contains(component + '\n' + videoId)
+                || component.startsWith(DESCRIPTION_PANEL_TITLE_IDENTIFIER));
     }
 
     /**
@@ -1134,7 +1174,7 @@ public final class RestoreOriginalTitlesPatch {
      * such as a video of the playlist panel.
      */
     public static void restoreOriginalTitle(TextView view, String videoId) {
-        restoreViewTitle(view, videoId, USE_DEARROW && DeArrowPatch.useDeArrowTitlesForCurrentNavigation());
+        restoreViewTitle(view, videoId, USE_DEARROW && DeArrowPatch.useDeArrowTitlesForCurrentNavigation(), true);
     }
 
     /**
@@ -1143,13 +1183,16 @@ public final class RestoreOriginalTitlesPatch {
      * if they are used for the search results.
      */
     public static void restoreSearchResultTitle(TextView view, String videoId) {
-        restoreViewTitle(view, videoId, USE_DEARROW && Settings.DEARROW_TITLES_SEARCH.get());
+        restoreViewTitle(view, videoId, USE_DEARROW && Settings.DEARROW_TITLES_SEARCH.get(), true);
     }
 
     /**
      * @param useDeArrow If the DeArrow title is used if the video has one.
+     * @param showsThumbnail If the view is shown with the thumbnail of the video, so the DeArrow icon is also shown
+     *                       for a replaced thumbnail, and not only before a DeArrow title.
      */
-    private static void restoreViewTitle(@Nullable TextView view, @Nullable String videoId, boolean useDeArrow) {
+    private static void restoreViewTitle(@Nullable TextView view, @Nullable String videoId, boolean useDeArrow,
+                                         boolean showsThumbnail) {
         try {
             if (!REPLACE_TITLES || view == null || videoId == null || !(RESTORE_ORIGINAL || useDeArrow)) {
                 return;
@@ -1174,7 +1217,7 @@ public final class RestoreOriginalTitlesPatch {
                 view.setText(LOADING_TITLE.toString());
             }
 
-            setViewTitleWhenFetched(new WeakReference<>(view), videoId, useDeArrow, translatedTitle, shownTitle);
+            setViewTitleWhenFetched(new WeakReference<>(view), videoId, useDeArrow, showsThumbnail, translatedTitle, shownTitle);
         } catch (Exception ex) {
             Logger.printException(() -> "restoreOriginalTitle failure", ex);
         }
@@ -1188,7 +1231,7 @@ public final class RestoreOriginalTitlesPatch {
      * @param shownTitle The title shown by the view before it was replaced, or null if it showed another text.
      */
     private static void setViewTitleWhenFetched(WeakReference<TextView> viewRef, String videoId,
-                                                boolean useDeArrow, CharSequence translatedTitle,
+                                                boolean useDeArrow, boolean showsThumbnail, CharSequence translatedTitle,
                                                 @Nullable String shownTitle) {
         OriginalTitleRequest.fetch(videoId).thenAccept(titles -> Utils.runOnMainThreadNowOrLater(() -> {
             TextView titleView = viewRef.get();
@@ -1200,14 +1243,14 @@ public final class RestoreOriginalTitlesPatch {
             if (originalTitle == null && LithoRelayoutPatch.isShownOrInBackground(titleView)
                     && OriginalTitleRequest.isPending(videoId)) {
                 Utils.runOnMainThreadDelayed(
-                        () -> setViewTitleWhenFetched(viewRef, videoId, useDeArrow, translatedTitle, shownTitle),
+                        () -> setViewTitleWhenFetched(viewRef, videoId, useDeArrow, showsThumbnail, translatedTitle, shownTitle),
                         OriginalTitleRequest.retryRemainingMilliseconds(videoId) + VIEW_TITLE_RETRY_MARGIN_MILLISECONDS);
                 return;
             }
             titleViewVideoIds.remove(titleView, videoId);
             CharSequence title = originalTitle == null
-                    ? thumbnailIconText(translatedTitle, videoId)
-                    : titleText(translatedTitle, originalTitle, videoId);
+                    ? (showsThumbnail ? thumbnailIconText(translatedTitle, videoId) : translatedTitle)
+                    : titleText(translatedTitle, originalTitle, showsThumbnail ? videoId : null);
             // Setting the same text again would notify the text listeners again.
             if (!TextUtils.equals(title, titleView.getText())) {
                 titleView.setText(title);
@@ -1222,6 +1265,20 @@ public final class RestoreOriginalTitlesPatch {
      * for a view that shows a title without the video id.
      */
     public static void restoreKnownTitles(TextView view) {
+        restoreKnownTitles(view, true);
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Same as {@link #restoreKnownTitles(TextView)}, for the title of the video information shown on the watch page
+     * while the video is loading. The player shows no thumbnail, so the DeArrow icon is shown only before a DeArrow title.
+     */
+    public static void restoreLoadingVideoTitle(TextView view) {
+        restoreKnownTitles(view, false);
+    }
+
+    private static void restoreKnownTitles(TextView view, boolean showsThumbnail) {
         // Views can be bound again for other videos, and only need one listener.
         if (view == null || !knownTitleViews.add(view)) {
             return;
@@ -1260,7 +1317,8 @@ public final class RestoreOriginalTitlesPatch {
 
                 // The text is replaced before the view is drawn, so a title fetched before,
                 // such as the title of the element that opened the video, is not shown translated first.
-                restoreOriginalTitle(view, videoId);
+                restoreViewTitle(view, videoId, USE_DEARROW && DeArrowPatch.useDeArrowTitlesForCurrentNavigation(),
+                        showsThumbnail);
             }
         });
     }
@@ -1312,7 +1370,7 @@ public final class RestoreOriginalTitlesPatch {
             @Override
             public void afterTextChanged(Editable text) {
                 // An empty text is not a title, such as the text of the miniplayer while a Short is opened.
-                if (!REPLACE_TITLES || text.length() == 0 || DeArrowTitleIcon.hasIcon(text)
+                if (!REPLACE_TITLES || Utils.isEmpty(text) || DeArrowTitleIcon.hasIcon(text)
                         || text.toString().equals(LOADING_TITLE.toString())) {
                     return;
                 }
@@ -1522,7 +1580,8 @@ public final class RestoreOriginalTitlesPatch {
                 while (matcher.find()) {
                     keyVideoIds.add(matcher.group(1));
                 }
-            } catch (IllegalArgumentException ignored) {
+            } catch (IllegalArgumentException ex) {
+                Logger.printDebug(() -> "isShortsDescriptionOfVideo failure", ex);
                 // Not base64.
             }
         }
@@ -1655,16 +1714,7 @@ public final class RestoreOriginalTitlesPatch {
         // such as '...more', which is also a text of the preview message.
         // The truncation text is the longest other text of the preview message that ends the preview.
         String shownPreview = preview.getText();
-        int truncationLength = 0;
-        for (ProtoNode node : previewTextNodes) {
-            String text = node.getText();
-            final int textLength = text.length();
-            if (node != preview && textLength < shownPreview.length() && textLength > truncationLength
-                    && shownPreview.endsWith(text) && !text.isBlank()) {
-                truncationLength = textLength;
-            }
-        }
-        String translatedPreview = shownPreview.substring(0, shownPreview.length() - truncationLength).trim();
+        String translatedPreview = getTranslatedPreview(previewTextNodes, preview, shownPreview);
 
         openedChannelId = channelId;
         openedChannelPreview = translatedPreview;
@@ -1704,6 +1754,19 @@ public final class RestoreOriginalTitlesPatch {
         final String restoredChannelId = channelId;
         Logger.printDebug(() -> "Restored description preview of channel: " + restoredChannelId);
         return true;
+    }
+
+    private static String getTranslatedPreview(List<ProtoNode> previewTextNodes, ProtoNode preview, String shownPreview) {
+        int truncationLength = 0;
+        for (ProtoNode node : previewTextNodes) {
+            String text = node.getText();
+            final int textLength = text.length();
+            if (node != preview && textLength < shownPreview.length() && textLength > truncationLength
+                    && shownPreview.endsWith(text) && !text.isBlank()) {
+                truncationLength = textLength;
+            }
+        }
+        return shownPreview.substring(0, shownPreview.length() - truncationLength).trim();
     }
 
     /**
@@ -1943,7 +2006,6 @@ public final class RestoreOriginalTitlesPatch {
         return marked;
     }
 
-    @NonNull
     private static StringBuilder getBuilder(String videoId, String nodeText) {
         StringBuilder builder = new StringBuilder(nodeText.length() + TITLE_MARKER_LENGTH)
                 .append(nodeText)
@@ -2002,7 +2064,8 @@ public final class RestoreOriginalTitlesPatch {
                     while (matcher.find()) {
                         videoIds.add(matcher.group(1));
                     }
-                } catch (IllegalArgumentException ignored) {
+                } catch (IllegalArgumentException ex) {
+                    Logger.printDebug(() -> "findVideoIds failure", ex);
                     // Not base64.
                 }
             }
@@ -2051,6 +2114,13 @@ public final class RestoreOriginalTitlesPatch {
     private static boolean restoreVideoTitle(List<ProtoNode> message, String videoId,
                                              boolean elementVideoId, String component) {
         List<ProtoNode> textNodes = ProtoNode.textNodes(message);
+        for (ProtoNode node : textNodes) {
+            if (node.getText().equals(DESCRIPTION_BODY_STATE)) {
+                // The title of the opened video, which is shown with the player.
+                playerTitles.add(component + '\n' + videoId);
+                break;
+            }
+        }
         // Texts of the text nodes without the title markers, and the texts that are not empty.
         List<String> nodeTexts = new ArrayList<>(textNodes.size());
         Set<String> texts = new LinkedHashSet<>();
@@ -2065,7 +2135,8 @@ public final class RestoreOriginalTitlesPatch {
                             && uri.getQueryParameter("index") == null) {
                         return false;
                     }
-                } catch (Exception ignored) {
+                } catch (Exception ex) {
+                    Logger.printDebug(() -> "restoreVideoTitle failure", ex);
                 }
             }
             nodeTexts.add(text);
@@ -2947,7 +3018,6 @@ public final class RestoreOriginalTitlesPatch {
         return null;
     }
 
-    @NonNull
     private static List<Map.Entry<String, Integer>> getLabels(List<String> candidates) {
         Map<String, Integer> containedCounts = new HashMap<>();
         for (String text : candidates) {

@@ -23,7 +23,7 @@ import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests.Evidenc
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests.MatchVerdict;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests.PreparedTrack;
 
-/** Unit tests for the match-scoring engine of {@link LyricsRequests}: rankScore, isHighMatch, custom match mode, evaluate, scoreTrackCandidate, scoreLyricsCandidate, prepare, PreparedTrack.evaluate, MatchVerdict.videoIdTrust. */
+/** Unit tests for the match-scoring engine of {@link LyricsRequests}: rankScore, isHighMatch, custom match mode, evaluate, scoreTrackCandidate, scoreLyricsCandidate, prepare, 'PreparedTrack.evaluate', MatchVerdict.videoIdTrust. */
 public class LyricsRequestsMatchTest {
 
     @Before
@@ -37,7 +37,7 @@ public class LyricsRequestsMatchTest {
         LyricsRequests.setCustomMatchMode(false);
     }
 
-    // ── rankScore ──
+    // -- rankScore --
 
     @Test
     public void rankScoreArtistMismatchReturnsTwo() {
@@ -68,7 +68,7 @@ public class LyricsRequestsMatchTest {
         assertEquals(5, LyricsRequests.rankScore(v));
     }
 
-    // ── isHighMatch ──
+    // -- isHighMatch --
 
     @Test
     public void isHighMatchScoreAtLeastSeven() {
@@ -114,7 +114,7 @@ public class LyricsRequestsMatchTest {
 
     @Test
     public void isHighMatchScoreAtLeastSevenDurationMismatchArtistNotMatch() {
-        // Score >= 7 but duration MISMATCH and artist != MATCH → false
+        // Score >= 7 but duration MISMATCH and artist != MATCH -> false
         MatchVerdict v = new MatchVerdict(8, Evidence.EQUAL, Evidence.PARTIAL,
                 Evidence.MISMATCH, Evidence.MISSING);
         assertFalse(LyricsRequests.isHighMatch(v));
@@ -128,7 +128,7 @@ public class LyricsRequestsMatchTest {
         assertTrue(LyricsRequests.isHighMatch(v));
     }
 
-    // ── isCustomMatchMode / setCustomMatchMode ──
+    // -- isCustomMatchMode / setCustomMatchMode --
 
     @Test
     public void isCustomMatchModeInitiallyFalse() {
@@ -148,7 +148,7 @@ public class LyricsRequestsMatchTest {
         assertFalse(LyricsRequests.isCustomMatchMode());
     }
 
-    // ── evaluate ──
+    // -- evaluate --
 
     @Test
     public void evaluateMatchingTitleArtistDuration() {
@@ -178,7 +178,7 @@ public class LyricsRequestsMatchTest {
         assertEquals(Evidence.MATCH, v.duration());
     }
 
-    // ── scoreTrackCandidate ──
+    // -- scoreTrackCandidate --
 
     @Test
     public void scoreTrackCandidateGoodMatch() {
@@ -205,12 +205,12 @@ public class LyricsRequestsMatchTest {
     public void scoreTrackCandidateCustomModeReturnsRankScore() {
         LyricsRequests.setCustomMatchMode(true);
         TrackInfo track = new TrackInfo("Hello", "World", null, 180);
-        // Bad match but custom mode → rankScore instead of -1
+        // Bad match but custom mode -> rankScore instead of -1
         int score = LyricsRequests.scoreTrackCandidate("Goodbye", "Evil", 999, track);
-        assertEquals(2, score); // artist MISMATCH → rankScore returns 2
+        assertEquals(2, score); // artist MISMATCH -> rankScore returns 2
     }
 
-    // ── scoreLyricsCandidate ──
+    // -- scoreLyricsCandidate --
 
     @Test
     public void scoreLyricsCandidateSyncedWithWordTimings() {
@@ -247,7 +247,7 @@ public class LyricsRequestsMatchTest {
         assertEquals(-1, score);
     }
 
-    // ── prepare ──
+    // -- prepare --
 
     @Test
     public void prepareReturnsNormalizedTitleAndArtist() {
@@ -268,7 +268,7 @@ public class LyricsRequestsMatchTest {
         assertFalse(prepared.titleValid);
     }
 
-    // ── PreparedTrack.evaluate ──
+    // -- PreparedTrack.evaluate --
 
     @Test
     public void preparedTrackEvaluateExactMatch() {
@@ -344,7 +344,7 @@ public class LyricsRequestsMatchTest {
         assertEquals(5, v.score()); // title 0 + artist 3 + duration 2 + album 0
     }
 
-    // ── MatchVerdict.videoIdTrust ──
+    // -- MatchVerdict.videoIdTrust --
 
     @Test
     public void matchVerdictVideoIdTrust() {

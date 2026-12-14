@@ -47,7 +47,7 @@ internal fun installPlaylistPagingNavigation(
     dispatch.addInstructionsAtControlFlowLabel(
         0,
         """
-            invoke-static/range {p0 .. p1}, $EXTENSION_CLASS->deferPlaylistNavigation(${NAVIGATOR}Ljava/lang/Object;)Z
+            invoke-static { p0, p1 }, $EXTENSION_CLASS->deferPlaylistNavigation(${NAVIGATOR}Ljava/lang/Object;)Z
             move-result t0
             if-eqz t0, :native_navigation
             return-void
@@ -95,7 +95,7 @@ internal fun installPlaylistPagingSequence(
         method.addInstructionsAtControlFlowLabel(
             0,
             """
-                invoke-virtual/range {p0 .. p1}, $queueType->patch_isPlaylistBoundary($requestType)Z
+                invoke-virtual { p0, p1 }, $queueType->patch_isPlaylistBoundary($requestType)Z
                 move-result t0
                 if-eqz t0, :native_target
                 const/4 t0, ${if (returnsAvailability) "0x2" else "0x0"}

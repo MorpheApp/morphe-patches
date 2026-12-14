@@ -99,7 +99,7 @@ internal fun installPlaybackSessionHooks() {
             val register = getInstruction<FiveRegisterInstruction>(index).registerC
             addInstruction(
                 index + 1,
-                "invoke-static/range { v$register .. v$register }, " +
+                "invoke-static { v$register }, " +
                         "$EXTENSION_SESSION_CLASS->attachMediaSession(Landroid/media/session/MediaSession;)V"
             )
         }
@@ -107,13 +107,13 @@ internal fun installPlaybackSessionHooks() {
 
     YouTubeActivityOnCreateFingerprint.method.addInstruction(
         0,
-        "invoke-static/range { p0 .. p1 }, " +
+        "invoke-static { p0, p1 }, " +
                 "$EXTENSION_SESSION_CLASS->initialize(Landroid/app/Activity;Landroid/os/Bundle;)V"
     )
 
     PlayerTypeFingerprint.method.addInstruction(
         0,
-        "invoke-static/range { p0 .. p0 }, $EXTENSION_SESSION_CLASS->observeWatchPlayer(Landroid/view/View;)V"
+        "invoke-static { p0 }, $EXTENSION_SESSION_CLASS->observeWatchPlayer(Landroid/view/View;)V"
     )
 
     // The action button getter can first run on touch, even when the overlay is already inflated.
@@ -123,7 +123,7 @@ internal fun installPlaybackSessionHooks() {
             val register = getInstruction<OneRegisterInstruction>(index).registerA
             addInstruction(
                 index + 1,
-                "invoke-static/range { v$register .. v$register }, " +
+                "invoke-static { v$register }, " +
                         "$EXTENSION_MINIPLAYER_CLASS->bindRestoredMiniplayerOverlay(Landroid/view/View;)V"
             )
         }
@@ -177,7 +177,7 @@ private fun installPlaybackSessionCaptionHooks() {
 
         it.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, " +
+            "invoke-static { p0 }, " +
                     "$EXTENSION_SESSION_CLASS->attachCaptions($EXTENSION_CAPTION_SOURCE_INTERFACE)V"
         )
     }
@@ -189,11 +189,7 @@ private fun installPlaybackSessionCaptionHooks() {
             it.method.apply {
                 val index = it.instructionMatches[2].index
                 val enabledRegister = getInstruction<OneRegisterInstruction>(index).registerA
-                // p0 is the subtitle manager. A non-range invoke only takes registers up to v15.
-                check(enabledRegister < 16 && p0Register < 16) {
-                    "Caption gate registers do not fit a non-range invoke"
-                }
-
+                // p0 is the subtitle manager.
                 addInstructionsAtControlFlowLabel(
                     index,
                     """

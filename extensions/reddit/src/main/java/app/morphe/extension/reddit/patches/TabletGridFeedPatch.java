@@ -9,6 +9,10 @@ package app.morphe.extension.reddit.patches;
 
 import androidx.annotation.Nullable;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -42,6 +46,12 @@ public final class TabletGridFeedPatch {
      */
     private static final float GRID_TOP_GAP_DP = 8;
 
+    /**
+     * Event sinks of community feeds shown as a grid.
+     */
+    private static final Set<Object> communityGridFeedEventSinks =
+            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
+
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
     }
@@ -51,8 +61,6 @@ public final class TabletGridFeedPatch {
     }
 
     /**
-     * Injection point.
-     *
      * @return If the feed is shown as a grid instead of a list.
      */
     public static boolean showGridFeed(@Nullable Enum<?> feedType) {
@@ -69,6 +77,31 @@ public final class TabletGridFeedPatch {
             Logger.printException(() -> "showGridFeed failure", ex);
             return false;
         }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param eventSink Event sink passed to the grid feed.
+     * @return If the feed is shown as a grid instead of a list.
+     */
+    public static boolean showGridFeed(@Nullable Enum<?> feedType, @Nullable Object eventSink) {
+        final boolean showGrid = showGridFeed(feedType);
+
+        if (showGrid && eventSink != null && "SUBREDDIT".equals(feedType.name())) {
+            communityGridFeedEventSinks.add(eventSink);
+        }
+
+        return showGrid;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the grid feed shows a community, whose header must get the feed scroll.
+     */
+    public static boolean isCommunityGridFeed(@Nullable Object eventSink) {
+        return eventSink != null && communityGridFeedEventSinks.contains(eventSink);
     }
 
     /**

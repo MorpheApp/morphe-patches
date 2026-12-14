@@ -15,7 +15,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -232,29 +231,37 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
                 return false;
             }
 
-            Intent intent = new Intent("android.intent.action.SEND");
-            intent.setType("text/plain");
-            intent.setPackage(downloaderPackageName);
-            intent.putExtra("android.intent.extra.TEXT", url);
-            if (quickDownloadType != null) {
-                intent.putExtra("TYPE", quickDownloadType);
-                intent.putExtra("BACKGROUND", true);
-                intent.putExtra("VIDEO_QUALITY", QUICK_DOWNLOAD_VIDEO_HEIGHT);
-                intent.putExtra("AUDIO_BITRATE", QUICK_DOWNLOAD_AUDIO_KBPS);
-            }
-            // Opening the downloader is not the user leaving the app.
-            // Without this flag a playing video enters picture-in-picture,
-            // and the downloader's window opens over the home screen instead of over the video.
-            intent.addFlags(Intent.FLAG_ACTIVITY_NO_USER_ACTION);
-            if (!(context instanceof Activity)) {
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            }
-            context.startActivity(intent);
+            context.startActivity(createDownloadIntent(
+                    context, downloaderPackageName, url, quickDownloadType));
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "launchExternalDownloader failure", ex);
         }
         return false;
+    }
+
+    /**
+     * Opening the downloader is not the user leaving the app, which the intent tells with
+     * {@link Intent#FLAG_ACTIVITY_NO_USER_ACTION}. Without it a playing video enters picture-in-picture,
+     * and the downloader's window opens over the home screen instead of over the video.
+     */
+    private static Intent createDownloadIntent(Context context, String downloaderPackageName, String url,
+                                               @Nullable String quickDownloadType) {
+        Intent intent = new Intent(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .setPackage(downloaderPackageName)
+                .putExtra(Intent.EXTRA_TEXT, url)
+                .addFlags(Intent.FLAG_ACTIVITY_NO_USER_ACTION);
+        if (!(context instanceof Activity)) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        }
+        if (quickDownloadType != null) {
+            intent.putExtra("TYPE", quickDownloadType)
+                    .putExtra("BACKGROUND", true)
+                    .putExtra("VIDEO_QUALITY", QUICK_DOWNLOAD_VIDEO_HEIGHT)
+                    .putExtra("AUDIO_BITRATE", QUICK_DOWNLOAD_AUDIO_KBPS);
+        }
+        return intent;
     }
 
     private static boolean isAppInstalledAndEnabled(String packageName) {
@@ -515,16 +522,8 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
                 .setTitle(str("morphe_external_downloader_not_found_title"))
                 .setMessage(message)
                 .setOkButton(okButtonText, () -> {
-                    try {
-                        // OK button action: open the downloader's URL if available.
-                        if (downloadUrl != null) {
-                            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl));
-                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                            context.startActivity(intent);
-                        }
-                    } catch (Exception ex) {
-                        Logger.printException(() -> "Failed to open downloader URL: " + downloader, ex);
-                    }
+                    // OK button action: open the downloader's URL if available.
+                    if (downloadUrl != null) Utils.openLink(downloadUrl);
                 })
                 .setCancelButton()
                 .show();

@@ -19,7 +19,7 @@ import java.util.function.IntFunction;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 
 /**
- * Tracks 1–5 selected lyric line indices during Share Lyrics mode.
+ * Tracks 1-5 selected lyric line indices during Share Lyrics mode.
  */
 final class LyricsShareSelection {
 
@@ -133,10 +133,6 @@ final class LyricsShareSelection {
 
     boolean isLimitReached() {
         return limitReached || selectedIndices.size() >= LYRICS_SHARE_LINE_LIMIT;
-    }
-
-    Set<Integer> selectedIndices() {
-        return Collections.unmodifiableSet(selectedIndices);
     }
 
     List<Integer> selectedIndicesInOrder() {

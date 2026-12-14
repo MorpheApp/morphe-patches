@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.preference.Preference;
@@ -26,7 +28,7 @@ public final class CompletionPreference extends Preference {
 
     private void summary() {
         setSummary(
-                UiText.format("morphe_series_tracker_completion_summary",
+                str("morphe_series_tracker_completion_summary",
                         CompletionPolicy.percent(Settings.SERIES_TRACKER_COMPLETION_PERCENT.get()),
                         CompletionPolicy.seconds(
                                 Settings.SERIES_TRACKER_COMPLETION_SECONDS.get())));
@@ -34,21 +36,21 @@ public final class CompletionPreference extends Preference {
 
     @Override
     protected void onClick() {
-        NativeSheet sheet = new NativeSheet(getContext(), "morphe_series_tracker_completion_title");
-        sheet.message("morphe_series_tracker_completion_explanation");
+        NativeSheet sheet = new NativeSheet(getContext(), str("morphe_series_tracker_completion_title"));
+        sheet.message(str("morphe_series_tracker_completion_explanation"));
         EditText percent =
                 number(
                         sheet,
-                        "morphe_series_tracker_completion_percent",
+                        str("morphe_series_tracker_completion_percent"),
                         CompletionPolicy.percent(Settings.SERIES_TRACKER_COMPLETION_PERCENT.get()));
         EditText seconds =
                 number(
                         sheet,
-                        "morphe_series_tracker_completion_seconds",
+                        str("morphe_series_tracker_completion_seconds"),
                         CompletionPolicy.seconds(Settings.SERIES_TRACKER_COMPLETION_SECONDS.get()));
-        sheet.action("morphe_cancel", sheet.dialog::dismiss, false);
+        sheet.action(str("morphe_cancel"), sheet.dialog::dismiss, false);
         sheet.action(
-                "morphe_settings_save",
+                str("morphe_settings_save"),
                 () -> {
                     Integer p = value(percent, 1, 100), s = value(seconds, 0, 300);
                     if (p == null || s == null) return;
@@ -69,7 +71,7 @@ public final class CompletionPreference extends Preference {
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
         input.setSingleLine(true);
         input.setTextColor(HistoryUi.foreground());
-        input.setContentDescription(UiText.get(label));
+        input.setContentDescription(label);
         input.setText(Integer.toString(value));
         sheet.body.addView(input);
         return input;
@@ -81,7 +83,7 @@ public final class CompletionPreference extends Preference {
             int n = Integer.parseInt(text);
             if (n >= min && n <= max) return n;
         }
-        input.setError(UiText.format("morphe_series_tracker_completion_range", min, max));
+        input.setError(str("morphe_series_tracker_completion_range", min, max));
         return null;
     }
 }

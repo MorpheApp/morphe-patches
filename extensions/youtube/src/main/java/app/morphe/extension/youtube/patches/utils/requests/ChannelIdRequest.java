@@ -95,11 +95,26 @@ public class ChannelIdRequest {
         return null;
     }
 
+    /**
+     * @return The request of the video: the cached one, unless it failed, such as without a connection,
+     * as a failed request is sent again.
+     */
     public static ChannelIdRequest fetchRequestIfNeeded(String videoId) {
-        return cache.computeIfAbsent(
-                videoId,
-                ChannelIdRequest::new
-        );
+        return cache.compute(videoId, (id, request) -> {
+            if (request != null) {
+                if (!request.fetchIsDone()) {
+                    return request;
+                }
+                try {
+                    if (request.future.get() != null) {
+                        return request;
+                    }
+                } catch (Exception ex) {
+                    Logger.printDebug(() -> "Previous request failed: " + id);
+                }
+            }
+            return new ChannelIdRequest(id);
+        });
     }
 
     /** Reuses an existing response without starting a request or waiting for it. */

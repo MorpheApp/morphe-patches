@@ -169,14 +169,14 @@ private fun hideActionBarButtons() {
     // Don't show the action bar buttons whose states are marked as hidden.
     listOf(buttonFingerprint, voteButtonsFingerprint).forEach { fingerprint ->
         fingerprint.method.returnEarlyIf(
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->isHidden(Ljava/lang/Object;)Z"
+            "invoke-static { p0 }, $EXTENSION_CLASS->isHidden(Ljava/lang/Object;)Z"
         )
     }
 
     // Buttons on the side of posts in the media viewer, which are not an action bar.
     // Button parameters: icon, on click, content description, count test tag.
     MediaViewerRailFingerprint.instructionMatches[2].getMethodCalled().returnEarlyIf(
-        "invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->hideMediaViewerButton(Ljava/lang/String;)Z"
+        "invoke-static { p3 }, $EXTENSION_CLASS->hideMediaViewerButton(Ljava/lang/String;)Z"
     )
     MediaViewerRailVoteButtonsFingerprint.method.returnEarlyIf(
         "invoke-static { }, $EXTENSION_CLASS->hideMediaViewerVoteButtons()Z"
@@ -207,7 +207,7 @@ private fun hideActionBarButtons() {
             fun hideButton(index: Int, extensionMethod: String, type: String): String {
                 val register = registers[index]
                 return """
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->$extensionMethod(Ljava/lang/Object;)Ljava/lang/Object;
+                    invoke-static { v$register }, $EXTENSION_CLASS->$extensionMethod(Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object v$register
                     check-cast v$register, $type
                 """
@@ -236,8 +236,8 @@ private fun hideActionBarButtons() {
             addInstructionsAtControlFlowLabel(
                 actionBarIndex,
                 """
-                    invoke-static/range { v$voteRegister .. v$voteRegister }, $EXTENSION_CLASS->setVoteButtonsHidden(Ljava/lang/Object;)V
-                    invoke-static/range { v$commentRegister .. v$commentRegister }, $EXTENSION_CLASS->setCommentButtonHidden(Ljava/lang/Object;)V
+                    invoke-static { v$voteRegister }, $EXTENSION_CLASS->setVoteButtonsHidden(Ljava/lang/Object;)V
+                    invoke-static { v$commentRegister }, $EXTENSION_CLASS->setCommentButtonHidden(Ljava/lang/Object;)V
                     $legacyAwardButton
                     $legacyRefreshAwardButton
                     ${hideButton(repostIndex, "getRepostButton", actionType)}

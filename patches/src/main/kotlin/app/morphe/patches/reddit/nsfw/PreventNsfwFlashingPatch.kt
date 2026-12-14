@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
@@ -74,27 +73,26 @@ internal val preventNsfwFlashingPatch = patch {
             val fingerprint = feedImageClickFingerprint(handler)
             val (linkField, unitField) = fingerprint.instructionMatches.map { it.getFieldAccessed() }
             fingerprint.method.apply {
-                val register = findFreeRegister(0)
                 addInstructions(
                     0,
                     """
-                        move-object/from16 v$register, p0
-                        iget-object v$register, v$register, $linkField
-                        if-eqz v$register, :openImage
-                        invoke-virtual { v$register }, Lcom/reddit/domain/model/Link;->getOver18()Z
-                        move-result v$register
-                        if-eqz v$register, :openImage
+                        move-object/from16 t0, p0
+                        iget-object t0, t0, $linkField
+                        if-eqz t0, :openImage
+                        invoke-virtual { t0 }, Lcom/reddit/domain/model/Link;->getOver18()Z
+                        move-result t0
+                        if-eqz t0, :openImage
                         invoke-static {}, $getUserComponent
-                        move-result-object v$register
-                        check-cast v$register, ${getPreferences.definingClass}
-                        invoke-virtual { v$register }, $getPreferences
-                        move-result-object v$register
-                        check-cast v$register, ${nsfwViewingPreference.definingClass}
-                        invoke-virtual { v$register }, $nsfwViewingPreference
-                        move-result v$register
-                        if-nez v$register, :openImage
-                        sget-object v$register, $unitField
-                        return-object v$register
+                        move-result-object t0
+                        check-cast t0, ${getPreferences.definingClass}
+                        invoke-virtual { t0 }, $getPreferences
+                        move-result-object t0
+                        check-cast t0, ${nsfwViewingPreference.definingClass}
+                        invoke-virtual { t0 }, $nsfwViewingPreference
+                        move-result t0
+                        if-nez t0, :openImage
+                        sget-object t0, $unitField
+                        return-object t0
                         :openImage
                         nop
                     """
@@ -142,16 +140,14 @@ internal val preventNsfwFlashingPatch = patch {
                 val linkIndex = it.instructionMatches[1].index
                 val linkRegister = getInstruction<TwoRegisterInstruction>(linkIndex).registerA
                 val index = linkIndex + 1
-                val freeRegister = findFreeRegister(index)
-
                 // Show the empty post view, which also hides the media preview. The post state
                 // is not changed, so Reddit can still check the post and show the warning.
                 addInstructions(
                     index,
                     """
                         invoke-direct { v$viewModelRegister, v$linkRegister }, $shouldHidePostMethod
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :show
+                        move-result t0
+                        if-eqz t0, :show
                         const/4 v$linkRegister, 0x0
                         :show
                         nop
@@ -222,17 +218,15 @@ internal val preventNsfwFlashingPatch = patch {
                 val index = it.instructionMatches[2].index
                 val profileRegister = getInstruction<FiveRegisterInstruction>(index).registerD
                 val unitField = it.instructionMatches[3].getFieldAccessed()
-                val freeRegister = findFreeRegister(index)
-
                 addInstructions(
                     index,
                     """
                         check-cast v$profileRegister, ${profileNsfwField.definingClass}
                         invoke-virtual { v$viewModelRegister, v$profileRegister }, $showProfileWarningMethod
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :show
-                        sget-object v$freeRegister, $unitField
-                        return-object v$freeRegister
+                        move-result t0
+                        if-eqz t0, :show
+                        sget-object t0, $unitField
+                        return-object t0
                         :show
                         nop
                     """

@@ -51,7 +51,7 @@ public class ActivationCodeData {
      */
     public final long fetchTime;
 
-    public ActivationCodeData(@NonNull JSONObject json) throws JSONException {
+    public ActivationCodeData(JSONObject json) throws JSONException {
         deviceCode = json.getString("device_code");
         userCode = json.getString("user_code");
         expiresIn = json.getInt("expires_in");

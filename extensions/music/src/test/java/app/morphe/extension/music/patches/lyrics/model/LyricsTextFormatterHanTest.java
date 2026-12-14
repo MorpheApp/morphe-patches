@@ -16,7 +16,7 @@ import org.junit.Test;
 /** Tests for the Han-mode branch of {@link LyricsTextFormatter#format} and {@link LyricsTextFormatter#isPunctuation}. Under the mockable android.jar the ICU Transliterator returns null, so Han passes through unchanged; these tests pin that fallback and the offset map. */
 public class LyricsTextFormatterHanTest {
 
-    // ── format with hanMode ──
+    // -- format with hanMode --
 
     @Test
     public void formatHanNonePassesThroughHanChars() {
@@ -80,7 +80,7 @@ public class LyricsTextFormatterHanTest {
         assertEquals("", result.text());
     }
 
-    // ── isPunctuation ──
+    // -- isPunctuation --
 
     @Test
     public void isPunctuationFalseForLetter() {

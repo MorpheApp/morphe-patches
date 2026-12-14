@@ -9,7 +9,6 @@ package app.morphe.extension.youtube.patches.utils.requests;
 
 import android.os.Build;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONException;
@@ -89,7 +88,6 @@ public final class ChannelIdRoutes {
         return new byte[0];
     }
 
-    @NonNull
     private static JSONObject getJsonObject(@Nullable Locale locale) throws JSONException {
         JSONObject client = new JSONObject();
         client.put("clientName", "ANDROID");

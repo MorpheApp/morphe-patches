@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Gaitu SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Saltatu automatikoki patrozinadoreak, sarreraak, amaierak eta beste segmentuak</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock YouTube bideoen zati gogaikarriak saltatzeko sistema kolektiboa da</string>
-  <string name="morphe_sb_voting_button_title">Erakutsi bozkatzeko botoia</string>
-  <string name="morphe_sb_voting_button_summary">Zatiak gora edo behera bozkatzeko botoi bat gehitzen du</string>
+  <string name="morphe_sb_player_button_title">Erakutsi SponsorBlock botoia</string>
+  <string name="morphe_sb_player_button_summary">Botoi bat gehitzen dio bideoatzari SponsorBlock segmentuei boikatzeko edo berriak bidaltzeko</string>
   <string name="morphe_sb_square_layout_title">Erabili karratuzko diseinua</string>
   <string name="morphe_sb_square_layout_summary">Izkin karratuak erabiltzen ditu SponsorBlock botoi eta kontrolentzat</string>
   <string name="morphe_sb_compact_skip_button_title">Erabili Saltatu botoi konpaktua</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Kapituluak</string>
   <string name="morphe_sb_create_segment_category_title">Segmentu berriak sortzea</string>
-  <string name="morphe_sb_create_new_segment_title">Erakutsi \'Segmentu berria sortu\' botoia</string>
-  <string name="morphe_sb_create_new_segment_summary">Botoi bat gehitzen dio bideo-erreproduzigailuari SponsorBlock segmentu berriak bidaltzeko</string>
   <string name="morphe_sb_create_new_segment_step_summary">Denbora doitzeko botoiek bilaketa-barran mugituko duten denbora (milisegundotan)</string>
   <string name="morphe_sb_guidelines_title">Bidalketa gidaak</string>
   <string name="morphe_sb_guidelines_summary">Gideek segmentu berriak sortzeko arauak eta aholkuak dituzte</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 Honek zure erabiltzaile-ID pribatua dakar. Ziurtatu arduraz partekatzen duzula"</string>
   <string name="morphe_sb_settings_import_successful">Konfigurazioa ongi inportatu da</string>
   <string name="morphe_sb_settings_import_failed">Inportatzeak huts egin du: %s</string>
+  <string name="morphe_sb_settings_import_partial">"configuringazio batzuk ezin izan dira importatu:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Esportatzea huts egin du: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Zure konfigurazioak SponsorBlock erabiltzaile-ID pribatu bat dauka.
 
@@ -163,27 +168,17 @@ Jada existitzen da"</string>
   <string name="morphe_sb_new_segment_choose_category">Aukeratu segmentuaren kategoria</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategoria desaktibatuta dago ezarpenetan. Gaitu kategoria bidaltzeko</string>
   <string name="morphe_sb_new_segment_title">SponsorBlock segmentu berria</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">%s markatu segmentu berri baten hasiera edo amaiera gisa?</string>
+  <string name="morphe_sb_new_segment_create">Segmentu berria sortu</string>
+  <string name="morphe_sb_new_segment_rewind">Atzera</string>
+  <string name="morphe_sb_new_segment_forward">Aurrera</string>
+  <string name="morphe_sb_new_segment_preview">Segmentuaren aurrebista</string>
   <string name="morphe_sb_new_segment_mark_start">Hasi</string>
   <string name="morphe_sb_new_segment_mark_end">Amaiera</string>
-  <string name="morphe_sb_new_segment_now">Orain</string>
   <string name="morphe_sb_new_segment_time_start">Segmentua hasten den unea</string>
   <string name="morphe_sb_new_segment_time_end">Segmentua amaitzen den unea</string>
-  <string name="morphe_sb_new_segment_confirm_title">Denborak zuzenak al dira?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Segmentua hemendik
-
-%1$s
-hona
-%2$s
-
-(%3$s)
-
-Prest zaude bidaltzeko?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Hasierak amaieraren aurretik egon behar du</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Lehenik, markatu kokapen bat denbora-barran</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Aurreikusi segmentua, eta ziurtatu leunki saltatzen dela</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Editatu segmentuaren denbora eskuz</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Segmentuaren hasierako edo amaierako denbora editatu nahi duzu?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Denbora baliogabea eman da</string>
   <string name="morphe_sb_new_segment_highlight_title">Nabarmena bidali</string>
   <string name="morphe_sb_new_segment_highlight_content">"Nabarmenaren denbora zuzena al da?

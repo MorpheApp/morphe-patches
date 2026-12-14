@@ -37,7 +37,8 @@ public final class GhostHistoryStore {
             String channelName,
             long positionMs,
             long durationMs,
-            long watchedAtMs
+            long watchedAtMs,
+            boolean savedToYouTube
     ) {
         public int progressPercent() {
             if (durationMs <= 0L || positionMs <= 0L) return 0;
@@ -97,6 +98,7 @@ public final class GhostHistoryStore {
         String existingTitle = "";
         String existingChannel = "";
         long existingDuration = 0L;
+        boolean existingSaved = false;
 
         for (int i = 0; i < entries.size(); i++) {
             Entry e = entries.get(i);
@@ -104,6 +106,7 @@ public final class GhostHistoryStore {
                 existingTitle = e.title();
                 existingChannel = e.channelName();
                 existingDuration = e.durationMs();
+                existingSaved = e.savedToYouTube();
                 entries.remove(i);
                 break;
             }
@@ -119,11 +122,39 @@ public final class GhostHistoryStore {
                 finalChannel,
                 Math.max(0L, positionMs),
                 Math.max(0L, finalDuration),
-                System.currentTimeMillis()
+                System.currentTimeMillis(),
+                existingSaved || GhostPlayPatch.isSavedToHistoryInSession(videoId)
         ));
 
         trimToLimit(entries, Settings.GHOST_PLAY_HISTORY_LIMIT.get());
         save(entries);
+    }
+
+    public static synchronized void markSavedToYouTube(String videoId) {
+        ensureLoaded();
+        List<Entry> entries = new ArrayList<>(cachedEntries);
+        for (int i = 0; i < entries.size(); i++) {
+            Entry e = entries.get(i);
+            if (e.videoId().equals(videoId)) {
+                if (!e.savedToYouTube()) {
+                    entries.set(i, new Entry(e.videoId(), e.title(), e.channelName(),
+                            e.positionMs(), e.durationMs(), e.watchedAtMs(), true));
+                    save(entries);
+                }
+                return;
+            }
+        }
+    }
+
+    public static synchronized boolean isSavedToYouTube(@Nullable String videoId) {
+        if (videoId == null || videoId.isEmpty()) return false;
+        ensureLoaded();
+        for (Entry e : cachedEntries) {
+            if (e.videoId().equals(videoId)) {
+                return e.savedToYouTube();
+            }
+        }
+        return false;
     }
 
     public static synchronized void remove(String videoId) {
@@ -175,21 +206,25 @@ public final class GhostHistoryStore {
         }
     }
 
-    private static JSONArray toJson(List<Entry> entries) throws JSONException {
+    static JSONArray toJson(List<Entry> entries) throws JSONException {
         JSONArray array = new JSONArray();
         for (Entry e : entries) {
-            array.put(new JSONObject()
+            JSONObject obj = new JSONObject()
                     .put("v", e.videoId())
                     .put("t", e.title())
                     .put("c", e.channelName())
                     .put("p", e.positionMs())
                     .put("d", e.durationMs())
-                    .put("w", e.watchedAtMs()));
+                    .put("w", e.watchedAtMs());
+            if (e.savedToYouTube()) {
+                obj.put("s", true);
+            }
+            array.put(obj);
         }
         return array;
     }
 
-    private static List<Entry> fromJson(JSONArray array) {
+    static List<Entry> fromJson(JSONArray array) {
         List<Entry> entries = new ArrayList<>(array.length());
         for (int i = 0; i < array.length(); i++) {
             JSONObject obj = array.optJSONObject(i);
@@ -202,7 +237,8 @@ public final class GhostHistoryStore {
                     obj.optString("c"),
                     obj.optLong("p"),
                     obj.optLong("d"),
-                    obj.optLong("w")
+                    obj.optLong("w"),
+                    obj.optBoolean("s", false)
             ));
         }
         return entries;

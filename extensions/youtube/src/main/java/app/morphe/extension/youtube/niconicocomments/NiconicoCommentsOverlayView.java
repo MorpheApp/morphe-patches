@@ -13,7 +13,6 @@ package app.morphe.extension.youtube.niconicocomments;
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -40,6 +39,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.settings.Settings;
@@ -54,6 +54,8 @@ final class NiconicoCommentsOverlayView extends View {
      */
     private static final int PIP_MIN_FONT_SIZE_SP = 10;
     private static final int MEMBERSHIP_COLOR = Color.rgb(43, 166, 64);
+    /** Text darker than this has a white outline instead of a black one. */
+    private static final int DARK_TEXT_MAX_LUMINANCE = 64;
     private static final long EMOJI_PREFETCH_MS = 1_000;
     private static final int EMOJI_CONNECT_TIMEOUT_MS = 5_000;
     private static final int EMOJI_READ_TIMEOUT_MS = 10_000;
@@ -97,6 +99,7 @@ final class NiconicoCommentsOverlayView extends View {
     private int maxRefreshRate = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_MAX_REFRESH_RATE);
     private float requestedRefreshRate;
     private int fontSizeSp = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_FONT_SIZE);
+    private int fontColor = Color.WHITE;
     private int opacityPercent = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_OPACITY);
     private int displayAreaPercent = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_DISPLAY_AREA);
     private float laneHeight;
@@ -177,6 +180,27 @@ final class NiconicoCommentsOverlayView extends View {
             redistributeLanes();
         }
         invalidate();
+    }
+
+    void setCommentFontColor(int nextFontColor) {
+        if (fontColor == nextFontColor) {
+            return;
+        }
+        fontColor = nextFontColor;
+        invalidate();
+    }
+
+    /**
+     * Uses a white outline for very dark text colors so they stay readable over dark video scenes,
+     * and a black outline otherwise.
+     */
+    static int strokeColorFor(int color) {
+        final int r = (color >> 16) & 0xFF;
+        final int g = (color >> 8) & 0xFF;
+        final int b = color & 0xFF;
+        // Perceived brightness (ITU-R BT.601 weights), from 0 to 255.
+        final int luminance = (299 * r + 587 * g + 114 * b) / 1000;
+        return luminance < DARK_TEXT_MAX_LUMINANCE ? Color.WHITE : Color.BLACK;
     }
 
     void setCommentOpacityPercent(int nextOpacityPercent) {
@@ -369,10 +393,9 @@ final class NiconicoCommentsOverlayView extends View {
                 );
             }
 
-            fillPaint.setColor(applyOpacity(
-                    comment.membership() ? MEMBERSHIP_COLOR : Color.WHITE
-            ));
-            strokePaint.setColor(applyOpacity(Color.BLACK));
+            final int textColor = comment.membership() ? MEMBERSHIP_COLOR : fontColor;
+            fillPaint.setColor(applyOpacity(textColor));
+            strokePaint.setColor(applyOpacity(strokeColorFor(textColor)));
             drawCommentSegments(canvas, comment, x, y);
         }
 
@@ -446,11 +469,8 @@ final class NiconicoCommentsOverlayView extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        Context context = getContext();
-        while (context instanceof ContextWrapper && !(context instanceof Activity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        activityWindow = context instanceof Activity activity ? activity.getWindow() : null;
+        Activity activity = Utils.findActivity(getContext());
+        activityWindow = activity != null ? activity.getWindow() : null;
         // Configuration changes are not reported while detached.
         NiconicoCommentsController.onConfigurationChanged(getResources().getConfiguration());
     }
@@ -460,6 +480,15 @@ final class NiconicoCommentsOverlayView extends View {
         super.onDetachedFromWindow();
         setHighFrameRate(false);
         activityWindow = null;
+    }
+
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        if (visibility == VISIBLE) {
+            // Applies the settings changed while the settings were open.
+            NiconicoCommentsController.updateViewState();
+        }
     }
 
     private void applyFontSize() {

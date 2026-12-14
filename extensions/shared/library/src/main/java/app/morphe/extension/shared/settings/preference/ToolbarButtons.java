@@ -21,6 +21,12 @@ import app.morphe.extension.shared.theme.ThemeUtils;
  */
 public final class ToolbarButtons {
 
+    /**
+     * Info icons of the app, found in both YouTube and YouTube Music.
+     */
+    public static final String APP_INFO_ICON = "yt_outline_info_circle_vd_theme_24";
+    public static final String APP_INFO_ICON_BOLD = "yt_outline_experimental_info_circle_vd_theme_24";
+
     private ToolbarButtons() {
     }
 
@@ -29,11 +35,21 @@ public final class ToolbarButtons {
      *
      * @param iconName Drawable name, the "_bold" variant is used with bold icons.
      */
-    @SuppressLint("AlwaysShowAction")
     public static MenuItem addToolbarButton(Toolbar toolbar, String iconName,
                                             CharSequence description, Runnable onClick) {
+        return addToolbarButton(toolbar, iconName, iconName + "_bold", description, onClick);
+    }
+
+    /**
+     * Adds an icon button to the toolbar.
+     *
+     * @param iconBoldName Drawable name used with bold icons.
+     */
+    @SuppressLint("AlwaysShowAction")
+    public static MenuItem addToolbarButton(Toolbar toolbar, String iconName, String iconBoldName,
+                                            CharSequence description, Runnable onClick) {
         MenuItem item = toolbar.getMenu().add(description);
-        item.setIcon(getToolbarIconDrawable(iconName));
+        item.setIcon(getToolbarIconDrawable(iconName, iconBoldName));
         item.setContentDescription(description);
         item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
         item.setOnMenuItemClickListener(menuItem -> {
@@ -49,8 +65,12 @@ public final class ToolbarButtons {
      *         which is not the foreground color of the app.
      */
     public static Drawable getToolbarIconDrawable(String iconName) {
+        return getToolbarIconDrawable(iconName, iconName + "_bold");
+    }
+
+    public static Drawable getToolbarIconDrawable(String iconName, String iconBoldName) {
         Drawable icon = ResourceUtils.getDrawableOrThrow(
-                Utils.appIsUsingBoldIcons() ? iconName + "_bold" : iconName);
+                Utils.appIsUsingBoldIcons() ? iconBoldName : iconName);
 
         // Mutate, otherwise every user of the same drawable is colored as well.
         Drawable mutated = icon.mutate();

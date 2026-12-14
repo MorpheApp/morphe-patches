@@ -12,6 +12,7 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 
 import app.morphe.extension.music.shared.VideoInformation;
+import app.morphe.extension.shared.Logger;
 
 /** Sanitized native display model: content ID and public display metadata only. */
 @SuppressWarnings("unused")
@@ -81,8 +82,9 @@ public final class QueueModel {
                     host.equals("lh3.googleusercontent.com") ||
                     host.equals("lh3.ggpht.com"))
             ) return url;
-        } catch (IllegalArgumentException ignored) {
+        } catch (IllegalArgumentException ex) {
             // Invalid artwork URLs use the known YouTube thumbnail fallback.
+            Logger.printDebug(() -> "Invalid artwork URL: " + url, ex);
         }
         return "https://i.ytimg.com/vi/" + video + "/hqdefault.jpg";
     }

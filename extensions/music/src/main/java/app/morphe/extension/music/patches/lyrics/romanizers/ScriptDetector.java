@@ -62,6 +62,8 @@ public final class ScriptDetector {
                 if (isHiragana(c)) found[HIRAGANA]++;
             } else if (isHangul(c)) {
                 found[Script.KOREAN.ordinal()]++;
+            } else if (isThai(c)) {
+                found[Script.THAI.ordinal()]++;
             } else if (isCyrillic(c)) {
                 found[Script.CYRILLIC.ordinal()]++;
             } else if (isGeorgian(c)) {
@@ -78,6 +80,8 @@ public final class ScriptDetector {
                 found[Script.ETHIOPIC.ordinal()]++;
             } else if (isSyriac(c)) {
                 found[Script.SYRIAC.ordinal()]++;
+            } else if (isIndic(c)) {
+                found[Script.INDIC.ordinal()]++;
             }
         }
         return found;
@@ -93,6 +97,7 @@ public final class ScriptDetector {
         int han = found[Script.HAN.ordinal()];
         int kana = found[Script.JAPANESE.ordinal()];
         int hangul = found[Script.KOREAN.ordinal()];
+        int thai = found[Script.THAI.ordinal()];
         int cyrillic = found[Script.CYRILLIC.ordinal()];
         int georgian = found[Script.GEORGIAN.ordinal()];
         int armenian = found[Script.ARMENIAN.ordinal()];
@@ -101,6 +106,7 @@ public final class ScriptDetector {
         int arabic = found[Script.ARABIC.ordinal()];
         int ethiopic = found[Script.ETHIOPIC.ordinal()];
         int syriac = found[Script.SYRIAC.ordinal()];
+        int indic = found[Script.INDIC.ordinal()];
 
         if (hangul > 0 && hangul * 2 >= han + kana) return Script.KOREAN;
         // Kana with no Han at all is Japanese: nothing else that uses kana has none. Hiragana settles a
@@ -112,6 +118,7 @@ public final class ScriptDetector {
         }
         if (han > 0) return Script.HAN;
         // Each of these is a block of its own, so none of them can crowd the others out.
+        if (thai > 0) return Script.THAI;
         if (cyrillic > 0) return Script.CYRILLIC;
         if (georgian > 0) return Script.GEORGIAN;
         if (armenian > 0) return Script.ARMENIAN;
@@ -119,7 +126,8 @@ public final class ScriptDetector {
         if (hebrew > 0) return Script.HEBREW;
         if (arabic > 0) return Script.ARABIC;
         if (ethiopic > 0) return Script.ETHIOPIC;
-        return syriac > 0 ? Script.SYRIAC : Script.OTHER;
+        if (syriac > 0) return Script.SYRIAC;
+        return indic > 0 ? Script.INDIC : Script.OTHER;
     }
 
     public static boolean contains(@Nullable CharSequence text, Character.UnicodeScript... scripts) {
@@ -271,6 +279,20 @@ public final class ScriptDetector {
         return c >= 0x0700 && c <= 0x074F;
     }
 
+    /** The nine Indic scripts CLDR romanizes through InterIndic. */
+    static boolean isIndic(char c) {
+        Character.UnicodeScript script = Character.UnicodeScript.of(c);
+        return script == Character.UnicodeScript.DEVANAGARI
+                || script == Character.UnicodeScript.BENGALI
+                || script == Character.UnicodeScript.GUJARATI
+                || script == Character.UnicodeScript.GURMUKHI
+                || script == Character.UnicodeScript.KANNADA
+                || script == Character.UnicodeScript.MALAYALAM
+                || script == Character.UnicodeScript.ORIYA
+                || script == Character.UnicodeScript.TAMIL
+                || script == Character.UnicodeScript.TELUGU;
+    }
+
     public static boolean isLatin(char c) {
         return (c >= 0x0041 && c <= 0x005A)
                 || (c >= 0x0061 && c <= 0x007A)
@@ -314,6 +336,10 @@ public final class ScriptDetector {
         ARABIC,
         ETHIOPIC,
         SYRIAC,
+        /** Thai script, written without spaces between words: dictionary segmentation + RTGS. */
+        THAI,
+        /** Indic scripts romanized through the CLDR InterIndic chain. */
+        INDIC,
         /** Latin script, digits or punctuation only: nothing here needs a romanizer. */
         OTHER
     }

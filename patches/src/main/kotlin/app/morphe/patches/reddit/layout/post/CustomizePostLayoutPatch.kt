@@ -91,7 +91,7 @@ private fun hideProfileViewCounts() {
         it.method.addInstructions(
             moveResultMatch.index + 1,
             """
-                invoke-static/range { v$resultRegister .. v$resultRegister }, $EXTENSION_VIEW_COUNT_CLASS->hidePostStats(Ljava/lang/Object;)Ljava/lang/Object;
+                invoke-static { v$resultRegister }, $EXTENSION_VIEW_COUNT_CLASS->hidePostStats(Ljava/lang/Object;)Ljava/lang/Object;
                 move-result-object v$resultRegister
                 check-cast v$resultRegister, ${it.method.returnType}
             """
@@ -105,7 +105,7 @@ private fun hideProfileViewCounts() {
         it.method.addInstructions(
             fieldMatch.index + 1,
             """
-                invoke-static/range { v$viewCountRegister .. v$viewCountRegister }, $EXTENSION_VIEW_COUNT_CLASS->hideCommentStats(Ljava/lang/Integer;)Ljava/lang/Integer;
+                invoke-static { v$viewCountRegister }, $EXTENSION_VIEW_COUNT_CLASS->hideCommentStats(Ljava/lang/Integer;)Ljava/lang/Integer;
                 move-result-object v$viewCountRegister
             """
         )
@@ -150,8 +150,7 @@ private fun flipPostActionBar() {
                     move-result t0
                     if-eqz t0, :comment
                     move-object/from16 t0, p0
-                    move-object/from16 t1, p1
-                    invoke-static { t1 }, $appearanceMethod
+                    invoke-static { p1 }, $appearanceMethod
                     move-result-object t1
                     const/4 t2, 0x0
                     move-object/from16 t3, v$commentComposerRegister

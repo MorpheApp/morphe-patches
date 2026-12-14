@@ -22,7 +22,6 @@ import app.morphe.extension.shared.requests.Requester;
 
 @SuppressWarnings("unused")
 public class ListenBrainz {
-    private static final String BASE_URL = "https://api.listenbrainz.org/";
     private static final String USER_AGENT = "Morphe/" + Utils.getPatchesReleaseVersion() + " (YTMusic/" + Utils.getAppVersionName() + ")";
     private static final String CLIENT_VERSION = Utils.getPatchesReleaseVersion();
     
@@ -30,6 +29,19 @@ public class ListenBrainz {
         public boolean valid;
         public String userName;
         public String message;
+    }
+
+    /**
+     * Configured server address with a single trailing slash. Self-hosted servers such as
+     * Maloja or Koito serve the ListenBrainz API under a sub path (/apis/listenbrainz/).
+     * Their documentation may include the API version (/1), which is already part of each request.
+     */
+    private static String getBaseUrl() {
+        String url = Settings.LISTENBRAINZ_API_URL.get().trim();
+        if (url.isEmpty()) {
+            url = Settings.LISTENBRAINZ_API_URL.defaultValue;
+        }
+        return url.replaceFirst("(/+1)?/*$", "/");
     }
 
     /**
@@ -41,7 +53,7 @@ public class ListenBrainz {
         if (token == null || token.isBlank()) {
             throw new IllegalArgumentException("User token is missing or blank");
         }
-        HttpURLConnection conn = Requester.openConnection(BASE_URL + "1/validate-token");
+        HttpURLConnection conn = Requester.openConnection(getBaseUrl() + "1/validate-token");
         conn.setRequestMethod("GET");
         conn.setRequestProperty("User-Agent", USER_AGENT);
         conn.setRequestProperty("Authorization", "Token " + token);
@@ -158,7 +170,7 @@ public class ListenBrainz {
         Utils.verifyOffMainThread();
         byte[] jsonBodyBytes = jsonBody.getBytes(StandardCharsets.UTF_8);
 
-        HttpURLConnection conn = Requester.openConnection(BASE_URL + path);
+        HttpURLConnection conn = Requester.openConnection(getBaseUrl() + path);
         conn.setRequestMethod("POST");
         conn.setRequestProperty("User-Agent", USER_AGENT);
         conn.setRequestProperty("Authorization", "Token " + token);

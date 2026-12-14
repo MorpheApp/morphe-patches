@@ -55,7 +55,8 @@ public class MorpheSettingsIconDynamicDrawable extends Drawable {
             // Preserve bounds when switching icons.
             newIcon.setBounds(getBounds());
 
-            icon = newIcon;
+            // Mutate, as the alpha and the color filter of this drawable are passed on to the icon.
+            icon = newIcon.mutate();
         }
     }
 

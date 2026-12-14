@@ -19,7 +19,7 @@ import java.util.Map;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
-import app.morphe.extension.youtube.patches.AutoTranslateCaptionsPatch;
+import app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch;
 
 /**
  * Localized list of the languages YouTube offers, for the audio track of in-app downloads.

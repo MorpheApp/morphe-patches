@@ -12,6 +12,7 @@ import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -55,6 +56,9 @@ public class WideSearchBarPatch {
             ResourceUtils.getIdentifier(ResourceType.ID, "youtube_logo");
     private static final int ID_SEARCH_ICON =
             ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "morphe_settings_search_icon_bold");
+    /** The background of the search box of the search page, see-through so the page shows through it. */
+    private static final int ATTR_SEARCH_BOX_BACKGROUND =
+            ResourceUtils.getIdentifier(ResourceType.ATTR, "ytAdditiveBackground");
     private static final String SEARCH_HINT = ResourceUtils.getString("search_hint");
     private static final int DP115 = Dim.dp(115);
     private static final int SEARCH_BAR_HEIGHT = Dim.dp32;
@@ -176,8 +180,22 @@ public class WideSearchBarPatch {
         }
     }
 
+    /**
+     * @return The background color of the search box of the search page, so both look alike.
+     */
+    private static int getSearchBoxBackground(Context context) {
+        TypedValue value = new TypedValue();
+        if (ATTR_SEARCH_BOX_BACKGROUND != 0
+                && context.getTheme().resolveAttribute(ATTR_SEARCH_BOX_BACKGROUND, value, true)
+                && value.type >= TypedValue.TYPE_FIRST_COLOR_INT
+                && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+            return value.data;
+        }
+        return ThemeUtils.getEditTextBackground();
+    }
+
     private static TextView createSearchBox(Context context) {
-        final int backgroundColor = ThemeUtils.getEditTextBackground();
+        final int backgroundColor = getSearchBoxBackground(context);
         final int textColor = Utils.adjustColorBrightness(
                 ThemeUtils.getAppForegroundColor(), 1.60f, 0.67f);
 

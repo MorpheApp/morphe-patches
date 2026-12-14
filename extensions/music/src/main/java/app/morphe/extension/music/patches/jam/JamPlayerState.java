@@ -30,6 +30,7 @@ public final class JamPlayerState {
 
     @SuppressWarnings("unused")
     public static Object model(Icon icon, Object local) {
+        if (!JamUI.enabled()) return local;
         if (!JamPlayback.isPlayPauseButton(icon.patch_jamView())) return local;
         localStates.put(icon, local);
         Boolean playing = JamClock.hostPlaying();

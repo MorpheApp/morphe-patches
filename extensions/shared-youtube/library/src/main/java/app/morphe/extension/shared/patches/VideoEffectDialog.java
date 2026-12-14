@@ -11,10 +11,8 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.view.Window;
+import android.widget.LinearLayout;
 import android.widget.ListView;
-
-import androidx.annotation.ColorInt;
-import androidx.annotation.Nullable;
 
 import java.util.function.Consumer;
 
@@ -23,7 +21,6 @@ import app.morphe.extension.shared.patches.VideoEffectsPatch.CustomEffect;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ListPreferenceArrayAdapter;
 import app.morphe.extension.shared.settings.preference.VideoEffectEditor;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 
@@ -42,20 +39,13 @@ public final class VideoEffectDialog {
     }
 
     /**
-     * @param backgroundColor   Color of the sheet, or null for the default color.
      * @param onVideoNeedsReload Called with the dialog when an effect is selected for a video that
      *                          started without an effect, which shows effects only after it loads again.
      * @return The dialog, which is not shown yet.
      */
     public static SheetBottomDialog.SlideDialog create(Context context,
-                                                       @Nullable @ColorInt Integer backgroundColor,
-                                                       int animationDuration,
                                                        Consumer<SheetBottomDialog.SlideDialog> onVideoNeedsReload) {
-        SheetBottomDialog.DraggableLinearLayout mainLayout =
-                SheetBottomDialog.createMainLayout(context, backgroundColor);
-        mainLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
-        mainLayout.addView(SheetBottomDialog.createTitle(
-                context, str("morphe_video_effect_title"), ThemeUtils.getAppForegroundColor()));
+        LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context, str("morphe_video_effect_title"));
 
         ListView listView = new ListView(context) {
             @Override
@@ -68,8 +58,7 @@ public final class VideoEffectDialog {
         listView.setAdapter(createAdapter(context));
         mainLayout.addView(listView);
 
-        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                context, mainLayout, animationDuration);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
             try {

@@ -52,6 +52,8 @@ internal val settingsSearchResources = arrayOf(
         "morphe_settings_language_bold.xml",
         // Loading indicator of the About dialog.
         "morphe_settings_logo.xml",
+        "morphe_settings_reset.xml",
+        "morphe_settings_reset_bold.xml",
         "morphe_settings_search_icon.xml",
         "morphe_settings_search_icon_bold.xml",
         "morphe_settings_search_remove.xml",

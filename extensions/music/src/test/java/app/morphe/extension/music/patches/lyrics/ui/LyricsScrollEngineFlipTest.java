@@ -94,10 +94,40 @@ public class LyricsScrollEngineFlipTest {
     }
 
     @Test
+    public void scrolledReflowUsesNoCascadeDelay() {
+        LyricsScrollEngine.LyricsItemFlip flip = new LyricsScrollEngine.LyricsItemFlip();
+        SpringEasing.LyricsSpring spring = new SpringEasing.LyricsSpring(200f);
+
+        flip.replaceWithSingleSpring(0f, -42f, 0f, spring);
+
+        assertEquals(-42f, flip.translation(0f), 0.001f);
+    }
+
+    @Test
     public void lastTopTracksReset() {
         LyricsScrollEngine.LyricsItemFlip flip = new LyricsScrollEngine.LyricsItemFlip();
         flip.reset(250f);
         assertEquals(250f, flip.lastTop, 0.001f);
+    }
+
+    @Test
+    public void addAdditivePreservesInFlightLayerWithoutStalling() {
+        LyricsScrollEngine.LyricsItemFlip flip = new LyricsScrollEngine.LyricsItemFlip();
+        SpringEasing.LyricsSpring spring = new SpringEasing.LyricsSpring(100f);
+        // Sample during the cosine settle phase [100..250]ms (pure Java math, independent of
+        // Android PathInterpolator stub) while layer 1 is actively moving.
+        flip.addAdditive(0f, 100f, 0f, spring);
+        float beforeSecond = flip.translation(120f);
+        float movedAlone = flip.translation(160f);
+        assertTrue(Math.abs(movedAlone - beforeSecond) > 0.5f);
+
+        // Second transition adds 40px at t=120ms with a 100ms stagger wait:
+        // both layers remain active, translation is continuous at t=120ms, and layer 1 keeps
+        // moving at t=160ms without stalling for layer 2's waitMs.
+        flip.addAdditive(120f, 40f, 100f, spring);
+        assertEquals(2, flip.layers.size());
+        assertEquals(beforeSecond + 40f, flip.translation(120f), 0.05f);
+        assertEquals(movedAlone + 40f, flip.translation(160f), 0.05f);
     }
 
     private static void addLayer(LyricsScrollEngine.LyricsItemFlip flip,

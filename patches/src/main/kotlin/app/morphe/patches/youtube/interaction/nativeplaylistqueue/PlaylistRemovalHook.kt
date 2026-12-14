@@ -97,6 +97,6 @@ internal fun installPlaylistSwipeBackground(listener: FieldReference) {
     val receiver = (update.instructionMatches.first().instruction as TwoRegisterInstruction).registerB
     update.method.addInstruction(
         update.instructionMatches[1].index + 1,
-        "invoke-direct/range {v$receiver .. v$receiver}, $bridge"
+        "invoke-direct { v$receiver }, $bridge"
     )
 }

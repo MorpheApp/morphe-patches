@@ -41,20 +41,38 @@ public class OffsetModeStateTest {
     }
 
     @Test
-    public void recordingSuppressesRulerAutoHideUntilStopped() {
+    public void idleUiShowsRulerOnlyForTemporaryOffset() {
         OffsetModeState state = new OffsetModeState();
-        assertTrue(state.shouldAutoHideRuler(false));
-        assertFalse(state.shouldAutoHideRuler(true));
+        assertEquals(OffsetModeState.UiMode.IDLE, state.mode());
+        assertEquals(new OffsetModeState.Ui(false, false, false), state.ui(false));
+        assertEquals(new OffsetModeState.Ui(true, false, false), state.ui(true));
+    }
 
+    @Test
+    public void draggingUiShowsHintAndHidesButtonRow() {
+        OffsetModeState state = new OffsetModeState();
+        state.beginOffsetGesture(120f, -500);
+        assertEquals(OffsetModeState.UiMode.DRAGGING, state.mode());
+        assertEquals(new OffsetModeState.Ui(true, true, true), state.ui(false));
+
+        assertTrue(state.finishOffsetAdjustment());
+        assertEquals(OffsetModeState.UiMode.IDLE, state.mode());
+        assertEquals(new OffsetModeState.Ui(true, false, false), state.ui(true));
+    }
+
+    @Test
+    public void recordingUiKeepsButtonRowAndHintHidden() {
+        OffsetModeState state = new OffsetModeState();
         state.startRecording("video-id", 12_345L);
-        assertTrue(state.isRecording());
-        assertFalse(state.shouldAutoHideRuler(false));
+        assertEquals(OffsetModeState.UiMode.RECORDING, state.mode());
+        assertEquals(new OffsetModeState.Ui(true, false, false), state.ui(false));
 
         OffsetModeState.Recording recording = state.stopRecording();
         assertEquals("video-id", recording.videoId());
         assertEquals(12_345L, recording.startMs());
         assertFalse(state.isRecording());
         assertNull(state.stopRecording());
-        assertTrue(state.shouldAutoHideRuler(false));
+        assertEquals(OffsetModeState.UiMode.IDLE, state.mode());
+        assertEquals(new OffsetModeState.Ui(false, false, false), state.ui(false));
     }
 }

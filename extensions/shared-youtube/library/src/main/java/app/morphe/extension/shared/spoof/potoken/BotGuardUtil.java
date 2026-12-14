@@ -29,8 +29,8 @@ public final class BotGuardUtil {
                 try {
                     int val = Integer.parseInt(parts[i].trim());
                     bytes[i] = (byte) val;
-                } catch (NumberFormatException ignored) {
-                    // Ignore or handle error
+                } catch (NumberFormatException ex) {
+                    Logger.printDebug(() -> "u8ToBase64 failure", ex);
                     bytes[i] = 0;
                 }
             }

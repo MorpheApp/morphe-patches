@@ -39,6 +39,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -174,7 +175,7 @@ public final class GhostPlayToolbarButton {
                     positionNextToActionMenu(c, p, observedMenuRef, layoutListener);
                 };
 
-                // Some toolbars move without a new layout, such as the pinned toolbar of the You tab
+                // Some toolbars move without a new layout, such as the pinned toolbar of You tab
                 // that is offset while the page scrolls, so the button follows the menu before every frame.
                 // Closing search results does not lay out the toolbar again either,
                 // so the hidden button is shown again here.
@@ -289,7 +290,7 @@ public final class GhostPlayToolbarButton {
             pill.setContentDescription(str("morphe_ghost_play_session_on_toast"));
         } else {
             icon.setColorFilter(
-                    GhostTheme.adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.72f),
+                    Utils.withAlpha(ThemeUtils.getAppForegroundColor(), 0xB3),
                     PorterDuff.Mode.SRC_IN
             );
             timerLabel.setVisibility(View.GONE);
@@ -369,7 +370,7 @@ public final class GhostPlayToolbarButton {
 
         final int menuLeft = menuLoc[0] - containerLoc[0];
         final int menuTop = menuLoc[1] - containerLoc[1];
-        final float targetX = actionMenu.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+        final float targetX = ViewDirection.isRightToLeft(actionMenu)
                 ? menuLeft + actionMenu.getWidth() - pillWidth
                 : menuLeft;
         final float targetY = menuTop + (actionMenu.getHeight() - pillHeight) / 2f;

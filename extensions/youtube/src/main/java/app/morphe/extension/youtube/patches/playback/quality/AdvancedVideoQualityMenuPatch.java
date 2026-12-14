@@ -24,7 +24,6 @@ import android.widget.LinearLayout;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,10 +33,12 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.CommandRouterPatch;
 import app.morphe.extension.youtube.patches.components.AdvancedVideoQualityMenuFilter;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
+import app.morphe.extension.youtube.patches.utils.ShowSheetCommand;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
@@ -72,7 +73,6 @@ public final class AdvancedVideoQualityMenuPatch {
     private static final Map<Window, Integer> qualityListWindowWidths = new WeakHashMap<>();
 
     private static final String QUICK_QUALITY_MENU_TEMPLATE = "quick_quality_sheet_content.e";
-    private static final int SHOW_SHEET_COMMAND_FIELD = 443434441;
     /**
      * Model of the quick quality menu, and its field of the player the menu is for.
      */
@@ -163,7 +163,7 @@ public final class AdvancedVideoQualityMenuPatch {
             }
 
             List<ProtoNode> element = ProtoNode.parse(bytes);
-            ProtoNode command = element == null ? null : findQuickQualityMenuCommand(element);
+            ProtoNode command = element == null ? null : ShowSheetCommand.find(element, QUICK_QUALITY_MENU_TEMPLATE);
             if (command != null && setPlayer(command.children,
                     QUICK_QUALITY_MENU_MODEL_FIELD, QUICK_QUALITY_MENU_PLAYER_FIELD)) {
                 // The header shows the current quality of the player.
@@ -176,40 +176,6 @@ public final class AdvancedVideoQualityMenuPatch {
             Logger.printException(() -> "setShortsQuickQualityMenu failure", ex);
         }
         return bytes;
-    }
-
-    /**
-     * @return The innermost command that shows the quick quality menu, as a command can also show
-     *         a player menu with the quality item.
-     */
-    @Nullable
-    private static ProtoNode findQuickQualityMenuCommand(List<ProtoNode> message) {
-        for (ProtoNode node : message) {
-            if (node.children == null) {
-                continue;
-            }
-            ProtoNode command = findQuickQualityMenuCommand(node.children);
-            if (command != null) {
-                return command;
-            }
-            if (showsQuickQualityMenu(node.children)) {
-                return node;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * @return If the command shows the quick quality menu itself.
-     */
-    private static boolean showsQuickQualityMenu(List<ProtoNode> command) {
-        for (ProtoNode node : command) {
-            if (node.children != null && node.getFieldNumber() == SHOW_SHEET_COMMAND_FIELD
-                    && new String(node.getPayload(), StandardCharsets.ISO_8859_1).contains(QUICK_QUALITY_MENU_TEMPLATE)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     /**
@@ -366,18 +332,13 @@ public final class AdvancedVideoQualityMenuPatch {
                 return;
             }
 
-            Resources resources = view.getResources();
             View handle = new View(view.getContext());
             handle.setBackgroundResource(ResourceUtils.getIdentifierOrThrow(
                     ResourceType.DRAWABLE, "bottom_panel_gripper"));
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    resources.getDimensionPixelSize(ResourceUtils.getIdentifierOrThrow(
-                            ResourceType.DIMEN, "yt_sys_measurement_size_hero")),
-                    resources.getDimensionPixelSize(ResourceUtils.getIdentifierOrThrow(
-                            ResourceType.DIMEN, "yt_sys_measurement_size_min")));
+            // The sizes of the handle of YouTube, which are only resources since 21.28.
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(Dim.dp40, Dim.dp4);
             params.gravity = Gravity.CENTER_HORIZONTAL;
-            params.topMargin = resources.getDimensionPixelSize(ResourceUtils.getIdentifierOrThrow(
-                    ResourceType.DIMEN, "yt_sys_measurement_size_mini"));
+            params.topMargin = Dim.dp8;
             list.addView(handle, 0, params);
         } catch (Exception ex) {
             Logger.printException(() -> "addDragHandle failure", ex);

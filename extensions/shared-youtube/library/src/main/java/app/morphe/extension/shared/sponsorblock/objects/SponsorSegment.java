@@ -10,8 +10,6 @@
 
 package app.morphe.extension.shared.sponsorblock.objects;
 
-import static app.morphe.extension.shared.StringRef.sf;
-
 import android.util.Range;
 
 import androidx.annotation.NonNull;
@@ -19,37 +17,21 @@ import androidx.annotation.Nullable;
 
 import java.util.Objects;
 
-import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockApi;
 
 public class SponsorSegment implements Comparable<SponsorSegment> {
 
     public enum SegmentVote {
-        UPVOTE(sf("morphe_vote_upvote"), 1,false),
-        DOWNVOTE(sf("morphe_vote_downvote"), 0, true),
-        CATEGORY_CHANGE(sf("morphe_sb_vote_category"), -1, true); // ApiVoteType is not used for category change.
+        UPVOTE(1),
+        DOWNVOTE(0);
 
-        public static final SegmentVote[] voteTypesWithoutCategoryChange = {
-                UPVOTE,
-                DOWNVOTE,
-        };
-
-        @NonNull
-        public final StringRef title;
         public final int apiVoteType;
-        /**
-         * If the option should be highlighted for VIP users.
-         */
-        public final boolean highlightIfVipAndVideoIsLocked;
 
-        SegmentVote(@NonNull StringRef title, int apiVoteType, boolean highlightIfVipAndVideoIsLocked) {
-            this.title = title;
+        SegmentVote(int apiVoteType) {
             this.apiVoteType = apiVoteType;
-            this.highlightIfVipAndVideoIsLocked = highlightIfVipAndVideoIsLocked;
         }
     }
 
-    @NonNull
     public final SegmentCategory category;
     /**
      * NULL if segment is unsubmitted.
@@ -69,7 +51,7 @@ public class SponsorSegment implements Comparable<SponsorSegment> {
      */
     public boolean recordedAsSkipped = false;
 
-    public SponsorSegment(@NonNull SegmentCategory category, @Nullable String UUID, long start, long end,
+    public SponsorSegment(SegmentCategory category, @Nullable String UUID, long start, long end,
                           boolean isLocked, int votes) {
         this.category = category;
         this.UUID = UUID;
@@ -135,7 +117,6 @@ public class SponsorSegment implements Comparable<SponsorSegment> {
     /**
      * @return 'skip segment' UI overlay button text.
      */
-    @NonNull
     public String getSkipButtonText() {
         return category.getSkipButtonText(start, SponsorBlockApi.config().video().getVideoLength()).toString();
     }
@@ -143,7 +124,6 @@ public class SponsorSegment implements Comparable<SponsorSegment> {
     /**
      * @return 'skipped segment' toast message.
      */
-    @NonNull
     public String getSkippedToastText() {
         return category.getSkippedToastText(start, SponsorBlockApi.config().video().getVideoLength()).toString();
     }

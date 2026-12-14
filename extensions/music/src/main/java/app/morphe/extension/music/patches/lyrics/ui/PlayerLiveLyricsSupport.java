@@ -17,6 +17,7 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.patches.lyrics.ui.GapLineView.GapInterval;
+import app.morphe.extension.music.settings.Settings.WordHighlightMode;
 
 /**
  * Pure state, dot-timing, WordSweepAnimator-aligned word motion, and auto-pan helpers for
@@ -319,6 +320,73 @@ final class PlayerLiveLyricsSupport {
             return isRtl ? 0f : totalWidth;
         }
         return pos;
+    }
+
+    enum WordPaintState {
+        UNLIT,
+        LIT,
+        SWEEP
+    }
+
+    static boolean isKaraokeWordLit(long wordStartMs, long wordEndMs, long positionMs) {
+        if (wordEndMs <= 0L) {
+            return true;
+        }
+        return positionMs >= wordStartMs && positionMs < wordEndMs;
+    }
+
+    /**
+     * Computes the word-boundary stepped sweep position for {@link WordHighlightMode#CHARACTER},
+     * jumping straight to each started word's end boundary without partial mid-word sweep.
+     */
+    static float computeSteppedSweepX(float[] wordEndX,
+                                      long[] wordStartMs,
+                                      int count,
+                                      float totalWidth,
+                                      long positionMs,
+                                      boolean isRtl) {
+        if (count <= 0) {
+            return isRtl ? 0f : totalWidth;
+        }
+        float pos = isRtl ? totalWidth : 0f;
+        for (int i = 0; i < count; i++) {
+            if (positionMs >= wordStartMs[i]) {
+                pos = isRtl ? Math.min(pos, wordEndX[i]) : Math.max(pos, wordEndX[i]);
+            }
+        }
+        return pos;
+    }
+
+    /**
+     * Resolves how a word at {@code [wordVisualL, wordVisualR]} should be painted for {@code mode}.
+     */
+    static WordPaintState resolveWordPaintState(WordHighlightMode mode,
+                                                long startMs,
+                                                long endMs,
+                                                long positionMs,
+                                                float sweepX,
+                                                float wordVisualL,
+                                                float wordVisualR,
+                                                float halfEdge) {
+        if (mode == WordHighlightMode.KARAOKE) {
+            return isKaraokeWordLit(startMs, endMs, positionMs)
+                    ? WordPaintState.LIT
+                    : WordPaintState.UNLIT;
+        }
+        if (mode == WordHighlightMode.CHARACTER) {
+            if (endMs <= 0L) {
+                return WordPaintState.LIT;
+            }
+            return positionMs >= startMs ? WordPaintState.LIT : WordPaintState.UNLIT;
+        }
+        final float edge = mode == WordHighlightMode.SMOOTH ? halfEdge : 0f;
+        if (sweepX <= wordVisualL - edge) {
+            return WordPaintState.UNLIT;
+        }
+        if (sweepX >= wordVisualR + edge) {
+            return WordPaintState.LIT;
+        }
+        return WordPaintState.SWEEP;
     }
 
     static float computeTargetScrollX(float focusX,

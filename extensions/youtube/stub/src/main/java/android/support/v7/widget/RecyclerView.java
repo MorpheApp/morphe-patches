@@ -19,4 +19,9 @@ public class RecyclerView extends ViewGroup {
     public int computeHorizontalScrollOffset() {
         return 0;
     }
+
+    @Override
+    public int computeVerticalScrollOffset() {
+        return 0;
+    }
 }

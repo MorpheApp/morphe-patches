@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlockን አግብር</string>
+  <string name="morphe_sb_enabled_ai_hint">ስፖንሰሮችን፣ መግቢያዎችን፣ መውጫዎችን እና ሌሎች ክፍሎችን በራስ-ሰር ዘለሉ</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock የYouTube ቪዲዮዎች አሰልቺ ክፍሎችን ለመዝለል የሚያገለግል በብዙዎች ተሳትፎ የሚሰራ ስርዓት ነው</string>
-  <string name="morphe_sb_voting_button_title">የድምጽ አሰጣጥ ቁልፉን አሳይ</string>
-  <string name="morphe_sb_voting_button_summary">ክፍሎችን ለመደገፍ ወይም ለመቃወም የሚያስችል ቁልፍ ይጨምራል</string>
+  <string name="morphe_sb_player_button_title">የSponsorBlock ቁልፍን አሳይ</string>
+  <string name="morphe_sb_player_button_summary">በSponsorBlock ክፍሎች ላይ ለመምረጥ ወይም አዳዲስ ለመላክ በቪዲዮ ማጫወቻው ላይ ቁልፍ ይጨምራል</string>
   <string name="morphe_sb_square_layout_title">የካሬ አቀማመጥን ይጠቀሙ</string>
   <string name="morphe_sb_square_layout_summary">ለSponsorBlock ቁልፎች እና መቆጣጠሪያዎች የካሬ ማዕዘኖችን ይጠቀማል</string>
   <string name="morphe_sb_compact_skip_button_title">አጭር የዝላይ ቁልፍን ይጠቀሙ</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">ምዕራፎች</string>
   <string name="morphe_sb_create_segment_category_title">አዳዲስ ክፍሎችን መፍጠር</string>
-  <string name="morphe_sb_create_new_segment_title">\'አዲስ ሴግመንት ፍጠር\' የሚለውን ቁልፍ አሳይ</string>
-  <string name="morphe_sb_create_new_segment_summary">አዳዲስ የSponsorBlock ሴግመንቶችን ለማስገባት የሚያስችል ቁልፍ ወደ ቪዲዮ ማጫወቻው ይጨምራል</string>
   <string name="morphe_sb_create_new_segment_step_summary">የጊዜ ማስተካከያ ቁልፎች የሚንቀሳቀሱበት የጊዜ መጠን (በሚሊሰከንድ)</string>
   <string name="morphe_sb_guidelines_title">የማስገቢያ መመሪያዎች</string>
   <string name="morphe_sb_guidelines_summary">መመሪያዎቹ አዳዲስ ሴግመንቶችን ለመፍጠር የሚያስፈልጉ ደንቦችን እና ጠቃሚ ምክሮችን ይይዛሉ</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 ይህ የግል ተጠቃሚ መታወቂያዎን ያካትታል። ይህንን በጥንቃቄ ያጋሩ"</string>
   <string name="morphe_sb_settings_import_successful">ቅንብሮች በተሳካ ሁኔታ ገብተዋል</string>
   <string name="morphe_sb_settings_import_failed">ማስገባት አልተቻለም: %s</string>
+  <string name="morphe_sb_settings_import_partial">"አንዳንድ ቅንብሮች ወደ ውስጥ ሊገቡ አልቻሉም፦
+%s"</string>
   <string name="morphe_sb_settings_export_failed">ለመላክ አልተቻለም: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"የእርስዎ ቅንብሮች የግል SponsorBlock የተጠቃሚ መታወቂያ ይዘውበታል።
 
@@ -163,27 +168,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">የክፍለ-ጊዜውን ምድብ ይምረጡ</string>
   <string name="morphe_sb_new_segment_disabled_category">ዘርፉ በቅንብሮች ውስጥ ተዘግቷል። ለማስገባት ዘርፉን ያብሩ</string>
   <string name="morphe_sb_new_segment_title">አዲስ የSponsorBlock ክፍል</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">%sን እንደ አዲስ ክፍል መጀመሪያ ወይም መጨረሻ ላድርገው?</string>
+  <string name="morphe_sb_new_segment_create">አዲስ ክፍል ፍጠር</string>
+  <string name="morphe_sb_new_segment_rewind">ወደ ኋላ ተመለስ</string>
+  <string name="morphe_sb_new_segment_forward">ወደ ፊት እለፍ</string>
+  <string name="morphe_sb_new_segment_preview">ክፍልን አስቀድሞ ይመልከቱ</string>
   <string name="morphe_sb_new_segment_mark_start">መጀመሪያ</string>
   <string name="morphe_sb_new_segment_mark_end">መጨረሻ</string>
-  <string name="morphe_sb_new_segment_now">አሁን</string>
   <string name="morphe_sb_new_segment_time_start">ክፍሉ የሚጀምርበት ሰዓት</string>
   <string name="morphe_sb_new_segment_time_end">ክፍሉ የሚያበቃበት ሰዓት</string>
-  <string name="morphe_sb_new_segment_confirm_title">ሰዓቶቹ ትክክል ናቸው?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"ክፍሉ ከ
-
-%1$s
-እስከ
-%2$s
-
-(%3$s)
-
-ለማስገባት ዝግጁ ነዎት?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">መጀመሪያው ከማብቂያው በፊት መሆን አለበት</string>
   <string name="morphe_sb_new_segment_mark_locations_first">መጀመሪያ በጊዜው ባር ላይ ቦታ ምልክት ያድርጉ</string>
   <string name="morphe_sb_new_segment_preview_segment_first">ክፍሉን አስቀድመው ይመልከቱ እና በትክክል እንደሚዘለል ያረጋግጡ</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">የክፍሉን ጊዜ በእጅዎ ያርሙ</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">የክፍሉን መጀመሪያ ወይም መጨረሻ ጊዜ ማስተካከል ይፈልጋሉ?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">የተሰጠው ጊዜ ትክክል አይደለም</string>
   <string name="morphe_sb_new_segment_highlight_title">ልዩ ትኩረትን አስገባ</string>
   <string name="morphe_sb_new_segment_highlight_content">"የልዩ ትኩረት ጊዜው ትክክል ነው?

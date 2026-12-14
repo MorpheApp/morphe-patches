@@ -54,7 +54,7 @@ val disableAudioDuckingPatch = patch(
         AudioFocusChangeFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->ignoreAudioFocusChange(I)Z
+                invoke-static { p1 }, $EXTENSION_CLASS->ignoreAudioFocusChange(I)Z
                 move-result v0
                 if-eqz v0, :handle
                 return-void

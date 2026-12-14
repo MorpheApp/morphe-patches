@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock 활성화하기</string>
+  <string name="morphe_sb_enabled_ai_hint">스폰서, 인트로, 아웃트로 및 기타 세그먼트를 자동으로 건너뜁니다</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock은 YouTube 동영상의 성가신 부분을 건너뛰기 위한 크라우드소싱 시스템입니다</string>
-  <string name="morphe_sb_voting_button_title">구간 투표 버튼 표시하기</string>
-  <string name="morphe_sb_voting_button_summary">구간 투표 버튼을 추가합니다</string>
+  <string name="morphe_sb_player_button_title">SponsorBlock 버튼 표시하기</string>
+  <string name="morphe_sb_player_button_summary">동영상 플레이어에 SponsorBlock 구간에 투표하거나 새 구간을 제출할 수 있는 버튼을 추가합니다</string>
   <string name="morphe_sb_square_layout_title">각진 레이아웃 사용하기</string>
   <string name="morphe_sb_square_layout_summary">SponsorBlock 버튼 및 컨트롤에 각진 모서리를 사용합니다</string>
   <string name="morphe_sb_compact_skip_button_title">최소화된 건너뛰기 버튼 표시하기</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">챕터</string>
   <string name="morphe_sb_create_segment_category_title">새 구간 추가하기</string>
-  <string name="morphe_sb_create_new_segment_title">\'새 구간 만들기\' 버튼 표시하기</string>
-  <string name="morphe_sb_create_new_segment_summary">새 SponsorBlock 구간을 제출할 수 있는 버튼을 동영상 플레이어에 추가합니다</string>
   <string name="morphe_sb_create_new_segment_step_summary">시간 조정 버튼의 탐색 이동량을 설정할 수 있습니다 (밀리초)</string>
   <string name="morphe_sb_guidelines_title">제출 가이드라인</string>
   <string name="morphe_sb_guidelines_summary">구간 제출 시의 주의사항에 대한 내용을 포함하고 있습니다</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 여기에는 개인 사용자 ID가 포함되어 있습니다. 이 정보를 공유하려면 주의하세요"</string>
   <string name="morphe_sb_settings_import_successful">설정을 성공적으로 가져왔습니다</string>
   <string name="morphe_sb_settings_import_failed">설정을 가져올 수 없습니다: %s</string>
+  <string name="morphe_sb_settings_import_partial">"일부 설정을 가져올 수 없습니다:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">설정을 내보낼 수 없습니다: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"설정에는 개인적인 SponsorBlock 사용자 아이디가 포함되어 있습니다.
 
@@ -163,27 +168,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">구간 카테고리를 선택하세요</string>
   <string name="morphe_sb_new_segment_disabled_category">이 카테고리는 비활성화되어 있습니다. 제출하려면 설정에서 활성화해야 합니다</string>
   <string name="morphe_sb_new_segment_title">새 SponsorBlock 구간</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">%s을 구간의 시작 또는 끝으로 설정하시겠습니까?</string>
+  <string name="morphe_sb_new_segment_create">새 구간 생성하기</string>
+  <string name="morphe_sb_new_segment_rewind">뒤로 이동</string>
+  <string name="morphe_sb_new_segment_forward">앞으로 이동</string>
+  <string name="morphe_sb_new_segment_preview">구간 미리보기</string>
   <string name="morphe_sb_new_segment_mark_start">시작</string>
   <string name="morphe_sb_new_segment_mark_end">끝</string>
-  <string name="morphe_sb_new_segment_now">현재</string>
   <string name="morphe_sb_new_segment_time_start">구간의 시작</string>
   <string name="morphe_sb_new_segment_time_end">구간의 끝</string>
-  <string name="morphe_sb_new_segment_confirm_title">설정된 구간이 정확합니까?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"선택된 구간이
-
-%1$s
-부터
-%2$s
-
-(%3$s)까지입니다
-
-제출하시겠습니까?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">시작은 끝보다 앞이어야 합니다</string>
   <string name="morphe_sb_new_segment_mark_locations_first">먼저 재생바에서 구간을 표시하세요</string>
   <string name="morphe_sb_new_segment_preview_segment_first">구간 미리 보기 버튼을 탭하여 설정한 구간이 정상적으로 건너뛰기가 되는지 확인하세요</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">직접 시간 구간 편집하기</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">구간의 시작이나 끝을 편집하시겠습니까?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">잘못된 시간 형식입니다</string>
   <string name="morphe_sb_new_segment_highlight_title">하이라이트 제출</string>
   <string name="morphe_sb_new_segment_highlight_content">"하이라이트 구간이 정확한가요?

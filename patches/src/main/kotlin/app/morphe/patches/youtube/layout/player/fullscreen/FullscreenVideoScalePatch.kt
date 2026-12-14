@@ -21,14 +21,13 @@ import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.format.videoFormatPatch
+import app.morphe.util.findInstructionIndicesReversedOrThrow
+import com.android.tools.smali.dexlib2.Opcode
 
 private const val EXTENSION_CLASS_VIDEO_SCALE =
     "Lapp/morphe/extension/youtube/patches/FullscreenVideoScalePatch;"
@@ -39,24 +38,35 @@ private const val EXTENSION_SCALE_BUTTON =
 private const val EXTENSION_ALIGNMENT_BUTTON =
     "Lapp/morphe/extension/youtube/videoplayer/FullscreenVideoAlignmentButton;"
 
-private val fullscreenVideoScaleResourcePatch = patch {
-    dependsOn(
-        settingsPatch,
-        legacyPlayerControlsPatch
-    )
+internal val playerVideoViewPatch = patch {
+    dependsOn(sharedExtensionPatch)
 
     execute {
-        copyPlayerButtonIcons(
-            "fullscreenvideoscalebutton",
-            "morphe_fullscreen_video_scale_fit",
-            "morphe_fullscreen_video_scale_stretch",
-            "morphe_fullscreen_video_scale_zoom",
-            "morphe_fullscreen_video_alignment_top",
-            "morphe_fullscreen_video_alignment_center",
-            "morphe_fullscreen_video_alignment_bottom"
-        )
+        PlayerViewConstructorFingerprint.let {
+            val videoViewField = it.instructionMatches.last().fieldReference
 
-        addLegacyBottomControl("fullscreenvideoscalebutton")
+            it.classDef.apply {
+                addPatchInterface(
+                    EXTENSION_PLAYER_VIEW_INTERFACE,
+                    "patch_getVideoView",
+                    videoViewField
+                )
+            }
+        }
+    }
+}
+
+internal fun hookWatchPlayerViewLayout(extensionClass: String) {
+    YouTubePlayerViewOnLayoutFingerprint.apply {
+        clearMatch()
+        method.apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    "invoke-static { p0 }, $extensionClass->onPlayerViewLayout(Landroid/view/View;)V"
+                )
+            }
+        }
     }
 }
 
@@ -72,14 +82,23 @@ val fullscreenVideoScalePatch = patch(
         playerTypeHookPatch,
         playerOverlayButtonsSettingsPatch,
         playerOverlayButtonsHookPatch,
-        legacyPlayerControlsPatch,
         videoFormatPatch,
-        fullscreenVideoScaleResourcePatch
+        playerVideoViewPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        copyPlayerButtonIcons(
+            "fullscreenvideoscalebutton",
+            "morphe_fullscreen_video_scale_fit",
+            "morphe_fullscreen_video_scale_stretch",
+            "morphe_fullscreen_video_scale_zoom",
+            "morphe_fullscreen_video_alignment_top",
+            "morphe_fullscreen_video_alignment_center",
+            "morphe_fullscreen_video_alignment_bottom"
+        )
+
         PreferenceScreen.VIDEO_PICTURE.addPreferences(
             ListPreference("morphe_fullscreen_video_scale"),
             ListPreference("morphe_fullscreen_video_alignment")
@@ -95,7 +114,6 @@ val fullscreenVideoScalePatch = patch(
 
         listOf(EXTENSION_SCALE_BUTTON, EXTENSION_ALIGNMENT_BUTTON).forEach { button ->
             addPlayerBottomButton(button)
-            initializeLegacyBottomControl(button)
         }
 
         hookAdaptiveFormat("$EXTENSION_CLASS_VIDEO_SCALE->setVideoAspectRatio")
@@ -108,24 +126,6 @@ val fullscreenVideoScalePatch = patch(
             )
         }
 
-        PlayerViewConstructorFingerprint.let {
-            val videoViewField = it.instructionMatches.last().fieldReference
-
-            it.classDef.apply {
-                addPatchInterface(
-                    EXTENSION_PLAYER_VIEW_INTERFACE,
-                    "patch_getVideoView",
-                    videoViewField
-                )
-            }
-        }
-
-        YouTubePlayerViewOnLayoutFingerprint.let {
-            it.method.addInstructionsAtControlFlowLabel(
-                it.instructionMatches.first().index,
-                "invoke-static { p0 }, $EXTENSION_CLASS_VIDEO_SCALE->" +
-                        "onPlayerViewLayout(Landroid/view/View;)V"
-            )
-        }
+        hookWatchPlayerViewLayout(EXTENSION_CLASS_VIDEO_SCALE)
     }
 }

@@ -47,6 +47,8 @@ message ElementModel {
     VideoActionBarModel videoActionBarModel = 389155117;
     // Channel bar of the watch page, in its own row above the action bar (compact_channel_bar.e).
     CompactChannelBarModel compactChannelBarModel = 391108665;
+    // Fullscreen quick action buttons (quick_actions.e).
+    QuickActionsModel quickActionsModel = 386137609;
     // Header of the shelves, such as the Shorts shelf (shelf_header.e).
     ShelfHeaderModel shelfHeaderModel = 229393850;
     // Horizontal shelf of videos, with its header (horizontal_shelf.e).
@@ -264,6 +266,52 @@ message LockupViewModelHolder {
     ThumbnailBottomOverlayViewModel thumbnailBottomOverlayViewModel = 1214;
     // Model of compactify_video_action_bar.e.
     VideoActionBarViewModel videoActionBarViewModel = 2185;
+    // Model of reel_player_overlay.e, the buttons and texts over a Short of the Shorts player.
+    ReelPlayerOverlayViewModel reelPlayerOverlayViewModel = 2041;
+    // Standalone Shorts models used on older YouTube versions instead of reel_player_overlay.e.
+    ReelActionBarViewModel reelActionBarViewModel = 1092;
+    ReelMetapanelViewModel reelMetapanelViewModel = 1198;
+}
+
+message ReelPlayerOverlayViewModel {
+    ReelMetapanel metapanel = 1;
+    ReelActionBar actionBar = 3;
+    // Key of the visibility of the overlay, such as reel_content_visibility_trigger_condition:<video ID of the Short>.
+    string contentVisibilityTriggerConditionIdentifier = 5;
+}
+
+message ReelMetapanel {
+    ReelMetapanelViewModel reelMetapanelViewModel = 1198;
+}
+
+message ReelMetapanelViewModel {
+    repeated ReelMetapanelItem metadataItems = 1;
+}
+
+message ReelMetapanelItem {
+    ReelChannelBarViewModel reelChannelBarViewModel = 1213;
+}
+
+message ReelChannelBarViewModel {
+    SubscribeButtonViewModelHolder subscribeButton = 3;
+}
+
+message QuickActionsModel {
+    repeated QuickActionButton quickActionButtons = 10;
+}
+
+message QuickActionButton {
+    VideoActionBarItemContent button = 15;
+}
+
+message ReelActionBar {
+    ReelActionBarViewModel reelActionBarViewModel = 1092;
+}
+
+// Buttons beside a Short, such as the like and the Save buttons.
+message ReelActionBarViewModel {
+    // The buttons have the fields of the buttons of the action bar of the watch page.
+    repeated VideoActionBarItemContent buttons = 1;
 }
 
 message CompactChannelBarModel {
@@ -292,7 +340,13 @@ message SubscribeButtonViewModelHolder {
 }
 
 message SubscribeButtonViewModel {
+    SubscribeButtonContent subscribeButtonContent = 1;
     string stateEntityStoreKey = 3;
+    bool isSignedOut = 13;
+}
+
+message SubscribeButtonContent {
+    InnertubeCommandHolder onTapCommand = 5;
 }
 
 message ChannelBarHeaderViewModelHolder {
@@ -300,6 +354,8 @@ message ChannelBarHeaderViewModelHolder {
 }
 
 message ChannelBarHeaderViewModel {
+    // Avatar of the channel, with the live ring if the channel is live.
+    LockupImage avatar = 3;
     int32 style = 5;
 }
 
@@ -344,6 +400,8 @@ message VideoActionBarItemContent {
     DislikeButtonViewModel dislikeButton = 484590786;
     AddToPlaylistButtonViewModel saveButton = 484598023;
     ButtonViewModel button = 461054335;
+    // Such as the Save button of a Short loaded without the account.
+    ToggleButtonViewModel toggleButton = 479644279;
     VideoActionBarOverflow overflow = 37098; // Minimal layout.
     VideoActionBarDownloadButton downloadButton = 33561776;
     optional bytes accountLinkButton = 492031756;
@@ -509,7 +567,13 @@ message LockupImage {
 message DecoratedAvatarViewModel {
     AvatarViewModelHolder avatar = 1;
     string a11yLabel = 6;
+    // Only the avatar of a live channel has it, with the live ring.
+    AvatarLiveData liveData = 16;
     RendererContext rendererContext = 997;
+}
+
+message AvatarLiveData {
+    string liveBadgeText = 3;
 }
 
 message AvatarViewModelHolder {
@@ -604,6 +668,7 @@ message ToggleButtonViewModel {
     ButtonViewModelHolder defaultButtonViewModel = 1;
     ButtonViewModelHolder toggledButtonViewModel = 2;
     string identifier = 4;
+    bool isTogglingDisabled = 7;
 }
 
 message LikeButtonViewModel {
@@ -644,14 +709,27 @@ message SerialCommand {
 message InnertubeCommand {
     BrowseEndpoint browseEndpoint = 48687626;
     WatchEndpoint watchEndpoint = 48687757;
+    // Opens a video in the Shorts player, such as the live video of the live ring of some channels.
+    ReelWatchEndpoint reelWatchEndpoint = 139608561;
     LikeEndpoint likeEndpoint = 63158558;
     OpenPopupAction openPopupAction = 98150882;
     SignInEndpoint signInEndpoint = 49706687;
     // Opens the Save to playlist panel of the video.
     AddToPlaylistEndpoint addToPlaylistEndpoint = 69487224;
+    // Subscribes to a channel (wrapped inside signInEndpoint.nextEndpoint when loaded signed out).
+    optional bytes subscribeEndpoint = 68997349;
+    // Opens a panel of the video, such as the comments of the comment button of the cards sent by YouTube.
+    ShowEngagementPanelEndpoint showEngagementPanelEndpoint = 138681778;
+}
+
+message ShowEngagementPanelEndpoint {
 }
 
 message WatchEndpoint {
+    string videoId = 1;
+}
+
+message ReelWatchEndpoint {
     string videoId = 1;
 }
 
@@ -673,6 +751,8 @@ message OpenPopupAction {
 
 message BrowseEndpoint {
     string browseId = 2;
+    // Tab of the channel to open, such as the live tab of the live ring of some channels.
+    string params = 3;
 }
 
 message LikeEndpoint {

@@ -32,6 +32,17 @@ public class LyricsViewSupportTest {
     }
 
     @Test
+    public void currentTextSizeUsesFullscreenOnlyWhenSeparate() {
+        Settings.LYRICS_TEXT_SIZE.save(24);
+        Settings.LYRICS_FULLSCREEN_TEXT_SIZE.save(32);
+        Settings.LYRICS_TEXT_COLOR_SEPARATE.save(false);
+        assertEquals(24, LyricsViewSupport.currentTextSizeSp(true));
+        Settings.LYRICS_TEXT_COLOR_SEPARATE.save(true);
+        assertEquals(24, LyricsViewSupport.currentTextSizeSp(false));
+        assertEquals(32, LyricsViewSupport.currentTextSizeSp(true));
+    }
+
+    @Test
     public void readingSpansInheritMainWordGroups() {
         List<WordTiming> main = List.of(
                 new WordTiming(0, 3, 0L, 300L, "a", false, null, false, 0),
@@ -285,5 +296,32 @@ public class LyricsViewSupportTest {
         assertEquals(1350, LyricsViewSupport.clampScrollTargetY(1350, 1800, 3000, 200));
         assertEquals(1100, LyricsViewSupport.clampScrollTargetY(1350, 1800, 3000, -100));
         assertEquals(420, LyricsViewSupport.clampScrollTargetY(420, 0, 3000, 0));
+    }
+
+    @Test
+    public void karaokeCompletedAndDeactivatingLineStaysDimmedInsteadOfFlashingFullAlpha() {
+        // Deactivating after last word: lookCurAlpha starts at 1.0f, while lookCurUnsungAlpha
+        // stays dimmed at ~0.36f. Karaoke must keep using lookCurUnsungAlpha so the previous
+        // line does not flash bright white on line change.
+        boolean karaokeDeactivatingDim = LyricsViewSupport.shouldDimBaseForWordSweep(
+                0x5CFFFFFF, true, true, true, false, true, true);
+        assertTrue(karaokeDeactivatingDim);
+        assertEquals(0.36f, LyricsViewSupport.resolveUnsungMainAlpha(
+                true, karaokeDeactivatingDim, 0.36f, 1.0f, true, 1.0f, 1.0f), 0.001f);
+
+        // Active line waiting after final word also stays dimmed in Karaoke.
+        assertTrue(LyricsViewSupport.shouldDimBaseForWordSweep(
+                0x5CFFFFFF, true, true, true, true, false, true));
+
+        // Uninitialized fallback stays at UNSUNG_ALPHA in Karaoke even when allSung is set.
+        assertEquals(LyricsColors.UNSUNG_ALPHA, LyricsViewSupport.resolveUnsungMainAlpha(
+                false, true, 0.36f, 1.0f, true, 1.0f, 1.0f), 0.001f);
+
+        // Smooth/Sharp/Character completed lines already ended lit, so they fade from lookCurAlpha.
+        boolean smoothDeactivatingDim = LyricsViewSupport.shouldDimBaseForWordSweep(
+                0x5CFFFFFF, true, true, true, false, true, false);
+        assertFalse(smoothDeactivatingDim);
+        assertEquals(1.0f, LyricsViewSupport.resolveUnsungMainAlpha(
+                true, smoothDeactivatingDim, 0.36f, 1.0f, false, 1.0f, 1.0f), 0.001f);
     }
 }

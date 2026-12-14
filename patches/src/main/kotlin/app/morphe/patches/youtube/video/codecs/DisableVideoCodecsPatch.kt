@@ -80,7 +80,7 @@ val disableVideoCodecsPatch = patch(
 
             replaceInstruction(
                 index,
-                "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->" +
+                "invoke-static { v$register }, $EXTENSION_CLASS->" +
                         $$"overrideSupportedHdrTypes(Landroid/view/Display$HdrCapabilities;)[I"
             )
         }

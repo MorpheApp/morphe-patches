@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
 import android.content.Context;
 import android.preference.Preference;
@@ -28,9 +30,9 @@ public final class BackupPreference extends Preference {
         AbstractPreferenceFragment fragment = AbstractPreferenceFragment.instance.get();
         if (fragment == null || !fragment.isAdded()) return;
         TrackerService service = TrackerService.get(getContext());
-        NativeSheet sheet = new NativeSheet(getContext(), "morphe_series_tracker_backup_title");
-        sheet.message("morphe_series_tracker_backup_explanation");
-        sheet.action("morphe_series_tracker_backup_restore", () -> {
+        NativeSheet sheet = new NativeSheet(getContext(), str("morphe_series_tracker_backup_title"));
+        sheet.message(str("morphe_series_tracker_backup_explanation"));
+        sheet.action(str("morphe_series_tracker_backup_restore"), () -> {
             sheet.dialog.dismiss();
             fragment.importTextActivity(text -> service.previewBackup(text,
                     (data, count) -> {
@@ -38,7 +40,7 @@ public final class BackupPreference extends Preference {
                     },
                     BackupPreference::toast));
         }, false);
-        sheet.action("morphe_series_tracker_backup_save", () -> {
+        sheet.action(str("morphe_series_tracker_backup_save"), () -> {
             sheet.dialog.dismiss();
             service.exportBackup(text -> {
                 if (!isShowing(fragment)) return;
@@ -55,16 +57,16 @@ public final class BackupPreference extends Preference {
 
     private static void confirmRestore(
             Activity activity, TrackerService service, LibraryBackup.Data data, int count) {
-        NativeSheet sheet = new NativeSheet(activity, "morphe_series_tracker_backup_restore");
-        sheet.message(UiText.format("morphe_series_tracker_backup_preview",
+        NativeSheet sheet = new NativeSheet(activity, str("morphe_series_tracker_backup_restore"));
+        sheet.message(str("morphe_series_tracker_backup_preview",
                 count, data.series().size() - count));
-        sheet.action("morphe_cancel", sheet.dialog::dismiss, false);
+        sheet.action(str("morphe_cancel"), sheet.dialog::dismiss, false);
         if (count > 0) {
-            sheet.action("morphe_series_tracker_backup_restore", () -> {
+            sheet.action(str("morphe_series_tracker_backup_restore"), () -> {
                 sheet.dialog.dismiss();
                 service.restoreBackup(data,
                         added -> Utils.showSnackbarLong(
-                                UiText.format("morphe_series_tracker_backup_restored", added)),
+                                str("morphe_series_tracker_backup_restored", added)),
                         BackupPreference::toast);
             }, true);
         }
@@ -76,6 +78,6 @@ public final class BackupPreference extends Preference {
     }
 
     private static void toast(String key) {
-        Utils.showSnackbarLong(UiText.get(key));
+        Utils.showSnackbarLong(str(key));
     }
 }

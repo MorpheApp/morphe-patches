@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Aktivera SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Hoppa automatiskt över sponsorer, intron, outron och andra segment</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock är ett crowdsourcing-baserat system för att hoppa över irriterande delar av YouTube-videor</string>
-  <string name="morphe_sb_voting_button_title">Visa röstningsknapp</string>
-  <string name="morphe_sb_voting_button_summary">Lägger till en knapp för att uppåtrösta eller nedåtrösta segment</string>
+  <string name="morphe_sb_player_button_title">Visa SponsorBlock-knapp</string>
+  <string name="morphe_sb_player_button_summary">Lägger till en knapp i videospelaren för att rösta på SponsorBlock-segment eller skicka in nya</string>
   <string name="morphe_sb_square_layout_title">Använd fyrkantig layout</string>
   <string name="morphe_sb_square_layout_summary">Använder fyrkantiga hörn för SponsorBlock-knappar och -kontroller</string>
   <string name="morphe_sb_compact_skip_button_title">Använd kompakt överhoppningsknapp</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Kapitel</string>
   <string name="morphe_sb_create_segment_category_title">Skapa nya segment</string>
-  <string name="morphe_sb_create_new_segment_title">Visa knappen Skapa nytt segment</string>
-  <string name="morphe_sb_create_new_segment_summary">Lägger till en knapp i videospelaren som låter dig skicka in SponsorBlock-segment</string>
   <string name="morphe_sb_create_new_segment_step_summary">Steglängden för tidsjusteringsknapparna (i millisekunder)</string>
   <string name="morphe_sb_guidelines_title">Riktlinjer för att skicka in bidrag</string>
   <string name="morphe_sb_guidelines_summary">Riktlinjerna innehåller regler och tips för att skapa nya segment</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 Detta inkluderar ditt privata användar-id. Se till att dela detta klokt"</string>
   <string name="morphe_sb_settings_import_successful">Inställningar har importerats</string>
   <string name="morphe_sb_settings_import_failed">Det gick inte att importera: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Vissa inställningar kunde inte importeras:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Det gick inte att exportera: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Dina inställningar innehåller ett privat användar-id för SponsorBlock.
 
@@ -163,27 +168,17 @@ Det finns redan"</string>
   <string name="morphe_sb_new_segment_choose_category">Välj kategorin för segmentet</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategorin är inaktiverad i inställningarna. Aktivera kategorin för att skicka</string>
   <string name="morphe_sb_new_segment_title">Nytt SponsorBlock-segment</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Ange %s som starten eller slutet av ett nytt segment?</string>
+  <string name="morphe_sb_new_segment_create">Skapa nytt segment</string>
+  <string name="morphe_sb_new_segment_rewind">Stega bakåt</string>
+  <string name="morphe_sb_new_segment_forward">Stega framåt</string>
+  <string name="morphe_sb_new_segment_preview">Förhandsgranska segment</string>
   <string name="morphe_sb_new_segment_mark_start">Start</string>
   <string name="morphe_sb_new_segment_mark_end">Slut</string>
-  <string name="morphe_sb_new_segment_now">Nu</string>
   <string name="morphe_sb_new_segment_time_start">Tiden segmentet börjar vid</string>
   <string name="morphe_sb_new_segment_time_end">Tiden segmentet slutar vid</string>
-  <string name="morphe_sb_new_segment_confirm_title">Är tiderna korrekta?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Segmentet är från
-
-%1$s
-till
-%2$s
-
-(%3$s)
-
-Redo att skicka in?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Starten måste infalla före slutet</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Markera först en plats på tidsreglaget</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Förhandsgranska segmentet och se till att det hoppar över smidigt</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Redigera tid för segment manuellt</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Vill du ändra tidpunkten för starten eller slutet av segmentet?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Ogiltig tid angiven</string>
   <string name="morphe_sb_new_segment_highlight_title">Skicka in höjdpunkt</string>
   <string name="morphe_sb_new_segment_highlight_content">"Är tiden för höjdpunkten korrekt?

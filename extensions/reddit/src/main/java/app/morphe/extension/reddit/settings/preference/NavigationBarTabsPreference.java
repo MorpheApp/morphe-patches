@@ -24,7 +24,6 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -162,7 +161,6 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                 })
                 .build();
 
-
         TextView messageView = new TextView(context);
         messageView.setText(str(NavigationProfileButtonPatch.isPatchIncluded()
                 ? "morphe_navigation_bar_tabs_dialog_summary_profile"
@@ -175,12 +173,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         messageParams.bottomMargin = Dim.dp12;
         customDialog.addContent(messageView, messageParams);
 
-        ScrollView scrollView = new ScrollView(context);
-        scrollView.setVerticalScrollBarEnabled(false);
-        scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        scrollView.addView(editor.content);
-        customDialog.addContent(scrollView,
-                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
+        customDialog.addScrollableContent(editor.content);
 
         customDialog.show();
     }
@@ -289,12 +282,22 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             return HideNavigationButtonsPatch.getMaxVisibleTabs(searchInBar);
         }
 
+        private int countVisibleForLimit() {
+            int count = 0;
+            for (int i = 0, n = visibleContainer.getChildCount(); i < n; i++) {
+                if (!NavigationShortcuts.AUTO_SCROLL_ID.equals(visibleContainer.getChildAt(i).getTag())) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
         void updateEditorState() {
             removedHeading.setVisibility(
                     removedContainer.getChildCount() == 0 ? View.GONE : View.VISIBLE);
 
             int max = currentMaxVisibleTabs();
-            boolean full = visibleContainer.getChildCount() >= max;
+            boolean full = countVisibleForLimit() >= max;
             for (View plusButton : plusButtons) {
                 plusButton.setEnabled(!full);
                 plusButton.setClickable(!full);
@@ -362,7 +365,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             }
             row.addView(label, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
 
-            if (!HideNavigationButtonsPatch.isUnremovable(tabName)) {
+            if (HideNavigationButtonsPatch.isRemovable(tabName)) {
                 View minusButton = createActionButton(
                         context, minusIconId, "−", textColor, str("morphe_settings_remove"));
                 minusButton.setOnClickListener(v -> {
@@ -400,7 +403,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             Runnable addBack = () -> {
                 // The row may already be added back while the shortcut dialog was open.
                 if (row.getParent() != removedContainer
-                        || visibleContainer.getChildCount() >= currentMaxVisibleTabs()) {
+                        || countVisibleForLimit() >= currentMaxVisibleTabs()) {
                     return;
                 }
                 plusButtons.remove(plusButton);

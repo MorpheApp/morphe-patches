@@ -23,6 +23,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableWrapper;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.NinePatchDrawable;
 import android.graphics.drawable.ShapeDrawable;
@@ -32,10 +33,13 @@ import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.AbsListView;
+import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.ListPopupWindow;
 import android.widget.PopupWindow;
 
@@ -394,6 +398,8 @@ public final class GlassMenusPatch {
                 View view = queue.remove();
                 if (view.getBackground() instanceof ShapeDrawable shape
                         && Color.alpha(shape.getPaint().getColor()) == 255) {
+                    // The panel has no size yet, and a drawable without one does not tell its corner radius.
+                    shape.setBounds(0, 0, Dim.getScreenWidth(), Dim.getScreenWidth());
                     GlassSurface.apply(view, CORNERS_AUTO);
                     return;
                 }
@@ -447,7 +453,9 @@ public final class GlassMenusPatch {
     }
 
     private static boolean isSimilarOpaqueColor(@ColorInt int color, @ColorInt int other) {
-        return isOpaque(color)
+        // The app has a translucent white or black as a menu color, which is not the color of an opaque white
+        // or black button.
+        return isOpaque(color) && isOpaque(other)
                 && Math.abs(Color.red(color) - Color.red(other)) <= COLOR_TOLERANCE
                 && Math.abs(Color.green(color) - Color.green(other)) <= COLOR_TOLERANCE
                 && Math.abs(Color.blue(color) - Color.blue(other)) <= COLOR_TOLERANCE;
@@ -678,7 +686,16 @@ public final class GlassMenusPatch {
          */
         private void setBackgroundLayers() {
             List<Drawable> drawables = new ArrayList<>(3);
-            if (blur != null) drawables.add(blur);
+            if (blur != null) {
+                // The blur draws a render node, which only a canvas with hardware acceleration can draw, so it is
+                // left out of a picture of the menu drawn without it, such as the snapshot of a closing menu.
+                drawables.add(new DrawableWrapper(blur) {
+                    @Override
+                    public void draw(@NonNull Canvas canvas) {
+                        if (canvas.isHardwareAccelerated()) super.draw(canvas);
+                    }
+                });
+            }
             drawables.add(appBackdrop);
             drawables.add(tint);
             layers = new LayerDrawable(drawables.toArray(new Drawable[0]));
@@ -721,7 +738,22 @@ public final class GlassMenusPatch {
                 if (fillBounds.isEmpty()) continue;
                 host.getLocationInWindow(hostLocation);
                 fillBounds.offset(hostLocation[0] - viewLocation[0], hostLocation[1] - viewLocation[1]);
-                if (!fillBounds.intersect(0, 0, width, height)) continue;
+
+                // Only the part of the fill that is drawn is the panel. A list clips the fills that scroll out of it,
+                // such as the fill of the list of the qualities, which is taller than the sheet in landscape.
+                boolean drawn = true;
+                ViewParent parent = host.getParent();
+                while (drawn && parent instanceof ViewGroup group && group != view) {
+                    if (group.getClipChildren()) {
+                        group.getLocationInWindow(hostLocation);
+                        final int groupLeft = hostLocation[0] - viewLocation[0];
+                        final int groupTop = hostLocation[1] - viewLocation[1];
+                        drawn = fillBounds.intersect(groupLeft, groupTop,
+                                groupLeft + group.getWidth(), groupTop + group.getHeight());
+                    }
+                    parent = group.getParent();
+                }
+                if (!drawn || !fillBounds.intersect(0, 0, width, height)) continue;
 
                 panel.union(fillBounds);
                 final long area = (long) fillBounds.width() * fillBounds.height();
@@ -859,14 +891,23 @@ public final class GlassMenusPatch {
                     // A frame with the shadow of the menu. The shadow is drawn under the whole menu,
                     // so it would darken the glass.
                     hide(background);
-                } else if (background != null && child.getWidth() >= minWidth) {
-                    // Only fills of the menu, not small views such as buttons or a progress circle.
+                } else if (background != null && child.getWidth() >= minWidth
+                        && (anyColor || !isPushButton(child))) {
+                    // Only fills of the menu, not small views such as a progress circle.
                     if (hideIfMenuColor(background) && findPanel) {
                         panelFills.put(background, child);
                     }
                 }
                 removeMenuBackgrounds(child);
             }
+        }
+
+        /**
+         * A button can be as wide as the menu, and its color can be close to the color of the menu.
+         * Checkable rows, such as a radio button, are also a {@link Button}, but their background is the menu.
+         */
+        private static boolean isPushButton(View view) {
+            return view instanceof Button && !(view instanceof CompoundButton);
         }
 
         /**

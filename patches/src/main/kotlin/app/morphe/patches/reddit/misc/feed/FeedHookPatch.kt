@@ -7,6 +7,7 @@
 
 package app.morphe.patches.reddit.misc.feed
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -25,6 +26,8 @@ private const val FEED_CONTEXT_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/FeedHookPatch$FeedContext;"
 private const val VISIBILITY_FLOW_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/FeedHookPatch$VisibilityFlow;"
+private const val SCROLLABLE_STATE_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/FeedHookPatch$ScrollableState;"
 
 /**
  * Compose LazyListState type of the list feed.
@@ -111,12 +114,24 @@ internal val feedHookPatch = patch {
                 addInstructions(
                     index + 1,
                     """
-                        move-object/from16 t0, p1
-                        move-object/from16 t1, v$stateRegister
-                        invoke-static { t0, t1 }, $EXTENSION_CLASS->onGridFeed(${FEED_CONTEXT_INTERFACE}Ljava/lang/Object;)V
+                        invoke-static { p1, v$stateRegister }, $EXTENSION_CLASS->onGridFeed(${FEED_CONTEXT_INTERFACE}Ljava/lang/Object;)V
                     """
                 )
             }
+        }
+
+        listOf(listFeedStateType, gridFeedStateType).forEach { stateType ->
+            val dispatchRawDelta = Fingerprint(
+                definingClass = stateType,
+                returnType = "F",
+                parameters = listOf("F")
+            ).method
+
+            mutableClassDefBy(stateType).addPatchInterface(
+                SCROLLABLE_STATE_INTERFACE,
+                "patch_dispatchRawDelta",
+                dispatchRawDelta
+            )
         }
 
         // endregion

@@ -20,7 +20,7 @@ import org.junit.Test;
 /** Unit tests for the static helper methods of {@link GeniusProvider}: languageCode, isSong, primaryArtistName, lineOf, isSectionHeader, lyricsText. */
 public class GeniusProviderStaticTest {
 
-    // ── languageCode ──
+    // -- languageCode --
 
     @Test
     public void languageCodeMapsKnownName() {
@@ -67,10 +67,10 @@ public class GeniusProviderStaticTest {
         assertEquals("zh", GeniusProvider.languageCode("  simplified chinese  "));
     }
 
-    // ── isSong ──
+    // -- isSong --
 
     @Test
-    public void isSongEmptyType() throws JSONException {
+    public void isSongEmptyType() {
         JSONObject hit = new JSONObject();
         assertTrue(GeniusProvider.isSong(hit));
     }
@@ -100,7 +100,7 @@ public class GeniusProviderStaticTest {
         assertFalse(GeniusProvider.isSong(hit));
     }
 
-    // ── primaryArtistName ──
+    // -- primaryArtistName --
 
     @Test
     public void primaryArtistNameExtracts() throws JSONException {
@@ -109,7 +109,7 @@ public class GeniusProviderStaticTest {
     }
 
     @Test
-    public void primaryArtistNameMissingReturnsEmpty() throws JSONException {
+    public void primaryArtistNameMissingReturnsEmpty() {
         JSONObject hit = new JSONObject();
         assertEquals("", GeniusProvider.primaryArtistName(hit));
     }
@@ -120,7 +120,7 @@ public class GeniusProviderStaticTest {
         assertEquals("", GeniusProvider.primaryArtistName(hit));
     }
 
-    // ── lineOf ──
+    // -- lineOf --
 
     @Test
     public void lineOfValidIndex() {
@@ -152,7 +152,7 @@ public class GeniusProviderStaticTest {
         assertEquals(-1, GeniusProvider.lineOf(1, slots, 3));
     }
 
-    // ── isSectionHeader ──
+    // -- isSectionHeader --
 
     @Test
     public void isSectionHeaderBracketFormat() {
@@ -186,7 +186,7 @@ public class GeniusProviderStaticTest {
         assertFalse(GeniusProvider.isSectionHeader("Chorus]"));
     }
 
-    // ── lyricsText ──
+    // -- lyricsText --
 
     @Test
     public void lyricsTextNullReturnsNull() {

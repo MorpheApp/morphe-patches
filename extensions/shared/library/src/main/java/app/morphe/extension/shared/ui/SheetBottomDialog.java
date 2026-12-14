@@ -23,11 +23,11 @@ import android.animation.AnimatorListenerAdapter;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
+import android.graphics.ColorFilter;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.Typeface;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RoundRectShape;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
@@ -36,6 +36,7 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ScrollView;
@@ -43,11 +44,11 @@ import android.widget.Scroller;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.function.IntConsumer;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
@@ -62,18 +63,27 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 public class SheetBottomDialog {
 
     /**
+     * Duration of the slide in and out of every sheet, in milliseconds.
+     */
+    public static final int ANIMATION_DURATION = 250;
+
+    /**
+     * Corner radius of sheets in dp, the same as the sheets of YouTube and YouTube Music.
+     */
+    private static final int CORNER_RADIUS_DP = 12;
+
+    /**
      * Creates a {@link SlideDialog} that slides up from the bottom of the screen with a specified content view.
      * The dialog supports drag-to-dismiss functionality, allowing the user to drag it downward to close it,
      * with proper handling of nested scrolling for scrollable content (e.g., {@link ListView}).
      * It includes side margins, a top spacer for drag interaction, and can be dismissed by touching outside.
      *
-     * @param context           The context used to create the dialog.
-     * @param contentView       The {@link View} to be displayed inside the dialog, such as a {@link LinearLayout}
-     *                          containing a {@link ListView}, buttons, or other UI elements.
-     * @param animationDuration The duration of the slide-in and slide-out animations in milliseconds.
+     * @param context     The context used to create the dialog.
+     * @param contentView The {@link View} to be displayed inside the dialog, such as a {@link LinearLayout}
+     *                    containing a {@link ListView}, buttons, or other UI elements.
      * @return A configured {@link SlideDialog} instance ready to be shown.
      */
-    public static SlideDialog createSlideDialog(@NonNull Context context, @NonNull View contentView, int animationDuration) {
+    public static SlideDialog createSlideDialog(Context context, View contentView) {
         SlideDialog dialog = new SlideDialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setCancelable(true);
@@ -83,9 +93,8 @@ public class SheetBottomDialog {
         wrapperLayout.setOrientation(LinearLayout.VERTICAL);
 
         // Drag container.
-        DraggableLinearLayout dragContainer = new DraggableLinearLayout(context, animationDuration);
+        DraggableLinearLayout dragContainer = new DraggableLinearLayout(context, dialog);
         dragContainer.setOrientation(LinearLayout.VERTICAL);
-        dragContainer.dialog = dialog;
 
         // Top spacer - drag handle and tap-to-dismiss area above the sheet content.
         View spacer = new View(context);
@@ -100,6 +109,7 @@ public class SheetBottomDialog {
         dragContainer.addView(contentView);
 
         wrapperLayout.addView(dragContainer);
+        LanguageDirection.apply(wrapperLayout);
         dialog.setContentView(wrapperLayout);
 
         Window window = dialog.getWindow();
@@ -109,67 +119,77 @@ public class SheetBottomDialog {
         }
 
         dialog.animView = dragContainer;
-        dialog.duration = animationDuration;
 
         return dialog;
     }
 
     /**
-     * Creates a {@link DraggableLinearLayout} with a rounded background and a centered handle bar,
-     * styled for use as the main layout in a {@link SlideDialog}. The layout has vertical orientation,
-     * includes padding, and supports drag-to-dismiss functionality with proper handling of nested scrolling
-     * for scrollable content (e.g., {@link ListView}) or clickable elements (e.g., buttons, {@link android.widget.SeekBar}).
-     *
-     * @param context         The context used to create the layout.
-     * @param backgroundColor The background color for the layout as an {@link Integer}, or null to use
-     *                        the default dialog background color.
-     * @return A configured {@link DraggableLinearLayout} with a handle bar and styled background.
+     * Creates the panel of a sheet, with a rounded background and a centered handle bar,
+     * to show with {@link #createSlideDialog}.
      */
-    public static DraggableLinearLayout createMainLayout(@NonNull Context context, @Nullable Integer backgroundColor) {
-        DraggableLinearLayout mainLayout = new DraggableLinearLayout(context);
+    public static LinearLayout createMainLayout(Context context) {
+        LinearLayout mainLayout = new LinearLayout(context) {
+            // Keeps a touch on an empty area, so the drag container around it can intercept the drag.
+            @SuppressLint("ClickableViewAccessibility")
+            @Override
+            public boolean onTouchEvent(MotionEvent event) {
+                return true;
+            }
+        };
         mainLayout.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         layoutParams.setMargins(Dim.dp8, 0, Dim.dp8, Dim.dp8);
         mainLayout.setLayoutParams(layoutParams);
 
-        ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
-                Dim.roundedCorners(12), null, null));
-        int color = (backgroundColor != null) ? backgroundColor : ThemeUtils.getDialogBackgroundColor();
-        background.getPaint().setColor(color);
-        mainLayout.setBackground(background);
-
-        // Add handle bar.
-        LinearLayout handleContainer = new LinearLayout(context);
-        LinearLayout.LayoutParams containerParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        containerParams.setMargins(0, Dim.dp8, 0, 0);
-        handleContainer.setLayoutParams(containerParams);
-        handleContainer.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
-        View handleBar = new View(context);
-        ShapeDrawable handleBackground = CustomDialog.createRoundedBackground(4,
-                Utils.adjustColorBrightness(color, 0.9f, 1.25f));
-        LinearLayout.LayoutParams handleParams = new LinearLayout.LayoutParams(Dim.dp40, Dim.dp4);
-        handleBar.setLayoutParams(handleParams);
-        handleBar.setBackground(handleBackground);
-
-        handleContainer.addView(handleBar);
-        mainLayout.addView(handleContainer);
+        final int color = ThemeUtils.getDialogBackgroundColor();
+        mainLayout.setBackground(CustomDialog.createRoundedBackground(CORNER_RADIUS_DP, color));
+        // Keeps the touch ripple of the last row inside the rounded corners.
+        mainLayout.setClipToOutline(true);
+        mainLayout.addView(createHandleBar(context, color));
 
         return mainLayout;
     }
 
     /**
-     * Share of the screen height a scrollable dialog content takes up at most.
+     * Creates the panel of a sheet like {@link #createMainLayout(Context)}, with a title
+     * and with margins around the content.
      */
-    public static final int DEFAULT_MAX_HEIGHT_PERCENT = 75;
+    public static LinearLayout createMainLayout(Context context, CharSequence title) {
+        LinearLayout mainLayout = createMainLayout(context);
+        setContentPadding(mainLayout);
+        mainLayout.addView(createTitle(context, title));
+        return mainLayout;
+    }
 
     /**
-     * @see #createCappedScrollView(Context, int)
+     * Creates the centered bar at the top of a sheet that shows it can be dragged.
+     *
+     * @param backgroundColor The background color of the sheet.
      */
-    public static ScrollView createCappedScrollView(@NonNull Context context) {
-        return createCappedScrollView(context, DEFAULT_MAX_HEIGHT_PERCENT);
+    public static View createHandleBar(Context context, int backgroundColor) {
+        View handleBar = new View(context);
+        handleBar.setBackground(CustomDialog.createRoundedBackground(4,
+                Utils.adjustColorBrightness(backgroundColor, 0.9f, 1.25f)));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(Dim.dp40, Dim.dp4);
+        params.gravity = Gravity.CENTER_HORIZONTAL;
+        params.topMargin = Dim.dp8;
+        handleBar.setLayoutParams(params);
+        return handleBar;
     }
+
+    /**
+     * Pads a layout of {@link #createMainLayout} for content with margins, such as a title and text,
+     * rather than rows that span the whole width.
+     */
+    public static void setContentPadding(View mainLayout) {
+        mainLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+    }
+
+    /**
+     * Share of the screen height a scrollable dialog content takes up at most.
+     */
+    private static final int DEFAULT_MAX_HEIGHT_PERCENT = 75;
 
     /**
      * Creates a {@link ScrollView} that never grows past a share of the screen, so that a long
@@ -179,7 +199,7 @@ public class SheetBottomDialog {
      * @param maxHeightPercent Share of the screen height the content may take up. Pass one only
      *                         when this dialog has a reason to differ from the default.
      */
-    public static ScrollView createCappedScrollView(@NonNull Context context, int maxHeightPercent) {
+    public static ScrollView createCappedScrollView(Context context, int maxHeightPercent) {
         ScrollView scrollView = new ScrollView(context) {
             @Override
             protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
@@ -194,20 +214,37 @@ public class SheetBottomDialog {
             }
         };
         scrollView.setVerticalScrollBarEnabled(false);
+        scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
+        return scrollView;
+    }
+
+    /**
+     * @see #addScrollableContent(LinearLayout, View, int)
+     */
+    public static ScrollView addScrollableContent(LinearLayout mainLayout, View content) {
+        return addScrollableContent(mainLayout, content, DEFAULT_MAX_HEIGHT_PERCENT);
+    }
+
+    /**
+     * Adds content in a {@link #createCappedScrollView}, which also shrinks on a short screen,
+     * such as in landscape, so the views added below it stay visible.
+     */
+    public static ScrollView addScrollableContent(LinearLayout mainLayout, View content, int maxHeightPercent) {
+        ScrollView scrollView = createCappedScrollView(mainLayout.getContext(), maxHeightPercent);
+        scrollView.addView(content);
+        mainLayout.addView(scrollView, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         return scrollView;
     }
 
     /**
      * Creates a centered bold title for a sheet.
      */
-    public static TextView createTitle(Context context, String text, int fgColor) {
-        TextView tv = new TextView(context);
-        tv.setText(text);
-        tv.setTextSize(18);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        tv.setTextColor(fgColor);
-        tv.setGravity(Gravity.CENTER_HORIZONTAL);
+    public static TextView createTitle(Context context, CharSequence text) {
+        TextView tv = CustomDialog.createTitle(context, text);
+        tv.setMaxLines(2);
+        tv.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         params.setMargins(0, Dim.dp8, 0, Dim.dp16);
@@ -216,12 +253,82 @@ public class SheetBottomDialog {
     }
 
     /**
+     * Creates a thin line as wide as the sheet, to set the views below it apart.
+     */
+    public static View createDivider(Context context) {
+        View divider = new View(context);
+        divider.setBackgroundColor(ThemeUtils.getDialogFaintColor());
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, Dim.dp1));
+        params.setMargins(0, Dim.dp4, 0, Dim.dp4);
+        divider.setLayoutParams(params);
+        return divider;
+    }
+
+    /**
+     * Creates a row that spans the whole width of a sheet and runs an action when tapped,
+     * like the rows of the menus of the app.
+     *
+     * @param icon   Drawn in the color of the text, or null for none.
+     * @param detail Dimmed text at the end of the row, or null for none.
+     */
+    public static View createActionRow(Context context, @Nullable Drawable icon, CharSequence title,
+                                       @Nullable CharSequence detail, Runnable onClick) {
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(Dim.dp(52));
+        row.setPadding(Dim.dp16, 0, Dim.dp16, 0);
+        row.setBackgroundResource(ThemeUtils.getThemeResourceId(
+                context, android.R.attr.selectableItemBackground));
+        row.setOnClickListener(v -> onClick.run());
+
+        if (icon != null) {
+            ImageView iconView = new ImageView(context);
+            iconView.setImageDrawable(icon);
+            iconView.setColorFilter(ThemeUtils.getDialogTextColor());
+            LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(Dim.dp24, Dim.dp24);
+            iconParams.setMarginEnd(Dim.dp24);
+            row.addView(iconView, iconParams);
+        }
+
+        row.addView(CustomDialog.toSingleLine(CustomDialog.createText(context, title, 16)),
+                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+
+        if (detail != null) {
+            TextView detailView = CustomDialog.createSecondaryText(context, detail, 14);
+            detailView.setSingleLine(true);
+            LinearLayout.LayoutParams detailParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            detailParams.setMarginStart(Dim.dp12);
+            row.addView(detailView, detailParams);
+        }
+
+        return row;
+    }
+
+    /**
+     * Creates a slider in the text color of the sheet, which takes the width left by the views
+     * beside it in a horizontal layout.
+     */
+    public static SeekBar createSlider(Context context) {
+        SeekBar slider = new SeekBar(context);
+        ColorFilter colorFilter = new PorterDuffColorFilter(
+                ThemeUtils.getDialogTextColor(), PorterDuff.Mode.SRC_IN);
+        slider.getProgressDrawable().setColorFilter(colorFilter);
+        slider.getThumb().setColorFilter(colorFilter);
+        slider.setLayoutParams(new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        return slider;
+    }
+
+    /**
      * Creates a labeled slider for a setting with a registered {@link SeekBarConfig}.
      *
      * @param onChanged Called with each value the user selects. It must save the setting.
      */
     public static LinearLayout createSliderRow(Context context, String label, IntegerSetting setting,
-                                               int fgColor, IntConsumer onChanged) {
+                                               IntConsumer onChanged) {
         final SeekBarConfig config = SeekBarPreference.configFor(setting);
         if (config == null) throw new IllegalStateException("No SeekBarConfig registered for " + setting.key);
         final int initialValue = setting.get();
@@ -233,12 +340,7 @@ public class SheetBottomDialog {
         outerParams.setMargins(0, Dim.dp16, 0, 0);
         outer.setLayoutParams(outerParams);
 
-        TextView labelView = new TextView(context);
-        labelView.setText(label);
-        labelView.setTextColor(fgColor);
-        labelView.setTextSize(16);
-        labelView.setTypeface(Typeface.DEFAULT_BOLD);
-        outer.addView(labelView);
+        outer.addView(CustomDialog.createBoldText(context, label, 16));
 
         LinearLayout seekRow = new LinearLayout(context);
         seekRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -248,17 +350,13 @@ public class SheetBottomDialog {
         seekRowParams.topMargin = Dim.dp16;
         seekRow.setLayoutParams(seekRowParams);
 
-        SeekBar seekBar = new SeekBar(context);
+        SeekBar seekBar = createSlider(context);
         seekBar.setMax((config.max() - config.min()) / config.step());
         seekBar.setProgress(SeekBarPreference.valueToProgress(config, initialValue));
-        seekBar.getProgressDrawable().setColorFilter(new PorterDuffColorFilter(fgColor, PorterDuff.Mode.SRC_IN));
-        seekBar.getThumb().setColorFilter(new PorterDuffColorFilter(fgColor, PorterDuff.Mode.SRC_IN));
-        seekRow.addView(seekBar, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        seekRow.addView(seekBar);
 
-        TextView valueView = new TextView(context);
-        valueView.setText(SeekBarPreference.formatLabel(initialValue, config));
-        valueView.setTextColor(fgColor);
-        valueView.setTextSize(14);
+        TextView valueView = CustomDialog.createText(
+                context, SeekBarPreference.formatLabel(initialValue, config), 14);
         valueView.setMinWidth(Dim.dp40);
         valueView.setGravity(Gravity.END);
         seekRow.addView(valueView, new LinearLayout.LayoutParams(
@@ -292,7 +390,7 @@ public class SheetBottomDialog {
      * <p>Dragging is enabled only after the dialog's slide-in animation completes. The dialog is dismissed
      * if dragged beyond 50% of its height or with a downward fling velocity exceeding 800 px/s.</p>
      */
-    public static class DraggableLinearLayout extends LinearLayout {
+    private static final class DraggableLinearLayout extends LinearLayout {
         private static final int MIN_FLING_VELOCITY = 800; // px/s
         private static final float DISMISS_HEIGHT_FRACTION = 0.5f; // 50% of height.
 
@@ -301,39 +399,25 @@ public class SheetBottomDialog {
         private boolean isDragging;
         private boolean isDragEnabled;
 
-        private final int animationDuration;
         private final Scroller scroller;
         private final VelocityTracker velocityTracker;
         private final Runnable settleRunnable;
 
-        private SlideDialog dialog;
+        private final SlideDialog dialog;
         private float dismissThreshold;
 
-        /**
-         * Constructs a new {@link DraggableLinearLayout} with the specified context.
-         */
-        public DraggableLinearLayout(@NonNull Context context) {
-            this(context, 0);
-        }
-
-        /**
-         * Constructs a new {@link DraggableLinearLayout} with the specified context and animation duration.
-         *
-         * @param context      The context used to initialize the layout.
-         * @param animDuration The duration of the drag animation in milliseconds.
-         */
-        public DraggableLinearLayout(@NonNull Context context, int animDuration) {
+        DraggableLinearLayout(Context context, SlideDialog dialog) {
             super(context);
+            this.dialog = dialog;
             scroller = new Scroller(context, new DecelerateInterpolator());
             velocityTracker = VelocityTracker.obtain();
-            animationDuration = animDuration;
             settleRunnable = this::runSettleAnimation;
 
             setClickable(true);
 
             // Enable drag only after slide-in animation finishes.
             isDragEnabled = false;
-            postDelayed(() -> isDragEnabled = true, animationDuration + 50);
+            postDelayed(() -> isDragEnabled = true, ANIMATION_DURATION + 50);
         }
 
         /**
@@ -407,7 +491,7 @@ public class SheetBottomDialog {
                     scroller.startScroll(0, (int) dragOffset, 0,
                             (dragOffset > dismissThreshold || velocityY > MIN_FLING_VELOCITY
                                     ? getHeight() : 0) - (int) dragOffset,
-                            animationDuration);
+                            ANIMATION_DURATION);
                     post(settleRunnable);
                     isDragging = false;
                     return true;
@@ -425,7 +509,7 @@ public class SheetBottomDialog {
                 dragOffset = scroller.getCurrY();
                 setTranslationY(dragOffset);
 
-                if (dragOffset >= getHeight() && dialog != null) {
+                if (dragOffset >= getHeight()) {
                     dialog.dismiss();
                     scroller.forceFinished(true);
                 } else {
@@ -463,13 +547,9 @@ public class SheetBottomDialog {
     public static class SlideDialog extends Dialog {
         private View animView;
         private boolean isDismissing = false;
-        private int duration;
         private final int screenHeight;
 
-        /**
-         * Constructs a new {@link SlideDialog} with the specified context.
-         */
-        public SlideDialog(@NonNull Context context) {
+        private SlideDialog(Context context) {
             super(context);
             screenHeight = context.getResources().getDisplayMetrics().heightPixels;
         }
@@ -484,7 +564,7 @@ public class SheetBottomDialog {
             animView.setTranslationY(screenHeight);
             animView.animate()
                     .translationY(0)
-                    .setDuration(duration)
+                    .setDuration(ANIMATION_DURATION)
                     .setListener(null)
                     .start();
         }
@@ -506,6 +586,21 @@ public class SheetBottomDialog {
                 animView.animate().cancel();
             }
             isDismissing = false;
+            dismissIfAttached();
+        }
+
+        /**
+         * Dismisses the dialog only if its window is still attached. The host activity can be
+         * destroyed while the slide animation runs, and dismissing a dialog whose window was
+         * already removed throws IllegalArgumentException.
+         */
+        private void dismissIfAttached() {
+            Window window = getWindow();
+            View decorView = window == null ? null : window.peekDecorView();
+            if (decorView != null && !decorView.isAttachedToWindow()) {
+                Logger.printDebug(() -> "Dialog window is no longer attached, skipping dismiss");
+                return;
+            }
             super.dismiss();
         }
 
@@ -519,19 +614,19 @@ public class SheetBottomDialog {
             isDismissing = true;
 
             if (animView == null) {
-                super.dismiss();
+                dismissIfAttached();
                 isDismissing = false;
                 return;
             }
 
             animView.animate()
                     .translationY(screenHeight)
-                    .setDuration(duration)
+                    .setDuration(ANIMATION_DURATION)
                     .setListener(new AnimatorListenerAdapter() {
                         @Override
                         public void onAnimationEnd(Animator animation) {
-                            SlideDialog.super.dismiss();
                             isDismissing = false;
+                            dismissIfAttached();
                         }
                     })
                     .start();

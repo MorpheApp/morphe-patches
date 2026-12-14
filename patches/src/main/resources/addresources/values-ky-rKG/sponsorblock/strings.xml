@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock\'ту күйгүзүү</string>
+  <string name="morphe_sb_enabled_ai_hint">Спонсорлорду, киришүүлөрдү, жыйынтыктоочу бөлүктөрдү жана башка сегменттерди автоматтык түрдө өткөрүп жибериңиз</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock — бул YouTube видеолорунун жагымсыз бөлүктөрүн аттап өтүү үчүн элдик система</string>
-  <string name="morphe_sb_voting_button_title">Добуш берүү баскычын көрсөтүү</string>
-  <string name="morphe_sb_voting_button_summary">Бөлүктөргө колдоо же каршы добуш берүү баскычын кошот</string>
+  <string name="morphe_sb_player_button_title">SponsorBlock баскычын көрсөтүү</string>
+  <string name="morphe_sb_player_button_summary">SponsorBlock сегменттерине добуш берүү же жаңыларын жөнөтүү үчүн видео плеерге баскыч кошот</string>
   <string name="morphe_sb_square_layout_title">Квадраттуу макетти колдонуу</string>
   <string name="morphe_sb_square_layout_summary">SponsorBlock баскычтары жана башкаруу элементтери үчүн тик бурчтуу бурчтарды колдонуу</string>
   <string name="morphe_sb_compact_skip_button_title">Ыкчам «Аттоо» баскычын колдонуу</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Бөлүмдөр</string>
   <string name="morphe_sb_create_segment_category_title">Жаңы сегменттерди түзүү</string>
-  <string name="morphe_sb_create_new_segment_title">\'Жаңы сегмент түзүү\' баскычын көрсөтүү</string>
-  <string name="morphe_sb_create_new_segment_summary">Видео плеерге жаңы SponsorBlock сегменттерин жөнөтүүгө мүмкүндүк берүүчү баскычты кошот</string>
   <string name="morphe_sb_create_new_segment_step_summary">Убакытты жөндөө баскычтарынын издөө өлчөмү (миллисекундаларда)</string>
   <string name="morphe_sb_guidelines_title">Жөнөтүү боюнча колдонмо</string>
   <string name="morphe_sb_guidelines_summary">Колдонмодо жаңы сегменттерди түзүү боюнча эрежелер жана кеңештер камтылган</string>
@@ -76,6 +79,8 @@ Second \"item\" text"</string>
 Бул жерге сиздин жеке колдонуучу ID'ңыз кирет. Бул маалыматты этияттык менен бөлүшүңүз"</string>
   <string name="morphe_sb_settings_import_successful">Жөндөөлөр ийгиликтүү импортталды</string>
   <string name="morphe_sb_settings_import_failed">Импорттоо мүмкүн болгон жок: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Кээ бир жөндөөлөр импорттолоなかった:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Экспорттоо мүмкүн болгон жок: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Сиздин жөндөөлөрүңүздө жеке SponsorBlock колдонуучу ID'си камтылган.
 
@@ -163,28 +168,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">Сегменттин категориясын тандаңыз</string>
   <string name="morphe_sb_new_segment_disabled_category">Категория жөндөөлөрдө өчүрүлгөн. Жөнөтүү үчүн категорияны күйгүзүңүз</string>
   <string name="morphe_sb_new_segment_title">Жаңы SponsorBlock сегменти</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">%s убактысын жаңы сегменттин башталышы же аягы катары белгилөө керекпи?</string>
+  <string name="morphe_sb_new_segment_create">Жаңы сегмент түзүү</string>
+  <string name="morphe_sb_new_segment_rewind">Артка кайтүү</string>
+  <string name="morphe_sb_new_segment_forward">Алдыга жылдыруу</string>
+  <string name="morphe_sb_new_segment_preview">Сегментти алдын ала көрүү</string>
   <string name="morphe_sb_new_segment_mark_start">Башталышы</string>
   <string name="morphe_sb_new_segment_mark_end">Аягы</string>
-  <string name="morphe_sb_new_segment_now">Азыр</string>
   <string name="morphe_sb_new_segment_time_start">Сегмент башталган убакыт</string>
   <string name="morphe_sb_new_segment_time_end">Сегмент аяктаган убакыт</string>
-  <string name="morphe_sb_new_segment_confirm_title">Убакыттары туурабы?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Сегмент
-
-%1$s
-баштап
-%2$s
-чейин
-
-(%3$s)
-
-Жөнөтүүгө даярсызбы?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Башталышы аяктаганынан мурун болушу керек</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Алгач убакыт панелинен жайгашууну белгилеңиз</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Сегментти алдын ала көрүңүз жана анын жылмакай өтүп кеткенине ынаныңыз</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Сегменттин убактысын кол менен түзөтүү</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Сегменттин башталышынын же аяктоосунун убактысын түзөткүңүз келеби?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Туура эмес убакыт берилди</string>
   <string name="morphe_sb_new_segment_highlight_title">Белгилөөнү жөнөтүү</string>
   <string name="morphe_sb_new_segment_highlight_content">"Белгилөөнүн убактысы туурабы?

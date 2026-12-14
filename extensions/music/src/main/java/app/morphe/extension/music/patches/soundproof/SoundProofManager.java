@@ -33,6 +33,7 @@ import app.morphe.extension.music.patches.soundproof.domain.ArtistAssessor;
 import app.morphe.extension.music.patches.soundproof.domain.ArtistDirectory;
 import app.morphe.extension.music.patches.soundproof.domain.ArtistRecord;
 import app.morphe.extension.music.patches.soundproof.domain.ArtistStatus;
+import app.morphe.extension.music.patches.soundproof.domain.ArtistWhitelist;
 import app.morphe.extension.music.patches.soundproof.domain.LiveArtistStatus;
 import app.morphe.extension.music.patches.soundproof.domain.VoteMajority.VoteSide;
 import app.morphe.extension.music.patches.soundproof.domain.VoteTarget;
@@ -150,6 +151,29 @@ public final class SoundProofManager {
      */
     public Optional<VoteTarget> getVoteTarget() {
         return VoteTarget.of(currentAssessment, currentCredit);
+    }
+
+    /**
+     * @return True when the artist of {@link #getVoteTarget()} is whitelisted.
+     */
+    public boolean isArtistWhitelisted() {
+        return getVoteTarget().map(whitelistFromSettings()::contains).orElse(false);
+    }
+
+    /**
+     * Adds the artist of {@link #getVoteTarget()} to the whitelist, or removes it.
+     * The current track is not skipped, whatever the new whitelist says.
+     */
+    public void setArtistWhitelisted(boolean isWhitelisted) {
+        VoteTarget target = getVoteTarget().orElse(null);
+        if (target == null || isWhitelisted == isArtistWhitelisted()) {
+            return;
+        }
+        String whitelist = Settings.SOUNDPROOF_ARTIST_WHITELIST.get();
+        Settings.SOUNDPROOF_ARTIST_WHITELIST.save(isWhitelisted
+                ? ArtistWhitelist.add(whitelist, target)
+                : ArtistWhitelist.remove(whitelist, target));
+        reassessWithoutSkip();
     }
 
     /**
@@ -342,7 +366,8 @@ public final class SoundProofManager {
         if (currentCredit == null) {
             return ArtistAssessment.unknown();
         }
-        return new ArtistAssessor(directory.withArtists(activeOverrides()), policyFromSettings()).assess(currentCredit);
+        return new ArtistAssessor(directory.withArtists(activeOverrides()), policyFromSettings(),
+                whitelistFromSettings()).assess(currentCredit);
     }
 
     private List<ArtistRecord> activeOverrides() {
@@ -390,5 +415,9 @@ public final class SoundProofManager {
                 SeekBarPreference.clampToRange(Settings.SOUNDPROOF_MINIMUM_AI_PERCENT),
                 SeekBarPreference.clampToRange(Settings.SOUNDPROOF_MINIMUM_VOTES)
         );
+    }
+
+    private static ArtistWhitelist whitelistFromSettings() {
+        return ArtistWhitelist.parse(Settings.SOUNDPROOF_ARTIST_WHITELIST.get());
     }
 }

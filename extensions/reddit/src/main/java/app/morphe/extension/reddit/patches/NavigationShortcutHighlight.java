@@ -43,13 +43,19 @@ public final class NavigationShortcutHighlight {
         final WeakReference<Object> screen;
         final int labelResId;
         /**
+         * If the screen is the page of a navigation bar tab. Its tab button shows it again,
+         * so the shortcut button is not selected for it after it is left.
+         */
+        final boolean isTab;
+        /**
          * Activity the screen is attached to. Empty while the screen is not shown.
          */
         WeakReference<Activity> activity = new WeakReference<>(null);
 
-        Page(Object screen, int labelResId) {
+        Page(Object screen, int labelResId, boolean isTab) {
             this.screen = new WeakReference<>(screen);
             this.labelResId = labelResId;
+            this.isTab = isTab;
         }
     }
 
@@ -100,6 +106,7 @@ public final class NavigationShortcutHighlight {
     @Nullable
     private static String[] expectedScreenClasses;
     private static int expectedLabelResId;
+    private static boolean expectedIsTab;
     private static WeakReference<Activity> resumedActivity = new WeakReference<>(null);
     private static boolean isTrackingActivities;
     /**
@@ -131,16 +138,19 @@ public final class NavigationShortcutHighlight {
      * Called after a shortcut opened a page.
      *
      * @param labelResId    Label of the shortcut button.
+     * @param isTab         If the page is the page of a navigation bar tab.
      * @param screenClasses Screen classes of the page, or an empty array if the button is not selected for it.
      */
-    static void expectPage(int labelResId, String[] screenClasses) {
+    static void expectPage(int labelResId, boolean isTab, String[] screenClasses) {
         expectedLabelResId = labelResId;
+        expectedIsTab = isTab;
         expectedScreenClasses = screenClasses.length == 0 ? null : screenClasses;
     }
 
     /**
      * Called when another navigation bar button is tapped, which leaves the shown page.
-     * The button of a page is selected again if the page is attached again.
+     * The button of a page is selected again if the page is attached again, unless the page is the page
+     * of a navigation bar tab.
      */
     static void leavePage() {
         expectedScreenClasses = null;
@@ -150,6 +160,7 @@ public final class NavigationShortcutHighlight {
         }
 
         Activity resumed = resumedActivity.get();
+        pages.removeIf(page -> page.isTab && page.activity.get() == resumed);
         for (Page page : pages) {
             if (page.activity.get() == resumed) {
                 page.activity = new WeakReference<>(null);
@@ -169,7 +180,7 @@ public final class NavigationShortcutHighlight {
 
             Page page = findPage(screen);
             if (isExpectedScreen(screen)) {
-                page = new Page(screen, expectedLabelResId);
+                page = new Page(screen, expectedLabelResId, expectedIsTab);
                 expectedScreenClasses = null;
                 pages.removeIf(old -> old.screen.get() == screen);
             } else if (page == null) {

@@ -20,11 +20,11 @@ import android.util.DisplayMetrics;
 import android.util.TypedValue;
 
 import androidx.annotation.ColorInt;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Locale;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
@@ -59,7 +59,6 @@ public class NotificationIconListPreference extends IconListPreference {
         super(context);
     }
 
-    @NonNull
     @Override
     protected Drawable[] resolveIconDrawables() {
         CharSequence[] values = getEntryValues();
@@ -78,7 +77,9 @@ public class NotificationIconListPreference extends IconListPreference {
         try {
             String val = getSharedPreferences().getString("morphe_custom_branding_icon", null);
             if (val != null) currentAppIconSuffix = val.toLowerCase(Locale.US);
-        } catch (Exception ignored) {}
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "resolveIconDrawables failure", ex);
+        }
 
         Drawable[] drawables = new Drawable[values.length];
         for (int i = 0; i < values.length; i++) {

@@ -7,7 +7,6 @@
 
 package app.morphe.extension.youtube.patches.utils.requests;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONException;
@@ -46,8 +45,8 @@ public class SaveToWatchLaterRequest {
     }
 
     public static SaveToWatchLaterRequest fetchRequest(
-            @NonNull String videoId,
-            @NonNull Map<String, String> requestHeader
+            String videoId,
+            Map<String, String> requestHeader
     ) {
         return new SaveToWatchLaterRequest(videoId, requestHeader);
     }

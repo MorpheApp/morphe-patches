@@ -28,7 +28,6 @@ package app.morphe.patches.all.misc.updates
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
@@ -99,24 +98,14 @@ internal val disablePlayStoreUpdatesPatch = patch(
             val packageInfoRegister = instruction.registerB
             val moveResultIndex = index + 1
 
-            if (moveResultRegister >= 16) {
-                addInstructions(
-                    moveResultIndex,
-                    """
-                        move-result t0
-                        move/from16 v$moveResultRegister, t0
-                    """
-                )
-            } else {
-                addInstruction(
-                    moveResultIndex,
-                    "move-result v$moveResultRegister"
-                )
-            }
+            addInstruction(
+                moveResultIndex,
+                "move-result v$moveResultRegister"
+            )
 
             replaceInstruction(
                 index,
-                "invoke-static/range { v$packageInfoRegister .. v$packageInfoRegister }, " +
+                "invoke-static { v$packageInfoRegister }, " +
                         "$EXTENSION_CLASS->getVersionCode(Landroid/content/pm/PackageInfo;)I"
             )
         }
@@ -141,7 +130,7 @@ internal val disablePlayStoreUpdatesPatch = patch(
 
             replaceInstruction(
                 index,
-                "invoke-static/range { v$register .. v$register }, " +
+                "invoke-static { v$register }, " +
                         "$EXTENSION_CLASS->getVersionCodeLong(Landroid/content/pm/PackageInfo;)J"
             )
         }

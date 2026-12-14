@@ -80,11 +80,22 @@ final class AlbumProto {
      * @throws IllegalArgumentException If the bytes are not a protobuf message.
      */
     static List<Field> parse(byte[] data) {
+        return parse(data, 0, data.length);
+    }
+
+    /**
+     * Parses the value of a message field in place. The fields have positions in the same bytes.
+     */
+    static List<Field> parse(byte[] data, Field message) {
+        return parse(data, message.valueStart, message.end);
+    }
+
+    private static List<Field> parse(byte[] data, int start, int end) {
         List<Field> fields = new ArrayList<>();
-        int[] position = {0};
-        while (position[0] < data.length) {
-            final int start = position[0];
-            final long key = readVarint(data, position);
+        int[] position = {start};
+        while (position[0] < end) {
+            final int fieldStart = position[0];
+            final long key = readVarint(data, position, end);
             final int number = (int) (key >>> WIRE_TYPE_BITS);
             final int wireType = (int) (key & WIRE_TYPE_MASK);
             if (number <= 0) throw new IllegalArgumentException("Invalid field number");
@@ -92,17 +103,17 @@ final class AlbumProto {
             switch (wireType) {
                 case WIRE_VARINT -> {
                     final int valueStart = position[0];
-                    final long value = readVarint(data, position);
-                    fields.add(new Field(number, wireType, start, valueStart, position[0], value));
+                    final long value = readVarint(data, position, end);
+                    fields.add(new Field(number, wireType, fieldStart, valueStart, position[0], value));
                 }
-                case WIRE_FIXED64 -> fields.add(skip(data, position, number, wireType, start, FIXED64_LENGTH));
-                case WIRE_FIXED32 -> fields.add(skip(data, position, number, wireType, start, FIXED32_LENGTH));
+                case WIRE_FIXED64 -> fields.add(skip(position, end, number, wireType, fieldStart, FIXED64_LENGTH));
+                case WIRE_FIXED32 -> fields.add(skip(position, end, number, wireType, fieldStart, FIXED32_LENGTH));
                 case WIRE_LENGTH_DELIMITED -> {
-                    final long length = readVarint(data, position);
-                    if (length < 0 || length > data.length - position[0]) {
+                    final long length = readVarint(data, position, end);
+                    if (length < 0 || length > end - position[0]) {
                         throw new IllegalArgumentException("Truncated field");
                     }
-                    fields.add(skip(data, position, number, wireType, start, (int) length));
+                    fields.add(skip(position, end, number, wireType, fieldStart, (int) length));
                 }
                 default -> throw new IllegalArgumentException("Unsupported wire type: " + wireType);
             }
@@ -110,17 +121,17 @@ final class AlbumProto {
         return fields;
     }
 
-    private static Field skip(byte[] data, int[] position, int number, int wireType, int start, int length) {
+    private static Field skip(int[] position, int end, int number, int wireType, int start, int length) {
         final int valueStart = position[0];
-        if (length > data.length - valueStart) throw new IllegalArgumentException("Truncated field");
+        if (length > end - valueStart) throw new IllegalArgumentException("Truncated field");
         position[0] = valueStart + length;
         return new Field(number, wireType, start, valueStart, position[0], 0);
     }
 
-    private static long readVarint(byte[] data, int[] position) {
+    private static long readVarint(byte[] data, int[] position, int end) {
         long result = 0;
         for (int shift = 0; shift < MAX_VARINT_SHIFT; shift += VARINT_BITS) {
-            if (position[0] >= data.length) throw new IllegalArgumentException("Truncated varint");
+            if (position[0] >= end) throw new IllegalArgumentException("Truncated varint");
             final int b = data[position[0]++];
             result |= (long) (b & VARINT_MASK) << shift;
             if ((b & VARINT_CONTINUE) == 0) return result;
@@ -170,26 +181,102 @@ final class AlbumProto {
      * Each element of the path is a field number, and repeated fields are all followed.
      */
     @Nullable
-    static byte[] rewritePath(byte[] message, int[] path, int depth, Transform transform) {
-        if (depth == path.length) return transform.apply(message);
+    static byte[] rewritePath(byte[] message, int[] path, Transform transform) {
+        return rewritePaths(message, new int[][]{path}, new Transform[]{transform});
+    }
 
+    /**
+     * Rewrites every message found at each path, and returns null if none was rewritten.
+     * The paths start with different field numbers, and are rewritten in the order given.
+     * <p>
+     * The messages around the rewritten ones are copied only once, into the result.
+     */
+    @Nullable
+    static byte[] rewritePaths(byte[] message, int[][] paths, Transform[] transforms) {
+        Rewritten rewritten = null;
         List<Field> fields = parse(message);
-        ByteArrayOutputStream out = null;
-        int copied = 0;
-        for (Field field : fields) {
+        for (int i = 0; i < paths.length; i++) {
+            for (Field field : fields) {
+                if (field.number != paths[i][0] || !field.isMessage()) continue;
+
+                Rewritten value = rewriteValue(message, field, paths[i], 1, transforms[i]);
+                if (value == null) continue;
+
+                if (rewritten == null) rewritten = new Rewritten(message, 0, message.length);
+                rewritten.replace(field, value);
+            }
+        }
+        if (rewritten == null) return null;
+
+        byte[] out = new byte[rewritten.length];
+        rewritten.writeTo(out, 0);
+        return out;
+    }
+
+    @Nullable
+    private static Rewritten rewriteValue(byte[] data, Field message, int[] path, int depth, Transform transform) {
+        if (depth == path.length) {
+            byte[] value = transform.apply(value(data, message));
+            return value == null ? null : new Rewritten(value, 0, value.length);
+        }
+
+        Rewritten rewritten = null;
+        for (Field field : parse(data, message)) {
             if (field.number != path[depth] || !field.isMessage()) continue;
 
-            byte[] rewritten = rewritePath(value(message, field), path, depth + 1, transform);
-            if (rewritten == null) continue;
+            Rewritten value = rewriteValue(data, field, path, depth + 1, transform);
+            if (value == null) continue;
 
-            if (out == null) out = new ByteArrayOutputStream(message.length);
-            out.write(message, copied, field.start - copied);
-            writeBytes(out, field.number, rewritten);
-            copied = field.end;
+            if (rewritten == null) rewritten = new Rewritten(data, message.valueStart, message.end);
+            rewritten.replace(field, value);
         }
-        if (out == null) return null;
-        out.write(message, copied, message.length - copied);
-        return out.toByteArray();
+        return rewritten;
+    }
+
+    /**
+     * A range of a message with some of its length delimited fields replaced by new values.
+     */
+    private static final class Rewritten {
+        private final byte[] data;
+        private final int start;
+        private final int end;
+        /** The replaced fields, in the order of the message. */
+        private final List<Field> fields = new ArrayList<>();
+        private final List<Rewritten> values = new ArrayList<>();
+        int length;
+
+        Rewritten(byte[] data, int start, int end) {
+            this.data = data;
+            this.start = start;
+            this.end = end;
+            this.length = end - start;
+        }
+
+        void replace(Field field, Rewritten value) {
+            int i = fields.size();
+            while (i > 0 && fields.get(i - 1).start > field.start) i--;
+            fields.add(i, field);
+            values.add(i, value);
+            length += varintLength(((long) field.number << WIRE_TYPE_BITS) | WIRE_LENGTH_DELIMITED)
+                    + varintLength(value.length) + value.length - (field.end - field.start);
+        }
+
+        int writeTo(byte[] out, int position) {
+            int copied = start;
+            for (int i = 0; i < fields.size(); i++) {
+                Field field = fields.get(i);
+                Rewritten value = values.get(i);
+                System.arraycopy(data, copied, out, position, field.start - copied);
+                position += field.start - copied;
+                position = writeVarint(out, position,
+                        ((long) field.number << WIRE_TYPE_BITS) | WIRE_LENGTH_DELIMITED);
+                position = writeVarint(out, position, value.length);
+                position = value.writeTo(out, position);
+                copied = field.end;
+            }
+            System.arraycopy(data, copied, out, position, end - copied);
+            return position + end - copied;
+        }
     }
 
     static void writeRaw(ByteArrayOutputStream out, byte[] message, Field field) {
@@ -229,5 +316,23 @@ final class AlbumProto {
             value >>>= VARINT_BITS;
         }
         out.write((int) value);
+    }
+
+    private static int writeVarint(byte[] out, int position, long value) {
+        while ((value & ~VARINT_MASK) != 0) {
+            out[position++] = (byte) ((value & VARINT_MASK) | VARINT_CONTINUE);
+            value >>>= VARINT_BITS;
+        }
+        out[position++] = (byte) value;
+        return position;
+    }
+
+    private static int varintLength(long value) {
+        int length = 1;
+        while ((value & ~VARINT_MASK) != 0) {
+            length++;
+            value >>>= VARINT_BITS;
+        }
+        return length;
     }
 }

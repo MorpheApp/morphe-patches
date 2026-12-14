@@ -11,10 +11,6 @@
 package app.morphe.extension.youtube.videoplayer;
 
 import static app.morphe.extension.shared.StringRef.str;
-import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_CHECK_ICON;
-import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_CHECK_ICON_PLACEHOLDER;
-import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_ITEM_TEXT;
-import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.createCheckedListItem;
 
 import android.content.Context;
 import android.graphics.Typeface;
@@ -24,8 +20,6 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.UnderlineSpan;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -39,10 +33,9 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.VideoInformation.VideoQualityInterface;
 import app.morphe.extension.youtube.patches.playback.quality.RememberVideoQualityPatch;
@@ -53,9 +46,6 @@ import app.morphe.extension.youtube.shared.PipDismissHelper;
 public class VideoQualityDialogButton {
 
     private static WeakReference<TextView> overlayTextRef = new WeakReference<>(null);
-
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
 
     @Nullable
     private static CharSequence currentOverlayText;
@@ -70,13 +60,13 @@ public class VideoQualityDialogButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS ||
-                    !Settings.VIDEO_QUALITY_DIALOG_BUTTON.get()) {
+            if (!Settings.VIDEO_QUALITY_DIALOG_BUTTON.get()) {
                 return;
             }
 
-            overlayTextRef = new WeakReference<>(PlayerOverlayButton.addButtonWithTextOverlay(
+            overlayTextRef = new WeakReference<>(PlayerOverlayButton.addTextButton(
                     controlsView,
+                    PlayerButton.VIDEO_QUALITY,
                     getOnClickListener(),
                     getOnLongClickListener()
             ));
@@ -87,34 +77,6 @@ public class VideoQualityDialogButton {
             Logger.printException(() -> "initializeButton failure", ex);
         }
     }
-
-    /**
-     * Injection point.
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-
-            legacy = new LegacyPlayerControlButton(
-                    controlsView,
-                    "morphe_video_quality_dialog_button_container",
-                    "morphe_video_quality_dialog_button",
-                    "morphe_video_quality_dialog_button_text",
-                    null,
-                    Settings.VIDEO_QUALITY_DIALOG_BUTTON,
-                    getOnClickListener(),
-                    getOnLongClickListener()
-            );
-
-            // Set initial text.
-            updateButtonText(VideoInformation.getCurrentQuality());
-        } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
-        }
-    }
-
 
     private static View.OnClickListener getOnClickListener() {
         return view -> {
@@ -166,7 +128,7 @@ public class VideoQualityDialogButton {
             Utils.verifyOnMainThread();
 
             final TextView overlay = overlayTextRef.get();
-            if (overlay == null && legacy == null) return;
+            if (overlay == null) return;
 
             final int resolution = quality == null
                     ? VideoInformation.AUTOMATIC_VIDEO_QUALITY_VALUE // Video is still loading.
@@ -187,8 +149,7 @@ public class VideoQualityDialogButton {
                     Logger.printDebug(() -> "Ignoring stale button text update of: " + text);
                     return;
                 }
-                if (overlay != null) overlay.setText(text);
-                if (legacy != null) legacy.setTextOverlay(text);
+                overlay.setText(text);
             }, 100);
         } catch (Exception ex) {
             Logger.printException(() -> "updateButtonText failure", ex);
@@ -227,15 +188,7 @@ public class VideoQualityDialogButton {
                 return;
             }
 
-            // -1 adjustment for automatic quality at first index.
-            int listViewSelectedIndex = -1;
-            for (VideoQualityInterface quality : currentQualities) {
-                if (quality.patch_getQualityName().equals(currentQuality.patch_getQualityName())) {
-                    break;
-                }
-                listViewSelectedIndex++;
-            }
-
+            String currentQualityName = currentQuality.patch_getQualityName();
             List<String> qualityLabels = new ArrayList<>(currentQualities.length - 1);
             for (VideoQualityInterface availableQuality : currentQualities) {
                 if (availableQuality.patch_getResolution() != VideoInformation.AUTOMATIC_VIDEO_QUALITY_VALUE) {
@@ -244,72 +197,37 @@ public class VideoQualityDialogButton {
             }
 
             // Create main layout.
-            SheetBottomDialog.DraggableLinearLayout mainLayout =
-                    SheetBottomDialog.createMainLayout(context, LegacyPlayerControlButton.getDialogBackgroundColor());
+            LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context);
 
-            // Create SpannableStringBuilder for formatted text.
-            SpannableStringBuilder spannableTitle = new SpannableStringBuilder();
+            // The quality after the title is dimmed.
             String titlePart = str("video_quality_quick_menu_title");
-            String separatorPart = str("video_quality_title_seperator");
-
-            // Append title part with default foreground color.
-            spannableTitle.append(titlePart);
+            SpannableStringBuilder spannableTitle = new SpannableStringBuilder(titlePart)
+                    .append("   ")
+                    .append(str("video_quality_title_seperator"))
+                    .append("   ")
+                    .append(currentQualityName);
             spannableTitle.setSpan(
-                    new ForegroundColorSpan(ThemeUtils.getAppForegroundColor()),
-                    0,
+                    new ForegroundColorSpan(Utils.adjustColorBrightness(
+                            ThemeUtils.getAppForegroundColor(), 1.6f, 0.6f)),
                     titlePart.length(),
-                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-            );
-            spannableTitle.append("   "); // Space after title.
-
-            // Append separator part with adjusted title color.
-            int separatorStart = spannableTitle.length();
-            spannableTitle.append(separatorPart);
-            final int adjustedTitleForegroundColor = Utils.adjustColorBrightness(
-                    ThemeUtils.getAppForegroundColor(), 1.6f, 0.6f);
-            spannableTitle.setSpan(
-                    new ForegroundColorSpan(adjustedTitleForegroundColor),
-                    separatorStart,
-                    separatorStart + separatorPart.length(),
-                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-            );
-            spannableTitle.append("   "); // Space after separator.
-
-            // Append quality label with adjusted title color.
-            final int qualityStart = spannableTitle.length();
-            spannableTitle.append(currentQuality.patch_getQualityName());
-            spannableTitle.setSpan(
-                    new ForegroundColorSpan(adjustedTitleForegroundColor),
-                    qualityStart,
-                    qualityStart + currentQuality.patch_getQualityName().length(),
+                    spannableTitle.length(),
                     Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
             );
 
             // Add title with current quality.
             if (!Settings.HIDE_PLAYER_FLYOUT_QUALITY_HEADER.get()) {
-                TextView titleView = new TextView(context);
-                titleView.setText(spannableTitle);
-                titleView.setTextSize(16);
-                // Remove setTextColor since color is handled by SpannableStringBuilder.
-                LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.WRAP_CONTENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT);
-                titleParams.setMargins(Dim.dp12, Dim.dp16, 0, Dim.dp16);
-                titleView.setLayoutParams(titleParams);
-                mainLayout.addView(titleView);
+                mainLayout.addView(SheetBottomDialog.createTitle(context, spannableTitle));
             }
 
             // Create ListView for quality selection.
             ListView listView = new ListView(context);
-            CustomQualityAdapter adapter = new CustomQualityAdapter(context, qualityLabels);
-            adapter.selectedPosition = listViewSelectedIndex;
-            adapter.notifyDataSetChanged();
-            listView.setAdapter(adapter);
+            listView.setAdapter(new QualityAdapter(
+                    context, qualityLabels.toArray(new String[0]), currentQualityName));
             listView.setDivider(null);
 
             // Create dialog.
             SheetBottomDialog.SlideDialog dialog =
-                    SheetBottomDialog.createSlideDialog(context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+                    SheetBottomDialog.createSlideDialog(context, mainLayout);
 
             listView.setOnItemClickListener((parent, view, which, id) -> {
                 try {
@@ -332,45 +250,19 @@ public class VideoQualityDialogButton {
         }
     }
 
-    private static class CustomQualityAdapter extends ArrayAdapter<String> {
+    private static class QualityAdapter extends CustomDialogListPreference.ListPreferenceArrayAdapter {
 
-        private int selectedPosition = -1;
-
-        public CustomQualityAdapter(@NonNull Context context, @NonNull List<String> objects) {
-            super(context, 0, objects);
+        QualityAdapter(Context context, String[] qualities, String currentQuality) {
+            super(context, qualities, qualities, currentQuality);
         }
 
         @NonNull
         @Override
-        public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
-            ViewHolder viewHolder;
-
-            if (convertView == null) {
-                convertView = createCheckedListItem(getContext());
-                viewHolder = new ViewHolder();
-                viewHolder.checkIcon = convertView.findViewById(ID_MORPHE_CHECK_ICON);
-                viewHolder.placeholder = convertView.findViewById(ID_MORPHE_CHECK_ICON_PLACEHOLDER);
-                viewHolder.textView = convertView.findViewById(ID_MORPHE_ITEM_TEXT);
-                convertView.setTag(viewHolder);
-            } else {
-                viewHolder = (ViewHolder) convertView.getTag();
-            }
-
-            viewHolder.textView.setText(getItem(position));
-            viewHolder.textView.setTypeface(Utils.appIsUsingBoldIcons()
-                    ? Typeface.DEFAULT_BOLD
-                    : Typeface.DEFAULT);
-            final boolean isSelected = position == selectedPosition;
-            viewHolder.checkIcon.setVisibility(isSelected ? View.VISIBLE : View.GONE);
-            viewHolder.placeholder.setVisibility(isSelected ? View.GONE : View.INVISIBLE);
-
-            return convertView;
-        }
-
-        private static class ViewHolder {
-            ImageView checkIcon;
-            View placeholder;
-            TextView textView;
+        public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+            View view = super.getView(position, convertView, parent);
+            TextView text = view.findViewById(CustomDialogListPreference.ID_MORPHE_ITEM_TEXT);
+            text.setTypeface(Utils.appIsUsingBoldIcons() ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            return view;
         }
     }
 }

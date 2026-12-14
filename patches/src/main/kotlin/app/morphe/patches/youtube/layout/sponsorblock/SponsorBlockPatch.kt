@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6374
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -33,10 +33,9 @@ import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.chapters.TimelineMarkerFingerprint
 import app.morphe.patches.youtube.misc.chapters.chaptersHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addTopControl
+import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
 import app.morphe.patches.youtube.misc.playercontrols.disableNewPlayerControlsFeatureFlag
-import app.morphe.patches.youtube.misc.playercontrols.initializeTopControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_36_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -68,7 +67,6 @@ fun categoryPreference(settingKey: String): BasePreference =
 private val sponsorBlockResourcePatch = patch {
     dependsOn(
         settingsPatch,
-        legacyPlayerControlsPatch,
         addResourcesPatch
     )
 
@@ -83,7 +81,11 @@ private val sponsorBlockResourcePatch = patch {
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     ListPreference("morphe_sb_chapters"),
-                    SwitchPreference("morphe_sb_voting_button", summary = true),
+                    SwitchPreference(
+                        key = "morphe_sb_player_button",
+                        summary = true,
+                        tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockPlayerButtonSwitchPreference"
+                    ),
                     SwitchPreference("morphe_sb_compact_skip_button", summary = true),
                     SwitchPreference("morphe_sb_auto_hide_skip_button", summary = true),
                     ListPreference(key = "morphe_sb_auto_hide_skip_button_duration"),
@@ -113,11 +115,6 @@ private val sponsorBlockResourcePatch = patch {
                 key = "morphe_sb_create_segment_category",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference(
-                        key = "morphe_sb_create_new_segment",
-                        summary = true,
-                        tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockCreateSegmentSwitchPreference"
-                    ),
                     TextPreference(
                         key = "morphe_sb_create_new_segment_step",
                         titleKey = "morphe_time_adjustment_step_title",
@@ -191,37 +188,25 @@ private val sponsorBlockResourcePatch = patch {
             ResourceGroup(
                 "layout",
                 "morphe_sb_inline_sponsor_overlay.xml",
-                "morphe_sb_new_segment.xml",
                 "morphe_sb_skip_sponsor_button.xml"
             )
         )
 
         copyPlayerButtonIcons(
             "sponsorblock",
-            "morphe_sb_adjust",
             "morphe_sb_backward",
             "morphe_sb_compare",
-            "morphe_sb_edit",
             "morphe_sb_forward",
             "morphe_sb_logo",
-            "morphe_sb_publish",
-            "morphe_sb_voting"
-        )
-
-        addTopControl(
-            "sponsorblock",
-            "@+id/morphe_sb_voting_button",
-            "@+id/morphe_sb_create_segment_button"
+            "morphe_sb_publish"
         )
     }
 }
 
 internal const val EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS =
     "Lapp/morphe/extension/youtube/sponsorblock/YouTubeSponsorBlockConfig;"
-private const val EXTENSION_CREATE_SEGMENT_BUTTON_CONTROLLER_CLASS =
-    "Lapp/morphe/extension/youtube/sponsorblock/ui/CreateSegmentButton;"
-private const val EXTENSION_VOTING_BUTTON_CONTROLLER_CLASS =
-    "Lapp/morphe/extension/youtube/sponsorblock/ui/VotingButton;"
+private const val EXTENSION_SPONSORBLOCK_BUTTON_CLASS =
+    "Lapp/morphe/extension/youtube/sponsorblock/ui/SponsorBlockButton;"
 private const val EXTENSION_SPONSORBLOCK_UTILS_CLASS =
     "Lapp/morphe/extension/youtube/sponsorblock/SponsorBlockUtils;"
 private const val EXTENSION_SPONSORBLOCK_VIEW_CONTROLLER_CLASS =
@@ -240,7 +225,7 @@ val sponsorBlockPatch = patch(
         videoIdPatch,
         videoInformationPatch,
         playerTypeHookPatch,
-        legacyPlayerControlsPatch,
+        playerTopButtonsPatch,
         chaptersHookPatch,
         sponsorBlockResourcePatch,
         versionCheckPatch
@@ -259,7 +244,7 @@ val sponsorBlockPatch = patch(
         // so the start of a new segment is found by the seeks to the start.
         SeekFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p2 }, $EXTENSION_SPONSORBLOCK_UTILS_CLASS->onVideoSeek(J)V"
+            "invoke-static { p1, p2 }, $EXTENSION_SPONSORBLOCK_UTILS_CLASS->onVideoSeek(J)V"
         )
 
         hookBackgroundPlayVideoId(
@@ -311,6 +296,7 @@ val sponsorBlockPatch = patch(
                     0,
                     """
                         move-object/from16 v0, p0
+                        invoke-static { v0 }, $EXTENSION_SPONSORBLOCK_VIEW_CONTROLLER_CLASS->setSeekbar(Landroid/view/View;)V
                         iget-object v0, v0, $rectangleFieldName
                         invoke-static { v0 }, $EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->setSeekbarRectangle(Landroid/graphics/Rect;)V
                     """
@@ -318,9 +304,7 @@ val sponsorBlockPatch = patch(
             }
         }
 
-        // Change visibility of the buttons.
-        initializeTopControl(EXTENSION_CREATE_SEGMENT_BUTTON_CONTROLLER_CLASS)
-        initializeTopControl(EXTENSION_VOTING_BUTTON_CONTROLLER_CLASS)
+        addPlayerTopButton(EXTENSION_SPONSORBLOCK_BUTTON_CLASS)
 
         // Append the new time to the player layout.
         AppendTimeFingerprint.let {
@@ -369,7 +353,7 @@ val sponsorBlockPatch = patch(
         // Save and remove the segments of downloaded videos.
         YouTubeOfflineVideoEndpointFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p3 .. p4 }, $EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->" +
+            "invoke-static { p3, p4 }, $EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->" +
                     "offlineVideoAction(Ljava/lang/String;Ljava/lang/Enum;)V"
         )
 

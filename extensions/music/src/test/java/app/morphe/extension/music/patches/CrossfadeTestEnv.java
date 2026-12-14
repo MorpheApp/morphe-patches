@@ -278,6 +278,8 @@ final class CrossfadeTestEnv {
         set("currentFadeInVolume", 0.0f);
         set("autoAdvanceMonitorRunnable", null);
         set("sabrStreamCheck", (java.util.function.BooleanSupplier) () -> false);
+        set("streamFetchCheck", (java.util.function.BooleanSupplier) () -> false);
+        set("pollIdleStreakStartMs", 0L);
         ((java.util.Collection<?>) get("fadingOutPlayers")).clear();
     }
 

@@ -9,8 +9,6 @@ package app.morphe.extension.music.shared;
 
 import android.os.SystemClock;
 
-import androidx.annotation.NonNull;
-
 import java.lang.ref.WeakReference;
 import java.util.Collection;
 import java.util.Objects;
@@ -36,12 +34,11 @@ public final class VideoInformation extends BaseVideoInformation {
 
     /** Notified when the app starts another video. */
     public interface VideoIdListener {
-        void newVideoId(@NonNull String videoId);
+        void newVideoId(String videoId);
     }
 
     private static final Collection<VideoIdListener> videoIdListeners = new CopyOnWriteArrayList<>();
 
-    @NonNull
     private static volatile String videoId = "";
     private static volatile long videoLength = 0;
     private static volatile long videoTime = -1;
@@ -49,7 +46,7 @@ public final class VideoInformation extends BaseVideoInformation {
     private static volatile WeakReference<PlaybackController> playerRef = new WeakReference<>(null);
 
     /** Injection point. Called each time the player is created. */
-    public static void setPlayer(@NonNull PlaybackController player) {
+    public static void setPlayer(PlaybackController player) {
         playerRef = new WeakReference<>(player);
     }
 
@@ -71,17 +68,16 @@ public final class VideoInformation extends BaseVideoInformation {
      *
      * @return The id of the video. Empty string if not set yet.
      */
-    @NonNull
     public static String getVideoId() {
         return videoId;
     }
 
-    public static void addVideoIdListener(@NonNull VideoIdListener listener) {
+    public static void addVideoIdListener(VideoIdListener listener) {
         videoIdListeners.add(listener);
     }
 
     /** Injection point. Stored for downstream patches; SponsorBlock routes its own id hook. */
-    public static void setVideoId(@NonNull String newVideoId) {
+    public static void setVideoId(String newVideoId) {
         if (Objects.equals(newVideoId, videoId)) return;
         Logger.printDebug(() -> "VideoInformation: new video id: " + newVideoId);
         videoId = newVideoId;
@@ -113,7 +109,7 @@ public final class VideoInformation extends BaseVideoInformation {
     public static long getVideoTime() { return videoTime; }
 
     /**
-     * True for a short window after an explicit {@link #seekTo(0)}. Position consumers use it
+     * True for a short window after an explicit {@code seekTo(0)}. Position consumers use it
      * to tell a genuine rewind from a playback-state that reports zero before the real position.
      */
     public static boolean isRecentSeekToZero() {

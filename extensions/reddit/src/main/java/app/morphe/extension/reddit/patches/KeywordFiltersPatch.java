@@ -16,14 +16,12 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.regex.Pattern;
-import java.util.regex.PatternSyntaxException;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.RegexFilters;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -47,11 +45,6 @@ public final class KeywordFiltersPatch {
     public interface FeedElement {
         String getLinkId();
     }
-
-    private record Filters(String rules, List<Pattern> patterns) {
-    }
-
-    private static final int PATTERN_FLAGS = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
 
     private static final String POST_ID_PREFIX = "t3_";
 
@@ -83,7 +76,7 @@ public final class KeywordFiltersPatch {
     private static final Map<String, Post> POSTS
             = Utils.createSizeRestrictedMap(MAX_POSTS, true);
 
-    private static volatile Filters filters = new Filters("", List.of());
+    private static final RegexFilters FILTERS = new RegexFilters(Settings.KEYWORD_FILTERS);
 
     private KeywordFiltersPatch() {
     }
@@ -96,58 +89,6 @@ public final class KeywordFiltersPatch {
         return false;  // Modified during patching.
     }
 
-    /**
-     * @return The keyword filters, without empty lines and duplicates.
-     */
-    public static List<String> getRules(String rules) {
-        Set<String> lines = new LinkedHashSet<>();
-        for (String line : rules.split("\n")) {
-            line = line.trim();
-            if (!line.isEmpty()) {
-                lines.add(line);
-            }
-        }
-        return new ArrayList<>(lines);
-    }
-
-    /**
-     * @throws PatternSyntaxException If the keyword filter is not a valid regular expression.
-     */
-    public static Pattern compile(String rule) {
-        return Pattern.compile(rule, PATTERN_FLAGS);
-    }
-
-    private static List<Pattern> getPatterns() {
-        String rules = Settings.KEYWORD_FILTERS.get();
-        Filters current = filters;
-        if (current.rules.equals(rules)) {
-            return current.patterns;
-        }
-
-        List<Pattern> patterns = new ArrayList<>();
-        for (String rule : getRules(rules)) {
-            try {
-                patterns.add(compile(rule));
-            } catch (PatternSyntaxException ex) {
-                // Possible with imported settings, the settings dialog does not save invalid rules.
-                Logger.printException(() -> "Invalid keyword filter: " + rule, ex);
-            }
-        }
-        filters = new Filters(rules, patterns);
-        return patterns;
-    }
-
-    private static boolean matches(List<Pattern> patterns, @Nullable String text) {
-        if (text == null || text.isEmpty()) return false;
-
-        for (Pattern pattern : patterns) {
-            if (pattern.matcher(text).find()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     private static String getFullId(String linkId) {
         return linkId.startsWith(POST_ID_PREFIX) ? linkId : POST_ID_PREFIX + linkId;
     }
@@ -158,7 +99,7 @@ public final class KeywordFiltersPatch {
 
     private static void setText(@Nullable String linkId, int textIndex, @Nullable String text) {
         // Null is not yet known, but an empty text replaces an edited text.
-        if (linkId == null || text == null || getPatterns().isEmpty()) return;
+        if (linkId == null || text == null || FILTERS.getPatterns().isEmpty()) return;
 
         synchronized (POSTS) {
             getPost(getFullId(linkId)).texts[textIndex] = text;
@@ -179,7 +120,7 @@ public final class KeywordFiltersPatch {
      */
     public static void setLink(Link link) {
         try {
-            if (getPatterns().isEmpty()) return;
+            if (FILTERS.getPatterns().isEmpty()) return;
 
             String linkId = link.getKindWithId();
             setText(linkId, LINK_TITLE, link.getTitle());
@@ -238,7 +179,7 @@ public final class KeywordFiltersPatch {
      */
     public static void setRichText(FeedElement element, @Nullable String richTextJson) {
         try {
-            if (richTextJson == null || getPatterns().isEmpty()) return;
+            if (richTextJson == null || FILTERS.getPatterns().isEmpty()) return;
 
             setText(element, RICH_TEXT, getRichTextVisibleText(richTextJson));
         } catch (Exception ex) {
@@ -287,13 +228,14 @@ public final class KeywordFiltersPatch {
             // A single post is the post that is opened, such as from a link or a notification.
             if (links.size() <= 1) return links;
 
-            List<Pattern> patterns = getPatterns();
+            List<Pattern> patterns = FILTERS.getPatterns();
             if (patterns.isEmpty()) return links;
 
             List<Object> filtered = new ArrayList<>(links.size());
             for (Object item : links) {
                 if (item instanceof Link link && !isShown(link.getKindWithId())
-                        && (matches(patterns, link.getTitle()) || matches(patterns, link.getSelftext()))) {
+                        && (RegexFilters.matches(patterns, link.getTitle())
+                        || RegexFilters.matches(patterns, link.getSelftext()))) {
                     Logger.printDebug(() -> "Hiding post: " + link.getKindWithId());
                     continue;
                 }
@@ -311,7 +253,7 @@ public final class KeywordFiltersPatch {
      */
     public static List<?> filterFeedElements(List<?> elements) {
         try {
-            List<Pattern> patterns = getPatterns();
+            List<Pattern> patterns = FILTERS.getPatterns();
             if (patterns.isEmpty()) return elements;
 
             List<Object> filtered = new ArrayList<>(elements.size());
@@ -359,7 +301,7 @@ public final class KeywordFiltersPatch {
         }
 
         for (String text : texts) {
-            if (matches(patterns, text)) {
+            if (RegexFilters.matches(patterns, text)) {
                 return true;
             }
         }

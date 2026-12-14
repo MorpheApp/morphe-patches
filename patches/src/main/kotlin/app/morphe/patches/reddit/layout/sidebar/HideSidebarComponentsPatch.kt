@@ -115,7 +115,7 @@ val hideSidebarComponentsPatch = patch(
                     index,
                     """
                         iget-object t0, v$presenterRegister, $listField
-                        invoke-static/range { t0 .. t0 }, $EXTENSION_CLASS->removeExtraDividers(Ljava/util/List;)Ljava/util/List;
+                        invoke-static { t0 }, $EXTENSION_CLASS->removeExtraDividers(Ljava/util/List;)Ljava/util/List;
                         move-result-object t0
                         iput-object t0, v$presenterRegister, $listField
                     """

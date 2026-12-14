@@ -34,11 +34,10 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * The CLDR {@code -Latin} transliteration rules, fetched as one archive. Only literal rules are
- * kept: contextual rules and filters need ICU machinery the lyric reader lacks, and combining
- * marks are dropped (not sung; a marks-only reading loses the letter, like the Hebrew alef).
- * Indic, Thai and Myanmar are excluded, as they reshape letters in context. Downloaded, since
- * the patch merges only XML resources and the rules move with the standard.
+ * The CLDR {@code -Latin} transliteration rules, fetched as one archive. Each transform is kept
+ * twice: its raw text for the contextual engine, and a literal letter-to-letter table as a
+ * fallback. BGN/PCGN variants and the Indic {@code InterIndic} chain are included as well.
+ * Downloaded, since the patch merges only XML resources and the rules move with the standard.
  */
 public final class CldrTransformsStore {
 
@@ -69,7 +68,39 @@ public final class CldrTransformsStore {
             {"Arabic-Latin", "arabic"},
             {"Amharic-Latin-BGN", "amharic"},
             {"Syriac-Latin", "syriac"},
+            // Indic scripts romanized through the InterIndic chain.
+            {"Devanagari-Latin", "devanagari"},
+            {"Bengali-Latin", "bengali"},
+            {"Gujarati-Latin", "gujarati"},
+            {"Gurmukhi-Latin", "gurmukhi"},
+            {"Kannada-Latin", "kannada"},
+            {"Malayalam-Latin", "malayalam"},
+            {"Oriya-Latin", "oriya"},
+            {"Tamil-Latin", "tamil"},
+            {"Telugu-Latin", "telugu"},
     };
+
+    /**
+     * BGN/PCGN alternatives for the scripts whose plain CLDR table spells academic symbols that
+     * a lyric reader does not sound. Both are downloaded; the user's setting picks which is tried
+     * first (the other stays as the fallback). Keyed by the script name used in {@link CldrTransforms#transliterate}.
+     */
+    private static final String[][] BGN_VARIANTS = {
+            {"greek", "Greek-Latin-BGN"},
+            {"georgian", "Georgian-Latin-BGN"},
+            {"hebrew", "Hebrew-Latin-BGN"},
+            {"arabic", "Arabic-Latin-BGN"},
+    };
+
+    /** The transform file name for the BGN variant of {@code script}, or null if it has none. */
+    @Nullable
+    static String bgnTransform(String script) {
+        for (String[] variant : BGN_VARIANTS) {
+            if (variant[0].equals(script)) return variant[1];
+        }
+        return null;
+    }
+
     private static final String TABLE_SUFFIX = "_transforms.txt";
 
     /**
@@ -112,6 +143,8 @@ public final class CldrTransformsStore {
     public static boolean isReady() {
         for (String[] transliteration : TRANSLITERATIONS) {
             if (CldrTransforms.reader(transliteration[1]) == null) return false;
+            // The literal table alone is not enough: the rich engine reads the raw rules.
+            if (!CldrTransforms.hasRawRules(transliteration[1])) return false;
         }
         return true;
     }
@@ -125,6 +158,14 @@ public final class CldrTransformsStore {
         if (directory == null) return;
         for (String[] transliteration : TRANSLITERATIONS) {
             Utils.deleteQuietly(new File(directory, tableName(transliteration[1])));
+            Utils.deleteQuietly(new File(directory, transliteration[0] + "_rules.txt"));
+            Utils.deleteQuietly(new File(directory, transliteration[1] + "_rules.txt"));
+        }
+        for (String[] variant : BGN_VARIANTS) {
+            Utils.deleteQuietly(new File(directory, variant[1] + "_rules.txt"));
+        }
+        for (String chained : CHAINED_TRANSFORMS) {
+            Utils.deleteQuietly(new File(directory, chained + "_rules.txt"));
         }
         Utils.deleteQuietly(new File(directory, ARCHIVE));
         Utils.deleteQuietly(new File(directory, ARCHIVE + ".part"));
@@ -202,10 +243,42 @@ public final class CldrTransformsStore {
                     throw new IOException("no " + entry + " in the CLDR archive");
                 }
                 writeTable(directory, transliteration[1], content);
+                // Raw CLDR for the contextual engine; the literal table stays the fallback.
+                writeRawRules(directory, transliteration[0], content);
+                writeRawRules(directory, transliteration[1], content);
                 CHANNEL.onBuilding(50 + done++ * 50 / TRANSLITERATIONS.length);
+            }
+            // BGN/PCGN alternatives: both readings are kept so the user's priority choice can
+            // pick one without a second download.
+            for (String[] variant : BGN_VARIANTS) {
+                byte[] c = TarReader.entry(tarBytes, "package/transforms/" + variant[1] + ".txt");
+                if (c != null) writeRawRules(directory, variant[1], c);
+            }
+            // Chained sub-transforms referenced by `::Name;` inside the Indic `X-Latin` transforms.
+            for (String chained : CHAINED_TRANSFORMS) {
+                byte[] c = TarReader.entry(tarBytes, "package/transforms/" + chained + ".txt");
+                if (c != null) writeRawRules(directory, chained, c);
             }
         }
         CHANNEL.onBuilding(100);
+    }
+
+    /** Sub-transforms an Indic {@code X-Latin} chains with {@code ::Name;}, kept raw for the engine. */
+    private static final String[] CHAINED_TRANSFORMS = {
+            "InterIndic-Latin",
+            "Devanagari-InterIndic", "Bengali-InterIndic", "Gujarati-InterIndic",
+            "Gurmukhi-InterIndic", "Kannada-InterIndic", "Malayalam-InterIndic",
+            "Oriya-InterIndic", "Tamil-InterIndic", "Telugu-InterIndic",
+    };
+
+    /** Writes a transform's raw CLDR text unchanged for {@link CldrTransliterator}. */
+    private static void writeRawRules(File directory, String name, byte[] content) throws IOException {
+        File built = new File(directory, name + "_rules.txt.building");
+        try (Writer out = new BufferedWriter(new OutputStreamWriter(
+                new FileOutputStream(built), StandardCharsets.UTF_8), 1 << 16)) {
+            out.write(new String(content, StandardCharsets.UTF_8));
+        }
+        RomanizationDictionary.commit(built, new File(directory, name + "_rules.txt"));
     }
 
     /** Writes one script's literal rules, with the overrides folded in. */

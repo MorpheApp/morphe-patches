@@ -73,7 +73,7 @@ val fullscreenPlaylistPanelPatch = patch(
         }
 
         // In the overlay YouTube refuses most panels unless a server config allows them.
-        PanelRefusedFingerprint.let {
+        PanelRefusedConfigFingerprint.let {
             it.method.apply {
                 val readIndex = it.instructionMatches.last().index
                 val register = getInstruction<TwoRegisterInstruction>(readIndex).registerA

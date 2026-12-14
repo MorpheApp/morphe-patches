@@ -22,7 +22,7 @@ import app.morphe.extension.music.patches.lyrics.model.Word;
 
 public class LRCParserTest {
 
-    // ── parseSynced ──
+    // -- parseSynced --
 
     @Test
     public void parseSyncedNullOrEmptyReturnsEmpty() {
@@ -168,7 +168,7 @@ public class LRCParserTest {
         assertTrue(lines.get(1).isBG());
     }
 
-    // ── parsePlain ──
+    // -- parsePlain --
 
     @Test
     public void parsePlainNullOrEmptyReturnsEmpty() {
@@ -222,7 +222,7 @@ public class LRCParserTest {
         assertEquals(2, result.slots()[3]);
     }
 
-    // ── extractCreditMetadata ──
+    // -- extractCreditMetadata --
 
     @Test
     public void extractCreditMetadataNullOrEmpty() {
@@ -282,7 +282,7 @@ public class LRCParserTest {
         assertTrue(credits.isEmpty());
     }
 
-    // ── hasOuterParentheses ──
+    // -- hasOuterParentheses --
 
     @Test
     public void hasOuterParenthesesBasic() {
@@ -303,7 +303,7 @@ public class LRCParserTest {
         assertFalse(LRCParser.hasOuterParentheses("("));
     }
 
-    // ── cleanTextForComparison ──
+    // -- cleanTextForComparison --
 
     @Test
     public void cleanTextForComparisonNull() {
@@ -322,7 +322,7 @@ public class LRCParserTest {
         assertEquals("hello", LRCParser.cleanTextForComparison("HELLO"));
     }
 
-    // ── estimateEndMs ──
+    // -- estimateEndMs --
 
     @Test
     public void estimateEndMsNextLineSoon() {
@@ -351,7 +351,7 @@ public class LRCParserTest {
         assertEquals(11000L, end);
     }
 
-    // ── inferMissingWordEnds ──
+    // -- inferMissingWordEnds --
 
     @Test
     public void inferMissingWordEndsFillsGaps() {
@@ -380,7 +380,7 @@ public class LRCParserTest {
         assertTrue(words.isEmpty());
     }
 
-    // ── markEchoesAsBackground ──
+    // -- markEchoesAsBackground --
 
     @Test
     public void markEchoesAsBackgroundRepeatedLine() {
@@ -402,7 +402,7 @@ public class LRCParserTest {
         assertFalse(lines.get(1).isBG());
     }
 
-    // ── fillEstimatedEnds ──
+    // -- fillEstimatedEnds --
 
     @Test
     public void fillEstimatedEndsGivesEachLineAnEnd() {
@@ -414,7 +414,7 @@ public class LRCParserTest {
         assertEquals(5000L + 10000L, lines.get(1).endTimeMs());
     }
 
-    // ── formatCentiseconds ──
+    // -- formatCentiseconds --
 
     @Test
     public void formatCentisecondsBasic() {
@@ -423,7 +423,7 @@ public class LRCParserTest {
         assertEquals("01:02.03", LRCParser.formatCentiseconds(62030));
     }
 
-    // ── parseSyncedWithCreditLines ──
+    // -- parseSyncedWithCreditLines --
 
     @Test
     public void parseSyncedWithCreditLines() {

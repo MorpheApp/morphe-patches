@@ -13,7 +13,7 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.music.interaction.jam.decode
 import app.morphe.patches.music.interaction.jam.installNativeAccessor
 import app.morphe.patches.music.interaction.jam.installQueueConstructorCapture
-import app.morphe.patches.music.interaction.jam.invokeKind
+import app.morphe.patches.music.interaction.jam.invokeOpcode
 import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_CLASS =
@@ -34,7 +34,7 @@ internal fun installAudioVideoSwitchQueue(queue: AudioVideoQueueAbi) {
         ACCESS,
         "patch_atvEnqueue",
         queue.command.decode("p1", "v0") + """
-        ${invokeKind(queue.enqueue)} {p0, v0}, ${queue.enqueue}
+        ${queue.enqueue.invokeOpcode} {p0, v0}, ${queue.enqueue}
         return-void
     """
     )
@@ -52,7 +52,7 @@ internal fun installAudioVideoSwitchQueue(queue: AudioVideoQueueAbi) {
         """
             iget-object v0, p0, ${queue.storage.field}
             const/4 v1, 0x0
-            ${invokeKind(queue.storage.items)} {v0, v1}, ${queue.storage.items}
+            ${queue.storage.items.invokeOpcode} {v0, v1}, ${queue.storage.items}
             move-result-object v0
             invoke-interface {v0}, Ljava/util/List;->toArray()[Ljava/lang/Object;
             move-result-object v0
@@ -77,9 +77,9 @@ internal fun installAudioVideoSwitchQueue(queue: AudioVideoQueueAbi) {
         """
             iget-object v0, p0, ${queue.storage.field}
             const/4 v1, 0x0
-            ${invokeKind(queue.storage.lane)} {v0, v1}, ${queue.storage.lane}
+            ${queue.storage.lane.invokeOpcode} {v0, v1}, ${queue.storage.lane}
             move-result-object v0
-            ${invokeKind(queue.storage.laneMove)} {v0, p1, p2}, ${queue.storage.laneMove}
+            ${queue.storage.laneMove.invokeOpcode} {v0, p1, p2}, ${queue.storage.laneMove}
             return-void
         """
     )
@@ -89,7 +89,7 @@ internal fun installAudioVideoSwitchQueue(queue: AudioVideoQueueAbi) {
         """
             iget-object v0, p0, ${queue.storage.field}
             const/4 v1, 0x0
-            ${invokeKind(queue.storage.lane)} {v0, v1}, ${queue.storage.lane}
+            ${queue.storage.lane.invokeOpcode} {v0, v1}, ${queue.storage.lane}
             move-result-object v0
             return-object v0
         """
@@ -100,7 +100,7 @@ internal fun installAudioVideoSwitchQueue(queue: AudioVideoQueueAbi) {
         """
             check-cast p1, ${queue.storage.laneType}
             check-cast p2, ${queue.storage.listenerType}
-            ${invokeKind(queue.storage.attachListener)} {p1, p2}, ${queue.storage.attachListener}
+            ${queue.storage.attachListener.invokeOpcode} {p1, p2}, ${queue.storage.attachListener}
             return-void
         """
     )
@@ -109,7 +109,7 @@ internal fun installAudioVideoSwitchQueue(queue: AudioVideoQueueAbi) {
         "patch_atvLocal",
         """
             iget-object v0, p0, ${queue.storage.field}
-            ${invokeKind(queue.storage.mode)} {v0}, ${queue.storage.mode}
+            ${queue.storage.mode.invokeOpcode} {v0}, ${queue.storage.mode}
             move-result-object v0
             sget-object v1, ${queue.storage.localMode}
             if-ne v0, v1, :remote

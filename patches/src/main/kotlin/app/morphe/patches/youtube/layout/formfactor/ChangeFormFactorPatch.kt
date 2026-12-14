@@ -99,7 +99,7 @@ val changeFormFactorPatch = patch(
         ResponsiveContainerPropertiesFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->getResponsiveContainerWidth(I)I
+                invoke-static { p1 }, $EXTENSION_CLASS->getResponsiveContainerWidth(I)I
                 move-result p1
             """
         )

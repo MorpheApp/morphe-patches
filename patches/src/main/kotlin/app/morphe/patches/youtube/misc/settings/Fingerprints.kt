@@ -1,11 +1,21 @@
 package app.morphe.patches.youtube.misc.settings
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+
+/** Value of 'android.R.id.title'. A public id of the framework never changes. */
+private const val ANDROID_TITLE_ID = 0x1020016L
+
+internal const val SETTINGS_SECTION_HEADER_CATEGORY_CLASS =
+    "com.google.android.apps.youtube.app.settings.SettingsSectionHeaderCategory"
+
+internal const val YOUTUBE_TEXT_VIEW_CLASS = "Lcom/google/android/libraries/youtube/common/ui/YouTubeTextView;"
 
 internal object SetThemeFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -30,5 +40,26 @@ internal object BottomUiContainerOnLayoutFingerprint : Fingerprint(
     name = "onLayout",
     filters = listOf(
         methodCall(smali = "Landroid/widget/FrameLayout;->onLayout(ZIIII)V")
+    )
+)
+
+/**
+ * Binds a section title of the settings and shows it in the font the app chooses.
+ * Found in 21.45 and later.
+ */
+internal object SettingsSectionHeaderCategoryBindFingerprint : Fingerprint(
+    definingClass = "L${SETTINGS_SECTION_HEADER_CATEGORY_CLASS.replace('.', '/')};",
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        literal(ANDROID_TITLE_ID),
+        // Sets the font, or is null if the app does not use its own font.
+        fieldAccess(definingClass = "this", opcode = Opcode.IGET_OBJECT),
+        // Style of the section titles.
+        fieldAccess(definingClass = "this", opcode = Opcode.SGET_OBJECT),
+        methodCall(
+            returnType = "V",
+            parameters = listOf("L", "Landroid/content/Context;", YOUTUBE_TEXT_VIEW_CLASS)
+        )
     )
 )

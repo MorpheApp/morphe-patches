@@ -9,7 +9,6 @@ package app.morphe.extension.shared.sponsorblock;
 
 import android.util.Patterns;
 
-import androidx.annotation.NonNull;
 
 import java.util.Locale;
 import java.util.UUID;
@@ -41,7 +40,6 @@ public final class SponsorBlockHelpers {
      * Returns the user's SB private ID, generating and persisting one if missing.
      * Only call when a private ID is required (segment submission, voting).
      */
-    @NonNull
     public static String getOrGenerateSBPrivateUserID() {
         StringSetting setting = SponsorBlockApi.config().settings().privateUserId();
         if (setting == null) {
@@ -67,14 +65,14 @@ public final class SponsorBlockHelpers {
         return uuid;
     }
 
-    public static boolean isValidSBUserID(@NonNull String userID) {
+    public static boolean isValidSBUserID(String userID) {
         return userID.length() >= SB_PRIVATE_USER_ID_MINIMUM_LENGTH;
     }
 
     /**
      * A non-comprehensive check if an SB API server address is valid.
      */
-    public static boolean isValidSBServerAddress(@NonNull String serverAddress) {
+    public static boolean isValidSBServerAddress(String serverAddress) {
         if (!Patterns.WEB_URL.matcher(serverAddress).matches()) {
             return false;
         }
@@ -87,8 +85,7 @@ public final class SponsorBlockHelpers {
     /**
      * Migrate legacy 6-digit color strings to 8-digit (with alpha) form using the supplied opacity.
      */
-    @NonNull
-    public static String migrateOldColorString(@NonNull String colorString, float opacity) {
+    public static String migrateOldColorString(String colorString, float opacity) {
         if (colorString.length() >= 8) {
             return colorString;
         }

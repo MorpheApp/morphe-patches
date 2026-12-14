@@ -38,3 +38,10 @@ internal object VideoPlaybackSpeedParserFingerprint : Fingerprint(
         opcode(Opcode.RETURN_OBJECT, location = MatchAfterImmediately())
     )
 )
+
+internal object IsHoldToSpeedSupportedFingerprint : Fingerprint(
+    definingClass = "Lapp/morphe/extension/reddit/patches/VideoPlaybackSpeedPatch;",
+    name = "isHoldToSpeedSupported",
+    returnType = "Z",
+    parameters = listOf()
+)

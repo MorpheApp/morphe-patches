@@ -11,6 +11,7 @@ import static app.morphe.extension.shared.settings.Setting.parentsAll;
 import java.util.EnumSet;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.ActivityName;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.AppRefreshType;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.RefreshRateType;
 import app.morphe.extension.shared.patches.CustomBrandingPatch;
@@ -18,6 +19,7 @@ import app.morphe.extension.shared.patches.CustomBrandingPatch.BrandingTheme;
 import app.morphe.extension.shared.patches.CustomBrandingPatch.NotificationIconTheme;
 import app.morphe.extension.shared.patches.CustomFontPatch.FontType;
 import app.morphe.extension.shared.patches.DownloadMode;
+import app.morphe.extension.shared.patches.ExportVideoDownloader.Codec;
 import app.morphe.extension.shared.patches.PoTokenProviderPatch.PoTokenProviderAvailability;
 import app.morphe.extension.shared.patches.SkipSilencePatch.MinimumPause;
 import app.morphe.extension.shared.patches.SplashAnimationPatch;
@@ -46,9 +48,6 @@ import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorLight;
 public class SharedYouTubeSettings extends BaseSettings {
 
     public static final BooleanSetting SETTINGS_INITIALIZED = new BooleanSetting("morphe_settings_initialized", FALSE, false, false);
-
-    /** The main settings screen shows a search bar with Language and About buttons, instead of the settings name and a search button. */
-    public static final BooleanSetting SETTINGS_SEARCH_BAR = new BooleanSetting("morphe_settings_search_bar", TRUE, true);
 
     // Network proxy
     // There are multiple endpoint calls due to the spoof video streams patch. Place the proxy settings first.
@@ -116,6 +115,9 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final IntegerSetting VIDEO_QUALITY_DEFAULT_MOBILE = new IntegerSetting("morphe_video_quality_default_mobile", -2);
     public static final BooleanSetting REMEMBER_VIDEO_QUALITY_LAST_SELECTED = new BooleanSetting("morphe_remember_video_quality_last_selected", FALSE);
 
+    // MicroG
+    public static final BooleanSetting GMS_CORE_REMOTE_AUTH = new BooleanSetting("morphe_gms_core_remote_auth", TRUE, true);
+
     // Spoof video streams
     public static final BooleanSetting SPOOF_VIDEO_STREAMS = new BooleanSetting("morphe_spoof_video_streams", TRUE, true, "morphe_spoof_video_streams_user_dialog_message");
     public static final BooleanSetting SPOOF_VIDEO_STREAMS_STATS_FOR_NERDS = new BooleanSetting("morphe_spoof_video_streams_stats_for_nerds", TRUE, parent(SPOOF_VIDEO_STREAMS));
@@ -141,7 +143,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     // YouTube only.
     public static final BooleanSetting EXTERNAL_DOWNLOADER_OVERLAY_BUTTON = new BooleanSetting("morphe_external_downloader_overlay_button", FALSE, true);
     // YouTube Music only.
-    public static final BooleanSetting EXTERNAL_DOWNLOADER_MENU = new BooleanSetting("morphe_external_downloader_menu", FALSE, DOWNLOAD_MODE.availability(DownloadMode.DEFAULT, DownloadMode.IN_APP));
+    public static final BooleanSetting EXTERNAL_DOWNLOADER_MENU = new BooleanSetting("morphe_external_downloader_menu", FALSE, DOWNLOAD_MODE.availability(DownloadMode.DEFAULT, DownloadMode.IN_APP, DownloadMode.EXPORT));
     public static final StringSetting EXTERNAL_DOWNLOADER_PACKAGE_NAME = new StringSetting("morphe_external_downloader_name", "com.deniscerri.ytdl" /* YTDLnis */, new ExternalDownloaderAvailability());
     public static final BooleanSetting DOWNLOAD_FORCE_4K = new BooleanSetting("morphe_download_force_4k", FALSE, DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
     // Language of the audio track in-app downloads save, such as "ru". Empty saves the default track.
@@ -149,7 +151,16 @@ public class SharedYouTubeSettings extends BaseSettings {
     // YouTube only saves videos in the app with these download modes.
     // YouTube Music also saves songs with smart downloads, with any download mode.
     public static final StringSetting EXPORT_DOWNLOAD_FOLDER = new StringSetting("morphe_export_download_folder", "",
-            IS_YOUTUBE_MUSIC ? null : DOWNLOAD_MODE.availability(DownloadMode.DEFAULT, DownloadMode.IN_APP));
+            IS_YOUTUBE_MUSIC ? null : DOWNLOAD_MODE.availability(DownloadMode.DEFAULT, DownloadMode.IN_APP, DownloadMode.EXPORT));
+    // Choices last picked in the dialog of the Export to documents download mode.
+    // A quality of 0 is audio only, which YouTube Music picks at first.
+    public static final IntegerSetting DOWNLOAD_EXPORT_QUALITY = new IntegerSetting("morphe_download_export_quality", IS_YOUTUBE_MUSIC ? 0 : 1080);
+    public static final IntegerSetting DOWNLOAD_EXPORT_FPS = new IntegerSetting("morphe_download_export_fps", 60);
+    public static final BooleanSetting DOWNLOAD_EXPORT_HDR = new BooleanSetting("morphe_download_export_hdr", FALSE);
+    public static final EnumSetting<Codec> DOWNLOAD_EXPORT_VIDEO_CODEC = new EnumSetting<>("morphe_download_export_video_codec", Codec.H264);
+    public static final EnumSetting<Codec> DOWNLOAD_EXPORT_AUDIO_CODEC = new EnumSetting<>("morphe_download_export_audio_codec", Codec.AAC);
+    // Language of the dubbed audio track picked last, such as "es". Empty picks the original track.
+    public static final StringSetting DOWNLOAD_EXPORT_AUDIO_LANGUAGE = new StringSetting("morphe_download_export_audio_language", "");
 
     // Spoof app version
     public static final BooleanSetting SPOOF_APP_VERSION = new BooleanSetting("morphe_spoof_app_version", FALSE, true, "morphe_spoof_app_version_user_dialog_message");
@@ -174,8 +185,30 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final BooleanSetting RYD_DISLIKE_PERCENTAGE = new BooleanSetting("morphe_ryd_dislike_percentage", FALSE, true, parent(RYD_ENABLED));
     public static final BooleanSetting RYD_ESTIMATED_LIKE = new BooleanSetting("morphe_ryd_estimated_like", TRUE, true, parent(RYD_ENABLED));
     public static final BooleanSetting RYD_TOAST_ON_CONNECTION_ERROR = new BooleanSetting("morphe_ryd_toast_on_connection_error", TRUE, parent(RYD_ENABLED));
-    public static final StringSetting GMS_CORE_IGNORED_VERSION = new StringSetting("morphe_gms_core_update_dialog_ignored_version", "", false, false);
+    public static final LongSetting GMS_CORE_UPDATE_DIALOG_LAST_SHOWN = new LongSetting("morphe_gms_core_update_dialog_last_shown", 0L, false, false);
     public static final StringSetting GMS_CORE_IGNORED_CONFLICTS = new StringSetting("morphe_gms_core_conflict_dialog_ignored", "", false, false);
+
+    // Discord Rich Presence
+    public static final BooleanSetting DISCORD_RPC_ENABLED = new BooleanSetting("morphe_discord_rpc_enabled", FALSE, true);
+    public static final EnumSetting<ActivityName> DISCORD_RPC_ACTIVITY_NAME = new EnumSetting<>("morphe_discord_rpc_activity_name",
+            IS_YOUTUBE_MUSIC ? ActivityName.YT_MUSIC_MORPHE : ActivityName.YOUTUBE_MORPHE, false, parent(DISCORD_RPC_ENABLED));
+    public static final StringSetting DISCORD_RPC_DETAILS_TEMPLATE = new StringSetting("morphe_discord_rpc_details_template",
+            IS_YOUTUBE_MUSIC ? "{song.name}" : "{video.name}", false, parent(DISCORD_RPC_ENABLED));
+    public static final StringSetting DISCORD_RPC_STATE_TEMPLATE = new StringSetting("morphe_discord_rpc_state_template",
+            IS_YOUTUBE_MUSIC ? "{artist.name}" : "{channel.name}", false, parent(DISCORD_RPC_ENABLED));
+    public static final BooleanSetting DISCORD_RPC_HIDE_WHEN_PAUSED = new BooleanSetting("morphe_discord_rpc_hide_when_paused", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    // YouTube Music only.
+    public static final BooleanSetting DISCORD_RPC_SHOW_ALBUM = new BooleanSetting("morphe_discord_rpc_show_album", FALSE, false, parent(DISCORD_RPC_ENABLED));
+    public static final BooleanSetting DISCORD_RPC_SHOW_BUTTONS = new BooleanSetting("morphe_discord_rpc_show_buttons", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    public static final StringSetting DISCORD_RPC_BUTTON_LABEL = new StringSetting("morphe_discord_rpc_button_label",
+            IS_YOUTUBE_MUSIC ? "Listen on YouTube Music" : "Watch on YouTube", false, parentsAll(DISCORD_RPC_ENABLED, DISCORD_RPC_SHOW_BUTTONS));
+    public static final BooleanSetting DISCORD_RPC_SHOW_TIMESTAMPS = new BooleanSetting("morphe_discord_rpc_show_timestamps", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    public static final StringSetting DISCORD_RPC_ACCESS_TOKEN = new StringSetting("morphe_discord_rpc_access_token", "", false, false);
+    public static final StringSetting DISCORD_RPC_REFRESH_TOKEN = new StringSetting("morphe_discord_rpc_refresh_token", "", false, false);
+    public static final LongSetting DISCORD_RPC_TOKEN_EXPIRY = new LongSetting("morphe_discord_rpc_token_expiry", 0L, false, false);
+    public static final StringSetting DISCORD_RPC_USER_NAME = new StringSetting("morphe_discord_rpc_user_name", "", false, false);
+    public static final StringSetting DISCORD_RPC_LOGIN_STATE = new StringSetting("morphe_discord_rpc_login_state", "", false, false);
+    public static final StringSetting DISCORD_RPC_LOGIN_VERIFIER = new StringSetting("morphe_discord_rpc_login_verifier", "", false, false);
 
     // Migration
     private static final BooleanSetting DEPRECATED_SANITIZE_URL_QUERY = new BooleanSetting("morphe_sanitize_url_query", TRUE);
@@ -183,6 +216,20 @@ public class SharedYouTubeSettings extends BaseSettings {
     private static final BooleanSetting DEPRECATED_DISABLE_DRC_AUDIO = new BooleanSetting("morphe_disable_drc_audio", FALSE);
     private static final BooleanSetting DEPRECATED_DEBUG_PROTOBUFFER = new BooleanSetting("morphe_debug_protobuffer", FALSE, false, false);
     private static final EnumSetting<SplashScreenAnimationStyle> DEPRECATED_SPLASH_SCREEN_ANIMATION_STYLE = new EnumSetting<>("morphe_splash_screen_animation_style", SplashScreenAnimationStyle.FPS_60_ONE_SECOND);
+    // Discord Rich Presence settings of YouTube Music, before the patch was shared.
+    private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_ENABLED = new BooleanSetting("morphe_music_discord_rpc_enabled", FALSE);
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_ACTIVITY_NAME = new StringSetting("morphe_music_discord_rpc_activity_name", "");
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_DETAILS_TEMPLATE = new StringSetting("morphe_music_discord_rpc_details_template", "{song.name}");
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_STATE_TEMPLATE = new StringSetting("morphe_music_discord_rpc_state_template", "{artist.name}");
+    private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_HIDE_WHEN_PAUSED = new BooleanSetting("morphe_music_discord_rpc_hide_when_paused", TRUE);
+    private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_SHOW_ALBUM = new BooleanSetting("morphe_music_discord_rpc_show_album", FALSE);
+    private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_SHOW_BUTTONS = new BooleanSetting("morphe_music_discord_rpc_show_buttons", TRUE);
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_BUTTON_LABEL = new StringSetting("morphe_music_discord_rpc_button_label", "Listen on YouTube Music");
+    private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_SHOW_TIMESTAMPS = new BooleanSetting("morphe_music_discord_rpc_show_timestamps", TRUE);
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_ACCESS_TOKEN = new StringSetting("morphe_music_discord_rpc_access_token", "", false, false);
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_REFRESH_TOKEN = new StringSetting("morphe_music_discord_rpc_refresh_token", "", false, false);
+    private static final LongSetting DEPRECATED_MUSIC_DISCORD_RPC_TOKEN_EXPIRY = new LongSetting("morphe_music_discord_rpc_token_expiry", 0L, false, false);
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_USER_NAME = new StringSetting("morphe_music_discord_rpc_user_name", "", false, false);
 
     static {
         SeekBarPreference.register(new SeekBarConfig(GLASS_MENUS_OPACITY,
@@ -217,6 +264,36 @@ public class SharedYouTubeSettings extends BaseSettings {
                     : SplashScreenAnimationStyle.MORPHE_COLOR);
         }
         migrateOldSettingToNew(DEPRECATED_SPLASH_SCREEN_ANIMATION_STYLE, SPLASH_SCREEN_STYLE);
+
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_ENABLED, DISCORD_RPC_ENABLED);
+        migrateMusicDiscordActivityName();
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_DETAILS_TEMPLATE, DISCORD_RPC_DETAILS_TEMPLATE);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_STATE_TEMPLATE, DISCORD_RPC_STATE_TEMPLATE);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_HIDE_WHEN_PAUSED, DISCORD_RPC_HIDE_WHEN_PAUSED);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_SHOW_ALBUM, DISCORD_RPC_SHOW_ALBUM);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_SHOW_BUTTONS, DISCORD_RPC_SHOW_BUTTONS);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_BUTTON_LABEL, DISCORD_RPC_BUTTON_LABEL);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_SHOW_TIMESTAMPS, DISCORD_RPC_SHOW_TIMESTAMPS);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_ACCESS_TOKEN, DISCORD_RPC_ACCESS_TOKEN);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_REFRESH_TOKEN, DISCORD_RPC_REFRESH_TOKEN);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_TOKEN_EXPIRY, DISCORD_RPC_TOKEN_EXPIRY);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_USER_NAME, DISCORD_RPC_USER_NAME);
+    }
+
+    /**
+     * The activity names from the track were named ARTIST and SONG_TITLE.
+     */
+    private static void migrateMusicDiscordActivityName() {
+        if (DEPRECATED_MUSIC_DISCORD_RPC_ACTIVITY_NAME.isSetToDefault()) return;
+
+        String name = DEPRECATED_MUSIC_DISCORD_RPC_ACTIVITY_NAME.get();
+        ActivityName activityName = switch (name) {
+            case "ARTIST" -> ActivityName.AUTHOR;
+            case "SONG_TITLE" -> ActivityName.TITLE;
+            default -> ActivityName.valueOf(name);
+        };
+        DISCORD_RPC_ACTIVITY_NAME.save(activityName);
+        DEPRECATED_MUSIC_DISCORD_RPC_ACTIVITY_NAME.resetToDefault();
     }
 
     @SuppressWarnings("SameReturnValue")

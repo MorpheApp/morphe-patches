@@ -596,6 +596,17 @@ public class ThemeColorPatch {
     }
 
     /**
+     * If the light theme the app shows uses a white color. It is the background color of the app itself,
+     * but it also replaces the lighter grays of the app, so the white of the app has nothing to stand out from.
+     */
+    public static boolean isWhiteLightColor() {
+        // A patched color replaces the app colors, whatever color the settings have.
+        return !isPatchedTheme() && !isDarkTheme()
+                && (lightConfigValue == configValue(ThemeColorLight.WHITE, false)
+                || lightConfigValue == configValue(ThemeColorLight.MATERIAL_YOU_WHITE, false));
+    }
+
+    /**
      * The primary text colors of each theme. The white the app keeps for what it draws on a
      * thumbnail or a video is left out, because that has to stay readable on any of them.
      */

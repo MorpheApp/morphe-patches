@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -59,22 +58,19 @@ internal fun installQueueSaveFeedback(endpointType: String) {
         else -> error("Native playlist queue: unsupported save callback constructor encoding")
     }
 
-    val endpoint = creation.originalMethod.p0Register + 1
-    check(receiver <= 15 && endpoint <= 15) { "Native playlist queue: save context requires low registers" }
-
     // The constructor has completed. The original endpoint parameter is still
     // live here, before the resolver proceeds to either native request branch.
     creation.method.addInstructionsAtControlFlowLabel(
         construct.index + 1,
         """
-            invoke-static {v$receiver, v$endpoint}, $SAVE_ACTIONS_CLASS->onEditCreated(${SAVE_CALLBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)V
+            invoke-static { v$receiver, p1 }, $SAVE_ACTIONS_CLASS->onEditCreated(${SAVE_CALLBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)V
         """
     )
 
     success.method.addInstructionsAtControlFlowLabel(
         0,
         """
-            invoke-static/range {p0 .. p1}, $SAVE_ACTIONS_CLASS->onEditResult(${SAVE_CALLBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)Lcom/google/protobuf/MessageLite;
+            invoke-static { p0, p1 }, $SAVE_ACTIONS_CLASS->onEditResult(${SAVE_CALLBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)Lcom/google/protobuf/MessageLite;
             move-result-object p1
             check-cast p1, $responseType
         """
@@ -93,11 +89,10 @@ internal fun installQueueSaveConfirmationDuration() {
 
     val exit = factory.instructionMatches.last()
     val builder = exit.getInstruction<OneRegisterInstruction>().registerA
-    check(builder <= 15) { "Native playlist queue: snackbar duration requires low registers" }
     factory.method.addInstructionsAtControlFlowLabel(
         exit.index,
         """
-            invoke-static/range {p1 .. p1}, $SAVE_FEEDBACK_CLASS->confirmationDuration(Lcom/google/protobuf/MessageLite;)I
+            invoke-static { p1 }, $SAVE_FEEDBACK_CLASS->confirmationDuration(Lcom/google/protobuf/MessageLite;)I
             move-result t0
             if-lez t0, :native_duration
             invoke-virtual {v$builder, t0}, $durationSetter

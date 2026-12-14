@@ -13,6 +13,7 @@ package app.morphe.patches.youtube.layout.branding
 import app.morphe.patches.shared.layout.branding.baseCustomBrandingPatch
 import app.morphe.patches.youtube.layout.theme.splashAnimationPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.fix.bitmap.fixRecycledBitmapPatch
 import app.morphe.patches.youtube.misc.gms.Constants.YOUTUBE_MAIN_ACTIVITY_NAME
 import app.morphe.patches.youtube.misc.gms.Constants.YOUTUBE_PACKAGE_NAME
 import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
@@ -62,7 +63,8 @@ val customBrandingPatch = baseCustomBrandingPatch(
             sharedExtensionPatch,
             // Owns the hook that loads the startup animation.
             splashAnimationPatch,
-            versionCheckPatch
+            versionCheckPatch,
+            fixRecycledBitmapPatch
         )
 
         compatibleWith(COMPATIBILITY_YOUTUBE)

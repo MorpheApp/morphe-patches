@@ -14,12 +14,17 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Ativar o SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Pular patrocinadores, intros, outros e outros segmentos automaticamente</string>
   <string name="morphe_sb_enabled_summary">O SponsorBlock é um sistema feito pela comunidade para pular partes chatas de vídeos do YouTube</string>
-  <string name="morphe_sb_voting_button_title">Mostrar botão votar</string>
-  <string name="morphe_sb_voting_button_summary">Adiciona um botão para votar nos segmentos de forma positiva ou negativa</string>
+  <string name="morphe_sb_player_button_title">Mostrar botão SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Adiciona um botão ao player de vídeo para votar em segmentos do SponsorBlock ou enviar novos</string>
   <string name="morphe_sb_square_layout_title">Usar layout quadrado</string>
   <string name="morphe_sb_square_layout_summary">Usa cantos quadrados para botões e controles do SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Usar botão de pular compacto</string>
@@ -41,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Capítulos</string>
   <string name="morphe_sb_create_segment_category_title">Criando segmentos</string>
-  <string name="morphe_sb_create_new_segment_title">Mostrar botão \'Criar novo segmento\'</string>
-  <string name="morphe_sb_create_new_segment_summary">Adiciona um botão ao player de vídeo permitindo enviar novos segmentos do SponsorBlock</string>
   <string name="morphe_sb_create_new_segment_step_summary">Quantidade de avanço/retrocesso do tempo dos botões de ajuste (em milissegundos)</string>
   <string name="morphe_sb_guidelines_title">Diretrizes de envio</string>
   <string name="morphe_sb_guidelines_summary">Diretrizes contêm regras e dicas para criar segmentos</string>
@@ -74,6 +77,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_settings_ie_summary_warning">"Sua configuração JSON do SponsorBlock que pode ser importada/exportada para o Morphe e outras plataformas do SponsorBlock. Isso inclui sua identificação de usuário privada. Certifique-se de compartilhar isso sabiamente"</string>
   <string name="morphe_sb_settings_import_successful">Configurações importadas com sucesso</string>
   <string name="morphe_sb_settings_import_failed">Falha ao importar: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Algumas configurações não puderam ser importadas:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Falha ao exportar: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Suas configurações contêm um ID de usuário SponsorBlock privado.
 
@@ -161,27 +166,17 @@ Já existe"</string>
   <string name="morphe_sb_new_segment_choose_category">Escolha a categoria do segmento</string>
   <string name="morphe_sb_new_segment_disabled_category">Categoria está desativada nas configurações. Ative a categoria para enviar</string>
   <string name="morphe_sb_new_segment_title">Novo segmento SponsorBlock</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Definir %s como início ou fim de um novo segmento?</string>
+  <string name="morphe_sb_new_segment_create">Criar novo segmento</string>
+  <string name="morphe_sb_new_segment_rewind">Retroceder</string>
+  <string name="morphe_sb_new_segment_forward">Avançar</string>
+  <string name="morphe_sb_new_segment_preview">Visualizar segmento</string>
   <string name="morphe_sb_new_segment_mark_start">Começo</string>
   <string name="morphe_sb_new_segment_mark_end">Fim</string>
-  <string name="morphe_sb_new_segment_now">Agora</string>
   <string name="morphe_sb_new_segment_time_start">Tempo em que o segmento começa</string>
   <string name="morphe_sb_new_segment_time_end">Tempo em que o segmento termina</string>
-  <string name="morphe_sb_new_segment_confirm_title">Os tempos estão corretos?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"O segmento é de
-
-%1$s
-para
-%2$s
-
-(%3$s)
-
-Pronto para enviar?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">O início deve ser antes do fim</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Marque primeiro uma localização na barra de tempo</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Visualize o segmento e certifique-se de que ele pule sem problemas</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Editar tempo do segmento manualmente</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Deseja editar o tempo de início ou fim do segmento?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Tempo inserido inválido</string>
   <string name="morphe_sb_new_segment_highlight_title">Enviar destaque</string>
   <string name="morphe_sb_new_segment_highlight_content">"O tempo do destaque está correto?

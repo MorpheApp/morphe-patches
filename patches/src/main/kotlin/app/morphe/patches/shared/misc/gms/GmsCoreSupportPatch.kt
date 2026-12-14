@@ -1,6 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/523
+ * https://github.com/MorpheApp/morphe-patches/pull/4455
+ * https://github.com/MorpheApp/morphe-patches/pull/5145
+ * https://github.com/MorpheApp/morphe-patches/pull/3481
+ * https://github.com/MorpheApp/morphe-patches/pull/6189
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -13,6 +17,7 @@ package app.morphe.patches.shared.misc.gms
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.InstallerType
@@ -25,6 +30,7 @@ import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.string
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.all.misc.clone.cloneAppPatch
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.all.misc.gms.gmsCorePackageQueriesPatch
@@ -33,10 +39,12 @@ import app.morphe.patches.shared.misc.gms.Constants.AUTHORITIES
 import app.morphe.patches.shared.misc.gms.Constants.PERMISSIONS
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.IntentPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.util.indexOfFirstStringInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference
 
@@ -167,7 +175,7 @@ fun gmsCoreSupportPatch(
         // Verify GmsCore is installed and whitelisted for power optimizations and background usage.
         mainActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+            "invoke-static { p0 }, $EXTENSION_CLASS->" +
                     "checkGmsCore(Landroid/app/Activity;)V"
         )
 
@@ -216,6 +224,28 @@ fun gmsCoreSupportPatch(
                         "const-string v$packageNameRegister, \"$fromPackageName\""
                     )
                 }
+            }
+        }
+
+        // On a device that also has the real Play services, its media route provider offers
+        // every Cast device a second time, and picking one of its routes makes Play services
+        // connect to the device too. Skip it like a provider without a service. This must run
+        // after the string replacements, so the package name is not changed to GmsCore.
+        MediaRouteProviderScanFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val skipProvider = getInstruction<BuilderInstruction21t>(index)
+                addInstructions(
+                    index + 1,
+                    """
+                        iget-object t0, v${skipProvider.registerA}, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+                        const-string t1, "com.google.android.gms"
+                        invoke-virtual { t1, t0 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+                        move-result t0
+                        if-nez t0, :next_provider
+                    """,
+                    ExternalLabel("next_provider", skipProvider.target.location.instruction!!)
+                )
             }
         }
 
@@ -594,13 +624,24 @@ fun gmsCoreSupportResourcePatch(
         addSpoofingMetadata()
 
         screen.addPreferences(
-            IntentPreference(
-                "microg_settings",
-                intent = IntentPreference.Intent("", "org.microg.gms.ui.SettingsActivity") {
-                    "$GMS_CORE_VENDOR_GROUP_ID.android.gms"
-                }
-            ),
-            SwitchPreference("morphe_gms_core_battery_optimization_dialog")
+            PreferenceScreenPreference(
+                key = "morphe_gms_core_screen",
+                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+                preferences = setOf(
+                    IntentPreference(
+                        "microg_settings",
+                        intent = IntentPreference.Intent("", "org.microg.gms.ui.SettingsActivity") {
+                            "$GMS_CORE_VENDOR_GROUP_ID.android.gms"
+                        }
+                    ),
+                    SwitchPreference("morphe_gms_core_battery_optimization_dialog"),
+                    SwitchPreference(
+                        key = "morphe_gms_core_remote_auth",
+                        tag = "app.morphe.extension.shared.settings.preference.GmsCoreRemoteAuthSwitchPreference",
+                        summary = true
+                    )
+                )
+            )
         )
 
         executeBlock()

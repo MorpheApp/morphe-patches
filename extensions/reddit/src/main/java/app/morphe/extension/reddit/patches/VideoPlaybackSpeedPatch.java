@@ -32,6 +32,14 @@ public final class VideoPlaybackSpeedPatch {
     }
 
     /**
+     * @return If the app version can speed up a video while it is held.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isHoldToSpeedSupported() {
+        return false; // Modified during patching.
+    }
+
+    /**
      * Injection point.
      */
     @Nullable
