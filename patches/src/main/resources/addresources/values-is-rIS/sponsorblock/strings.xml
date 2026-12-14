@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">Virkja SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">Slekkjum sjálfkrafa á stuðningsmönnum, inngangum, lokum og öðrum hluta</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock er samfélagsdrifið kerfi til að sleppa leiðinlegum hlutum YouTube-myndbanda</string>
-  <string name="morphe_sb_voting_button_title">Sýna atkvæðahnapp</string>
-  <string name="morphe_sb_voting_button_summary">Bætir við hnappi til að kjósa hluta upp eða niður</string>
+  <string name="morphe_sb_player_button_title">Sýna SponsorBlock-hnappinn</string>
+  <string name="morphe_sb_player_button_summary">Bætir hnappi við myndspilunina til að greiða fyrir SponsorBlock-hluta eða senda inn nýja</string>
   <string name="morphe_sb_square_layout_title">Notaðu ferkantað útlit</string>
   <string name="morphe_sb_square_layout_summary">Notar ferkantaða horn fyrir SponsorBlock hnappa og stjórnþætti</string>
   <string name="morphe_sb_compact_skip_button_title">Nota þéttan sleppahnapp</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Kafli</string>
   <string name="morphe_sb_create_segment_category_title">Búa til nýja hluta</string>
-  <string name="morphe_sb_create_new_segment_title">Sýna \'Búa til nýjan hluta\' hnapp</string>
-  <string name="morphe_sb_create_new_segment_summary">Bætir við hnappi við myndbandsspilarann sem gerir þér kleift að senda inn nýja SponsorBlock-hluta</string>
   <string name="morphe_sb_create_new_segment_step_summary">Leitarsvið tímastillingarhnappa (í millisekúndum)</string>
   <string name="morphe_sb_guidelines_title">Sendingarleiðbeiningar</string>
   <string name="morphe_sb_guidelines_summary">Leiðbeiningar innihalda reglur og ábendingar um að búa til nýja hluta</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Þetta inniheldur einkvæmt notendaauðkenni þitt. Deildu því með varúð"</string>
   <string name="morphe_sb_settings_import_successful">Stillingar fluttar inn</string>
   <string name="morphe_sb_settings_import_failed">Innflutningur mistókst: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Sumum stillingum tókst ekki að flytja inn:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Útflutningur mistókst: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Stillingar þínar innihalda einkvæmt SponsorBlock-notendaauðkenni.
 
@@ -155,7 +155,6 @@ Hann er þegar til"</string>
   <string name="morphe_sb_vote_failed_timeout">Ekki hægt að greiða atkvæði um hluta (API rann út á tíma)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Ekki hægt að greiða atkvæði um hluta (staða: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Ekki hægt að greiða atkvæði um hluta: %s</string>
-  <string name="morphe_sb_vote_title">Atkvæða yfir hluta</string>
   <string name="morphe_sb_vote_category">Breyta flokki</string>
   <string name="morphe_sb_vote_no_segments">Engir hlutar til að greiða atkvæði um</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Hann er þegar til"</string>
   <string name="morphe_sb_new_segment_choose_category">Veldu flokk hluta</string>
   <string name="morphe_sb_new_segment_disabled_category">Flokkur er óvirkur í stillingum. Virkjaðu flokkinn til að senda</string>
   <string name="morphe_sb_new_segment_title">Nýr SponsorBlock hluti</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Stilla %s sem upphaf eða lok nýs hluta?</string>
+  <string name="morphe_sb_new_segment_create">Búa til nýjan hluta</string>
+  <string name="morphe_sb_new_segment_rewind">Fara til baka</string>
+  <string name="morphe_sb_new_segment_forward">Fara áfram</string>
+  <string name="morphe_sb_new_segment_preview">Forskoða hluta</string>
   <string name="morphe_sb_new_segment_mark_start">Upphaf</string>
   <string name="morphe_sb_new_segment_mark_end">Lok</string>
-  <string name="morphe_sb_new_segment_now">Núna</string>
   <string name="morphe_sb_new_segment_time_start">Tími þegar hlutinn byrjar</string>
   <string name="morphe_sb_new_segment_time_end">Tími þegar hlutinn endar</string>
-  <string name="morphe_sb_new_segment_confirm_title">Er tíminn rétt?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Hlutinn er frá
-
-%1$s
-til
-%2$s
-
-(%3$s)
-
-Tilbúinn að senda?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Upphaf verður að vera fyrir lok</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Merktu fyrst stað á tímastikunni</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Forskoða hluta og tryggja að hann sleppi vandræðalaust</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Breyta tímasetningu hluta handvirkt</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Viltu breyta tímasetningu fyrir upphaf eða lok hlutans?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Ógildur tími</string>
   <string name="morphe_sb_new_segment_highlight_title">Senda hápunkt</string>
   <string name="morphe_sb_new_segment_highlight_content">"Er tími hápunktsins réttur?

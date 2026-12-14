@@ -168,6 +168,66 @@ public final class SabrRequestBody {
                 && WireFormat.getTagWireType(tag) == WireFormat.WIRETYPE_LENGTH_DELIMITED;
     }
 
+    /**
+     * Describes the layout of a body that could not be read, without the content of its fields.
+     * Each field is logged as number:wireType, with the length of length delimited fields,
+     * and the fields of the streamer context are logged the same way.
+     * If the body is not a message, it shows where reading stopped and the bytes there.
+     */
+    static String describeFields(byte[] body) {
+        StringBuilder builder = new StringBuilder("body bytes: ").append(body.length)
+                .append(", start: ").append(toHex(body, 0, 16))
+                .append(", fields:");
+        appendFields(builder, body, true);
+        return builder.toString();
+    }
+
+    private static void appendFields(StringBuilder builder, byte[] message, boolean isRequest) {
+        final int maxFields = 40;
+        CodedInputStream input = CodedInputStream.newInstance(message);
+        int start = 0;
+        try {
+            for (int count = 0; ; count++) {
+                start = input.getTotalBytesRead();
+                final int tag = input.readTag();
+                if (tag == 0) {
+                    return;
+                }
+                if (count == maxFields) {
+                    builder.append(" ...");
+                    return;
+                }
+                final int field = WireFormat.getTagFieldNumber(tag);
+                final int wireType = WireFormat.getTagWireType(tag);
+                builder.append(' ').append(field).append(':').append(wireType);
+                if (wireType == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                    byte[] value = input.readByteArray();
+                    builder.append('(').append(value.length).append(')');
+                    if (isRequest && field == REQUEST_STREAMER_CONTEXT_FIELD) {
+                        builder.append('{');
+                        appendFields(builder, value, false);
+                        builder.append(" }");
+                    }
+                } else {
+                    input.skipField(tag);
+                }
+            }
+        } catch (IOException ex) {
+            builder.append(" unreadable at offset ").append(start)
+                    .append(" (").append(ex.getMessage()).append("), bytes there: ")
+                    .append(toHex(message, start, 8));
+        }
+    }
+
+    private static String toHex(byte[] bytes, int offset, int maxLength) {
+        StringBuilder builder = new StringBuilder();
+        final int end = Math.min(bytes.length, offset + maxLength);
+        for (int i = offset; i < end; i++) {
+            builder.append(String.format(Locale.US, "%02x", bytes[i] & 0xFF));
+        }
+        return builder.toString();
+    }
+
     @Nullable
     static byte[] readMessageField(byte[] message, int field) throws IOException {
         CodedInputStream input = CodedInputStream.newInstance(message);

@@ -124,14 +124,6 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
     }
 
     /**
-     * Sets toolbar for all nested preference screens.
-     */
-    @Override
-    protected void customizeToolbar(Toolbar toolbar) {
-        MusicActivityHook.setToolbarLayoutParams(toolbar);
-    }
-
-    /**
      * Perform actions after toolbar setup.
      */
     @Override

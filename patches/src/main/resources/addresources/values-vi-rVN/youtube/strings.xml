@@ -512,6 +512,9 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Được phát lại nhiều nhất</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Bật hình thu nhỏ trên thanh tiến trình</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Hiển thị hình thu nhỏ trong khi vuốt để tua trên thanh tiến trình</string>
+  <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+  <string name="morphe_sleep_timer_button_not_available_toast">Hẹn giờ ngủ không khả dụng cho video này</string>
+  <string name="morphe_sleep_timer_button_title">Hiện nút Hẹn giờ ngủ</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Vùng</string>
   <string name="morphe_swipe_seek_category_title">Tìm kiếm</string>
@@ -710,7 +713,6 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_player_buttons_layout_summary">Kéo các nút để di chuyển chúng lên trên hoặc xuống dưới trình phát</string>
   <string name="morphe_player_buttons_layout_empty">Bật một nút để chọn vị trí của nút đó</string>
   <string name="morphe_player_buttons_layout_overlapping">Quá nhiều nút trong một hàng, một số nút bị chồng chéo lên nhau</string>
-  <string name="morphe_player_buttons_layout_old_style">Các nút kiểu cũ không thể di chuyển được</string>
   <string name="morphe_player_buttons_layout_move_left">Di chuyển sang trái</string>
   <string name="morphe_player_buttons_layout_move_right">Di chuyển sang phải</string>
   <string name="morphe_hide_autoplay_button_title">Ẩn nút Tự động phát</string>
@@ -2018,7 +2020,7 @@ Báo cáo được công khai và được xem xét trước khi một kênh đ�
   <string name="morphe_aislist_submit_already_blocklisted">Kênh này đã có trong danh sách chặn của AiSList</string>
   <string name="morphe_aislist_submit_already_warnlisted">Kênh này đã có trong danh sách cảnh báo của AiSList</string>
   <string name="morphe_aislist_submit_category_title">Báo cáo các kênh AI</string>
-  <string name="morphe_aislist_submit_failed">Báo cáo thất bại, hãy kiểm tra kết nối của bạn</string>
+  <string name="morphe_aislist_submit_failed">AiSList hiện không khả dụng, vui lòng thử lại sau</string>
   <string name="morphe_aislist_submit_failed_channel">Không thể tìm thấy kênh của video này</string>
   <string name="morphe_aislist_submit_failed_conflict">AiSList không thể lưu báo cáo, hãy thử lại sau</string>
   <string name="morphe_aislist_submit_failed_rate_limit">Đã gửi quá nhiều báo cáo, hãy thử lại sau</string>

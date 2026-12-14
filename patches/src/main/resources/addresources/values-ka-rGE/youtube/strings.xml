@@ -512,6 +512,9 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">ყველაზე ხშირად განმეორებული</string>
   <string name="morphe_seekbar_thumbnail_preview_title">გადახვევის მინიატურების ჩართვა</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">აჩვენებს ვიდეოს მინიატურას გადახვევის ზოლის გადაადგილებისას</string>
+  <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+  <string name="morphe_sleep_timer_button_not_available_toast">ძილის ტაიმერი ამ ვიდეოსთვის ხელმისაწვდომი არ არის</string>
+  <string name="morphe_sleep_timer_button_title">ძილის ტაიმერის ღილაკის ჩვენება</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">ზონები</string>
   <string name="morphe_swipe_seek_category_title">ძებნა</string>
@@ -710,7 +713,6 @@ Second \"item\" text"</string>
   <string name="morphe_player_buttons_layout_summary">გადააადგილეთ ღილაკები პლეერის ზედა ან ქვედა ნაწილში</string>
   <string name="morphe_player_buttons_layout_empty">ჩართეთ ღილაკი მისი პოზიციის ასარჩევად</string>
   <string name="morphe_player_buttons_layout_overlapping">ერთ 줄ში ძალიან ბევრი ღილაკია, ზოგიერთი მათგანი გადაკვეთილია</string>
-  <string name="morphe_player_buttons_layout_old_style">ძველი სტილის ღილაკების გადაადგილება შეუძლებელია</string>
   <string name="morphe_player_buttons_layout_move_left">გადაადგილება მარცხნივ</string>
   <string name="morphe_player_buttons_layout_move_right">გადაადგილება მარჯვნივ</string>
   <string name="morphe_hide_autoplay_button_title">დამალეთ ავტომატური დაკვრის ღილაკი</string>
@@ -2018,7 +2020,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_aislist_submit_already_blocklisted">ეს არხი უკვე არის AiSList-ის ბლოკლისტში</string>
   <string name="morphe_aislist_submit_already_warnlisted">ეს არხი უკვე არის AiSList-ის გაფრთხილების სიაში</string>
   <string name="morphe_aislist_submit_category_title">AI არხების შესახებ შეტყობინება</string>
-  <string name="morphe_aislist_submit_failed">ანგარიშის გაგზავნა ვერ მოხერხდა, შეამოწმეთ თქვენი კავშირი</string>
+  <string name="morphe_aislist_submit_failed">AiSList nedostupრელია, სცადეთ მოგვიანებით</string>
   <string name="morphe_aislist_submit_failed_channel">ამ ვიდეოს არხი ვერ მოიძებნა</string>
   <string name="morphe_aislist_submit_failed_conflict">AiSList-მა ვერ შეინახა შეტყობინება, სცადეთ მოგვიანებით</string>
   <string name="morphe_aislist_submit_failed_rate_limit">გაგზავნილია ძალიან ბევრი შეტყობინება, სცადეთ მოგვიანებით</string>

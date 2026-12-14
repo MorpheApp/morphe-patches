@@ -56,6 +56,7 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.ui.ThumbnailLoader;
 import app.morphe.extension.youtube.ambientlight.LightSurface;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowVoteRequest.Branding;
@@ -63,7 +64,6 @@ import app.morphe.extension.youtube.patches.dearrow.DeArrowVoteRequest.Thumbnail
 import app.morphe.extension.youtube.patches.dearrow.DeArrowVoteRequest.TitleSubmission;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
 import app.morphe.extension.youtube.patches.utils.SearchResultsSheet;
-import app.morphe.extension.youtube.patches.utils.ThumbnailLoader;
 import app.morphe.extension.youtube.patches.utils.VoteRow;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;

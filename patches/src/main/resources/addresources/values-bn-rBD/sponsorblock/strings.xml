@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">SponsorBlock সক্রিয় করুন</string>
   <string name="morphe_sb_enabled_ai_hint">স্পনসর, ইন্ট্রো, আউটরো এবং অন্যান্য সেগমেন্টগুলো স্বয়ংক্রিয়ভাবে স্কিপ করুন</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock হল YouTube ভিডিওর বিরক্তিকর অংশগুলি স্কিপ করার জন্য একটি ক্রাউডসোর্সড সিস্টেম</string>
-  <string name="morphe_sb_voting_button_title">ভোটিং বাটন দেখান</string>
-  <string name="morphe_sb_voting_button_summary">সেগমেন্টগুলোতে আপভোট বা ডাউনভোট করার জন্য একটি বোতাম যোগ করে</string>
+  <string name="morphe_sb_player_button_title">SponsorBlock বাটন দেখান</string>
+  <string name="morphe_sb_player_button_summary">SponsorBlock সেগমেন্টগুলিতে ভোট দিতে অথবা নতুন সেগমেন্ট জমা দিতে ভিডিও প্লেয়ারে একটি বাটন যোগ করে</string>
   <string name="morphe_sb_square_layout_title">বর্গাকার লেআউট ব্যবহার করুন</string>
   <string name="morphe_sb_square_layout_summary">SponsorBlock বোতাম এবং কন্ট্রোলের জন্য বর্গাকার কোণ ব্যবহার করে</string>
   <string name="morphe_sb_compact_skip_button_title">সংক্ষিপ্ত Skip বোতাম ব্যবহার করুন</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">অধ্যায়সমূহ</string>
   <string name="morphe_sb_create_segment_category_title">নতুন সেগমেন্ট তৈরি হচ্ছে</string>
-  <string name="morphe_sb_create_new_segment_title">\'নতুন সেগমেন্ট তৈরি করুন\' বোতামটি দেখান</string>
-  <string name="morphe_sb_create_new_segment_summary">আপনাকে নতুন SponsorBlock সেগমেন্ট জমা দিতে দেয় এমন একটি বোতাম ভিডিও প্লেয়ারে যোগ করে</string>
   <string name="morphe_sb_create_new_segment_step_summary">সময় সমন্বয় বোতামগুলির Seek পরিমাণ (মিলিসেকেন্ডে)</string>
   <string name="morphe_sb_guidelines_title">জমা দেওয়ার নির্দেশিকা</string>
   <string name="morphe_sb_guidelines_summary">নির্দেশিকাতে সেগমেন্ট জমা দেওয়ার বিষয়ে টিপস এবং নিয়ম রয়েছে</string>
@@ -79,6 +77,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_settings_ie_summary_warning">"আপনার SponsorBlock JSON কনফিগারেশন যা Morphe এবং অন্যান্য SponsorBlock প্ল্যাটফর্মে ইমপোর্ট / এক্সপোর্ট করা যেতে পারে। এইটিতে আপনার ব্যক্তিগত ব্যবহারকারী আইডি অন্তর্ভুক্ত রয়েছে। এটি শেয়ার করার সময় সতর্ক থাকুন।"</string>
   <string name="morphe_sb_settings_import_successful">সেটিং সফলভাবে আমদানি করা হয়েছে</string>
   <string name="morphe_sb_settings_import_failed">আমদানি ব্যর্থ হয়েছে: %s</string>
+  <string name="morphe_sb_settings_import_partial">"কিছু সেটিংস ইমপোর্ট করা যায়নি:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">রপ্তানি ব্যর্থ হয়েছে: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"আপনার সেটিংসে একটি প্রাইভেট SponsorBlock ইউজার আইডি রয়েছে।
 
@@ -153,7 +153,6 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">সেগমেন্ট এর জন্য ভোট করা সম্ভব হয়নি (API সময় শেষ)</string>
   <string name="morphe_sb_vote_failed_unknown_error">সেগমেন্টের জন্য ভোট সম্ভব নয় (অবস্থা: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">সেগমেন্টের জন্য ভোট দেয়া সম্ভব নয়: %s</string>
-  <string name="morphe_sb_vote_title">সেগমেন্টের উপর ভোট দিন</string>
   <string name="morphe_sb_vote_category">বিভাগ পরিবর্তন করুন</string>
   <string name="morphe_sb_vote_no_segments">ভোট দেয়ার জন্য আর কোন সেগমেন্ট নেই</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -167,28 +166,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">সেগমেন্টের বিভাগ নির্বাচন করুন</string>
   <string name="morphe_sb_new_segment_disabled_category">ক্যাটাগরি সেটিংসে নিষ্ক্রিয় রয়েছে। জমা দিতে ক্যাটাগরি সক্রিয় করুন</string>
   <string name="morphe_sb_new_segment_title">নতুন SponsorBlock সেগমেন্ট</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">%s কে নতুন সেগমেন্টের শুরু অথবা শেষ হিসেবে সেট করুন?</string>
+  <string name="morphe_sb_new_segment_create">নতুন সেগমেন্ট তৈরি করুন</string>
+  <string name="morphe_sb_new_segment_rewind">পিছনে যান</string>
+  <string name="morphe_sb_new_segment_forward">সামনে যান</string>
+  <string name="morphe_sb_new_segment_preview">সেগমেন্ট প্রিভিউ</string>
   <string name="morphe_sb_new_segment_mark_start">শুরু</string>
   <string name="morphe_sb_new_segment_mark_end">শেষ</string>
-  <string name="morphe_sb_new_segment_now">এখন</string>
   <string name="morphe_sb_new_segment_time_start">সেগমেন্টটি শুরু হওয়ার সময়</string>
   <string name="morphe_sb_new_segment_time_end">সেগমেন্টটি শেষ হওয়ার সময়</string>
-  <string name="morphe_sb_new_segment_confirm_title">সময়গুলো কি সঠিক?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"সেগমেন্টটি
-
-%1$s
-থেকে
-
-%2$s
-পর্যন্ত
-
-(%3$s)
-জমা দিতে প্রস্তুত?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">শুরু অবশ্যই শেষের আগে হতে হবে</string>
   <string name="morphe_sb_new_segment_mark_locations_first">প্রথমে টাইমবারে একটি স্থান চিহ্নিত করুন</string>
   <string name="morphe_sb_new_segment_preview_segment_first">সেগমেন্টটি পূর্বরূপ দেখুন এবং নিশ্চিত হোন যে এটি মসৃণভাবে এড়িয়ে যাচ্ছে</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">সেগমেন্টের সময় ম্যানুয়ালি সম্পাদনা করুন</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">আপনি কি সেগমেন্টের শুরু বা শেষের সময় সম্পাদনা করতে চান?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">ভুল সময় দেয়া হয়েছে</string>
   <string name="morphe_sb_new_segment_highlight_title">হাইলাইট জমা দিন</string>
   <string name="morphe_sb_new_segment_highlight_content">"হাইলাইট করার সময় সঠিক আছে?

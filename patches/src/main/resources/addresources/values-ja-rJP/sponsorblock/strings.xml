@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">SponsorBlock を有効化</string>
   <string name="morphe_sb_enabled_ai_hint">スポンサー、イントロ、アウトロ、その他のセグメントを自動的にスキップします</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock は、ユーザーからの情報提供により YouTube 動画のわずらわしい部分をスキップする機能です</string>
-  <string name="morphe_sb_voting_button_title">投票ボタンを表示</string>
-  <string name="morphe_sb_voting_button_summary">プレーヤー オーバーレイにセグメントへの評価を投票するボタンを表示します</string>
+  <string name="morphe_sb_player_button_title">SponsorBlock ボタンを表示</string>
+  <string name="morphe_sb_player_button_summary">ビデオプレーヤーにボタンを追加して、SponsorBlock セグメントへの投票や新しいセグメントの送信ができるようにします</string>
   <string name="morphe_sb_square_layout_title">ボタンとコントロールを直角化</string>
   <string name="morphe_sb_square_layout_summary">SponsorBlock のボタンとコントロールの角を丸角から直角に変更します</string>
   <string name="morphe_sb_compact_skip_button_title">コンパクトなスキップボタンを使用</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">チャプター</string>
   <string name="morphe_sb_create_segment_category_title">新しいセグメントの作成</string>
-  <string name="morphe_sb_create_new_segment_title">セグメント作成ボタンを表示</string>
-  <string name="morphe_sb_create_new_segment_summary">プレーヤー オーバーレイに SponsorBlock の新しいセグメントを作成して送信するボタンを表示します</string>
   <string name="morphe_sb_create_new_segment_step_summary">セグメント作成メニュー内の早送り / 巻き戻しボタンで移動する時間 (ミリ秒)</string>
   <string name="morphe_sb_guidelines_title">セグメント作成のガイドライン</string>
   <string name="morphe_sb_guidelines_summary">ガイドラインには、新しいセグメントを作成するためのルールやヒントが記載されています</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 この JSON テキストには非公開ユーザー ID が含まれています。このテキストを共有する際は十分注意してください"</string>
   <string name="morphe_sb_settings_import_successful">設定のインポートに成功しました</string>
   <string name="morphe_sb_settings_import_failed">インポートに失敗しました: %s</string>
+  <string name="morphe_sb_settings_import_partial">"一部の設定をインポートできませんでした:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">エクスポートに失敗しました: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"設定にはプライベートな SponsorBlock ユーザー ID が含まれています。
 
@@ -155,7 +155,6 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">セグメントへの投票に失敗しました (API タイムアウト)</string>
   <string name="morphe_sb_vote_failed_unknown_error">セグメントへの投票に失敗しました (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">セグメントへの投票に失敗しました: %s</string>
-  <string name="morphe_sb_vote_title">セグメントに投票する</string>
   <string name="morphe_sb_vote_category">カテゴリの変更</string>
   <string name="morphe_sb_vote_no_segments">投票可能なセグメントがありません</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">セグメントのカテゴリを選択してください</string>
   <string name="morphe_sb_new_segment_disabled_category">カテゴリは設定で無効になっています。送信するにはカテゴリを有効にしてください。</string>
   <string name="morphe_sb_new_segment_title">新しいセグメント </string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">%s を SponsorBlock の新しいセグメントの開始位置 / 終了位置に設定しますか？</string>
+  <string name="morphe_sb_new_segment_create">新しいセグメントを作成</string>
+  <string name="morphe_sb_new_segment_rewind">戻る</string>
+  <string name="morphe_sb_new_segment_forward">進む</string>
+  <string name="morphe_sb_new_segment_preview">セグメントをプレビュー</string>
   <string name="morphe_sb_new_segment_mark_start">開始位置</string>
   <string name="morphe_sb_new_segment_mark_end">終了位置</string>
-  <string name="morphe_sb_new_segment_now">現在の再生位置</string>
   <string name="morphe_sb_new_segment_time_start">セグメントの開始位置</string>
   <string name="morphe_sb_new_segment_time_end">セグメントの終了位置</string>
-  <string name="morphe_sb_new_segment_confirm_title">範囲は正確ですか？</string>
-  <string name="morphe_sb_new_segment_confirm_content">"セグメントの範囲:
-
-%1$s
-から
-%2$s
-
-(%3$s)
-
-送信しますか？"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">開始位置を終了位置よりも前にしてください</string>
   <string name="morphe_sb_new_segment_mark_locations_first">先に位置 (時間) を指定してください</string>
   <string name="morphe_sb_new_segment_preview_segment_first">セグメントのテスト機能でスムーズにスキップすることを確認してください</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">セグメントの範囲を手動で編集</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">セグメントの開始位置または終了位置を編集しますか？</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">時間 (位置) の値が無効です</string>
   <string name="morphe_sb_new_segment_highlight_title">ハイライトを送信</string>
   <string name="morphe_sb_new_segment_highlight_content">"ハイライトの開始位置は正確ですか？

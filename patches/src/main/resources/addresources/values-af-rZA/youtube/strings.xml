@@ -512,6 +512,9 @@ Om dit reg te stel, skakel 'Vervals videostrome' aan en verander die 'Verstekkli
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Meeste herspeel</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Aktiveer seekbar-miniature</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Wys \'n videominiatuur terwyl die seekbar gesleep word</string>
+  <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+  <string name="morphe_sleep_timer_button_not_available_toast">Slaapstelm is nie beskikbaar vir hierdie video nie</string>
+  <string name="morphe_sleep_timer_button_title">Wys Slaapstelm-knoppie</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Sones</string>
   <string name="morphe_swipe_seek_category_title">Soek</string>
@@ -710,7 +713,6 @@ Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightar
   <string name="morphe_player_buttons_layout_summary">Sleep die knoppies om hulle na bo of onder van die speler te skuif</string>
   <string name="morphe_player_buttons_layout_empty">Skakel \'n knoppie aan om sy posisie te kies</string>
   <string name="morphe_player_buttons_layout_overlapping">Te veel knoppies in een ry, sommige daarvan overlap</string>
-  <string name="morphe_player_buttons_layout_old_style">Knoppies van die ou styl kan nie geskuif word nie</string>
   <string name="morphe_player_buttons_layout_move_left">Skuif links</string>
   <string name="morphe_player_buttons_layout_move_right">Skuif regs</string>
   <string name="morphe_hide_autoplay_button_title">Verberg Outospeel-knoppie</string>
@@ -2018,7 +2020,7 @@ Verslae is openbaar en word nagegaan voordat 'n kanaal by 'n lys gevoeg word. Ve
   <string name="morphe_aislist_submit_already_blocklisted">Hierdie kanaal is reeds op die AiSList-bloklys</string>
   <string name="morphe_aislist_submit_already_warnlisted">Hierdie kanaal is reeds op die AiSList-waarskuwingslys</string>
   <string name="morphe_aislist_submit_category_title">Rapporteer KI-kanale</string>
-  <string name="morphe_aislist_submit_failed">Rapportering het misluk, kontroleer jou verbinding</string>
+  <string name="morphe_aislist_submit_failed">AiSList is nie beskikbaar nie, probeer later weer</string>
   <string name="morphe_aislist_submit_failed_channel">Kan nie die kanaal van hierdie video vind nie</string>
   <string name="morphe_aislist_submit_failed_conflict">AiSList kon nie die verslag stoor nie, probeer later weer</string>
   <string name="morphe_aislist_submit_failed_rate_limit">Te veel verslae is gestuur, probeer later weer</string>

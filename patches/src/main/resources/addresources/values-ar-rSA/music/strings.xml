@@ -1228,14 +1228,16 @@ Second \"item\" text"</string>
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">تشغيل على YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">جارٍ البحث في YouTube Music</string>
-  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <!-- Shown when the service lists only the first songs of a playlist. %1$s is the service, such as Spotify. For example: Spotify shares only the first 100 of the 138 songs of the playlist -->
+  <string name="morphe_music_open_music_links_playlist_service_limit">تشارك %1$s أول %2$s فقط من أصل %3$s أغنية من قائمة التشغيل</string>
+  <!-- Shown when the playlist has more than 500 songs. -->
   <string name="morphe_music_open_music_links_playlist_partial">يمكن تشغيل أول %1$s فقط من بين %2$s أغنية في قائمة التشغيل</string>
   <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
   <string name="morphe_music_open_music_links_playlist_progress">تم تحميل %1$s من أصل %2$s أغنية</string>
   <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
   <string name="morphe_music_open_music_links_playlist_loaded">تم تحميل قائمة التشغيل: تم العثور على %1$s من أصل %2$s أغنية</string>
   <string name="morphe_music_open_music_links_not_found">لم يتم العثور عليه في YouTube Music</string>
-  <string name="morphe_music_open_music_links_no_link">لم يتم العثور على رابط Spotify أو Apple Music أو Deezer</string>
+  <string name="morphe_music_open_music_links_no_link">لم يتم العثور على رابط Spotify أو Apple Music أو Deezer أو TIDAL</string>
   <string name="morphe_music_background_audio_video_search_title">البحث في الخلفية</string>
   <string name="morphe_music_background_audio_video_search_summary">يبحث عن الإصدار الآخر من كل مقطع أثناء تشغيله، بحيث يكون التبديل أسرع وتظهر نقطة على مفتاح التبديل تشير إلى العثور على فيديو موسيقي. يستهلك المزيد من البيانات والبطارية</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">البحث عبر Wi-Fi فقط</string>

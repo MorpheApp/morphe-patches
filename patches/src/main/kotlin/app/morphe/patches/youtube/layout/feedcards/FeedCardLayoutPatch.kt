@@ -28,6 +28,8 @@ import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.DividerInfoLookupFingerprint
 import app.morphe.patches.youtube.misc.litho.filter.DividerInfoToStringFingerprint
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextImageDraw
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_14_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -91,6 +93,8 @@ val feedCardLayoutPatch = patch(
         settingsPatch,
         elementProtoParserHookPatch,
         versionCheckPatch,
+        // Reads the texts drawn by the views of the cards.
+        renderNextHookPatch,
         lithoColorHookPatch { is_21_30_or_greater },
     )
 
@@ -106,8 +110,17 @@ val feedCardLayoutPatch = patch(
         // The layout is chosen by the experiments that the server sends in the context of every element.
         hookElement("$EXTENSION_CLASS->setFeedCardLayout")
 
+        // The elements are converted to a template whose version the server sends with the elements.
+        ResourceMetadataConstructorFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onResourceReceived(Ljava/lang/String;)V"
+        )
+
         // The theme patch changes the background of the cards to the background color of the feed.
         lithoDrawableColorHook("$EXTENSION_CLASS->getCardColor(Landroid/graphics/drawable/Drawable;I)I")
+
+        // RenderNext draws the menu button of the shelf headers in the spacing of the cards.
+        hookRenderNextImageDraw("$EXTENSION_CLASS->drawMovedImage(Ljava/lang/Object;Landroid/graphics/Canvas;)Z")
 
         // Some lists, such as the Home feed, add a spacing between the items, and the cards have their own spacing.
         // The item is replaced by an item without spacing.

@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/4576
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -66,6 +67,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -496,6 +498,8 @@ public final class AmbientLightController {
     private static final Map<Drawable, Boolean> pendingDrawables = new WeakHashMap<>();
     /** Drawables the light shows through. Main thread. */
     private static final Map<Drawable, Boolean> seeThroughDrawables = new WeakHashMap<>();
+    /** RenderNext views with a background of the page color, and if the light shows through it. Main thread. */
+    private static final Map<View, Boolean> renderNextViews = new WeakHashMap<>();
 
     /**
      * Injection point.
@@ -584,6 +588,60 @@ public final class AmbientLightController {
         } catch (Exception ex) {
             Logger.printException(() -> "getLithoColor failure", ex);
             return color;
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param unit The RenderNext paint unit that draws a background.
+     * @return The color to draw the background with, as {@link #getLithoColor(Drawable, int)} does for Litho.
+     */
+    public static int getRenderNextColor(Object unit, int color) {
+        // The glow of the home and channel pages.
+        final int feedGlowColor = PageAmbientColors.getRenderNextColor(unit, color);
+        if (feedGlowColor != color) return feedGlowColor;
+
+        if (!ENABLED) return color;
+
+        try {
+            final int replacement = AmbientLightMath.seeThroughColor(color, pageColor, appPageColor);
+            if (replacement == color) return color;
+            View view = ElementHostsPatch.getBackgroundView(unit);
+            if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
+            Rect bounds = ElementHostsPatch.getBounds(view, unit);
+            if (!seeThrough) {
+                PageAmbientColors.keepRenderNextColor(view, unit, bounds);
+                return color;
+            }
+            if (replacement == 0 && (FeedCardLayoutPatch.isInRenderNextCard(view)
+                    || (bounds.width() < maxButtonWidth(view) && bounds.height() < buttonMaxHeight))) {
+                return color;
+            }
+            if (view.getRootView() != rootRef.get()) {
+                renderNextViews.putIfAbsent(view, Boolean.FALSE);
+                PageAmbientColors.keepRenderNextColor(view, unit, bounds);
+                return color;
+            }
+            renderNextViews.put(view, Boolean.TRUE);
+            return PageAmbientColors.seeThroughRenderNextColor(view, unit, bounds, color, replacement);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getRenderNextColor failure", ex);
+            return color;
+        }
+    }
+
+    /**
+     * Draws the RenderNext views again that were drawn before they were in the window of the watch page.
+     */
+    private static void updateRenderNextViews() {
+        View root = rootRef.get();
+        for (Iterator<Map.Entry<View, Boolean>> iterator = renderNextViews.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Boolean> entry = iterator.next();
+            View view = entry.getKey();
+            if (view == null || entry.getValue() || view.getRootView() != root) continue;
+            iterator.remove();
+            ElementHostsPatch.invalidateWithLayers(view);
         }
     }
 
@@ -697,6 +755,11 @@ public final class AmbientLightController {
         for (Drawable drawable : drawables) {
             pendingDrawables.put(drawable, Boolean.TRUE);
             chooseColorAgain(drawable);
+        }
+        List<View> views = new ArrayList<>(renderNextViews.keySet());
+        renderNextViews.clear();
+        for (View view : views) {
+            if (view != null) ElementHostsPatch.invalidateWithLayers(view);
         }
     }
 
@@ -824,6 +887,7 @@ public final class AmbientLightController {
         try {
             if (!active) return;
             updateDrawables();
+            updateRenderNextViews();
             updateLayout();
             if (!active) return;
             if (!pageCleared) {

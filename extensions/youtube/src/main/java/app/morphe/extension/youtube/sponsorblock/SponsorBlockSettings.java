@@ -267,7 +267,8 @@ public class SponsorBlockSettings {
                     .setNeutralButton(str("morphe_do_not_show_again"), () -> Settings.SB_HIDE_EXPORT_WARNING.save(true))
                     .build();
 
-            Utils.showDialog(activity, customDialog.getDialog(), false, null);
+            customDialog.getDialog().setCancelable(false);
+            customDialog.show();
         }
     }
 }

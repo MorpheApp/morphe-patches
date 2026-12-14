@@ -472,4 +472,15 @@
         <item>APPLE_MUSIC</item>
         <item>YANDEX_MUSIC</item>
     </string-array>
+    <!-- interaction.askmusic.askMusicPatch -->
+    <string-array name="morphe_music_ask_music_youtube_privacy_entries">
+        <item>@string/morphe_music_ask_music_youtube_privacy_entry_private</item>
+        <item>@string/morphe_music_ask_music_youtube_privacy_entry_unlisted</item>
+        <item>@string/morphe_music_ask_music_youtube_privacy_entry_public</item>
+    </string-array>
+    <string-array name="morphe_music_ask_music_youtube_privacy_entry_values" translatable="false">
+        <item>private</item>
+        <item>unlisted</item>
+        <item>public</item>
+    </string-array>
 </resources>

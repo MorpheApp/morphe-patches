@@ -1223,14 +1223,16 @@ Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az 
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Lejátszás a YouTube Musicben</string>
   <string name="morphe_music_open_music_links_searching">Keresés a YouTube Musicben</string>
-  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <!-- Shown when the service lists only the first songs of a playlist. %1$s is the service, such as Spotify. For example: Spotify shares only the first 100 of the 138 songs of the playlist -->
+  <string name="morphe_music_open_music_links_playlist_service_limit">%1$s csak az első %2$s dalát osztja meg a lejátszási lista %3$s dalából</string>
+  <!-- Shown when the playlist has more than 500 songs. -->
   <string name="morphe_music_open_music_links_playlist_partial">A lejátszási lista %2$s dalából csak az első %1$s lejtszhető</string>
   <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
   <string name="morphe_music_open_music_links_playlist_progress">%1$s / %2$s dal betöltve</string>
   <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
   <string name="morphe_music_open_music_links_playlist_loaded">Lejátszási lista betöltve: %1$s / %2$s dal megtalálva</string>
   <string name="morphe_music_open_music_links_not_found">Nem található a YouTube Musicben</string>
-  <string name="morphe_music_open_music_links_no_link">Nem található Spotify, Apple Music vagy Deezer link</string>
+  <string name="morphe_music_open_music_links_no_link">Nem található Spotify, Apple Music, Deezer vagy TIDAL link</string>
   <string name="morphe_music_background_audio_video_search_title">Keresés a háttérben</string>
   <string name="morphe_music_background_audio_video_search_summary">Keresi minden szám egyéb verzióját a lejátszás alatt, így a váltás gyorsabb, és egy pont jelzi a kapcsolón, ha videó készült. Több adatot és akkumulátort fogyaszt</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Keresés csak Wi-Fi hálózaton</string>

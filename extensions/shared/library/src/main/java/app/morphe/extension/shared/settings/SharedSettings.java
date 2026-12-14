@@ -3,6 +3,7 @@ package app.morphe.extension.shared.settings;
 import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
 import static app.morphe.extension.shared.StringRef.sf;
+import static app.morphe.extension.shared.settings.Setting.ImportExport;
 import static app.morphe.extension.shared.settings.Setting.parentNot;
 
 import app.morphe.extension.shared.patches.PatchesUpdateNoticePatch.UpdateNoticeType;
@@ -12,7 +13,7 @@ import app.morphe.extension.shared.settings.search.AiSearchAvailability;
 import app.morphe.extension.shared.settings.search.AiSearchType;
 
 public class SharedSettings extends BaseSettings {
-    public static final IntegerSetting CHECK_ENVIRONMENT_WARNINGS_ISSUED = new IntegerSetting("morphe_check_environment_warnings_issued", 0, true, false);
+    public static final IntegerSetting CHECK_ENVIRONMENT_WARNINGS_ISSUED = new IntegerSetting("morphe_check_environment_warnings_issued", 0, true, ImportExport.EXCLUDE);
 
     /** Use the icons declared in the preferences created during patching. If no icons or styles are declared then this setting does nothing. */
     public static final BooleanSetting SHOW_MENU_ICONS = new BooleanSetting("morphe_show_menu_icons", TRUE, true);
@@ -32,10 +33,13 @@ public class SharedSettings extends BaseSettings {
     /** Days a dot is shown next to new settings. Used by YouTube, YouTube Music and Reddit. */
     public static final IntegerSetting SETTINGS_NEW_INDICATOR_DAYS = new IntegerSetting("morphe_settings_new_indicator_days", 2);
 
-    public static final StringSetting EXPERIMENTAL_APP_CONFIRMED = new StringSetting("morphe_experimental_app_target_confirmed", "", false, false);
+    /** If the warning that exported settings contain private data should not be shown. */
+    public static final BooleanSetting HIDE_EXPORT_WARNING = new BooleanSetting("morphe_hide_export_warning", FALSE, false, ImportExport.EXCLUDE);
+
+    public static final StringSetting EXPERIMENTAL_APP_CONFIRMED = new StringSetting("morphe_experimental_app_target_confirmed", "", false, ImportExport.EXCLUDE);
 
     public static final EnumSetting<UpdateNoticeType> PATCHES_UPDATE_NOTICE = new EnumSetting<>("morphe_patches_update_notice", UpdateNoticeType.OFF);
-    public static final StringSetting PATCHES_UPDATE_NOTICE_DISMISSED_VERSION = new StringSetting("morphe_patches_update_notice_dismissed_version", "", false, false);
+    public static final StringSetting PATCHES_UPDATE_NOTICE_DISMISSED_VERSION = new StringSetting("morphe_patches_update_notice_dismissed_version", "", false, ImportExport.EXCLUDE);
 
     /** If the GmsCore battery optimization dialogs should be shown. */
     public static final BooleanSetting GMS_CORE_BATTERY_OPTIMIZATION_DIALOG = new BooleanSetting("morphe_gms_core_battery_optimization_dialog", TRUE, true, "morphe_gms_core_battery_optimization_dialog_user_dialog_message");
@@ -43,10 +47,13 @@ public class SharedSettings extends BaseSettings {
     /** Used by YouTube, YouTube Music and Reddit. */
     public static final BooleanSetting OPEN_SYSTEM_SHARE_SHEET = new BooleanSetting("morphe_open_system_share_sheet", FALSE);
 
+    /** The folder the settings are written to, or an empty string when auto-export is off. Not exported, as the folder is device specific. */
+    public static final StringSetting AUTO_EXPORT_FOLDER = new StringSetting("morphe_auto_export_folder", "", false, ImportExport.EXCLUDE);
+
     // Feature flags manager. Used by YouTube, YouTube Music and Reddit.
     public static final StringSetting DISABLED_FEATURE_FLAGS = new StringSetting("morphe_disabled_feature_flags", "", true, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
     public static final StringSetting FORCED_FEATURE_FLAGS = new StringSetting("morphe_forced_feature_flags", "", true, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
-    public static final StringSetting FEATURE_FLAGS_BISECT = new StringSetting("morphe_feature_flags_bisect", "", false, false, null, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
+    public static final StringSetting FEATURE_FLAGS_BISECT = new StringSetting("morphe_feature_flags_bisect", "", false, ImportExport.EXCLUDE, null, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
 
     static {
         SeekBarPreference.register(new SeekBarConfig(SETTINGS_NEW_INDICATOR_DAYS,

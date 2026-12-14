@@ -512,6 +512,9 @@ Per solucionar-ho, activa \"Simular retransmissions de vídeo\" i canvia el \"Cl
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Més reproduït</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Habilitar les miniatures de la barra de progressió</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Mostra una miniatura del vídeo mentre s\'arrossega la barra de progressió</string>
+  <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+  <string name="morphe_sleep_timer_button_not_available_toast">El temporitzador de sleep no està disponible per a aquest vídeo</string>
+  <string name="morphe_sleep_timer_button_title">Mostra el botó del temporitzador de sleep</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zones</string>
   <string name="morphe_swipe_seek_category_title">Cerca</string>
@@ -710,7 +713,6 @@ Per accedir a la Configuració, activa el botó de Configuració a través de Na
   <string name="morphe_player_buttons_layout_summary">Arrossega els botons per moure\'ls a la part superior o inferior del reproductor</string>
   <string name="morphe_player_buttons_layout_empty">Activa un botó per triar-ne la posició</string>
   <string name="morphe_player_buttons_layout_overlapping">Hi ha massa botons en una sola fila, alguns es solapen</string>
-  <string name="morphe_player_buttons_layout_old_style">Els botons de l\'estil antic no es poden moure</string>
   <string name="morphe_player_buttons_layout_move_left">Moure a l\'esquerra</string>
   <string name="morphe_player_buttons_layout_move_right">Moure a la dreta</string>
   <string name="morphe_hide_autoplay_button_title">Amaga el botó de Reproducció automàtica</string>
@@ -2018,7 +2020,7 @@ Els informes són públics i es revisen abans d'afegir un canal a una llista. L'
   <string name="morphe_aislist_submit_already_blocklisted">Aquest canal ja està a la llista negra d\'AiSList</string>
   <string name="morphe_aislist_submit_already_warnlisted">Aquest canal ja està a la llista d\'advertències de l\'AiSList</string>
   <string name="morphe_aislist_submit_category_title">Denunciar canals d\'IA</string>
-  <string name="morphe_aislist_submit_failed">Error en la denúncia, comprova la teva connexió</string>
+  <string name="morphe_aislist_submit_failed">AiSList no està disponible, torneu-ho a intentar més tard</string>
   <string name="morphe_aislist_submit_failed_channel">No es pot trobar el canal d\'aquest vídeo</string>
   <string name="morphe_aislist_submit_failed_conflict">AiSList no ha pogut desar la denúncia, torna-ho a intentar més tard</string>
   <string name="morphe_aislist_submit_failed_rate_limit">S\'han enviat massa denúncies, torna-ho a intentar més tard</string>

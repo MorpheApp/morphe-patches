@@ -290,6 +290,10 @@ public class GmsCoreSupportPatch {
         // Use a delay to allow the activity to finish initializing.
         // Otherwise, if device is in dark mode the dialog is shown with wrong color scheme.
         Utils.runOnMainThreadDelayed(() -> {
+            if (context.isFinishing() || context.isDestroyed()) {
+                return;
+            }
+
             // Create the custom dialog.
             CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("gms_core_dialog_title"))
@@ -304,7 +308,7 @@ public class GmsCoreSupportPatch {
             dialog.setCancelable(true);
 
             // Show the dialog
-            Utils.showDialog(context, dialog);
+            dialog.show();
         }, 100);
     }
 
@@ -704,6 +708,10 @@ public class GmsCoreSupportPatch {
         // Use a delay to allow the activity to finish initializing.
         // Otherwise, if device is in dark mode the dialog is shown with wrong color scheme.
         Utils.runOnMainThreadDelayed(() -> {
+            if (context.isFinishing() || context.isDestroyed()) {
+                return;
+            }
+
             StringBuilder list = new StringBuilder();
             for (VariantPackage variant : conflicts) {
                 if (Utils.isNotEmpty(list)) list.append('\n');
@@ -722,7 +730,7 @@ public class GmsCoreSupportPatch {
 
             Dialog dialog = customDialog.getDialog();
             dialog.setCancelable(true);
-            Utils.showDialog(context, dialog);
+            dialog.show();
         }, 100);
     }
 
@@ -790,6 +798,10 @@ public class GmsCoreSupportPatch {
         // Use a delay to allow the activity to finish initializing.
         // Otherwise, if device is in dark mode the dialog is shown with wrong color scheme.
         Utils.runOnMainThreadDelayed(() -> {
+            if (context.isFinishing() || context.isDestroyed()) {
+                return;
+            }
+
             CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("gms_core_dialog_title"))
                     .setMessage(str("gms_core_dialog_outdated_message", installedVersion, latestVersion))
@@ -800,7 +812,7 @@ public class GmsCoreSupportPatch {
 
             Dialog dialog = customDialog.getDialog();
             dialog.setCancelable(true);
-            Utils.showDialog(context, dialog);
+            dialog.show();
         }, 100);
     }
 

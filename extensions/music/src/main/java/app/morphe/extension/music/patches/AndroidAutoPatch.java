@@ -73,6 +73,7 @@ import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.Playlis
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.PlaylistPlaybackOptions;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.PlaylistSupportedConfig;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.WatchPlaylistEndpoint;
+import app.morphe.extension.shared.requests.NetworkReconnect;
 
 /**
  * Uses YTM's phone browse responses for music recommendations and Library content.
@@ -289,8 +290,7 @@ public final class AndroidAutoPatch {
     private static final String HOME_TITLE_RESOURCE_NAME = "pivot_home";
     private static final String LIBRARY_TITLE_RESOURCE_NAME = "pivot_library";
 
-    // Return collected playlists when this timeout expires.
-    private static final int PLAYLIST_TIMEOUT_MS = 30_000;
+    static final int REQUEST_TIMEOUT_MS = 30_000;
     private static final int LIBRARY_REFRESH_DELAY_MS = 5_000;
 
     private static final int MAX_COMMAND_BYTES = 16 * 1024;
@@ -367,6 +367,9 @@ public final class AndroidAutoPatch {
     // Remember which load last updated each folder on each Android Auto connection.
     @GuardedBy("itself")
     private static final WeakHashMap<Object, Map<String, FolderDelivery>> folderDeliveries = new WeakHashMap<>();
+    // Fetching Home again can return different recommendations or omit the shelf the user opened.
+    @GuardedBy("AndroidAutoPatch.class")
+    private static final Map<Object, HomeItems> homePages = new WeakHashMap<>();
     // Most recently opened Library folder, podcast show, or Home shelf to refresh after Library changes.
     @Nullable
     @GuardedBy("AndroidAutoPatch.class")
@@ -426,17 +429,38 @@ public final class AndroidAutoPatch {
                 Utils.runOnMainThread(() -> request.patch_deliverBrowseItems(settingsItems(request, requestedMediaId)));
                 return true;
             }
+            // YTM doesn't recognize our Podcasts tab ID. Home supplies the folders.
+            if (PODCASTS_MEDIA_ID.equals(requestedMediaId)) {
+                List<MediaBrowserCompat.MediaItem> folders;
+                synchronized (AndroidAutoPatch.class) {
+                    folders = new ArrayList<>(cachedPodcastFolders);
+                }
+                request.patch_deliverBrowseItems(folders);
+                return true;
+            }
             PhoneBrowseClient browseClient = phoneBrowseClient;
             if (browseClient == null) return false;
             if (requestedMediaId == null) return false;
+            HomeItems update = takeHomeUpdate(request);
+            if (update != null) {
+                sendHome(request, update, browseClient);
+                return true;
+            }
             if (requestedMediaId.equals(SPEED_DIAL_MEDIA_ID)) {
                 new HomeLoad(request, HomeLoad.Mode.SPEED_DIAL, "", Collections.emptyList()).start();
                 return true;
             }
             if (requestedMediaId.startsWith(HOME_SHELF_PREFIX)) {
-                // An expanded shelf's media ID contains its title. Fetch phone Home again and select that shelf.
                 String shelfTitle = Uri.decode(requestedMediaId.substring(HOME_SHELF_PREFIX.length()));
-                new HomeLoad(request, HomeLoad.Mode.SHELF, shelfTitle, Collections.emptyList()).start();
+                var load = new HomeLoad(request, HomeLoad.Mode.SHELF, shelfTitle, Collections.emptyList());
+                PreparedItems shelf;
+                synchronized (AndroidAutoPatch.class) {
+                    var home = homePages.get(request.patch_getBrowserConnection());
+                    shelf = home == null ? null : home.shelves.get(requestedMediaId);
+                }
+                // Android Auto can restore a shelf before it requests Home on this connection.
+                if (shelf == null) load.start();
+                else load.finish(shelf);
                 return true;
             }
             if (AndroidAutoThirdPartyAppsPatch.isAllowedMediaBrowser(requestedMediaId)) {
@@ -476,7 +500,7 @@ public final class AndroidAutoPatch {
             try {
                 Utils.runOnMainThreadDelayed(
                         () -> deliverPlaylists(request, load, "timed out"),
-                        PLAYLIST_TIMEOUT_MS);
+                        REQUEST_TIMEOUT_MS);
                 requestLibraryPage(request, load, null);
             } catch (RuntimeException ex) {
                 // Only this patch should answer the request, including after failure.
@@ -701,23 +725,58 @@ public final class AndroidAutoPatch {
 
     // Refresh after Library changes
 
-    /** Injection point. Saves folder subscriptions for later refreshes. */
-    public static synchronized void rememberSubscription(FolderReload browserService,
+    /**
+     * Injection point. Saves folder subscriptions for later refreshes.
+     * @return true to defer a restored Home subscription until YTM returns the current tabs.
+     */
+    public static synchronized boolean rememberSubscription(FolderReload browserService,
             @Nullable String parentMediaId, Object connection) {
-        if (parentMediaId == null) return;
+        if (parentMediaId == null) return false;
         if (ANDROID_AUTO_ROOT_ID.equals(parentMediaId)) {
             // Remember it when the root starts loading. Android Auto can reopen Settings before the root loads.
             settingsSubscription = new FolderSubscription(browserService, SETTINGS_MEDIA_ID, connection);
-        } else if (parentMediaId.startsWith(LIBRARY_PREFIX)
+            return false;
+        }
+
+        // Other clients use the same container types with different media IDs.
+        if (homeMediaId == null && settingsSubscription != null
+                && settingsSubscription.connection.get() == connection && !isCustomMediaId(parentMediaId)) {
+            switch (containerType(parentMediaId)) {
+                case HOME -> {
+                    // Auto can still be showing the previous list when it reconnects to Music.
+                    homePages.putIfAbsent(connection, new HomeItems());
+                    // Requesting Home before the tabs load can return music instead of podcast folders.
+                    homeSubscription = new FolderSubscription(browserService, parentMediaId, connection);
+                    return true;
+                }
+                // We build the Library folders locally, so the tab ID alone is sufficient.
+                case LIBRARY -> libraryMediaId = parentMediaId;
+            }
+        }
+        boolean homeGroup = parentMediaId.startsWith(HOME_SHELF_PREFIX) || SPEED_DIAL_MEDIA_ID.equals(parentMediaId);
+        if (homeGroup) {
+            var home = homePages.get(connection);
+            if (home != null) home.openFolder = parentMediaId;
+        }
+        if (homeGroup || parentMediaId.startsWith(LIBRARY_PREFIX)
                 || parentMediaId.startsWith(PODCAST_COLLECTION_PREFIX)
-                || parentMediaId.startsWith(HOME_SHELF_PREFIX)
-                || SPEED_DIAL_MEDIA_ID.equals(parentMediaId)
                 || playlistsTitleMatchMediaIds.contains(parentMediaId)) {
             librarySubscription = new FolderSubscription(browserService, parentMediaId, connection);
         } else if (PODCASTS_MEDIA_ID.equals(parentMediaId)) {
             podcastsSubscription = new FolderSubscription(browserService, parentMediaId, connection);
         } else if (parentMediaId.equals(homeMediaId)) {
             homeSubscription = new FolderSubscription(browserService, parentMediaId, connection);
+        }
+        return false;
+    }
+
+    /** Injection point. Android Auto closes the group subscription when the user returns to Home. */
+    public static synchronized void onFolderClosed(@Nullable Object connection, @Nullable Object mediaId) {
+        var home = homePages.get(connection);
+        if (home == null || mediaId == null || !mediaId.equals(home.openFolder)) return;
+        home.openFolder = null;
+        if (home.update != null && homeSubscription != null && homeSubscription.connection.get() == connection) {
+            postReload(homeSubscription);
         }
     }
 
@@ -860,7 +919,7 @@ public final class AndroidAutoPatch {
     }
 
     /**
-     * Injection point for Android Auto browse results, including the root tabs and the Podcasts tab.
+     * Injection point for Android Auto browse results, including the root tabs and Home.
      * For Home, the injected code passes this method's podcast folders to {@link #loadHome}.
      * {@link HomeLoad} sends its combined {@link PreparedItems} through {@link BrowseRequest#patch_deliverBrowseItems}.
      * On reentry, that marker skips podcast caching and another Home load; size checks and YTM's delivery still run.
@@ -873,13 +932,11 @@ public final class AndroidAutoPatch {
             if (ANDROID_AUTO_ROOT_ID.equals(parentMediaId)) {
                 return updateTabs(ytmItems);
             }
-            if (PODCASTS_MEDIA_ID.equals(parentMediaId)) {
-                return new ArrayList<>(cachedPodcastFolders);
-            }
             if (parentMediaId != null && parentMediaId.equals(homeMediaId)
                     && ytmItems != null && !(ytmItems instanceof PreparedItems)) {
                 cachePodcastFolders(ytmItems);
-                refreshPodcastsAfterHomeLoad();
+                // New Home results can change the podcast folder IDs.
+                postReload(podcastsSubscription);
                 // Pass the podcast folders to loadHome(), which starts the phone recommendations request.
                 return new ArrayList<>(cachedPodcastFolders);
             }
@@ -938,9 +995,15 @@ public final class AndroidAutoPatch {
             }
         }
 
-        // Android Auto can request the same tabs again, such as from a second connection at startup.
-        // Keep the folder subscriptions and the cached podcast folders.
-        if (!Objects.equals(homeId, homeMediaId) || !Objects.equals(libraryId, libraryMediaId)) {
+        // YTM can return just Offline while loading. Keep the restored subscriptions until the tabs arrive.
+        if (homeId != null && homeMediaId == null) {
+            homeMediaId = homeId;
+            libraryMediaId = libraryId;
+            if (homeSubscription != null && homeId.equals(homeSubscription.parentMediaId)) {
+                postReload(homeSubscription);
+            }
+        } else if ((homeId != null || libraryId != null)
+                && (!Objects.equals(homeId, homeMediaId) || !Objects.equals(libraryId, libraryMediaId))) {
             resetBrowseTabs(homeId, libraryId);
         }
         if (podcastsIndex >= 0 && !hasNativePodcasts) tabs.add(podcastsIndex, podcastsTab());
@@ -969,6 +1032,7 @@ public final class AndroidAutoPatch {
         librarySubscription = null;
         podcastsSubscription = null;
         homeSubscription = null;
+        homePages.clear();
         cachedPodcastFolders = Collections.emptyList();
         mainHandler.removeCallbacks(REFRESH_LIBRARY);
     }
@@ -1015,15 +1079,12 @@ public final class AndroidAutoPatch {
     }
 
     @GuardedBy("AndroidAutoPatch.class")
-    private static void refreshPodcastsAfterHomeLoad() {
-        FolderSubscription subscription = podcastsSubscription;
+    private static void postReload(@Nullable FolderSubscription subscription) {
         if (subscription == null) return;
-        // New Home results can change the podcast folder IDs.
-        // Always queue the reload so handleBrowseResult releases its lock first.
+        // Release the lock before calling YTM. Skip the reload if Auto already requested the folder again.
         mainHandler.post(() -> {
             synchronized (AndroidAutoPatch.class) {
-                // Only reload the subscription that was active when Home supplied these podcast folders.
-                if (podcastsSubscription != subscription) return;
+                if (homeSubscription != subscription && podcastsSubscription != subscription) return;
             }
             subscription.reload(false);
         });
@@ -1041,10 +1102,43 @@ public final class AndroidAutoPatch {
 
     // Home: recommendations, Speed dial, and expanded groups
 
-    /** Home spans multiple phone responses; both its previews and expanded shelves need pagination. */
+    @Nullable
+    private static synchronized FolderSubscription homeSubscriptionFor(BrowseRequest request) {
+        Object connection = request.patch_getBrowserConnection();
+        if (connection == null || homeSubscription == null || homeSubscription.connection.get() != connection
+                || !homeSubscription.parentMediaId.equals(request.patch_getRequestedMediaId())) return null;
+        return homeSubscription;
+    }
+
+    // YTM's browser service accepts one response per request. The first page completes
+    // that request, so reload the Home subscription to deliver the full list.
+    @Nullable
+    private static synchronized HomeItems takeHomeUpdate(BrowseRequest request) {
+        if (homeSubscriptionFor(request) == null) return null;
+        var home = homePages.get(request.patch_getBrowserConnection());
+        if (home == null || home.openFolder != null) return null;
+        var update = home.update;
+        home.update = null;
+        return update;
+    }
+
+    private static void sendHome(BrowseRequest request, HomeItems home, @Nullable PhoneBrowseClient client) {
+        request.patch_deliverBrowseItems(home);
+        Object connection = request.patch_getBrowserConnection();
+        synchronized (AndroidAutoPatch.class) {
+            if (connection != null && current(client)) homePages.put(connection, home);
+        }
+    }
+
     private static final class HomeLoad extends Load {
         private enum Mode { HOME, SHELF, SPEED_DIAL }
 
+        @Nullable
+        private final FolderSubscription subscription;
+        private final boolean previewAllowed;
+        @Nullable
+        private HomeItems preview;
+        private final AtomicBoolean retried = new AtomicBoolean();
         private final Mode mode;
         private final String browseId;
         private final String shelfTitle;
@@ -1057,6 +1151,12 @@ public final class AndroidAutoPatch {
                          List<MediaBrowserCompat.MediaItem> podcastFolders) {
             super(request);
             this.mode = mode;
+            synchronized (AndroidAutoPatch.class) {
+                subscription = mode == Mode.HOME ? homeSubscriptionFor(request) : null;
+                // The user may have scrolled past the first page. Keep the current list visible
+                // during a refresh so a shorter preview doesn't move them back up.
+                previewAllowed = subscription != null && !homePages.containsKey(request.patch_getBrowserConnection());
+            }
             browseId = mode == Mode.SPEED_DIAL ? SPEED_DIAL_BROWSE_ID : "FEmusic_home";
             this.shelfTitle = shelfTitle;
             this.podcastFolders = podcastFolders;
@@ -1071,8 +1171,39 @@ public final class AndroidAutoPatch {
                 if (page.continuation().isEmpty() || !continuations.add(page.continuation())) {
                     finishCollected();
                 } else {
+                    if (continuation.isEmpty() && previewAllowed) showFirstPage(page);
                     requestPage(page.continuation());
                 }
+            });
+        }
+
+        @Override
+        boolean retryWhenOnline(String continuation) {
+            if (subscription == null || finished.get() || !retried.compareAndSet(false, true)) return false;
+
+            // The device can stay offline long after the timeout releases this Home load.
+            var reference = new WeakReference<>(this);
+            return NetworkReconnect.runWhenOnline(() -> {
+                var load = reference.get();
+                if (load == null || load.finished.get() || load.subscription != homeSubscriptionFor(load.request)) return;
+
+                BACKGROUND_EXECUTOR.execute(() -> load.requestPage(continuation));
+            });
+        }
+
+        private void showFirstPage(HomePage page) {
+            var first = homeMediaItems(page.items());
+            if (first.isEmpty()) return;
+            mainHandler.post(() -> {
+                if (finished.get() || !current(client) || subscription != homeSubscriptionFor(request)) return;
+                folderDelivery.deliver(loadNumber, () -> {
+                    preview = first;
+                    sendHome(request, first, client);
+
+                    // Give the remaining pages their own time to load.
+                    mainHandler.removeCallbacks(timeout);
+                    mainHandler.postDelayed(timeout, REQUEST_TIMEOUT_MS);
+                });
             });
         }
 
@@ -1110,18 +1241,36 @@ public final class AndroidAutoPatch {
                 super.deliver(items);
                 return;
             }
-            PreparedItems home = new PreparedItems();
-            if (current(client)) {
-                home.addAll(items);
-                // Phone music recommendations and Auto podcast folders have no shared ranking; keep each source's order.
-                home.addAll(podcastFolders);
+            HomeItems home = items instanceof HomeItems page ? page : new HomeItems();
+            // Keep podcast folders below the music recommendations when Home updates.
+            if (current(client)) home.addAll(podcastFolders);
+            if (preview == null) {
+                sendHome(request, home, client);
+                return;
             }
-            request.patch_deliverBrowseItems(home);
+            synchronized (AndroidAutoPatch.class) {
+                if (subscription != homeSubscription || home.size() <= preview.size()) return;
+                // If Home updates while a section like Song mixes is open, pressing Back takes
+                // the user to the top of Home. Wait for onFolderClosed() so Android Auto can
+                // restore the user's scroll position first.
+                preview.update = home;
+                if (preview.openFolder == null) postReload(subscription);
+            }
         }
     }
 
-    private static PreparedItems homeMediaItems(List<BrowseItem> phoneItems) {
-        PreparedItems homeItems = new PreparedItems(CONTENT_STYLE_GRID);
+    private static final class HomeItems extends PreparedItems {
+        final Map<String, PreparedItems> shelves = new HashMap<>();
+        @Nullable
+        @GuardedBy("AndroidAutoPatch.class")
+        String openFolder;
+        @Nullable
+        @GuardedBy("AndroidAutoPatch.class")
+        HomeItems update;
+    }
+
+    private static HomeItems homeMediaItems(List<BrowseItem> phoneItems) {
+        HomeItems homeItems = new HomeItems();
         Map<String, List<BrowseItem>> shelves = new LinkedHashMap<>();
         for (var item : phoneItems) shelves.computeIfAbsent(item.shelfTitle(), ignored -> new ArrayList<>()).add(item);
         for (var shelf : shelves.entrySet()) {
@@ -1141,8 +1290,9 @@ public final class AndroidAutoPatch {
                     shelfMediaId, shelfTitle, null, null, null, null, extras, null),
                     MediaBrowserCompat.MediaItem.FLAG_BROWSABLE));
             // Keep recommendations playable from Android Auto Home without opening each shelf.
-            var preview = homePlayableItems(shelfItems, CONTENT_STYLE_GRID);
-            homeItems.addAll(preview.subList(0, Math.min(3, preview.size())));
+            var playable = homePlayableItems(shelfItems, CONTENT_STYLE_GRID);
+            if (!speedDial) homeItems.shelves.put(shelfMediaId, playable);
+            homeItems.addAll(playable.subList(0, Math.min(3, playable.size())));
         }
         return homeItems;
     }
@@ -1204,7 +1354,7 @@ public final class AndroidAutoPatch {
     // Shared media items and playback commands
 
     /** Converted Auto results; delivery hooks recognize this type to avoid starting another load. */
-    static final class PreparedItems extends ArrayList<MediaBrowserCompat.MediaItem> {
+    static class PreparedItems extends ArrayList<MediaBrowserCompat.MediaItem> {
         final int playableStyle;
 
         PreparedItems() { this(CONTENT_STYLE_LIST); }
@@ -1290,8 +1440,7 @@ public final class AndroidAutoPatch {
         final AtomicBoolean finished = new AtomicBoolean();
         @Nullable
         volatile ListenableFuture<?> pending;
-        // YTM may answer a browse request from what it has stored, so the lack of a network does not end it.
-        final AndroidAutoDeadline deadline = new AndroidAutoDeadline(false, this::timedOut);
+        final Runnable timeout = this::timedOut;
 
         Load(BrowseRequest request) {
             this.request = request;
@@ -1300,7 +1449,7 @@ public final class AndroidAutoPatch {
         }
 
         final void start() {
-            deadline.start();
+            mainHandler.postDelayed(timeout, REQUEST_TIMEOUT_MS);
             BACKGROUND_EXECUTOR.execute(() -> {
                 try { load(); }
                 catch (Exception ex) {
@@ -1331,10 +1480,9 @@ public final class AndroidAutoPatch {
                 future.addListener(() -> {
                     if (finished.get()) return;
                     try {
-                        var response = BrowseResponse.parseFrom(future.get().patch_getResponse().toByteArray());
-                        deadline.answerArrived();
-                        receive.accept(response);
+                        receive.accept(BrowseResponse.parseFrom(future.get().patch_getResponse().toByteArray()));
                     } catch (Exception ex) {
+                        if (ex instanceof ExecutionException && retryWhenOnline(continuation)) return;
                         Logger.printException(() -> "Could not read Android Auto page", ex);
                         timedOut();
                     }
@@ -1347,7 +1495,7 @@ public final class AndroidAutoPatch {
 
         void finish(List<MediaBrowserCompat.MediaItem> items) {
             if (!finished.compareAndSet(false, true)) return;
-            deadline.cancel();
+            mainHandler.removeCallbacks(timeout);
             var future = pending;
             if (future != null) future.cancel(true);
             mainHandler.post(() -> folderDelivery.deliver(loadNumber,
@@ -1355,6 +1503,9 @@ public final class AndroidAutoPatch {
         }
 
         void timedOut() { finish(Collections.emptyList()); }
+
+        /** @return true if the failed page is requested again once the device is online. */
+        boolean retryWhenOnline(String continuation) { return false; }
         void deliver(List<MediaBrowserCompat.MediaItem> items) {
             request.patch_deliverBrowseItems(items);
         }

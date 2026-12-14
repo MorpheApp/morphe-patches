@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -40,6 +41,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -109,7 +111,8 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Field path of the badge of the metadata of a video: badge model, view model holder, badge view model.
      */
-    private static final int[] BADGE_VIEW_MODEL_PATH = {194476615, 7, 1147};
+    private static final int BADGE_VIEW_MODEL_FIELD = 1147;
+    private static final int[] BADGE_VIEW_MODEL_PATH = {194476615, 7, BADGE_VIEW_MODEL_FIELD};
     private static final int BADGE_ICON_FIELD = 7;
 
     /**
@@ -152,11 +155,36 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private static final int METADATA_PART_ICON_FIELD = 6;
     private static final int METADATA_PART_ICON_NAME_FIELD = 1;
+
     /**
      * Icon of the view count of the cards, such as 'yt_outline_experimental_play_black_24'.
      * The parts after it in its row are the upload time.
      */
     private static final String VIEW_COUNT_ICON = "_play_";
+
+    /**
+     * Field path of the label badges of the cards (lockup.e), of the videos of the classic layout
+     * (video_lockup_with_attachment.e) and of the Shorts of the Shorts shelf, for the elements that RenderNext
+     * draws, where the badge is not a part of its own that a filter can hide.
+     * Metadata of a card, its row, badge of the row, badge view model, such as 'Auto-dubbed'.
+     */
+    private static final int METADATA_ROW_BADGE_FIELD = 2;
+    private static final int[] CARD_METADATA_BADGE_PATH = {CONTENT_METADATA_FIELD, METADATA_ROW_FIELD,
+            METADATA_ROW_BADGE_FIELD, BADGE_VIEW_MODEL_FIELD};
+    /**
+     * Bottom overlay of the thumbnail of a card, its badge, thumbnail badge view model,
+     * such as 'Earns commission' and the duration of the video.
+     */
+    private static final int[] CARD_THUMBNAIL_BADGE_PATH = {1214, 4, 1128};
+    /**
+     * Short of the Shorts shelf (shorts_video_cell.e), its data, badge, badge view model, such as 'New'.
+     */
+    private static final int[] SHORTS_CELL_BADGE_PATH = {519005951, 17, 12, BADGE_VIEW_MODEL_FIELD};
+    private static final String SHORTS_CELL_TEMPLATE = "shorts_video_cell.e";
+    /**
+     * Icon of the 'Earns commission' badge of the thumbnail.
+     */
+    private static final String COMMISSION_BADGE_ICON = "_bag_black";
 
     private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
@@ -243,9 +271,28 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String[] SUBTITLE_DELIMITERS = {" · ", " • "};
 
     /**
+     * Text of the buffer of the AI summary card, which is one of the expandable cards.
+     */
+    private static final String SUMMARY_CARD_FEEDBACK = "PAfeedback_genai";
+
+    /**
+     * Template of the videos of the classic layout, such as the videos of the search results.
+     */
+    private static final String VIDEO_LOCKUP_TEMPLATE = "video_lockup_with_attachment.e";
+
+    /**
      * Path of the metadata of a video of a channel page, such as "1M · 2d ago".
      */
     private static final String VIDEO_METADATA_CONTENT_PATH = "|metadata_content.e";
+
+    /**
+     * Field of the model of the videos of the classic layout (video_lockup_with_attachment.e), and its fields
+     * of the expandable card of the video, such as its chapters: the card, and the identifier of the card.
+     * A video with the identifier and no card shows an empty card.
+     */
+    private static final int VIDEO_MODEL_FIELD = 232954548;
+    private static final int VIDEO_EXPANDABLE_CARD_FIELD = 33;
+    private static final int VIDEO_EXPANDABLE_CARD_ID_FIELD = 34;
 
     /**
      * Data of the buttons below a post of the wide layout (post_base_wrapper_slim), such as on tablets:
@@ -703,7 +750,8 @@ public final class LayoutComponentsFilter extends Filter {
 
         communityPostsNewBuffer = new ByteArrayFilterGroup(
                 null,
-                "FEpost_home"
+                "FEpost_home",
+                "post_poll_attachment"
         );
 
         // Shelf of the latest posts of a channel in the search results, such as "Latest posts from ...".
@@ -778,7 +826,7 @@ public final class LayoutComponentsFilter extends Filter {
 
         summaryCardBuffer = new ByteArrayFilterGroup(
                 null,
-                "PAfeedback_genai"
+                SUMMARY_CARD_FEEDBACK
         );
 
         final var imageShelf = new StringFilterGroup(
@@ -1241,6 +1289,15 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPostsNew) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and hidden there if a community post setting applies to where it is shown.
+                return !isCommunityPostPage()
+                        && (Settings.HIDE_COMMUNITY_POSTS_HOME.get()
+                            || Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get()
+                            || Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get())
+                        && communityPostsNewBuffer.check(buffer).isFiltered();
+            }
             // Only the root lockup holds the post endpoint, and the identifier is shared with
             // other feed items, such as videos.
             return isLockupRoot(path)
@@ -1249,6 +1306,13 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPostsShelf) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole shelf. The element is then
+                // drawn with Litho, and hidden there.
+                return Settings.HIDE_COMMUNITY_POSTS_HOME.get()
+                        && NavigationBar.isSearchBarActive()
+                        && communityPostsShelfBuffer.check(buffer).isFiltered();
+            }
             // Search results are a vertical list like the Home feed, so the shelf follows the same setting as their single posts.
             // The posts of the shelf are in a horizontal list, which is not a context where posts
             // are hidden, and hiding them would leave the header of the shelf.
@@ -1290,6 +1354,11 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == libraryItem) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and hidden there only in the Library tab.
+                return libraryItemGroupList.check(buffer).isFiltered();
+            }
             // Only check the whole lockup, for the same reason as the live streams.
             return isLockupRoot(path)
                     && NavigationButton.getSelectedNavigationButton(contextInterface) == NavigationButton.LIBRARY
@@ -1316,17 +1385,32 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == liveStream) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and hidden there.
+                return liveStreamBuffer.check(buffer).isFiltered();
+            }
             // Only check the whole lockup. The buffers of its nested components include
             // a shared list of icon names that also has the 'LIVE' badge icon.
             return isLockupRoot(path) && liveStreamBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == membersOnlyShelfHeader) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and hidden there.
+                return membersOnlyShelfHeaderBuffer.check(buffer).isFiltered();
+            }
             // The title of the shelf is localized, so the shelf is found by the playlist it links to.
             return isLockupRoot(path) && membersOnlyShelfHeaderBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == membersOnlyVideo) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and its first container is hidden below.
+                return hasMembersOnlyBadge(buffer);
+            }
             // The text of the badge is localized, so the video is found by the icon of the badge.
             // Only newer app versions have the icon in the root of the video, but all have it
             // in the first container below the root, which holds the whole video.
@@ -1572,6 +1656,57 @@ public final class LayoutComponentsFilter extends Filter {
                 && markersKey != null
                 && (markersKey.equals(AUTO_CHAPTERS_KEY)
                 || markersKey.startsWith(AUTO_CHAPTERS_ENTITY_KEY_PREFIX));
+    }
+
+    /**
+     * Injection point.
+     * Removes the expandable card, such as the chapters, from the data of the videos of the classic layout
+     * (video_lockup_with_attachment.e), such as the search results. RenderNext draws these videos, and
+     * the Litho filter of the card only sees the root of a RenderNext element.
+     */
+    public static byte[] hideVideoExpandableCard(byte[] bytes) {
+        try {
+            ExpandableCardStyle style = Settings.HIDE_EXPANDABLE_CARD.get();
+            if (style == ExpandableCardStyle.SHOW_ALL) {
+                return bytes;
+            }
+
+            final boolean summaryOnly = style == ExpandableCardStyle.HIDE_SUMMARY_ONLY;
+            final String elementText = FeedVideoCardsPatch.getElementText(bytes);
+            if (!elementText.contains(VIDEO_LOCKUP_TEMPLATE)
+                    || (summaryOnly && !elementText.contains(SUMMARY_CARD_FEEDBACK))) {
+                return bytes;
+            }
+
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
+            }
+
+            boolean modified = false;
+            for (ProtoNode video : ProtoNode.findMessages(element, VIDEO_MODEL_FIELD)) {
+                ProtoNode card = ProtoNode.field(video.children, VIDEO_EXPANDABLE_CARD_FIELD);
+                if (card == null || (summaryOnly && !card.decodeUtf8().contains(SUMMARY_CARD_FEEDBACK))) {
+                    continue;
+                }
+
+                card.remove();
+                ProtoNode cardId = ProtoNode.field(video.children, VIDEO_EXPANDABLE_CARD_ID_FIELD);
+                if (cardId != null) {
+                    cardId.remove();
+                }
+                modified = true;
+            }
+
+            if (modified) {
+                Logger.printDebug(() -> "Removed video expandable card");
+                return ProtoNode.write(element);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideVideoExpandableCard failure", ex);
+        }
+
+        return bytes;
     }
 
     /**
@@ -2004,6 +2139,107 @@ public final class LayoutComponentsFilter extends Filter {
             }
         }
         return labels;
+    }
+
+    /**
+     * Injection point.
+     * Removes the labels from the cards (lockup.e), from the videos of the classic layout
+     * (video_lockup_with_attachment.e), such as the search results, and from the Shorts of the Shorts shelf.
+     * When RenderNext draws these elements, the labels are not parts of their own that the filters can hide.
+     * The same labels are hidden as when the elements are drawn with Litho.
+     */
+    public static byte[] hideVideoLabels(byte[] bytes) {
+        try {
+            if (!Settings.HIDE_VIDEO_LABELS.get()) {
+                return bytes;
+            }
+
+            final String elementText = FeedVideoCardsPatch.getElementText(bytes);
+            final boolean isLockup = elementText.contains(LOCKUP_TEMPLATE)
+                    || elementText.contains(VIDEO_LOCKUP_TEMPLATE);
+            if (!isLockup && !elementText.contains(SHORTS_CELL_TEMPLATE)) {
+                return bytes;
+            }
+
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
+            }
+
+            boolean modified = false;
+            if (isLockup) {
+                // Only labels with an icon. Badges without an icon, such as 'Featured', are not labels.
+                for (ProtoNode badge : ProtoNode.findMessages(element, CARD_METADATA_BADGE_PATH)) {
+                    String icon = badgeIcon(badge);
+                    if (icon == null || isMembersOnlyBadge(icon)
+                            || !Utils.startsWithAny(icon, "yt_fill_", "yt_outline_")) {
+                        continue;
+                    }
+                    ProtoNode row = removeBadge(badge);
+                    // A row without parts is still laid out as an empty line.
+                    if (row != null && row.children != null && row.children.isEmpty()) {
+                        row.remove();
+                    }
+                    modified = true;
+                }
+
+                for (ProtoNode badge : ProtoNode.findMessages(element, CARD_THUMBNAIL_BADGE_PATH)) {
+                    for (String text : ProtoNode.texts(badge.children)) {
+                        if (text.contains(COMMISSION_BADGE_ICON)) {
+                            removeBadge(badge);
+                            modified = true;
+                            break;
+                        }
+                    }
+                }
+            } else {
+                // Labels of Shorts such as 'New' have no icon, so all badges are hidden except 'Members only'.
+                for (ProtoNode badge : ProtoNode.findMessages(element, SHORTS_CELL_BADGE_PATH)) {
+                    if (!isMembersOnlyBadge(badgeIcon(badge))) {
+                        removeBadge(badge);
+                        modified = true;
+                    }
+                }
+            }
+
+            if (modified) {
+                Logger.printDebug(() -> "Removed video labels");
+                return ProtoNode.write(element);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideVideoLabels failure", ex);
+        }
+
+        return bytes;
+    }
+
+    /**
+     * @return The icon of a badge view model, or null if it has none.
+     */
+    @Nullable
+    private static String badgeIcon(ProtoNode badge) {
+        ProtoNode icon = ProtoNode.field(badge.children, BADGE_ICON_FIELD);
+        return icon != null && icon.isText() ? icon.getText() : null;
+    }
+
+    private static boolean isMembersOnlyBadge(@Nullable String icon) {
+        return icon != null && Utils.startsWithAny(icon, MEMBERS_ONLY_BADGE_ICON, MEMBERS_ONLY_BADGE_LEGACY_ICON);
+    }
+
+    /**
+     * Removes the field that holds the badge view model.
+     *
+     * @return The message the badge was removed from.
+     */
+    @Nullable
+    private static ProtoNode removeBadge(ProtoNode badge) {
+        ProtoNode holder = badge.getParent();
+        if (holder == null) {
+            return null;
+        }
+        ProtoNode parent = holder.getParent();
+        holder.remove();
+        return parent;
     }
 
     /**
@@ -2502,6 +2738,40 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         return original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when a RenderNext text is created. Removes the view count and the upload time from the texts
+     * below the titles of the RenderNext cards, such as "Channel   1.2M   3d ago",
+     * which are not created by {@link #modifyFeedSubtitleSpan(SpannableString, float)}.
+     */
+    public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
+        try {
+            final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get();
+            final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
+            if ((!hideViewCount && !hideUploadTime) || text == null
+                    || !ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                return text;
+            }
+
+            int[] sections = FeedViewCountPatch.findSubtitleSections(text);
+            if (sections == null) {
+                return text;
+            }
+
+            // Before the view count is hidden, so the Feed view count patch can still find it.
+            SpannableString original = FeedViewCountPatch.onFeedSubtitleCreated(new SpannableString(text));
+            SpannableString replacement = new SpannableString(
+                    removeSubtitleSections(original, sections, hideViewCount, hideUploadTime));
+            Logger.printDebug(() -> "Replacing RenderNext subtitle: " + original + " with: " + replacement);
+            return replacement;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onLithoTextLoaded failure", ex);
+        }
+
+        return text;
     }
 
     /**

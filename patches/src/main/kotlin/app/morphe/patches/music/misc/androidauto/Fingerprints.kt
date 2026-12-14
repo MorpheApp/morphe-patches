@@ -647,6 +647,19 @@ internal fun mediaBrowserReloadFingerprint(baseServiceType: String) = Fingerprin
     )
 )
 
+/** MediaBrowserServiceCompat removes a folder subscription, such as when Android Auto leaves the folder. */
+internal fun removeSubscriptionFingerprint(connectionType: String) = Fingerprint(
+    name = "run",
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        checkCast(connectionType),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(5)),
+        opcode(Opcode.IF_NEZ, MatchAfterWithin(5)),
+        string("removeSubscription for callback that isn't registered id=", MatchAfterWithin(5))
+    )
+)
+
 // Third-party Android Auto apps
 
 /**
@@ -736,4 +749,25 @@ internal object SearchResultDeliveryFingerprint : Fingerprint(
 internal object ContentSupplierFingerprint : Fingerprint(
     name = "<clinit>",
     strings = listOf("com/google/android/apps/youtube/music/mediabrowser/content/ContentSupplier"),
+)
+
+/** YTM checks the caller before an online search and searches the local Library when offline. */
+internal object SearchRequestHandlerFingerprint : Fingerprint(
+    classFingerprint = ContentSupplierFingerprint,
+    returnType = "V",
+    parameters = { listOf(SearchResultDeliveryFingerprint.originalClassDef.type) },
+    filters = listOf(
+        methodCall("Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"),
+        fieldAccess(
+            definingClass = { SearchResultDeliveryFingerprint.originalClassDef },
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(9)
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "Lcom/google/common/util/concurrent/ListenableFuture;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
+    )
 )

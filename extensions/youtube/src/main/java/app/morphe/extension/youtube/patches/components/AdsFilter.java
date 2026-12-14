@@ -12,6 +12,8 @@ package app.morphe.extension.youtube.patches.components;
 
 import android.view.View;
 
+import androidx.annotation.Nullable;
+
 import com.google.protobuf.InvalidProtocolBufferException;
 
 import java.nio.charset.StandardCharsets;
@@ -58,6 +60,10 @@ public final class AdsFilter extends Filter {
      */
     private static final String PREMIUM_BROWSE_ID = "SPunlimited";
     /**
+     * End of the path of the root of an element, such as {@code identifier|CellType|}.
+     */
+    private static final String ROOT_PATH_END = "|CellType|";
+    /**
      * Images of the YouTube promotions, such as <a href="https://www.gstatic.com/youtube/img/promos/growth/abc_960x300.png">...</a>.
      * The images of the videos are on other hosts.
      */
@@ -76,6 +82,7 @@ public final class AdsFilter extends Filter {
     private final ByteArrayFilterGroup buyMovieAdBuffer;
     private final StringFilterGroup premiumShelf;
     private final ByteArrayFilterGroup premiumShelfBuffer;
+    private final ByteArrayFilterGroup premiumShelfExceptionsBuffer;
     private final StringFilterGroup premiumVideo;
     private final StringFilterGroup productCard;
     private final ByteArrayFilterGroup productCardBuffer;
@@ -181,6 +188,15 @@ public final class AdsFilter extends Filter {
                 PREMIUM_BROWSE_ID
         );
 
+        // Shelves of the 'You' tab that can hold the Premium browse id without being a promotion.
+        // For accounts without Premium, the 'Play next in queue' item of a playlist menu opens
+        // the Premium page, so any shelf that shows a playlist holds the Premium browse id.
+        premiumShelfExceptionsBuffer = new ByteArrayFilterGroup(
+                null,
+                "FEhistory", // Browse id of the History page, opened by the History shelf header.
+                "FEplaylist_aggregation" // Browse id of the Playlists page, opened by the Playlists shelf header.
+        );
+
         // Root elements of the videos, which hold the badges of the video.
         // The videos that only YouTube Premium can play are hidden as Premium promotions.
         premiumVideo = new StringFilterGroup(
@@ -270,9 +286,13 @@ public final class AdsFilter extends Filter {
         }
 
         if (matchedGroup == premiumShelf) {
-            // The Premium page is not a promotion.
-            return contentIndex == 0 && !PREMIUM_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
-                    && premiumShelfBuffer.check(buffer).isFiltered();
+            // The Premium page is not a promotion. Only the root of the shelf is checked: it holds
+            // the whole shelf, including the header that marks the exceptions. The parts below it,
+            // such as the list of videos, can hold the Premium browse id without the header.
+            return contentIndex == 0 && isRootPath(identifier, path)
+                    && !PREMIUM_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
+                    && premiumShelfBuffer.check(buffer).isFiltered()
+                    && !premiumShelfExceptionsBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == premiumVideo) {
@@ -288,6 +308,16 @@ public final class AdsFilter extends Filter {
         }
 
         return !exceptions.matches(path);
+    }
+
+    /**
+     * @return If the path is the root of the element, {@code identifier|CellType|}, and not
+     *         an element nested in it, such as a video of a shelf.
+     */
+    private static boolean isRootPath(@Nullable String identifier, CharSequence path) {
+        return identifier != null
+                && path.length() == identifier.length() + ROOT_PATH_END.length()
+                && Utils.endsWith(path, ROOT_PATH_END);
     }
 
     /**

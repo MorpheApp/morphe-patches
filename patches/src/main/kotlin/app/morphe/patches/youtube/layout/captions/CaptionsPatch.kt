@@ -22,6 +22,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -41,6 +42,7 @@ val captionsPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         lithoSpannableStringPatch,
+        renderNextHookPatch,
         autoCaptionsPatch,
         preferredCaptionLanguagePatch,
         autoTranslateCaptionsPatch,

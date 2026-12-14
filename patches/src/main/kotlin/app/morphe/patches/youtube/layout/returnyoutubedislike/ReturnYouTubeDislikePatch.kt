@@ -30,7 +30,11 @@ import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.feedcards.feedVideoCardsHookPatch
 import app.morphe.patches.youtube.misc.fix.videoactionbar.restoreOldVideoActionBarPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextLayout
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -62,6 +66,9 @@ val returnYouTubeDislikePatch = patch(
         // Finds the feed video cards for the like counts on their thumbnails.
         feedVideoCardsHookPatch,
         elementProtoParserHookPatch,
+        // Finds the like and dislike buttons drawn by RenderNext.
+        renderNextHookPatch,
+        versionCheckPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -131,6 +138,11 @@ val returnYouTubeDislikePatch = patch(
         hookLithoSpannableString(EXTENSION_CLASS)
 
         hookLikeDislikeButtons(EXTENSION_CLASS)
+
+        // The buttons drawn by RenderNext are found by the element keys of their views.
+        if (is_21_23_or_greater) {
+            hookRenderNextLayout("$EXTENSION_CLASS->onRenderNextLayout(Landroid/view/ViewGroup;)V")
+        }
 
         // Adds a dislikes row to the 'Video details' section of the description.
         hookElement("$VIDEO_DETAILS_EXTENSION_CLASS->addDislikesRow")

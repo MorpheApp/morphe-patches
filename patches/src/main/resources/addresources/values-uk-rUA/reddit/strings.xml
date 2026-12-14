@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Приховати</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Автопрокручування стрічки</string>
-  <string name="morphe_feed_auto_scroll_summary_on">У стрічках відображається кнопка відтворення, яка повільно прокручує стрічку. При увімкненні параметра «Приховати кнопки навігації» на телефонах кнопка відображається в навігаційній панелі. Натискання на стрічку призупиняє прокручування</string>
+  <string name="morphe_feed_auto_scroll_summary_on">У стрічках показується кнопка відтворення, яка повільно прокручує стрічку. При увімкненні параметра \"Приховати кнопки навігації\" на телефонах кнопка показується на панелі навігації. Натискання стрічки призупиняє прокручування</string>
   <string name="morphe_feed_auto_scroll_summary_off">У стрічках не показується кнопка відтворення</string>
   <string name="morphe_feed_auto_scroll_speed_title">Швидкість автопрокручування</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Повільно</string>
@@ -68,17 +68,17 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_summary_off">Швидкі жести дозволяють вільно прокручувати стрічку</string>
   <!-- layout.feedcards.roundedPostCardsPatch -->
   <string name="morphe_feed_cards_title">Заокруглені картки дописів</string>
-  <string name="morphe_feed_cards_summary_on">Дописи стрічки відображаються як заокруглені картки з відступами навколо них</string>
-  <string name="morphe_feed_cards_summary_off">Дописи стрічки відображаються як плоский список із роздільними лініями</string>
+  <string name="morphe_feed_cards_summary_on">Дописи стрічки показуються як заокруглені картки з відступами навколо них</string>
+  <string name="morphe_feed_cards_summary_off">Дописи стрічки показуються як плоский список із роздільними лініями</string>
   <string name="morphe_feed_cards_ai_hint">Перетворити дописи стрічки на окремі заокруглені картки замість плоского списку з роздільними лініями</string>
   <string name="morphe_feed_cards_corner_title">Радіус кутів</string>
   <string name="morphe_feed_cards_corner_summary">Ступінь заокруглення кутів картки. 0 створює квадратні картки</string>
   <string name="morphe_feed_cards_spacing_title">Відстань між картками</string>
   <string name="morphe_feed_cards_spacing_summary">Відступ навколо кожної картки</string>
-  <string name="morphe_feed_cards_stacked_title">Стек карт</string>
+  <string name="morphe_feed_cards_stacked_title">Стопка карток</string>
   <string name="morphe_feed_cards_stacked_summary_on">У стрічках на головній сторінці наступні дописи накопичуються над нижньою панеллю як колода карток із м\'якими тінями</string>
   <string name="morphe_feed_cards_stacked_summary_off">Наступні дописи прокручуються як звичайний список</string>
-  <string name="morphe_feed_cards_stack_count_title">Кількість карток у стеку</string>
+  <string name="morphe_feed_cards_stack_count_title">Кількість карток у стопці</string>
   <string name="morphe_feed_cards_stack_count_summary">Скільки наступних дописів накопичується над нижньою панеллю</string>
   <string name="morphe_feed_cards_stack_dim_amount_title">Затемнення стопки</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Наскільки картки в стопці зникають на фоні. 0 вимикає цю функцію</string>
@@ -105,7 +105,7 @@ Second \"item\" text"</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Показує невибрані кнопки панелі навігації та верхні вкладки чорним кольором у світлому режимі та білим у темному замість сірого</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Розмір підпису</string>
-  <string name="morphe_navigation_label_size_summary">Розмір тексту назв кнопок у навігаційній панелі. Назви, що не поміщаються, закінчуються на \"…\"</string>
+  <string name="morphe_navigation_label_size_summary">Розмір тексту назв кнопок на панелі навігації. Назви, що не поміщаються, закінчуються на \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Кнопка згортання всіх коментарів</string>
   <string name="morphe_collapse_all_comments_summary">Показує поруч із кількістю коментарів до допису кнопку, яка згортає або розгортає всі коментарі</string>
@@ -278,10 +278,10 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_empty">Немає фільтрів за ключовими словами</string>
   <string name="morphe_keyword_filters_invalid">Недійсний регулярний вираз: %s</string>
   <!-- layout.subredditfilter.subredditFiltersPatch -->
-  <string name="morphe_subreddit_filters_title">Фільтри сабреддитів</string>
-  <string name="morphe_subreddit_filters_summary">Приховати дописи у стрічці з сабреддитів, назва яких відповідає регулярному виразу. Регістр ігнорується. Дописи не приховуються всередині самого сабреддиту</string>
+  <string name="morphe_subreddit_filters_title">Фільтри сабреддітів</string>
+  <string name="morphe_subreddit_filters_summary">Приховати дописи у стрічці з сабреддітів, назва яких відповідає регулярному виразу. Регістр ігнорується. Дописи не приховуються всередині самого сабреддіту</string>
   <string name="morphe_subreddit_filters_hint">Регулярний вираз</string>
-  <string name="morphe_subreddit_filters_empty">Немає фільтрів сабреддитів</string>
+  <string name="morphe_subreddit_filters_empty">Немає фільтрів сабреддітів</string>
   <string name="morphe_subreddit_filters_invalid">Недійсний регулярний вираз: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Максимальна висота медіа в стрічці</string>
@@ -316,7 +316,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_popular_tab_summary">Приховує вкладку \"Популярне\" на головній стрічці</string>
   <!-- layout.modern.savedHomeTabPatch -->
   <string name="morphe_home_saved_tab_title">Показувати вкладку \"Збережене\"</string>
-  <string name="morphe_home_saved_tab_summary">Відображає вкладку \"Збережене\" в панелі вкладок стрічки головної сторінки, яка відкриває ваші збережені дописи, якщо ви авторизовані</string>
+  <string name="morphe_home_saved_tab_summary">Показує вкладку \"Збережене\" в панелі вкладок стрічки головної сторінки, яка відкриває ваші збережені дописи, якщо ви авторизовані</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Вимкнути жест гортання головної стрічки</string>
   <string name="morphe_disable_home_feed_swipe_summary">Перемикайте вкладки головної стрічки лише натисканням, а не жестом убік</string>
@@ -504,7 +504,7 @@ Second \"item\" text"</string>
   <string name="morphe_remove_nsfw_dialog_title">Видалити діалог попередження NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Автоматично підтверджує попередження про контент для дорослих під час відвідування сабреддіту</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
-  <string name="morphe_hide_in_app_toasts_title">Приховати сповіщення в додатку</string>
+  <string name="morphe_hide_in_app_toasts_title">Приховати сповіщення в застосунку</string>
   <string name="morphe_hide_in_app_toasts_summary">Приховує повідомлення Reddit, як-от підтвердження збереження дописів або завантаження зображень</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Приховати банер про блокування облікового запису</string>

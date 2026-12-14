@@ -512,6 +512,9 @@ Da biste to popravili, uključite 'Spoof video strimovi' i promenite 'Podrazumev
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Najčešće ponovljeno</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Omogući sličice trake za premotavanje</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Prikazuje sliku videa tokom povlačenja trake za premotavanje</string>
+  <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+  <string name="morphe_sleep_timer_button_not_available_toast">Tajmer za spavanje nije dostupan za ovaj video</string>
+  <string name="morphe_sleep_timer_button_title">Prikaži dugme za tajmer za spavanje</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zone</string>
   <string name="morphe_swipe_seek_category_title">Pretraživanje</string>
@@ -710,7 +713,6 @@ Da biste pristupili podešavanjima, omogućite dugme za podešavanja putem Navig
   <string name="morphe_player_buttons_layout_summary">Prevucite dugmad da biste ih pomerili na vrh ili dno plejera</string>
   <string name="morphe_player_buttons_layout_empty">Ukljucite dugme da biste izabrali njegovu poziciju</string>
   <string name="morphe_player_buttons_layout_overlapping">Previse dugmadi u jednom redu, neki od njih se preklapaju</string>
-  <string name="morphe_player_buttons_layout_old_style">Dugmad starog stila se ne mogu pomerati</string>
   <string name="morphe_player_buttons_layout_move_left">Pomeri levo</string>
   <string name="morphe_player_buttons_layout_move_right">Pomeri desno</string>
   <string name="morphe_hide_autoplay_button_title">Sakrij dugme „Autoplej”</string>
@@ -2018,7 +2020,7 @@ Prijave su javne i pregledaju se pre nego što kanal bude dodat na listu. Uklanj
   <string name="morphe_aislist_submit_already_blocklisted">Ovaj kanal je već na blok-listi AiSList</string>
   <string name="morphe_aislist_submit_already_warnlisted">Ovaj kanal je već na listi upozorenja AiSList</string>
   <string name="morphe_aislist_submit_category_title">Prijavljivanje AI kanala</string>
-  <string name="morphe_aislist_submit_failed">Prijava nije uspela, proverite svoju vezu</string>
+  <string name="morphe_aislist_submit_failed">AiSList nije dostupan, pokušajte ponovo kasnije</string>
   <string name="morphe_aislist_submit_failed_channel">Ne mogu da pronađem kanal ovog videa</string>
   <string name="morphe_aislist_submit_failed_conflict">AiSList nije mogao da sačuva prijavu, pokušajte ponovo kasnije</string>
   <string name="morphe_aislist_submit_failed_rate_limit">Previše prijava je poslato, pokušajte ponovo kasnije</string>

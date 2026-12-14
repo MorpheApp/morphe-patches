@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">Ενεργοποίηση του SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">Παράλειψη χορηγών, εισαγωγών, επιλόγων και άλλων τμημάτων αυτόματα</string>
   <string name="morphe_sb_enabled_summary">Το SponsorBlock είναι ένα σύστημα που δημιουργείται από την κοινότητα για την παράλειψη ενοχλητικών τμημάτων σε βίντεο YouTube</string>
-  <string name="morphe_sb_voting_button_title">Κουμπί ψηφοφορίας τμημάτων</string>
-  <string name="morphe_sb_voting_button_summary">Προσθέτει ένα κουμπί για να ψηφίσετε θετικά ή αρνητικά τα τμήματα</string>
+  <string name="morphe_sb_player_button_title">Εμφάνιση κουμπιού SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Προσθέτει ένα κουμπί στον αναπαραγωγό βίντεο για την ψήφο σε τμήματα SponsorBlock ή την υποβολή νέων</string>
   <string name="morphe_sb_square_layout_title">Χρήση τετράγωνης διάταξης</string>
   <string name="morphe_sb_square_layout_summary">Χρησιμοποιεί γωνίες τετραγώνου για τα κουμπιά και τα χειριστήρια του SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Κουμπί παράλειψης μικρότερου στυλ</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Κεφάλαια</string>
   <string name="morphe_sb_create_segment_category_title">Δημιουργία νέων τμημάτων</string>
-  <string name="morphe_sb_create_new_segment_title">Εμφάνιση κουμπιού \"Δημιουργία νέου τμήματος\"</string>
-  <string name="morphe_sb_create_new_segment_summary">Προσθέτει ένα κουμπί στον media player που σας επιτρέπει να υποβάλετε νέα τμήματα SponsorBlock</string>
   <string name="morphe_sb_create_new_segment_step_summary">Ποσό αναζήτησης των κουμπιών ρύθμισης χρόνου (σε χιλιοστά του δευτερολέπτου)</string>
   <string name="morphe_sb_guidelines_title">Οδηγίες υποβολής</string>
   <string name="morphe_sb_guidelines_summary">Οι οδηγίες περιέχουν κανόνες και συμβουλές σχετικά με την υποβολή τμημάτων</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Αυτό περιλαμβάνει το ιδιωτικό σας αναγνωριστικό χρήστη. Βεβαιωθείτε ότι το μοιράζεστε με σύνεση"</string>
   <string name="morphe_sb_settings_import_successful">Οι ρυθμίσεις εισήχθησαν επιτυχώς</string>
   <string name="morphe_sb_settings_import_failed">Η εισαγωγή απέτυχε: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Ορισμένες ρυθμίσεις δεν μπορούσαν να εισαχθούν:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Η εξαγωγή απέτυχε: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Οι ρυθμίσεις σας περιέχουν ένα ιδιωτικό αναγνωριστικό χρήστη SponsorBlock.
 
@@ -155,7 +155,6 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">Αδυναμία ψηφοφορίας για το τμήμα (χρονοκαθυστέρηση API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Αδυναμία ψηφοφορίας για το τμήμα (κατάσταση: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Αδυναμία ψηφοφορίας για το τμήμα: %s</string>
-  <string name="morphe_sb_vote_title">Ψηφίστε για τα τμήματα</string>
   <string name="morphe_sb_vote_category">Αλλαγή κατηγορίας</string>
   <string name="morphe_sb_vote_no_segments">Δεν υπάρχουν τμήματα για να ψηφίσετε</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">Επιλέξτε την κατηγορία του τμήματος</string>
   <string name="morphe_sb_new_segment_disabled_category">Η κατηγορία είναι απενεργοποιημένη στις ρυθμίσεις. Ενεργοποιήστε την κατηγορία για υποβολή</string>
   <string name="morphe_sb_new_segment_title">Νέο τμήμα SponsorBlock</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Ορισμός %s ως αρχή ή τέλος ενός νέου τμήματος;</string>
+  <string name="morphe_sb_new_segment_create">Δημιουργία νέου τμήματος</string>
+  <string name="morphe_sb_new_segment_rewind">Πίσω</string>
+  <string name="morphe_sb_new_segment_forward">Εμπρός</string>
+  <string name="morphe_sb_new_segment_preview">Προεπισκόπηση τμήματος</string>
   <string name="morphe_sb_new_segment_mark_start">Αρχή</string>
   <string name="morphe_sb_new_segment_mark_end">Τέλος</string>
-  <string name="morphe_sb_new_segment_now">Τώρα</string>
   <string name="morphe_sb_new_segment_time_start">Χρόνος έναρξης του τμήματος</string>
   <string name="morphe_sb_new_segment_time_end">Χρόνος λήξης του τμήματος</string>
-  <string name="morphe_sb_new_segment_confirm_title">Είναι σωστοί οι χρόνοι;</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Το τμήμα είναι από το
-
-%1$s
-έως το
-%2$s
-
-(%3$s)
-
-Είστε έτοιμοι για υποβολή;"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Η αρχή πρέπει να είναι πριν από το τέλος</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Πρώτα, επιλέξτε μια θέση στη χρονογραμμή</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Κάντε προεπισκόπηση του τμήματος και βεβαιωθείτε ότι παραλείπεται σωστά</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Επεξεργασία χρονισμού του τμήματος χειροκίνητα</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Θέλετε να επεξεργαστείτε τον χρονισμό του τμήματος από την αρχή ή από το τέλος του τμήματος;</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Δόθηκε μη έγκυρος χρόνος</string>
   <string name="morphe_sb_new_segment_highlight_title">Υποβολή αποκορυφώματος</string>
   <string name="morphe_sb_new_segment_highlight_content">"Είναι σωστή η ώρα του αποκορυφώματος;

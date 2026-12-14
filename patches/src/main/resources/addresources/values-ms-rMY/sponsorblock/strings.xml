@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">Dayakan SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">Langkau penaja, intro, outro dan segmen lain secara automatik</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock ialah sistem sumber ramai untuk melangkau bahagian yang menjengkelkan dalam video YouTube</string>
-  <string name="morphe_sb_voting_button_title">Tunjukkan butang pengundian</string>
-  <string name="morphe_sb_voting_button_summary">Menambah butang untuk mengundi naik atau mengundi turun segmen</string>
+  <string name="morphe_sb_player_button_title">Tunjukkan butang SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Menambah butang ke pemain video untuk mengundi segmen SponsorBlock, atau menghantar segmen baharu</string>
   <string name="morphe_sb_square_layout_title">Gunakan susun atur segi empat</string>
   <string name="morphe_sb_square_layout_summary">Menggunakan penjuru segi empat untuk butang dan kawalan SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Gunakan butang Langkau padat</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Bab</string>
   <string name="morphe_sb_create_segment_category_title">Mencipta segmen baharu</string>
-  <string name="morphe_sb_create_new_segment_title">Tunjukkan butang \'Cipta segmen baharu\'</string>
-  <string name="morphe_sb_create_new_segment_summary">Menambah butang pada pemain video yang membolehkan anda menghantar segmen SponsorBlock baharu</string>
   <string name="morphe_sb_create_new_segment_step_summary">Jumlah carian butang pelarasan masa (dalam milisaat)</string>
   <string name="morphe_sb_guidelines_title">Garis panduan penghantaran</string>
   <string name="morphe_sb_guidelines_summary">Garis panduan mengandungi peraturan dan petua untuk mencipta segmen baharu</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Ini termasuk ID pengguna peribadi anda. Pastikan anda berkongsi ini dengan bijak"</string>
   <string name="morphe_sb_settings_import_successful">Tetapan telah diimport dengan jayanya</string>
   <string name="morphe_sb_settings_import_failed">Gagal untuk mengimport: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Beberapa tetapan tidak dapat diimport:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Gagal untuk mengeksport: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Tetapan anda mengandungi ID pengguna SponsorBlock peribadi.
 
@@ -155,7 +155,6 @@ Sudah wujud"</string>
   <string name="morphe_sb_vote_failed_timeout">Tidak dapat mengundi segmen (API tamat masa)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Tidak dapat mengundi segmen (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Tidak dapat mengundi segmen: %s</string>
-  <string name="morphe_sb_vote_title">Undi segmen</string>
   <string name="morphe_sb_vote_category">Tukar kategori</string>
   <string name="morphe_sb_vote_no_segments">Tiada segmen untuk diundi</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Sudah wujud"</string>
   <string name="morphe_sb_new_segment_choose_category">Pilih kategori segmen</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategori telah dinyahaktifkan dalam tetapan. Aktifkan kategori untuk menghantar</string>
   <string name="morphe_sb_new_segment_title">Segmen SponsorBlock baharu</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Tetapkan %s sebagai permulaan atau pengakhiran segmen baharu?</string>
+  <string name="morphe_sb_new_segment_create">Cipta segmen baharu</string>
+  <string name="morphe_sb_new_segment_rewind">Langkah ke belakang</string>
+  <string name="morphe_sb_new_segment_forward">Langkah ke hadapan</string>
+  <string name="morphe_sb_new_segment_preview">Pratonton segmen</string>
   <string name="morphe_sb_new_segment_mark_start">Mula</string>
   <string name="morphe_sb_new_segment_mark_end">Tamat</string>
-  <string name="morphe_sb_new_segment_now">Sekarang</string>
   <string name="morphe_sb_new_segment_time_start">Masa segmen bermula</string>
   <string name="morphe_sb_new_segment_time_end">Masa segmen berakhir</string>
-  <string name="morphe_sb_new_segment_confirm_title">Adakah masa tersebut betul?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Segmen adalah dari
-
-%1$s
-ke
-%2$s
-
-(%3$s)
-
-Sedia untuk dihantar?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Permulaan mestilah sebelum pengakhiran</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Tandakan lokasi pada bar masa terlebih dahulu</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Pratonton segmen, dan pastikan ia melompat dengan lancar</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Edit pemasaan segmen secara manual</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Adakah anda ingin mengedit pemasaan untuk permulaan atau pengakhiran segmen?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Masa yang diberikan tidak sah</string>
   <string name="morphe_sb_new_segment_highlight_title">Hantar sorotan</string>
   <string name="morphe_sb_new_segment_highlight_content">"Adakah masa sorotan betul?

@@ -8,6 +8,7 @@
 package app.morphe.extension.assistant;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.settings.Setting.ImportExport;
 
 import android.content.Context;
 import android.os.Build;
@@ -51,7 +52,7 @@ import app.morphe.extension.shared.settings.StringSetting;
 
 final class AssistantModel {
     private static final StringSetting LAST_STATUS =
-            new StringSetting("morphe_settings_assistant_last_status", "", false, false);
+            new StringSetting("morphe_settings_assistant_last_status", "", false, ImportExport.EXCLUDE);
 
     private static final String STATUS_AVAILABLE = "available";
     private static final String STATUS_DOWNLOADABLE = "downloadable";

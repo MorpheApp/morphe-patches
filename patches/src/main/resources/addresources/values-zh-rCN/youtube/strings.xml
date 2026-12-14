@@ -512,6 +512,9 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">播放最多的片段</string>
   <string name="morphe_seekbar_thumbnail_preview_title">启用进度条缩略图</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">拖动进度条时显示视频缩略图</string>
+  <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+  <string name="morphe_sleep_timer_button_not_available_toast">此视频不支持睡眠定时器</string>
+  <string name="morphe_sleep_timer_button_title">显示睡眠定时器按钮</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">区域</string>
   <string name="morphe_swipe_seek_category_title">快进/快退</string>
@@ -710,7 +713,6 @@ Second \"item\" text"</string>
   <string name="morphe_player_buttons_layout_summary">拖动按钮将其移动到播放器的顶部或底部</string>
   <string name="morphe_player_buttons_layout_empty">开启按钮以选择其位置</string>
   <string name="morphe_player_buttons_layout_overlapping">单行内按钮过多，部分按钮重叠</string>
-  <string name="morphe_player_buttons_layout_old_style">旧款样式的按钮无法移动</string>
   <string name="morphe_player_buttons_layout_move_left">向左移动</string>
   <string name="morphe_player_buttons_layout_move_right">向右移动</string>
   <string name="morphe_hide_autoplay_button_title">隐藏“自动播放”按钮</string>
@@ -2018,7 +2020,7 @@ Android 辅助功能设置和发布商的刻意放置可能会优先生效。通
   <string name="morphe_aislist_submit_already_blocklisted">此频道已在 AiSList 的黑名单中</string>
   <string name="morphe_aislist_submit_already_warnlisted">此频道已在 AiSList 的警告名单中</string>
   <string name="morphe_aislist_submit_category_title">举报 AI 频道</string>
-  <string name="morphe_aislist_submit_failed">举报失败，请检查网络连接</string>
+  <string name="morphe_aislist_submit_failed">AiSList 不可用，请稍后重试</string>
   <string name="morphe_aislist_submit_failed_channel">无法找到此视频的频道</string>
   <string name="morphe_aislist_submit_failed_conflict">AiSList 无法保存举报，请稍后重试</string>
   <string name="morphe_aislist_submit_failed_rate_limit">发送的举报过多，请稍后重试</string>

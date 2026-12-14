@@ -1221,14 +1221,16 @@ Second \"item\" text"</string>
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Αναπαραγωγή στο YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Αναζήτηση στο YouTube Music</string>
-  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <!-- Shown when the service lists only the first songs of a playlist. %1$s is the service, such as Spotify. For example: Spotify shares only the first 100 of the 138 songs of the playlist -->
+  <string name="morphe_music_open_music_links_playlist_service_limit">Το %1$s μοιράζεται μόνο τα πρώτα %2$s από τα %3$s τραγούδια της λίστας αναπαραγωγής</string>
+  <!-- Shown when the playlist has more than 500 songs. -->
   <string name="morphe_music_open_music_links_playlist_partial">Μπορούν να αναπαραχθούν μόνο τα πρώτα %1$s από τα %2$s τραγούδια της λίστας αναπαραγωγής</string>
   <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
   <string name="morphe_music_open_music_links_playlist_progress">Φόρτωση %1$s από τα %2$s τραγούδια</string>
   <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
   <string name="morphe_music_open_music_links_playlist_loaded">Η λίστα αναπαραγωγής φορτώθηκε: Βρέθηκαν %1$s από τα %2$s τραγούδια</string>
   <string name="morphe_music_open_music_links_not_found">Δεν βρέθηκε στο YouTube Music</string>
-  <string name="morphe_music_open_music_links_no_link">Δεν βρέθηκε σύνδεσμος Spotify, Apple Music ή Deezer</string>
+  <string name="morphe_music_open_music_links_no_link">Δεν βρέθηκε σύνδεσμος Spotify, Apple Music, Deezer ή TIDAL</string>
   <string name="morphe_music_background_audio_video_search_title">Αναζήτηση στο παρασκήνιο</string>
   <string name="morphe_music_background_audio_video_search_summary">Αναζητά την άλλη έκδοση κάθε κομματιού κατά την αναπαραγωγή, ώστε η εναλλαγή να είναι ταχύτερη και μια τελεία στον διακόπτη να δείχνει ότι βρέθηκε ένα μουσικό βίντεο. Χρησιμοποιεί περισσότερα δεδομένα και μπαταρία</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Αναζήτηση μόνο μέσω Wi-Fi</string>

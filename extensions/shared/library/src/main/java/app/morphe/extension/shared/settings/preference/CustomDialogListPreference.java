@@ -22,6 +22,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -31,7 +32,9 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Set;
 import java.util.function.IntConsumer;
 
@@ -388,7 +391,21 @@ public class CustomDialogListPreference extends ListPreference implements Settin
                                           @Nullable CharSequence neutralText,
                                           @Nullable Runnable neutralClick) {
         return createListDialog(context, title, entries, entryValues, selectedValue, onSelected,
-                neutralText, neutralClick, true);
+                neutralText, neutralClick, true, null);
+    }
+
+    /**
+     * Creates the styled single choice dialog with a search bar above the list.
+     * Typing filters the entries, and {@code onSelected} still receives the index in {@code entries}.
+     *
+     * @param searchHint The hint of the search bar.
+     */
+    public static Dialog createSearchableListDialog(Context context, String title,
+                                                    CharSequence[] entries, CharSequence[] entryValues,
+                                                    @Nullable String selectedValue, IntConsumer onSelected,
+                                                    String searchHint) {
+        return createListDialog(context, title, entries, entryValues, selectedValue, onSelected,
+                null, null, true, searchHint);
     }
 
     /**
@@ -400,40 +417,24 @@ public class CustomDialogListPreference extends ListPreference implements Settin
      */
     public static Dialog createActionListDialog(Context context, @Nullable CharSequence title,
                                                 CharSequence[] actions, IntConsumer onSelected) {
-        return createListDialog(context, title, actions, actions, null, onSelected, null, null, false);
+        return createListDialog(context, title, actions, actions, null, onSelected, null, null, false, null);
     }
 
     private static Dialog createListDialog(Context context, @Nullable CharSequence title,
                                            CharSequence[] entries, CharSequence[] entryValues,
                                            @Nullable String selectedValue, IntConsumer onSelected,
                                            @Nullable CharSequence neutralText,
-                                           @Nullable Runnable neutralClick, boolean checkColumn) {
+                                           @Nullable Runnable neutralClick, boolean checkColumn,
+                                           @Nullable String searchHint) {
         // Create ListView.
         ListView listView = new ListView(context);
         listView.setId(android.R.id.list);
         listView.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
         listView.setDividerHeight(0);
 
-        // Create custom adapter for the ListView.
-        ListPreferenceArrayAdapter adapter = new ListPreferenceArrayAdapter(
-                context,
-                entries,
-                entryValues,
-                selectedValue
-        );
-        adapter.checkColumn = checkColumn;
-        listView.setAdapter(adapter);
-
-        // Set checked item.
-        if (selectedValue != null) {
-            for (int i = 0, length = entryValues.length; i < length; i++) {
-                if (selectedValue.equals(entryValues[i].toString())) {
-                    listView.setItemChecked(i, true);
-                    listView.setSelection(i);
-                    break;
-                }
-            }
-        }
+        // The index in entries of each row shown, which differ while a search filters the list.
+        List<Integer> shownIndexes = new ArrayList<>();
+        showEntries(listView, entries, entryValues, selectedValue, checkColumn, shownIndexes, "");
 
         // Create the custom dialog without OK button.
         CustomDialog customDialog = new CustomDialog.Builder(context)
@@ -450,15 +451,73 @@ public class CustomDialogListPreference extends ListPreference implements Settin
                 0,
                 1.0f
         );
+        if (searchHint != null) {
+            EditText searchBar = CustomDialog.createSearchBar(context, searchHint,
+                    query -> showEntries(listView, entries, entryValues, selectedValue,
+                            checkColumn, shownIndexes, query));
+            LinearLayout.LayoutParams searchBarParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            searchBarParams.bottomMargin = Dim.dp8;
+            customDialog.addContent(searchBar, searchBarParams);
+        }
         customDialog.addContent(listView, listViewParams);
 
         // Handle item click to select value and dismiss dialog.
         listView.setOnItemClickListener((parent, view, position, id) -> {
-            onSelected.accept(position);
+            onSelected.accept(shownIndexes.get(position));
             dialog.dismiss();
         });
 
         return dialog;
+    }
+
+    /**
+     * Shows the entries that contain {@code query}, and checks the selected one if it is shown.
+     *
+     * @param shownIndexes Receives the index in entries of each row shown.
+     */
+    private static void showEntries(ListView listView, CharSequence[] entries,
+                                    CharSequence[] entryValues, @Nullable String selectedValue,
+                                    boolean checkColumn, List<Integer> shownIndexes, String query) {
+        String normalizedQuery = Utils.normalizeTextToLowercase(query);
+        shownIndexes.clear();
+        for (int i = 0, length = entries.length; i < length; i++) {
+            if (normalizedQuery.isEmpty()
+                    || Utils.normalizeTextToLowercase(entries[i]).contains(normalizedQuery)) {
+                shownIndexes.add(i);
+            }
+        }
+
+        final int count = shownIndexes.size();
+        CharSequence[] shownEntries = new CharSequence[count];
+        CharSequence[] shownValues = new CharSequence[count];
+        for (int i = 0; i < count; i++) {
+            shownEntries[i] = entries[shownIndexes.get(i)];
+            shownValues[i] = entryValues[shownIndexes.get(i)];
+        }
+
+        ListPreferenceArrayAdapter adapter = new ListPreferenceArrayAdapter(
+                listView.getContext(),
+                shownEntries,
+                shownValues,
+                selectedValue
+        );
+        adapter.checkColumn = checkColumn;
+        listView.setAdapter(adapter);
+
+        // Set checked item.
+        listView.clearChoices();
+        if (selectedValue != null) {
+            for (int i = 0; i < count; i++) {
+                if (selectedValue.equals(shownValues[i].toString())) {
+                    listView.setItemChecked(i, true);
+                    listView.setSelection(i);
+                    break;
+                }
+            }
+        }
     }
 
     @Override

@@ -73,20 +73,13 @@ public final class MusicSponsorBlockConfig implements Configuration {
         SegmentPlaybackController.setCurrentVideoId(videoId);
     }
 
-    /** Injection point. Inset by the rounded-end radius so segment markers align with the
-     * visible track instead of the full measured bar. */
+    /** Injection point. */
     @SuppressWarnings("unused")
     public static void setSeekbarRectangle(@Nullable Rect rect) {
-        if (rect == null) {
-            SegmentPlaybackController.setSeekbarRectangle(null);
-            return;
-        }
-        final int inset = rect.height() / 2;
-        Rect insetRect = new Rect(rect.left + inset, rect.top, rect.right - inset, rect.bottom);
-        SegmentPlaybackController.setSeekbarRectangle(insetRect);
+        SegmentPlaybackController.setSeekbarRectangle(rect);
     }
 
-    /** Injection point. Draws centered on the stored rect (no posY argument). */
+    /** Injection point. Draws in the stored rect (no posY argument). */
     @SuppressWarnings("unused")
     public static void drawSegmentTimeBars(Canvas canvas) {
         SegmentPlaybackController.drawSegmentTimeBars(canvas);

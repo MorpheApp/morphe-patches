@@ -19,6 +19,7 @@ import app.morphe.patches.shared.layout.returnyoutubedislike.EndpointServiceName
 import app.morphe.patches.shared.layout.returnyoutubedislike.hookLikeDislikeButtons
 import app.morphe.patches.shared.layout.returnyoutubedislike.LikeEndpointParserFingerprint
 import app.morphe.patches.shared.layout.returnyoutubedislike.RequestParameterCheckFingerprint
+import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -69,7 +70,9 @@ val returnYouTubeDislikePatch = patch(
         returnYouTubeDislikeResourcePatch,
         settingsPatch,
         musicVideoInformationPatch,
-        textComponentPatch
+        textComponentPatch,
+        // Reads the texts drawn by the Litho hosts of the buttons.
+        lithoHostsPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
