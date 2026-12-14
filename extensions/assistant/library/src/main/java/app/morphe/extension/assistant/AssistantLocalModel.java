@@ -8,6 +8,7 @@
 package app.morphe.extension.assistant;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.settings.Setting.ImportExport;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -173,7 +174,7 @@ final class AssistantLocalModel {
     }
 
     private static final StringSetting INSTALLED_MODEL =
-            new StringSetting("morphe_settings_assistant_local_model", "", false, false);
+            new StringSetting("morphe_settings_assistant_local_model", "", false, ImportExport.EXCLUDE);
 
     private static final String MODELS_DIRECTORY = "assistant_models";
     private static final String INDEX_FILE = "assistant_search_index.bin";
