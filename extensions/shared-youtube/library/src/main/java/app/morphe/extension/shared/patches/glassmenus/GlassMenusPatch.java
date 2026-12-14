@@ -38,6 +38,8 @@ import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.AbsListView;
+import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.ListPopupWindow;
 import android.widget.PopupWindow;
 
@@ -451,7 +453,9 @@ public final class GlassMenusPatch {
     }
 
     private static boolean isSimilarOpaqueColor(@ColorInt int color, @ColorInt int other) {
-        return isOpaque(color)
+        // The app has a translucent white or black as a menu color, which is not the color of an opaque white
+        // or black button.
+        return isOpaque(color) && isOpaque(other)
                 && Math.abs(Color.red(color) - Color.red(other)) <= COLOR_TOLERANCE
                 && Math.abs(Color.green(color) - Color.green(other)) <= COLOR_TOLERANCE
                 && Math.abs(Color.blue(color) - Color.blue(other)) <= COLOR_TOLERANCE;
@@ -887,14 +891,23 @@ public final class GlassMenusPatch {
                     // A frame with the shadow of the menu. The shadow is drawn under the whole menu,
                     // so it would darken the glass.
                     hide(background);
-                } else if (background != null && child.getWidth() >= minWidth) {
-                    // Only fills of the menu, not small views such as buttons or a progress circle.
+                } else if (background != null && child.getWidth() >= minWidth
+                        && (anyColor || !isPushButton(child))) {
+                    // Only fills of the menu, not small views such as a progress circle.
                     if (hideIfMenuColor(background) && findPanel) {
                         panelFills.put(background, child);
                     }
                 }
                 removeMenuBackgrounds(child);
             }
+        }
+
+        /**
+         * A button can be as wide as the menu, and its color can be close to the color of the menu.
+         * Checkable rows, such as a radio button, are also a {@link Button}, but their background is the menu.
+         */
+        private static boolean isPushButton(View view) {
+            return view instanceof Button && !(view instanceof CompoundButton);
         }
 
         /**

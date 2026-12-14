@@ -1228,14 +1228,16 @@ Crossfade-ի միացումը փոխում է այս կարգավորումնե�
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Լսել YouTube Music-ում</string>
   <string name="morphe_music_open_music_links_searching">Փնտրում ենք YouTube Music-ում</string>
-  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <!-- Shown when the service lists only the first songs of a playlist. %1$s is the service, such as Spotify. For example: Spotify shares only the first 100 of the 138 songs of the playlist -->
+  <string name="morphe_music_open_music_links_playlist_service_limit">%1$s-ը կիսվում է միայն նվագացուցակի %3$s երգերից առաջին %2$s-ով</string>
+  <!-- Shown when the playlist has more than 500 songs. -->
   <string name="morphe_music_open_music_links_playlist_partial">Կարելի է միայն նվագարկել ցուցակի %2$s երգերից առաջին %1$s-ը</string>
   <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
   <string name="morphe_music_open_music_links_playlist_progress">%2$s երգերից %1$s-ը բեռնված է</string>
   <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
   <string name="morphe_music_open_music_links_playlist_loaded">Պլեյլիստը բեռնված է. %2$s երգերից %1$s-ը գտնվել է</string>
   <string name="morphe_music_open_music_links_not_found">Չի գտնվել YouTube Music-ում</string>
-  <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music կամ Deezer հղումներ չեն գտնվել</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music, Deezer կամ TIDAL հղումներ չեն գտնվել</string>
   <string name="morphe_music_background_audio_video_search_title">Որոնում հետին պլանում</string>
   <string name="morphe_music_background_audio_video_search_summary">Որոնում է յուրաքանչյուր թրեքի մյուս տարբերակը նրա հնչելու ընթացքում, որպեսզի անցումն ավելի արագ լինի, իսկ անցման կոճակի վրայի կետը ցույց է տալիս, որ գտնվել է երաժշտական տեսահոլովակ: Օգտագործում է ավելի շատ տվյալներ և մարտկոցի զարյացվածություն</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Որոնում միայն Wi-Fi-ով</string>

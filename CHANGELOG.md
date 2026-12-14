@@ -1,3 +1,31 @@
+## [2.6.0-dev.15](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.14...v2.6.0-dev.15) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **YouTube - Add to queue:** Open the native queue from the player overlay ([#6393](https://github.com/MorpheApp/morphe-patches/issues/6393)) ([fe81b9b](https://github.com/MorpheApp/morphe-patches/commit/fe81b9babc588f3d280746e749c0f7883fd073bf))
+* **YouTube - Hide ads:** History shelf of the You tab is hidden when it shows a playlist and "Hide YouTube Premium promotions" is on ([b3a2b23](https://github.com/MorpheApp/morphe-patches/commit/b3a2b2317f953772bc2474f156c15b014bf1437c))
+* **YouTube / YouTube Music - Glass menus:** Wide buttons of the sheets have no background ([86d624d](https://github.com/MorpheApp/morphe-patches/commit/86d624d76e7b53c212e70c203676805d102c27ac))
+* **YouTube Music - SponsorBlock:** Show segments over the played part and in the miniplayer ([#6377](https://github.com/MorpheApp/morphe-patches/issues/6377)) ([cd41691](https://github.com/MorpheApp/morphe-patches/commit/cd4169119ff1bb08534dc83310f5ebc2549848f6))
+
+## [2.6.0-dev.14](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.13...v2.6.0-dev.14) (2026-12-14)
+
+### ✨ New Features
+
+* **YouTube - SponsorBlock:** Use one player button to vote on and create segments ([#6374](https://github.com/MorpheApp/morphe-patches/issues/6374)) ([b0d5263](https://github.com/MorpheApp/morphe-patches/commit/b0d5263f467b47b811eb5a36752598d39c564f3d))
+
+### 🐛 Bug Fixes
+
+* **YouTube - Ambient mode:** Status bar of the Shorts does not blend with the dark fade of the top bar ([#6376](https://github.com/MorpheApp/morphe-patches/issues/6376)) ([cd870bc](https://github.com/MorpheApp/morphe-patches/commit/cd870bc641bc0f844cada62d4cab506c637b5721))
+* **YouTube - Hide status bar:** Status bar background keeps the height of the whole status bar on 21.49+ when the window is kept below the status bar ([b4933d0](https://github.com/MorpheApp/morphe-patches/commit/b4933d07a6f04a33c5ee2b3f311ca6a7b754da1d))
+* **YouTube - Miniplayer:** Docked minimal miniplayer continued on startup is not docked ([06911a9](https://github.com/MorpheApp/morphe-patches/commit/06911a91d640294673f1907004234245821347ad))
+* **YouTube - Navigation bar:** Glass navigation bar loses its blur after it auto-hides on scroll ([1447544](https://github.com/MorpheApp/morphe-patches/commit/14475448e9dd2b70d09e6f61fafd60e08e592b1a))
+* **YouTube - SponsorBlock:** Keep the skip button above the player buttons on all screens ([cfa5812](https://github.com/MorpheApp/morphe-patches/commit/cfa5812de2a5576d5fb466cf5d3642925f79c37c))
+* **YouTube - Theme:** Feed cards that YouTube sends blend into the page with the default white light theme on 21.44+ ([df8002d](https://github.com/MorpheApp/morphe-patches/commit/df8002de49900fbf69db244e481c862d6ae76d0e))
+* **YouTube Music - Glass Miniplayer:** Button alignment ([#6236](https://github.com/MorpheApp/morphe-patches/issues/6236)) ([c245749](https://github.com/MorpheApp/morphe-patches/commit/c245749a0ed78ffe138f3a5a8d47edb6ef160c49))
+* **YouTube Music - Third-party lyrics:** Correction of SpicyLyrics provider name ([#6064](https://github.com/MorpheApp/morphe-patches/issues/6064)) ([4aad86d](https://github.com/MorpheApp/morphe-patches/commit/4aad86d2f2e44b7691143ffea411aed9eda75db2))
+* **YouTube Music - Third-party lyrics:** Smooth secondary vocal transitions and synchronize tap-to-seek playback ([#6343](https://github.com/MorpheApp/morphe-patches/issues/6343)) ([14c3d14](https://github.com/MorpheApp/morphe-patches/commit/14c3d144285528051d7c4c02cfe96a7c68516594))
+* **YouTube:** Remove the patch that disables RenderNext ([#6355](https://github.com/MorpheApp/morphe-patches/issues/6355)) ([8c62f48](https://github.com/MorpheApp/morphe-patches/commit/8c62f488600efc7bf5555ee803239b35def60ef4))
+
 ## [2.6.0-dev.13](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.12...v2.6.0-dev.13) (2026-12-13)
 
 ### ✨ New Features

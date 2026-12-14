@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">Įjungti SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">Automatiškai praleisti rėmėjų įstalas, įžagas, pabaigas ir kitus segmentus</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock yra bendruomenės kuriama sistema, leidžianti praleisti erzinančias YouTube vaizdo įrašų dalis</string>
-  <string name="morphe_sb_voting_button_title">Rodyti balsavimo mygtuką</string>
-  <string name="morphe_sb_voting_button_summary">Prideda mygtuką balsuoti už arba prieš segmentus</string>
+  <string name="morphe_sb_player_button_title">Rodyti SponsorBlock mygtuką</string>
+  <string name="morphe_sb_player_button_summary">Prideda mygtuką į vaizdo įrašų grotuvą, kad būtų galima balsuoti už SponsorBlock segmentus arba pateikti naujus</string>
   <string name="morphe_sb_square_layout_title">Naudoti kvadratinį išdėstymą</string>
   <string name="morphe_sb_square_layout_summary">SponsorBlock mygtukams ir valdikliams naudoja stačius kampus</string>
   <string name="morphe_sb_compact_skip_button_title">Naudoti kompaktišką praleidimo mygtuką</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Skyriai</string>
   <string name="morphe_sb_create_segment_category_title">Naujų segmentų kūrimas</string>
-  <string name="morphe_sb_create_new_segment_title">Rodyti mygtuką „Kurti naują segmentą“</string>
-  <string name="morphe_sb_create_new_segment_summary">Prideda vaizdo įrašų grotuve mygtuką, leidžiantį pateikti naujus SponsorBlock segmentus</string>
   <string name="morphe_sb_create_new_segment_step_summary">Laiko koregavimo mygtukų peršokimo dydis (milisekundėmis)</string>
   <string name="morphe_sb_guidelines_title">Pateikimo gairės</string>
   <string name="morphe_sb_guidelines_summary">Gairėse pateikiamos taisyklės ir patarimai, kaip kurti naujus segmentus</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Tai apima jūsų privatų vartotojo ID. Dalinkitės ja apgalvotai"</string>
   <string name="morphe_sb_settings_import_successful">Nustatymai sėkmingai importuoti</string>
   <string name="morphe_sb_settings_import_failed">Nepavyko importuoti: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Nepavyko importuoti kai kurių nustatymų:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Nepavyko eksportuoti: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Jūsų nustatymuose yra privatus „SponsorBlock“ vartotojo ID.
 
@@ -155,7 +155,6 @@ Jis jau egzistuoja"</string>
   <string name="morphe_sb_vote_failed_timeout">Nepavyko balsuoti už segmentą (API laikas baigėsi)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Nepavyko balsuoti už segmentą (būsena: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Nepavyko balsuoti už segmentą: %s</string>
-  <string name="morphe_sb_vote_title">Balsuoti už segmentus</string>
   <string name="morphe_sb_vote_category">Keisti kategoriją</string>
   <string name="morphe_sb_vote_no_segments">Nėra segmentų, už kuriuos balsuoti</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Jis jau egzistuoja"</string>
   <string name="morphe_sb_new_segment_choose_category">Pasirinkite segmento kategoriją</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategorija išjungta nustatymuose. Įjunkite kategoriją norėdami pateikti</string>
   <string name="morphe_sb_new_segment_title">Naujas SponsorBlock segmentas</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Nustatyti %s kaip naujo segmento pradžią arba pabaigą?</string>
+  <string name="morphe_sb_new_segment_create">Sukurti naują segmentą</string>
+  <string name="morphe_sb_new_segment_rewind">Žingsnis atgal</string>
+  <string name="morphe_sb_new_segment_forward">Žingsnis pirmyn</string>
+  <string name="morphe_sb_new_segment_preview">Peržiūrėti segmentą</string>
   <string name="morphe_sb_new_segment_mark_start">Pradžia</string>
   <string name="morphe_sb_new_segment_mark_end">Pabaiga</string>
-  <string name="morphe_sb_new_segment_now">Dabar</string>
   <string name="morphe_sb_new_segment_time_start">Laikas, nuo kurio prasideda segmentas</string>
   <string name="morphe_sb_new_segment_time_end">Laikas, kada segmentas baigiasi</string>
-  <string name="morphe_sb_new_segment_confirm_title">Ar laikai teisingi?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Segmentas yra nuo
-
-%1$s
-iki
-%2$s
-
-(%3$s)
-
-Ar pateikti?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Pradžia turi būti anksčiau nei pabaiga</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Pirmiausia pažymėkite vietą laiko juostoje</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Peržiūrėkite segmentą ir įsitikinkite, kad jis sklandžiai praleidžiamas</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Redaguoti segmento laiką rankiniu būdu</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Ar norite redaguoti segmento pradžios ar pabaigos laiką?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Nurodytas neteisingas laikas</string>
   <string name="morphe_sb_new_segment_highlight_title">Pateikti svarbiausią dalį</string>
   <string name="morphe_sb_new_segment_highlight_content">"Ar svarbiausios dalies laikas teisingas?

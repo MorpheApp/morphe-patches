@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">Aktiver SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">Spring over sponsorer, introer, outroer og andre segmenter automatisk</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock er et crowdsourcet system, der springer irriterende dele af YouTube-videoer over</string>
-  <string name="morphe_sb_voting_button_title">Vis afstemningsknap</string>
-  <string name="morphe_sb_voting_button_summary">Tilføjer en knap til at stemme op eller ned på segmenter</string>
+  <string name="morphe_sb_player_button_title">Vis SponsorBlock-knap</string>
+  <string name="morphe_sb_player_button_summary">Tilføjer en knap til videoafspilleren for at stemme på SponsorBlock-segmenter eller indsende nye</string>
   <string name="morphe_sb_square_layout_title">Brug firkantet layout</string>
   <string name="morphe_sb_square_layout_summary">Bruger firkantede hjørner til SponsorBlock-knapper og -kontroller</string>
   <string name="morphe_sb_compact_skip_button_title">Brug kompakt Spring over-knap</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Kapitler</string>
   <string name="morphe_sb_create_segment_category_title">Opretter nye segmenter</string>
-  <string name="morphe_sb_create_new_segment_title">Vis \'Opret nyt segment\'-knap</string>
-  <string name="morphe_sb_create_new_segment_summary">Tilføjer en knap til videoplayeren, der giver dig mulighed for at indsende nye SponsorBlock-segmenter</string>
   <string name="morphe_sb_create_new_segment_step_summary">Søgemængden af tidsjusteringsknapperne (i millisekunder)</string>
   <string name="morphe_sb_guidelines_title">Retningslinjer for indsendelse</string>
   <string name="morphe_sb_guidelines_summary">Retningslinjer indeholder regler og tips til oprettelse af nye segmenter</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Dette omfatter dit private bruger-id. Sørg for at dele dette med omtanke"</string>
   <string name="morphe_sb_settings_import_successful">Indstillinger importeret med succes</string>
   <string name="morphe_sb_settings_import_failed">Importering mislykkedes: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Nogle indstillinger kunne ikke importeres:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Eksportering mislykkedes: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Dine indstillinger indeholder et privat SponsorBlock-bruger-id.
 
@@ -155,7 +155,6 @@ Eksisterer allerede"</string>
   <string name="morphe_sb_vote_failed_timeout">Kan ikke stemme på segment (API-timeout)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Kan ikke stemme på segment (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Ikke i stand til at stemme på segmentet: %s</string>
-  <string name="morphe_sb_vote_title">Stem på segmenter</string>
   <string name="morphe_sb_vote_category">Skift kategori</string>
   <string name="morphe_sb_vote_no_segments">Der er ingen segmenter at stemme på</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Eksisterer allerede"</string>
   <string name="morphe_sb_new_segment_choose_category">Vælg segmentkategori</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategori er deaktiveret i indstillinger. Aktivér kategori for at indsende</string>
   <string name="morphe_sb_new_segment_title">Nyt SponsorBlock segment</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Sæt %s som start eller afslutning af et nyt segment?</string>
+  <string name="morphe_sb_new_segment_create">Opret nyt segment</string>
+  <string name="morphe_sb_new_segment_rewind">Gå tilbage</string>
+  <string name="morphe_sb_new_segment_forward">Gå frem</string>
+  <string name="morphe_sb_new_segment_preview">Forhåndsvis segment</string>
   <string name="morphe_sb_new_segment_mark_start">Start</string>
   <string name="morphe_sb_new_segment_mark_end">Slut</string>
-  <string name="morphe_sb_new_segment_now">Nu</string>
   <string name="morphe_sb_new_segment_time_start">Tidspunkt segmentet begynder på</string>
   <string name="morphe_sb_new_segment_time_end">Tidspunkt for segmentet slutter på</string>
-  <string name="morphe_sb_new_segment_confirm_title">Er tiderne korrekte?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Segmentet er fra
-
-%1$s
-til
-%2$s
-
-(%3$s)
-
-Klar til at indsende?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Start skal være før slutningen</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Markér først et sted på tidslinjen</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Forhåndsvis segmentet, og sørg for, at det springes glat over</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Rediger timing af segment manuelt</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Vil du redigere timingen for start eller afslutning af segmentet?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Ugyldig tid givet</string>
   <string name="morphe_sb_new_segment_highlight_title">Indsend fremhævelse</string>
   <string name="morphe_sb_new_segment_highlight_content">"Er fremhævningstiden korrekt?

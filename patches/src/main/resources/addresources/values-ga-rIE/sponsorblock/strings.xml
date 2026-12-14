@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">Cumasaigh SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">Scipeáil urraitheoirí, réamhráite, iarmhráite agus codanna eile go huathoibríoch</string>
   <string name="morphe_sb_enabled_summary">Is córas sluafhoinsithe é SponsorBlock chun codanna cráite de fhíseáin YouTube a scipeáil</string>
-  <string name="morphe_sb_voting_button_title">Taispeáin an cnaipe vótála</string>
-  <string name="morphe_sb_voting_button_summary">Cuireann cnaipe leis chun codanna a vótáil suas nó síos</string>
+  <string name="morphe_sb_player_button_title">Taispeáin cnaipe SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Cuireann sé cnaipe leis an imreora físe chun vóta a chaitheamh ar dheighleoga SponsorBlock, nó chun cinn nua a chur isteach</string>
   <string name="morphe_sb_square_layout_title">Úsáid leagan amach cearnach</string>
   <string name="morphe_sb_square_layout_summary">Úsáideann sé coirnéil chearnacha le haghaidh cnaipí agus rialuithe SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Úsáid an cnaipe Scipeáil dlúth</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Caibidlí</string>
   <string name="morphe_sb_create_segment_category_title">Deighleoga nua a chruthú</string>
-  <string name="morphe_sb_create_new_segment_title">Taispeáin an cnaipe \'Cruthaigh deighleog nua\'</string>
-  <string name="morphe_sb_create_new_segment_summary">Cuireann sé cnaipe leis an seinnteoir físe a ligeann duit codanna nua SponsorBlock a chur isteach</string>
   <string name="morphe_sb_create_new_segment_step_summary">Lorg méid na gcnaipí coigeartaithe ama (i milleasoicindí)</string>
   <string name="morphe_sb_guidelines_title">Treoirlínte aighneachta</string>
   <string name="morphe_sb_guidelines_summary">Tá rialacha agus leideanna ann maidir le codanna nua a chruthú i dtreoirlínte</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Áirítear leis seo d’aitheantas úsáideora príobháideach. Bí cinnte é seo a roinnt go ciallmhar"</string>
   <string name="morphe_sb_settings_import_successful">D\'éirigh leis na socruithe a iompórtáil</string>
   <string name="morphe_sb_settings_import_failed">Theip ar iompórtáil: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Níorbh fhéidir roinnt socruithe a allmhairiú:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Theip ar easpórtáil: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Tá aitheantas úsáideora príobháideach SponsorBlock i do shocruithe.
 
@@ -155,7 +155,6 @@ Tá sé ann cheana féin"</string>
   <string name="morphe_sb_vote_failed_timeout">Ní féidir vótáil don deighleog (API am istigh)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Ní féidir vótáil don mhír (stádas: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Ní féidir vótáil don deighleog: %s</string>
-  <string name="morphe_sb_vote_title">Vótáil ar mhíreanna</string>
   <string name="morphe_sb_vote_category">Athraigh catagóir</string>
   <string name="morphe_sb_vote_no_segments">Níl aon chodanna ann le vótáil orthu</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Tá sé ann cheana féin"</string>
   <string name="morphe_sb_new_segment_choose_category">Roghnaigh an chatagóir deighleog</string>
   <string name="morphe_sb_new_segment_disabled_category">Tá an chatagóir díchumasaithe sna socruithe. Cumasaigh an chatagóir chun í a chur isteach.</string>
   <string name="morphe_sb_new_segment_title">Deighleog nua SponsorBlock</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Socraigh %s mar thús nó deireadh deighleog nua?</string>
+  <string name="morphe_sb_new_segment_create">Cruthaigh deighleog nua</string>
+  <string name="morphe_sb_new_segment_rewind">Céim ar ais</string>
+  <string name="morphe_sb_new_segment_forward">Céim chun cloí</string>
+  <string name="morphe_sb_new_segment_preview">Réamhamharc ar shéagmáint</string>
   <string name="morphe_sb_new_segment_mark_start">Tosaigh</string>
   <string name="morphe_sb_new_segment_mark_end">Deireadh</string>
-  <string name="morphe_sb_new_segment_now">Anois</string>
   <string name="morphe_sb_new_segment_time_start">Am a thosaíonn an deighleog ag</string>
   <string name="morphe_sb_new_segment_time_end">An t-am a chríochnaíonn an deighleog</string>
-  <string name="morphe_sb_new_segment_confirm_title">An bhfuil na hamanna ceart?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Tá an deighleog ó
-
-%1$s
-go
-%2$s
-
-(%3$s)
-
-Réidh le cur isteach?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Caithfidh an tús a bheith roimh an deireadh</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Marcáil suíomh ar an mbarra ama ar dtús</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Réamhamharc ar an deighleog, agus cinntigh go léimeann sé go réidh</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Cuir am an deighleog in eagar de láimh</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Ar mhaith leat an t-am a chur in eagar do thús nó do dheireadh na coda?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Am neamhbhailí tugtha</string>
   <string name="morphe_sb_new_segment_highlight_title">Cuir isteach buaicphointe</string>
   <string name="morphe_sb_new_segment_highlight_content">"An bhfuil an t-am buaicphointí ceart?

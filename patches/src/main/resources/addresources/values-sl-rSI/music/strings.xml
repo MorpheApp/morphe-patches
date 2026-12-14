@@ -1223,14 +1223,16 @@ Vklopitev preteČnega prelivanja te nastavitve spremeni namesto vas. Aplikacija 
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Vorvajaj na YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Iskanje na YouTube Music</string>
-  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <!-- Shown when the service lists only the first songs of a playlist. %1$s is the service, such as Spotify. For example: Spotify shares only the first 100 of the 138 songs of the playlist -->
+  <string name="morphe_music_open_music_links_playlist_service_limit">%1$s deli samo prvih %2$s od %3$s pesmi na seznamu predvajanja</string>
+  <!-- Shown when the playlist has more than 500 songs. -->
   <string name="morphe_music_open_music_links_playlist_partial">Predvohljati je mogoče le prvih %1$s od %2$s pesmi na seznamu predvajanja</string>
   <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
   <string name="morphe_music_open_music_links_playlist_progress">Naloženo %1$s od %2$s pesmi</string>
   <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
   <string name="morphe_music_open_music_links_playlist_loaded">Seznami naložen: najdeno %1$s od %2$s pesmi</string>
   <string name="morphe_music_open_music_links_not_found">Na YouTube Music ni najdeno</string>
-  <string name="morphe_music_open_music_links_no_link">Ni najdena povezava do Spotify, Apple Music ali Deezer</string>
+  <string name="morphe_music_open_music_links_no_link">Ni najdenih povezav do Spotify, Apple Music, Deezer ali TIDAL</string>
   <string name="morphe_music_background_audio_video_search_title">Iskanje v ozadju</string>
   <string name="morphe_music_background_audio_video_search_summary">Med predvajanjem išče drugo različico vsake skladbe, tako da je preklop hitrejši, pisanka na stikalu pa kaže, da je bil najden glasbeni video. Porabi več podatkov in baterije</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Iskanje samo prek Wi-Fi</string>

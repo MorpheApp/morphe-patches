@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">Luba SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">Jäta sponsorid, sissejuhatused, lõpud ja muud osad automaatselt vahele</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock on kogukonna poolt koostatud süsteem YouTube\'i videote ärritavate osade möödamineku jaoks</string>
-  <string name="morphe_sb_voting_button_title">Kuva hääletamisnupp</string>
-  <string name="morphe_sb_voting_button_summary">Lisab nupu segmentidele positiivse või negatiivse hääle andmiseks</string>
+  <string name="morphe_sb_player_button_title">Kuva SponsorBlock nupp</string>
+  <string name="morphe_sb_player_button_summary">Lisab videopleierile nupu, mille abil saab SponsorBlock segmentide poolt hääletada või esitada uusi</string>
   <string name="morphe_sb_square_layout_title">Kasuta ruudukujulist paigutust</string>
   <string name="morphe_sb_square_layout_summary">Kasutab SponsorBlocki nuppide ja juhtelementide jaoks ruudukujulisi nurki</string>
   <string name="morphe_sb_compact_skip_button_title">Kasuta kompaktnuppu \"Mööda\"</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Peatükid</string>
   <string name="morphe_sb_create_segment_category_title">Uute segmentide loomine</string>
-  <string name="morphe_sb_create_new_segment_title">Kuva nupp \"Loo uus segment\"</string>
-  <string name="morphe_sb_create_new_segment_summary">Lisab videopleierisse nupu, mis võimaldab esitada uusi SponsorBlock segmente</string>
   <string name="morphe_sb_create_new_segment_step_summary">Aja reguleerimise nuppide liigutamise kogus (millisekundites)</string>
   <string name="morphe_sb_guidelines_title">Esitamise juhised</string>
   <string name="morphe_sb_guidelines_summary">Juhised sisaldavad regleid ja nõuandeid uute segmentide loomiseks</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Selle hulgas on teie privaatne kasutaja ID. Jagage seda targalt"</string>
   <string name="morphe_sb_settings_import_successful">Seaded imporditi edukalt</string>
   <string name="morphe_sb_settings_import_failed">Importimine ebaõnnestus: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Mõningaid seadeid ei õnnestunud importida:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Eksportimine ebaõnnestus: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Teie seadistused sisaldavad privaatset SponsorBlock kasutaja ID-d.
 
@@ -155,7 +155,6 @@ See on juba olemas"</string>
   <string name="morphe_sb_vote_failed_timeout">Segmendi hääletamine ebaõnnestus (API aeg lõppes)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Hääletamine segmendi eest ebaõnnestus (staatus: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Segmendi hääletamine ebaõnnestus: %s</string>
-  <string name="morphe_sb_vote_title">Hääleta segmentide kohta</string>
   <string name="morphe_sb_vote_category">Muuda kategooriat</string>
   <string name="morphe_sb_vote_no_segments">Hääletamiseks ei ole segmente</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ See on juba olemas"</string>
   <string name="morphe_sb_new_segment_choose_category">Valige segmendi kategooria</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategooria on seadistustes keelatud. Saatmiseks aktiveerige kategooria</string>
   <string name="morphe_sb_new_segment_title">Uus SponsorBlock segment</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Kas määrata %s uue segmendi alguseks või lõpuks?</string>
+  <string name="morphe_sb_new_segment_create">Loo uus segment</string>
+  <string name="morphe_sb_new_segment_rewind">Samm tagasi</string>
+  <string name="morphe_sb_new_segment_forward">Samm edasi</string>
+  <string name="morphe_sb_new_segment_preview">Vaata segmenti eelvaadet</string>
   <string name="morphe_sb_new_segment_mark_start">Algus</string>
   <string name="morphe_sb_new_segment_mark_end">Lõpp</string>
-  <string name="morphe_sb_new_segment_now">Praegu</string>
   <string name="morphe_sb_new_segment_time_start">Aeg, millal segment algab</string>
   <string name="morphe_sb_new_segment_time_end">Aeg, millega segment lõppeb</string>
-  <string name="morphe_sb_new_segment_confirm_title">Kas ajad on õiged?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Segment on
-
-%1$s
- kuni
-%2$s
-
-(%3$s)
-
-Kas on valmis esitama?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Algus peab olema enne lõppu</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Märgi esmalt asukoht ajaribal</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Vaata segmenti eelvaadet ja veendu, et see hüppab sujuvalt</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Muuda segmendi ajastust käsitsi</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Kas soovid muuta segmendi alguse või lõpu ajastust?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Sisestatud aeg on kehtetu</string>
   <string name="morphe_sb_new_segment_highlight_title">Saada märgistus</string>
   <string name="morphe_sb_new_segment_highlight_content">"Kas märgistuse aeg on õige?

@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">تفعيل SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">تخطي الرعاة والمقدمات والخواتيم والمقاطع الأخرى تلقائيًا</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock هو نظام جماعي لتخطي الأجزاء المزعجة من فيديوهات YouTube</string>
-  <string name="morphe_sb_voting_button_title">عرض زر التصويت</string>
-  <string name="morphe_sb_voting_button_summary">يضيف زرًا للتصويت بالموافقة أو الرفض على المقاطع</string>
+  <string name="morphe_sb_player_button_title">عرض زر SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">يضيف زرًا إلى مشغل الفيديو للتصويت على مقاطع SponsorBlock، أو لإرسال مقاطع جديدة</string>
   <string name="morphe_sb_square_layout_title">استخدام التخطيط المربع</string>
   <string name="morphe_sb_square_layout_summary">يستخدم زوايا مربعة لأزرار وعناصر تحكم SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">استخدام زر التخطي المُصَغَّر</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">الفصول</string>
   <string name="morphe_sb_create_segment_category_title">إنشاء مقاطع جديدة</string>
-  <string name="morphe_sb_create_new_segment_title">عرض زر \'إنشاء مقطع جديد\'</string>
-  <string name="morphe_sb_create_new_segment_summary">يضيف زرًا إلى مشغل الفيديو يسمح لك بإرسال مقاطع SponsorBlock جديدة</string>
   <string name="morphe_sb_create_new_segment_step_summary">مقدار تقديم أو تأخير أزرار ضبط الوقت (بجزء الثانية)</string>
   <string name="morphe_sb_guidelines_title">إرشادات الإرسال</string>
   <string name="morphe_sb_guidelines_summary">الإرشادات تتضمن قواعد ونصائح لإنشاء مقاطع جديدة</string>
@@ -82,6 +80,8 @@ Second \"item\" text"</string>
 تأكد من مشاركته بحكمة"</string>
   <string name="morphe_sb_settings_import_successful">تم استيراد الإعدادات بنجاح</string>
   <string name="morphe_sb_settings_import_failed">فشل استيراد: %s</string>
+  <string name="morphe_sb_settings_import_partial">"تعذر استيراد بعض الإعدادات:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">فشل تصدير: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"تحتوي إعداداتك على معرف مستخدم خاص لـ SponsorBlock.
 
@@ -157,7 +157,6 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">غير قادر على التصويت للمقطع (انتهت مهلة API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">غير قادر على التصويت للمقطع (الحالة: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">غير قادر على التصويت للمقطع: %s</string>
-  <string name="morphe_sb_vote_title">التصويت على المقاطع</string>
   <string name="morphe_sb_vote_category">تغيير الفئة</string>
   <string name="morphe_sb_vote_no_segments">لا توجد مقاطع للتصويت عليها</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -171,27 +170,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">اختيار فئة المقطع</string>
   <string name="morphe_sb_new_segment_disabled_category">الفئة معطلة في الإعدادات. فعّل الفئة للإرسال</string>
   <string name="morphe_sb_new_segment_title">مقطع SponsorBlock جديد</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">تعيين %s كبداية أو نهاية لمقطع جديد؟</string>
+  <string name="morphe_sb_new_segment_create">إنشاء مقطع جديد</string>
+  <string name="morphe_sb_new_segment_rewind">رجوع للخلف</string>
+  <string name="morphe_sb_new_segment_forward">تقدم للأمام</string>
+  <string name="morphe_sb_new_segment_preview">معاينة المقطع</string>
   <string name="morphe_sb_new_segment_mark_start">البداية</string>
   <string name="morphe_sb_new_segment_mark_end">النهاية</string>
-  <string name="morphe_sb_new_segment_now">الآن</string>
   <string name="morphe_sb_new_segment_time_start">الوقت الذي يبدأ عنده المقطع</string>
   <string name="morphe_sb_new_segment_time_end">الوقت الذي ينتهي عنده المقطع</string>
-  <string name="morphe_sb_new_segment_confirm_title">هل الأوقات صحيحة؟</string>
-  <string name="morphe_sb_new_segment_confirm_content">"المقطع من
-
-%1$s
-إلى
-%2$s
-
-(%3$s)
-
-هل أنت مستعد للإرسال؟"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">يجب أن تكون البداية قبل النهاية</string>
   <string name="morphe_sb_new_segment_mark_locations_first">حدد موقعًا على شريط الوقت أولًا</string>
   <string name="morphe_sb_new_segment_preview_segment_first">عاين المقطع وتأكد من أن التخطي يتم بسلاسة</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">تعديل توقيت المقطع يدويًا</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">هل تود تعديل التوقيت لبداية أو نهاية المقطع؟</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">الوقت المحدد غير صحيح</string>
   <string name="morphe_sb_new_segment_highlight_title">إرسال المقطع الأبرز</string>
   <string name="morphe_sb_new_segment_highlight_content">"هل وقت المقطع الأبرز صحيح؟

@@ -512,6 +512,9 @@ Um das zu beheben, aktiviere 'Video-Streams vortäuschen' und ändere den 'Stand
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Am häufigsten wiedergegeben</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Vorschaubild beim Suchen anzeigen</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Zeigt ein Vorschaubild beim Ziehen des Fortschrittsbalkens an</string>
+  <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+  <string name="morphe_sleep_timer_button_not_available_toast">Sleep-Timer ist für dieses Video nicht verfügbar</string>
+  <string name="morphe_sleep_timer_button_title">Sleep-Timer-Schaltfläche anzeigen</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zonen</string>
   <string name="morphe_swipe_seek_category_title">Suchen</string>
@@ -710,7 +713,6 @@ Um auf die Einstellungen zuzugreifen, aktiviere den Einstellungen-Button über N
   <string name="morphe_player_buttons_layout_summary">Ziehen Sie die Buttons, um sie an den oberen oder unteren Rand des Players zu verschieben</string>
   <string name="morphe_player_buttons_layout_empty">Aktivieren Sie einen Button, um seine Position zu wählen</string>
   <string name="morphe_player_buttons_layout_overlapping">Zu viele Buttons in einer Reihe, einige davon überlappen sich</string>
-  <string name="morphe_player_buttons_layout_old_style">Buttons im alten Stil können nicht verschoben werden</string>
   <string name="morphe_player_buttons_layout_move_left">Nach links bewegen</string>
   <string name="morphe_player_buttons_layout_move_right">Nach rechts bewegen</string>
   <string name="morphe_hide_autoplay_button_title">Schaltfläche „Autoplay“ ausblenden</string>
@@ -2018,7 +2020,7 @@ Meldungen sind öffentlich und werden überprüft, bevor ein Kanal zu einer List
   <string name="morphe_aislist_submit_already_blocklisted">Dieser Kanal ist bereits auf der AiSList-Blockliste.</string>
   <string name="morphe_aislist_submit_already_warnlisted">Dieser Kanal ist bereits auf der AiSList-Warnliste.</string>
   <string name="morphe_aislist_submit_category_title">KI-Kanäle melden</string>
-  <string name="morphe_aislist_submit_failed">Meldung fehlgeschlagen. Überprüfe deine Verbindung.</string>
+  <string name="morphe_aislist_submit_failed">AiSList ist nicht verfügbar, bitte versuchen Sie es später erneut</string>
   <string name="morphe_aislist_submit_failed_channel">Der Kanal dieses Videos kann nicht gefunden werden.</string>
   <string name="morphe_aislist_submit_failed_conflict">AiSList konnte die Meldung nicht speichern. Versuche es später erneut.</string>
   <string name="morphe_aislist_submit_failed_rate_limit">Zu viele Meldungen wurden gesendet. Versuche es später erneut.</string>

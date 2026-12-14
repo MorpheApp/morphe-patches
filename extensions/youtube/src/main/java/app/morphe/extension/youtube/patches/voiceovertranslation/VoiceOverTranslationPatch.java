@@ -76,7 +76,8 @@ public class VoiceOverTranslationPatch {
                 .setOkButton()
                 .setNeutralButton(str("morphe_do_not_show_again"), () -> Settings.VOT_HIDE_EXPORT_WARNING.save(true))
                 .build();
-        Utils.showDialog(activity, customDialog.getDialog(), false, null);
+        customDialog.getDialog().setCancelable(false);
+        customDialog.show();
     }
 
     public static class MyMemoryServiceAvailability implements Setting.Availability {
