@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Predicate;
 
 import app.morphe.extension.shared.innertube.BrowseResponseOuterClass.BrowseResponse;
 import app.morphe.extension.shared.innertube.BrowseResponseOuterClass.TabRenderer;
@@ -331,7 +332,7 @@ final class MusicBrowseResponseParser {
     static ProtoMessage playCommand(ProtoMessage tapCommand, ProtoMessage menu, ProtoMessage renderer,
                                     boolean topResultCard) {
         if (isPlayable(tapCommand)) return tapCommand;
-        ProtoMessage command = menuPlayCommand(menu);
+        ProtoMessage command = menuPlayCommand(menu, MusicBrowseResponseParser::isPlayable);
         if (topResultCard) command = topResultPlayCommand(renderer, command);
         if (!isPlayable(command) && tapCommand.messageField(BROWSE).stringField(BROWSE_ID).startsWith("MPED"))
             command = episodePlayCommand(menu);
@@ -403,16 +404,20 @@ final class MusicBrowseResponseParser {
                 || !watchPlaylistId(command).isEmpty();
     }
 
-    /** Reads an existing play command from the menu, avoiding a separate request for playback details. */
-    static ProtoMessage menuPlayCommand(ProtoMessage menu) {
+    /**
+     * "Start mix" and "Shuffle play" can appear in the same menu. For artist radio
+     * we need "Start mix" even when "Shuffle play" is the first playable action.
+     */
+    static ProtoMessage menuPlayCommand(ProtoMessage menu, Predicate<ProtoMessage> matches) {
         for (ProtoMessage menuItem : menu.repeatedMessageField(MENU_ITEMS)) {
             ProtoMessage command = menuItem.messagePath(MENU_NAVIGATION_ITEM, MENU_NAVIGATION_ENDPOINT);
-            if (isPlayable(command)) return command;
+            if (matches.test(command)) return command;
+            // Some menu actions appear as buttons instead of individual rows.
             for (ProtoMessage button : menuItem.messagePath(ELEMENT, NEW_ELEMENT, ELEMENT_TYPE, COMPONENT_TYPE,
                     COMPONENT_MODEL, MENU_BUTTON_CAROUSEL).repeatedMessageField(MENU_CAROUSEL_BUTTONS)) {
                 for (ProtoMessage action : button.messagePath(MENU_BUTTON_TAP, SERIAL_COMMAND).repeatedMessageField(SERIAL_COMMANDS)) {
                     command = action.messageField(INNERTUBE_COMMAND);
-                    if (isPlayable(command)) return command;
+                    if (matches.test(command)) return command;
                 }
             }
         }

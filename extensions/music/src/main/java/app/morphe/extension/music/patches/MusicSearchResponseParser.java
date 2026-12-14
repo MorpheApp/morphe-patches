@@ -23,6 +23,7 @@ import static app.morphe.extension.music.patches.MusicBrowseResponseParser.MENU_
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.MUSIC_SHELF;
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.MUSIC_SHELF_CONTENTS;
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.NEW_ELEMENT;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RADIO_PLAYLIST_PREFIX;
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RESULT_IMAGE;
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RESULT_MENU;
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RESULT_ROWS;
@@ -50,6 +51,7 @@ import static app.morphe.extension.music.patches.MusicBrowseResponseParser.WATCH
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.artwork;
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.episodeSubtitle;
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.isPlayable;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.menuPlayCommand;
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.menuSubtitle;
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.playCommand;
 import static app.morphe.extension.music.patches.MusicBrowseResponseParser.textRuns;
@@ -94,6 +96,9 @@ final class MusicSearchResponseParser {
     private static final int VIDEO_TYPE_USER_GENERATED = 3;
     private static final int VIDEO_TYPE_UPLOADED_TRACK = 6;
 
+    // "RD" alone also matches Shuffle play (RDAO). Artist radio needs Start mix (RDEM).
+    private static final String ARTIST_RADIO_PREFIX = "RDEM";
+
     enum ResultCategory {
         TOP_RESULT("search_shelf_top_result_title"),
         SONGS("library_songs_shelf_title"),
@@ -117,10 +122,27 @@ final class MusicSearchResponseParser {
      * Keep the song's category so Gemini can distinguish it from an album with the same title.
      */
     record SearchResult(String title, String subtitle, String artworkUrl, byte[] playCommandBytes,
-                        boolean preservePlaybackCommand, ResultCategory category, boolean topResult) {
+                        boolean preservePlaybackCommand, ResultCategory category, boolean topResult,
+                        ProtoMessage artistMenu) {
         @Nullable
         String mediaId() {
             return MusicBrowserPatch.playbackMediaId(playCommandBytes, preservePlaybackCommand);
+        }
+
+        /** The artist's main play button can shuffle tracks. Start mix is in the menu. */
+        @Nullable
+        String artistRadioMediaId() {
+            var radio = menuPlayCommand(artistMenu, command -> watchPlaylistId(command).startsWith(ARTIST_RADIO_PREFIX));
+            return radio.isEmpty() ? null : MusicBrowserPatch.playbackMediaId(radio.serializedBytes(), true);
+        }
+
+        /**
+         * A public playlist can have the same title as a personalized mix.
+         * YouTube Music prefixes the generated mix's playlist ID with "RD".
+         */
+        boolean isMix() {
+            return category == ResultCategory.PLAYLISTS
+                    && watchPlaylistId(new ProtoMessage(playCommandBytes)).startsWith(RADIO_PLAYLIST_PREFIX);
         }
 
         ResultCategory section() {
@@ -211,7 +233,7 @@ final class MusicSearchResponseParser {
         ProtoMessage menu = renderer.messagePath(SHELF_ITEM_MENU, MENU);
         ProtoMessage playCommand = playCommand(tapCommand, menu, renderer, false);
         subtitle = podcastSubtitle(menu, category, subtitle);
-        addSearchResult(results, title, subtitle, artworkUrl, tapCommand, playCommand, category, false);
+        addSearchResult(results, title, subtitle, artworkUrl, tapCommand, playCommand, menu, category, false);
     }
 
     private static void addRowSearchResult(List<SearchResult> results, ProtoMessage renderer, boolean groupAsTopResult) {
@@ -227,7 +249,7 @@ final class MusicSearchResponseParser {
         ProtoMessage playCommand = playCommand(tapCommand, menu, renderer, false);
         if (!tapStartsPlayback) subtitle = podcastSubtitle(menu, category, subtitle);
         if (category == ResultCategory.EPISODES) subtitle = episodeSubtitle(renderer, subtitle);
-        addSearchResult(results, title, subtitle, artworkUrl, tapCommand, playCommand, category, groupAsTopResult);
+        addSearchResult(results, title, subtitle, artworkUrl, tapCommand, playCommand, menu, category, groupAsTopResult);
     }
 
     private static void addTopSearchResult(List<SearchResult> results, ProtoMessage renderer) {
@@ -243,11 +265,11 @@ final class MusicSearchResponseParser {
         ProtoMessage playCommand = playCommand(tapCommand, menu, renderer, true);
         if (!tapStartsPlayback) subtitle = podcastSubtitle(menu, category, subtitle);
         if (category == ResultCategory.EPISODES) subtitle = episodeSubtitle(renderer, subtitle);
-        addSearchResult(results, title, subtitle, artworkUrl, tapCommand, playCommand, category, true);
+        addSearchResult(results, title, subtitle, artworkUrl, tapCommand, playCommand, menu, category, true);
     }
 
     private static void addSearchResult(List<SearchResult> results, String title, String subtitle, String artworkUrl,
-                                      ProtoMessage tapCommand, ProtoMessage playCommand,
+                                      ProtoMessage tapCommand, ProtoMessage playCommand, ProtoMessage menu,
                                       ResultCategory category, boolean groupAsTopResult) {
         boolean podcast = category == ResultCategory.PODCASTS;
         if (!isPlayable(playCommand) && podcast) {
@@ -261,7 +283,7 @@ final class MusicSearchResponseParser {
         }
         results.add(new SearchResult(title, subtitle, artworkUrl,
                 playCommand.serializedBytes(), isPlayable(tapCommand) || podcast || uploadedCollection,
-                category, groupAsTopResult));
+                category, groupAsTopResult, category == ResultCategory.ARTISTS ? menu : ProtoMessage.EMPTY));
     }
 
     private static String podcastSubtitle(ProtoMessage menu, ResultCategory category, String subtitle) {

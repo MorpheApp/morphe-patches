@@ -15,6 +15,7 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.MusicSearchResponseParser.ResultCategory;
@@ -120,10 +121,25 @@ record GeminiSearch(String text, @Nullable ResultCategory category, boolean hasE
      * matches or the choice is ambiguous. A Library lookup can finish after this method returns.
      */
     void resolveMediaId(List<SearchResult> results, CompletableFuture<String> request) {
+        if (matchesPlaylistAlias("supermix", "super mix", "my supermix", "my super mix")) {
+            request.complete(findMix(results, item -> item.title().equalsIgnoreCase("My Supermix")));
+            return;
+        }
+
         MatchRank bestRank = MatchRank.NONE;
         ResultCategory bestCategory = null;
         String catalogMediaId = null;
         for (SearchResult result : results) {
+            // Prefer Start mix in the artist's menu over a public playlist named "[artist] radio".
+            if (isTextOnly() && result.category() == ResultCategory.ARTISTS
+                    && matchesText(result.title() + " radio")) {
+                String radioId = result.artistRadioMediaId();
+                if (radioId != null) {
+                    request.complete(radioId);
+                    return;
+                }
+            }
+
             MatchRank rank = rankResult(result);
             if (rank == MatchRank.NONE || rank.compareTo(bestRank) < 0) continue;
 
@@ -153,7 +169,19 @@ record GeminiSearch(String text, @Nullable ResultCategory category, boolean hasE
             return;
         }
 
+        // For a mood or genre, YouTube Music can suggest a mix with a different title.
+        if (isTextOnly() && catalogMediaId == null) catalogMediaId = findMix(results, SearchResult::topResult);
         findLibraryPlaylist(this::matchesPlaylistTitle, request, catalogMediaId);
+    }
+
+    @Nullable
+    private static String findMix(List<SearchResult> results, Predicate<SearchResult> matches) {
+        for (SearchResult result : results) {
+            if (!matches.test(result) || !result.isMix()) continue;
+            String mediaId = result.mediaId();
+            if (mediaId != null) return mediaId;
+        }
+        return null;
     }
 
     private boolean matchesPlaylistTitle(String title) {
