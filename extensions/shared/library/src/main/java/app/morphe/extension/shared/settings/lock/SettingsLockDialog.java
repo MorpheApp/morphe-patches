@@ -32,6 +32,8 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.function.Consumer;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.lock.SettingsLockManager.PendingUnlockStatus;
@@ -122,8 +124,7 @@ public final class SettingsLockDialog {
             boolean clearPendingOnSuccess = false;
 
             if (needsDelay && SettingsLockManager.isPersistentDelay()) {
-                PendingUnlockStatus status = SettingsLockManager.getPendingUnlockStatus(
-                        pendingKey, System.currentTimeMillis());
+                PendingUnlockStatus status = SettingsLockManager.getPendingUnlockStatus(pendingKey);
                 if (status == PendingUnlockStatus.NONE) {
                     showStartTimerDialog(activity, dialogTitle, pendingKey, onCancelled);
                     return;
@@ -178,7 +179,7 @@ public final class SettingsLockDialog {
                 .setTitle(dialogTitle)
                 .setMessage(str("morphe_settings_lock_timer_prompt", formattedDuration))
                 .setOkButton(str("morphe_settings_lock_start_timer"), () -> {
-                    SettingsLockManager.startPendingUnlock(pendingKey, System.currentTimeMillis());
+                    SettingsLockManager.startPendingUnlock(pendingKey);
                     Utils.showToastShort(str("morphe_settings_lock_timer_started", formattedDuration));
                 })
                 .setCancelButton(notifyCancelled)
@@ -197,7 +198,7 @@ public final class SettingsLockDialog {
                                                Runnable onUnlocked,
                                                @Nullable Runnable onCancelled) {
         final long initialRemainingMs = Math.max(1L,
-                SettingsLockManager.getPendingUnlockRemainingMs(pendingKey, System.currentTimeMillis()));
+                SettingsLockManager.getPendingUnlockRemainingMs(pendingKey));
         final long initialRemainingSec = (initialRemainingMs + 999L) / 1000L;
 
         TextView countdownView = CustomDialog.createText(
@@ -238,8 +239,7 @@ public final class SettingsLockDialog {
                 if (!dialog.isShowing() || activity.isFinishing() || activity.isDestroyed()) {
                     return;
                 }
-                final long remainingMs = SettingsLockManager.getPendingUnlockRemainingMs(
-                        pendingKey, System.currentTimeMillis());
+                final long remainingMs = SettingsLockManager.getPendingUnlockRemainingMs(pendingKey);
                 if (remainingMs <= 0L) {
                     transitionHandled[0] = true;
                     dialog.dismiss();
@@ -322,6 +322,36 @@ public final class SettingsLockDialog {
         Handler handler = new Handler(Looper.getMainLooper());
         boolean[] activityPaused = {false};
 
+        Consumer<Boolean> tryUnlock = showErrorOnMismatch -> {
+            if (unlocked[0] || (needsDelay && remainingSeconds[0] > 0)) {
+                return;
+            }
+            if (keypad != null) {
+                String enteredPin = keypad.getPin();
+                if (!SettingsLockManager.verifyPin(enteredPin)) {
+                    if (showErrorOnMismatch || enteredPin.length() >= SettingsLockCrypto.MAX_PIN_LENGTH) {
+                        keypad.clear();
+                        keypad.showError(str("morphe_settings_lock_wrong_pin"));
+                    }
+                    return;
+                }
+            }
+            if (clearPendingOnSuccess) {
+                SettingsLockManager.clearPendingUnlock(pendingKey);
+            }
+            unlocked[0] = true;
+            dialog.dismiss();
+            onUnlocked.run();
+        };
+
+        if (keypad != null) {
+            keypad.setOnDigitEntered(pin -> {
+                if (pin.length() >= SettingsLockCrypto.MIN_PIN_LENGTH) {
+                    tryUnlock.accept(false);
+                }
+            });
+        }
+
         Runnable tickRunnable = new Runnable() {
             @Override
             public void run() {
@@ -341,6 +371,9 @@ public final class SettingsLockDialog {
                     }
                     if (okButton != null) {
                         CustomDialog.setEnabled(okButton, true);
+                    }
+                    if (keypad != null && keypad.getPin().length() >= SettingsLockCrypto.MIN_PIN_LENGTH) {
+                        tryUnlock.accept(false);
                     }
                 }
             }
@@ -402,25 +435,7 @@ public final class SettingsLockDialog {
         }
 
         if (okButton != null) {
-            okButton.setOnClickListener(v -> {
-                if (needsDelay && remainingSeconds[0] > 0) {
-                    return;
-                }
-                if (keypad != null) {
-                    String enteredPin = keypad.getPin();
-                    if (!SettingsLockManager.verifyPin(enteredPin)) {
-                        keypad.clear();
-                        keypad.showError(str("morphe_settings_lock_wrong_pin"));
-                        return;
-                    }
-                }
-                if (clearPendingOnSuccess) {
-                    SettingsLockManager.clearPendingUnlock(pendingKey);
-                }
-                unlocked[0] = true;
-                dialog.dismiss();
-                onUnlocked.run();
-            });
+            okButton.setOnClickListener(v -> tryUnlock.accept(true));
         }
 
         dialog.setOnShowListener(d -> {
@@ -543,6 +558,8 @@ public final class SettingsLockDialog {
         private final TextView indicatorView;
         private final TextView errorView;
         private final StringBuilder pinBuffer = new StringBuilder();
+        @Nullable
+        private Consumer<String> onDigitEntered;
 
         PinKeypadView(Context context) {
             root = new LinearLayout(context);
@@ -575,6 +592,10 @@ public final class SettingsLockDialog {
             keypadGrid.addView(createBottomRow(context), rowParams(true));
 
             updateIndicator();
+        }
+
+        void setOnDigitEntered(@Nullable Consumer<String> onDigitEntered) {
+            this.onDigitEntered = onDigitEntered;
         }
 
         String getPin() {
@@ -630,6 +651,9 @@ public final class SettingsLockDialog {
                     pinBuffer.append(digit);
                     errorView.setVisibility(View.GONE);
                     updateIndicator();
+                    if (onDigitEntered != null) {
+                        onDigitEntered.accept(pinBuffer.toString());
+                    }
                 }
             });
         }

@@ -36,6 +36,7 @@ import java.util.Set;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.lock.SettingsLockManager.ClockProvider;
 import app.morphe.extension.shared.settings.lock.SettingsLockManager.DurationLabels;
 import app.morphe.extension.shared.settings.lock.SettingsLockManager.PendingUnlockStatus;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.LockScope;
@@ -74,6 +75,7 @@ public class SettingsLockManagerTest {
 
     @AfterClass
     public static synchronized void restoreContext() throws Exception {
+        SettingsLockManager.setClockProvider(null);
         if (contextOverridden) {
             Field contextField = Utils.class.getDeclaredField("context");
             contextField.setAccessible(true);
@@ -84,6 +86,7 @@ public class SettingsLockManagerTest {
 
     @Before
     public void resetSettingsAndSession() {
+        SettingsLockManager.setClockProvider(null);
         SettingsLockManager.lockSession();
         SharedSettings.SETTINGS_LOCK_SCOPE.save(LockScope.OFF);
         SharedSettings.SETTINGS_LOCK_METHOD.save(UnlockMethod.PIN);
@@ -284,50 +287,143 @@ public class SettingsLockManagerTest {
     }
 
     @Test
-    public void persistentPendingUnlockLifecycleAndClockRollbackClamp() {
-        final long startMs = 1_700_000_000_000L;
+    public void networkTimeClockSurvivesRebootAndIgnoresManualClockChanges() {
+        FakeClock clock = new FakeClock(1_700_000_000_000L, 10_000L, 1);
+        SettingsLockManager.setClockProvider(clock);
+
         final int delaySec = 3600;
         final long delayMs = delaySec * 1000L;
         SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(delaySec);
 
         // State A: Not started.
         assertEquals(PendingUnlockStatus.NONE,
-                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen", startMs));
-        assertEquals(-1L,
-                SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen", startMs));
+                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen"));
+        assertEquals(-1L, SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen"));
 
-        // Start timer and verify normalization of sort suffixes.
-        SettingsLockManager.startPendingUnlock("morphe_shorts_screen_sort_by_title", startMs);
+        // Start timer with normalized sort suffix.
+        SettingsLockManager.startPendingUnlock("morphe_shorts_screen_sort_by_title");
         assertEquals(PendingUnlockStatus.PENDING,
-                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen", startMs + 5_000L));
-        assertEquals(delayMs - 5_000L,
-                SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen", startMs + 5_000L));
-        assertEquals(PendingUnlockStatus.NONE,
-                SettingsLockManager.getPendingUnlockStatus("morphe_other_screen", startMs + 5_000L));
+                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen"));
+        assertEquals(delayMs, SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen"));
 
-        // Backward clock jump must clamp remaining time to configured delayMs.
-        final long rolledBackNowMs = startMs - 600_000L;
-        assertEquals(delayMs,
-                SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen", rolledBackNowMs));
-        // After clamping at rolledBackNowMs, advancing past rolledBackNowMs + delayMs elapses.
+        // Advance network clock by 10 minutes; even if device rebooted (bootCount 1 -> 2,
+        // elapsed reset to 2_000L), network clock continues accurately.
+        clock.networkMs += 600_000L;
+        clock.bootCount = 2;
+        clock.elapsedMs = 2_000L;
+        assertEquals(delayMs - 600_000L,
+                SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen"));
+
+        // Advance network clock past unlock time -> ELAPSED.
+        clock.networkMs += 3_000_000L;
         assertEquals(PendingUnlockStatus.ELAPSED,
-                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen", rolledBackNowMs + delayMs));
-        assertEquals(0L,
-                SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen", rolledBackNowMs + delayMs));
+                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen"));
+        assertEquals(0L, SettingsLockManager.getPendingUnlockRemainingMs("morphe_shorts_screen"));
+    }
 
-        // Cancel single timer.
-        SettingsLockManager.clearPendingUnlock("morphe_shorts_screen_sort_by_key");
+    @Test
+    public void offlineSameBootMonotonicProgressionWorksAndCheckpoints() {
+        FakeClock clock = new FakeClock(-1L, 50_000L, 3);
+        SettingsLockManager.setClockProvider(clock);
+
+        final int delaySec = 600;
+        final long delayMs = delaySec * 1000L;
+        SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(delaySec);
+
+        SettingsLockManager.startPendingUnlock("morphe_player_screen");
+        assertEquals(delayMs, SettingsLockManager.getPendingUnlockRemainingMs("morphe_player_screen"));
+
+        // Advance monotonic elapsed time by 20 seconds on same boot.
+        clock.elapsedMs += 20_000L;
+        assertEquals(delayMs - 20_000L,
+                SettingsLockManager.getPendingUnlockRemainingMs("morphe_player_screen"));
+
+        // Advance past remaining 580 seconds -> ELAPSED.
+        clock.elapsedMs += 580_000L;
+        assertEquals(PendingUnlockStatus.ELAPSED,
+                SettingsLockManager.getPendingUnlockStatus("morphe_player_screen"));
+        assertEquals(0L, SettingsLockManager.getPendingUnlockRemainingMs("morphe_player_screen"));
+    }
+
+    @Test
+    public void offlineRebootReanchorsWithoutFastForwarding() {
+        FakeClock clock = new FakeClock(-1L, 100_000L, 4);
+        SettingsLockManager.setClockProvider(clock);
+
+        final int delaySec = 3600;
+        final long delayMs = delaySec * 1000L;
+        SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(delaySec);
+
+        SettingsLockManager.startPendingUnlock("morphe_feed_screen");
+        // Advance 30s on boot 4 and checkpoint.
+        clock.elapsedMs += 30_000L;
+        assertEquals(delayMs - 30_000L,
+                SettingsLockManager.getPendingUnlockRemainingMs("morphe_feed_screen"));
+
+        // Simulate offline reboot (bootCount 4 -> 5, elapsed resets to 500ms).
+        // Remaining time must pause at (delayMs - 30s), NOT fast-forward.
+        clock.bootCount = 5;
+        clock.elapsedMs = 500L;
+        assertEquals(PendingUnlockStatus.PENDING,
+                SettingsLockManager.getPendingUnlockStatus("morphe_feed_screen"));
+        assertEquals(delayMs - 30_000L,
+                SettingsLockManager.getPendingUnlockRemainingMs("morphe_feed_screen"));
+
+        // Now monotonic progression continues from the re-anchored boot 5 time.
+        clock.elapsedMs += 10_000L;
+        assertEquals(delayMs - 40_000L,
+                SettingsLockManager.getPendingUnlockRemainingMs("morphe_feed_screen"));
+    }
+
+    @Test
+    public void legacyWallClockEntriesAreClearedAndCancelWorks() {
+        FakeClock clock = new FakeClock(-1L, 10_000L, 1);
+        SettingsLockManager.setClockProvider(clock);
+        SharedSettings.SETTINGS_LOCK_DELAY_SECONDS.save(3600);
+
+        // Legacy single-timestamp wall-clock entry must be gracefully cleared.
+        SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.save("morphe_shorts_screen=1700000000000");
         assertEquals(PendingUnlockStatus.NONE,
-                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen", startMs));
+                SettingsLockManager.getPendingUnlockStatus("morphe_shorts_screen"));
+        assertEquals("", SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.get());
 
-        // Clear all timers.
-        SettingsLockManager.startPendingUnlock("key_a", startMs);
-        SettingsLockManager.startPendingUnlock("key_b", startMs);
+        // Cancel single & clear all.
+        SettingsLockManager.startPendingUnlock("key_a");
+        SettingsLockManager.startPendingUnlock("key_b");
+        assertEquals(PendingUnlockStatus.PENDING, SettingsLockManager.getPendingUnlockStatus("key_a"));
+        SettingsLockManager.clearPendingUnlock("key_a_sort_by_key");
+        assertEquals(PendingUnlockStatus.NONE, SettingsLockManager.getPendingUnlockStatus("key_a"));
+        assertEquals(PendingUnlockStatus.PENDING, SettingsLockManager.getPendingUnlockStatus("key_b"));
+
         SettingsLockManager.clearAllPendingUnlocks();
-        assertEquals(PendingUnlockStatus.NONE,
-                SettingsLockManager.getPendingUnlockStatus("key_a", startMs));
-        assertEquals(PendingUnlockStatus.NONE,
-                SettingsLockManager.getPendingUnlockStatus("key_b", startMs));
+        assertEquals(PendingUnlockStatus.NONE, SettingsLockManager.getPendingUnlockStatus("key_b"));
+    }
+
+    private static final class FakeClock implements ClockProvider {
+        long networkMs;
+        long elapsedMs;
+        int bootCount;
+
+        FakeClock(long networkMs, long elapsedMs, int bootCount) {
+            this.networkMs = networkMs;
+            this.elapsedMs = elapsedMs;
+            this.bootCount = bootCount;
+        }
+
+        @Override
+        public long networkTimeMillis() {
+            return networkMs;
+        }
+
+        @Override
+        public long elapsedRealtimeMillis() {
+            return elapsedMs;
+        }
+
+        @Override
+        public int bootCount() {
+            return bootCount;
+        }
     }
 
     private static final class FakeContext extends ContextWrapper {

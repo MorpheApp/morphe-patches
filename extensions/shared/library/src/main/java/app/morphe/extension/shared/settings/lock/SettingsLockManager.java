@@ -9,9 +9,12 @@ package app.morphe.extension.shared.settings.lock;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.os.Build;
+import android.os.SystemClock;
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
+import android.provider.Settings;
 
 import androidx.annotation.Nullable;
 
@@ -26,6 +29,7 @@ import java.util.Map;
 import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.LockScope;
 import app.morphe.extension.shared.settings.lock.SettingsLockMode.UnlockMethod;
@@ -54,6 +58,7 @@ public final class SettingsLockManager {
     public static final long SECONDS_PER_HOUR = 3600L;
     public static final long SECONDS_PER_DAY = 86400L;
     private static final long MILLIS_PER_SECOND = 1000L;
+    private static final long CHECKPOINT_INTERVAL_MS = 5000L;
     private static final String[] SORT_SUFFIXES = {
             "_sort_by_title",
             "_sort_by_key",
@@ -102,6 +107,71 @@ public final class SettingsLockManager {
     ) {
     }
 
+    /**
+     * Clock abstraction for tamper-resistant persistent timers (network clock + monotonic fallback).
+     */
+    public interface ClockProvider {
+        /**
+         * @return Network epoch time in milliseconds if available (API 33+), or {@code -1L}.
+         */
+        long networkTimeMillis();
+
+        /**
+         * @return Monotonic milliseconds since boot (including deep sleep).
+         */
+        long elapsedRealtimeMillis();
+
+        /**
+         * @return Current device boot count (API 24+), or {@code -1} if unavailable.
+         */
+        int bootCount();
+    }
+
+    private static final ClockProvider SYSTEM_CLOCK_PROVIDER = new ClockProvider() {
+        @Override
+        public long networkTimeMillis() {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                try {
+                    return SystemClock.currentNetworkTimeClock().millis();
+                } catch (Exception ex) {
+                    Logger.printDebug(() -> "Network clock unavailable: " + ex.getMessage());
+                }
+            }
+            return -1L;
+        }
+
+        @Override
+        public long elapsedRealtimeMillis() {
+            return SystemClock.elapsedRealtime();
+        }
+
+        @Override
+        public int bootCount() {
+            if (!Utils.isContextSet()) {
+                return -1;
+            }
+            try {
+                return Settings.Global.getInt(
+                        Utils.getContext().getContentResolver(),
+                        Settings.Global.BOOT_COUNT,
+                        -1);
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Boot count unavailable: " + ex.getMessage());
+                return -1;
+            }
+        }
+    };
+
+    private static ClockProvider clockProvider = SYSTEM_CLOCK_PROVIDER;
+
+    private record PendingEntry(
+            long remainingMs,
+            long anchorElapsedMs,
+            int anchorBootCount,
+            long networkUnlockAtMs
+    ) {
+    }
+
     private static volatile boolean fullSettingsUnlocked;
     private static final Set<String> unlockedPreferenceKeys = Collections.synchronizedSet(new HashSet<>());
 
@@ -110,6 +180,10 @@ public final class SettingsLockManager {
     private static Set<String> cachedLockedKeys = Collections.emptySet();
 
     private SettingsLockManager() {
+    }
+
+    public static synchronized void setClockProvider(@Nullable ClockProvider provider) {
+        clockProvider = provider != null ? provider : SYSTEM_CLOCK_PROVIDER;
     }
 
     /**
@@ -209,8 +283,8 @@ public final class SettingsLockManager {
         return String.join(" ", parts);
     }
 
-    public static synchronized PendingUnlockStatus getPendingUnlockStatus(@Nullable String targetKey, long nowMs) {
-        final long remainingMs = getPendingUnlockRemainingMs(targetKey, nowMs);
+    public static synchronized PendingUnlockStatus getPendingUnlockStatus(@Nullable String targetKey) {
+        final long remainingMs = getPendingUnlockRemainingMs(targetKey);
         if (remainingMs < 0L) {
             return PendingUnlockStatus.NONE;
         }
@@ -218,41 +292,95 @@ public final class SettingsLockManager {
     }
 
     /**
-     * @return Remaining milliseconds until unlock, {@code 0} if elapsed, or {@code -1} if no timer
-     *         has been started for {@code targetKey}. Clamps backward clock jumps so remaining time
-     *         never exceeds the configured delay.
+     * Computes remaining milliseconds using a tamper-resistant clock strategy:
+     * <ol>
+     *     <li>API 33+ {@code SystemClock.currentNetworkTimeClock()} when available at both start and now.</li>
+     *     <li>Same-boot monotonic {@code SystemClock.elapsedRealtime()} + {@code Settings.Global.BOOT_COUNT}.</li>
+     *     <li>Re-anchoring on offline reboot without ever consulting {@code System.currentTimeMillis()}.</li>
+     * </ol>
+     *
+     * @return Remaining milliseconds until unlock, {@code 0} if elapsed, or {@code -1} if no timer exists.
      */
-    public static synchronized long getPendingUnlockRemainingMs(@Nullable String targetKey, long nowMs) {
+    public static synchronized long getPendingUnlockRemainingMs(@Nullable String targetKey) {
         String key = resolvePendingKey(targetKey);
-        Map<String, Long> pending = parsePendingUnlocks(SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.get());
-        Long unlockAtMs = pending.get(key);
-        if (unlockAtMs == null) {
+        Map<String, PendingEntry> pending = loadPendingUnlocks();
+        PendingEntry entry = pending.get(key);
+        if (entry == null) {
             return -1L;
         }
-        if (nowMs >= unlockAtMs) {
+
+        final long maxDelayMs = getDelaySeconds() * MILLIS_PER_SECOND;
+        final long networkNow = clockProvider.networkTimeMillis();
+        final long currentElapsed = clockProvider.elapsedRealtimeMillis();
+        final int currentBootCount = clockProvider.bootCount();
+
+        // 1. Primary tamper-resistant network clock (survives reboots and ignores manual Date & Time).
+        if (entry.networkUnlockAtMs() > 0L && networkNow > 0L) {
+            final long rawRemaining = entry.networkUnlockAtMs() - networkNow;
+            if (rawRemaining <= 0L) {
+                return 0L;
+            }
+            final long remaining = Math.min(rawRemaining, maxDelayMs);
+            final boolean bootChanged = currentBootCount != entry.anchorBootCount();
+            final boolean elapsedPassed = currentElapsed - entry.anchorElapsedMs() >= CHECKPOINT_INTERVAL_MS
+                    || currentElapsed < entry.anchorElapsedMs();
+            if (bootChanged || elapsedPassed || rawRemaining > maxDelayMs) {
+                final long updatedNetworkUnlockAt = rawRemaining > maxDelayMs
+                        ? networkNow + remaining
+                        : entry.networkUnlockAtMs();
+                pending.put(key, new PendingEntry(remaining, currentElapsed, currentBootCount, updatedNetworkUnlockAt));
+                savePendingUnlocks(pending);
+            }
+            return remaining;
+        }
+
+        // 2. Same-boot monotonic fallback (offline or API < 33).
+        if (currentBootCount > 0
+                && currentBootCount == entry.anchorBootCount()
+                && currentElapsed >= entry.anchorElapsedMs()) {
+            final long elapsed = currentElapsed - entry.anchorElapsedMs();
+            final long remaining = Math.max(0L, Math.min(entry.remainingMs() - elapsed, maxDelayMs));
+            if (remaining == 0L) {
+                return 0L;
+            }
+            if (elapsed >= CHECKPOINT_INTERVAL_MS || (networkNow > 0L && entry.networkUnlockAtMs() <= 0L)) {
+                final long updatedNetworkUnlockAt = entry.networkUnlockAtMs() > 0L
+                        ? entry.networkUnlockAtMs()
+                        : (networkNow > 0L ? networkNow + remaining : -1L);
+                pending.put(key, new PendingEntry(remaining, currentElapsed, currentBootCount, updatedNetworkUnlockAt));
+                savePendingUnlocks(pending);
+            }
+            return remaining;
+        }
+
+        // 3. Offline reboot (or unavailable boot count): re-anchor without fast-forwarding.
+        final long clampedRemaining = Math.max(0L, Math.min(entry.remainingMs(), maxDelayMs));
+        if (clampedRemaining == 0L) {
             return 0L;
         }
-        final long maxDelayMs = getDelaySeconds() * MILLIS_PER_SECOND;
-        final long remainingMs = unlockAtMs - nowMs;
-        if (remainingMs > maxDelayMs) {
-            pending.put(key, nowMs + maxDelayMs);
-            savePendingUnlocks(pending);
-            return maxDelayMs;
-        }
-        return remainingMs;
+        final long updatedNetworkUnlockAt = entry.networkUnlockAtMs() > 0L
+                ? entry.networkUnlockAtMs()
+                : (networkNow > 0L ? networkNow + clampedRemaining : -1L);
+        pending.put(key, new PendingEntry(clampedRemaining, currentElapsed, currentBootCount, updatedNetworkUnlockAt));
+        savePendingUnlocks(pending);
+        return clampedRemaining;
     }
 
-    public static synchronized void startPendingUnlock(@Nullable String targetKey, long nowMs) {
+    public static synchronized void startPendingUnlock(@Nullable String targetKey) {
         String key = resolvePendingKey(targetKey);
-        Map<String, Long> pending = parsePendingUnlocks(SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.get());
-        final long unlockAtMs = nowMs + getDelaySeconds() * MILLIS_PER_SECOND;
-        pending.put(key, unlockAtMs);
+        Map<String, PendingEntry> pending = loadPendingUnlocks();
+        final long delayMs = getDelaySeconds() * MILLIS_PER_SECOND;
+        final long networkNow = clockProvider.networkTimeMillis();
+        final long currentElapsed = clockProvider.elapsedRealtimeMillis();
+        final int currentBootCount = clockProvider.bootCount();
+        final long networkUnlockAtMs = networkNow > 0L ? networkNow + delayMs : -1L;
+        pending.put(key, new PendingEntry(delayMs, currentElapsed, currentBootCount, networkUnlockAtMs));
         savePendingUnlocks(pending);
     }
 
     public static synchronized void clearPendingUnlock(@Nullable String targetKey) {
         String key = resolvePendingKey(targetKey);
-        Map<String, Long> pending = parsePendingUnlocks(SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.get());
+        Map<String, PendingEntry> pending = loadPendingUnlocks();
         if (pending.remove(key) != null) {
             savePendingUnlocks(pending);
         }
@@ -576,41 +704,67 @@ public final class SettingsLockManager {
         return normalized != null ? normalized : LOCK_SCREEN_KEY;
     }
 
-    private static Map<String, Long> parsePendingUnlocks(@Nullable String raw) {
-        Map<String, Long> map = new LinkedHashMap<>();
+    private static Map<String, PendingEntry> loadPendingUnlocks() {
+        String raw = SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.get();
+        Map<String, PendingEntry> map = new LinkedHashMap<>();
         if (raw == null || raw.isEmpty()) {
             return map;
         }
+        boolean droppedInvalidOrLegacy = false;
         for (String line : raw.split("[\r\n]+")) {
+            if (line.trim().isEmpty()) {
+                continue;
+            }
             final int separator = line.lastIndexOf('=');
             if (separator <= 0 || separator >= line.length() - 1) {
+                droppedInvalidOrLegacy = true;
                 continue;
             }
             String key = normalizeKey(line.substring(0, separator).trim());
             if (key == null) {
+                droppedInvalidOrLegacy = true;
                 continue;
             }
-            String valueText = line.substring(separator + 1).trim();
+            String[] parts = line.substring(separator + 1).trim().split(",", -1);
+            if (parts.length != 4) {
+                // Gracefully discard legacy wall-clock entries.
+                droppedInvalidOrLegacy = true;
+                continue;
+            }
             try {
-                final long unlockAtMs = Long.parseLong(valueText);
-                if (unlockAtMs > 0L) {
-                    map.put(key, unlockAtMs);
+                final long remainingMs = Long.parseLong(parts[0]);
+                final long anchorElapsedMs = Long.parseLong(parts[1]);
+                final int anchorBootCount = Integer.parseInt(parts[2]);
+                final long networkUnlockAtMs = Long.parseLong(parts[3]);
+                if (remainingMs >= 0L && anchorElapsedMs >= 0L) {
+                    map.put(key, new PendingEntry(remainingMs, anchorElapsedMs, anchorBootCount, networkUnlockAtMs));
+                } else {
+                    droppedInvalidOrLegacy = true;
                 }
             } catch (NumberFormatException ex) {
-                Logger.printException(() -> "Invalid pending unlock timestamp for key: " + key, ex);
+                Logger.printException(() -> "Invalid pending unlock entry for key: " + key, ex);
+                droppedInvalidOrLegacy = true;
             }
+        }
+        if (droppedInvalidOrLegacy) {
+            savePendingUnlocks(map);
         }
         return map;
     }
 
-    private static void savePendingUnlocks(Map<String, Long> pending) {
+    private static void savePendingUnlocks(Map<String, PendingEntry> pending) {
         if (pending.isEmpty()) {
             SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.save("");
             return;
         }
         List<String> lines = new ArrayList<>(pending.size());
-        for (Map.Entry<String, Long> entry : pending.entrySet()) {
-            lines.add(entry.getKey() + "=" + entry.getValue());
+        for (Map.Entry<String, PendingEntry> entry : pending.entrySet()) {
+            PendingEntry val = entry.getValue();
+            lines.add(entry.getKey() + "="
+                    + val.remainingMs() + ","
+                    + val.anchorElapsedMs() + ","
+                    + val.anchorBootCount() + ","
+                    + val.networkUnlockAtMs());
         }
         SharedSettings.SETTINGS_LOCK_PENDING_UNLOCKS.save(String.join("\n", lines));
     }
