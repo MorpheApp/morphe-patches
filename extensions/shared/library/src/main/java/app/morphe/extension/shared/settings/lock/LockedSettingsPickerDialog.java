@@ -8,6 +8,7 @@
 package app.morphe.extension.shared.settings.lock;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.settings.preference.ColorPickerPreference.DISABLED_ALPHA;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -55,7 +56,13 @@ public final class LockedSettingsPickerDialog {
     private static final float TITLE_SIZE_SP = 15f;
     private static final float SUBTITLE_SIZE_SP = 12f;
 
-    private record LockableItem(String key, String title, String subtitle, boolean isScreen, String searchText) {
+    private record LockableItem(
+            String key,
+            String title,
+            String subtitle,
+            boolean isScreen,
+            List<String> ancestorScreenKeys,
+            String searchText) {
     }
 
     private LockedSettingsPickerDialog() {
@@ -75,9 +82,14 @@ public final class LockedSettingsPickerDialog {
             }
 
             List<LockableItem> allItems = new ArrayList<>();
-            collectItems(rootScreen, "", allItems);
+            collectItems(rootScreen, "", List.of(), allItems);
 
             Set<String> selectedKeys = new LinkedHashSet<>(SettingsLockManager.getLockedKeys());
+            for (LockableItem item : allItems) {
+                if (isCoveredBySelectedAncestor(item, selectedKeys)) {
+                    selectedKeys.remove(item.key());
+                }
+            }
             List<LockableItem> filteredItems = new ArrayList<>(allItems);
 
             TextView countView = CustomDialog.createSecondaryText(
@@ -113,10 +125,20 @@ public final class LockedSettingsPickerDialog {
 
             listView.setOnItemClickListener((parent, view, position, id) -> {
                 LockableItem item = filteredItems.get(position);
+                if (isCoveredBySelectedAncestor(item, selectedKeys)) {
+                    return;
+                }
                 if (selectedKeys.contains(item.key())) {
                     selectedKeys.remove(item.key());
                 } else {
                     selectedKeys.add(item.key());
+                    if (item.isScreen()) {
+                        for (LockableItem candidate : allItems) {
+                            if (candidate.ancestorScreenKeys().contains(item.key())) {
+                                selectedKeys.remove(candidate.key());
+                            }
+                        }
+                    }
                 }
                 countView.setText(str("morphe_settings_lock_picker_count", selectedKeys.size()));
                 adapter.notifyDataSetChanged();
@@ -169,7 +191,10 @@ public final class LockedSettingsPickerDialog {
         }
     }
 
-    private static void collectItems(PreferenceGroup group, String parentPath, List<LockableItem> outItems) {
+    private static void collectItems(PreferenceGroup group,
+                                     String parentPath,
+                                     List<String> ancestorScreenKeys,
+                                     List<LockableItem> outItems) {
         String screenTag = str("morphe_settings_lock_item_screen");
 
         for (int i = 0, count = group.getPreferenceCount(); i < count; i++) {
@@ -199,7 +224,13 @@ public final class LockedSettingsPickerDialog {
                     subtitle = parentPath;
                 }
                 String searchText = (title + " " + subtitle + " " + normalizedKey).toLowerCase(Locale.ROOT);
-                outItems.add(new LockableItem(normalizedKey, title, subtitle, isScreen, searchText));
+                outItems.add(new LockableItem(
+                        normalizedKey,
+                        title,
+                        subtitle,
+                        isScreen,
+                        List.copyOf(ancestorScreenKeys),
+                        searchText));
             }
 
             if (pref instanceof PreferenceGroup subGroup) {
@@ -209,9 +240,23 @@ public final class LockedSettingsPickerDialog {
                         && !title.isEmpty()) {
                     nextPath = parentPath.isEmpty() ? title : parentPath + " > " + title;
                 }
-                collectItems(subGroup, nextPath, outItems);
+                List<String> nextAncestors = ancestorScreenKeys;
+                if (isScreen && normalizedKey != null) {
+                    nextAncestors = new ArrayList<>(ancestorScreenKeys);
+                    nextAncestors.add(normalizedKey);
+                }
+                collectItems(subGroup, nextPath, nextAncestors, outItems);
             }
         }
+    }
+
+    private static boolean isCoveredBySelectedAncestor(LockableItem item, Set<String> selectedKeys) {
+        for (String ancestorKey : item.ancestorScreenKeys()) {
+            if (selectedKeys.contains(ancestorKey)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void filterItems(List<LockableItem> allItems,
@@ -271,6 +316,16 @@ public final class LockedSettingsPickerDialog {
         }
 
         @Override
+        public boolean areAllItemsEnabled() {
+            return false;
+        }
+
+        @Override
+        public boolean isEnabled(int position) {
+            return !isCoveredBySelectedAncestor(items.get(position), selectedKeys);
+        }
+
+        @Override
         public View getView(int position, @Nullable View convertView, ViewGroup parent) {
             ViewHolder holder;
             LinearLayout row;
@@ -313,7 +368,10 @@ public final class LockedSettingsPickerDialog {
             }
 
             LockableItem item = items.get(position);
-            holder.checkBox.setChecked(selectedKeys.contains(item.key()));
+            final boolean coveredByParent = isCoveredBySelectedAncestor(item, selectedKeys);
+            holder.checkBox.setChecked(coveredByParent || selectedKeys.contains(item.key()));
+            holder.checkBox.setEnabled(!coveredByParent);
+            row.setAlpha(coveredByParent ? DISABLED_ALPHA : 1.0f);
             holder.titleView.setText(item.title());
             if (item.subtitle().isEmpty()) {
                 holder.subtitleView.setVisibility(View.GONE);
