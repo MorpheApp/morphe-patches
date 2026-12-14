@@ -14,7 +14,6 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
-import app.morphe.patches.youtube.layout.captions.replaceInstructionsAtControlFlowLabel
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.request.buildRequestPatch
@@ -27,6 +26,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPreferences
 import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSettingsPatch
+import app.morphe.patches.youtube.layout.captions.replaceInstructionsAtControlFlowLabel
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
@@ -301,14 +301,10 @@ val ghostPlayPatch = patch(
             autoplayExtractMethod.parameterTypes.single().toString()
         ).instructionMatches[1].fieldReference
 
-        val autoplayServerStateMatches = autoplayServerStateFingerprint(
+        autoplayServerStateFingerprint(
             autoplayExtractMethod,
             autoplayRendererType
-        ).matchAll()
-        check(autoplayServerStateMatches.isNotEmpty()) {
-            "Failed to match any autoplay server state callers"
-        }
-        autoplayServerStateMatches.forEach { match ->
+        ).matchAll().forEach { match ->
             val extractIndex = match.instructionMatches[0].index
             val modelRegister = match.instructionMatches[0].instruction.registersUsed[0]
             match.method.replaceInstructionsAtControlFlowLabel(
