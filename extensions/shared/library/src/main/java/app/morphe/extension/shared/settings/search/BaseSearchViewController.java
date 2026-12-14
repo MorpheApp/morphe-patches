@@ -590,19 +590,26 @@ public abstract class BaseSearchViewController {
                     ? null
                     : screen.findPreference(BaseSettings.MORPHE_LANGUAGE.key);
             if (language != null) {
-                String targetKey = SettingsLockManager.findChallengeTargetKey(language, screen);
-                if (targetKey != null) {
-                    CharSequence rawTitle = NewIndicatorSpan.removeFrom(language.getTitle());
-                    SettingsLockDialog.showUnlockDialog(
-                            activity,
-                            rawTitle != null ? rawTitle.toString() : null,
-                            () -> {
-                                SettingsLockManager.markKeyUnlocked(targetKey);
-                                AbstractPreferenceFragment.performClick(language, screen);
-                            },
-                            null
-                    );
-                    return;
+                if (SettingsLockManager.isLockActive()) {
+                    String targetKey = SettingsLockManager.findChallengeTargetKey(language, screen);
+                    if (targetKey != null) {
+                        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+                            return;
+                        }
+                        CharSequence rawTitle = NewIndicatorSpan.removeFrom(language.getTitle());
+                        SettingsLockDialog.showUnlockDialog(
+                                activity,
+                                rawTitle != null ? rawTitle.toString() : null,
+                                () -> {
+                                    SettingsLockManager.markKeyUnlocked(targetKey);
+                                    if (!activity.isFinishing() && !activity.isDestroyed()) {
+                                        AbstractPreferenceFragment.performClick(language, screen);
+                                    }
+                                },
+                                null
+                        );
+                        return;
+                    }
                 }
                 AbstractPreferenceFragment.performClick(language, screen);
             }

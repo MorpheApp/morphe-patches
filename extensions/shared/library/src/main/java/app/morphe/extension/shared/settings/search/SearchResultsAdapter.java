@@ -727,8 +727,8 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
     }
 
     @Nullable
-    private String findChallengeTargetKey(Preference preference, @Nullable List<String> navigationKeys) {
-        if (!SettingsLockManager.isLockActive()) {
+    private String findChallengeTargetKey(@Nullable Preference preference, @Nullable List<String> navigationKeys) {
+        if (preference == null || !SettingsLockManager.isLockActive()) {
             return null;
         }
         return SettingsLockManager.findChallengeTargetKey(

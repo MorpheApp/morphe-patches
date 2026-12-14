@@ -92,13 +92,17 @@ public final class SettingsLockManager {
     }
 
     public static boolean hasPin() {
-        return !SharedSettings.SETTINGS_LOCK_PIN_HASH.get().isEmpty();
+        String hash = SharedSettings.SETTINGS_LOCK_PIN_HASH.get();
+        return hash != null && !hash.isEmpty();
     }
 
     /**
      * Validates that the target lock scope can be enabled with the current unlock method and PIN state.
      */
-    public static boolean canActivateScope(LockScope scope) {
+    public static boolean canActivateScope(@Nullable LockScope scope) {
+        if (scope == null) {
+            return false;
+        }
         if (scope == LockScope.OFF) {
             return true;
         }
@@ -164,6 +168,9 @@ public final class SettingsLockManager {
      */
     public static Set<String> getLockedKeys() {
         String raw = SharedSettings.SETTINGS_LOCK_KEYS.get();
+        if (raw == null) {
+            raw = "";
+        }
         if (!raw.equals(cachedRawLockedKeys)) {
             cachedRawLockedKeys = raw;
             cachedLockedKeys = parseLockedKeys(raw);
@@ -176,7 +183,7 @@ public final class SettingsLockManager {
         return normalized != null && getLockedKeys().contains(normalized);
     }
 
-    public static void setKeyLocked(String key, boolean locked) {
+    public static void setKeyLocked(@Nullable String key, boolean locked) {
         String normalized = normalizeKey(key);
         if (normalized == null || isProtectedKey(normalized)) {
             return;
@@ -191,7 +198,10 @@ public final class SettingsLockManager {
         saveLockedKeys(updated);
     }
 
-    public static void setLockedKeys(Collection<String> keys) {
+    public static void setLockedKeys(@Nullable Collection<String> keys) {
+        if (keys == null) {
+            return;
+        }
         Set<String> updated = new LinkedHashSet<>();
         for (String key : keys) {
             String normalized = normalizeKey(key);
@@ -289,8 +299,9 @@ public final class SettingsLockManager {
 
         if (navigationKeys != null) {
             for (String navKey : navigationKeys) {
-                if (requiresChallengeForKey(navKey)) {
-                    return normalizeKey(navKey);
+                String normalizedNavKey = normalizeKey(navKey);
+                if (normalizedNavKey != null && requiresChallengeForKey(normalizedNavKey)) {
+                    return normalizedNavKey;
                 }
             }
         }
@@ -342,6 +353,9 @@ public final class SettingsLockManager {
     private static boolean collectAncestorKeys(PreferenceGroup group, Preference target, List<String> ancestorKeys) {
         for (int i = 0, count = group.getPreferenceCount(); i < count; i++) {
             Preference child = group.getPreference(i);
+            if (child == null) {
+                continue;
+            }
             if (child == target) {
                 return true;
             }
@@ -362,8 +376,8 @@ public final class SettingsLockManager {
         return false;
     }
 
-    private static Set<String> parseLockedKeys(String raw) {
-        if (raw.isEmpty()) {
+    private static Set<String> parseLockedKeys(@Nullable String raw) {
+        if (raw == null || raw.isEmpty()) {
             return Collections.emptySet();
         }
         Set<String> keys = new LinkedHashSet<>();

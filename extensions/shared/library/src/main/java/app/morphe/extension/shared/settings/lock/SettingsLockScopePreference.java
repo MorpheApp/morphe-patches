@@ -13,6 +13,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.util.AttributeSet;
 
+import androidx.annotation.Nullable;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.SharedSettings;
@@ -42,8 +44,8 @@ public class SettingsLockScopePreference extends CustomDialogListPreference {
     }
 
     @Override
-    protected boolean callChangeListener(Object newValue) {
-        if (!super.callChangeListener(newValue)) {
+    protected boolean callChangeListener(@Nullable Object newValue) {
+        if (newValue == null || !super.callChangeListener(newValue)) {
             return false;
         }
 

@@ -65,7 +65,7 @@ public final class LockedSettingsPickerDialog {
      * Shows the picker dialog populated from {@code rootScreen}.
      */
     @SuppressLint("ClickableViewAccessibility")
-    public static void show(Activity activity,
+    public static void show(@Nullable Activity activity,
                             @Nullable PreferenceScreen rootScreen,
                             @Nullable Runnable onSaved) {
         try {
@@ -174,7 +174,7 @@ public final class LockedSettingsPickerDialog {
 
         for (int i = 0, count = group.getPreferenceCount(); i < count; i++) {
             Preference pref = group.getPreference(i);
-            if (pref instanceof ImportExportPreference) {
+            if (pref == null || pref instanceof ImportExportPreference) {
                 continue;
             }
 

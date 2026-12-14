@@ -88,6 +88,9 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
             NewSettingsIndicator.markNewPreferences(preferenceScreen);
 
             Activity activity = getActivity();
+            if (activity == null) {
+                return;
+            }
             Intent intent = activity.getIntent();
             String screenKey = intent.getStringExtra(YouTubeActivityHook.EXTRA_SCREEN_KEY);
             // Removed so recreating the activity, such as for a theme change, shows the main screen.

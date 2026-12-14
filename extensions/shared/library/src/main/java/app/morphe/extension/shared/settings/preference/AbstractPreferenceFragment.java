@@ -214,7 +214,10 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
     }
 
-    private void attachSubScreenListListeners(PreferenceScreen screen) {
+    private void attachSubScreenListListeners(@Nullable PreferenceScreen screen) {
+        if (screen == null) {
+            return;
+        }
         Dialog dialog = screen.getDialog();
         if (dialog == null) {
             return;
@@ -231,7 +234,10 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
     }
 
-    private boolean interceptLockedPreferenceClick(Preference pref, Runnable replayClick) {
+    private boolean interceptLockedPreferenceClick(@Nullable Preference pref, Runnable replayClick) {
+        if (pref == null) {
+            return false;
+        }
         String targetKey = SettingsLockManager.findChallengeTargetKey(pref, getPreferenceScreen());
         if (targetKey == null) {
             return false;
@@ -519,7 +525,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         try {
             if (SettingsLockManager.isLockActive() && !SettingsLockManager.isFullSettingsUnlocked()) {
                 Activity activity = getActivity();
-                if (activity != null) {
+                if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
                     SettingsLockDialog.showUnlockDialog(
                             activity,
                             str("morphe_pref_import_export_title"),
@@ -1214,7 +1220,8 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     }
 
     private static String sanitizeImportedLockSettings(String replacementSettings) {
-        if (replacementSettings.trim().isEmpty()) {
+        if (replacementSettings.trim().isEmpty()
+                || !replacementSettings.contains(SettingsLockManager.LOCK_KEY_PREFIX)) {
             return replacementSettings;
         }
         JSONObject json = parseSettingsText(replacementSettings);
@@ -1223,16 +1230,12 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
 
         boolean modified = json.remove(SharedSettings.SETTINGS_LOCK_PIN_HASH.key) != null;
-        if (SettingsLockManager.isLockActive() && !SettingsLockManager.isFullSettingsUnlocked()) {
-            List<String> keysToRemove = new ArrayList<>();
-            for (Iterator<String> it = json.keys(); it.hasNext(); ) {
-                String key = it.next();
-                if (key.startsWith(SettingsLockManager.LOCK_KEY_PREFIX)) {
-                    keysToRemove.add(key);
-                }
-            }
-            for (String key : keysToRemove) {
-                json.remove(key);
+        String importedScope = json.optString(SharedSettings.SETTINGS_LOCK_SCOPE.key, "");
+        if (!importedScope.isEmpty() && !"OFF".equals(importedScope)) {
+            String importedMethod = json.optString(SharedSettings.SETTINGS_LOCK_METHOD.key,
+                    SettingsLockManager.getUnlockMethod().name());
+            if (!"DELAY".equals(importedMethod) && !SettingsLockManager.hasPin()) {
+                json.remove(SharedSettings.SETTINGS_LOCK_SCOPE.key);
                 modified = true;
             }
         }

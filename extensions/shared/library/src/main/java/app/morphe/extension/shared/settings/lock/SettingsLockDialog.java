@@ -62,7 +62,7 @@ public final class SettingsLockDialog {
      * Shows the active unlock challenge (PIN, countdown delay, or both).
      * Never dismisses on wrong PIN and resets/pauses countdown if the activity is backgrounded.
      */
-    public static void showUnlockDialog(Activity activity,
+    public static void showUnlockDialog(@Nullable Activity activity,
                                         @Nullable String title,
                                         Runnable onUnlocked,
                                         @Nullable Runnable onCancelled) {
@@ -286,7 +286,7 @@ public final class SettingsLockDialog {
     /**
      * Shows a dialog to set or change the lock PIN (4 to 16 characters, confirmed twice).
      */
-    public static void showSetPinDialog(Activity activity, Runnable onPinSaved) {
+    public static void showSetPinDialog(@Nullable Activity activity, Runnable onPinSaved) {
         try {
             Utils.verifyOnMainThread();
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
