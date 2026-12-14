@@ -332,6 +332,28 @@ internal object RecyclerViewOnTouchEventFingerprint : Fingerprint(
     filters = layoutManagerCanScrollFilters()
 )
 
+/**
+ * Reads canScrollVertically() of the layout manager before handling a mouse wheel scroll.
+ */
+internal object RecyclerViewOnGenericMotionEventFingerprint : Fingerprint(
+    definingClass = RECYCLER_VIEW_CLASS,
+    name = "onGenericMotionEvent",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+    filters = listOf(
+        // Mouse wheel and other pointer scrolls.
+        methodCall(smali = "Landroid/view/MotionEvent;->getSource()I"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        // The layout manager field, read from this RecyclerView.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(5)),
+        // canScrollVertically()
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, returnType = "Z", parameters = listOf(), location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        // MotionEvent.AXIS_VSCROLL
+        literal(9L, location = MatchAfterWithin(2))
+    )
+)
+
 internal object SwipeRefreshLayoutCanChildScrollUpFingerprint : Fingerprint(
     definingClass = "Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
