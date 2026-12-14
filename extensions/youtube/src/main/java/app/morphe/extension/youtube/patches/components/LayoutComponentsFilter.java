@@ -163,8 +163,9 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String VIEW_COUNT_ICON = "_play_";
 
     /**
-     * Field path of the label badges of the cards (lockup.e) and of the Shorts of the Shorts shelf,
-     * for the elements that RenderNext draws, where the badge is not a part of its own that a filter can hide.
+     * Field path of the label badges of the cards (lockup.e), of the videos of the classic layout
+     * (video_lockup_with_attachment.e) and of the Shorts of the Shorts shelf, for the elements that RenderNext
+     * draws, where the badge is not a part of its own that a filter can hide.
      * Metadata of a card, its row, badge of the row, badge view model, such as 'Auto-dubbed'.
      */
     private static final int METADATA_ROW_BADGE_FIELD = 2;
@@ -270,9 +271,28 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String[] SUBTITLE_DELIMITERS = {" · ", " • "};
 
     /**
+     * Text of the buffer of the AI summary card, which is one of the expandable cards.
+     */
+    private static final String SUMMARY_CARD_FEEDBACK = "PAfeedback_genai";
+
+    /**
+     * Template of the videos of the classic layout, such as the videos of the search results.
+     */
+    private static final String VIDEO_LOCKUP_TEMPLATE = "video_lockup_with_attachment.e";
+
+    /**
      * Path of the metadata of a video of a channel page, such as "1M · 2d ago".
      */
     private static final String VIDEO_METADATA_CONTENT_PATH = "|metadata_content.e";
+
+    /**
+     * Field of the model of the videos of the classic layout (video_lockup_with_attachment.e), and its fields
+     * of the expandable card of the video, such as its chapters: the card, and the identifier of the card.
+     * A video with the identifier and no card shows an empty card.
+     */
+    private static final int VIDEO_MODEL_FIELD = 232954548;
+    private static final int VIDEO_EXPANDABLE_CARD_FIELD = 33;
+    private static final int VIDEO_EXPANDABLE_CARD_ID_FIELD = 34;
 
     /**
      * Data of the buttons below a post of the wide layout (post_base_wrapper_slim), such as on tablets:
@@ -806,7 +826,7 @@ public final class LayoutComponentsFilter extends Filter {
 
         summaryCardBuffer = new ByteArrayFilterGroup(
                 null,
-                "PAfeedback_genai"
+                SUMMARY_CARD_FEEDBACK
         );
 
         final var imageShelf = new StringFilterGroup(
@@ -1640,6 +1660,57 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
+     * Removes the expandable card, such as the chapters, from the data of the videos of the classic layout
+     * (video_lockup_with_attachment.e), such as the search results. RenderNext draws these videos, and
+     * the Litho filter of the card only sees the root of a RenderNext element.
+     */
+    public static byte[] hideVideoExpandableCard(byte[] bytes) {
+        try {
+            ExpandableCardStyle style = Settings.HIDE_EXPANDABLE_CARD.get();
+            if (style == ExpandableCardStyle.SHOW_ALL) {
+                return bytes;
+            }
+
+            final boolean summaryOnly = style == ExpandableCardStyle.HIDE_SUMMARY_ONLY;
+            final String elementText = FeedVideoCardsPatch.getElementText(bytes);
+            if (!elementText.contains(VIDEO_LOCKUP_TEMPLATE)
+                    || (summaryOnly && !elementText.contains(SUMMARY_CARD_FEEDBACK))) {
+                return bytes;
+            }
+
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
+            }
+
+            boolean modified = false;
+            for (ProtoNode video : ProtoNode.findMessages(element, VIDEO_MODEL_FIELD)) {
+                ProtoNode card = ProtoNode.field(video.children, VIDEO_EXPANDABLE_CARD_FIELD);
+                if (card == null || (summaryOnly && !card.decodeUtf8().contains(SUMMARY_CARD_FEEDBACK))) {
+                    continue;
+                }
+
+                card.remove();
+                ProtoNode cardId = ProtoNode.field(video.children, VIDEO_EXPANDABLE_CARD_ID_FIELD);
+                if (cardId != null) {
+                    cardId.remove();
+                }
+                modified = true;
+            }
+
+            if (modified) {
+                Logger.printDebug(() -> "Removed video expandable card");
+                return ProtoNode.write(element);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideVideoExpandableCard failure", ex);
+        }
+
+        return bytes;
+    }
+
+    /**
+     * Injection point.
      * Removes the view count and the upload time from the metadata of the cards (lockup.e), such as
      * "[icon] 1.2M   3d ago", which shows each in a part of its own that is not created by
      * {@link #modifyFeedSubtitleSpan(SpannableString, float)}. The card lays out the other parts without them.
@@ -2072,8 +2143,9 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
-     * Removes the labels from the cards (lockup.e) and from the Shorts of the Shorts shelf. When RenderNext
-     * draws these elements, the labels are not parts of their own that the filters can hide.
+     * Removes the labels from the cards (lockup.e), from the videos of the classic layout
+     * (video_lockup_with_attachment.e), such as the search results, and from the Shorts of the Shorts shelf.
+     * When RenderNext draws these elements, the labels are not parts of their own that the filters can hide.
      * The same labels are hidden as when the elements are drawn with Litho.
      */
     public static byte[] hideVideoLabels(byte[] bytes) {
@@ -2083,8 +2155,9 @@ public final class LayoutComponentsFilter extends Filter {
             }
 
             final String elementText = FeedVideoCardsPatch.getElementText(bytes);
-            final boolean isCard = elementText.contains(LOCKUP_TEMPLATE);
-            if (!isCard && !elementText.contains(SHORTS_CELL_TEMPLATE)) {
+            final boolean isLockup = elementText.contains(LOCKUP_TEMPLATE)
+                    || elementText.contains(VIDEO_LOCKUP_TEMPLATE);
+            if (!isLockup && !elementText.contains(SHORTS_CELL_TEMPLATE)) {
                 return bytes;
             }
 
@@ -2094,7 +2167,7 @@ public final class LayoutComponentsFilter extends Filter {
             }
 
             boolean modified = false;
-            if (isCard) {
+            if (isLockup) {
                 // Only labels with an icon. Badges without an icon, such as 'Featured', are not labels.
                 for (ProtoNode badge : ProtoNode.findMessages(element, CARD_METADATA_BADGE_PATH)) {
                     String icon = badgeIcon(badge);
