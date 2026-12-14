@@ -21,9 +21,9 @@ public final class DisableNotificationSwipeDeletePatch {
     }
 
     /**
-     * Injection point.
+     * Injection point for the row's swipe-to-delete flag and the menu's swipe-origin flag.
      */
-    public static boolean allowSwipeDelete(boolean allowed) {
-        return allowed && !Settings.DISABLE_NOTIFICATION_SWIPE_DELETE.get();
+    public static boolean filterSwipeFlag(boolean flag) {
+        return flag && !Settings.DISABLE_NOTIFICATION_SWIPE_DELETE.get();
     }
 }
