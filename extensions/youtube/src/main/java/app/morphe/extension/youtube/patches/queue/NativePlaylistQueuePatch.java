@@ -2840,9 +2840,20 @@ public final class NativePlaylistQueuePatch {
         addToQueue(videoId, playLast, "");
     }
 
+    /** Opens the owned queue, otherwise queues the current video or its playing playlist. */
+    public static void openOverlayQueue() {
+        if (ownsFullscreenPlaylist()) {
+            QueueFullscreenActions.openPlaylistPanel();
+        } else {
+            queueCurrentVideo();
+        }
+    }
+
     /** Queues the current video or its playing playlist without reopening playback. */
-    static void queueCurrentVideo() {
+    private static void queueCurrentVideo() {
         String videoId = VideoInformation.getVideoId();
+        // Only convert the open player in place. A queue that exists but is not
+        // shown yet, or is still being started, must not get a duplicate entry.
         if (queue != null || publishing || pendingQueueStart != null || playlistRequestToken != null
                 || !canQueueFlyoutVideo(videoId)
                 || (readyController() == null && playingPlaylistController() == null)) {

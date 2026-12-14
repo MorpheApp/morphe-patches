@@ -56,14 +56,6 @@ public final class QueueFullscreenActions {
         }
     }
 
-    public static void openNativeQueuePanel() {
-        if (NativePlaylistQueuePatch.ownsFullscreenPlaylist()) {
-            openPlaylistPanel();
-        } else {
-            NativePlaylistQueuePatch.queueCurrentVideo();
-        }
-    }
-
     /** Injection point in the native UI model setter, including its null/reset path. */
     @Nullable
     public static Object onModelLoaded(Controller controller, @Nullable Object model) {

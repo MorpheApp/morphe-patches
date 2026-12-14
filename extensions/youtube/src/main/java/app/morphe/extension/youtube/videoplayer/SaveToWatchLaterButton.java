@@ -24,7 +24,6 @@ import app.morphe.extension.youtube.patches.SaveToWatchLaterPatch;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
-import app.morphe.extension.youtube.patches.queue.QueueFullscreenActions;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.LocalQueueSheet;
 import app.morphe.extension.youtube.patches.utils.PlaylistPatch;
@@ -57,7 +56,7 @@ public class SaveToWatchLaterButton {
         try {
             // Start syncing queue playlist items in the background so that by the time
             // the user opens the queue menu, lastVideoIds is already populated.
-            if (!LocalQueuePatch.isEnabled()) {
+            if (!LocalQueuePatch.isEnabled() && !AddToQueuePatch.isNativeQueueEnabled()) {
                 PlaylistPatch.syncIfNeeded();
             }
 
@@ -84,8 +83,8 @@ public class SaveToWatchLaterButton {
     private static void handleClick(Context context, boolean openQueue) {
         if (!openQueue) {
             SaveToWatchLaterPatch.saveVideo(VideoInformation.getVideoId());
-        } else if (NativePlaylistQueuePatch.isPatchIncluded() && AddToQueuePatch.isNativeQueueEnabled()) {
-            QueueFullscreenActions.openNativeQueuePanel();
+        } else if (AddToQueuePatch.isNativeQueueEnabled()) {
+            NativePlaylistQueuePatch.openOverlayQueue();
         } else if (LocalQueuePatch.isEnabled()) {
             LocalQueueSheet.show(context);
         } else {

@@ -666,7 +666,9 @@ class QueueRuntimeBoundaryTest {
                 package app.morphe.extension.youtube.patches.queue;
                 public class QueueFullscreenActions {
                     public static int refreshes;
+                    public static int panelOpens;
                     static void refresh() { refreshes++; }
+                    public static void openPlaylistPanel() { panelOpens++; }
                 }
             """
         ).map { (name, source) -> File(output, "$name.java").apply { writeText(source.trimIndent()) } }
@@ -1049,8 +1051,10 @@ class QueueRuntimeBoundaryTest {
                             field("observingPlayer").setBoolean(null, true);
                             app.morphe.extension.youtube.shared.PlayerType.current =
                                 app.morphe.extension.youtube.shared.PlayerType.WATCH_WHILE_MINIMIZED;
+                            QueueFullscreenActions.panelOpens = 0;
                             if (isOverlay) {
-                                NativePlaylistQueuePatch.queueCurrentVideo();
+                                NativePlaylistQueuePatch.openOverlayQueue();
+                                require(QueueFullscreenActions.panelOpens == 0, "The overlay must queue in place before a queue exists");
                             } else {
                                 require(AddToQueuePatch.flyoutButtonClickLogic("QUEUE_PLAY_NEXT", "abcdefghijk"), "Create Native queue");
                             }
@@ -1062,9 +1066,10 @@ class QueueRuntimeBoundaryTest {
                                     && LoadVideoPatch.opens == 0 && LoadVideoPatch.dismissals == 0,
                                 "Starting from the playing video must contain it once and preserve its player");
                             if (isOverlay) {
-                                require(NativePlaylistQueuePatch.ownsFullscreenPlaylist(), "The overlay can open the new queue");
-                                NativePlaylistQueuePatch.queueCurrentVideo();
-                                require(field("queue").get(null) == queue, "The overlay must not add a duplicate to an existing queue");
+                                NativePlaylistQueuePatch.openOverlayQueue();
+                                queue = (PlaylistQueue) field("queue").get(null);
+                                require(QueueFullscreenActions.panelOpens == 1 && queue.entries().size() == originalSize,
+                                    "The overlay opens the existing queue without adding a duplicate");
                             } else {
                                 AddToQueuePatch.flyoutButtonClickLogic("QUEUE_PLAY_NEXT", "abcdefghijk");
                                 queue = (PlaylistQueue) field("queue").get(null);
