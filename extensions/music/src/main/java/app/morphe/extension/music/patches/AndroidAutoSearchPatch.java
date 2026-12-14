@@ -83,13 +83,15 @@ public final class AndroidAutoSearchPatch {
     public static void onOfflineSearch(SearchRequest request, ListenableFuture<Map<?, ?>> response) {
         try {
             response.addListener(() -> {
+                List<MediaBrowserCompat.MediaItem> noMatches = null;
                 try {
                     var matches = response.get();
                     if (matches != null && !matches.isEmpty()) return;
+                    noMatches = Collections.emptyList();
                 } catch (Exception ex) {
                     Logger.printException(() -> "Could not read Android Auto Library search results", ex);
                 }
-                deliver(request, null);
+                deliver(request, noMatches);
             }, mainHandler::post);
         } catch (RuntimeException ex) {
             Logger.printException(() -> "onOfflineSearch failure", ex);
@@ -142,14 +144,13 @@ public final class AndroidAutoSearchPatch {
         final CompletableFuture<List<SearchResult>> uploads = new CompletableFuture<>();
         final List<ListenableFuture<PhoneSearchResponse>> pendingResponses = new ArrayList<>();
         final Runnable timeout = this::finishAvailableResults;
+        final Runnable submit = () -> BACKGROUND_EXECUTOR.execute(this::start);
         final List<SearchRequest> requests = new ArrayList<>();
-        final Runnable submit;
 
         SearchLoad(SearchRequest request, PhoneSearchClient client, String query) {
             this.client = client;
             this.query = query;
             requests.add(request);
-            submit = () -> BACKGROUND_EXECUTOR.execute(this::start);
         }
 
         void start() {

@@ -1138,8 +1138,7 @@ public final class AndroidAutoPatch {
         private final boolean previewAllowed;
         @Nullable
         private HomeItems preview;
-        @Nullable
-        private String retryContinuation;
+        private final AtomicBoolean retried = new AtomicBoolean();
         private final Mode mode;
         private final String browseId;
         private final String shelfTitle;
@@ -1178,17 +1177,17 @@ public final class AndroidAutoPatch {
             });
         }
 
-        private boolean retryWhenOnline(String continuation) {
-            if (subscription == null || retryContinuation != null || finished.get()) return false;
+        @Override
+        boolean retryWhenOnline(String continuation) {
+            if (subscription == null || finished.get() || !retried.compareAndSet(false, true)) return false;
 
-            retryContinuation = continuation;
             // The device can stay offline long after the timeout releases this Home load.
             var reference = new WeakReference<>(this);
             return NetworkReconnect.runWhenOnline(() -> {
                 var load = reference.get();
                 if (load == null || load.finished.get() || load.subscription != homeSubscriptionFor(load.request)) return;
 
-                BACKGROUND_EXECUTOR.execute(() -> load.requestPage(load.retryContinuation));
+                BACKGROUND_EXECUTOR.execute(() -> load.requestPage(continuation));
             });
         }
 
@@ -1201,9 +1200,9 @@ public final class AndroidAutoPatch {
                     preview = first;
                     sendHome(request, first, client);
 
+                    // Give the remaining pages their own time to load.
                     mainHandler.removeCallbacks(timeout);
                     mainHandler.postDelayed(timeout, REQUEST_TIMEOUT_MS);
-                    if (finished.get()) mainHandler.removeCallbacks(timeout);
                 });
             });
         }
@@ -1483,8 +1482,7 @@ public final class AndroidAutoPatch {
                     try {
                         receive.accept(BrowseResponse.parseFrom(future.get().patch_getResponse().toByteArray()));
                     } catch (Exception ex) {
-                        if (ex instanceof ExecutionException && this instanceof HomeLoad home
-                                && home.retryWhenOnline(continuation)) return;
+                        if (ex instanceof ExecutionException && retryWhenOnline(continuation)) return;
                         Logger.printException(() -> "Could not read Android Auto page", ex);
                         timedOut();
                     }
@@ -1505,6 +1503,9 @@ public final class AndroidAutoPatch {
         }
 
         void timedOut() { finish(Collections.emptyList()); }
+
+        /** @return true if the failed page is requested again once the device is online. */
+        boolean retryWhenOnline(String continuation) { return false; }
         void deliver(List<MediaBrowserCompat.MediaItem> items) {
             request.patch_deliverBrowseItems(items);
         }

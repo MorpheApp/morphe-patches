@@ -647,15 +647,16 @@ internal fun mediaBrowserReloadFingerprint(baseServiceType: String) = Fingerprin
     )
 )
 
+/** MediaBrowserServiceCompat removes a folder subscription, such as when Android Auto leaves the folder. */
 internal fun removeSubscriptionFingerprint(connectionType: String) = Fingerprint(
     name = "run",
     returnType = "V",
     parameters = emptyList(),
     filters = listOf(
         checkCast(connectionType),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
-        opcode(Opcode.IF_NEZ, MatchAfterWithin(2)),
-        string("removeSubscription for callback that isn't registered id=", MatchAfterImmediately())
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(5)),
+        opcode(Opcode.IF_NEZ, MatchAfterWithin(5)),
+        string("removeSubscription for callback that isn't registered id=", MatchAfterWithin(5))
     )
 )
 
@@ -753,7 +754,7 @@ internal object ContentSupplierFingerprint : Fingerprint(
 /** YTM checks the caller before an online search and searches the local Library when offline. */
 internal object SearchRequestHandlerFingerprint : Fingerprint(
     classFingerprint = ContentSupplierFingerprint,
-    returnType = { "V" },
+    returnType = "V",
     parameters = { listOf(SearchResultDeliveryFingerprint.originalClassDef.type) },
     filters = listOf(
         methodCall("Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"),

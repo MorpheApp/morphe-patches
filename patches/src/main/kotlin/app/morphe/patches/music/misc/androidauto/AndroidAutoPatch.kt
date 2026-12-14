@@ -820,8 +820,8 @@ private fun addFolderReload(
         0,
         """
             invoke-static { p0, p1, p2 }, $rememberSubscriptionMethod
-            move-result v0
-            if-eqz v0, :load
+            move-result t0
+            if-eqz t0, :load
             return-void
             :load
             nop
