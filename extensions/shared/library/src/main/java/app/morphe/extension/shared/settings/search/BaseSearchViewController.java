@@ -51,6 +51,7 @@ import android.widget.Toolbar;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -161,7 +162,7 @@ public abstract class BaseSearchViewController {
 
     protected static final int ID_MORPHE_SEARCH_VIEW = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "morphe_search_view");
-    private static final int ID_MORPHE_SEARCH_VIEW_CONTAINER = ResourceUtils.getIdentifierOrThrow(
+    protected static final int ID_MORPHE_SEARCH_VIEW_CONTAINER = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "morphe_search_view_container");
     private static final int LAYOUT_MORPHE_SETTINGS_SEARCH_BAR = ResourceUtils.getIdentifierOrThrow(
             ResourceType.LAYOUT, "morphe_settings_search_bar");
@@ -170,13 +171,16 @@ public abstract class BaseSearchViewController {
      * @return A frame that holds the toolbar and the search bar that is shown over it.
      *         Used for the toolbar of a sub-page, see
      *         {@link #BaseSearchViewController(Activity, Toolbar, PreferenceScreen, BasePreferenceFragment)}.
+     *
+     * @param toolbar Must already have layout params, the frame uses their height.
      */
     public static FrameLayout wrapToolbarWithSearchBar(Toolbar toolbar) {
         Context context = toolbar.getContext();
         FrameLayout frame = new FrameLayout(context);
+        // The search bar is taller than the toolbar and only shrinks if the height is fixed.
         frame.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
+                toolbar.getLayoutParams().height));
         frame.addView(toolbar);
         frame.addView(LayoutInflater.from(context).inflate(
                 LAYOUT_MORPHE_SETTINGS_SEARCH_BAR, frame, false));
@@ -241,11 +245,11 @@ public abstract class BaseSearchViewController {
         // Stop listening to setting changes if the page closes while searching.
         searchContainer.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override
-            public void onViewAttachedToWindow(View view) {
+            public void onViewAttachedToWindow(@NonNull View view) {
             }
 
             @Override
-            public void onViewDetachedFromWindow(View view) {
+            public void onViewDetachedFromWindow(@NonNull View view) {
                 if (isSearchActive) {
                     closeSearch();
                 }
@@ -414,7 +418,7 @@ public abstract class BaseSearchViewController {
     protected void setupToolbarMenu() {
         searchMenuItem = ToolbarButtons.addToolbarButton(toolbar,
                 "morphe_settings_search_icon", str("morphe_settings_search_hint"), this::openSearch);
-        searchMenuItem.getIcon().setTint(getIconColor());
+        applyIconColor(searchMenuItem);
 
         if (wideSearchBar) {
             MenuItem language = ToolbarButtons.addToolbarButton(toolbar,
@@ -422,9 +426,13 @@ public abstract class BaseSearchViewController {
             MenuItem about = ToolbarButtons.addToolbarButton(toolbar,
                     getAboutIconName(), getAboutIconBoldName(),
                     str("morphe_about_screen_title"), this::showAboutDialog);
-            language.getIcon().setTint(getIconColor());
-            about.getIcon().setTint(getIconColor());
+            applyIconColor(language);
+            applyIconColor(about);
         }
+    }
+
+    private void applyIconColor(MenuItem item) {
+        Objects.requireNonNull(item.getIcon()).setTint(getIconColor());
     }
 
     /**
@@ -453,7 +461,7 @@ public abstract class BaseSearchViewController {
             searchMenuItem.setIcon(icon);
         }
 
-        if (aiSearchOn && animate && !isSearchActive && !searchAssistant.isGuideDismissed()) {
+        if (aiSearchOn && animate && !isSearchActive && !isGuideDismissed()) {
             if (wideSearchBar) {
                 searchViewBorder.startSpin();
             } else {
@@ -483,12 +491,16 @@ public abstract class BaseSearchViewController {
         return searchAssistant != null && searchAssistant.isEnabled();
     }
 
+    private boolean isGuideDismissed() {
+        return searchAssistant != null && searchAssistant.isGuideDismissed();
+    }
+
     /**
      * @return If the search bar glows briefly when the search opens. The guide of the assistant
      *         is then not shown, so the glow shows that the search is an AI search.
      */
     private boolean glowsOnOpen() {
-        return isAiSearchOn() && searchAssistant.isGuideDismissed();
+        return isAiSearchOn() && isGuideDismissed();
     }
 
     private void stopSearchIconAnimation() {
@@ -674,11 +686,11 @@ public abstract class BaseSearchViewController {
         }
     }
 
-    public boolean navigateAndScrollToPreferenceByKey(String preferenceKey) {
+    public void navigateAndScrollToPreferenceByKey(String preferenceKey) {
         BaseSearchResultItem item = keyToSearchItem.get(preferenceKey);
-        if (item == null) return false;
-        searchResultsAdapter.navigateAndScrollToPreferenceAccurately(item);
-        return true;
+        if (item != null) {
+            searchResultsAdapter.navigateAndScrollToPreferenceAccurately(item);
+        }
     }
 
     /**
