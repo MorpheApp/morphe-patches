@@ -83,7 +83,8 @@ public class CheckWatchHistoryDomainNameResolutionPatch {
                                     () -> SharedYouTubeSettings.CHECK_WATCH_HISTORY_DOMAIN_NAME.save(false))
                             .build();
 
-                    Utils.showDialog(context, customDialog.getDialog(), false, null);
+                    customDialog.getDialog().setCancelable(false);
+                    customDialog.show();
                 });
             } catch (Exception ex) {
                 Logger.printException(() -> "checkDnsResolver failure", ex);
