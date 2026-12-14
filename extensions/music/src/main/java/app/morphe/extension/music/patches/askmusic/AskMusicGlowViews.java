@@ -2,7 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6285
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
 package app.morphe.extension.music.patches.askmusic;
@@ -32,84 +32,58 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-/**
- * Animated views of the chat: the glowing background, input and title, and the thinking sparkle.
- */
-final class AskMusicGlowViews {
+public final class AskMusicGlowViews {
 
     private AskMusicGlowViews() {}
 
-    static final class MorphingGlowTitleView extends TextView {
-        private final Matrix matrix = new Matrix();
-        private LinearGradient shimmerShader;
-        private ValueAnimator animator;
-        private float shift = 0f;
+    /**
+     * Clean, bold single 4-point diamond sparkle icon for toolbar and cards.
+     */
+    public static final class SparkleDrawable extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path path = new Path();
 
-        MorphingGlowTitleView(Context context, CharSequence text) {
-            super(context);
-            setText(text);
-            setTextSize(28);
-            setTypeface(Typeface.SERIF, Typeface.BOLD);
-            setGravity(Gravity.CENTER);
-            setTextColor(Color.WHITE);
-            float density = context.getResources().getDisplayMetrics().density;
-            setShadowLayer(16f * density, 0f, 0f, Color.parseColor("#88EC4899"));
+        public SparkleDrawable() {
+            this(Color.WHITE);
+        }
+
+        public SparkleDrawable(int color) {
+            paint.setColor(color);
+            paint.setStyle(Paint.Style.FILL);
         }
 
         @Override
-        protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-            super.onSizeChanged(w, h, oldw, oldh);
-            if (w > 0) {
-                shimmerShader = new LinearGradient(
-                        0f, 0f, w * 1.6f, 0f,
-                        new int[]{
-                                Color.parseColor("#F5D0FE"),
-                                Color.parseColor("#C084FC"),
-                                Color.parseColor("#F472B6"),
-                                Color.parseColor("#FFFFFF"),
-                                Color.parseColor("#C084FC")
-                        },
-                        null,
-                        Shader.TileMode.MIRROR);
-                getPaint().setShader(shimmerShader);
-            }
+        public void draw(@NonNull Canvas canvas) {
+            Rect b = getBounds();
+            int w = b.width();
+            int h = b.height();
+            if (w <= 0 || h <= 0) return;
+
+            float cx = b.exactCenterX();
+            float cy = b.exactCenterY();
+            float r = Math.min(w, h) * 0.45f;
+            float inner = r * 0.21f;
+
+            path.reset();
+            path.moveTo(cx, cy - r);
+            path.quadTo(cx + inner, cy - inner, cx + r, cy);
+            path.quadTo(cx + inner, cy + inner, cx, cy + r);
+            path.quadTo(cx - inner, cy + inner, cx - r, cy);
+            path.quadTo(cx - inner, cy - inner, cx, cy - r);
+            path.close();
+            canvas.drawPath(path, paint);
         }
 
-        @Override
-        protected void onAttachedToWindow() {
-            super.onAttachedToWindow();
-            if (animator == null) {
-                animator = ValueAnimator.ofFloat(0f, 1f);
-                animator.setDuration(3600);
-                animator.setRepeatCount(ValueAnimator.INFINITE);
-                animator.setInterpolator(new LinearInterpolator());
-                animator.addUpdateListener(a -> {
-                    shift = (float) a.getAnimatedValue();
-                    if (shimmerShader != null && getWidth() > 0) {
-                        matrix.setTranslate(shift * getWidth() * 1.6f, 0f);
-                        shimmerShader.setLocalMatrix(matrix);
-                    }
-                    invalidate();
-                });
-                animator.start();
-            }
-        }
-
-        @Override
-        protected void onDetachedFromWindow() {
-            super.onDetachedFromWindow();
-            if (animator != null) {
-                animator.cancel();
-                animator = null;
-            }
-        }
+        @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
+        @Override public void setColorFilter(@Nullable ColorFilter cf) { paint.setColorFilter(cf); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    static final class HamburgerDrawable extends Drawable {
+    public static final class HamburgerDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final int sizePx;
 
-        HamburgerDrawable(Context context) {
+        public HamburgerDrawable(Context context) {
             float density = context.getResources().getDisplayMetrics().density;
             this.sizePx = Math.round(22 * density);
             paint.setColor(Color.WHITE);
@@ -138,7 +112,112 @@ final class AskMusicGlowViews {
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    static final class AuraGlowBackgroundDrawable extends Drawable {
+    public static final class GalleryIconDrawable extends Drawable {
+        private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF frame = new RectF();
+        private final Path mountain = new Path();
+        private final int sizePx;
+        private final float radiusPx;
+
+        public GalleryIconDrawable(Context context) {
+            float density = context.getResources().getDisplayMetrics().density;
+            this.sizePx = Math.round(21 * density);
+            this.radiusPx = 4f * density;
+            int color = Color.parseColor("#E9D5FF");
+            strokePaint.setColor(color);
+            strokePaint.setStyle(Paint.Style.STROKE);
+            strokePaint.setStrokeWidth(1.8f * density);
+            strokePaint.setStrokeJoin(Paint.Join.ROUND);
+
+            fillPaint.setColor(color);
+            fillPaint.setStyle(Paint.Style.FILL);
+        }
+
+        @Override public int getIntrinsicWidth() { return sizePx; }
+        @Override public int getIntrinsicHeight() { return sizePx; }
+
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+            Rect b = getBounds();
+            float pad = b.width() * 0.12f;
+            frame.set(b.left + pad, b.top + pad, b.right - pad, b.bottom - pad);
+            canvas.drawRoundRect(frame, radiusPx, radiusPx, strokePaint);
+
+            canvas.drawCircle(
+                    frame.left + frame.width() * 0.30f,
+                    frame.top + frame.height() * 0.32f,
+                    frame.width() * 0.09f,
+                    fillPaint);
+
+            mountain.reset();
+            mountain.moveTo(frame.left + frame.width() * 0.14f, frame.bottom - frame.height() * 0.16f);
+            mountain.lineTo(frame.left + frame.width() * 0.44f, frame.top + frame.height() * 0.54f);
+            mountain.lineTo(frame.left + frame.width() * 0.62f, frame.top + frame.height() * 0.72f);
+            mountain.lineTo(frame.left + frame.width() * 0.76f, frame.top + frame.height() * 0.48f);
+            mountain.lineTo(frame.right - frame.width() * 0.12f, frame.bottom - frame.height() * 0.16f);
+            mountain.close();
+            canvas.drawPath(mountain, fillPaint);
+        }
+
+        @Override public void setAlpha(int alpha) {
+            strokePaint.setAlpha(alpha);
+            fillPaint.setAlpha(alpha);
+        }
+
+        @Override public void setColorFilter(@Nullable ColorFilter cf) {
+            strokePaint.setColorFilter(cf);
+            fillPaint.setColorFilter(cf);
+        }
+
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    public static final class MicIconDrawable extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final boolean active;
+        private final int sizePx;
+
+        public MicIconDrawable(Context context, boolean active) {
+            this.active = active;
+            float density = context.getResources().getDisplayMetrics().density;
+            this.sizePx = Math.round(20 * density);
+            paint.setColor(active ? Color.parseColor("#EC4899") : Color.parseColor("#C4B5FD"));
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(1.8f * density);
+        }
+
+        @Override public int getIntrinsicWidth() { return sizePx; }
+        @Override public int getIntrinsicHeight() { return sizePx; }
+
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+            Rect b = getBounds();
+            float cx = b.exactCenterX();
+            float cy = b.exactCenterY();
+            float w = b.width();
+            float h = b.height();
+
+            // Mic capsule
+            RectF capsule = new RectF(cx - w * 0.14f, cy - h * 0.35f, cx + w * 0.14f, cy + h * 0.12f);
+            canvas.drawRoundRect(capsule, w * 0.14f, w * 0.14f, paint);
+
+            // Cradle arc
+            RectF arc = new RectF(cx - w * 0.28f, cy - h * 0.18f, cx + w * 0.28f, cy + h * 0.24f);
+            canvas.drawArc(arc, 0, 180, false, paint);
+
+            // Stem and base
+            canvas.drawLine(cx, cy + h * 0.24f, cx, cy + h * 0.38f, paint);
+            canvas.drawLine(cx - w * 0.18f, cy + h * 0.38f, cx + w * 0.18f, cy + h * 0.38f, paint);
+        }
+
+        @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
+        @Override public void setColorFilter(@Nullable ColorFilter cf) { paint.setColorFilter(cf); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    public static final class AuraGlowBackgroundDrawable extends Drawable {
         private final Paint basePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint purplePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint pinkPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -146,7 +225,6 @@ final class AskMusicGlowViews {
         private final Matrix matrix1 = new Matrix();
         private final Matrix matrix2 = new Matrix();
         private final RectF rectF = new RectF();
-        private final Path clip = new Path();
         private final float cornerRadiusPx;
         private final ValueAnimator animator;
 
@@ -156,7 +234,7 @@ final class AskMusicGlowViews {
         private int cachedH = -1;
         private float phase = 0f;
 
-        AuraGlowBackgroundDrawable(Context context, int cornerRadiusDp) {
+        public AuraGlowBackgroundDrawable(Context context, int cornerRadiusDp) {
             float density = context.getResources().getDisplayMetrics().density;
             this.cornerRadiusPx = cornerRadiusDp * density;
 
@@ -203,9 +281,9 @@ final class AskMusicGlowViews {
             }
 
             rectF.set(b);
-            clip.reset();
-            clip.addRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, Path.Direction.CW);
             int save = canvas.save();
+            Path clip = new Path();
+            clip.addRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, Path.Direction.CW);
             canvas.clipPath(clip);
 
             canvas.drawRect(rectF, basePaint);
@@ -227,7 +305,7 @@ final class AskMusicGlowViews {
             canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, borderPaint);
         }
 
-        void stop() {
+        public void stop() {
             animator.cancel();
         }
 
@@ -236,7 +314,7 @@ final class AskMusicGlowViews {
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    static final class GlowingPillDrawable extends Drawable {
+    public static final class GlowingPillDrawable extends Drawable {
         private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Matrix matrix = new Matrix();
@@ -250,7 +328,7 @@ final class AskMusicGlowViews {
         private int cachedH = -1;
         private float angleDeg = 0f;
 
-        GlowingPillDrawable(Context context, int radiusDp) {
+        public GlowingPillDrawable(Context context, int radiusDp) {
             float density = context.getResources().getDisplayMetrics().density;
             this.radiusPx = radiusDp * density;
             this.strokePx = 1.6f * density;
@@ -304,7 +382,7 @@ final class AskMusicGlowViews {
             canvas.drawRoundRect(rectF, radiusPx, radiusPx, borderPaint);
         }
 
-        void stop() {
+        public void stop() {
             animator.cancel();
         }
 
@@ -313,18 +391,19 @@ final class AskMusicGlowViews {
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    static final class ThinkingView extends View {
+    /**
+     * ThinkingView alias used by the dialog for the spinning animated star.
+     */
+    public static final class ThinkingView extends View {
         private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint mainStarPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint miniStarPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path starPath = new Path();
         private ValueAnimator animator;
         private float progress = 0f;
 
-        ThinkingView(Context context) {
+        public ThinkingView(Context context) {
             super(context);
             mainStarPaint.setStyle(Paint.Style.FILL);
-            miniStarPaint.setStyle(Paint.Style.FILL);
         }
 
         @Override
@@ -371,7 +450,7 @@ final class AskMusicGlowViews {
                     Shader.TileMode.CLAMP));
             canvas.drawCircle(cx, cy, glowRadius, glowPaint);
 
-            float mainR = baseR * (0.48f + 0.08f * (float) Math.sin(rad * 2.0));
+            float mainR = baseR * (0.50f + 0.08f * (float) Math.sin(rad * 2.0));
             mainStarPaint.setShader(new LinearGradient(
                     cx - mainR, cy - mainR, cx + mainR, cy + mainR,
                     Color.parseColor("#C084FC"), Color.parseColor("#F472B6"),
@@ -379,34 +458,86 @@ final class AskMusicGlowViews {
 
             canvas.save();
             canvas.rotate(progress * 360f, cx, cy);
-            drawSparkle(canvas, cx, cy, mainR, mainStarPaint);
+            float inner = mainR * 0.22f;
+            starPath.reset();
+            starPath.moveTo(cx, cy - mainR);
+            starPath.quadTo(cx + inner, cy - inner, cx + mainR, cy);
+            starPath.quadTo(cx + inner, cy + inner, cx, cy + mainR);
+            starPath.quadTo(cx - inner, cy + inner, cx - mainR, cy);
+            starPath.quadTo(cx - inner, cy - inner, cx, cy - mainR);
+            starPath.close();
+            canvas.drawPath(starPath, mainStarPaint);
             canvas.restore();
+        }
+    }
 
-            for (int i = 0; i < 3; i++) {
-                double orbitAngle = rad + (i * (Math.PI * 2.0 / 3.0));
-                float ox = cx + (float) Math.cos(orbitAngle) * (baseR * 0.72f);
-                float oy = cy + (float) Math.sin(orbitAngle) * (baseR * 0.72f);
-                float twinkle = 0.45f + 0.55f * (float) Math.abs(Math.sin(rad * 2.0 + i));
-                miniStarPaint.setColor(i % 2 == 0 ? Color.parseColor("#F472B6") : Color.parseColor("#C084FC"));
-                miniStarPaint.setAlpha((int) (255 * twinkle));
+    public static final class MorphingGlowTitleView extends TextView {
+        private final Matrix matrix = new Matrix();
+        private LinearGradient shimmerShader;
+        private ValueAnimator animator;
+        private float shift = 0f;
 
-                canvas.save();
-                canvas.rotate(-progress * 360f, ox, oy);
-                drawSparkle(canvas, ox, oy, baseR * 0.18f * (0.7f + 0.5f * twinkle), miniStarPaint);
-                canvas.restore();
+        public MorphingGlowTitleView(Context context) {
+            this(context, "It's Morphing Time!");
+        }
+
+        public MorphingGlowTitleView(Context context, String text) {
+            super(context);
+            setText(text);
+            setTextSize(26);
+            setTypeface(Typeface.SERIF, Typeface.BOLD);
+            setGravity(Gravity.CENTER);
+            setTextColor(Color.WHITE);
+            float density = context.getResources().getDisplayMetrics().density;
+            setShadowLayer(16f * density, 0f, 0f, Color.parseColor("#88EC4899"));
+        }
+
+        @Override
+        protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+            super.onSizeChanged(w, h, oldw, oldh);
+            if (w > 0) {
+                shimmerShader = new LinearGradient(
+                        0f, 0f, w * 1.6f, 0f,
+                        new int[]{
+                                Color.parseColor("#F5D0FE"),
+                                Color.parseColor("#C084FC"),
+                                Color.parseColor("#F472B6"),
+                                Color.parseColor("#FFFFFF"),
+                                Color.parseColor("#C084FC")
+                        },
+                        null,
+                        Shader.TileMode.MIRROR);
+                getPaint().setShader(shimmerShader);
             }
         }
 
-        private void drawSparkle(Canvas canvas, float cx, float cy, float r, Paint paint) {
-            float inner = r * 0.24f;
-            starPath.reset();
-            starPath.moveTo(cx, cy - r);
-            starPath.quadTo(cx + inner, cy - inner, cx + r, cy);
-            starPath.quadTo(cx + inner, cy + inner, cx, cy + r);
-            starPath.quadTo(cx - inner, cy + inner, cx - r, cy);
-            starPath.quadTo(cx - inner, cy - inner, cx, cy - r);
-            starPath.close();
-            canvas.drawPath(starPath, paint);
+        @Override
+        protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            if (animator == null) {
+                animator = ValueAnimator.ofFloat(0f, 1f);
+                animator.setDuration(3600);
+                animator.setRepeatCount(ValueAnimator.INFINITE);
+                animator.setInterpolator(new LinearInterpolator());
+                animator.addUpdateListener(a -> {
+                    shift = (float) a.getAnimatedValue();
+                    if (shimmerShader != null && getWidth() > 0) {
+                        matrix.setTranslate(shift * getWidth() * 1.6f, 0f);
+                        shimmerShader.setLocalMatrix(matrix);
+                    }
+                    invalidate();
+                });
+                animator.start();
+            }
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if (animator != null) {
+                animator.cancel();
+                animator = null;
+            }
         }
     }
 }
