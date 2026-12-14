@@ -512,6 +512,9 @@ Bunu düzəltmək üçün 'Video yayımlarını saxtalaşdır'-ı aktivləşdir 
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Ən çox təkrar oynadılan</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Çəkmə cizgisinin miniatürlərini aktiv et</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Çəkmə cizgisin sürükləyərkən video miniatürün göstərir</string>
+  <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+  <string name="morphe_sleep_timer_button_not_available_toast">Yuxu taymeri bu video üçün əlçatmazdır</string>
+  <string name="morphe_sleep_timer_button_title">Yuxu taymeri düyməsini göstər</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zonalar</string>
   <string name="morphe_swipe_seek_category_title">Axtarış</string>
@@ -710,7 +713,6 @@ Tənzimləmələrə daxil olmaq üçün Naviqasiya → Alət Cərgəsi → Tənz
   <string name="morphe_player_buttons_layout_summary">Düymələri pleyerin yuxarı və ya aşağı hissəsinə köçürmək üçün sürüşdürün</string>
   <string name="morphe_player_buttons_layout_empty">Mövqeyini seçmək üçün düyməni aktivləşdirin</string>
   <string name="morphe_player_buttons_layout_overlapping">Bir sətirdə çox sayda düymə var, bəziləri üst-üstə düşür</string>
-  <string name="morphe_player_buttons_layout_old_style">Köhnə üslublu düymələr köçürülə bilməz</string>
   <string name="morphe_player_buttons_layout_move_left">Sola hərəkət et</string>
   <string name="morphe_player_buttons_layout_move_right">Sağa hərəkət et</string>
   <string name="morphe_hide_autoplay_button_title">Avtomatik oynatma düyməsini gizlət</string>
@@ -2650,7 +2652,7 @@ OpenRouter.ai-ı açmaq üçün buraya toxunun"</string>
   <string name="morphe_settings_assistant_hint">məsələn, Shorts videolarını gizlət, sponsorlu hissələri ötür, videoların avtomatik oynatılmasını dayandır</string>
   <string name="morphe_settings_assistant_offtopic_note">Mən yalnız YouTube tətbiqini fərdiləşdirmək və modifikasiya etmək üçün parametrlər tapıram. \"Shorts videolarını gizlə\" və ya \"sponsorlu hissələri ötür\" kimi bir şeyləri yoxlayın.</string>
   <string name="morphe_youtube_builtin_appearance_title">Görünüş</string>
-  <string name="morphe_youtube_builtin_appearance_path">Parametrlər &gt; Ümumi &gt; Görünüş</string>
+  <string name="morphe_youtube_builtin_appearance_path">Tənzimləmələr &gt; Ümumi &gt; Görünüş</string>
   <string name="morphe_youtube_builtin_appearance_does">Açıq və ya tünd mövzu seçir və ya telefonunuzun tənzimləmələrini izləyir.</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">Axınlarda oynatma</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_path">Ayarlar &gt; Ümumi &gt; Lenti daxilində oxutma</string>
@@ -2665,10 +2667,10 @@ OpenRouter.ai-ı açmaq üçün buraya toxunun"</string>
   <string name="morphe_youtube_builtin_restricted_mode_path">Ayarlar &gt; Ümumi &gt; Məhdudlaşdırılmış rejim</string>
   <string name="morphe_youtube_builtin_restricted_mode_does">Bu cihazda potensial olaraq yetkinlər üçün nəzərdə tutulmuş videoları gizlədir.</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_title">Texnoloji həvəskarlar üçün statistikaları aktivləşdir</string>
-  <string name="morphe_youtube_builtin_stats_for_nerds_path">Parametrlər &gt; Ümumi &gt; Texnoloji həvəskarlar üçün statistikaları aktivləşdir</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">Tənzimləmələr &gt; Ümumi &gt; Nerdlər üçün statistikaları aktivləşdir</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_does">Pleyer menyusuna texniki video statistikalarını əlavə edir.</string>
   <string name="morphe_youtube_builtin_autoplay_next_title">Növbəti videonu avtomatik oynat</string>
-  <string name="morphe_youtube_builtin_autoplay_next_path">Parametrlər &gt; Oxutma &gt; Növbəti videonu avtomatik oynat</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">Tənzimləmələr &gt; Oxutma &gt; Növbəti videonu avtomatik oynat</string>
   <string name="morphe_youtube_builtin_autoplay_next_does">Cari video bitdikdə təklif olunan videonu oynadır.</string>
   <string name="morphe_youtube_builtin_double_tap_seek_title">İrəli/geri çəkmək üçün iki dəfə toxun</string>
   <string name="morphe_youtube_builtin_double_tap_seek_path">Ayarlar &gt; Oxutma &gt; İrəli/geri getmək üçün iki dəfə toxunma</string>
@@ -2713,9 +2715,9 @@ OpenRouter.ai-ı açmaq üçün buraya toxunun"</string>
   <string name="morphe_youtube_builtin_notifications_path">Ayarlar &gt; Bildirişlər</string>
   <string name="morphe_youtube_builtin_notifications_does">YouTube-un sizə hansı bildirişləri göndərəcəyini seçir.</string>
   <string name="morphe_youtube_builtin_watch_history_title">Baxış tarixçəsi</string>
-  <string name="morphe_youtube_builtin_watch_history_path">Parametrlər &gt; Tarixçə &amp; məxfilik &gt; Baxış tarixçəsini dayandır / təmizlə</string>
+  <string name="morphe_youtube_builtin_watch_history_path">Tənzimləmələr &gt; Tarixçə &amp; məxfilik &gt; Baxış tarixçəsini dayandır / təmizlə</string>
   <string name="morphe_youtube_builtin_watch_history_does">Baxış tarixçənizi dayandırır və ya təmizləyir.</string>
   <string name="morphe_youtube_builtin_search_history_title">Axtarış tarixçəsi</string>
-  <string name="morphe_youtube_builtin_search_history_path">Parametrlər &gt; Tarixçə &amp; məxfilik &gt; Axtarış tarixçəsini dayandır / təmizlə</string>
+  <string name="morphe_youtube_builtin_search_history_path">Tənzimləmələr &gt; Tarixçə &amp; məxfilik &gt; Axtarış tarixçəsini dayandır / təmizlə</string>
   <string name="morphe_youtube_builtin_search_history_does">Axtarış tarixçənizi dayandırır və ya təmizləyir.</string>
 </resources>

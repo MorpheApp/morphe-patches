@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">Washa SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">Ruka wadhamini, utangulizi, hitimisho na sehemu nyingine kiotomatiki</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock ni mfumo wa jamii kwa ajili ya kuruka sehemu zinazokera za video za YouTube</string>
-  <string name="morphe_sb_voting_button_title">Onyesha kitufe cha kupiga kura</string>
-  <string name="morphe_sb_voting_button_summary">Huongeza kitufe cha kupigia kura juu au chini sehemu za video</string>
+  <string name="morphe_sb_player_button_title">Onyesha kitufe cha SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Hutongeza kitufe kwenye kicheza video ili kupiga kura kwa sehemu za SponsorBlock, au kutuma sehemu mpya</string>
   <string name="morphe_sb_square_layout_title">Tumia mpangilio wa mraba</string>
   <string name="morphe_sb_square_layout_summary">Hutumia pembe za mraba kwa vitufe na vidhibiti vya SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Tumia kitufe cha kuruka kilichofupishwa</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Sura</string>
   <string name="morphe_sb_create_segment_category_title">Kutengeneza sehemu mpya</string>
-  <string name="morphe_sb_create_new_segment_title">Onyesha kitufe cha \'Tengeneza sehemu mpya\'</string>
-  <string name="morphe_sb_create_new_segment_summary">Huongeza kitufe kwenye kicheza video kinachokuruhusu kutuma sehemu mpya za SponsorBlock</string>
   <string name="morphe_sb_create_new_segment_step_summary">Kiasi cha utafutaji cha vitufe vya marekebisho ya muda (kwa milisekunde)</string>
   <string name="morphe_sb_guidelines_title">Mwongozo wa utumaji</string>
   <string name="morphe_sb_guidelines_summary">Mwongozo una sheria na vidokezo vya kutengeneza sehemu mpya</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Hii inajumuisha ID yako binafsi ya mtumiaji. Hakikisha unashiriki hii kwa busara"</string>
   <string name="morphe_sb_settings_import_successful">Mipangilio imeingizwa kwa mafanikio</string>
   <string name="morphe_sb_settings_import_failed">Imeshindwa kuingiza: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Baadhi ya mipangilio haikuweza kuagizwa:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Imeshindwa kusafirisha: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Mipangilio yako ina ID ya siri ya mtumiaji wa SponsorBlock.
 
@@ -155,7 +155,6 @@ Tayari ipo"</string>
   <string name="morphe_sb_vote_failed_timeout">Huwezi kupiga kura kwa sehemu (API imeisha muda)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Hakuwezekana kupiga kura kwa kipande (hali: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Huwezi kupiga kura kwa sehemu: %s</string>
-  <string name="morphe_sb_vote_title">Piga kura kwenye sehemu</string>
   <string name="morphe_sb_vote_category">Badilisha kategoria</string>
   <string name="morphe_sb_vote_no_segments">Hakuna sehemu za kupigia kura</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Tayari ipo"</string>
   <string name="morphe_sb_new_segment_choose_category">Chagua kategoria ya sehemu</string>
   <string name="morphe_sb_new_segment_disabled_category">Kundi limezimwa kwenye mipangilio. Wezesha kundi ili kutuma</string>
   <string name="morphe_sb_new_segment_title">Sehemu mpya ya SponsorBlock</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Weka %s kama mwanzo au mwisho wa sehemu mpya?</string>
+  <string name="morphe_sb_new_segment_create">Tengeneza sehemu mpya</string>
+  <string name="morphe_sb_new_segment_rewind">Rudi nyuma</string>
+  <string name="morphe_sb_new_segment_forward">Sogea mbele</string>
+  <string name="morphe_sb_new_segment_preview">Onyesha sehemu</string>
   <string name="morphe_sb_new_segment_mark_start">Mwanzo</string>
   <string name="morphe_sb_new_segment_mark_end">Mwisho</string>
-  <string name="morphe_sb_new_segment_now">Sasa</string>
   <string name="morphe_sb_new_segment_time_start">Muda ambao sehemu inaanza</string>
   <string name="morphe_sb_new_segment_time_end">Muda ambao sehemu inaishia</string>
-  <string name="morphe_sb_new_segment_confirm_title">Je, nyakati hizi ziko sahihi?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Sehemu ni kuanzia
-
-%1$s
-mpaka
-%2$s
-
-(%3$s)
-
-Uko tayari kutuma?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Mwanzo lazima uwe kabla ya mwisho</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Kwanza weka alama ya eneo kwenye baa ya muda</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Angalia sehemu hiyo, na uhakikishe inaruka bila matatizo</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Hariri muda wa sehemu kwa mkono</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Je, unataka kuhariri muda wa mwanzo au mwisho wa sehemu?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Muda uliotolewa si sahihi</string>
   <string name="morphe_sb_new_segment_highlight_title">Wasilisha sehemu muhimu</string>
   <string name="morphe_sb_new_segment_highlight_content">"Je, muda wa sehemu muhimu ni sahihi?

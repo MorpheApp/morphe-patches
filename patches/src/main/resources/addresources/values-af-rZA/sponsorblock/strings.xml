@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">Aktiveer SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">Slaan borge, inleidings, slotrede en ander segmente outomaties oor</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock is \'n stelsel wat deur die gemeenskap aangedryf word om irriterende dele van YouTube-video\'s oor te slaan</string>
-  <string name="morphe_sb_voting_button_title">Wys stemknoppie</string>
-  <string name="morphe_sb_voting_button_summary">Voeg \'n knoppie by om segmente op te stem of af te stem</string>
+  <string name="morphe_sb_player_button_title">Wys SponsorBlock-knoppie</string>
+  <string name="morphe_sb_player_button_summary">Voeg \'n knoppie by die videospeler om op SponsorBlock-segmente te stem, of nuwes in te dien</string>
   <string name="morphe_sb_square_layout_title">Gebruik vierkantige uitleg</string>
   <string name="morphe_sb_square_layout_summary">Gebruik vierkantige hoeke vir SponsorBlock-knoppies en -kontroles</string>
   <string name="morphe_sb_compact_skip_button_title">Gebruik kompakte Oorslaan-knoppie</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Hoofstukke</string>
   <string name="morphe_sb_create_segment_category_title">Nuwe segmente skep</string>
-  <string name="morphe_sb_create_new_segment_title">Wys \'Nuwe segment skep\'-knoppie</string>
-  <string name="morphe_sb_create_new_segment_summary">Voeg \'n knoppie by die videospeler wat jou toelaat om nuwe SponsorBlock-segmente te stuur</string>
   <string name="morphe_sb_create_new_segment_step_summary">Soekhoeveelheid van die tydaanpassingsknoppies (in millisekondes)</string>
   <string name="morphe_sb_guidelines_title">Indieningsriglyne</string>
   <string name="morphe_sb_guidelines_summary">Riglyne bevat reëls en wenke vir die skep van nuwe segmente</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Dit sluit jou privaat gebruikers-ID in. Wees seker om dit verstandig te deel"</string>
   <string name="morphe_sb_settings_import_successful">Instellings suksesvol geïmporteer</string>
   <string name="morphe_sb_settings_import_failed">Kon nie invoer nie: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Sommige instellings kon nie geïmporteer word nie:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Kon nie uitvoer nie: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Jou instellings bevat 'n privaat SponsorBlock-gebruikers-ID.
 
@@ -155,7 +155,6 @@ Bestaan reeds"</string>
   <string name="morphe_sb_vote_failed_timeout">Kon nie vir segment stem nie (API het tydperk verstryk)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Kon nie vir segment stem nie (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Kon nie vir segment stem nie: %s</string>
-  <string name="morphe_sb_vote_title">Stem oor segmente</string>
   <string name="morphe_sb_vote_category">Verander kategorie</string>
   <string name="morphe_sb_vote_no_segments">Daar is geen segmente om vir te stem nie</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Bestaan reeds"</string>
   <string name="morphe_sb_new_segment_choose_category">Kies die segmentkategorie</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategorie is in instellings gedeaktiveer. Aktiveer kategorie om in te dien</string>
   <string name="morphe_sb_new_segment_title">Nuwe SponsorBlock-segment</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Stel %s as die begin of einde van \'n nuwe segment?</string>
+  <string name="morphe_sb_new_segment_create">Skep nuwe segment</string>
+  <string name="morphe_sb_new_segment_rewind">Stap terug</string>
+  <string name="morphe_sb_new_segment_forward">Stap vorentoe</string>
+  <string name="morphe_sb_new_segment_preview">Voorskou segment</string>
   <string name="morphe_sb_new_segment_mark_start">Begin</string>
   <string name="morphe_sb_new_segment_mark_end">Einde</string>
-  <string name="morphe_sb_new_segment_now">Nou</string>
   <string name="morphe_sb_new_segment_time_start">Tyd wanneer die segment begin</string>
   <string name="morphe_sb_new_segment_time_end">Tyd wanneer die segment eindig</string>
-  <string name="morphe_sb_new_segment_confirm_title">Is die tye korrek?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Die segment is van
-
-%1$s
-tot
-%2$s
-
-(%3$s)
-
-Klaar om in te dien?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Begin moet voor die einde wees</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Merk eers \'n plek op die tydbalk</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Voorbeskou die segment, en verseker dit spring glad oor</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Wysig die tydsberekening van die segment handmatig</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Wil jy die tydsberekening vir die begin of einde van die segment wysig?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Ongeldige tyd gegee</string>
   <string name="morphe_sb_new_segment_highlight_title">Stuur hoogtepunt in</string>
   <string name="morphe_sb_new_segment_highlight_content">"Is die hoogtepunttyd korrek?

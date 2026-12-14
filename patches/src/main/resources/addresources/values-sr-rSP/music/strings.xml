@@ -1228,14 +1228,16 @@ Second \"item\" text"</string>
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Пусти на YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Претраживање YouTube Music-a</string>
-  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <!-- Shown when the service lists only the first songs of a playlist. %1$s is the service, such as Spotify. For example: Spotify shares only the first 100 of the 138 songs of the playlist -->
+  <string name="morphe_music_open_music_links_playlist_service_limit">%1$s дели само првих %2$s од %3$s песма из плејлисте</string>
+  <!-- Shown when the playlist has more than 500 songs. -->
   <string name="morphe_music_open_music_links_playlist_partial">Могу се пустити само првих %1$s од %2$s песама из плејлисте</string>
   <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
   <string name="morphe_music_open_music_links_playlist_progress">%1$s од %2$s песама учитано</string>
   <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
   <string name="morphe_music_open_music_links_playlist_loaded">Плејлиста учитана: пронађено је %1$s од %2$s песама</string>
   <string name="morphe_music_open_music_links_not_found">Није пронађено на YouTube Music-u</string>
-  <string name="morphe_music_open_music_links_no_link">Није пронађен линк за Spotify, Apple Music или Deezer</string>
+  <string name="morphe_music_open_music_links_no_link">Није пронађен линк за Spotify, Apple Music, Deezer или TIDAL</string>
   <string name="morphe_music_background_audio_video_search_title">Претрага у позадини</string>
   <string name="morphe_music_background_audio_video_search_summary">Тражи другу верзију сваке траке док се она пушта, тако да је пребацивање брже, а тачка на прекидачу показује да је музички видео пронађен. Троши више података и батерије</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Претрага само преко Wi-Fi-ја</string>

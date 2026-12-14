@@ -512,6 +512,9 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Najczęściej odtwarzane</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Włącz podgląd na pasku postępu</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Wyświetla podgląd filmu podczas przeciągania paska postępu</string>
+  <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+  <string name="morphe_sleep_timer_button_not_available_toast">Wyłącznik czasowy jest niedostępny dla tego filmu</string>
+  <string name="morphe_sleep_timer_button_title">Pokaż przycisk \"Wyłącznik czasowy\"</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Strefy</string>
   <string name="morphe_swipe_seek_category_title">Przewijanie</string>
@@ -707,10 +710,9 @@ Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzęd
   <string name="morphe_overlay_buttons_screen_title">Przyciski odtwarzacza</string>
   <string name="morphe_overlay_buttons_screen_summary">Zdecyduj, które przyciski będą wyświetlane na odtwarzaczu</string>
   <string name="morphe_player_buttons_layout_title">Pozycje przycisków</string>
-  <string name="morphe_player_buttons_layout_summary">Przeciągnij przyciski, aby przenieść je na górę lub dół odtwarzacza</string>
+  <string name="morphe_player_buttons_layout_summary">Przeciągnij przyciski, aby przenieść je na górę lub na dół odtwarzacza</string>
   <string name="morphe_player_buttons_layout_empty">Włącz przycisk, aby wybrać jego pozycję</string>
-  <string name="morphe_player_buttons_layout_overlapping">Zbyt wiele przycisków w jednym rzędzie, niektóre z nich na siebie nachodzą</string>
-  <string name="morphe_player_buttons_layout_old_style">Przyciski w starym stylu nie mogą być przenoszone</string>
+  <string name="morphe_player_buttons_layout_overlapping">Zbyt wiele przycisków w jednym rzędzie, niektóre na siebie nachodzą</string>
   <string name="morphe_player_buttons_layout_move_left">Przesuń w lewo</string>
   <string name="morphe_player_buttons_layout_move_right">Przesuń w prawo</string>
   <string name="morphe_hide_autoplay_button_title">Ukryj przycisk Autoodtwarzanie</string>

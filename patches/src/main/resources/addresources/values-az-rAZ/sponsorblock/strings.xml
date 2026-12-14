@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">SponsorBlock-u aktivləşdir</string>
   <string name="morphe_sb_enabled_ai_hint">Sponsorları, girişləri, sonluqları və digər seqmentləri avtomatik ötürün</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock YouTube videolarının cansıxıcı hissələrini ötürmək üçün icma mənbəli sistemdir</string>
-  <string name="morphe_sb_voting_button_title">Səsvermə düyməsini göstər</string>
-  <string name="morphe_sb_voting_button_summary">Bölümlərə müsbət və ya mənfi səs vermək üçün düymə əlavə edir</string>
+  <string name="morphe_sb_player_button_title">SponsorBlock düyməsini göstər</string>
+  <string name="morphe_sb_player_button_summary">SponsorBlock seqmentlərinə səs vermək və ya yenilərini təqdim etmək üçün video oynadıcıya düymə əlavə edir</string>
   <string name="morphe_sb_square_layout_title">Kvadrat düzümü istifadə et</string>
   <string name="morphe_sb_square_layout_summary">SponsorBlock düymələri və nəzarətçiləri üçün kvadrat künclər istifadə edir</string>
   <string name="morphe_sb_compact_skip_button_title">Yığcam Ötürmə düyməsini istifadə et</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Fəsillər</string>
   <string name="morphe_sb_create_segment_category_title">Yeni bölümlərin yaradılması</string>
-  <string name="morphe_sb_create_new_segment_title">\'Yeni bölüm yarat\' düyməsini göstər</string>
-  <string name="morphe_sb_create_new_segment_summary">Video oynadıcıya yeni SponsorBlock bölümləri təqdim etməyə imkan verən düymə əlavə edir</string>
   <string name="morphe_sb_create_new_segment_step_summary">Vaxt tənzimləmə düymələrinin çəkmə dərəcəsi (millisaniyə ilə)</string>
   <string name="morphe_sb_guidelines_title">Təqdimetmə qaydaları</string>
   <string name="morphe_sb_guidelines_summary">Təlimatlar yeni bölümlərin yaradılması üçün qaydalar və məsləhətlər ehtiva edir</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Bu şəxsi istifadəçi kimliyinizi saxlayır. Bunu düşünülmüş şəkildə paylaşdığınıza əmin olun"</string>
   <string name="morphe_sb_settings_import_successful">Tənzimləmələr uğurla idxal edildi</string>
   <string name="morphe_sb_settings_import_failed">İdxal etmək olmadı: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Bəzi tənzimləmələr idxal edilə bilmədi:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">İxrac etmək olmadı: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Tənzimləmələriniz şəxsi SponsorBlock istifadəçi kimliyini ehtiva edir.
 
@@ -155,7 +155,6 @@ Artıq var"</string>
   <string name="morphe_sb_vote_failed_timeout">Bölümə səs vermək olmur (API zaman aşımı)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Bölümə səs vermək olmur (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Bölümə səs vermək olmur: %s</string>
-  <string name="morphe_sb_vote_title">Seqmentlərə səs verin</string>
   <string name="morphe_sb_vote_category">Kateqoriyanı dəyişdir</string>
   <string name="morphe_sb_vote_no_segments">Səsvermə üçün bölüm yoxdur</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Artıq var"</string>
   <string name="morphe_sb_new_segment_choose_category">Bölüm kateqoriyasını seç</string>
   <string name="morphe_sb_new_segment_disabled_category">Kateqoriya tənzimləmələrdə qeyri-aktivdir. Göndərmək üçün kateqoriyanı aktiv et</string>
   <string name="morphe_sb_new_segment_title">Yeni SponsorBlock bölümü</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">%s yeni bölümün başlanğıcı və ya sonu kimi təyin edilsin?</string>
+  <string name="morphe_sb_new_segment_create">Yeni seqment yarat</string>
+  <string name="morphe_sb_new_segment_rewind">Geri qayıt</string>
+  <string name="morphe_sb_new_segment_forward">İrəli get</string>
+  <string name="morphe_sb_new_segment_preview">Seqmentə önbaxış</string>
   <string name="morphe_sb_new_segment_mark_start">Başlanğıc</string>
   <string name="morphe_sb_new_segment_mark_end">Bitmə</string>
-  <string name="morphe_sb_new_segment_now">İndi</string>
   <string name="morphe_sb_new_segment_time_start">Bölümün başladığı vaxt</string>
   <string name="morphe_sb_new_segment_time_end">Bölümün bitmə vaxtı</string>
-  <string name="morphe_sb_new_segment_confirm_title">Vaxtlar düzgündür?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Bölüm bu aralıqdadır:
-
-%1$s 
-ilə
-%2$s arasındakı hissə
-
- (%3$s)
-
-Təqdim etməyə hazırdır?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Başlanğıc sondan əvvəl olmalıdır</string>
   <string name="morphe_sb_new_segment_mark_locations_first">İlk öncə vaxt cizgisi üzərində bir mövqe işarələ</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Bölümü öncə izlə, düzgün ötürüldüyünə əmin ol</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Bölüm vaxtına əl ilə düzəliş et</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Bölümün başlanğıc və ya bitiş vaxtlarına düzəliş etmək istəyirsiniz?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Yanlış vaxt verilmişdir</string>
   <string name="morphe_sb_new_segment_highlight_title">Vurğulananı təqdim et</string>
   <string name="morphe_sb_new_segment_highlight_content">"Vurğulama vaxtı doğrudurmu?

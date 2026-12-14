@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">SponsorBlock bekapcsolása</string>
   <string name="morphe_sb_enabled_ai_hint">Szponzorok, bevezetők, záradékok és egyéb szegmensek automatikus átugrása</string>
   <string name="morphe_sb_enabled_summary">A SponsorBlock egy közösségi finanszírozású rendszer, amellyel kihagyhatod a YouTube videók idegesítő részeit</string>
-  <string name="morphe_sb_voting_button_title">Szavazás gomb megjelenítése</string>
-  <string name="morphe_sb_voting_button_summary">Szavazógombok hozzáadása szegmensek értékeléséhez (fel- vagy le)</string>
+  <string name="morphe_sb_player_button_title">SponsorBlock gomb megjelenítése</string>
+  <string name="morphe_sb_player_button_summary">Gombot ad hozzá a videlejátszóhoz a SponsorBlock szegmensekre való szavazáshoz vagy újak beküldéséhez</string>
   <string name="morphe_sb_square_layout_title">Négyzetes elrendezés használata</string>
   <string name="morphe_sb_square_layout_summary">Négyzetes sarkokat használ a SponsorBlock gombokhoz és vezérlőelemekhez</string>
   <string name="morphe_sb_compact_skip_button_title">Kompakt Átugrás gomb használata</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Fejezetek</string>
   <string name="morphe_sb_create_segment_category_title">Új szegmensek létrehozása</string>
-  <string name="morphe_sb_create_new_segment_title">Új szegmens létrehozása gomb megjelenítése</string>
-  <string name="morphe_sb_create_new_segment_summary">Gomb hozzáadása a videólejátszóhoz, amely lehetővé teszi új SponsorBlock szegmensek beküldését</string>
   <string name="morphe_sb_create_new_segment_step_summary">Az időbeállítás gombok eltolásának mennyisége (millimásodpercben)</string>
   <string name="morphe_sb_guidelines_title">Beküldési irányelvek</string>
   <string name="morphe_sb_guidelines_summary">Az irányelvek tippeket és szabályokat tartalmaznak a szegmensek beküldésével kapcsolatban</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Ez magában foglalja a privát felhasználói azonosítóját. Gondosan ossza meg"</string>
   <string name="morphe_sb_settings_import_successful">A beállítások sikeresen importálva</string>
   <string name="morphe_sb_settings_import_failed">Nem sikerült importálni: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Néhány beállítás nem importálható volt:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Nem sikerült exportálni: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"A beállítások tartalmaznak egy privát SponsorBlock felhasználói azonosítót.
 
@@ -155,7 +155,6 @@ Már létezik"</string>
   <string name="morphe_sb_vote_failed_timeout">Nem lehet szavazni a szegmensre (API időtúllépés)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Nem lehet szavazni a szegmensre (állapot: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Nem lehet szavazni a szegmensre: %s</string>
-  <string name="morphe_sb_vote_title">Szavazás a szegmensekre</string>
   <string name="morphe_sb_vote_category">Kategória megváltoztatása</string>
   <string name="morphe_sb_vote_no_segments">Nincsenek szakaszok, amikre szavazni lehet</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,24 +168,17 @@ Már létezik"</string>
   <string name="morphe_sb_new_segment_choose_category">Válassza ki a szakasz kategóriáját</string>
   <string name="morphe_sb_new_segment_disabled_category">A kategória letiltva a beállításokban. Engedélyezze a beküldéshez</string>
   <string name="morphe_sb_new_segment_title">Új SponsorBlock szakasz</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Az %s legyen egy új szakasz kezdete vagy vége?</string>
+  <string name="morphe_sb_new_segment_create">Új szegmens létrehozása</string>
+  <string name="morphe_sb_new_segment_rewind">Visszalépés</string>
+  <string name="morphe_sb_new_segment_forward">Előre lépés</string>
+  <string name="morphe_sb_new_segment_preview">Szegmens előnézet</string>
   <string name="morphe_sb_new_segment_mark_start">Kezdet</string>
   <string name="morphe_sb_new_segment_mark_end">Vége</string>
-  <string name="morphe_sb_new_segment_now">Most</string>
   <string name="morphe_sb_new_segment_time_start">A rész kezdetének ideje</string>
   <string name="morphe_sb_new_segment_time_end">A rész végének ideje</string>
-  <string name="morphe_sb_new_segment_confirm_title">Helyesek az időpontok?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"A szakasz kezdete: %1$s
-vége: %2$s
-
-(%3$s)
-
-Készen áll a beküldésre?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">A kezdetnek a vége előtt kell lennie</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Először jelölj ki egy pozíciót az idővonalon</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Tekintse meg a szakasz előnézetét, és győződjön meg róla, hogy zökkenőmentesen átugorható</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">A szakasz időzítésének kézi beállítása</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Szeretné szerkeszteni a szakasz kezdetének vagy végének időzítését?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Érvénytelen idő van megadva</string>
   <string name="morphe_sb_new_segment_highlight_title">Kiemelés beküldése</string>
   <string name="morphe_sb_new_segment_highlight_content">"Helyes a kiemelés időpontja?

@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">הפעל את SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">דלג על נספחים, פתיחים, סגירים ומקטעים אחרים באופן אוטומטי</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock היא מערכת מבוססת המונים לדילוג על חלקים מעצבנים של סרטוני YouTube</string>
-  <string name="morphe_sb_voting_button_title">הצג לחצן הצבעה</string>
-  <string name="morphe_sb_voting_button_summary">מוסיף כפתור להצבעה בעד או נגד קטעים</string>
+  <string name="morphe_sb_player_button_title">הצג כפתור SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">מוסיף כפתור לנגן הווידאו להצבעה על מקטעי SponsorBlock, או להגשת מקטעים חדשים</string>
   <string name="morphe_sb_square_layout_title">השתמש בפריסה מרובעת</string>
   <string name="morphe_sb_square_layout_summary">משתמש בפינות מרובעות עבור כפתורי ובקרות SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">השתמש בלחצן דילוג קומפקטי</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">פרקים</string>
   <string name="morphe_sb_create_segment_category_title">יצירת מקטעים חדשים</string>
-  <string name="morphe_sb_create_new_segment_title">הצג כפתור \'צור קטע חדש\'</string>
-  <string name="morphe_sb_create_new_segment_summary">מוסיף כפתור לנגן הווידאו המאפשר לך לשלוח קטעי SponsorBlock חדשים</string>
   <string name="morphe_sb_create_new_segment_step_summary">כמות החיפוש של כפתורי התאמת הזמן (במילישניות)</string>
   <string name="morphe_sb_guidelines_title">הנחיות לשליחה</string>
   <string name="morphe_sb_guidelines_summary">הנחיות כוללות חוקים וטיפים ליצירת מקטעים חדשים</string>
@@ -79,6 +77,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_settings_ie_summary_warning">"תצורת JSON של ה-SponsorBlock שלך שניתן לייבא/לייצא ל-Morphe ופלטפורמות SponsorBlock אחרות. זה כולל את מזהה המשתמש הפרטי שלך. הקפד לשתף את זה בתבונה"</string>
   <string name="morphe_sb_settings_import_successful">ההגדרות יובאו בהצלחה</string>
   <string name="morphe_sb_settings_import_failed">נכשל לייבא את: %s</string>
+  <string name="morphe_sb_settings_import_partial">"חלק מההגדרות לא יובאו:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">נכשל לייצא את: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"ההגדרות שלך מכילות מזהה משתמש פרטי של SponsorBlock.
 
@@ -153,7 +153,6 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">לא ניתן להצביע עבור מקטע (תם פסק הזמן של ה-API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">לא ניתן להצביע עבור מקטע (מצב: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">לא ניתן להצביע עבור מקטע: %s</string>
-  <string name="morphe_sb_vote_title">הצבע על מקטעים</string>
   <string name="morphe_sb_vote_category">שנה קטגוריה</string>
   <string name="morphe_sb_vote_no_segments">אין מקטעים להצביע עבורם</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -167,27 +166,17 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_choose_category">בחר את קטגוריית המקטע</string>
   <string name="morphe_sb_new_segment_disabled_category">קטגוריה מושבתת בהגדרות. הפעל קטגוריה כדי לשלוח</string>
   <string name="morphe_sb_new_segment_title">מקטע חדש של SponsorBlock</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">להגדיר את %s כתחילת או סיום המקטע החדש?</string>
+  <string name="morphe_sb_new_segment_create">צור מקטע חדש</string>
+  <string name="morphe_sb_new_segment_rewind">צעד אחורה</string>
+  <string name="morphe_sb_new_segment_forward">צעד קדימה</string>
+  <string name="morphe_sb_new_segment_preview">תצוגה מקדימה של מקטע</string>
   <string name="morphe_sb_new_segment_mark_start">התחלה</string>
   <string name="morphe_sb_new_segment_mark_end">סיום</string>
-  <string name="morphe_sb_new_segment_now">עכשיו</string>
   <string name="morphe_sb_new_segment_time_start">הזמן בו המקטע מתחיל</string>
   <string name="morphe_sb_new_segment_time_end">הזמן בו המקטע מסתיים</string>
-  <string name="morphe_sb_new_segment_confirm_title">האם הזמנים נכונים?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"המקטע הוא מ
-
-%1$s
-עד
-%2$s
-
-(%3$s)
-
-מוכן להגיש?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">התחלה חייבת להיות לפני הסוף</string>
   <string name="morphe_sb_new_segment_mark_locations_first">סמן תחילה מיקום על ציר הזמן</string>
   <string name="morphe_sb_new_segment_preview_segment_first">צפה מראש במקטע, וודא שהוא מדלג בצורה חלקה</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">ערוך את תזמון המקטע באופן ידני</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">האם ברצונך לערוך את התזמון עבור ההתחלה או הסיום של המקטע?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">ניתן זמן לא חוקי</string>
   <string name="morphe_sb_new_segment_highlight_title">שלח הדגשה</string>
   <string name="morphe_sb_new_segment_highlight_content">"האם זמן ההדגשה נכון?

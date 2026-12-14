@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">Activează SponsorBlock</string>
   <string name="morphe_sb_enabled_ai_hint">Omite automat sponsorii, intro-urile, outro-urile și alte segmente</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock este un sistem bazat pe crowdsourcing pentru a sări peste părțile enervante din videoclipurile de pe YouTube</string>
-  <string name="morphe_sb_voting_button_title">Arată butonul de votare</string>
-  <string name="morphe_sb_voting_button_summary">Adaugă un buton pentru a aproba sau respinge segmentele</string>
+  <string name="morphe_sb_player_button_title">Afișează butonul SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">Adaugă un buton în playerul video pentru a vota segmentele SponsorBlock sau pentru a trimite unele noi</string>
   <string name="morphe_sb_square_layout_title">Utilizați aspectul pătrat</string>
   <string name="morphe_sb_square_layout_summary">Folosește colțuri pătrate pentru butoanele și controalele SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Utilizați butonul compact Skip</string>
@@ -46,8 +46,6 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Capitole</string>
   <string name="morphe_sb_create_segment_category_title">Crearea de noi segmente</string>
-  <string name="morphe_sb_create_new_segment_title">Afișează butonul „Creează segment nou”</string>
-  <string name="morphe_sb_create_new_segment_summary">Adaugă un buton la playerul video care îți permite să trimiți noi segmente SponsorBlock</string>
   <string name="morphe_sb_create_new_segment_step_summary">Cantitatea de deplasare a butoanelor de ajustare a timpului (în milisecunde)</string>
   <string name="morphe_sb_guidelines_title">Ghiduri de trimitere</string>
   <string name="morphe_sb_guidelines_summary">Orientările conțin reguli și sugestii pentru crearea de noi segmente</string>
@@ -81,6 +79,8 @@ Second \"item\" text"</string>
 Aceasta include ID-ul tău privat de utilizator. Asigură-te că distribui asta cu înțelepciune"</string>
   <string name="morphe_sb_settings_import_successful">Setări importate cu succes</string>
   <string name="morphe_sb_settings_import_failed">Nu s-a putut importa: %s</string>
+  <string name="morphe_sb_settings_import_partial">"Unele setări nu au putut fi importate:
+%s"</string>
   <string name="morphe_sb_settings_export_failed">Nu s-a putut exporta: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Setările tale conțin un ID de utilizator SponsorBlock privat.
 
@@ -155,7 +155,6 @@ Există deja"</string>
   <string name="morphe_sb_vote_failed_timeout">Imposibil de votat pentru segment (API a expirat)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Nu se poate vota pentru segment (stare: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Nu se poate vota pentru segment: %s</string>
-  <string name="morphe_sb_vote_title">Votează segmentele</string>
   <string name="morphe_sb_vote_category">Schimbă categoria</string>
   <string name="morphe_sb_vote_no_segments">Nu există segmente pentru care să votezi</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -169,27 +168,17 @@ Există deja"</string>
   <string name="morphe_sb_new_segment_choose_category">Alege categoria segmentului</string>
   <string name="morphe_sb_new_segment_disabled_category">Categoria este dezactivată în setări. Activați categoria pentru a trimite</string>
   <string name="morphe_sb_new_segment_title">Segment SponsorBlock nou</string>
-  <string name="morphe_sb_new_segment_mark_time_as_question">Setați %s ca început sau sfârșit al unui nou segment?</string>
+  <string name="morphe_sb_new_segment_create">Creează segment nou</string>
+  <string name="morphe_sb_new_segment_rewind">Pas înapoi</string>
+  <string name="morphe_sb_new_segment_forward">Pas înainte</string>
+  <string name="morphe_sb_new_segment_preview">Previzualizare segment</string>
   <string name="morphe_sb_new_segment_mark_start">Pornire</string>
   <string name="morphe_sb_new_segment_mark_end">Sfârșit</string>
-  <string name="morphe_sb_new_segment_now">Acum</string>
   <string name="morphe_sb_new_segment_time_start">Timpul în care segmentul începe la</string>
   <string name="morphe_sb_new_segment_time_end">Timpul în care segmentul se termină la</string>
-  <string name="morphe_sb_new_segment_confirm_title">Sunt vremurile corecte?</string>
-  <string name="morphe_sb_new_segment_confirm_content">"Segmentul este din
-
-%1$s
-până în
-%2$s
-
-(%3$s)
-
-Ești gata să trimiți?"</string>
   <string name="morphe_sb_new_segment_start_is_before_end">Începe trebuie să fie înainte de sfârșit</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Marchează mai întâi o locație pe bara de timp</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Previzualizați segmentul și asigurați-vă că sare fără probleme</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_title">Editați sincronizarea segmentului manual</string>
-  <string name="morphe_sb_new_segment_edit_by_hand_content">Doriți să editați sincronizarea pentru începutul sau sfârșitul segmentului?</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Oră nevalidă dată</string>
   <string name="morphe_sb_new_segment_highlight_title">Trimite evidențiere</string>
   <string name="morphe_sb_new_segment_highlight_content">"Este corectă perioada de evidențiere?

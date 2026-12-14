@@ -480,8 +480,8 @@ Eolas: Seans nach n-oibreoidh sé ar shruthanna beo"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Scuab thar na mionsamhla chun réamhamharc a fháil</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Coinnigh do mhéar ar mhionsamhail físe sa fhotha, agus tarraing ar leataobh í chun réamhamharc a fháil ar an bhfíseán agus é a oscailt ag an bpointe ama roghnaithe. Sleamhnaigh suas nó síos taobh amuigh den mhionsamhail chun cealú.</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Oscailíonn scrubbing físeán</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Oscail an físeán ag an am a roghnaíodh nuair a scaoileann tú scrubbing thumbnail. Múch chun breathnú preview amháin</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Osclaíonn scrobáil físeán</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Oscail an físeán ag an am roghnaithe nuair a scaoiltear an rialú scimeála ar an mionsamhail. Múch é seo chun réamhamharc a fháil amháin</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Saoirsigh chun cealú</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Cumasaigh sleamhnán a lorg</string>
@@ -512,6 +512,9 @@ Chun é seo a shocrú, cuir 'Spoof video streams' ar siúl agus athraigh an 'Cli
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">An chuid is mó d’athsheinm</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Cumasaigh mionsamhlacha an bharra cuardaigh</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Taispeánann mionsamhail físe agus an barra cuardaigh á tharraingt</string>
+  <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+  <string name="morphe_sleep_timer_button_not_available_toast">Níl lasc ama codlata ar fáil don fhíseán seo</string>
+  <string name="morphe_sleep_timer_button_title">Taispeáin cnaipe an amadóra codlata</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Criosanna</string>
   <string name="morphe_swipe_seek_category_title">Ag lorg</string>
@@ -706,11 +709,10 @@ Chun rochtain a fháil ar na Socruithe, cuir an cnaipe Socruithe ar fáil trí N
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Cnaipí forleagan</string>
   <string name="morphe_overlay_buttons_screen_summary">Roghnaigh cé na cnaipí a thaispeántar os cionn an seinnteora físe</string>
-  <string name="morphe_player_buttons_layout_title">Suíomha na gcnapaí</string>
-  <string name="morphe_player_buttons_layout_summary">Tarraing na cnapáin chun iad a bhogadh go dtí barr nó bun an seallóra</string>
-  <string name="morphe_player_buttons_layout_empty">Cuir cnaipe ar siúl chun a shuíomh a roghnú</string>
-  <string name="morphe_player_buttons_layout_overlapping">Roiscnaí ró-iléidithe cnapán, tá roinnt acu ag cur overlap</string>
-  <string name="morphe_player_buttons_layout_old_style">Ní féidir cnapáin den stíl shean a bhogadh</string>
+  <string name="morphe_player_buttons_layout_title">Suíomhanna na gcnaipe</string>
+  <string name="morphe_player_buttons_layout_summary">Tarraing na cnaipí chun iad a bhogadh go barr nó go bun an imreora</string>
+  <string name="morphe_player_buttons_layout_empty">Cas cnaipe air chun a shuíomh a roghnú</string>
+  <string name="morphe_player_buttons_layout_overlapping">An iomarca cnaipí i sraith amháin; tá cuid acu forluiteach</string>
   <string name="morphe_player_buttons_layout_move_left">Bog chlé</string>
   <string name="morphe_player_buttons_layout_move_right">Bog dheis</string>
   <string name="morphe_hide_autoplay_button_title">Folaigh an cnaipe Uath-imirt</string>
