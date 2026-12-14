@@ -10,6 +10,8 @@ package app.morphe.extension.youtube.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -86,6 +88,23 @@ public final class LocalQueuePatch {
     private static volatile long lastAdvanceTime;
     @Nullable
     private static volatile String pendingNotificationVideoId;
+    private static volatile boolean notificationPlaybackDispatched;
+    private static volatile boolean notificationPlaybackLifecycleCallbacksRegistered;
+
+    private static final Application.ActivityLifecycleCallbacks notificationPlaybackLifecycleCallbacks =
+            new Application.ActivityLifecycleCallbacks() {
+                @Override
+                public void onActivityResumed(Activity activity) {
+                    schedulePendingNotificationPlayback(activity);
+                }
+
+                @Override public void onActivityCreated(Activity activity, Bundle state) { }
+                @Override public void onActivityStarted(Activity activity) { }
+                @Override public void onActivityPaused(Activity activity) { }
+                @Override public void onActivityStopped(Activity activity) { }
+                @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) { }
+                @Override public void onActivityDestroyed(Activity activity) { }
+            };
 
     @Nullable
     private static volatile Runnable changeListener;
@@ -159,6 +178,16 @@ public final class LocalQueuePatch {
 
             final boolean playNow = PlayerType.getCurrent().isNoneOrHidden() && size() == 0;
             if (playNow) {
+                final Item item;
+                synchronized (LOCK) {
+                    load();
+                    Item previous = take(played, videoId);
+                    item = previous != null ? previous : new Item(videoId, null, null);
+                    items.add(item);
+                    save();
+                    fetchMetadataIfNeeded(item);
+                }
+                notifyChanged();
                 if (!startPlayback(videoId)) {
                     Utils.showSnackbarShort(str("morphe_local_queue_play_failed"));
                 }
@@ -197,6 +226,10 @@ public final class LocalQueuePatch {
         synchronized (LOCK) {
             load();
             if (take(items, videoId) == null && take(played, videoId) == null) return;
+            if (videoId.equals(pendingNotificationVideoId)) {
+                pendingNotificationVideoId = null;
+                notificationPlaybackDispatched = false;
+            }
             save();
         }
         notifyChanged();
@@ -223,6 +256,8 @@ public final class LocalQueuePatch {
             if (items.isEmpty() && played.isEmpty()) return;
             items.clear();
             played.clear();
+            pendingNotificationVideoId = null;
+            notificationPlaybackDispatched = false;
             save();
         }
         notifyChanged();
@@ -289,35 +324,94 @@ public final class LocalQueuePatch {
      * handler can consume the action. The queued item remains until that video actually loads.
      */
     public static boolean onNotificationNext(MediaControls controls) {
-        if (!isEnabled()) {
-            return false;
+        try {
+            if (!isEnabled()) {
+                return false;
+            }
+
+            final String videoId;
+            synchronized (LOCK) {
+                load();
+                if (pendingNotificationVideoId != null) {
+                    return true;
+                }
+                if (items.isEmpty()) {
+                    return false;
+                }
+                videoId = items.get(0).videoId;
+                pendingNotificationVideoId = videoId;
+                notificationPlaybackDispatched = false;
+            }
+
+            Activity activity = Utils.getActivity();
+            if (isActivityVisible(activity)) {
+                synchronized (LOCK) {
+                    notificationPlaybackDispatched = true;
+                }
+                if (Utils.isCurrentlyOnMainThread()) {
+                    startNotificationPlayback(videoId);
+                } else {
+                    Utils.runOnMainThread(() -> startNotificationPlayback(videoId));
+                }
+            } else {
+                registerNotificationPlaybackLifecycleCallbacks();
+            }
+            // Do not let YouTube advance its unrelated native/mix queue while the target waits.
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onNotificationNext failure", ex);
+            return pendingNotificationVideoId != null;
         }
+    }
+
+    private static void registerNotificationPlaybackLifecycleCallbacks() {
+        android.content.Context context = Utils.getContext();
+        if (context == null || notificationPlaybackLifecycleCallbacksRegistered) return;
+
+        Application application = (Application) context.getApplicationContext();
+        synchronized (LOCK) {
+            if (notificationPlaybackLifecycleCallbacksRegistered) return;
+            application.registerActivityLifecycleCallbacks(notificationPlaybackLifecycleCallbacks);
+            notificationPlaybackLifecycleCallbacksRegistered = true;
+        }
+    }
+
+    private static boolean isActivityVisible(@Nullable Activity activity) {
+        return activity != null && !activity.isFinishing() && !activity.isDestroyed()
+                && activity.getWindow() != null && activity.getWindow().getDecorView().isShown();
+    }
+
+    private static void schedulePendingNotificationPlayback(Activity activity) {
+        if (!isActivityVisible(activity)) return;
 
         final String videoId;
         synchronized (LOCK) {
-            load();
-            if (pendingNotificationVideoId != null) {
-                return true;
-            }
-            if (items.isEmpty()) {
-                return false;
-            }
-            videoId = items.get(0).videoId;
-            pendingNotificationVideoId = videoId;
+            if (pendingNotificationVideoId == null || notificationPlaybackDispatched) return;
+            videoId = pendingNotificationVideoId;
+            notificationPlaybackDispatched = true;
         }
 
-        if (Utils.isCurrentlyOnMainThread()) {
-            startNotificationPlayback(videoId);
-        } else {
-            Utils.runOnMainThread(() -> startNotificationPlayback(videoId));
-        }
-        // The queue owns this action now. Never let YouTube advance its unrelated native/mix queue.
-        return true;
+        Utils.runOnMainThreadDelayed(() -> {
+            if (isActivityVisible(activity)) {
+                startNotificationPlayback(videoId);
+            } else {
+                synchronized (LOCK) {
+                    if (videoId.equals(pendingNotificationVideoId)) {
+                        notificationPlaybackDispatched = false;
+                    }
+                }
+            }
+        }, 100);
     }
 
     private static void startNotificationPlayback(String videoId) {
         try {
             if (LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false)) {
+                synchronized (LOCK) {
+                    if (videoId.equals(pendingNotificationVideoId)) {
+                        notificationPlaybackDispatched = true;
+                    }
+                }
                 return;
             }
         } catch (Exception ex) {
@@ -327,6 +421,7 @@ public final class LocalQueuePatch {
         synchronized (LOCK) {
             if (videoId.equals(pendingNotificationVideoId)) {
                 pendingNotificationVideoId = null;
+                notificationPlaybackDispatched = false;
             }
         }
     }
@@ -476,6 +571,7 @@ public final class LocalQueuePatch {
             }
             if (videoId != null && videoId.equals(pendingNotificationVideoId)) {
                 pendingNotificationVideoId = null;
+                notificationPlaybackDispatched = false;
             }
         }
         notifyChanged();
