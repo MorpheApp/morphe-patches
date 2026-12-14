@@ -153,6 +153,11 @@ public final class LRCParser {
                 if (end < 0) {
                     break;
                 }
+                // A bracket holding word timing, [<mm:ss.xx>word ...], is not a tag of the line:
+                // the body below reads the tags inside it.
+                if (line.charAt(index + 1) == '<') {
+                    break;
+                }
 
                 String tag = line.substring(index + 1, end).trim();
                 if (BG_TAG.equalsIgnoreCase(tag) || "bg".equalsIgnoreCase(tag)) {
@@ -397,11 +402,19 @@ public final class LRCParser {
         StringBuilder pending = new StringBuilder();
         String prefix = "";
         boolean hasToken = false;
+        // A section label can carry its own word timing, [<mm:ss.xx>word ...]. Its brackets are
+        // a wrapper around the tags, not text, so the ']' closes nothing.
+        boolean wrappedTagBracket = false;
 
         int index = 0;
         final int length = body.length();
         while (index < length) {
             final char c = body.charAt(index);
+            if (c == ']' && wrappedTagBracket) {
+                wrappedTagBracket = false;
+                index++;
+                continue;
+            }
             if (c == '<' || c == '[') {
                 final char close = (c == '<') ? '>' : ']';
                 final int end = body.indexOf(close, index);
@@ -411,7 +424,14 @@ public final class LRCParser {
                     pending.append(body, index, length);
                     break;
                 }
-                final long time = parseTimestamp(body.substring(index + 1, end));
+                final String tag = body.substring(index + 1, end);
+                if (c == '[' && tag.startsWith("<")) {
+                    // Not a tag of its own: the tags inside it are read as the words.
+                    wrappedTagBracket = true;
+                    index++;
+                    continue;
+                }
+                final long time = parseTimestamp(tag);
                 if (time != LyricsLine.NO_TIME) {
                     if (pendingStart == LyricsLine.NO_TIME) {
                         prefix = pending.toString();
