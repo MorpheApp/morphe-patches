@@ -11,20 +11,9 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PixelFormat;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
 import android.view.Menu;
 import android.view.View;
 import android.widget.ImageView;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.ToolbarButton;
@@ -55,48 +44,13 @@ public final class AskMusicPatch {
 
     private static View createToolbarButton(Activity activity) {
         ImageView button = ToolbarButton.create(activity, MENU_ITEM_ID, str("morphe_music_ask_music_screen_title"));
-        button.setImageDrawable(createDiamondSparkle(activity));
+        button.setImageDrawable(new AskMusicGlowViews.SparkleDrawable(activity));
         button.setOnClickListener(v -> openStudio(v.getContext()));
         button.setOnLongClickListener(v -> {
             AskMusicPanelDialogs.showSavedPlaylists(v.getContext());
             return true;
         });
         return button;
-    }
-
-    private static Drawable createDiamondSparkle(Activity activity) {
-        final int sizePx = Math.round(24f * activity.getResources().getDisplayMetrics().density);
-        final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(Color.WHITE);
-        paint.setStyle(Paint.Style.FILL);
-        final Path path = new Path();
-
-        return new Drawable() {
-            @Override public int getIntrinsicWidth() { return sizePx; }
-            @Override public int getIntrinsicHeight() { return sizePx; }
-
-            @Override
-            public void draw(@NonNull Canvas canvas) {
-                Rect b = getBounds();
-                if (b.width() <= 0 || b.height() <= 0) return;
-                float cx = b.exactCenterX();
-                float cy = b.exactCenterY();
-                float r = Math.min(b.width(), b.height()) * 0.45f;
-                float inner = r * 0.21f;
-                path.reset();
-                path.moveTo(cx, cy - r);
-                path.quadTo(cx + inner, cy - inner, cx + r, cy);
-                path.quadTo(cx + inner, cy + inner, cx, cy + r);
-                path.quadTo(cx - inner, cy + inner, cx - r, cy);
-                path.quadTo(cx - inner, cy - inner, cx, cy - r);
-                path.close();
-                canvas.drawPath(path, paint);
-            }
-
-            @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
-            @Override public void setColorFilter(@Nullable ColorFilter cf) { paint.setColorFilter(cf); }
-            @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
-        };
     }
 
     public static void openStudio(Context context) {

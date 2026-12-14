@@ -29,11 +29,17 @@ final class AskMusicData {
     private AskMusicData() {
     }
 
+    /**
+     * @param videoId The YouTube Music result the AI picked, or empty to search the song.
+     */
     record Track(String title, String artist, String videoId) {
         Track(String title, String artist) {
             this(title, artist, "");
         }
 
+        /**
+         * @return The search of the song on YouTube Music.
+         */
         String query() {
             return artist.isEmpty() ? title : title + " " + artist;
         }
@@ -74,6 +80,9 @@ final class AskMusicData {
     record Question(String question, List<String> options) {
     }
 
+    /**
+     * Lyrics found by the lyrics providers, with their meaning written by the AI.
+     */
     record LyricsCard(String title, String artist, String provider, String lyrics,
                       String meaning, boolean meaningFirst) {
         JSONObject toJson() throws JSONException {
@@ -100,6 +109,11 @@ final class AskMusicData {
 
         Reply withLyrics(@Nullable LyricsCard card) {
             return new Reply(message, mode, playlist, questions, card, memory);
+        }
+
+        Reply withTracks(List<Track> tracks) {
+            return new Reply(message, mode, new Playlist(playlist.title(), playlist.description(), tracks),
+                    questions, lyrics, memory);
         }
 
         JSONObject toJson() throws JSONException {
@@ -142,6 +156,11 @@ final class AskMusicData {
         }
     }
 
+    /**
+     * @param image A JPEG image sent with the message as Base64, or null for none.
+     *              Not saved, as it can be large.
+     * @param reply The reply of the AI, or null for a message of the user.
+     */
     record Turn(String text, @Nullable String image, @Nullable Reply reply) {
         boolean isUser() {
             return reply == null;
