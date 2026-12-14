@@ -76,6 +76,7 @@ public final class AdsFilter extends Filter {
     private final ByteArrayFilterGroup buyMovieAdBuffer;
     private final StringFilterGroup premiumShelf;
     private final ByteArrayFilterGroup premiumShelfBuffer;
+    private final ByteArrayFilterGroup premiumShelfExceptionsBuffer;
     private final StringFilterGroup premiumVideo;
     private final StringFilterGroup productCard;
     private final ByteArrayFilterGroup productCardBuffer;
@@ -181,6 +182,13 @@ public final class AdsFilter extends Filter {
                 PREMIUM_BROWSE_ID
         );
 
+        // Shelves that can hold the Premium browse id without being a promotion, such as
+        // the History shelf of the 'You' tab when it shows a playlist.
+        premiumShelfExceptionsBuffer = new ByteArrayFilterGroup(
+                null,
+                "FEhistory" // Browse id of the History page, opened by the shelf header.
+        );
+
         // Root elements of the videos, which hold the badges of the video.
         // The videos that only YouTube Premium can play are hidden as Premium promotions.
         premiumVideo = new StringFilterGroup(
@@ -272,7 +280,8 @@ public final class AdsFilter extends Filter {
         if (matchedGroup == premiumShelf) {
             // The Premium page is not a promotion.
             return contentIndex == 0 && !PREMIUM_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
-                    && premiumShelfBuffer.check(buffer).isFiltered();
+                    && premiumShelfBuffer.check(buffer).isFiltered()
+                    && !premiumShelfExceptionsBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == premiumVideo) {
