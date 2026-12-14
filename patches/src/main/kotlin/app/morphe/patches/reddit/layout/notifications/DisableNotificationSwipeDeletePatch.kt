@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6398
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -22,6 +22,7 @@ import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -64,6 +65,21 @@ private object NotificationMenuFingerprint : Fingerprint(
     ) + deleteActionFilters()
 )
 
+// Older menus choose the label first, then check showHideNotificationOption before DELETE.
+private object LegacyNotificationMenuFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    parameters = listOf("Landroid/content/Context;", "L", "Z", "Z", "Z", "Z", "Z"),
+    filters = listOf(
+        opcode(Opcode.IF_EQZ),
+        resourceLiteral(ResourceType.STRING, "option_delete_notification_single"),
+        resourceLiteral(ResourceType.STRING, "redesign_option_hide_notification_single"),
+        opcode(Opcode.IF_NEZ),
+        opcode(Opcode.IF_EQZ),
+        opcode(Opcode.IGET_BOOLEAN, MatchAfterImmediately()),
+        opcode(Opcode.IF_NEZ, MatchAfterImmediately())
+    ) + deleteActionFilters()
+)
+
 private object GroupedNotificationMenuFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/notification/impl/ui/notifications/compose/event/",
     filters = listOf(
@@ -71,13 +87,34 @@ private object GroupedNotificationMenuFingerprint : Fingerprint(
     ) + deleteActionFilters()
 )
 
+private fun Fingerprint.flagRegister(index: Int) =
+    method.getInstruction<OneRegisterInstruction>(index).registerA
+
 private fun Fingerprint.filterSwipeFlag(index: Int = instructionMatches.last().index) {
-    val flag = method.getInstruction<OneRegisterInstruction>(index).registerA
+    val flag = flagRegister(index)
     method.addInstructions(
         index,
         """
             invoke-static/range { v$flag .. v$flag }, $EXTENSION_CLASS->filterSwipeFlag(Z)Z
             move-result v$flag
+        """
+    )
+}
+
+private fun patchLegacyNotificationMenu() = LegacyNotificationMenuFingerprint.apply {
+    val checkHide = flagRegister(instructionMatches[4].index)
+    val useDelete = flagRegister(instructionMatches.first().index)
+    val fromSwipe = flagRegister(instructionMatches.last().index)
+    check(checkHide + 1 == useDelete && useDelete + 1 == fromSwipe) {
+        "Unexpected notification menu flag order"
+    }
+
+    filterSwipeFlag()
+    method.addInstructions(
+        0,
+        """
+            invoke-static/range { v$checkHide .. v$fromSwipe }, $EXTENSION_CLASS->checkHideOption(ZZZ)Z
+            move-result v$checkHide
         """
     )
 }
@@ -94,9 +131,11 @@ val disableNotificationSwipeDeletePatch = patch(
         InboxSwipeActionsFingerprint.apply {
             filterSwipeFlag(instructionMatches[2].index)
         }
-        NotificationMenuFingerprint.filterSwipeFlag()
         if (is_2026_40_0_or_greater) {
+            NotificationMenuFingerprint.filterSwipeFlag()
             GroupedNotificationMenuFingerprint.filterSwipeFlag()
+        } else {
+            patchLegacyNotificationMenu()
         }
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6398
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -25,5 +25,13 @@ public final class DisableNotificationSwipeDeletePatch {
      */
     public static boolean filterSwipeFlag(boolean flag) {
         return flag && !Settings.DISABLE_NOTIFICATION_SWIPE_DELETE.get();
+    }
+
+    /**
+     * Older Inbox rows can be swiped based on showHideNotificationOption
+     * instead of the DELETE action. Let Reddit check that flag in More too.
+     */
+    public static boolean checkHideOption(boolean checkHide, boolean useDelete, boolean fromSwipe) {
+        return checkHide || (!useDelete && fromSwipe && Settings.DISABLE_NOTIFICATION_SWIPE_DELETE.get());
     }
 }
