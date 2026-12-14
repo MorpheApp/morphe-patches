@@ -286,7 +286,15 @@ public final class ElementHostsPatch {
      * of the whole element, such as comment_thread.eml-js-fe, and not of the component that shows the text
      * as with Litho.
      */
-    private record RenderNextContext(String identifier) implements ContextInterface {
+    private static final class RenderNextContext implements ContextInterface {
+        private final String identifier;
+        /** If a value was read that RenderNext does not give, so what was decided with it can be wrong. */
+        private volatile boolean unknownValueRead;
+
+        RenderNextContext(String identifier) {
+            this.identifier = identifier;
+        }
+
         @Override
         public String patch_getIdentifier() {
             return identifier;
@@ -300,14 +308,24 @@ public final class ElementHostsPatch {
         @Nullable
         @Override
         public Integer patch_getHeightConstraint() {
+            unknownValueRead = true;
             return null;
         }
 
         @Nullable
         @Override
         public Object patch_getHorizontalCollectionSwipeProtector() {
+            unknownValueRead = true;
             return null;
         }
+    }
+
+    /**
+     * @return If a value that RenderNext does not give was read from the context, such as the one that tells
+     *         if the element is in the Home feed. Litho gives it, so a filter can decide otherwise with Litho.
+     */
+    public static boolean isUnknownValueRead(@Nullable ContextInterface context) {
+        return context instanceof RenderNextContext renderNextContext && renderNextContext.unknownValueRead;
     }
 
     /**

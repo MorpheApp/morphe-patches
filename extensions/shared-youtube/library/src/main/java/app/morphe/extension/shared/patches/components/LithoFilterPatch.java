@@ -25,6 +25,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.ElementProtoParserPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 @SuppressWarnings("unused")
@@ -217,6 +218,24 @@ public final class LithoFilterPatch {
     private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
     /**
+     * Protobuf key of the StyleSheet extension (484616221) of the element properties,
+     * the stylesheet the CSS classes of the element are resolved with.
+     */
+    private static final ByteArrayFilterGroup STYLE_SHEET = new ByteArrayFilterGroup(
+            null,
+            new byte[]{(byte) 0xEA, (byte) 0x81, (byte) 0xD5, (byte) 0xB8, 0x0E}
+    );
+
+    /**
+     * Protobuf key of the ClassProperties extension (503223997) of the element properties,
+     * the CSS classes of the element.
+     */
+    private static final ByteArrayFilterGroup CLASS_PROPERTIES = new ByteArrayFilterGroup(
+            null,
+            new byte[]{(byte) 0xEA, (byte) 0xEB, (byte) 0xD2, (byte) 0xFF, 0x0E}
+    );
+
+    /**
      * List item without the spacing of the list. The lists look up the spacing of an item by the item,
      * and find no spacing for this item.
      */
@@ -352,6 +371,11 @@ public final class LithoFilterPatch {
      * The Litho filters don't see the elements that RenderNext draws, because RenderNext keeps the components
      * of an element in its native code. An element that a filter hides as a whole, such as an ad, is drawn
      * with Litho instead, and the filter then hides it as any other element.
+     * <p>
+     * Litho builds the whole element before the filter hides it, and crashes if the element is styled with CSS
+     * that it can't resolve. So such an element is never drawn with Litho, and its item is removed from the list.
+     * The other elements are not removed here, as the filters can decide otherwise once the element is shown,
+     * such as by the selected tab.
      *
      * @param element The bytes of the element, which the check reads.
      * @return The element, or empty bytes to draw the element with Litho.
@@ -374,6 +398,16 @@ public final class LithoFilterPatch {
 
             if (identifierSearchTree.matches(identifier, parameter)
                     || pathSearchTree.matches(pathBuilder, parameter)) {
+                if (STYLE_SHEET.check(element).isFiltered() && CLASS_PROPERTIES.check(element).isFiltered()) {
+                    if (ElementHostsPatch.isUnknownValueRead(context)
+                            || !ElementProtoParserPatch.hideCheckedElement(element)) {
+                        Logger.printDebug(() -> "Not hiding element styled with CSS: " + identifier);
+                        return element;
+                    }
+                    Logger.printDebug(() -> "Removing filtered element styled with CSS: " + identifier);
+                    return EMPTY_BYTE_ARRAY;
+                }
+
                 Logger.printDebug(() -> "Drawing filtered element with Litho: " + identifier);
                 return EMPTY_BYTE_ARRAY;
             }
