@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/captions/CaptionMenu;"
@@ -40,6 +41,7 @@ internal fun hookCommunityCaptionMenu() {
     val contextField = provider.fields.single { it.type == "Landroid/content/Context;" }
 
     hookLithoSpannableString(EXTENSION_CLASS, "onCaptionMenuText")
+    hookRenderNextSpannableString(EXTENSION_CLASS, "onCaptionMenuText")
 
     MainActivityStartActivityForResultFingerprint.method.addInstructions(
         0,

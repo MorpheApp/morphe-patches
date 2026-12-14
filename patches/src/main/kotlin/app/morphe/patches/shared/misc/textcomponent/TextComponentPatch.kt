@@ -240,7 +240,6 @@ internal fun hookSpannableStringResult(
 
 // RenderNext does not build its texts here: a patch that also changes the texts of RenderNext
 // calls hookRenderNextSpannableString() too, and handles the context of a whole element it gives.
-// TODO RenderNext: Port the remaining patches that change texts.
 internal fun hookLithoSpannableString(
     classDescriptor: String,
     methodName: String = "onLithoTextLoaded",
