@@ -12,6 +12,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
+import app.morphe.patches.shared.misc.proto.RenderNextEnablementCheckFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -42,18 +43,6 @@ internal class DividerInfoLookupFingerprint(dividerInfoType: String) : Fingerpri
             definingClass = "Ljava/util/HashMap;",
             name = "get"
         )
-    )
-)
-
-/**
- * Reads the bytes of an element of a list, such as the feed, and returns if RenderNext draws the element
- * instead of Litho. An element without bytes is drawn with Litho.
- */
-internal object RenderNextEnablementCheckFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-    returnType = "Z",
-    filters = listOf(
-        string("Failed to read Element proto passed in to RenderNextEnablementCheck: ")
     )
 )
 

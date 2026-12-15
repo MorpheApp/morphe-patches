@@ -8,14 +8,13 @@
 package app.morphe.patches.youtube.layout.hide.musicplaylists
 
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
-import app.morphe.patches.youtube.interaction.playlistsearch.ActionBarCreateMenuFingerprint
+import app.morphe.patches.youtube.interaction.playlistsearch.addActionBarMenuHook
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.navigation.addBrowseIdHook
 import app.morphe.patches.youtube.misc.navigation.addSearchResultsHook
@@ -65,13 +64,6 @@ val hideMusicPlaylistsPatch = patch(
         addSearchResultsHook("$EXTENSION_CLASS->clearBrowseId()V")
 
         // A playlist page shows its menu in an action bar of its own, not in the toolbar of the app.
-        ActionBarCreateMenuFingerprint.let {
-            // Playlist search also changes this method.
-            it.clearMatch()
-            it.method.addInstructionsAtControlFlowLabel(
-                it.instructionMatches.last().index,
-                "invoke-static { p0 }, $EXTENSION_CLASS->addMenuItem(Landroid/view/Menu;)V"
-            )
-        }
+        addActionBarMenuHook("$EXTENSION_CLASS->addMenuItem(Landroid/view/Menu;)V")
     }
 }

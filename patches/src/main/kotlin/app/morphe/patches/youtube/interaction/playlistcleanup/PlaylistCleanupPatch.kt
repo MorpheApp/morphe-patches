@@ -8,11 +8,10 @@
 package app.morphe.patches.youtube.interaction.playlistcleanup
 
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.youtube.interaction.playlistsearch.ActionBarCreateMenuFingerprint
+import app.morphe.patches.youtube.interaction.playlistsearch.addActionBarMenuHook
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -70,14 +69,7 @@ val playlistCleanupPatch = patch(
         addSearchResultsHook("$EXTENSION_CLASS->clearBrowseId()V")
 
         // The overflow menu of a playlist page belongs to an action bar of its own.
-        // Playlist search hooks the same return, so the match is redone after its instructions.
-        ActionBarCreateMenuFingerprint.let {
-            it.clearMatch()
-            it.method.addInstructionsAtControlFlowLabel(
-                it.instructionMatches.last().index,
-                "invoke-static { p0 }, $EXTENSION_CLASS->addMenuItem(Landroid/view/Menu;)V"
-            )
-        }
+        addActionBarMenuHook("$EXTENSION_CLASS->addMenuItem(Landroid/view/Menu;)V")
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -34,7 +35,7 @@ internal val shortsActionButtonsLayoutPatch = patch {
     dependsOn(sharedExtensionPatch)
 
     execute {
-        ShortsFragmentViewCreatedFingerprint.method.addInstruction(
+        ShortsPlayerViewCreatedFingerprint.method.addInstruction(
             0,
             "invoke-static { p1 }, $EXTENSION_CLASS->onShortsViewCreated(Landroid/view/View;)V"
         )

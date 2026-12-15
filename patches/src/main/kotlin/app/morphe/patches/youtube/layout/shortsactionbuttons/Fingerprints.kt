@@ -18,20 +18,6 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
- * Called when the view of the Shorts fragment is created.
- * The same method as the bottom bar container fingerprint of the Hide Shorts components patch,
- * which modifies it by its instruction indices.
- */
-internal object ShortsFragmentViewCreatedFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "V",
-    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;"),
-    filters = listOf(
-        string("r_pfvc")
-    )
-)
-
-/**
  * Called when the Shorts watch fragment starts playback.
  */
 internal object ReelWatchFragmentStartPlaybackFingerprint : Fingerprint(

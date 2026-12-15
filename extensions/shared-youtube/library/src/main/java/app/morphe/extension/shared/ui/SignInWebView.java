@@ -26,6 +26,7 @@ public final class SignInWebView {
      */
     // JavaScript is required by the sign in pages.
     @SuppressLint("SetJavaScriptEnabled")
+    @SuppressWarnings("deprecation")
     public static void applySettings(WebSettings settings) {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);

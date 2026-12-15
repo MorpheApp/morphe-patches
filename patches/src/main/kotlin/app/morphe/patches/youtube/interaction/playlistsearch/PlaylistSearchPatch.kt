@@ -30,6 +30,23 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
+/**
+ * Calls the extension method with the menu of the action bar of a page, which a playlist page has of its own,
+ * after the menu is created. Every patch that adds an item hooks the same return, so the match is redone
+ * after the instructions of the patches before it.
+ *
+ * @param descriptor Static method that takes the menu, such as "Lfoo;->addMenuItem(Landroid/view/Menu;)V".
+ */
+internal fun addActionBarMenuHook(descriptor: String) {
+    ActionBarCreateMenuFingerprint.let {
+        it.clearMatch()
+        it.method.addInstructionsAtControlFlowLabel(
+            it.instructionMatches.last().index,
+            "invoke-static { p0 }, $descriptor"
+        )
+    }
+}
+
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/PlaylistSearchPatch;"
 private const val SAVE_TO_PLAYLIST_EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/SaveToPlaylistSearchPatch;"
@@ -74,12 +91,7 @@ val playlistSearchPatch = patch(
         addSearchResultsHook("$EXTENSION_CLASS->clearBrowseId()V")
 
         // A playlist page shows its search in an action bar of its own, not in the toolbar of the app.
-        ActionBarCreateMenuFingerprint.let {
-            it.method.addInstructionsAtControlFlowLabel(
-                it.instructionMatches.last().index,
-                "invoke-static { p0 }, $EXTENSION_CLASS->addSearchMenuItem(Landroid/view/Menu;)V"
-            )
-        }
+        addActionBarMenuHook("$EXTENSION_CLASS->addSearchMenuItem(Landroid/view/Menu;)V")
 
         // region Save to playlist search.
 
