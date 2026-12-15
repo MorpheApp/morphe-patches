@@ -683,12 +683,16 @@ public final class ElementHostsPatch {
      * RenderNext lays out its elements in its native code, so a text can't be laid out bigger than it was.
      * Must be called on the main thread.
      *
-     * @param view   The view that draws the paint unit, which is invalidated.
-     * @param layout The current layout of the paint unit, see {@link #getTextLayout(Object)}.
+     * @param view            The view that draws the paint unit, which is invalidated.
+     * @param layout          The current layout of the paint unit, see {@link #getTextLayout(Object)}.
+     * @param allowEllipsized If the new text can be replaced even if it is cut with an ellipsis
+     *                        in the bounds while the text was not.
      * @return If the text was replaced. Not replaced if the new text does not fit, and is cut with an ellipsis
-     *         while the text was not, or if RenderNext laid out the paint unit again meanwhile.
+     *         while the text was not (unless ellipsized replacements are allowed),
+     *         or if RenderNext laid out the paint unit again meanwhile.
      */
-    public static boolean replaceText(View view, Object unit, Layout layout, CharSequence newText) {
+    public static boolean replaceText(View view, Object unit, Layout layout, CharSequence newText,
+                                      boolean allowEllipsized) {
         final int lineCount = layout.getLineCount();
         Layout newLayout = StaticLayout.Builder.obtain(newText, 0, newText.length(), layout.getPaint(), layout.getWidth())
                 .setAlignment(layout.getAlignment())
@@ -697,7 +701,8 @@ public final class ElementHostsPatch {
                 .setEllipsize(TextUtils.TruncateAt.END)
                 .setMaxLines(lineCount)
                 .build();
-        if ((isEllipsized(newLayout) && !isEllipsized(layout)) || getTextLayout(unit) != layout) {
+        if ((!allowEllipsized && isEllipsized(newLayout) && !isEllipsized(layout))
+                || getTextLayout(unit) != layout) {
             return false;
         }
         setTextLayout(unit, newLayout);

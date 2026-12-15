@@ -269,6 +269,12 @@ public final class RestoreOriginalTitlesPatch {
             return span.canRelayoutHost(host);
         }
 
+        @Override
+        public boolean allowsEllipsizedReplacement() {
+            // Titles are cut with an ellipsis by Litho, so showing them cut is better than the title they replace.
+            return true;
+        }
+
         @Nullable
         @Override
         public CharSequence getUpdatedText(Spanned outdatedText) {
@@ -324,6 +330,23 @@ public final class RestoreOriginalTitlesPatch {
         @Override
         public void updateDrawState(@NonNull TextPaint paint) {
             // The icon keeps the color of the title, instead of the link color.
+        }
+
+        @Nullable
+        @Override
+        public CharSequence getUpdatedText(Spanned text) {
+            try {
+                // The text with the other title is drawn instead, like in RenderNextTextSpan.
+                return updatedDeArrowTitle(text);
+            } catch (Exception ex) {
+                Logger.printException(() -> "getUpdatedText failure", ex);
+                return null;
+            }
+        }
+
+        @Override
+        public boolean allowsEllipsizedReplacement() {
+            return true;
         }
 
         @Override

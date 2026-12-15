@@ -131,6 +131,16 @@ public final class LithoRelayoutPatch {
         default CharSequence getUpdatedText(Spanned text) {
             return null;
         }
+
+        /**
+         * Called on the main thread for an outdated text that RenderNext laid out.
+         *
+         * @return If the updated text can replace the text even if it is cut with an ellipsis
+         *         in the bounds of the text, instead of showing the text until RenderNext lays it out again.
+         */
+        default boolean allowsEllipsizedReplacement() {
+            return false;
+        }
     }
 
     /**
@@ -540,7 +550,8 @@ public final class LithoRelayoutPatch {
                 if (span.isOutdated() && span.canRelayoutHost(view)) {
                     CharSequence updatedText = span.getUpdatedText(spanned);
                     if (updatedText != null) {
-                        final boolean replaced = ElementHostsPatch.replaceText(view, unit, layout, updatedText);
+                        final boolean replaced = ElementHostsPatch.replaceText(view, unit, layout, updatedText,
+                                span.allowsEllipsizedReplacement());
                         Logger.printDebug(() -> (replaced ? "Updated RenderNext text: " : "RenderNext text does not fit: ")
                                 + updatedText);
                     }
