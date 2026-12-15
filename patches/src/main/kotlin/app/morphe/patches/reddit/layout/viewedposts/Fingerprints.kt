@@ -8,8 +8,10 @@
 package app.morphe.patches.reddit.layout.viewedposts
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.instanceOf
 import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.Opcode
 
 /**
  * Marks a post as read when the user opens it.
@@ -53,5 +55,21 @@ internal object SwitchSessionFingerprint : Fingerprint(
     ),
     filters = listOf(
         string("active_session_mode")
+    )
+)
+
+/**
+ * Main Link constructor, after id, title, subredditNamePrefixed and promoted are assigned.
+ */
+internal object LinkConstructorFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/domain/model/Link;",
+    name = "<init>",
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_BOOLEAN,
+            definingClass = "this",
+            name = "isBlankAd"
+        )
     )
 )

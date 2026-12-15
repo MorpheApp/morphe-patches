@@ -17,7 +17,9 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import app.morphe.extension.reddit.settings.Settings;
@@ -46,11 +48,40 @@ public final class HideViewedPostsPatch {
         String getLinkId();
     }
 
+    /**
+     * Added to Reddit's post class during patching. The class already has these methods.
+     */
+    public interface Link {
+        String getId();
+
+        String getTitle();
+
+        String getSubredditNamePrefixed();
+
+        boolean getPromoted();
+    }
+
+    public record ViewedPost(String id, String title, @Nullable String community, boolean opened, long time) {
+    }
+
+    private record Title(@Nullable String title, @Nullable String community) {
+    }
+
     private static final String POST_ID_PREFIX = "t3_";
+    private static final int MAX_RECENT_TITLES = 500;
+    private static final Title PROMOTED = new Title(null, null);
+
+    private static final Map<String, Title> recentTitles = Collections.synchronizedMap(
+            new LinkedHashMap<>() {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Title> eldest) {
+                    return size() > MAX_RECENT_TITLES;
+                }
+            });
 
     private static final class ViewedPostsDatabase extends SQLiteOpenHelper {
         static final String NAME = "morphe_viewed_posts.db";
-        private static final int VERSION = 1;
+        private static final int VERSION = 2;
 
         /**
          * Number of most recently viewed posts to keep.
@@ -63,12 +94,16 @@ public final class HideViewedPostsPatch {
 
         @Override
         public void onCreate(SQLiteDatabase db) {
-            db.execSQL("CREATE TABLE viewed (id TEXT PRIMARY KEY, opened INTEGER NOT NULL, time INTEGER NOT NULL)");
+            db.execSQL("CREATE TABLE viewed (id TEXT PRIMARY KEY, opened INTEGER NOT NULL, time INTEGER NOT NULL,"
+                    + " title TEXT, community TEXT)");
         }
 
         @Override
         public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-            // Only one version exists.
+            if (oldVersion < 2) {
+                db.execSQL("ALTER TABLE viewed ADD COLUMN title TEXT");
+                db.execSQL("ALTER TABLE viewed ADD COLUMN community TEXT");
+            }
         }
 
         @Override
@@ -87,10 +122,16 @@ public final class HideViewedPostsPatch {
             db.beginTransaction();
             try {
                 for (String id : postIds) {
-                    db.execSQL("INSERT OR IGNORE INTO viewed (id, opened, time) VALUES (?, ?, ?)",
-                            new Object[]{id, openedValue, time});
-                    db.execSQL("UPDATE viewed SET opened = MAX(opened, ?), time = ? WHERE id = ?",
-                            new Object[]{openedValue, time, id});
+                    Title info = recentTitles.get(id);
+                    String title = info != null && info != PROMOTED ? info.title() : null;
+                    String community = info != null && info != PROMOTED ? info.community() : null;
+                    db.execSQL("INSERT OR IGNORE INTO viewed (id, opened, time, title, community)"
+                                    + " VALUES (?, ?, ?, ?, ?)",
+                            new Object[]{id, openedValue, time, title, community});
+                    db.execSQL("UPDATE viewed SET opened = MAX(opened, ?), time = ?,"
+                                    + " title = COALESCE(?, title), community = COALESCE(?, community)"
+                                    + " WHERE id = ?",
+                            new Object[]{openedValue, time, title, community, id});
                 }
                 db.setTransactionSuccessful();
             } finally {
@@ -113,6 +154,29 @@ public final class HideViewedPostsPatch {
                 }
             }
             return viewed;
+        }
+
+        List<ViewedPost> getAll() {
+            List<ViewedPost> posts = new ArrayList<>();
+            try (Cursor cursor = getReadableDatabase().rawQuery(
+                    "SELECT id, title, community, opened, time FROM viewed"
+                            + " WHERE title IS NOT NULL ORDER BY time DESC",
+                    null)) {
+                while (cursor.moveToNext()) {
+                    posts.add(new ViewedPost(
+                            cursor.getString(0),
+                            cursor.getString(1),
+                            cursor.getString(2),
+                            cursor.getInt(3) != 0,
+                            cursor.getLong(4)
+                    ));
+                }
+            }
+            return posts;
+        }
+
+        void remove(String postId) {
+            getWritableDatabase().delete("viewed", "id = ?", new String[]{postId});
         }
 
         void clear() {
@@ -159,9 +223,40 @@ public final class HideViewedPostsPatch {
     }
 
     /**
+     * @return The viewed posts that have a saved title, newest first. Must be called on a background thread.
+     */
+    public static List<ViewedPost> getViewedPosts() {
+        if (!Utils.getContext().getDatabasePath(ViewedPostsDatabase.NAME).exists()) {
+            return Collections.emptyList();
+        }
+        try {
+            return getDatabase().getAll();
+        } catch (Exception ex) {
+            Logger.printException(() -> "getViewedPosts failure", ex);
+            return Collections.emptyList();
+        }
+    }
+
+    /**
+     * Forgets a single viewed post.
+     */
+    public static void removeViewed(String postId) {
+        if (!Utils.getContext().getDatabasePath(ViewedPostsDatabase.NAME).exists()) return;
+
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                getDatabase().remove(postId);
+            } catch (Exception ex) {
+                Logger.printException(() -> "removeViewed failure", ex);
+            }
+        });
+    }
+
+    /**
      * Forgets all viewed posts.
      */
     public static void clearViewed() {
+        recentTitles.clear();
         // Do not create the database if the feature was never used.
         if (!Utils.getContext().getDatabasePath(ViewedPostsDatabase.NAME).exists()) return;
 
@@ -172,6 +267,40 @@ public final class HideViewedPostsPatch {
                 Logger.printException(() -> "clearViewed failure", ex);
             }
         });
+    }
+
+    /**
+     * Injection point. Called when a Link is constructed.
+     */
+    public static void onLinkCreated(@Nullable Object object) {
+        try {
+            if (incognito || Settings.HIDE_VIEWED_POSTS.get() == ViewedPosts.OFF
+                    || !(object instanceof Link link)) {
+                return;
+            }
+
+            String id = link.getId();
+            if (id == null || id.isEmpty()) return;
+            String key = getFullId(id);
+
+            if (link.getPromoted()) {
+                recentTitles.put(key, PROMOTED);
+                return;
+            }
+
+            String title = link.getTitle();
+            if (title == null || title.isEmpty()) return;
+
+            String community = link.getSubredditNamePrefixed();
+            // Reddit builds an ad as a normal post first and then copies it as promoted.
+            synchronized (recentTitles) {
+                if (recentTitles.get(key) != PROMOTED) {
+                    recentTitles.put(key, new Title(title, community));
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onLinkCreated failure", ex);
+        }
     }
 
     /**
