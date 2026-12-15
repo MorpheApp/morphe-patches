@@ -11,6 +11,9 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -134,6 +137,24 @@ public final class SmartLoudnessMenuPatch {
             content.setOrientation(LinearLayout.VERTICAL);
             content.setPadding(0, 0, 0, Dim.dp16);
 
+            TextView soundStudioBtn = new TextView(activity);
+            soundStudioBtn.setText("Sound Studio (10-Band EQ • 8D • Speed)");
+            soundStudioBtn.setTextColor(Color.WHITE);
+            soundStudioBtn.setTextSize(14);
+            soundStudioBtn.setTypeface(Typeface.DEFAULT_BOLD);
+            soundStudioBtn.setGravity(Gravity.CENTER);
+            soundStudioBtn.setPadding(Dim.dp16, Dim.dp12, Dim.dp16, Dim.dp12);
+            GradientDrawable btnBg = new GradientDrawable(
+                    GradientDrawable.Orientation.LEFT_RIGHT,
+                    new int[]{Color.parseColor("#FF7A1A"), Color.parseColor("#EC4899")});
+            btnBg.setCornerRadius(Dim.dp12);
+            soundStudioBtn.setBackground(btnBg);
+            LinearLayout.LayoutParams ssLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            ssLp.bottomMargin = Dim.dp16;
+            soundStudioBtn.setOnClickListener(v -> SoundFxDialog.show(activity));
+            content.addView(soundStudioBtn, ssLp);
+
             addTargetViews(activity, content);
             addGainViews(activity, content);
             addSongBoostViews(activity, content);
@@ -211,7 +232,6 @@ public final class SmartLoudnessMenuPatch {
                 updateGainWarning(warning);
             };
             if (needsHighGainConfirmation(gain)) {
-                // Keep the saved option checked until the gain is confirmed.
                 gains.setChecked(SmartLoudnessPatch.maximumGainDb());
                 confirmHighGain(activity, gain, apply);
             } else {
@@ -241,7 +261,6 @@ public final class SmartLoudnessMenuPatch {
             };
             final int gain = SmartLoudnessPatch.maximumGainDb();
             if (!checked && needsHighGainConfirmation(gain)) {
-                // Keep it on until the gain is confirmed.
                 autoLimit.setChecked(true);
                 confirmHighGain(activity, gain, apply);
             } else {
@@ -274,7 +293,6 @@ public final class SmartLoudnessMenuPatch {
             @Override
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 boostValue.setText(songBoostText(progress));
-                // Keys and accessibility actions change the progress without a touch.
                 if (fromUser && !tracking) saveSongBoost(bar);
             }
 
@@ -303,7 +321,6 @@ public final class SmartLoudnessMenuPatch {
             return;
         }
 
-        // Keep the saved boost until the higher boost is confirmed.
         slider.setProgress(saved);
         new CustomDialog.Builder(slider.getContext())
                 .setTitle(str("morphe_music_smart_loudness_song_boost"))
