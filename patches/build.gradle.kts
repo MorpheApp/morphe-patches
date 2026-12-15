@@ -75,9 +75,6 @@ dependencies {
 
     patchListGeneratorClasspath(libs.gson)
 
-    // Android API stubs defined here.
-    compileOnly(project(":patches:stub"))
-
     testImplementation(kotlin("test"))
     testImplementation(libs.kotlinx.coroutines.core)
     testImplementation(libs.protobuf.javalite)

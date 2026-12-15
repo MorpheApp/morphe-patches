@@ -32,7 +32,6 @@ import app.morphe.extension.shared.ui.Dim;
  */
 final class AskMusicStyle {
 
-    static final int BACKGROUND = 0xFF0B0A10;
     static final int CARD = 0xFF161221;
     static final int CARD_BORDER = 0xFF4C1D95;
     static final int ROW = 0xFF1E182D;

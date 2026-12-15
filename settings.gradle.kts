@@ -24,8 +24,6 @@ settings {
     }
 }
 
-include(":patches:stub")
-
 // Include morphe-patcher as composite builds if they exist locally
 mapOf(
     "morphe-patcher" to "io.github.morpheapp:morphe-patcher",

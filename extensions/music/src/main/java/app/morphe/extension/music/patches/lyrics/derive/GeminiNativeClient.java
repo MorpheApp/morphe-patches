@@ -35,7 +35,6 @@ public final class GeminiNativeClient {
 
     public static final String LABEL = "Gemini native";
     public static final String DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
-    public static final String DEFAULT_MODEL = "gemini-flash-latest";
     public static final String[] REASONING_EFFORTS = {"low", "medium", "high", "xhigh"};
 
     private static final int CONNECT_TIMEOUT_MS = 10_000;

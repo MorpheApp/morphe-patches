@@ -32,8 +32,6 @@ import app.morphe.extension.shared.Utils;
 @SuppressWarnings("unused")
 public final class PinyinDictionaryStore {
 
-    public static final String VERSION = "18.0.0";
-
     /**
      * The commit is what names the version: the file is updated in place, and the table
      * has to be rebuilt when it changes.

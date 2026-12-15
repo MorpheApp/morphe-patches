@@ -10,7 +10,6 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.getLanguageKey;
-import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.normalizeLanguageCode;
 
 import android.os.SystemClock;
 

@@ -1065,35 +1065,6 @@ public final class OpenAIClient {
         return !trimmed.matches(".*\\p{L}.*");
     }
 
-    /** Parses {@code "N. word"} lines into keywords capped at {@code maxItems}, without padding. */
-    @Nullable
-    public static List<String> parseKeywordList(@Nullable String response, int maxItems) {
-        if (response == null || maxItems <= 0) {
-            return null;
-        }
-        String[] raw = response.split("\n", -1);
-        List<String> out = new ArrayList<>(maxItems);
-        for (String line : raw) {
-            String t = line == null ? "" : line.trim();
-            if (t.isEmpty()) {
-                continue;
-            }
-            Matcher m = NUMBERED_LINE_PATTERN.matcher(t);
-            if (m.matches()) {
-                t = m.group(2) == null ? "" : m.group(2).trim();
-            }
-            t = t.replaceFirst("^[-*•]\\s*", "").trim();
-            if (isSkipToken(t)) {
-                continue;
-            }
-            out.add(t);
-            if (out.size() >= maxItems) {
-                break;
-            }
-        }
-        return out.isEmpty() ? null : out;
-    }
-
     /** Parses JSON from a fenced model reply; plain prose falls back to lyric_story. */
     @Nullable
     public static StoryAiResult parseStoryJson(@Nullable String response, int maxChars) {
@@ -1145,15 +1116,6 @@ public final class OpenAIClient {
         return t.length() > maxChars ? t.substring(0, maxChars).trim() : t;
     }
 
-    @Nullable
-    private static String clipOrNull(String value, int maxChars) {
-        String t = value == null ? "" : value.trim();
-        if (t.isEmpty() || "null".equalsIgnoreCase(t) || "none".equalsIgnoreCase(t)) {
-            return null;
-        }
-        return t.length() > maxChars ? t.substring(0, maxChars).trim() : t;
-    }
-
     /** Sends a raw user prompt to the shared endpoint and returns the assistant content, or null. */
     @Nullable
     public static String complete(String baseUrl, String apiToken, String model, String userPrompt) {
@@ -1163,18 +1125,6 @@ public final class OpenAIClient {
     @Nullable
     public static String complete(LyricsAiEndpointConfig.Endpoint config, String userPrompt) {
         return request(config, userPrompt);
-    }
-
-    @Nullable
-    public static List<String> extractKeywords(String baseUrl, String apiToken, String model,
-                                               String prompt, int maxItems) {
-        return parseKeywordList(request(baseUrl, apiToken, model, prompt), maxItems);
-    }
-
-    @Nullable
-    public static List<String> extractKeywords(LyricsAiEndpointConfig.Endpoint config,
-                                               String prompt, int maxItems) {
-        return parseKeywordList(request(config, prompt), maxItems);
     }
 
     @Nullable

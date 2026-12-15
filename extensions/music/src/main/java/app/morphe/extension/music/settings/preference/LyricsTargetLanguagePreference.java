@@ -45,7 +45,6 @@ public class LyricsTargetLanguagePreference extends Preference {
 
     private static final String KEY_TRANSLATION_LANGUAGE = "morphe_music_lyrics_translation_language";
     private static final String KEY_ROMANIZE_LANGUAGE = "morphe_music_lyrics_romanize_language";
-    private static final String KEY_RUBY_LANGUAGE = "morphe_music_lyrics_ruby_language";
 
     private static final String SYRIAC = "SYC";
     private static final String DEFAULT = "DEFAULT";

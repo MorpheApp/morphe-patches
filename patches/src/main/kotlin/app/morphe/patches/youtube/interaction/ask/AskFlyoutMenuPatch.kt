@@ -40,7 +40,6 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
-import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -102,8 +101,6 @@ val askFlyoutMenuPatch = patch(
         PreferenceScreen.FEED_VIDEO_MENU.addPreferences(
             SwitchPreference("morphe_ask_summarize_flyout_menu", summary = true)
         )
-
-        setExtensionIsPatchIncluded(EXTENSION_CLASS)
 
         // Finds the videos of lists that are live or upcoming, before their menu opens.
         addLithoFilter(EXTENSION_FILTER_CLASS)

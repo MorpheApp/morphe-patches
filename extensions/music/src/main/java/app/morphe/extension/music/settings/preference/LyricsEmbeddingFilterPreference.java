@@ -10,7 +10,6 @@ package app.morphe.extension.music.settings.preference;
 import android.content.Context;
 import android.util.AttributeSet;
 
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.assistant.LyricsEmbeddingBridge;
 import app.morphe.extension.shared.settings.preference.BooleanSettingPreference;

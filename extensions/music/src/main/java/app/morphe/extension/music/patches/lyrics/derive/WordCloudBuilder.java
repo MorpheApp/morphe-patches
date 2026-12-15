@@ -25,8 +25,6 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsEmbeddingIndex;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilter;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.romanizers.CjkWordGroups;
-import app.morphe.extension.music.patches.lyrics.romanizers.JapaneseDictionaryStore;
-import app.morphe.extension.music.patches.lyrics.romanizers.KuromojiDictStore;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -47,16 +45,6 @@ public final class WordCloudBuilder {
     private static final float[] SIZE_LADDER = {11f, 13f, 15.5f, 18f, 22f};
 
     private WordCloudBuilder() {
-    }
-
-    /** Whether a local CJK dictionary is ready (no download triggered). */
-    public static boolean hasLocalDictionary() {
-        try {
-            return KuromojiDictStore.isReady() || JapaneseDictionaryStore.isReady();
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Word cloud dictionary check failed", ex);
-            return false;
-        }
     }
 
     /** Prefers the local CJK dictionary, then locale-aware ICU/JDK word breaks. */

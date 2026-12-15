@@ -94,7 +94,6 @@ final class LyricsShareDialog {
     private static final int PREVIEW_WIDTH_PX = 900;
     /** The card shows at most five hashtags; the full weighted list still feeds the word cloud. */
     static final int MAX_CARD_KEYWORDS = 5;
-    private static final int SEGMENT_TRACK_COLOR = 0xFF222229;
     private static final String ICON_ROMAJI = "morphe_yt_romanize";
     private static final String ICON_TRANSLATE = "yt_outline_experimental_translate_vd_theme_24";
     private static final String ICON_BG = "morphe_share_bg_tag";

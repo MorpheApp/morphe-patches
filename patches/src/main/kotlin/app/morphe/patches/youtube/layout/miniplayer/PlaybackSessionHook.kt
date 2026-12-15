@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.p0Register
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.hookUserMiniplayerDismissal
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.installPlaybackSessionPlaylistReader
 import app.morphe.patches.youtube.layout.captions.CaptionTrackIsDisableOptionFingerprint

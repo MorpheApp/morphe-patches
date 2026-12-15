@@ -205,11 +205,6 @@ public final class AskFlyoutMenuPatch {
     private AskFlyoutMenuPatch() {
     }
 
-    @SuppressWarnings("SameReturnValue")
-    public static boolean isPatchIncluded() {
-        return false; // Modified during patching.
-    }
-
     /**
      * Injection point.
      * Called before the app executes the command of a tapped button.

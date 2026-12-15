@@ -34,7 +34,6 @@ public final class AnthropicNativeClient {
 
     public static final String LABEL = "Anthropic Claude native";
     public static final String DEFAULT_BASE_URL = "https://api.anthropic.com/v1";
-    public static final String DEFAULT_MODEL = "claude-sonnet-4-5";
     public static final String ANTHROPIC_VERSION = "2023-06-01";
     public static final String[] REASONING_EFFORTS = {"off", "low", "medium", "high", "xhigh"};
 

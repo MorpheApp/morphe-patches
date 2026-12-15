@@ -17,7 +17,6 @@ import android.content.ContentValues;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
-import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 
 import androidx.annotation.NonNull;
@@ -297,17 +296,5 @@ public final class DownloadAllFromGalleryPatch {
 
     private static boolean isInMediaStore(Uri uri) {
         return MediaStore.AUTHORITY.equals(uri.getAuthority());
-    }
-
-    private static void deleteItem(ContentResolver resolver, Uri itemUri) {
-        try {
-            if (isInMediaStore(itemUri)) {
-                resolver.delete(itemUri, null, null);
-            } else {
-                DocumentsContract.deleteDocument(resolver, itemUri);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "Could not delete unfinished file: " + itemUri, ex);
-        }
     }
 }

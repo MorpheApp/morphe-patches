@@ -12,23 +12,11 @@ public class ResponseData {
         return type;
     }
 
-    public void setType(String type) {
-        this.type = type;
-    }
-
     public String getError() {
         return error;
     }
 
-    public void setError(String error) {
-        this.error = error;
-    }
-
     public Map<String, String> getData() {
         return data;
-    }
-
-    public void setData(Map<String, String> data) {
-        this.data = data;
     }
 }

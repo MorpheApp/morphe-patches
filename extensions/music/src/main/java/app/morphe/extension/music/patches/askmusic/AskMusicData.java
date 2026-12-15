@@ -23,7 +23,6 @@ final class AskMusicData {
 
     static final String MODE_CHAT = "chat";
     static final String MODE_CLARIFY = "clarify";
-    static final String MODE_SINGLE_TRACK = "single_track";
     static final String MODE_PLAYLIST = "playlist";
 
     private AskMusicData() {

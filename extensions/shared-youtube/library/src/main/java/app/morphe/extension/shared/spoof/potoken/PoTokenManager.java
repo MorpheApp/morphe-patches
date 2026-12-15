@@ -33,10 +33,6 @@ public final class PoTokenManager {
     private PoTokenManager() {
     }
 
-    public static void reset() {
-        poTokenResults.clear();
-    }
-
     /**
      * @param visitorId The visitor id the request is sent with.
      */
