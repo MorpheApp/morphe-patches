@@ -14,8 +14,6 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.text.Layout;
@@ -57,6 +55,7 @@ import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.translation.TextTranslator;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
@@ -478,7 +477,7 @@ public final class PostTranslatePatch {
      * Each paint unit has one, so it is found again in {@link #translatedDrawables}.
      * Used only on the main thread.
      */
-    private static final class RenderNextTextDrawable extends Drawable implements TextDrawableInterface {
+    private static final class RenderNextTextDrawable extends TranslucentDrawable implements TextDrawableInterface {
         /** Paint units -> their drawable. */
         private static final Map<Object, RenderNextTextDrawable> drawables = new WeakHashMap<>();
 
@@ -542,19 +541,6 @@ public final class PostTranslatePatch {
          */
         @Override
         public void draw(@NonNull Canvas canvas) {
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 

@@ -9,10 +9,8 @@ package app.morphe.extension.youtube.ambientlight;
 
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
@@ -39,6 +37,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 
 /**
  * Makes the watch page transparent, so the light surface underneath the window shows through.
@@ -1103,7 +1102,7 @@ final class SeeThroughPage {
      * page changes. The backdrop of the page has it over what it draws. The views of a panel
      * have it in place of their backgrounds, also those of the panel of the player.
      */
-    private static final class LightDrawable extends Drawable {
+    private static final class LightDrawable extends TranslucentDrawable {
         private final View view;
         private final boolean inPanel;
         private final int[] location = new int[2];
@@ -1155,20 +1154,6 @@ final class SeeThroughPage {
             if (!AmbientLightController.drawWindowLight(canvas, view, true, alpha, covered, inPanel, false)) {
                 canvas.drawColor(0, PorterDuff.Mode.CLEAR);
             }
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

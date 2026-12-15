@@ -8,14 +8,13 @@
 package app.morphe.extension.youtube.series;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
-import android.graphics.drawable.Drawable;
+
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 
 /** Density-independent toolbar glyphs, with the host foreground color. */
-final class UiIcon extends Drawable {
+final class UiIcon extends TranslucentDrawable {
     static final int MORE = 0,
             ADD = 1,
             BACK = 2,
@@ -73,18 +72,6 @@ final class UiIcon extends Drawable {
             canvas.drawLine(5, 12, 12, 19, p);
         }
         canvas.restore();
-    }
-
-    @Override
-    public void setAlpha(int alpha) {}
-
-    @Override
-    public void setColorFilter(ColorFilter filter) {}
-
-    @Deprecated
-    @Override
-    public int getOpacity() {
-        return PixelFormat.TRANSLUCENT;
     }
 
     @Override

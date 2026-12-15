@@ -18,9 +18,7 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
@@ -70,6 +68,7 @@ import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
@@ -1404,7 +1403,7 @@ public final class PostImageDownloadPatch {
     /**
      * Download icon of the app, drawn like the other buttons of the post.
      */
-    private static final class DownloadButton extends Drawable {
+    private static final class DownloadButton extends TranslucentDrawable {
         private final Paint pressedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private boolean pressed;
         private int color = Color.WHITE;
@@ -1437,20 +1436,6 @@ public final class PostImageDownloadPatch {
                 icon.setBounds(left, top, left + iconSize, top + iconSize);
                 icon.draw(canvas);
             }
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 

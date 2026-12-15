@@ -10,14 +10,11 @@ package app.morphe.extension.shared.patches.glassmenus;
 import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RecordingCanvas;
 import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.SystemClock;
 import android.view.View;
@@ -30,6 +27,7 @@ import androidx.annotation.RequiresApi;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 
 /**
@@ -39,7 +37,7 @@ import app.morphe.extension.shared.ui.glass.GlassBackdrop;
  * Videos and other windows are not part of it.
  */
 @RequiresApi(Build.VERSION_CODES.S)
-final class AppBackdropDrawable extends Drawable {
+final class AppBackdropDrawable extends TranslucentDrawable {
 
     /**
      * How long the window dimming takes to fade in.
@@ -157,19 +155,5 @@ final class AppBackdropDrawable extends Drawable {
         final float fade = Math.min(1, (SystemClock.uptimeMillis() - shownTime) / (float) DIM_FADE_MS);
         if (fade < 1) menu.postInvalidateOnAnimation();
         return params.dimAmount * fade;
-    }
-
-    @Override
-    public void setAlpha(int alpha) {
-    }
-
-    @Override
-    public void setColorFilter(@Nullable ColorFilter colorFilter) {
-    }
-
-    @Deprecated
-    @Override
-    public int getOpacity() {
-        return PixelFormat.TRANSLUCENT;
     }
 }

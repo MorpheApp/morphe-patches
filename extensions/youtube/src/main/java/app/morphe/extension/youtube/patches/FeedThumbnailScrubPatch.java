@@ -12,17 +12,14 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.BitmapRegionDecoder;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.support.v7.widget.RecyclerView;
 import android.text.TextPaint;
 import android.text.TextUtils;
@@ -53,6 +50,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.Chapter;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.FrameLocation;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.SpecResult;
@@ -990,7 +988,7 @@ public final class FeedThumbnailScrubPatch {
     /**
      * Lightweight Canvas overlay drawn over the card's thumbnail during active scrubbing.
      */
-    private static final class ScrubOverlayDrawable extends Drawable {
+    private static final class ScrubOverlayDrawable extends TranslucentDrawable {
         private final Paint bitmapPaint = new Paint(
                 Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG | Paint.ANTI_ALIAS_FLAG);
         private final Paint topScrimPaint = new Paint();
@@ -1370,20 +1368,6 @@ public final class FeedThumbnailScrubPatch {
             }
             trackBgPaint.setStrokeWidth(trackStrokePx);
             progressPaint.setStrokeWidth(trackStrokePx);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

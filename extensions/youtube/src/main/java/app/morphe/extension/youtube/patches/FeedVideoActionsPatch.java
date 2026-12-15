@@ -9,9 +9,7 @@
 package app.morphe.extension.youtube.patches;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
@@ -59,6 +57,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.innertube.PlaylistEdit;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
@@ -356,7 +355,7 @@ public final class FeedVideoActionsPatch {
     }
 
     /** Owns the thumbnail overlay and places its buttons in local coordinates. */
-    private static final class ThumbnailButtonContainer extends Drawable
+    private static final class ThumbnailButtonContainer extends TranslucentDrawable
             implements Drawable.Callback, View.OnAttachStateChangeListener {
         final ThumbnailButton watchLater = new ThumbnailButton(false);
         final ThumbnailButton queueButton = new ThumbnailButton(true);
@@ -539,20 +538,6 @@ public final class FeedVideoActionsPatch {
         }
 
         @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
-        }
-
-        @Override
         public void invalidateDrawable(@NonNull Drawable who) {
             invalidateSelf();
         }
@@ -571,7 +556,7 @@ public final class FeedVideoActionsPatch {
          * Round dark button with an icon of the app, like on the desktop site: the queue icon,
          * or the clock icon of Watch later, which is a check mark if the video is in Watch later.
          */
-        private final class ThumbnailButton extends Drawable {
+        private final class ThumbnailButton extends TranslucentDrawable {
             private final Paint backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             private final GlassThumbnailBadgesPatch.Glass glass = new GlassThumbnailBadgesPatch.Glass();
             private final float[] glassRadii = new float[8];
@@ -629,20 +614,6 @@ public final class FeedVideoActionsPatch {
                     icon.setBounds(left, top, left + iconSize, top + iconSize);
                     icon.draw(canvas);
                 }
-            }
-
-            @Override
-            public void setAlpha(int alpha) {
-            }
-
-            @Override
-            public void setColorFilter(@Nullable ColorFilter colorFilter) {
-            }
-
-            @Deprecated
-            @Override
-            public int getOpacity() {
-                return PixelFormat.TRANSLUCENT;
             }
         }
     }

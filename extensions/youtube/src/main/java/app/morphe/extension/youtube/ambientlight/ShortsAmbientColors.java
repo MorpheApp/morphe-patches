@@ -52,6 +52,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.NavigationBar.NavigationButton;
@@ -806,7 +807,7 @@ public final class ShortsAmbientColors {
      * The fade the app draws over the top of the Short, which darkens the top bar, goes on over it,
      * as this overlay covers the part under the status bar.
      */
-    private static final class StatusBarLight extends Drawable {
+    private static final class StatusBarLight extends TranslucentDrawable {
         private final WeakReference<View> decorRef;
         private final Paint paint = new Paint(Paint.DITHER_FLAG);
         private final BarShaderCache shaders = new BarShaderCache();
@@ -925,20 +926,6 @@ public final class ShortsAmbientColors {
             return alpha;
         }
 
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
-        }
-
         private static int statusBarTopInset(@Nullable WindowInsets insets) {
             if (insets == null) return 0;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -954,7 +941,7 @@ public final class ShortsAmbientColors {
     }
 
     /** The glow over the black bars of the video. */
-    private static final class VideoBarsLight extends Drawable {
+    private static final class VideoBarsLight extends TranslucentDrawable {
         private final WeakReference<View> videoRef;
         private final Paint paint = new Paint(Paint.DITHER_FLAG);
         private final BarShaderCache shaders = new BarShaderCache();
@@ -974,20 +961,6 @@ public final class ShortsAmbientColors {
                     video.getRootView().getHeight(), location[1], location[1] + video.getHeight())) {
                 invalidateSelf();
             }
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 

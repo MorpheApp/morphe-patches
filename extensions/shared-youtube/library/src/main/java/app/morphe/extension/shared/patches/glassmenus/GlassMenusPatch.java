@@ -12,11 +12,9 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
@@ -71,6 +69,7 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 
 /**
  * Draws the menus of YouTube and YT Music as frosted glass: the bottom sheets (the menu of a video or a song,
@@ -1051,7 +1050,7 @@ public final class GlassMenusPatch {
     /**
      * A translucent tint of the app background with rounded corners and a light rim.
      */
-    private static final class GlassDrawable extends Drawable {
+    private static final class GlassDrawable extends TranslucentDrawable {
         private static final float RIM_WIDTH = Dim.dp(1);
 
         float radius;
@@ -1153,20 +1152,6 @@ public final class GlassMenusPatch {
                 outline.setRoundRect(bounds, radius);
             }
             outline.setAlpha(opacityPercent / 100f);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 

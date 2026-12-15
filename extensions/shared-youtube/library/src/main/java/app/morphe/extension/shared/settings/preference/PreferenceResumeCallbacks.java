@@ -9,20 +9,19 @@ package app.morphe.extension.shared.settings.preference;
 
 import android.app.Activity;
 import android.app.Application;
-import android.os.Bundle;
 import android.preference.Preference;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 /**
  * Runs an action when an activity of the app resumes while a preference is shown,
  * such as when the user comes back from installing another app.
  */
 @SuppressWarnings("deprecation")
-final class PreferenceResumeCallbacks implements Application.ActivityLifecycleCallbacks {
+final class PreferenceResumeCallbacks extends ActivityLifecycleAdapter {
 
     private final Preference preference;
     private final Runnable onResumed;
@@ -58,25 +57,5 @@ final class PreferenceResumeCallbacks implements Application.ActivityLifecycleCa
         if (activity == preference.getContext()) {
             activity.getApplication().unregisterActivityLifecycleCallbacks(this);
         }
-    }
-
-    @Override
-    public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle bundle) {
-    }
-
-    @Override
-    public void onActivityStarted(@NonNull Activity activity) {
-    }
-
-    @Override
-    public void onActivityPaused(@NonNull Activity activity) {
-    }
-
-    @Override
-    public void onActivityStopped(@NonNull Activity activity) {
-    }
-
-    @Override
-    public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle bundle) {
     }
 }

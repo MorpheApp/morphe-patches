@@ -57,6 +57,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -1843,7 +1844,7 @@ public final class PageAmbientColors {
             restoreRenderNextViews();
         }
 
-        private final class StatusBarCover extends Drawable {
+        private final class StatusBarCover extends TranslucentDrawable {
             @Override
             public void draw(@NonNull Canvas canvas) {
                 View root = rootRef.get();
@@ -1857,20 +1858,6 @@ public final class PageAmbientColors {
                 canvas.restore();
                 root.getLocationInWindow(location);
                 drawGlow(canvas, bounds, location[0], location[1], false);
-            }
-
-            @Override
-            public void setAlpha(int alpha) {
-            }
-
-            @Override
-            public void setColorFilter(@Nullable ColorFilter colorFilter) {
-            }
-
-            @Deprecated
-            @Override
-            public int getOpacity() {
-                return PixelFormat.TRANSLUCENT;
             }
         }
 
@@ -2533,7 +2520,7 @@ public final class PageAmbientColors {
      * of an image below the thumbnail and takes it away towards the bottom, and takes away all
      * of an image behind the metadata.
      */
-    private static final class ThumbnailBlurFade extends Drawable {
+    private static final class ThumbnailBlurFade extends TranslucentDrawable {
         private final WeakReference<View> viewRef;
         private final Paint paint = new Paint();
         private int kind;
@@ -2579,20 +2566,6 @@ public final class PageAmbientColors {
                         new float[]{0f, BLUR_FADE_START, 1f}, Shader.TileMode.CLAMP));
             }
             canvas.drawRect(bounds, paint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 

@@ -10,9 +10,7 @@ package app.morphe.extension.music.patches;
 
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.ColorDrawable;
@@ -43,6 +41,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
@@ -391,7 +390,6 @@ public final class MusicGlassNavigationBar {
         return color == null ? 0 : color;
     }
 
-
     /**
      * Injection point.
      * <p>
@@ -603,7 +601,7 @@ public final class MusicGlassNavigationBar {
      * Shades the bottom of a view, as dark as the end of the shade the layer of the title and the buttons
      * of a video of Samples draws over the video.
      */
-    private static final class BottomShadeDrawable extends Drawable {
+    private static final class BottomShadeDrawable extends TranslucentDrawable {
         private static final int SHADE_COLOR = 0x66000000;
 
         private final Paint paint = new Paint();
@@ -626,20 +624,6 @@ public final class MusicGlassNavigationBar {
             if (height <= 0) return;
             Rect bounds = getBounds();
             canvas.drawRect(bounds.left, bounds.bottom - height, bounds.right, bounds.bottom, paint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 

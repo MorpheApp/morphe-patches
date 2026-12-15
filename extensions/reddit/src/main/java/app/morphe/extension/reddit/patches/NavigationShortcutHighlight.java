@@ -8,8 +8,6 @@
 package app.morphe.extension.reddit.patches;
 
 import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -23,6 +21,7 @@ import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 /**
  * Selects the button of a navigation bar shortcut while the page it opened is shown.
@@ -59,7 +58,7 @@ public final class NavigationShortcutHighlight {
         }
     }
 
-    private static final class ResumedActivityTracker implements Application.ActivityLifecycleCallbacks {
+    private static final class ResumedActivityTracker extends ActivityLifecycleAdapter {
         @Override
         public void onActivityResumed(@NonNull Activity activity) {
             try {
@@ -68,30 +67,6 @@ public final class NavigationShortcutHighlight {
             } catch (Exception ex) {
                 Logger.printException(() -> "onActivityResumed failure", ex);
             }
-        }
-
-        @Override
-        public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {
-        }
-
-        @Override
-        public void onActivityStarted(@NonNull Activity activity) {
-        }
-
-        @Override
-        public void onActivityPaused(@NonNull Activity activity) {
-        }
-
-        @Override
-        public void onActivityStopped(@NonNull Activity activity) {
-        }
-
-        @Override
-        public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {
-        }
-
-        @Override
-        public void onActivityDestroyed(@NonNull Activity activity) {
         }
     }
 

@@ -9,14 +9,11 @@ package app.morphe.extension.music.patches;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.support.v7.widget.RecyclerView;
 import android.util.AttributeSet;
 import android.util.TypedValue;
@@ -33,6 +30,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewDirection;
 
 /**
@@ -154,7 +152,7 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
         }
     }
 
-    private static final class CountDrawable extends Drawable {
+    private static final class CountDrawable extends TranslucentDrawable {
 
         private static final float TEXT_SIZE_SP = 14;
         private static final Typeface TYPEFACE = Typeface.create("sans-serif-medium", Typeface.NORMAL);
@@ -379,19 +377,6 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
             textPaint.setColor(foreground);
             Paint.FontMetrics metrics = textPaint.getFontMetrics();
             canvas.drawText(drawnText, textLeft, centerY - (metrics.ascent + metrics.descent) / 2, textPaint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

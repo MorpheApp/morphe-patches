@@ -37,6 +37,7 @@ import app.morphe.extension.shared.oauth2.requests.OAuth2Requester;
 import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 @SuppressWarnings({"unused", "deprecation"})
 public abstract class OAuth2Preference extends Preference implements Preference.OnPreferenceClickListener {
@@ -78,8 +79,7 @@ public abstract class OAuth2Preference extends Preference implements Preference.
      * Callback when the app is resumed. Used to automatically finish the client side sign in process.
      */
     private final Application.ActivityLifecycleCallbacks ACTIVITY_LIFECYCLE_CALLBACKS
-            = new Application.ActivityLifecycleCallbacks() {
-
+            = new ActivityLifecycleAdapter() {
         public void onActivityResumed(@NonNull Activity activity) {
             // Check for auth approval when the app resumes.
             // This could be done in the background on a timer, but the Google update interval is
@@ -111,13 +111,6 @@ public abstract class OAuth2Preference extends Preference implements Preference.
                 }
             }
         }
-
-        public void onActivityCreated(@NonNull Activity a, @Nullable Bundle b) {}
-        public void onActivityStarted(@NonNull Activity a) {}
-        public void onActivityPaused(@NonNull Activity a) {}
-        public void onActivityStopped(@NonNull Activity a) {}
-        public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle b) {}
-        public void onActivityDestroyed(@NonNull Activity a) {}
     };
 
     private void unregisterApplicationOnResumeCallback() {
