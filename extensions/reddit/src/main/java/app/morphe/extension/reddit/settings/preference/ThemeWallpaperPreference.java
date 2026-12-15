@@ -10,7 +10,6 @@ package app.morphe.extension.reddit.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 
@@ -20,8 +19,8 @@ import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 
 /**
  * Sets the theme background and accent settings to Material You colors from the wallpaper.
@@ -31,8 +30,7 @@ public final class ThemeWallpaperPreference extends Preference {
 
     private static final String KEY = "morphe_theme_wallpaper";
 
-    private final SharedPreferences.OnSharedPreferenceChangeListener listener =
-            (sharedPreferences, key) -> updateSummary();
+    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateSummary);
 
     public ThemeWallpaperPreference(Context context) {
         super(context);
@@ -46,13 +44,13 @@ public final class ThemeWallpaperPreference extends Preference {
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);
         updateSummary();
-        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(listener);
+        listener.register();
     }
 
     @Override
     protected void onPrepareForRemoval() {
         super.onPrepareForRemoval();
-        Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener);
+        listener.unregister();
     }
 
     @Override

@@ -10,7 +10,6 @@ package app.morphe.extension.reddit.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 
@@ -33,6 +32,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
+import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 
 /**
  * Sets the glass navigation bar settings and {@link Settings#HIGH_CONTRAST_NAVIGATION_BUTTONS}
@@ -209,8 +209,7 @@ public final class GlassNavigationBarPresetPreference extends Preference {
     private final CharSequence[] entries = ResourceUtils.getStringArray(KEY + "_entries");
     private final CharSequence[] entryValues = ResourceUtils.getStringArray(KEY + "_entry_values");
 
-    private final SharedPreferences.OnSharedPreferenceChangeListener listener =
-            (sharedPreferences, key) -> updateSummary();
+    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateSummary);
 
     public GlassNavigationBarPresetPreference(Context context) {
         super(context);
@@ -224,13 +223,13 @@ public final class GlassNavigationBarPresetPreference extends Preference {
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);
         updateSummary();
-        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(listener);
+        listener.register();
     }
 
     @Override
     protected void onPrepareForRemoval() {
         super.onPrepareForRemoval();
-        Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener);
+        listener.unregister();
     }
 
     @Override
