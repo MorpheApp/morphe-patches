@@ -22,12 +22,15 @@ import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.util.fiveRegisters
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/SmartLoudnessPatch;"
 private const val MENU_EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/SmartLoudnessMenuPatch;"
+private const val SOUND_FX_EXTENSION_CLASS =
+    "Lapp/morphe/extension/music/patches/SoundFxEngine;"
 private const val PLAYER_ACCESS_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/SmartLoudnessPatch$PlayerAccess;"
 private const val RENDERER_ACCESS_INTERFACE =
@@ -197,6 +200,22 @@ val smartLoudnessPatch = patch(
                     call.index,
                     "invoke-static { v$register }, " +
                             "$EXTENSION_CLASS->$methodName($AUDIO_TRACK)V"
+                )
+            }
+        }
+
+        // endregion
+
+        // region Sound Studio PCM DSP (EQ, Bass, Reverb, Drive, 8D).
+
+        AudioSinkWriteSoundFxFingerprint.let {
+            val match = it.instructionMatches.first()
+            if (match.methodReference.definingClass == AUDIO_TRACK) {
+                val index = match.index
+                it.method.replaceInstruction(
+                    index,
+                    "invoke-static { ${it.method.fiveRegisters(index)} }, " +
+                            "$SOUND_FX_EXTENSION_CLASS->writeAudio(${AUDIO_TRACK}Ljava/nio/ByteBuffer;II)I"
                 )
             }
         }
