@@ -172,6 +172,12 @@ public final class HideStatusBarPatch {
     private static int lastStatusBarBackgroundHeight = -1;
 
     /**
+     * Last system window insets logged, see {@link #setSystemWindowInsetTop(Rect, View)}.
+     */
+    @Nullable
+    private static volatile String lastInsetTopLog;
+
+    /**
      * Last top inset logged as kept within the status bar over the window, see {@link #limitInsetTop(Rect, String)}.
      */
     @Nullable
@@ -723,12 +729,32 @@ public final class HideStatusBarPatch {
         try {
             View decorView = view.getRootView();
             WindowInsets insets = decorView.getRootWindowInsets();
-            if (insets == null || isStatusBarVisible(decorView)) {
+            if (insets == null) {
                 return;
             }
 
-            systemWindowInsets.top = watchingVideo && !AVOID_CUTOUT
-                    ? 0 : getDisplayCutoutInsetTop(insets);
+            final int insetTop = systemWindowInsets.top;
+            final boolean statusBarVisible = isStatusBarVisible(decorView);
+            if (!statusBarVisible) {
+                systemWindowInsets.top = watchingVideo && !AVOID_CUTOUT
+                        ? 0 : getDisplayCutoutInsetTop(insets);
+            }
+
+            // The player overlays in fullscreen can also make room for the top of the mandatory gesture insets
+            // and of the stable insets, which keep the height of the hidden status bar on some devices
+            // (https://github.com/MorpheApp/morphe-patches/issues/6508).
+            final String insetTopLog = "System window inset top: " + insetTop + " -> " + systemWindowInsets.top
+                    + ", status bar visible: " + statusBarVisible + ", watching: " + watchingVideo
+                    + ", player type: " + PlayerType.getCurrent()
+                    + ", display cutout top: " + getDisplayCutoutInsetTop(insets)
+                    + (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+                    ? ", mandatory gesture insets: " + insets.getMandatorySystemGestureInsets()
+                    + ", stable insets: " + insets.getStableInsets()
+                    : ", stable inset top: " + insets.getStableInsetTop());
+            if (!insetTopLog.equals(lastInsetTopLog)) {
+                lastInsetTopLog = insetTopLog;
+                Logger.printDebug(() -> insetTopLog);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "setSystemWindowInsetTop failure", ex);
         }
