@@ -21,8 +21,9 @@ import app.morphe.extension.shared.settings.preference.CustomDialogListPreferenc
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch;
-import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle;
-import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility;
+import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings({"unused", "deprecation"})
@@ -57,8 +58,7 @@ public final class CaptionVisibilityPreference extends CustomDialogListPreferenc
             hint.setPadding(0, Dim.dp8, 0, Dim.dp8);
             content.addView(hint, content.indexOfChild(list), new LinearLayout.LayoutParams(-1, -2));
         }
-        dialog.setOnDismissListener(ignored -> clearHighlightedEntriesForDialog());
-        dialog.show();
+        CaptionDialogs.show(dialog, this::clearHighlightedEntriesForDialog);
     }
 
     @Override

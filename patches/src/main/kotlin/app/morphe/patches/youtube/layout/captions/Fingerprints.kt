@@ -737,13 +737,14 @@ internal object PlayerOverlayStateToStringFingerprint : Fingerprint(
  */
 internal object PlayerOverlayVisibilityFingerprint : Fingerprint(
     filters = listOf(
-        methodCall(definingClass = { PlayerOverlayStateToStringFingerprint.originalClassDef }, name = "<init>"),
+        methodCall(opcode = Opcode.INVOKE_DIRECT, definingClass = { PlayerOverlayStateToStringFingerprint.originalClassDef }, name = "<init>"),
         methodCall(
             opcode = Opcode.INVOKE_INTERFACE,
             parameters = { listOf(PlayerOverlayStateToStringFingerprint.originalClassDef) },
             returnType = "Z",
             location = MatchAfterImmediately()
-        )
+        ),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
     )
 )
 
@@ -1693,32 +1694,6 @@ internal fun getSabrFormatCopyFingerprint(formatField: FieldReference, builderFi
     filters = listOf(
         fieldAccess(reference = formatField, opcode = Opcode.IGET_OBJECT),
         fieldAccess(reference = builderField, opcode = Opcode.IPUT_OBJECT, location = MatchAfterImmediately()),
-    )
-) {}
-
-/**
- * Attaches an overlay view if the player type gate allows the overlay. YouTube 21.28 to 21.40.
- */
-internal fun getOverlayAttachFingerprint(legacyGate: Method, indexed: Boolean) = object : Fingerprint(
-    definingClass = legacyGate.definingClass,
-    returnType = if (indexed) "I" else "V",
-    parameters = if (indexed) {
-        listOf(legacyGate.parameterTypes.single().toString(), "Landroid/view/View;", "Landroid/view/View;", "I")
-    } else {
-        listOf(legacyGate.parameterTypes.single().toString(), "Landroid/view/View;")
-    },
-    filters = listOf(
-        methodCall(reference = legacyGate),
-        methodCall(name = "removeView", parameters = listOf("Landroid/view/View;")),
-        if (indexed) {
-            methodCall(name = "addView", parameters = listOf("Landroid/view/View;", "I",
-                $$"Landroid/view/ViewGroup$LayoutParams;"
-            ))
-        } else {
-            methodCall(name = "addView", parameters = listOf("Landroid/view/View;",
-                $$"Landroid/view/ViewGroup$LayoutParams;"
-            ))
-        }
     )
 ) {}
 

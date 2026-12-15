@@ -120,7 +120,7 @@ final class TranslatedPublisherPenPolicy {
         try {
             return Integer.parseInt(element.getAttribute(attribute));
         } catch (NumberFormatException ex) {
-            Logger.printDebug(() -> "Invalid number: " + attribute + "", ex);
+            Logger.printDebug(() -> "Invalid numeric publisher pen attribute: " + attribute);
             return -1;
         }
     }

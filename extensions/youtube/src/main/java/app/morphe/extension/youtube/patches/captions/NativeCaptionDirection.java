@@ -72,8 +72,8 @@ public final class NativeCaptionDirection {
     private static final class Limit {
         final Mode mode;
         final int height;
-        private SpannedString measuredText;
-        private TextPaint measuredPaint;
+        @Nullable private SpannedString measuredText;
+        @Nullable private TextPaint measuredPaint;
         private int measuredWidth;
 
         Limit(Mode mode, int height) {
@@ -86,7 +86,7 @@ public final class NativeCaptionDirection {
             // Cache only the number; fill and stroke layouts keep their own paints.
             boolean cache = Build.VERSION.SDK_INT >= 28;
             if (cache && measuredText != null && measuredText.equals(text)
-                    && StableCaptionBlocks.sameMetrics(measuredPaint, paint)) return measuredWidth;
+                    && CaptionTextLayout.sameMetrics(measuredPaint, paint)) return measuredWidth;
             Plan plan = measure(text, paint, Integer.MAX_VALUE, this);
             int width = plan == null ? 0 : plan.width;
             if (cache) {
@@ -154,7 +154,7 @@ public final class NativeCaptionDirection {
                 || !matchesSplitRows(source, full) || !matchesSplitRows(shown, visible)
                 || !nativeStylesSupported(source, false) || !nativeStylesSupported(shown, false)) return;
         Mode mode = new Mode(direction, style.alignment(), new WeakReference<>(window));
-        Object protection = PublisherCaptionPolicy.protects(boundCue) ? PublisherCaptionPolicy.ProtectedLine.INSTANCE : null;
+        Object protection = NativeCaptionFormatting.protects(boundCue) ? PublisherCaptionPolicy.ProtectedLine.INSTANCE : null;
         multiRows.put(window, new MultiRow(visible, full, new ArrayList<>(visible), new ArrayList<>(full),
                 NativeCaptionFormatting.markedText(shown, style, mode, protection),
                 NativeCaptionFormatting.markedText(source, style, mode, protection)));
@@ -176,7 +176,7 @@ public final class NativeCaptionDirection {
             MultiRow state = multiRows.get(view);
             if (state == null) return;
             state.restore();
-            if (CaptionViewportPatch.isCompactCaptionViewport()
+            if (CaptionVideoGeometry.isCompactCaptionViewport()
                     || !state.visible.equals(state.nativeVisible) || !state.full.equals(state.nativeFull)
                     || !(view.getParent() instanceof View viewport) || viewportHeight(viewport) <= 0) return;
             state.visible.clear();
@@ -267,9 +267,7 @@ public final class NativeCaptionDirection {
         if (hasSpan(spans, LineBackgroundSpan.class)
                 || hasSpan(spans, BackgroundColorSpan.class)) return false;
         for (ReplacementSpan span : spans.getSpans(0, length, ReplacementSpan.class)) {
-            if (!(span instanceof NativeCaptionRuby.RubySpan
-                    || span instanceof NativeCaptionFormatting.RichOutline
-                    || span instanceof NativeCaptionFormatting.LegacyOutline)) return false;
+            if (!(span instanceof CaptionAppearanceStyle.OutlineSafe)) return false;
         }
         if (prepared) {
             for (NativeCaptionRuby.Part part : spans.getSpans(0, length, NativeCaptionRuby.Part.class)) {
@@ -300,7 +298,7 @@ public final class NativeCaptionDirection {
     static CharSequence withViewportLimit(View row, CharSequence text) {
         if (!(text instanceof Spanned spans) || !hasSpan(spans, Mode.class)) return text;
         Mode[] modes = spans.getSpans(0, text.length(), Mode.class);
-        if (modes.length != 1 || CaptionViewportPatch.isCompactCaptionViewport()) return text;
+        if (modes.length != 1 || CaptionVideoGeometry.isCompactCaptionViewport()) return text;
         View window = modes[0].window.get();
         if (!(window instanceof NativeCaptionFormatting.Window)
                 || !(window.getParent() instanceof View viewport)) return text;
@@ -323,9 +321,7 @@ public final class NativeCaptionDirection {
         float nativeWidth = Layout.getDesiredWidth(text, paint);
         try {
             if (!(text instanceof Spanned spans) || !hasSpan(spans, Limit.class)
-                    || (!hasSpan(spans, NativeCaptionRuby.RubySpan.class)
-                        && !hasSpan(spans, NativeCaptionFormatting.RichOutline.class)
-                        && !hasSpan(spans, NativeCaptionFormatting.LegacyOutline.class)
+                    || (!hasSpan(spans, CaptionAppearanceStyle.OutlineSafe.class)
                         && text.toString().indexOf('\n') < 0)
                     || !nativeStylesSupported(text, true)) return nativeWidth;
             Limit[] limits = spans.getSpans(0, text.length(), Limit.class);
@@ -347,7 +343,6 @@ public final class NativeCaptionDirection {
         List<Unit> result = new ArrayList<>();
         int group = 0;
         for (int start = 0; start < text.length();) {
-            if (result.size() == MAX_UNITS) return null;
             Unit range = group < groups.size() ? groups.get(group) : null;
             int end;
             if (range != null && range.start <= start) {
@@ -355,6 +350,7 @@ public final class NativeCaptionDirection {
                         || !graphemes.isBoundary(range.end)
                         || (range.packed && !asciiAlphanumeric(text, start, range.end))) return null;
                 end = range.end;
+                if (result.size() == MAX_UNITS) return null;
                 result.add(range);
                 group++;
             } else {
@@ -374,6 +370,7 @@ public final class NativeCaptionDirection {
                             && type != Character.ENCLOSING_MARK) return null;
                     i += Character.charCount(mark);
                 }
+                if (result.size() == MAX_UNITS) return null;
                 result.add(new Unit(start, end, false));
             }
             start = end;
@@ -541,6 +538,7 @@ public final class NativeCaptionDirection {
         return plan(columns, width, limit.mode);
     }
 
+    @Nullable
     private static Plan plan(List<Column> columns, int width, Mode mode) {
         int columnWidth = 0, height = 0;
         for (Column column : columns) {
@@ -615,8 +613,7 @@ public final class NativeCaptionDirection {
     private static Column rubyColumn(CharSequence text, TextPaint paint, int em) {
         if (text instanceof Spanned spans) {
             for (ReplacementSpan span : spans.getSpans(0, text.length(), ReplacementSpan.class)) {
-                if (!(span instanceof NativeCaptionFormatting.RichOutline
-                        || span instanceof NativeCaptionFormatting.LegacyOutline)) return null;
+                if (!(span instanceof CaptionAppearanceStyle.OutlineSpan)) return null;
             }
         }
         List<Unit> units = groupedUnits(text.toString(), List.of());

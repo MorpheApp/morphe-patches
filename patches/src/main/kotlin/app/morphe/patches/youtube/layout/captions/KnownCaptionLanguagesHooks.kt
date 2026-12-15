@@ -96,8 +96,21 @@ internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): Strin
                 parameters = listOf(trackType, "L", "I", "Ljava/lang/String;"),
                 location = MatchAfterImmediately()),
         ),
-    ).instructionMatches
-    val nonceGetter = eventCreator.first().methodReference
+    )
+    val nonceGetter = eventCreator.instructionMatches.first().methodReference
+    // Watch and Reel use the same manager for automatic mute/unmute (reason 4).
+    // Reject before the native manager persists a choice or replaces the selected track.
+    eventCreator.method.apply {
+        check(p0Register in 1..12 && returnType == "V") { "Unsupported caption selection entry" }
+        addInstructions(0, """
+            invoke-static { p0, p3 }, $AUTO_CAPTIONS->ignoreMuteSelection(${DISPATCHER}I)Z
+            move-result v0
+            if-eqz v0, :native
+            return-void
+            :native
+            nop
+        """)
+    }
     mutableClassDefBy(eventType).apply {
         addPatchInterface(EVENT, "patch_captionPlaybackNonce", eventNonce)
         addPatchInterface(EVENT, "patch_captionSelectionReason", eventReason)

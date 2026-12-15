@@ -10,7 +10,11 @@
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.literal
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.newInstance
+import app.morphe.patcher.opcode
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -26,11 +30,9 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutab
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
-import app.morphe.patches.shared.misc.litho.node.hookTreeNodeResult
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.flyout.FeedBottomSheetFlyoutFingerprint
-import app.morphe.patches.youtube.misc.litho.node.treeNodeElementHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.cloneMutable
@@ -60,7 +62,6 @@ private const val EXTENSION_VIEWPORT_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/CaptionViewportPatch;"
 private const val EXTENSION_VIEWPORT_POLICY =
     "Lapp/morphe/extension/youtube/patches/captions/CaptionViewportPolicy;"
-private const val WATCH_CAPTION_RELOCATION_FLAG = 45763355L
 private const val EXTENSION_OVERLAY_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/DualCaptionOverlay;"
 private const val EXTENSION_STATE_CLASS =
@@ -91,7 +92,6 @@ internal val stableCaptionBlocksPatch = patch(
         translatedCaptionPensPatch,
         captionTrackCapturePatch,
         captionWindowMeasurePatch,
-        treeNodeElementHookPatch,
     )
 
     execute {
@@ -123,7 +123,7 @@ internal val stableCaptionBlocksPatch = patch(
         }
 
         // Bilingual captions toggle of the Litho captions bottom sheet.
-        hookTreeNodeResult("$EXTENSION_MENU_CLASS->onCaptionSheet", isLazilyConvertedElement = false)
+        hookNativeCaptionSheet()
 
         FeedBottomSheetFlyoutFingerprint.method.apply {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
@@ -406,7 +406,16 @@ internal val stableCaptionBlocksPatch = patch(
                 """
                         invoke-static { p0, p1 }, $EXTENSION_VIEWPORT_CLASS->limitWindowWidth(Landroid/view/View;I)I
                         move-result p1
-                        invoke-static { p0, p1 }, $EXTENSION_CLASS->prepare(Landroid/view/View;I)V
+                        invoke-static { p0, p1 }, $EXTENSION_CLASS->prepare(Landroid/view/View;I)$EXTENSION_FRAME_CLASS
+                        move-result-object v0
+                        if-eqz v0, :measure
+                        # Complete automatic cues keep the first native measurement unless
+                        # the actual rows demonstrate a correctable wrapping problem.
+                        invoke-direct { p0, p1, p2 }, $nativeBody
+                        invoke-static { p0, p1, v0 }, $EXTENSION_CLASS->reflow(Landroid/view/View;I$EXTENSION_FRAME_CLASS)Z
+                        move-result v0
+                        if-eqz v0, :overlay
+                        :measure
                         invoke-direct { p0, p1, p2 }, $nativeBody
                         invoke-static { p0 }, $EXTENSION_CLASS->restoreAfterLayoutMismatch(Landroid/view/View;)Z
                         move-result v0
@@ -481,7 +490,7 @@ internal val stableCaptionBlocksPatch = patch(
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                 addInstructionsAtControlFlowLabel(
                     index,
-                    "invoke-static { p0 }, $EXTENSION_OVERLAY_CLASS->afterViewportLayout(Landroid/view/View;)V"
+                    "invoke-static { p0 }, Lapp/morphe/extension/youtube/patches/captions/CaptionPresentation;->afterViewportLayout(Landroid/view/View;)V"
                 )
             }
         }
@@ -556,6 +565,7 @@ internal val stableCaptionBlocksPatch = patch(
                 hookDarkTextCaptionPair(sampler)
 
                 methods.add(sampler.cloneMutable(name = "patch_getOriginalCaptions"))
+                hookScrubPreview(sampler)
 
                 sampler.addInstructions(
                     0,
@@ -572,6 +582,35 @@ internal val stableCaptionBlocksPatch = patch(
             }
         }
     }
+}
+
+/** Only the drag sample is posted to an executor. The other call builds cue ranges. */
+private fun hookScrubPreview(sampler: MethodReference) {
+    val preview = Fingerprint(
+        name = "run",
+        returnType = "V",
+        filters = listOf(
+            methodCall(smali = sampler.toString(), opcode = Opcode.INVOKE_VIRTUAL),
+            opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+            opcode(Opcode.NEW_INSTANCE, location = MatchAfterWithin(3)),
+            methodCall(name = "<init>", opcode = Opcode.INVOKE_DIRECT, location = MatchAfterWithin(3)),
+            methodCall("Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V",
+                location = MatchAfterWithin(5)),
+        ),
+    ).matchAll(1..1).single()
+    val steps = preview.instructionMatches
+    val sample = steps[0].instruction.registersUsed
+    // The host can wrap the Runnable before execution. Verify the input at its constructor.
+    val task = steps[2].getInstruction<OneRegisterInstruction>().registerA
+    val post = steps[3].instruction.registersUsed
+    check(sample.size == 3 && post.size >= 3 && post[0] == task &&
+            post[2] == steps[1].getInstruction<OneRegisterInstruction>().registerA &&
+            steps[3].methodReference.parameterTypes[1].toString() == "Ljava/lang/Object;") {
+        "Scrub task must receive the sampled cue list"
+    }
+    preview.method.replaceInstruction(steps[0].index,
+        "invoke-static { v${sample[0]}, v${sample[1]}, v${sample[2]} }, " +
+                "$EXTENSION_CLASS->preview(${EXTENSION_TIMELINE_INTERFACE}J)Ljava/util/List;")
 }
 
 /**
@@ -756,23 +795,32 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
         """)
     }
 
-    val watchClasses = Fingerprint(filters = listOf(literal(WATCH_CAPTION_RELOCATION_FLAG)))
-        .matchAllClasses()
-    val overrides = watchClasses.mapNotNull { owner ->
-        val override = owner.methods.singleOrNull {
-            it.name == nativePlacement.name &&
-                it.parameterTypes.map(CharSequence::toString) == nativePlacement.parameterTypes.map(CharSequence::toString) &&
-                it.returnType == "V" && it.implementation != null && it.p0Register > 0
-        } ?: return@mapNotNull null
-        val parent = owner.superclass ?: return@mapNotNull null
-        if (parent != nativePlacement.definingClass &&
-            classDefByOrNull(parent)?.superclass != nativePlacement.definingClass)
-            return@mapNotNull null
-        override
-    }
-    val watchOverride = overrides.singleOrNull()
-    watchOverride?.addInstructions(0, """
-        invoke-static { p2 }, $EXTENSION_POSITION_CLASS->preservePublisherAnchor(Ljava/lang/Object;)Z
+    // Watch caches per-window vertical positions. Match that override separately from the
+    // single-visible-cue rewrite. Experiment reads can live in unrelated configuration classes.
+    val placement = watchOverride(nativePlacement, Fingerprint(
+        name = nativePlacement.name,
+        returnType = "V",
+        parameters = nativePlacement.parameterTypes.map(CharSequence::toString),
+        filters = listOf(
+            methodCall("Landroid/util/SparseArray;->get(I)Ljava/lang/Object;"),
+            methodCall("$SUBTITLE_WINDOW_VIEW_CLASS->layout(IIII)V"),
+        ),
+    ))
+    val rewrite = watchOverride(basePresenter, Fingerprint(
+        name = basePresenter.name,
+        returnType = "V",
+        parameters = listOf("Ljava/util/List;"),
+        filters = listOf(
+            methodCall("Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"),
+            opcode(Opcode.ADD_INT_LIT8),
+            opcode(Opcode.IF_GT),
+            newInstance(nativePlacement.parameterTypes[1].toString()),
+            methodCall(name = basePresenter.name, parameters = listOf("Ljava/util/List;"),
+                opcode = Opcode.INVOKE_SUPER),
+        ),
+    ))
+    placement.addInstructions(0, """
+        invoke-static/range { p2 .. p2 }, $EXTENSION_POSITION_CLASS->preservePublisherAnchor(Ljava/lang/Object;)Z
         move-result v0
         if-eqz v0, :original
         invoke-super/range { p0 .. p6 }, $nativePlacement
@@ -780,22 +828,32 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
         :original
         nop
     """)
-    // 45763354 also recreates a single cue at the center, dropping its authored metadata.
-    // Leave that native behavior intact for ordinary captions, but retain publisher cues.
-    watchOverride?.let { placementOverride ->
-        mutableClassDefBy(placementOverride.definingClass).methods.singleOrNull {
-            it.name == basePresenter.name && it.parameterTypes == basePresenter.parameterTypes
-                    && it.returnType == "V" && it.p0Register > 0
-        }?.addInstructions(0, """
-            invoke-static { p1 }, $EXTENSION_POSITION_CLASS->preserveSinglePublisherPlacement(Ljava/util/List;)Z
-            move-result v0
-            if-eqz v0, :original
-            invoke-super { p0, p1 }, $basePresenter
-            return-void
-            :original
-            nop
-        """)
+    rewrite.addInstructions(0, """
+        invoke-static/range { p1 .. p1 }, $EXTENSION_POSITION_CLASS->preserveSinglePublisherPlacement(Ljava/util/List;)Z
+        move-result v0
+        if-eqz v0, :original
+        invoke-super/range { p0 .. p1 }, $basePresenter
+        return-void
+        :original
+        nop
+    """)
+}
+
+/** Do not silently drop publisher protection or skip an intervening override. */
+private fun watchOverride(base: MethodReference, contract: Fingerprint): MutableMethod {
+    val matches = contract.matchAll().filter {
+        val parent = it.classDef.superclass ?: return@filter false
+        parent == base.definingClass || classDefByOrNull(parent)?.let { intermediate ->
+            intermediate.superclass == base.definingClass && intermediate.methods.none { method ->
+                method.name == base.name && method.parameterTypes == base.parameterTypes
+            }
+        } == true
     }
+    val override = checkNotNull(matches.singleOrNull()) {
+        "Expected one Watch override of $base, found " + matches.size
+    }.method
+    check(override.p0Register > 0) { "Watch override needs a local register: $override" }
+    return override
 }
 
 /** The three same-typed lists must retain their constructor argument identity. */

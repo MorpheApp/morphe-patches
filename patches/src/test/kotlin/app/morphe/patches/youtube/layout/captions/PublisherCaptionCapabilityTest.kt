@@ -7,6 +7,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.util.p0Register
+import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assumptions.assumeTrue
@@ -64,8 +65,19 @@ class PublisherCaptionCapabilityTest {
         val fixture = patch {
             dependsOn(stableCaptionBlocksPatch)
             execute {
-                val history = Fingerprint(name = "patch_getDarkPairStarts").matchAll()
-                    .single { !it.classDef.type.startsWith("Lapp/morphe/extension/") }.classDef.type
+                val carriers = Fingerprint(name = "patch_getDarkPairStarts").matchAllOrNull().orEmpty()
+                    .filterNot { it.classDef.type.startsWith("Lapp/morphe/extension/") }
+                if (!is_21_15_or_greater) {
+                    assertTrue(carriers.isEmpty())
+                    val flag = Fingerprint(
+                        definingClass = "Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks;",
+                        name = "isPatchIncluded",
+                    ).method.implementation!!.instructions.first() as WideLiteralInstruction
+                    assertTrue(flag.wideLiteral == 0L)
+                    checked = true
+                    return@execute
+                }
+                val history = carriers.single().classDef.type
                 validateCaptionHistoryOperands(history)
                 val match = getCaptionTextHistoryConstructorFingerprint(history)
                 val call = match.instructionMatches[0]

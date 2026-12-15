@@ -19,9 +19,12 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+
+import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -110,13 +113,20 @@ final class CaptionEditorViews {
         }
         TextView item = action(row.getContext(), title, selected, click);
         item.setTextSize(13);
-        item.setPaddingRelative(Dim.dp2, Dim.dp(5),
-                Dim.dp2, Dim.dp(5));
+        final boolean scrollable = row.getParent() instanceof HorizontalScrollView;
+        final int inset = scrollable ? Dim.dp8 : Dim.dp2;
+        item.setPaddingRelative(inset, Dim.dp(5), inset, Dim.dp(5));
         item.setMinHeight(Dim.dp48);
         if (selected) item.setBackground(new android.graphics.drawable.InsetDrawable(
                 surface(tone(.19f), 8, tone(.30f)), 0, Dim.dp(3),
                 0, Dim.dp(3)));
-        row.addView(item, new LinearLayout.LayoutParams(0, -1, 1));
+        item.setMinWidth(Dim.dp48);
+        final int width = scrollable ? LinearLayout.LayoutParams.WRAP_CONTENT : 0;
+        row.addView(item, new LinearLayout.LayoutParams(width, -1, 1));
+        if (scrollable && selected) {
+            item.post(() -> item.requestRectangleOnScreen(
+                    new android.graphics.Rect(0, 0, item.getWidth(), item.getHeight()), true));
+        }
     }
 
     static void divider(LinearLayout column) {
@@ -135,6 +145,7 @@ final class CaptionEditorViews {
         return new Focus(accessibilityTag(root), keyboard == null ? null : keyboard.getTag());
     }
 
+    @Nullable
     private static Object accessibilityTag(View view) {
         if (view.isAccessibilityFocused()) return view.getTag();
         if (view instanceof ViewGroup group) {

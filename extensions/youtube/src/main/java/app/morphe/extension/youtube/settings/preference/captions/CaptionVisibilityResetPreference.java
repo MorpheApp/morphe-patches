@@ -16,6 +16,7 @@ import android.util.AttributeSet;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
+import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
 import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch;
 
 @SuppressWarnings({"unused", "deprecation"})
@@ -50,13 +51,13 @@ public final class CaptionVisibilityResetPreference extends Preference {
         String shortsAction = str("morphe_caption_reset_shorts_cc");
         String[] actions = videos && shorts ? new String[]{videoAction, shortsAction}
                 : new String[]{videos ? videoAction : shortsAction};
-        CustomDialogListPreference.createActionListDialog(getContext(), getTitle(), actions,
+        CaptionDialogs.show(CustomDialogListPreference.createActionListDialog(getContext(), getTitle(), actions,
                 index -> {
                     boolean resetShorts = !videos || index == 1;
                     AutoCaptionsPatch.resetRememberedChoice(resetShorts);
                     refresh();
                     Utils.showToastShort(str(resetShorts
                             ? "morphe_caption_reset_shorts_done" : "morphe_caption_reset_watch_done"));
-                }).show();
+                }));
     }
 }

@@ -23,6 +23,7 @@ import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCa
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_10_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -95,7 +96,6 @@ val captionsPatch = patch(
             "morphe_caption_appearance_editor",
             "morphe_stable_caption_blocks",
             "morphe_captions_in_pip",
-            "morphe_captions_in_miniplayer",
         )
         val copyTranscript = take(
             "morphe_copy_transcript",
@@ -104,9 +104,9 @@ val captionsPatch = patch(
             "morphe_copy_transcript_shorts_flyout",
         )
 
-        val infoSections = linkedSetOf(
-            "visibility", "languages", "bilingual", "stable", "appearance", "publisher",
-        )
+        val infoSections = linkedSetOf("visibility", "languages")
+        if (is_21_15_or_greater) infoSections += listOf("bilingual", "stable")
+        if (is_21_10_or_greater) infoSections += listOf("appearance", "publisher")
         if (is_21_15_or_greater) {
             infoSections += "community"
             if (assSupported) infoSections += "community_ass"
@@ -125,8 +125,8 @@ val captionsPatch = patch(
                 },
             ),
             category("morphe_caption_visibility_group", visibility),
-            category("morphe_captions_languages", languages, "morphe_caption_languages_group_title"),
-            category("morphe_captions_presentation", presentation, "morphe_caption_appearance_group_title"),
+            category("morphe_captions_presentation", presentation),
+            category("morphe_captions_languages", languages),
             PreferenceScreenPreference(
                 key = "morphe_captions_advanced",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,

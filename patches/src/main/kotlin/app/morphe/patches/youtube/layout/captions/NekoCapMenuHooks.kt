@@ -88,13 +88,17 @@ internal fun hookCommunityCaptionMenu() {
         """
     )
 
-    // The watch entry refreshes the availability itself.
+    // Leave the native availability update intact when community captions are off.
     val provideRegister = availabilityMatches[0].getInstruction<OneRegisterInstruction>().registerA
     availability.method.addInstructions(
         availabilityMatches[1].index + 1,
         """
-            invoke-static { v$provideRegister }, $EXTENSION_CLASS->bindWatchEntry($EXTENSION_WATCH_ENTRY_INTERFACE)V
+            invoke-static { v$provideRegister }, $EXTENSION_CLASS->bindWatchEntry($EXTENSION_WATCH_ENTRY_INTERFACE)Z
+            move-result t0
+            if-eqz t0, :native
             return-void
+            :native
+            nop
         """
     )
 

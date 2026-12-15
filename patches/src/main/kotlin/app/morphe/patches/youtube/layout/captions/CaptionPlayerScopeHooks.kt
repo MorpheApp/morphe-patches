@@ -8,15 +8,20 @@
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.shared.PlayerTypeFingerprint
+import app.morphe.patches.youtube.shared.StartVideoInformerFingerprint
 import app.morphe.patches.youtube.video.information.PlayerInitFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.ImmutableField
+import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val EXTENSION_SUBTITLE_MANAGER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$SubtitleManagerInterface;"
@@ -38,6 +43,20 @@ private const val REEL_PLAYER_VIEW_CLASS =
 internal fun installCaptionPlayerScope(nonceGetter: MethodReference) {
     val manager = mutableClassDefBy(nonceGetter.definingClass)
     val controller = PlayerInitFingerprint.classDef
+
+    // The ready method receives a native controller interface. Different controllers can
+    // start concurrently, so give each regular player its own zero-initialized deadline.
+    val ready = StartVideoInformerFingerprint.method
+    val owner = ready.parameters.withIndex().single { it.value.type in controller.interfaces }
+    val register = MethodUtil.getParameterRegisterCount(ready.parameterTypes.take(owner.index), MethodUtil.isStatic(ready))
+    ready.addInstruction(0, "invoke-static/range { p$register .. p$register }, " +
+            "Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch;->videoInformationLoaded(Ljava/lang/Object;)V")
+    val startup = $$"Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch$CaptionStartup;"
+    val deadline = ImmutableField(controller.type, "patch_captionStartupDeadline", "J",
+        AccessFlags.PRIVATE.value or AccessFlags.VOLATILE.value, null, null, null).toMutable()
+    controller.fields.add(deadline)
+    controller.addPatchInterface(startup, "patch_getCaptionStartupDeadline", deadline)
+    controller.addPatchInterface(startup, "patch_setCaptionStartupDeadline", deadline)
 
     val session = Fingerprint(
         definingClass = manager.type,

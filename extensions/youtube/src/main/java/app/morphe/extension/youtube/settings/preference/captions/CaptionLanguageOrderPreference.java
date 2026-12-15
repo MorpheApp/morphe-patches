@@ -21,7 +21,9 @@ import java.util.List;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
 import app.morphe.extension.youtube.patches.captions.CaptionLanguage;
+import app.morphe.extension.youtube.patches.captions.CaptionLanguageChoices;
 import app.morphe.extension.youtube.settings.Settings;
 
 /** A single editor for automatic language priority or shortcuts in Auto-translate. */
@@ -36,7 +38,7 @@ public final class CaptionLanguageOrderPreference extends Preference {
     }
 
     private List<String> readOrder() {
-        return isAutoTranslateMenu() ? CaptionLanguage.favorites() : CaptionLanguage.preferredOrder();
+        return isAutoTranslateMenu() ? CaptionLanguageChoices.favorites() : CaptionLanguageChoices.preferredOrder();
     }
 
     @Override
@@ -57,18 +59,18 @@ public final class CaptionLanguageOrderPreference extends Preference {
         if (Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES.get()) {
             details.add(str("morphe_caption_menu_additional_enabled"));
         }
-        return details.isEmpty() ? str("morphe_caption_menu_default") : String.join("\n", details);
+        return details.isEmpty() ? str("morphe_caption_translation_menu_summary") : String.join("\n", details);
     }
 
     @Override
     protected void onClick() {
         List<String> saved = readOrder();
-        boolean menu = isAutoTranslateMenu();
+        final boolean menu = isAutoTranslateMenu();
         var dialog = CaptionLanguagePreference.languagesDialog(getContext(), getTitle(), saved, menu);
         String limit = str("morphe_caption_language_limit", CaptionLanguage.ORDER_LIMIT);
         String available = str("morphe_caption_language_available");
         if (!menu) {
-            dialog.setMessage(str("morphe_caption_language_priority_hint"))
+            CaptionDialogs.show(dialog.setMessage(str("morphe_caption_language_priority_hint"))
                     .setOrdered(CaptionLanguage.ORDER_LIMIT, limit, str("morphe_caption_language_selected"),
                             available, str("morphe_caption_language_order_empty"))
                     .setOnSave(pending -> {
@@ -76,25 +78,27 @@ public final class CaptionLanguageOrderPreference extends Preference {
                         Settings.CAPTION_LANGUAGE_ORDER.save(String.join(",", pending));
                         AbstractPreferenceFragment.setRestartNeeded();
                         notifyChanged();
-                    })
-                    .show();
+                    }));
             return;
         }
 
         Switch recent = menuSwitch("morphe_caption_translation_menu_recent", Settings.CAPTION_SHOW_RECENT_LANGUAGES);
         Switch additional = menuSwitch("morphe_caption_translation_menu_additional",
                 Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES);
-        dialog.setOrdered(CaptionLanguage.ORDER_LIMIT, limit, str("morphe_caption_favorites_title"),
+        if (recent.isChecked() && !Settings.CAPTION_RECENT_LANGUAGES.get().isEmpty()) {
+            dialog.setMessage(str("morphe_caption_recent_history_hint"));
+        }
+        CaptionDialogs.show(dialog.setOrdered(CaptionLanguage.ORDER_LIMIT, limit, str("morphe_caption_favorites_title"),
                         available, str("morphe_caption_favorites_empty"))
                 .addContent(recent)
                 .addContent(additional)
                 .setOnSave(pending -> {
                     Settings.CAPTION_FAVORITES.save(String.join(",", pending));
                     Settings.CAPTION_SHOW_RECENT_LANGUAGES.save(recent.isChecked());
+                    CaptionLanguageChoices.clearDisabledHistory();
                     Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES.save(additional.isChecked());
                     notifyChanged();
-                })
-                .show();
+                }));
     }
 
     private Switch menuSwitch(String key, BooleanSetting setting) {

@@ -18,16 +18,17 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.video.videoid.hookVideoId
 import app.morphe.patches.youtube.video.videoid.videoIdPatch
 import app.morphe.util.cloneMutable
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
+import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/CaptionTracks;"
@@ -49,7 +50,11 @@ internal val captionTrackCapturePatch = patch(
 
     execute {
         // The track handler has the methods that are hooked since 21.15.
-        if (!is_21_15_or_greater) return@execute
+        if (!is_21_15_or_greater) {
+            return@execute Logger.getLogger(this::class.java.name).warning(
+                "Caption track capture requires YouTube 21.15+"
+            )
+        }
 
         val requestTrack = CaptionFileParserFingerprint.instructionMatches[1].fieldReference
         // Before 21.20 the track field of the request is an Object, cast to the track after it is read.
@@ -78,15 +83,14 @@ internal val captionTrackCapturePatch = patch(
         val subtitleManagerField = handlerSelect.instructionMatches[3].fieldReference
 
         val load = handlerSelect.instructionMatches[2]
-        val call = load.instruction as? FiveRegisterInstruction
-        check(call != null && call.registerCount == 3 && loaderRequest.parameterTypes.size == 2) {
+        val registers = load.instruction.registersUsed
+        check(registers.size == 3 && loaderRequest.parameterTypes.size == 2) {
             "Unexpected native caption request arguments"
         }
-        val request = call.registerD
+        val request = registers[1]
 
         val selectedTrackField = SubtitleManagerSelectedTrackFingerprint(trackType)
             .instructionMatches.last().fieldReference
-
 
         // Make the extension callback a native request callback.
         mutableClassDefBy(EXTENSION_UPLOADED_CALLBACK_CLASS).apply {
@@ -94,7 +98,7 @@ internal val captionTrackCapturePatch = patch(
                 callbackType,
                 CaptionTrackHandlerResultFingerprint.method.name,
                 """
-                    invoke-virtual { p0, p2 }, $EXTENSION_UPLOADED_CALLBACK_CLASS->onResult(Ljava/lang/Object;)V
+                    invoke-virtual { p0, p1, p2 }, $EXTENSION_UPLOADED_CALLBACK_CLASS->onResult(Ljava/lang/Object;Ljava/lang/Object;)V
                     return-void
                 """,
                 listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
@@ -104,7 +108,7 @@ internal val captionTrackCapturePatch = patch(
                 callbackType,
                 CaptionTrackHandlerErrorFingerprint.method.name,
                 """
-                    invoke-virtual { p0, p2 }, $EXTENSION_UPLOADED_CALLBACK_CLASS->onError(Ljava/lang/Exception;)V
+                    invoke-virtual { p0, p1, p2 }, $EXTENSION_UPLOADED_CALLBACK_CLASS->onError(Ljava/lang/Object;Ljava/lang/Exception;)V
                     return-void
                 """,
                 listOf("Ljava/lang/Object;", "Ljava/lang/Exception;"),
@@ -157,7 +161,6 @@ internal val captionTrackCapturePatch = patch(
             0,
             """
                 invoke-static { p0, p1 }, $EXTENSION_CLASS->onSelectedTrack(Ljava/lang/Object;Ljava/lang/Object;)V
-                invoke-static { p0, p1 }, $EXTENSION_CLASS->fetchUploadedTracks(Ljava/lang/Object;Ljava/lang/Object;)V
             """
         )
 
@@ -171,7 +174,6 @@ internal val captionTrackCapturePatch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onNativeResult(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
                     invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->mergeUploadedTracks(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object p2
                     invoke-virtual { p0, p1, p2 }, $applyResult
