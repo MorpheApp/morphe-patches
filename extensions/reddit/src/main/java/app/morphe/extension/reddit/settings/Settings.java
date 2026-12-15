@@ -206,6 +206,7 @@ public class Settings extends BaseSettings {
 
     // Miscellaneous
     public static final BooleanSetting ALLOW_VIDEO_DOWNLOADS = new BooleanSetting("morphe_allow_video_downloads", TRUE);
+    public static final BooleanSetting CHAT_BUBBLES = new BooleanSetting("morphe_chat_bubbles", TRUE);
     /**
      * JSON object of account names to their download options, which override the options below.
      */
