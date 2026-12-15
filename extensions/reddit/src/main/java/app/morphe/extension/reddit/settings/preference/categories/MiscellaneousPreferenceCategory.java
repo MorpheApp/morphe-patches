@@ -14,6 +14,7 @@ import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.reddit.patches.ChatBubblesPatch;
 import app.morphe.extension.reddit.patches.DisableNotificationSwipeDeletePatch;
 import app.morphe.extension.reddit.patches.EnableDebuggingPatch;
 import app.morphe.extension.reddit.patches.OpenLinksDirectlyPatch;
@@ -94,6 +95,8 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
                 group -> addLinksPreferences(context, group));
         addSection(context, "morphe_misc_section_sharing_title",
                 group -> addSharingPreferences(context, group));
+        addSection(context, "morphe_misc_section_chat_title",
+                group -> addChatPreferences(context, group));
         addSection(context, "morphe_misc_section_privacy_title",
                 group -> addPrivacyPreferences(context, group));
         addSection(context, "morphe_debug_screen_title",
@@ -143,6 +146,15 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.SHARE_POST_CONTENT
+            ));
+        }
+    }
+
+    private void addChatPreferences(Context context, PreferenceGroup group) {
+        if (ChatBubblesPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.CHAT_BUBBLES
             ));
         }
     }
