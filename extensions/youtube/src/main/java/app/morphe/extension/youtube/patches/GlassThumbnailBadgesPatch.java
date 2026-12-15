@@ -872,7 +872,7 @@ public final class GlassThumbnailBadgesPatch {
         List<Object> units = new ArrayList<>();
         for (Object unit : ElementHostsPatch.getDrawnUnits(host)) {
             Rect bounds = ElementHostsPatch.getBounds(host, unit);
-            if (!bounds.isEmpty() && Rect.intersects(bounds, search)
+            if (!bounds.isEmpty() && !ElementHostsPatch.isEmptyBackground(unit) && Rect.intersects(bounds, search)
                     && bounds.width() <= maxWidth && bounds.height() <= maxHeight) {
                 units.add(unit);
                 badge.union(bounds);

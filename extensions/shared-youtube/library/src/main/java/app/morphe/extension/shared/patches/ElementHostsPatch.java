@@ -132,6 +132,11 @@ public final class ElementHostsPatch {
          */
         @Nullable
         Object patch_getOwner();
+
+        /**
+         * @return If the paint unit has no color, border or drawable, such as the space around a badge.
+         */
+        boolean patch_drawsNothing();
     }
 
     /**
@@ -619,7 +624,8 @@ public final class ElementHostsPatch {
             return bounds;
         }
         for (Object unit : getDrawnUnits(view)) {
-            if (unit instanceof TextPaintUnitInterface || unit instanceof ImagePaintUnitInterface) {
+            if (unit instanceof TextPaintUnitInterface || unit instanceof ImagePaintUnitInterface
+                    || isEmptyBackground(unit)) {
                 continue;
             }
             Rect unitBounds = getBounds(view, unit);
@@ -629,6 +635,14 @@ public final class ElementHostsPatch {
             }
         }
         return bounds;
+    }
+
+    /**
+     * @return If the paint unit is a RenderNext background that draws nothing, such as the space around a badge,
+     *         which is not part of what is shown.
+     */
+    public static boolean isEmptyBackground(Object unit) {
+        return unit instanceof BackgroundPaintUnitInterface background && background.patch_drawsNothing();
     }
 
     /**
