@@ -401,23 +401,30 @@ final class HoldGestureOverlayView extends View {
      * A control is a view that is small next to the player. Larger views are searched for controls.
      */
     private void collectControls(View view, int[] origin, float rowTop, float rowBottom, List<RectF> controls) {
-        if (view == this || view.getVisibility() != VISIBLE || view.getWidth() == 0) return;
+        if (view == this || view.getVisibility() != VISIBLE || view.getWidth() == 0 || view.getHeight() == 0) return;
 
         final boolean wide = view.getWidth() > getWidth() * WIDEST_CONTROL;
         final boolean tall = view.getHeight() > getHeight() * TALLEST_CONTROL;
         if (wide || tall) {
             // A Litho host draws texts such as the video title itself, also when it has children.
-            final boolean drawsContent = !tall && ElementHostsPatch.isLithoHost(view);
+            final boolean drawsContent = !tall && ElementHostsPatch.isLithoHost(view)
+                    && !ElementHostsPatch.getTexts(view).isEmpty();
             if (!drawsContent) {
-                // A RenderNext view draws its texts and images itself, so they are the controls.
-                if (ElementHostsPatch.isElementHost(view)) {
-                    final int[] location = new int[2];
+                // A RenderNext view draws its texts and images itself, so the small ones are the controls.
+                if (ElementHostsPatch.isRenderNextView(view)) {
+                    int[] location = new int[2];
                     view.getLocationInWindow(location);
                     for (ElementHostsPatch.DrawnText drawnText : ElementHostsPatch.getDrawnTexts(view)) {
-                        addControl(location, origin, drawnText.bounds(), rowTop, rowBottom, controls);
+                        Rect bounds = drawnText.bounds();
+                        if (isDrawnControl(bounds.width(), bounds.height(), getWidth(), getHeight(), true)) {
+                            addControl(location, origin, bounds, rowTop, rowBottom, controls);
+                        }
                     }
                     for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
-                        addControl(location, origin, image.bounds(), rowTop, rowBottom, controls);
+                        Rect bounds = image.bounds();
+                        if (isDrawnControl(bounds.width(), bounds.height(), getWidth(), getHeight(), false)) {
+                            addControl(location, origin, bounds, rowTop, rowBottom, controls);
+                        }
                     }
                 }
                 if (view instanceof ViewGroup group) {
@@ -429,9 +436,19 @@ final class HoldGestureOverlayView extends View {
             }
         }
 
-        final int[] location = new int[2];
+        int[] location = new int[2];
         view.getLocationInWindow(location);
         addControl(location, origin, new Rect(0, 0, view.getWidth(), view.getHeight()), rowTop, rowBottom, controls);
+    }
+
+    /**
+     * @return Whether a drawn item is a player control rather than a background or a full-height container.
+     *         Texts such as the video title may span past {@link #WIDEST_CONTROL}.
+     */
+    static boolean isDrawnControl(int width, int height, int playerWidth, int playerHeight, boolean text) {
+        return width > 0 && height > 0
+                && height <= playerHeight * TALLEST_CONTROL
+                && (text || width <= playerWidth * WIDEST_CONTROL);
     }
 
     /**
