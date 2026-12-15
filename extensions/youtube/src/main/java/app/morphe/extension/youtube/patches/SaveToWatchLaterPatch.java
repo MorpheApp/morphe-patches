@@ -21,6 +21,7 @@ import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.youtube.innertube.PlaylistEdit.PlaylistEditAction;
 import app.morphe.extension.youtube.innertube.PlaylistEdit.PlaylistEditActionType;
+import app.morphe.extension.youtube.patches.utils.EntityKeys;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -97,8 +98,7 @@ public final class SaveToWatchLaterPatch {
      */
     static PlaylistQueueRenderer.NavigationEndpoint saveCommand(String videoId) {
         // The save buttons of the video are updated the same as by the save items.
-        String entityKey = FeedCardLayoutPatch.videoEntityKey(videoId,
-                FeedCardLayoutPatch.SAVE_TO_PLAYLIST_LIST_ENTITY_TYPE);
+        String entityKey = EntityKeys.videoKey(EntityKeys.SAVE_TO_PLAYLIST_LIST_ENTITY_TYPE, videoId);
         return PlaylistQueueRenderer.NavigationEndpoint.newBuilder()
                 .setPlaylistEditEndpoint(PlaylistQueueRenderer.PlaylistEditEndpoint.newBuilder()
                         .setPlaylistId(WATCH_LATER_PLAYLIST_ID)

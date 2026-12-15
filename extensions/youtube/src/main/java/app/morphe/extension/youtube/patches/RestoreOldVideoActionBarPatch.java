@@ -61,6 +61,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SecondaryContents;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SlimVideoMetadataSectionRenderer;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.TertiaryContents;
+import app.morphe.extension.youtube.patches.utils.ElementTemplate;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.patches.utils.requests.ConfigRequest;
@@ -175,7 +176,7 @@ public class RestoreOldVideoActionBarPatch {
     /**
      * Some app versions, such as 20.26, cache only the variant of the channel bar that the action bar uses.
      */
-    private static final FeedCardLayoutPatch.VideoTemplate CHANNEL_BAR_TEMPLATE = new FeedCardLayoutPatch.VideoTemplate(
+    private static final ElementTemplate CHANNEL_BAR_TEMPLATE = new ElementTemplate(
             "compact_channel_bar.e", "compact_channel_bar.e-js", 391108665, 6, 5);
     private static final int CHANNEL_BAR_ENVIRONMENT_FIELD = 4;
     /**
@@ -628,14 +629,7 @@ public class RestoreOldVideoActionBarPatch {
                 ComponentType componentType = element.getType().getComponentType();
                 LockupModel lockupModel = componentType.getModel().getLockupModel();
                 VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
-                // The response has no element of the channel bar, so its uri is taken from the template cache.
-                String channelBarUri = CHANNEL_BAR_TEMPLATE.getUri();
-                if (channelBarUri == null) {
-                    // The template cache can be without the channel bar, such as when the app starts on 20.26,
-                    // or after the app dropped the version it had. The app does not show a version that is
-                    // not cached, so the version the app ships in the APK is used, which it can always show.
-                    channelBarUri = getBundledChannelBarUri();
-                }
+                String channelBarUri = getChannelBarUri();
                 if (channelBarUri == null || actionBar.getActionsCount() == 0
                         || !actionBar.getActions(0).getContent().hasSubscribeButton()) {
                     newRenderer.addTertiaryContents(row);
@@ -655,15 +649,14 @@ public class RestoreOldVideoActionBarPatch {
                         newChannel.clearSubscribeButton();
                     }
 
-                    SubscriptionConfig config = FeedCardLayoutPatch.subscriptionConfig(
-                            componentType.getSubscriptionConfig(), CHANNEL_BAR_TEMPLATE);
+                    SubscriptionConfig config = CHANNEL_BAR_TEMPLATE.subscriptionConfig(componentType.getSubscriptionConfig());
                     newRenderer.addTertiaryContents(elementRow(row, element.toBuilder()
                             .setProperties(element.getProperties().toBuilder()
                                     .setIdentifierProperties(element.getProperties().getIdentifierProperties().toBuilder()
                                             .setIdentifier(channelBarUri)))
                             .setType(element.getType().toBuilder()
                                     .setComponentType(ComponentType.newBuilder()
-                                            .setTemplateConfig(FeedCardLayoutPatch.templateConfig(channelBarUri))
+                                            .setTemplateConfig(ElementTemplate.templateConfig(channelBarUri))
                                             .setModel(ElementModel.newBuilder()
                                                     .setCompactChannelBarModel(CompactChannelBarModel.newBuilder()
                                                             .setContext(lockupModel.getContext())
@@ -706,6 +699,20 @@ public class RestoreOldVideoActionBarPatch {
         }
 
         return null;
+    }
+
+    /**
+     * The response has no element of the channel bar, so its uri is taken from the template cache.
+     *
+     * @return The uri of the channel bar, or null if the app has none.
+     */
+    @Nullable
+    private static String getChannelBarUri() throws IOException {
+        String uri = CHANNEL_BAR_TEMPLATE.getUri();
+        // The template cache can be without the channel bar, such as when the app starts on 20.26,
+        // or after the app dropped the version it had. The app does not show a version that is
+        // not cached, so the version the app ships in the APK is used, which it can always show.
+        return uri != null ? uri : getBundledChannelBarUri();
     }
 
     /**

@@ -26,7 +26,6 @@ import app.morphe.extension.youtube.innertube.WatchProgress.LockupModel;
 import app.morphe.extension.youtube.innertube.WatchProgress.LockupViewModel;
 import app.morphe.extension.youtube.innertube.WatchProgress.LockupViewModelHolder;
 import app.morphe.extension.youtube.innertube.WatchProgress.ThumbnailBottomOverlayViewModel;
-import app.morphe.extension.youtube.innertube.WatchProgress.ThumbnailElementOverlay;
 import app.morphe.extension.youtube.innertube.WatchProgress.ThumbnailOverlay;
 import app.morphe.extension.youtube.innertube.WatchProgress.ThumbnailOverlayProgressBar;
 import app.morphe.extension.youtube.innertube.WatchProgress.ThumbnailOverlayProgressBarViewModel;
@@ -95,15 +94,6 @@ public class WatchedVideoFilterTest {
         assertEquals(0.95f, WatchedVideoFilter.getProgress(video), 0.0001f);
         assertFalse(WatchedVideoFilter.isWatched(WatchedVideoFilter.getProgress(card(ThumbnailOverlay.newBuilder()
                 .setThumbnailBottomOverlayViewModel(progressBar(1)))), 90));
-    }
-
-    @Test
-    public void readsWatchedFractionOfConvertedClassicCard() {
-        Element progressElement = element(ElementModel.newBuilder().setLockupModel(LockupModel.newBuilder()
-                .setViewModel(LockupViewModelHolder.newBuilder().setThumbnailBottomOverlayViewModel(progressBar(0.5f)))));
-        Element video = card(ThumbnailOverlay.newBuilder().setThumbnailElementOverlay(
-                ThumbnailElementOverlay.newBuilder().setElement(progressElement)));
-        assertEquals(0.5f, WatchedVideoFilter.getProgress(video), 0);
     }
 
     @Test

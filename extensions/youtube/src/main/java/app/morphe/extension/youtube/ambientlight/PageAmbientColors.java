@@ -57,7 +57,6 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -760,7 +759,7 @@ public final class PageAmbientColors {
      * Injection point, from the Litho color hook of the Ambient mode patch.
      * <p>
      * Litho draws backgrounds such as those of the Shorts shelf, the bar of the channels of the
-     * subscriptions feed and the cards of the feed card layout itself, and not as the
+     * subscriptions feed and the feed cards, and not as the
      * background of a view. Those of the page color are transparent in a glowing page.
      *
      * @return The color to draw the drawable with.
@@ -770,12 +769,7 @@ public final class PageAmbientColors {
         try {
             // The page color, a darker one, and a slightly raised one, which is drawn as a
             // translucent fill, as the Enhanced ambient mode does on the watch page.
-            // The cards of the feed card layout have the page color with the light theme,
-            // and they stay opaque instead, otherwise they blend into the page.
-            final int seeThrough = seeThroughColor(color);
-            final int replacement = seeThrough == 0 && FeedCardLayoutPatch.cardBackgrounds.containsKey(drawable)
-                    ? color
-                    : seeThrough;
+            final int replacement = seeThroughColor(color);
             if (Looper.myLooper() != Looper.getMainLooper()) {
                 if (replacement != color) {
                     final Drawable pending = drawable;
@@ -915,11 +909,6 @@ public final class PageAmbientColors {
             }
             View view = ElementHostsPatch.getBackgroundView(unit);
             if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
-            // The cards with the light theme stay opaque, as with Litho.
-            if (replacement == 0 && FeedCardLayoutPatch.isInRenderNextCard(view)) {
-                keepRenderNextColor(unit);
-                return color;
-            }
 
             PageLight light = shownLight();
             View root = light == null ? null : light.rootRef.get();
@@ -2486,8 +2475,7 @@ public final class PageAmbientColors {
     /**
      * An image as wide as the page and much less high, below a thumbnail of the same row.
      * Litho mounts only what the list shows, so the thumbnail of a row that starts above the top
-     * of the list is not there. The converted cards have no blurred image of the thumbnail, only
-     * the avatar glow behind the metadata.
+     * of the list is not there.
      */
     private static int thumbnailBlurKind(ImageView view, View root) {
         final int width = view.getWidth();
@@ -2498,9 +2486,7 @@ public final class PageAmbientColors {
         }
         View row = view;
         View list;
-        boolean inCard = false;
         while (true) {
-            if (FeedCardLayoutPatch.isCardLabel(row.getContentDescription())) inCard = true;
             list = parentOf(row);
             if (list == null || list == root) return BLUR_NONE;
             if (list instanceof RecyclerView) break;
@@ -2516,7 +2502,7 @@ public final class PageAmbientColors {
         if (thumbnail == null) {
             ViewGroup group = (ViewGroup) list;
             if (row.getTop() >= (group.getClipToPadding() ? group.getPaddingTop() : 0)) return BLUR_NONE;
-            return inCard ? BLUR_BEHIND_METADATA : BLUR_UNKNOWN;
+            return BLUR_UNKNOWN;
         }
         thumbnail.getLocationInWindow(location);
         return top - (location[1] + thumbnail.getHeight()) <= THUMBNAIL_BLUR_GAP

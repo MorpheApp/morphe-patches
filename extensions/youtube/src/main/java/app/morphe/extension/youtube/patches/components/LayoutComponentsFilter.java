@@ -1223,7 +1223,7 @@ public final class LayoutComponentsFilter extends Filter {
      * @param buffer Buffer of a whole video.
      * @return If the video has the 'Members only' badge.
      */
-    public static boolean hasMembersOnlyBadge(byte[] buffer) {
+    private static boolean hasMembersOnlyBadge(byte[] buffer) {
         if (!membersOnlyVideoBuffer.check(buffer).isFiltered()) {
             return false;
         }

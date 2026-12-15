@@ -44,11 +44,9 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -65,6 +63,7 @@ import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.innertube.PlaylistEdit;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
+import app.morphe.extension.youtube.patches.utils.EntityKeys;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.requests.GetPlaylistItemsRequest;
@@ -251,18 +250,6 @@ public final class FeedVideoActionsPatch {
      * Number of changes of the saved videos, to not replace a change with an older list of the videos.
      */
     private static final AtomicInteger savedVideosChanges = new AtomicInteger();
-    /** If the saved videos of the account are loaded. Used only on the main thread. */
-    private static boolean savedVideosLoaded;
-    /**
-     * Videos of the feed cards with a save button, whose saved state is set when the saved videos are loaded,
-     * with the key of their entity. Used only on the main thread.
-     */
-    private static final Map<String, String> pendingSaveButtons = new HashMap<>();
-    /**
-     * Videos whose saved state is set on the save button of their feed cards. The app keeps the state for the
-     * app session, and changes it itself when the video is saved or removed. Used only on the main thread.
-     */
-    private static final Set<String> saveButtonVideos = new HashSet<>();
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
@@ -339,7 +326,7 @@ public final class FeedVideoActionsPatch {
         int thumbnailTop = -1;
         /**
          * Space between the end of the button and the edge of the host, without the margin of the button,
-         * such as of the cards of the "Feed card layout" patch, whose thumbnail is inside the card.
+         * such as of the feed cards, whose thumbnail is inside the card.
          */
         int thumbnailInset;
 
@@ -872,7 +859,7 @@ public final class FeedVideoActionsPatch {
      * unless a text is shown above it.
      *
      * <p>
-     * The thumbnail of the cards of the "Feed card layout" patch is narrower than the host.
+     * The thumbnail of the feed cards is narrower than the host.
      * Its duration can be drawn by the host of the whole thumbnail, so it is found
      * the same way as for the view count badge.
      *
@@ -1062,7 +1049,7 @@ public final class FeedVideoActionsPatch {
          * RenderNext draws the menu button as an image, which has no description, so the image
          * is used only if no view of the card is the menu button. The image with the icon of a menu is used.
          * Without one, an image of that shape is used only if no other one is in its row, as nothing else tells
-         * which one is the menu. The cards of the "Feed card layout" patch have a save button in that row.
+         * which one is the menu. Some feed cards have a save button in that row.
          */
         @Nullable
         MenuButton find() {
@@ -1767,11 +1754,6 @@ public final class FeedVideoActionsPatch {
             return;
         }
 
-        if (!requestHeader.equals(savedVideosRequestHeader)) {
-            // The saved state is of the videos of the previous account.
-            savedVideosLoaded = false;
-            saveButtonVideos.clear();
-        }
         savedVideosFetching = true;
         savedVideosFetchTime = now;
         savedVideosRequestHeader = requestHeader;
@@ -1786,60 +1768,10 @@ public final class FeedVideoActionsPatch {
                 } else if (videos != null) {
                     savedVideos.clear();
                     savedVideos.putAll(videos);
-                    savedVideosLoaded = true;
                     updateWatchLaterBadges();
-                    for (Map.Entry<String, String> entry : pendingSaveButtons.entrySet()) {
-                        setSaveButtonState(entry.getKey(), entry.getValue());
-                    }
-                    pendingSaveButtons.clear();
                 }
             });
         });
-    }
-
-    /**
-     * Called by {@link FeedCardLayoutPatch} when it adds a save button to a feed card.
-     *
-     * @param entityKey Key of the entity of the playlists that the video is saved to, which the button shows.
-     */
-    public static void onCardSaveButton(String videoId, String entityKey) {
-        if (AuthUtils.isNotLoggedIn()) {
-            return;
-        }
-        Utils.runOnMainThread(() -> {
-            try {
-                if (saveButtonVideos.contains(videoId)) {
-                    return;
-                }
-                fetchSavedVideosIfNeeded();
-                if (savedVideosLoaded) {
-                    setSaveButtonState(videoId, entityKey);
-                } else {
-                    pendingSaveButtons.put(videoId, entityKey);
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "onCardSaveButton failure", ex);
-            }
-        });
-    }
-
-    /**
-     * The app knows the playlists of a video only after it's saved in the app session,
-     * so a saved video gets the Watch later playlist, the same as the app does when the video is saved.
-     */
-    private static void setSaveButtonState(String videoId, String entityKey) {
-        saveButtonVideos.add(videoId);
-        if (!savedVideos.containsKey(videoId)) {
-            return;
-        }
-
-        Logger.printDebug(() -> "Showing the save button of a saved video: " + videoId);
-        var command = SaveToWatchLaterPatch.saveButtonStateCommand(entityKey,
-                PlaylistQueueRenderer.SaveToPlaylistListEntityUpdateCommand.Action.ADD);
-        if (!CommandRouterPatch.executeCommand(command.toByteArray(), new HashMap<>())) {
-            // Set again when the card is shown.
-            saveButtonVideos.remove(videoId);
-        }
     }
 
     private static void updateWatchLaterBadges() {
@@ -1943,8 +1875,7 @@ public final class FeedVideoActionsPatch {
                     .setVideoId(videoId));
         } else if (saved) {
             // The save buttons of the video, such as on the feed cards, are updated the same as by the menu items.
-            String entityKey = FeedCardLayoutPatch.videoEntityKey(videoId,
-                    FeedCardLayoutPatch.SAVE_TO_PLAYLIST_LIST_ENTITY_TYPE);
+            String entityKey = EntityKeys.videoKey(EntityKeys.SAVE_TO_PLAYLIST_LIST_ENTITY_TYPE, videoId);
             command.setPlaylistEditEndpoint(PlaylistQueueRenderer.PlaylistEditEndpoint.newBuilder()
                     .setPlaylistId(getSavedVideosPlaylistId())
                     .addActions(PlaylistQueueRenderer.PlaylistEditAction.newBuilder()

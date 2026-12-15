@@ -49,11 +49,12 @@ import app.morphe.extension.youtube.innertube.PostImageLightboxOuterClass.ThemeM
 import app.morphe.extension.youtube.innertube.PostImageLightboxOuterClass.ThemeSubscriptionConfig;
 import app.morphe.extension.youtube.innertube.PostImageLightboxOuterClass.UriTemplateConfig;
 import app.morphe.extension.youtube.innertube.PostImageLightboxOuterClass.VectorState;
+import app.morphe.extension.youtube.patches.utils.ElementTemplate;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 
-@SuppressWarnings("unused")
+@SuppressWarnings({"unused", "SpellCheckingInspection"})
 public final class OpenPostImagesFullscreenPatch {
 
     /**
@@ -199,7 +200,7 @@ public final class OpenPostImagesFullscreenPatch {
             // The fullscreen view shows the images without their command.
             List<ByteString> imageBytes = new ArrayList<>(postImages.size());
             for (ProtoNode image : postImages) {
-                List<ProtoNode> fields = new ArrayList<>(image.children);
+                List<ProtoNode> fields = image.children == null ? new ArrayList<>() : new ArrayList<>(image.children);
                 fields.removeIf(field -> field.getFieldNumber() == CARD_IMAGE_COMMAND_FIELD);
                 imageBytes.add(ByteString.copyFrom(ProtoNode.write(fields)));
             }
@@ -277,7 +278,7 @@ public final class OpenPostImagesFullscreenPatch {
             /**
              * Uri of the template, with the hash of the version the app has.
              */
-            static final FeedCardLayoutPatch.VideoTemplate TEMPLATE = new FeedCardLayoutPatch.VideoTemplate(
+            static final ElementTemplate TEMPLATE = new ElementTemplate(
                     "post_image_lightbox.e", null, ElementModel.LIGHTBOX_FIELD_NUMBER,
                     LightboxModel.CONTEXT_FIELD_NUMBER, CAPABILITIES_FIELD);
 

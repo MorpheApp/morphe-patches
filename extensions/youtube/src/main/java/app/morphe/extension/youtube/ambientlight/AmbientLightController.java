@@ -46,6 +46,7 @@ import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -72,7 +73,6 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.youtube.patches.AmbientModePatch;
-import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -262,7 +262,7 @@ public final class AmbientLightController {
     /** Non-video or encoder codecs ignored on subsequent inputs. Guarded by {@link #codedLock}. */
     private static final Set<MediaCodec> otherCodecs = Collections.newSetFromMap(new WeakHashMap<>());
     private static final float INPUT_PEAK_DECAY = 0.98f;
-    /** Where the kind of a frame cannot be read, a frame this much larger than the peak is likely a cut. */
+    /** Where the frame type cannot be read, a frame this much larger than the peak is likely a cut. */
     private static final float LARGE_FRAME_RATIO = 2f;
     /** A coded frame of fewer bytes holds no new picture. */
     private static final int MIN_PICTURE_BYTES = 1_500;
@@ -475,12 +475,12 @@ public final class AmbientLightController {
      */
     private static final View.OnAttachStateChangeListener overlayAttachListener = new View.OnAttachStateChangeListener() {
         @Override
-        public void onViewAttachedToWindow(View overlay) {
+        public void onViewAttachedToWindow(@NonNull View overlay) {
             mainHandler.post(AmbientLightController::onStateChanged);
         }
 
         @Override
-        public void onViewDetachedFromWindow(View overlay) {
+        public void onViewDetachedFromWindow(@NonNull View overlay) {
         }
     };
 
@@ -561,9 +561,6 @@ public final class AmbientLightController {
         try {
             final int replacement = AmbientLightMath.seeThroughColor(color, pageColor, appPageColor);
             if (replacement == color) return color;
-            // The cards of the feed card layout are a translucent fill, as on a page with Interface ambient colors.
-            // With the light theme they have the page color, and they stay opaque instead.
-            if (replacement == 0 && FeedCardLayoutPatch.cardBackgrounds.containsKey(drawable)) return color;
             Rect bounds = drawable.getBounds();
             View host = hostOf(drawable);
             if (replacement == 0 && bounds.width() < maxButtonWidth(host) && bounds.height() < buttonMaxHeight) {
@@ -617,8 +614,7 @@ public final class AmbientLightController {
                 return color;
             }
             Rect bounds = ElementHostsPatch.getBounds(view, unit);
-            if (replacement == 0 && (FeedCardLayoutPatch.isInRenderNextCard(view)
-                    || SeeThroughPage.keepsRenderNextBackground(view)
+            if (replacement == 0 && (SeeThroughPage.keepsRenderNextBackground(view)
                     || (bounds.width() < maxButtonWidth(view) && bounds.height() < buttonMaxHeight))) {
                 PageAmbientColors.keepRenderNextColor(unit);
                 return color;
@@ -938,7 +934,7 @@ public final class AmbientLightController {
                 clearPage(now);
             } else if (thumbnailBlursUnchecked) {
                 // Litho mounts the images of a row while the list scrolls, without a layout, and the
-                // rows that replace the placeholders of a loading page come between two page scans.
+                // rows that replace the placeholders of a loading page come between two scans of the page.
                 thumbnailBlursUnchecked = false;
                 PageAmbientColors.fadeSeeThroughPageThumbnailBlurs(pageRef.get());
             }
@@ -1059,7 +1055,7 @@ public final class AmbientLightController {
         final int right = left + player.getWidth();
         final int bottom = top + player.getHeight();
         // While the page scrolls, the player gets shorter and crops the video, which keeps its size.
-        videoInWindow(video, layoutVideoBounds);
+        videoInWindow(video);
         layoutVideoBounds[0] = Math.max(layoutVideoBounds[0], left);
         layoutVideoBounds[1] = Math.max(layoutVideoBounds[1], top);
         layoutVideoBounds[2] = Math.min(layoutVideoBounds[2], right);
@@ -1255,7 +1251,7 @@ public final class AmbientLightController {
 
     /**
      * Notes where the window, as it is now, shows the light, and puts the surface back in view
-     * to be drawn for that. The surface is as large as the window, so one buffer holds all of
+     * to be drawn for that. The surface is as large as the window, so one buffer holds all
      * the light, and a new light is one draw. Main thread.
      */
     private static void placeSurface() {
@@ -1324,7 +1320,7 @@ public final class AmbientLightController {
         scheduleTick();
     }
 
-    private static void videoInWindow(View video, int[] out) {
+    private static void videoInWindow(View video) {
         video.getLocationInWindow(layoutVideoLocation);
         // Zooming the video scales a parent of the surface, and the surface keeps its size.
         float scaleX = 1f;
@@ -1335,10 +1331,10 @@ public final class AmbientLightController {
             scaleY *= scaled.getScaleY();
             view = scaled.getParent();
         }
-        out[0] = layoutVideoLocation[0];
-        out[1] = layoutVideoLocation[1];
-        out[2] = layoutVideoLocation[0] + Math.round(video.getWidth() * scaleX);
-        out[3] = layoutVideoLocation[1] + Math.round(video.getHeight() * scaleY);
+        layoutVideoBounds[0] = layoutVideoLocation[0];
+        layoutVideoBounds[1] = layoutVideoLocation[1];
+        layoutVideoBounds[2] = layoutVideoLocation[0] + Math.round(video.getWidth() * scaleX);
+        layoutVideoBounds[3] = layoutVideoLocation[1] + Math.round(video.getHeight() * scaleY);
     }
 
     private static void addRegion(List<Region> regions, int left, int top, int right, int bottom,
@@ -1348,7 +1344,9 @@ public final class AmbientLightController {
 
     private static void requestFrame() {
         redraw = true;
-        surfaceBuffers++;
+        // Only the main thread writes the count.
+        final int buffers = surfaceBuffers;
+        surfaceBuffers = buffers + 1;
         captureSoon();
     }
 
@@ -1849,8 +1847,9 @@ public final class AmbientLightController {
      * Worker thread. Ensures {@link #lightPaint} and {@link #newestLightBitmap} hold the latest light.
      */
     private static void ensureLightBitmap(int height) {
-        if (bitmapLightVersion == lightVersion && newestLightBitmap != null
-                && newestLightBitmap.getHeight() == height && lightPaint.getShader() != null) {
+        Bitmap bitmap = newestLightBitmap;
+        if (bitmapLightVersion == lightVersion && bitmap != null
+                && bitmap.getHeight() == height && lightPaint.getShader() != null) {
             return;
         }
         materializeLightBitmap(height);
@@ -2190,9 +2189,11 @@ public final class AmbientLightController {
      * @return If the cover changed.
      */
     private static boolean stepCover() {
-        final float gap = wantedCover - cover;
+        // Only the worker thread writes the cover.
+        final float current = cover;
+        final float gap = wantedCover - current;
         if (Math.abs(gap) < COVER_SETTLED) return false;
-        cover += gap * COVER_EASING;
+        cover = current + gap * COVER_EASING;
         return true;
     }
 
