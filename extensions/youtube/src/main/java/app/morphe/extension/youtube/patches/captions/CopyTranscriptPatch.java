@@ -12,7 +12,6 @@ package app.morphe.extension.youtube.patches.captions;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.getLanguageKey;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.view.View;
@@ -33,11 +32,11 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
-import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -145,7 +144,7 @@ public final class CopyTranscriptPatch {
             if (exportButton == null) {
                 exportButton = createHeaderButton(headerRow, closeButton, EXPORT_BUTTON_TAG,
                         exportIcon(), EXPORT_TITLE,
-                        view -> chooseExportFormat(view.getContext(), VideoInformation.getVideoId()), null);
+                        view -> startExport(view.getContext(), VideoInformation.getVideoId()), null);
             }
         }
         if (copyButton != null) copyButton.setVisibility(visibility);
@@ -211,6 +210,8 @@ public final class CopyTranscriptPatch {
 
         // Disabled until the captions are loaded, and stays disabled without captions,
         // like the Captions item of the menu.
+        Object playback = VideoInformation.captionPlaybackEpoch();
+        Object account = AuthUtils.getAccountEpoch();
         Future<CaptionTrackRequest.Captions> captions = Utils.submitOnBackgroundThread(
                 () -> CaptionTrackRequest.fetchCaptions(videoId));
         var resource = new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions));
@@ -228,7 +229,8 @@ public final class CopyTranscriptPatch {
         );
         return FlyoutUtils.addFlyoutButton(flyoutPanel, exportIcon(), str(EXPORT_TITLE), view -> {
             FlyoutUtils.dismissFlyout();
-            chooseExportFormat(view.getContext(), videoId);
+            if (account == AuthUtils.getAccountEpoch() && playback == VideoInformation.captionPlaybackEpoch()
+                    && videoId.equals(VideoInformation.getVideoId())) startExport(view.getContext(), videoId);
         }, nextButtonIndex, resource);
     }
 
@@ -237,67 +239,21 @@ public final class CopyTranscriptPatch {
         return id == 0 ? ResourceUtils.getDrawable(COPY_ICON) : ResourceUtils.getDrawable(EXPORT_ICON);
     }
 
-    private static void chooseExportFormat(Context context, @Nullable String videoId) {
+    private static void startExport(Context context, @Nullable String videoId) {
         if (videoId == null || videoId.isEmpty()) {
             Utils.showToastShort(str("morphe_copy_transcript_empty"));
             return;
         }
-        final String selected = PreferredCaptionLanguagePatch.getSelectedLanguage(videoId);
-        final String language = selected == null ? transcriptLanguage(videoId) : selected;
-        String[] formats = {"TXT", "SRT", "WebVTT"};
-        CustomDialogListPreference.createActionListDialog(context, str(EXPORT_TITLE), formats, index ->
-                TranscriptExportActivity.start(context, videoId, language, selected != null,
-                        TranscriptExportFormat.values()[index])).show();
+        TranscriptExportFragment.start(context, videoId, preferredLanguage(videoId));
     }
 
-    static List<CaptionTrackRequest.Line> fetchTranscriptForExport(String videoId, @Nullable String language,
-                                                                   boolean requireLanguage) throws Exception {
-        String trackUrl = selectTrackUrl(CaptionTrackRequest.fetchCaptions(videoId), language, requireLanguage);
-        return trackUrl == null ? List.of() : CaptionTrackRequest.fetchLines(trackUrl, true);
-    }
-
-    /**
-     * @return Language of the captions shown in the player, otherwise the preferred caption language,
-     *         or null to use the default caption track.
-     */
-    @Nullable
-    private static String transcriptLanguage(String videoId) {
-        String selected = PreferredCaptionLanguagePatch.getSelectedLanguage(videoId);
-        if (selected != null) return selected;
-
-        String preferred = Settings.PREFERRED_CAPTION_LANGUAGE.get();
-        if ("off".equalsIgnoreCase(preferred)) return null;
-        return "default".equalsIgnoreCase(preferred)
-                ? Requester.getAppLocale().toLanguageTag()
-                : preferred;
-    }
-
-    /**
-     * @return Url of the uploaded or auto-generated track of the language, or a translation of
-     *         the default track to the language, or the default track.
-     */
-    @Nullable
-    private static String selectTrackUrl(CaptionTrackRequest.Captions captions, @Nullable String language,
-                                         boolean requireLanguage) {
-        List<CaptionTrackRequest.Track> tracks = captions.tracks();
-        if (tracks.isEmpty()) return null;
-
-        CaptionTrackRequest.Track defaultTrack = tracks.get(Math.max(captions.defaultIndex(), 0));
-        if (language == null) return defaultTrack.url();
-
-        String key = getLanguageKey(language);
-        CaptionTrackRequest.Track automatic = null;
-        for (CaptionTrackRequest.Track track : tracks) {
-            if (!key.equals(getLanguageKey(track.languageCode()))) continue;
-            if (!track.automatic()) return track.url();
-            if (automatic == null || (automatic.gemini() && !track.gemini())) automatic = track;
+    @Nullable private static String preferredLanguage(String videoId) {
+        String language = CaptionTracks.transcriptLanguage(videoId);
+        if (language == null) {
+            String primary = CaptionLanguageChoices.primaryPreference();
+            language = CaptionLanguage.isAppLanguage(primary) ? Requester.getAppLocale().toLanguageTag() : primary;
         }
-        if (automatic != null) return automatic.url();
-
-        String translation = AutoTranslateCaptionsPatch.translationLanguage(language);
-        return translation != null && defaultTrack.translatable()
-                ? defaultTrack.url() + "&tlang=" + translation
-                : requireLanguage ? null : defaultTrack.url();
+        return language;
     }
 
     /**

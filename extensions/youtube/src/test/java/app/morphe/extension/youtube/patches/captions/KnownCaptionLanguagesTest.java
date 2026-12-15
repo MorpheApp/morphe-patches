@@ -12,9 +12,9 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.OFF;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.ON;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.UNSET;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility.OFF;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility.ON;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility.UNSET;
 import static app.morphe.extension.youtube.patches.captions.KnownCaptionLanguages.confirmedTrack;
 import static app.morphe.extension.youtube.patches.captions.KnownCaptionLanguages.matches;
 import static app.morphe.extension.youtube.patches.captions.KnownCaptionLanguages.selectionNonce;
@@ -100,8 +100,15 @@ public class KnownCaptionLanguagesTest {
 
     @Test
     public void knownAudioMatchesCanonicalAliasesAndScriptWithoutConfusingRegions() {
-        assertTrue(matches(new KnownCaptionLanguages.Audio("cpn", "video", "iw-il.3"),
-                "cpn", "video", "he", null));
+        for (String[] pair : new String[][]{{"iw-IL.3", "he"}, {"in-ID.4", "id"}, {"ji.4", "yi"}}) {
+            String id = KnownCaptionLanguages.observedTrackId(pair[0]);
+            assertEquals(pair[0].toLowerCase(java.util.Locale.ROOT), id);
+            assertTrue(matches(new KnownCaptionLanguages.Audio("cpn", "video", id), "cpn", "video", pair[1], null));
+        }
+        assertNull(KnownCaptionLanguages.observedTrackId("iw-IL-!.3"));
+        assertNull(KnownCaptionLanguages.observedTrackId("iw-IL.3x"));
+        assertNull(confirmedTrack(null, new KnownCaptionLanguages.Audio("cpn", "video", "iw-il.3"),
+                new KnownCaptionLanguages.Audio("cpn", "video", "he-il.3")));
         assertTrue(matches(new KnownCaptionLanguages.Audio("cpn", "video", "zh-tw.3"),
                 "cpn", "video", "zh-Hant", null));
         assertFalse(matches(new KnownCaptionLanguages.Audio("cpn", "video", "zh-cn.3"),
@@ -241,9 +248,9 @@ public class KnownCaptionLanguagesTest {
     }
 
     private static boolean disabledForDub(KnownCaptionLanguages.Audio audio,
-            AutoCaptionsPatch.ManualVisibility memory, int reason, boolean nativeDisabled) {
+            CaptionVisibility.ManualVisibility memory, int reason, boolean nativeDisabled) {
         boolean baseline = memory.disableCaptionsForReason(
-                AutoCaptionsPatch.AutoCaptionsStyle.DEFAULT, nativeDisabled, reason == 2, reason);
+                CaptionVisibility.AutoCaptionsStyle.DEFAULT, nativeDisabled, reason == 2, reason);
         return KnownCaptionLanguages.eligible(baseline, false, reason, memory)
                 ? matches(audio, "current", "L0ViytO-560", "tr", null) : baseline;
     }

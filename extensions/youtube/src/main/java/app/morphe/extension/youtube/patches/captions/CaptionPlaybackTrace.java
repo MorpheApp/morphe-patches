@@ -15,15 +15,9 @@ import android.view.ViewGroup;
 import androidx.annotation.Nullable;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.TreeSet;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.patches.VideoFormat;
-import app.morphe.extension.youtube.patches.VideoInformation;
-import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
-import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.CompactFit;
 import app.morphe.extension.youtube.shared.PlayerType;
 
 /** Debug-only playback events. Caption text and URLs are excluded. */
@@ -32,6 +26,8 @@ public final class CaptionPlaybackTrace {
     private static final boolean ENABLED = Logger.isDebugEnabled();
     private static final Map<String, Sample> samples = ENABLED ? new HashMap<>() : Map.of();
     private static final int MAX_EVENTS_PER_STAGE = 64;
+
+    private static volatile int generation;
 
     private record Sample(String details, int count) {}
 
@@ -50,59 +46,28 @@ public final class CaptionPlaybackTrace {
     }
 
     private static String context() {
-        return "video=" + VideoInformation.getVideoId() + " type=" + PlayerType.getCurrent();
+        return "generation=" + generation + " type=" + PlayerType.getCurrent();
     }
 
-    static void playerState() {
-        if (ENABLED) log("player", context() + " compact=" + CaptionViewportPatch.isCompactCaptionViewport());
+    static synchronized void beginVideo() {
+        samples.clear();
+        generation++;
     }
 
-    static void legacyGate(Enum<?> type, boolean pipOverride) {
-        if (ENABLED) log("gate-legacy", context() + " overlayType=" + type + " pipOverride=" + pipOverride);
+    static void playerState(boolean compact) {
+        if (ENABLED) log("player", context() + " compact=" + compact);
     }
 
-    private static boolean traceMiniplayer() {
-        if (!ENABLED) return false;
-        PlayerType player = PlayerType.getCurrent();
-        return player == PlayerType.WATCH_WHILE_MINIMIZED
-                || player == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED;
-    }
-
-    static void miniplayerGate(View overlay, boolean nativeAllowed, boolean allowed) {
-        if (traceMiniplayer()) log("mini-gate", context() + " nativeAllowed=" + nativeAllowed
-                + " allowed=" + allowed + " " + overlayState(overlay));
-    }
-
-    private static String overlayState(View overlay) {
-        var parent = overlay.getParent();
-        return "overlay=" + CaptionWidthTrace.id(overlay) + " " + geometry(overlay)
-                + " attached=" + overlay.isAttachedToWindow() + " shown=" + overlay.isShown()
-                + " visibility=" + overlay.getVisibility()
-                + " parent=" + (parent instanceof View view ? view.getClass().getSimpleName() + "/"
-                    + view.getWidth() + "x" + view.getHeight() + "/visibility=" + view.getVisibility() : "none");
+    static void miniplayerGate(Enum<?> layout, boolean nativeAllowed, boolean allowed) {
+        if (ENABLED) log("mini-gate", context() + " layout=" + layout.name()
+                + " nativeAllowed=" + nativeAllowed + " allowed=" + allowed);
     }
 
     static void viewportLayout(ViewGroup view) {
-        int visibleWindows = 0;
-        for (int i = 0; i < view.getChildCount(); i++) {
-            View child = view.getChildAt(i);
-            if (child instanceof StableCaptionBlocks.Window && child.getVisibility() == View.VISIBLE) visibleWindows++;
-        }
         log("layout", context() + " viewport=" + CaptionWidthTrace.id(view) + " " + geometry(view)
                 + " shown=" + view.isShown() + " visibility=" + view.getVisibility()
                 + " windowVisibility=" + view.getWindowVisibility()
-                + " activeWindows=" + visibleWindows + '/' + view.getChildCount());
-    }
-
-    static void draw(View view, String path) {
-        if (!ENABLED) return;
-        log("draw-" + path, context() + " " + geometry(view)
-                + " shown=" + view.isShown() + " alpha=" + view.getAlpha());
-    }
-
-    static void compactFit(ViewGroup view, Bounds group, Bounds area, CompactFit fit) {
-        log("fit", context() + " viewport=" + CaptionWidthTrace.id(view) + " group=" + group
-                + " area=" + area + " scale=" + fit.scale());
+                + " children=" + view.getChildCount());
     }
 
     private static String geometry(View view) {
@@ -110,10 +75,8 @@ public final class CaptionPlaybackTrace {
                 + " layout=" + view.getLeft() + ',' + view.getTop() + '+' + view.getWidth() + 'x' + view.getHeight();
     }
 
-    static void ccSelection(PreferredCaptionLanguagePatch.CaptionTrackInterface track, String reason) {
-        if (!ENABLED) return;
-        log("cc-track", context() + " language=" + token(track == null ? null : track.patch_getLanguageCode())
-                + " track=" + token(track == null ? null : track.patch_getVssId()) + " reason=" + reason);
+    static void ccSelection(Object track, String reason) {
+        if (ENABLED) log("cc-track", context() + " track=" + CaptionWidthTrace.id(track) + " reason=" + reason);
     }
 
     static void ccMemory(String source, String state, boolean shorts) {
@@ -140,28 +103,19 @@ public final class CaptionPlaybackTrace {
                 + " discardedAutomaticSelection=true");
     }
 
-    static void audioCatalog(List<VideoFormat.FormatInterface> formats,
-                             CaptionOriginalLanguage.Resolution original) {
-        TreeSet<String> ids = new TreeSet<>();
-        for (Object item : formats) {
-            if (!(item instanceof CaptionOriginalLanguage.Format format)) continue;
-            String id = token(format.patch_getCaptionAudioTrackId());
-            if (!id.equals("?")) ids.add(id);
-            if (ids.size() >= 16) break;
-        }
-        log("audio-catalog", "original=" + original.language()
-                + " evidence=" + original.evidence() + " tracks=" + ids);
+    static void audioCatalog(int formats, @Nullable String original, Enum<?> evidence) {
+        log("audio-catalog", "formats=" + formats + " original=" + CaptionWidthTrace.token(original) + " evidence=" + evidence);
     }
 
-    static void audioFormat(boolean owned, String id) {
-        if (ENABLED) log("audio-format", "sessionBound=" + owned + " " + context() + " track=" + token(id));
+    static void audioFormat(boolean owned, @Nullable String id) {
+        if (ENABLED) log("audio-format", "sessionBound=" + owned + " " + context() + " formatPresent=" + (id != null && !id.isEmpty()));
     }
 
     static void audioAccepted(boolean owned, @Nullable String track, boolean sabr) {
         if (ENABLED) log("audio-accepted", "source=audio-track-write owner=active-media-period sessionBound=" + owned
                 + " path=" + (sabr ? "sabr" : "direct")
                 + " identity=" + (track == null ? "unresolved" : track.isEmpty() ? "unlabelled" : "labelled")
-                + " " + context() + " track=" + token(track));
+                + " " + context());
     }
 
     public static void audioOwnerUnavailable(int reason) {
@@ -175,15 +129,5 @@ public final class CaptionPlaybackTrace {
             default -> "timeline-lookup-failed";
         };
         log("audio-owner", "status=" + stage + " " + context());
-    }
-
-    static String token(String value) {
-        if (value == null || value.isEmpty() || value.length() > 64) return "?";
-        for (int i = 0; i < value.length(); i++) {
-            char ch = value.charAt(i);
-            if (!(ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9'
-                    || ch == '.' || ch == '_' || ch == '-')) return "?";
-        }
-        return value;
     }
 }

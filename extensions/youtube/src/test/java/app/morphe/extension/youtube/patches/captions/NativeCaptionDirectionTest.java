@@ -23,6 +23,12 @@ import java.util.HashMap;
 import java.util.List;
 
 public class NativeCaptionDirectionTest {
+    @Test public void terminalSpacerConsumesNoVerticalCell() {
+        String full = "日".repeat(64);
+        assertEquals(64, NativeCaptionDirection.groupedUnits(full + "\u200B", java.util.List.of()).size());
+        assertNull(NativeCaptionDirection.groupedUnits(full + "日", java.util.List.of()));
+    }
+
     @Test
     public void directionsMatchWindowStylesAndKeepHorizontalNative() throws Exception {
         var modes = new HashMap<String, NativeCaptionFormatting.WindowStyle>();

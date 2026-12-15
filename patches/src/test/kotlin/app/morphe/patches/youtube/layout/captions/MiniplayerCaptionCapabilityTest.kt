@@ -7,6 +7,8 @@
 
 package app.morphe.patches.youtube.layout.captions
 
+import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
@@ -16,7 +18,6 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.classDefBy
-import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import app.morphe.patcher.util.getReference
@@ -30,6 +31,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.io.TempDir
@@ -37,6 +39,7 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -49,26 +52,39 @@ class MiniplayerCaptionCapabilityTest {
             dependsOn(captionsPatch)
             execute {
                 val legacy = PlayerTypeOverlayVisibilityFingerprint.matchAllOrNull().orEmpty()
-                val helpers = Fingerprint(name = "patch_captionOverlayGate").matchAllOrNull().orEmpty()
-                if (packageMetadata.versionName == "21.30.216") assertEquals(1, legacy.size)
-                if (packageMetadata.versionName == "21.47.483") assertTrue(legacy.isEmpty())
-                if (legacy.isNotEmpty()) {
-                    val helper = helpers.single().method
-                    val code = helper.implementation!!.instructions.toList()
-                    assertEquals(legacy.single().originalMethod.toString(), code.first().getReference<com.android.tools.smali.dexlib2.iface.reference.MethodReference>()?.toString())
-                    val calls = Fingerprint(filters = listOf(methodCall(reference = helper))).matchAll()
-                    assertEquals(2, calls.size)
-                    for (match in calls) {
-                        val call = match.instructionMatches.single().getInstruction<FiveRegisterInstruction>()
-                        assertEquals(listOf(match.method.p0Register, match.method.p0Register + 1, match.method.p0Register + 2),
-                            listOf(call.registerC, call.registerD, call.registerE))
+                assertEquals(if (is_21_41_or_greater) 0 else 1, legacy.size)
+                val states = if (is_20_29_or_greater) PlayerOverlayVisibilityFingerprint.matchAll() else emptyList()
+                for (match in legacy + states) {
+                    val code = match.method.implementation!!.instructions.toList()
+                    val original = match.instructionMatches.last { it.instruction.opcode == Opcode.INVOKE_INTERFACE }.methodReference
+                    val native = code.indexOfFirst { it.getReference<MethodReference>()?.toString() == original.toString() }
+                    val hook = (native + 2 until code.size).first {
+                        val target = code[it].getReference<MethodReference>()
+                        target?.name == "overlayVisible" && target.definingClass.endsWith("/CaptionsInPipPatch;")
                     }
-                    println("Miniplayer capability: legacy attachment wrapper; two verified View call sites")
-                } else {
-                    assertTrue(helpers.isEmpty(), "State-only attachment must not get an override")
-                    verifyNativeMinimizedPolicy()
-                    println("Miniplayer capability: native state-only attachment; no added hook")
+                    assertTrue(native >= 0 && hook - native in 2..7)
+                    val decision = code[hook] as FiveRegisterInstruction
+                    assertEquals(3, decision.registerCount)
+                    assertEquals((code[native + 1] as OneRegisterInstruction).registerA, decision.registerE)
+                    assertEquals(Opcode.MOVE_RESULT, code[hook + 1].opcode)
+                    if (match in states) {
+                        val ctor = code[native - 1] as FiveRegisterInstruction
+                        assertEquals(ctor.registerD, decision.registerD)
+                        val guards = code.subList(native + 2, hook).filter { it.opcode == Opcode.IF_NEZ }
+                        assertEquals(listOf(ctor.registerG, ctor.registerE, ctor.registerF),
+                            guards.map { (it as OneRegisterInstruction).registerA })
+                        // A host can allow captions even with PiP active. Check that the
+                        // PiP branch still applies the upstream veto with the original flag.
+                        val pip = code.drop(hook + 1).first {
+                            it.getReference<MethodReference>()?.name == "hideInPipState"
+                        } as FiveRegisterInstruction
+                        assertEquals(ctor.registerG, pip.registerD)
+                        assertNotEquals(ctor.registerG, decision.registerE)
+                    } else {
+                        assertEquals((code[native] as FiveRegisterInstruction).registerD, decision.registerD)
+                    }
                 }
+                if (is_21_41_or_greater) verifyCommonPredicate()
             }
         }
         Patcher(PatcherConfig(File(apk), workspace, validate = true)).use { patcher ->
@@ -79,7 +95,8 @@ class MiniplayerCaptionCapabilityTest {
         }
     }
 
-    private fun verifyNativeMinimizedPolicy() {
+    // The common predicate allows MINIMIZED. Caption-specific wrappers may subsequently reject it.
+    private fun verifyCommonPredicate() {
         val layout = "Lcom/google/android/apps/youtube/app/common/player/overlay/YouTubePlayerOverlaysLayout;"
         val state = PlayerOverlayStateToStringFingerprint.originalClassDef
         val gate = PlayerOverlayVisibilityFingerprint.matchAll().single { it.originalMethod.definingClass == layout }
@@ -93,7 +110,7 @@ class MiniplayerCaptionCapabilityTest {
             return owner.interfaces.any { implements(it, target) } || owner.superclass?.let { implements(it, target) } == true
         }
         assertTrue(implements(caption.type, base))
-        assertFalse(implements(caption.type, overlayType), "Caption view uses the native default adapter")
+        assertFalse(implements(caption.type, overlayType), "The view is wrapped before the visibility decision")
         val defaults = Fingerprint(returnType = "Z", parameters = listOf(state.type), filters = listOf(
             methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf(state.type), returnType = "Z"),
         )).matchAll().filter { match ->

@@ -9,17 +9,13 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.getLanguageKey;
-
-import android.os.SystemClock;
+import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId;
 
 import androidx.annotation.Nullable;
 
-import java.lang.ref.WeakReference;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.WeakHashMap;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
 
@@ -36,7 +32,11 @@ public class PreferredCaptionLanguagePatch {
      */
     public interface SubtitleManagerInterface {
         /** Native track catalog installed for the current playback. */
+        @Nullable
         default Object patch_getCaptionCatalogIdentity() { return null; }
+        /** Currently installed native track, including a forced replacement after a clear. */
+        @Nullable
+        default CaptionTrackInterface patch_getSelectedCaptionTrack() { return null; }
         /** Playback session of the manager. Added in 21.30+. */
         @Nullable
         default Object patch_getCaptionNativeSession() { return null; }
@@ -117,68 +117,126 @@ public class PreferredCaptionLanguagePatch {
     static final String AUTO_TRANSLATE_OPTION = "AUTO_TRANSLATE_CAPTIONS_OPTION";
     private static final String PREFERRED_TRACK_SELECT_TYPE = "PREFERRED_TRACK";
 
-    /**
-     * Time after a new video starts where explicit track selections are not considered user selections.
-     */
-    private static final long USER_SELECTION_GRACE_PERIOD_MILLISECONDS = 500;
-
-    private static final AtomicBoolean userSelectedTrack = new AtomicBoolean(false);
-    private static final AtomicLong userInteractionAllowedAt = new AtomicLong(Long.MAX_VALUE);
-    private static volatile long videoStartTime;
-    private static volatile WeakReference<SubtitleManagerInterface> activeManager = new WeakReference<>(null);
-    private static volatile CaptionTrackInterface activeTrack;
-    private static volatile String managerVideo;
     private static final ThreadLocal<Boolean> replayingSelection = new ThreadLocal<>();
+    public interface SelectionController {
+        SubtitleManagerInterface patch_getSelectionManager();
+    }
 
-    /**
-     * Language of the caption track the player shows, or null if captions are off.
-     */
-    @Nullable
-    private static volatile SelectedLanguage selectedLanguage;
-    private record SelectedLanguage(String video, String language) {}
+    private record Selection(CaptionTracks.PlaybackCatalog catalog, boolean explicit, boolean manualOn,
+                             @Nullable String video) {
+        boolean resumed(@Nullable CaptionTracks.PlaybackCatalog next) {
+            return manualOn && video != null && next != null && next.resumes(catalog)
+                    && VideoInformation.isForegroundCaptionPlayer(next.player().get())
+                    && video.equals(VideoInformation.getVideoId());
+        }
+    }
 
-    @Nullable
-    private static volatile String lastProgrammaticTrackLang;
-    @Nullable
-    private static volatile String lastProgrammaticTrackVss;
+    // One manager can alternate between content and an ad. Only remember user intent.
+    // The returned native track, including its edition, always comes from the current catalog.
+    private static final WeakHashMap<Object, Selection> selections = new WeakHashMap<>();
+
+    private static Object scope(SubtitleManagerInterface manager) {
+        Object session = manager.patch_getCaptionNativeSession();
+        return session != null ? session : manager;
+    }
+
+    private static synchronized void observeSelection(SubtitleManagerInterface manager) {
+        Object key = scope(manager);
+        Selection current = selections.get(key);
+        if (current != null && current.catalog.matches(manager)) return;
+        var owner = CaptionTracks.PlaybackCatalog.from(manager);
+        // A clear can precede the new catalog. matches() already denies the old one.
+        if (owner == null || owner.identity() == null) return;
+        if (owner.awaitingPlayer()) {
+            if (current == null || !current.manualOn) selections.put(key, new Selection(owner, false, false, null));
+            return;
+        }
+        if (!owner.matches(manager)) return;
+        final boolean resumed = current != null && current.resumed(owner);
+        final boolean manualOn = resumed || current != null && current.manualOn && current.catalog.samePlayback(manager);
+        selections.put(key, new Selection(owner, resumed && current.explicit, manualOn, manualOn ? current.video : null));
+    }
+
+    static synchronized boolean hasManualOn(SubtitleManagerInterface manager) {
+        Selection current = selections.get(scope(manager));
+        return current != null && current.manualOn
+                && (current.catalog.samePlayback(manager) || current.resumed(CaptionTracks.PlaybackCatalog.from(manager)));
+    }
+
+    /** Injection points at the native CC button and preferred-track command, before native dispatch. */
+    public static void onCaptionButton(SelectionController controller, @Nullable CaptionTrackInterface track) {
+        viewerChoice(controller, track, false);
+    }
+
+    public static void onPreferredTrack(SelectionController controller, @Nullable CaptionTrackInterface track) {
+        viewerChoice(controller, track, true);
+    }
+
+    private static void viewerChoice(SelectionController controller, @Nullable CaptionTrackInterface track, boolean preferred) {
+        try {
+            if (track == null || AUTO_TRANSLATE_OPTION.equals(track.patch_getLanguageCode()) || Boolean.TRUE.equals(replayingSelection.get())) return;
+            var manager = controller.patch_getSelectionManager();
+            var owner = CaptionTracks.PlaybackCatalog.from(manager);
+            if (owner == null || !owner.matches(manager) || !supportedScope(manager)) return;
+            if (manager instanceof KnownCaptionLanguages.Dispatcher && (owner.player() == null
+                    || !VideoInformation.isForegroundCaptionPlayer(owner.player().get()))) return;
+            final boolean enabled = canDisplayTrack(track);
+            if (!enabled && !DISABLE_OPTION.equals(track.patch_getLanguageCode()) && !"-".equals(track.patch_getVssId())) return;
+            String video = VideoInformation.getVideoId();
+            if (!(manager instanceof KnownCaptionLanguages.Dispatcher)
+                    && !video.equals(trackVideo(enabled ? track : manager.patch_getSelectedCaptionTrack()))) return;
+            synchronized (PreferredCaptionLanguagePatch.class) {
+                selections.put(scope(manager), new Selection(owner, enabled && (preferred || hasUserSelectedTrack(manager)),
+                        enabled, enabled && isVideoId(video) ? video : null));
+            }
+            AutoCaptionsPatch.rememberManualChoice(enabled, preferred ? "track-menu" : "player-button", manager);
+            if (!enabled) {
+                CaptionTracks.onSelectionCleared(manager);
+                NekoCapPlayback.onNativeOff();
+            } else if (preferred && Settings.CAPTION_SHOW_RECENT_LANGUAGES.get()) {
+                String previous = Settings.CAPTION_RECENT_LANGUAGES.get();
+                String recent = CaptionLanguageChoices.remember(previous, track.patch_getLanguageCode());
+                if (!previous.equals(recent)) Settings.CAPTION_RECENT_LANGUAGES.save(recent);
+            }
+        } catch (RuntimeException ex) {
+            Logger.printException(() -> "Could not record caption selection", ex);
+        }
+    }
+
+    static synchronized boolean hasUserSelectedTrack(@Nullable SubtitleManagerInterface manager) {
+        if (manager == null) return false;
+        Selection current = selections.get(scope(manager));
+        return current != null && current.explicit
+                && (current.catalog.matches(manager) || current.resumed(CaptionTracks.PlaybackCatalog.from(manager)));
+    }
+
+    private static boolean supportedScope(SubtitleManagerInterface manager) {
+        return !(manager instanceof KnownCaptionLanguages.Dispatcher) || AutoCaptionsPatch.captionScope(manager).isKnown();
+    }
 
     /**
      * Restores a valid track when YouTube's shared CC state suppressed the default track.
      * The event still follows the native dispatch and loading path.
      */
     @Nullable
-    public static CaptionTrackInterface restoreRememberedTrack(
-            SubtitleManagerInterface subtitleManager, @Nullable CaptionTrackInterface track) {
-        return restoreRememberedTrack(subtitleManager, track, AutoCaptionsPatch.selectionReason());
-    }
-
-    @Nullable
     public static CaptionTrackInterface restoreRememberedTrackForEvent(
-            SubtitleManagerInterface subtitleManager, @Nullable CaptionTrackInterface track,
+            @Nullable SubtitleManagerInterface subtitleManager, @Nullable CaptionTrackInterface track,
             KnownCaptionLanguages.Event event) {
-        int reason = event.patch_captionSelectionReason();
-        if (subtitleManager instanceof KnownCaptionLanguages.Dispatcher dispatcher) {
-            String nonce = KnownCaptionLanguages.selectionNonce(event.patch_captionPlaybackNonce(),
-                    dispatcher.patch_captionPlaybackNonce());
-            CaptionPlaybackTrace.ccNativeSelection(dispatcher, reason, nonce != null, track != null);
-            if (track == null && nonce != null) KnownCaptionLanguages.onNativeTrackCleared(dispatcher, nonce);
-        }
-        return restoreRememberedTrack(subtitleManager, track, reason);
-    }
-
-    @Nullable
-    private static CaptionTrackInterface restoreRememberedTrack(
-            SubtitleManagerInterface subtitleManager, @Nullable CaptionTrackInterface track, int reason) {
         try {
-            if (Boolean.TRUE.equals(replayingSelection.get())) return track;
-            if (AutoCaptionsPatch.isManualSelection(reason)) {
-                if (track != null && AUTO_TRANSLATE_OPTION.equals(track.patch_getLanguageCode())) return track;
-                boolean enabled = canDisplayTrack(track);
-                AutoCaptionsPatch.rememberManualChoice(enabled, "player-button", subtitleManager);
-                rememberSelectedLanguage(enabled ? track : null);
-                if (CaptionPlaybackTrace.enabled()) CaptionPlaybackTrace.ccSelection(track, "player");
-                return track;
+            if (subtitleManager == null) return track;
+            // Even a stale event can reveal that the live installation has changed.
+            CaptionTracks.retireIfReplaced(subtitleManager);
+            final int reason = event.patch_captionSelectionReason();
+            if (subtitleManager instanceof KnownCaptionLanguages.Dispatcher dispatcher) {
+                String nonce = KnownCaptionLanguages.selectionNonce(event.patch_captionPlaybackNonce(),
+                        dispatcher.patch_captionPlaybackNonce());
+                CaptionPlaybackTrace.ccNativeSelection(dispatcher, reason, nonce != null, track != null);
+                if (nonce == null || !supportedScope(subtitleManager)) return track;
+                if (track == null) KnownCaptionLanguages.onNativeTrackCleared(dispatcher, nonce);
             }
+            observeSelection(subtitleManager);
+            CaptionTracks.controlsChanged();
+            if (Boolean.TRUE.equals(replayingSelection.get()) || CaptionVisibility.isManualSelection(reason)) return track;
             if (canDisplayTrack(track)) return track;
             if (!AutoCaptionsPatch.shouldRestoreRememberedTrack(reason, subtitleManager)) return track;
             CaptionTrackInterface fallback = subtitleManager.patch_getCurrentAudioCaptionSource();
@@ -187,7 +245,7 @@ public class PreferredCaptionLanguagePatch {
             }
             return fallback == null ? track : getPreferredCaptionTrack(subtitleManager, fallback);
         } catch (Exception ex) {
-            Logger.printException(() -> "restoreRememberedTrack failure", ex);
+            Logger.printException(() -> "restoreRememberedTrackForEvent failure", ex);
             return track;
         }
     }
@@ -210,45 +268,39 @@ public class PreferredCaptionLanguagePatch {
     /**
      * Injection point: Called after SubtitleManager.getDefaultCaptionTrack() at caller-site.
      */
+    @Nullable
     public static CaptionTrackInterface getPreferredCaptionTrack(
-            SubtitleManagerInterface subtitleManager, @Nullable CaptionTrackInterface originalTrack) {
-        CaptionTrackInterface selected = choosePreferredCaptionTrack(subtitleManager, originalTrack);
-        rememberSelection(subtitleManager, selected);
-        return selected;
-    }
-
-    private static CaptionTrackInterface choosePreferredCaptionTrack(
             SubtitleManagerInterface subtitleManager, @Nullable CaptionTrackInterface originalTrack) {
         try {
             // CC off guard: Preserve explicitly disabled caption option.
-            if (isExplicitlyDisabled(originalTrack)) {
+            if (isExplicitlyDisabled(originalTrack) || !supportedScope(subtitleManager) || hasUserSelectedTrack(subtitleManager)) {
                 return originalTrack;
             }
 
-            String prefLang = CaptionLanguage.primaryPreference();
-            if (CaptionOriginalLanguage.isVideoLanguage(prefLang) && !userSelectedTrack.get()) {
+            List<String> order = CaptionLanguageChoices.preferredOrder();
+            String prefLang = order.isEmpty() ? "off" : order.get(0);
+            if (CaptionLanguage.isVideoLanguage(prefLang)) {
                 String videoId = CaptionOriginalLanguage.videoId(originalTrack);
                 String language = CaptionOriginalLanguage.forVideo(videoId);
                 if (CaptionWidthTrace.enabled()) CaptionWidthTrace.log("diag-original",
-                        "video=" + CaptionPlaybackTrace.token(videoId) + " purpose=primary evidence="
+                        "purpose=primary evidence="
                                 + CaptionOriginalLanguage.Catalog.evidence(videoId)
-                                + " target=" + CaptionPlaybackTrace.token(language));
+                                + " target=" + CaptionWidthTrace.token(language));
                 if (language != null) {
                     CaptionTrackInterface original = findOriginalTrack(
                             subtitleManager.patch_getAllCaptionTracks(), videoId, language);
-                    if (original != null) return recordProgrammaticSelection(original);
+                    if (original != null) return original;
                 }
             }
 
-            CaptionOriginalLanguage.observeSecondaryAsr(subtitleManager, originalTrack);
-            boolean dual = CaptionTracks.dualCaptionEnabledForTrack(originalTrack);
-            if (!dual && ("off".equalsIgnoreCase(prefLang) || userSelectedTrack.get())) return originalTrack;
+            final boolean dual = CaptionTracks.dualCaptionEnabledForTrack(subtitleManager, originalTrack);
+            if (!dual && order.isEmpty()) return originalTrack;
             Locale appLocale = Requester.getAppLocale();
-            List<String> targets = CaptionLanguage.orderedTargets(appLocale, CaptionLanguage.preferredOrder());
-            if (dual && !userSelectedTrack.get()) {
+            List<String> targets = CaptionLanguage.orderedTargets(appLocale, order);
+            if (dual) {
                 CaptionTrackInterface preferred = preferredDualTrack(subtitleManager, originalTrack, targets,
-                        appLocale, CaptionTracks::requestOutput);
-                if (preferred != null) return recordProgrammaticSelection(preferred);
+                        appLocale, (source, target) -> CaptionTracks.requestOutput(subtitleManager, source, target));
+                if (preferred != null) return preferred;
                 // The native default is not an explicit source choice. Only an existing
                 // translation needs its exact original resolved to retain the requested target.
                 final boolean isTranslation = originalTrack instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input
@@ -256,22 +308,18 @@ public class PreferredCaptionLanguagePatch {
                 CaptionTrackInterface source = blockTranslationSource(subtitleManager, isTranslation ? originalTrack : null);
                 if (source != null) {
                     if (isTranslation
-                            && ("off".equalsIgnoreCase(prefLang) || CaptionOriginalLanguage.isVideoLanguage(prefLang))
+                            && ("off".equalsIgnoreCase(prefLang) || CaptionLanguage.isVideoLanguage(prefLang))
                             && source instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original
-                            && !CaptionTracks.requestOutput(original, originalTrack.patch_getLanguageCode())) {
+                            && !CaptionTracks.requestOutput(subtitleManager, original, originalTrack.patch_getLanguageCode())) {
                         return originalTrack;
                     }
-                    return recordProgrammaticSelection(source);
+                    return source;
                 }
             }
-            Logger.printDebug(() -> "getPreferredCaptionTrack orig: " + originalTrack + " prefLang: " + prefLang);
+            Logger.printDebug(() -> "getPreferredCaptionTrack track=" + CaptionWidthTrace.id(originalTrack)
+                    + " preference=" + CaptionWidthTrace.token(prefLang));
 
             if ("off".equalsIgnoreCase(prefLang)) {
-                return originalTrack;
-            }
-
-            if (userSelectedTrack.get()) {
-                Logger.printDebug(() -> "User manually selected caption track, preserving: " + originalTrack);
                 return originalTrack;
             }
 
@@ -280,7 +328,7 @@ public class PreferredCaptionLanguagePatch {
             List<CaptionTrackInterface> directTracks = subtitleManager.patch_getDirectCaptionTracks();
             CaptionTrackInterface preferred = findOrderedTrack(targets,
                     target -> preferredDirectTrack(subtitleManager, originalTrack, directTracks, target),
-                    target -> CaptionOriginalLanguage.isVideoLanguage(target) ? null : findAutoTranslatedTrack(
+                    target -> CaptionLanguage.isVideoLanguage(target) ? null : findAutoTranslatedTrack(
                             directTracks, subtitleManager.patch_getAutoTranslateCaptionTracks(),
                             subtitleManager.patch_getCaptionTranslationSource(), target, appLocale));
             if (preferred != null) {
@@ -288,11 +336,11 @@ public class PreferredCaptionLanguagePatch {
                         && AutoTranslateCaptionsPatch.isTranslationTrack(input)) {
                     CaptionWidthTrace.route(subtitleManager, "native-translation", preferred.patch_getLanguageCode(), preferred);
                 }
-                return recordProgrammaticSelection(preferred);
+                return preferred;
             }
 
-            Logger.printDebug(() -> "Falling back to original track: " + originalTrack);
-            return recordProgrammaticSelection(originalTrack);
+            Logger.printDebug(() -> "Falling back to original track=" + CaptionWidthTrace.id(originalTrack));
+            return originalTrack;
         } catch (Exception ex) {
             Logger.printException(() -> "getPreferredCaptionTrack failure", ex);
             return originalTrack;
@@ -315,7 +363,7 @@ public class PreferredCaptionLanguagePatch {
             }
         }
         for (String target : targets) {
-            if (CaptionOriginalLanguage.isVideoLanguage(target)) continue;
+            if (CaptionLanguage.isVideoLanguage(target)) continue;
 
             CaptionTrackInterface translated = findAutoTranslatedTrack(directTracks,
                     manager.patch_getAutoTranslateCaptionTracks(), manager.patch_getCaptionTranslationSource(),
@@ -332,7 +380,7 @@ public class PreferredCaptionLanguagePatch {
             }
 
             // The current audio source can be available even without a native translation menu source.
-            String language = AutoTranslateCaptionsPatch.translationLanguage(target);
+            String language = CaptionLanguage.translationLanguage(target);
             if (language != null && blockTranslationSource(manager, null)
                     instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface source
                     && requestOutput.test(source, language)) {
@@ -347,7 +395,7 @@ public class PreferredCaptionLanguagePatch {
     private static CaptionTrackInterface preferredDirectTrack(SubtitleManagerInterface manager,
             @Nullable CaptionTrackInterface originalTrack, @Nullable List<CaptionTrackInterface> directTracks,
             String target) {
-        if (!CaptionOriginalLanguage.isVideoLanguage(target)) return findBestLanguageTrack(directTracks, target, true);
+        if (!CaptionLanguage.isVideoLanguage(target)) return findBestLanguageTrack(directTracks, target, true);
         String videoId = CaptionOriginalLanguage.videoId(originalTrack);
         String language = CaptionOriginalLanguage.forVideo(videoId);
         return language == null ? null : findOriginalTrack(manager.patch_getAllCaptionTracks(), videoId, language);
@@ -371,7 +419,7 @@ public class PreferredCaptionLanguagePatch {
             if (match < 2) continue;
             var fields = AutoTranslateCaptionsPatch.captionParameters(candidate.patch_getUrl());
             if (fields == null || !videoId.equals(fields.get("v")) || fields.containsKey("tlang")
-                    || CaptionTracks.sourceIdentity(candidate, fields) == null) continue;
+                    || AutoTranslateCaptionsPatch.sourceIdentity(candidate, fields) == null) continue;
             boolean authored = candidate.patch_getVssId().startsWith(".");
             int rank = authoredFirst ? match + (authored ? 4 : 0) : 2 * match + (authored ? 1 : 0);
             if (rank > bestRank) {
@@ -388,7 +436,7 @@ public class PreferredCaptionLanguagePatch {
             String targetLanguage, Locale locale) {
         CaptionTrackInterface translated = findBestLanguageTrack(translatedTracks, targetLanguage, false);
         if (translated != null) return translated;
-        String language = AutoTranslateCaptionsPatch.translationLanguage(targetLanguage);
+        String language = CaptionLanguage.translationLanguage(targetLanguage);
         return language == null ? null : AutoTranslateCaptionsPatch.createTranslation(
                 AutoTranslateCaptionsPatch.findFallbackSource(directTracks, defaultSource), language, locale);
     }
@@ -397,156 +445,50 @@ public class PreferredCaptionLanguagePatch {
      * Injection point: SubtitleManager.setSubtitleTrack(SubtitleTrack, SelectType, ...)
      * Intercepts and overrides the subtitle track with preferred language if applicable.
      */
-    public static CaptionTrackInterface onSetSubtitleTrack(SubtitleManagerInterface subtitleManager,
-                                                           @Nullable CaptionTrackInterface track,
-                                                           @Nullable Enum<?> selectType) {
-        CaptionTrackInterface selected = chooseSubtitleTrack(subtitleManager, track, selectType);
-        rememberSelectedLanguage(selected);
-        if (CaptionPlaybackTrace.enabled()) CaptionPlaybackTrace.ccSelection(selected,
-                selectType == null ? "unknown" : selectType.name());
-        return selected;
-    }
-
-    private static CaptionTrackInterface chooseSubtitleTrack(SubtitleManagerInterface subtitleManager,
-                                                             @Nullable CaptionTrackInterface track,
-                                                             @Nullable Enum<?> selectType) {
+    @Nullable
+    public static CaptionTrackInterface onSetSubtitleTrack(SubtitleManagerInterface manager,
+            @Nullable CaptionTrackInterface track, @Nullable Enum<?> type, int reason) {
         try {
-            final boolean manualTrack = selectType != null && PREFERRED_TRACK_SELECT_TYPE.equals(selectType.name())
-                    && !Boolean.TRUE.equals(replayingSelection.get());
-            if (manualTrack && track != null && !AUTO_TRANSLATE_OPTION.equals(track.patch_getLanguageCode())) {
-                boolean disabled = isExplicitlyDisabled(track);
-                if (disabled) NekoCapPlayback.onNativeOff();
-                AutoCaptionsPatch.rememberManualChoice(!disabled, "track-menu", subtitleManager);
-            }
-            final boolean interactionAllowed = SystemClock.uptimeMillis() >= userInteractionAllowedAt.get();
-            final boolean userSelection = interactionAllowed && selectType != null
-                    && PREFERRED_TRACK_SELECT_TYPE.equals(selectType.name())
-                    && SystemClock.uptimeMillis() - videoStartTime > USER_SELECTION_GRACE_PERIOD_MILLISECONDS;
-            if (userSelection && track != null && Settings.CAPTION_SHOW_RECENT_LANGUAGES.get()
-                    && !Boolean.TRUE.equals(replayingSelection.get()) && !isExplicitlyDisabled(track)
-                    && !isSameTrack(track, lastProgrammaticTrackLang, lastProgrammaticTrackVss)) {
-                String previous = Settings.CAPTION_RECENT_LANGUAGES.get();
-                String recent = CaptionLanguageMenu.remember(previous, track.patch_getLanguageCode());
-                if (!previous.equals(recent)) Settings.CAPTION_RECENT_LANGUAGES.save(recent);
-            }
-            CaptionOriginalLanguage.observeSecondaryAsr(subtitleManager, track);
-            final boolean dual = CaptionTracks.dualCaptionEnabledForTrack(track);
-            if (userSelection && dual
-                    && track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original
-                    && CaptionTracks.sourceIdentity(original) != null) userSelectedTrack.set(true);
-            rememberSelection(subtitleManager, track);
-            if (dual
-                    && track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface translated
-                    && AutoTranslateCaptionsPatch.isTranslationTrack(translated)) {
-                if (userSelection) userSelectedTrack.set(true);
-                CaptionTrackInterface source = blockTranslationSource(subtitleManager, track);
-                if (source instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original
-                        && CaptionTracks.requestOutput(original, translated.patch_getLanguageCode())) {
-                    return source;
-                }
+            final boolean replay = Boolean.TRUE.equals(replayingSelection.get());
+            CaptionTracks.retireIfReplaced(manager);
+            if (!supportedScope(manager)) return track;
+            final boolean preferred = type != null && PREFERRED_TRACK_SELECT_TYPE.equals(type.name());
+            // Only default, explicit and tracks-loaded events have a qualified routing policy.
+            if (reason < -1 || reason > CaptionVisibility.SELECTION_REASON_TRACKS_LOADED) return track;
+            if (!canDisplayTrack(track)) {
+                if (track == null || isExplicitlyDisabled(track)) CaptionTracks.onSelectionCleared(manager);
                 return track;
             }
-            if (StableCaptionBlocks.isEnabled() && (track == null || isExplicitlyDisabled(track))) {
-                CaptionTracks.onSelectionCleared(subtitleManager);
-                return track;
-            }
-            Logger.printDebug(() -> "onSetSubtitleTrack track: " + track
-                    + " selectType: " + selectType
-                    + " interactionAllowed: " + interactionAllowed
-                    + " userSelectedTrack: " + userSelectedTrack.get());
-
-            // Respect explicit user selection only after the initial video load window.
-            if (userSelection) {
-                if (dual
-                        && track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original
-                        && CaptionTracks.sourceIdentity(original) != null) {
-                    userSelectedTrack.set(true);
-                    CaptionTracks.requestOutput(original, original.patch_getLanguageCode());
+            // A replay preserves intent, but a manual Auto-translate selection still needs its
+            // exact source when the viewer turns on bilingual captions.
+            if (track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input
+                    && CaptionTracks.dualCaptionEnabledForTrack(manager, track)) {
+                if (AutoTranslateCaptionsPatch.isTranslationTrack(input)) {
+                    var source = blockTranslationSource(manager, track);
+                    if (source instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original
+                            && CaptionTracks.requestOutput(manager, original, track.patch_getLanguageCode())) return source;
                     return track;
                 }
-                CaptionTracks.clearRequestedOutput();
-                if (isSameTrack(track, lastProgrammaticTrackLang, lastProgrammaticTrackVss)) {
-                    Logger.printDebug(() -> "Ignoring PREFERRED_TRACK as it matches programmatic selection");
+                if (!replay && preferred) {
+                    CaptionTracks.requestOutput(manager, input, track.patch_getLanguageCode());
                     return track;
                 }
-
-                userSelectedTrack.set(true);
-                Logger.printDebug(() -> "User explicitly selected subtitle track: " + track);
-                return track;
             }
-
-            if (userSelectedTrack.get()) {
-                Logger.printDebug(() -> "User manually selected caption track previously, preserving: " + track);
-                return track;
-            }
-
-            if (track == null || isExplicitlyDisabled(track)) {
-                Logger.printDebug(() -> "Track is disable option or null, preserving: " + track);
-                return track;
-            }
-
-            CaptionTrackInterface preferred = getPreferredCaptionTrack(subtitleManager, track);
-            if (preferred != null) {
-                Logger.printDebug(() -> "Overriding subtitle track with preferred track: " + preferred);
-                return preferred;
-            }
+            if (replay) return track;
+            if (preferred) CaptionTracks.clearRequestedOutput(manager);
+            if (preferred || CaptionVisibility.isManualSelection(reason)) return track;
+            return getPreferredCaptionTrack(manager, track);
         } catch (Exception ex) {
             Logger.printException(() -> "onSetSubtitleTrack failure", ex);
-        }
-
-        return track;
-    }
-
-    /**
-     * Injection point: Video start hook.
-     */
-    public static void newVideoStarted(VideoInformation.PlaybackController ignoredController) {
-        userInteractionAllowedAt.set(Long.MAX_VALUE);
-        userSelectedTrack.set(false);
-        recordProgrammaticSelection(null);
-        videoStartTime = SystemClock.uptimeMillis();
-        Logger.printDebug(() -> "newVideoStarted, user interaction locked startTime: " + videoStartTime);
-    }
-
-    /**
-     * Injection point: Video information loaded hook.
-     */
-    public static void videoInformationLoaded() {
-        // Only the first loaded event starts the window; later events must not re-lock selection.
-        userInteractionAllowedAt.compareAndSet(Long.MAX_VALUE, SystemClock.uptimeMillis() + 300);
-    }
-
-    /**
-     * Keeps the selection, so it can be applied again if the bilingual captions toggle is changed.
-     */
-    private static void rememberSelection(SubtitleManagerInterface manager, @Nullable CaptionTrackInterface track) {
-        if (!StableCaptionBlocks.isEnabled() || Boolean.TRUE.equals(replayingSelection.get())) return;
-
-        try {
-            CaptionTracks.inspectUploadedTracks(manager, track);
-        } catch (Exception ex) {
-            Logger.printException(() -> "inspectUploadedTracks failure", ex);
-        }
-
-        activeManager = new WeakReference<>(manager);
-        activeTrack = track;
-        managerVideo = null;
-        try {
-            if (track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input
-                    && !isExplicitlyDisabled(track)) {
-                var parameters = AutoTranslateCaptionsPatch.captionParameters(input.patch_getUrl());
-                if (parameters != null) managerVideo = parameters.get("v");
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "rememberSelection failure", ex);
+            return track;
         }
     }
 
-    static void forgetSelectionForVideo(@Nullable String id) {
-        if (managerVideo != null && managerVideo.equals(id)) return;
-        activeManager.clear();
-        activeTrack = null;
-        managerVideo = null;
+    /** Older native setters carry only a selection type. */
+    @Nullable
+    public static CaptionTrackInterface onSetSubtitleTrack(SubtitleManagerInterface manager,
+            @Nullable CaptionTrackInterface track, @Nullable Enum<?> type) {
+        return onSetSubtitleTrack(manager, track, type, -1);
     }
 
     /**
@@ -554,21 +496,18 @@ public class PreferredCaptionLanguagePatch {
      * A selection that is applied again is not a manual selection.
      */
     public static int normalizeSelectionReason(int reason) {
-        return AutoCaptionsPatch.isManualSelection(reason) && Boolean.TRUE.equals(replayingSelection.get())
-                ? AutoCaptionsPatch.SELECTION_REASON_TRACKS_LOADED : reason;
+        return CaptionVisibility.isManualSelection(reason) && Boolean.TRUE.equals(replayingSelection.get())
+                ? CaptionVisibility.SELECTION_REASON_TRACKS_LOADED : reason;
     }
 
     /**
      * Applies the current selection again.
      */
-    static void refreshCaptionSelection() {
-        SubtitleManagerInterface manager = activeManager.get();
-        CaptionTrackInterface track = activeTrack;
-        if (manager == null || track == null || isExplicitlyDisabled(track)
-                || !CaptionTracks.isCurrentVideo(managerVideo)) return;
-
-        CaptionTrackInterface selected = getPreferredCaptionTrack(manager, CaptionTracks.primaryTrack(track));
-        if (selected == null) return;
+    static void refreshCaptionSelection(CaptionTracks.SelectionOwner owner, CaptionTrackInterface track) {
+        SubtitleManagerInterface manager = owner.catalog().manager().get();
+        if (manager == null || !CaptionTracks.ownsSelection(owner)) return;
+        CaptionTrackInterface selected = getPreferredCaptionTrack(manager, track);
+        if (selected == null || !CaptionTracks.ownsSelection(owner)) return;
 
         replayingSelection.set(true);
         try {
@@ -578,41 +517,40 @@ public class PreferredCaptionLanguagePatch {
         }
     }
 
-    /**
-     * @return Language of the caption track the player shows, or null if captions are off.
-     */
     @Nullable
-    static String getSelectedLanguage(String video) {
-        SelectedLanguage selected = selectedLanguage;
-        return selected != null && selected.video.equals(video) ? selected.language : null;
+    private static String trackVideo(@Nullable CaptionTrackInterface track) {
+        if (track == null) return null;
+        String id = track.patch_getCaptionTrackVideoId();
+        return isVideoId(id) ? id : CaptionOriginalLanguage.videoId(track);
     }
 
-    private static void rememberSelectedLanguage(@Nullable CaptionTrackInterface track) {
+    record NativeRendition(CaptionTracks.PlaybackCatalog owner, CaptionTrackInterface track) {}
+
+    /** Read the committed host field at action time. Refuse ambiguous owners. */
+    @Nullable
+    static synchronized NativeRendition selectedRendition(String video) {
+        if (!isVideoId(video)) return null;
         try {
-            String video = canDisplayTrack(track) ? track.patch_getCaptionTrackVideoId() : null;
-            if (!VideoInformation.isVideoId(video) && canDisplayTrack(track)) video = CaptionOriginalLanguage.videoId(track);
-            selectedLanguage = video == null ? null : new SelectedLanguage(video, track.patch_getLanguageCode());
+            NativeRendition selected = null;
+            for (var entry : selections.entrySet()) {
+                var observed = entry.getValue().catalog;
+                var manager = observed.manager().get();
+                var owner = observed.published(manager);
+                if (owner == null || manager == null || entry.getValue().catalog != observed) continue;
+                if (owner != observed) entry.setValue(new Selection(owner, false, false, null));
+                if (manager instanceof KnownCaptionLanguages.Dispatcher && (owner.player() == null
+                        || !VideoInformation.isForegroundCaptionPlayer(owner.player().get()) || !supportedScope(manager))) continue;
+                var track = manager.patch_getSelectedCaptionTrack();
+                if (!canDisplayTrack(track)) continue;
+                if (!video.equals(trackVideo(track))) continue;
+                if (selected != null) return null;
+                selected = new NativeRendition(owner, track);
+            }
+            return selected;
         } catch (RuntimeException ex) {
-            selectedLanguage = null;
-            Logger.printException(() -> "rememberSelectedLanguage failure", ex);
+            Logger.printInfo(() -> "Selected caption unavailable: " + ex.getClass().getSimpleName());
+            return null;
         }
-    }
-
-    static boolean hasUserSelectedTrack() {
-        return userSelectedTrack.get();
-    }
-
-    static String blockTranslationTarget(String actualLanguage, String preferredLanguage,
-            boolean explicitSelection, Locale appLocale) {
-        if (explicitSelection || "off".equalsIgnoreCase(preferredLanguage)
-                || CaptionOriginalLanguage.isVideoLanguage(preferredLanguage))
-            return getLanguageKey(actualLanguage);
-        String requested = "default".equalsIgnoreCase(preferredLanguage)
-                ? appLocale.toLanguageTag() : preferredLanguage;
-        String target = AutoTranslateCaptionsPatch.translationLanguage(requested);
-        if (target == null) target = AutoTranslateCaptionsPatch.translationLanguage(
-                Locale.forLanguageTag(requested).getLanguage());
-        return getLanguageKey(target == null ? actualLanguage : target);
     }
 
     /**
@@ -625,12 +563,12 @@ public class PreferredCaptionLanguagePatch {
             @Nullable CaptionTrackInterface selected) {
         if (selected != null) {
             if (!(selected instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input)) return null;
-            String identity = CaptionTracks.sourceIdentity(input);
+            String identity = AutoTranslateCaptionsPatch.sourceIdentity(input);
             List<CaptionTrackInterface> direct = manager.patch_getDirectCaptionTracks();
             if (identity == null || direct == null) return null;
             for (CaptionTrackInterface candidate : direct)
                 if (candidate instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original
-                        && identity.equals(CaptionTracks.sourceIdentity(original))
+                        && identity.equals(AutoTranslateCaptionsPatch.sourceIdentity(original))
                         && !AutoTranslateCaptionsPatch.isTranslationTrack(original))
                     return candidate;
             return null;
@@ -645,37 +583,6 @@ public class PreferredCaptionLanguagePatch {
         return lang.isEmpty() || DISABLE_OPTION.equals(lang) || "-".equals(track.patch_getVssId());
     }
 
-    /**
-     * @return The track parameter.
-     */
-    @Nullable
-    private static CaptionTrackInterface recordProgrammaticSelection(@Nullable CaptionTrackInterface track) {
-        if (track != null) {
-            lastProgrammaticTrackLang = track.patch_getLanguageCode();
-            lastProgrammaticTrackVss = track.patch_getVssId();
-        } else {
-            lastProgrammaticTrackLang = null;
-            lastProgrammaticTrackVss = null;
-        }
-        return track;
-    }
-
-    private static boolean isSameTrack(@Nullable CaptionTrackInterface track,
-                                       @Nullable String targetLang, @Nullable String targetVss) {
-        if (track == null) return false;
-        String vss = track.patch_getVssId();
-        final boolean hasTargetVss = targetVss != null && !targetVss.isEmpty();
-
-        if (hasTargetVss && targetVss.equals(vss)) {
-            return true;
-        }
-
-        // Language match is only sufficient if one of the tracks has no vss id.
-        return targetLang != null && !targetLang.isEmpty()
-                && targetLang.equalsIgnoreCase(track.patch_getLanguageCode())
-                && (!hasTargetVss || vss.isEmpty());
-    }
-
     @Nullable
     static CaptionTrackInterface findOrderedTrack(List<String> targets,
             Function<String, CaptionTrackInterface> direct,
@@ -687,16 +594,6 @@ public class PreferredCaptionLanguagePatch {
         for (String target : targets) {
             CaptionTrackInterface track = translated.apply(target);
             if (track != null) return track;
-        }
-        return null;
-    }
-
-    @Nullable
-    static CaptionTrackInterface findPreferredDirectTrack(@Nullable List<CaptionTrackInterface> tracks,
-            List<String> targets) {
-        for (String target : targets) {
-            CaptionTrackInterface match = findBestLanguageTrack(tracks, target, true);
-            if (match != null) return match;
         }
         return null;
     }

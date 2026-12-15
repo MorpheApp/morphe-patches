@@ -52,27 +52,16 @@ public class TranslatedCaptionPensPatch {
      */
     private static final int DEFAULT_PEN_ID = Integer.MIN_VALUE;
 
-    /**
-     * If the caption track parsed on the current thread is auto-translated.
-     * Caption tracks are parsed on background threads, and different tracks can be parsed at the same time.
-     */
-    private static final ThreadLocal<Boolean> isAutoTranslatedTrack = new ThreadLocal<>();
-
-    /**
-     * If the caption track parsed on the current thread is an automatic caption track.
-     */
-    private static final ThreadLocal<Boolean> isParsedAutomaticTrack = new ThreadLocal<>();
-
-    private static final ThreadLocal<Boolean> isTranslatedPublisherTrack = new ThreadLocal<>();
-    private static final ThreadLocal<Set<Integer>> visiblePublisherPens = new ThreadLocal<>();
-
-    static boolean isParsedAutomatic() {
-        return Boolean.TRUE.equals(isParsedAutomaticTrack.get());
+    /** Both the response and file-cache entry points replace the request on this parser thread. */
+    private static final class ParseState {
+        boolean translated, automatic, publisher;
+        @Nullable Set<Integer> visiblePens;
+        @Nullable CaptionTracks.Track source;
     }
+    private static final ThreadLocal<ParseState> parsing = ThreadLocal.withInitial(ParseState::new);
 
-    static boolean isAutoTranslated() {
-        return Boolean.TRUE.equals(isAutoTranslatedTrack.get());
-    }
+    static boolean isParsedAutomatic() { return parsing.get().automatic; }
+    static boolean isAutoTranslated() { return parsing.get().translated; }
 
     /**
      * Injection point.
@@ -93,60 +82,58 @@ public class TranslatedCaptionPensPatch {
         boolean translated = false;
         boolean automatic = false;
         boolean publisher = false;
+        CaptionTracks.Track source = null;
         PreferredCaptionLanguagePatch.CaptionTrackInterface parsedTrack = null;
         try {
             if (request instanceof CaptionRequestInterface captionRequest
                     && captionRequest.patch_getCaptionTrack() instanceof PreferredCaptionLanguagePatch.CaptionTrackInterface track) {
-                parsedTrack = track;
                 String vssId = track.patch_getVssId();
                 // Auto-translated vss ids are "t" + source vss id + "." + language code.
                 translated = vssId.startsWith("t");
-                automatic = track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface autoTrack
+                if (StableCaptionBlocks.isEnabled()) source = CaptionTracks.track(track);
+                automatic = source != null ? source.automatic
+                        : track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface autoTrack
                         && AutoTranslateCaptionsPatch.isAutomaticCaption(vssId, autoTrack.patch_getUrl());
                 publisher = translated && !automatic && vssId.startsWith("t.");
+                parsedTrack = track;
             }
         } catch (RuntimeException | LinkageError ex) {
-            Logger.printException(() -> "setParsedRequest failure", ex);
+            Logger.printException(() -> "setParsedRequest failure: " + ex.getClass().getSimpleName());
         }
         // A failed native getter must not leave the previous track state enabled.
-        visiblePublisherPens.remove();
+        ParseState state = parsing.get();
+        state.visiblePens = null;
         PublisherCaptionPolicy.resetParsing();
-        isTranslatedPublisherTrack.set(publisher);
-        isAutoTranslatedTrack.set(translated);
-        isParsedAutomaticTrack.set(automatic);
-        CaptionTracks.setTrack(parsedTrack);
-        StableCaptionBlocks.setAutomaticTrack(automatic);
+        state.publisher = publisher;
+        state.translated = translated;
+        state.automatic = automatic;
+        state.source = source;
+        StableCaptionBlocks.setAutomaticTrack(automatic, state.source != null);
         if (CaptionWidthTrace.enabled()) {
-            CaptionWidthTrace.parser(request, path, parsedTrack);
+            CaptionWidthTrace.parser(request instanceof CaptionRequestInterface ? request : null, path, parsedTrack);
             CaptionWidthTrace.log("track", "hasTrack=" + (parsedTrack != null)
                     + " automatic=" + automatic + " translated=" + translated);
         }
     }
 
-    /**
-     * Injection point.
-     *
-     * <p>Called before a caption track file is decoded.
-     */
-    public static InputStream repairInput(@Nullable InputStream input) throws IOException {
-        return repairInput(input, false, false);
-    }
-
-    /** Parser behavior follows the native hooks that were actually installed. */
+    /** Injection point. Repair only the paths supported by the installed parser hooks. */
+    @Nullable
     public static InputStream repairPublisherInput(@Nullable InputStream input) throws IOException {
-        return repairInput(input, CaptionAppearanceStyle.isPatchIncluded()
-                        && Boolean.TRUE.equals(isTranslatedPublisherTrack.get()),
-                DarkTextCaptionPair.isPatchIncluded());
+        return repairInput(input, CaptionAppearanceStyle.isPatchIncluded(), DarkTextCaptionPair.isPatchIncluded());
     }
 
-    private static InputStream repairInput(@Nullable InputStream input, boolean publisher, boolean darkPairBridge) throws IOException {
-        visiblePublisherPens.remove();
+    @Nullable
+    static InputStream repairInput(@Nullable InputStream input, boolean publisherBridge,
+                                   boolean darkPairBridge) throws IOException {
+        ParseState state = parsing.get();
+        final boolean publisher = publisherBridge && state.publisher;
+        state.visiblePens = null;
         PublisherCaptionPolicy.resetParsing();
-        boolean repair = isAutoTranslated() && isParsedAutomatic();
-        boolean darkPair = darkPairBridge && !isAutoTranslated();
+        final boolean repair = state.translated && state.automatic;
+        final boolean darkPair = darkPairBridge && !state.translated;
         if (darkPairBridge) DarkTextCaptionPair.finish();
         if (input == null || (!publisher && !repair && !darkPair
-                && !StableCaptionBlocks.isCapturing() && !CaptionTracks.observing())) return input;
+                && !StableCaptionBlocks.isCapturing())) return input;
         CaptionInputReplay.Copy copy = CaptionInputReplay.copy(input, CaptionXml.MAX_BYTES);
         if (!copy.complete) {
             if (CaptionWidthTrace.enabled()) CaptionWidthTrace.log("diag-input",
@@ -154,17 +141,20 @@ public class TranslatedCaptionPensPatch {
             return copy.input;
         }
         Document document = CaptionXml.read(copy.bytes);
-        PublisherCaptionPolicy.capture(document, isParsedAutomatic());
+        var authority = PublisherCaptionPolicy.capture(document, state.automatic);
         // Capture the source captions before the repair removes events from the document.
-        StableCaptionBlocks.capture(document);
+        CaptionTracks.Track source = state.source;
+        state.source = null;
+        StableCaptionBlocks.capture(document, source);
+        if (authority == PublisherCaptionPolicy.Authority.UNRESOLVED) return copy.input;
         if (darkPair) DarkTextCaptionPair.capture(document);
         if (publisher) {
             Set<Integer> pens = TranslatedPublisherPenPolicy.visiblePens(document);
-            if (!pens.isEmpty()) visiblePublisherPens.set(pens);
+            if (!pens.isEmpty()) state.visiblePens = pens;
         }
         byte[] repaired = repair
                 ? TranslatedRollingCaptionPolicy.repair(copy.bytes, document)
-                : darkPair && !isParsedAutomatic()
+                : darkPair && !state.automatic
                     ? PublisherCaptionLayers.repair(copy.bytes, document)
                     : copy.bytes;
         if (repaired == copy.bytes) return copy.input;
@@ -181,19 +171,19 @@ public class TranslatedCaptionPensPatch {
     }
 
     static boolean preservesPublisherPens() {
-        return visiblePublisherPens.get() != null;
+        return parsing.get().visiblePens != null;
     }
 
     /** The legacy pen treats uppercase white as an unset color. Keep explicitly authored white. */
     public static String explicitForegroundColor(String color, Attributes attributes) {
         if (!"#FFFFFF".equals(color) || !"#FFFFFF".equals(attributes.getValue("fc"))) return color;
         if (!isAutoTranslated()) return "#ffffff";
-        Set<Integer> pens = visiblePublisherPens.get();
+        Set<Integer> pens = parsing.get().visiblePens;
         if (pens != null) {
             try {
                 if (pens.contains(Integer.parseInt(attributes.getValue("id")))) return "#ffffff";
             } catch (NumberFormatException ex) {
-                Logger.printDebug(() -> "Invalid pen id", ex);
+                Logger.printDebug(() -> "Invalid pen id: " + ex.getClass().getSimpleName());
                 // Leave the native default in place for an undefined pen.
             }
         }
@@ -224,7 +214,7 @@ public class TranslatedCaptionPensPatch {
      */
     public static int getPenId(int penId) {
         if (!isAutoTranslated()) return penId;
-        Set<Integer> pens = visiblePublisherPens.get();
+        Set<Integer> pens = parsing.get().visiblePens;
         return pens != null && pens.contains(penId) ? penId : DEFAULT_PEN_ID;
     }
 }

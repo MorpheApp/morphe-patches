@@ -18,26 +18,94 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import app.morphe.patcher.util.p0Register
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
+import app.morphe.patches.youtube.shared.StartVideoInformerFingerprint
+import app.morphe.patches.youtube.video.information.PlayerInitFingerprint
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ExceptionHandler
+import com.android.tools.smali.dexlib2.iface.TryBlock
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.util.MethodUtil
+import com.android.tools.smali.dexlib2.immutable.ImmutableExceptionHandler
+import com.android.tools.smali.dexlib2.immutable.ImmutableTryBlock
+import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction10t
+import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction10x
+import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction12x
+import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction22x
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class KnownCaptionLanguagesPatchTest {
+    /** Prove the receiver is p0 or its entry copy, allowing register reuse in a disjoint method tail. */
+    private fun receivesSink(code: List<Instruction>, p0: Int, receiver: Int, hook: Int,
+                             handlers: List<TryBlock<out ExceptionHandler>> = emptyList()): Boolean {
+        val usesCopy = receiver != p0
+        if (usesCopy) {
+            val entry = code.firstOrNull() as? TwoRegisterInstruction ?: return false
+            if (entry.opcode !in setOf(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16)
+                || entry.registerB != p0 || entry.registerA != receiver) return false
+        }
+        val tail = code.indices.firstOrNull { index ->
+            val op = code[index]
+            if ((usesCopy && index == 0) || !op.opcode.setsRegister()) return@firstOrNull false
+            val dest = (op as OneRegisterInstruction).registerA
+            dest == receiver || dest == p0 || (op.opcode.setsWideRegister() && (dest + 1 == receiver || dest + 1 == p0))
+        } ?: return true
+        if (tail <= hook) return false
+        // Every path is inside the clean prefix until the first possible overwrite. Once in the
+        // tail, no branch or exception edge can reenter that prefix and execute the hook again.
+        val pc = code.runningFold(0) { address, instruction -> address + instruction.codeUnits }
+        if (handlers.any { it.startCodeAddress + it.codeUnitCount > pc[tail]
+                    && it.exceptionHandlers.any { handler -> handler.handlerCodeAddress < pc[tail] } }) return false
+        return (tail until code.size).none { i ->
+            val branch = code[i] as? OffsetInstruction ?: return@none false
+            val target = pc[i] + branch.codeOffset
+            when (branch.opcode) {
+                Opcode.FILL_ARRAY_DATA -> false
+                Opcode.PACKED_SWITCH, Opcode.SPARSE_SWITCH -> {
+                    val table = code.getOrNull(pc.indexOf(target)) as? SwitchPayload ?: return false
+                    table.switchElements.any { pc[i] + it.offset < pc[tail] }
+                }
+                else -> target < pc[tail]
+            }
+        }
+    }
+
+    @Test
+    fun `sink receiver must originate at p0 and survive paths to the hook`() {
+        val copy = ImmutableInstruction22x(Opcode.MOVE_OBJECT_FROM16, 2, 31)
+        val hook = ImmutableInstruction10x(Opcode.NOP)
+        val write = ImmutableInstruction12x(Opcode.MOVE_OBJECT, 2, 0)
+        val wide = ImmutableInstruction12x(Opcode.MOVE_WIDE, 1, 4)
+        assertTrue(receivesSink(listOf(copy, hook), 31, 2, 1))
+        assertTrue(receivesSink(listOf(copy, hook), 31, 31, 1))
+        assertFalse(receivesSink(listOf(copy, hook), 31, 1, 1))
+        assertFalse(receivesSink(listOf(copy, hook), 30, 2, 1))
+        assertFalse(receivesSink(listOf(copy, write, hook), 31, 2, 2))
+        assertFalse(receivesSink(listOf(copy, wide, hook), 31, 2, 2))
+        assertTrue(receivesSink(listOf(copy, hook, write, ImmutableInstruction10x(Opcode.RETURN_VOID)), 31, 2, 1))
+        assertFalse(receivesSink(listOf(copy, hook, write, ImmutableInstruction10t(Opcode.GOTO, -2)), 31, 2, 1))
+        val catchInPrefix = ImmutableTryBlock(3, 1, listOf(ImmutableExceptionHandler(null, 2)))
+        assertFalse(receivesSink(listOf(copy, hook, write), 31, 2, 1, listOf(catchInPrefix)))
+    }
+
     @Test
     fun `hooks the accepted audio format and preserves the native selection path`(@TempDir workspace: File) {
         val apk = System.getProperty("captionsApk")
@@ -46,6 +114,32 @@ class KnownCaptionLanguagesPatchTest {
         val fixture = patch {
             dependsOn(captionsPatch)
             execute {
+                val version = app.morphe.patcher.patch.packageMetadata.versionName
+                val setter = SetSubtitleTrackFingerprint.method
+                val ingress = setter.implementation!!.instructions.single { op ->
+                    ((op as? ReferenceInstruction)?.reference as? MethodReference)?.name == "onSetSubtitleTrack"
+                } as RegisterRangeInstruction
+                assertEquals(setter.p0Register, ingress.startRegister)
+                assertEquals(setter.parameterTypes.size + 1, ingress.registerCount)
+
+                for ((command, count) in mapOf("onCaptionButton" to 2, "onPreferredTrack" to 1)) {
+                    val sites = Fingerprint(filters = listOf(methodCall(name = command))).matchAllOrNull().orEmpty()
+                    val matches = sites.flatMap { site ->
+                        site.method.implementation!!.instructions.toList().zipWithNext().filter { (op, _) ->
+                            ((op as? ReferenceInstruction)?.reference as? MethodReference)?.name == command
+                        }
+                    }
+                    assertEquals(count, matches.size, "Missing or duplicate viewer command on $version: $command")
+                    for ((origin, forward) in matches) {
+                        val input = origin as FiveRegisterInstruction
+                        val native = forward as FiveRegisterInstruction
+                        assertEquals(Opcode.INVOKE_VIRTUAL, forward.opcode)
+                        assertEquals(input.registerC, native.registerC, "command receiver")
+                        assertEquals(input.registerD, native.registerD, "chosen track")
+                    }
+                    println("Viewer command on $version: $command = ${matches.size}")
+                }
+
                 val supported = is_21_30_or_greater
                 println("Known languages version eligibility on ${app.morphe.patcher.patch.packageMetadata.versionName}: $supported")
                 if (app.morphe.patcher.patch.packageMetadata.versionName in setOf("21.30.216", "21.47.483")) {
@@ -60,6 +154,28 @@ class KnownCaptionLanguagesPatchTest {
                     }
                     return@execute
                 }
+                val controller = PlayerInitFingerprint.classDef
+                val deadline = controller.fields.single { it.name == "patch_captionStartupDeadline" }
+                assertEquals("J", deadline.type)
+                assertTrue(AccessFlags.VOLATILE.isSet(deadline.accessFlags))
+                for ((name, opcode) in listOf("patch_getCaptionStartupDeadline" to Opcode.IGET_WIDE,
+                        "patch_setCaptionStartupDeadline" to Opcode.IPUT_WIDE)) {
+                    val instructions = controller.methods.single { it.name == name }.implementation!!.instructions
+                    val access = instructions.single { it.opcode == opcode } as ReferenceInstruction
+                    assertEquals(deadline, access.reference)
+                }
+
+                val ready = StartVideoInformerFingerprint.method
+                val readyCall = ready.implementation!!.instructions.single { instruction ->
+                    val target = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                    target?.definingClass?.endsWith("/AutoCaptionsPatch;") == true && target.name == "videoInformationLoaded"
+                }
+                val formal = ready.parameters.withIndex().single { it.value.type in controller.interfaces }
+                val ownerRegister = ready.p0Register + MethodUtil.getParameterRegisterCount(ready.parameterTypes.take(formal.index), false)
+                assertEquals(Opcode.INVOKE_STATIC_RANGE, readyCall.opcode)
+                assertEquals(ownerRegister, (readyCall as RegisterRangeInstruction).startRegister)
+                assertEquals(1, readyCall.registerCount)
+
                 val audioWrite = Fingerprint(
                     returnType = "V",
                     filters = listOf(methodCall(name = "patch_captionAudioWritten")),
@@ -70,30 +186,14 @@ class KnownCaptionLanguagesPatchTest {
                 println("Known languages native hooks resolved on ${app.morphe.patcher.patch.packageMetadata.versionName}")
                 val instructions = audioWrite.method.implementation!!.instructions.toList()
                 val call = hook.getInstruction<FiveRegisterInstruction>()
-                assertEquals(audioWrite.method.p0Register, call.registerC)
+                assertTrue(receivesSink(instructions, audioWrite.method.p0Register, call.registerC, hook.index,
+                    audioWrite.method.implementation!!.tryBlocks))
                 val write = (instructions[hook.index - 2] as ReferenceInstruction).reference as MethodReference
                 assertEquals("Landroid/media/AudioTrack;", write.definingClass)
                 assertEquals("write", write.name)
                 val result = instructions[hook.index - 1] as OneRegisterInstruction
                 assertEquals(Opcode.MOVE_RESULT, result.opcode)
                 assertEquals(result.registerA, call.registerD)
-
-                val gate = Fingerprint(
-                    name = "patch_captionOverlayGate",
-                    filters = listOf(methodCall(name = "allowMiniplayerCaptions")),
-                )
-                // Miniplayer availability is independent of accepted-audio ownership.
-                val gateMatches = gate.matchAllOrNull().orEmpty()
-                if (app.morphe.patcher.patch.packageMetadata.versionName == "21.30.216") {
-                    assertEquals(1, gateMatches.size)
-                }
-                for (match in gateMatches) {
-                    val gateHook = match.instructionMatches.single()
-                    val gateCode = match.method.implementation!!.instructions.toList()
-                    assertEquals(Opcode.INSTANCE_OF, gateCode[gateHook.index - 2].opcode)
-                    assertEquals(Opcode.IF_EQZ, gateCode[gateHook.index - 1].opcode)
-                    assertEquals(Opcode.MOVE_RESULT, gateCode[gateHook.index + 1].opcode)
-                }
 
                 val videoIdGetter = Fingerprint(
                     definingClass = DefaultCaptionTrackFingerprint.originalMethod.returnType,

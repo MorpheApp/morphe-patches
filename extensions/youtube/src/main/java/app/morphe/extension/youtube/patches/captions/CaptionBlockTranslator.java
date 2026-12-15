@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static app.morphe.extension.youtube.patches.captions.CaptionSession.MAX_BATCH_TEXTS;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -21,6 +23,7 @@ import java.net.HttpURLConnection;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
@@ -29,16 +32,18 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.youtube.patches.captions.CaptionSession.Failure;
 
 /**
  * Blocking translation of an ordered batch of caption text, using Google with Edge as fallback.
  * Must be called on a worker thread. Scheduling belongs to the {@link CaptionSession}.
  */
-final class CaptionBlockTranslator implements CaptionSession.Translator {
+final class CaptionBlockTranslator {
     interface ConnectionFactory {
         HttpURLConnection open(String url) throws IOException;
     }
@@ -51,24 +56,9 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
         }
     }
 
-    static final class Failure extends IOException {
-        final long retryAfterMs;
-        final boolean retryable;
-
-        Failure(String message, long retryAfterMs, boolean retryable) {
-            super(message);
-            this.retryAfterMs = retryAfterMs;
-            this.retryable = retryable;
-        }
-    }
-
     private enum Provider {
         GOOGLE, MICROSOFT
     }
-
-    private record GoogleBatch(List<String> values, @Nullable IOException failure) {}
-
-    static final int MAX_BATCH_TEXTS = 5;
 
     static final CaptionBlockTranslator DEFAULT = new CaptionBlockTranslator(
             Requester::openConnection, () -> System.nanoTime() / 1_000_000L);
@@ -97,8 +87,8 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
 
     private final ConnectionFactory connections;
     private final Clock clock;
-    private final Map<String, String> cache = Utils.createSizeRestrictedMap(CACHE_CAPACITY, true);
-    private volatile long microsoftCooldownUntil, googleCooldownUntil;
+    private long microsoftCooldownUntil;
+    private volatile long googleCooldownUntil;
     private final Map<HttpURLConnection, BooleanSupplier> pendingConnections = new IdentityHashMap<>();
     private long googleCreditMs = GOOGLE_MAX_CREDIT_MS, googleCreditUpdated;
 
@@ -122,37 +112,74 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
         for (HttpURLConnection connection : inactive) connection.disconnect();
     }
 
-    @Override
-    public List<String> translate(String sourceLanguage, String targetLanguage, List<String> sourceTexts)
-            throws IOException {
-        return translate(sourceLanguage, targetLanguage, sourceTexts, () -> true);
+    /** The transport, quotas and cancellation registry are shared. Results live with one source document. */
+    Source forDocument(BooleanSupplier current) {
+        return new Source(current, Utils.createSizeRestrictedMap(CACHE_CAPACITY, true));
     }
 
-    /** Memory-only lookup so a caption mode change can reuse already prepared translations. */
-    @Override
-    @Nullable
-    public String cached(String source, String target, String text) {
-        String key = key(source.toLowerCase(Locale.ROOT), target.toLowerCase(Locale.ROOT), text);
-        synchronized (cache) {
-            return cache.get(key);
+    /** Reuse the text itself, including on repeated cache misses while a cue is loading. */
+    private record TranslationKey(String source, String target, String text) {}
+
+    final class Source implements CaptionSession.Translator {
+        @Nullable private volatile Map<TranslationKey, String> cache;
+        private final BooleanSupplier current;
+
+        private Source(BooleanSupplier current, Map<TranslationKey, String> cache) {
+            this.current = current;
+            this.cache = cache;
+        }
+
+        @Override
+        public boolean isCurrent() {
+            return cache != null && current.getAsBoolean();
+        }
+
+        @Override public boolean batchesTexts() {
+            // Google takes one text per request. During cooldown keep the Microsoft batch intact.
+            return clock.millis() < googleCooldownUntil;
+        }
+
+        /** Transfer only completed results. The caller publishes this handle after an exact native document match. */
+        Source replaceRequest() {
+            var results = cache;
+            if (results == null) throw new IllegalStateException("Caption source already retired");
+            synchronized (results) {
+                cache = null;
+                return new Source(current, results);
+            }
+        }
+
+        void retire() {
+            // Old native timelines may retain this handle. Release its results immediately.
+            cache = null;
+        }
+
+        @Override
+        public CaptionSession.TranslationBatch translateBatch(String source, String target, List<String> texts,
+                                                              BooleanSupplier active, BooleanSupplier wanted,
+                                                              Consumer<String> firstReady) throws IOException {
+            var results = cache;
+            if (results == null) throw new CancellationException("Caption source retired");
+            return CaptionBlockTranslator.this.translateBatch(this, results, source, target, texts,
+                    () -> isCurrent() && active.getAsBoolean(), wanted, firstReady);
+        }
+
+        @Override
+        @Nullable
+        public String cached(String source, String target, String text) {
+            var results = cache;
+            if (results == null || !current.getAsBoolean()) return null;
+            var key = new TranslationKey(source.toLowerCase(Locale.ROOT), target.toLowerCase(Locale.ROOT), text);
+            synchronized (results) {
+                return cache == results ? results.get(key) : null;
+            }
         }
     }
 
-    /**
-     * @return Translations in the order of the texts. A translation that is unavailable is null.
-     * @throws IOException If no translation is available.
-     * @throws CancellationException If active returns false.
-     */
-    @Override
-    public List<String> translate(String sourceLanguage, String targetLanguage, List<String> sourceTexts,
-                                  BooleanSupplier active) throws IOException {
-        return translateBatch(sourceLanguage, targetLanguage, sourceTexts, active).values();
-    }
-
-    @Override
-    public CaptionSession.TranslationBatch translateBatch(String sourceLanguage, String targetLanguage,
-                                                           List<String> sourceTexts, BooleanSupplier active)
-            throws IOException {
+    private CaptionSession.TranslationBatch translateBatch(Source document, Map<TranslationKey, String> cache, String sourceLanguage,
+                                                           String targetLanguage, List<String> sourceTexts,
+                                                           BooleanSupplier active, BooleanSupplier wanted,
+                                                           Consumer<String> firstReady) throws IOException {
         checkActive(active);
         String source = language(sourceLanguage);
         String target = language(targetLanguage);
@@ -164,88 +191,108 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
             validateText(text, StableCaptionBlockPolicy.MAX_BLOCK_CHARS);
         }
         if (source.equals(target)) return new CaptionSession.TranslationBatch(
-                Collections.unmodifiableList(texts), 0, true);
+                Collections.unmodifiableList(texts), null);
 
         List<String> result = new ArrayList<>();
         List<String> missing = new ArrayList<>();
         Map<String, Integer> requestIndices = new HashMap<>();
-        for (String text : texts) {
-            String value;
-            synchronized (cache) {
-                value = cache.get(key(source, target, text));
-            }
-            result.add(value);
-            if (value == null && requestIndices.putIfAbsent(text, missing.size()) == null) {
-                missing.add(text);
+        synchronized (cache) {
+            if (document.cache != cache) throw new CancellationException("Caption request replaced");
+            for (String text : texts) {
+                String value = cache.get(new TranslationKey(source, target, text));
+                result.add(value);
+                if (value == null && requestIndices.putIfAbsent(text, missing.size()) == null) missing.add(text);
             }
         }
         if (missing.isEmpty()) return new CaptionSession.TranslationBatch(
-                Collections.unmodifiableList(result), 0, true);
+                Collections.unmodifiableList(result), null);
 
         final long deadline = clock.millis() + BUDGET_MS;
-        List<String> translated;
-        IOException failure = null;
-        try {
-            GoogleBatch batch = google(source, target, missing,
-                    Math.min(deadline, clock.millis() + BUDGET_MS / 2), active);
-            translated = batch.values;
-            failure = batch.failure;
-        } catch (IOException unavailable) {
-            failure = unavailable;
-            translated = new ArrayList<>(Collections.nCopies(missing.size(), null));
-        }
-
+        if (result.get(0) != null) firstReady.accept(result.get(0));
+        final long primaryDeadline = Math.min(deadline, clock.millis() + BUDGET_MS / 2);
+        String[] translated = new String[missing.size()];
+        Failure[] failures = new Failure[missing.size()];
         List<String> fallbackTexts = new ArrayList<>();
+        boolean yielded = false;
         for (int i = 0; i < missing.size(); i++) {
-            if (translated.get(i) == null) fallbackTexts.add(missing.get(i));
+            if (!wanted.getAsBoolean()) {
+                yielded = true;
+                break;
+            }
+            String text = missing.get(i);
+            try {
+                translated[i] = google(source, target, text, primaryDeadline, active);
+                if (i == 0 && result.get(0) == null && missing.size() > 1) {
+                    checkActive(active);
+                    firstReady.accept(translated[i]);
+                }
+            } catch (IOException ex) {
+                failures[i] = failure(ex);
+                fallbackTexts.add(text);
+            }
         }
         checkActive(active);
-        if (!fallbackTexts.isEmpty()) {
+        if (yielded || !fallbackTexts.isEmpty() && !wanted.getAsBoolean()) {
+            // The new position no longer needs this batch. Unsent items retain their retry allowance.
+            Arrays.fill(failures, new Failure("Outside caption window", 0, true, true));
+        } else if (!fallbackTexts.isEmpty()) {
+            List<String> fallback;
+            Failure refused = null;
             try {
-                List<String> fallback = microsoft(source, target, fallbackTexts, deadline, active);
-                int next = 0;
-                for (int i = 0; i < translated.size(); i++) {
-                    if (translated.get(i) == null) translated.set(i, fallback.get(next++));
+                fallback = microsoft(source, target, fallbackTexts, deadline, active);
+            } catch (IOException ex) {
+                fallback = Collections.nCopies(fallbackTexts.size(), null);
+                refused = failure(ex);
+            }
+            int next = 0;
+            for (int i = 0; i < translated.length; i++) {
+                if (translated[i] != null) continue;
+                translated[i] = fallback.get(next++);
+                if (translated[i] == null) {
+                    failures[i] = combinedFailure(failures[i], refused != null ? refused
+                            : new Failure("Invalid Microsoft caption result", 0, false));
                 }
-            } catch (IOException unavailable) {
-                failure = failure == null ? unavailable : combinedFailure(failure, unavailable);
             }
         }
         checkActive(active);
 
-        // Each validated result has a known source index. A failed sibling must not erase it.
-        boolean available = false;
+        // Expand each distinct result back to its input positions, including repeated cues.
+        Failure[] errors = null;
         synchronized (cache) {
+            if (document.cache != cache) throw new CancellationException("Caption request replaced");
             for (int i = 0; i < result.size(); i++) {
-                if (result.get(i) == null) {
-                    String value = translated.get(requestIndices.get(texts.get(i)));
+                if (result.get(i) != null) continue;
+                final int index = requestIndices.get(texts.get(i));
+                String value = translated[index];
+                if (value == null) {
+                    if (errors == null) errors = new Failure[texts.size()];
+                    errors[i] = failures[index];
+                } else {
                     result.set(i, value);
-                    if (value != null) cache.put(key(source, target, texts.get(i)), value);
+                    cache.put(new TranslationKey(source, target, texts.get(i)), value);
                 }
-                available |= result.get(i) != null;
             }
         }
-        if (!available) {
-            throw failure == null ? new Failure("No valid caption translation", 0, false) : failure;
-        }
-        Failure incomplete = failure instanceof Failure typed ? typed : null;
-        return new CaptionSession.TranslationBatch(Collections.unmodifiableList(result),
-                incomplete == null ? 0 : incomplete.retryAfterMs, incomplete == null || incomplete.retryable);
+        return new CaptionSession.TranslationBatch(Collections.unmodifiableList(result), errors);
     }
 
-    private static Failure combinedFailure(IOException first, IOException second) {
-        final long firstDelay = first instanceof Failure typed ? typed.retryAfterMs : 0;
-        final long secondDelay = second instanceof Failure typed ? typed.retryAfterMs : 0;
-        final boolean retryable = !(first instanceof Failure firstTyped && !firstTyped.retryable
-                && second instanceof Failure secondTyped && !secondTyped.retryable);
-        return new Failure("Caption providers unavailable", Math.max(firstDelay, secondDelay), retryable);
+    private static Failure failure(IOException ex) {
+        if (ex instanceof Failure failure) return failure;
+        // The message can contain the request URL, which has the caption text.
+        Logger.printInfo(() -> "Caption request failed: " + ex.getClass().getSimpleName());
+        return new Failure("Caption request failed", 0, true);
+    }
+
+    private static Failure combinedFailure(Failure first, Failure second) {
+        if (first.deferred && second.deferred) {
+            return first.retryAfterMs <= second.retryAfterMs ? first : second;
+        }
+        return new Failure("Caption providers unavailable", Math.max(first.retryAfterMs, second.retryAfterMs),
+                first.retryable || second.retryable);
     }
 
     private List<String> microsoft(String source, String target, List<String> texts, long deadline,
                                    BooleanSupplier active) throws IOException {
-        if (clock.millis() < microsoftCooldownUntil) {
-            throw new Failure("Caption Microsoft cooling down", microsoftCooldownUntil - clock.millis(), true);
-        }
         JSONArray body = new JSONArray();
         for (String text : texts) {
             body.put(escapeHtml(text));
@@ -262,7 +309,7 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
                 try {
                     values.add(microsoftTranslation(array.getJSONObject(i), target));
                 } catch (JSONException | IOException ex) {
-                    Logger.printInfo(() -> "Invalid Microsoft caption translation" + ": " + ex.getClass().getSimpleName());
+                    Logger.printInfo(() -> "Invalid Microsoft caption translation: " + ex.getClass().getSimpleName());
                     values.add(null);
                 }
             }
@@ -286,51 +333,39 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
         return output(returnedText);
     }
 
-    private GoogleBatch google(String source, String target, List<String> texts, long deadline,
-                               BooleanSupplier active) throws IOException {
-        if (clock.millis() < googleCooldownUntil) {
-            throw new Failure("Caption Google cooling down", googleCooldownUntil - clock.millis(), true);
-        }
-        List<String> values = new ArrayList<>();
-        IOException failure = null;
-        boolean available = false;
-        for (String text : texts) {
-            String value = null;
-            try {
-                if (clock.millis() < googleCooldownUntil) {
-                    throw new Failure("Caption Google cooling down", googleCooldownUntil - clock.millis(), true);
-                }
-                JSONArray body = new JSONArray().put(new JSONArray()
-                        .put(new JSONArray().put(escapeHtml(text)))
-                        .put(source).put(target)).put("wt_lib");
-                String response = request(Provider.GOOGLE, GOOGLE_URL, body.toString(), deadline, active);
-                JSONArray translations = new JSONArray(response).getJSONArray(0);
-                if (translations.length() != 1 || !(translations.get(0) instanceof String translation)) {
-                    throw new IOException("Invalid Google caption response");
-                }
-                value = output(translation);
-                available = true;
-            } catch (IOException ex) {
-                failure = failure == null ? ex : combinedFailure(failure, ex);
-            } catch (JSONException ex) {
-                Logger.printInfo(() -> "Malformed Google caption response" + ": " + ex.getClass().getSimpleName());
-                var malformed = new Failure("Malformed Google caption response", 0, false);
-                failure = failure == null ? malformed : combinedFailure(failure, malformed);
+    private String google(String source, String target, String text, long deadline, BooleanSupplier active)
+            throws IOException {
+        try {
+            JSONArray body = new JSONArray().put(new JSONArray()
+                    .put(new JSONArray().put(escapeHtml(text)))
+                    .put(source).put(target)).put("wt_lib");
+            String response = request(Provider.GOOGLE, GOOGLE_URL, body.toString(), deadline, active);
+            JSONArray translations = new JSONArray(response).getJSONArray(0);
+            if (translations.length() != 1 || !(translations.get(0) instanceof String translation)) {
+                throw new IOException("Invalid Google caption response");
             }
-            values.add(value);
+            return output(translation);
+        } catch (JSONException ex) {
+            throw new Failure("Malformed Google caption response", 0, false);
         }
-        if (!available) {
-            throw failure == null ? new Failure("No Google caption result", 0, false) : failure;
-        }
-        return new GoogleBatch(values, failure);
     }
 
-    private void paceGoogle(long deadline, BooleanSupplier active) throws IOException {
+    private synchronized long extendCooldown(boolean google, long delay) {
+        final long now = clock.millis();
+        if (google) googleCooldownUntil = Math.max(googleCooldownUntil, now + delay);
+        else microsoftCooldownUntil = Math.max(microsoftCooldownUntil, now + delay);
+        return (google ? googleCooldownUntil : microsoftCooldownUntil) - now;
+    }
+
+    private void admit(boolean google, long deadline, BooleanSupplier active) throws IOException {
         while (true) {
             checkActive(active);
             long wait;
             synchronized (this) {
                 final long now = clock.millis();
+                final long retry = (google ? googleCooldownUntil : microsoftCooldownUntil) - now;
+                if (retry > 0) throw new Failure("Caption provider cooling down", retry, true, true);
+                if (!google) return;
                 googleCreditMs = Math.min(GOOGLE_MAX_CREDIT_MS, googleCreditMs + Math.max(0, now - googleCreditUpdated));
                 googleCreditUpdated = now;
                 if (googleCreditMs >= GOOGLE_REQUEST_COST_MS) {
@@ -350,9 +385,8 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
 
     private String request(Provider provider, String url, String body, long deadline, BooleanSupplier active)
             throws IOException {
-        checkActive(active);
         final boolean google = provider == Provider.GOOGLE;
-        if (google) paceGoogle(deadline, active);
+        admit(google, deadline, active);
 
         final int remaining = remaining(deadline);
         HttpURLConnection connection = connections.open(url);
@@ -376,6 +410,7 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
             checkActive(active);
             connection.setReadTimeout(remaining(deadline));
             try (OutputStream stream = connection.getOutputStream()) {
+                checkActive(active);
                 stream.write(payload);
             }
             connection.setReadTimeout(remaining(deadline));
@@ -384,17 +419,13 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
 
             if (status == HttpURLConnection.HTTP_FORBIDDEN || status == 429) {
                 final long seconds = retryAfterSeconds(connection);
-                final long until = clock.millis() + seconds * 1000;
-                if (google) googleCooldownUntil = until;
-                else microsoftCooldownUntil = until;
-                throw new Failure("Caption provider HTTP " + status, seconds * 1000, status == 429);
+                throw new Failure("Caption provider HTTP " + status, extendCooldown(google, seconds * 1000), status == 429);
             }
             String location = google && status >= 300 && status < 400
                     ? connection.getHeaderField("Location") : null;
             if (location != null && (location.startsWith("https://www.google.com/sorry/")
                     || location.startsWith("https://google.com/sorry/"))) {
-                googleCooldownUntil = clock.millis() + VERIFICATION_COOLDOWN_MS;
-                throw new Failure("Caption Google requires verification", VERIFICATION_COOLDOWN_MS, true);
+                throw new Failure("Caption Google requires verification", extendCooldown(true, VERIFICATION_COOLDOWN_MS), true);
             }
             if (status != HttpURLConnection.HTTP_OK) throw new IOException("Caption provider HTTP " + status);
 
@@ -422,19 +453,15 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
                 bytes.write(buffer, 0, count);
             }
             remaining(deadline);
-            //noinspection StringOperationCanBeSimplified
-            return new String(bytes.toByteArray(), StandardCharsets.UTF_8);
+            return bytes.toString(StandardCharsets.UTF_8.name());
         }
     }
 
     private static void closeErrorStream(HttpURLConnection connection) {
-        InputStream error = connection.getErrorStream();
-        if (error == null) return;
-
-        try {
-            error.close();
-        } catch (IOException ex) {
-            Logger.printDebug(() -> "Could not close caption error stream" + ": " + ex.getClass().getSimpleName());
+        try (InputStream ignored = connection.getErrorStream()) {
+            // Some transports reject stream access after a concurrent disconnect.
+        } catch (IOException | RuntimeException ex) {
+            Logger.printDebug(() -> "Could not close caption error stream: " + ex.getClass().getSimpleName());
         }
     }
 
@@ -471,10 +498,6 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
             throw new IOException("Invalid caption language");
         }
         return value.toLowerCase(Locale.ROOT);
-    }
-
-    private static String key(String source, String target, String text) {
-        return source + '\n' + target + '\n' + text;
     }
 
     private static void validateText(@Nullable String value, int maximum) throws IOException {

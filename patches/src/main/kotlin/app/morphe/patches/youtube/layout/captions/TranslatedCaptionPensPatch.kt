@@ -10,21 +10,17 @@
 
 package app.morphe.patches.youtube.layout.captions
 
-import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.methodCall
-import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -90,8 +86,7 @@ internal val translatedCaptionPensPatch = patch(
         )
 
         // Every pen lookup of the timed text parser (<pen>, <p> and <s> elements) uses the same method.
-        val penLookup = TimedTextSegmentElementFingerprint.instructionMatches[2].getMethodCalled()
-        penLookup.addInstructions(
+        TimedTextSegmentElementFingerprint.instructionMatches[2].getMethodCalled().addInstructions(
             0,
             """
                 invoke-static { p1 }, $EXTENSION_CLASS->getPenId(I)I
@@ -106,22 +101,14 @@ internal val translatedCaptionPensPatch = patch(
             val color = fields[5].getInstruction<OneRegisterInstruction>().registerA
             val attributes = fields[4].getInstruction<FiveRegisterInstruction>().registerC
 
-            // 21.49+ moved the span builder to a static method of another class.
-            val spans = Fingerprint(
-                filters = listOf(
-                    methodCall(smali = "Landroid/text/style/RelativeSizeSpan;-><init>(F)V"),
-                    methodCall(parameters = listOf("Landroid/text/SpannableStringBuilder;", "Ljava/lang/Object;"),
-                        returnType = "V", location = MatchAfterImmediately()),
-                    methodCall(parameters = listOf(penLookup.returnType), returnType = "I",
-                        location = MatchAfterImmediately()),
-                    opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-                )
-            )
+            val spans = TimedTextPenSpansFingerprint
             val spanFields = spans.instructionMatches
             val builder = spanFields[1].getInstruction<FiveRegisterInstruction>().registerC
             val pen = spanFields[2].getInstruction<FiveRegisterInstruction>().registerC
             val scratch = spanFields[3].getInstruction<OneRegisterInstruction>().registerA
-            check(setOf(scratch, pen, builder).size == 3) { "Caption offset scratch aliases a live object" }
+            if (validate) {
+                check(setOf(scratch, pen, builder).size == 3) { "Caption offset scratch aliases a live object" }
+            }
 
             parser.method.addInstructions(
                 fields[6].index,

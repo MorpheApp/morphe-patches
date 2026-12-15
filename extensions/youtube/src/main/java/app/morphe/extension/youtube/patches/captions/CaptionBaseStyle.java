@@ -10,27 +10,37 @@ package app.morphe.extension.youtube.patches.captions;
 
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
 import android.view.accessibility.CaptioningManager;
 
 import androidx.annotation.Nullable;
 
-/**
- * Fixed caption defaults that replace the Android caption preferences in the native presenters.
- * They match Android's default preset, so the Morphe appearance settings are the only user styling.
- */
+/** Ordinary caption defaults shared by native windows, external rows and previews. */
 @SuppressWarnings("unused")
 public final class CaptionBaseStyle {
+    private static final int LINE_BACKGROUND = 0xCC000000;
+    private static final int TRANSPARENT_WINDOW = 0x000000FF;
+    private static final int FONT_FLOOR_SP = 13;
+    private static final int FONT_REFERENCE_SP = 14;
+
     private CaptionBaseStyle() {}
 
     public static int foregroundColor() { return Color.WHITE; }
-    public static int backgroundColor() { return Color.BLACK; }
+    public static int backgroundColor() { return LINE_BACKGROUND; }
     /** Android's "no window" color: fully transparent blue. */
-    public static int windowColor() { return 0x000000FF; }
+    public static int windowColor() { return TRANSPARENT_WINDOW; }
     public static int edgeColor() { return Color.BLACK; }
     public static int edgeType() { return CaptioningManager.CaptionStyle.EDGE_TYPE_NONE; }
-    /** False keeps the native fallback background, including the alternate presenter opacity. */
-    public static boolean hasBackgroundColor() { return false; }
+    public static boolean hasBackgroundColor() { return true; }
     @Nullable
     public static Typeface typeface() { return null; }
     public static float fontScale() { return 1f; }
+
+    static float fontPixels(DisplayMetrics metrics, float width, float height, int percentage) {
+        final float base = CaptionViewportPolicy.ordinaryFontPixels(width, height,
+                TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, FONT_FLOOR_SP, metrics),
+                TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, FONT_REFERENCE_SP, metrics));
+        return CaptionViewportPolicy.scaleFontSize(base, percentage);
+    }
 }

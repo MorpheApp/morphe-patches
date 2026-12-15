@@ -20,9 +20,9 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.youtube.patches.HideStatusBarPatch;
+import app.morphe.extension.youtube.patches.captions.CaptionSettingsMigration;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
-import app.morphe.extension.youtube.settings.preference.captions.CaptionAppearancePreference;
 import app.morphe.extension.youtube.settings.search.YouTubeSearchViewController;
 
 /**
@@ -32,7 +32,7 @@ import app.morphe.extension.youtube.settings.search.YouTubeSearchViewController;
 public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
     @Override
     protected String prepareImportedSettings(String replacementSettings) {
-        return CaptionAppearancePreference.prepareAppearanceBackup(replacementSettings,
+        return CaptionSettingsMigration.prepareBackup(replacementSettings,
                 Settings.CAPTION_STYLE.get(), Settings.BILINGUAL_CAPTION_STYLE.get());
     }
 

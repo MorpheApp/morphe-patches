@@ -23,11 +23,14 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toolbar;
+
+import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.text.NumberFormat;
@@ -48,7 +51,8 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
-import app.morphe.extension.youtube.patches.captions.BilingualCaptionAppearance;
+import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
+import app.morphe.extension.youtube.patches.captions.CaptionProfiles;
 import app.morphe.extension.youtube.patches.captions.CaptionAppearancePreview;
 import app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle;
 import app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.Field;
@@ -94,13 +98,16 @@ public final class CaptionAppearanceEditor {
     private final Map<IntegerSetting, Integer> integers = new LinkedHashMap<>();
     private final Map<StringSetting, String> styles = new LinkedHashMap<>();
 
+    public static boolean isPatchIncluded() {
+        return false; // Patched on versions with native wrapping and vertical placement hooks.
+    }
+
     /**
      * Shows the editor over the activity of the context.
      */
     public static boolean show(Context context) {
         try {
-            new CaptionAppearanceEditor(context).dialog.show();
-            return true;
+            return CaptionDialogs.show(new CaptionAppearanceEditor(context).dialog);
         } catch (Exception ex) {
             Logger.printException(() -> "show failure", ex);
             return false;
@@ -111,7 +118,7 @@ public final class CaptionAppearanceEditor {
         String theme = Utils.isDarkModeEnabled() ? "Theme.YouTube.Settings.Dark" : "Theme.YouTube.Settings";
         dialog = new Dialog(host, ResourceUtils.getIdentifierOrThrow(ResourceType.STYLE, theme));
         context = dialog.getContext();
-        full = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && CaptionAppearancePreference.isPatchIncluded();
+        full = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && isPatchIncluded();
         styling = full && CaptionAppearanceStyle.isPatchIncluded();
 
         container = new FrameLayout(context) {
@@ -123,6 +130,12 @@ public final class CaptionAppearanceEditor {
             }
 
             @Override
+            protected void onDetachedFromWindow() {
+                super.onDetachedFromWindow();
+                saveChanges();
+            }
+
+            @Override
             public void onWindowFocusChanged(boolean hasWindowFocus) {
                 super.onWindowFocusChanged(hasWindowFocus);
                 // Focus is also lost when the app goes to the background.
@@ -131,7 +144,11 @@ public final class CaptionAppearanceEditor {
         };
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(container);
-        dialog.setOnDismissListener(view -> saveChanges());
+        container.setOnApplyWindowInsetsListener((view, insets) -> {
+            view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                    insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            return insets;
+        });
         Window window = dialog.getWindow();
         if (window != null) {
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
@@ -146,11 +163,6 @@ public final class CaptionAppearanceEditor {
         LinearLayout root = column(context);
         LanguageDirection.apply(root);
         root.setBackgroundColor(ThemeUtils.getAppBackgroundColor());
-        root.setOnApplyWindowInsetsListener((view, insets) -> {
-            view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                    insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
-            return insets;
-        });
         Toolbar toolbar = new Toolbar(context);
         toolbar.setTitle(str(PREFIX + "editor_title"));
         toolbar.setSubtitle(str(PREFIX + "auto_save"));
@@ -176,6 +188,10 @@ public final class CaptionAppearanceEditor {
         preview = new CaptionAppearancePreview(context);
         preview.setBackground(surface(Color.BLACK, 12, Color.TRANSPARENT));
         preview.setClipToOutline(true);
+        preview.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            String hint = str(PREFIX + (preview.companionHiddenForSpace() ? "preview_primary_only" : "auto_save"));
+            if (!hint.contentEquals(toolbar.getSubtitle())) toolbar.setSubtitle(hint);
+        });
         int width = wide ? Math.min(configuration.screenWidthDp * 4 / 10, Math.max(128, (configuration.screenHeightDp - 132) * 16 / 9))
                 : Math.min(configuration.screenWidthDp - 32, Math.min(560, configuration.screenHeightDp * 4 / 7));
         LinearLayout sample = column(context);
@@ -192,7 +208,13 @@ public final class CaptionAppearanceEditor {
         LinearLayout.LayoutParams tabParams = new LinearLayout.LayoutParams(-1, -2);
         tabParams.setMarginStart(Dim.dp16);
         tabParams.setMarginEnd(Dim.dp16);
-        if (styling) editor.addView(tabs, tabParams);
+        if (styling) {
+            var strip = new HorizontalScrollView(context);
+            strip.setFillViewport(true);
+            strip.setScrollbarFadingEnabled(false);
+            strip.addView(tabs);
+            editor.addView(strip, tabParams);
+        }
         languageBar = column(context);
         languageBar.setPaddingRelative(Dim.dp16, 0, Dim.dp16, 0);
         editor.addView(languageBar);
@@ -291,8 +313,8 @@ public final class CaptionAppearanceEditor {
         String[] labels = {str(PREFIX + "reset_primary"), str(PREFIX + "reset_secondary"),
                 str(PREFIX + "reset_bilingual")};
         ResetScope[] scopes = {ResetScope.PRIMARY, ResetScope.SECONDARY, ResetScope.PROFILE};
-        CustomDialogListPreference.createActionListDialog(context, str("morphe_settings_reset"),
-                labels, index -> confirmReset(scopes[index])).show();
+        CaptionDialogs.show(CustomDialogListPreference.createActionListDialog(context, str("morphe_settings_reset"),
+                labels, index -> confirmReset(scopes[index])));
     }
 
     private void confirmReset(ResetScope scope) {
@@ -306,15 +328,17 @@ public final class CaptionAppearanceEditor {
             case SECONDARY -> "reset_secondary_detail";
             case PROFILE -> "reset_profile_detail";
         });
-        new CustomDialog.Builder(context)
+        CaptionDialogs.show(new CustomDialog.Builder(context)
                 .setTitle(label)
                 .setMessage(detail)
                 .setOkButton(str("morphe_settings_reset"), () -> reset(scope))
                 .setCancelButton()
-                .show();
+                .build().getDialog());
     }
 
     private void reset(ResetScope scope) {
+        if (scope == ResetScope.SECONDARY) CaptionFontPicker.fontChosen(Settings.BILINGUAL_SECONDARY_CAPTION_STYLE);
+        else if (styling) CaptionFontPicker.fontChosen(style());
         if (scope == ResetScope.PRIMARY) {
             var reset = resetPrimaryStyle(primaryStyle(), encoded(Settings.BILINGUAL_SECONDARY_CAPTION_STYLE),
                     number(size()), number(Settings.BILINGUAL_SECONDARY_CAPTION_SCALE), size().defaultValue);
@@ -350,6 +374,8 @@ public final class CaptionAppearanceEditor {
             }
             secondary = false;
         }
+        // A confirmed reset must persist with the switches, even if the editor stays open.
+        saveChanges();
         render(false);
     }
 
@@ -373,6 +399,7 @@ public final class CaptionAppearanceEditor {
     }
 
     private void matchPrimary() {
+        CaptionFontPicker.fontChosen(Settings.BILINGUAL_SECONDARY_CAPTION_STYLE);
         styles.put(Settings.BILINGUAL_SECONDARY_CAPTION_STYLE, "");
         save(Settings.BILINGUAL_SECONDARY_CAPTION_SCALE, -1);
     }
@@ -524,7 +551,7 @@ public final class CaptionAppearanceEditor {
         CaptionAppearanceStyle second = first;
         if (independent()) {
             String stored = encoded(Settings.BILINGUAL_SECONDARY_CAPTION_STYLE);
-            second = BilingualCaptionAppearance.secondaryStyle(first,
+            second = CaptionProfiles.secondaryStyle(first,
                     stored.isEmpty() ? first : CaptionAppearanceStyle.decode(stored),
                     number(size()), number(Settings.BILINGUAL_SECONDARY_CAPTION_SCALE));
         }
@@ -561,7 +588,7 @@ public final class CaptionAppearanceEditor {
                 ? Settings.BILINGUAL_SECONDARY_CAPTION_STYLE : style();
         var memory = new OpacityKey(profile, field);
         var defaultToggle = toggle("default_opacity", opacity < 0, useDefault -> {
-            if (useDefault) manualOpacities.put(memory, opacity);
+            if (useDefault) manualOpacities.put(memory, (shared ? primaryStyle() : editStyle()).get(field));
             Integer manual = manualOpacities.get(memory);
             apply(field, useDefault ? -1 : manual != null ? manual : 10, shared);
             render(false);
@@ -590,7 +617,10 @@ public final class CaptionAppearanceEditor {
         boolean shared = field == Field.WINDOW_COLOR;
         int selected = (shared ? primaryStyle() : editStyle()).get(field);
         if (field == Field.FONT && CaptionCustomFont.isImported(selected)
-                && CaptionCustomFont.current(selected) == null) selected = -1;
+                && CaptionCustomFont.current(selected) == null) {
+            controls.addView(secondaryLabel(context, str(PREFIX + "custom_font_unavailable")));
+            selected = -1;
+        }
         boolean color = field != Field.FONT && field != Field.SHADOW;
         int[] values = field == Field.FONT ? fontOptions() : field == Field.SHADOW ? new int[]{-1, CaptionAppearanceStyle.NONE,
                 CaptionAppearanceStyle.OUTLINE, 0, 1} : java.util.stream.IntStream
@@ -599,17 +629,27 @@ public final class CaptionAppearanceEditor {
         if (available <= 0) return; // The initial layout passes the actual editor width.
         int spacing = Dim.dp8;
         int minimum = Dim.dp(color ? 58 : 112);
-        int maximum = Dim.dp(color ? 88 : 156);
+        // Allow multi-word labels to wrap at spaces. A long imported name can be ellipsized.
+        TextView label = secondaryLabel(context, "");
+        medium(label);
+        for (int option : values) {
+            if (color && option != -1 || field == Field.FONT && CaptionCustomFont.isImported(option)) continue;
+            for (String word : optionLabel(field, option).split(" ")) {
+                final int width = (int) Math.ceil(label.getPaint().measureText(word));
+                minimum = Math.max(minimum, width + Dim.dp8);
+            }
+        }
+        final int maximum = Math.max(minimum, Dim.dp(color ? 88 : 156));
         int columns = Math.max(1, Math.min(color ? 4 : 3, (available + spacing) / (minimum + spacing)));
         int cardWidth = Math.min(maximum, (available - (columns - 1) * spacing) / columns);
         for (int start = 0; start < values.length; start += columns) {
-            LinearLayout row = color ? new LinearLayout(context) : new OptionRow();
+            LinearLayout row = new LinearLayout(context);
             row.setGravity(Gravity.START | Gravity.TOP);
             controls.addView(row);
             for (int i = start; i < Math.min(start + columns, values.length); i++) {
                 View choice = optionTile(field, title, values[i], selected, shared, color);
                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                        cardWidth, color ? Dim.dp48 : LinearLayout.LayoutParams.WRAP_CONTENT);
+                        cardWidth, color ? Dim.dp48 : LinearLayout.LayoutParams.MATCH_PARENT);
                 params.setMarginEnd(i == start + columns - 1 ? 0 : spacing);
                 params.topMargin = spacing;
                 row.addView(choice, params);
@@ -623,28 +663,6 @@ public final class CaptionAppearanceEditor {
         CaptionCustomFont.options().forEach(options::add);
         if (CaptionCustomFont.isSupported()) options.add(ADD_FONT);
         return options.build().toArray();
-    }
-
-    /** Grow a row to its tallest label, including when the system font scale increases. */
-    private final class OptionRow extends LinearLayout {
-        OptionRow() {
-            super(context);
-        }
-
-        @Override
-        protected void onMeasure(int widthSpec, int heightSpec) {
-            super.onMeasure(widthSpec, heightSpec);
-            int height = getMeasuredHeight() - Dim.dp8;
-            boolean needsMeasure = false;
-            for (int i = 0; i < getChildCount(); i++) {
-                View child = getChildAt(i);
-                if (child.getMeasuredHeight() < height) {
-                    child.setMinimumHeight(height);
-                    needsMeasure = true;
-                }
-            }
-            if (needsMeasure) super.onMeasure(widthSpec, heightSpec);
-        }
     }
 
     private View optionTile(Field field, String title, int option, int selected, boolean shared, boolean color) {
@@ -706,11 +724,13 @@ public final class CaptionAppearanceEditor {
             target.setTooltipText(str(PREFIX + "custom_font_remove_hint"));
         }
         tile(target, active);
-        TextView sample = edge ? new EdgeSample(context, option) : label(context, addFont ? "+" : "Aa");
+        final boolean imported = field == Field.FONT && CaptionCustomFont.isImported(option);
+        TextView sample = edge ? new EdgeSample(context, option)
+                : imported ? new FontSample(context, option) : label(context, addFont ? "+" : "Aa");
         if (edge) {
             target.addView(sample, new LinearLayout.LayoutParams(-2, Dim.dp(EDGE_SAMPLE_HEIGHT_DP)));
         } else {
-            if (!addFont) sample.setTypeface(CaptionAppearanceStyle.fontSample(option));
+            if (!addFont && !imported) sample.setTypeface(CaptionAppearanceStyle.fontSample(option));
             sample.setTextSize(22);
             sample.setGravity(Gravity.CENTER);
             target.addView(sample);
@@ -733,12 +753,12 @@ public final class CaptionAppearanceEditor {
     }
 
     private void confirmRemoveFont(int id, String name) {
-        new CustomDialog.Builder(context)
+        CaptionDialogs.show(new CustomDialog.Builder(context)
                 .setTitle(str(PREFIX + "custom_font_remove_title", name))
                 .setMessage(str(PREFIX + "custom_font_remove_message"))
                 .setOkButton(str("morphe_settings_remove"), () -> removeFont(id))
                 .setCancelButton()
-                .show();
+                .build().getDialog());
     }
 
     private void removeFont(int id) {
@@ -785,8 +805,38 @@ public final class CaptionAppearanceEditor {
     }
 
     private void choose(Field field, int option, boolean shared) {
+        if (field == Field.FONT && CaptionCustomFont.isImported(option) && CaptionCustomFont.current(option) == null) {
+            Utils.showToastLong(str(PREFIX + "custom_font_invalid"));
+            return;
+        }
+        if (field == Field.FONT) CaptionFontPicker.fontChosen(
+                independent() && secondary ? Settings.BILINGUAL_SECONDARY_CAPTION_STYLE : style());
         apply(field, option, shared);
         render(false);
+    }
+
+    /** ScrollView builds all tiles. Open imported files only for samples Android actually draws. */
+    private static final class FontSample extends TextView {
+        private final int font;
+        private boolean requested;
+
+        @SuppressLint("SetTextI18n")
+        FontSample(Context context, int font) {
+            super(context);
+            this.font = font;
+            setTextColor(ThemeUtils.getAppForegroundColor());
+            setText("Aa");
+        }
+
+        @Override protected void onDraw(android.graphics.Canvas canvas) {
+            super.onDraw(canvas);
+            if (requested) return;
+            requested = true;
+            Utils.runOnBackgroundThread(() -> {
+                var face = CaptionCustomFont.current(font);
+                if (face != null) Utils.runOnMainThread(() -> setTypeface(face));
+            });
+        }
     }
 
     private static final class EdgeSample extends TextView {
@@ -825,6 +875,7 @@ public final class CaptionAppearanceEditor {
     }
 
     private String optionLabel(Field field, int option) {
+        if (field == Field.FONT && option == ADD_FONT) return str(PREFIX + "add_font");
         if (option == -1) return str(PREFIX + (field == Field.FONT || field == Field.SHADOW ? "default" : "color_auto"));
         if (field == Field.FONT && CaptionCustomFont.isImported(option)) return CaptionCustomFont.displayName(option);
         if (field == Field.FONT) return str(PREFIX + switch (option) {
@@ -843,7 +894,7 @@ public final class CaptionAppearanceEditor {
     }
 
     private SeekBar slider(String title, int value, int min, int max, int step,
-                        IntFunction<String> format, IntConsumer change, boolean enabled, String initialLabel) {
+                        IntFunction<String> format, IntConsumer change, boolean enabled, @Nullable String initialLabel) {
         LinearLayout header = new LinearLayout(context);
         header.setPadding(0, Dim.dp12, 0, 0);
         TextView heading = label(context, title);

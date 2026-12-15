@@ -11,29 +11,47 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.BOTH_DISABLED;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.BOTH_ENABLED;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.DEFAULT;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.INHERIT;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.WITHOUT_VOLUME_ONLY;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.WITH_VOLUME_ONLY;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.OFF;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.ON;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.UNSET;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.migrateShorts;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.BOTH_DISABLED;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.BOTH_ENABLED;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.DEFAULT;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.INHERIT;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.WITHOUT_VOLUME_ONLY;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.WITH_VOLUME_ONLY;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility.OFF;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility.ON;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility.UNSET;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility.migrateShorts;
 
 import org.junit.Test;
 
 public class AutoCaptionsPatchTest {
     @Test
-    public void nativeClearEventLeavesTheTrackEmpty() {
-        int previousReason = AutoCaptionsPatch.selectionReason();
-        try {
-            AutoCaptionsPatch.setCaptionSelectionReason(0);
-            assertNull(PreferredCaptionLanguagePatch.restoreRememberedTrack(null, null));
-        } finally {
-            AutoCaptionsPatch.setCaptionSelectionReason(previousReason);
+    public void readyClosesOnlyItsOwnStartupWindowAndCannotRearmIt() {
+        class Player implements AutoCaptionsPatch.CaptionStartup {
+            long deadline;
+
+            public long patch_getCaptionStartupDeadline() { return deadline; }
+            public void patch_setCaptionStartupDeadline(long value) { deadline = value; }
         }
+        Player first = new Player();
+        Player second = new Player();
+        assertTrue(AutoCaptionsPatch.inStartup(first, 1_000));
+        AutoCaptionsPatch.videoInformationLoaded(first);
+        assertTrue(first.deadline > 0);
+        assertTrue(AutoCaptionsPatch.inStartup(first, first.deadline - 1));
+        assertFalse(AutoCaptionsPatch.inStartup(first, first.deadline));
+        assertTrue(AutoCaptionsPatch.inStartup(second, first.deadline));
+        AutoCaptionsPatch.videoInformationLoaded(second);
+        assertFalse(AutoCaptionsPatch.inStartup(first, first.deadline + 1));
+        first.deadline = 42;
+        AutoCaptionsPatch.videoInformationLoaded(first);
+        AutoCaptionsPatch.videoInformationLoaded(new Object());
+        assertFalse(AutoCaptionsPatch.inStartup(first, 42));
+    }
+
+    @Test
+    public void nativeClearEventLeavesTheTrackEmpty() {
+        assertNull(PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(null, null, () -> 0));
     }
 
     @Test
@@ -46,15 +64,12 @@ public class AutoCaptionsPatchTest {
             @Override public String patch_getLanguageCode() { return "en"; }
             @Override public String patch_getVssId() { return ".en"; }
         };
-        int previous = AutoCaptionsPatch.selectionReason();
         try {
             replay.set(true);
-            AutoCaptionsPatch.setCaptionSelectionReason(1);
-            assertSame(track, PreferredCaptionLanguagePatch.restoreRememberedTrack(null, track));
-            assertNull(PreferredCaptionLanguagePatch.restoreRememberedTrack(null, null));
+            assertSame(track, PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(null, track, () -> 1));
+            assertNull(PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(null, null, () -> 1));
         } finally {
             replay.remove();
-            AutoCaptionsPatch.setCaptionSelectionReason(previous);
         }
     }
 
@@ -70,7 +85,7 @@ public class AutoCaptionsPatchTest {
 
     @Test
     public void rememberedChoicesOverrideEveryAutomaticModeAndMuteTransition() {
-        for (var mode : AutoCaptionsPatch.AutoCaptionsStyle.values()) {
+        for (var mode : CaptionVisibility.AutoCaptionsStyle.values()) {
             assertFalse(ON.disableCaptions(mode, true, true));
             assertFalse(ON.disableCaptions(mode, true, false));
             assertTrue(OFF.disableCaptions(mode, false, true));
@@ -82,7 +97,7 @@ public class AutoCaptionsPatchTest {
 
     @Test
     public void nativeCcButtonWinsOverPreviouslyRememberedChoiceEvenDuringStartup() {
-        for (var mode : AutoCaptionsPatch.AutoCaptionsStyle.values()) {
+        for (var mode : CaptionVisibility.AutoCaptionsStyle.values()) {
             assertTrue(ON.disableCaptionsForReason(mode, true, true, 1));
             assertFalse(OFF.disableCaptionsForReason(mode, false, true, 1));
             assertFalse(ON.disableCaptionsForReason(mode, true, true, 2));

@@ -7,10 +7,13 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
+
+import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType;
 
 public class CaptionsInPipPatchTest {
 
@@ -36,5 +39,13 @@ public class CaptionsInPipPatchTest {
     public void keepsOtherOverlaysUntouched() {
         assertFalse(CaptionsInPipPatch.shouldHideInPip("player_overlay_other", true, false));
         assertFalse(CaptionsInPipPatch.shouldHideInPip(null, true, false));
+    }
+
+    @Test
+    public void minimalMiniplayersCannotFitCaptions() {
+        for (MiniplayerType type : MiniplayerType.values()) {
+            final boolean minimal = type == MiniplayerType.DISABLED || type.name().startsWith("MINIMAL");
+            assertEquals(type.name(), !minimal, CaptionsInPipPatch.supportsCaptions(type));
+        }
     }
 }

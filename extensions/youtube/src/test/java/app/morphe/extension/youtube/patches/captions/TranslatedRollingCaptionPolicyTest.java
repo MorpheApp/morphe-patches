@@ -102,6 +102,26 @@ public class TranslatedRollingCaptionPolicyTest {
     }
 
     @Test
+    public void lateClockRegressionRollsBackOnlyItsOwnWindowsRemovals() throws Exception {
+        String run = p(0, 100, "A") + br(40, 60) + br(99, 20) + p(100, 40, "B");
+        String secondWindow = run.replace("w='1'", "w='2'");
+        String definitions = "<w id='2' ws='1'/>";
+        String rewind = p(5, 1, "late");
+        byte[] source = utf(document(run + secondWindow + rewind + definitions));
+        String expectedSecond = (p(0, 100, "A") + p(100, 40, "B")).replace("w='1'", "w='2'");
+        assertEquals(paragraphs(utf(document(run + expectedSecond + rewind + definitions))), paragraphs(repair(source)));
+    }
+
+    @Test
+    public void acceptsOnlyTheBoundedAsciiTimestampShape() {
+        String run = p(0, 100, "A") + br(40, 60) + br(99, 20) + p(100, 40, "B");
+        for (String invalid : List.of("+40", "٤٠", "0000000000000040", "40.0", " 40")) {
+            byte[] input = utf(document(run.replace("t='40'", "t='" + invalid + "'")));
+            assertSame(input, repair(input));
+        }
+    }
+
+    @Test
     public void preservesLegitimateSingleNewlineByteForByte() {
         byte[] source = utf(document(p(100, 1000, "A") + br(490, 610) + p(500, 1000, "B")));
         assertSame(source, repair(source));
@@ -302,5 +322,15 @@ public class TranslatedRollingCaptionPolicyTest {
             byte[] source = utf(prefix + document(body));
             assertNotSame(source, repair(source));
         }
+    }
+
+    @Test
+    public void automaticAudioVariantsUseTheSourceGrammar() {
+        String url = "https://www.youtube.com/api/timedtext?kind=asr&lang=en";
+        assertTrue(AutoTranslateCaptionsPatch.isAutomaticCaption("a.en.audio_1", url));
+        assertTrue(AutoTranslateCaptionsPatch.isAutomaticCaption("ta.en.audio_1.de", url + "&tlang=de"));
+        assertFalse(AutoTranslateCaptionsPatch.isAutomaticCaption("a.en..name", url));
+        assertFalse(AutoTranslateCaptionsPatch.isAutomaticCaption("a.tr.audio_1", url));
+        assertFalse(AutoTranslateCaptionsPatch.isAutomaticCaption("ta.en.de", url));
     }
 }

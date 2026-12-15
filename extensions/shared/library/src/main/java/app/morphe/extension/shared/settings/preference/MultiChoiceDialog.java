@@ -168,8 +168,13 @@ public final class MultiChoiceDialog {
             return this;
         }
 
+        /** Build without showing so the caller can manage dismissal with its activity. */
+        public CustomDialog build() {
+            return new MultiChoiceDialog(this).customDialog;
+        }
+
         public void show() {
-            new MultiChoiceDialog(this).customDialog.showFullHeight(true);
+            build().showFullHeight(true);
         }
     }
 

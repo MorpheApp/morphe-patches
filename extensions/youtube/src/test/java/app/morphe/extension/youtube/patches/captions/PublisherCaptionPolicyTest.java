@@ -6,6 +6,7 @@ package app.morphe.extension.youtube.patches.captions;
 
 import static org.junit.Assert.*;
 import java.nio.charset.StandardCharsets;
+import org.junit.After;
 import org.junit.Test;
 import org.w3c.dom.Document;
 
@@ -19,8 +20,16 @@ public class PublisherCaptionPolicyTest {
         return "<p t=\"0\" d=\"1000\" " + attrs + ">" + text + "</p>";
     }
 
+    @After public void clearParser() {
+        PublisherCaptionPolicy.resetParsing();
+    }
+
     private static boolean styled(String definitions, String cue) {
-        return PublisherCaptionPolicy.isStyledTrack(document(definitions, cue), false);
+        var result = PublisherCaptionPolicy.capture(document(definitions, cue), false);
+        assertNotEquals(PublisherCaptionPolicy.Authority.UNRESOLVED, result);
+        boolean authored = result == PublisherCaptionPolicy.Authority.AUTHORED;
+        assertEquals(authored, PublisherCaptionPolicy.isParsingProtectedTrack());
+        return authored;
     }
 
     @Test public void plainSrv3AndUnusedStylesRemainCustomizable() {
@@ -39,7 +48,8 @@ public class PublisherCaptionPolicyTest {
             String definitions = "<pen id=\"1\" " + attr + "/>";
             String cues = cue("", "Ordinary frame") + cue("p=\"1\"", "Styled frame");
             assertTrue(attr, styled(definitions, cues));
-            assertFalse(attr, PublisherCaptionPolicy.isStyledTrack(document(definitions, cues), true));
+            assertEquals(attr, PublisherCaptionPolicy.Authority.PLAIN,
+                    PublisherCaptionPolicy.capture(document(definitions, cues), true));
         }
         assertTrue(styled("<pen id=\"1\" fs=\"1\"/><pen id=\"2\" p=\"1\"/>", cue("p=\"2\"", "Inherited")));
     }
@@ -80,21 +90,55 @@ public class PublisherCaptionPolicyTest {
         assertFalse(styled("<wp id=\"1\" rc=\"2\" cc=\"40\"/><ws id=\"1\" sd=\"3\"/>", cue("wp=\"1\" ws=\"1\"", "Plain")));
     }
 
+    @Test public void deepReferencedAncestryPreservesEffectiveChildValues() {
+        for (String kind : java.util.List.of("p", "wp", "ws")) {
+            String tag = kind.equals("p") ? "pen" : kind;
+            String field = kind.equals("p") ? "fo" : kind.equals("wp") ? "ah" : "wfo";
+            String neutral = kind.equals("p") ? "255" : kind.equals("wp") ? "50" : "0";
+            StringBuilder definitions = new StringBuilder("<" + tag + " id='0' " + field + "='25'/>");
+            for (int i = 1; i < 256; i++) definitions.append("<").append(tag).append(" id='").append(i)
+                    .append("' ").append(kind).append("='").append(i - 1).append("'/>");
+            assertTrue(kind, styled(definitions.toString(), cue(kind + "='255'", "Inherited")));
+            definitions.append("<").append(tag).append(" id='256' ").append(kind)
+                    .append("='255' ").append(field).append("='").append(neutral).append("'/>");
+            assertFalse(kind, styled(definitions.toString(), cue(kind + "='256'", "Neutral child")));
+        }
+    }
+
+    @Test public void onlyReferencedAmbiguousDefinitionsKeepTheNativeTrack() {
+        for (String kind : java.util.List.of("p", "wp", "ws")) {
+            String tag = kind.equals("p") ? "pen" : kind;
+            String use = cue(kind + "='9'", "Keep native");
+            for (String defs : java.util.List.of("",
+                    "<" + tag + " id='9' " + kind + "='0'/>",
+                    "<" + tag + " id='9' " + kind + "='3'/><" + tag + " id='3'/>",
+                    "<" + tag + " id='9' " + kind + "='3'/><" + tag + " id='3' " + kind + "='9'/>",
+                    "<" + tag + " id='9'/><" + tag + " id='9'/>",
+                    "<" + tag + " id='3'/><" + tag + " id='9' " + kind + "='3'/><" + tag + " id='3'/>")) {
+                assertEquals(kind + defs, PublisherCaptionPolicy.Authority.UNRESOLVED,
+                        PublisherCaptionPolicy.capture(document(defs, use), false));
+                assertTrue(PublisherCaptionPolicy.isParsingProtectedTrack());
+                assertFalse(kind + defs, styled(defs, cue("", "Implicit default")));
+                assertEquals(PublisherCaptionPolicy.Authority.PLAIN,
+                        PublisherCaptionPolicy.capture(document(defs, use), true));
+                assertFalse(PublisherCaptionPolicy.isParsingProtectedTrack());
+            }
+        }
+    }
+
     @Test public void parserResetAndAutomaticTracksDoNotLeakProtection() throws InterruptedException {
         Document styled = document("<pen id=\"1\" fs=\"1\"/>", cue("p=\"1\"", "Styled"));
-        try {
-            PublisherCaptionPolicy.capture(styled, false);
-            assertTrue(PublisherCaptionPolicy.isParsingProtectedTrack());
-            var other = new java.util.concurrent.atomic.AtomicBoolean(true);
-            Thread worker = new Thread(() -> other.set(PublisherCaptionPolicy.isParsingProtectedTrack()));
-            worker.start(); worker.join();
-            assertFalse(other.get());
-            PublisherCaptionPolicy.capture(styled, true);
-            assertFalse(PublisherCaptionPolicy.isParsingProtectedTrack());
-            PublisherCaptionPolicy.capture(styled, false);
-            PublisherCaptionPolicy.capture(null, false);
-            assertFalse(PublisherCaptionPolicy.isParsingProtectedTrack());
-        } finally { PublisherCaptionPolicy.resetParsing(); }
+        PublisherCaptionPolicy.capture(styled, false);
+        assertTrue(PublisherCaptionPolicy.isParsingProtectedTrack());
+        var other = new java.util.concurrent.atomic.AtomicBoolean(true);
+        Thread worker = new Thread(() -> other.set(PublisherCaptionPolicy.isParsingProtectedTrack()));
+        worker.start(); worker.join();
+        assertFalse(other.get());
+        PublisherCaptionPolicy.capture(styled, true);
+        assertFalse(PublisherCaptionPolicy.isParsingProtectedTrack());
+        PublisherCaptionPolicy.capture(styled, false);
+        PublisherCaptionPolicy.capture(null, false);
+        assertFalse(PublisherCaptionPolicy.isParsingProtectedTrack());
     }
 
     @Test public void nativeScaleAndAppearanceUseBoundCuePolicy() {
@@ -103,10 +147,10 @@ public class PublisherCaptionPolicyTest {
             public boolean patch_hasSameWindowRowPlacement(Object other) { return true; }
             public boolean patch_hasProtectedPublisherTrack() { return true; }
         };
-        assertTrue(PublisherCaptionPolicy.protects(protectedCue));
-        assertFalse(PublisherCaptionPolicy.protects(null));
-        assertFalse(PublisherCaptionPolicy.protects(new Object()));
-        assertSame(CaptionAppearanceStyle.DEFAULT, CaptionAppearanceStyle.forCue(protectedCue));
+        assertTrue(NativeCaptionFormatting.protects(protectedCue));
+        assertFalse(NativeCaptionFormatting.protects(null));
+        assertFalse(NativeCaptionFormatting.protects(new Object()));
+        assertSame(CaptionAppearanceStyle.DEFAULT, NativeCaptionFormatting.forCue(protectedCue));
         for (int percentage : new int[]{50, 100, 150, 200}) {
             assertEquals(40f, PublisherCaptionPolicy.scale(40, percentage, true), 0f);
             assertEquals(40f * percentage / 100f, PublisherCaptionPolicy.scale(40, percentage, false), 0f);

@@ -27,17 +27,17 @@ public class CaptionSourceIdentityTest {
         };
     }
     @Test public void selectedSourceIdentitySurvivesNativeTranslationAndOpaqueSignatures() {
-        String source=CaptionTracks.sourceIdentity(track("en",URL,"a.en.audio_1"));
+        String source=AutoTranslateCaptionsPatch.sourceIdentity(track("en",URL,"a.en.audio_1"));
         assertNotNull(source);
-        assertEquals(source,CaptionTracks.sourceIdentity(track("de",URL+"&tlang=de","ta.en.audio_1.de")));
-        assertEquals(source,CaptionTracks.sourceIdentity(track("en",URL.replace("a%2Bb","other"),"a.en.audio_1")));
-        assertNotEquals(source,CaptionTracks.sourceIdentity(track("en",URL,"a.en.audio_2")));
+        assertEquals(source,AutoTranslateCaptionsPatch.sourceIdentity(track("de",URL+"&tlang=de","ta.en.audio_1.de")));
+        assertEquals(source,AutoTranslateCaptionsPatch.sourceIdentity(track("en",URL.replace("a%2Bb","other"),"a.en.audio_1")));
+        assertNotEquals(source,AutoTranslateCaptionsPatch.sourceIdentity(track("en",URL,"a.en.audio_2")));
     }
     @Test public void mismatchedOrUntrustedSourcesAreRejected() {
-        assertNull(CaptionTracks.sourceIdentity(track("de",URL+"&tlang=fr","ta.en.fr")));
-        assertNull(CaptionTracks.sourceIdentity(track("en",URL.replace("www.youtube.com","youtube.com.invalid"),"a.en")));
-        assertNull(CaptionTracks.sourceIdentity(track("en",URL.replace("kind=asr","kind=manual"),"a.en")));
-        assertNull(CaptionTracks.sourceIdentity(track("en",URL.replace("v=P6pcTK0wTYA","v=bad"),"a.en")));
+        assertNull(AutoTranslateCaptionsPatch.sourceIdentity(track("de",URL+"&tlang=fr","ta.en.fr")));
+        assertNull(AutoTranslateCaptionsPatch.sourceIdentity(track("en",URL.replace("www.youtube.com","youtube.com.invalid"),"a.en")));
+        assertNull(AutoTranslateCaptionsPatch.sourceIdentity(track("en",URL.replace("kind=asr","kind=manual"),"a.en")));
+        assertNull(AutoTranslateCaptionsPatch.sourceIdentity(track("en",URL.replace("v=P6pcTK0wTYA","v=bad"),"a.en")));
     }
     @Test public void translationCheckDoesNotFailForUrlsThatAreNotCaptionUrls() {
         assertFalse(AutoTranslateCaptionsPatch.isTranslationTrack(track("en",URL,"a.en")));
@@ -48,17 +48,17 @@ public class CaptionSourceIdentityTest {
 
     @Test public void sourceIdentityDoesNotCollapseDistinctRegionsScriptsOrAsrVariants() {
         String english = URL.replace("lang=en", "lang=en-GB");
-        assertNotNull(CaptionTracks.sourceIdentity(track("en-GB", english, "a.en-GB")));
-        assertNull(CaptionTracks.sourceIdentity(track("en-US", english, "a.en-GB")));
-        assertNull(CaptionTracks.sourceIdentity(track("en-GB", english, "a.en-US")));
+        assertNotNull(AutoTranslateCaptionsPatch.sourceIdentity(track("en-GB", english, "a.en-GB")));
+        assertNull(AutoTranslateCaptionsPatch.sourceIdentity(track("en-US", english, "a.en-GB")));
+        assertNull(AutoTranslateCaptionsPatch.sourceIdentity(track("en-GB", english, "a.en-US")));
         String cyrillic = URL.replace("lang=en", "lang=sr-Cyrl");
-        assertNull(CaptionTracks.sourceIdentity(track("sr-Latn", cyrillic, "a.sr-Cyrl")));
-        String regular = CaptionTracks.sourceIdentity(track("en", URL, "a.en"));
-        String enhanced = CaptionTracks.sourceIdentity(track("en", URL + "&variant=gemini", "a.en"));
+        assertNull(AutoTranslateCaptionsPatch.sourceIdentity(track("sr-Latn", cyrillic, "a.sr-Cyrl")));
+        String regular = AutoTranslateCaptionsPatch.sourceIdentity(track("en", URL, "a.en"));
+        String enhanced = AutoTranslateCaptionsPatch.sourceIdentity(track("en", URL + "&variant=gemini", "a.en"));
         assertNotNull(enhanced);
         assertNotEquals(regular, enhanced);
-        assertNotEquals(regular, CaptionTracks.sourceIdentity(track("en", URL + "&name=null", "a.en")));
-        assertEquals(enhanced, CaptionTracks.sourceIdentity(
+        assertNotEquals(regular, AutoTranslateCaptionsPatch.sourceIdentity(track("en", URL + "&name=null", "a.en")));
+        assertEquals(enhanced, AutoTranslateCaptionsPatch.sourceIdentity(
                 track("de", URL + "&variant=gemini&tlang=de", "ta.en.de")));
     }
 }

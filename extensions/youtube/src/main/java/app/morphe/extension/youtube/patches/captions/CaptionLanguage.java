@@ -8,56 +8,94 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.getLanguageKey;
-import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.normalizeLanguageCode;
-import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.translationLanguage;
 
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Pattern;
 
-import app.morphe.extension.youtube.settings.Settings;
 
 public final class CaptionLanguage {
+    public static final String VIDEO_LANGUAGE = "video";
+
+    static boolean isVideoLanguage(String preference) {
+        return VIDEO_LANGUAGE.equalsIgnoreCase(preference);
+    }
+
     public static final int ORDER_LIMIT = 3;
+    static final int MAX_TAG_LENGTH = 64;
+    static final int MAX_ORDER_LENGTH = ORDER_LIMIT * (MAX_TAG_LENGTH + 1);
+    private static final Pattern LANGUAGE_CODE_PATTERN = Pattern.compile("[a-z]{2,8}(-[A-Za-z0-9]{2,8})*");
+    /**
+     * Translation languages added if YouTube does not offer them.
+     * Language codes are the codes YouTube uses for translations
+     * (player translation languages of video FlcePQVkmM4, 2026-10-16).
+     * Not all languages may be available for all videos.
+     */
+    static final List<String> TRANSLATION_LANGUAGES = List.of(
+            "aa", "ab", "af", "ak", "am", "ar", "as", "ay", "az", "ba", "be", "bg", "bho", "bn",
+            "bo", "br", "bs", "ca", "ceb", "co", "crs", "cs", "cy", "da", "de", "dv", "dz", "ee",
+            "el", "en", "eo", "es", "et", "eu", "fa", "fi", "fil", "fj", "fo", "fr", "fy", "ga",
+            "gaa", "gd", "gl", "gn", "gu", "gv", "ha", "haw", "hi", "hmn", "hr", "ht", "hu", "hy",
+            "id", "ig", "is", "it", "iu", "iw", "ja", "jv", "ka", "kha", "kk", "kl", "km", "kn",
+            "ko", "kri", "ku", "ky", "la", "lb", "lg", "ln", "lo", "lt", "lua", "luo", "lv", "mfe",
+            "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "new", "nl", "no", "nso",
+            "ny", "oc", "om", "or", "os", "pa", "pam", "pl", "ps", "pt", "pt-PT", "qu", "rn", "ro",
+            "ru", "rw", "sa", "sd", "sg", "si", "sk", "sl", "sm", "sn", "so", "sq", "sr", "ss",
+            "st", "su", "sv", "sw", "ta", "te", "tg", "th", "ti", "tk", "tn", "to", "tr", "ts",
+            "tt", "tum", "ug", "uk", "ur", "uz", "ve", "vi", "war", "wo", "xh", "yi", "yo",
+            "zh-Hans", "zh-Hant", "zu"
+    );
+
+    // A fixed index of the advertised codes. Exact provider codes outrank canonical aliases.
+    private static final Map<String, String> TRANSLATION_CODES;
+    static {
+        Map<String, String> codes = new HashMap<>();
+        for (String code : TRANSLATION_LANGUAGES) codes.put(code.toLowerCase(Locale.ROOT), code);
+        for (String code : TRANSLATION_LANGUAGES) codes.putIfAbsent(getLanguageKey(code), code);
+        TRANSLATION_CODES = Map.copyOf(codes);
+    }
+
     private static final String LEGACY = "legacy";
     private static final String OFF = "off";
     private CaptionLanguage() {}
 
-    public static List<String> preferredOrder() {
-        String stored = Settings.CAPTION_LANGUAGE_ORDER.get();
-        return LEGACY.equals(stored)
-                ? legacyOrder(Settings.PREFERRED_CAPTION_LANGUAGE.get(), Settings.CAPTION_FALLBACK_LANGUAGE_1.get(),
-                        Settings.CAPTION_FALLBACK_LANGUAGE_2.get())
-                : parseOrder(stored);
+    /** One row per language identity. Preserve the stored spelling for exact dialog selection. */
+    public static List<String> pickerValues(List<String> selected) {
+        var values = new LinkedHashMap<String, String>();
+        for (String code : TRANSLATION_LANGUAGES) {
+            values.put(normalizeLanguageCode(code), code);
+        }
+        for (String code : selected) {
+            if (!"off".equals(code) && !"default".equals(code) && !VIDEO_LANGUAGE.equals(code)) {
+                values.put(normalizeLanguageCode(code), code);
+            }
+        }
+        return new ArrayList<>(values.values());
     }
 
-    static List<String> legacyOrder(String primary, String second, String third) {
-        if (OFF.equalsIgnoreCase(primary)) return List.of();
-        if (CaptionOriginalLanguage.isVideoLanguage(primary)) return List.of(primary);
-        return compact(List.of(primary, second, third));
-    }
-
-    public static List<String> favorites() {
-        String stored = Settings.CAPTION_FAVORITES.get();
-        return LEGACY.equals(stored)
-                ? compact(List.of(Settings.CAPTION_FAVORITE_LANGUAGE_1.get(),
-                        Settings.CAPTION_FAVORITE_LANGUAGE_2.get(), Settings.CAPTION_FAVORITE_LANGUAGE_3.get()))
-                : parseOrder(stored);
+    static List<String> legacyChoices(boolean preferred, String first, String second, String third) {
+        if (preferred && OFF.equalsIgnoreCase(first)) return List.of();
+        if (preferred && isVideoLanguage(first)) return List.of(first);
+        return compact(List.of(first, second, third));
     }
 
     static List<String> parseOrder(String stored) {
         // Bound work on malformed imports as well as on the settings UI path.
-        return stored.length() > 195 ? List.of() : compact(List.of(stored.split(",", ORDER_LIMIT + 1)));
+        if (LEGACY.equals(stored) || stored.length() > MAX_ORDER_LENGTH) return List.of();
+        return compact(List.of(stored.split(",")));
     }
 
     private static List<String> compact(List<String> values) {
         List<String> order = new ArrayList<>(ORDER_LIMIT);
         for (String value : values) {
             String tag = normalizeLanguageCode(value);
-            if (!tag.isEmpty() && tag.length() <= 64 && !OFF.equals(tag) && !order.contains(tag)) {
+            if (!tag.isEmpty() && tag.length() <= MAX_TAG_LENGTH && !OFF.equals(tag) && !order.contains(tag)) {
                 if (order.size() == ORDER_LIMIT) break;
                 order.add(tag);
             }
@@ -65,52 +103,40 @@ public final class CaptionLanguage {
         return order;
     }
 
-    static String primaryPreference() {
-        String stored = Settings.CAPTION_LANGUAGE_ORDER.get();
-        if (LEGACY.equals(stored)) return Settings.PREFERRED_CAPTION_LANGUAGE.get();
-        List<String> order = parseOrder(stored);
-        return order.isEmpty() ? OFF : order.get(0);
-    }
-
-    static boolean wantsOriginalLanguage() {
-        String stored = Settings.CAPTION_LANGUAGE_ORDER.get();
-        if (LEGACY.equals(stored)) {
-            return CaptionOriginalLanguage.isVideoLanguage(Settings.PREFERRED_CAPTION_LANGUAGE.get());
-        }
-        return stored.contains(CaptionOriginalLanguage.VIDEO_LANGUAGE)
-                && parseOrder(stored).contains(CaptionOriginalLanguage.VIDEO_LANGUAGE);
-    }
-
     static boolean isAppLanguage(String preference) {
         return "default".equalsIgnoreCase(preference);
     }
 
     static boolean hasSecondaryPreference(String preference) {
-        return isAppLanguage(preference) || CaptionOriginalLanguage.isVideoLanguage(preference)
+        return isAppLanguage(preference) || isVideoLanguage(preference)
                 || translationLanguage(preference) != null;
     }
 
     @Nullable
     static String secondaryTranslationTarget(String preference, Locale appLocale) {
-        String target = isAppLanguage(preference) ? appLocale.toLanguageTag() : preference;
+        String target = isAppLanguage(preference) ? appLocale.stripExtensions().toLanguageTag() : preference;
         String language = translationLanguage(target);
         return language == null ? null : getLanguageKey(language);
-    }
-
-    static List<String> orderedTargets(Locale appLocale, String preferred, String second, String third) {
-        if (OFF.equalsIgnoreCase(preferred)) return List.of();
-        return orderedTargets(appLocale, List.of(preferred, second, third));
     }
 
     static List<String> orderedTargets(Locale appLocale, List<String> order) {
         List<String> targets = new ArrayList<>(ORDER_LIMIT);
         for (String preference : order) {
             if (OFF.equalsIgnoreCase(preference)) continue;
-            String tag = isAppLanguage(preference) ? appLocale.toLanguageTag() : preference;
+            String tag = isAppLanguage(preference) ? appLocale.stripExtensions().toLanguageTag() : preference;
             String target = normalizeLanguageCode(tag);
             if (!target.isEmpty() && !"und".equals(target) && !targets.contains(target)) targets.add(target);
         }
         return targets;
+    }
+
+    static boolean matchesSourceLanguage(String source, @Nullable String metadata) {
+        String first = normalizeLanguageCode(source);
+        String second = normalizeLanguageCode(metadata);
+        // Generic metadata may describe a qualified source, but two distinct qualified
+        // tags cannot identify the same track merely because they share a translation target.
+        return first.equals(second) || (first.indexOf('-') < 0 || second.indexOf('-') < 0)
+                && matchRank(first, second) >= 2;
     }
 
     /** Exact tags outrank compatible equivalents, generic tags, and other regional variants. */
@@ -146,5 +172,79 @@ public final class CaptionLanguage {
         }
         if (!candidateScript.isEmpty() && candidateScript.equals(targetScript)) return 3;
         return first.equals(base) || second.equals(base) ? 2 : 1;
+    }
+    /**
+     * @return Translation languages. If the selected language is an alias of a language
+     *         then the alias is used instead, so the selection is kept.
+     */
+    public static String[] translationLanguages(String selected) {
+        String[] codes = TRANSLATION_LANGUAGES.toArray(new String[0]);
+        String canonical = translationLanguage(selected);
+        for (int i = 0; i < codes.length; i++) {
+            if (codes[i].equals(canonical)) {
+                codes[i] = selected;
+                break;
+            }
+        }
+        return codes;
+    }
+
+    public static String translationLanguageName(String language, Locale locale) {
+        String code = translationLanguage(language);
+        if (code == null) code = language;
+        // YouTube's generic pt target is Brazilian Portuguese.
+        return Locale.forLanguageTag("pt".equals(code) ? "pt-BR" : code).getDisplayName(locale);
+    }
+
+    static boolean isLanguageCode(String language) {
+        return LANGUAGE_CODE_PATTERN.matcher(language).matches();
+    }
+
+    @Nullable
+    static String translationLanguage(@Nullable String language) {
+        if (language == null || !isLanguageCode(language)) return null;
+        String exact = TRANSLATION_CODES.get(language.toLowerCase(Locale.ROOT));
+        return exact != null ? exact : TRANSLATION_CODES.get(getLanguageKey(language));
+    }
+
+    /** Canonical aliases while retaining the region/script for exact track selection. */
+    static String normalizeLanguageCode(@Nullable String languageCode) {
+        if (languageCode == null) return "";
+        String code = languageCode.trim().replace('_', '-').toLowerCase(Locale.ROOT);
+        final int dash = code.indexOf('-');
+        String primary = dash < 0 ? code : code.substring(0, dash);
+        String canonical = switch (primary) {
+            case "iw" -> "he";
+            case "in" -> "id";
+            case "ji" -> "yi";
+            case "tl" -> "fil";
+            case "nb" -> "no";
+            default -> primary;
+        };
+        return primary.equals(canonical) ? code : canonical + code.substring(primary.length());
+    }
+
+    /**
+     * @return Key that is the same for all codes of a language.
+     */
+    public static String getLanguageKey(String languageCode) {
+        String code = normalizeLanguageCode(languageCode);
+        final int dash = code.indexOf('-');
+        String primary = dash < 0 ? code : code.substring(0, dash);
+        switch (primary) {
+            // Traditional and Simplified Chinese are different translations.
+            case "zh":
+                // Script takes priority over region.
+                if (code.contains("-hant")) return "zh-hant";
+                if (code.contains("-hans")) return "zh-hans";
+                if (code.endsWith("-tw") || code.endsWith("-hk")) return "zh-hant";
+                if (code.endsWith("-cn") || code.endsWith("-sg")) return "zh-hans";
+                return code;
+            // YouTube translates to Brazilian (pt) and European (pt-PT) Portuguese.
+            case "pt":
+                return code.endsWith("-pt") ? "pt-pt" : "pt";
+            default:
+                return primary;
+        }
     }
 }

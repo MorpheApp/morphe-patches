@@ -62,7 +62,7 @@ public class AutoTranslateCaptionsPatchTest {
         }
 
     private static List<CaptionTrackInterface> add(List<CaptionTrackInterface> tracks, Locale locale) {
-        return AutoTranslateCaptionsPatch.addTranslationLanguages(tracks, locale);
+        return AutoTranslateCaptionsPatch.addTranslationLanguages(tracks, null, locale, " · Additional translation");
     }
 
     private static CaptionTrackInterface find(List<CaptionTrackInterface> tracks, String code) {
@@ -78,40 +78,40 @@ public class AutoTranslateCaptionsPatchTest {
         Track japanese = new Track("ja", "Japanese");
         List<CaptionTrackInterface> tracks = List.of(deutsch, canadian, japanese, spanish, french);
         assertEquals(List.of(french, spanish, japanese, deutsch, canadian),
-                CaptionLanguageMenu.prioritize(tracks, List.of("fr", "es", "off"), "es,ja"));
-        assertSame(tracks, CaptionLanguageMenu.prioritize(tracks, List.of("off"), "ko"));
+                AutoTranslateCaptionsPatch.prioritize(tracks, List.of("fr", "es", "off"), "es,ja"));
+        assertSame(tracks, AutoTranslateCaptionsPatch.prioritize(tracks, List.of("off"), "ko"));
         assertEquals(List.of(canadian, deutsch, japanese, spanish, french),
-                CaptionLanguageMenu.prioritize(tracks, List.of("fr-CA"), ""));
+                AutoTranslateCaptionsPatch.prioritize(tracks, List.of("fr-CA"), ""));
     }
 
     @Test public void recentLanguagesAreBoundedCanonicalAndIgnoreSpecialOptions() {
-        assertEquals("he,tr,fr,en,ja", CaptionLanguageMenu.remember("tr,he,fr,en,ja,ko", "iw"));
-        assertEquals("pt-pt,pt,fr", CaptionLanguageMenu.remember("pt,fr", "pt-PT"));
-        assertEquals("fr", CaptionLanguageMenu.remember("fr", "AUTO_TRANSLATE_CAPTIONS_OPTION"));
+        assertEquals("he,tr,fr,en,ja", CaptionLanguageChoices.remember("tr,he,fr,en,ja,ko", "iw"));
+        assertEquals("pt-pt,pt,fr", CaptionLanguageChoices.remember("pt,fr", "pt-PT"));
+        assertEquals("fr", CaptionLanguageChoices.remember("fr", "AUTO_TRANSLATE_CAPTIONS_OPTION"));
     }
 
     @Test public void languageCataloguePreservesSavedAliasesWithoutDuplicates() {
         String[][] aliases = {{"he", "iw"}, {"nb", "no"}, {"pt-BR", "pt"},
                 {"zh-CN", "zh-Hans"}, {"zh-TW", "zh-Hant"}};
         for (String[] alias : aliases) {
-            var codes = Arrays.asList(AutoTranslateCaptionsPatch.translationLanguages(alias[0]));
+            var codes = Arrays.asList(CaptionLanguage.translationLanguages(alias[0]));
             assertEquals(156, codes.size());
             assertEquals(1, codes.stream().filter(alias[0]::equals).count());
             assertFalse(codes.contains(alias[1]));
-            assertEquals(AutoTranslateCaptionsPatch.translationLanguageName(alias[1], Locale.ENGLISH),
-                    AutoTranslateCaptionsPatch.translationLanguageName(alias[0], Locale.ENGLISH));
-            assertEquals(alias[1], AutoTranslateCaptionsPatch.translationLanguage(alias[0]));
+            assertEquals(CaptionLanguage.translationLanguageName(alias[1], Locale.ENGLISH),
+                    CaptionLanguage.translationLanguageName(alias[0], Locale.ENGLISH));
+            assertEquals(alias[1], CaptionLanguage.translationLanguage(alias[0]));
         }
-        assertEquals(1, Arrays.stream(AutoTranslateCaptionsPatch.translationLanguages("off"))
+        assertEquals(1, Arrays.stream(CaptionLanguage.translationLanguages("off"))
                 .filter("iw"::equals).count());
-        assertFalse(Arrays.asList(AutoTranslateCaptionsPatch.translationLanguages("default"))
+        assertFalse(Arrays.asList(CaptionLanguage.translationLanguages("default"))
                 .contains("default"));
     }
 
     @Test public void generatedPortugueseLabelsDistinguishBrazilAndPortugal() {
         var menu = add(List.of(new Track("de", "German")), Locale.ENGLISH);
-        assertEquals("Portuguese (Brazil)", find(menu, "pt").toString());
-        assertEquals("Portuguese (Portugal)", find(menu, "pt-PT").toString());
+        assertEquals("Portuguese (Brazil) · Additional translation", find(menu, "pt").toString());
+        assertEquals("Portuguese (Portugal) · Additional translation", find(menu, "pt-PT").toString());
         assertEquals("pt", find(menu, "pt").patch_getLanguageCode());
     }
 
@@ -123,7 +123,7 @@ public class AutoTranslateCaptionsPatchTest {
         CaptionTrackInterface greek = find(result, "el");
         assertEquals(URL + "&tlang=el", greek.patch_getUrl());
         assertEquals("ta.en.el", greek.patch_getVssId());
-        assertEquals("Greek", greek.toString());
+        assertEquals("Greek · Additional translation", greek.toString());
         assertSame(german, find(result, "de"));
         assertEquals(List.of(german), input);
     }
@@ -155,7 +155,13 @@ public class AutoTranslateCaptionsPatchTest {
             String source = video.equals("bYsvNgA-tEE") ? "de" : "tr";
             Track english = new Track("en", base + "&lang=" + source + "&kind=asr&sig=other&tlang=en",
                     "ta." + source + ".en", "English");
-            List<CaptionTrackInterface> result = add(List.of(german, english), Locale.ENGLISH);
+            List<CaptionTrackInterface> mixed = List.of(german, english);
+            assertSame(mixed, add(mixed, Locale.ENGLISH));
+            var selected = new Track("en", base + "&lang=en&kind=asr", "a.en", "Source");
+            var result = AutoTranslateCaptionsPatch.addTranslationLanguages(mixed, selected, Locale.ENGLISH, "");
+            var reversed = AutoTranslateCaptionsPatch.addTranslationLanguages(
+                    List.of(english, german), selected, Locale.ENGLISH, "");
+            assertEquals(find(result, "tr").patch_getUrl(), find(reversed, "tr").patch_getUrl());
             assertEquals(156, result.size());
             assertSame(german, find(result, "de"));
             assertSame(english, find(result, "en"));
@@ -266,6 +272,17 @@ public class AutoTranslateCaptionsPatchTest {
                 new Track("AUTO_TRANSLATE_CAPTIONS_OPTION", "", "", "Auto-translate")), null));
     }
 
+    @Test public void fallbackSourceRetainsTheNativeWritingSystem() {
+        String url = "https://www.youtube.com/api/timedtext?v=abcdefghijk&lang=sr-Cyrl&sig=a%2Bb";
+        var correct = new Track("sr-Cyrl", url, ".sr-Cyrl", "Serbian Cyrillic");
+        var conflicting = new Track("sr-Latn", url, ".sr-Latn", "Serbian Latin");
+        assertSame(correct, AutoTranslateCaptionsPatch.findFallbackSource(List.of(correct), null));
+        var wrongRegion = new Track("en-GB", url.replace("lang=sr-Cyrl","lang=en-US"), ".en-GB", "English");
+        org.junit.Assert.assertNull(AutoTranslateCaptionsPatch.findFallbackSource(List.of(wrongRegion), null));
+        org.junit.Assert.assertNull(AutoTranslateCaptionsPatch.findFallbackSource(List.of(conflicting), null));
+        org.junit.Assert.assertNull(AutoTranslateCaptionsPatch.createTranslation(conflicting, "de", Locale.GERMAN));
+    }
+
     @Test public void sourceUrlMustBeAnUnambiguousOfficialTimedTextUrl() {
         String url = "https://www.youtube.com/api/timedtext?v=abcdefghijk&lang=en&sig=a%2Bb&fmt=srv3";
         org.junit.Assert.assertNotNull(AutoTranslateCaptionsPatch.createTranslation(
@@ -279,13 +296,14 @@ public class AutoTranslateCaptionsPatchTest {
     }
 
     @Test public void fallbackPreservesNativeListsAndAddsAllExistingCoreTargets() {
+        org.junit.Assert.assertNull(AutoTranslateCaptionsPatch.restoreTranslationTracks(null, null, null));
         Track source = new Track("en", "https://www.youtube.com/api/timedtext?v=abcdefghijk&lang=en&name=named", ".en.uploaded", "English");
         List<CaptionTrackInterface> nativeList = List.of(new Track("de", "German"));
-        assertSame(nativeList, AutoTranslateCaptionsPatch.restoreTranslationTracks(nativeList, List.of(source), null, Locale.ENGLISH));
-        List<CaptionTrackInterface> result = AutoTranslateCaptionsPatch.restoreTranslationTracks(List.of(), List.of(source), null, Locale.ENGLISH);
+        assertSame(nativeList, AutoTranslateCaptionsPatch.restoreTranslationTracks(nativeList, List.of(source), null, Locale.ENGLISH, " · Additional translation"));
+        List<CaptionTrackInterface> result = AutoTranslateCaptionsPatch.restoreTranslationTracks(List.of(), List.of(source), null, Locale.ENGLISH, " · Additional translation");
         find(result, "bn"); find(result, "el");
         assertFalse(result.stream().anyMatch(t -> "en".equals(t.patch_getLanguageCode())));
-        assertSame(result, AutoTranslateCaptionsPatch.restoreTranslationTracks(result, List.of(source), null, Locale.ENGLISH));
+        assertSame(result, AutoTranslateCaptionsPatch.restoreTranslationTracks(result, List.of(source), null, Locale.ENGLISH, " · Additional translation"));
     }
 
     @Test public void preferredFallbackWorksWithoutAnAutoTranslateMenuAndReusesExistingTracks() {
@@ -314,7 +332,7 @@ public class AutoTranslateCaptionsPatchTest {
         assertSame(french, AutoTranslateCaptionsPatch.findFallbackSource(direct, french));
         assertSame(english, AutoTranslateCaptionsPatch.findFallbackSource(List.of(english, english), null));
         List<CaptionTrackInterface> empty = List.of();
-        assertSame(empty, AutoTranslateCaptionsPatch.restoreTranslationTracks(empty, direct, null, Locale.ENGLISH));
+        assertSame(empty, AutoTranslateCaptionsPatch.restoreTranslationTracks(empty, direct, null, Locale.ENGLISH, " · Additional translation"));
         org.junit.Assert.assertNull(PreferredCaptionLanguagePatch.findAutoTranslatedTrack(
                 List.copyOf(direct), List.of(), null, "bn", Locale.ENGLISH));
         // A single-source list remains valid for each audio independently.
@@ -329,7 +347,7 @@ public class AutoTranslateCaptionsPatchTest {
             List<CaptionTrackInterface> direct = List.of(english, other);
             org.junit.Assert.assertNull(AutoTranslateCaptionsPatch.findFallbackSource(direct, null));
             List<CaptionTrackInterface> empty = List.of();
-            assertSame(empty, AutoTranslateCaptionsPatch.restoreTranslationTracks(empty, direct, null, Locale.ENGLISH));
+            assertSame(empty, AutoTranslateCaptionsPatch.restoreTranslationTracks(empty, direct, null, Locale.ENGLISH, " · Additional translation"));
             org.junit.Assert.assertNull(PreferredCaptionLanguagePatch.findAutoTranslatedTrack(List.copyOf(direct), List.copyOf(empty), null, "bn", Locale.ENGLISH));
         }
     }
@@ -340,7 +358,7 @@ public class AutoTranslateCaptionsPatchTest {
         Track nativeDefault = new Track("fr", french.url, french.vss, "Native default");
         List<PreferredCaptionLanguagePatch.CaptionTrackInterface> direct = List.of(english, french);
         assertSame(french, AutoTranslateCaptionsPatch.findFallbackSource(direct, nativeDefault));
-        var menu = AutoTranslateCaptionsPatch.restoreTranslationTracks(List.of(), direct, nativeDefault, Locale.ENGLISH);
+        var menu = AutoTranslateCaptionsPatch.restoreTranslationTracks(List.of(), direct, nativeDefault, Locale.ENGLISH, " · Additional translation");
         var selected = PreferredCaptionLanguagePatch.findAutoTranslatedTrack(direct, List.of(), nativeDefault, "bn", Locale.ENGLISH);
         assertEquals("t.fr.upload.bn", Objects.requireNonNull(selected).patch_getVssId());
         assertEquals("https://www.youtube.com/api/timedtext?v=abcdefghijk&lang=fr&name=French&sig=x%2By&tlang=bn#opaque", find(menu, "bn").patch_getUrl());
@@ -382,7 +400,7 @@ public class AutoTranslateCaptionsPatchTest {
         Track french = new Track("fr", "https://www.youtube.com/api/timedtext?v=abcdefghijk&lang=fr", ".fr", "French");
         Track bengali = new Track("bn", "Bengali");
         List<CaptionTrackInterface> translations = List.of(bengali);
-        assertSame(translations, AutoTranslateCaptionsPatch.restoreTranslationTracks(translations, List.of(english, french), french, Locale.ENGLISH));
+        assertSame(translations, AutoTranslateCaptionsPatch.restoreTranslationTracks(translations, List.of(english, french), french, Locale.ENGLISH, " · Additional translation"));
         assertSame(bengali, PreferredCaptionLanguagePatch.findAutoTranslatedTrack(List.of(english, french), List.of(bengali), french, "bn", Locale.ENGLISH));
     }
 
@@ -407,7 +425,7 @@ public class AutoTranslateCaptionsPatchTest {
 
     @Test public void restoredMenuAndPreferredTrackKeepRegionalTargetsDistinct() {
         Track english = new Track("en", "https://www.youtube.com/api/timedtext?v=abcdefghijk&lang=en", ".en", "English");
-        List<CaptionTrackInterface> menu = AutoTranslateCaptionsPatch.restoreTranslationTracks(List.of(), List.of(english), null, Locale.ENGLISH);
+        List<CaptionTrackInterface> menu = AutoTranslateCaptionsPatch.restoreTranslationTracks(List.of(), List.of(english), null, Locale.ENGLISH, " · Additional translation");
         CaptionTrackInterface portugal = find(menu, "pt-PT");
         find(menu, "pt"); find(menu, "iu");
         assertSame(portugal, PreferredCaptionLanguagePatch.findAutoTranslatedTrack(List.of(english), List.copyOf(menu), null, "pt-PT", Locale.ENGLISH));

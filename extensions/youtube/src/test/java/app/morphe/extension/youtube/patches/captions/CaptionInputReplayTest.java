@@ -24,6 +24,46 @@ import java.nio.charset.StandardCharsets;
 public class CaptionInputReplayTest {
 
     @Test
+    public void noProgressBulkReadDoesNotSpinOrLoseTheNextByte() throws Exception {
+        byte[] bytes = {0, 1, 2, 3};
+        var input = new ByteArrayInputStream(bytes) {
+            boolean stalled;
+            @Override public int read(byte[] b, int off, int len) {
+                if (stalled) throw new AssertionError("bulk read retried without progress");
+                stalled = true;
+                return 0;
+            }
+            @Override public int read() {
+                stalled = false;
+                return super.read();
+            }
+        };
+        var copy = CaptionInputReplay.copy(input, bytes.length);
+        assertTrue(copy.complete);
+        assertArrayEquals(bytes, copy.bytes);
+    }
+
+    @Test
+    public void shortReadsAndCapacityTransitionsReplayTheEntireStream() throws Exception {
+        var random = new java.util.Random(6147);
+        for (int limit : new int[]{0, 1, 8191, 8192, 8193, 16384, 65535}) {
+            for (int delta = -2; delta <= 3; delta++) {
+                byte[] bytes = new byte[Math.max(0, limit + delta)];
+                random.nextBytes(bytes);
+                var input = new ByteArrayInputStream(bytes) {
+                    @Override public int read(byte[] b, int off, int len) {
+                        return super.read(b, off, Math.min(len, random.nextInt(127) + 1));
+                    }
+                };
+                var copy = CaptionInputReplay.copy(input, limit);
+                assertEquals(bytes.length <= limit, copy.complete);
+                assertEquals(Math.min(limit + 1, bytes.length), copy.bytes.length);
+                assertArrayEquals(bytes, read(copy.input));
+            }
+        }
+    }
+
+    @Test
     public void preservesEveryInputByteIncludingNewlines() throws Exception {
         byte[] bytes = "<p>A\n\nB\n</p>".getBytes(StandardCharsets.UTF_8);
         CaptionInputReplay.Copy copy =
@@ -89,7 +129,7 @@ public class CaptionInputReplayTest {
         TranslatedCaptionPensPatch.setParsedRequest(
                 (TranslatedCaptionPensPatch.CaptionRequestInterface) () -> track);
         assertEquals(1, track.vssReads);
-        InputStream repaired = TranslatedCaptionPensPatch.repairInput(original);
+        InputStream repaired = TranslatedCaptionPensPatch.repairPublisherInput(original);
         assertEquals(2, CaptionXml.read(read(repaired)).getElementsByTagName("p").getLength());
         assertFalse(closed[0]);
         repaired.close();
@@ -97,7 +137,7 @@ public class CaptionInputReplayTest {
         // A non-caption request must clear the previous translated decoder state.
         TranslatedCaptionPensPatch.setParsedRequest(null);
         InputStream next = new ByteArrayInputStream(source);
-        assertSame(next, TranslatedCaptionPensPatch.repairInput(next));
+        assertSame(next, TranslatedCaptionPensPatch.repairPublisherInput(next));
     }
 
     @Test
@@ -110,7 +150,7 @@ public class CaptionInputReplayTest {
             TranslatedCaptionPensPatch.setParsedRequest(request);
             assertEquals(Integer.MIN_VALUE, TranslatedCaptionPensPatch.getPenId(7));
             InputStream input = new ByteArrayInputStream(new byte[] {1});
-            assertSame(input, TranslatedCaptionPensPatch.repairInput(input));
+            assertSame(input, TranslatedCaptionPensPatch.repairPublisherInput(input));
         } finally {
             TranslatedCaptionPensPatch.setParsedRequest(null);
         }

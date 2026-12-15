@@ -15,17 +15,16 @@ import org.junit.Test;
 public final class DualCaptionOverlayPerformanceTest {
     @Test
     public void unchangedPartInputsDoNotForceMeasurement() {
-        assertFalse(CaptionViewportPolicy.dualPartNeedsLayout(false, false, false, false, false, false));
+        assertFalse(CaptionViewportPolicy.dualPartNeedsLayout(false, false, false, false, false));
     }
 
     @Test
     public void geometryAndPresentationChangesStillForceMeasurement() {
-        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(true, false, false, false, false, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(false, true, false, false, false, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(false, false, true, false, false, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(false, false, false, true, false, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(false, false, false, false, true, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(false, false, false, false, false, true));
+        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(true, false, false, false, false));
+        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(false, true, false, false, false));
+        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(false, false, true, false, false));
+        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(false, false, false, true, false));
+        assertTrue(CaptionViewportPolicy.dualPartNeedsLayout(false, false, false, false, true));
     }
 
     @Test
@@ -45,10 +44,5 @@ public final class DualCaptionOverlayPerformanceTest {
         assertTrue(CaptionViewportPolicy.dualOverlayNeedsForceLayout(true, true));
     }
 
-    @Test
-    public void stableWindowColorDoesNotReplaceItsDrawable() {
-        assertTrue(CaptionViewportPolicy.dualWindowBackgroundChanged(false, 0, 0));
-        assertFalse(CaptionViewportPolicy.dualWindowBackgroundChanged(true, 0, 0));
-        assertTrue(CaptionViewportPolicy.dualWindowBackgroundChanged(true, 0, 0x80000000));
-    }
+
 }

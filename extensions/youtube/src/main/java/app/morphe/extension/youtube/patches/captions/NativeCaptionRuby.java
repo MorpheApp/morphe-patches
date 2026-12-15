@@ -11,6 +11,7 @@ package app.morphe.extension.youtube.patches.captions;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.os.Build;
+import android.os.Looper;
 import android.text.Layout;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
@@ -78,14 +79,10 @@ final class NativeCaptionRuby {
         return start;
     }
 
-    static CharSequence layoutText(CharSequence source) {
-        return layoutText(source, CaptionAppearanceStyle.DEFAULT);
-    }
-
     static CharSequence layoutText(CharSequence source, CaptionAppearanceStyle appearance) {
         if (!(source instanceof Spanned spans)
                 || spans.nextSpanTransition(-1, source.length(), Part.class) == source.length()
-                || CaptionViewportPatch.isCompactCaptionViewport()) return source;
+                || CaptionVideoGeometry.isCompactCaptionViewport()) return source;
         Part[] parts = spans.getSpans(0, source.length(), Part.class);
         Arrays.sort(parts, Comparator.comparingInt(spans::getSpanStart));
         RoleRun[] runs = new RoleRun[parts.length];
@@ -147,8 +144,7 @@ final class NativeCaptionRuby {
     }
 
     static boolean canNestOutline(CharacterStyle span, int start, int end, Group group) {
-        return (span instanceof NativeCaptionFormatting.RichOutline
-                || span instanceof NativeCaptionFormatting.LegacyOutline)
+        return span instanceof CaptionAppearanceStyle.OutlineSpan
                 && containsRubyText(group, start, end);
     }
 
@@ -243,7 +239,7 @@ final class NativeCaptionRuby {
         return left == cursor && right > left ? right : -1;
     }
 
-    static final class RubySpan extends ReplacementSpan {
+    static final class RubySpan extends ReplacementSpan implements CaptionAppearanceStyle.OutlineSafe {
         private final CharSequence base;
         private final CharSequence reading;
         private final CharSequence outlineBase;
@@ -251,11 +247,17 @@ final class NativeCaptionRuby {
         private final boolean below;
         private final Spanned fallback;
 
+        // Only the UI thread reads or writes this row-local pair of layouts. Worker measurement
+        // stays independent and dynamic metric spans always shape against the supplied paint.
+        @Nullable private Glyphs displayGlyphs;
+        private final boolean stableMetrics;
+
         RubySpan(CharSequence base, CharSequence reading, boolean below, Spanned fallback) {
             this.base = base;
             this.reading = reading;
             outlineBase = withoutForeground(base);
             outlineReading = withoutForeground(reading);
+            stableMetrics = stableMetrics(base) && stableMetrics(reading);
             this.below = below;
             this.fallback = fallback;
         }
@@ -294,19 +296,41 @@ final class NativeCaptionRuby {
             return Layout.getDesiredWidth(reading, notePaint) <= width;
         }
 
+        private static boolean stableMetrics(CharSequence text) {
+            return !(text instanceof Spanned spans)
+                    || spans.nextSpanTransition(-1, text.length(), android.text.style.MetricAffectingSpan.class) == text.length();
+        }
+
         private Glyphs glyphs(Paint paint) {
+            final boolean outline = paint.getStyle() == Paint.Style.STROKE && !CaptionAppearanceStyle.isOutlinePass();
+            CharSequence mainText = outline ? outlineBase : base, noteText = outline ? outlineReading : reading;
+            final boolean reusable = stableMetrics && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                    && paint instanceof TextPaint && Looper.myLooper() == Looper.getMainLooper();
+            if (reusable && displayGlyphs != null && displayGlyphs.base.getText() == mainText
+                    && displayGlyphs.reading.getText() == noteText) {
+                TextPaint previous = displayGlyphs.base.getPaint(), current = (TextPaint) paint;
+                if (previous.equalsForTextMeasurement(current) && previous.density == current.density
+                        && previous.baselineShift == current.baselineShift) {
+                    previous.set(current);
+                    TextPaint notePaint = displayGlyphs.reading.getPaint();
+                    notePaint.set(current);
+                    notePaint.setTextSize(current.getTextSize() * 0.5f);
+                    return displayGlyphs;
+                }
+            }
             TextPaint basePaint = new TextPaint();
             if (paint instanceof TextPaint textPaint) basePaint.set(textPaint);
             else basePaint.set(paint);
             TextPaint rubyPaint = new TextPaint();
             rubyPaint.set(basePaint);
             rubyPaint.setTextSize(basePaint.getTextSize() * 0.5f);
-            boolean outline = paint.getStyle() == Paint.Style.STROKE && !CaptionAppearanceStyle.isOutlinePass();
-            StaticLayout main = singleLine(outline ? outlineBase : base, basePaint);
-            StaticLayout note = singleLine(outline ? outlineReading : reading, rubyPaint);
+            StaticLayout main = singleLine(mainText, basePaint);
+            StaticLayout note = singleLine(noteText, rubyPaint);
             int top = -main.getLineBaseline(0);
             int noteTop = below ? top + main.getHeight() : top - note.getHeight();
-            return new Glyphs(main, note, top, noteTop, Math.max(main.getWidth(), note.getWidth()));
+            Glyphs result = new Glyphs(main, note, top, noteTop, Math.max(main.getWidth(), note.getWidth()));
+            if (reusable) displayGlyphs = result;
+            return result;
         }
 
         private static CharSequence withoutForeground(CharSequence text) {
@@ -314,7 +338,26 @@ final class NativeCaptionRuby {
             ForegroundColorSpan[] colors = spans.getSpans(0, text.length(), ForegroundColorSpan.class);
             if (colors.length == 0) return text;
             SpannableStringBuilder outline = new SpannableStringBuilder(text);
-            for (ForegroundColorSpan color : colors) outline.removeSpan(color);
+            boolean hasTranslucentRuns = false;
+            for (ForegroundColorSpan color : colors) {
+                outline.removeSpan(color);
+                if (color.getForegroundColor() >>> 24 != 255) hasTranslucentRuns = true;
+            }
+            if (hasTranslucentRuns) {
+                // A native stroke supplies the RGB. Keep the resolved alpha of each source run,
+                // including a later opaque child that overrides a transparent parent.
+                TextPaint foreground = new TextPaint();
+                for (int start = 0, end; start < text.length(); start = end) {
+                    end = spans.nextSpanTransition(start, text.length(), ForegroundColorSpan.class);
+                    foreground.setAlpha(255);
+                    for (ForegroundColorSpan color : spans.getSpans(start, end, ForegroundColorSpan.class)) {
+                        color.updateDrawState(foreground);
+                    }
+                    if (foreground.getAlpha() < 255) outline.setSpan(
+                            new NativeCaptionFormatting.ForegroundOpacity(foreground.getAlpha()),
+                            start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                }
+            }
             return outline;
         }
 
