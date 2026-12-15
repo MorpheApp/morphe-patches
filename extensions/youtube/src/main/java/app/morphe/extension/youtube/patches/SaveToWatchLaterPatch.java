@@ -12,14 +12,15 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import com.google.protobuf.MessageLite;
 
+import java.util.HashMap;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.youtube.innertube.PlaylistEdit.PlaylistEditAction;
 import app.morphe.extension.youtube.innertube.PlaylistEdit.PlaylistEditActionType;
-import app.morphe.extension.youtube.patches.utils.requests.SaveToWatchLaterRequest;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -27,23 +28,9 @@ public final class SaveToWatchLaterPatch {
 
     public static final String WATCH_LATER_PLAYLIST_ID = "WL";
 
-    /**
-     * If the player is not active, the layout may break.
-     * Use it only when it is guaranteed to be used in situations where the player is active.
-     */
-    private static volatile SaveToWatchLaterRequest saveToWatchLaterRequest;
-
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
-    }
-
-    /**
-     * @return The playlist that Watch later saves are added to.
-     */
-    public static String getWatchLaterPlaylistId() {
-        String redirectId = Settings.SAVE_TO_WATCH_LATER_REDIRECT_PLAYLIST_ID.get();
-        return redirectId.isEmpty() ? WATCH_LATER_PLAYLIST_ID : redirectId;
     }
 
     /**
@@ -83,11 +70,13 @@ public final class SaveToWatchLaterPatch {
         return playlistId;
     }
 
+    /**
+     * Saves a video to Watch later with the command that the save items of the app run,
+     * so the app shows its own message, and updates the save buttons of the video, such as of the watch page.
+     * The playlist edit of the command is redirected to the playlist of the setting.
+     * Must be called from the main thread.
+     */
     public static void saveVideo(String videoId) {
-        // Prevent a new request until the previous (if exists) is not done.
-        if (saveToWatchLaterRequest != null && !saveToWatchLaterRequest.fetchIsDone()) {
-            return;
-        }
         if (AuthUtils.isNotLoggedIn()) {
             Utils.showSnackbarShort(str("morphe_queue_manager_check_failed_auth"));
             return;
@@ -96,24 +85,43 @@ public final class SaveToWatchLaterPatch {
             Utils.showSnackbarShort(str("morphe_queue_manager_check_failed_video_id"));
             return;
         }
-        try {
-            Utils.runOnBackgroundThread(() -> {
-                saveToWatchLaterRequest = SaveToWatchLaterRequest.fetchRequest(
-                        videoId,
-                        AuthUtils.getRequestHeader()
-                );
-                Boolean result = saveToWatchLaterRequest.getResult();
-                if (result != null) {
-                    Utils.showSnackbarShort(str(result
-                            ? "morphe_save_to_watch_later_success_toast"
-                            : "morphe_save_to_watch_later_already_exists_toast"));
-                } else {
-                    Logger.printDebug(() -> "Could not save video, save to Watch later results are null: " + videoId);
-                }
-            });
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not fetch save to Watch later request", ex);
-            Utils.showSnackbarShort(str("morphe_save_to_watch_later_error_toast"));
+
+        Logger.printDebug(() -> "Saving to Watch later: " + videoId);
+        if (!CommandRouterPatch.executeCommand(saveCommand(videoId).toByteArray(), new HashMap<>())) {
+            Logger.printDebug(() -> "No command router of a shown activity");
         }
+    }
+
+    /**
+     * @return The command of the save items of the app, which saves a video to Watch later.
+     */
+    static PlaylistQueueRenderer.NavigationEndpoint saveCommand(String videoId) {
+        // The save buttons of the video are updated the same as by the save items.
+        String entityKey = FeedCardLayoutPatch.videoEntityKey(videoId,
+                FeedCardLayoutPatch.SAVE_TO_PLAYLIST_LIST_ENTITY_TYPE);
+        return PlaylistQueueRenderer.NavigationEndpoint.newBuilder()
+                .setPlaylistEditEndpoint(PlaylistQueueRenderer.PlaylistEditEndpoint.newBuilder()
+                        .setPlaylistId(WATCH_LATER_PLAYLIST_ID)
+                        .addActions(PlaylistQueueRenderer.PlaylistEditAction.newBuilder()
+                                .setAction(PlaylistEditActionType.ACTION_ADD_VIDEO_VALUE)
+                                .setAddedVideoId(videoId))
+                        .addClientActions(saveButtonStateCommand(entityKey,
+                                PlaylistQueueRenderer.SaveToPlaylistListEntityUpdateCommand.Action.ADD)))
+                .build();
+    }
+
+    /**
+     * @return The command that adds or removes Watch later in the playlists of a video,
+     *         which the save buttons of the video show.
+     */
+    static PlaylistQueueRenderer.NavigationEndpoint saveButtonStateCommand(
+            String entityKey, PlaylistQueueRenderer.SaveToPlaylistListEntityUpdateCommand.Action action) {
+        return PlaylistQueueRenderer.NavigationEndpoint.newBuilder()
+                .setSaveToPlaylistListEntityUpdateCommand(
+                        PlaylistQueueRenderer.SaveToPlaylistListEntityUpdateCommand.newBuilder()
+                                .setSaveToPlaylistListEntityKey(entityKey)
+                                .setPlaylistId(WATCH_LATER_PLAYLIST_ID)
+                                .setAction(action))
+                .build();
     }
 }

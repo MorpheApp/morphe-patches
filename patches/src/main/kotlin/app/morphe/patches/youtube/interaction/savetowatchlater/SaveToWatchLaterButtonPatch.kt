@@ -18,6 +18,7 @@ import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSet
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerIconStyles
 import app.morphe.patches.youtube.misc.auth.authHookPatch
+import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
 import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
@@ -45,6 +46,7 @@ val saveToWatchLaterButtonPatch = patch(
         sharedExtensionPatch,
         videoInformationPatch,
         authHookPatch,
+        commandRouterHookPatch,
         flyoutPatch,
         loadVideoHookPatch
     )

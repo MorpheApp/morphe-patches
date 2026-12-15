@@ -1747,9 +1747,10 @@ public final class FeedVideoActionsPatch {
      * @return The playlist that the Watch later button saves to, which can be redirected by a setting.
      */
     private static String getSavedVideosPlaylistId() {
-        return SaveToWatchLaterPatch.isPatchIncluded()
-                ? SaveToWatchLaterPatch.getWatchLaterPlaylistId()
-                : SaveToWatchLaterPatch.WATCH_LATER_PLAYLIST_ID;
+        String redirectId = SaveToWatchLaterPatch.isPatchIncluded()
+                ? Settings.SAVE_TO_WATCH_LATER_REDIRECT_PLAYLIST_ID.get()
+                : "";
+        return redirectId.isEmpty() ? SaveToWatchLaterPatch.WATCH_LATER_PLAYLIST_ID : redirectId;
     }
 
     /**
@@ -1833,27 +1834,12 @@ public final class FeedVideoActionsPatch {
         }
 
         Logger.printDebug(() -> "Showing the save button of a saved video: " + videoId);
-        var command = saveButtonStateCommand(entityKey,
+        var command = SaveToWatchLaterPatch.saveButtonStateCommand(entityKey,
                 PlaylistQueueRenderer.SaveToPlaylistListEntityUpdateCommand.Action.ADD);
         if (!CommandRouterPatch.executeCommand(command.toByteArray(), new HashMap<>())) {
             // Set again when the card is shown.
             saveButtonVideos.remove(videoId);
         }
-    }
-
-    /**
-     * @return The command that adds or removes Watch later in the playlists of a video,
-     *         which the save buttons of the video show.
-     */
-    private static PlaylistQueueRenderer.NavigationEndpoint saveButtonStateCommand(
-            String entityKey, PlaylistQueueRenderer.SaveToPlaylistListEntityUpdateCommand.Action action) {
-        return PlaylistQueueRenderer.NavigationEndpoint.newBuilder()
-                .setSaveToPlaylistListEntityUpdateCommand(
-                        PlaylistQueueRenderer.SaveToPlaylistListEntityUpdateCommand.newBuilder()
-                                .setSaveToPlaylistListEntityKey(entityKey)
-                                .setPlaylistId(SaveToWatchLaterPatch.WATCH_LATER_PLAYLIST_ID)
-                                .setAction(action))
-                .build();
     }
 
     private static void updateWatchLaterBadges() {
@@ -1952,28 +1938,22 @@ public final class FeedVideoActionsPatch {
         Logger.printDebug(() -> (saveToPlaylist ? "Opening Save to playlist: "
                 : saved ? "Removing from Watch later: " : "Saving to Watch later: ") + videoId);
         var command = PlaylistQueueRenderer.NavigationEndpoint.newBuilder();
-        // The save buttons of the video, such as on the feed cards, are updated the same as by the menu items.
-        String entityKey = FeedCardLayoutPatch.videoEntityKey(videoId,
-                FeedCardLayoutPatch.SAVE_TO_PLAYLIST_LIST_ENTITY_TYPE);
         if (saveToPlaylist) {
             command.setAddToPlaylistEndpoint(PlaylistQueueRenderer.AddToPlaylistEndpoint.newBuilder()
                     .setVideoId(videoId));
         } else if (saved) {
+            // The save buttons of the video, such as on the feed cards, are updated the same as by the menu items.
+            String entityKey = FeedCardLayoutPatch.videoEntityKey(videoId,
+                    FeedCardLayoutPatch.SAVE_TO_PLAYLIST_LIST_ENTITY_TYPE);
             command.setPlaylistEditEndpoint(PlaylistQueueRenderer.PlaylistEditEndpoint.newBuilder()
                     .setPlaylistId(getSavedVideosPlaylistId())
                     .addActions(PlaylistQueueRenderer.PlaylistEditAction.newBuilder()
                             .setAction(PlaylistEdit.PlaylistEditActionType.ACTION_REMOVE_VIDEO_BY_VIDEO_ID_VALUE)
                             .setRemovedVideoId(videoId))
-                    .addClientActions(saveButtonStateCommand(entityKey,
+                    .addClientActions(SaveToWatchLaterPatch.saveButtonStateCommand(entityKey,
                             PlaylistQueueRenderer.SaveToPlaylistListEntityUpdateCommand.Action.REMOVE)));
         } else {
-            command.setPlaylistEditEndpoint(PlaylistQueueRenderer.PlaylistEditEndpoint.newBuilder()
-                    .setPlaylistId(SaveToWatchLaterPatch.WATCH_LATER_PLAYLIST_ID)
-                    .addActions(PlaylistQueueRenderer.PlaylistEditAction.newBuilder()
-                            .setAction(PlaylistEdit.PlaylistEditActionType.ACTION_ADD_VIDEO_VALUE)
-                            .setAddedVideoId(videoId))
-                    .addClientActions(saveButtonStateCommand(entityKey,
-                            PlaylistQueueRenderer.SaveToPlaylistListEntityUpdateCommand.Action.ADD)));
+            command.mergeFrom(SaveToWatchLaterPatch.saveCommand(videoId));
         }
         if (!CommandRouterPatch.executeCommand(command.build().toByteArray(), new HashMap<>())) {
             Logger.printDebug(() -> "No command router of a shown activity");
