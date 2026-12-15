@@ -70,31 +70,30 @@ internal fun installKnownCaptionAudioHooks() {
  *         for the subtitle manager method at [index] with the result in [resultRegister].
  */
 internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): String {
-    val trackType = DefaultCaptionTrackFingerprint.originalMethod.returnType
     val dispatcher = SubtitleManagerFingerprint
     val dispatcherMethod = dispatcher.method
     val eventType = dispatcherMethod.parameterTypes.single().toString()
-    val selectionStore = SubtitleManagerSelectedTrackFingerprint(trackType)
+    val selectionStore = SubtitleManagerSelectedTrackFingerprint
     val trackRegister = selectionStore.instructionMatches.last()
         .getInstruction<TwoRegisterInstruction>().registerA
 
     val eventNonce = Fingerprint(
         definingClass = eventType,
         name = "<init>",
-        parameters = listOf(trackType, "L", "I", "Ljava/lang/String;"),
+        parameters = listOf(captionTrackType, "L", "I", "Ljava/lang/String;"),
         filters = listOf(fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = eventType, type = "Ljava/lang/String;")),
     ).instructionMatches.single().fieldReference
     val eventReason = dispatcher.instructionMatches.first().fieldReference
     // The subtitle manager supplies the last constructor argument when producing native CC events.
     val eventCreator = Fingerprint(
         definingClass = dispatcher.classDef.type,
-        parameters = listOf(trackType, "L", "I"),
+        parameters = listOf(captionTrackType, "L", "I"),
         filters = listOf(
             methodCall(definingClass = dispatcher.classDef.type, parameters = emptyList(),
                 returnType = "Ljava/lang/String;"),
             opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
             methodCall(definingClass = eventType, name = "<init>",
-                parameters = listOf(trackType, "L", "I", "Ljava/lang/String;"),
+                parameters = listOf(captionTrackType, "L", "I", "Ljava/lang/String;"),
                 location = MatchAfterImmediately()),
         ),
     )
@@ -134,20 +133,20 @@ internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): Strin
     val trackVideoId = Fingerprint(
         definingClass = builder.classDef.type,
         name = "<init>",
-        parameters = listOf(trackType),
+        parameters = listOf(captionTrackType),
         filters = listOf(
-            fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = trackType, type = "Ljava/lang/String;"),
+            fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = captionTrackType, type = "Ljava/lang/String;"),
             fieldAccess(reference = builderVideoId, opcode = Opcode.IPUT_OBJECT, location = MatchAfterImmediately()),
         ),
     ).instructionMatches.first().fieldReference
-    mutableClassDefBy(trackType).addPatchInterface(CAPTION_TRACK, "patch_getCaptionTrackVideoId", trackVideoId)
+    mutableClassDefBy(captionTrackType).addPatchInterface(CAPTION_TRACK, "patch_getCaptionTrackVideoId", trackVideoId)
 
     val forcedTrack = Fingerprint(
         definingClass = dispatcher.classDef.type,
         isStatic = true,
         returnType = "Z",
-        parameters = listOf(trackType),
-        filters = listOf(fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = trackType, type = "Z")),
+        parameters = listOf(captionTrackType),
+        filters = listOf(fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = captionTrackType, type = "Z")),
     ).originalMethod
 
     val selectedTrack = selectionStore.instructionMatches.last().fieldReference
@@ -160,9 +159,9 @@ internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): Strin
             methodCall(reference = forcedTrack, location = MatchAfterImmediately()),
             fieldAccess(reference = selectedTrack, opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(4)),
             opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
-            fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = trackType, type = "Ljava/lang/String;",
+            fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = captionTrackType, type = "Ljava/lang/String;",
                 location = MatchAfterImmediately()),
-            methodCall(parameters = listOf("Ljava/lang/String;"), returnType = trackType,
+            methodCall(parameters = listOf("Ljava/lang/String;"), returnType = captionTrackType,
                 location = MatchAfterImmediately()),
             opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         ),
@@ -191,7 +190,7 @@ internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): Strin
         if-eqz v$candidate, :unchanged
         invoke-static { v$managerRegister, v$candidate, v$lookupResult }, $KNOWN_LANGUAGES->restoreTranslationAfterAudioChange($DISPATCHER$CAPTION_TRACK$CAPTION_TRACK)$CAPTION_TRACK
         move-result-object v$lookupResult
-        check-cast v$lookupResult, $trackType
+        check-cast v$lookupResult, $captionTrackType
         :unchanged
         nop
     """)
@@ -200,7 +199,7 @@ internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): Strin
         if-nez v$remapRegister, :native
         invoke-static { v$managerRegister, v$remapRegister }, $KNOWN_LANGUAGES->restoreSuppressedTrackForAudioChange($DISPATCHER$CAPTION_TRACK)$CAPTION_TRACK
         move-result-object v$remapRegister
-        check-cast v$remapRegister, $trackType
+        check-cast v$remapRegister, $captionTrackType
         move-object v$candidate, v$remapRegister
         :native
         nop
@@ -219,7 +218,7 @@ internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): Strin
         name = helper,
         accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
         returnType = "Z",
-        parameters = listOf(eventType, trackType, "Z"),
+        parameters = listOf(eventType, captionTrackType, "Z"),
         smali = """
         invoke-static { p2 }, $forcedTrack
         move-result v0
@@ -228,7 +227,7 @@ internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): Strin
         return v0
     """)
     return "invoke-virtual { p0, p1, v$trackRegister, v$resultRegister }, " +
-            "${dispatcher.classDef.type}->$helper($eventType${trackType}Z)Z"
+            "${dispatcher.classDef.type}->$helper($eventType${captionTrackType}Z)Z"
 }
 
 private object AudioSinkWriteFingerprint : Fingerprint(

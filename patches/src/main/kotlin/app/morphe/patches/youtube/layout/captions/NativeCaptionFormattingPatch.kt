@@ -113,7 +113,7 @@ internal fun installNativeCaptionFormatting() {
     val settingsField = CaptionCueToStringFingerprint.instructionMatches[4].fieldReference
     val cueType = settingsField.definingClass
 
-    val lineBackground = getCaptionAuthoredBackgroundFingerprint(cueType, settingsField.type)
+    val lineBackground = CaptionAuthoredBackgroundFingerprint
     val styleField = lineBackground.instructionMatches[2].fieldReference
     val lineColorField = lineBackground.instructionMatches[3].fieldReference
     val lineOpacityField = lineBackground.instructionMatches[5].fieldReference
@@ -203,7 +203,7 @@ internal fun installNativeCaptionFormatting() {
     hookWindowDrawing(setter.method, setter.instructionMatches[5], setter.instructionMatches[6])
 
     // Alternate caption window, a subclass that stores its own cue and user background.
-    val alternateSetter = getAlternateCaptionWindowSetterFingerprint(cueType, setter.method.name)
+    val alternateSetter = AlternateCaptionWindowSetterFingerprint
     val alternateType = alternateSetter.classDef.type
     val alternateCueField = alternateSetter.instructionMatches[0].fieldReference
     // In 21.49+ the subclass inherits the final background setter of the regular window, which is already hooked.
@@ -211,7 +211,7 @@ internal fun installNativeCaptionFormatting() {
         alternateSetter.method, alternateSetter.instructionMatches[2], alternateSetter.instructionMatches[3],
         hookBackground = !is_21_49_or_greater
     )
-    hookAlternateAlignment(alternateType, alternateCueField, settingsField)
+    hookAlternateAlignment()
 
     // The subclass overrides these methods.
     mutableClassDefBy(SUBTITLE_WINDOW_VIEW_CLASS).methods.filter {
@@ -222,15 +222,13 @@ internal fun installNativeCaptionFormatting() {
         method.accessFlags = method.accessFlags and AccessFlags.FINAL.value.inv()
     }
 
-    val backgroundUpdater = getAlternateCaptionWindowBackgroundFingerprint(
-        alternateType, CaptionRowLayoutFingerprint.classDef.type
-    )
+    val backgroundUpdater = AlternateCaptionWindowBackgroundFingerprint
     val alternateUserColorField = backgroundUpdater.instructionMatches[0].fieldReference
     val resolveBackground = "$alternateType->patch_resolvedLineBackground()I"
     mutableClassDefBy(alternateType).apply {
         // This presenter overrides the setter without delegating to SubtitleWindowView.
         val base = CaptionWindowFontSizeFingerprint.method
-        val alternate = getAlternateCaptionWindowFontSizeFingerprint(alternateType, base.name).method
+        val alternate = AlternateCaptionWindowFontSizeFingerprint.method
         if (validate) {
             check(alternate.findInstructionIndicesReversed(methodCall(reference = base)).isEmpty()) { "Alternate caption font setter delegates to the already scaled base setter" }
         }
@@ -238,9 +236,7 @@ internal fun installNativeCaptionFormatting() {
 
         addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getStyledCue", alternateCueField)
         addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getUserLineColor", alternateUserColorField)
-        val measureRow = getAlternateCaptionWindowConstructorFingerprint(
-            alternateType, CaptionRowLayoutFingerprint.classDef.type
-        ).instructionMatches.first().fieldReference
+        val measureRow = AlternateCaptionWindowConstructorFingerprint.instructionMatches.first().fieldReference
         addPatchInterface(EXTENSION_ALTERNATE_WINDOW_INTERFACE, "patch_getDirectionalMeasureRow", measureRow)
         addPatchInterface(
             EXTENSION_ALTERNATE_WINDOW_INTERFACE,
@@ -264,7 +260,7 @@ internal fun installNativeCaptionFormatting() {
         """
     )
 
-    getAlternateCaptionWindowMeasureFingerprint(alternateType, alternateUserColorField).let {
+    AlternateCaptionWindowMeasureFingerprint.let {
         val read = it.instructionMatches.first()
         val registers = read.getInstruction<TwoRegisterInstruction>()
 
@@ -296,7 +292,7 @@ internal fun installNativeCaptionFormatting() {
     )
 
     // A window is reused if its cue is equal, but the style or placement can still differ.
-    getCaptionWindowReuseFingerprint(cueType).matchAll().forEach { match ->
+    CaptionWindowReuseFingerprint.matchAll().forEach { match ->
         val result = match.instructionMatches[1].getInstruction<OneRegisterInstruction>().registerA
         val setterCall = match.instructionMatches.last().getInstruction<FiveRegisterInstruction>()
 
@@ -344,9 +340,7 @@ private fun hookIndependentCaptionDefaults() {
 
     CaptionFontScaleFingerprint.method.replaceCalls(PLATFORM_CAPTION_FONT_SCALE_METHOD, "fontScale()F")
 
-    getCaptionFontScaleChangedFingerprint(
-        CaptionStyleProviderFingerprint.originalClassDef.type
-    ).method.addInstructions(0, """
+    CaptionFontScaleChangedFingerprint.method.addInstructions(0, """
         invoke-static {}, $CAPTION_BASE_STYLE_CLASS->fontScale()F
         move-result p1
     """)
@@ -635,7 +629,7 @@ private fun useLazyCaptionText() {
         else -> return
     }
 
-    if (is_21_46_or_greater) shareStyledCaptionPrefixes(fingerprint.classDef.type)
+    if (is_21_46_or_greater) shareStyledCaptionPrefixes()
     fingerprint.let {
         // Overrides every read of the flag. 21.49 reads the lazy text flag twice.
         it.method.insertLiteralOverride(it.instructionMatches.first().index, true)
@@ -646,8 +640,8 @@ private fun useLazyCaptionText() {
  * Only the lazy history accepts an arbitrary Spanned without passing it through HTML.
  * Replace the two copy-and-append expressions, leaving both native timestamp paths intact.
  */
-private fun shareStyledCaptionPrefixes(owner: String) {
-    val append = getStyledCaptionAppendFingerprint(owner)
+private fun shareStyledCaptionPrefixes() {
+    val append = StyledCaptionAppendFingerprint
     // Both timestamp paths have the same instructions.
     val sites = append.instructionMatches.chunked(append.instructionMatches.size / 2)
     if (validate) {
@@ -683,16 +677,15 @@ private fun hookLegacyHtmlDecoders() {
     }
 
     if (!is_21_46_or_greater) {
-        getLegacyCaptionHtmlDecoderFingerprint(LegacyCaptionHtmlNormalizerFingerprint.originalMethod)
-            .matchAll().forEach { match ->
-                val call = match.instructionMatches.last()
-                val input = call.getInstruction<FiveRegisterInstruction>().registerC
+        LegacyCaptionHtmlDecoderFingerprint.matchAll().forEach { match ->
+            val call = match.instructionMatches.last()
+            val input = call.getInstruction<FiveRegisterInstruction>().registerC
 
-                match.method.replaceInstruction(
-                    call.index,
-                    "invoke-static { v$input }, $EXTENSION_LEGACY_PEN_CLASS->fromHtml(Ljava/lang/String;)Landroid/text/Spanned;"
-                )
-            }
+            match.method.replaceInstruction(
+                call.index,
+                "invoke-static { v$input }, $EXTENSION_LEGACY_PEN_CLASS->fromHtml(Ljava/lang/String;)Landroid/text/Spanned;"
+            )
+        }
     }
 }
 
@@ -962,7 +955,7 @@ private fun hookAlternatePublisherPlacement(cueType: String, settingsField: Fiel
     val cuesField = layout.instructionMatches[0].fieldReference
     val windowsField = layout.instructionMatches[2].fieldReference
 
-    listOf(getAlternateCaptionPresenterFingerprint(cueType).method, layout.method).forEach { method ->
+    listOf(AlternateCaptionPresenterFingerprint.method, layout.method).forEach { method ->
         method.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             method.addInstructionsAtControlFlowLabel(
                 index,
@@ -977,10 +970,8 @@ private fun hookAlternatePublisherPlacement(cueType: String, settingsField: Fiel
     }
 }
 
-private fun hookAlternateAlignment(windowType: String, cueField: FieldReference, settingsField: FieldReference) {
-    val anchorField = CaptionSettingsPlacementFingerprint.instructionMatches[0].fieldReference
-
-    getAlternateCaptionWindowLayoutFingerprint(windowType, cueField, settingsField, anchorField).let {
+private fun hookAlternateAlignment() {
+    AlternateCaptionWindowLayoutFingerprint.let {
         val cue = it.instructionMatches[0].getInstruction<TwoRegisterInstruction>().registerA
         val defaultAnchor = it.instructionMatches[3]
         val anchor = defaultAnchor.getInstruction<OneRegisterInstruction>().registerA

@@ -121,8 +121,7 @@ internal val preferredCaptionLanguagePatch = patch(
             if (is_21_23_or_greater) {
                 val audioCatalog = CaptionAudioCatalogFingerprint(metadataField, captionTracksField, audioTrackField)
                     .match(it.classDef).instructionMatches[5].fieldReference
-                val audioId = getCaptionAudioTrackConstructorFingerprint(audioTrackField.type)
-                    .instructionMatches.first().fieldReference
+                val audioId = CaptionAudioTrackConstructorFingerprint.instructionMatches.first().fieldReference
 
                 it.classDef.addMethod(
                     name = "patch_hasSingleUnlabelledCaptionAudio",
@@ -349,8 +348,9 @@ internal val preferredCaptionLanguagePatch = patch(
 
     finalize {
         // Other Captions patches use the original adjacent field accesses to resolve the selected track.
-        val trackType = DefaultCaptionTrackFingerprint.method.returnType
-        SubtitleManagerSelectedTrackFingerprint(trackType).let {
+        SubtitleManagerSelectedTrackFingerprint.let {
+            // Match again, since the method can be changed after the first match.
+            it.clearMatch()
             val selected = it.instructionMatches.last()
             it.classDef.addPatchInterface(
                 EXTENSION_SUBTITLE_MANAGER_INTERFACE,
@@ -379,7 +379,7 @@ internal val preferredCaptionLanguagePatch = patch(
                 """
                     $restore
                     move-result-object v$track
-                    check-cast v$track, $trackType
+                    check-cast v$track, $captionTrackType
                 """
             )
         }
@@ -390,9 +390,7 @@ internal val preferredCaptionLanguagePatch = patch(
         // Native code reuses the original parameter registers, and the cloned ones keep the arguments.
         val gates = listOf(SubtitleManagerDefaultTrackGateFingerprint, SubtitleManagerManifestTrackGateFingerprint)
         val gateMethod = gates.first().method
-        val playbackType = gateMethod.parameterTypes.first().toString()
-        val playback = getSubtitleManagerPlaybackFingerprint(playbackType)
-            .instructionMatches.first().fieldReference
+        val playback = SubtitleManagerPlaybackFingerprint.instructionMatches.first().fieldReference
         gateMethod.cloneParameters()
         gates.forEach { it.clearMatch() }
         gates.sortedByDescending { it.instructionMatches[1].index }.forEach {

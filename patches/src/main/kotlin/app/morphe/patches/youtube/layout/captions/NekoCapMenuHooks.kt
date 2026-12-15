@@ -28,19 +28,17 @@ private const val EXTENSION_WATCH_ENTRY_INTERFACE =
 internal fun hookCommunityCaptionMenu() {
     val availability = CaptionMenuItemAvailabilityFingerprint
     val availabilityMatches = availability.instructionMatches
-    val providerType = availabilityMatches[1].fieldReference.definingClass
     val flagField = availabilityMatches[1].fieldReference
     val modelField = availabilityMatches[3].fieldReference
     val modelGetter = availabilityMatches[4].methodReference
     val availabilityPublish = availabilityMatches[9].methodReference
 
-    val summaryUpdate = getCaptionMenuItemSummaryFingerprint(providerType, modelGetter)
+    val summaryUpdate = CaptionMenuItemSummaryFingerprint
     val summaryField = summaryUpdate.instructionMatches[2].fieldReference
     val summaryPublish = summaryUpdate.instructionMatches[4].methodReference
 
-    val provider = mutableClassDefBy(providerType)
-    val contextField = getCaptionMenuItemConstructorFingerprint(providerType)
-        .instructionMatches.first().fieldReference
+    val provider = mutableClassDefBy(captionMenuProviderType)
+    val contextField = CaptionMenuItemConstructorFingerprint.instructionMatches.first().fieldReference
 
     hookLithoSpannableString(EXTENSION_CLASS, "onCaptionMenuText")
     hookRenderNextSpannableString(EXTENSION_CLASS, "onCaptionMenuText")
@@ -104,7 +102,7 @@ internal fun hookCommunityCaptionMenu() {
         """
     )
 
-    getCaptionMenuOpenFingerprint(providerType).method.addInstructions(
+    CaptionMenuOpenFingerprint.method.addInstructions(
         0,
         """
             iget-boolean v0, p0, $flagField
@@ -118,7 +116,7 @@ internal fun hookCommunityCaptionMenu() {
         """
     )
 
-    getCaptionMenuRowFingerprint(providerType, summaryField).let {
+    CaptionMenuRowFingerprint.let {
         val rowSetter = it.instructionMatches[1].methodReference
         val rowField = it.instructionMatches[2].fieldReference
         val rowRead = it.instructionMatches[2].index

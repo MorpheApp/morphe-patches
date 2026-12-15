@@ -167,7 +167,7 @@ internal val stableCaptionBlocksPatch = patch(
                 """
             )
 
-            getCaptionAuthoredBackgroundFingerprint(cueType, settingsField.type).let {
+            CaptionAuthoredBackgroundFingerprint.let {
                 val style = it.instructionMatches[2].fieldReference
                 val color = it.instructionMatches[3].fieldReference
                 val opacity = it.instructionMatches[5].fieldReference
@@ -439,7 +439,7 @@ internal val stableCaptionBlocksPatch = patch(
         }
 
         // Player subclasses can recreate the cue placement.
-        val basePresenter = getCaptionOverlayPresenterFingerprint(cueType).method
+        val basePresenter = CaptionOverlayPresenterFingerprint.method
         basePresenter.addInstructions(
             0,
             """
@@ -449,7 +449,7 @@ internal val stableCaptionBlocksPatch = patch(
         )
 
         // Install publisher placement before the ordinary viewport layout hook.
-        val viewportLayout = getCaptionOverlayLayoutFingerprint(cueType)
+        val viewportLayout = CaptionOverlayLayoutFingerprint
         installPublisherPlacement(viewportLayout.instructionMatches[4], basePresenter)
         val dimensions = viewportLayout.instructionMatches.take(4)
         val (xInset, yInset, innerWidth, innerHeight) = dimensions.map { it.methodReference }
@@ -563,7 +563,7 @@ internal val stableCaptionBlocksPatch = patch(
                 hookDarkTextCaptionPair(sampler)
 
                 methods.add(sampler.cloneMutable(name = "patch_getOriginalCaptions"))
-                hookScrubPreview(sampler)
+                hookScrubPreview()
 
                 sampler.addInstructions(
                     0,
@@ -583,8 +583,8 @@ internal val stableCaptionBlocksPatch = patch(
 }
 
 /** Only the drag sample is posted to an executor. The other call builds cue ranges. */
-private fun hookScrubPreview(sampler: MethodReference) {
-    val preview = getCaptionScrubPreviewFingerprint(sampler)
+private fun hookScrubPreview() {
+    val preview = CaptionScrubPreviewFingerprint
     val steps = preview.instructionMatches
     val sample = steps[0].instruction.registersUsed
     if (validate) {
@@ -606,12 +606,10 @@ private fun hookScrubPreview(sampler: MethodReference) {
  * Dark text that follows a transparent caption is shown with the text it replaces.
  */
 private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
-    val reads = getCaptionSamplerTextReadsFingerprint(sampler).instructionMatches
-    val windowType = reads[0].fieldReference.definingClass
-    val historyType = reads[2].methodReference.definingClass
+    val reads = CaptionSamplerTextReadsFingerprint.instructionMatches
 
     if (validate) {
-        validateCaptionHistoryOperands(historyType)
+        validateCaptionHistoryOperands()
         val historyRead = reads[0].getInstruction<TwoRegisterInstruction>()
         val zero = reads[1].getInstruction<OneRegisterInstruction>()
         val search = reads[2].getInstruction<FiveRegisterInstruction>()
@@ -621,13 +619,13 @@ private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
         check(search.registerC == historyRead.registerA && search.registerF == zero.registerA &&
                 textRead.registerB == historyRead.registerA && textRead.registerA == first.registerC &&
                 first.registerC == second.registerC && reads[3].fieldReference ==
-                    getCaptionTextHistoryConstructorFingerprint(historyType).instructionMatches[8].fieldReference) {
+                    CaptionTextHistoryConstructorFingerprint.instructionMatches[8].fieldReference) {
             "Caption sampler text reads do not share the selected history"
         }
     }
 
-    getCaptionTextHistoryConstructorFingerprint(historyType).let {
-        mutableClassDefBy(historyType).apply {
+    CaptionTextHistoryConstructorFingerprint.let {
+        it.classDef.apply {
             listOf("patch_getDarkPairStarts", "patch_getDarkPairEnds", "patch_getDarkPairText")
                 .zip(listOf(2, 5, 8)).forEach { (name, index) ->
                     addPatchInterface(EXTENSION_DARK_PAIR_HISTORY_INTERFACE, name, it.instructionMatches[index].fieldReference)
@@ -635,7 +633,7 @@ private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
         }
     }
 
-    getCaptionTimelineWindowConstructorFingerprint(windowType, historyType).let {
+    CaptionTimelineWindowConstructorFingerprint.let {
         it.method.addInstructionsAtControlFlowLabel(
             it.instructionMatches.last().index,
             "invoke-static { p1, p2 }, $EXTENSION_DARK_PAIR_CLASS->bind(I$EXTENSION_DARK_PAIR_HISTORY_INTERFACE)V"
@@ -683,8 +681,7 @@ internal fun MutableMethod.wrapCaptionMeasure(bodyName: String, body: (MutableMe
 private fun installPublisherPlacement(placementCall: Match.InstructionMatch, basePresenter: MethodReference) {
     // Keep the native q/r functions and change only their per-cue safe-area arguments.
     val nativePlacement = placementCall.methodReference
-    val presenterType = nativePlacement.definingClass
-    val presenterClass = mutableClassDefBy(presenterType)
+    val presenterClass = mutableClassDefBy(nativePlacement.definingClass)
     val nativePosition = placementCall.getMethodCalled()
     if (validate) {
         check(nativePosition.p0Register > 0) { "Native caption placement has no scratch register" }
@@ -710,8 +707,8 @@ private fun installPublisherPlacement(placementCall: Match.InstructionMatch, bas
     """)
     // New presenters store left/right reservations; older presenters only store the left one.
     val reservations = (
-        if (is_21_28_or_greater) getCaptionReservationsFingerprint(presenterType)
-        else getCaptionReservationsLegacyFingerprint(presenterType)
+        if (is_21_28_or_greater) CaptionReservationsFingerprint
+        else CaptionReservationsLegacyFingerprint
     ).instructionMatches
     presenterClass.addPatchInterface(
         EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionLeftReservation", reservations[0].fieldReference
@@ -726,11 +723,11 @@ private fun installPublisherPlacement(placementCall: Match.InstructionMatch, bas
     }
 
     // Read the actual native user-size field, including when a Watch subclass skips f().
-    val scaleField = getCaptionUserScaleFingerprint(presenterType).instructionMatches.first().fieldReference
+    val scaleField = CaptionUserScaleFingerprint.instructionMatches.first().fieldReference
     presenterClass.addPatchInterface(EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionUserScale",
         "iget v0, p0, $scaleField\nreturn v0")
 
-    getCaptionWindowStyleFingerprint(presenterType).let {
+    CaptionWindowStyleFingerprint.let {
         val (fontCall, nextRead) = it.instructionMatches
         val call = fontCall.getInstruction<FiveRegisterInstruction>()
         val size = call.registerD
@@ -749,11 +746,8 @@ private fun installPublisherPlacement(placementCall: Match.InstructionMatch, bas
 
     // Watch caches per-window vertical positions. Match that override separately from the
     // single-visible-cue rewrite. Experiment reads can live in unrelated configuration classes.
-    val placement = getWatchCaptionPlacementFingerprint(nativePlacement).method
-    val rewrite = getWatchCaptionRewriteFingerprint(
-        basePresenter,
-        nativePlacement.parameterTypes[1].toString()
-    ).method
+    val placement = WatchCaptionPlacementFingerprint.method
+    val rewrite = WatchCaptionRewriteFingerprint.method
     if (validate) {
         listOf(placement, rewrite).forEach {
             check(it.p0Register > 0) { "Watch override needs a local register: $it" }
@@ -780,8 +774,8 @@ private fun installPublisherPlacement(placementCall: Match.InstructionMatch, bas
 }
 
 /** The three same-typed lists must retain their constructor argument identity. */
-internal fun validateCaptionHistoryOperands(historyType: String) {
-    val match = getCaptionTextHistoryConstructorFingerprint(historyType)
+internal fun validateCaptionHistoryOperands() {
+    val match = CaptionTextHistoryConstructorFingerprint
     val constructor = match.method
     check(constructor.parameterTypes.take(3) == List(3) { "Ljava/util/List;" }) {
         "Unexpected caption history arguments"

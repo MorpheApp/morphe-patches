@@ -18,7 +18,6 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -149,12 +148,7 @@ internal val captionsInPipPatch = patch(
 
         // The current caption track can be set again when entering or leaving picture-in-picture,
         // which clears the caption on screen until the next one. Only set the track if it changed.
-        val trackType = (
-            if (is_21_02_or_greater) CaptionTrackIsDisableOptionFingerprint
-            else CaptionTrackIsDisableOptionLegacyFingerprint
-        ).originalClassDef.type
-
-        getCaptionTrackEventFingerprint(trackType).match().let {
+        CaptionTrackEventFingerprint.let {
             val presenterType = it.classDef.type
             val setTrackIndex = it.instructionMatches.last().index
             val setTrackCall = it.method.getInstruction<FiveRegisterInstruction>(setTrackIndex)
@@ -165,7 +159,7 @@ internal val captionsInPipPatch = patch(
             it.classDef.addMethod(
                 name = setTrackIfChangedMethod,
                 accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-                parameters = listOf(trackType),
+                parameters = listOf(captionTrackType),
                 smali = """
                     iget-object v0, p0, $currentTrackField
                     invoke-static { p1, v0 }, $EXTENSION_CLASS->isCurrentTrack(Ljava/lang/Object;Ljava/lang/Object;)Z
@@ -180,7 +174,7 @@ internal val captionsInPipPatch = patch(
             it.method.replaceInstruction(
                 setTrackIndex,
                 "invoke-virtual { v${setTrackCall.registerC}, v${setTrackCall.registerD} }, " +
-                        "$presenterType->$setTrackIfChangedMethod($trackType)V"
+                        "$presenterType->$setTrackIfChangedMethod($captionTrackType)V"
             )
         }
     }
