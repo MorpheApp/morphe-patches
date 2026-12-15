@@ -60,6 +60,7 @@ public final class SoundFxEngine {
     }
 
     private static volatile Profile activeProfile = new Profile();
+    private static volatile Profile previousProfile = null;
     private static volatile boolean loaded = false;
     private static volatile double liveEightDAngleRad = 0.0;
     private static volatile DspState dspState;
@@ -80,17 +81,38 @@ public final class SoundFxEngine {
         return liveEightDAngleRad;
     }
 
+    public static boolean hasUndo() {
+        return previousProfile != null;
+    }
+
+    public static synchronized boolean undo() {
+        if (previousProfile == null) return false;
+        Profile toRestore = previousProfile.copy();
+        previousProfile = null;
+        applyAndSaveInternal(toRestore, false);
+        return true;
+    }
+
     public static void applyAndSave(Profile p) {
+        applyAndSaveInternal(p, true);
+    }
+
+    private static synchronized void applyAndSaveInternal(Profile p, boolean recordUndo) {
+        if (!loaded) {
+            loadFromSettings();
+            loaded = true;
+        }
+        if (recordUndo) {
+            previousProfile = activeProfile.copy();
+        }
         Profile clean = p.copy();
         activeProfile = clean;
-        loaded = true;
         saveToSettings(clean);
 
         if (dspState != null) {
             dspState.markFiltersDirty();
         }
 
-        // Sync Speed & Pitch with PlaybackSpeedPatch
         try {
             float targetSpeed = clean.enabled ? clamp(clean.speed, 0.5f, 2.0f) : 1.0f;
             float targetPitch = (clean.enabled && clean.pitchFollows) ? targetSpeed : 1.0f;
@@ -159,9 +181,6 @@ public final class SoundFxEngine {
         }
     }
 
-    /**
-     * Injection point / Hook called in place of AudioTrack.write(ByteBuffer, int, int).
-     */
     public static int writeAudio(AudioTrack track, ByteBuffer buffer, int sizeInBytes, int writeMode) {
         Profile p = getProfile();
         if (!p.enabled || sizeInBytes <= 0 || buffer == null) {
@@ -183,9 +202,6 @@ public final class SoundFxEngine {
         return written;
     }
 
-    /**
-     * Used by CastingPatch when Casting is active.
-     */
     public static ByteBuffer processToScratch(AudioTrack track, ByteBuffer src, int sizeInBytes, Profile p) {
         int sampleRate = Math.max(8000, track.getSampleRate());
         if (dspState == null || dspState.sampleRate != sampleRate) {
@@ -270,10 +286,6 @@ public final class SoundFxEngine {
         return Math.max(min, Math.min(max, v));
     }
 
-    // =========================================================================
-    // Compact High-Quality Stereo PCM DSP Processor
-    // =========================================================================
-
     private static final class Biquad {
         float b0 = 1f, b1 = 0f, b2 = 0f, a1 = 0f, a2 = 0f;
         float z1L, z2L, z1R, z2R;
@@ -340,7 +352,6 @@ public final class SoundFxEngine {
         final Biquad bassShelf = new Biquad();
         volatile boolean dirty = true;
 
-        // 8D Crossover & Haas delay
         final float lpCoeff;
         float lpBassL = 0f, lpBassR = 0f;
         float occL = 0f, occR = 0f;
@@ -349,7 +360,6 @@ public final class SoundFxEngine {
         int haasIdx = 0;
         double angle = 0.0;
 
-        // Schroeder Stereo Reverb (4 comb + 2 allpass per channel)
         final float[][] combL = new float[4][];
         final float[][] combR = new float[4][];
         final int[] combIdxL = new int[4];
@@ -424,7 +434,6 @@ public final class SoundFxEngine {
                 float l = isFloat ? buf.getFloat(pos) : (buf.getShort(pos) / 32768f);
                 float r = isFloat ? buf.getFloat(pos + 4) : (buf.getShort(pos + 2) / 32768f);
 
-                // 1. 10-Band EQ + Bass Shelf
                 for (int b = 0; b < 10; b++) {
                     if (!eq[b].bypass) {
                         l = eq[b].processL(l);
@@ -436,7 +445,6 @@ public final class SoundFxEngine {
                     r = bassShelf.processR(r);
                 }
 
-                // 2. Warm Tube Drive
                 if (hasDrive) {
                     float dl = (float) Math.tanh(l * driveGain) / driveNorm;
                     float dr = (float) Math.tanh(r * driveGain) / driveNorm;
@@ -444,7 +452,6 @@ public final class SoundFxEngine {
                     r = r * (1f - driveWet) + dr * driveWet;
                 }
 
-                // 3. 8D Spatial Panning
                 if (has8D) {
                     angle += stepRad;
                     if (angle > Math.PI * 2.0) angle -= Math.PI * 2.0;
@@ -460,11 +467,10 @@ public final class SoundFxEngine {
                         hiR = r - lpBassR;
                     }
 
-                    // Smooth Haas delay buffer
                     haasL[haasIdx] = hiL;
                     haasR[haasIdx] = hiR;
                     float sinA = (float) Math.sin(angle);
-                    float pan = sinA * amt8D; // -1 (L) .. +1 (R)
+                    float pan = sinA * amt8D;
 
                     int dL = pan > 0 ? Math.round(pan * maxHaasDelay) : 0;
                     int dR = pan < 0 ? Math.round(-pan * maxHaasDelay) : 0;
@@ -478,9 +484,8 @@ public final class SoundFxEngine {
                     float outHiL = delL * gainL;
                     float outHiR = delR * gainR;
 
-                    // Round the head: subtle rear-of-head occlusion warmth when behind listener
                     if (p.eightDMode == 0) {
-                        float front = 0.5f + 0.5f * (float) Math.cos(angle); // 1=front, 0=back
+                        float front = 0.5f + 0.5f * (float) Math.cos(angle);
                         float alpha = (0.35f + 0.65f * front) * heightFactor;
                         occL += alpha * (outHiL - occL);
                         occR += alpha * (outHiR - occR);
@@ -492,7 +497,6 @@ public final class SoundFxEngine {
                     r = bassMono + outHiR;
                 }
 
-                // 4. Stereo Schroeder Reverb
                 if (hasReverb) {
                     float inMono = (l + r) * 0.25f;
                     float outL = 0f, outR = 0f;
@@ -530,7 +534,6 @@ public final class SoundFxEngine {
                     r = r * (1f - revWet * 0.3f) + outR * revWet;
                 }
 
-                // 5. Soft Peak Limiter (anti-clipping protection)
                 l = softLimit(l);
                 r = softLimit(r);
 
