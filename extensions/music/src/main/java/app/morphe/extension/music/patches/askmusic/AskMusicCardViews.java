@@ -28,13 +28,15 @@ import java.util.List;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.LyricsCard;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Playlist;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Question;
+import app.morphe.extension.music.patches.askmusic.AskMusicData.SoundCard;
+import app.morphe.extension.music.patches.askmusic.AskMusicData.SoundSetting;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Track;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ThumbnailLoader;
 
 /**
- * Cards of the replies of the chat: questions, a song, lyrics and a playlist.
+ * Cards of the replies of the chat: questions, a song, lyrics, a playlist and sound effects.
  */
 final class AskMusicCardViews {
 
@@ -48,6 +50,10 @@ final class AskMusicCardViews {
         void onSave(Playlist playlist);
 
         boolean isBusy();
+
+        default void onUndoSoundFx() {}
+
+        default void onOpenSoundStudio() {}
     }
 
     /** Songs of a playlist shown until it is expanded. */
@@ -57,7 +63,115 @@ final class AskMusicCardViews {
 
     private static final int SELECTED_ROW = 0xFF2D1D48;
 
+    // Obsidian Dark theme colors for Sound Card (No Purple!)
+    private static final int SOUND_CARD_BG = 0xFF0F0F12;
+    private static final int SOUND_CARD_BORDER = 0xFF27272A;
+    private static final int SOUND_CARD_ROW_BG = 0xFF17171C;
+    private static final int SOUND_GREEN_MINT = 0xFF4ADE80;
+    private static final int SOUND_GREEN_BADGE_BG = 0xFF14532D;
+    private static final int SOUND_GREEN_BADGE_BORDER = 0xFF166534;
+    private static final int SOUND_TEXT_WHITE = 0xFFFFFFFF;
+    private static final int SOUND_TEXT_MUTED = 0xFFA1A1AA;
+    private static final int SOUND_BTN_BG = 0xFF1E1E24;
+    private static final int SOUND_BTN_BORDER = 0xFF3F3F46;
+
     private AskMusicCardViews() {
+    }
+
+    /**
+     * Card displayed when sound effects / EQ / 8D are adjusted by the AI.
+     * Uses an obsidian dark background with crisp white text and emerald highlights (No purple).
+     */
+    static View soundCard(Context context, SoundCard soundCard, Actions actions) {
+        LinearLayout card = vertical(context);
+        card.setPadding(Dim.dp16, Dim.dp16, Dim.dp16, Dim.dp16);
+        card.setBackground(rounded(SOUND_CARD_BG, 16, SOUND_CARD_BORDER));
+
+        // Header: Waveform Icon + "Sound Updated" + "Applied" badge
+        LinearLayout header = horizontal(context);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.addView(createAudioLinesIcon(context, SOUND_GREEN_MINT));
+
+        TextView title = text(context, "Sound Updated", SOUND_TEXT_WHITE, 16, true);
+        title.setPadding(Dim.dp8, 0, 0, 0);
+        header.addView(title, weight(1, 0, 0));
+
+        TextView badge = text(context, "Applied", SOUND_GREEN_MINT, 11, true);
+        badge.setPadding(Dim.dp8, Dim.dp4, Dim.dp8, Dim.dp4);
+        badge.setBackground(rounded(SOUND_GREEN_BADGE_BG, 8, SOUND_GREEN_BADGE_BORDER));
+        header.addView(badge);
+        card.addView(header);
+
+        // Playing song label (e.g. "Tum Hi Ho • Arijit Singh")
+        if (!soundCard.trackLabel().isEmpty()) {
+            TextView trackTv = text(context, soundCard.trackLabel(), SOUND_TEXT_MUTED, 12.5f, false);
+            card.addView(singleLine(trackTv, 1), matchWidth(4, 12));
+        }
+
+        // Section Title: "Applied sound settings"
+        card.addView(text(context, "Applied sound settings", SOUND_TEXT_WHITE, 14, true), matchWidth(6, 8));
+
+        // Settings items list
+        for (SoundSetting s : soundCard.settings()) {
+            LinearLayout row = horizontal(context);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(Dim.dp10, Dim.dp8, Dim.dp10, Dim.dp8);
+            row.setBackground(rounded(SOUND_CARD_ROW_BG, 10, null));
+
+            TextView nameTv = text(context, s.name(), SOUND_TEXT_WHITE, 13.5f, false);
+            row.addView(nameTv, weight(1, 0, 0));
+
+            TextView statusTv = text(context, s.status(), SOUND_GREEN_MINT, 12.5f, true);
+            row.addView(statusTv);
+
+            card.addView(row, matchWidth(0, 4));
+        }
+
+        // Footer status: "✓ Sound Studio configuration applied"
+        LinearLayout footer = horizontal(context);
+        footer.setGravity(Gravity.CENTER_VERTICAL);
+        footer.addView(text(context, "✓", SOUND_GREEN_MINT, 12, true));
+        TextView footNote = text(context, "Sound Studio configuration applied", SOUND_TEXT_MUTED, 11.5f, false);
+        footNote.setPadding(Dim.dp6, 0, 0, 0);
+        footer.addView(footNote);
+        card.addView(footer, matchWidth(10, 14));
+
+        // Action Buttons: [ ↶ Undo ] and [ 🎛️ Open Studio ]
+        LinearLayout buttons = horizontal(context);
+
+        Button undoBtn = secondaryButton(context, "↶ Undo", () -> {
+            haptic(card);
+            actions.onUndoSoundFx();
+        });
+        undoBtn.setBackground(rounded(SOUND_BTN_BG, 12, SOUND_BTN_BORDER));
+        undoBtn.setTextColor(SOUND_TEXT_WHITE);
+
+        Button studioBtn = secondaryButton(context, "🎛️ Open Studio", () -> {
+            haptic(card);
+            actions.onOpenSoundStudio();
+        });
+        studioBtn.setBackground(rounded(SOUND_BTN_BG, 12, SOUND_GREEN_MINT));
+        studioBtn.setTextColor(SOUND_TEXT_WHITE);
+
+        buttons.addView(undoBtn, buttonWeight(1f, 0, 6));
+        buttons.addView(studioBtn, buttonWeight(1.4f, 0, 0));
+        card.addView(buttons);
+
+        return card;
+    }
+
+    private static View createAudioLinesIcon(Context context, int color) {
+        LinearLayout row = horizontal(context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        int[] heights = {6, 12, 18, 12, 6};
+        for (int h : heights) {
+            View bar = new View(context);
+            bar.setBackground(rounded(color, 2, null));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Dim.dp2, Dim.dp(h));
+            lp.rightMargin = Dim.dp2;
+            row.addView(bar, lp);
+        }
+        return row;
     }
 
     static View questions(Context context, List<Question> questions, Actions actions) {
