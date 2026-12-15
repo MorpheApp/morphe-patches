@@ -35,9 +35,9 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.6.1-dev.1](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;311 patches total
+> **[v2.7.0-dev.1](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;316 patches total
 <details>
-<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;71 patches</summary>
+<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;74 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -52,6 +52,8 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Android Auto third-party apps](#android-auto-third-party-apps) | Allows third-party Android Auto apps, such as DriveDeck, Gearslip, AARE and Flywheel, to browse Home and Library. Any installed app can then browse YouTube Music. |  |
 | [Animated artwork](#animated-artwork) | Adds options to show the animated artwork of Spotify (Canvas), Apple Music and Yandex Music (video shots) in the player, and to show the player action buttons with a glass style. |  |
 | [App refresh rate](#app-refresh-rate) | Adds an option to change the app refresh rate. |  |
+| [Apple Music player](#apple-music-player) | Adds an option to show song artwork edge to edge at the top of the player, like the Apple Music player. |  |
+| [Ask Music](#ask-music) | Adds a button to the toolbar that opens a chat with an AI of your choice, which finds songs, makes playlists and explains lyrics. |  |
 | [Casting](#casting) | Adds an option to cast without ads to Cast devices, and to stream the audio to Sonos and other UPnP speakers on the same Wi-Fi network, from the Cast button. |  |
 | [Change header](#change-header) | Adds an option to change the header logo in the top left corner of the app. | • Custom header logo |
 | [Change miniplayer color](#change-miniplayer-color) | Adds an option to change the miniplayer background color to match the fullscreen player. |  |
@@ -93,6 +95,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Pause when muted](#pause-when-muted) | Adds an option to pause playback when the system volume is muted, and to resume it when the volume is raised. |  |
 | [Play album songs](#play-album-songs) | Adds an option to play the songs of albums instead of their music videos. |  |
 | [Playback speed](#playback-speed) | Adds options to change the playback speed and pitch of tracks. |  |
+| [Player view count](#player-view-count) | Adds an option to show the view count of the song or video before the like button of the player. |  |
 | [Playlist tags](#playlist-tags) | Adds an option to tag playlists from their menu, and to filter the Library playlists by tag. |  |
 | [Playlist track tap action](#playlist-track-tap-action) | Adds an option to play only the tapped track of a playlist or album, or to add it to the queue, instead of replacing the queue with the whole playlist. |  |
 | [PoToken provider](#potoken-provider) | Adds option to get PoToken using an external PoToken minter app. |  |
@@ -277,7 +280,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;94 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;96 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -290,6 +293,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Always show Hide](#always-show-hide) | Adds an option to always show Hide in the menu of feed posts, also when Reddit replaces it with recommendation options. This patch works with Reddit 2026.40.0 and newer. |  |
 | [App icon](#app-icon) | Adds an option to select from the Reddit app icons available in the manifest. |  |
 | [AutoModerator comments](#automoderator-comments) | Adds an option to collapse or hide comments from u/AutoModerator, other bot accounts and comments pinned by moderators. |  |
+| [Chat bubbles](#chat-bubbles) | Adds an option to open a chat in a floating bubble from the long-press menu of a chat. This patch works with Reddit 2026.45.0 and newer. |  |
 | [Collapse all comments](#collapse-all-comments) | Adds an option to show a button next to the comment count of a post that collapses or expands all comments. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Collapsed page headers](#collapsed-page-headers) | Adds an option to open communities, custom feeds and profiles with the header collapsed into the top bar. Collapsing community headers works with Reddit 2026.24.0 and newer. |  |
 | [Colorize comment indent lines](#colorize-comment-indent-lines) | Adds an option to give each reply level in a comment thread its own line color. |  |
@@ -308,6 +312,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Disable post detail swipe](#disable-post-detail-swipe) | Adds an option to stop swiping sideways in a post from opening the next or previous post. |  |
 | [Disable refresh on back to exit](#disable-refresh-on-back-to-exit) | Adds an option to exit the app with back on the home feed without first scrolling to the top and reloading. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Disable screenshot popup](#disable-screenshot-popup) | Adds an option to disable the popup that appears when taking a screenshot. |  |
+| [Disable swipe to delete notifications](#disable-swipe-to-delete-notifications) | Adds an option to disable swiping to delete notifications, and to delete them from the More menu instead. |  |
 | [Disable trackers](#disable-trackers) | Disables the AppsFlyer attribution SDK and Firebase Analytics, Crashlytics and Sessions data collection. |  |
 | [Double-tap to upvote](#double-tap-to-upvote) | Adds an option to upvote a post in the feed by double-tapping it. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Downloads](#downloads) | Adds options to choose the folder and file name of downloaded images and videos, to download videos that Reddit offers no download for, such as the videos of some subreddits and videos in comments, and to download every item of a gallery post. Downloading videos in comments works with Reddit 2026.37.0 and newer, and downloading every item of a gallery works with Reddit 2026.44.0 and newer. |  |

@@ -1,3 +1,36 @@
+## [2.7.0-dev.1](https://github.com/MorpheApp/morphe-patches/compare/v2.6.1-dev.1...v2.7.0-dev.1) (2026-12-15)
+
+### ✨ New Features
+
+* **Reddit:** Add `Chat bubbles` patch ([#6426](https://github.com/MorpheApp/morphe-patches/issues/6426)) ([d562f72](https://github.com/MorpheApp/morphe-patches/commit/d562f72be3acd8486fad920bffecb264a359357a))
+* **Reddit:** Add `Disable swipe to delete notifications` patch ([#6398](https://github.com/MorpheApp/morphe-patches/issues/6398)) ([2a50fd2](https://github.com/MorpheApp/morphe-patches/commit/2a50fd25901839b1f067b036552e34cd6edbb7b5))
+* **Settings:** Auto-export the settings to a file ([#6346](https://github.com/MorpheApp/morphe-patches/issues/6346)) ([128f3ba](https://github.com/MorpheApp/morphe-patches/commit/128f3ba8bcc22d5b010f6c904ca42003c39836ea))
+* **YouTube - DeArrow:** Add `Anonymize DeArrow usage` setting ([#6436](https://github.com/MorpheApp/morphe-patches/issues/6436)) ([34574cf](https://github.com/MorpheApp/morphe-patches/commit/34574cf9b9b070298e6e59c3a15a7b9dd6d156d4))
+* **YouTube - Ghost mode:** Redraw the icons to match the player buttons ([#6431](https://github.com/MorpheApp/morphe-patches/issues/6431)) ([a45e49c](https://github.com/MorpheApp/morphe-patches/commit/a45e49ce9e4ca00ecca5cf36922594cfcbac36e4))
+* **YouTube - Save to Watch later:** Save videos with the command of the app ([cc70dc3](https://github.com/MorpheApp/morphe-patches/commit/cc70dc3b15d0677913b0bfdb76f81bcb4931901b))
+* **YouTube Music:** Add `Apple Music player` patch ([#6323](https://github.com/MorpheApp/morphe-patches/issues/6323)) ([9092a91](https://github.com/MorpheApp/morphe-patches/commit/9092a9121ca0839c0bba74d9917074b22f1c003c))
+* **YouTube Music:** Add `Ask Music` patch ([#6285](https://github.com/MorpheApp/morphe-patches/issues/6285)) ([e856faf](https://github.com/MorpheApp/morphe-patches/commit/e856faf914e118d49bd869fef30efeaf7754068f))
+* **YouTube Music:** Add `Player view count` patch ([#6402](https://github.com/MorpheApp/morphe-patches/issues/6402)) ([4c89df3](https://github.com/MorpheApp/morphe-patches/commit/4c89df3e7ac120a0bf51f3207523aa572a218335))
+
+### 🐛 Bug Fixes
+
+* **Reddit - Navigation bar:** Fill shortcut icons when selected ([#6419](https://github.com/MorpheApp/morphe-patches/issues/6419)) ([f3bf4d2](https://github.com/MorpheApp/morphe-patches/commit/f3bf4d2cc3bd1af424aa46cec203456981535185))
+* **Reddit - Navigation bar:** Hide the profile ring when a shortcut is selected ([#6420](https://github.com/MorpheApp/morphe-patches/issues/6420)) ([e5c1e15](https://github.com/MorpheApp/morphe-patches/commit/e5c1e15623347915e732179851802fbb1f4b65d7))
+* **Settings:** Search bar of sub-pages is too tall ([7e51fbc](https://github.com/MorpheApp/morphe-patches/commit/7e51fbcbcb7ead48a7d46c9d1f8351bed2000634))
+* **Spoof video stream:** Read gzip compressed SABR request bodies ([#6439](https://github.com/MorpheApp/morphe-patches/issues/6439)) ([cdfca54](https://github.com/MorpheApp/morphe-patches/commit/cdfca5403230d20afea9d9b60903a4c5fed1c696))
+* **YouTube - Client side queue:** Restore adding videos from Home feed ([#6418](https://github.com/MorpheApp/morphe-patches/issues/6418)) ([35f5963](https://github.com/MorpheApp/morphe-patches/commit/35f5963dd4a9c7336cbf273d73fc1bd42c359e6c))
+* **YouTube - DeArrow:** Restore DeArrow titles and icon taps on RenderNext ([#6454](https://github.com/MorpheApp/morphe-patches/issues/6454)) ([b6420a5](https://github.com/MorpheApp/morphe-patches/commit/b6420a57bca7bab04dec6fae761f28b0abfb3b79))
+* **YouTube - Ghost mode:** Stop anonymized requests from turning Autoplay on ([#6406](https://github.com/MorpheApp/morphe-patches/issues/6406)) ([b21d5b3](https://github.com/MorpheApp/morphe-patches/commit/b21d5b38f4d56f794ae3fb50f162b48389ae65c9))
+* **YouTube - Hide layout components:** Chapters card and products label are not hidden in search with RenderNext ([#6438](https://github.com/MorpheApp/morphe-patches/issues/6438)) ([e7af531](https://github.com/MorpheApp/morphe-patches/commit/e7af531179879010419d1b08db99699574c627cb))
+* **YouTube - Hide layout components:** Community posts are not hidden in the feed with RenderNext ([#6421](https://github.com/MorpheApp/morphe-patches/issues/6421)) ([4bc3d94](https://github.com/MorpheApp/morphe-patches/commit/4bc3d9439b88bf7319a9d344dc3d52b2319a61a3))
+* **YouTube - Hide Shorts components:** Mouse wheel scrolls Shorts when "Disable vertical swiping" is on ([#6452](https://github.com/MorpheApp/morphe-patches/issues/6452)) ([1eb3012](https://github.com/MorpheApp/morphe-patches/commit/1eb3012a4e8a0449726ff9f3d89ddedf2168fcb3))
+* **YouTube - Hold gesture:** Keep speed lock badge on the player ([#6455](https://github.com/MorpheApp/morphe-patches/issues/6455)) ([22663fc](https://github.com/MorpheApp/morphe-patches/commit/22663fc54ddceda57b3427675ff4d797355d9ad0))
+* **YouTube / YT Music - Discord Rich Presence:** Log in to Discord in a WebView with root mounted installs ([#6442](https://github.com/MorpheApp/morphe-patches/issues/6442)) ([4409e34](https://github.com/MorpheApp/morphe-patches/commit/4409e3411a14d1a176195bbea4a9f1985cb65edc))
+* **YouTube Music - Android Auto:** Improve Home loading, startup and search ([#6390](https://github.com/MorpheApp/morphe-patches/issues/6390)) ([7957a67](https://github.com/MorpheApp/morphe-patches/commit/7957a6717e223baee670b79512a565f6ef582958))
+* **YouTube Music - Lyrics:** Keep synced words when a section label carries its own timings ([#6425](https://github.com/MorpheApp/morphe-patches/issues/6425)) ([3681355](https://github.com/MorpheApp/morphe-patches/commit/36813552987ac82643bacc9f16992b52d5aa6f2f))
+* **YouTube:** Restore flyout buttons of classic cards drawn by RenderNext ([#6446](https://github.com/MorpheApp/morphe-patches/issues/6446)) ([093bdf8](https://github.com/MorpheApp/morphe-patches/commit/093bdf8c7e8024949b948d003229d4c72579f8b7))
+* **YouTube:** Various RenderNext layout fixes ([#6427](https://github.com/MorpheApp/morphe-patches/issues/6427)) ([ad3875f](https://github.com/MorpheApp/morphe-patches/commit/ad3875fc7905bfe38326586c653451be37943bec))
+
 ## [2.6.1-dev.1](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0...v2.6.1-dev.1) (2026-12-14)
 
 ### 🐛 Bug Fixes
