@@ -1321,6 +1321,16 @@ Turning crossfade on changes these settings for you. The app restarts when you l
     <string name="morphe_music_open_music_links_playlist_loaded">Playlist loaded: %1$s of %2$s songs found</string>
     <string name="morphe_music_open_music_links_not_found">Not found on YouTube Music</string>
     <string name="morphe_music_open_music_links_no_link">No Spotify, Apple Music, Deezer or TIDAL link found</string>
+
+    <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+    <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+    <string name="morphe_music_share_music_service_link_share_button">External player</string>
+    <string name="morphe_music_share_music_service_link_title">Copy the link of</string>
+    <!-- %s is the name of a music service, such as Spotify. -->
+    <string name="morphe_music_share_music_service_link_copied">%s link copied</string>
+    <!-- %s is the name of a music service, such as Spotify. -->
+    <string name="morphe_music_share_music_service_link_not_found">No %s link found for this song</string>
+
     <string name="morphe_music_background_audio_video_search_title">Search in the background</string>
     <string name="morphe_music_background_audio_video_search_summary">Looks for the other version of each track while it plays, so switching is faster and a dot on the switch shows a music video was found. Uses more data and battery</string>
     <string name="morphe_music_background_audio_video_wifi_only_title">Search on Wi-Fi only</string>

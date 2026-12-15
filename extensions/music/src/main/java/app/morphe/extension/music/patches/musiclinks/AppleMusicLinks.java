@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.musiclinks;
 
+import android.net.Uri;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -53,6 +55,8 @@ final class AppleMusicLinks {
 
     /** The country of the link is required, as the lookup only finds items sold in the given country. */
     private static final String LOOKUP_URL = "https://itunes.apple.com/lookup?id=%s&country=%s";
+    private static final String SEARCH_URL = "https://itunes.apple.com/search?entity=song&limit=1&term=%s&country=%s";
+    private static final Pattern TRACKING_PARAMETER = Pattern.compile("[?&]uo=\\d+");
 
     private AppleMusicLinks() {
     }
@@ -88,6 +92,19 @@ final class AppleMusicLinks {
             // Playlist links have their own pattern, and are read before.
             case PLAYLIST -> throw new IllegalStateException(link);
         };
+    }
+
+    /**
+     * @param country Country of the store to search, such as "fr".
+     * @return Apple Music link of the song, or null if the search finds none.
+     */
+    @Nullable
+    static String findSong(String title, String artist, String country) throws Exception {
+        JSONArray results = Requester.parseJSONObjectAndDisconnect(MusicLinks.openConnection(
+                String.format(SEARCH_URL, Uri.encode(Item.query(title, artist)), country))).getJSONArray("results");
+        if (results.length() == 0) return null;
+        // Removes the "uo" parameter that the search adds for tracking.
+        return TRACKING_PARAMETER.matcher(results.getJSONObject(0).getString("trackViewUrl")).replaceAll("");
     }
 
     private static Item readPlaylist(String playlistUrl, String country) throws Exception {

@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.AUDIO_TYPE;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.INNERTUBE_KEY_QUERY;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.INNERTUBE_URL;
+import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.PLAYER_URL;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.SEARCH_URL;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.SONG_VERSIONS_TO_REMEMBER;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.VIDEO_TYPE;
@@ -87,7 +88,6 @@ public final class AutoSongVersionPatch {
     private static final long MAX_MILLISECONDS_TO_WAIT_FOR_ALBUM = 5000;
 
     private static final String NEXT_URL = INNERTUBE_URL + "next" + INNERTUBE_KEY_QUERY;
-    private static final String PLAYER_URL = INNERTUBE_URL + "player" + INNERTUBE_KEY_QUERY;
 
     /** The YouTube watch page, the only one with the card that names the album of a music video. */
     private static final String YOUTUBE_NEXT_URL = "https://www.youtube.com/youtubei/v1/next?prettyPrint=false";
