@@ -46,6 +46,9 @@ internal val captionsInPipPatch = patch(
         settingsMenuCaptionGroup.add(
             SwitchPreference("morphe_captions_in_pip")
         )
+        settingsMenuCaptionGroup.add(
+            SwitchPreference("morphe_captions_in_miniplayer")
+        )
 
         val overlayNameMethodName = CaptionsOverlayNameFingerprint.originalMethod.name
 

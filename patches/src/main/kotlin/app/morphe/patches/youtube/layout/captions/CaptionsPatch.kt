@@ -95,6 +95,7 @@ val captionsPatch = patch(
             "morphe_caption_appearance_editor",
             "morphe_stable_caption_blocks",
             "morphe_captions_in_pip",
+            "morphe_captions_in_miniplayer",
         )
         val copyTranscript = take(
             "morphe_copy_transcript",

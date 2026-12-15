@@ -65,12 +65,19 @@ public class CaptionsInPipPatch {
                 Settings.CAPTIONS_IN_PIP.get());
     }
 
+    static boolean shouldAllowMiniplayerCaptions(boolean nativeAllowed, boolean minimized,
+                                                 boolean inPip, boolean captionsInMiniplayer) {
+        return nativeAllowed || (captionsInMiniplayer && minimized && !inPip);
+    }
+
     /** Called only for the native captions view at the watch player's attachment gate. */
     public static boolean allowMiniplayerCaptions(View overlay, boolean nativeAllowed) {
         boolean allowed = nativeAllowed;
         if (!allowed && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED) {
             Activity activity = Utils.getActivity();
-            allowed = activity != null && !activity.isInPictureInPictureMode();
+            boolean inPip = activity == null || activity.isInPictureInPictureMode();
+            allowed = shouldAllowMiniplayerCaptions(nativeAllowed, true, inPip,
+                    Settings.CAPTIONS_IN_MINIPLAYER.get());
         }
         CaptionPlaybackTrace.miniplayerGate(overlay, nativeAllowed, allowed);
         return allowed;
