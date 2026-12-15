@@ -160,7 +160,8 @@ public final class GhostPlayPatch {
 
     /**
      * Video IDs of the watch pages and of the Shorts loaded without the signed in account.
-     * The Save button of these pages signs in, instead of saving the video.
+     * The Save button of these pages signs in, instead of saving the video,
+     * and their autoplay state is the signed out default.
      */
     private static final Set<String> anonymousWatchPageVideoIds = newVideoIdSet();
 
@@ -673,6 +674,9 @@ public final class GhostPlayPatch {
                 }
             }
             if (!protect) {
+                if (!anonymousWatchPageVideoIds.isEmpty() && isNativeWatchPageUrl(url)) {
+                    trackNativeWatchPageRequest(url, request.patch_getBody(), false);
+                }
                 return request;
             }
             ArrayList<HttpHeader> headers = request.patch_getHeaders();
@@ -681,10 +685,14 @@ public final class GhostPlayPatch {
             }
             ArrayList<HttpHeader> filtered = new ArrayList<>(headers.size());
             boolean modified = false;
+            boolean hadAuthorization = false;
             for (HttpHeader h : headers) {
                 if (h instanceof MediaHttpHeader mh) {
                     String name = mh.patch_getName();
                     if (name != null && isAuthOrVisitorHeader(name)) {
+                        if (HEADER_AUTHORIZATION.equalsIgnoreCase(name)) {
+                            hadAuthorization = true;
+                        }
                         modified = true;
                         continue;
                     }
@@ -695,6 +703,9 @@ public final class GhostPlayPatch {
                 return request;
             }
             byte[] body = request.patch_getBody();
+            if (hadAuthorization && isNativeWatchPageUrl(url)) {
+                trackNativeWatchPageRequest(url, body, true);
+            }
             if (body != null) {
                 byte[] anonymizedBody = removeAccountFromBody(url, body);
                 if (anonymizedBody != body) {
@@ -708,6 +719,38 @@ public final class GhostPlayPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "GhostPlayPatch.onMediaRequest failure", ex);
             return request;
+        }
+    }
+
+    private static boolean isNativeWatchPageUrl(String url) {
+        return url.contains("/youtubei/v1/get_watch")
+                || url.contains("/youtubei/v1/reel/reel_item_watch");
+    }
+
+    /**
+     * @param url The URL of a get_watch or reel_item_watch request.
+     */
+    private static void trackNativeWatchPageRequest(String url, @Nullable byte[] body, boolean anonymous) {
+        String videoId = body != null && body.length > 0
+                ? readVideoIdFromBody(body, true)
+                : null;
+        trackWatchPageRequest(videoId, url.contains("/youtubei/v1/reel/reel_item_watch"), anonymous);
+    }
+
+    /**
+     * Tracks if a watch page or Short is loaded without the signed in account.
+     *
+     * @param anonymous If the request is sent without the account.
+     */
+    private static void trackWatchPageRequest(@Nullable String videoId, boolean isReelWatch, boolean anonymous) {
+        if (Utils.isNotEmpty(videoId)) {
+            if (anonymous) {
+                anonymousWatchPageVideoIds.add(videoId);
+            } else {
+                anonymousWatchPageVideoIds.remove(videoId);
+            }
+        } else if (anonymous && isReelWatch) {
+            anonymousShortsWithoutVideoId.incrementAndGet();
         }
     }
 
@@ -800,7 +843,7 @@ public final class GhostPlayPatch {
             boolean pendingGhostActive
     ) {
         if (!sessionActive && !autoShorts && !autoSearchNow && !currentVideoGhost
-                && !pendingGhostActive && ghostVideoIds.isEmpty()) {
+                && !pendingGhostActive && ghostVideoIds.isEmpty() && anonymousWatchPageVideoIds.isEmpty()) {
             return headers;
         }
 
@@ -876,15 +919,42 @@ public final class GhostPlayPatch {
                 || (isReelWatch && autoShorts)
                 || (pendingGhostActive && (videoId == null || videoId.isEmpty()));
         if (!shouldAnonymize) {
+            if (!isPlayer) {
+                // The watch page is loaded with the account again.
+                trackWatchPageRequest(videoId, isReelWatch, false);
+            }
             return headers;
         }
 
-        if ((isNext || isGetWatch || isReelWatch) && videoId != null && !videoId.isEmpty() && hasAuthorizationHeader(headers)) {
-            anonymousWatchPageVideoIds.add(videoId);
-        } else if (isReelWatch && (videoId == null || videoId.isEmpty()) && hasAuthorizationHeader(headers)) {
-            anonymousShortsWithoutVideoId.incrementAndGet();
+        if (!isPlayer && hasAuthorizationHeader(headers)) {
+            trackWatchPageRequest(videoId, isReelWatch, true);
         }
         return stripAuthHeaders(headers);
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Anonymized /next and /get_watch responses carry the signed-out default autoplay state
+     * (enabled = true), which would overwrite the user's autoplay setting.
+     */
+    public static boolean shouldIgnoreServerAutoplayState(@Nullable String videoId) {
+        if (anonymousWatchPageVideoIds.isEmpty()) {
+            return false;
+        }
+        try {
+            if (Utils.isNotEmpty(videoId)) {
+                final boolean ignore = anonymousWatchPageVideoIds.contains(videoId);
+                if (ignore) {
+                    Logger.printDebug(() -> "Ignoring server autoplay state for anonymized video: " + videoId);
+                }
+                return ignore;
+            }
+            return isEnabled() && Settings.GHOST_PLAY_ANONYMIZE_REQUESTS.get() && isCurrentVideoGhost();
+        } catch (Exception ex) {
+            Logger.printException(() -> "shouldIgnoreServerAutoplayState failure", ex);
+            return false;
+        }
     }
 
     private static boolean hasAuthorizationHeader(Map<String, String> headers) {

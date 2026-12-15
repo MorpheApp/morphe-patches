@@ -852,4 +852,39 @@ public class GhostPlayLogicTest {
         assertEquals("cEPM0VKuppU", saveToggle.getDefaultButtonViewModel().getButtonViewModel()
                 .getOnTap().getInnertubeCommand().getAddToPlaylistEndpoint().getVideoId());
     }
+
+    @Test
+    public void ignoresServerAutoplayStateOnlyForAnonymizedWatchPages() throws Exception {
+        String nextUrl = "https://youtubei.googleapis.com/youtubei/v1/next?prettyPrint=false";
+        String getWatchUrl = "https://youtubei.googleapis.com/youtubei/v1/get_watch?prettyPrint=false";
+        byte[] nextBody = lengthDelimitedField(2, "vidAuto01".getBytes(StandardCharsets.UTF_8));
+        byte[] getWatchBody = lengthDelimitedField(2,
+                lengthDelimitedField(2, "vidAuto02".getBytes(StandardCharsets.UTF_8)));
+
+        // Untouched before any anonymous watch page request.
+        assertFalse(GhostPlayPatch.shouldIgnoreServerAutoplayState("vidAuto01"));
+        assertFalse(GhostPlayPatch.shouldIgnoreServerAutoplayState(null));
+
+        // Requests that were already signed out do not mark videos as anonymized.
+        Map<String, String> signedOutHeaders = new LinkedHashMap<>();
+        signedOutHeaders.put("Content-Type", "application/x-protobuf");
+        GhostPlayPatch.processRequestHeaders(
+                nextUrl, signedOutHeaders, nextBody, true, false, false, false, false);
+        assertFalse(GhostPlayPatch.shouldIgnoreServerAutoplayState("vidAuto01"));
+
+        // Anonymized /next and /get_watch requests mark their video IDs.
+        GhostPlayPatch.processRequestHeaders(
+                nextUrl, sampleAuthHeaders(), nextBody, true, false, false, false, false);
+        GhostPlayPatch.processRequestHeaders(
+                getWatchUrl, sampleAuthHeaders(), getWatchBody, true, false, false, false, false);
+        assertTrue(GhostPlayPatch.shouldIgnoreServerAutoplayState("vidAuto01"));
+        assertTrue(GhostPlayPatch.shouldIgnoreServerAutoplayState("vidAuto02"));
+        assertFalse(GhostPlayPatch.shouldIgnoreServerAutoplayState("otherVid03"));
+
+        // Reopening the same video normally (with account headers kept) clears the mark.
+        GhostPlayPatch.processRequestHeaders(
+                nextUrl, sampleAuthHeaders(), nextBody, false, false, false, false, false);
+        assertFalse(GhostPlayPatch.shouldIgnoreServerAutoplayState("vidAuto01"));
+        assertTrue(GhostPlayPatch.shouldIgnoreServerAutoplayState("vidAuto02"));
+    }
 }
