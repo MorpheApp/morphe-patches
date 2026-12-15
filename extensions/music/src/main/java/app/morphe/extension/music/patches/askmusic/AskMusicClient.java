@@ -29,6 +29,8 @@ import java.util.concurrent.Future;
 import app.morphe.extension.music.patches.SoundFxEngine;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.LyricsCard;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Reply;
+import app.morphe.extension.music.patches.askmusic.AskMusicData.SoundCard;
+import app.morphe.extension.music.patches.askmusic.AskMusicData.SoundSetting;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Track;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Turn;
 import app.morphe.extension.music.patches.askmusic.AskMusicPlaylists.SearchHit;
@@ -190,8 +192,12 @@ final class AskMusicClient {
         prompt.append("\nConversation:\n").append(conversation);
 
         JSONObject json = requestJson(prompt.toString(), last.image());
-        applySoundFx(json.optJSONObject("soundFx"));
+        SoundCard soundCard = applySoundFx(json.optJSONObject("soundFx"), playing);
         Reply reply = Reply.fromJson(json);
+
+        if (soundCard != null) {
+            reply = reply.withSoundCard(soundCard);
+        }
 
         List<Track> tracks = new ArrayList<>();
         for (Track track : reply.playlist().tracks()) {
@@ -206,17 +212,22 @@ final class AskMusicClient {
         return reply;
     }
 
-    private static void applySoundFx(@Nullable JSONObject fx) {
-        if (fx == null) return;
+    @Nullable
+    private static SoundCard applySoundFx(@Nullable JSONObject fx, @Nullable Track playing) {
+        if (fx == null) return null;
         String action = fx.optString("action", "none").trim().toLowerCase(Locale.US);
-        if ("none".equals(action) || action.isEmpty()) return;
+        if ("none".equals(action) || action.isEmpty()) return null;
+
+        String trackLabel = playing != null ? playing.label() : "";
+        List<SoundSetting> settingsList = new ArrayList<>();
 
         if ("reset".equals(action)) {
             SoundFxEngine.Profile p = SoundFxEngine.getProfile();
             SoundFxEngine.applyPreset(p, "Flat");
             p.enabled = false;
             Utils.runOnMainThread(() -> SoundFxEngine.applyAndSave(p));
-            return;
+            settingsList.add(new SoundSetting("Sound Effects", "Reset to Flat"));
+            return new SoundCard(trackLabel, settingsList);
         }
 
         if ("apply".equals(action)) {
@@ -224,8 +235,10 @@ final class AskMusicClient {
             String preset = fx.optString("preset", "").trim();
             if (!preset.isEmpty() && !"Custom".equalsIgnoreCase(preset)) {
                 SoundFxEngine.applyPreset(p, preset);
+                settingsList.add(new SoundSetting("Preset", preset));
             }
             p.enabled = true;
+
             if (fx.has("eq")) {
                 JSONArray eq = fx.optJSONArray("eq");
                 if (eq != null && eq.length() > 0) {
@@ -233,21 +246,45 @@ final class AskMusicClient {
                     for (int i = 0; i < Math.min(10, eq.length()); i++) {
                         p.eqDb[i] = Math.max(-12f, Math.min(12f, (float) eq.optDouble(i, p.eqDb[i])));
                     }
+                    settingsList.add(new SoundSetting("Custom EQ", "Modified"));
                 }
             }
-            if (fx.has("bass")) p.bassDb = Math.max(0f, Math.min(12f, (float) fx.optDouble("bass", p.bassDb)));
-            if (fx.has("reverb")) p.reverbPct = Math.max(0, Math.min(100, fx.optInt("reverb", p.reverbPct)));
-            if (fx.has("drive")) p.drivePct = Math.max(0, Math.min(100, fx.optInt("drive", p.drivePct)));
-            if (fx.has("room")) p.roomPct = Math.max(0, Math.min(100, fx.optInt("room", p.roomPct)));
-            if (fx.has("speed")) p.speed = Math.max(0.50f, Math.min(1.60f, (float) fx.optDouble("speed", p.speed)));
-            if (fx.has("pitchFollows")) p.pitchFollows = fx.optBoolean("pitchFollows", p.pitchFollows);
-            if (fx.has("8d")) p.eightDEnabled = fx.optBoolean("8d", p.eightDEnabled);
-            if (fx.has("8dMode")) p.eightDMode = Math.max(0, Math.min(1, fx.optInt("8dMode", p.eightDMode)));
-            if (fx.has("8dAmt")) p.eightDAmountPct = Math.max(0, Math.min(100, fx.optInt("8dAmt", p.eightDAmountPct)));
-            if (fx.has("8dTpm")) p.eightDTurnsPerMin = Math.max(1f, Math.min(20f, (float) fx.optDouble("8dTpm", p.eightDTurnsPerMin)));
-            if (fx.has("8dBassCenter")) p.eightDBassCenter = fx.optBoolean("8dBassCenter", p.eightDBassCenter);
+
+            if (fx.has("bass")) {
+                float b = (float) fx.optDouble("bass", p.bassDb);
+                p.bassDb = Math.max(0f, Math.min(12f, b));
+                settingsList.add(new SoundSetting("Bass", String.format(Locale.US, "+%.0f dB", p.bassDb)));
+            }
+
+            if (fx.has("reverb") || fx.has("drive")) {
+                if (fx.has("reverb")) p.reverbPct = Math.max(0, Math.min(100, fx.optInt("reverb", p.reverbPct)));
+                if (fx.has("drive")) p.drivePct = Math.max(0, Math.min(100, fx.optInt("drive", p.drivePct)));
+                settingsList.add(new SoundSetting("Tone & Reverb", "Enhanced"));
+            }
+
+            if (fx.has("speed")) {
+                p.speed = Math.max(0.50f, Math.min(1.60f, (float) fx.optDouble("speed", p.speed)));
+                if (fx.has("pitchFollows")) p.pitchFollows = fx.optBoolean("pitchFollows", p.pitchFollows);
+                settingsList.add(new SoundSetting("Speed & Pitch", String.format(Locale.US, "%.2fx", p.speed)));
+            }
+
+            if (fx.has("8d") && fx.optBoolean("8d", false)) {
+                p.eightDEnabled = true;
+                if (fx.has("8dMode")) p.eightDMode = Math.max(0, Math.min(1, fx.optInt("8dMode", p.eightDMode)));
+                if (fx.has("8dAmt")) p.eightDAmountPct = Math.max(0, Math.min(100, fx.optInt("8dAmt", p.eightDAmountPct)));
+                if (fx.has("8dTpm")) p.eightDTurnsPerMin = Math.max(1f, Math.min(20f, (float) fx.optDouble("8dTpm", p.eightDTurnsPerMin)));
+                if (fx.has("8dBassCenter")) p.eightDBassCenter = fx.optBoolean("8dBassCenter", p.eightDBassCenter);
+                settingsList.add(new SoundSetting("8D Audio", p.eightDMode == 0 ? "Round the head" : "Ear to ear"));
+            }
+
             Utils.runOnMainThread(() -> SoundFxEngine.applyAndSave(p));
+
+            if (settingsList.isEmpty()) {
+                settingsList.add(new SoundSetting("Sound Effects", "Configured"));
+            }
+            return new SoundCard(trackLabel, settingsList);
         }
+        return null;
     }
 
     /**
