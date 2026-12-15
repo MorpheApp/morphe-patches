@@ -32,6 +32,7 @@ import app.morphe.extension.reddit.patches.HidePeopleAlsoSearchForSectionPatch;
 import app.morphe.extension.reddit.patches.HidePostHeaderElementsPatch;
 import app.morphe.extension.reddit.patches.HideTrendingShelvesPatch;
 import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
+import app.morphe.extension.reddit.patches.HideViewedPostsPatch;
 import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
@@ -88,6 +89,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 HideCommunityHighlightsPatch.isPatchIncluded() ||
                 ContentTypeFilterPatch.isPatchIncluded() ||
                 FlairFiltersPatch.isPatchIncluded() ||
+                HideViewedPostsPatch.isPatchIncluded() ||
                 KeywordFiltersPatch.isPatchIncluded() ||
                 SubredditFiltersPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
@@ -375,6 +377,13 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.FLAIR_FILTERS_REMEMBER_SEEN
             ));
             group.addPreference(new SeenFlairsPreference(context));
+        }
+
+        if (HideViewedPostsPatch.isPatchIncluded()) {
+            group.addPreference(new CustomDialogListPreference(
+                    context,
+                    Settings.HIDE_VIEWED_POSTS
+            ));
         }
 
         if (KeywordFiltersPatch.isPatchIncluded()) {
