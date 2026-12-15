@@ -128,8 +128,6 @@ internal val captionsInPipPatch = patch(
                             check(overlayCall.registerCount == 2) { "Unexpected overlay visibility call arguments" }
                         }
 
-                        // Older three-register methods only have one free temporary.
-                        val name = if (resultRegister == overlayCall.registerD) "t1" else "v$resultRegister"
                         replaceInstructionsAtControlFlowLabel(
                             callIndex,
                             2,
@@ -137,8 +135,8 @@ internal val captionsInPipPatch = patch(
                                 invoke-interface { v${overlayCall.registerC}, v${overlayCall.registerD} }, ${overlayCall.getReference<MethodReference>()}
                                 move-result t0
                                 invoke-interface { v${overlayCall.registerC} }, $overlayType->$overlayNameMethodName()Ljava/lang/String;
-                                move-result-object $name
-                                invoke-static { $name, v${overlayCall.registerD}, t0 }, $EXTENSION_CLASS->overlayVisible(Ljava/lang/String;Ljava/lang/Enum;Z)Z
+                                move-result-object t1
+                                invoke-static { t1, v${overlayCall.registerD}, t0 }, $EXTENSION_CLASS->overlayVisible(Ljava/lang/String;Ljava/lang/Enum;Z)Z
                                 move-result v$resultRegister
                             """
                         )
