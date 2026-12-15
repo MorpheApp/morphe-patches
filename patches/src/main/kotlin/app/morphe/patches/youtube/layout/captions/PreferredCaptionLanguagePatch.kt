@@ -121,8 +121,8 @@ internal val preferredCaptionLanguagePatch = patch(
             if (is_21_23_or_greater) {
                 val audioCatalog = CaptionAudioCatalogFingerprint(metadataField, captionTracksField, audioTrackField)
                     .match(it.classDef).instructionMatches[5].fieldReference
-                val audioId = mutableClassDefBy(audioTrackField.type).fields
-                    .single { field -> field.type == "Ljava/lang/String;" }
+                val audioId = getCaptionAudioTrackConstructorFingerprint(audioTrackField.type)
+                    .instructionMatches.first().fieldReference
 
                 it.classDef.addMethod(
                     name = "patch_hasSingleUnlabelledCaptionAudio",
@@ -391,7 +391,8 @@ internal val preferredCaptionLanguagePatch = patch(
         val gates = listOf(SubtitleManagerDefaultTrackGateFingerprint, SubtitleManagerManifestTrackGateFingerprint)
         val gateMethod = gates.first().method
         val playbackType = gateMethod.parameterTypes.first().toString()
-        val playback = gates.first().classDef.fields.single { it.type == playbackType }
+        val playback = getSubtitleManagerPlaybackFingerprint(playbackType)
+            .instructionMatches.first().fieldReference
         gateMethod.cloneParameters()
         gates.forEach { it.clearMatch() }
         gates.sortedByDescending { it.instructionMatches[1].index }.forEach {

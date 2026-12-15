@@ -8,6 +8,7 @@
 
 package app.morphe.patches.youtube.layout.captions
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -38,7 +39,8 @@ internal fun hookCommunityCaptionMenu() {
     val summaryPublish = summaryUpdate.instructionMatches[4].methodReference
 
     val provider = mutableClassDefBy(providerType)
-    val contextField = provider.fields.single { it.type == "Landroid/content/Context;" }
+    val contextField = getCaptionMenuItemConstructorFingerprint(providerType)
+        .instructionMatches.first().fieldReference
 
     hookLithoSpannableString(EXTENSION_CLASS, "onCaptionMenuText")
     hookRenderNextSpannableString(EXTENSION_CLASS, "onCaptionMenuText")
@@ -56,7 +58,7 @@ internal fun hookCommunityCaptionMenu() {
     )
 
     // Use the native bottom sheet state setter once the extra caption rows are installed.
-    mutableClassDefBy(EXTENSION_CLASS).methods.single { it.name == "expandNativeSheet" }.addInstructions(
+    Fingerprint(definingClass = EXTENSION_CLASS, name = "expandNativeSheet").method.addInstructions(
         0,
         """
             invoke-static { p0 }, ${BottomSheetBehaviorFromViewFingerprint.method}
@@ -64,7 +66,7 @@ internal fun hookCommunityCaptionMenu() {
             invoke-virtual { p0, p1 }, ${BottomSheetBehaviorSetStateFingerprint.method}
         """
     )
-    mutableClassDefBy(EXTENSION_CLASS).methods.single { it.name == "menuPresentationPatched" }.returnEarly(true)
+    Fingerprint(definingClass = EXTENSION_CLASS, name = "menuPresentationPatched").method.returnEarly(true)
 
     provider.addPatchInterface(
         EXTENSION_WATCH_ENTRY_INTERFACE,

@@ -158,7 +158,8 @@ internal val captionsInPipPatch = patch(
             val presenterType = it.classDef.type
             val setTrackIndex = it.instructionMatches.last().index
             val setTrackCall = it.method.getInstruction<FiveRegisterInstruction>(setTrackIndex)
-            val currentTrackField = it.classDef.fields.single { field -> field.type == trackType }.name
+            val currentTrackField = getCaptionTrackSetterFingerprint(it.instructionMatches.last().getMethodCalled())
+                .instructionMatches.first().fieldReference
             val setTrackIfChangedMethod = "patch_setCaptionTrackIfChanged"
 
             it.classDef.addMethod(
@@ -166,7 +167,7 @@ internal val captionsInPipPatch = patch(
                 accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
                 parameters = listOf(trackType),
                 smali = """
-                    iget-object v0, p0, $presenterType->$currentTrackField:$trackType
+                    iget-object v0, p0, $currentTrackField
                     invoke-static { p1, v0 }, $EXTENSION_CLASS->isCurrentTrack(Ljava/lang/Object;Ljava/lang/Object;)Z
                     move-result v0
                     if-nez v0, :current

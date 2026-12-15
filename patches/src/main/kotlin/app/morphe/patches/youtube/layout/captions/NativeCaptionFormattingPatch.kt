@@ -16,7 +16,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -37,7 +36,6 @@ import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.findInstructionIndicesReversedOrThrow
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -47,10 +45,8 @@ import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.util.logging.Logger
@@ -182,17 +178,11 @@ internal fun installNativeCaptionFormatting() {
     // Keep the native row's cap, padding and width rounding. Only its desired
     // advance can be too small for a complete directional Ruby or multi-column plan.
     CaptionRowTextWidthFingerprint.method.apply {
-        val calls = implementation!!.instructions.mapIndexedNotNull { index, instruction ->
-            val call = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-            index.takeIf { call?.definingClass == "Landroid/text/Layout;" && call.name == "getDesiredWidth"
-                    && call.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/CharSequence;", "Landroid/text/TextPaint;") }
-        }
-        if (validate) {
-            check(calls.isNotEmpty())
-        }
-        calls.asReversed().forEach { index ->
+        findInstructionIndicesReversedOrThrow(
+            methodCall(smali = "Landroid/text/Layout;->getDesiredWidth(Ljava/lang/CharSequence;Landroid/text/TextPaint;)F")
+        ).forEach { index ->
             val registers = getInstruction(index).registersUsed
-            replaceInstructions(index, "invoke-static { v${registers[0]}, v${registers[1]} }, $EXTENSION_DIRECTION_CLASS->desiredWidth(Ljava/lang/CharSequence;Landroid/text/TextPaint;)F")
+            replaceInstruction(index, "invoke-static { v${registers[0]}, v${registers[1]} }, $EXTENSION_DIRECTION_CLASS->desiredWidth(Ljava/lang/CharSequence;Landroid/text/TextPaint;)F")
         }
     }
     hookWindowRowPlacementComparison(settingsField)
@@ -242,15 +232,15 @@ internal fun installNativeCaptionFormatting() {
         val base = CaptionWindowFontSizeFingerprint.method
         val alternate = getAlternateCaptionWindowFontSizeFingerprint(alternateType, base.name).method
         if (validate) {
-            check(alternate.implementation!!.instructions.none {
-                (it as? ReferenceInstruction)?.reference == base
-            }) { "Alternate caption font setter delegates to the already scaled base setter" }
+            check(alternate.findInstructionIndicesReversed(methodCall(reference = base)).isEmpty()) { "Alternate caption font setter delegates to the already scaled base setter" }
         }
         alternate.hookWindowFontSize()
 
         addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getStyledCue", alternateCueField)
         addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getUserLineColor", alternateUserColorField)
-        val measureRow = instanceFields.single { it.type == CaptionRowLayoutFingerprint.classDef.type }
+        val measureRow = getAlternateCaptionWindowConstructorFingerprint(
+            alternateType, CaptionRowLayoutFingerprint.classDef.type
+        ).instructionMatches.first().fieldReference
         addPatchInterface(EXTENSION_ALTERNATE_WINDOW_INTERFACE, "patch_getDirectionalMeasureRow", measureRow)
         addPatchInterface(
             EXTENSION_ALTERNATE_WINDOW_INTERFACE,
@@ -607,7 +597,7 @@ private fun hookOutlineSpan() {
 
         // Stub that creates the native outline span.
         val extension = mutableClassDefBy(EXTENSION_CLASS)
-        val stub = extension.methods.single { method -> method.name == "newNativeOutline" }
+        val stub = Fingerprint(definingClass = EXTENSION_CLASS, name = "newNativeOutline").method
         val factory = ImmutableMethod(
             stub.definingClass,
             stub.name,
@@ -679,12 +669,12 @@ private fun shareStyledCaptionPrefixes(owner: String) {
 }
 
 private fun hookLegacyHtmlDecoders() {
-    LegacyCaptionHtmlNormalizerFingerprint.method.apply {
-        val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
-        val register = getInstruction<OneRegisterInstruction>(returnIndex).registerA
+    LegacyCaptionHtmlNormalizerFingerprint.let {
+        val returnMatch = it.instructionMatches.last()
+        val register = returnMatch.getInstruction<OneRegisterInstruction>().registerA
 
-        addInstructionsAtControlFlowLabel(
-            returnIndex,
+        it.method.addInstructionsAtControlFlowLabel(
+            returnMatch.index,
             """
                 invoke-static { v$register }, $EXTENSION_LEGACY_PEN_CLASS->restore(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
                 move-result-object v$register

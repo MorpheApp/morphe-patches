@@ -13,6 +13,7 @@ import app.morphe.patcher.InstructionFilter
 import app.morphe.patcher.InstructionLocation
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.InstructionLocation.MatchBeforeAnywhere
 import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.checkCast
@@ -396,6 +397,15 @@ internal class CaptionAudioCatalogFingerprint(
     )
 )
 
+/** Sets the default audio track id. */
+internal fun getCaptionAudioTrackConstructorFingerprint(audioTrackType: String) = object : Fingerprint(
+    definingClass = audioTrackType,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+    )
+) {}
+
 /**
  * Calls of the caption tracks manager auto-translate getter inside the subtitle manager.
  */
@@ -727,6 +737,16 @@ internal object SubtitleManagerManifestTrackGateFingerprint : Fingerprint(
     )
 )
 
+/** Caption tracks of the current playback. */
+internal fun getSubtitleManagerPlaybackFingerprint(playbackType: String) = object : Fingerprint(
+    classFingerprint = SubtitleManagerFingerprintClassFingerprint,
+    returnType = "Ljava/util/List;",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = playbackType),
+    )
+) {}
+
 /**
  * Result callback of the requests of the native caption track handler.
  * It casts to the request that [CaptionFileParserFingerprint] reads the track of.
@@ -872,6 +892,16 @@ internal fun getCaptionTrackEventFingerprint(trackType: String) = object : Finge
         )
     )
 ) {}
+
+/** Keeps the caption track that is set. */
+internal fun getCaptionTrackSetterFingerprint(setter: Method) = methodFiltersFingerprint(
+    setter,
+    fieldAccess(
+        opcode = Opcode.IPUT_OBJECT,
+        definingClass = "this",
+        type = setter.parameterTypes.single().toString()
+    ),
+)
 
 /**
  * Cue range manager seek. Its class also adds and removes cue ranges.
@@ -1478,7 +1508,12 @@ internal object LinkedCaptionTextFlagFingerprint : Fingerprint(
 internal object LegacyCaptionHtmlNormalizerFingerprint : Fingerprint(
     returnType = "Ljava/lang/CharSequence;",
     // 21.49+ adds a boolean parameter.
-    filters = listOf(string("br/"), string("font"), string("color=")),
+    filters = listOf(
+        string("br/"),
+        string("font"),
+        string("color="),
+        opcode(Opcode.RETURN_OBJECT, location = MatchBeforeAnywhere()),
+    ),
 )
 
 /**
@@ -1557,6 +1592,15 @@ internal fun getAlternateCaptionWindowSetterFingerprint(cueType: String, setterN
             returnType = "V",
             location = MatchAfterWithin(2)
         )
+    )
+) {}
+
+/** The alternate caption window has one caption row that is only used to measure. */
+internal fun getAlternateCaptionWindowConstructorFingerprint(windowType: String, rowType: String) = object : Fingerprint(
+    definingClass = windowType,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = rowType),
     )
 ) {}
 
@@ -1716,6 +1760,7 @@ internal fun getCaptionTimelineWindowConstructorFingerprint(windowType: String, 
     parameters = listOf("I", historyType, "L"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = historyType),
+        opcode(Opcode.RETURN_VOID),
     )
 ) {}
 
@@ -1802,6 +1847,14 @@ internal object CaptionMenuItemAvailabilityFingerprint : Fingerprint(
         opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
     )
 )
+
+internal fun getCaptionMenuItemConstructorFingerprint(providerType: String) = object : Fingerprint(
+    definingClass = providerType,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Landroid/content/Context;"),
+    )
+) {}
 
 /**
  * Updates the summary of the captions item of the player menu.
@@ -1909,6 +1962,14 @@ internal object PlaybackModalitySurfaceFingerprint : Fingerprint(
         string("Error: no UI elements available to display video"),
     )
 )
+
+internal fun getPlayerControllerModalityFingerprint(controllerType: String, modalityType: String) = object : Fingerprint(
+    definingClass = controllerType,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = modalityType),
+    )
+) {}
 
 /**
  * 21.42+ Unwraps a playback session wrapper to the session it wraps.
@@ -2128,7 +2189,53 @@ internal fun getCaptionScrubPreviewFingerprint(sampler: MethodReference) = objec
     )
 ) {}
 
-/** Watch player override that caches the vertical position of each caption window. Can match unrelated classes. */
+/** Stores the width reserved on the left and right of the captions. */
+internal fun getCaptionReservationsFingerprint(presenterType: String) = object : Fingerprint(
+    definingClass = presenterType,
+    returnType = "V",
+    parameters = listOf("I", "I"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I", location = MatchFirst()),
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I", location = MatchAfterImmediately()),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
+    )
+) {}
+
+/** Before 21.28 only the width on the left is reserved. */
+internal fun getCaptionReservationsLegacyFingerprint(presenterType: String) = object : Fingerprint(
+    definingClass = presenterType,
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I", location = MatchFirst()),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
+    )
+) {}
+
+/** Stores the font scale the user chose, and updates the font size of the caption windows. */
+internal fun getCaptionUserScaleFingerprint(presenterType: String) = object : Fingerprint(
+    definingClass = presenterType,
+    returnType = "V",
+    parameters = listOf("F"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "F"),
+        methodCall(definingClass = "this", name = "getWidth"),
+        methodCall(definingClass = "this", name = "getHeight"),
+    )
+) {}
+
+/** Applies the font size and the colors to a caption window. */
+internal fun getCaptionWindowStyleFingerprint(presenterType: String) = object : Fingerprint(
+    definingClass = presenterType,
+    returnType = "V",
+    parameters = listOf(SUBTITLE_WINDOW_VIEW_CLASS),
+    filters = listOf(
+        methodCall(reference = { CaptionWindowFontSizeFingerprint.originalMethod }),
+        opcode(Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+    )
+) {}
+
+/** Watch player override that caches the vertical position of each caption window. */
 internal fun getWatchCaptionPlacementFingerprint(placement: MethodReference) = object : Fingerprint(
     name = placement.name,
     returnType = "V",
@@ -2139,7 +2246,7 @@ internal fun getWatchCaptionPlacementFingerprint(placement: MethodReference) = o
     )
 ) {}
 
-/** Watch player override that rewrites a single visible cue. Can match unrelated classes. */
+/** Watch player override that rewrites a single visible cue. */
 internal fun getWatchCaptionRewriteFingerprint(presenter: MethodReference, cueType: String) = object : Fingerprint(
     name = presenter.name,
     returnType = "V",
