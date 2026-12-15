@@ -26,10 +26,13 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.shared.CurrentAudioVideoFormatToStringFingerprint
+import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.shared.PlayerTypeEnumFingerprint
 import app.morphe.patches.youtube.shared.YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE
 import app.morphe.patches.youtube.video.information.PlayerInitFingerprint
+import app.morphe.util.findMethodFromToString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -129,6 +132,27 @@ internal object TimedTextSegmentElementFingerprint : Fingerprint(
         string("t"),
         string("ac"),
         string("<br/>")
+    )
+)
+
+/**
+ * Builds the text spans of a pen.
+ * 21.49+ moved it to a static method of another class.
+ */
+internal object TimedTextPenSpansFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(smali = "Landroid/text/style/RelativeSizeSpan;-><init>(F)V"),
+        methodCall(
+            parameters = listOf("Landroid/text/SpannableStringBuilder;", "Ljava/lang/Object;"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            parameters = { listOf(TimedTextSegmentElementFingerprint.instructionMatches[2].methodReference.returnType) },
+            returnType = "I",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
     )
 )
 
@@ -1785,20 +1809,6 @@ internal const val SABR_FORMAT_ID_CLASS =
     $$"Lcom/google/android/apps/youtube/proto/streaming/FormatIdOuterClass$FormatId;"
 
 /**
- * Publishes the media format of a SABR stream, which then is passed to the stream of the format.
- */
-internal fun getSabrFormatPublishFingerprint(formatType: String, builderType: String) = object : Fingerprint(
-    returnType = "V",
-    parameters = listOf(formatType),
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = SABR_FORMAT_ID_CLASS),
-        methodCall(definingClass = formatType, name = "<init>", parameters = listOf(builderType)),
-        // Stream of the format.
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(3)),
-    )
-) {}
-
-/**
  * Track type enum of SABR streams.
  */
 internal object SabrTrackTypeEnumFingerprint : Fingerprint(
@@ -1811,28 +1821,449 @@ internal object SabrTrackTypeEnumFingerprint : Fingerprint(
     )
 )
 
+/** Creates a caption selection event with the nonce of its playback. */
+internal object CaptionSelectionEventConstructorFingerprint : Fingerprint(
+    definingClass = { captionSelectionEventType },
+    name = "<init>",
+    parameters = { listOf(captionTrackType, "L", "I", "Ljava/lang/String;") },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+    )
+)
+
+private val captionSelectionEventType
+    get() = SubtitleManagerFingerprint.originalMethod.parameterTypes.single()
+
+/**
+ * Entry of the caption track selections, which creates the event with the playback nonce
+ * of the subtitle manager.
+ */
+internal object CaptionSelectionEventCreatorFingerprint : Fingerprint(
+    classFingerprint = SubtitleManagerFingerprintClassFingerprint,
+    parameters = { listOf(captionTrackType, "L", "I") },
+    filters = listOf(
+        methodCall(definingClass = "this", parameters = listOf(), returnType = "Ljava/lang/String;"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            definingClass = { captionSelectionEventType },
+            name = "<init>",
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** Sets the video ID of a caption track. */
+private object CaptionTrackBuilderVideoIdFingerprint : Fingerprint(
+    classFingerprint = CaptionTrackBuilderBuildFingerprint,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        string("Null videoId"),
+    )
+)
+
+/** Copies the video ID of a caption track to the track builder. */
+internal object CaptionTrackVideoIdFingerprint : Fingerprint(
+    classFingerprint = CaptionTrackBuilderBuildFingerprint,
+    name = "<init>",
+    parameters = { listOf(captionTrackType) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = { captionTrackType }, type = "Ljava/lang/String;"),
+        fieldAccess(
+            reference = { CaptionTrackBuilderVideoIdFingerprint.instructionMatches[0].fieldReference },
+            opcode = Opcode.IPUT_OBJECT,
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** If a caption track is forced. */
+internal object ForcedCaptionTrackFingerprint : Fingerprint(
+    classFingerprint = SubtitleManagerFingerprintClassFingerprint,
+    isStatic = true,
+    returnType = { "Z" },
+    parameters = { listOf(captionTrackType) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = { captionTrackType }, type = "Z"),
+    )
+)
+
+/** Selects the caption track again after the audio track changed. */
+internal object CaptionAudioChangeFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        checkCast({ CurrentAudioVideoFormatToStringFingerprint.originalClassDef }),
+        fieldAccess(
+            reference = { SubtitleManagerSelectedTrackFingerprint.instructionMatches.last().fieldReference },
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(40)
+        ),
+        methodCall(reference = { ForcedCaptionTrackFingerprint.originalMethod }, location = MatchAfterImmediately()),
+        fieldAccess(
+            reference = { SubtitleManagerSelectedTrackFingerprint.instructionMatches.last().fieldReference },
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(4)
+        ),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = { captionTrackType },
+            type = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = { captionTrackType },
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+    )
+)
+
+/** Writes audio to the native audio track. */
+internal object AudioSinkWriteFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        methodCall("Landroid/media/AudioTrack;->write(Ljava/nio/ByteBuffer;II)I"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_GEZ, location = MatchAfterImmediately()),
+    )
+)
+
+/**
+ * Write error path of the audio sink, which reads the active configuration and its input format.
+ * The class fingerprint scopes the catch path to the same sink instead of bounding its distance from AudioTrack.write.
+ */
+internal object AudioSinkInputFormatFingerprint : Fingerprint(
+    classFingerprint = AudioSinkWriteFingerprint,
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        opcode(Opcode.MOVE_EXCEPTION),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "L", location = MatchAfterWithin(22)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "L", location = MatchAfterImmediately()),
+        methodCall(name = "<init>", parameters = listOf("I", "L", "Z"), location = MatchAfterImmediately()),
+    )
+)
+
+private object PlaybackStatsFingerprint : Fingerprint(
+    strings = listOf("Null multiAudioTrackId"),
+)
+
+internal object PlaybackStatsVideoIdFingerprint : Fingerprint(
+    classFingerprint = PlaybackStatsFingerprint,
+    returnType = "V",
+    filters = listOf(
+        string("ns"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        string("docid", location = MatchAfterImmediately()),
+        string("ver"),
+    ),
+)
+
+internal object PlaybackStatsNonceFingerprint : Fingerprint(
+    classFingerprint = PlaybackStatsFingerprint,
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        string("cpn", location = MatchAfterImmediately()),
+        methodCall(parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
+            location = MatchAfterImmediately()),
+        string("docid", location = MatchAfterWithin(14)),
+    ),
+)
+
+internal object PlaybackStatsAudioFormatFingerprint : Fingerprint(
+    classFingerprint = PlaybackStatsFingerprint,
+    returnType = "V",
+    parameters = { listOf(CurrentAudioVideoFormatToStringFingerprint.originalClassDef) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = { FormatStreamModelToStringFingerprint.originalClassDef }),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = { FormatStreamModelToStringFingerprint.originalClassDef }),
+        methodCall(definingClass = { FormatStreamModelToStringFingerprint.originalClassDef }, returnType = "Ljava/lang/String;"),
+    ),
+)
+
+/**
+ * Getter of a format stream model that reads a value of its audio track.
+ */
+internal class AudioFormatFieldFingerprint(
+    formatField: FieldReference,
+    getter: MethodReference,
+    readOpcode: Opcode,
+    returnOpcode: Opcode
+) : Fingerprint(
+    classFingerprint = FormatStreamModelToStringFingerprint,
+    name = getter.name,
+    returnType = getter.returnType,
+    filters = listOf(
+        fieldAccess(reference = formatField, location = MatchFirst()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = formatField.type,
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(opcode = readOpcode, type = getter.returnType),
+        opcode(returnOpcode, location = MatchAfterImmediately())
+    )
+)
+
+/** Audio track ID of a format stream model. */
+internal val audioTrackIdMethod
+    get() = FormatStreamModelToStringFingerprint.originalMethod.findMethodFromToString("audioTrackId=")
+
+/** Media format class of the audio sink. */
+private val audioFormatType
+    get() = AudioSinkInputFormatFingerprint.instructionMatches[2].fieldReference.type
+
+/**
+ * Creates the media format of a format stream model. Its builder copies the same
+ * track ID getter that is used for playback stats.
+ */
+internal object AudioFormatBuilderFingerprint : Fingerprint(
+    classFingerprint = FormatStreamModelToStringFingerprint,
+    returnType = { audioFormatType },
+    parameters = { listOf() },
+    filters = listOf(
+        methodCall(reference = { audioTrackIdMethod }),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/String;", location = MatchAfterImmediately()),
+        methodCall(definingClass = { audioFormatType }, name = "<init>", location = MatchAfterWithin(5)),
+    )
+)
+
+/** Creates a media format from its builder, and matches at the normalized track ID. */
+internal object AudioFormatConstructorFingerprint : Fingerprint(
+    definingClass = { audioFormatType },
+    name = "<init>",
+    parameters = { listOf(AudioFormatBuilderFingerprint.instructionMatches[2].fieldReference.definingClass) },
+    filters = listOf(
+        fieldAccess(
+            reference = { AudioFormatBuilderFingerprint.instructionMatches[2].fieldReference },
+            opcode = Opcode.IGET_OBJECT
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+internal object AudioFormatEqualsFingerprint : Fingerprint(
+    definingClass = { audioFormatType },
+    name = "equals",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        checkCast({ audioFormatType }),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I", location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I", location = MatchAfterImmediately()),
+    )
+)
+
+/**
+ * Publishes the media format of a SABR stream, which then is passed to the stream of the format.
+ */
+internal object SabrFormatPublishFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = { listOf(audioFormatType) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = SABR_FORMAT_ID_CLASS),
+        methodCall(definingClass = { audioFormatType }, name = "<init>", parameters = listOf("L")),
+        // Stream of the format.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(3)),
+    )
+)
+
 /**
  * Stream of a SABR format, which stores its track type.
  */
-internal fun getSabrStreamTrackTypeFingerprint(streamType: String, trackTypeEnum: String) = object : Fingerprint(
-    definingClass = streamType,
+internal object SabrStreamTrackTypeFingerprint : Fingerprint(
+    definingClass = { SabrFormatPublishFingerprint.instructionMatches.last().fieldReference.type },
     name = "<init>",
     returnType = "V",
     filters = listOf(
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = trackTypeEnum),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { SabrTrackTypeEnumFingerprint.originalClassDef }
+        ),
     )
-) {}
+)
 
 /**
  * Copies the language of a media format to a format builder.
  */
-internal fun getSabrFormatCopyFingerprint(formatField: FieldReference, builderField: FieldReference) = object : Fingerprint(
+internal object SabrFormatCopyFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        fieldAccess(reference = formatField, opcode = Opcode.IGET_OBJECT),
-        fieldAccess(reference = builderField, opcode = Opcode.IPUT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(
+            reference = { AudioFormatConstructorFingerprint.instructionMatches.last().fieldReference },
+            opcode = Opcode.IGET_OBJECT
+        ),
+        fieldAccess(
+            reference = { AudioFormatBuilderFingerprint.instructionMatches[2].fieldReference },
+            opcode = Opcode.IPUT_OBJECT,
+            location = MatchAfterImmediately()
+        ),
     )
-) {}
+)
+
+/** Resolves the MediaPeriod UID of the active configuration of the audio sink. */
+internal object AudioSinkTimelineFingerprint : Fingerprint(
+    classFingerprint = AudioSinkWriteFingerprint,
+    returnType = "V",
+    parameters = listOf("J"),
+    filters = listOf(
+        fieldAccess(
+            reference = { AudioSinkInputFormatFingerprint.instructionMatches[1].fieldReference },
+            opcode = Opcode.IGET_OBJECT
+        ),
+        // Timeline.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = { AudioSinkInputFormatFingerprint.instructionMatches[2].fieldReference.definingClass },
+            type = "L",
+            location = MatchAfterImmediately()
+        ),
+        // UID of the period.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = { AudioSinkInputFormatFingerprint.instructionMatches[2].fieldReference.definingClass },
+            type = "Ljava/lang/Object;",
+            location = MatchAfterImmediately()
+        ),
+        // Period of the timeline.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/Object;", "L"),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+private val timelineType
+    get() = AudioSinkTimelineFingerprint.instructionMatches[1].fieldReference.type
+
+internal object TimelinePeriodIndexFingerprint : Fingerprint(
+    definingClass = { timelineType },
+    returnType = "I",
+    parameters = listOf("Ljava/lang/Object;"),
+)
+
+/**
+ * The VOD media item carries the same native session object as YouTube's media event listener.
+ */
+private object VodMediaSourceFingerprint : Fingerprint(
+    name = "<init>",
+    filters = listOf(
+        string("VodMediaSource"),
+        fieldAccess("Landroid/net/Uri;->EMPTY:Landroid/net/Uri;", opcode = Opcode.SGET_OBJECT,
+            location = MatchAfterWithin(4)),
+        methodCall(name = "<init>", parameters = listOf("L", "L"), location = MatchAfterWithin(5)),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/Object;", location = MatchAfterImmediately()),
+    )
+)
+
+/** Constructor of the media item tag, with the session object that owns it. */
+private val mediaOwnerTag
+    get() = VodMediaSourceFingerprint.instructionMatches[2].methodReference
+
+private val mediaOwnerType
+    get() = mediaOwnerTag.parameterTypes[1]
+
+/** Session object of a timeline window. */
+internal object TimelineWindowOwnerFingerprint : Fingerprint(
+    definingClass = { mediaOwnerTag.definingClass },
+    isStatic = true,
+    returnType = { mediaOwnerType },
+    parameters = { listOf("L") },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "L"),
+        // The owner of the media item, or in 21.50+ the media item tag that holds it.
+        methodCall(
+            definingClass = { mediaOwnerTag.definingClass },
+            parameters = listOf("L"),
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** Session object of a timeline period. */
+internal object TimelinePeriodOwnerFingerprint : Fingerprint(
+    returnType = { mediaOwnerType },
+    parameters = { listOf(timelineType, "L") },
+    filters = listOf(
+        methodCall(reference = { AudioSinkTimelineFingerprint.instructionMatches[3].methodReference }),
+        // Index of the window.
+        fieldAccess(
+            opcode = Opcode.IGET,
+            definingClass = { AudioSinkTimelineFingerprint.instructionMatches[3].methodReference.returnType },
+            type = "I",
+            location = MatchAfterImmediately()
+        ),
+        // Followed by the window owner call, which 21.50+ inlines.
+        methodCall(definingClass = { timelineType }, parameters = listOf("I", "L", "J"), returnType = "L"),
+    )
+)
+
+/** Stores the playback nonce of a session object. */
+internal object MediaOwnerConstructorFingerprint : Fingerprint(
+    definingClass = { mediaOwnerType },
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/String;"),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** Finds the format stream model of a SABR format in the formats of the session object. */
+internal object SabrFormatLookupFingerprint : Fingerprint(
+    returnType = { FormatStreamModelToStringFingerprint.originalClassDef },
+    parameters = { listOf(SABR_FORMAT_ID_CLASS) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = { mediaOwnerType }),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/util/List;", location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(SABR_FORMAT_ID_CLASS, "Ljava/util/List;"),
+            returnType = { FormatStreamModelToStringFingerprint.originalClassDef },
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** Finds the format stream model of a SABR format in a list. */
+internal object SabrFormatCatalogFingerprint : Fingerprint(
+    definingClass = { SabrFormatLookupFingerprint.instructionMatches[2].methodReference.definingClass },
+    returnType = { FormatStreamModelToStringFingerprint.originalClassDef },
+    parameters = { listOf(SABR_FORMAT_ID_CLASS, "Ljava/util/List;") },
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = { listOf(SABR_FORMAT_ID_CLASS, FormatStreamModelToStringFingerprint.originalClassDef) },
+            returnType = "Z"
+        ),
+    )
+)
 
 /**
  * Updates if the captions item of the player menu is available.
@@ -1988,6 +2419,12 @@ internal object PlaybackModalitySurfaceFingerprint : Fingerprint(
         opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
         string("Error: no UI elements available to display video"),
     )
+)
+
+internal object PlaybackModalitySurfaceViewFingerprint : Fingerprint(
+    definingClass = { PlaybackModalitySurfaceFingerprint.instructionMatches.first().fieldReference.type },
+    returnType = "Landroid/view/ViewGroup;",
+    parameters = listOf(),
 )
 
 internal object PlayerControllerModalityFingerprint : Fingerprint(

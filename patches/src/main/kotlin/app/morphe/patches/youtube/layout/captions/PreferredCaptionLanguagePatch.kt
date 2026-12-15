@@ -107,7 +107,6 @@ internal val preferredCaptionLanguagePatch = patch(
 
         // Source YouTube uses to translate captions of the current audio track,
         // or the default caption track of the current audio track.
-        val captionTrackType = CaptionTrackBuilderBuildFingerprint.method.returnType
         val defaultSourceMethod = CaptionTracksManagerDefaultSourceFingerprint.method
         val translationSourceMethod = CaptionTracksManagerTranslationSourceFingerprint.let {
             val metadataField = it.instructionMatches[0].fieldReference

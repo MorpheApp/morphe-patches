@@ -126,11 +126,7 @@ internal fun installCaptionPlayerScope(nonceGetter: MethodReference) {
 
     val surface = PlaybackModalitySurfaceFingerprint.instructionMatches.first().fieldReference
     val modality = PlayerControllerModalityFingerprint.instructionMatches.first().fieldReference
-    val surfaceView = Fingerprint(
-        definingClass = surface.type,
-        returnType = "Landroid/view/ViewGroup;",
-        parameters = listOf(),
-    ).originalMethod
+    val surfaceView = PlaybackModalitySurfaceViewFingerprint.originalMethod
 
     controller.addPatchInterface(
         EXTENSION_PLAYBACK_CONTROLLER_INTERFACE,
