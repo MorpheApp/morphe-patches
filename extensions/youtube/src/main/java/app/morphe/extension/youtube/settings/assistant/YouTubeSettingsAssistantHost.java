@@ -8,7 +8,6 @@
 package app.morphe.extension.youtube.settings.assistant;
 
 import android.app.Activity;
-import android.content.Intent;
 
 import androidx.annotation.Nullable;
 
@@ -18,9 +17,7 @@ import java.util.Set;
 import app.morphe.extension.assistant.ActivitySettingsAssistantHost;
 import app.morphe.extension.assistant.BuiltInSetting;
 import app.morphe.extension.assistant.SettingsAssistant;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 
@@ -28,7 +25,6 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
     private static final String APP_NAME = "YouTube";
     private static final String YOUTUBE_SETTINGS_ACTIVITY_CLASS =
             "com.google.android.apps.youtube.app.settings.SettingsActivity";
-    private static final String EXTRA_SHOW_FRAGMENT = ":android:show_fragment";
     private static final String EXTRA_NAVIGATE_BACK_FINISHES =
             "com.google.android.apps.youtube.app.settings.NavigateBackFinishes";
 
@@ -97,40 +93,7 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
 
     @Override
     public List<BuiltInSetting> getBuiltInSettings() {
-        return YouTubeBuiltInSettings.get(this::openBuiltIn);
-    }
-
-    private void openBuiltIn(@Nullable String page) {
-        Activity activity = getActivity();
-        if (activity == null || AbstractPreferenceFragment.showRestartDialogIfNeeded(activity)) {
-            return;
-        }
-        try {
-            Intent intent = new Intent();
-            intent.setClassName(activity, YOUTUBE_SETTINGS_ACTIVITY_CLASS);
-            if (canLoadPage(activity, page)) {
-                intent.putExtra(EXTRA_SHOW_FRAGMENT, page);
-                intent.putExtra(EXTRA_NAVIGATE_BACK_FINISHES, true);
-            } else {
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            }
-            activity.startActivity(intent);
-            activity.finish();
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "openBuiltIn failure", ex);
-        }
-    }
-
-    private static boolean canLoadPage(Activity activity, @Nullable String page) {
-        if (page == null) {
-            return false;
-        }
-        try {
-            Class.forName(page, false, activity.getClassLoader());
-            return true;
-        } catch (Exception | LinkageError ex) {
-            Logger.printDebug(() -> "canLoadPage failure: " + ex);
-            return false;
-        }
+        return YouTubeBuiltInSettings.get(page -> openSettingsPage(
+                YOUTUBE_SETTINGS_ACTIVITY_CLASS, EXTRA_NAVIGATE_BACK_FINISHES, page));
     }
 }

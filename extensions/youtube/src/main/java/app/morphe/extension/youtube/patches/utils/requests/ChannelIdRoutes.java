@@ -108,21 +108,29 @@ public final class ChannelIdRoutes {
     }
 
     public static HttpURLConnection getConnection(Route.CompiledRoute route) throws IOException {
+        return getConnection(route, CLIENT_VERSION, CONNECTION_TIMEOUT_MILLISECONDS);
+    }
+
+    /**
+     * A connection to the InnerTube API as the Android client.
+     */
+    static HttpURLConnection getConnection(Route.CompiledRoute route, String clientVersion,
+                                           int timeoutMilliseconds) throws IOException {
         String userAgent = String.format(Locale.US,
                 "%s/%s(Linux; U; Android %s; %s; %s Build/%s)",
-                PACKAGE_NAME, CLIENT_VERSION, Build.VERSION.RELEASE,
+                PACKAGE_NAME, clientVersion, Build.VERSION.RELEASE,
                 Locale.getDefault(), Build.MODEL, Build.ID);
 
         HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(YT_API_URL, route);
         connection.setRequestProperty("Content-Type", "application/json");
         connection.setRequestProperty("User-Agent", userAgent);
         connection.setRequestProperty("X-YouTube-Client-Name", String.valueOf(CLIENT_ID));
-        connection.setRequestProperty("X-YouTube-Client-Version", CLIENT_VERSION);
+        connection.setRequestProperty("X-YouTube-Client-Version", clientVersion);
         connection.setRequestProperty("X-GOOG-API-FORMAT-VERSION", "2");
         connection.setUseCaches(false);
         connection.setDoOutput(true);
-        connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
-        connection.setReadTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
+        connection.setConnectTimeout(timeoutMilliseconds);
+        connection.setReadTimeout(timeoutMilliseconds);
 
         return connection;
     }

@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches.jam;
 import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
+import androidx.annotation.Nullable;
 import app.morphe.extension.music.patches.jam.ipc.BridgeProtocol;
 import app.morphe.extension.music.patches.jam.ipc.IJamBridge;
 import app.morphe.extension.music.patches.jam.ipc.Trust;
@@ -24,6 +25,7 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class JamBridgeService extends Service {
@@ -98,6 +100,24 @@ public final class JamBridgeService extends Service {
         }
     }
 
+    /**
+     * @return A track of the queue, with the title and the artist cut to 200 characters.
+     */
+    private static JSONObject trackJson(String id, String video, @Nullable String title,
+                                        @Nullable String artist, boolean current)
+            throws JSONException {
+        return new JSONObject()
+                .put("id", id)
+                .put("videoId", video)
+                .put("title", title == null
+                        ? video
+                        : title.substring(0, Math.min(title.length(), 200)))
+                .put("artist", artist == null
+                        ? ""
+                        : artist.substring(0, Math.min(artist.length(), 200)))
+                .put("current", current);
+    }
+
     private static JSONObject snapshotOnExecutor(YouTubeMusicBridge.QueueAccess a)
             throws Exception {
         if (!a.patch_jamLocal()) throw new IllegalStateException(
@@ -120,27 +140,7 @@ public final class JamBridgeService extends Service {
             String video = a.patch_jamVideoId(item);
             String title = a.patch_jamTitle(item);
             String artist = a.patch_jamArtist(item);
-            rows.put(
-                    new JSONObject()
-                            .put("id", id)
-                            .put("videoId", video)
-                            .put(
-                                    "title",
-                                    title == null
-                                            ? video
-                                            : title.substring(0, Math.min(title.length(), 200))
-                            )
-                            .put(
-                                    "artist",
-                                    artist == null
-                                            ? ""
-                                            : artist.substring(
-                                            0,
-                                            Math.min(artist.length(), 200)
-                                    )
-                            )
-                            .put("current", i == current)
-            );
+            rows.put(trackJson(id, video, title, artist, i == current));
             key.append(id).append(':').append(video).append(';');
         }
         if (current >= 0 && current < items.length) rows.getJSONObject(
@@ -168,27 +168,7 @@ public final class JamBridgeService extends Service {
                     video = a.patch_jamVideoId(item),
                     title = a.patch_jamTitle(item),
                     artist = a.patch_jamArtist(item);
-            suggested.put(
-                    new JSONObject()
-                            .put("id", id)
-                            .put("videoId", video)
-                            .put(
-                                    "title",
-                                    title == null
-                                            ? video
-                                            : title.substring(0, Math.min(title.length(), 200))
-                            )
-                            .put(
-                                    "artist",
-                                    artist == null
-                                            ? ""
-                                            : artist.substring(
-                                            0,
-                                            Math.min(artist.length(), 200)
-                                    )
-                            )
-                            .put("current", false)
-            );
+            suggested.put(trackJson(id, video, title, artist, false));
             key.append(id).append(':').append(video).append(';');
         }
         key.append(rows)

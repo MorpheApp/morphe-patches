@@ -20,13 +20,57 @@ import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.layout.branding.addLicensePatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
+import app.morphe.patches.shared.misc.settings.preference.InputType
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patcher.xml.XmlElement
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 
 const val MORPHE_SETTINGS_INTENT = "morphe_settings_intent"
+
+/**
+ * Preferences of the Morphe settings screen that are the same in every app: the name of the
+ * settings, the indicator of new settings, import and export, the language and the update notice.
+ */
+internal fun morpheSettingsPreferences() = arrayOf<BasePreference>(
+    customSettingsNamePreference(),
+    noTitleUnsortedPreferenceCategory(
+        NonInteractivePreference(
+            key = "morphe_settings_new_indicator_days",
+            tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+            selectable = true
+        ),
+        NonInteractivePreference(
+            key = "morphe_settings_new_indicator_clear",
+            tag = "app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference",
+            selectable = true
+        )
+    ),
+    TextPreference(
+        key = null,
+        titleKey = "morphe_pref_import_export_title",
+        summaryKey = "morphe_pref_import_export_summary",
+        inputType = InputType.TEXT_MULTI_LINE,
+        tag = "app.morphe.extension.shared.settings.preference.ImportExportPreference"
+    ),
+    NonInteractivePreference(
+        key = "morphe_auto_export",
+        titleKey = "morphe_auto_export_title",
+        summaryKey = null,
+        tag = "app.morphe.extension.shared.settings.autoexport.AutoExportPreference",
+        selectable = true
+    ),
+    ListPreference(
+        key = "morphe_language",
+        tag = "app.morphe.extension.shared.settings.preference.SortedListPreference"
+    ),
+    ListPreference("morphe_patches_update_notice")
+)
 
 private var lightThemeColor : String? = null
 private var darkThemeColor : String? = null

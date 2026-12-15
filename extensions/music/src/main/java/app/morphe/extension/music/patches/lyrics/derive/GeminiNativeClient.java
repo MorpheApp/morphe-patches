@@ -13,10 +13,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -143,7 +139,7 @@ public final class GeminiNativeClient {
             if (conn.getResponseCode() != 200) {
                 return ids;
             }
-            String raw = readStream(conn.getInputStream());
+            String raw = OpenAIClient.readResponse(conn);
             JSONArray models = new JSONObject(raw).optJSONArray("models");
             if (models == null) {
                 return ids;
@@ -247,9 +243,9 @@ public final class GeminiNativeClient {
 
             int code = conn.getResponseCode();
             if (code == 200) {
-                return new GeminiResponse(200, readStream(conn.getInputStream()), "");
+                return new GeminiResponse(200, OpenAIClient.readResponse(conn), "");
             }
-            String error = readErrorBody(conn);
+            String error = OpenAIClient.readErrorBody(conn);
             return new GeminiResponse(code, null, error);
         } catch (Exception ex) {
             Logger.printDebug(() -> "Gemini native connection error", ex);
@@ -376,7 +372,7 @@ public final class GeminiNativeClient {
     }
 
     static String generateContentUrl(@Nullable String baseUrl, String cleanModel) {
-        String base = trimBase(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
+        String base = AiProtocolDetector.trimBaseUrl(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
         if (base.endsWith(":generateContent")) {
             return base;
         }
@@ -384,46 +380,11 @@ public final class GeminiNativeClient {
     }
 
     private static String modelsUrl(@Nullable String baseUrl) {
-        String base = trimBase(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
+        String base = AiProtocolDetector.trimBaseUrl(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
         if (base.endsWith("/models")) {
             return base + "?pageSize=100";
         }
         return base + "/models?pageSize=100";
-    }
-
-    private static String trimBase(String base) {
-        String result = base.trim();
-        int q = result.indexOf('?');
-        if (q >= 0) result = result.substring(0, q);
-        int f = result.indexOf('#');
-        if (f >= 0) result = result.substring(0, f);
-        while (result.endsWith("/")) {
-            result = result.substring(0, result.length() - 1);
-        }
-        return result;
-    }
-
-    private static String readErrorBody(HttpURLConnection conn) {
-        InputStream stream = conn.getErrorStream();
-        if (stream == null) {
-            return "";
-        }
-        try {
-            return readStream(stream);
-        } catch (IOException ex) {
-            return "";
-        }
-    }
-
-    private static String readStream(InputStream stream) throws IOException {
-        StringBuilder sb = new StringBuilder(512);
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                sb.append(line);
-            }
-        }
-        return sb.toString();
     }
 
     private record GeminiResponse(int code, @Nullable String body, String errorBody) {

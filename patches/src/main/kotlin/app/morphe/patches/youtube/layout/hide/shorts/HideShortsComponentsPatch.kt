@@ -27,10 +27,8 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.returnLate
-import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
-import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
-import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
+import app.morphe.patches.shared.misc.fix.proto.parseProtoWithRegistry
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -475,11 +473,7 @@ val hideShortsComponentsPatch = patch(
                     invoke-static { p0 }, $EXTENSION_FILTER->filterSequenceResponse(Lcom/google/protobuf/MessageLite;)[B
                     move-result-object v0
                     if-eqz v0, :keep_response
-                    sget-object v1, ${protoDefaultInstance(responseType)}
-                    invoke-static { }, $GET_GENERATED_REGISTRY
-                    move-result-object v2
-                    invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                    move-result-object v0
+                    ${parseProtoWithRegistry(responseType, "v0", "v1", "v2")}
                     check-cast v0, $responseType
                     return-object v0
                     :keep_response

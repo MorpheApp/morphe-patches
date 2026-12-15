@@ -11,10 +11,8 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -35,6 +33,7 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsDuetColors;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsDuetColors.DuetSlot;
+import app.morphe.extension.music.patches.lyrics.ui.LyricsViewSupport;
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -76,7 +75,7 @@ public final class LyricsDuetPaletteSheet {
         content.addView(tagStrip.root());
         content.addView(tagHint);
 
-        Button reset = pillButton(
+        Button reset = LyricsViewSupport.pillButton(
                 context, str("morphe_settings_reset"),
                 ThemeUtils.getOkButtonTextColor(), ThemeUtils.getOkButtonBackgroundColor(), () -> {
                     LyricsDuetColors.resetAllToDefaults();
@@ -85,7 +84,7 @@ public final class LyricsDuetPaletteSheet {
                         onChanged.run();
                     }
                 });
-        Button openTextSize = pillButton(
+        Button openTextSize = LyricsViewSupport.pillButton(
                 context, str("morphe_music_lyrics_text_size_title"),
                 ThemeUtils.getCancelOrNeutralButtonTextColor(),
                 ThemeUtils.getCancelOrNeutralButtonBackgroundColor(), () -> {
@@ -295,27 +294,5 @@ public final class LyricsDuetPaletteSheet {
             }
         }
         return "v" + Math.max(1, ordinal);
-    }
-
-    /** A 48dp pill action button styled like the playback speed sheet actions. */
-    private static Button pillButton(Context context, String label, int textColor,
-                                     int background, Runnable action) {
-        Button button = new Button(context);
-        button.setText(label);
-        button.setAllCaps(false);
-        button.setTextColor(textColor);
-        button.setMinWidth(0);
-        button.setMinimumWidth(0);
-        button.setMinHeight(0);
-        button.setMinimumHeight(0);
-        button.setPaddingRelative(Dim.dp(8), 0, Dim.dp(8), 0);
-        button.setStateListAnimator(null);
-        GradientDrawable shape = new GradientDrawable();
-        shape.setCornerRadius(Dim.dp(24));
-        shape.setColor(background);
-        int ripple = (textColor & 0x00FFFFFF) | 0x29000000;
-        button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), shape, null));
-        button.setOnClickListener(view -> action.run());
-        return button;
     }
 }

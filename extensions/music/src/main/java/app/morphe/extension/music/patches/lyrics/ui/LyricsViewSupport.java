@@ -21,6 +21,7 @@ import android.graphics.RenderEffect;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.text.Layout;
 import android.text.SpannableStringBuilder;
@@ -31,6 +32,7 @@ import android.util.SparseArray;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.animation.PathInterpolator;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -788,5 +790,27 @@ public final class LyricsViewSupport {
                 animator = null;
             }
         }
+    }
+
+    /** A 48dp pill action button styled like the playback speed sheet actions. */
+    public static Button pillButton(Context context, String label, int textColor,
+                                    int background, Runnable action) {
+        Button button = new Button(context);
+        button.setText(label);
+        button.setAllCaps(false);
+        button.setTextColor(textColor);
+        button.setMinWidth(0);
+        button.setMinimumWidth(0);
+        button.setMinHeight(0);
+        button.setMinimumHeight(0);
+        button.setPaddingRelative(Dim.dp(8), 0, Dim.dp(8), 0);
+        button.setStateListAnimator(null);
+        GradientDrawable shape = new GradientDrawable();
+        shape.setCornerRadius(Dim.dp(24));
+        shape.setColor(background);
+        int ripple = (textColor & 0x00FFFFFF) | 0x29000000;
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), shape, null));
+        button.setOnClickListener(view -> action.run());
+        return button;
     }
 }

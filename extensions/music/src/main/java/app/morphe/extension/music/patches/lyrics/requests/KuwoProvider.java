@@ -104,9 +104,7 @@ public final class KuwoProvider implements LyricsProvider {
         List<Lyrics.ScoredLyrics> ordered = new ArrayList<>(scored);
         ordered.sort((a, b) -> b.score() - a.score());
         ordered.sort((a, b) -> LyricsRequests.syncRank(b.lyrics()) - LyricsRequests.syncRank(a.lyrics()));
-        return ordered.size() > LyricsRequests.MAX_CANDIDATES
-                ? new ArrayList<>(ordered.subList(0, LyricsRequests.MAX_CANDIDATES))
-                : ordered;
+        return LyricsRequests.firstCandidates(ordered);
     }
 
     private static List<ScoredCandidate> search(TrackInfo track) throws Exception {
@@ -160,9 +158,7 @@ public final class KuwoProvider implements LyricsProvider {
         }
 
         result.sort((a, b) -> b.score - a.score);
-        if (result.size() > LyricsRequests.MAX_CANDIDATES) {
-            result = new ArrayList<>(result.subList(0, LyricsRequests.MAX_CANDIDATES));
-        }
+        result = LyricsRequests.firstCandidates(result);
         return result;
     }
 

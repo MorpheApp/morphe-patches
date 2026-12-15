@@ -25,6 +25,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -32,6 +33,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.zip.GZIPInputStream;
 
@@ -697,6 +699,85 @@ public final class LyricsRequests {
             return 2;
         }
         return Math.max(v.score(), 5);
+    }
+
+    /** The first {@link #MAX_CANDIDATES} of the candidates, the best first. */
+    static <T> List<T> firstCandidates(List<T> candidates) {
+        return candidates.size() > MAX_CANDIDATES
+                ? new ArrayList<>(candidates.subList(0, MAX_CANDIDATES))
+                : candidates;
+    }
+
+    /** A title and artist search hit, with its metadata match score. */
+    interface ScoredSearchHit {
+        String title();
+
+        String artist();
+
+        int score();
+
+        long durationSec();
+    }
+
+    /**
+     * @return The lyrics of the first search hit that has any, or null if none has.
+     */
+    @Nullable
+    static <T extends ScoredSearchHit> LyricsProvider.FetchResult firstSearchHitLyrics(
+            List<T> hits, Function<T, Lyrics> fetch, TrackInfo track) {
+        for (T hit : hits) {
+            final Lyrics lyrics = fetch.apply(hit);
+            if (lyrics != null && !lyrics.isEmpty()) {
+                return LyricsProvider.FetchResult.of(lyrics, hit.title(), hit.artist(),
+                        hit.durationSec(), track);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @return The lyrics of the search hits, scored against the track, the best first.
+     */
+    static <T extends ScoredSearchHit> List<Lyrics.ScoredLyrics> scoreSearchHitLyrics(
+            List<T> hits, Function<T, Lyrics> fetch, TrackInfo track) {
+        final List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
+        for (T hit : hits) {
+            final Lyrics lyrics = fetch.apply(hit);
+            if (lyrics == null || lyrics.isEmpty()) {
+                continue;
+            }
+            int score = scoreLyricsCandidate(
+                    hit.title(), hit.artist(), hit.durationSec(), lyrics, track);
+            if (score < 0) {
+                // A search hit kept only as a fallback has no passing metadata score.
+                score = hit.score() + syncRank(lyrics);
+            }
+            scored.add(new Lyrics.ScoredLyrics(score, lyrics));
+        }
+        return Lyrics.sortScoredByScore(scored);
+    }
+
+    /**
+     * The best of the search hits that passed the match score, by score and then by the duration
+     * closest to the track, or else the fallback alone.
+     */
+    static <T extends ScoredSearchHit> List<T> bestSearchHits(List<T> gated, @Nullable T fallback,
+                                                              TrackInfo track) {
+        if (gated.isEmpty()) {
+            return fallback == null ? Collections.emptyList() : List.of(fallback);
+        }
+        final long trackDuration = track.durationSeconds();
+        gated.sort((a, b) -> {
+            if (a.score() != b.score()) {
+                return b.score() - a.score();
+            }
+            if (trackDuration <= 0) {
+                return 0;
+            }
+            return Long.compare(Math.abs(a.durationSec() - trackDuration),
+                    Math.abs(b.durationSec() - trackDuration));
+        });
+        return firstCandidates(gated);
     }
 
     /** A lyric a provider has for the video id, with the votes its users gave it. */

@@ -20,10 +20,8 @@ import app.morphe.patches.music.video.information.musicVideoTimeHook
 import app.morphe.patches.shared.layout.returnyoutubedislike.EndpointServiceNameFingerprint
 import app.morphe.patches.shared.layout.returnyoutubedislike.LikeEndpointParserFingerprint
 import app.morphe.patches.shared.layout.returnyoutubedislike.RequestParameterCheckFingerprint
-import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
+import app.morphe.patches.shared.misc.fix.proto.addSerializedCommandResolver
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
-import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
-import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -135,24 +133,8 @@ val smartDownloadsPatch = patch(
         // so the first download is resolved by the command resolver of the app.
         ResolveCommandFingerprint.let {
             val resolveMethod = it.method
-            val commandType = resolveMethod.parameterTypes.first().toString()
 
-            it.classDef.addPatchInterface(
-                COMMAND_RESOLVER,
-                "patch_resolveCommand",
-                """
-                    sget-object v0, ${protoDefaultInstance(commandType)}
-                    invoke-static { }, $GET_GENERATED_REGISTRY
-                    move-result-object v1
-                    invoke-static { v0, p1, v1 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                    move-result-object v0
-                    check-cast v0, $commandType
-                    new-instance v1, Ljava/util/HashMap;
-                    invoke-direct { v1 }, Ljava/util/HashMap;-><init>()V
-                    invoke-virtual { p0, v0, v1 }, $resolveMethod
-                    return-void
-                """
-            )
+            it.addSerializedCommandResolver(COMMAND_RESOLVER, "patch_resolveCommand")
 
             resolveMethod.addInstruction(
                 0,

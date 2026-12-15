@@ -643,7 +643,7 @@ internal val keepPagesPatch = patch(
 
 val disableAutoFeedRefreshPatch = patch(
     name = "Disable auto feed refresh",
-    description = "Adds options to stop the Home and Subscriptions feeds from refreshing automatically after they become outdated, " +
+    description = "Adds options to stop the Home and Subscriptions feeds and the playlists from refreshing automatically after they become outdated, " +
             "and to stop the Home feed from refreshing when the Home button is tapped."
 ) {
     dependsOn(

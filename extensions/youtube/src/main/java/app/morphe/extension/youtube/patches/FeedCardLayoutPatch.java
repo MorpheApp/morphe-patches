@@ -476,12 +476,6 @@ public class FeedCardLayoutPatch {
     private static final ByteTrieSearch defaultLayoutSearch = new ByteTrieSearch(
             ByteTrieSearch.convertStringsToBytes(CARD_TEMPLATE, SHORTS_VIDEO_CELL_TEMPLATE));
     /**
-     * Experiment of the blurred background at the bottom of the cards, enableBlurredBottomBackground (field 500561)
-     * set to true, in the bytes of the elements.
-     */
-    private static final ByteTrieSearch blurredBottomBackgroundSearch = new ByteTrieSearch(
-            new byte[]{(byte) 0x88, (byte) 0xB5, (byte) 0xF4, 0x01, 0x01});
-    /**
      * Labels of the shelf headers, in the bytes of the converted elements.
      */
     private static final ByteTrieSearch shelfHeaderLabelSearch = new ByteTrieSearch(
@@ -940,10 +934,9 @@ public class FeedCardLayoutPatch {
     public static byte[] setFeedCardLayout(byte[] bytes) {
         if (LAYOUT == FeedCardLayout.DEFAULT) {
             // The default layout shows the elements as YouTube sends them, and only checks if YouTube sends
-            // the cards of a newer A/B test, see feedShowsCards(). The cards only get the avatar glow
-            // instead of the blurred background at the bottom.
-            if ((!newServerCardsShown && defaultLayoutSearch.matches(bytes))
-                    || blurredBottomBackgroundSearch.matches(bytes)) {
+            // the cards of a newer A/B test, see feedShowsCards(), and marks them. The cards only get the avatar
+            // glow instead of the blurred background at the bottom.
+            if (defaultLayoutSearch.matches(bytes)) {
                 try {
                     Element element = Element.parseFrom(bytes);
                     ComponentType componentType = element.getType().getComponentType();
@@ -966,24 +959,30 @@ public class FeedCardLayoutPatch {
                     // layouts with the avatar glow instead, a background that fades from the colors of the avatar
                     // of the channel into the card, as the fade of RenderNext. The rest of the style of the server
                     // is kept, such as the rounded corners.
-                    // The label of the card ends with the marker of the converted cards, so the background of the
-                    // card is found and keeps its color, see getCardColor().
+                    // The label of every card of the newer A/B tests ends with the marker of the converted cards,
+                    // whatever style YouTube sends, so the background of the card is found and keeps its color,
+                    // see getCardColor() and isInRenderNextCard(). Otherwise the card blends into a page that
+                    // the ambient colors light.
                     LockupModel card = model.getLockupModel();
                     ElementsExperiments experiments = card.getContext().getElementsExperiments();
                     CardLayoutExperiments cardExperiments = experiments.getCardLayoutExperiments();
-                    if (isCard && cardExperiments.getEnableBlurredBottomBackground()) {
-                        LockupViewModel lockupViewModel = card.getViewModel().getLockupViewModel();
-                        RendererContext rendererContext = lockupViewModel.getRendererContext();
-                        AccessibilityContext accessibility = rendererContext.getAccessibilityContext();
+                    final boolean blurredBottomBackground = isCard && cardExperiments.getEnableBlurredBottomBackground();
+                    LockupViewModel lockupViewModel = card.getViewModel().getLockupViewModel();
+                    RendererContext rendererContext = lockupViewModel.getRendererContext();
+                    AccessibilityContext accessibility = rendererContext.getAccessibilityContext();
+                    if ((newCard || blurredBottomBackground) && !isCardLabel(accessibility.getLabel())) {
+                        LockupModel.Builder markedCard = card.toBuilder();
+                        if (blurredBottomBackground) {
+                            markedCard.setContext(card.getContext().toBuilder()
+                                    .setElementsExperiments(experiments.toBuilder()
+                                            .setCardLayoutExperiments(cardExperiments.toBuilder()
+                                                    .clearEnableBlurredBottomBackground()
+                                                    .setEnableColorSampledBackground(true)
+                                                    .setEnableMetadataBackground(true))));
+                        }
                         return element.toBuilder()
                                 .setType(element.getType().toBuilder().setComponentType(componentType.toBuilder()
-                                        .setModel(model.toBuilder().setLockupModel(card.toBuilder()
-                                                .setContext(card.getContext().toBuilder()
-                                                        .setElementsExperiments(experiments.toBuilder()
-                                                                .setCardLayoutExperiments(cardExperiments.toBuilder()
-                                                                        .clearEnableBlurredBottomBackground()
-                                                                        .setEnableColorSampledBackground(true)
-                                                                        .setEnableMetadataBackground(true))))
+                                        .setModel(model.toBuilder().setLockupModel(markedCard
                                                 .setViewModel(card.getViewModel().toBuilder()
                                                         .setLockupViewModel(lockupViewModel.toBuilder()
                                                                 .setRendererContext(rendererContext.toBuilder()

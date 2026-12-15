@@ -295,26 +295,34 @@ val showFlairsInHomeFeedPatch = patch(
         // After a feed page is shown, Reddit loads the full posts of the page in the background,
         // and the full posts include the flairs. This secondary fetch is removed for post previews,
         // by a feature flag before 2026.45.0. Keep the fetch, so their flairs are available.
-        val postsToLoadFingerprint = if (is_2026_45_0_or_greater) {
-            PostsToLoadFingerprint
-        } else {
-            PostsToLoadLegacyFingerprint
-        }
-
-        postsToLoadFingerprint.let {
-            val flagMatch = it.instructionMatches.last()
-            val flagRegister = flagMatch.getInstruction<OneRegisterInstruction>().registerA
-
-            it.method.addInstructionsAtControlFlowLabel(
-                flagMatch.index,
-                """
-                    invoke-static { v$flagRegister }, $EXTENSION_CLASS->isPostPreviewSecondaryFetchRemoved(Z)Z
-                    move-result v$flagRegister
-                """
-            )
-        }
+        hookPostPreviewSecondaryFetch(EXTENSION_CLASS)
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
+    }
+}
+
+/**
+ * Lets [extensionClass] keep the secondary fetch of the full posts of a feed page,
+ * which Reddit removes for post previews. More patches hook it, and each hook passes the value on.
+ */
+internal fun hookPostPreviewSecondaryFetch(extensionClass: String) {
+    val postsToLoadFingerprint = if (is_2026_45_0_or_greater) {
+        PostsToLoadFingerprint
+    } else {
+        PostsToLoadLegacyFingerprint
+    }
+
+    postsToLoadFingerprint.let {
+        val flagMatch = it.instructionMatches.last()
+        val flagRegister = flagMatch.getInstruction<OneRegisterInstruction>().registerA
+
+        it.method.addInstructionsAtControlFlowLabel(
+            flagMatch.index,
+            """
+                invoke-static { v$flagRegister }, $extensionClass->isPostPreviewSecondaryFetchRemoved(Z)Z
+                move-result v$flagRegister
+            """
+        )
     }
 }
 

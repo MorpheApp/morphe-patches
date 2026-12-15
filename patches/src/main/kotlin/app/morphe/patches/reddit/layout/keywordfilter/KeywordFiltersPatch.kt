@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.ad.ListingFingerprint
+import app.morphe.patches.reddit.ad.filterListingChildren
 import app.morphe.patches.reddit.layout.flair.FeedElementProcessorFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -35,18 +36,7 @@ val keywordFiltersPatch = patch(
 
     execute {
         // Old feeds.
-        ListingFingerprint.let {
-            val childrenMatch = it.instructionMatches.first()
-            val childrenRegister = childrenMatch.getInstruction<TwoRegisterInstruction>().registerA
-
-            it.method.addInstructions(
-                childrenMatch.index,
-                """
-                    invoke-static { v$childrenRegister }, $EXTENSION_CLASS->filterLinks(Ljava/util/List;)Ljava/util/List;
-                    move-result-object v$childrenRegister
-                """
-            )
-        }
+        ListingFingerprint.filterListingChildren("$EXTENSION_CLASS->filterLinks(Ljava/util/List;)Ljava/util/List;")
 
         // Modern feeds.
         FeedElementProcessorFingerprint.method.addInstructions(

@@ -7,7 +7,6 @@
 
 package app.morphe.extension.youtube.patches;
 
-import android.animation.ValueAnimator;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
@@ -322,7 +321,7 @@ public final class FeedEngagementCountsPatch {
     /**
      * Dark rounded badge with the like count and the like ratio, drawn on the overlay of the card.
      */
-    private static final class CountsBadge extends Drawable implements View.OnAttachStateChangeListener {
+    private static final class CountsBadge extends FeedVideoCardsPatch.FadeInBadge implements View.OnAttachStateChangeListener {
         private final Paint backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint countPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint ratioPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -363,8 +362,6 @@ public final class FeedEngagementCountsPatch {
         private Runnable failedFetchRetry;
         private int failedFetchRetries;
         private int alpha = 255;
-        @Nullable
-        private ValueAnimator fadeIn;
         /**
          * False after the card was detached, such as when the feed reuses it for another video.
          * Nothing is drawn until the card is checked again, so the counts of the previous video
@@ -527,6 +524,7 @@ public final class FeedEngagementCountsPatch {
                 fetching = false;
                 if (data != null) {
                     setData(data);
+                    // Counts already in the cache are shown at once.
                     startFadeIn();
                 } else if (!completed && wait + 1 < MAX_FETCH_WAITS && host.isAttachedToWindow()) {
                     // The fetch is still running, and the loading spinner is shown until it completes.
@@ -553,28 +551,6 @@ public final class FeedEngagementCountsPatch {
                 place(host);
             } catch (Exception ex) {
                 Logger.printException(() -> "Feed counts update failure", ex);
-            }
-        }
-
-        private void startFadeIn() {
-            endFadeIn();
-            ValueAnimator animator = ValueAnimator.ofInt(0, 255);
-            // Counts already in the cache are shown at once.
-            animator.setDuration(FeedVideoCardsPatch.BADGE_FADE_IN_MS);
-            animator.addUpdateListener(animation -> setAlpha((int) animation.getAnimatedValue()));
-            fadeIn = animator;
-            setAlpha(0);
-            animator.start();
-        }
-
-        /**
-         * Ends the fade in, so the counts are fully shown.
-         */
-        private void endFadeIn() {
-            if (fadeIn != null) {
-                ValueAnimator animator = fadeIn;
-                fadeIn = null;
-                animator.end();
             }
         }
 

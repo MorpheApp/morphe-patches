@@ -14,6 +14,7 @@ package app.morphe.extension.youtube.patches.playback.speed;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
+import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
@@ -36,6 +37,8 @@ import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
 import java.util.Map;
@@ -56,6 +59,7 @@ import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.shared.ui.ViewAnimations;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.components.PlaybackSpeedMenuFilter;
+import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
 
@@ -198,6 +202,22 @@ public class CustomPlaybackSpeedPatch {
 
     /**
      * Injection point.
+     * The view of the old playback speed menu was created. The menu is a dialog at the bottom of the screen
+     * that cannot be dragged, unlike the other menus, so it can be dragged downward to dismiss it.
+     */
+    public static View onOldPlaybackSpeedMenuViewCreated(@Nullable Dialog dialog, @Nullable View view) {
+        if (dialog == null || view == null) return view;
+
+        try {
+            return SheetBottomDialog.addDragToDismiss(dialog, view);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onOldPlaybackSpeedMenuViewCreated failure", ex);
+            return view;
+        }
+    }
+
+    /**
+     * Injection point.
      * With audio offload the device hardware decodes the audio, and usually does not support changing the pitch.
      */
     public static boolean disableAudioOffload(boolean original) {
@@ -330,7 +350,7 @@ public class CustomPlaybackSpeedPatch {
      * Injection point.
      */
     public static void onFlyoutMenuCreate(RecyclerView recyclerView) {
-        recyclerView.getViewTreeObserver().addOnDrawListener(() -> {
+        FlyoutUtils.addListDrawListener(recyclerView, () -> {
             try {
                 if (PlaybackSpeedMenuFilter.isPlaybackRateSelectorMenuVisible) {
                     if (hideLithoMenuAndShowSpeedMenu(recyclerView, 5)) {

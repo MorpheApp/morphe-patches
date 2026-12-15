@@ -7,8 +7,6 @@
 
 package app.morphe.extension.assistant;
 
-import static app.morphe.extension.shared.StringRef.str;
-
 import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.TwoStatePreference;
@@ -164,7 +162,7 @@ final class AssistantCatalog {
                 if (parent != null) {
                     entry.parentTitle = parent.title;
                 } else {
-                    entry.parentTitle = optionalString(entry.parentKey + "_title");
+                    entry.parentTitle = BuiltInSetting.optionalString(entry.parentKey + "_title");
                 }
             }
         }
@@ -598,13 +596,5 @@ final class AssistantCatalog {
             AI_HINT_IDS.put(key, id);
         }
         return id;
-    }
-
-    private static String optionalString(String key) {
-        if (ResourceUtils.getStringIdentifier(key) == 0) {
-            return "";
-        }
-        String value = str(key);
-        return value != null ? value : "";
     }
 }

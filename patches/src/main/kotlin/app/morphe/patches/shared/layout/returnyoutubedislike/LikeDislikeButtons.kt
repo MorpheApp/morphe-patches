@@ -9,8 +9,16 @@ package app.morphe.patches.shared.layout.returnyoutubedislike
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
+import app.morphe.patches.shared.misc.settings.preference.BasePreference
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 /**
  * Draws the like and dislike counts over the action bar buttons, which YouTube and YouTube Music
@@ -46,3 +54,61 @@ internal fun hookLikeDislikeButtons(extensionClass: String) {
         )
     }
 }
+
+/**
+ * Sends the votes of the like, dislike and remove like button clicks to the API.
+ *
+ * @param extensionClass The class with sendVote.
+ */
+internal fun hookVoteRequests(extensionClass: String) {
+    val endPointServiceNameField = EndpointServiceNameFingerprint
+        .instructionMatches.last().fieldReference
+    val videoIdField = RequestParameterCheckFingerprint
+        .instructionMatches.last().fieldReference
+
+    LikeEndpointParserFingerprint.let {
+        it.method.apply {
+            val insertIndex = it.instructionMatches[1].index + 1
+            val likeEndpointTargetClassRegister =
+                getInstruction<TwoRegisterInstruction>(insertIndex - 1).registerA
+            addInstructions(
+                insertIndex,
+                """
+                    iget-object t0, p0, $endPointServiceNameField
+                    iget-object t1, v$likeEndpointTargetClassRegister, $videoIdField
+                    invoke-static { t0, t1 }, $extensionClass->sendVote(Ljava/lang/String;Ljava/lang/String;)V
+                """
+            )
+        }
+    }
+}
+
+/**
+ * The Return YouTube Dislike settings of YouTube and YouTube Music.
+ *
+ * @param feedPreferences The settings of the counts on feed videos, after the dislike percentage.
+ */
+internal fun returnYouTubeDislikePreferences(vararg feedPreferences: BasePreference) = arrayOf<BasePreference>(
+    SwitchPreference("morphe_ryd_enabled"),
+    SwitchPreference("morphe_ryd_dislike_percentage", summary = true),
+    *feedPreferences,
+    SwitchPreference("morphe_ryd_estimated_like", summary = true),
+    SwitchPreference("morphe_ryd_toast_on_connection_error", titleKey = "morphe_toast_on_connection_error_title", summary = true),
+    screenInfoPreferenceCategory(
+        key = "morphe_ryd_about",
+        preferences = setOf(
+            NonInteractivePreference(
+                key = "morphe_ryd_attribution",
+                titleKey = null,
+                tag = "app.morphe.extension.shared.returnyoutubedislike.ui.ReturnYouTubeDislikeAboutPreference",
+                selectable = true
+            )
+        )
+    ),
+    PreferenceCategory(
+        key = "morphe_ryd_statistics_category",
+        sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+        preferences = emptySet(), // Preferences are added by custom class at runtime.
+        tag = "app.morphe.extension.shared.returnyoutubedislike.ui.ReturnYouTubeDislikeDebugStatsPreferenceCategory"
+    )
+)

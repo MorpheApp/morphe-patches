@@ -34,10 +34,8 @@ import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
-import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
+import app.morphe.patches.shared.misc.fix.proto.addSerializedCommandResolver
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
-import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
-import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
@@ -482,24 +480,8 @@ val lyricsPatch = patch(
         // scrolled off-screen and its view is not mounted.
         ResolveCommandFingerprint.let {
             val resolveMethod = it.method
-            val commandType = resolveMethod.parameterTypes.first().toString()
 
-            it.classDef.addPatchInterface(
-                LYRICS_COMMAND_RESOLVER,
-                "patch_resolveLyricsCommand",
-                """
-                    sget-object v0, ${protoDefaultInstance(commandType)}
-                    invoke-static { }, $GET_GENERATED_REGISTRY
-                    move-result-object v1
-                    invoke-static { v0, p1, v1 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                    move-result-object v0
-                    check-cast v0, $commandType
-                    new-instance v1, Ljava/util/HashMap;
-                    invoke-direct { v1 }, Ljava/util/HashMap;-><init>()V
-                    invoke-virtual { p0, v0, v1 }, $resolveMethod
-                    return-void
-                """
-            )
+            it.addSerializedCommandResolver(LYRICS_COMMAND_RESOLVER, "patch_resolveLyricsCommand")
 
             resolveMethod.addInstruction(
                 0,

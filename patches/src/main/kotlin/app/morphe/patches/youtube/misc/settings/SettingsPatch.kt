@@ -37,19 +37,14 @@ import app.morphe.patches.shared.misc.settings.MORPHE_SETTINGS_INTENT
 import app.morphe.patches.shared.misc.settings.SETTINGS_NAME_PREFERENCE_KEY
 import app.morphe.patches.shared.misc.settings.autoExportPatch
 import app.morphe.patches.shared.misc.settings.customSettingsNameInstructions
-import app.morphe.patches.shared.misc.settings.customSettingsNamePreference
+import app.morphe.patches.shared.misc.settings.morpheSettingsPreferences
 import app.morphe.patches.shared.misc.settings.overrideThemeColors
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
-import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.IntentPreference
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.shared.misc.settings.preference.TextPreference
-import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.settings.settingsPatch
 import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
@@ -261,38 +256,7 @@ val settingsPatch = patch(
             SwitchPreference("morphe_settings_search_history"),
             SwitchPreference("morphe_show_menu_icons"),
             SwitchPreference("morphe_native_snackbar", summary = true),
-            customSettingsNamePreference(),
-            noTitleUnsortedPreferenceCategory(
-                NonInteractivePreference(
-                    key = "morphe_settings_new_indicator_days",
-                    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                    selectable = true
-                ),
-                NonInteractivePreference(
-                    key = "morphe_settings_new_indicator_clear",
-                    tag = "app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference",
-                    selectable = true
-                )
-            ),
-            TextPreference(
-                key = null,
-                titleKey = "morphe_pref_import_export_title",
-                summaryKey = "morphe_pref_import_export_summary",
-                inputType = InputType.TEXT_MULTI_LINE,
-                tag = "app.morphe.extension.shared.settings.preference.ImportExportPreference"
-            ),
-            NonInteractivePreference(
-                key = "morphe_auto_export",
-                titleKey = "morphe_auto_export_title",
-                summaryKey = null,
-                tag = "app.morphe.extension.shared.settings.autoexport.AutoExportPreference",
-                selectable = true
-            ),
-            ListPreference(
-                key = "morphe_language",
-                tag = "app.morphe.extension.shared.settings.preference.SortedListPreference"
-            ),
-            ListPreference("morphe_patches_update_notice")
+            *morpheSettingsPreferences()
         )
 
         PreferenceScreen.addAboutPreference(PreferenceScreen.MISCELLANEOUS)

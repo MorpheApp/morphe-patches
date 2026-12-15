@@ -1303,7 +1303,10 @@ public final class GhostPlayPatch {
     private static ReelActionBarViewModel withStandaloneShortsActionBarCommands(ReelActionBarViewModel actionBar)
             throws InvalidProtocolBufferException {
         for (VideoActionBarItemContent button : actionBar.getButtonsList()) {
-            String entityKey = button.getLikeButton().getLikeStatusEntityKey();
+            LikeButtonViewModel likeButton = button.hasLikeDislikeButtons()
+                    ? button.getLikeDislikeButtons().getLikeButton().getLikeButton()
+                    : button.getLikeButton();
+            String entityKey = likeButton.getLikeStatusEntityKey();
             if (entityKey.isEmpty()) {
                 continue;
             }
@@ -1323,18 +1326,50 @@ public final class GhostPlayPatch {
         ReelActionBarViewModel.Builder builder = null;
         for (int i = 0, count = actionBar.getButtonsCount(); i < count; i++) {
             VideoActionBarItemContent button = actionBar.getButtons(i);
-            ToggleButtonViewModel toggleButton = toggleButtonOf(button);
-            if (toggleButton == null || signInEndpoint(
-                    toggleButton.getDefaultButtonViewModel().getButtonViewModel().getOnTap()) == null) {
-                continue;
-            }
-            if (!claimAnonymousShort(videoId)) {
+            VideoActionBarItemContent newButton = withShortsButtonCommand(button, videoId);
+            if (newButton == null) {
                 return null;
             }
+            if (newButton == button) {
+                continue;
+            }
             if (builder == null) builder = actionBar.toBuilder();
-            builder.setButtons(i, withAccountCommand(button, toggleButton, videoId));
+            builder.setButtons(i, newButton);
         }
         return builder == null ? null : builder.build();
+    }
+
+    /**
+     * @return The button of a Short that does its action on the video instead of signing in, the same button
+     *         if it does not sign in, or null if the Short was not loaded without the account.
+     */
+    @Nullable
+    private static VideoActionBarItemContent withShortsButtonCommand(VideoActionBarItemContent button,
+                                                                     String videoId) {
+        if (button.hasLikeDislikeButtons()) {
+            // The Like and Dislike buttons in one item, such as of a Short with a heart as its Like button.
+            VideoActionBarLikeDislike pair = button.getLikeDislikeButtons();
+            VideoActionBarItemContent like = withShortsButtonCommand(pair.getLikeButton(), videoId);
+            VideoActionBarItemContent dislike = withShortsButtonCommand(pair.getDislikeButton(), videoId);
+            if (like == null || dislike == null) {
+                return null;
+            }
+            if (like == pair.getLikeButton() && dislike == pair.getDislikeButton()) {
+                return button;
+            }
+            return button.toBuilder()
+                    .setLikeDislikeButtons(pair.toBuilder().setLikeButton(like).setDislikeButton(dislike))
+                    .build();
+        }
+        ToggleButtonViewModel toggleButton = toggleButtonOf(button);
+        if (toggleButton == null || signInEndpoint(
+                toggleButton.getDefaultButtonViewModel().getButtonViewModel().getOnTap()) == null) {
+            return button;
+        }
+        if (!claimAnonymousShort(videoId)) {
+            return null;
+        }
+        return withAccountCommand(button, toggleButton, videoId);
     }
 
     /**

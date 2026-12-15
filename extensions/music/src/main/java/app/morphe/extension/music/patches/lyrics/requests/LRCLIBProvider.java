@@ -172,9 +172,7 @@ public final class LRCLIBProvider implements LyricsProvider {
         }
 
         List<Lyrics.ScoredLyrics> ordered = syncedFirst(scored);
-        return ordered.size() > LyricsRequests.MAX_CANDIDATES
-                ? new ArrayList<>(ordered.subList(0, LyricsRequests.MAX_CANDIDATES))
-                : ordered;
+        return LyricsRequests.firstCandidates(ordered);
     }
 
     @Nullable

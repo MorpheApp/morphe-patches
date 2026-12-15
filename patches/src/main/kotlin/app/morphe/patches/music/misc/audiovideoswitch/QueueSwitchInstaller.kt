@@ -7,14 +7,14 @@
 
 package app.morphe.patches.music.misc.audiovideoswitch
 
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.music.interaction.jam.decode
+import app.morphe.patches.music.interaction.jam.installIsLocalQueue
 import app.morphe.patches.music.interaction.jam.installNativeAccessor
 import app.morphe.patches.music.interaction.jam.installQueueConstructorCapture
+import app.morphe.patches.music.interaction.jam.installQueueListener
 import app.morphe.patches.music.interaction.jam.invokeOpcode
-import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/EnableAudioVideoSwitchPatch;"
@@ -104,51 +104,10 @@ internal fun installAudioVideoSwitchQueue(queue: AudioVideoQueueAbi) {
             return-void
         """
     )
-    manager.addPatchInterface(
-        ACCESS,
-        "patch_atvLocal",
-        """
-            iget-object v0, p0, ${queue.storage.field}
-            ${queue.storage.mode.invokeOpcode} {v0}, ${queue.storage.mode}
-            move-result-object v0
-            sget-object v1, ${queue.storage.localMode}
-            if-ne v0, v1, :remote
-            const/4 v0, 0x1
-            return v0
-            :remote
-            const/4 v0, 0x0
-            return v0
-        """
-    )
+    installIsLocalQueue(manager, ACCESS, "patch_atvLocal", queue.storage)
 
-    installQueueListener(queue.storage.listenerType)
+    installQueueListener(queue.storage.listenerType, QUEUE_LISTENER, "$AUTO_SONG_VERSION_CLASS->onQueueChanged()V")
     installAudioVideoSwitchCapture(queue)
-}
-
-/**
- * All the listener callbacks do the same thing, tell us the queue changed.
- */
-private fun installQueueListener(listenerType: String) {
-    val listener = mutableClassDefBy(QUEUE_LISTENER)
-    classDefBy(listenerType).methods
-        .filter { AccessFlags.ABSTRACT.isSet(it.accessFlags) }
-        .forEach { callback ->
-            val returnDefault = when (callback.returnType.first()) {
-                'V' -> "return-void"
-                'L', '[' -> "const/4 v0, 0x0\nreturn-object v0"
-                'J', 'D' -> "const-wide/16 v0, 0x0\nreturn-wide v0"
-                else -> "const/4 v0, 0x0\nreturn v0"
-            }
-            listener.addPatchInterface(
-                listenerType,
-                callback.name,
-                """
-                    invoke-static {}, $AUTO_SONG_VERSION_CLASS->onQueueChanged()V
-                    $returnDefault
-                """,
-                callback.parameterTypes.map { it.toString() },
-            )
-        }
 }
 
 private fun installAudioVideoSwitchCapture(queue: AudioVideoQueueAbi) {

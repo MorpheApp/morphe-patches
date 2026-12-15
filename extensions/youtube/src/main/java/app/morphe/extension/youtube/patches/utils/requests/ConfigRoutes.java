@@ -20,21 +20,16 @@ import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 
 public final class ConfigRoutes {
 
-    private static final String YT_API_URL = "https://youtubei.googleapis.com/youtubei/v1/";
-
-    private static final int CLIENT_ID = 3;
     private static final String CLIENT_VERSION = VersionCheckPatch.IS_21_21_OR_GREATER
             // It seems that YT 21.21+ includes an experimental flag that is incompatible with the phone layout.
             // Temporarily restrict to YT 21.20.
             ? "21.20.402"
             : Utils.getAppVersionName();
-    private static final String PACKAGE_NAME = "com.google.android.youtube";
 
     private static final int CONNECTION_TIMEOUT_MILLISECONDS = 10 * 1000;
 
@@ -83,21 +78,8 @@ public final class ConfigRoutes {
     }
 
     public static HttpURLConnection getConnection(Route.CompiledRoute route, Map<String, String> requestHeaders) throws IOException {
-        String userAgent = String.format(Locale.US,
-                "%s/%s(Linux; U; Android %s; %s; %s Build/%s)",
-                PACKAGE_NAME, CLIENT_VERSION, Build.VERSION.RELEASE,
-                Locale.getDefault(), Build.MODEL, Build.ID);
-
-        HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(YT_API_URL, route);
-        connection.setRequestProperty("Content-Type", "application/json");
-        connection.setRequestProperty("User-Agent", userAgent);
-        connection.setRequestProperty("X-YouTube-Client-Name", String.valueOf(CLIENT_ID));
-        connection.setRequestProperty("X-YouTube-Client-Version", CLIENT_VERSION);
-        connection.setRequestProperty("X-GOOG-API-FORMAT-VERSION", "2");
-        connection.setUseCaches(false);
-        connection.setDoOutput(true);
-        connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
-        connection.setReadTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
+        HttpURLConnection connection = ChannelIdRoutes.getConnection(
+                route, CLIENT_VERSION, CONNECTION_TIMEOUT_MILLISECONDS);
 
         if (requestHeaders != null) {
             for (Map.Entry<String, String> entry : requestHeaders.entrySet()) {

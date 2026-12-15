@@ -28,6 +28,18 @@ public class CaptionsInPipPatch {
         return !(Settings.CAPTIONS_IN_PIP.get() && CAPTIONS_OVERLAY.equals(overlayName));
     }
 
+    static boolean shouldHideInPip(String overlayName, boolean pipActive, boolean captionsInPip) {
+        return pipActive && !captionsInPip && CAPTIONS_OVERLAY.equals(overlayName);
+    }
+
+    /**
+     * Injection point. Called with the player state picture-in-picture flag after
+     * {@link #isPipActive(String)} rewrote it, so it is false for captions when the setting is on.
+     */
+    public static boolean hideInPipState(String overlayName, boolean pipActive) {
+        return shouldHideInPip(overlayName, pipActive, Settings.CAPTIONS_IN_PIP.get());
+    }
+
     /**
      * Injection point. Used by versions before 21.41 that also give overlays the player type.
      *
@@ -39,6 +51,18 @@ public class CaptionsInPipPatch {
             CaptionPlaybackTrace.legacyGate(playerType, show);
         }
         return show;
+    }
+
+    /**
+     * Injection point. Used by versions before 21.41 that also give overlays the player type.
+     *
+     * @return If the captions overlay must be hidden in picture-in-picture while the setting is off,
+     *         even though the player type shows it.
+     */
+    public static boolean hideInPip(String overlayName, Enum<?> playerType) {
+        return shouldHideInPip(overlayName,
+                "WATCH_WHILE_PICTURE_IN_PICTURE".equals(playerType.name()),
+                Settings.CAPTIONS_IN_PIP.get());
     }
 
     /** Called only for the native captions view at the watch player's attachment gate. */

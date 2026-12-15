@@ -66,7 +66,10 @@ public final class TextComponentPatch {
         return destination;
     }
 
-    private static SpannableString setSpanForegroundColor(SpannableString span) {
+    /**
+     * Gives the text the foreground color of the app, if the theme color patch is included.
+     */
+    public static SpannableString setSpanForegroundColor(SpannableString span) {
         if (ThemeColorPatch.isPatchIncluded()) {
             // Remove any existing colors
             ForegroundColorSpan[] existing = span.getSpans(0, span.length(), ForegroundColorSpan.class);

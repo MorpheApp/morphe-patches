@@ -43,12 +43,12 @@ import java.util.concurrent.TimeoutException;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.TextComponentPatch;
 import app.morphe.extension.shared.requests.NetworkReconnect;
 import app.morphe.extension.shared.returnyoutubedislike.requests.RYDVoteData;
 import app.morphe.extension.shared.returnyoutubedislike.requests.ReturnYouTubeDislikeAPI;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
-import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
  * Handles fetching and creation/replacing of RYD dislike text spans.
@@ -271,24 +271,6 @@ public class ReturnYouTubeDislike {
         return newSpanUsingStylingOfAnotherSpan(oldSpannable, oldLikes);
     }
 
-    private static SpannableString setSpanForegroundColor(SpannableString span) {
-        if (ThemeColorPatch.isPatchIncluded()) {
-            // Remove any existing colors
-            ForegroundColorSpan[] existing = span.getSpans(0, span.length(), ForegroundColorSpan.class);
-            for (ForegroundColorSpan fcs : existing) {
-                span.removeSpan(fcs);
-            }
-
-            span.setSpan(
-                    new ForegroundColorSpan(ThemeUtils.getAppForegroundColor()),
-                    0,
-                    span.length(),
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-            );
-        }
-        return span;
-    }
-
     private static boolean spansHaveEqualTextAndColor(Spanned one, Spanned two) {
         if (!one.toString().equals(two.toString())) {
             return false;
@@ -309,7 +291,7 @@ public class ReturnYouTubeDislike {
 
     protected static SpannableString newSpanUsingStylingOfAnotherSpan(Spanned sourceStyle, CharSequence newSpanText) {
         if (sourceStyle == newSpanText && sourceStyle instanceof SpannableString spannable) {
-            return setSpanForegroundColor(spannable);
+            return TextComponentPatch.setSpanForegroundColor(spannable);
         }
 
         SpannableString destination = new SpannableString(newSpanText);
@@ -319,7 +301,7 @@ public class ReturnYouTubeDislike {
         }
 
         // Apply theme color.
-        setSpanForegroundColor(destination);
+        TextComponentPatch.setSpanForegroundColor(destination);
 
         return destination;
     }

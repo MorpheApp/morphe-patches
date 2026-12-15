@@ -7,9 +7,11 @@
 
 package app.morphe.patches.shared.misc.fix.proto
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.util.cloneMutable
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -31,6 +33,46 @@ internal const val GET_GENERATED_REGISTRY =
  */
 internal fun protoDefaultInstance(messageType: String) =
     protoDefaultInstanceFingerprint(messageType).instructionMatches.first().fieldReference
+
+/**
+ * @return Smali that parses the byte array in [bytesRegister] into a [messageType] message, with the
+ * generated registry so its extensions are kept, and moves the message to [resultRegister].
+ */
+internal fun parseProtoWithRegistry(
+    messageType: String,
+    bytesRegister: String,
+    defaultInstanceRegister: String,
+    registryRegister: String,
+    resultRegister: String = bytesRegister,
+) = """
+    sget-object $defaultInstanceRegister, ${protoDefaultInstance(messageType)}
+    invoke-static { }, $GET_GENERATED_REGISTRY
+    move-result-object $registryRegister
+    invoke-static { $defaultInstanceRegister, $bytesRegister, $registryRegister }, ${parseByteArrayWithRegistryMethodRef.get()!!}
+    move-result-object $resultRegister
+"""
+
+/**
+ * Implements [methodName] of [interfaceName] in the class of the matched command resolver method.
+ * It parses the command from the bytes of its parameter, and resolves the command with a new empty map.
+ */
+internal fun Fingerprint.addSerializedCommandResolver(interfaceName: String, methodName: String) {
+    val resolveMethod = method
+    val commandType = resolveMethod.parameterTypes.first().toString()
+
+    classDef.addPatchInterface(
+        interfaceName,
+        methodName,
+        """
+            ${parseProtoWithRegistry(commandType, "p1", "v0", "v1", "v0")}
+            check-cast v0, $commandType
+            new-instance v1, Ljava/util/HashMap;
+            invoke-direct { v1 }, Ljava/util/HashMap;-><init>()V
+            invoke-virtual { p0, v0, v1 }, $resolveMethod
+            return-void
+        """
+    )
+}
 
 /**
  * Some classes that exist in YouTube are not merged.

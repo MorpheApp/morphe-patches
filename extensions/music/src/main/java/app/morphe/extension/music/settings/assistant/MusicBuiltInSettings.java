@@ -7,8 +7,6 @@
 
 package app.morphe.extension.music.settings.assistant;
 
-import static app.morphe.extension.shared.StringRef.str;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -17,7 +15,6 @@ import java.util.function.Consumer;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.assistant.BuiltInSetting;
-import app.morphe.extension.shared.ResourceUtils;
 
 final class MusicBuiltInSettings {
     private static final String PAGE_PREFIX = "com.google.android.apps.youtube.music.settings.fragment.";
@@ -76,21 +73,6 @@ final class MusicBuiltInSettings {
             String id,
             @Nullable String page,
             String... keywords) {
-        String prefix = "morphe_music_builtin_" + id;
-        String title = optionalString(prefix + "_title");
-        if (title.isEmpty()) {
-            return;
-        }
-        String path = optionalString(prefix + "_path");
-        String does = optionalString(prefix + "_does");
-        list.add(new BuiltInSetting(id, title, path, does, keywords, () -> openPage.accept(page)));
-    }
-
-    private static String optionalString(String key) {
-        if (ResourceUtils.getStringIdentifier(key) == 0) {
-            return "";
-        }
-        String value = str(key);
-        return value != null ? value : "";
+        BuiltInSetting.addFromStrings(list, "morphe_music_builtin_", id, () -> openPage.accept(page), keywords);
     }
 }
