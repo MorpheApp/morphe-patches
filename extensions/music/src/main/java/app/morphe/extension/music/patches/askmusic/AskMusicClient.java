@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.askmusic;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -25,6 +26,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.Future;
 
+import app.morphe.extension.music.patches.SoundFxEngine;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.LyricsCard;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Reply;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Track;
@@ -91,10 +93,11 @@ final class AskMusicClient {
             {"message": "", "mode": "chat", "playlistTitle": "", "playlistDescription": "", \
             "tracks": [{"title": "", "artist": "", "videoId": ""}], \
             "questions": [{"question": "", "options": [""]}], \
-            "lyricsMeaning": "", "showMeaningFirst": false, "memory": ""}
+            "lyricsMeaning": "", "showMeaningFirst": false, "memory": "", \
+            "soundFx": {"action": "none"}}
             mode is one of:
-            - chat: greetings, questions, facts, or when the details are still too vague after asking. \
-            tracks is empty. After a few turns, offer a playlist for the mood or the time of day.
+            - chat: greetings, questions, facts, sound effect changes, or when the details are still too vague \
+            after asking. tracks is empty. After a few turns, offer a playlist for the mood or the time of day.
             - clarify: the user describes a song they do not remember with only broad clues. tracks is empty, \
             and questions has 1 or 2 short multiple choice questions with 3 or 4 options, \
             the last one meaning "Not sure". Never guess from the memory of the user.
@@ -107,6 +110,12 @@ final class AskMusicClient {
             When lyrics are given below, mode is chat, message is a short introduction, lyricsMeaning explains \
             the lyrics, and showMeaningFirst is true if the user asked for the meaning.
             memory is one short new fact about the tastes of the user worth remembering, or empty.
+            soundFx: include action="apply" ONLY when the user asks to tune sound/EQ/bass/reverb/drive/DJ vibe/\
+            slowed+reverb/nightcore/speed/8D audio, or action="reset" to turn off effects. Fields when applying: \
+            preset ("Flat"|"Bass boost"|"DJ Club"|"Slowed + reverb"|"Nightcore"|"8D"|"Custom"), \
+            eq (10 dB values -12..12 for 31,62,125,250,500,1k,2k,4k,8k,16k Hz), bass (0..12), \
+            reverb (0..100), drive (0..100), room (0..100), speed (0.5..1.6), pitchFollows (bool), \
+            8d (bool), 8dMode (0=round,1=ear2ear), 8dAmt (0..100), 8dTpm (1..20), 8dBassCenter (bool).
             """;
 
     private static final String SUMMARY_PROMPT = """
@@ -181,6 +190,7 @@ final class AskMusicClient {
         prompt.append("\nConversation:\n").append(conversation);
 
         JSONObject json = requestJson(prompt.toString(), last.image());
+        applySoundFx(json.optJSONObject("soundFx"));
         Reply reply = Reply.fromJson(json);
 
         List<Track> tracks = new ArrayList<>();
@@ -194,6 +204,50 @@ final class AskMusicClient {
                     lyrics.lyrics(), json.optString("lyricsMeaning").trim(), json.optBoolean("showMeaningFirst")));
         }
         return reply;
+    }
+
+    private static void applySoundFx(@Nullable JSONObject fx) {
+        if (fx == null) return;
+        String action = fx.optString("action", "none").trim().toLowerCase(Locale.US);
+        if ("none".equals(action) || action.isEmpty()) return;
+
+        if ("reset".equals(action)) {
+            SoundFxEngine.Profile p = SoundFxEngine.getProfile();
+            SoundFxEngine.applyPreset(p, "Flat");
+            p.enabled = false;
+            Utils.runOnMainThread(() -> SoundFxEngine.applyAndSave(p));
+            return;
+        }
+
+        if ("apply".equals(action)) {
+            SoundFxEngine.Profile p = SoundFxEngine.getProfile();
+            String preset = fx.optString("preset", "").trim();
+            if (!preset.isEmpty() && !"Custom".equalsIgnoreCase(preset)) {
+                SoundFxEngine.applyPreset(p, preset);
+            }
+            p.enabled = true;
+            if (fx.has("eq")) {
+                JSONArray eq = fx.optJSONArray("eq");
+                if (eq != null && eq.length() > 0) {
+                    p.preset = preset.isEmpty() ? "Custom" : preset;
+                    for (int i = 0; i < Math.min(10, eq.length()); i++) {
+                        p.eqDb[i] = Math.max(-12f, Math.min(12f, (float) eq.optDouble(i, p.eqDb[i])));
+                    }
+                }
+            }
+            if (fx.has("bass")) p.bassDb = Math.max(0f, Math.min(12f, (float) fx.optDouble("bass", p.bassDb)));
+            if (fx.has("reverb")) p.reverbPct = Math.max(0, Math.min(100, fx.optInt("reverb", p.reverbPct)));
+            if (fx.has("drive")) p.drivePct = Math.max(0, Math.min(100, fx.optInt("drive", p.drivePct)));
+            if (fx.has("room")) p.roomPct = Math.max(0, Math.min(100, fx.optInt("room", p.roomPct)));
+            if (fx.has("speed")) p.speed = Math.max(0.50f, Math.min(1.60f, (float) fx.optDouble("speed", p.speed)));
+            if (fx.has("pitchFollows")) p.pitchFollows = fx.optBoolean("pitchFollows", p.pitchFollows);
+            if (fx.has("8d")) p.eightDEnabled = fx.optBoolean("8d", p.eightDEnabled);
+            if (fx.has("8dMode")) p.eightDMode = Math.max(0, Math.min(1, fx.optInt("8dMode", p.eightDMode)));
+            if (fx.has("8dAmt")) p.eightDAmountPct = Math.max(0, Math.min(100, fx.optInt("8dAmt", p.eightDAmountPct)));
+            if (fx.has("8dTpm")) p.eightDTurnsPerMin = Math.max(1f, Math.min(20f, (float) fx.optDouble("8dTpm", p.eightDTurnsPerMin)));
+            if (fx.has("8dBassCenter")) p.eightDBassCenter = fx.optBoolean("8dBassCenter", p.eightDBassCenter);
+            Utils.runOnMainThread(() -> SoundFxEngine.applyAndSave(p));
+        }
     }
 
     /**
