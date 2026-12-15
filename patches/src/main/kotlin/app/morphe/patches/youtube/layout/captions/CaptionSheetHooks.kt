@@ -14,7 +14,6 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
-import app.morphe.patches.youtube.misc.playservice.is_21_47_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -24,7 +23,7 @@ private const val MENU = "Lapp/morphe/extension/youtube/patches/captions/Caption
 
 /** Resolve the same row collection and RecyclerView that the native adapter binds. */
 internal fun hookNativeCaptionSheet() {
-    val factory = if (is_21_47_or_greater) CaptionSheetFactoryFingerprint else CaptionSheetFactoryLegacyFingerprint
+    val factory = CaptionSheetFactoryFingerprint
     val (converted, raw) = factory.instructionMatches
     val bind = converted.getMethodCalled()
     if (validate) {

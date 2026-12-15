@@ -29,6 +29,8 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.CurrentAudioVideoFormatToStringFingerprint
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_47_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_50_or_greater
 import app.morphe.patches.youtube.shared.PlayerTypeEnumFingerprint
 import app.morphe.patches.youtube.shared.YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE
 import app.morphe.patches.youtube.video.information.PlayerInitFingerprint
@@ -2463,11 +2465,13 @@ private object ElementSheetFragmentFingerprint : Fingerprint(
     )
 )
 
-private val captionSheetBinderParameters =
-    listOf("Ljava/util/List;", "Landroid/support/v7/widget/RecyclerView;", "L", "L", "L", "L", "L", "L", "L")
+private val captionSheetBinderParameters
+    get() = listOf("Ljava/util/List;", "Landroid/support/v7/widget/RecyclerView;", "L", "L", "L", "L", "L", "L", "L") +
+            (if (is_21_47_or_greater) listOf("Ljava/lang/Object;", "Ljava/util/Map;") else listOf()) +
+            (if (is_21_50_or_greater) listOf("L") else listOf())
 
 /**
- * 21.47+ Creates the native caption sheet. Both branches call the same binder,
+ * Creates the native caption sheet. Both branches call the same binder,
  * and the second branch first converts the list of elements.
  */
 internal object CaptionSheetFactoryFingerprint : Fingerprint(
@@ -2475,28 +2479,8 @@ internal object CaptionSheetFactoryFingerprint : Fingerprint(
     returnType = "Lj$/util/Optional;",
     parameters = listOf(),
     filters = listOf(
-        methodCall(
-            parameters = captionSheetBinderParameters + listOf("Ljava/lang/Object;", "Ljava/util/Map;"),
-            returnType = "L"
-        ),
-        methodCall(
-            parameters = captionSheetBinderParameters + listOf("Ljava/lang/Object;", "Ljava/util/Map;"),
-            returnType = "L"
-        ),
-        string("bottom_sheet_scroll_position_key"),
-    )
-)
-
-/**
- * 21.46 and lower. See [CaptionSheetFactoryFingerprint].
- */
-internal object CaptionSheetFactoryLegacyFingerprint : Fingerprint(
-    classFingerprint = ElementSheetFragmentFingerprint,
-    returnType = "Lj$/util/Optional;",
-    parameters = listOf(),
-    filters = listOf(
-        methodCall(parameters = captionSheetBinderParameters, returnType = "L"),
-        methodCall(parameters = captionSheetBinderParameters, returnType = "L"),
+        methodCall(parameters = { captionSheetBinderParameters }, returnType = "L"),
+        methodCall(parameters = { captionSheetBinderParameters }, returnType = "L"),
         string("bottom_sheet_scroll_position_key"),
     )
 )
