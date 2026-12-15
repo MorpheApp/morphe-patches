@@ -377,6 +377,47 @@ public class PlaybackSessionStartupTest {
         }
     }
 
+    @Test
+    public void startupCheckSurvivesRecreationDuringTheSameLaunch() throws Exception {
+        var savedField = PlaybackSessionPatch.class.getDeclaredField("saved");
+        var pending = PlaybackSessionPatch.class.getDeclaredField("checkingStartup");
+        var callbacks = PlaybackSessionPatch.class.getDeclaredField("LIFECYCLE");
+        var initialized = PlaybackSessionPatch.class.getDeclaredField("initialized");
+        savedField.setAccessible(true);
+        pending.setAccessible(true);
+        callbacks.setAccessible(true);
+        initialized.setAccessible(true);
+        var lifecycle = (Application.ActivityLifecycleCallbacks) callbacks.get(null);
+        assertNotNull(lifecycle);
+        var previousSnapshot = savedField.get(null);
+        boolean wasInitialized = initialized.getBoolean(null);
+        var firstLaunch = activity(Intent.ACTION_MAIN);
+        var recreated = activity(Intent.ACTION_MAIN);
+        try {
+            initialized.setBoolean(null, true);
+            var recorded = new PlaybackSessionSnapshot("account", "abcdefghijk", 10_437,
+                    PlaybackSessionSnapshot.Kind.VIDEO, "", false, null, true);
+            savedField.set(null, PlaybackSessionSnapshot.fromJson(recorded.toJson()));
+
+            PlaybackSessionPatch.initializeActivity(firstLaunch, null);
+            assertTrue(pending.getBoolean(null));
+
+            // The activity can be recreated with saved state during the same launch.
+            // The pending startup check must survive instead of dropping the restore.
+            PlaybackSessionPatch.initializeActivity(recreated, new Bundle());
+            assertTrue(pending.getBoolean(null));
+
+            var request = PlaybackSessionPatch.beginRestore();
+            assertNotNull(request);
+            assertEquals(recorded, request.snapshot());
+        } finally {
+            lifecycle.onActivityDestroyed(firstLaunch);
+            lifecycle.onActivityDestroyed(recreated);
+            savedField.set(null, previousSnapshot);
+            initialized.setBoolean(null, wasInitialized);
+        }
+    }
+
     private static void assertPausedControls(Context context) {
         var overlay = new TestOverlay(context);
         var action = new TestAction(context);
