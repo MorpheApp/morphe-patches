@@ -8,14 +8,12 @@
 package app.morphe.extension.music.settings.preference;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 
 /**
  * A preference of Smart downloads that opens a dialog. It's disabled while Smart downloads is off,
@@ -24,9 +22,7 @@ import app.morphe.extension.shared.settings.Setting;
 @SuppressWarnings("deprecation")
 abstract class SmartDownloadsPreference extends Preference {
 
-    private final SharedPreferences.OnSharedPreferenceChangeListener listener =
-            // Runs after the settings fragment saved the change.
-            (sharedPreferences, key) -> Utils.runOnMainThread(this::updateEnabled);
+    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateEnabled);
 
     SmartDownloadsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -36,13 +32,13 @@ abstract class SmartDownloadsPreference extends Preference {
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);
         updateEnabled();
-        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(listener);
+        listener.register();
     }
 
     @Override
     protected void onPrepareForRemoval() {
         super.onPrepareForRemoval();
-        Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener);
+        listener.unregister();
     }
 
     private void updateEnabled() {

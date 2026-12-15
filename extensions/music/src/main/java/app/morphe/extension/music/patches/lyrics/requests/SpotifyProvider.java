@@ -15,7 +15,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -121,10 +120,7 @@ public final class SpotifyProvider implements LyricsProvider {
             connection.setRequestProperty("client-token", clientToken);
         }
 
-        connection.setFixedLengthStreamingMode(bodyBytes.length);
-        try (OutputStream os = connection.getOutputStream()) {
-            os.write(bodyBytes);
-        }
+        Requester.writeBody(connection, bodyBytes);
         return connection;
     }
 
@@ -873,10 +869,7 @@ public final class SpotifyProvider implements LyricsProvider {
             connection.setRequestProperty("Referer", "https://open.spotify.com");
 
             final byte[] bodyBytes = requestBody.toString().getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(bodyBytes.length);
-            try (OutputStream os = connection.getOutputStream()) {
-                os.write(bodyBytes);
-            }
+            Requester.writeBody(connection, bodyBytes);
 
             final int code = connection.getResponseCode();
             if (code != 200) {

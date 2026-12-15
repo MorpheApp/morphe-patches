@@ -20,7 +20,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -35,6 +34,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.requests.Requester;
 
 public final class OpenAIClient {
 
@@ -784,10 +784,7 @@ public final class OpenAIClient {
             // Applied last, so user headers override defaults.
             applyExtraHeaders(conn, extraHeaders);
             conn.setDoOutput(true);
-            conn.setFixedLengthStreamingMode(payload.length);
-            try (OutputStream stream = conn.getOutputStream()) {
-                stream.write(payload);
-            }
+            Requester.writeBody(conn, payload);
 
             final int code = conn.getResponseCode();
             return new ChatResult(code,

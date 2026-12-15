@@ -40,7 +40,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
@@ -1513,9 +1512,7 @@ public final class EnableAudioVideoSwitchPatch {
         connection.setRequestMethod("POST");
         connection.setDoOutput(true);
         connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-        try (OutputStream output = connection.getOutputStream()) {
-            output.write(body);
-        }
+        Requester.writeBody(connection, body);
 
         final int status = connection.getResponseCode();
         if (status < 400) {

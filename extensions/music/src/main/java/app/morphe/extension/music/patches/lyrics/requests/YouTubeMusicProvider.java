@@ -13,7 +13,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -317,10 +316,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
         conn.setDoOutput(true);
 
         final byte[] bytes = jsonBody.getBytes(StandardCharsets.UTF_8);
-        conn.setFixedLengthStreamingMode(bytes.length);
-        try (OutputStream out = conn.getOutputStream()) {
-            out.write(bytes);
-        }
+        Requester.writeBody(conn, bytes);
         return conn;
     }
 

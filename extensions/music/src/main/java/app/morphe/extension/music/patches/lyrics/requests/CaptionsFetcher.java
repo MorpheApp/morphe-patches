@@ -15,7 +15,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -835,9 +834,7 @@ public final class CaptionsFetcher {
             }
             conn.setDoOutput(true);
 
-            try (OutputStream os = conn.getOutputStream()) {
-                os.write(bodyJson.getBytes(StandardCharsets.UTF_8));
-            }
+            Requester.writeBody(conn, bodyJson.getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = conn.getResponseCode();
             if (responseCode != 200) {
