@@ -254,11 +254,20 @@ public final class PageAmbientColors {
                     }
                     field.setAccessible(true);
                     if (!(field.get(view) instanceof ColorDrawable color) || color == view.getBackground()) continue;
-                    if (Color.alpha(color.getColor()) == 255 && distance(color.getColor(), pageColor) <= PAGE_COLOR_DISTANCE) {
-                        // The state of a color drawable of a resource is shared with every other
-                        // drawable of the same color, such as the window background of an
-                        // activity that opens later, which would show nothing.
-                        color.mutate().setAlpha(0);
+                    // The state of a color drawable of a resource is shared with every other
+                    // drawable of the same color, such as the window background of an
+                    // activity that opens later, which would show nothing.
+                    ColorDrawable own = (ColorDrawable) color.mutate();
+                    // The app fades the scrim of a collapsing toolbar in and out with its alpha,
+                    // which is not the alpha of its color.
+                    final int alpha = own.getAlpha();
+                    own.setAlpha(255);
+                    final int baseColor = own.getColor();
+                    own.setAlpha(alpha);
+                    if (Color.alpha(baseColor) == 255 && distance(baseColor, pageColor) <= PAGE_COLOR_DISTANCE) {
+                        // Hidden with its color, and not its alpha, which the app sets again
+                        // when the scrim fades, as when the page is scrolled.
+                        own.setColor(Color.TRANSPARENT);
                     }
                 }
             }
