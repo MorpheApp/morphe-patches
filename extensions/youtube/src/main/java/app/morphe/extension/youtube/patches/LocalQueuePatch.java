@@ -56,6 +56,8 @@ public final class LocalQueuePatch {
 
     private static final int MAX_ITEMS = 200;
 
+    private static final int MAX_PLAYED_ITEMS = 50;
+
     /**
      * End of a video is signaled by more than one hook, only the first one may start a video.
      */
@@ -68,6 +70,12 @@ public final class LocalQueuePatch {
     private static final Object LOCK = new Object();
     @GuardedBy("LOCK")
     private static final List<Item> items = new ArrayList<>();
+    /**
+     * Queued videos that played, oldest first. They stay available to go back to.
+     * A video is never in both lists.
+     */
+    @GuardedBy("LOCK")
+    private static final List<Item> played = new ArrayList<>();
     @GuardedBy("LOCK")
     private static boolean loaded;
     /**
@@ -112,6 +120,16 @@ public final class LocalQueuePatch {
         }
     }
 
+    /**
+     * @return The queued videos that played, oldest first.
+     */
+    public static List<Item> getPlayed() {
+        synchronized (LOCK) {
+            load();
+            return new ArrayList<>(played);
+        }
+    }
+
     public static int size() {
         synchronized (LOCK) {
             load();
@@ -147,16 +165,16 @@ public final class LocalQueuePatch {
 
             synchronized (LOCK) {
                 load();
-                final int existing = indexOf(videoId);
-                final Item item;
-                if (existing >= 0) {
-                    item = items.remove(existing);
-                } else {
+                Item item = take(items, videoId);
+                if (item == null) {
                     if (items.size() >= MAX_ITEMS) {
                         Utils.showSnackbarShort(str("morphe_local_queue_full"));
                         return;
                     }
-                    item = new Item(videoId, null, null);
+                    item = take(played, videoId);
+                    if (item == null) {
+                        item = new Item(videoId, null, null);
+                    }
                 }
                 items.add(playNext ? 0 : items.size(), item);
                 save();
@@ -170,10 +188,13 @@ public final class LocalQueuePatch {
         }
     }
 
+    /**
+     * Removes a queued or played video.
+     */
     public static void remove(String videoId) {
         synchronized (LOCK) {
             load();
-            if (!items.removeIf(item -> item.videoId.equals(videoId))) return;
+            if (take(items, videoId) == null && take(played, videoId) == null) return;
             save();
         }
         notifyChanged();
@@ -186,8 +207,8 @@ public final class LocalQueuePatch {
     public static void moveTo(String videoId, String targetVideoId) {
         synchronized (LOCK) {
             load();
-            final int from = indexOf(videoId);
-            final int to = indexOf(targetVideoId);
+            final int from = indexOf(items, videoId);
+            final int to = indexOf(items, targetVideoId);
             if (from < 0 || to < 0 || from == to) return;
             items.add(to, items.remove(from));
             save();
@@ -197,23 +218,39 @@ public final class LocalQueuePatch {
     public static void clear() {
         synchronized (LOCK) {
             load();
-            if (items.isEmpty()) return;
+            if (items.isEmpty() && played.isEmpty()) return;
             items.clear();
+            played.clear();
             save();
         }
         notifyChanged();
     }
 
     /**
-     * Plays a queued video now and removes it from the queue.
+     * Plays a queued or played video now. A queued video moves to the played videos.
+     * When going back to a played video, the videos played after it are queued again in their order,
+     * so the queue continues from it.
      */
     public static void play(String videoId) {
-        if (startPlayback(videoId)) {
-            lastAdvanceTime = System.currentTimeMillis();
-            remove(videoId);
-        } else {
+        if (!startPlayback(videoId)) {
             Utils.showSnackbarShort(str("morphe_local_queue_play_failed"));
+            return;
         }
+        lastAdvanceTime = System.currentTimeMillis();
+
+        synchronized (LOCK) {
+            load();
+            final int index = indexOf(played, videoId);
+            if (index < 0) return;
+
+            // Can exceed the maximum size, so going back never drops videos from the end of the queue.
+            List<Item> playedAfter = played.subList(index + 1, played.size());
+            if (playedAfter.isEmpty()) return;
+            items.addAll(0, playedAfter);
+            playedAfter.clear();
+            save();
+        }
+        notifyChanged();
     }
 
     /**
@@ -294,8 +331,8 @@ public final class LocalQueuePatch {
                 return false;
             }
 
-            next = items.remove(0);
-            save();
+            // The video is removed from the queue once it starts, see startPlayback().
+            next = items.get(0);
         }
 
         lastAdvanceTime = System.currentTimeMillis();
@@ -303,7 +340,7 @@ public final class LocalQueuePatch {
             return startNext(next);
         }
 
-        // The result is not known yet. The video is put back in the queue if it does not start.
+        // The result is not known yet.
         Utils.runOnMainThread(() -> startNext(next));
         return true;
     }
@@ -311,13 +348,8 @@ public final class LocalQueuePatch {
     private static boolean startNext(Item next) {
         final boolean started = startPlayback(next.videoId);
         if (!started) {
-            synchronized (LOCK) {
-                items.add(0, next);
-                save();
-            }
             lastAdvanceTime = 0;
         }
-        notifyChanged();
         return started;
     }
 
@@ -337,20 +369,70 @@ public final class LocalQueuePatch {
         }
 
         Logger.printDebug(() -> "Starting queued video: " + videoId);
-        return LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false);
+        if (!LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false)) {
+            return false;
+        }
+
+        // In the background the video may not start, and stays in the queue until onVideoChanged().
+        // Otherwise do not wait for the video to change, because an unavailable video or the video
+        // already playing does not change it, and would block the queue.
+        if (LoadVideoPatch.isAppShown()) {
+            moveToPlayed(videoId);
+            notifyChanged();
+        }
+        return true;
     }
 
-    private static int indexOf(String videoId) {
-        for (int i = 0, size = items.size(); i < size; i++) {
-            if (items.get(i).videoId.equals(videoId)) {
+    private static int indexOf(List<Item> list, String videoId) {
+        for (int i = 0, size = list.size(); i < size; i++) {
+            if (list.get(i).videoId.equals(videoId)) {
                 return i;
             }
         }
         return -1;
     }
 
-    public static void onVideoChanged() {
-        notifyChanged();
+    /**
+     * Removes a video from a list.
+     *
+     * @return The removed video, or null if the list does not have it.
+     */
+    @Nullable
+    private static Item take(List<Item> list, String videoId) {
+        final int index = indexOf(list, videoId);
+        return index < 0 ? null : list.remove(index);
+    }
+
+    private static void moveToPlayed(String videoId) {
+        synchronized (LOCK) {
+            load();
+            Item item = take(items, videoId);
+            if (item == null) return;
+
+            played.add(item);
+            if (played.size() > MAX_PLAYED_ITEMS) {
+                played.remove(0);
+            }
+            save();
+        }
+    }
+
+    /**
+     * Called when the video of a player changes.
+     * A queued video that starts playing is moved to the played videos.
+     */
+    public static void onVideoChanged(String videoId) {
+        try {
+            if (!isEnabled()) return;
+
+            // A preview in the feed does not count as playing the video.
+            if (PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL) {
+                moveToPlayed(videoId);
+            }
+            notifyChanged();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onVideoChanged failure", ex);
+        }
     }
 
     /**
@@ -375,8 +457,12 @@ public final class LocalQueuePatch {
         if (loaded) return;
         loaded = true;
 
+        loadInto(Settings.LOCAL_QUEUE_ITEMS.get(), items);
+        loadInto(Settings.LOCAL_QUEUE_PLAYED_ITEMS.get(), played);
+    }
+
+    private static void loadInto(String saved, List<Item> destination) {
         try {
-            String saved = Settings.LOCAL_QUEUE_ITEMS.get();
             if (saved.isEmpty()) return;
 
             JSONArray array = new JSONArray(saved);
@@ -387,34 +473,39 @@ public final class LocalQueuePatch {
 
                 String title = object.optString("title");
                 String author = object.optString("author");
-                items.add(new Item(videoId, title.isEmpty() ? null : title, author.isEmpty() ? null : author));
+                destination.add(new Item(videoId, title.isEmpty() ? null : title, author.isEmpty() ? null : author));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "load failure", ex);
-            items.clear();
+            destination.clear();
         }
     }
 
     private static void save() {
         try {
-            JSONArray array = new JSONArray();
-            for (Item item : items) {
-                JSONObject object = new JSONObject();
-                object.put("id", item.videoId);
-                String title = item.title;
-                if (title != null) {
-                    object.put("title", title);
-                }
-                String author = item.author;
-                if (author != null) {
-                    object.put("author", author);
-                }
-                array.put(object);
-            }
-            Settings.LOCAL_QUEUE_ITEMS.save(array.toString());
+            Settings.LOCAL_QUEUE_ITEMS.save(toJson(items));
+            Settings.LOCAL_QUEUE_PLAYED_ITEMS.save(toJson(played));
         } catch (Exception ex) {
             Logger.printException(() -> "save failure", ex);
         }
+    }
+
+    private static String toJson(List<Item> list) throws JSONException {
+        JSONArray array = new JSONArray();
+        for (Item item : list) {
+            JSONObject object = new JSONObject();
+            object.put("id", item.videoId);
+            String title = item.title;
+            if (title != null) {
+                object.put("title", title);
+            }
+            String author = item.author;
+            if (author != null) {
+                object.put("author", author);
+            }
+            array.put(object);
+        }
+        return array.toString();
     }
 
     /**
