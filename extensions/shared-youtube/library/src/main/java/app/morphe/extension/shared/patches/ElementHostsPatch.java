@@ -862,6 +862,30 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * @return If a layer of a RenderNext view clips to its outline and covers the bounds,
+     *         such as the rounded corners of a thumbnail or a card.
+     */
+    public static boolean hasClippedLayer(View view, Rect bounds, int tolerance) {
+        boolean[] found = {false};
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && view instanceof PaintUnitsInterface paintUnits) {
+            forEachLayer(paintUnits, (layer, renderNode) -> found[0] |= renderNode.getClipToOutline()
+                    && coversBounds(getBounds(view, layer), bounds, tolerance));
+        }
+        return found[0];
+    }
+
+    /**
+     * @return If the outer bounds have the same left, top and right edges as the bounds, within the tolerance,
+     *         and end at their bottom or below it, such as a card with a thumbnail at its top.
+     */
+    public static boolean coversBounds(Rect outer, Rect bounds, int tolerance) {
+        return Math.abs(outer.left - bounds.left) <= tolerance
+                && Math.abs(outer.top - bounds.top) <= tolerance
+                && Math.abs(outer.right - bounds.right) <= tolerance
+                && outer.bottom >= bounds.bottom - tolerance;
+    }
+
+    /**
      * @return If the paint unit has its own bounds in this app version, see {@link #getBounds(View, Object)}.
      */
     public static boolean hasBounds(@Nullable Object unit) {
