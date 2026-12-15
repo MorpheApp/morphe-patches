@@ -2303,7 +2303,7 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_ghost_play_channels_no_recent_videos">No recent videos found (tap to retry)</string>
     <string name="morphe_ghost_play_channels_recent_video_item" translatable="false">• %s</string>
     <string name="morphe_ghost_play_channels_recent_videos">Recent videos</string>
-    <string name="morphe_ghost_play_channels_search_count">%s channels found — tap Add to enable auto-ghost</string>
+    <string name="morphe_ghost_play_channels_search_count">%s channels found. Tap Add to enable auto-ghost</string>
     <string name="morphe_ghost_play_channels_search_error">Search failed. Check your connection and try again.</string>
     <string name="morphe_ghost_play_channels_search_guide">Enter a channel name, @handle, or YouTube channel URL and tap Search</string>
     <string name="morphe_ghost_play_channels_search_hint">Channel name, @handle, or URL…</string>
@@ -2350,7 +2350,7 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_ghost_play_local_history_summary">Remembers Ghost mode videos and playback positions on this device only (never sent to YouTube)</string>
     <string name="morphe_ghost_play_manage_channels_title">Auto-ghost channels</string>
     <string name="morphe_ghost_play_manage_channels_summary">Search, add, inspect, and manage channels that always play in Ghost mode</string>
-    <string name="morphe_ghost_play_manage_channels_summary_count">%s channels configured — tap to search, inspect, or remove</string>
+    <string name="morphe_ghost_play_manage_channels_summary_count">%s channels configured. Tap to search, inspect, or remove</string>
     <string name="morphe_ghost_play_mode_active_title">Ghost mode active</string>
     <string name="morphe_ghost_play_mode_active_summary">When ON, every video you open normally from feeds, related videos, or search plays in Ghost mode without using the three-dot menu, and searches are not saved to the search history</string>
     <string name="morphe_ghost_play_persist_mode_title">Remember Ghost mode across restarts</string>
@@ -2380,23 +2380,23 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_ghost_play_quick_timer_sub">Tap to choose duration</string>
     <string name="morphe_ghost_play_save_to_history_failed_toast">Could not save to YouTube watch history</string>
     <string name="morphe_ghost_play_saved_to_history_toast">Saved to YouTube watch history</string>
-    <string name="morphe_ghost_play_session_off_toast">Ghost mode OFF — back to normal playback</string>
-    <string name="morphe_ghost_play_session_on_toast">Ghost mode ON — videos will not affect history or recommendations</string>
+    <string name="morphe_ghost_play_session_off_toast">Ghost mode is off</string>
+    <string name="morphe_ghost_play_session_on_toast">Ghost mode is on</string>
     <string name="morphe_ghost_play_state_off">Off</string>
     <string name="morphe_ghost_play_state_on">On</string>
-    <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Timer cleared — Ghost mode stays ON</string>
-    <string name="morphe_ghost_play_timer_custom_hint">Custom minutes (1–720)…</string>
+    <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Timer cleared, Ghost mode stays on</string>
+    <string name="morphe_ghost_play_timer_custom_hint">Custom minutes (1-720)…</string>
     <string name="morphe_ghost_play_timer_invalid_toast">Enter a duration between 1 and 720 minutes</string>
     <string name="morphe_ghost_play_timer_set_toast">Ghost mode active for %s minutes</string>
     <string name="morphe_ghost_play_toolbar_button_title">Show Ghost mode toggle in top bar</string>
     <string name="morphe_ghost_play_toolbar_button_summary">Places a compact Ghost mode toggle beside the top-bar icons (tap to switch, long press for quick controls)</string>
     <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
-    <string name="morphe_ghost_play_video_active_toast">Ghost mode active — watch history and recommendations are protected</string>
+    <string name="morphe_ghost_play_video_active_toast">Ghost mode is on for this video</string>
     <string name="morphe_ghost_play_video_off_toast">Ghost mode OFF for this video</string>
     <string name="morphe_ghost_play_view_history_title">Open local Ghost history</string>
     <string name="morphe_ghost_play_view_history_summary">View, search, resume in Ghost mode, or clear your on-device history</string>
     <string name="morphe_ghost_play_view_history_summary_empty">No videos recorded yet (stored on this device only)</string>
-    <string name="morphe_ghost_play_view_history_summary_count">%1$s videos stored on device (%2$s) — tap to view or resume</string>
+    <string name="morphe_ghost_play_view_history_summary_count">%1$s videos stored on device (%2$s). Tap to view or resume</string>
 
     <!-- misc.settings.settingsPatch -->
     <string name="morphe_native_snackbar_title">Show messages in YouTube snackbar</string>
