@@ -18,6 +18,7 @@ import androidx.annotation.Nullable;
 
 import java.nio.ByteBuffer;
 
+import app.morphe.extension.music.patches.SoundFxEngine;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 
@@ -98,19 +99,28 @@ public final class CastingPatch {
 
     /**
      * Injection point. Replaces the AudioTrack write of the ExoPlayer audio sink.
+     * Chains SoundFxEngine DSP when enabled, both locally and when streaming to speakers.
      */
     public static int writeAudio(AudioTrack track, ByteBuffer buffer, int sizeInBytes, int writeMode) {
+        SoundFxEngine.Profile fx = SoundFxEngine.getProfile();
         if (!SpeakerManager.isConnected()) {
-            return track.write(buffer, sizeInBytes, writeMode);
+            return SoundFxEngine.writeAudio(track, buffer, sizeInBytes, writeMode);
         }
 
         final int position = buffer.position();
-        final int written = track.write(buffer, sizeInBytes, writeMode);
+        ByteBuffer playBuf = (fx.enabled && sizeInBytes > 0)
+                ? SoundFxEngine.processToScratch(track, buffer, sizeInBytes, fx)
+                : buffer;
+        final int written = track.write(playBuf, sizeInBytes, writeMode);
         if (written > 0) {
+            if (playBuf != buffer) {
+                buffer.position(position + written);
+            }
             try {
-                ByteBuffer audio = buffer.duplicate();
-                audio.position(position);
-                audio.limit(position + written);
+                int startPos = (playBuf == buffer) ? position : 0;
+                ByteBuffer audio = playBuf.duplicate();
+                audio.position(startPos);
+                audio.limit(startPos + written);
                 SpeakerManager.onAudioWritten(track, audio);
             } catch (Exception ex) {
                 Logger.printException(() -> "writeAudio failure", ex);
