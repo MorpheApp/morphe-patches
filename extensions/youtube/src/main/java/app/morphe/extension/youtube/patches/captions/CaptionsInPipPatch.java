@@ -68,7 +68,8 @@ public class CaptionsInPipPatch {
     /** Called only for the native captions view at the watch player's attachment gate. */
     public static boolean allowMiniplayerCaptions(View overlay, boolean nativeAllowed) {
         boolean allowed = nativeAllowed;
-        if (!allowed && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED) {
+        if (!allowed && Settings.CAPTIONS_IN_MINIPLAYER.get()
+                && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED) {
             Activity activity = Utils.getActivity();
             allowed = activity != null && !activity.isInPictureInPictureMode();
         }
