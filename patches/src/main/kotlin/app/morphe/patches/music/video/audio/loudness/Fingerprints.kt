@@ -209,3 +209,27 @@ internal object AudioTrackReleaseFingerprint : Fingerprint(
     // The extension releases the AudioTrack itself.
     custom = { _, classDef -> !classDef.type.startsWith("Lapp/morphe/") },
 )
+
+/**
+ * AudioTrack.write(ByteBuffer, int, int) in the ExoPlayer audio sink for SoundFxEngine PCM DSP.
+ */
+internal object AudioSinkWriteSoundFxFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        anyInstruction(
+            methodCall(
+                definingClass = AUDIO_TRACK,
+                name = "write",
+                parameters = listOf("Ljava/nio/ByteBuffer;", "I", "I"),
+                returnType = "I"
+            ),
+            methodCall(
+                definingClass = "Lapp/morphe/extension/music/patches/casting/CastingPatch;",
+                name = "writeAudio",
+                parameters = listOf(AUDIO_TRACK, "Ljava/nio/ByteBuffer;", "I", "I"),
+                returnType = "I"
+            )
+        )
+    )
+)
