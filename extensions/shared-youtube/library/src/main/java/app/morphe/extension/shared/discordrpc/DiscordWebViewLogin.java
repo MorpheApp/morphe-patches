@@ -9,7 +9,6 @@ package app.morphe.extension.shared.discordrpc;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
@@ -22,10 +21,9 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import androidx.annotation.Nullable;
-
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.SignInWebView;
 
 /**
  * Discord login in a WebView, for a root mounted app.
@@ -47,20 +45,6 @@ public final class DiscordWebViewLogin {
     private DiscordWebViewLogin() {
     }
 
-    private static boolean isAllowedHost(@Nullable String host) {
-        if (host == null) {
-            return false;
-        }
-        for (String suffix : ALLOWED_HOST_SUFFIXES) {
-            if (host.equals(suffix) || host.endsWith("." + suffix)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    // JavaScript is required by the Discord login page.
-    @SuppressLint("SetJavaScriptEnabled")
     public static void show(Context context) {
         WebView webView;
         try {
@@ -73,12 +57,7 @@ public final class DiscordWebViewLogin {
         }
 
         WebSettings settings = webView.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
-        settings.setAllowFileAccess(false);
-        settings.setAllowContentAccess(false);
-        settings.setSaveFormData(false);
-        settings.setSupportMultipleWindows(false);
+        SignInWebView.applySettings(settings);
 
         Dialog dialog = new Dialog(context, android.R.style.Theme_DeviceDefault_NoActionBar);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -98,7 +77,7 @@ public final class DiscordWebViewLogin {
                     DiscordLoginActivity.completeLogin(uri);
                     return true;
                 }
-                if ("https".equals(uri.getScheme()) && isAllowedHost(uri.getHost())) {
+                if (SignInWebView.isAllowed(uri, ALLOWED_HOST_SUFFIXES)) {
                     return false;
                 }
                 // Help, terms and other links of the login page.

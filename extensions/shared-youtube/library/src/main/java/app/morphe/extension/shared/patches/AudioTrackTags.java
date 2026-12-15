@@ -7,6 +7,8 @@
 
 package app.morphe.extension.shared.patches;
 
+import android.net.Uri;
+
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.InvalidProtocolBufferException;
@@ -16,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
+import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Format;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.StreamTag;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.StreamTags;
 
@@ -30,6 +33,8 @@ public final class AudioTrackTags {
     private static final String LANGUAGE = "lang";
     private static final String CONTENT = "acont";
     private static final String STABLE_VOLUME = "drc";
+    private static final String URL_TAGS_PARAMETER = "xtags";
+    private static final String URL_STABLE_VOLUME_TAG = STABLE_VOLUME + "=1";
 
     private final Map<String, String> tags;
 
@@ -105,6 +110,27 @@ public final class AudioTrackTags {
 
     public boolean isStableVolume() {
         return tags.containsKey(STABLE_VOLUME);
+    }
+
+    /**
+     * Stable volume audio is quieter, and the other audio stream of the same quality is used instead.
+     *
+     * @return If the stream is stable volume audio, by the tags in its url, such as {@code xtags=drc=1:lang=en}.
+     */
+    public static boolean isStableVolume(Format format) {
+        if (!format.getMimeType().startsWith("audio/")) {
+            return false;
+        }
+        @Nullable String xtags = Uri.parse(format.getUrl()).getQueryParameter(URL_TAGS_PARAMETER);
+        if (xtags == null) {
+            return false;
+        }
+        for (String tag : xtags.split(":")) {
+            if (tag.equals(URL_STABLE_VOLUME_TAG)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

@@ -89,6 +89,17 @@ public class BaseInAppDownloadsPatch {
     );
 
     /**
+     * Fetches the streams of the download clients. Blocks the calling thread.
+     *
+     * @return The streams, or null if no client answered with streams.
+     */
+    @Nullable
+    public static StreamingDataRequest.StreamData fetchDownloadStreams(String videoId) {
+        return StreamingDataRequest.fetchRequestForDownload(videoId, DOWNLOAD_CLIENTS, DOWNLOAD_CLIENTS.get(0))
+                .getStream();
+    }
+
+    /**
      * How long a saved video stays valid before the app asks the server about it again.
      */
     protected static final int OFFLINE_POLICY_LIFETIME_SECONDS = (int) TimeUnit.DAYS.toSeconds(365);
@@ -670,8 +681,7 @@ public class BaseInAppDownloadsPatch {
                 return null;
             }
 
-            StreamingDataRequest.StreamData streams = StreamingDataRequest.fetchRequestForDownload(
-                    videoId, DOWNLOAD_CLIENTS, DOWNLOAD_CLIENTS.get(0)).getStream();
+            StreamingDataRequest.StreamData streams = fetchDownloadStreams(videoId);
             if (streams == null) {
                 Logger.printDebug(() -> "No streams to save the video with: " + videoId);
                 return null;

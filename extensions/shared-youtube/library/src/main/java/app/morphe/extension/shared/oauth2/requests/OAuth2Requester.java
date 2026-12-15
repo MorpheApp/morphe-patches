@@ -200,9 +200,7 @@ public class OAuth2Requester {
                 jsonObject.put("device_id", UUID.randomUUID().toString());
                 jsonObject.put("device_model", DEVICE_MODEL);
 
-                byte[] body = jsonObject.toString().getBytes(StandardCharsets.UTF_8);
-                connection.setFixedLengthStreamingMode(body.length);
-                connection.getOutputStream().write(body);
+                Requester.writeBody(connection, jsonObject.toString().getBytes(StandardCharsets.UTF_8));
 
                 final int responseCode = connection.getResponseCode();
 
@@ -245,9 +243,7 @@ public class OAuth2Requester {
                 jsonObject.put("code", activationCodeData.deviceCode);
                 jsonObject.put("grant_type", GRANT_TYPE_DEFAULT);
 
-                byte[] body = jsonObject.toString().getBytes(StandardCharsets.UTF_8);
-                connection.setFixedLengthStreamingMode(body.length);
-                connection.getOutputStream().write(body);
+                Requester.writeBody(connection, jsonObject.toString().getBytes(StandardCharsets.UTF_8));
 
                 final int responseCode = connection.getResponseCode();
 
@@ -298,9 +294,7 @@ public class OAuth2Requester {
             jsonObject.put("refresh_token", refreshToken);
             jsonObject.put("grant_type", GRANT_TYPE_REFRESH);
 
-            byte[] body = jsonObject.toString().getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(body.length);
-            connection.getOutputStream().write(body);
+            Requester.writeBody(connection, jsonObject.toString().getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
 
@@ -348,9 +342,7 @@ public class OAuth2Requester {
                     .appendQueryParameter("token", refreshToken)
                     .build();
             String query = Objects.toString(bodyUri.getEncodedQuery());
-            byte[] body = query.getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(body.length);
-            connection.getOutputStream().write(body);
+            Requester.writeBody(connection, query.getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
 

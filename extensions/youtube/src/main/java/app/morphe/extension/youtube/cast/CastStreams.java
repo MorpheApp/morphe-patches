@@ -7,7 +7,6 @@
 
 package app.morphe.extension.youtube.cast;
 
-import android.net.Uri;
 
 import androidx.annotation.Nullable;
 
@@ -27,6 +26,7 @@ import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.AudioTrack
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.CaptionTrack;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Format;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.PlayerResponse;
+import app.morphe.extension.shared.patches.AudioTrackTags;
 import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
@@ -131,11 +131,6 @@ final class CastStreams {
     private static final Pattern CODECS_PATTERN = Pattern.compile("codecs=\"([^\"]+)\"");
     private static final Pattern QUALITY_LABEL_PATTERN = Pattern.compile("^(\\d+)p");
     /**
-     * Url parameter with the tags of a stream, such as "drc=1" for audio with dynamic range compression.
-     */
-    private static final String XTAGS_PARAMETER = "xtags";
-    private static final String DRC_TAG = "drc=1";
-    /**
      * The id of the audio track of the original language ends with this, such as "en.4".
      */
     private static final String ORIGINAL_AUDIO_TRACK_SUFFIX = ".4";
@@ -179,11 +174,7 @@ final class CastStreams {
      * Fetches the streams like the in-app downloads do. Blocks the calling thread.
      */
     static CastStreams fetch(String videoId) throws IOException, NoStreamsException {
-        StreamingDataRequest.StreamData data = StreamingDataRequest.fetchRequestForDownload(
-                videoId,
-                BaseInAppDownloadsPatch.DOWNLOAD_CLIENTS,
-                BaseInAppDownloadsPatch.DOWNLOAD_CLIENTS.get(0)
-        ).getStream();
+        StreamingDataRequest.StreamData data = BaseInAppDownloadsPatch.fetchDownloadStreams(videoId);
         if (data == null) {
             throw new NoStreamsException("No client answered with streams");
         }
@@ -197,7 +188,7 @@ final class CastStreams {
         for (Format format : formats) {
             // Live streams have no urls or indexes, only manifests.
             if (format.getUrl().isEmpty() || !format.hasIndexRange() || format.getContentLength() <= 0
-                    || isDrcAudio(format)
+                    || AudioTrackTags.isStableVolume(format)
                     || (format.getMimeType().startsWith("audio/") && !format.getAudioTrack().getId().equals(audioTrackId))
                     || !itags.add(format.getItag())) {
                 continue;
@@ -224,26 +215,6 @@ final class CastStreams {
         return new CastStreams(videoId, title.isEmpty() ? videoId : title, duration,
                 data.client().getUserAgent(), Collections.unmodifiableList(streams),
                 Collections.unmodifiableList(captions));
-    }
-
-    /**
-     * @return If the stream is audio with dynamic range compression, which is quieter. The other audio stream
-     *         of the same quality is cast instead.
-     */
-    private static boolean isDrcAudio(Format format) {
-        if (!format.getMimeType().startsWith("audio/")) {
-            return false;
-        }
-        @Nullable String xtags = Uri.parse(format.getUrl()).getQueryParameter(XTAGS_PARAMETER);
-        if (xtags == null) {
-            return false;
-        }
-        for (String tag : xtags.split(":")) {
-            if (tag.equals(DRC_TAG)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     /**

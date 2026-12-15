@@ -7,7 +7,9 @@
 
 package app.morphe.extension.shared.requests.proxy;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
+import java.net.URL;
 
 /**
  * Prevents a platform HTTP connection from following redirects into HTTPS.
@@ -16,6 +18,18 @@ public final class PlaintextHttpURLConnection extends DelegatingHttpURLConnectio
     public PlaintextHttpURLConnection(HttpURLConnection delegate) {
         super(requireHttp(delegate));
         super.setInstanceFollowRedirects(false);
+    }
+
+    /**
+     * @return A direct connection to a plaintext HTTP url, without a proxy.
+     * @throws IOException If the url is not plaintext HTTP.
+     */
+    public static HttpURLConnection openDirect(URL url) throws IOException {
+        if (!"http".equalsIgnoreCase(url.getProtocol())) {
+            throw new IOException("Platform connection is restricted to plaintext HTTP");
+        }
+
+        return new PlaintextHttpURLConnection((HttpURLConnection) url.openConnection());
     }
 
     private static HttpURLConnection requireHttp(HttpURLConnection connection) {
