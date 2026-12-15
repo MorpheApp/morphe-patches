@@ -10,6 +10,7 @@ package app.morphe.patches.music.interaction.casting
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.StringComparisonType
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -56,11 +57,19 @@ internal object AudioSinkWriteFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
-        methodCall(
-            definingClass = "Landroid/media/AudioTrack;",
-            name = "write",
-            parameters = listOf("Ljava/nio/ByteBuffer;", "I", "I"),
-            returnType = "I"
+        anyInstruction(
+            methodCall(
+                definingClass = "Landroid/media/AudioTrack;",
+                name = "write",
+                parameters = listOf("Ljava/nio/ByteBuffer;", "I", "I"),
+                returnType = "I"
+            ),
+            methodCall(
+                definingClass = "Lapp/morphe/extension/music/patches/SoundFxEngine;",
+                name = "writeAudio",
+                parameters = listOf("Landroid/media/AudioTrack;", "Ljava/nio/ByteBuffer;", "I", "I"),
+                returnType = "I"
+            )
         )
     )
 )
