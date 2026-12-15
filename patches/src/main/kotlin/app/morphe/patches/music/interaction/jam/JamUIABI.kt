@@ -9,6 +9,7 @@ package app.morphe.patches.music.interaction.jam
 
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.playservice.is_9_35_or_greater
@@ -172,8 +173,10 @@ private fun resolveClock(): ClockAbi {
                 .instructionMatches[0]
                 .fieldReference
         }
-    require(overrideColors.distinct().size == 2) {
-        "Jam clock override colors must be distinct fields"
+    if (validate) {
+        require(overrideColors.distinct().size == 2) {
+            "Jam clock override colors must be distinct fields"
+        }
     }
     val activeGetter = ClockLabelEnabledFingerprint.instructionMatches[0].methodReference
     val active =
@@ -206,8 +209,10 @@ private fun resolveSeek(timeBar: ClassDef): MethodReference {
             .map { it.originalClassDef }
             .distinctBy { it.type }
     val controlInterfaces = controls.flatMap { implementedInterfaces(it.type) }.toSet()
-    require(controlInterfaces.isNotEmpty()) {
-        "Unable to resolve Jam playback-control listener interfaces"
+    if (validate) {
+        require(controlInterfaces.isNotEmpty()) {
+            "Unable to resolve Jam playback-control listener interfaces"
+        }
     }
     return seekForwarderFingerprint(controlInterfaces).originalMethod
 }
@@ -251,8 +256,10 @@ private fun resolvePlayback(command: ProtoAbi): PlaybackAbi {
 private fun resolveCurrentItem(): CurrentItemAbi {
     val source = CurrentPlaybackItemSourceFingerprint.match()
     val accessor = source.instructionMatches[0].methodReference
-    require(source.originalClassDef.fields.any { it.type == accessor.definingClass }) {
-        "Jam current-item source must be owned by the watch page"
+    if (validate) {
+        require(source.originalClassDef.fields.any { it.type == accessor.definingClass }) {
+            "Jam current-item source must be owned by the watch page"
+        }
     }
     return CurrentItemAbi(accessor.definingClass, accessor)
 }
@@ -285,7 +292,9 @@ private fun resolveNowPlaying(): NowPlayingAbi {
                 ?: error("Ambiguous Jam queue binding refresh in $type"),
         )
     }
-    require(bindings.isNotEmpty()) { "Unable to resolve Jam queue item binding presenters" }
+    if (validate) {
+        require(bindings.isNotEmpty()) { "Unable to resolve Jam queue item binding presenters" }
+    }
     return NowPlayingAbi(presenter, menuEntry, bindings)
 }
 
@@ -337,9 +346,11 @@ private fun resolveButtons(): List<ButtonAbi> {
 private fun resolvePlaybackIcon(): PlaybackIconAbi {
     val render = PlaybackIconFingerprint.match()
     val constructor = PlaybackIconModelConstructorFingerprint.originalMethod
-    val stateType = constructor.parameterTypes[0].toString()
-    require(AccessFlags.ENUM.isSet(classDefBy(stateType).accessFlags)) {
-        "Jam playback icon state must be an enum"
+    if (validate) {
+        val stateType = constructor.parameterTypes[0].toString()
+        require(AccessFlags.ENUM.isSet(classDefBy(stateType).accessFlags)) {
+            "Jam playback icon state must be an enum"
+        }
     }
     val view =
         render.originalClassDef.fields.singleOrNull { it.type == "Landroid/widget/ImageView;" }
@@ -367,9 +378,11 @@ private fun implementedInterfaces(type: String): Set<String> {
 private fun MethodReference.parameters(): List<String> = parameterTypes.map { it.toString() }
 
 private fun resolveAutoplayUi(queue: JamQueueAbi): AutoplayUiAbi {
-    val lanes = AutoplaySectionOwnerFingerprint.instructionMatches[0].methodReference
-    require(lanes.returnType == queue.displays.autoplay.type) {
-        "Unable to confirm Jam autoplay section lane adapter"
+    if (validate) {
+        val lanes = AutoplaySectionOwnerFingerprint.instructionMatches[0].methodReference
+        require(lanes.returnType == queue.displays.autoplay.type) {
+            "Unable to confirm Jam autoplay section lane adapter"
+        }
     }
     val refresh = AutoplaySectionRefreshFingerprint.match()
     val visibilityCheck = refresh.instructionMatches[1].index
@@ -378,8 +391,10 @@ private fun resolveAutoplayUi(queue: JamQueueAbi): AutoplayUiAbi {
     val limiter = refresh.instructionMatches[3].fieldReference
     val clear = refresh.instructionMatches[4].methodReference
     val header = refresh.instructionMatches[5].fieldReference
-    require(limiter.type == setLimit.definingClass) {
-        "Unable to confirm Jam autoplay display limiter"
+    if (validate) {
+        require(limiter.type == setLimit.definingClass) {
+            "Unable to confirm Jam autoplay display limiter"
+        }
     }
     return AutoplayUiAbi(
         refresh.originalMethod,

@@ -8,6 +8,7 @@
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
@@ -50,8 +51,10 @@ internal fun installQueueSaveFeedback(endpointType: String) {
     )
 
     val construct = creation.instructionMatches.single()
-    val reference = construct.methodReference
-    check(reference.definingClass == callbackType && reference.name == "<init>")
+    if (validate) {
+        val reference = construct.methodReference
+        check(reference.definingClass == callbackType && reference.name == "<init>")
+    }
     val receiver = when (val instruction = construct.instruction) {
         is RegisterRangeInstruction -> instruction.startRegister
         is FiveRegisterInstruction -> instruction.registerC

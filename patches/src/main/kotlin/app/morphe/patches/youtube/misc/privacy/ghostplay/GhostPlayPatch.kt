@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.misc.privacy.ghostplay
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -71,7 +72,9 @@ private const val EXTENSION_BUTTON =
  */
 private fun MutableMethod.addStatsGuard(videoIdField: FieldReference? = null) {
     // v0 is free at the start of the method, as long as it is not a parameter.
-    require(p0Register > 0) { "No free register in $this" }
+    if (validate) {
+        require(p0Register > 0) { "No free register in $this" }
+    }
 
     addInstructions(
         0,
@@ -226,7 +229,9 @@ val ghostPlayPatch = patch(
         // Before the link is resolved, which already requests it, and before the app opens.
         UrlActivityResolveLinkFingerprint.method.apply {
             // v0 is free at the start of the method, as long as it is not a parameter.
-            require(p0Register > 0) { "No free register in $this" }
+            if (validate) {
+                require(p0Register > 0) { "No free register in $this" }
+            }
 
             addInstructions(
                 0,
@@ -242,7 +247,9 @@ val ghostPlayPatch = patch(
         }
 
         UrlActivityStartActivityFingerprint.method.apply {
-            require(p0Register > 0) { "No free register in $this" }
+            if (validate) {
+                require(p0Register > 0) { "No free register in $this" }
+            }
 
             addInstructions(
                 0,

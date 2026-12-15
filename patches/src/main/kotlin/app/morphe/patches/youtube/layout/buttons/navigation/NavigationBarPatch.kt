@@ -23,6 +23,7 @@ import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
@@ -971,8 +972,10 @@ val navigationBarPatch = patch(
                 val rendererRegister = parameterTypes.indexOfFirst { type -> type.toString() == rendererType } + 1
                 // The ids of the pages whose new content count the button shows, such as of the notifications.
                 val countIdsRegister = rendererRegister + 1
-                check(parameterTypes[countIdsRegister - 1].toString() == "Ljava/util/List;") {
-                    "Unknown parameters of the toolbar button"
+                if (validate) {
+                    check(parameterTypes[countIdsRegister - 1].toString() == "Ljava/util/List;") {
+                        "Unknown parameters of the toolbar button"
+                    }
                 }
                 addInstructions(
                     0,

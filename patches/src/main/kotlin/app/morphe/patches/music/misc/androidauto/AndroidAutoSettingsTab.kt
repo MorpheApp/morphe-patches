@@ -15,6 +15,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneMutable
 import app.morphe.patcher.util.getReference
@@ -107,8 +108,10 @@ private fun addSettingsTemplateSource(): String {
         findInstructionIndicesReversedOrThrow(methodCall(definingClass = contextField.type)).forEach { index ->
             val instruction = getInstruction(index)
             val call = instruction.getReference<MethodReference>()!!
-            check(call.name == "getString" || call.name == "getResources") {
-                "Unexpected CarContext call: $call"
+            if (validate) {
+                check(call.name == "getString" || call.name == "getResources") {
+                    "Unexpected CarContext call: $call"
+                }
             }
             val contextCall = ImmutableMethodReference(
                 CONTEXT_CLASS, call.name, call.parameterTypes, call.returnType,

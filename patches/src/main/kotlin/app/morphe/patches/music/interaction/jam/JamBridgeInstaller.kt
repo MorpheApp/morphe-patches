@@ -9,6 +9,7 @@ package app.morphe.patches.music.interaction.jam
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
@@ -419,8 +420,10 @@ private fun installQueueItemAccess(item: QueueItemAbi) {
             (name, accessor) ->
             nativeItem.addPatchInterface(metadataAccess, name, accessor)
         }
-        check(implementsType(nativeItem.type, menuPayload.type)) {
-            "Jam queue item ${nativeItem.type} cannot provide the resolved menu payload"
+        if (validate) {
+            check(implementsType(nativeItem.type, menuPayload.type)) {
+                "Jam queue item ${nativeItem.type} cannot provide the resolved menu payload"
+            }
         }
         nativeItem.addPatchInterface(ITEM_ACCESS, "patch_jamArtwork", item.artwork)
         nativeItem.addPatchInterface(

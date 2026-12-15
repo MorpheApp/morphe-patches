@@ -15,6 +15,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.p0Register
@@ -96,7 +97,9 @@ internal fun enableDebuggingPatch(
             // Parameter types can be CharSequence objects that are not Strings.
             val types = parameterTypes.map { it.toString() }
             val longIndex = types.indexOf("J")
-            check(longIndex >= 0) { "Method has no long parameter: $this" }
+            if (validate) {
+                check(longIndex >= 0) { "Method has no long parameter: $this" }
+            }
 
             return p0Register +
                     (if (AccessFlags.STATIC.isSet(accessFlags)) 0 else 1) +

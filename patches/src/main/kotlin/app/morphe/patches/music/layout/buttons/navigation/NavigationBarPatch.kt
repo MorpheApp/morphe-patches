@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -452,7 +453,9 @@ val navigationBarPatch = patch(
                     MethodUtil.isConstructor(method)
                 }.parameterTypes.map { type -> type.toString() }
                 val optionalIndex = parameterTypes.indexOf(optionalField.type)
-                check(optionalIndex > 0) { "Unknown parameters of the top bar button" }
+                if (validate) {
+                    check(optionalIndex > 0) { "Unknown parameters of the top bar button" }
+                }
                 val rendererType = parameterTypes[optionalIndex - 1]
                 val rendererField = classDef.fields.single { field -> field.type == rendererType }
 

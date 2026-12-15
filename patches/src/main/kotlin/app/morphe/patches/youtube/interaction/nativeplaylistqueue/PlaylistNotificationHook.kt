@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.Match
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
@@ -85,9 +86,11 @@ internal fun installPlaylistNotification(
         videoId = service.instructionMatches[4].methodReference
     }
     val navigatorType = service.originalClassDef.type
-    check(playerFields.first().definingClass == navigatorType &&
-            playerFields.zipWithNext().all { (parent, child) -> parent.type == child.definingClass }) {
-        "Native playlist queue: current player must belong to the playback service"
+    if (validate) {
+        check(playerFields.first().definingClass == navigatorType &&
+                playerFields.zipWithNext().all { (parent, child) -> parent.type == child.definingClass }) {
+            "Native playlist queue: current player must belong to the playback service"
+        }
     }
 
     val playbackType = installNativeQueueEngine(navigatorType, enumType)

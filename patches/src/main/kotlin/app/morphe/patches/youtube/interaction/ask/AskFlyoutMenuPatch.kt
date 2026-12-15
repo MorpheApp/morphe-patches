@@ -20,6 +20,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -474,8 +475,10 @@ private fun findPopupMenu(
 ): PopupMenu {
     val createRowMatch = PopupMenuCreateRowFingerprint.match(popupClass)
     val createRowMethod = createRowMatch.method
-    check(createRowMethod.parameterTypes.first().toString() == menuItemClass) {
-        "Unexpected popup row creation method: $createRowMethod"
+    if (validate) {
+        check(createRowMethod.parameterTypes.first().toString() == menuItemClass) {
+            "Unexpected popup row creation method: $createRowMethod"
+        }
     }
     // The popup creates the tap handler of each row with the row.
     val rowTapMethod = Fingerprint(
