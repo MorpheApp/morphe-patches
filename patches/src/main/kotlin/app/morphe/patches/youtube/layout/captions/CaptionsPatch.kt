@@ -150,8 +150,9 @@ internal fun MutableMethod.replaceInstructionsAtControlFlowLabel(
     count: Int,
     smaliInstructions: String,
 ) {
-    val first = getInstruction(index)
+    val sizeBefore = instructions.size
     addInstructionsAtControlFlowLabel(index, smaliInstructions)
-    // The replaced instructions are now after the new code.
-    removeInstructions(instructions.indexOfFirst { it === first }, count)
+    // The replaced instructions are now after the new code. Found by count and not by identity:
+    // when the method needs more registers for the temporary registers, every instruction is replaced.
+    removeInstructions(index + instructions.size - sizeBefore, count)
 }
