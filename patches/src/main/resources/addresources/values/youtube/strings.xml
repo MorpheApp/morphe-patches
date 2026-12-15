@@ -1076,13 +1076,20 @@ A transcript must be available. SRT and WebVTT use its available timestamps; exp
     <!-- layout.dearrow.deArrowPatch -->
     <string name="morphe_dearrow_about_summary">"DeArrow replaces clickbait titles and thumbnails with crowdsourced ones that are more accurate and less sensational. Titles are written and voted on by the community, and thumbnails are frames taken from the video
 
-Videos are requested by a short prefix of the hashed video ID, so the server cannot tell exactly which video you are looking at. If a video has no DeArrow thumbnail, the original or a still capture is shown"</string>
+If a video has no DeArrow thumbnail, the original or a still capture is shown"</string>
     <string name="morphe_dearrow_account_connection_failure">Account details are temporarily not available</string>
     <string name="morphe_dearrow_account_thumbnails_summary">Tap here to view your thumbnails</string>
     <string name="morphe_dearrow_account_thumbnails">You\'ve submitted &lt;b>%s&lt;/b> thumbnails</string>
     <string name="morphe_dearrow_account_titles_summary">Tap here to view your titles</string>
     <string name="morphe_dearrow_account_titles">You\'ve submitted &lt;b>%s&lt;/b> titles</string>
     <string name="morphe_dearrow_account_username_change">Tap here to change your username. The username is the same as on SponsorBlock</string>
+    <string name="morphe_dearrow_anonymize_title">Anonymize DeArrow usage</string>
+    <string name="morphe_dearrow_anonymize_summary">Requests include other videos, so the DeArrow server cannot tell which video you are viewing. Titles and thumbnails may load slower</string>
+    <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow is already private. It does not use tracking, cookies or accounts to fetch titles and thumbnails.
+
+With this setting on, each request also asks for many other videos, so the request itself does not reveal which video you are viewing.
+
+Each response then holds more data, so titles and thumbnails may load slower."</string>
     <string name="morphe_dearrow_api_url_title">API endpoint</string>
     <string name="morphe_dearrow_api_url_summary">The URL of the DeArrow thumbnail cache endpoint</string>
     <string name="morphe_dearrow_casual_mode_title">Casual mode</string>
