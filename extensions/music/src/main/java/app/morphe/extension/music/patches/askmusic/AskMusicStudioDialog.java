@@ -47,6 +47,8 @@ import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.music.patches.SoundFxDialog;
+import app.morphe.extension.music.patches.SoundFxEngine;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Playlist;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Reply;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Session;
@@ -58,7 +60,7 @@ import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig.F
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.preference.AskMusicAiPreference;
-import app.morphe.extension.music.shared.ActivityResultFragment;
+import app.morphe.extension.shared.ActivityResultFragment;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
@@ -139,6 +141,20 @@ final class AskMusicStudioDialog {
         @Override
         public boolean isBusy() {
             return busy;
+        }
+
+        @Override
+        public void onUndoSoundFx() {
+            if (SoundFxEngine.undo()) {
+                Utils.showToastShort("Sound settings reverted");
+            } else {
+                Utils.showToastShort("Nothing to undo");
+            }
+        }
+
+        @Override
+        public void onOpenSoundStudio() {
+            SoundFxDialog.show(context);
         }
     };
 
@@ -820,6 +836,9 @@ final class AskMusicStudioDialog {
         }
         if (reply.lyrics() != null) {
             addCard(AskMusicCardViews.lyrics(context, reply.lyrics(), cardActions));
+        }
+        if (reply.soundCard() != null) {
+            addCard(AskMusicCardViews.soundCard(context, reply.soundCard(), cardActions));
         }
         List<Track> tracks = reply.playlist().tracks();
         if (AskMusicData.MODE_PLAYLIST.equals(reply.mode()) && !tracks.isEmpty()) {
