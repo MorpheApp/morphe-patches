@@ -34,7 +34,7 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/CaptionsInPipPatch;"
 
 internal val captionsInPipPatch = patch(
-    description = "Adds an option to show captions in picture-in-picture mode.",
+    description = "Adds options to show captions in picture-in-picture mode and in the miniplayer.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -45,9 +45,6 @@ internal val captionsInPipPatch = patch(
     execute {
         settingsMenuCaptionGroup.add(
             SwitchPreference("morphe_captions_in_pip")
-        )
-        settingsMenuCaptionGroup.add(
-            SwitchPreference("morphe_captions_in_miniplayer")
         )
 
         val overlayNameMethodName = CaptionsOverlayNameFingerprint.originalMethod.name
@@ -124,6 +121,9 @@ internal val captionsInPipPatch = patch(
         if (!is_21_41_or_greater) {
             // 21.28+ also uses the player type to remove the captions overlay from the miniplayer.
             if (is_21_28_or_greater) {
+                settingsMenuCaptionGroup.add(
+                    SwitchPreference("morphe_captions_in_miniplayer")
+                )
                 installMiniplayerCaptionHooks()
             }
 

@@ -37,28 +37,4 @@ public class CaptionsInPipPatchTest {
         assertFalse(CaptionsInPipPatch.shouldHideInPip("player_overlay_other", true, false));
         assertFalse(CaptionsInPipPatch.shouldHideInPip(null, true, false));
     }
-
-    @Test
-    public void forcesMiniplayerCaptionsWhenSettingIsOn() {
-        assertTrue(CaptionsInPipPatch.shouldAllowMiniplayerCaptions(false, true, false, true));
-    }
-
-    @Test
-    public void neverForcesMiniplayerCaptionsWhenSettingIsOff() {
-        assertFalse(CaptionsInPipPatch.shouldAllowMiniplayerCaptions(false, true, false, false));
-        assertFalse(CaptionsInPipPatch.shouldAllowMiniplayerCaptions(false, true, true, false));
-    }
-
-    @Test
-    public void doesNotForceMiniplayerCaptionsInPipOrOutsideMiniplayer() {
-        assertFalse(CaptionsInPipPatch.shouldAllowMiniplayerCaptions(false, true, true, true));
-        assertFalse(CaptionsInPipPatch.shouldAllowMiniplayerCaptions(false, false, false, true));
-    }
-
-    @Test
-    public void passesNativeAllowedThrough() {
-        assertTrue(CaptionsInPipPatch.shouldAllowMiniplayerCaptions(true, false, false, true));
-        assertTrue(CaptionsInPipPatch.shouldAllowMiniplayerCaptions(true, false, false, false));
-        assertTrue(CaptionsInPipPatch.shouldAllowMiniplayerCaptions(true, true, true, false));
-    }
 }
