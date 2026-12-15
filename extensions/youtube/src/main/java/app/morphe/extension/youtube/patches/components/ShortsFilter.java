@@ -839,7 +839,7 @@ public final class ShortsFilter extends Filter {
      * Injection point.
      *
      * @param originalValue If the layout manager of the Shorts pager can scroll vertically.
-     * @return If a touch can drag or fling the Shorts pager vertically.
+     * @return If a touch or a mouse wheel can scroll the Shorts pager vertically.
      */
     public static boolean allowVerticalSwiping(boolean originalValue) {
         return originalValue && !Settings.DISABLE_SHORTS_VERTICAL_SWIPING.get();

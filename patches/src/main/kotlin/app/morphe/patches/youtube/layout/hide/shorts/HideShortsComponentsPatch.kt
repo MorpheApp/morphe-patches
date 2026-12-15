@@ -401,11 +401,12 @@ val hideShortsComponentsPatch = patch(
 
         // region Disable vertical swiping.
 
-        // Only touches see a pager that cannot scroll vertically. Scrolls that the app starts,
+        // Only touches and mouse wheels see a pager that cannot scroll vertically. Scrolls that the app starts,
         // such as autoplay going to the next Short, check the layout manager as well and still work.
         arrayOf(
             RecyclerViewOnInterceptTouchEventFingerprint,
-            RecyclerViewOnTouchEventFingerprint
+            RecyclerViewOnTouchEventFingerprint,
+            RecyclerViewOnGenericMotionEventFingerprint
         ).forEach { fingerprint ->
             fingerprint.method.apply {
                 val recyclerViewRegister = getInstruction<TwoRegisterInstruction>(
