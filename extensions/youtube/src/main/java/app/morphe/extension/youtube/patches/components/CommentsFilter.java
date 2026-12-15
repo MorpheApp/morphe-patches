@@ -329,6 +329,12 @@ public class CommentsFilter extends Filter {
         }
 
         if (matchedGroup == comments) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)
+                    && Utils.startsWith(path, VIDEO_METADATA_CAROUSEL_PATH)
+                    && (Settings.HIDE_COMMENTS_PREVIEW_COMMENT.get()
+                    || Settings.HIDE_COMMENTS_PREVIEW_COMMENT_CARDS.get())) {
+                return true;
+            }
             if (Utils.startsWith(path, VIDEO_LOCKUP_WITH_ATTACHMENT_PATH)) {
                 return Settings.HIDE_COMMENTS_SECTION_IN_HOME_FEED.get();
             }
