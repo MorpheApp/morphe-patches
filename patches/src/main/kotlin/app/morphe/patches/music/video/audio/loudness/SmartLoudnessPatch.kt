@@ -9,6 +9,7 @@ package app.morphe.patches.music.video.audio.loudness
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -17,6 +18,7 @@ import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playermenu.addPlayerMenuItem
 import app.morphe.patches.music.misc.playermenu.playerMenuItemPatch
 import app.morphe.patches.music.misc.playservice.is_9_20_or_greater
+import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -31,12 +33,42 @@ private const val MENU_EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/SmartLoudnessMenuPatch;"
 private const val SOUND_FX_EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/SoundFxEngine;"
+private const val SOUND_STUDIO_BUTTON_VIEW_TAG =
+    "app.morphe.extension.music.patches.SoundStudioPlayerButton"
 private const val PLAYER_ACCESS_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/SmartLoudnessPatch$PlayerAccess;"
 private const val RENDERER_ACCESS_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/SmartLoudnessPatch$RendererAccess;"
 private const val SINK_DELEGATE_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/SmartLoudnessPatch$SinkDelegate;"
+
+private val soundStudioButtonResourcePatch = patch(
+    description = "Adds the Sound Studio button between Cast and More in the player top bar."
+) {
+    dependsOn(versionCheckPatch)
+
+    execute {
+        val playerLayouts = mutableListOf("res/layout/watch_while_layout.xml")
+        if (is_9_39_or_greater) {
+            playerLayouts += "res/layout/watch_while_layout_player.xml"
+        }
+
+        playerLayouts.forEach { playerLayout ->
+            resourceXml(playerLayout).use { layout ->
+                val castButton = layout.elementByAttribute("android:id", "@id/cast_button_container")
+                val topBar = castButton.parent!!
+
+                topBar.insertChild(castButton.index + 1, SOUND_STUDIO_BUTTON_VIEW_TAG) {
+                    setAttribute("android:id", "@+id/morphe_sound_studio_player_button")
+                    setAttribute("android:layout_width", "@dimen/remix_generic_button_size")
+                    setAttribute("android:layout_height", "@dimen/remix_generic_button_size")
+                    setAttribute("android:scaleType", "center")
+                    setAttribute("style", "@style/MusicPlayerButton")
+                }
+            }
+        }
+    }
+}
 
 @Suppress("unused")
 val smartLoudnessPatch = patch(
@@ -49,14 +81,16 @@ val smartLoudnessPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         versionCheckPatch,
-        playerMenuItemPatch
+        playerMenuItemPatch,
+        soundStudioButtonResourcePatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_smart_loudness", summary = true)
+            SwitchPreference("morphe_music_smart_loudness", summary = true),
+            SwitchPreference("morphe_music_show_sound_studio_player_button", summary = true)
         )
 
         addPlayerMenuItem(MENU_EXTENSION_CLASS, "SmartLoudness")
@@ -168,7 +202,6 @@ val smartLoudnessPatch = patch(
             )
 
             val sinkRegister = outputRead.getInstruction<TwoRegisterInstruction>().registerB
-            // Overwritten by the instruction the code goes before.
             val freeRegister = outputRead.getInstruction<TwoRegisterInstruction>().registerA
             it.method.addInstructionsAtControlFlowLabel(
                 outputRead.index,
