@@ -256,9 +256,10 @@ public final class RestoreOriginalTitlesPatch {
      * @param span      The span that the text had.
      * @param component Name of the element of the text, or null if not known.
      * @param text      The text that RenderNext gave to the text hook.
+     * @param loading   If the title is loading, so the loading text is drawn in place of the text.
      */
     private record RenderNextTextSpan(LithoRelayoutPatch.RelayoutSpan span, @Nullable String component,
-                                      CharSequence text) implements LithoRelayoutPatch.RelayoutSpan {
+                                      CharSequence text, boolean loading) implements LithoRelayoutPatch.RelayoutSpan {
         @Override
         public boolean isOutdated() {
             return span.isOutdated();
@@ -273,6 +274,12 @@ public final class RestoreOriginalTitlesPatch {
         public boolean allowsEllipsizedReplacement() {
             // Titles are cut with an ellipsis by Litho, so showing them cut is better than the title they replace.
             return true;
+        }
+
+        @Nullable
+        @Override
+        public CharSequence getPlaceholderText() {
+            return loading ? LOADING_TITLE.toString() : null;
         }
 
         @Nullable
@@ -908,14 +915,16 @@ public final class RestoreOriginalTitlesPatch {
      * @return The text of {@link #restoreText(String, CharSequence)}, with the spans of a text that is laid out again
      *         replaced with {@link RenderNextTextSpan}, as RenderNext does not lay out its texts again.
      *         RenderNext can't lay out the title in the bounds of the loading text, which is shorter,
-     *         so the text is shown instead of the loading text until the title is found.
+     *         so the text is laid out instead of the loading text, and the loading text is drawn
+     *         in its bounds until the title is found.
      */
     private static CharSequence renderNextText(@Nullable String component, CharSequence text) {
         CharSequence restored = restoreText(component, text);
         if (!(restored instanceof Spannable spannable)) {
             return restored;
         }
-        if (TextUtils.equals(restored, LOADING_TITLE.toString())) {
+        final boolean loading = TextUtils.equals(restored, LOADING_TITLE.toString());
+        if (loading) {
             final int markerStart = findTitleMarker(text);
             SpannableString shownText = new SpannableString(markerStart < 0 ? text : text.subSequence(0, markerStart));
             for (LithoRelayoutPatch.RelayoutSpan span : spannable.getSpans(
@@ -935,7 +944,7 @@ public final class RestoreOriginalTitlesPatch {
             final int end = spannable.getSpanEnd(span);
             final int flags = spannable.getSpanFlags(span);
             spannable.removeSpan(span);
-            spannable.setSpan(new RenderNextTextSpan(span, component, text), start, end, flags);
+            spannable.setSpan(new RenderNextTextSpan(span, component, text, loading), start, end, flags);
         }
         return restored;
     }

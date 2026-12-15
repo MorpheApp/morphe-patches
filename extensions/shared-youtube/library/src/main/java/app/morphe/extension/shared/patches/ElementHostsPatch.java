@@ -241,6 +241,13 @@ public final class ElementHostsPatch {
             Collections.synchronizedMap(new WeakHashMap<>());
 
     /**
+     * Layouts of the placeholders drawn by RenderNext text paint units -> layout of the text
+     * that RenderNext laid out, see {@link #createPlaceholderLayout(Layout, CharSequence)}.
+     * Placeholders are created on the layout threads of RenderNext.
+     */
+    private static final Map<Layout, Layout> placeholderLayouts = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
      * Injection point.
      * The element that a RenderNext node tree processor draws from now on.
      */
@@ -693,21 +700,67 @@ public final class ElementHostsPatch {
      */
     public static boolean replaceText(View view, Object unit, Layout layout, CharSequence newText,
                                       boolean allowEllipsized) {
-        final int lineCount = layout.getLineCount();
-        Layout newLayout = StaticLayout.Builder.obtain(newText, 0, newText.length(), layout.getPaint(), layout.getWidth())
-                .setAlignment(layout.getAlignment())
-                .setLineSpacing(layout.getSpacingAdd(), layout.getSpacingMultiplier())
-                .setIncludePad(layout.getTopPadding() != 0 || layout.getBottomPadding() != 0)
-                .setEllipsize(TextUtils.TruncateAt.END)
-                .setMaxLines(lineCount)
-                .build();
-        if ((!allowEllipsized && isEllipsized(newLayout) && !isEllipsized(layout))
+        // A placeholder is replaced in the bounds of the text it's drawn in place of.
+        Layout laidOutLayout = placeholderLayouts.getOrDefault(layout, layout);
+        Layout newLayout = buildLayout(newText, laidOutLayout);
+        if ((!allowEllipsized && isEllipsized(newLayout) && !isEllipsized(laidOutLayout))
                 || getTextLayout(unit) != layout) {
             return false;
         }
         setTextLayout(unit, newLayout);
         view.invalidate();
         return true;
+    }
+
+    /**
+     * @return A layout of a placeholder drawn by a RenderNext text paint unit in place of the text of the layout,
+     *         in the same width and number of lines. The text is drawn again with
+     *         {@link #restorePlaceholderText(View, Object, Layout)}, and a text that replaces the placeholder
+     *         with {@link #replaceText(View, Object, Layout, CharSequence, boolean)} is laid out in the bounds of the text.
+     */
+    public static Layout createPlaceholderLayout(Layout layout, CharSequence placeholder) {
+        Layout placeholderLayout = buildLayout(placeholder, layout);
+        placeholderLayouts.put(placeholderLayout, layout);
+        return placeholderLayout;
+    }
+
+    /**
+     * @return If the layout is a placeholder, see {@link #createPlaceholderLayout(Layout, CharSequence)}.
+     */
+    public static boolean isPlaceholderLayout(Layout layout) {
+        return placeholderLayouts.containsKey(layout);
+    }
+
+    /**
+     * Draws again the text of a RenderNext text paint unit in place of its placeholder,
+     * see {@link #createPlaceholderLayout(Layout, CharSequence)}. Must be called on the main thread.
+     *
+     * @param view   The view that draws the paint unit, which is invalidated.
+     * @param layout The current layout of the paint unit, see {@link #getTextLayout(Object)}.
+     * @return If the layout was a placeholder, and the text is drawn again.
+     */
+    public static boolean restorePlaceholderText(View view, Object unit, Layout layout) {
+        Layout laidOutLayout = placeholderLayouts.get(layout);
+        if (laidOutLayout == null || getTextLayout(unit) != layout) {
+            return false;
+        }
+        setTextLayout(unit, laidOutLayout);
+        view.invalidate();
+        return true;
+    }
+
+    /**
+     * @return A layout of the text with the same paint, width and number of lines as the layout,
+     *         cut with an ellipsis if the text does not fit.
+     */
+    private static Layout buildLayout(CharSequence text, Layout layout) {
+        return StaticLayout.Builder.obtain(text, 0, text.length(), layout.getPaint(), layout.getWidth())
+                .setAlignment(layout.getAlignment())
+                .setLineSpacing(layout.getSpacingAdd(), layout.getSpacingMultiplier())
+                .setIncludePad(layout.getTopPadding() != 0 || layout.getBottomPadding() != 0)
+                .setEllipsize(TextUtils.TruncateAt.END)
+                .setMaxLines(layout.getLineCount())
+                .build();
     }
 
     private static boolean isEllipsized(Layout layout) {

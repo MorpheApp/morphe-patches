@@ -20,8 +20,10 @@ import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.TextPaintUnitSetLayoutFingerprint
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_13_or_greater
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.video.videoid.hookBackgroundPlayVideoId
 import app.morphe.patches.youtube.video.videoid.hookVideoId
@@ -33,6 +35,9 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/originaltitles/RestoreOriginalTitlesPatch;"
+
+private const val EXTENSION_RELAYOUT_CLASS =
+    "Lapp/morphe/extension/shared/patches/LithoRelayoutPatch;"
 
 internal val videoTitlesHookPatch = patch(
     description = "Hooks the video titles, video descriptions and channel descriptions.",
@@ -54,6 +59,22 @@ internal val videoTitlesHookPatch = patch(
         hookElement("$EXTENSION_CLASS->restoreOriginalTitle")
         hookLithoSpannableString(EXTENSION_CLASS)
         hookRenderNextSpannableString(EXTENSION_CLASS)
+
+        // RenderNext lays out a title that is loading with the text it replaces, as the loading text is shorter,
+        // and the loading text is drawn in the bounds of the text. The text hook of RenderNext is used from 21.13.
+        if (is_21_13_or_greater) {
+            TextPaintUnitSetLayoutFingerprint.method.apply {
+                // The layout is the last parameter.
+                val layoutRegister = implementation!!.registerCount - 1
+                addInstructions(
+                    0,
+                    """
+                        invoke-static/range { v$layoutRegister .. v$layoutRegister }, $EXTENSION_RELAYOUT_CLASS->onRenderNextTextLayoutSet(Landroid/text/Layout;)Landroid/text/Layout;
+                        move-result-object v$layoutRegister
+                    """
+                )
+            }
+        }
 
         // The original description is fetched when the video is opened,
         // and replaced when the description panel is opened.
