@@ -36,6 +36,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -108,6 +109,7 @@ public class CommentsFilter extends Filter {
     private final ByteArrayFilterGroupList commentComposerButtonsGroupList = new ByteArrayFilterGroupList();
     private final StringFilterGroup comments;
     private final StringFilterGroup commentsFilterBar;
+    private final StringFilterGroup commentThreads;
     private final StringFilterGroup dislikeButton;
     private final StringFilterGroup emojiButton;
     private final StringFilterGroup gifsAndImages;
@@ -176,6 +178,11 @@ public class CommentsFilter extends Filter {
         commentsFilterBar = new StringFilterGroup(
                 Settings.HIDE_FILTER_BAR_IN_COMMENTS,
                 CHIP_BAR_PATH_PREFIX
+        );
+
+        commentThreads = new StringFilterGroup(
+                null,
+                COMMENT_THREAD_PATH
         );
 
         var communityGuidelines = new StringFilterGroup(
@@ -272,6 +279,7 @@ public class CommentsFilter extends Filter {
                 commentsByMembers,
                 commentsContexts,
                 commentsFilterBar,
+                commentThreads,
                 communityGuidelines,
                 createAShortButton,
                 dislikeButton,
@@ -329,6 +337,14 @@ public class CommentsFilter extends Filter {
 
         if (matchedGroup == commentsFilterBar) {
             return Settings.HIDE_FILTER_BAR_IN_COMMENTS.get() && PlayerType.getCurrent().isMaximizedOrFullscreen();
+        }
+
+        if (matchedGroup == commentThreads) {
+            return ElementHostsPatch.isRenderNextContext(contextInterface)
+                    && (Settings.HIDE_COMMENTS_DISLIKE_BUTTON.get()
+                    || Settings.HIDE_COMMENTS_GIFS_AND_IMAGES.get()
+                    || Settings.HIDE_COMMENTS_MENU_BUTTON.get()
+                    || Settings.HIDE_COMMENTS_TRANSLATE_BUTTON.get());
         }
 
         if (matchedGroup == dislikeButton) {
