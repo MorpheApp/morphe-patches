@@ -334,7 +334,10 @@ public final class FeedThumbnailScrubPatch {
             return;
         }
         if (FeedVideoCardsPatch.isPlaylistCard(rootHost)) {
-            FeedVideoActionsPatch.onScrubHostInvalidated();
+            // A card that plays in the feed hides its duration, so it looks like a mix or a playlist too.
+            if (!activeVideoId.equals(FeedVideoCardsPatch.findVideoIdByDescription(rootHost, true))) {
+                FeedVideoActionsPatch.onScrubHostInvalidated();
+            }
             return;
         }
         String shownVideoId = videoId != null
@@ -838,6 +841,7 @@ public final class FeedThumbnailScrubPatch {
         if (hasClippedThumbnailImage(cardHost, cardHost, thumbInCard, tolerance, new Rect())) {
             return true;
         }
+        // The item of the list around the card can clip the corners of a thumbnail at the top of the card.
         if (thumbInCard.left <= tolerance
                 && cardHost.getWidth() - thumbInCard.right <= tolerance
                 && thumbInCard.top <= tolerance) {
@@ -863,10 +867,7 @@ public final class FeedThumbnailScrubPatch {
         }
         final int viewLeft = rect.left;
         final int viewTop = rect.top;
-        final boolean coversThumbnail = Math.abs(viewLeft - thumbInCard.left) <= tolerance
-                && Math.abs(viewTop - thumbInCard.top) <= tolerance
-                && Math.abs(rect.right - thumbInCard.right) <= tolerance
-                && rect.bottom >= thumbInCard.bottom - tolerance;
+        final boolean coversThumbnail = ElementHostsPatch.coversBounds(rect, thumbInCard, tolerance);
         if (view instanceof ImageView && view.getClipToOutline() && coversThumbnail) {
             return true;
         }

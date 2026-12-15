@@ -862,13 +862,27 @@ public final class ElementHostsPatch {
     }
 
     /**
-     * @return If a layer of a RenderNext view clips to its outline over the bounds, within the tolerance,
+     * @return If a layer of a RenderNext view clips to its outline and covers the bounds,
      *         such as the rounded corners of a thumbnail or a card.
      */
-    public static boolean hasClippedLayer(@Nullable View view, Rect bounds, int tolerance) {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
-                && view instanceof PaintUnitsInterface paintUnits
-                && hasClippedLayer(paintUnits, view, bounds, tolerance);
+    public static boolean hasClippedLayer(View view, Rect bounds, int tolerance) {
+        boolean[] found = {false};
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && view instanceof PaintUnitsInterface paintUnits) {
+            forEachLayer(paintUnits, (layer, renderNode) -> found[0] |= renderNode.getClipToOutline()
+                    && coversBounds(getBounds(view, layer), bounds, tolerance));
+        }
+        return found[0];
+    }
+
+    /**
+     * @return If the outer bounds have the same left, top and right edges as the bounds, within the tolerance,
+     *         and end at their bottom or below it, such as a card with a thumbnail at its top.
+     */
+    public static boolean coversBounds(Rect outer, Rect bounds, int tolerance) {
+        return Math.abs(outer.left - bounds.left) <= tolerance
+                && Math.abs(outer.top - bounds.top) <= tolerance
+                && Math.abs(outer.right - bounds.right) <= tolerance
+                && outer.bottom >= bounds.bottom - tolerance;
     }
 
     /**
@@ -940,31 +954,6 @@ public final class ElementHostsPatch {
                 forEachLayer(layer, action);
             }
         }
-    }
-
-    @RequiresApi(Build.VERSION_CODES.Q)
-    private static boolean hasClippedLayer(PaintUnitsInterface paintUnits, View view, Rect bounds, int tolerance) {
-        List<?> units = getPaintUnits(paintUnits);
-        if (units == null) {
-            return false;
-        }
-        for (Object unit : units) {
-            if (unit instanceof PaintUnitLayerInterface layer
-                    && layer.patch_getRenderNode() instanceof RenderNode renderNode
-                    && renderNode.getClipToOutline()) {
-                Rect layerBounds = getBounds(view, unit);
-                if (Math.abs(layerBounds.left - bounds.left) <= tolerance
-                        && Math.abs(layerBounds.top - bounds.top) <= tolerance
-                        && Math.abs(layerBounds.right - bounds.right) <= tolerance
-                        && layerBounds.bottom >= bounds.bottom - tolerance) {
-                    return true;
-                }
-            }
-            if (unit instanceof PaintUnitsInterface layer && hasClippedLayer(layer, view, bounds, tolerance)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static boolean isDrawnBy(PaintUnitsInterface paintUnits, Object unit) {
