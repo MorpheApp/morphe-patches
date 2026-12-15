@@ -10,10 +10,6 @@
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.methodCall
-import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -586,18 +582,7 @@ internal val stableCaptionBlocksPatch = patch(
 
 /** Only the drag sample is posted to an executor. The other call builds cue ranges. */
 private fun hookScrubPreview(sampler: MethodReference) {
-    val preview = Fingerprint(
-        name = "run",
-        returnType = "V",
-        filters = listOf(
-            methodCall(smali = sampler.toString(), opcode = Opcode.INVOKE_VIRTUAL),
-            opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-            opcode(Opcode.NEW_INSTANCE, location = MatchAfterWithin(3)),
-            methodCall(name = "<init>", opcode = Opcode.INVOKE_DIRECT, location = MatchAfterWithin(3)),
-            methodCall("Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V",
-                location = MatchAfterWithin(5)),
-        ),
-    ).matchAll(1..1).single()
+    val preview = getCaptionScrubPreviewFingerprint(sampler)
     val steps = preview.instructionMatches
     val sample = steps[0].instruction.registersUsed
     // The host can wrap the Runnable before execution. Verify the input at its constructor.
@@ -797,28 +782,11 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
 
     // Watch caches per-window vertical positions. Match that override separately from the
     // single-visible-cue rewrite. Experiment reads can live in unrelated configuration classes.
-    val placement = watchOverride(nativePlacement, Fingerprint(
-        name = nativePlacement.name,
-        returnType = "V",
-        parameters = nativePlacement.parameterTypes.map(CharSequence::toString),
-        filters = listOf(
-            methodCall("Landroid/util/SparseArray;->get(I)Ljava/lang/Object;"),
-            methodCall("$SUBTITLE_WINDOW_VIEW_CLASS->layout(IIII)V"),
-        ),
-    ))
-    val rewrite = watchOverride(basePresenter, Fingerprint(
-        name = basePresenter.name,
-        returnType = "V",
-        parameters = listOf("Ljava/util/List;"),
-        filters = listOf(
-            methodCall("Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"),
-            opcode(Opcode.ADD_INT_LIT8),
-            opcode(Opcode.IF_GT),
-            newInstance(nativePlacement.parameterTypes[1].toString()),
-            methodCall(name = basePresenter.name, parameters = listOf("Ljava/util/List;"),
-                opcode = Opcode.INVOKE_SUPER),
-        ),
-    ))
+    val placement = watchOverride(nativePlacement, getWatchCaptionPlacementFingerprint(nativePlacement))
+    val rewrite = watchOverride(
+        basePresenter,
+        getWatchCaptionRewriteFingerprint(basePresenter, nativePlacement.parameterTypes[1].toString())
+    )
     placement.addInstructions(0, """
         invoke-static/range { p2 .. p2 }, $EXTENSION_POSITION_CLASS->preservePublisherAnchor(Ljava/lang/Object;)Z
         move-result v0

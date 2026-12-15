@@ -19,7 +19,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -238,16 +237,7 @@ internal fun installNativeCaptionFormatting() {
     mutableClassDefBy(alternateType).apply {
         // This presenter overrides the setter without delegating to SubtitleWindowView.
         val base = CaptionWindowFontSizeFingerprint.method
-        val alternate = Fingerprint(
-            definingClass = alternateType,
-            name = base.name,
-            parameters = listOf("F"),
-            returnType = "V",
-            filters = listOf(
-                methodCall(smali = "Ljava/lang/Math;->abs(F)F"),
-                fieldAccess(definingClass = "this", opcode = Opcode.IPUT, type = "F"),
-            ),
-        ).method
+        val alternate = getAlternateCaptionWindowFontSizeFingerprint(alternateType, base.name).method
         check(alternate.implementation!!.instructions.none {
             (it as? ReferenceInstruction)?.reference == base
         }) { "Alternate caption font setter delegates to the already scaled base setter" }
@@ -330,7 +320,6 @@ internal fun installNativeCaptionFormatting() {
 }
 
 private const val CAPTION_BASE_STYLE_CLASS = "Lapp/morphe/extension/youtube/patches/captions/CaptionBaseStyle;"
-private const val PLATFORM_CAPTION_STYLE = "Landroid/view/accessibility/CaptioningManager\$CaptionStyle;"
 
 /**
  * Keep Android appearance out of the caption style adapter, its scale source and its listener.
@@ -338,21 +327,7 @@ private const val PLATFORM_CAPTION_STYLE = "Landroid/view/accessibility/Captioni
  */
 private fun hookIndependentCaptionDefaults() {
     val styleFields = setOf("foregroundColor", "backgroundColor", "windowColor", "edgeType", "edgeColor")
-    val manager = "Landroid/view/accessibility/CaptioningManager;"
-    val typeface = "$PLATFORM_CAPTION_STYLE->getTypeface()Landroid/graphics/Typeface;"
-    // A native font resolver takes the same style that the system-style adapter constructs.
-    val resolver = Fingerprint(
-        returnType = "Landroid/graphics/Typeface;",
-        parameters = listOf("Landroid/content/Context;", "L"),
-        filters = listOf(methodCall(typeface)),
-    ).matchAll().single().method
-    val style = resolver.parameterTypes[1].toString()
-    val adapter = Fingerprint(
-        definingClass = style,
-        name = "<init>",
-        filters = listOf(fieldAccess(smali = "$PLATFORM_CAPTION_STYLE->foregroundColor:I")),
-    ).method
-    adapter.apply {
+    CaptionStyleAdapterFingerprint.method.apply {
         styleFields.forEach { field ->
             findInstructionIndicesReversedOrThrow(
                 fieldAccess(definingClass = PLATFORM_CAPTION_STYLE, name = field, opcode = Opcode.IGET)
@@ -367,25 +342,15 @@ private fun hookIndependentCaptionDefaults() {
             "hasBackgroundColor()Z",
         )
     }
-    resolver.replaceCalls(typeface, "typeface()Landroid/graphics/Typeface;")
+    CaptionTypefaceResolverFingerprint.method.replaceCalls(
+        PLATFORM_CAPTION_TYPEFACE_METHOD,
+        "typeface()Landroid/graphics/Typeface;"
+    )
 
-    val provider = Fingerprint(
-        returnType = style,
-        parameters = emptyList(),
-        filters = listOf(methodCall("$manager->getUserStyle()$PLATFORM_CAPTION_STYLE")),
-    ).classDef.type
-    val scale = "$manager->getFontScale()F"
-    Fingerprint(
-        definingClass = provider,
-        returnType = "F",
-        filters = listOf(methodCall(scale)),
-    ).method.replaceCalls(scale, "fontScale()F")
+    CaptionFontScaleFingerprint.method.replaceCalls(PLATFORM_CAPTION_FONT_SCALE_METHOD, "fontScale()F")
 
-    Fingerprint(
-        name = "onFontScaleChanged",
-        parameters = listOf("F"),
-        superclass = "Landroid/view/accessibility/CaptioningManager\$CaptioningChangeListener;",
-        filters = listOf(methodCall(definingClass = provider, parameters = listOf("F"), returnType = "V")),
+    getCaptionFontScaleChangedFingerprint(
+        CaptionStyleProviderFingerprint.originalClassDef.type
     ).method.addInstructions(0, """
         invoke-static {}, $CAPTION_BASE_STYLE_CLASS->fontScale()F
         move-result p1
@@ -687,22 +652,10 @@ private fun useLazyCaptionText() {
  * Replace the two copy-and-append expressions, leaving both native timestamp paths intact.
  */
 private fun shareStyledCaptionPrefixes(owner: String) {
-    val builder = "Landroid/text/SpannableStringBuilder;"
-    val text = "Ljava/lang/CharSequence;"
-    val copyAndAppend = listOf(
-        newInstance(builder),
-        methodCall("$builder-><init>($text)V", location = MatchAfterImmediately()),
-        methodCall("$builder->append($text)$builder", location = MatchAfterImmediately()),
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-    )
-    val append = Fingerprint(
-        definingClass = owner,
-        parameters = listOf(text, "I", "I"),
-        returnType = "V",
-        filters = copyAndAppend + copyAndAppend,
-    )
-    val sites = append.instructionMatches.chunked(copyAndAppend.size)
-    val writes = append.method.findInstructionIndicesReversedOrThrow(methodCall("$builder->append($text)$builder"))
+    val append = getStyledCaptionAppendFingerprint(owner)
+    // Both timestamp paths have the same instructions.
+    val sites = append.instructionMatches.chunked(append.instructionMatches.size / 2)
+    val writes = append.method.findInstructionIndicesReversedOrThrow(methodCall(SPANNABLE_BUILDER_APPEND_METHOD))
     check(writes.size == sites.size) { "Unexpected styled caption append path" }
     for ((create, copy, add) in sites.asReversed()) {
         val constructor = copy.instruction.registersUsed
@@ -710,7 +663,7 @@ private fun shareStyledCaptionPrefixes(owner: String) {
         check(create.getInstruction<OneRegisterInstruction>().registerA == constructor[0] &&
                 constructor[0] == call[0]) { "Styled caption append must copy the previous prefix" }
         append.method.replaceInstruction(create.index, "invoke-static { v${constructor[1]}, v${call[1]} }, " +
-                "$EXTENSION_CLASS->appendStyledCaption($text$text)$text")
+                "$EXTENSION_CLASS->appendStyledCaption(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;")
         append.method.removeInstruction(copy.index)
         append.method.removeInstruction(copy.index)
     }
@@ -746,27 +699,14 @@ private fun hookLegacyHtmlDecoders() {
 
 /** Qualify the branch between the row's existing paths. Never change the presenter's inset flags. */
 private fun hookLineContour() {
-    val contour = Fingerprint(
-        classFingerprint = CaptionRowLayoutFingerprint,
-        name = "onLayout",
-        parameters = listOf("Z", "I", "I", "I", "I"),
-        returnType = "V",
-        filters = listOf(
-            methodCall(smali = "Landroid/graphics/RectF;->set(FFFF)V"),
-            fieldAccess(definingClass = "this", type = "Z", opcode = Opcode.IGET_BOOLEAN),
-            opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
-            methodCall(definingClass = "Landroid/graphics/Path;", name = "addRoundRect"),
-            methodCall(definingClass = "Landroid/graphics/Path;", name = "addRect"),
-        ),
-    ).matchAll(1..1).single()
-    val (_, flag, jump, round, rect) = contour.instructionMatches
+    val (_, flag, jump, round, rect) = CaptionRowContourFingerprint.instructionMatches
     val read = flag.getInstruction<TwoRegisterInstruction>()
-    val branch = contour.method.getInstruction<BuilderInstruction21t>(jump.index)
+    val branch = CaptionRowContourFingerprint.method.getInstruction<BuilderInstruction21t>(jump.index)
     check(read.registerA != read.registerB && branch.registerA == read.registerA &&
             branch.target.location.index in (round.index + 1)..rect.index) {
         "Caption contour flag must select the rectangular path"
     }
-    contour.method.addInstructions(jump.index, """
+    CaptionRowContourFingerprint.method.addInstructions(jump.index, """
         invoke-static { v${read.registerB}, v${read.registerA} }, $EXTENSION_CLASS->roundedLine(Landroid/view/View;Z)Z
         move-result v${read.registerA}
     """)
