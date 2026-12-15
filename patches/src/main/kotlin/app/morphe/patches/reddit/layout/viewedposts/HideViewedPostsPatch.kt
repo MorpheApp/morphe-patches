@@ -53,6 +53,17 @@ val hideViewedPostsPatch = patch(
             "invoke-static { p1 }, $EXTENSION_CLASS->onPostsSeen(Ljava/util/List;)V"
         )
 
+        // Optional: older supported versions are not checked for this method.
+        SwitchSessionFingerprint.methodOrNull?.addInstructions(
+            0,
+            """
+                move-object/from16 v0, p1
+                invoke-interface { v0 }, Lcom/reddit/session/Session;->isIncognito()Z
+                move-result v0
+                invoke-static { v0 }, $EXTENSION_CLASS->onSessionChanged(Z)V
+            """
+        )
+
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
 }

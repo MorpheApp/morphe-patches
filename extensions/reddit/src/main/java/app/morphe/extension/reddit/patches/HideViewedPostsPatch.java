@@ -123,6 +123,8 @@ public final class HideViewedPostsPatch {
     @Nullable
     private static ViewedPostsDatabase database;
 
+    private static volatile boolean incognito;
+
     private HideViewedPostsPatch() {
     }
 
@@ -173,13 +175,20 @@ public final class HideViewedPostsPatch {
     }
 
     /**
+     * Injection point. Called when the active session changes.
+     */
+    public static void onSessionChanged(boolean isIncognito) {
+        incognito = isIncognito;
+    }
+
+    /**
      * Injection point. Called when the user opens a post.
      *
      * @param linkId Null if Reddit resumes the hooked coroutine.
      */
     public static void onPostOpened(@Nullable String linkId) {
         try {
-            if (linkId == null || Settings.HIDE_VIEWED_POSTS.get() == ViewedPosts.OFF) return;
+            if (incognito || linkId == null || Settings.HIDE_VIEWED_POSTS.get() == ViewedPosts.OFF) return;
 
             addViewed(List.of(getFullId(linkId)), true);
         } catch (Exception ex) {
@@ -194,7 +203,7 @@ public final class HideViewedPostsPatch {
      */
     public static void onPostsSeen(@Nullable List<String> linkIds) {
         try {
-            if (linkIds == null || Settings.HIDE_VIEWED_POSTS.get() != ViewedPosts.OPENED_OR_SEEN) return;
+            if (incognito || linkIds == null || Settings.HIDE_VIEWED_POSTS.get() != ViewedPosts.OPENED_OR_SEEN) return;
 
             List<String> postIds = new ArrayList<>(linkIds.size());
             for (String linkId : linkIds) {
