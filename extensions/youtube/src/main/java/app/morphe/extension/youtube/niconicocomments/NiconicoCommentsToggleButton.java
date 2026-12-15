@@ -73,6 +73,7 @@ public final class NiconicoCommentsToggleButton {
                         button, Settings.NICONICO_COMMENTS_SHOWN::get);
             }
             overlayButtonRef = new WeakReference<>(button);
+            updateButtonIcon();
         } catch (Exception ex) {
             Logger.printException(() -> "initializeButton failure", ex);
         }
@@ -86,6 +87,7 @@ public final class NiconicoCommentsToggleButton {
         ImageView overlayButton = overlayButtonRef.get();
         if (overlayButton != null) {
             overlayButton.setImageResource(icon);
+            PlayerOverlayButton.setToggleState(overlayButton, Settings.NICONICO_COMMENTS_SHOWN.get());
         }
     }
 

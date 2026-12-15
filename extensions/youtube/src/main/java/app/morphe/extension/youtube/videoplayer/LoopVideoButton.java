@@ -97,7 +97,7 @@ public class LoopVideoButton {
         Utils.verifyOnMainThread();
 
         toggleLoopState();
-        animateButtonTransition(buttonView, getTargetIcon());
+        animateButtonTransition(buttonView);
     }
 
     /**
@@ -217,8 +217,13 @@ public class LoopVideoButton {
     private static void updateButtonIcon() {
         ImageView button = buttonRef.get();
         if (button != null) {
-            button.setImageResource(getTargetIcon());
+            applyIcon(button);
         }
+    }
+
+    private static void applyIcon(ImageView button) {
+        button.setImageResource(getTargetIcon());
+        PlayerOverlayButton.setToggleState(button, Settings.LOOP_VIDEO.get());
     }
 
     /**
@@ -228,14 +233,14 @@ public class LoopVideoButton {
         Utils.runOnMainThread(LoopVideoButton::updateButtonIcon);
     }
 
-    private static void animateButtonTransition(View buttonView, int newIcon) {
+    private static void animateButtonTransition(View buttonView) {
         buttonView.animate()
                 .alpha(0.3f)
                 .scaleX(1.15f)
                 .scaleY(1.15f)
                 .setDuration(100)
                 .withEndAction(() -> {
-                    ((ImageView) buttonView).setImageResource(newIcon);
+                    applyIcon((ImageView) buttonView);
                     buttonView.animate()
                             .alpha(1.0f)
                             .scaleX(1.0f)

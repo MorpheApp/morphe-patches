@@ -58,10 +58,9 @@ public final class VoiceOverTranslationButton {
     private static void refreshActivatedState() {
         Utils.verifyOnMainThread();
         try {
-            final int alpha = VoiceOverTranslationPatch.isSessionEnabled() ? 255 : 128;
             ImageView overlay = overlayButtonRef.get();
             if (overlay != null) {
-                overlay.setImageAlpha(alpha);
+                PlayerOverlayButton.setToggleState(overlay, VoiceOverTranslationPatch.isSessionEnabled());
             }
         } catch (Exception ex) {
             Logger.printException(() -> "refreshActivatedState failure", ex);

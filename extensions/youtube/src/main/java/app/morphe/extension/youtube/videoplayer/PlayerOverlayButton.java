@@ -57,6 +57,11 @@ public class PlayerOverlayButton {
             "controls_overlay_action_button_size");
 
     /**
+     * Icon opacity of a toggle button whose feature is off, 60 percent.
+     */
+    private static final int TOGGLE_OFF_ALPHA = 153;
+
+    /**
      * The app's own player icons carry a soft drop shadow, which is what keeps a white icon
      * readable over bright video once the circle behind it is made transparent.
      */
@@ -66,6 +71,7 @@ public class PlayerOverlayButton {
         @Nullable
         private Bitmap shadow;
         private final Paint shadowPaint = new Paint();
+        private int shadowFadeAlpha = 255;
         @Nullable
         private ValueAnimator shadowFade;
 
@@ -90,7 +96,7 @@ public class PlayerOverlayButton {
             shadowFade = ValueAnimator.ofInt(0, 255);
             shadowFade.setDuration(SHADOW_FADE_IN_DURATION);
             shadowFade.addUpdateListener(animation -> {
-                shadowPaint.setAlpha((int) animation.getAnimatedValue());
+                shadowFadeAlpha = (int) animation.getAnimatedValue();
                 invalidateSelf();
             });
             shadowFade.start();
@@ -111,6 +117,8 @@ public class PlayerOverlayButton {
                     buildShadow();
                 }
                 if (shadow != null) {
+                    // A full shadow under a dimmed icon reads as a dark smudge.
+                    shadowPaint.setAlpha(shadowFadeAlpha * getAlpha() / 255);
                     Rect bounds = getBounds();
                     canvas.drawBitmap(shadow, bounds.left, bounds.top, shadowPaint);
                 }
@@ -124,7 +132,11 @@ public class PlayerOverlayButton {
             Rect bounds = getBounds();
             if (icon == null || bounds.isEmpty()) return;
 
+            // Built from the opaque icon, as draw() fades it with the icon.
+            final int alpha = icon.getAlpha();
+            if (alpha != 255) icon.setAlpha(255);
             shadow = IconShadow.build(icon, bounds.width(), bounds.height());
+            if (alpha != 255) icon.setAlpha(alpha);
         }
     }
 
@@ -697,6 +709,14 @@ public class PlayerOverlayButton {
                 info.setChecked(isChecked.getAsBoolean());
             }
         });
+    }
+
+    /**
+     * Dims the icon of a toggle button while its feature is off, like the captions button of the app.
+     * The opacity stays when the button changes its icon.
+     */
+    public static void setToggleState(ImageView button, boolean isOn) {
+        button.setImageAlpha(isOn ? 255 : TOGGLE_OFF_ALPHA);
     }
 
     /**
