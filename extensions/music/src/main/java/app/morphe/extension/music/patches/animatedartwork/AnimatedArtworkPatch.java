@@ -17,6 +17,7 @@ import android.media.MediaMetadata;
 import android.media.session.PlaybackState;
 import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -243,6 +244,33 @@ public final class AnimatedArtworkPatch {
         return ENABLED ? artworkFile : null;
     }
 
+    /**
+     * @return The file of the current artwork if it is a square artwork shown over the
+     * player artwork, and not a video shown as the player background.
+     */
+    @Nullable
+    public static File currentSquareArtworkFile() {
+        return ENABLED && !FULLSCREEN_PLAYER && !artworkSource.isPlayerBackground() ? artworkFile : null;
+    }
+
+    /**
+     * @return If the player background video is on screen. False while it is still loading.
+     */
+    public static boolean isPlayerBackgroundShown() {
+        AnimatedArtworkView view = artworkViewRef.get();
+        return view != null && view.isShownAsPlayerBackground();
+    }
+
+    /**
+     * Plays a square artwork inside a container, which sets its size.
+     */
+    public static View attachSquareArtwork(ImageView thumbnail, ViewGroup container, File file,
+                                           int width, int height) {
+        AnimatedArtworkView view = AnimatedArtworkView.addInto(thumbnail, container, file, width, height);
+        extraArtworkViews.add(new WeakReference<>(view));
+        return view;
+    }
+
     @Nullable
     public static View attachAnimatedArtwork(ImageView thumbnail) {
         return attachAnimatedArtwork(thumbnail, null);
@@ -433,9 +461,13 @@ public final class AnimatedArtworkPatch {
      * Called when the artwork view could not play its file.
      */
     static void onArtworkPlaybackError(AnimatedArtworkView artworkView) {
-        if (artworkView != artworkViewRef.get()) return;
+        AnimatedArtworkView mainView = artworkViewRef.get();
+        // An embedded view of a previous artwork is ignored, like a previous main view.
+        if (artworkView != mainView && !(artworkView.embedded && artworkView.playsFile(artworkFile))) return;
 
         artworkView.remove();
+        // The embedded view plays the same file, so the main view is replaced as well.
+        if (mainView != null && mainView != artworkView) mainView.remove();
         artworkViewRef = new WeakReference<>(null);
 
         File missingFile = artworkFile;

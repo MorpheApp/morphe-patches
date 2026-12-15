@@ -54,11 +54,12 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
+import app.morphe.extension.music.patches.AppleMusicPlayerPatch;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
+import app.morphe.extension.music.shared.ParentClipping;
+import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceType;
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 
@@ -69,15 +70,6 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 @SuppressLint("ViewConstructor")
 final class AnimatedArtworkView extends TextureView
         implements TextureView.SurfaceTextureListener, ViewTreeObserver.OnPreDrawListener {
-
-    private static final int PLAYER_PAGE_ID = ResourceUtils.getIdentifier(ResourceType.ID, "player_page");
-    private static final int MINI_PLAYER_ID = ResourceUtils.getIdentifier(ResourceType.ID, "mini_player");
-
-    /**
-     * The miniplayer fades in while the player collapses. From this alpha on, the player is
-     * treated as collapsed.
-     */
-    private static final float MINI_PLAYER_SHOWN_ALPHA = 0.85f;
 
     /**
      * Darkness of the background video at each fade position, at the default brightness.
@@ -93,11 +85,6 @@ final class AnimatedArtworkView extends TextureView
 
     private static final int IMAGE_ALPHA_TRANSPARENT = 0;
     private static final int IMAGE_ALPHA_OPAQUE = 255;
-
-    /**
-     * A player page shorter than this part of the window is not the full player.
-     */
-    private static final float MIN_PLAYER_PAGE_HEIGHT_FRACTION = 0.5f;
 
     private static final long FULLSCREEN_AUTO_HIDE_DELAY_MS = 5000;
     private static final long FULLSCREEN_FADE_OUT_MS = 220;
@@ -155,16 +142,16 @@ final class AnimatedArtworkView extends TextureView
         }
     }
 
-    private record ClipState(ViewGroup group, boolean clipChildren, boolean clipToPadding,
-                             boolean clipToOutline) {
-    }
-
     private final ImageView thumbnail;
     private final File file;
     /**
      * If the video is shown over the whole player page instead of over the player artwork.
      */
     private final boolean playerBackground;
+    /**
+     * If this view is inside the artwork view of the Apple Music player.
+     */
+    final boolean embedded;
 
     // Player background only.
     /**
@@ -181,11 +168,6 @@ final class AnimatedArtworkView extends TextureView
     private ViewGroup playerPage;
     @Nullable
     private View miniplayer;
-    /**
-     * Clipping of the parents up to the player page, while it is turned off.
-     */
-    @Nullable
-    private List<ClipState> clipStates;
 
     // Full-screen player only.
     /**
@@ -257,8 +239,22 @@ final class AnimatedArtworkView extends TextureView
         return add(thumbnail, file, true);
     }
 
+    /**
+     * Adds a view that plays the square artwork file inside the artwork view of the Apple Music player.
+     */
+    static AnimatedArtworkView addInto(ImageView thumbnail, ViewGroup container, File file,
+                                       int width, int height) {
+        AnimatedArtworkView view = new AnimatedArtworkView(thumbnail, file, false, true);
+        container.addView(view, new ViewGroup.LayoutParams(width, height));
+        return view;
+    }
+
+    boolean isShownAsPlayerBackground() {
+        return playerBackground && rendering && getVisibility() == VISIBLE;
+    }
+
     private static AnimatedArtworkView add(ImageView thumbnail, File file, boolean playerBackground) {
-        AnimatedArtworkView view = new AnimatedArtworkView(thumbnail, file, playerBackground);
+        AnimatedArtworkView view = new AnimatedArtworkView(thumbnail, file, playerBackground, false);
         ViewGroup parent = (ViewGroup) thumbnail.getParent();
         final int index = parent.indexOfChild(thumbnail) + 1;
         parent.addView(view, index, new ViewGroup.LayoutParams(thumbnail.getLayoutParams()));
@@ -281,11 +277,12 @@ final class AnimatedArtworkView extends TextureView
         return view;
     }
 
-    private AnimatedArtworkView(ImageView thumbnail, File file, boolean playerBackground) {
+    private AnimatedArtworkView(ImageView thumbnail, File file, boolean playerBackground, boolean embedded) {
         super(thumbnail.getContext());
         this.thumbnail = thumbnail;
         this.file = file;
         this.playerBackground = playerBackground;
+        this.embedded = embedded;
 
         // The background video is fit into the player page, so the page shows next to it.
         setOpaque(!playerBackground);
@@ -344,6 +341,10 @@ final class AnimatedArtworkView extends TextureView
     boolean shows(@Nullable ImageView thumbnail, @Nullable File file, boolean playerBackground) {
         return thumbnail != null && this.thumbnail == thumbnail && this.file.equals(file)
                 && this.playerBackground == playerBackground && getParent() == thumbnail.getParent();
+    }
+
+    boolean playsFile(@Nullable File file) {
+        return this.file.equals(file);
     }
 
     void remove() {
@@ -443,12 +444,21 @@ final class AnimatedArtworkView extends TextureView
             if (playerBackground && visibility == VISIBLE && !updatePlayerPageBounds()) {
                 visibility = INVISIBLE;
             }
+            // The Apple Music player plays the square artwork in its own view.
+            if (!playerBackground && !embedded && AppleMusicPlayerPatch.hidesArtwork(thumbnail)) {
+                visibility = GONE;
+            }
+            // Canvas makes way for the artwork that follows a swipe.
+            if (playerBackground && AppleMusicPlayerPatch.isSwiping(thumbnail)) {
+                visibility = INVISIBLE;
+            }
             if (getVisibility() != visibility) {
                 // Updates the playback in onVisibilityChanged().
                 setVisibility(visibility);
             }
 
-            final float alpha = rendering ? thumbnail.getAlpha() : 0;
+            // The Apple Music player view that contains an embedded view already has the artwork alpha.
+            final float alpha = rendering ? (embedded ? 1 : thumbnail.getAlpha()) : 0;
             if (getAlpha() != alpha) {
                 setAlpha(alpha);
             }
@@ -484,27 +494,15 @@ final class AnimatedArtworkView extends TextureView
      */
     private boolean updatePlayerPageBounds() {
         if (playerPage == null) {
-            for (ViewParent parent = getParent(); parent instanceof ViewGroup group; parent = group.getParent()) {
-                if (group.getId() == PLAYER_PAGE_ID) {
-                    playerPage = group;
-                    miniplayer = group.findViewById(MINI_PLAYER_ID);
-                    break;
-                }
-            }
+            playerPage = PlayerPage.find(this);
             if (playerPage == null) return false;
-        }
-
-        View miniplayer = this.miniplayer;
-        if (miniplayer != null && miniplayer.isShown() && miniplayer.getHeight() > 0
-                && miniplayer.getAlpha() >= MINI_PLAYER_SHOWN_ALPHA) {
-            return false;
+            miniplayer = PlayerPage.findMiniplayer(playerPage);
         }
 
         ViewGroup page = playerPage;
+        if (!PlayerPage.isFullPlayerShown(page, miniplayer)) return false;
         final int width = page.getWidth();
         final int height = page.getHeight();
-        if (width == 0 || height == 0) return false;
-        if (height < page.getRootView().getHeight() * MIN_PLAYER_PAGE_HEIGHT_FRACTION) return false;
 
         ViewGroup.LayoutParams params = getLayoutParams();
         if (params.width != width || params.height != height) {
@@ -826,32 +824,15 @@ final class AnimatedArtworkView extends TextureView
      */
     private void setParentClipping(boolean clip) {
         if (clip) {
-            List<ClipState> states = clipStates;
-            if (states == null) return;
-            clipStates = null;
-            for (ClipState state : states) {
-                state.group.setClipChildren(state.clipChildren);
-                state.group.setClipToPadding(state.clipToPadding);
-                state.group.setClipToOutline(state.clipToOutline);
-            }
-            return;
+            ParentClipping.restore(this);
+        } else if (playerPage != null) {
+            ParentClipping.disable(this, this, playerPage);
         }
-
-        if (clipStates != null || playerPage == null) return;
-        List<ClipState> states = new ArrayList<>();
-        for (ViewParent parent = getParent(); parent instanceof ViewGroup group; parent = group.getParent()) {
-            states.add(new ClipState(group, group.getClipChildren(), group.getClipToPadding(),
-                    group.getClipToOutline()));
-            group.setClipChildren(false);
-            group.setClipToPadding(false);
-            // The rounded player card clips to its outline even without clipChildren.
-            group.setClipToOutline(false);
-            if (group == playerPage) break;
-        }
-        clipStates = states;
     }
 
     private void setThumbnailImageAlpha(int alpha) {
+        // The Apple Music player keeps the player artwork hidden while it draws its own.
+        if (alpha == IMAGE_ALPHA_OPAQUE && AppleMusicPlayerPatch.hidesArtwork(thumbnail)) return;
         if (thumbnail.getImageAlpha() != alpha) {
             thumbnail.setImageAlpha(alpha);
         }
