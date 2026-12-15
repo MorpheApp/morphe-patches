@@ -20,6 +20,7 @@ import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -32,13 +33,11 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -51,7 +50,6 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
-import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
@@ -346,7 +344,7 @@ public final class CaptionMenu {
         if (buttonId == 0 || labelId == 0) return false;
 
         View button = player.getRootView().findViewById(buttonId);
-        return button != null && android.text.TextUtils.equals(button.getContentDescription(),
+        return button != null && TextUtils.equals(button.getContentDescription(),
                 button.getResources().getText(labelId));
     }
 
@@ -453,7 +451,7 @@ public final class CaptionMenu {
             int offLabel = ResourceUtils.getIdentifier(ResourceType.STRING, "turn_off_subtitles");
             if (labelId != 0 && iconId != 0 && offLabel != 0
                     && off.findViewById(labelId) instanceof TextView label
-                    && android.text.TextUtils.equals(label.getText(), label.getResources().getText(offLabel))
+                    && TextUtils.equals(label.getText(), label.getResources().getText(offLabel))
                     && off.findViewById(iconId) instanceof ImageView mark) {
                 hideOffMark(mark);
             }

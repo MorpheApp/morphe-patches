@@ -8,16 +8,16 @@
 
 package app.morphe.patches.youtube.layout.captions
 
-import app.morphe.patcher.Match
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.Match
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.string
-import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.string
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -33,8 +33,8 @@ import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.video.information.videoInformationPatch
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -48,6 +48,8 @@ private const val EXTENSION_SUBTITLE_MANAGER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$SubtitleManagerInterface;"
 private const val EXTENSION_CAPTION_TRACK_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$CaptionTrackInterface;"
+private const val EXTENSION_SELECTION_CONTROLLER_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$SelectionController;"
 
 internal val preferredCaptionLanguagePatch = patch(
     description = "Adds an option to automatically select captions in your preferred language " +
@@ -424,38 +426,74 @@ private fun installViewerCaptionCommands(track: String) {
     val setter = SetSubtitleTrackFingerprint.originalMethod
     val selector = if (is_20_51_or_greater) CaptionSelectionFingerprint.originalMethod else setter
     val selectionType = setter.parameterTypes[1].toString()
-    val forward = Fingerprint(returnType = "V", parameters = listOf(track, selectionType), filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, type = selector.definingClass),
-        methodCall(reference = { selector }, location = MatchAfterImmediately()),
-        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
-    )).matchAll(1..1).single()
+    val forward = Fingerprint(
+        returnType = "V",
+        parameters = listOf(track, selectionType),
+        filters = listOf(
+            fieldAccess(opcode = Opcode.IGET_OBJECT, type = selector.definingClass),
+            methodCall(reference = { selector }, location = MatchAfterImmediately()),
+            opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
+        )
+    ).matchAll(1..1).single()
     val facade = forward.originalMethod
-    fun enumField(name: String) = Fingerprint(definingClass = selectionType, name = "<clinit>", filters = listOf(
-        string(name), methodCall(name = "<init>"), fieldAccess(opcode = Opcode.SPUT_OBJECT, type = selectionType,
-            location = MatchAfterImmediately()),
-    )).matchAll(1..1).single().instructionMatches.last().fieldReference
+
+    fun enumField(name: String) = Fingerprint(
+        definingClass = selectionType,
+        name = "<clinit>",
+        filters = listOf(
+            string(name),
+            methodCall(name = "<init>"),
+            fieldAccess(opcode = Opcode.SPUT_OBJECT, type = selectionType, location = MatchAfterImmediately()),
+        )
+    ).matchAll(1..1).single().instructionMatches.last().fieldReference
+
     val preferred = enumField("PREFERRED_TRACK")
     val default = enumField("DEFAULT")
-    val invoke = { methodCall(reference = { facade }, location = MatchAfterImmediately()) }
-    val menu = Fingerprint(definingClass = facade.definingClass, returnType = "V", parameters = listOf(track),
-        filters = listOf(fieldAccess(reference = { preferred }), invoke(), opcode(Opcode.RETURN_VOID,
-            location = MatchAfterImmediately()))).matchAll(1..1).single()
+    fun facadeCall() = methodCall(reference = { facade }, location = MatchAfterImmediately())
+
+    val menu = Fingerprint(
+        definingClass = facade.definingClass,
+        returnType = "V",
+        parameters = listOf(track),
+        filters = listOf(
+            fieldAccess(reference = { preferred }),
+            facadeCall(),
+            opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
+        )
+    ).matchAll(1..1).single()
+
     // Toggle callback accepts the native catalog and selects either its OFF row or a displayable row.
-    val button = Fingerprint(returnType = "V", parameters = listOf("Ljava/util/List;"), filters = listOf(
-        methodCall(definingClass = "Ljava/util/List;", name = "size"),
-        methodCall(definingClass = "Ljava/util/List;", name = "get"),
-        fieldAccess(reference = { default }), invoke(),
-        fieldAccess(reference = { default }), invoke(),
-    )).matchAll(1..1).single()
-    val controller = "${EXTENSION_CLASS.removeSuffix(";")}\$SelectionController;"
-    forward.classDef.addPatchInterface(controller, "patch_getSelectionManager", forward.instructionMatches.first().fieldReference)
-    fun hook(site: Match, at: Int, action: String) {
-        val match = site.instructionMatches[at]
-        val registers = match.instruction.registersUsed
-        site.method.addInstructionsAtControlFlowLabel(match.index,
-            "invoke-static { v${registers[0]}, v${registers[1]} }, $EXTENSION_CLASS->$action($controller$EXTENSION_CAPTION_TRACK_INTERFACE)V")
+    val button = Fingerprint(
+        returnType = "V",
+        parameters = listOf("Ljava/util/List;"),
+        filters = listOf(
+            methodCall(definingClass = "Ljava/util/List;", name = "size"),
+            methodCall(definingClass = "Ljava/util/List;", name = "get"),
+            fieldAccess(reference = { default }),
+            facadeCall(),
+            fieldAccess(reference = { default }),
+            facadeCall(),
+        )
+    ).matchAll(1..1).single()
+
+    forward.classDef.addPatchInterface(
+        EXTENSION_SELECTION_CONTROLLER_INTERFACE,
+        "patch_getSelectionManager",
+        forward.instructionMatches.first().fieldReference
+    )
+
+    fun hook(site: Match, matchIndex: Int, extensionMethod: String) {
+        val call = site.instructionMatches[matchIndex]
+        val (controllerRegister, trackRegister) = call.instruction.registersUsed
+        site.method.addInstructionsAtControlFlowLabel(
+            call.index,
+            "invoke-static { v$controllerRegister, v$trackRegister }, $EXTENSION_CLASS->$extensionMethod(" +
+                    "$EXTENSION_SELECTION_CONTROLLER_INTERFACE$EXTENSION_CAPTION_TRACK_INTERFACE)V"
+        )
     }
+
     hook(menu, 1, "onPreferredTrack")
+    // Last index first, so the earlier index stays valid.
     hook(button, 5, "onCaptionButton")
     hook(button, 3, "onCaptionButton")
 }

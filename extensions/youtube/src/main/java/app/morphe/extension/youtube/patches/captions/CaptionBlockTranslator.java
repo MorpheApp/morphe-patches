@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static app.morphe.extension.youtube.patches.captions.CaptionSession.MAX_BATCH_TEXTS;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -32,13 +34,10 @@ import java.util.concurrent.CancellationException;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
-import app.morphe.extension.youtube.patches.captions.CaptionSession.Failure;
-
-import static app.morphe.extension.youtube.patches.captions.CaptionSession.MAX_BATCH_TEXTS;
-
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.youtube.patches.captions.CaptionSession.Failure;
 
 /**
  * Blocking translation of an ordered batch of caption text, using Google with Edge as fallback.
@@ -278,7 +277,10 @@ final class CaptionBlockTranslator {
     }
 
     private static Failure failure(IOException ex) {
-        return ex instanceof Failure failure ? failure : new Failure("Caption request failed", 0, true);
+        if (ex instanceof Failure failure) return failure;
+        // The message can contain the request URL, which has the caption text.
+        Logger.printInfo(() -> "Caption request failed: " + ex.getClass().getSimpleName());
+        return new Failure("Caption request failed", 0, true);
     }
 
     private static Failure combinedFailure(Failure first, Failure second) {

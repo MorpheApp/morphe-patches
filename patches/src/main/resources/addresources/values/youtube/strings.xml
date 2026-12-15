@@ -893,7 +893,7 @@ These profiles are independent of Android caption preferences. Publisher placeme
 
 Karaoke and animation changes follow the timing supplied with the captions. Unsupported combinations use the player’s original rendering or a readable fallback."</string>
     <string name="morphe_captions_about_playback_title">Playback modes</string>
-    <string name="morphe_captions_about_playback_summary">"Captions follow the player when you seek or switch to fullscreen. Enable Captions in miniplayer and PiP to keep captions visible in the floating miniplayer and picture-in-picture. The minimal bars hide captions until you expand the player.
+    <string name="morphe_captions_about_playback_summary">"Captions follow the player when you seek or switch to fullscreen. Use Captions in picture-in-picture and Captions in miniplayer to keep captions visible in each compact player. The minimal bars hide captions until you expand the player.
 
 A compact player may show only the primary language if both languages do not fit"</string>
     <string name="morphe_captions_about_limitations_title">Limitations</string>
@@ -1005,7 +1005,8 @@ Discovery sends the video ID, not YouTube cookies or account credentials. Captio
     <string name="morphe_caption_vertical_offset_summary">Positive values raise captions in the regular player. Reset restores the original position</string>
 
     <!-- layout.captions.copyTranscriptPatch -->
-    <string name="morphe_captions_in_pip_title">Captions in miniplayer and PiP</string>
+    <string name="morphe_captions_in_pip_title">Captions in picture-in-picture</string>
+    <string name="morphe_captions_in_miniplayer_title">Captions in miniplayer</string>
     <string name="morphe_captions_about_export_title">Transcript export</string>
     <string name="morphe_captions_about_export_summary">"Enable Copy transcript under Advanced, then open the video’s transcript panel. Copy puts text on the clipboard; Export saves TXT, SRT or WebVTT using the Android document picker.
 

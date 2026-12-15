@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 
@@ -111,7 +112,7 @@ public final class NekoCap {
     public static synchronized void observe(String id) {
         var current = NekoCapPlayback.session();
         if (current != null && !current.video().equals(id)) return;
-        if (!java.util.Objects.equals(observed, current)) {
+        if (!Objects.equals(observed, current)) {
             var previous = observed;
             observed = current;
             if (discovery != null) discovery.cancel(true);

@@ -15,14 +15,15 @@ import android.icu.text.BreakIterator;
 import android.os.Build;
 import android.text.Layout;
 import android.text.SpannableString;
-import android.text.TextUtils;
-import android.text.style.LineBreakConfigSpan;
 import android.text.Spanned;
 import android.text.StaticLayout;
 import android.text.TextPaint;
+import android.text.TextUtils;
+import android.text.style.LineBreakConfigSpan;
 import android.text.style.MetricAffectingSpan;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 
 import java.util.Locale;
 
@@ -93,7 +94,7 @@ final class CaptionTextLayout {
         }
 
         // Use the translation's break opportunities without changing glyph selection.
-        // ICU phrase breaks alone can bisect a dictionary word such as "いくつか".
+        // ICU phrase breaks alone can bisect a dictionary word such as Japanese "ikutsuka".
         String value = text.toString();
         var phrases = BreakIterator.getLineInstance(Locale.forLanguageTag(language + "-u-lw-phrase"));
         var words = BreakIterator.getWordInstance(Locale.ROOT);
@@ -129,7 +130,7 @@ final class CaptionTextLayout {
                 && !phrasing.binds(text, split) ? next : original;
     }
 
-    @androidx.annotation.RequiresApi(35)
+    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
     private static StaticLayout keepTogether(StaticLayout original, int start, int end, boolean includePad) {
         var joined = new SpannableString(original.getText());
         joined.setSpan(LineBreakConfigSpan.createNoBreakSpan(), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

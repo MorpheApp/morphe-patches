@@ -88,5 +88,4 @@ public final class CaptionSettingsMigration {
     private static void copyProfileValue(JSONObject values, String single, String bilingual) throws JSONException {
         if (values.has(single) && !values.has(bilingual)) values.put(bilingual, values.get(single));
     }
-
 }

@@ -9,8 +9,9 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import androidx.annotation.Nullable;
 import static app.morphe.extension.youtube.patches.captions.CaptionLanguage.getLanguageKey;
+
+import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -262,7 +263,7 @@ public final class CaptionTrackRequest {
         return lines;
     }
 
-    static List<Line> parseLines(@androidx.annotation.Nullable JSONArray events) {
+    static List<Line> parseLines(@Nullable JSONArray events) {
         List<Line> lines = new ArrayList<>();
         if (events == null) {
             return lines;

@@ -11,9 +11,6 @@ package app.morphe.extension.youtube.patches.captions;
 
 import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId;
 
-import static app.morphe.extension.youtube.patches.captions.CaptionLanguage.getLanguageKey;
-import static app.morphe.extension.youtube.patches.captions.CaptionLanguage.normalizeLanguageCode;
-
 import androidx.annotation.Nullable;
 
 import java.util.List;

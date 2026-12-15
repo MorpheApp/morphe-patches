@@ -9,6 +9,7 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import android.text.Spanned;
+import android.text.TextUtils;
 import android.text.style.CharacterStyle;
 import android.text.style.ParagraphStyle;
 import android.util.SparseArray;
@@ -82,7 +83,7 @@ public final class CaptionPosition {
             StableCaptionBlocks.Cue active = null;
             for (Object item : cues) {
                 if (!(item instanceof StableCaptionBlocks.Cue cue)) return false;
-                if (!cue.patch_isCaptionVisible() || android.text.TextUtils.isEmpty(cue.patch_getOriginalCaptionVisible())) continue;
+                if (!cue.patch_isCaptionVisible() || TextUtils.isEmpty(cue.patch_getOriginalCaptionVisible())) continue;
                 if (active != null) return false;
                 active = cue;
             }
@@ -143,5 +144,4 @@ public final class CaptionPosition {
             Logger.printException(() -> "applyAlternatePublisherPositions failure", ex);
         }
     }
-
 }

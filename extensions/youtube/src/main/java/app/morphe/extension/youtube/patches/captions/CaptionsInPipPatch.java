@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches.captions;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.youtube.patches.MiniplayerPatch;
+import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -54,13 +55,18 @@ public class CaptionsInPipPatch {
         return allowed;
     }
 
+    static boolean showInMiniplayer() {
+        // YouTube can report a minimized layout even while Android is in PiP.
+        if (CaptionVideoGeometry.isCaptionPictureInPicture()) return Settings.CAPTIONS_IN_PIP.get();
+        return Settings.CAPTIONS_IN_MINIPLAYER.get()
+                && supportsCaptions(MiniplayerPatch.getCurrentMiniplayerType());
+    }
+
     // Minimal clips the player to a thumbnail. Minimal 2 draws the title and controls
     // over the entire strip. Both report the full bar as the caption viewport.
-    static boolean showInMiniplayer() {
-        if (!Settings.CAPTIONS_IN_PIP.get()) return false;
-        return switch (MiniplayerPatch.getCurrentMiniplayerType()) {
-            // YouTube can report a minimized layout even while Android is in PiP.
-            case DISABLED, MINIMAL, MINIMAL_BAR, MINIMAL_BAR_2 -> CaptionVideoGeometry.isCaptionPictureInPicture();
+    static boolean supportsCaptions(MiniplayerType type) {
+        return switch (type) {
+            case DISABLED, MINIMAL, MINIMAL_BAR, MINIMAL_BAR_2 -> false;
             default -> true;
         };
     }

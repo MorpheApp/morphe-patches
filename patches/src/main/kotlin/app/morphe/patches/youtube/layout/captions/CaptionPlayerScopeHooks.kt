@@ -23,6 +23,10 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
+private const val AUTO_CAPTIONS_CLASS =
+    "Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch;"
+private const val EXTENSION_CAPTION_STARTUP_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch$CaptionStartup;"
 private const val EXTENSION_SUBTITLE_MANAGER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$SubtitleManagerInterface;"
 private const val EXTENSION_PLAYBACK_CONTROLLER_INTERFACE =
@@ -48,15 +52,28 @@ internal fun installCaptionPlayerScope(nonceGetter: MethodReference) {
     // start concurrently, so give each regular player its own zero-initialized deadline.
     val ready = StartVideoInformerFingerprint.method
     val owner = ready.parameters.withIndex().single { it.value.type in controller.interfaces }
-    val register = MethodUtil.getParameterRegisterCount(ready.parameterTypes.take(owner.index), MethodUtil.isStatic(ready))
-    ready.addInstruction(0, "invoke-static/range { p$register .. p$register }, " +
-            "Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch;->videoInformationLoaded(Ljava/lang/Object;)V")
-    val startup = $$"Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch$CaptionStartup;"
-    val deadline = ImmutableField(controller.type, "patch_captionStartupDeadline", "J",
-        AccessFlags.PRIVATE.value or AccessFlags.VOLATILE.value, null, null, null).toMutable()
+    val register = MethodUtil.getParameterRegisterCount(
+        ready.parameterTypes.take(owner.index),
+        MethodUtil.isStatic(ready)
+    )
+    ready.addInstruction(
+        0,
+        "invoke-static/range { p$register .. p$register }, " +
+                "$AUTO_CAPTIONS_CLASS->videoInformationLoaded(Ljava/lang/Object;)V"
+    )
+
+    val deadline = ImmutableField(
+        controller.type,
+        "patch_captionStartupDeadline",
+        "J",
+        AccessFlags.PRIVATE.value or AccessFlags.VOLATILE.value,
+        null,
+        null,
+        null
+    ).toMutable()
     controller.fields.add(deadline)
-    controller.addPatchInterface(startup, "patch_getCaptionStartupDeadline", deadline)
-    controller.addPatchInterface(startup, "patch_setCaptionStartupDeadline", deadline)
+    controller.addPatchInterface(EXTENSION_CAPTION_STARTUP_INTERFACE, "patch_getCaptionStartupDeadline", deadline)
+    controller.addPatchInterface(EXTENSION_CAPTION_STARTUP_INTERFACE, "patch_setCaptionStartupDeadline", deadline)
 
     val session = Fingerprint(
         definingClass = manager.type,

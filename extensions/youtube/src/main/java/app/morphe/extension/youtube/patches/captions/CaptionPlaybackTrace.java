@@ -130,5 +130,4 @@ public final class CaptionPlaybackTrace {
         };
         log("audio-owner", "status=" + stage + " " + context());
     }
-
 }

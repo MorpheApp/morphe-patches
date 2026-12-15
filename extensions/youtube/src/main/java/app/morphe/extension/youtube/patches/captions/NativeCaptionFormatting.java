@@ -17,7 +17,9 @@ import android.graphics.Path;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.text.GetChars;
 import android.text.Layout;
+import android.text.NoCopySpan;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
@@ -25,6 +27,7 @@ import android.text.Spanned;
 import android.text.StaticLayout;
 import android.text.TextDirectionHeuristics;
 import android.text.TextPaint;
+import android.text.TextUtils;
 import android.text.style.CharacterStyle;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.MetricAffectingSpan;
@@ -47,10 +50,10 @@ import java.util.Objects;
 import java.util.WeakHashMap;
 import java.util.regex.Pattern;
 
-import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.Field;
+import app.morphe.extension.youtube.settings.Settings;
 
 /** Style fields carried by YouTube's native caption cue and window. */
 @SuppressWarnings("unused")
@@ -84,13 +87,13 @@ public final class NativeCaptionFormatting {
         if (!(text instanceof Spanned spans)) return false;
         for (Object span : spans.getSpans(0, text.length(), Object.class)) {
             if ((spans.getSpanFlags(span) & Spanned.SPAN_POINT_MARK_MASK) != Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                    || span instanceof android.text.NoCopySpan) return false;
+                    || span instanceof NoCopySpan) return false;
         }
         return true;
     }
 
     /** Read-only timed slice. The parser finishes all appends before publishing the timeline. */
-    private static final class StyledPrefix implements Spanned, android.text.GetChars {
+    private static final class StyledPrefix implements Spanned, GetChars {
         private final SpannableStringBuilder buffer;
         private final int end;
 
@@ -116,7 +119,7 @@ public final class NativeCaptionFormatting {
             range(start, limit);
             return buffer.subSequence(start, limit);
         }
-        @Override public String toString() { return android.text.TextUtils.substring(buffer, 0, end); }
+        @Override public String toString() { return TextUtils.substring(buffer, 0, end); }
 
         @Override public <T> T[] getSpans(int start, int limit, Class<T> type) {
             range(start, limit);
@@ -137,7 +140,6 @@ public final class NativeCaptionFormatting {
             return buffer.nextSpanTransition(start, Math.min(end, limit), type);
         }
     }
-
 
     public interface Cue {
         @Nullable Style patch_getCaptionStyle();
@@ -387,7 +389,7 @@ public final class NativeCaptionFormatting {
             return "#" + Long.toHexString((1L << 32) | Integer.toUnsignedLong(color))
                     .substring(1).toUpperCase(Locale.ROOT);
         } catch (Exception ex) {
-            Logger.printException(() -> "readPublisherEdgeColor failure: " + ex.getClass().getSimpleName());
+            Logger.printException(() -> "readPublisherEdgeColor failure", ex);
             return null;
         }
     }

@@ -10,7 +10,6 @@
 
 package app.morphe.patches.youtube.layout.captions
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
@@ -83,7 +82,6 @@ internal val autoCaptionsPatch = patch(
                         move-result v$register
                     """
                 )
-
             }
         }
 

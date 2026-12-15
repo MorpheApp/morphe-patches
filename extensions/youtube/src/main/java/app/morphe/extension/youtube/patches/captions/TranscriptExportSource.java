@@ -6,11 +6,11 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import androidx.annotation.Nullable;
-
-import app.morphe.extension.shared.requests.Requester;
-
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.captionParameters;
+import static app.morphe.extension.youtube.patches.captions.CaptionLanguage.getLanguageKey;
+
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,8 +18,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.captionParameters;
-import static app.morphe.extension.youtube.patches.captions.CaptionLanguage.getLanguageKey;
+import app.morphe.extension.shared.requests.Requester;
 
 /** One source in the independent player response. The signed URL stays in process. */
 record TranscriptExportSource(CaptionTrackRequest.Track track, String name, String variant, @Nullable String target) {

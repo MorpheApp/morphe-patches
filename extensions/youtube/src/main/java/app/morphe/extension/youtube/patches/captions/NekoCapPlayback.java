@@ -9,6 +9,8 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -20,11 +22,12 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.Objects;
+import java.util.concurrent.FutureTask;
 
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.StringRef;
-import app.morphe.extension.shared.patches.BaseVideoInformation;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
+import app.morphe.extension.shared.patches.BaseVideoInformation;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
@@ -106,7 +109,7 @@ final class NekoCapPlayback {
     }
 
     /** Commit against the same monitor as cancellation. Never perform view or native work under it. */
-    static boolean enable(java.util.concurrent.FutureTask<Void> task, Session session, NekoCap.Track track,
+    static boolean enable(FutureTask<Void> task, Session session, NekoCap.Track track,
                           @Nullable TimedCaptionCues cues, @Nullable NekoCapAssLayer.Script ass) {
         Active previous;
         synchronized (NekoCap.class) {
@@ -168,9 +171,7 @@ final class NekoCapPlayback {
 
     private static void detachRow() {
         ViewGroup parent = host.get();
-        if (row != null) {
-            if (parent != null) parent.getOverlay().remove(row);
-        }
+        if (row != null && parent != null) parent.getOverlay().remove(row);
         if (assLayer != null) {
             assLayer.release();
             if (parent != null) parent.getOverlay().remove(assLayer);
@@ -269,7 +270,7 @@ final class NekoCapPlayback {
     private static void drawCue(ViewGroup player, String text, Bounds video) {
         Context context = player.getContext();
         var appearance = CaptionProfiles.communitySingle();
-        var paint = new TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        var paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         paint.setTypeface(CaptionBaseStyle.typeface());
         paint.setTextSize(CaptionBaseStyle.fontPixels(context.getResources().getDisplayMetrics(),
                 video.width(), video.height(), SeekBarPreference.clampToRange(Settings.CAPTION_SCALE)));
@@ -298,7 +299,7 @@ final class NekoCapPlayback {
         int position = SeekBarPreference.clampToRange(Settings.CAPTION_POSITION);
         top += Math.round(CaptionViewportPolicy.positionOffset(position, top, top + height, safeTop, safeBottom));
         row.layout(left, top, left + width, top + height);
-        row.setClipBounds(height > safeBottom - top ? new android.graphics.Rect(0, 0, width, safeBottom - top) : null);
+        row.setClipBounds(height > safeBottom - top ? new Rect(0, 0, width, safeBottom - top) : null);
         row.setVisibility(View.VISIBLE);
     }
 }

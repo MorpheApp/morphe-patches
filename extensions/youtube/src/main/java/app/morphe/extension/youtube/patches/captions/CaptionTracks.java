@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringRef;
@@ -414,8 +415,8 @@ public final class CaptionTracks {
         return installedSelection.descriptor.sameRendition(track(selection.track()));
     }
 
-    private static final java.util.concurrent.CopyOnWriteArrayList<Runnable> controlListeners =
-            new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static final CopyOnWriteArrayList<Runnable> controlListeners =
+            new CopyOnWriteArrayList<>();
 
     static void observeControls(Runnable listener, boolean attached) {
         if (attached) controlListeners.addIfAbsent(listener);
@@ -501,8 +502,8 @@ public final class CaptionTracks {
                 replacement.start(handler);
                 return true;
             }
-        } catch (RuntimeException unavailable) {
-            Logger.printInfo(() -> "Could not retry native caption file");
+        } catch (RuntimeException ex) {
+            Logger.printInfo(() -> "Could not retry native caption file", ex);
         }
         return false;
     }
@@ -683,8 +684,8 @@ public final class CaptionTracks {
             }
             // The injected reload reads the current native selection, including a subsequent OFF.
             handler.patch_reloadCaption();
-        } catch (RuntimeException unavailable) {
-            Logger.printInfo(() -> "Caption owner no longer available");
+        } catch (RuntimeException ex) {
+            Logger.printInfo(() -> "Caption owner no longer available", ex);
         }
     }
 

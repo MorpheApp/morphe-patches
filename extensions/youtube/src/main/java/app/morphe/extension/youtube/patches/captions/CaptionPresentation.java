@@ -14,6 +14,7 @@ import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
@@ -107,7 +108,7 @@ public final class CaptionPresentation {
     }
 
     /** Attached controls observe their exact request. Published geometry stays owned by the presenter. */
-    private static final java.util.ArrayList<Runnable> observers = new java.util.ArrayList<>();
+    private static final ArrayList<Runnable> observers = new ArrayList<>();
 
     static void observe(Runnable listener, boolean attached) {
         if (attached) observers.add(listener);

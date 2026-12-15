@@ -9,7 +9,6 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import android.annotation.SuppressLint;
 import android.os.Build;
 import android.text.Layout;
 import android.text.SpannableStringBuilder;
@@ -835,6 +834,15 @@ public final class StableCaptionBlocks {
      * the unchanged native cue, bypassing prepare and the planner on the retry.
      */
     public static boolean restoreAfterLayoutMismatch(View view) {
+        try {
+            return restoreNativeLines(view);
+        } catch (Exception ex) {
+            Logger.printException(() -> "restoreAfterLayoutMismatch failure", ex);
+            return false;
+        }
+    }
+
+    private static boolean restoreNativeLines(View view) {
         if (NativeCaptionDirection.restoreMultiRowAfterMismatch(view)) return true;
         if (!ENABLED || !(view instanceof Window window)
                 || !(window.patch_getCaptionCue() instanceof Cue cue)) return false;

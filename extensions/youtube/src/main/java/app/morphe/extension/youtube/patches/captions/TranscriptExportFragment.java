@@ -23,6 +23,7 @@ import android.widget.ProgressBar;
 
 import androidx.annotation.Nullable;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.function.IntConsumer;
 
@@ -42,6 +43,7 @@ public final class TranscriptExportFragment extends Fragment {
     private static final String SOURCE_ERROR = "morphe_export_transcript_source_error";
     private static final String DESTINATION_ERROR = "morphe_export_transcript_destination_error";
     private static final String ERROR = "morphe_export_transcript_error";
+    private static final String ACCOUNT_CHANGED = "Account changed during transcript export";
 
     // In-memory only. A failed destination may be retried without reusing a signed URL.
     private record Request(Object account, TranscriptExportSource source, TranscriptExportFormat format,
@@ -232,21 +234,22 @@ public final class TranscriptExportFragment extends Fragment {
     private static Result save(Context context, Uri uri, Request request) {
         List<CaptionTrackRequest.Line> lines = request.lines;
         try {
-            if (!request.current()) throw new java.io.IOException();
+            if (!request.current()) throw new IOException(ACCOUNT_CHANGED);
             if (lines == null) lines = CaptionTrackRequest.fetchLines(request.source.url(), true);
             final boolean written = request.format.save(context.getCacheDir(), lines, () -> {
-                if (!request.current()) throw new java.io.IOException();
+                if (!request.current()) throw new IOException(ACCOUNT_CHANGED);
                 var stream = context.getContentResolver().openOutputStream(uri, "wt");
                 // Opening a remote document can block through an account switch.
                 if (stream == null || request.current()) return stream;
                 stream.close();
-                throw new java.io.IOException();
+                throw new IOException(ACCOUNT_CHANGED);
             });
             if (written) return new Result(request, "morphe_export_transcript_saved");
             if (lines.isEmpty()) return new Result(request, "morphe_copy_transcript_empty");
             return new Result(new Request(request.account, request.source, TranscriptExportFormat.TXT, lines),
                     "morphe_export_transcript_incomplete");
         } catch (TranscriptExportFormat.DestinationFailure ex) {
+            Logger.printInfo(() -> "Could not write transcript", ex);
             return new Result(new Request(request.account, request.source, request.format, lines), DESTINATION_ERROR);
         } catch (Exception ex) {
             Logger.printInfo(() -> "Transcript export failed: " + ex.getClass().getSimpleName());

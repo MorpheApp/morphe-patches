@@ -9,6 +9,8 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -17,22 +19,21 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Switch;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.patches.VideoInformation;
-import app.morphe.extension.youtube.shared.VideoState;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
-
-import static app.morphe.extension.shared.StringRef.str;
+import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.shared.VideoState;
 
 /** The native sheet retains focus while the installed source or its presentation changes. */
 final class CaptionSheetStatus extends LinearLayout {
@@ -49,7 +50,7 @@ final class CaptionSheetStatus extends LinearLayout {
     };
     private final Runnable layout = this::onPresentation;
     @Nullable private DualCaptionOverlay.Reading sampled;
-    private final java.util.function.Consumer<VideoState> playback = ignored -> changed.run();
+    private final Consumer<VideoState> playback = ignored -> changed.run();
 
     @Nullable private DualCaptionOverlay.Reading pausedReading(@Nullable CaptionSession owner) {
         var current = displayed;

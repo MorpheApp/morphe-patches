@@ -13,9 +13,6 @@ package app.morphe.extension.youtube.patches.captions;
 
 import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.SELECTION_REASON_TRACKS_LOADED;
 
-import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
-import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
-
 import android.os.SystemClock;
 import android.view.View;
 
@@ -26,6 +23,8 @@ import java.util.concurrent.atomic.AtomicLong;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.SubtitleManagerInterface;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;

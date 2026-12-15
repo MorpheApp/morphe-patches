@@ -26,7 +26,6 @@ import java.util.Locale;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
-import app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch;
 import app.morphe.extension.youtube.patches.captions.CaptionOriginalLanguage;
 import app.morphe.extension.youtube.settings.Settings;
 
