@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.7.0-dev.1](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;316 patches total
+> **[v2.7.0-dev.2](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;316 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;74 patches</summary>
 <br>
@@ -164,7 +164,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Disable DRC audio](#disable-drc-audio) | Adds options to disable DRC (Dynamic Range Compression) audio and loudness normalization. |  |
 | [Disable QUIC protocol](#disable-quic-protocol) | Adds an option to disable QUIC (Quick UDP Internet Connections) network protocol. |  |
 | [Disable Shorts resuming on startup](#disable-shorts-resuming-on-startup) | Adds an option to disable Shorts from resuming on app startup when Shorts were last being watched. |  |
-| [Disable auto feed refresh](#disable-auto-feed-refresh) | Adds options to stop the Home and Subscriptions feeds from refreshing automatically after they become outdated, and to stop the Home feed from refreshing when the Home button is tapped. |  |
+| [Disable auto feed refresh](#disable-auto-feed-refresh) | Adds options to stop the Home and Subscriptions feeds and the playlists from refreshing automatically after they become outdated, and to stop the Home feed from refreshing when the Home button is tapped. |  |
 | [Disable continue watching prompt](#disable-continue-watching-prompt) | Adds an option to keep autoplay going instead of pausing with a "Continue watching" prompt after a period of inactivity, or to always show the autoplay countdown at the end of the video. |  |
 | [Disable double tap actions](#disable-double-tap-actions) | Adds an option to disable player double tap gestures. |  |
 | [Disable fullscreen gestures](#disable-fullscreen-gestures) | Adds options to selectively disable gestures for entering and exiting fullscreen mode, and to disable pinch-to-zoom. |  |

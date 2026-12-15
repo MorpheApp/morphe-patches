@@ -1285,7 +1285,12 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPosts) {
-            return isCommunityPostHidden(contextInterface);
+            if (isCommunityPostHidden(contextInterface)) {
+                return true;
+            }
+            return ElementHostsPatch.isRenderNextContext(contextInterface)
+                    && (Settings.HIDE_POST_COMMENTS_PREVIEW.get() || Settings.HIDE_POST_DISLIKE_BUTTON.get())
+                    && !isCommunityPostPage();
         }
 
         if (matchedGroup == communityPostsNew) {
@@ -2245,12 +2250,14 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Injection point.
      * Hides the mixes of the card layout (lockup.e), which have no url of the mix for
-     * {@link #filterMixPlaylists(byte[])}. The bytes of the element are removed, so its list item is
-     * removed when it's created, without the spacing of the list that an empty list item keeps.
+     * {@link #filterMixPlaylists(byte[])}, and the mixes of the classic layout (video_lockup_with_attachment.e),
+     * such as in the search results, which RenderNext draws without calling that filter. The bytes of the element
+     * are removed, so its list item is removed when it's created, without the spacing of the list that an empty
+     * list item keeps.
      */
     public static byte[] hideMixCards(byte[] bytes) {
         try {
-            if (Settings.HIDE_MIX_PLAYLISTS.get() && isMixCard(bytes)) {
+            if (Settings.HIDE_MIX_PLAYLISTS.get() && (isMixCard(bytes) || isVideoLockupMix(bytes))) {
                 Logger.printDebug(() -> "Hiding mix playlist card");
                 return EMPTY_BYTE_ARRAY;
             }
@@ -2281,6 +2288,15 @@ public final class LayoutComponentsFilter extends Filter {
         LockupViewModel lockup = model.getLockupModel().getViewModel().getLockupViewModel();
         return lockup.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST
                 && lockup.getContentId().startsWith(MIX_PLAYLIST_ID_PREFIX);
+    }
+
+    /**
+     * @return If the element is a mix of the classic layout (video_lockup_with_attachment.e), which
+     *         {@link #filterMixPlaylists(byte[])} hides when Litho draws it.
+     */
+    private static boolean isVideoLockupMix(byte[] bytes) {
+        return FeedVideoCardsPatch.getElementText(bytes).contains(VIDEO_LOCKUP_TEMPLATE)
+                && filterMixPlaylists(bytes);
     }
 
     /**

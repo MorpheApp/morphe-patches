@@ -489,6 +489,28 @@ public final class LithoRelayoutPatch {
         return layout;
     }
 
+    /**
+     * Injection point.
+     * <p>
+     * Called on the main thread when a RenderNext text paint unit is drawn. An element can be laid out
+     * before it's shown, such as the next elements of a list, and the text of its placeholder fetched
+     * before its paint units are drawn by a view, so the relayout requested then did not find it.
+     */
+    public static void onRenderNextTextDrawn(Object unit) {
+        try {
+            if (relayoutScheduled.get()) {
+                return;
+            }
+            Layout layout = ElementHostsPatch.getTextLayout(unit);
+            if (layout != null && ElementHostsPatch.isPlaceholderLayout(layout)
+                    && Boolean.TRUE.equals(isOutdated(layout.getText(), null))) {
+                scheduleRelayout();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRenderNextTextDrawn failure", ex);
+        }
+    }
+
     private static void relayoutOutdatedViews() {
         final long now = SystemClock.uptimeMillis();
         final long scrollIdleTime = lastScrollTime + SCROLL_IDLE_MILLISECONDS;

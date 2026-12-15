@@ -146,7 +146,10 @@ public class FullscreenVideoScalePatch {
                         (v, l, t, r, b, ol, ot, or, ob) -> applyScale()
                 );
             }
-            applyScale();
+            // Posted: this runs while YouTube builds its player dependencies, and the caption
+            // viewport check reads MainActivity.isInPictureInPictureMode(), which can build the
+            // PiP controller and so this overlay again, endlessly.
+            Utils.runOnMainThread(FullscreenVideoScalePatch::applyScale);
         } catch (Exception ex) {
             Logger.printException(() -> "attachPlayerOverlay failure", ex);
         }

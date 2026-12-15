@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.youtube.shared.PlayerType;
 
 /**
  * All players share one media session and one background playback. The player that starts the session
@@ -204,6 +205,13 @@ public final class FixMediaSessionStopPatch {
         try {
             // The app closes, or the video plays in the picture in picture window.
             if (activity.isFinishing() || activity.isInPictureInPictureMode()) {
+                return;
+            }
+
+            // A video plays inline in a feed: the app keeps the media session inactive for it,
+            // and stops it when the app goes to the background. Moving it to the background
+            // would keep it playing without a media session, media notification and headset buttons.
+            if (PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) {
                 return;
             }
 

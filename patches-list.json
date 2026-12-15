@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "2.7.0-dev.1",
+  "version": "2.7.0-dev.2",
   "patches": [
     {
       "name": "A-B loop",
@@ -4404,7 +4404,7 @@
     },
     {
       "name": "Disable auto feed refresh",
-      "description": "Adds options to stop the Home and Subscriptions feeds from refreshing automatically after they become outdated, and to stop the Home feed from refreshing when the Home button is tapped.",
+      "description": "Adds options to stop the Home and Subscriptions feeds and the playlists from refreshing automatically after they become outdated, and to stop the Home feed from refreshing when the Home button is tapped.",
       "default": true,
       "category": null,
       "compatiblePackages": [

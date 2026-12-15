@@ -151,7 +151,8 @@ internal fun MutableMethod.replaceInstructionsAtControlFlowLabel(
     count: Int,
     smaliInstructions: String,
 ) {
-    // Adding registers for the new code can replace any instruction object, but not its location.
+    // Adding registers for the new code replaces instruction objects, and can also add or remove
+    // the alignment nop of switch data. The location of an instruction stays correct for both.
     val second = getInstruction<BuilderInstruction>(index + 1).location
     addInstructionsAtControlFlowLabel(index, smaliInstructions)
     // The replaced instructions are now after the new code.

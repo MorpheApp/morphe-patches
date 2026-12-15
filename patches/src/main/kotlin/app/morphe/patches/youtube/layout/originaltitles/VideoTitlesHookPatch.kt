@@ -20,6 +20,7 @@ import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.PaintUnitDrawFingerprint
 import app.morphe.patches.youtube.misc.litho.rendernext.TextPaintUnitSetLayoutFingerprint
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
@@ -74,6 +75,17 @@ internal val videoTitlesHookPatch = patch(
                     """
                 )
             }
+
+            // An element can be laid out before it's shown, and its title fetched meanwhile,
+            // so a placeholder is checked again when it's drawn.
+            val drawMethod = PaintUnitDrawFingerprint.method
+            TextPaintUnitSetLayoutFingerprint.classDef.methods.first { method ->
+                method.name == drawMethod.name && method.parameterTypes == drawMethod.parameterTypes
+                        && method.implementation != null
+            }.addInstruction(
+                0,
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_RELAYOUT_CLASS->onRenderNextTextDrawn(Ljava/lang/Object;)V"
+            )
         }
 
         // The original description is fetched when the video is opened,

@@ -147,6 +147,8 @@ public final class PageAmbientColors {
     private static final Handler handler = new Handler(Looper.getMainLooper());
     private static final Map<Object, Page> fragmentPages = new WeakHashMap<>();
     private static final Map<Object, WeakReference<View>> fragmentViews = new WeakHashMap<>();
+    /** The channel id of a channel page, which its about page has too. */
+    private static final Map<Object, String> fragmentChannelIds = new WeakHashMap<>();
     private static final Map<View, PageLight> lights = new WeakHashMap<>();
 
     /**
@@ -434,6 +436,9 @@ public final class PageAmbientColors {
     /** The colors of the page shown last, which a new page starts with. */
     private static boolean hasSeedColors;
     private static int seedPrimary, seedAccent;
+    /** The channel whose header the seed colors are of, or null. */
+    @Nullable
+    private static String seedChannelId;
 
     /** The colors of the feed shown last, which the search pages glow with. */
     private static boolean hasFeedColors;
@@ -549,7 +554,9 @@ public final class PageAmbientColors {
             View view = viewOf(fragment);
             if (view != null && view.getVisibility() != View.VISIBLE) return;
         }
-        showPage(fragment, pageOf(browseId));
+        Page page = pageOf(browseId);
+        if (page == Page.CHANNEL) fragmentChannelIds.put(fragment, browseId);
+        showPage(fragment, page);
     }
 
     /**
@@ -672,6 +679,7 @@ public final class PageAmbientColors {
                 lights.put(view, light);
             }
             light.fragmentRef = new WeakReference<>(fragment);
+            light.channelId = fragmentChannelIds.get(fragment);
             light.setPage(page);
         } catch (Exception ex) {
             Logger.printException(() -> "apply failure", ex);
@@ -1355,6 +1363,14 @@ public final class PageAmbientColors {
         /** When the page was last set, for the first samples of a channel. */
         private long pageSetTime;
         private boolean sampledColors;
+        @Nullable
+        String channelId;
+        /**
+         * The page starts with the colors of the header of its own channel, as the about page of a
+         * channel opened from it, or the channel shown again after it. A page without the header
+         * keeps them, and does not take the colors of its text, as the links of the about page.
+         */
+        private boolean keepsChannelColors;
 
         private final Paint verticalPaint = new Paint(Paint.DITHER_FLAG);
         private final Paint cornerPaint = new Paint(Paint.DITHER_FLAG);
@@ -1463,6 +1479,8 @@ public final class PageAmbientColors {
             this.page = page;
             pageSetTime = SystemClock.uptimeMillis();
             sampledColors = false;
+            keepsChannelColors = page == Page.CHANNEL && hasColors && channelId != null
+                    && channelId.equals(seedChannelId) && Color.alpha(toPrimary) != 0;
             // The banner of a channel shown before is not where the banner of this one is.
             bannerTop = -1;
             avatarTop = -1;
@@ -1492,7 +1510,7 @@ public final class PageAmbientColors {
                 }
                 if (page == Page.CHANNEL) {
                     handler.postAtTime(() -> {
-                        if (!sampledColors && isCurrent()) fadeOut();
+                        if (!sampledColors && !keepsChannelColors && isCurrent()) fadeOut();
                     }, firstSamplesToken, now + CHANNEL_NO_COLORS_MS);
                 }
             } else {
@@ -2186,6 +2204,7 @@ public final class PageAmbientColors {
                     } else if (!avatarRect.isEmpty()) {
                         rect.set(avatarRect);
                     } else {
+                        if (keepsChannelColors) return;
                         rect.bottom = Math.min(rect.bottom, rect.top + Math.round(pageWidth * 0.5f));
                         ignoredForeground = ThemeUtils.getAppForegroundColor();
                     }
@@ -2322,6 +2341,7 @@ public final class PageAmbientColors {
             hasSeedColors = true;
             seedPrimary = toPrimary;
             seedAccent = toAccent;
+            seedChannelId = page == Page.CHANNEL && (sampledColors || keepsChannelColors) ? channelId : null;
             if (page == Page.FEED) {
                 hasFeedColors = true;
                 feedPrimary = toPrimary;

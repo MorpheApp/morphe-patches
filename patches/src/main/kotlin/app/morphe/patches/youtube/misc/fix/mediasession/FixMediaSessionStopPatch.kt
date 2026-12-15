@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -44,11 +45,14 @@ private const val EXTENSION_BACKGROUND_PLAYBACK_INTERFACE =
  *
  * Also fixes https://github.com/MorpheApp/morphe-patches/issues/5761: the background playback is prepared
  * again while the main activity pauses, before the app goes to the background.
+ * It is not prepared for a video that plays inline in a feed, that has no active media session
+ * (https://github.com/MorpheApp/morphe-patches/issues/6396).
  */
 internal val fixMediaSessionStopPatch = patch {
     dependsOn(
         sharedExtensionPatch,
         versionCheckPatch,
+        playerTypeHookPatch,
     )
 
     execute {
