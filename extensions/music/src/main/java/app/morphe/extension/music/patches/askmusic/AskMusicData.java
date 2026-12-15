@@ -23,6 +23,7 @@ final class AskMusicData {
 
     static final String MODE_CHAT = "chat";
     static final String MODE_CLARIFY = "clarify";
+    static final String MODE_SINGLE_TRACK = "single_track";
     static final String MODE_PLAYLIST = "playlist";
 
     private AskMusicData() {
@@ -103,16 +104,58 @@ final class AskMusicData {
         }
     }
 
+    /**
+     * Individual setting changed by the AI (e.g. "Custom EQ" -> "Modified").
+     */
+    record SoundSetting(String name, String status) {
+        JSONObject toJson() throws JSONException {
+            return new JSONObject().put("name", name).put("status", status);
+        }
+
+        static SoundSetting fromJson(JSONObject json) {
+            return new SoundSetting(json.optString("name"), json.optString("status"));
+        }
+    }
+
+    /**
+     * Card displayed in chat when sound effects / EQ / 8D are adjusted.
+     */
+    record SoundCard(String trackLabel, List<SoundSetting> settings) {
+        JSONObject toJson() throws JSONException {
+            JSONArray arr = new JSONArray();
+            for (SoundSetting s : settings) arr.put(s.toJson());
+            return new JSONObject()
+                    .put("trackLabel", trackLabel)
+                    .put("settings", arr);
+        }
+
+        @Nullable
+        static SoundCard fromJson(@Nullable JSONObject json) {
+            if (json == null) return null;
+            List<SoundSetting> list = new ArrayList<>();
+            JSONArray arr = json.optJSONArray("settings");
+            for (int i = 0; arr != null && i < arr.length(); i++) {
+                JSONObject obj = arr.optJSONObject(i);
+                if (obj != null) list.add(SoundSetting.fromJson(obj));
+            }
+            return new SoundCard(json.optString("trackLabel"), list);
+        }
+    }
+
     record Reply(String message, String mode, Playlist playlist, List<Question> questions,
-                 @Nullable LyricsCard lyrics, String memory) {
+                 @Nullable LyricsCard lyrics, @Nullable SoundCard soundCard, String memory) {
 
         Reply withLyrics(@Nullable LyricsCard card) {
-            return new Reply(message, mode, playlist, questions, card, memory);
+            return new Reply(message, mode, playlist, questions, card, soundCard, memory);
         }
 
         Reply withTracks(List<Track> tracks) {
             return new Reply(message, mode, new Playlist(playlist.title(), playlist.description(), tracks),
-                    questions, lyrics, memory);
+                    questions, lyrics, soundCard, memory);
+        }
+
+        Reply withSoundCard(@Nullable SoundCard card) {
+            return new Reply(message, mode, playlist, questions, lyrics, card, memory);
         }
 
         JSONObject toJson() throws JSONException {
@@ -131,6 +174,7 @@ final class AskMusicData {
                     .put("questions", questionsJson)
                     .put("memory", memory);
             if (lyrics != null) json.put("lyrics", lyrics.toJson());
+            if (soundCard != null) json.put("soundCard", soundCard.toJson());
             return json;
         }
 
@@ -151,6 +195,7 @@ final class AskMusicData {
             return new Reply(json.optString("message").trim(), mode, playlist,
                     MODE_CLARIFY.equals(mode) ? questions : List.of(),
                     LyricsCard.fromJson(json.optJSONObject("lyrics")),
+                    SoundCard.fromJson(json.optJSONObject("soundCard")),
                     json.optString("memory").trim());
         }
     }
