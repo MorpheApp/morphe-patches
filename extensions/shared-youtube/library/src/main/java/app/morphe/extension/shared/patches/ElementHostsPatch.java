@@ -862,6 +862,16 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * @return If a layer of a RenderNext view clips to its outline over the bounds, within the tolerance,
+     *         such as the rounded corners of a thumbnail or a card.
+     */
+    public static boolean hasClippedLayer(@Nullable View view, Rect bounds, int tolerance) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+                && view instanceof PaintUnitsInterface paintUnits
+                && hasClippedLayer(paintUnits, view, bounds, tolerance);
+    }
+
+    /**
      * @return The bounds of a paint unit, relative to the view that draws it.
      *         The whole view if the paint unit has no bounds in this app version.
      */
@@ -930,6 +940,31 @@ public final class ElementHostsPatch {
                 forEachLayer(layer, action);
             }
         }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private static boolean hasClippedLayer(PaintUnitsInterface paintUnits, View view, Rect bounds, int tolerance) {
+        List<?> units = getPaintUnits(paintUnits);
+        if (units == null) {
+            return false;
+        }
+        for (Object unit : units) {
+            if (unit instanceof PaintUnitLayerInterface layer
+                    && layer.patch_getRenderNode() instanceof RenderNode renderNode
+                    && renderNode.getClipToOutline()) {
+                Rect layerBounds = getBounds(view, unit);
+                if (Math.abs(layerBounds.left - bounds.left) <= tolerance
+                        && Math.abs(layerBounds.top - bounds.top) <= tolerance
+                        && Math.abs(layerBounds.right - bounds.right) <= tolerance
+                        && layerBounds.bottom >= bounds.bottom - tolerance) {
+                    return true;
+                }
+            }
+            if (unit instanceof PaintUnitsInterface layer && hasClippedLayer(layer, view, bounds, tolerance)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean isDrawnBy(PaintUnitsInterface paintUnits, Object unit) {

@@ -43,7 +43,14 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.BaseVideoInformation;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModelHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoThumbnail;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextData;
 import app.morphe.extension.youtube.patches.FeedEngagementCountsPatch;
 import app.morphe.extension.youtube.patches.FeedThumbnailScrubPatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
@@ -162,11 +169,6 @@ public final class FeedVideoCardsPatch {
      */
     private static final String PLAYLIST = "playlist";
 
-    private static final Pattern THUMBNAIL_VIDEO_ID_PATTERN =
-            Pattern.compile("/vi(?:_webp)?/([A-Za-z0-9_-]{11})/");
-
-    private static final byte[] THUMBNAIL_PATH = "/vi".getBytes(StandardCharsets.US_ASCII);
-
     /**
      * Invisible format characters, such as the ones the elements of the classic layout add
      * after the title (U+2060 to U+2064), which the card does not show.
@@ -199,13 +201,6 @@ public final class FeedVideoCardsPatch {
      */
     private static final Map<String, String> foundTitleVideoIds = Utils
             .createSizeRestrictedMap(MAX_FOUND_TITLES, true);
-
-    /**
-     * Icon of the badge of a live video on its thumbnail, such as 'yt_outline_experimental_live_black_24'.
-     * The live badge text depends on the language, and the avatar of a channel that is live
-     * shows the same text on its other videos.
-     */
-    private static final Pattern LIVE_ICON_PATTERN = Pattern.compile("^yt_\\w+_live_\\w+$");
 
     /** Number of live videos that are kept. */
     private static final int MAX_LIVE_VIDEOS = 200;
@@ -315,8 +310,7 @@ public final class FeedVideoCardsPatch {
      * @return If the text of an element is the icon of the live badge of a thumbnail.
      */
     public static boolean isLiveIconText(String text) {
-        // Every text of a video is checked, so the pattern is used only for the texts that can match.
-        return text.startsWith("yt_") && text.contains("_live_") && LIVE_ICON_PATTERN.matcher(text).matches();
+        return ElementVideoParser.isLiveIconText(text);
     }
 
     /**
@@ -440,7 +434,7 @@ public final class FeedVideoCardsPatch {
      * @return If the bytes include the search bytes, such as an ASCII text of an element.
      */
     public static boolean contains(byte[] bytes, byte[] search) {
-        return getElementText(bytes).contains(new String(search, StandardCharsets.ISO_8859_1));
+        return ElementVideoParser.contains(bytes, search);
     }
 
     /**
@@ -448,27 +442,14 @@ public final class FeedVideoCardsPatch {
      *         or "lockup.e-w|hash" of a newer A/B test, or -1 if the text has no template name.
      */
     public static int indexOfTemplateExtension(String text, int start) {
-        for (int index = text.indexOf(".e", start); index >= 0; index = text.indexOf(".e", index + 1)) {
-            if (text.startsWith("ml", index + 2)) {
-                return index;
-            }
-            int end = index + 2;
-            while (end < text.length() && (text.charAt(end) == '-' || (end > index + 2
-                    && Character.isLetterOrDigit(text.charAt(end))))) {
-                end++;
-            }
-            if (end < text.length() && text.charAt(end) == '|') {
-                return index;
-            }
-        }
-        return -1;
+        return ElementVideoParser.indexOfTemplateExtension(text, start);
     }
 
     /**
      * @return If the text has the name of a template, such as the identifier of an element.
      */
     public static boolean hasTemplate(String text) {
-        return indexOfTemplateExtension(text, 0) >= 0;
+        return ElementVideoParser.hasTemplate(text);
     }
 
     /**
@@ -509,27 +490,10 @@ public final class FeedVideoCardsPatch {
     }
 
     /**
-     * The bytes of the element last searched on each thread, and their string.
-     */
-    private static final ThreadLocal<Object[]> lastElementText = ThreadLocal.withInitial(() -> new Object[2]);
-
-    /**
-     * The element hooks search every element on the main thread, while the page loads. Every byte is
-     * one character in ISO-8859-1, so the bytes include some bytes when the string of the bytes includes
-     * their string, which is searched in native code. That is much faster than a loop that is not compiled
-     * yet, as when the app starts. The bytes of an element are a buffer of the app that is not changed,
-     * and the hooks are called one after another for it, so the string is made once for all of them.
-     *
      * @return The bytes as a string with one character for each byte.
      */
     public static String getElementText(byte[] bytes) {
-        // Never null, as the thread local has an initial value.
-        Object[] last = Objects.requireNonNull(lastElementText.get());
-        if (last[0] != bytes) {
-            last[1] = new String(bytes, StandardCharsets.ISO_8859_1);
-            last[0] = bytes;
-        }
-        return (String) last[1];
+        return ElementVideoParser.getElementText(bytes);
     }
 
     /**
@@ -675,7 +639,7 @@ public final class FeedVideoCardsPatch {
      * Called when an element is parsed. The element is not changed.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
-        if (!VIDEO_CARDS || bytes == null || !contains(bytes, THUMBNAIL_PATH)) {
+        if (!VIDEO_CARDS || bytes == null || !ElementVideoParser.hasThumbnailPath(bytes)) {
             return bytes;
         }
         // The bytes are the buffer of the element, which is never changed.
@@ -702,7 +666,7 @@ public final class FeedVideoCardsPatch {
                 if (!text.contains("/vi")) {
                     continue;
                 }
-                Matcher matcher = THUMBNAIL_VIDEO_ID_PATTERN.matcher(text);
+                Matcher matcher = ElementVideoParser.THUMBNAIL_VIDEO_ID_PATTERN.matcher(text);
                 while (matcher.find()) {
                     thumbnailCounts.merge(matcher.group(1), 1, Integer::sum);
                 }
@@ -714,24 +678,11 @@ public final class FeedVideoCardsPatch {
             Map<String, List<ProtoNode>> videoTextNodes = new LinkedHashMap<>();
             // If the element shows a single video. Elements of many videos can have the durations
             // of their videos too, such as a playlist, which has the first videos of the playlist.
-            boolean singleVideo = true;
-            if (thumbnailCounts.size() == 1) {
-                videoTextNodes.put(thumbnailCounts.keySet().iterator().next(), textNodes);
-            } else if (thumbnailCounts.size() == 2 && identifier != null
-                    && identifier.startsWith("video_lockup") && !identifier.contains("shelf")) {
-                // A video with an attachment that shows another thumbnail, such as the song
-                // of a music video. The video shows its thumbnail in more sizes.
-                String videoId = null;
-                int best = 0;
-                for (Map.Entry<String, Integer> entry : thumbnailCounts.entrySet()) {
-                    if (entry.getValue() > best) {
-                        best = entry.getValue();
-                        videoId = entry.getKey();
-                    }
-                }
-                videoTextNodes.put(videoId, textNodes);
+            String singleVideoId = ElementVideoParser.findSingleThumbnailVideoId(thumbnailCounts, identifier);
+            final boolean singleVideo = singleVideoId != null;
+            if (singleVideo) {
+                videoTextNodes.put(singleVideoId, textNodes);
             } else {
-                singleVideo = false;
                 // An element of many videos, such as a row of a grid or a shelf, which keeps the texts
                 // of each video in a message with the thumbnails of only that video.
                 // Message -> the video of all thumbnails inside it, or AMBIGUOUS.
@@ -741,7 +692,7 @@ public final class FeedVideoCardsPatch {
                     if (!text.contains("/vi")) {
                         continue;
                     }
-                    Matcher matcher = THUMBNAIL_VIDEO_ID_PATTERN.matcher(text);
+                    Matcher matcher = ElementVideoParser.THUMBNAIL_VIDEO_ID_PATTERN.matcher(text);
                     if (!matcher.find()) {
                         continue;
                     }
@@ -957,14 +908,6 @@ public final class FeedVideoCardsPatch {
         return best;
     }
 
-    /**
-     * Duration of a video, such as 4:05 or 1:02:33. Music videos show an icon before it,
-     * which can be a character of the same text.
-     */
-    private static final Pattern DURATION_PATTERN =
-            Pattern.compile("(?:^|[^\\p{L}\\p{N}])\\d{1,2}(?:[:.]\\d{2}){1,2}$");
-    private static final int MAX_DURATION_TEXT_LENGTH = 12;
-
     /** A short badge in capital letters, such as the live badge. */
     private static final Pattern BADGE_PATTERN = Pattern.compile("^\\p{Lu}{2,12}$");
 
@@ -987,17 +930,7 @@ public final class FeedVideoCardsPatch {
     }
 
     public static boolean isDurationText(String text) {
-        final int length = text.length();
-        if (length == 0 || length > MAX_DURATION_TEXT_LENGTH) {
-            return false;
-        }
-        // A duration ends with a digit, or with a line break after it.
-        final char last = text.charAt(length - 1);
-        if (!Character.isDigit(last) && !Character.isSurrogate(last) && last != '\n' && last != '\r'
-                && last != '\u0085' && last != '\u2028' && last != '\u2029') {
-            return false;
-        }
-        return DURATION_PATTERN.matcher(text).find();
+        return ElementVideoParser.isDurationText(text);
     }
 
     /**
@@ -1142,7 +1075,7 @@ public final class FeedVideoCardsPatch {
      * Videos show their duration, or a badge such as the live badge, on the thumbnail.
      * Mixes, playlists and Shorts do not.
      */
-    private static boolean hasVideoBadge(ViewGroup root, ViewGroup host, Rect rect) {
+    private static boolean hasVideoBadge(ViewGroup root, View host, Rect rect) {
         for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(host)) {
             if (isVideoBadgeText(text.text().toString().trim())) {
                 rect.set(text.bounds());
@@ -1154,16 +1087,19 @@ public final class FeedVideoCardsPatch {
                 }
             }
         }
-        for (int i = 0, count = host.getChildCount(); i < count; i++) {
-            if (host.getChildAt(i) instanceof ViewGroup child && ElementHostsPatch.isElementHost(child)
-                    && hasVideoBadge(root, child, rect)) {
-                return true;
+        if (host instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() == View.VISIBLE && ElementHostsPatch.isElementHost(child)
+                        && hasVideoBadge(root, child, rect)) {
+                    return true;
+                }
             }
         }
         return false;
     }
 
-    private static void collectTexts(ViewGroup host, List<String> texts) {
+    private static void collectTexts(View host, List<String> texts) {
         for (CharSequence text : ElementHostsPatch.getTexts(host)) {
             if (text != null) {
                 // The titles of the video are known without the DeArrow icon.
@@ -1173,9 +1109,12 @@ public final class FeedVideoCardsPatch {
                 }
             }
         }
-        for (int i = 0, count = host.getChildCount(); i < count; i++) {
-            if (host.getChildAt(i) instanceof ViewGroup child && ElementHostsPatch.isElementHost(child)) {
-                collectTexts(child, texts);
+        if (host instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() == View.VISIBLE && ElementHostsPatch.isElementHost(child)) {
+                    collectTexts(child, texts);
+                }
             }
         }
     }
@@ -1270,6 +1209,147 @@ public final class FeedVideoCardsPatch {
 
     /** How far the height of a thumbnail beside the texts may differ from 16:9, relative to its height. */
     private static final float SIDE_THUMBNAIL_RATIO_TOLERANCE = 0.1f;
+    /** Largest share of a side-thumbnail card's width that the thumbnail may take. */
+    private static final float MAX_SIDE_THUMBNAIL_WIDTH_OF_CARD = 0.75f;
+
+    /**
+     * @return The bounds of a thumbnail beside the texts of a card, relative to {@code root},
+     *         including thumbnails that RenderNext draws as an image without a host view group of their own.
+     *         Null if the card has no side thumbnail.
+     */
+    @Nullable
+    public static Rect findSideThumbnailBounds(ViewGroup root) {
+        ViewGroup side = findSideThumbnail(root);
+        if (side != null) {
+            Rect bounds = new Rect(0, 0, side.getWidth(), side.getHeight());
+            root.offsetDescendantRectToMyCoords(side, bounds);
+            return bounds;
+        }
+        final int width = root.getWidth();
+        if (width <= 0) {
+            return null;
+        }
+        final float density = root.getResources().getDisplayMetrics().density;
+        final int inset = Math.round(MAX_THUMBNAIL_INSET_DP * density);
+        final float minHeight = FeedEngagementCountsPatch.MIN_THUMBNAIL_HEIGHT_DP * density;
+        final boolean rtl = FeedViewCountPatch.isRtl(root);
+        return findSideThumbnailImage(root, root, inset, minHeight, rtl, MAX_THUMBNAIL_SEARCH_DEPTH, new Rect());
+    }
+
+    @Nullable
+    private static Rect findSideThumbnailImage(ViewGroup root, View view, int inset, float minHeight,
+                                               boolean rtl, int depth, Rect scratch) {
+        if (view instanceof ImageView) {
+            Rect candidate = new Rect(0, 0, view.getWidth(), view.getHeight());
+            if (view != root) {
+                root.offsetDescendantRectToMyCoords(view, candidate);
+            }
+            if (isSideThumbnailImage(root, candidate, inset, minHeight, rtl, scratch)) {
+                return candidate;
+            }
+        }
+        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            Rect candidate = new Rect(image.bounds());
+            if (view != root) {
+                root.offsetDescendantRectToMyCoords(view, candidate);
+            }
+            if (isSideThumbnailImage(root, candidate, inset, minHeight, rtl, scratch)) {
+                return candidate;
+            }
+        }
+        if (depth > 0 && view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() == View.VISIBLE && !isHorizontalList(child)) {
+                    Rect found = findSideThumbnailImage(root, child, inset, minHeight, rtl, depth - 1, scratch);
+                    if (found != null) {
+                        return found;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    private static boolean isSideThumbnailImage(ViewGroup root, Rect rect, int inset, float minHeight,
+                                                boolean rtl, Rect scratch) {
+        final int width = root.getWidth();
+        final int height = root.getHeight();
+        final int maxCenteredTop = Math.max(0, (height - rect.height()) / 2) + inset;
+        if (rect.top < 0 || rect.top > maxCenteredTop
+                || (rtl ? rect.right < width - inset : rect.left > inset)
+                || rect.height() < minHeight
+                || rect.width() > width * MAX_SIDE_THUMBNAIL_WIDTH_OF_CARD
+                || Math.abs(rect.width() * THUMBNAIL_RATIO - rect.height())
+                        > rect.height() * SIDE_THUMBNAIL_RATIO_TOLERANCE) {
+            return false;
+        }
+        // Cards of a multi-column grid row have another thumbnail beside this one and texts below it.
+        return rect.height() >= height - 2 * inset
+                || (!hasTextBelowSideThumbnail(root, root, rect, inset, scratch)
+                        && !hasOtherThumbnailImage(root, root, rect, minHeight, scratch));
+    }
+
+    private static boolean hasTextBelowSideThumbnail(ViewGroup root, View view, Rect thumb, int inset, Rect scratch) {
+        for (ElementHostsPatch.DrawnText drawnText : ElementHostsPatch.getDrawnTexts(view)) {
+            if (isVideoBadgeText(drawnText.text().toString().trim())) {
+                continue;
+            }
+            scratch.set(drawnText.bounds());
+            if (view != root) {
+                root.offsetDescendantRectToMyCoords(view, scratch);
+            }
+            if (scratch.top >= thumb.bottom
+                    && Math.min(scratch.right, thumb.right) - Math.max(scratch.left, thumb.left) > inset) {
+                return true;
+            }
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() == View.VISIBLE && !isHorizontalList(child)
+                        && hasTextBelowSideThumbnail(root, child, thumb, inset, scratch)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasOtherThumbnailImage(ViewGroup root, View view, Rect thumb,
+                                                  float minHeight, Rect scratch) {
+        if (view instanceof ImageView && view.getHeight() >= minHeight && view.getWidth() >= minHeight) {
+            scratch.set(0, 0, view.getWidth(), view.getHeight());
+            if (view != root) {
+                root.offsetDescendantRectToMyCoords(view, scratch);
+            }
+            if (!Rect.intersects(scratch, thumb)) {
+                return true;
+            }
+        }
+        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            Rect bounds = image.bounds();
+            if (bounds.height() >= minHeight && bounds.width() >= minHeight) {
+                scratch.set(bounds);
+                if (view != root) {
+                    root.offsetDescendantRectToMyCoords(view, scratch);
+                }
+                if (!Rect.intersects(scratch, thumb)) {
+                    return true;
+                }
+            }
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() == View.VISIBLE && !isHorizontalList(child)
+                        && hasOtherThumbnailImage(root, child, thumb, minHeight, scratch)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
     /**
      * A shelf shows many videos, and is shaped like a single video. The texts of its first video
@@ -1293,7 +1373,9 @@ public final class FeedVideoCardsPatch {
     public static String findVideoId(ViewGroup root) {
         if (!isVideoShaped(root)) {
             // The badge of a card with the thumbnail beside the texts is on the host of the thumbnail.
-            return findVideoId(root, findSideThumbnail(root));
+            ViewGroup sideThumbnail = findSideThumbnail(root);
+            return findVideoId(root, sideThumbnail != null ? sideThumbnail
+                    : (findSideThumbnailBounds(root) != null ? root : null));
         }
         String videoId = findVideoId(root, root);
         // A row of a grid of Shorts is shaped like a full width card, and a text of a Short at the right
@@ -1388,7 +1470,9 @@ public final class FeedVideoCardsPatch {
                 ? root
                 : Utils.getChildView(root, true, view -> view.getContentDescription() != null);
         if (described == null) {
-            return null;
+            // RenderNext sets accessibility descriptions on views only when a screen reader is active.
+            byte[] element = ElementHostsPatch.getRootViewElement(ElementHostsPatch.getRootView(root));
+            return element != null ? ElementVideoParser.findVideoId(element, withDuration) : null;
         }
         String text = described.getContentDescription().toString();
         awaitElementAnalyses();
@@ -1405,6 +1489,208 @@ public final class FeedVideoCardsPatch {
             }
         }
         return null;
+    }
+
+    /**
+     * Pure element protobuf parser shared by {@link #onElementLoaded(byte[])} and RenderNext root views.
+     */
+    public static final class ElementVideoParser {
+        private static final Pattern THUMBNAIL_VIDEO_ID_PATTERN =
+                Pattern.compile("/vi(?:_webp)?/([A-Za-z0-9_-]{11})/");
+        private static final byte[] THUMBNAIL_PATH = "/vi".getBytes(StandardCharsets.US_ASCII);
+        private static final Pattern LIVE_ICON_PATTERN = Pattern.compile("^yt_\\w+_live_\\w+$");
+        private static final Pattern DURATION_PATTERN =
+                Pattern.compile("(?:^|[^\\p{L}\\p{N}])\\d{1,2}(?:[:.]\\d{2}){1,2}$");
+        private static final int MAX_DURATION_TEXT_LENGTH = 12;
+        private static final ThreadLocal<Object[]> lastElementText = ThreadLocal.withInitial(() -> new Object[2]);
+
+        private record ElementVideo(String videoId, boolean hasDuration) {
+        }
+
+        private static final ElementVideo NO_ELEMENT_VIDEO = new ElementVideo("", false);
+        private static final Map<byte[], ElementVideo> cache =
+                Collections.synchronizedMap(new WeakHashMap<>());
+
+        private ElementVideoParser() {
+        }
+
+        static boolean hasThumbnailPath(byte[] bytes) {
+            return contains(bytes, THUMBNAIL_PATH);
+        }
+
+        static boolean contains(byte[] bytes, byte[] search) {
+            return getElementText(bytes).contains(new String(search, StandardCharsets.ISO_8859_1));
+        }
+
+        static String getElementText(byte[] bytes) {
+            Object[] last = Objects.requireNonNull(lastElementText.get());
+            if (last[0] != bytes) {
+                last[1] = new String(bytes, StandardCharsets.ISO_8859_1);
+                last[0] = bytes;
+            }
+            return (String) last[1];
+        }
+
+        static int indexOfTemplateExtension(String text, int start) {
+            for (int index = text.indexOf(".e", start); index >= 0; index = text.indexOf(".e", index + 1)) {
+                if (text.startsWith("ml", index + 2)) {
+                    return index;
+                }
+                int end = index + 2;
+                while (end < text.length() && (text.charAt(end) == '-' || (end > index + 2
+                        && Character.isLetterOrDigit(text.charAt(end))))) {
+                    end++;
+                }
+                if (end < text.length() && text.charAt(end) == '|') {
+                    return index;
+                }
+            }
+            return -1;
+        }
+
+        static boolean hasTemplate(String text) {
+            return indexOfTemplateExtension(text, 0) >= 0;
+        }
+
+        static boolean isLiveIconText(String text) {
+            return text.startsWith("yt_") && text.contains("_live_") && LIVE_ICON_PATTERN.matcher(text).matches();
+        }
+
+        static boolean isDurationText(String text) {
+            final int length = text.length();
+            if (length == 0 || length > MAX_DURATION_TEXT_LENGTH) {
+                return false;
+            }
+            final char last = text.charAt(length - 1);
+            if (!Character.isDigit(last) && !Character.isSurrogate(last) && last != '\n' && last != '\r'
+                    && last != '\u0085' && last != '\u2028' && last != '\u2029') {
+                return false;
+            }
+            return DURATION_PATTERN.matcher(text).find();
+        }
+
+        @Nullable
+        static String findSingleThumbnailVideoId(Map<String, Integer> thumbnailCounts,
+                                                 @Nullable String identifier) {
+            if (thumbnailCounts.size() == 1) {
+                return thumbnailCounts.keySet().iterator().next();
+            }
+            if (thumbnailCounts.size() == 2 && identifier != null
+                    && identifier.startsWith("video_lockup") && !identifier.contains("shelf")) {
+                String videoId = null;
+                int best = 0;
+                for (Map.Entry<String, Integer> entry : thumbnailCounts.entrySet()) {
+                    if (entry.getValue() > best) {
+                        best = entry.getValue();
+                        videoId = entry.getKey();
+                    }
+                }
+                return videoId;
+            }
+            return null;
+        }
+
+        @Nullable
+        public static String findVideoId(byte[] element, boolean withDuration) {
+            ElementVideo video = cache.get(element);
+            if (video == null) {
+                video = parse(element);
+                cache.put(element, video);
+            }
+            return !video.videoId().isEmpty() && (!withDuration || video.hasDuration())
+                    ? video.videoId()
+                    : null;
+        }
+
+        private static ElementVideo parse(byte[] bytes) {
+            if (!hasThumbnailPath(bytes)) {
+                return NO_ELEMENT_VIDEO;
+            }
+            try {
+                ElementModel model = Element.parseFrom(bytes).getType().getComponentType().getModel();
+                if (model.hasCompactPlaylistModel() || model.hasHorizontalShelfModel()
+                        || model.hasShortsShelfModel() || model.hasShelfHeaderModel()) {
+                    return NO_ELEMENT_VIDEO;
+                }
+                String modelVideoId = null;
+                if (model.hasLockupModel()) {
+                    LockupViewModelHolder holder = model.getLockupModel().getViewModel();
+                    if (holder.hasReelPlayerOverlayViewModel() || holder.hasReelActionBarViewModel()
+                            || holder.hasReelMetapanelViewModel() || holder.hasVideoActionBarViewModel()) {
+                        return NO_ELEMENT_VIDEO;
+                    }
+                    if (holder.hasLockupViewModel()) {
+                        LockupViewModel lockup = holder.getLockupViewModel();
+                        if (lockup.getContentImage().hasCollectionThumbnailViewModel()) {
+                            return NO_ELEMENT_VIDEO;
+                        }
+                        String contentId = lockup.getContentId();
+                        if (!contentId.isEmpty()) {
+                            if (!BaseVideoInformation.isVideoId(contentId)) {
+                                return NO_ELEMENT_VIDEO;
+                            }
+                            modelVideoId = contentId;
+                        }
+                    }
+                } else if (model.hasVideoWithContextModel()) {
+                    VideoWithContextData data = model.getVideoWithContextModel().getData();
+                    VideoThumbnail thumbnail = data.getVideoData().getThumbnail();
+                    if (thumbnail.getIsPlaylist() || thumbnail.getIsMix()
+                            || !thumbnail.getVideoCountText().isEmpty() || data.getCollectionStack() != 0) {
+                        return NO_ELEMENT_VIDEO;
+                    }
+                } else if (model.hasGridVideoModel()
+                        && !model.getGridVideoModel().getData().getThumbnail().getCollectionCountText().isEmpty()) {
+                    return NO_ELEMENT_VIDEO;
+                }
+
+                List<ProtoNode> root = ProtoNode.parse(bytes);
+                if (root == null) {
+                    return NO_ELEMENT_VIDEO;
+                }
+                List<ProtoNode> textNodes = ProtoNode.textNodes(root);
+                Map<String, Integer> thumbnailCounts = new LinkedHashMap<>();
+                String identifier = null;
+                for (ProtoNode node : textNodes) {
+                    String text = node.getText();
+                    if (identifier == null && hasTemplate(text)) {
+                        identifier = text;
+                    }
+                    if (!text.contains("/vi")) {
+                        continue;
+                    }
+                    Matcher matcher = THUMBNAIL_VIDEO_ID_PATTERN.matcher(text);
+                    while (matcher.find()) {
+                        thumbnailCounts.merge(matcher.group(1), 1, Integer::sum);
+                    }
+                }
+                String videoId = modelVideoId != null
+                        ? modelVideoId
+                        : findSingleThumbnailVideoId(thumbnailCounts, identifier);
+                if (!BaseVideoInformation.isVideoId(videoId)) {
+                    return NO_ELEMENT_VIDEO;
+                }
+                boolean live = false;
+                boolean isShort = model.hasShortsVideoCellModel() || model.hasShortsPivotItemModel();
+                boolean hasDuration = false;
+                for (ProtoNode node : textNodes) {
+                    String text = node.getText();
+                    if (!live && isLiveIconText(text)) {
+                        live = true;
+                    }
+                    if (!isShort && text.startsWith(SHORTS_ITEM_PREFIX) && text.endsWith(videoId)) {
+                        isShort = true;
+                    }
+                    if (!hasDuration && isDurationText(text.trim())) {
+                        hasDuration = true;
+                    }
+                }
+                return new ElementVideo(videoId, hasDuration && !live && !isShort);
+            } catch (Exception ex) {
+                Logger.printException(() -> "ElementVideoParser.parse failure", ex);
+                return NO_ELEMENT_VIDEO;
+            }
+        }
     }
 
     /**
@@ -1659,6 +1945,11 @@ public final class FeedVideoCardsPatch {
                         }
                         cards.add(sideThumbnail);
                         cardIds.add(videoId);
+                    } else if (findSideThumbnailBounds(root) != null) {
+                        retry |= videoId == null || PLAYLIST.equals(videoId);
+                        if (videoId == null) {
+                            videoId = findVideoIdByDescription(root, true);
+                        }
                     } else {
                         // The cards of a row can be inside hosts around all of them, such as in the tabs of a channel.
                         ViewGroup row = root;
@@ -1752,9 +2043,9 @@ public final class FeedVideoCardsPatch {
                         // at the end, above the row. The title is the highest text in the bottom half.
                         int titleTop = Integer.MAX_VALUE;
                         Rect textRect = new Rect();
-                        ArrayDeque<ViewGroup> textHosts = new ArrayDeque<>();
+                        ArrayDeque<View> textHosts = new ArrayDeque<>();
                         textHosts.add(card);
-                        ViewGroup host;
+                        View host;
                         while ((host = textHosts.poll()) != null) {
                             for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(host)) {
                                 textRect.set(text.bounds());
@@ -1765,11 +2056,13 @@ public final class FeedVideoCardsPatch {
                                     titleTop = Math.min(titleTop, textRect.top);
                                 }
                             }
-                            for (int i = 0, count = host.getChildCount(); i < count; i++) {
-                                if (host.getChildAt(i) instanceof ViewGroup child
-                                        && ElementHostsPatch.isElementHost(child)
-                                        && child.getVisibility() == View.VISIBLE) {
-                                    textHosts.add(child);
+                            if (host instanceof ViewGroup group) {
+                                for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                                    View child = group.getChildAt(i);
+                                    if (ElementHostsPatch.isElementHost(child)
+                                            && child.getVisibility() == View.VISIBLE) {
+                                        textHosts.add(child);
+                                    }
                                 }
                             }
                         }
@@ -1869,7 +2162,7 @@ public final class FeedVideoCardsPatch {
                         FeedViewCountPatch.onRowThumbnailLaidOut(card, PLAYLIST.equals(cardId) ? null : cardId);
                     }
                 }
-                final String fullWidthCardVideoId = cards.isEmpty() ? cardVideoId : null;
+                final String fullWidthCardVideoId = fullWidthCard && cards.isEmpty() ? cardVideoId : null;
                 // The root host of a Short of a shelf is the card of the Short.
                 if (!cards.contains(root)) {
                     final String rootVideoId = enteringVideoId != null && cards.isEmpty()

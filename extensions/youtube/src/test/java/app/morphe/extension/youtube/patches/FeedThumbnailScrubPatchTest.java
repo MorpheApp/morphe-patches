@@ -15,6 +15,8 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
+import com.google.protobuf.ByteString;
+
 import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Before;
@@ -32,11 +34,37 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CollectionThumbnailViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ContentImage;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementIdentifierProperties;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementProperties;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementType;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModelHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ShortsVideoCellData;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ShortsVideoCellModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ThumbnailBadge;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ThumbnailBadgeIcon;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ThumbnailBadgeIconSource;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ThumbnailBadgeViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ThumbnailBottomOverlayViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ThumbnailOverlay;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ThumbnailViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ClientResource;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoData;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoThumbnail;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextData;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextModel;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.Chapter;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.FrameLocation;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.MoveDecision;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.SpecResult;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.StoryboardLevel;
+import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch.ElementVideoParser;
 
 public class FeedThumbnailScrubPatchTest {
 
@@ -420,5 +448,132 @@ public class FeedThumbnailScrubPatchTest {
         assertTrue(FeedThumbnailStoryboard.parseChapters("See 1:20 and 3:45 for highlights", 600).isEmpty());
         assertTrue(FeedThumbnailStoryboard.parseChapters("0:00 Full video", 600).isEmpty());
         assertEquals(-1, FeedThumbnailStoryboard.findChapterIndex(List.of(), 50));
+    }
+
+    private static ByteString thumbBytes(String... videoIds) {
+        StringBuilder urls = new StringBuilder();
+        for (String id : videoIds) {
+            urls.append("https://i.ytimg.com/vi/").append(id).append("/hqdefault.jpg ");
+        }
+        return ByteString.copyFromUtf8(urls.toString());
+    }
+
+    @Test
+    public void renderNextElementVideoIdResolvesSingleVideosAndExcludesPlaylistsMixesLivesAndShorts() {
+        // 1. Modern LockupModel video with duration ("12:34").
+        ThumbnailBadge durationBadge = ThumbnailBadge.newBuilder().setThumbnailBadgeViewModel(
+                ThumbnailBadgeViewModel.newBuilder().setText("12:34")).build();
+        ThumbnailViewModel thumbVm = ThumbnailViewModel.newBuilder()
+                .setImage(thumbBytes("dQw4w9WgXcQ"))
+                .addOverlays(ThumbnailOverlay.newBuilder().setThumbnailBottomOverlayViewModel(
+                        ThumbnailBottomOverlayViewModel.newBuilder().addBadges(durationBadge)))
+                .build();
+        byte[] lockupVideo = Element.newBuilder()
+                .setProperties(ElementProperties.newBuilder().setIdentifierProperties(
+                        ElementIdentifierProperties.newBuilder().setIdentifier("lockup.e-w|123")))
+                .setType(ElementType.newBuilder().setComponentType(ComponentType.newBuilder().setModel(
+                        ElementModel.newBuilder().setLockupModel(LockupModel.newBuilder().setViewModel(
+                                LockupViewModelHolder.newBuilder().setLockupViewModel(
+                                        LockupViewModel.newBuilder()
+                                                .setContentId("dQw4w9WgXcQ")
+                                                .setContentImage(ContentImage.newBuilder()
+                                                        .setThumbnailViewModel(thumbVm))))))))
+                .build().toByteArray();
+        assertEquals("dQw4w9WgXcQ", ElementVideoParser.findVideoId(lockupVideo, true));
+        assertEquals("dQw4w9WgXcQ", ElementVideoParser.findVideoId(lockupVideo, false));
+
+        // 2. Classic / compact side-thumbnail VideoWithContextModel video (including music video with attachment).
+        byte[] classicMusicVideo = Element.newBuilder()
+                .setProperties(ElementProperties.newBuilder().setIdentifierProperties(
+                        ElementIdentifierProperties.newBuilder().setIdentifier("video_lockup_with_attachment.eml|456")))
+                .setType(ElementType.newBuilder().setComponentType(ComponentType.newBuilder().setModel(
+                        ElementModel.newBuilder().setVideoWithContextModel(VideoWithContextModel.newBuilder().setData(
+                                VideoWithContextData.newBuilder()
+                                        .setCompact(true)
+                                        .setVideoData(VideoData.newBuilder().setThumbnail(
+                                                VideoThumbnail.newBuilder()
+                                                        .setImage(thumbBytes("9bZkp7q19f0", "9bZkp7q19f0", "abcdefghijk"))
+                                                        .setTimestampText("4:13"))))))))
+                .build().toByteArray();
+        assertEquals("9bZkp7q19f0", ElementVideoParser.findVideoId(classicMusicVideo, true));
+
+        // 3. LockupModel Mix / Playlist collection must return null even when it embeds a video's thumbnail URL.
+        byte[] lockupMix = Element.newBuilder()
+                .setType(ElementType.newBuilder().setComponentType(ComponentType.newBuilder().setModel(
+                        ElementModel.newBuilder().setLockupModel(LockupModel.newBuilder().setViewModel(
+                                LockupViewModelHolder.newBuilder().setLockupViewModel(
+                                        LockupViewModel.newBuilder()
+                                                .setContentId("RDdQw4w9WgXcQ")
+                                                .setContentImage(ContentImage.newBuilder()
+                                                        .setCollectionThumbnailViewModel(
+                                                                CollectionThumbnailViewModel.getDefaultInstance())
+                                                        .setThumbnailViewModel(thumbVm))))))))
+                .build().toByteArray();
+        assertNull(ElementVideoParser.findVideoId(lockupMix, true));
+        assertNull(ElementVideoParser.findVideoId(lockupMix, false));
+
+        // 4. Classic VideoWithContextModel Playlist / Mix must return null.
+        byte[] classicPlaylist = Element.newBuilder()
+                .setType(ElementType.newBuilder().setComponentType(ComponentType.newBuilder().setModel(
+                        ElementModel.newBuilder().setVideoWithContextModel(VideoWithContextModel.newBuilder().setData(
+                                VideoWithContextData.newBuilder().setVideoData(VideoData.newBuilder().setThumbnail(
+                                        VideoThumbnail.newBuilder()
+                                                .setImage(thumbBytes("dQw4w9WgXcQ"))
+                                                .setIsPlaylist(true)
+                                                .setVideoCountText("24 videos"))))))))
+                .build().toByteArray();
+        assertNull(ElementVideoParser.findVideoId(classicPlaylist, true));
+        assertNull(ElementVideoParser.findVideoId(classicPlaylist, false));
+
+        // 5. Live video: excluded when withDuration=true, resolved when withDuration=false.
+        ThumbnailBadge liveBadge = ThumbnailBadge.newBuilder().setThumbnailBadgeViewModel(
+                ThumbnailBadgeViewModel.newBuilder()
+                        .setText("LIVE")
+                        .setIcon(ThumbnailBadgeIcon.newBuilder().addSources(
+                                ThumbnailBadgeIconSource.newBuilder().setClientResource(
+                                        ClientResource.newBuilder().setImageName("yt_outline_experimental_live_black_24")))))
+                .build();
+        byte[] liveElement = Element.newBuilder()
+                .setType(ElementType.newBuilder().setComponentType(ComponentType.newBuilder().setModel(
+                        ElementModel.newBuilder().setLockupModel(LockupModel.newBuilder().setViewModel(
+                                LockupViewModelHolder.newBuilder().setLockupViewModel(
+                                        LockupViewModel.newBuilder()
+                                                .setContentId("jfKfPfyJRdk")
+                                                .setContentImage(ContentImage.newBuilder().setThumbnailViewModel(
+                                                        ThumbnailViewModel.newBuilder()
+                                                                .setImage(thumbBytes("jfKfPfyJRdk"))
+                                                                .addOverlays(ThumbnailOverlay.newBuilder()
+                                                                        .setThumbnailBottomOverlayViewModel(
+                                                                                ThumbnailBottomOverlayViewModel.newBuilder()
+                                                                                        .addBadges(liveBadge)))))))))))
+                .build().toByteArray();
+        assertNull(ElementVideoParser.findVideoId(liveElement, true));
+        assertEquals("jfKfPfyJRdk", ElementVideoParser.findVideoId(liveElement, false));
+
+        // 6. Short cell: excluded when withDuration=true, resolved when withDuration=false.
+        byte[] shortCell = Element.newBuilder()
+                .setProperties(ElementProperties.newBuilder().setIdentifierProperties(
+                        ElementIdentifierProperties.newBuilder().setIdentifier("shorts-shelf-item-jNQXAC9IVRw")))
+                .setType(ElementType.newBuilder().setComponentType(ComponentType.newBuilder().setModel(
+                        ElementModel.newBuilder().setShortsVideoCellModel(ShortsVideoCellModel.newBuilder().setData(
+                                ShortsVideoCellData.newBuilder()
+                                        .setAccessibilityText("https://i.ytimg.com/vi/jNQXAC9IVRw/oar2.jpg 0:19"))))))
+                .build().toByteArray();
+        assertNull(ElementVideoParser.findVideoId(shortCell, true));
+        assertEquals("jNQXAC9IVRw", ElementVideoParser.findVideoId(shortCell, false));
+
+        // 7. Multi-video element (shelf / row with 2+ different videos) must return null.
+        byte[] multiVideoRow = Element.newBuilder()
+                .setProperties(ElementProperties.newBuilder().setIdentifierProperties(
+                        ElementIdentifierProperties.newBuilder().setIdentifier("horizontal_video_shelf.eml|789")))
+                .setType(ElementType.newBuilder().setComponentType(ComponentType.newBuilder().setModel(
+                        ElementModel.newBuilder().setVideoWithContextModel(VideoWithContextModel.newBuilder().setData(
+                                VideoWithContextData.newBuilder().setVideoData(VideoData.newBuilder().setThumbnail(
+                                        VideoThumbnail.newBuilder()
+                                                .setImage(thumbBytes("dQw4w9WgXcQ", "9bZkp7q19f0"))
+                                                .setTimestampText("3:33"))))))))
+                .build().toByteArray();
+        assertNull(ElementVideoParser.findVideoId(multiVideoRow, true));
+        assertNull(ElementVideoParser.findVideoId(multiVideoRow, false));
     }
 }
