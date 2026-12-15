@@ -117,14 +117,6 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
     }
 
     /**
-     * Sets toolbar for all nested preference screens.
-     */
-    @Override
-    protected void customizeToolbar(Toolbar toolbar) {
-        YouTubeActivityHook.setToolbarLayoutParams(toolbar);
-    }
-
-    /**
      * Perform actions after toolbar setup.
      */
     @Override

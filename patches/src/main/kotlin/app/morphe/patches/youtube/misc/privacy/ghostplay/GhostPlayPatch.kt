@@ -197,11 +197,8 @@ val ghostPlayPatch = patch(
                 "drawable",
                 "morphe_ghost_play_flyout.xml",
                 "morphe_ghost_play_timer.xml",
-                "morphe_ghost_play_power.xml",
                 "morphe_ghost_play_channels.xml",
                 "morphe_ghost_play_open_normally.xml",
-                "morphe_ghost_play_save_history.xml",
-                "morphe_ghost_play_saved.xml",
                 "morphe_ghost_play_history.xml",
                 "morphe_ghost_play_chevron.xml",
                 "morphe_ghost_play_thumb_placeholder.xml"

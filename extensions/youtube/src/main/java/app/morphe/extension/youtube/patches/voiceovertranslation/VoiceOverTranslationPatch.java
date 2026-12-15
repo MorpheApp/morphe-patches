@@ -56,30 +56,6 @@ import app.morphe.extension.youtube.shared.VideoState;
 @SuppressWarnings("unused")
 public class VoiceOverTranslationPatch {
 
-    public static final Setting.ImportExportCallback VOT_IMPORT_EXPORT_CALLBACK = new Setting.ImportExportCallback() {
-        @Override
-        public void settingsImported(@Nullable Activity context) {}
-
-        @Override
-        public void settingsExported(@Nullable Activity context) {
-            showExportWarningIfNeeded(context);
-        }
-    };
-
-    private static void showExportWarningIfNeeded(@Nullable Activity activity) {
-        Utils.verifyOnMainThread();
-        if (activity == null) return;
-        if (Settings.VOT_OPENROUTER_API_KEY.get().trim().isEmpty()) return;
-        if (Settings.VOT_HIDE_EXPORT_WARNING.get()) return;
-        CustomDialog customDialog = new CustomDialog.Builder(activity)
-                .setMessage(str("morphe_vot_export_api_key_warning"))
-                .setOkButton()
-                .setNeutralButton(str("morphe_do_not_show_again"), () -> Settings.VOT_HIDE_EXPORT_WARNING.save(true))
-                .build();
-        customDialog.getDialog().setCancelable(false);
-        customDialog.show();
-    }
-
     public static class MyMemoryServiceAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {

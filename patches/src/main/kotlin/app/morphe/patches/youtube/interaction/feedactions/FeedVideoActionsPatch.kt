@@ -7,7 +7,6 @@
 
 package app.morphe.patches.youtube.interaction.feedactions
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -16,6 +15,8 @@ import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.feedcards.feedVideoCardsHookPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookTouch
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -39,17 +40,10 @@ internal val feedVideoActionsHookPatch = patch(
     execute {
         // The touches of the root host decide the long press and the Watch later button.
         // When the extension handles the touch, it is not given to the children.
-        FeedComponentHostTouchFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Lcom/facebook/litho/ComponentHost;Landroid/view/MotionEvent;)Z
-                move-result v0
-                if-eqz v0, :original
-                return v0
-                :original
-                nop
-            """
-        )
+        // RenderNext draws the feed videos too, with a view group for each node of the element.
+        val touchHook = "$EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z"
+        FeedComponentHostTouchFingerprint.method.hookTouch(touchHook)
+        hookRenderNextTouch(touchHook)
     }
 }
 

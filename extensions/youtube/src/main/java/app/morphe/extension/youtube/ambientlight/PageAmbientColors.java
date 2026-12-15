@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5968
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -54,6 +55,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -685,11 +687,11 @@ public final class PageAmbientColors {
      * is still drawn with its views until its animation ends.
      */
     private static boolean isDrawn(View view) {
-        View parent = view;
-        while (parent != null && (parent.getVisibility() == View.VISIBLE || parent.getAnimation() != null)) {
-            parent = parentOf(parent);
+        if (!view.isAttachedToWindow()) return false;
+        for (View parent = view; parent != null; parent = parentOf(parent)) {
+            if (parent.getVisibility() != View.VISIBLE && parent.getAnimation() == null) return false;
         }
-        return parent == null && view.isAttachedToWindow();
+        return true;
     }
 
     /** The glow of the page in view, which the toolbar continues. */
@@ -726,6 +728,12 @@ public final class PageAmbientColors {
         toolbar.invalidate();
     }
 
+    private static int seeThroughColor(int color) {
+        return AmbientLightMath.seeThroughColor(color, ThemeUtils.getAppBackgroundColor(), Utils.isDarkModeEnabled()
+                ? AmbientLightMath.APP_DARK_PAGE_COLOR
+                : AmbientLightMath.APP_LIGHT_PAGE_COLOR);
+    }
+
     /** Litho backgrounds of the page color that wait to be mounted in the page. Main thread. */
     private static final Map<Drawable, Boolean> lithoPending = new WeakHashMap<>();
     /** Litho backgrounds of the page color the glow shows through. Main thread. */
@@ -743,15 +751,11 @@ public final class PageAmbientColors {
     public static int getLithoColor(Drawable drawable, int color) {
         if (!ENABLED) return color;
         try {
-            final int pageColor = ThemeUtils.getAppBackgroundColor();
-            final int appPageColor = Utils.isDarkModeEnabled()
-                    ? AmbientLightMath.APP_DARK_PAGE_COLOR
-                    : AmbientLightMath.APP_LIGHT_PAGE_COLOR;
             // The page color, a darker one, and a slightly raised one, which is drawn as a
             // translucent fill, as the Enhanced ambient mode does on the watch page.
             // The cards of the feed card layout have the page color with the light theme,
             // and they stay opaque instead, otherwise they blend into the page.
-            final int seeThrough = AmbientLightMath.seeThroughColor(color, pageColor, appPageColor);
+            final int seeThrough = seeThroughColor(color);
             final int replacement = seeThrough == 0 && FeedCardLayoutPatch.cardBackgrounds.containsKey(drawable)
                     ? color
                     : seeThrough;
@@ -796,6 +800,125 @@ public final class PageAmbientColors {
         } catch (Exception ex) {
             Logger.printException(() -> "getLithoColor failure", ex);
             return color;
+        }
+    }
+
+    /**
+     * RenderNext views with a background of the page color, and if the glow shows through it. Main thread.
+     */
+    private static final Map<View, Boolean> renderNextViews = new WeakHashMap<>();
+    /**
+     * RenderNext images that are not drawn while the glow shows through the background below them,
+     * such as the avatar glow of the cards, which fades to the opaque color of the card. Main thread.
+     */
+    private static final Map<Object, Boolean> renderNextHiddenImages = new WeakHashMap<>();
+    /** RenderNext backgrounds the glow shows through. Main thread. */
+    private static final Map<Object, Boolean> renderNextSeeThrough = new WeakHashMap<>();
+
+    /**
+     * Injection point.
+     */
+    public static boolean isRenderNextImageHidden(Object unit, Canvas canvas) {
+        return !renderNextHiddenImages.isEmpty() && renderNextHiddenImages.containsKey(unit);
+    }
+
+    /**
+     * A background is drawn before the images over it, so they are chosen every time they are drawn.
+     */
+    private static void hideRenderNextImages(View view, Rect background, boolean hide) {
+        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            Rect bounds = image.bounds();
+            if (hide && background.contains(bounds)
+                    && bounds.width() >= background.width() * THUMBNAIL_WIDTH_FRACTION
+                    && bounds.height() <= bounds.width() * MAX_BLUR_HEIGHT_FRACTION) {
+                renderNextHiddenImages.put(image.unit(), Boolean.TRUE);
+            } else {
+                renderNextHiddenImages.remove(image.unit());
+            }
+        }
+    }
+
+    /**
+     * RenderNext draws the backgrounds of its elements itself, without a drawable, so their color
+     * is chosen every time they are drawn. See {@link #getLithoColor(Drawable, int)}.
+     *
+     * @param unit The RenderNext paint unit that draws the background.
+     * @return The color to draw the background with.
+     */
+    static int getRenderNextColor(Object unit, int color) {
+        if (!ENABLED) return color;
+        try {
+            final int replacement = seeThroughColor(color);
+            if (replacement == color) return color;
+            View view = ElementHostsPatch.getBackgroundView(unit);
+            if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
+            // The cards with the light theme stay opaque, as with Litho.
+            if (replacement == 0 && FeedCardLayoutPatch.isInRenderNextCard(view)) return color;
+
+            PageLight light = shownLight();
+            View root = light == null ? null : light.rootRef.get();
+            final boolean inPage = root != null
+                    && (isInside(view, root) || (isDrawn(view) && isInsideOtherPage(view, root)));
+            if (!inPage) {
+                // Another background of the view can already show the glow.
+                renderNextViews.putIfAbsent(view, Boolean.FALSE);
+                keepRenderNextColor(view, unit, ElementHostsPatch.getBounds(view, unit));
+                return color;
+            }
+            // Not the small backgrounds of buttons.
+            Rect bounds = ElementHostsPatch.getBounds(view, unit);
+            if (bounds.width() < paneWidth(view, root) / 2) return color;
+            renderNextViews.put(view, Boolean.TRUE);
+            return seeThroughRenderNextColor(view, unit, bounds, color, replacement);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getRenderNextColor failure", ex);
+            return color;
+        }
+    }
+
+    /**
+     * @param replacement A translucent color that replaces the color, or 0 if it is made transparent.
+     * @return The color to draw a RenderNext background with, that the light below it shows through.
+     */
+    static int seeThroughRenderNextColor(View view, Object unit, Rect bounds, int color, int replacement) {
+        // A background over another one, such as below the avatar glow of a card, would add to its color.
+        for (Object other : ElementHostsPatch.getDrawnUnits(view)) {
+            if (other != unit && renderNextSeeThrough.containsKey(other)
+                    && ElementHostsPatch.getBounds(view, other).contains(bounds)) {
+                return color & 0x00FFFFFF;
+            }
+        }
+        renderNextSeeThrough.put(unit, Boolean.TRUE);
+        hideRenderNextImages(view, bounds, true);
+        return AmbientColorMath.seeThroughLithoColor(color, replacement);
+    }
+
+    /**
+     * The background is drawn with its own color, and the images over it are shown.
+     */
+    static void keepRenderNextColor(View view, Object unit, Rect bounds) {
+        renderNextSeeThrough.remove(unit);
+        hideRenderNextImages(view, bounds, false);
+    }
+
+    /**
+     * Draws the RenderNext views that were drawn before the page glowed again.
+     */
+    private static void updateRenderNextViews(View root) {
+        for (Iterator<Map.Entry<View, Boolean>> iterator = renderNextViews.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Boolean> entry = iterator.next();
+            View view = entry.getKey();
+            if (view == null || entry.getValue() || !isInside(view, root)) continue;
+            iterator.remove();
+            ElementHostsPatch.invalidateWithLayers(view);
+        }
+    }
+
+    private static void restoreRenderNextViews() {
+        List<View> views = new ArrayList<>(renderNextViews.keySet());
+        renderNextViews.clear();
+        for (View view : views) {
+            if (view != null) ElementHostsPatch.invalidateWithLayers(view);
         }
     }
 
@@ -1031,13 +1154,12 @@ public final class PageAmbientColors {
         return Math.max(0, Math.min(sampleSpan, (value - origin) * sampleSpan / span));
     }
 
-    private static void mapRegionToSample(Rect source, Rect union, int sampleWidth, int sampleHeight,
-                                          int[] out, int offset) {
-        final int left = mapSampleStart(source.left, union.left, union.width(), sampleWidth);
+    private static void mapRegionToSample(Rect source, Rect union, int sampleHeight, int[] out, int offset) {
+        final int left = mapSampleStart(source.left, union.left, union.width(), SAMPLE_WIDTH);
         final int top = mapSampleStart(source.top, union.top, union.height(), sampleHeight);
-        int right = mapSampleEnd(source.right, union.left, union.width(), sampleWidth);
+        int right = mapSampleEnd(source.right, union.left, union.width(), SAMPLE_WIDTH);
         int bottom = mapSampleEnd(source.bottom, union.top, union.height(), sampleHeight);
-        if (right <= left) right = Math.min(sampleWidth, left + 1);
+        if (right <= left) right = Math.min(SAMPLE_WIDTH, left + 1);
         if (bottom <= top) bottom = Math.min(sampleHeight, top + 1);
         out[offset] = left;
         out[offset + 1] = top;
@@ -1310,6 +1432,7 @@ public final class PageAmbientColors {
                     fadeThumbnailBlurs(root, root, 0);
                 }
                 updateLithoDrawables(root);
+                updateRenderNextViews(root);
                 redrawMoved(root);
                 // Inline preview playback starts, moves, and stops without invalidating the page.
                 inlinePlayerBounds(root, inlinePlayerClip);
@@ -1506,7 +1629,7 @@ public final class PageAmbientColors {
 
         private void updateStatusBarCover(View root) {
             int coverHeight = 0;
-            if (page == Page.CHANNEL && isLit()) {
+            if (page == Page.CHANNEL) {
                 View toolbar = topToolbarRef.get();
                 if (toolbar != null && toolbar.isShown() && isInside(toolbar, root)) {
                     root.getLocationInWindow(location);
@@ -1561,13 +1684,14 @@ public final class PageAmbientColors {
                 }
             }
             restoreLithoDrawables();
+            restoreRenderNextViews();
         }
 
         private final class StatusBarCover extends Drawable {
             @Override
             public void draw(@NonNull Canvas canvas) {
                 View root = rootRef.get();
-                if (root == null || page != Page.CHANNEL || !isLit() || !hasColors || isInsideLitPage(root)) return;
+                if (root == null || page != Page.CHANNEL || !hasColors || isInsideLitPage(root)) return;
                 if (!isCurrent() && !isHandingOver()) return;
                 Rect bounds = getBounds();
                 if (bounds.isEmpty()) return;
@@ -1936,13 +2060,13 @@ public final class PageAmbientColors {
                         Math.round(SAMPLE_WIDTH * rect.height() / (float) rect.width())));
                 final int[] sampleRegions;
                 if (!bannerRect.isEmpty() && !avatarRect.isEmpty()) {
-                    mapRegionToSample(bannerRect, rect, sampleWidth, sampleHeight, channelSampleRegions, 0);
-                    mapRegionToSample(avatarRect, rect, sampleWidth, sampleHeight, channelSampleRegions, 4);
+                    mapRegionToSample(bannerRect, rect, sampleHeight, channelSampleRegions, 0);
+                    mapRegionToSample(avatarRect, rect, sampleHeight, channelSampleRegions, 4);
                     sampleRegions = channelSampleRegions;
                 } else {
                     sampleRegions = null;
                 }
-                if (sampleBitmap == null || sampleBitmap.getHeight() != sampleHeight) {
+                if (expectedCanvas == null || sampleBitmap == null || sampleBitmap.getHeight() != sampleHeight) {
                     sampleBitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
                     expectedBitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
                     expectedCanvas = new Canvas(expectedBitmap);
@@ -2033,7 +2157,10 @@ public final class PageAmbientColors {
             if (isCurrent()) {
                 rememberColors();
                 View root = rootRef.get();
-                if (root != null) updateLithoDrawables(root);
+                if (root != null) {
+                    updateLithoDrawables(root);
+                    updateRenderNextViews(root);
+                }
             }
             invalidateSelf();
             invalidateToolbar();

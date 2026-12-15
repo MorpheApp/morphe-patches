@@ -232,11 +232,19 @@ final class SabrMediaLogger {
      * @param callbacks Native callbacks of the request, which are also given the response.
      */
     static void onRequest(@Nullable String urlClient, @Nullable byte[] body, Object callbacks) {
-        logRequest(urlClient, body);
+        byte[] message = null;
+        if (body != null) {
+            try {
+                message = SabrRequestBody.readMessage(body);
+            } catch (IOException ex) {
+                Logger.printInfo(() -> "Could not decompress SABR request", ex);
+            }
+        }
+        logRequest(urlClient, message);
 
         MediaResponse response = new MediaResponse();
-        if (body != null) {
-            readClientAbrState(response, body);
+        if (message != null) {
+            readClientAbrState(response, message);
         }
         synchronized (SabrMediaLogger.class) {
             MediaResponse previous = lastResponse;

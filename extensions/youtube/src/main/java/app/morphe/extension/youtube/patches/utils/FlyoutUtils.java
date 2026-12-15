@@ -36,6 +36,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.InvalidProtocolBufferException;
+
 import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -61,6 +63,9 @@ import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModel;
 import app.morphe.extension.youtube.patches.AddToQueuePatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
@@ -597,6 +602,15 @@ public final class FlyoutUtils {
             getAsciiBytes(".ytimg.com/vi/"),
             getAsciiBytes(".ytimg.com/vi_webp/")
     );
+    /**
+     * Template of the cards of the new feed layout. They have no description to find the video by.
+     */
+    private static final byte[] LOCKUP_ELEMENT_BYTES = getAsciiBytes("lockup.e");
+    /**
+     * Content type of a card of the new feed layout that is a video,
+     * and not a playlist, a mix or a Short.
+     */
+    private static final int LOCKUP_CONTENT_TYPE_VIDEO = 1;
     /**
      * The icon names of the Save to playlist item, by preference.
      * The item uses the icon of a playlist or of a bookmark, depending on the app version.
@@ -1954,6 +1968,38 @@ public final class FlyoutUtils {
                 }
                 parent = parent.getParent();
             }
+        }
+
+        if (flyoutVideoId.isEmpty()) {
+            flyoutVideoId = getLockupVideoId(flyoutBuffer);
+            if (!flyoutVideoId.isEmpty()) {
+                Logger.printDebug(() -> "Flyout Video ID found in card: " + flyoutVideoId);
+                flyoutChannelIdRequest = ChannelIdRequest.fetchRequestIfNeeded(flyoutVideoId);
+            }
+        }
+    }
+
+    /**
+     * The cards of the new feed layout have no description to find the video by,
+     * and the buffer of their menu is the element of the card.
+     *
+     * @return The video of the card, or an empty string if the buffer is not of the card
+     *         of a video, such as the card of a playlist or a mix.
+     */
+    private static String getLockupVideoId(byte[] buffer) {
+        if (byteIndexOf(buffer, LOCKUP_ELEMENT_BYTES) < 0) {
+            return "";
+        }
+        try {
+            ElementModel model = Element.parseFrom(buffer).getType().getComponentType().getModel();
+            if (!model.hasLockupModel()) {
+                return "";
+            }
+            LockupViewModel card = model.getLockupModel().getViewModel().getLockupViewModel();
+            return card.getContentType() == LOCKUP_CONTENT_TYPE_VIDEO ? card.getContentId() : "";
+        } catch (InvalidProtocolBufferException ex) {
+            Logger.printDebug(() -> "Flyout buffer is not an element", ex);
+            return "";
         }
     }
 

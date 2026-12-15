@@ -1,3 +1,9 @@
+## [2.6.1-dev.1](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0...v2.6.1-dev.1) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **YouTube:** RenderNext support ([#6375](https://github.com/MorpheApp/morphe-patches/issues/6375)) ([23c1f0d](https://github.com/MorpheApp/morphe-patches/commit/23c1f0d31f22b632e98b0c6dd5a38f58ea697d2e))
+
 ## [2.6.0](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0...v2.6.0) (2026-12-14)
 
 ### ✨ New Features

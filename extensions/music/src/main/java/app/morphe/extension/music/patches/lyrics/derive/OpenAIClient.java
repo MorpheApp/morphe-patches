@@ -208,7 +208,7 @@ public final class OpenAIClient {
 
     /** Why the last {@link #request} on this thread failed, cleared once read. */
     @Nullable
-    static String consumeLastError() {
+    public static String consumeLastError() {
         final String error = LAST_ERROR.get();
         LAST_ERROR.remove();
         return error;
@@ -284,7 +284,7 @@ public final class OpenAIClient {
         // The body the feature sends, so a parameter the model refuses fails here and not
         // at playback. A token limit is left out for the same reason: reasoning models
         // refuse max_tokens, and the feature never sends it.
-        final ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, "hi",
+        final ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, "hi", null,
                 extraHeaders, extraBody, effort.trim(), READ_TIMEOUT_MS);
         if (result.ok()) {
             // HTTP 200 alone is not protocol proof; require OpenAI-compatible content.
@@ -638,7 +638,8 @@ public final class OpenAIClient {
     }
 
     /** The chat request body, shared by the feature and the connection test. */
-    private static JSONObject chatBody(String model, String userPrompt, String extraBody,
+    private static JSONObject chatBody(String model, String userPrompt,
+                                       @Nullable String imageJpegBase64, String extraBody,
                                        String effort) throws JSONException {
         JSONObject body = new JSONObject();
         body.put("model", model);
@@ -647,9 +648,16 @@ public final class OpenAIClient {
         }
 
         JSONArray messages = new JSONArray();
+        Object content = userPrompt;
+        if (imageJpegBase64 != null) {
+            content = new JSONArray()
+                    .put(new JSONObject().put("type", "text").put("text", userPrompt))
+                    .put(new JSONObject().put("type", "image_url").put("image_url",
+                            new JSONObject().put("url", "data:image/jpeg;base64," + imageJpegBase64)));
+        }
         messages.put(new JSONObject()
                 .put("role", "user")
-                .put("content", userPrompt));
+                .put("content", content));
         body.put("messages", messages);
 
         // Applied last, so user body wins even where it disagrees with the effort.
@@ -676,10 +684,17 @@ public final class OpenAIClient {
     static String request(String baseUrl, String apiToken, String model,
                           String extraHeaders, String extraBody, String effort,
                           String userPrompt) {
+        return request(baseUrl, apiToken, model, extraHeaders, extraBody, effort, userPrompt, null);
+    }
+
+    @Nullable
+    private static String request(String baseUrl, String apiToken, String model,
+                                  String extraHeaders, String extraBody, String effort,
+                                  String userPrompt, @Nullable String imageJpegBase64) {
         LAST_ERROR.remove();
         final String trimmedEffort = effort == null ? "" : effort.trim();
         final ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, userPrompt,
-                extraHeaders, extraBody, trimmedEffort, readTimeoutForEffort(trimmedEffort));
+                imageJpegBase64, extraHeaders, extraBody, trimmedEffort, readTimeoutForEffort(trimmedEffort));
         if (!result.ok()) {
             Logger.printDebug(() -> "OpenAI request failed with " + result.code()
                     + ": " + result.body(), result.exception());
@@ -697,18 +712,29 @@ public final class OpenAIClient {
     /** Endpoint-aware request that dispatches native Gemini/Claude and OpenAI-compatible. */
     @Nullable
     static String request(LyricsAiEndpointConfig.Endpoint config, String userPrompt) {
+        return request(config, userPrompt, null);
+    }
+
+    /**
+     * Endpoint-aware request that dispatches native Gemini/Claude and OpenAI-compatible.
+     *
+     * @param imageJpegBase64 A JPEG image sent with the prompt, or null for none.
+     */
+    @Nullable
+    public static String request(LyricsAiEndpointConfig.Endpoint config, String userPrompt,
+                                 @Nullable String imageJpegBase64) {
         final AiProtocol protocol = config.protocol() == null
                 ? AiProtocol.OPENAI_COMPATIBLE : config.protocol();
         if (protocol == AiProtocol.GEMINI) {
             return GeminiNativeClient.request(config.baseUrl(), config.apiToken(),
-                    config.model(), config.reasoningEffort(), userPrompt);
+                    config.model(), config.reasoningEffort(), userPrompt, imageJpegBase64);
         }
         if (protocol == AiProtocol.ANTHROPIC) {
             return AnthropicNativeClient.request(config.baseUrl(), config.apiToken(),
-                    config.model(), config.reasoningEffort(), userPrompt);
+                    config.model(), config.reasoningEffort(), userPrompt, imageJpegBase64);
         }
         return request(config.baseUrl(), config.apiToken(), config.model(),
-                config.extraHeaders(), config.extraBody(), effortOf(config), userPrompt);
+                config.extraHeaders(), config.extraBody(), effortOf(config), userPrompt, imageJpegBase64);
     }
 
     /**
@@ -717,8 +743,9 @@ public final class OpenAIClient {
      */
     private static ChatResult sendChatWithEffortFallback(
             String baseUrl, @Nullable String apiToken, String model, String userPrompt,
-            String extraHeaders, String extraBody, String effort, int readTimeoutMs) {
-        ChatResult result = sendChat(baseUrl, apiToken, model, userPrompt,
+            @Nullable String imageJpegBase64, String extraHeaders, String extraBody, String effort,
+            int readTimeoutMs) {
+        ChatResult result = sendChat(baseUrl, apiToken, model, userPrompt, imageJpegBase64,
                 extraHeaders, extraBody, effort, readTimeoutMs);
         if (effort.isEmpty() || result.code() != HttpURLConnection.HTTP_BAD_REQUEST
                 || !isEffortRejected(result.body())) {
@@ -726,23 +753,24 @@ public final class OpenAIClient {
         }
         if (EFFORT_XHIGH.equalsIgnoreCase(effort)) {
             Logger.printDebug(() -> "Reasoning effort xhigh refused, trying high");
-            result = sendChat(baseUrl, apiToken, model, userPrompt,
+            result = sendChat(baseUrl, apiToken, model, userPrompt, imageJpegBase64,
                     extraHeaders, extraBody, EFFORT_HIGH, readTimeoutMs);
             if (result.ok()) {
                 return result;
             }
         }
         Logger.printDebug(() -> "Reasoning effort " + effort + " refused, trying without one");
-        return sendChat(baseUrl, apiToken, model, userPrompt,
+        return sendChat(baseUrl, apiToken, model, userPrompt, imageJpegBase64,
                 extraHeaders, extraBody, "", readTimeoutMs);
     }
 
     private static ChatResult sendChat(String baseUrl, @Nullable String apiToken, String model,
-                                       String userPrompt, String extraHeaders, String extraBody,
+                                       String userPrompt, @Nullable String imageJpegBase64,
+                                       String extraHeaders, String extraBody,
                                        String effort, int readTimeoutMs) {
         HttpURLConnection conn = null;
         try {
-            byte[] payload = chatBody(model, userPrompt, extraBody, effort)
+            byte[] payload = chatBody(model, userPrompt, imageJpegBase64, extraBody, effort)
                     .toString().getBytes(StandardCharsets.UTF_8);
 
             conn = (HttpURLConnection) new URL(chatUrl(baseUrl)).openConnection();

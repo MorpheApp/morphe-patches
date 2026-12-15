@@ -35,6 +35,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.autoexport.AutoExportPreference;
 import app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.ExportLogToClipboardPreference;
@@ -73,6 +74,10 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
         importPref.setTitle(str("morphe_pref_import_export_title"));
         importPref.setSummary(str("morphe_pref_import_export_summary"));
         addPreference(importPref);
+
+        AutoExportPreference autoExport = new AutoExportPreference(context);
+        autoExport.setTitle(str("morphe_auto_export_title"));
+        addPreference(autoExport);
 
         addPreference(new SortedListPreference(context, BaseSettings.MORPHE_LANGUAGE));
         addPreference(new CustomDialogListPreference(context, SharedSettings.PATCHES_UPDATE_NOTICE));

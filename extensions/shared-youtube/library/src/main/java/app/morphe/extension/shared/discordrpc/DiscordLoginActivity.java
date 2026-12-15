@@ -138,7 +138,10 @@ public class DiscordLoginActivity extends Activity {
         completeLogin(redirect);
     }
 
-    private static void completeLogin(Uri redirect) {
+    /**
+     * Exchanges the code of the login redirect for tokens, off the main thread.
+     */
+    static void completeLogin(Uri redirect) {
         Utils.runOnBackgroundThread(() -> {
             try {
                 DiscordAuth.completeAuthorization(redirect);

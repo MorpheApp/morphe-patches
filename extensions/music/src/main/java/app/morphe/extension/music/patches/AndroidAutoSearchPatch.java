@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches;
 
 import static app.morphe.extension.music.patches.AndroidAutoPatch.BACKGROUND_EXECUTOR;
+import static app.morphe.extension.music.patches.AndroidAutoPatch.REQUEST_TIMEOUT_MS;
 import static app.morphe.extension.music.patches.AndroidAutoPatch.createPlayableSearchResults;
 import static app.morphe.extension.music.patches.AndroidAutoPatch.mainHandler;
 
@@ -18,12 +19,10 @@ import androidx.annotation.Nullable;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.protobuf.MessageLite;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -60,7 +59,6 @@ public final class AndroidAutoSearchPatch {
     private static final long TYPING_DELAY_MS = 250;
     @Nullable
     private static SearchLoad pendingSearch;
-    private static final Map<SearchRequest, SearchCompletion> searchCompletions = new WeakHashMap<>();
     @Nullable
     private static volatile PhoneSearchClient phoneSearchClient;
 
@@ -71,50 +69,40 @@ public final class AndroidAutoSearchPatch {
         phoneSearchClient = client;
     }
 
-    /** Injection point. Ends a YTM-handled search that cannot get an answer, so it does not keep loading indefinitely. */
+    /** Injection point. Clearing the query or searching offline can bypass handleSearch. */
     public static void onSearchRequest(SearchRequest request) {
         SearchLoad previous;
         synchronized (AndroidAutoSearchPatch.class) {
             previous = pendingSearch;
             if (previous != null && previous.query.equals(request.patch_query())) previous = null;
         }
-        // Clearing the query can return through YTM's local-search path before handleSearch runs.
         if (previous != null) previous.finish(Collections.emptyList());
-        synchronized (searchCompletions) {
-            SearchCompletion completion = searchCompletions.computeIfAbsent(request, ignored -> new SearchCompletion());
-            if (completion.delivered || completion.deadline != null) return;
-            // A completed request may still receive a late native callback. Keep its completion state until YTM
-            // releases it, without letting this deadline or the map keep the request alive.
-            WeakReference<SearchRequest> reference = new WeakReference<>(request);
-            completion.deadline = new AndroidAutoDeadline(true, () -> {
-                SearchRequest pending = reference.get();
-                if (pending == null) return;
-                try { pending.patch_deliverSearchResults(null); }
-                catch (Exception ex) { Logger.printException(() -> "Could not finish Android Auto search", ex); }
-            });
-            completion.deadline.start();
+    }
+
+    /** Injection point. YTM delivers local matches but only logs an empty or failed Library search. */
+    public static void onOfflineSearch(SearchRequest request, ListenableFuture<Map<?, ?>> response) {
+        try {
+            response.addListener(() -> {
+                List<MediaBrowserCompat.MediaItem> noMatches = null;
+                try {
+                    var matches = response.get();
+                    if (matches != null && !matches.isEmpty()) return;
+                    noMatches = Collections.emptyList();
+                } catch (Exception ex) {
+                    Logger.printException(() -> "Could not read Android Auto Library search results", ex);
+                }
+                deliver(request, noMatches);
+            }, mainHandler::post);
+        } catch (RuntimeException ex) {
+            Logger.printException(() -> "onOfflineSearch failure", ex);
         }
     }
 
-    /** Injection point before YTM delivers results. Allows each request to complete only once, including on timeout. */
-    public static boolean onSearchResult(SearchRequest request) {
-        synchronized (searchCompletions) {
-            SearchCompletion completion = searchCompletions.computeIfAbsent(request, ignored -> new SearchCompletion());
-            if (completion.delivered) return false;
-            completion.delivered = true;
-            completion.cancelDeadline();
-            return true;
-        }
-    }
-
-    private static final class SearchCompletion {
-        boolean delivered;
-        @Nullable
-        AndroidAutoDeadline deadline;
-
-        void cancelDeadline() {
-            if (deadline != null) deadline.cancel();
-            deadline = null;
+    private static void deliver(SearchRequest request, @Nullable List<MediaBrowserCompat.MediaItem> results) {
+        try {
+            request.patch_deliverSearchResults(results);
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not deliver Android Auto search results", ex);
         }
     }
 
@@ -129,29 +117,25 @@ public final class AndroidAutoSearchPatch {
         if (client == null) return false;
         String query = request.patch_query();
         if (query == null || query.trim().isEmpty()) return false;
-        synchronized (searchCompletions) {
-            SearchCompletion completion = searchCompletions.get(request);
-            if (completion != null) completion.cancelDeadline();
-        }
         SearchLoad load;
         SearchLoad previous;
         synchronized (AndroidAutoSearchPatch.class) {
             previous = pendingSearch;
             if (previous != null && !previous.finished.get()
                     && previous.client == client && previous.query.equals(query)) {
-                // Repeated queries keep the original deadline so they cannot prolong loading indefinitely.
                 previous.requests.add(request);
                 return true;
             }
             pendingSearch = load = new SearchLoad(request, client, query);
         }
         if (previous != null) previous.finish(Collections.emptyList());
-        load.deadline.start();
+        // YTM can finish a pending search even after switching networks.
+        mainHandler.postDelayed(load.timeout, REQUEST_TIMEOUT_MS);
         mainHandler.postDelayed(load.submit, TYPING_DELAY_MS);
         return true;
     }
 
-    /** Identical queries share a pending load and its deadline; each caller completes once. */
+    /** Identical queries share a pending search. Each caller receives the results once. */
     private static final class SearchLoad {
         final PhoneSearchClient client;
         final String query;
@@ -159,16 +143,14 @@ public final class AndroidAutoSearchPatch {
         final CompletableFuture<List<SearchResult>> catalog = new CompletableFuture<>();
         final CompletableFuture<List<SearchResult>> uploads = new CompletableFuture<>();
         final List<ListenableFuture<PhoneSearchResponse>> pendingResponses = new ArrayList<>();
-        /** Once the catalog or the uploads have answered, or failed, the other is waited for only so long. */
-        final AndroidAutoDeadline deadline = new AndroidAutoDeadline(true, this::finishAvailableResults);
+        final Runnable timeout = this::finishAvailableResults;
+        final Runnable submit = () -> BACKGROUND_EXECUTOR.execute(this::start);
         final List<SearchRequest> requests = new ArrayList<>();
-        final Runnable submit;
 
         SearchLoad(SearchRequest request, PhoneSearchClient client, String query) {
             this.client = client;
             this.query = query;
             requests.add(request);
-            submit = () -> BACKGROUND_EXECUTOR.execute(this::start);
         }
 
         void start() {
@@ -177,8 +159,8 @@ public final class AndroidAutoSearchPatch {
                 finish(Collections.emptyList());
                 return;
             }
+            // Uploads can return no matches while the catalog is still loading.
             CompletableFuture.allOf(catalog, uploads).whenComplete((ignored, error) -> finishAvailableResults());
-            CompletableFuture.anyOf(catalog, uploads).whenComplete((ignored, error) -> deadline.answerArrived());
             request(false, null, catalog);
             request(true, null, uploads);
         }
@@ -195,7 +177,7 @@ public final class AndroidAutoSearchPatch {
 
         void finish(@Nullable List<MediaBrowserCompat.MediaItem> playableResults) {
             if (!finished.compareAndSet(false, true)) return;
-            deadline.cancel();
+            mainHandler.removeCallbacks(timeout);
             mainHandler.removeCallbacks(submit);
             synchronized (AndroidAutoSearchPatch.class) {
                 if (pendingSearch == this) pendingSearch = null;
@@ -203,17 +185,9 @@ public final class AndroidAutoSearchPatch {
             synchronized (pendingResponses) {
                 for (var response : pendingResponses) response.cancel(true);
             }
-            Utils.runOnMainThread(() -> deliver(playableResults));
-        }
-
-        void deliver(@Nullable List<MediaBrowserCompat.MediaItem> playableResults) {
-            for (SearchRequest request : requests) {
-                try {
-                    request.patch_deliverSearchResults(playableResults);
-                } catch (Exception ex) {
-                    Logger.printException(() -> "Could not deliver Android Auto search results", ex);
-                }
-            }
+            Utils.runOnMainThread(() -> {
+                for (SearchRequest request : requests) deliver(request, playableResults);
+            });
         }
 
         private void request(boolean uploaded, @Nullable String params, CompletableFuture<List<SearchResult>> results) {
@@ -249,7 +223,7 @@ public final class AndroidAutoSearchPatch {
             }
         }
 
-        /** Keeps catalog or upload results when the other request fails or exceeds the Auto deadline. */
+        /** Keep catalog or upload results if the other request fails or is still pending. */
         @Nullable
         List<MediaBrowserCompat.MediaItem> availableResults() {
             List<SearchResult> combined = new ArrayList<>();

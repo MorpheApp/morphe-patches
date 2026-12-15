@@ -2,6 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/4764
  * https://github.com/MorpheApp/morphe-patches/pull/5208
+ * https://github.com/MorpheApp/morphe-patches/pull/6439
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -191,12 +192,13 @@ public final class WebsiteStream {
     }
 
     /**
-     * @param uri       The stream url of the request.
-     * @param body      The body of the request.
-     * @param callbacks Native callbacks of the request, which are also given the response.
+     * @param uri        The stream url of the request.
+     * @param message    The body of the request, decompressed if the app compressed it.
+     * @param compressed If the app compressed the body, so the new body must be compressed too.
+     * @param callbacks  Native callbacks of the request, which are also given the response.
      * @return The request to start.
      */
-    static MediaHttpRequest onMediaRequest(MediaHttpRequest request, Uri uri, byte[] body,
+    static MediaHttpRequest onMediaRequest(MediaHttpRequest request, Uri uri, byte[] message, boolean compressed,
                                            Object callbacks, Locale locale) throws IOException {
         String streamId = uri.getQueryParameter("id");
         WebsiteStream stream = streamId == null ? null : streams.get(streamId);
@@ -210,8 +212,9 @@ public final class WebsiteStream {
         byte[] clientInfo = session.clientInfo != null
                 ? session.clientInfo
                 : SabrRequestBody.buildClientInfo(stream.client, locale);
-        byte[] newBody = SabrRequestBody.replaceClientInfo(body, clientInfo, session.poToken,
+        byte[] newMessage = SabrRequestBody.replaceClientInfo(message, clientInfo, session.poToken,
                 stream.contexts.toSend(), session.ustreamerConfig);
+        byte[] newBody = compressed ? SabrRequestBody.compress(newMessage) : newMessage;
 
         responseReaders.put(callbacks, new ResponseReader(stream, new SabrResponseReader(stream::onPart,
                 SabrContexts.PART_SABR_CONTEXT_UPDATE, SabrContexts.PART_SABR_CONTEXT_SENDING_POLICY,

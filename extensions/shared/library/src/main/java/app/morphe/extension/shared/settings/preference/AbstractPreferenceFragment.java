@@ -458,6 +458,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             // Must set text before showing dialog,
             // otherwise text is non-selectable if this preference is later reopened.
             existingSettings = Setting.exportToJson(context);
+            showExportWarningIfNeeded(context);
             currentImportExportEditText = getEditText(context);
 
             Button buttonExport = CustomDialog.createButton(context,
@@ -506,6 +507,23 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         } catch (Exception ex) {
             Logger.printException(() -> "showImportExportTextDialog failure", ex);
         }
+    }
+
+    /**
+     * Warns that the export contains private data, unless the user dismissed the warning.
+     */
+    private static void showExportWarningIfNeeded(Activity context) {
+        if (SharedSettings.HIDE_EXPORT_WARNING.get() || !Setting.exportIncludesSensitiveSettings()) {
+            return;
+        }
+
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setMessage(str("morphe_settings_export_private_data_warning"))
+                .setOkButton()
+                .setNeutralButton(str("morphe_do_not_show_again"), () -> SharedSettings.HIDE_EXPORT_WARNING.save(true))
+                .build();
+        customDialog.getDialog().setCancelable(false);
+        customDialog.show();
     }
 
     private EditText getEditText(Context context) {
@@ -610,7 +628,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
      * @return The settings text as JSON, or null if the text is not valid JSON.
      */
     @Nullable
-    private static JSONObject parseSettingsText(String settingsText) {
+    public static JSONObject parseSettingsText(String settingsText) {
         // Same parsing as Setting.importFromJSON(), which accepts the text without outer braces.
         String text = settingsText.trim();
         if (text.endsWith(",")) {

@@ -679,6 +679,19 @@ val hideNavigationButtonsPatch = patch(
                         "$EXTENSION_SHORTCUT_HIGHLIGHT_CLASS->onScreenDetached(Ljava/lang/Object;)V"
             )
 
+            // The 'You' avatar captures the selection before the button wrapper sets the tab tint.
+            ProfileTabAvatarIconFingerprint.apply {
+                val iconConstructor = instructionMatches[4]
+                val selected = iconConstructor.instruction.registersUsed[2]
+                method.addInstructions(
+                    iconConstructor.index,
+                    """
+                        invoke-static { v$selected }, $EXTENSION_SHORTCUT_HIGHLIGHT_CLASS->isProfileSelected(Z)Z
+                        move-result v$selected
+                    """
+                )
+            }
+
             BottomNavButtonWrapperFingerprint.method.addInstructions(
                 0,
                 """

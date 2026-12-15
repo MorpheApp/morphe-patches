@@ -7,6 +7,7 @@
 
 package app.morphe.extension.music.patches.lyrics.session;
 
+import android.annotation.SuppressLint;
 import android.media.MediaMetadata;
 
 import androidx.annotation.Nullable;
@@ -53,6 +54,7 @@ public final class LyricInfoLockScreenLyrics {
     }
 
     /** Adds the {@code lyricInfo} payload (and the OPlus media switch) to {@code builder}. */
+    @SuppressLint("WrongConstant") // Custom keys read by lock screens that show lyrics.
     static void putInto(MediaMetadata.Builder builder, String lyricInfo) {
         builder.putString(EXTRA_LYRIC_INFO, lyricInfo);
         builder.putString(EXTRA_OPLUS_MEDIA_CONFIG, "1");

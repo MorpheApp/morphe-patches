@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3384
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -19,6 +20,8 @@ import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.video.videoid.hookBackgroundPlayVideoId
 import app.morphe.patches.youtube.video.videoid.hookVideoId
@@ -39,6 +42,7 @@ internal val videoTitlesHookPatch = patch(
         elementProtoParserHookPatch,
         lithoSpannableStringPatch,
         lithoRelayoutPatch,
+        renderNextHookPatch,
         videoIdPatch,
     )
 
@@ -49,6 +53,7 @@ internal val videoTitlesHookPatch = patch(
         // fetched are shown as loading, and the Litho views are laid out again when fetched.
         hookElement("$EXTENSION_CLASS->restoreOriginalTitle")
         hookLithoSpannableString(EXTENSION_CLASS)
+        hookRenderNextSpannableString(EXTENSION_CLASS)
 
         // The original description is fetched when the video is opened,
         // and replaced when the description panel is opened.

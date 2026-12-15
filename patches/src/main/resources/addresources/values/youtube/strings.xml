@@ -2224,6 +2224,9 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_daily_video_limit_reached_message">Daily video limit reached (%1$s / %2$s)</string>
 
     <!-- misc.debugging.enableDebuggingPatch -->
+    <string name="morphe_debug_render_next_title">RenderNext logging</string>
+    <string name="morphe_debug_render_next_summary">Logs the views, texts and images that RenderNext draws for each layout component. This can help find the inner parts of components that Litho logging does not show</string>
+    <string name="morphe_debug_render_next_user_dialog_message">"Logs the texts drawn on screen, which can include user data such as your channel name and comments"</string>
     <string name="morphe_debug_save_push_notifications_title">Save push notifications</string>
     <string name="morphe_debug_save_push_notifications_summary">Saves received push notifications to a file in the app data. The file can include private information, such as notification texts and channel names</string>
     <string name="morphe_debug_saved_push_notifications_title">Export saved push notifications</string>
@@ -2762,9 +2765,6 @@ Automatic recording stops in incognito, when account identity is unavailable, or
     <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
     <string name="morphe_vot_cost_per_hour">%s per 100 video hours</string>
     <string name="morphe_vot_enabled_summary">Shows an overlay button in video player. Tap to toggle translation, tap and hold for quick settings</string>
-    <string name="morphe_vot_export_api_key_warning">"Your settings contain an OpenRouter API key.
-
-Your API key should never be shared. Anyone with access to it can use your OpenRouter credits"</string>
     <string name="morphe_vot_http_error_title">Translation unavailable</string>
     <string name="morphe_vot_http_error_message">"The translation service returned HTTP error %s. Your IP address has likely been rate-limited for up to 24 hours.
 

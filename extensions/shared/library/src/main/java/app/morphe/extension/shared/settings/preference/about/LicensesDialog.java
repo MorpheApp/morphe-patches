@@ -40,12 +40,14 @@ class LicensesDialog extends AboutWebViewDialog {
             new License("CLDR", List.of(LicenseContent.CLDR_NOTICE, LicenseContent.UNICODE_3)),
             new License("Expat", LicenseContent.EXPAT),
             new License("fastfilter_java", LicenseContent.APACHE_2),
+            new License("Fluent UI System Icons", LicenseContent.FLUENT_ICONS),
             new License("Fontconfig", LicenseContent.FONTCONFIG),
             new License("FreeType", List.of(LicenseContent.FREETYPE, LicenseContent.FREETYPE_FTL)),
             new License("FriBidi", LicenseContent.LGPL_2_1),
             new License("Google Material Design icons", LicenseContent.APACHE_2),
             new License("Gson", LicenseContent.APACHE_2),
             new License("HarfBuzz", LicenseContent.HARFBUZZ),
+            new License("Ionicons", LicenseContent.IONICONS),
             new License("jieba", LicenseContent.JIEBA),
             new License("Kuromoji (IPADIC)",
                     List.of(LicenseContent.KUROMOJI_NOTICE, LicenseContent.APACHE_2)),
@@ -55,7 +57,9 @@ class LicensesDialog extends AboutWebViewDialog {
             new License("libass-jni", LicenseContent.GPL_3),
             new License("libunibreak", LicenseContent.LIBUNIBREAK),
             new License("LiteRT-LM", LicenseContent.APACHE_2),
+            new License("Lucide", LicenseContent.LUCIDE),
             new License("Morphe", List.of(LicenseContent.MORPHE_NOTICE, LicenseContent.GPL_3)),
+            new License("Phosphor Icons", LicenseContent.PHOSPHOR_ICONS),
             new License("pinyin-pro-data", LicenseContent.PINYIN_PRO_DATA),
             new License("PyThaiNLP", List.of(LicenseContent.PYTHAINLP_NOTICE, LicenseContent.APACHE_2,
                     LicenseContent.CC0_1_0)),
@@ -66,6 +70,7 @@ class LicensesDialog extends AboutWebViewDialog {
             new License("QuackJS", LicenseContent.GPL_3),
             new License("rime-cantonese", LicenseContent.RIME_CANTONESE),
             new License("SudachiDict", List.of(LicenseContent.SUDACHI_NOTICE, LicenseContent.APACHE_2)),
+            new License("Tabler Icons", LicenseContent.TABLER_ICONS),
             new License("Unicode Han Database", List.of(LicenseContent.UNIHAN_NOTICE, LicenseContent.UNICODE_3))
     );
 
@@ -173,6 +178,40 @@ class LicensesDialog extends AboutWebViewDialog {
     }
 
     record LicenseContent(String title, String content) {
+        private static final String MIT_TERMS = """
+                Permission is hereby granted, free of charge, to any person obtaining a copy
+                of this software and associated documentation files (the "Software"), to deal
+                in the Software without restriction, including without limitation the rights
+                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+                copies of the Software, and to permit persons to whom the Software is
+                furnished to do so, subject to the following conditions:
+
+                The above copyright notice and this permission notice shall be included in all
+                copies or substantial portions of the Software.
+
+                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+                SOFTWARE.
+                """;
+
+        /**
+         * @param header Project, url and copyright lines that go above the MIT terms.
+         */
+        private static LicenseContent mit(String title, String header) {
+            return new LicenseContent(title, header + "\n" + MIT_TERMS);
+        }
+
+        /**
+         * @param notes What the patches use of the project, goes below the MIT terms.
+         */
+        private static LicenseContent mitWithNotes(String header, String notes) {
+            return new LicenseContent("MIT License", header + "\n" + MIT_TERMS + "\n" + notes);
+        }
+
         static final LicenseContent MORPHE_NOTICE = new LicenseContent("NOTICE", """
                 Morphe NOTICE
                 
@@ -1019,33 +1058,15 @@ class LicensesDialog extends AboutWebViewDialog {
                 reading style.
                 """);
 
-        static final LicenseContent JIEBA = new LicenseContent("MIT License", """
+        static final LicenseContent JIEBA = mitWithNotes("""
                 jieba Chinese word dictionary
                 https://github.com/fxsjy/jieba
                 Pinned commit 67fa2e36e72f69d9134b8a1037b83fbb070b9775
-                
+
                 MIT License
-                
+
                 Copyright (c) 2013 Sun Junyi
-                
-                Permission is hereby granted, free of charge, to any person obtaining a copy
-                of this software and associated documentation files (the "Software"), to deal
-                in the Software without restriction, including without limitation the rights
-                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                copies of the Software, and to permit persons to whom the Software is
-                furnished to do so, subject to the following conditions:
-                
-                The above copyright notice and this permission notice shall be included in all
-                copies or substantial portions of the Software.
-                
-                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                SOFTWARE.
-                
+                """, """
                 What the lyrics patch stores is each word and its frequency from dict.txt,
                 packed into a disk hash. Parts of speech and the HMM model are not bundled.
                 """);
@@ -1064,92 +1085,122 @@ class LicensesDialog extends AboutWebViewDialog {
                 source code is bundled.
                 """);
 
-        static final LicenseContent PINYIN_PRO_DATA = new LicenseContent("MIT License", """
+        static final LicenseContent FLUENT_ICONS = mit("MIT License", """
+                Fluent UI System Icons
+                https://github.com/microsoft/fluentui-system-icons
+
+                MIT License
+
+                Copyright (c) 2020 Microsoft Corporation
+                """);
+
+        static final LicenseContent IONICONS = mit("MIT License", """
+                Ionicons
+                https://github.com/ionic-team/ionicons
+
+                The MIT License (MIT)
+
+                Copyright (c) 2015-present Ionic (http://ionic.io/)
+                """);
+
+        static final LicenseContent LUCIDE = mit("LICENSE", """
+                Lucide
+                https://github.com/lucide-icons/lucide
+
+                ISC License
+
+                Copyright (c) 2026 Lucide Icons and Contributors
+
+                Permission to use, copy, modify, and/or distribute this software for any
+                purpose with or without fee is hereby granted, provided that the above
+                copyright notice and this permission notice appear in all copies.
+
+                THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+                WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+                MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+                ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+                WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+                ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+                OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+                ---
+
+                The following Lucide icons are derived from the Feather project:
+
+                airplay, alert-circle, alert-octagon, alert-triangle, aperture,
+                arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down,
+                arrow-left-circle, arrow-left, arrow-right-circle, arrow-right,
+                arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar,
+                cast, check, chevron-down, chevron-left, chevron-right, chevron-up,
+                chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard,
+                clock, code, columns, command, compass, corner-down-left, corner-down-right,
+                corner-left-down, corner-left-up, corner-right-down, corner-right-up,
+                corner-up-left, corner-up-right, crosshair, database, divide-circle,
+                divide-square, dollar-sign, download, external-link, feather, frown, hash,
+                headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link,
+                loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2,
+                minus-circle, minus-square, minus, monitor, moon, more-horizontal,
+                more-vertical, move, music, navigation-2, navigation, octagon, pause-circle,
+                percent, plus-circle, plus-square, plus, power, radio, rss, search, server,
+                share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet,
+                target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle,
+                x-octagon, x-square, x, zoom-in, zoom-out
+
+                The MIT License (MIT) (for the icons listed above)
+
+                Copyright (c) 2013-present Cole Bemis
+                """);
+
+        static final LicenseContent PHOSPHOR_ICONS = mit("MIT License", """
+                Phosphor Icons
+                https://github.com/phosphor-icons/core
+
+                MIT License
+
+                Copyright (c) 2023 Phosphor Icons
+                """);
+
+        static final LicenseContent TABLER_ICONS = mit("MIT License", """
+                Tabler Icons
+                https://github.com/tabler/tabler-icons
+
+                MIT License
+
+                Copyright (c) 2020-2026 Paweł Kuna
+                """);
+
+        static final LicenseContent PINYIN_PRO_DATA = mitWithNotes("""
                 pinyin-pro word readings
                 https://github.com/chinese-data/pinyin-pro-data
-                
+
                 MIT License
-                
+
                 Copyright (c) 2024 Chinese-Data
-                
-                Permission is hereby granted, free of charge, to any person obtaining a copy
-                of this software and associated documentation files (the "Software"), to deal
-                in the Software without restriction, including without limitation the rights
-                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                copies of the Software, and to permit persons to whom the Software is
-                furnished to do so, subject to the following conditions:
-                
-                The above copyright notice and this permission notice shall be included in all
-                copies or substantial portions of the Software.
-                
-                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                SOFTWARE.
-                
+                """, """
                 What the lyrics patch stores is the reading of each word, taken from
                 data/complete.json, with the erhua suffix folded into the syllable before it.
                 """);
 
-        static final LicenseContent STOPWORDS_ISO = new LicenseContent("MIT License", """
+        static final LicenseContent STOPWORDS_ISO = mitWithNotes("""
                 Stopwords ISO
                 https://github.com/stopwords-iso/stopwords-iso
 
                 MIT License
 
                 Copyright (c) 2020 Gene Diaz
-
-                Permission is hereby granted, free of charge, to any person obtaining a copy
-                of this software and associated documentation files (the "Software"), to deal
-                in the Software without restriction, including without limitation the rights
-                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                copies of the Software, and to permit persons to whom the Software is
-                furnished to do so, subject to the following conditions:
-
-                The above copyright notice and this permission notice shall be included in all
-                copies or substantial portions of the Software.
-
-                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                SOFTWARE.
-
+                """, """
                 What the lyrics patch stores is the stopwords of each language in
                 stopwords-iso.json, lower-cased for matching.
                 """);
 
-        static final LicenseContent PARANAMES = new LicenseContent("MIT License", """
+        static final LicenseContent PARANAMES = mitWithNotes("""
                 ParaNames
                 https://github.com/bltlab/paranames
 
                 MIT License
 
                 Copyright (c) 2022 Jonne Salva and Constantine Lignos
-
-                Permission is hereby granted, free of charge, to any person obtaining a copy
-                of this software and associated documentation files (the "Software"), to deal
-                in the Software without restriction, including without limitation the rights
-                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                copies of the Software, and to permit persons to whom the Software is
-                furnished to do so, subject to the following conditions:
-
-                The above copyright notice and this permission notice shall be included in all
-                copies or substantial portions of the Software.
-
-                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                SOFTWARE.
-
+                """, """
                 ParaNames is derived from Wikidata (CC0). What the lyrics patch downloads is
                 a 16-bit binary fuse filter of all person, place and organization names,
                 mapped read-only so queries need no in-memory copy.
@@ -2314,52 +2365,16 @@ class LicensesDialog extends AboutWebViewDialog {
                 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 """);
 
-        static final LicenseContent LIBASS_ANDROID = new LicenseContent("libass-android", """
+        static final LicenseContent LIBASS_ANDROID = mit("libass-android", """
                 MIT License
-                
+
                 Copyright (c) 2025 peerless2012
-                
-                Permission is hereby granted, free of charge, to any person obtaining a copy
-                of this software and associated documentation files (the "Software"), to deal
-                in the Software without restriction, including without limitation the rights
-                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                copies of the Software, and to permit persons to whom the Software is
-                furnished to do so, subject to the following conditions:
-                
-                The above copyright notice and this permission notice shall be included in all
-                copies or substantial portions of the Software.
-                
-                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                SOFTWARE.
                 """);
 
-        static final LicenseContent LIBASS_CMAKE = new LicenseContent("libass-cmake", """
+        static final LicenseContent LIBASS_CMAKE = mit("libass-cmake", """
                 MIT License
-                
+
                 Copyright (c) 2024 peerless2012
-                
-                Permission is hereby granted, free of charge, to any person obtaining a copy
-                of this software and associated documentation files (the "Software"), to deal
-                in the Software without restriction, including without limitation the rights
-                to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-                copies of the Software, and to permit persons to whom the Software is
-                furnished to do so, subject to the following conditions:
-                
-                The above copyright notice and this permission notice shall be included in all
-                copies or substantial portions of the Software.
-                
-                THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-                FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-                AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-                OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-                SOFTWARE.
                 """);
 
         static final LicenseContent LIBUNIBREAK = new LicenseContent("zlib License", """
