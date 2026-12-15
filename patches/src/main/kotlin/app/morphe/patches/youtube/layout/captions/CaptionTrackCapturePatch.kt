@@ -16,6 +16,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
@@ -67,9 +68,11 @@ internal val captionTrackCapturePatch = patch(
                     opcode(Opcode.CHECK_CAST, location = MatchAfterWithin(4)),
                 )
             ).instructionMatches
-            val read = fieldAndCast[0].getInstruction<TwoRegisterInstruction>()
             val cast = fieldAndCast[1].getInstruction<OneRegisterInstruction>()
-            check(read.registerA == cast.registerA) { "Caption track cast does not consume the request track" }
+            if (validate) {
+                val read = fieldAndCast[0].getInstruction<TwoRegisterInstruction>()
+                check(read.registerA == cast.registerA) { "Caption track cast does not consume the request track" }
+            }
             cast.getReference<TypeReference>()!!.type
         } else {
             requestTrack.type
@@ -84,8 +87,10 @@ internal val captionTrackCapturePatch = patch(
 
         val load = handlerSelect.instructionMatches[2]
         val registers = load.instruction.registersUsed
-        check(registers.size == 3 && loaderRequest.parameterTypes.size == 2) {
-            "Unexpected native caption request arguments"
+        if (validate) {
+            check(registers.size == 3 && loaderRequest.parameterTypes.size == 2) {
+                "Unexpected native caption request arguments"
+            }
         }
         val request = registers[1]
 

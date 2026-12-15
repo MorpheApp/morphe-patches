@@ -19,6 +19,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.addPatchInterface
@@ -147,7 +148,9 @@ internal val stableCaptionBlocksPatch = patch(
             .instructionMatches.take(5).map { it.fieldReference }
         val visibleSettingsField = settingsFields[3]
         val anchorFields = settingsFields.take(3) + settingsFields[4]
-        check(anchorFields.distinct().size == anchorFields.size)
+        if (validate) {
+            check(anchorFields.distinct().size == anchorFields.size)
+        }
 
         // Recenter generated blocks while retaining publisher-authored cue settings.
         mutableClassDefBy(cueType).apply {
@@ -453,19 +456,21 @@ internal val stableCaptionBlocksPatch = patch(
         installPublisherPlacement(viewportLayout.instructionMatches[4].methodReference, basePresenter)
         val dimensions = viewportLayout.instructionMatches.take(4)
         val (xInset, yInset, innerWidth, innerHeight) = dimensions.map { it.methodReference }
-        val (xInsetCall, yInsetCall, widthCall, heightCall) = dimensions.map {
-            it.getInstruction<FiveRegisterInstruction>()
-        }
-        check(xInset == yInset && innerWidth == innerHeight && xInset != innerWidth &&
-                dimensions.all {
-                    it.instruction.opcode == Opcode.INVOKE_VIRTUAL &&
-                        it.getInstruction<FiveRegisterInstruction>().registerCount == 2
-                } &&
-                listOf(xInsetCall, yInsetCall, widthCall, heightCall).all {
-                    it.registerC == xInsetCall.registerC
-                } && xInsetCall.registerD == widthCall.registerD &&
-                yInsetCall.registerD == heightCall.registerD && xInsetCall.registerD != yInsetCall.registerD) {
-            "Caption viewport layout no longer applies matching inset/size calls on both axes"
+        if (validate) {
+            val (xInsetCall, yInsetCall, widthCall, heightCall) = dimensions.map {
+                it.getInstruction<FiveRegisterInstruction>()
+            }
+            check(xInset == yInset && innerWidth == innerHeight && xInset != innerWidth &&
+                    dimensions.all {
+                        it.instruction.opcode == Opcode.INVOKE_VIRTUAL &&
+                            it.getInstruction<FiveRegisterInstruction>().registerCount == 2
+                    } &&
+                    listOf(xInsetCall, yInsetCall, widthCall, heightCall).all {
+                        it.registerC == xInsetCall.registerC
+                    } && xInsetCall.registerD == widthCall.registerD &&
+                    yInsetCall.registerD == heightCall.registerD && xInsetCall.registerD != yInsetCall.registerD) {
+                "Caption viewport layout no longer applies matching inset/size calls on both axes"
+            }
         }
         mutableClassDefBy(viewportLayout.classDef.type).apply {
             listOf("patch_getCaptionSafeInset" to yInset, "patch_getCaptionSafeSize" to innerHeight)
@@ -585,13 +590,15 @@ private fun hookScrubPreview(sampler: MethodReference) {
     val preview = getCaptionScrubPreviewFingerprint(sampler)
     val steps = preview.instructionMatches
     val sample = steps[0].instruction.registersUsed
-    // The host can wrap the Runnable before execution. Verify the input at its constructor.
-    val task = steps[2].getInstruction<OneRegisterInstruction>().registerA
-    val post = steps[3].instruction.registersUsed
-    check(sample.size == 3 && post.size >= 3 && post[0] == task &&
-            post[2] == steps[1].getInstruction<OneRegisterInstruction>().registerA &&
-            steps[3].methodReference.parameterTypes[1].toString() == "Ljava/lang/Object;") {
-        "Scrub task must receive the sampled cue list"
+    if (validate) {
+        // The host can wrap the Runnable before execution. Verify the input at its constructor.
+        val task = steps[2].getInstruction<OneRegisterInstruction>().registerA
+        val post = steps[3].instruction.registersUsed
+        check(sample.size == 3 && post.size >= 3 && post[0] == task &&
+                post[2] == steps[1].getInstruction<OneRegisterInstruction>().registerA &&
+                steps[3].methodReference.parameterTypes[1].toString() == "Ljava/lang/Object;") {
+            "Scrub task must receive the sampled cue list"
+        }
     }
     preview.method.replaceInstruction(steps[0].index,
         "invoke-static { v${sample[0]}, v${sample[1]}, v${sample[2]} }, " +
@@ -606,18 +613,20 @@ private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
     val windowType = reads[0].fieldReference.definingClass
     val historyType = reads[2].methodReference.definingClass
 
-    validateCaptionHistoryOperands(historyType)
-    val historyRead = reads[0].getInstruction<TwoRegisterInstruction>()
-    val zero = reads[1].getInstruction<OneRegisterInstruction>()
-    val search = reads[2].getInstruction<FiveRegisterInstruction>()
-    val textRead = reads[3].getInstruction<TwoRegisterInstruction>()
-    val first = reads[4].getInstruction<FiveRegisterInstruction>()
-    val second = reads[8].getInstruction<FiveRegisterInstruction>()
-    check(search.registerC == historyRead.registerA && search.registerF == zero.registerA &&
-            textRead.registerB == historyRead.registerA && textRead.registerA == first.registerC &&
-            first.registerC == second.registerC && reads[3].fieldReference ==
-                getCaptionTextHistoryConstructorFingerprint(historyType).instructionMatches[8].fieldReference) {
-        "Caption sampler text reads do not share the selected history"
+    if (validate) {
+        validateCaptionHistoryOperands(historyType)
+        val historyRead = reads[0].getInstruction<TwoRegisterInstruction>()
+        val zero = reads[1].getInstruction<OneRegisterInstruction>()
+        val search = reads[2].getInstruction<FiveRegisterInstruction>()
+        val textRead = reads[3].getInstruction<TwoRegisterInstruction>()
+        val first = reads[4].getInstruction<FiveRegisterInstruction>()
+        val second = reads[8].getInstruction<FiveRegisterInstruction>()
+        check(search.registerC == historyRead.registerA && search.registerF == zero.registerA &&
+                textRead.registerB == historyRead.registerA && textRead.registerA == first.registerC &&
+                first.registerC == second.registerC && reads[3].fieldReference ==
+                    getCaptionTextHistoryConstructorFingerprint(historyType).instructionMatches[8].fieldReference) {
+            "Caption sampler text reads do not share the selected history"
+        }
     }
 
     getCaptionTextHistoryConstructorFingerprint(historyType).let {
@@ -681,7 +690,9 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
         it.name == nativePlacement.name && it.parameterTypes == nativePlacement.parameterTypes
                 && it.returnType == "V"
     }
-    check(nativePosition.p0Register > 0) { "Native caption placement has no scratch register" }
+    if (validate) {
+        check(nativePosition.p0Register > 0) { "Native caption placement has no scratch register" }
+    }
     nativePosition.addInstructions(0, """
         invoke-static { p2 }, $EXTENSION_POSITION_CLASS->useWebPublisherPlacement(Ljava/lang/Object;)Z
         move-result v0
@@ -820,7 +831,9 @@ private fun watchOverride(base: MethodReference, contract: Fingerprint): Mutable
     val override = checkNotNull(matches.singleOrNull()) {
         "Expected one Watch override of $base, found " + matches.size
     }.method
-    check(override.p0Register > 0) { "Watch override needs a local register: $override" }
+    if (validate) {
+        check(override.p0Register > 0) { "Watch override needs a local register: $override" }
+    }
     return override
 }
 

@@ -15,6 +15,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
@@ -70,7 +71,9 @@ internal val captionOriginalLanguagePatch = patch {
             Opcode.IGET_BOOLEAN, Opcode.RETURN
         ).instructionMatches
         val audio = id[1].fieldReference
-        check(audio == dubbed[1].fieldReference) { "Caption audio fields belong to different formats" }
+        if (validate) {
+            check(audio == dubbed[1].fieldReference) { "Caption audio fields belong to different formats" }
+        }
 
         mutableClassDefBy(format.type).apply {
             addPatchInterface(

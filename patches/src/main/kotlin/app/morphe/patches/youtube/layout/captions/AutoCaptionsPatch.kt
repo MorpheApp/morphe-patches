@@ -13,6 +13,7 @@ package app.morphe.patches.youtube.layout.captions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -66,13 +67,15 @@ internal val autoCaptionsPatch = patch(
                 val call = if (is_21_30_or_greater) {
                     installKnownCaptionDispatch(index, register)
                 } else {
-                    // Native dispatch keeps the event reason live from its first field read to this gate.
                     val read = it.instructionMatches.first()
                     val reason = read.getInstruction<TwoRegisterInstruction>().registerA
-                    val prefix = implementation!!.instructions.toList().subList(read.index + 1, index)
-                    check(prefix.none { op -> op.opcode.setsRegister() && (op as OneRegisterInstruction).let { dest ->
-                        dest.registerA == reason || op.opcode.setsWideRegister() && dest.registerA + 1 == reason
-                    } }) { "Legacy caption reason overwritten before visibility gate" }
+                    if (validate) {
+                        // Native dispatch keeps the event reason live from its first field read to this gate.
+                        val prefix = implementation!!.instructions.toList().subList(read.index + 1, index)
+                        check(prefix.none { op -> op.opcode.setsRegister() && (op as OneRegisterInstruction).let { dest ->
+                            dest.registerA == reason || op.opcode.setsWideRegister() && dest.registerA + 1 == reason
+                        } }) { "Legacy caption reason overwritten before visibility gate" }
+                    }
                     "invoke-static { v$reason, v$register }, $EXTENSION_CLASS->disableAutoCaptions(IZ)Z"
                 }
                 addInstructions(

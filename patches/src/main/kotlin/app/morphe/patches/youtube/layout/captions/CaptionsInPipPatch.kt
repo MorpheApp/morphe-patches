@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -56,20 +57,24 @@ internal val captionsInPipPatch = patch(
                     val state = it.instructionMatches.first()
                     val constructor = state.methodReference
                     val args = state.getInstruction<FiveRegisterInstruction>()
-                    // Field order is pinned by PlayerOverlayStateToStringFingerprint.
-                    check(args.registerCount == 5 && constructor.parameterTypes.size == 4 &&
-                            constructor.parameterTypes.drop(1) == listOf("Z", "Z", "Z") &&
-                            classDefBy(constructor.parameterTypes.first().toString()).superclass == "Ljava/lang/Enum;") {
-                        "Unexpected overlay state constructor"
+                    if (validate) {
+                        // Field order is pinned by PlayerOverlayStateToStringFingerprint.
+                        check(args.registerCount == 5 && constructor.parameterTypes.size == 4 &&
+                                constructor.parameterTypes.drop(1) == listOf("Z", "Z", "Z") &&
+                                classDefBy(constructor.parameterTypes.first().toString()).superclass == "Ljava/lang/Enum;") {
+                            "Unexpected overlay state constructor"
+                        }
                     }
                     val overlayCall = it.instructionMatches[1].getInstruction<FiveRegisterInstruction>()
                     val overlayType = it.instructionMatches[1].methodReference.definingClass
                     val receiver = overlayCall.registerC
                     val result = it.instructionMatches[2].getInstruction<OneRegisterInstruction>().registerA
                     val (layout, vr, inline, pip) = listOf(args.registerD, args.registerE, args.registerF, args.registerG)
-                    check(overlayCall.registerCount == 2 && overlayCall.registerD == args.registerC &&
-                            receiver !in listOf(args.registerC, layout, vr, inline, pip) &&
-                            result !in listOf(layout, vr, inline)) { "Unexpected overlay state registers" }
+                    if (validate) {
+                        check(overlayCall.registerCount == 2 && overlayCall.registerD == args.registerC &&
+                                receiver !in listOf(args.registerC, layout, vr, inline, pip) &&
+                                result !in listOf(layout, vr, inline)) { "Unexpected overlay state registers" }
+                    }
 
                     // The result register can alias the PiP flag or state. Keep the native
                     // answer in the one free temporary until the layout decision is complete.
@@ -120,7 +125,9 @@ internal val captionsInPipPatch = patch(
                         val overlayCall = getInstruction<FiveRegisterInstruction>(callIndex)
                         val overlayType = overlayCall.getReference<MethodReference>()!!.definingClass
                         val resultRegister = getInstruction<OneRegisterInstruction>(callIndex + 1).registerA
-                        check(overlayCall.registerCount == 2) { "Unexpected overlay visibility call arguments" }
+                        if (validate) {
+                            check(overlayCall.registerCount == 2) { "Unexpected overlay visibility call arguments" }
+                        }
 
                         // Older three-register methods only have one free temporary.
                         val name = if (resultRegister == overlayCall.registerD) "t1" else "v$resultRegister"

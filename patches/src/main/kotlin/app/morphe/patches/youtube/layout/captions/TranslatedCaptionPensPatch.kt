@@ -18,6 +18,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
@@ -121,7 +122,9 @@ internal val translatedCaptionPensPatch = patch(
             val builder = spanFields[1].getInstruction<FiveRegisterInstruction>().registerC
             val pen = spanFields[2].getInstruction<FiveRegisterInstruction>().registerC
             val scratch = spanFields[3].getInstruction<OneRegisterInstruction>().registerA
-            check(setOf(scratch, pen, builder).size == 3) { "Caption offset scratch aliases a live object" }
+            if (validate) {
+                check(setOf(scratch, pen, builder).size == 3) { "Caption offset scratch aliases a live object" }
+            }
 
             parser.method.addInstructions(
                 fields[6].index,

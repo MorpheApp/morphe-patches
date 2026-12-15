@@ -19,6 +19,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.string
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -101,7 +102,9 @@ internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): Strin
     // Watch and Reel use the same manager for automatic mute/unmute (reason 4).
     // Reject before the native manager persists a choice or replaces the selected track.
     eventCreator.method.apply {
-        check(p0Register in 1..12 && returnType == "V") { "Unsupported caption selection entry" }
+        if (validate) {
+            check(p0Register in 1..12 && returnType == "V") { "Unsupported caption selection entry" }
+        }
         addInstructions(0, """
             invoke-static { p0, p3 }, $AUTO_CAPTIONS->ignoreMuteSelection(${DISPATCHER}I)Z
             move-result v0
@@ -170,16 +173,20 @@ internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): Strin
     val registers = read.getInstruction<TwoRegisterInstruction>()
     val managerRegister = registers.registerB
     val remapRegister = registers.registerA
-    check(audioChange.method.getInstruction(lookupResultIndex).opcode == Opcode.MOVE_RESULT_OBJECT &&
-            managerRegister == audioChange.method.p0Register && lookupResult != managerRegister) {
-        "Audio-change lookup must preserve its native manager receiver"
+    if (validate) {
+        check(audioChange.method.getInstruction(lookupResultIndex).opcode == Opcode.MOVE_RESULT_OBJECT &&
+                managerRegister == audioChange.method.p0Register && lookupResult != managerRegister) {
+            "Audio-change lookup must preserve its native manager receiver"
+        }
     }
     val interval = audioChange.method.implementation!!.instructions.subList(read.index + 1, lookupResultIndex + 1)
     val written = interval.filter { it.opcode.setsRegister() }.map { (it as OneRegisterInstruction).registerA }
     val candidate = audioChange.method.getFreeRegisterProvider(read.index + 1, 1,
         written + listOf(managerRegister, remapRegister, lookupResult)).getFreeRegister4Bit()
-    // The local must survive the entire native lookup, not just be free at the first hook.
-    check(interval.none { it.opcode.setsRegister() && (it as OneRegisterInstruction).registerA == candidate })
+    if (validate) {
+        // The local must survive the entire native lookup, not just be free at the first hook.
+        check(interval.none { it.opcode.setsRegister() && (it as OneRegisterInstruction).registerA == candidate })
+    }
     audioChange.method.addInstructions(lookupResultIndex + 1, """
         if-eqz v$candidate, :unchanged
         invoke-static { v$managerRegister, v$candidate, v$lookupResult }, $KNOWN_LANGUAGES->restoreTranslationAfterAudioChange($DISPATCHER$CAPTION_TRACK$CAPTION_TRACK)$CAPTION_TRACK
@@ -330,8 +337,10 @@ private fun installSabrAudioFormat(
     copy.forEach { match ->
         val input = match.instructionMatches[0].getInstruction<TwoRegisterInstruction>()
         val output = match.instructionMatches[1].getInstruction<TwoRegisterInstruction>()
-        check(input.registerA == output.registerA && input.registerA != input.registerB &&
-                output.registerA != output.registerB) { "SABR format copy aliases its format or builder" }
+        if (validate) {
+            check(input.registerA == output.registerA && input.registerA != input.registerB &&
+                    output.registerA != output.registerB) { "SABR format copy aliases its format or builder" }
+        }
 
         match.method.addInstruction(
             match.instructionMatches[1].index + 1,
@@ -354,7 +363,9 @@ private fun installSabrAudioFormat(
     val other = sameFormat.first().getInstruction<OneRegisterInstruction>().registerA
     val first = sameFormat[1].getInstruction<TwoRegisterInstruction>().registerA
     val second = sameFormat.last().getInstruction<TwoRegisterInstruction>().registerA
-    check(setOf(first, second, other).size == 3) { "SABR equality scratch aliases the compared object" }
+    if (validate) {
+        check(setOf(first, second, other).size == 3) { "SABR equality scratch aliases the compared object" }
+    }
     equals.method.addInstructions(sameFormat.first().index + 1, """
         iget-object v$first, p0, $formatId
         iget-object v$second, v$other, $formatId
@@ -379,19 +390,21 @@ private fun hookAcceptedAudioBuffer() {
     val activeConfig = errorMatches[1].fieldReference
     val inputFormat = errorMatches[2].fieldReference
     val configRead = errorMatches[1].getInstruction<TwoRegisterInstruction>()
-    val formatRead = errorMatches[2].getInstruction<TwoRegisterInstruction>()
-    // Large sink methods (YouTube 21.49+) copy p0 to a low register first, because
-    // field instructions can only address v0-v15.
     val sinkMethod = output.method
     val thisRegister = configRead.registerB
-    val p0Copy = sinkMethod.implementation!!.instructions.first().takeIf {
-        it.opcode == Opcode.MOVE_OBJECT_FROM16 || it.opcode == Opcode.MOVE_OBJECT
-    } as? TwoRegisterInstruction
-    check(error.originalMethod == output.originalMethod &&
-            (thisRegister == sinkMethod.p0Register ||
-                    (p0Copy?.registerA == thisRegister && p0Copy.registerB == sinkMethod.p0Register)) &&
-            configRead.registerA == formatRead.registerB &&
-            activeConfig.type == inputFormat.definingClass) { "Audio configuration is not owned by the active sink" }
+    if (validate) {
+        val formatRead = errorMatches[2].getInstruction<TwoRegisterInstruction>()
+        // Large sink methods (YouTube 21.49+) copy p0 to a low register first, because
+        // field instructions can only address v0-v15.
+        val p0Copy = sinkMethod.implementation!!.instructions.first().takeIf {
+            it.opcode == Opcode.MOVE_OBJECT_FROM16 || it.opcode == Opcode.MOVE_OBJECT
+        } as? TwoRegisterInstruction
+        check(error.originalMethod == output.originalMethod &&
+                (thisRegister == sinkMethod.p0Register ||
+                        (p0Copy?.registerA == thisRegister && p0Copy.registerB == sinkMethod.p0Register)) &&
+                configRead.registerA == formatRead.registerB &&
+                activeConfig.type == inputFormat.definingClass) { "Audio configuration is not owned by the active sink" }
+    }
     val formatType = inputFormat.type
     val streamModel = FormatStreamModelToStringFingerprint
     val trackId = streamModel.originalMethod.findMethodFromToString("audioTrackId=")

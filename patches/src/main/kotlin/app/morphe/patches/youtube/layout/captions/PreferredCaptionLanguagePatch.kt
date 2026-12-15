@@ -12,6 +12,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -366,7 +367,9 @@ internal val preferredCaptionLanguagePatch = patch(
             val event = $$"Lapp/morphe/extension/youtube/patches/captions/KnownCaptionLanguages$Event;"
             if (!is_21_30_or_greater) {
                 val reason = SubtitleManagerFingerprint.instructionMatches.first().fieldReference
-                require(reason.type == "I" && reason.definingClass == it.method.parameterTypes.single())
+                if (validate) {
+                    require(reason.type == "I" && reason.definingClass == it.method.parameterTypes.single())
+                }
                 mutableClassDefBy(reason.definingClass).addPatchInterface(event, "patch_captionSelectionReason", reason)
             }
             val restore = "invoke-static { v$manager, v$track, p1 }, " +

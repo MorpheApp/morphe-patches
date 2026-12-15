@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.layout.captions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction22t
@@ -29,13 +30,15 @@ internal val captionWindowMeasurePatch = patch(
             val branchIndex = it.instructionMatches.last().index
             val branch = it.method.getInstruction<BuilderInstruction22t>(branchIndex)
 
-            val matches = it.instructionMatches
-            val p0 = it.method.p0Register
-            check(matches[0].instruction.registersUsed.single() == p0 + 1
-                    && matches[3].instruction.registersUsed.single() == p0 + 2
-                    && matches[1].instruction.registersUsed.single() == branch.registerA
-                    && matches[2].instruction.registersUsed.single() == branch.registerB
-                    && heightModeRegister != branch.registerA) { "Unexpected caption measure operands" }
+            if (validate) {
+                val matches = it.instructionMatches
+                val p0 = it.method.p0Register
+                check(matches[0].instruction.registersUsed.single() == p0 + 1
+                        && matches[3].instruction.registersUsed.single() == p0 + 2
+                        && matches[1].instruction.registersUsed.single() == branch.registerA
+                        && matches[2].instruction.registersUsed.single() == branch.registerB
+                        && heightModeRegister != branch.registerA) { "Unexpected caption measure operands" }
+            }
 
             it.method.replaceInstruction(
                 branchIndex,

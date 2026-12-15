@@ -9,6 +9,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
@@ -26,8 +27,10 @@ internal fun hookNativeCaptionSheet() {
     val factory = if (is_21_47_or_greater) CaptionSheetFactoryFingerprint else CaptionSheetFactoryLegacyFingerprint
     val (converted, raw) = factory.instructionMatches
     val bind = converted.getMethodCalled()
-    check(AccessFlags.STATIC.isSet(bind.accessFlags) && bind.implementation != null) {
-        "Expected a static caption sheet binder with the list and RecyclerView in p0 and p1"
+    if (validate) {
+        check(AccessFlags.STATIC.isSet(bind.accessFlags) && bind.implementation != null) {
+            "Expected a static caption sheet binder with the list and RecyclerView in p0 and p1"
+        }
     }
     val conversion = getCaptionSheetRowConversionFingerprint(raw.getMethodCalled(), converted.methodReference)
         .instructionMatches.first()
@@ -36,26 +39,31 @@ internal fun hookNativeCaptionSheet() {
     val rows = getCaptionSheetRowsFingerprint(factory.originalMethod, conversion.methodReference.returnType)
         .instructionMatches.first().fieldReference
     val (_, _, item, cast) = getCaptionSheetRowClearFingerprint(rows).instructionMatches
-    check(item.getInstruction<OneRegisterInstruction>().registerA == cast.getInstruction<OneRegisterInstruction>().registerA) {
-        "Expected the caption sheet row cast to use the list item"
+    if (validate) {
+        check(item.getInstruction<OneRegisterInstruction>().registerA == cast.getInstruction<OneRegisterInstruction>().registerA) {
+            "Expected the caption sheet row cast to use the list item"
+        }
     }
     val row = cast.instruction.getReference<TypeReference>()!!.type
     val constructor = getCaptionSheetRowConstructorFingerprint(row)
     val (rendererCheck, write) = constructor.instructionMatches
-    val store = write.getInstruction<TwoRegisterInstruction>()
-    val receiver = constructor.originalMethod.p0Register
     val message = write.fieldReference
-    check(store.registerB == receiver && store.registerA == receiver + 1 &&
-            rendererCheck.instruction.registersUsed.single() == store.registerA &&
-            message.type == constructor.originalMethod.parameterTypes.single().toString()) {
-        "Caption sheet row does not store its renderer"
+    if (validate) {
+        val store = write.getInstruction<TwoRegisterInstruction>()
+        val receiver = constructor.originalMethod.p0Register
+        check(store.registerB == receiver && store.registerA == receiver + 1 &&
+                rendererCheck.instruction.registersUsed.single() == store.registerA &&
+                message.type == constructor.originalMethod.parameterTypes.single().toString()) {
+            "Caption sheet row does not store its renderer"
+        }
+
+        // Serialization can be inherited from the protobuf base class.
+        val hierarchy = generateSequence(classDefBy(message.type)) { it.superclass?.let { type -> classDefByOrNull(type) } }
+        check(hierarchy.any { type -> type.methods.any {
+            it.name == "toByteArray" && it.parameterTypes.isEmpty() && it.returnType == "[B"
+                    && AccessFlags.PUBLIC.isSet(it.accessFlags) && !AccessFlags.STATIC.isSet(it.accessFlags)
+        } }) { "Caption sheet renderer has no public toByteArray()" }
     }
-    // Serialization can be inherited from the protobuf base class.
-    val hierarchy = generateSequence(classDefBy(message.type)) { it.superclass?.let { type -> classDefByOrNull(type) } }
-    check(hierarchy.any { type -> type.methods.any {
-        it.name == "toByteArray" && it.parameterTypes.isEmpty() && it.returnType == "[B"
-                && AccessFlags.PUBLIC.isSet(it.accessFlags) && !AccessFlags.STATIC.isSet(it.accessFlags)
-    } }) { "Caption sheet renderer has no public toByteArray()" }
 
     mutableClassDefBy(row).addPatchInterface(
         $$"Lapp/morphe/extension/youtube/patches/captions/CaptionMenu$SheetRow;",

@@ -22,6 +22,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
@@ -186,7 +187,9 @@ internal fun installNativeCaptionFormatting() {
             index.takeIf { call?.definingClass == "Landroid/text/Layout;" && call.name == "getDesiredWidth"
                     && call.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/CharSequence;", "Landroid/text/TextPaint;") }
         }
-        check(calls.isNotEmpty())
+        if (validate) {
+            check(calls.isNotEmpty())
+        }
         calls.asReversed().forEach { index ->
             val registers = getInstruction(index).registersUsed
             replaceInstructions(index, "invoke-static { v${registers[0]}, v${registers[1]} }, $EXTENSION_DIRECTION_CLASS->desiredWidth(Ljava/lang/CharSequence;Landroid/text/TextPaint;)F")
@@ -238,9 +241,11 @@ internal fun installNativeCaptionFormatting() {
         // This presenter overrides the setter without delegating to SubtitleWindowView.
         val base = CaptionWindowFontSizeFingerprint.method
         val alternate = getAlternateCaptionWindowFontSizeFingerprint(alternateType, base.name).method
-        check(alternate.implementation!!.instructions.none {
-            (it as? ReferenceInstruction)?.reference == base
-        }) { "Alternate caption font setter delegates to the already scaled base setter" }
+        if (validate) {
+            check(alternate.implementation!!.instructions.none {
+                (it as? ReferenceInstruction)?.reference == base
+            }) { "Alternate caption font setter delegates to the already scaled base setter" }
+        }
         alternate.hookWindowFontSize()
 
         addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getStyledCue", alternateCueField)
@@ -655,13 +660,17 @@ private fun shareStyledCaptionPrefixes(owner: String) {
     val append = getStyledCaptionAppendFingerprint(owner)
     // Both timestamp paths have the same instructions.
     val sites = append.instructionMatches.chunked(append.instructionMatches.size / 2)
-    val writes = append.method.findInstructionIndicesReversedOrThrow(methodCall(SPANNABLE_BUILDER_APPEND_METHOD))
-    check(writes.size == sites.size) { "Unexpected styled caption append path" }
+    if (validate) {
+        val writes = append.method.findInstructionIndicesReversedOrThrow(methodCall(SPANNABLE_BUILDER_APPEND_METHOD))
+        check(writes.size == sites.size) { "Unexpected styled caption append path" }
+    }
     for ((create, copy, add) in sites.asReversed()) {
         val constructor = copy.instruction.registersUsed
         val call = add.instruction.registersUsed
-        check(create.getInstruction<OneRegisterInstruction>().registerA == constructor[0] &&
-                constructor[0] == call[0]) { "Styled caption append must copy the previous prefix" }
+        if (validate) {
+            check(create.getInstruction<OneRegisterInstruction>().registerA == constructor[0] &&
+                    constructor[0] == call[0]) { "Styled caption append must copy the previous prefix" }
+        }
         append.method.replaceInstruction(create.index, "invoke-static { v${constructor[1]}, v${call[1]} }, " +
                 "$EXTENSION_CLASS->appendStyledCaption(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;")
         append.method.removeInstruction(copy.index)
@@ -701,10 +710,12 @@ private fun hookLegacyHtmlDecoders() {
 private fun hookLineContour() {
     val (_, flag, jump, round, rect) = CaptionRowContourFingerprint.instructionMatches
     val read = flag.getInstruction<TwoRegisterInstruction>()
-    val branch = CaptionRowContourFingerprint.method.getInstruction<BuilderInstruction21t>(jump.index)
-    check(read.registerA != read.registerB && branch.registerA == read.registerA &&
-            branch.target.location.index in (round.index + 1)..rect.index) {
-        "Caption contour flag must select the rectangular path"
+    if (validate) {
+        val branch = CaptionRowContourFingerprint.method.getInstruction<BuilderInstruction21t>(jump.index)
+        check(read.registerA != read.registerB && branch.registerA == read.registerA &&
+                branch.target.location.index in (round.index + 1)..rect.index) {
+            "Caption contour flag must select the rectangular path"
+        }
     }
     CaptionRowContourFingerprint.method.addInstructions(jump.index, """
         invoke-static { v${read.registerB}, v${read.registerA} }, $EXTENSION_CLASS->roundedLine(Landroid/view/View;Z)Z
@@ -844,7 +855,9 @@ private fun hookPublisherWindowStyle(cueWindowStyleField: FieldReference): Field
 
         // The native window style uses the row alignment of the publisher window style, and keeps that style.
         val style = styleConstructor.getInstruction<FiveRegisterInstruction>()
-        check(style.registerCount == 4) { "Unexpected caption window style constructor arguments" }
+        if (validate) {
+            check(style.registerCount == 4) { "Unexpected caption window style constructor arguments" }
+        }
         replaceInstructionsAtControlFlowLabel(
             styleConstructor.index,
             1,
