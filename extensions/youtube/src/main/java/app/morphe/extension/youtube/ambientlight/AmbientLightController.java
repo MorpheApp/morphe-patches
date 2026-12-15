@@ -606,21 +606,26 @@ public final class AmbientLightController {
 
         try {
             final int replacement = AmbientLightMath.seeThroughColor(color, pageColor, appPageColor);
-            if (replacement == color) return color;
+            if (replacement == color) {
+                PageAmbientColors.keepRenderNextColor(unit);
+                return color;
+            }
             View view = ElementHostsPatch.getBackgroundView(unit);
             if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
-            Rect bounds = ElementHostsPatch.getBounds(view, unit);
             if (!seeThrough) {
-                PageAmbientColors.keepRenderNextColor(view, unit, bounds);
+                PageAmbientColors.keepRenderNextColor(unit);
                 return color;
             }
+            Rect bounds = ElementHostsPatch.getBounds(view, unit);
             if (replacement == 0 && (FeedCardLayoutPatch.isInRenderNextCard(view)
+                    || SeeThroughPage.keepsRenderNextBackground(view)
                     || (bounds.width() < maxButtonWidth(view) && bounds.height() < buttonMaxHeight))) {
+                PageAmbientColors.keepRenderNextColor(unit);
                 return color;
             }
-            if (view.getRootView() != rootRef.get()) {
+            if (!isInWatchPage(view)) {
                 renderNextViews.putIfAbsent(view, Boolean.FALSE);
-                PageAmbientColors.keepRenderNextColor(view, unit, bounds);
+                PageAmbientColors.keepRenderNextColor(unit);
                 return color;
             }
             renderNextViews.put(view, Boolean.TRUE);
@@ -631,16 +636,30 @@ public final class AmbientLightController {
         }
     }
 
+    private static boolean isInWatchPage(View view) {
+        View page = pageRef.get();
+        View root = rootRef.get();
+        if (page == null || root == null || view.getRootView() != root) return false;
+        for (View current = view; current != null;
+             current = current.getParent() instanceof View parent ? parent : null) {
+            if (current == page) return true;
+        }
+        return false;
+    }
+
     /**
-     * Draws the RenderNext views again that were drawn before they were in the window of the watch page.
+     * Draws the RenderNext views again that entered or left the watch page.
      */
     private static void updateRenderNextViews() {
-        View root = rootRef.get();
+        if (renderNextViews.isEmpty()) return;
         for (Iterator<Map.Entry<View, Boolean>> iterator = renderNextViews.entrySet().iterator(); iterator.hasNext(); ) {
             Map.Entry<View, Boolean> entry = iterator.next();
             View view = entry.getKey();
-            if (view == null || entry.getValue() || view.getRootView() != root) continue;
+            if (view == null) continue;
+            final boolean inWatchPage = isInWatchPage(view);
+            if (entry.getValue() == inWatchPage) continue;
             iterator.remove();
+            if (!inWatchPage) PageAmbientColors.clearRenderNextView(view);
             ElementHostsPatch.invalidateWithLayers(view);
         }
     }
@@ -756,10 +775,17 @@ public final class AmbientLightController {
             pendingDrawables.put(drawable, Boolean.TRUE);
             chooseColorAgain(drawable);
         }
-        List<View> views = new ArrayList<>(renderNextViews.keySet());
+        List<View> views = new ArrayList<>();
+        for (Map.Entry<View, Boolean> entry : renderNextViews.entrySet()) {
+            View view = entry.getKey();
+            if (view != null && entry.getValue()) {
+                views.add(view);
+            }
+        }
         renderNextViews.clear();
         for (View view : views) {
-            if (view != null) ElementHostsPatch.invalidateWithLayers(view);
+            PageAmbientColors.clearRenderNextView(view);
+            ElementHostsPatch.invalidateWithLayers(view);
         }
     }
 

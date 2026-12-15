@@ -862,6 +862,13 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * @return If the paint unit has its own bounds in this app version, see {@link #getBounds(View, Object)}.
+     */
+    public static boolean hasBounds(@Nullable Object unit) {
+        return unit instanceof PaintUnitInterface paintUnit && paintUnit.patch_getBounds() != null;
+    }
+
+    /**
      * @return The bounds of a paint unit, relative to the view that draws it.
      *         The whole view if the paint unit has no bounds in this app version.
      */

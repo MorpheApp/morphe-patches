@@ -393,6 +393,31 @@ final class SeeThroughPage {
     }
 
     /**
+     * Main thread.
+     *
+     * @return If a RenderNext background in {@code view} lies over a panel list without a lit
+     *         drawable behind it, such as a live chat poll without its own gradient drawable or
+     *         a playlist row being dragged over other rows.
+     */
+    static boolean keepsRenderNextBackground(@Nullable View view) {
+        if (!panelShown) return false;
+        ViewGroup wrapper = panelWrapperRef.get();
+        ViewGroup playerPanelHolder = playerPanelHolderRef.get();
+        for (int depth = 0; view != null && depth <= MAX_DEPTH; depth++) {
+            if (LIVE_CHAT_POLL_ID != 0 && view.getId() == LIVE_CHAT_POLL_ID) {
+                return !(view.getBackground() instanceof RoundLight);
+            }
+            ViewParent parent = view.getParent();
+            if (parent == wrapper || parent == playerPanelHolder) return false;
+            if (parent instanceof RecyclerView && (view.getTranslationY() != 0f || view.getTranslationZ() > 0f)) {
+                return true;
+            }
+            view = parent instanceof View parentView ? parentView : null;
+        }
+        return false;
+    }
+
+    /**
      * Any thread.
      *
      * @return If a panel that shows the light is open. A panel is there to be read.
