@@ -114,14 +114,6 @@ public final class KnownCaptionLanguages {
         return current;
     }
 
-    /**
-     * Injection point.
-     * The playback that owns the audio could not be resolved from the timeline of the audio sink.
-     */
-    public static void audioOwnerLookupFailure(RuntimeException ex) {
-        Logger.printInfo(() -> "audioOwnerLookupFailure", ex);
-    }
-
     public static boolean observeAudio() {
         if (!Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get().isEmpty()) return true;
         if (hasSessionEvidence || lastBuffer != null && !CaptionPlaybackTrace.enabled()) clearEvidence();

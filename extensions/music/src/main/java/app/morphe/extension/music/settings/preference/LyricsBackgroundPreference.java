@@ -608,9 +608,6 @@ public class LyricsBackgroundPreference extends Preference {
                 }
             }
 
-            final boolean anySavedPhoto = (panelPending != null && panelSaved)
-                    || (fullscreenPending != null && fullscreenSaved)
-                    || (copyToFullscreen && copySucceeded);
             final boolean anyFailedPhoto = (panelPending != null && !panelSaved)
                     || (fullscreenPending != null && !fullscreenSaved)
                     || (copyToFullscreen && !copySucceeded);

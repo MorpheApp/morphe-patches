@@ -161,10 +161,6 @@ final class AskMusicData {
      * @param reply The reply of the AI, or null for a message of the user.
      */
     record Turn(String text, @Nullable String image, @Nullable Reply reply) {
-        boolean isUser() {
-            return reply == null;
-        }
-
         JSONObject toJson() throws JSONException {
             JSONObject json = new JSONObject().put("text", text);
             if (reply != null) json.put("reply", reply.toJson());
