@@ -259,8 +259,10 @@ public final class CopyTextPatch {
 
     /**
      * The shown text can join the lines of the text, or show invisible format characters.
+     *
+     * @return The text without format characters, and with single spaces.
      */
-    private static String normalize(String text) {
+    public static String normalize(String text) {
         StringBuilder builder = new StringBuilder(text.length());
         boolean space = false;
         for (int i = 0, length = text.length(); i < length; i++) {

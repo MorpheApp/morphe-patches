@@ -35,14 +35,15 @@ import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
- * Lists regular-expression filter rules stored in a {@link StringSetting}.
- * Each filter is added, edited or removed in its own dialog.
+ * Lists filter rules stored in a {@link StringSetting}, one per line.
+ * Each filter is added, edited or removed in its own dialog. The rules are regular expressions,
+ * unless a subclass checks them otherwise.
  * <p>
  * String resources are looked up by setting key, as {@code <key>_title},
  * {@code <key>_summary}, {@code <key>_hint}, {@code <key>_empty} and {@code <key>_invalid}.
  */
 @SuppressWarnings("deprecation")
-public final class RegexFiltersPreference extends Preference {
+public class RegexFiltersPreference extends Preference {
     /**
      * Index of a new filter.
      */
@@ -129,10 +130,9 @@ public final class RegexFiltersPreference extends Preference {
                         return;
                     }
 
-                    try {
-                        RegexFilters.compile(rule);
-                    } catch (PatternSyntaxException ex) {
-                        Utils.showToastLong(str(setting.key + "_invalid", ex.getDescription()));
+                    String invalidMessage = getInvalidRuleMessage(rule);
+                    if (invalidMessage != null) {
+                        Utils.showToastLong(invalidMessage);
                         showRuleDialog(rules, index, rule);
                         return;
                     }
@@ -142,19 +142,36 @@ public final class RegexFiltersPreference extends Preference {
                     } else {
                         rules.set(index, rule);
                     }
-                    saveRules(rules);
+                    saveRules(setting, rules);
+                    showRulesDialog();
                 })
                 .setCancelButton(this::showRulesDialog)
                 .setNeutralButton(index == NEW_RULE ? null : str("morphe_settings_remove"), () -> {
                     rules.remove(index);
-                    saveRules(rules);
+                    saveRules(setting, rules);
+                    showRulesDialog();
                 })
                 .show();
     }
 
-    private void saveRules(List<String> rules) {
+    /**
+     * @return The message shown for a filter that is not valid, or null if the filter is valid.
+     */
+    @Nullable
+    protected String getInvalidRuleMessage(String rule) {
+        try {
+            RegexFilters.compile(rule);
+            return null;
+        } catch (PatternSyntaxException ex) {
+            return str(setting.key + "_invalid", ex.getDescription());
+        }
+    }
+
+    /**
+     * Saves the filters, and shows that the feed must be refreshed.
+     */
+    static void saveRules(StringSetting setting, List<String> rules) {
         setting.save(String.join("\n", rules));
         Utils.showToastShort(str("morphe_filters_saved"));
-        showRulesDialog();
     }
 }

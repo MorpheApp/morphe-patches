@@ -854,7 +854,7 @@ public final class OpenAIClient {
     }
 
     /** The error body of a failed request, or empty when there is none. */
-    private static String readErrorBody(HttpURLConnection conn) {
+    static String readErrorBody(HttpURLConnection conn) {
         final InputStream stream = conn.getErrorStream();
         if (stream == null) {
             return "";

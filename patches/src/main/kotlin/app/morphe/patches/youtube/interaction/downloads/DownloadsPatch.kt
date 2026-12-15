@@ -13,6 +13,8 @@
 
 package app.morphe.patches.youtube.interaction.downloads
 
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionFilter
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
@@ -32,9 +34,8 @@ import app.morphe.patches.shared.misc.downloads.OfflineSettingsConstructorFinger
 import app.morphe.patches.shared.misc.downloads.exportDownloadFolderPreference
 import app.morphe.patches.shared.misc.downloads.formatStreamInterfacePatch
 import app.morphe.patches.shared.misc.downloads.hookDownloadQualities
-import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
-import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
+import app.morphe.patches.shared.misc.fix.proto.parseProtoWithRegistry
 import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -202,11 +203,7 @@ val downloadsPatch = patch(
                     if-eqz v0, :keep_command
 
                     # The endpoint is an extension, which is lost if parsed without the registry.
-                    sget-object v1, ${protoDefaultInstance(commandType)}
-                    invoke-static { }, $GET_GENERATED_REGISTRY
-                    move-result-object v2
-                    invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                    move-result-object v0
+                    ${parseProtoWithRegistry(commandType, "v0", "v1", "v2")}
                     check-cast v0, $commandType
                     move-object/from16 p1, v0
                     :keep_command
@@ -226,11 +223,7 @@ val downloadsPatch = patch(
                     move-result-object v0
                     if-eqz v0, :keep_offlineability
 
-                    sget-object v1, ${protoDefaultInstance(offlineabilityType)}
-                    invoke-static { }, $GET_GENERATED_REGISTRY
-                    move-result-object v2
-                    invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                    move-result-object v0
+                    ${parseProtoWithRegistry(offlineabilityType, "v0", "v1", "v2")}
                     check-cast v0, $offlineabilityType
                     move-object/from16 p2, v0
                     :keep_offlineability
@@ -253,11 +246,7 @@ val downloadsPatch = patch(
                     if-eqz v0, :keep_upsell_response
 
                     # The endpoint of the command is an extension, which is lost if parsed without the registry.
-                    sget-object v1, ${protoDefaultInstance(responseType)}
-                    invoke-static { }, $GET_GENERATED_REGISTRY
-                    move-result-object v2
-                    invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                    move-result-object v0
+                    ${parseProtoWithRegistry(responseType, "v0", "v1", "v2")}
                     move-object/from16 p1, v0
                     :keep_upsell_response
                     nop
@@ -266,71 +255,11 @@ val downloadsPatch = patch(
         }
 
         // Save the video with streams of another client, if the server declines to save the video.
-        OfflinePlayerResponseFingerprint.let {
-            val playerResponseModelType = it.method.returnType
-
-            val fromBytesFingerprint = playerResponseModelFromBytesFingerprint(playerResponseModelType)
-            val fromBytesMethod = fromBytesFingerprint.method
-            val playerResponseType = fromBytesFingerprint.instructionMatches.last()
-                .instruction.getReference<TypeReference>()!!.type
-            val playerResponseGetter = playerResponseGetterFingerprint(
-                fromBytesMethod.definingClass,
-                playerResponseType
-            ).method
-
-            val helperMethod = it.classDef.addMethod(
-                name = "patch_replaceDeclinedOfflinePlayerResponse",
-                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-                returnType = playerResponseModelType,
-                parameters = listOf(playerResponseModelType),
-                smali = """
-                    if-eqz p0, :keep_player_response
-                    invoke-interface { p0 }, $playerResponseModelType->${playerResponseGetter.name}()$playerResponseType
-                    move-result-object v0
-                    # The storyboards are the seekbar thumbnails of the saved video.
-                    const/4 v1, 0x1
-                    invoke-static { v0, v1 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceDeclinedOfflinePlayerResponse(Ljava/lang/Object;Z)[B
-                    move-result-object v0
-                    if-eqz v0, :keep_player_response
-
-                    # The playback stream override would replace the streams that can be saved.
-                    const/4 v1, 0x1
-                    invoke-static { v1 }, $EXTENSION_SPOOF_CLASS->setKeepStreamsOnThread(Z)V
-
-                    # The response time, used for the expiration of the stream urls.
-                    invoke-static { }, Ljava/lang/System;->currentTimeMillis()J
-                    move-result-wide v1
-                    invoke-static { v0, v1, v2 }, $fromBytesMethod
-                    move-result-object v0
-
-                    invoke-static { v0 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->onOfflinePlayerResponseReplaced(Ljava/lang/Object;)V
-                    if-eqz v0, :keep_player_response
-                    return-object v0
-
-                    :keep_player_response
-                    return-object p0
-                """
-            )
-
-            // Replace the player response after it is fetched, before it is cached and returned.
-            it.method.apply {
-                findInstructionIndicesReversedOrThrow(
-                    offlinePlayerResponseFetchCall(playerResponseModelType)
-                ).forEach { index ->
-                    val moveResultIndex = index + 1
-                    val playerResponseModelRegister =
-                        getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
-
-                    addInstructions(
-                        moveResultIndex + 1,
-                        """
-                            invoke-static { v$playerResponseModelRegister }, $helperMethod
-                            move-result-object v$playerResponseModelRegister
-                        """
-                    )
-                }
-            }
-        }
+        OfflinePlayerResponseFingerprint.replaceDeclinedOfflinePlayerResponse(
+            EXTENSION_IN_APP_DOWNLOADS_CLASS,
+            saveStoryboards = true,
+            offlinePlayerResponseFetchCall(OfflinePlayerResponseFingerprint.method.returnType)
+        )
 
         // Start saved videos played from Downloads at the position saved in Downloads.
         hookOfflineDownloadResume()
@@ -347,11 +276,7 @@ val downloadsPatch = patch(
                         move-result-object t0
                         if-eqz t0, :keep_offline_state
 
-                        sget-object t1, ${protoDefaultInstance(offlineStateType)}
-                        invoke-static { }, $GET_GENERATED_REGISTRY
-                        move-result-object t2
-                        invoke-static { t1, t0, t2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                        move-result-object t0
+                        ${parseProtoWithRegistry(offlineStateType, "t0", "t1", "t2")}
                         check-cast t0, $offlineStateType
                         move-object/from16 p4, t0
                         :keep_offline_state
@@ -540,5 +465,78 @@ val downloadsPatch = patch(
         )
 
         // endregion
+    }
+}
+
+/**
+ * Replaces the player response that the server declined to save with the response of another client,
+ * after every [fetchCall] of the player response in the method of this fingerprint.
+ *
+ * @param saveStoryboards If the storyboards (the seekbar thumbnails) are saved with the video.
+ */
+internal fun Fingerprint.replaceDeclinedOfflinePlayerResponse(
+    extensionClass: String,
+    saveStoryboards: Boolean,
+    fetchCall: InstructionFilter
+) {
+    val playerResponseModelType = method.returnType
+
+    val fromBytesFingerprint = playerResponseModelFromBytesFingerprint(playerResponseModelType)
+    val fromBytesMethod = fromBytesFingerprint.method
+    val playerResponseType = fromBytesFingerprint.instructionMatches.last()
+        .instruction.getReference<TypeReference>()!!.type
+    val playerResponseGetter = playerResponseGetterFingerprint(
+        fromBytesMethod.definingClass,
+        playerResponseType
+    ).method
+
+    val helperMethod = classDef.addMethod(
+        name = "patch_replaceDeclinedOfflinePlayerResponse",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+        returnType = playerResponseModelType,
+        parameters = listOf(playerResponseModelType),
+        smali = """
+            if-eqz p0, :keep_player_response
+            invoke-interface { p0 }, $playerResponseModelType->${playerResponseGetter.name}()$playerResponseType
+            move-result-object v0
+            const/4 v1, ${if (saveStoryboards) "0x1" else "0x0"}
+            invoke-static { v0, v1 }, $extensionClass->replaceDeclinedOfflinePlayerResponse(Ljava/lang/Object;Z)[B
+            move-result-object v0
+            if-eqz v0, :keep_player_response
+
+            # The playback stream override would replace the streams that can be saved.
+            const/4 v1, 0x1
+            invoke-static { v1 }, $EXTENSION_SPOOF_CLASS->setKeepStreamsOnThread(Z)V
+
+            # The response time, used for the expiration of the stream urls.
+            invoke-static { }, Ljava/lang/System;->currentTimeMillis()J
+            move-result-wide v1
+            invoke-static { v0, v1, v2 }, $fromBytesMethod
+            move-result-object v0
+
+            invoke-static { v0 }, $extensionClass->onOfflinePlayerResponseReplaced(Ljava/lang/Object;)V
+            if-eqz v0, :keep_player_response
+            return-object v0
+
+            :keep_player_response
+            return-object p0
+        """
+    )
+
+    // Replace the player response after it is fetched, before it is cached and returned.
+    method.apply {
+        findInstructionIndicesReversedOrThrow(fetchCall).forEach { index ->
+            val moveResultIndex = index + 1
+            val playerResponseModelRegister =
+                getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+
+            addInstructions(
+                moveResultIndex + 1,
+                """
+                    invoke-static { v$playerResponseModelRegister }, $helperMethod
+                    move-result-object v$playerResponseModelRegister
+                """
+            )
+        }
     }
 }

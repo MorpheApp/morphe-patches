@@ -11,12 +11,12 @@ import androidx.annotation.Nullable;
 
 import com.reddit.domain.model.Link;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ListFilters;
 import app.morphe.extension.reddit.utils.RegexFilters;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -147,16 +147,14 @@ public final class SubredditFiltersPatch {
             List<Pattern> patterns = FILTERS.getPatterns();
             if (patterns.isEmpty() || !isFilteredFeed(feedType)) return elements;
 
-            List<Object> filtered = new ArrayList<>(elements.size());
-            for (Object element : elements) {
+            return ListFilters.removeIf(elements, element -> {
                 String subredditName = getSubredditName(element);
                 if (subredditName != null && isFiltered(patterns, subredditName)) {
                     Logger.printDebug(() -> "Hiding post from subreddit: " + subredditName);
-                    continue;
+                    return true;
                 }
-                filtered.add(element);
-            }
-            return filtered.size() == elements.size() ? elements : filtered;
+                return false;
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "filterFeedElements failure", ex);
             return elements;

@@ -67,6 +67,7 @@ import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.requests.NetworkReconnect;
+import app.morphe.extension.youtube.patches.CopyTextPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowBrandingRequest;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch;
@@ -2953,25 +2954,7 @@ public final class RestoreOriginalTitlesPatch {
      *         and with single spaces.
      */
     private static String normalizeTitle(String title) {
-        title = Normalizer.normalize(title, Normalizer.Form.NFKC);
-        StringBuilder builder = new StringBuilder(title.length());
-        boolean space = false;
-        for (int i = 0, length = title.length(); i < length; i++) {
-            final char c = title.charAt(i);
-            if (Character.getType(c) == Character.FORMAT) {
-                continue;
-            }
-            if (Character.isWhitespace(c) || Character.isSpaceChar(c)) {
-                space = Utils.isNotEmpty(builder);
-                continue;
-            }
-            if (space) {
-                builder.append(' ');
-                space = false;
-            }
-            builder.append(c);
-        }
-        return builder.toString();
+        return CopyTextPatch.normalize(Normalizer.normalize(title, Normalizer.Form.NFKC));
     }
 
     /**

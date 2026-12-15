@@ -23,6 +23,23 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HideAdsPatch;"
 
+/**
+ * Passes the posts of the listing to [extensionMethod], which returns the posts to keep.
+ * Uses the matched instruction, since other patches can insert at the same index.
+ */
+internal fun Fingerprint.filterListingChildren(extensionMethod: String) {
+    val childrenMatch = instructionMatches.first()
+    val register = childrenMatch.getInstruction<TwoRegisterInstruction>().registerA
+
+    method.addInstructions(
+        childrenMatch.index,
+        """
+            invoke-static { v$register }, $extensionMethod
+            move-result-object v$register
+        """
+    )
+}
+
 val hideAdsPatch = patch(
     name = "Hide ads",
     description = "Adds options to hide ads."
@@ -35,29 +52,12 @@ val hideAdsPatch = patch(
 
         // region Filter promoted ads (does not work in popular or latest feed)
 
-        fun hideOldAds(fingerprint: Fingerprint) {
-            fingerprint.let {
-                it.method.apply {
-                    // Use the matched instruction, since other patches can insert at the same index.
-                    val childrenMatch = it.instructionMatches.first()
-                    val index = childrenMatch.index
-                    val register = childrenMatch.getInstruction<TwoRegisterInstruction>().registerA
-
-                    addInstructions(
-                        index,
-                        """
-                            invoke-static { v$register }, $EXTENSION_CLASS->hideOldPostAds(Ljava/util/List;)Ljava/util/List;
-                            move-result-object v$register
-                        """
-                    )
-                }
-            }
-        }
-
-        hideOldAds(ListingFingerprint)
+        ListingFingerprint.filterListingChildren("$EXTENSION_CLASS->hideOldPostAds(Ljava/util/List;)Ljava/util/List;")
 
         if (!is_2026_16_0_or_greater) {
-            hideOldAds(SubmittedListingFingerprint)
+            SubmittedListingFingerprint.filterListingChildren(
+                "$EXTENSION_CLASS->hideOldPostAds(Ljava/util/List;)Ljava/util/List;"
+            )
         }
 
         val immutableListBuilderReference = ImmutableListBuilderFingerprint.instructionMatches

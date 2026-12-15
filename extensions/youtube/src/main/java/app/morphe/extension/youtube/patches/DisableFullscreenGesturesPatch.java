@@ -10,7 +10,6 @@
 
 package app.morphe.extension.youtube.patches;
 
-import android.app.Activity;
 import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
 import android.view.SurfaceView;
@@ -19,14 +18,12 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import android.view.Window;
 
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -321,48 +318,12 @@ public class DisableFullscreenGesturesPatch {
         if (cached != null && cached.isAttachedToWindow() && cached.getWidth() > 0) {
             return cached;
         }
-        Activity activity = Utils.getActivity();
-        if (activity != null) {
-            Window window = activity.getWindow();
-            if (window != null) {
-                View found = findPlayerView(window.getDecorView(), 0);
-                if (found != null) {
-                    playerViewRef = new WeakReference<>(found);
-                    return found;
-                }
-            }
-        }
-        View overlay = overlayRef.get();
-        if (overlay != null) {
-            View found = findPlayerView(overlay.getRootView(), 0);
-            if (found != null) {
-                playerViewRef = new WeakReference<>(found);
-                return found;
-            }
+        View found = FullscreenVideoScalePatch.findPlayerView(overlayRef.get());
+        if (found != null) {
+            playerViewRef = new WeakReference<>(found);
+            return found;
         }
         return cached;
-    }
-
-    @Nullable
-    private static View findPlayerView(View view, int depth) {
-        if (depth > 18 || view == null) {
-            return null;
-        }
-        String name = view.getClass().getName();
-        if (name.endsWith("YouTubePlayerViewNotForReflection")
-                || name.endsWith("player.ui.PlayerView")) {
-            return view;
-        }
-        if (!(view instanceof ViewGroup group)) {
-            return null;
-        }
-        for (int i = 0, n = group.getChildCount(); i < n; i++) {
-            View found = findPlayerView(group.getChildAt(i), depth + 1);
-            if (found != null) {
-                return found;
-            }
-        }
-        return null;
     }
 
     private static void disableClipping(View view) {

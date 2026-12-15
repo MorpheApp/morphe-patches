@@ -587,33 +587,35 @@ public class FullscreenVideoScalePatch {
         if (cached != null && cached.isAttachedToWindow() && cached.getWidth() > 0) {
             return cached;
         }
+        View found = findPlayerView(overlayRef.get());
+        if (found != null) {
+            playerViewRef = new WeakReference<>(found);
+        }
+        return found;
+    }
 
+    /**
+     * @return The player view in the window of the activity, else in the window of the player overlay,
+     *         or null if neither window has one.
+     */
+    @Nullable
+    static View findPlayerView(@Nullable View overlay) {
         Activity activity = Utils.getActivity();
         if (activity != null) {
             Window window = activity.getWindow();
             if (window != null) {
                 View found = findPlayerView(window.getDecorView(), 0);
                 if (found != null) {
-                    playerViewRef = new WeakReference<>(found);
                     return found;
                 }
             }
         }
-
-        View overlay = overlayRef.get();
-        if (overlay != null) {
-            View found = findPlayerView(overlay.getRootView(), 0);
-            if (found != null) {
-                playerViewRef = new WeakReference<>(found);
-                return found;
-            }
-        }
-        return null;
+        return overlay == null ? null : findPlayerView(overlay.getRootView(), 0);
     }
 
     @Nullable
     private static View findPlayerView(View view, int depth) {
-        if (depth > 16 || view == null) {
+        if (depth > 18 || view == null) {
             return null;
         }
         String name = view.getClass().getName();

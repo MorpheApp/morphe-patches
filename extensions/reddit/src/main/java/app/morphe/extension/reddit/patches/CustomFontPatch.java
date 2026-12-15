@@ -76,8 +76,7 @@ public final class CustomFontPatch {
             }
 
             final int weight = weightFromPath(path);
-            final boolean italic = (style & Typeface.ITALIC) != 0
-                    || (path != null && path.toLowerCase(Locale.ROOT).contains("italic"));
+            final boolean italic = isItalic(path, style);
 
             final long key = ((long) weight << 1) | (italic ? 1L : 0L);
             Typeface cached = CACHE.get(key);
@@ -134,7 +133,18 @@ public final class CustomFontPatch {
                 : Typeface.create(baseTypeface, weight, italic);
     }
 
-    private static int weightFromPath(String path) {
+    /**
+     * @return If the font of a font file path is italic, with the style of the text.
+     */
+    static boolean isItalic(String path, int style) {
+        return (style & Typeface.ITALIC) != 0
+                || (path != null && path.toLowerCase(Locale.ROOT).contains("italic"));
+    }
+
+    /**
+     * @return The font weight named in a font file path, or 400 if it names none.
+     */
+    static int weightFromPath(String path) {
         if (path == null) {
             return 400;
         }

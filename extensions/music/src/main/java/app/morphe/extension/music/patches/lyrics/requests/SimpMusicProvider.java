@@ -199,33 +199,14 @@ public final class SimpMusicProvider implements LyricsProvider {
     @Nullable
     @Override
     public FetchResult fetchBySearch(TrackInfo track) {
-        for (SearchHit hit : searchHits(track)) {
-            final Lyrics lyrics = fetchByVideoId(hit.videoId());
-            if (lyrics != null && !lyrics.isEmpty()) {
-                return FetchResult.of(lyrics, hit.title(), hit.artist(),
-                        hit.durationSec(), track);
-            }
-        }
-        return null;
+        return LyricsRequests.firstSearchHitLyrics(searchHits(track),
+                hit -> fetchByVideoId(hit.videoId()), track);
     }
 
     @Override
     public List<Lyrics.ScoredLyrics> fetchCandidatesBySearch(TrackInfo track) {
-        final List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
-        for (SearchHit hit : searchHits(track)) {
-            final Lyrics lyrics = fetchByVideoId(hit.videoId());
-            if (lyrics == null || lyrics.isEmpty()) {
-                continue;
-            }
-            int score = LyricsRequests.scoreLyricsCandidate(
-                    hit.title(), hit.artist(), hit.durationSec(), lyrics, track);
-            if (score < 0) {
-                // A search hit kept only as a fallback has no passing metadata score.
-                score = hit.score() + LyricsRequests.syncRank(lyrics);
-            }
-            scored.add(new Lyrics.ScoredLyrics(score, lyrics));
-        }
-        return Lyrics.sortScoredByScore(scored);
+        return LyricsRequests.scoreSearchHitLyrics(searchHits(track),
+                hit -> fetchByVideoId(hit.videoId()), track);
     }
 
     /** The search hits worth asking for lyrics, the best first. */
@@ -275,22 +256,7 @@ public final class SimpMusicProvider implements LyricsProvider {
                 }
             }
         }
-        gated.sort((a, b) -> {
-            if (a.score != b.score) {
-                return b.score - a.score;
-            }
-            if (track.durationSeconds() <= 0) {
-                return 0;
-            }
-            return Long.compare(Math.abs(a.durationSec - track.durationSeconds()),
-                    Math.abs(b.durationSec - track.durationSeconds()));
-        });
-        if (!gated.isEmpty()) {
-            return gated.size() > LyricsRequests.MAX_CANDIDATES
-                    ? new ArrayList<>(gated.subList(0, LyricsRequests.MAX_CANDIDATES))
-                    : gated;
-        }
-        return fallback == null ? Collections.emptyList() : List.of(fallback);
+        return LyricsRequests.bestSearchHits(gated, fallback, track);
     }
 
     /** Metadata-only search; each hit's lyric is fetched by its video id. */
@@ -329,7 +295,8 @@ public final class SimpMusicProvider implements LyricsProvider {
     }
 
     /** One metadata-only search hit, before its lyric is fetched. */
-    record SearchHit(String videoId, String title, String artist, long durationSec, int score) {
+    record SearchHit(String videoId, String title, String artist, long durationSec, int score)
+            implements LyricsRequests.ScoredSearchHit {
     }
 
     @Nullable

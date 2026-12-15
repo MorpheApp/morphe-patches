@@ -10,9 +10,6 @@ package app.morphe.extension.music.patches.lyrics.ui;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.view.Gravity;
 import android.view.Window;
@@ -242,7 +239,7 @@ final class LyricsSearchDialog {
             callbacks.onSearchDialogDismiss();
         });
 
-        Button okButton = pillButton(context,
+        Button okButton = LyricsViewSupport.pillButton(context,
                 ResourceUtils.getSystemStringByLocale("ok",
                         BaseSettings.MORPHE_LANGUAGE.get().getLocale()),
                 ThemeUtils.getOkButtonTextColor(), ThemeUtils.getOkButtonBackgroundColor(),
@@ -339,28 +336,6 @@ final class LyricsSearchDialog {
         ThemedInput.addButton(content, button);
         button.setMinHeight(Dim.dp(48));
         ((LinearLayout.LayoutParams) button.getLayoutParams()).height = Dim.dp(48);
-    }
-
-    /** A 48dp pill action button styled like the playback speed sheet actions. */
-    private static Button pillButton(Context context, String label, int textColor,
-                                     int background, Runnable action) {
-        Button button = new Button(context);
-        button.setText(label);
-        button.setAllCaps(false);
-        button.setTextColor(textColor);
-        button.setMinWidth(0);
-        button.setMinimumWidth(0);
-        button.setMinHeight(0);
-        button.setMinimumHeight(0);
-        button.setPaddingRelative(Dim.dp(8), 0, Dim.dp(8), 0);
-        button.setStateListAnimator(null);
-        GradientDrawable shape = new GradientDrawable();
-        shape.setCornerRadius(Dim.dp(24));
-        shape.setColor(background);
-        int ripple = (textColor & 0x00FFFFFF) | 0x29000000;
-        button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), shape, null));
-        button.setOnClickListener(view -> action.run());
-        return button;
     }
 
     private static StringBuilder createJoined(Lyrics current, TrackInfo track) {

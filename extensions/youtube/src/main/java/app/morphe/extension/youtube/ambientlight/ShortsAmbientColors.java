@@ -981,19 +981,13 @@ public final class ShortsAmbientColors {
      * A black background with the glow of the video over it above and below the video.
      * It is still a ColorDrawable, and its color and alpha are those of the background it draws.
      */
-    private static final class BarLight extends ColorDrawable implements Drawable.Callback {
-        private final WeakReference<View> viewRef;
-        @Nullable
-        private final ColorDrawable original;
+    private static final class BarLight extends PageAmbientColors.WrappedColorLight {
         private final Paint paint = new Paint(Paint.DITHER_FLAG);
         private final BarShaderCache shaders = new BarShaderCache();
         private final int[] location = new int[2];
 
         BarLight(View view, ColorDrawable background) {
-            super(background.getColor());
-            viewRef = new WeakReference<>(view);
-            original = background;
-            background.setCallback(this);
+            super(view, background);
         }
 
         @Override
@@ -1010,83 +1004,6 @@ public final class ShortsAmbientColors {
                     view.getRootView().getHeight(), videoRect.top, videoRect.bottom)) {
                 invalidateSelf();
             }
-        }
-
-        @Override
-        public void setColor(int color) {
-            if (original == null) {
-                super.setColor(color);
-            } else {
-                original.setColor(color);
-            }
-        }
-
-        @Override
-        public int getColor() {
-            return original == null ? super.getColor() : original.getColor();
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            if (original == null) {
-                super.setAlpha(alpha);
-            } else {
-                original.setAlpha(alpha);
-            }
-        }
-
-        @Override
-        public int getAlpha() {
-            return original == null ? super.getAlpha() : original.getAlpha();
-        }
-
-        @Override
-        public void setTintList(@Nullable ColorStateList tint) {
-            if (original == null) {
-                super.setTintList(tint);
-            } else {
-                original.setTintList(tint);
-            }
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-            if (original == null) {
-                super.setColorFilter(colorFilter);
-            } else {
-                original.setColorFilter(colorFilter);
-            }
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
-        }
-
-        @NonNull
-        @Override
-        public Drawable mutate() {
-            return this;
-        }
-
-        @Override
-        protected void onBoundsChange(@NonNull Rect bounds) {
-            if (original != null) original.setBounds(bounds);
-        }
-
-        @Override
-        public void invalidateDrawable(@NonNull Drawable who) {
-            invalidateSelf();
-        }
-
-        @Override
-        public void scheduleDrawable(@NonNull Drawable who, @NonNull Runnable what, long when) {
-            scheduleSelf(what, when);
-        }
-
-        @Override
-        public void unscheduleDrawable(@NonNull Drawable who, @NonNull Runnable what) {
-            unscheduleSelf(what);
         }
     }
 }

@@ -2559,64 +2559,23 @@ public final class PageAmbientColors {
     }
 
     /**
-     * A color background with the glow over it. It is still a ColorDrawable, and its color and
-     * alpha are those of the background it draws.
+     * A ColorDrawable drawn in place of a color background of a view, with the light over it.
+     * Its color, alpha, tint and color filter are those of the background it wraps, so YouTube
+     * still changes the background through it.
      */
-    private static final class ColorLight extends ColorDrawable implements Overlay, Drawable.Callback {
-        private final WeakReference<View> viewRef;
-        @Nullable
-        private final ColorDrawable original;
-        final boolean opaque;
-        boolean outsidePage;
+    abstract static class WrappedColorLight extends ColorDrawable implements Drawable.Callback {
+        final WeakReference<View> viewRef;
         /**
-         * Draws nothing while a page with a transparent top bar glows. On a page that keeps the
-         * top bar of the theme, it is filled as the top bar when the page scrolls, and is drawn
-         * with the glow as the top bar.
+         * Null only while the constructor of ColorDrawable runs.
          */
-        boolean hiddenWhenLit;
+        @Nullable
+        final ColorDrawable original;
 
-        ColorLight(View view, ColorDrawable background, boolean opaque) {
+        WrappedColorLight(View view, ColorDrawable background) {
             super(background.getColor());
             viewRef = new WeakReference<>(view);
             original = background;
-            this.opaque = opaque;
             background.setCallback(this);
-        }
-
-        @Nullable
-        @Override
-        public Drawable original() {
-            return original;
-        }
-
-        @Override
-        public boolean isOpaque() {
-            return opaque;
-        }
-
-        private boolean drewUnlit;
-
-        @Override
-        public boolean drewUnlit() {
-            return drewUnlit;
-        }
-
-        @Override
-        public void draw(@NonNull Canvas canvas) {
-            keepCallback(original, this);
-            drewUnlit = shownLight() == null;
-            if (hiddenWhenLit) {
-                PageLight light = shownLight();
-                if (light == null) {
-                    if (original != null) {
-                        original.setBounds(getBounds());
-                        original.draw(canvas);
-                    }
-                    return;
-                }
-                if (light.page != Page.FEED_COLORED) return;
-            }
-            drawOverlay(canvas, viewRef.get(), original, getBounds(), opaque, outsidePage);
         }
 
         @Override
@@ -2695,6 +2654,62 @@ public final class PageAmbientColors {
         @Override
         public void unscheduleDrawable(@NonNull Drawable who, @NonNull Runnable what) {
             unscheduleSelf(what);
+        }
+    }
+
+    /**
+     * A color background with the glow over it. It is still a ColorDrawable, and its color and
+     * alpha are those of the background it draws.
+     */
+    private static final class ColorLight extends WrappedColorLight implements Overlay {
+        final boolean opaque;
+        boolean outsidePage;
+        /**
+         * Draws nothing while a page with a transparent top bar glows. On a page that keeps the
+         * top bar of the theme, it is filled as the top bar when the page scrolls, and is drawn
+         * with the glow as the top bar.
+         */
+        boolean hiddenWhenLit;
+
+        ColorLight(View view, ColorDrawable background, boolean opaque) {
+            super(view, background);
+            this.opaque = opaque;
+        }
+
+        @Nullable
+        @Override
+        public Drawable original() {
+            return original;
+        }
+
+        @Override
+        public boolean isOpaque() {
+            return opaque;
+        }
+
+        private boolean drewUnlit;
+
+        @Override
+        public boolean drewUnlit() {
+            return drewUnlit;
+        }
+
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+            keepCallback(original, this);
+            drewUnlit = shownLight() == null;
+            if (hiddenWhenLit) {
+                PageLight light = shownLight();
+                if (light == null) {
+                    if (original != null) {
+                        original.setBounds(getBounds());
+                        original.draw(canvas);
+                    }
+                    return;
+                }
+                if (light.page != Page.FEED_COLORED) return;
+            }
+            drawOverlay(canvas, viewRef.get(), original, getBounds(), opaque, outsidePage);
         }
     }
 

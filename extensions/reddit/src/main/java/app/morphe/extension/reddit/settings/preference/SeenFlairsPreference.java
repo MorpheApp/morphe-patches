@@ -20,6 +20,7 @@ import java.util.Set;
 
 import app.morphe.extension.reddit.patches.FlairFiltersPatch;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.RegexFilters;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
 import app.morphe.extension.shared.ui.CustomDialog;
 
@@ -41,7 +42,7 @@ public final class SeenFlairsPreference extends Preference {
 
     private void showDialog() {
         Context context = getContext();
-        List<String> rules = FlairFiltersPatch.getRules(Settings.FLAIR_FILTERS.get());
+        List<String> rules = RegexFilters.getRules(Settings.FLAIR_FILTERS.get());
 
         // The current flair filters first, then the seen flairs that are not filtered.
         List<String> choices = new ArrayList<>(rules);
@@ -73,7 +74,7 @@ public final class SeenFlairsPreference extends Preference {
         new MultiChoiceDialog.Builder(context, str("morphe_flair_filters_seen_title"), entries, rules)
                 .setOnSave(selected -> {
                     if (!Objects.equals(selected, rules)) {
-                        FlairFiltersPreference.saveRules(selected);
+                        RegexFiltersPreference.saveRules(Settings.FLAIR_FILTERS, selected);
                     }
                 })
                 .show();

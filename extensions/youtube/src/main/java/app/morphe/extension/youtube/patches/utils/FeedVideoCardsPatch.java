@@ -7,11 +7,13 @@
 
 package app.morphe.extension.youtube.patches.utils;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
@@ -2004,5 +2006,34 @@ public final class FeedVideoCardsPatch {
         // A new layout can show another video, which is checked again as many times.
         retries.remove(root);
         scheduleUpdate(root);
+    }
+
+    /**
+     * A badge drawn on the thumbnail of a card, which fades in when shown.
+     */
+    public abstract static class FadeInBadge extends Drawable {
+        @Nullable
+        private ValueAnimator fadeIn;
+
+        protected void startFadeIn() {
+            endFadeIn();
+            ValueAnimator animator = ValueAnimator.ofInt(0, 255);
+            animator.setDuration(BADGE_FADE_IN_MS);
+            animator.addUpdateListener(animation -> setAlpha((int) animation.getAnimatedValue()));
+            fadeIn = animator;
+            setAlpha(0);
+            animator.start();
+        }
+
+        /**
+         * Ends the fade in, so the badge is fully shown.
+         */
+        protected void endFadeIn() {
+            if (fadeIn != null) {
+                ValueAnimator animator = fadeIn;
+                fadeIn = null;
+                animator.end();
+            }
+        }
     }
 }

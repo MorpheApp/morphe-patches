@@ -10,22 +10,14 @@ package app.morphe.extension.youtube.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
-import java.text.NumberFormat;
 import java.util.Set;
 
-import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.BufferPhraseFilter.Source;
-import app.morphe.extension.shared.settings.Setting;
-import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.components.KeywordContentFilter;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * Populated at runtime with two rows for keyword filter stats:
@@ -33,7 +25,7 @@ import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
  *   - videos hidden all time (total + 4-source breakdown; tap resets counters and 24h tracker)
  */
 @SuppressWarnings({"deprecation", "unused"})
-public class KeywordContentStatsPreferenceCategory extends TitledPreferenceCategory {
+public class KeywordContentStatsPreferenceCategory extends HideStatsPreferenceCategory {
 
     private static final Set<String> REFRESH_KEYS = Set.of(
             Settings.KEYWORD_HIDE_COUNT_HOME.key,
@@ -42,15 +34,6 @@ public class KeywordContentStatsPreferenceCategory extends TitledPreferenceCateg
             Settings.KEYWORD_HIDE_COUNT_COMMENTS.key,
             Settings.KEYWORD_HIDES_24H.key
     );
-
-    private final SharedPreferences.OnSharedPreferenceChangeListener listener =
-            (prefs, key) -> {
-                if (REFRESH_KEYS.contains(key)) {
-                    Utils.runOnMainThread(this::refresh);
-                }
-            };
-
-    private final NumberFormat nf = NumberFormat.getInstance(Settings.MORPHE_LANGUAGE.get().getLocale());
 
     public KeywordContentStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
@@ -66,25 +49,12 @@ public class KeywordContentStatsPreferenceCategory extends TitledPreferenceCateg
     }
 
     @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        buildRows();
-        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(listener);
+    protected Set<String> refreshKeys() {
+        return REFRESH_KEYS;
     }
 
     @Override
-    protected void onPrepareForRemoval() {
-        super.onPrepareForRemoval();
-        Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener);
-    }
-
-    private void refresh() {
-        Logger.printDebug(() -> "refresh");
-        removeAll();
-        buildRows();
-    }
-
-    private void buildRows() {
+    protected void buildRows() {
         Context context = getContext();
 
         final String homeCount24h = nf.format(KeywordContentFilter.hidesInLast24Hours(Source.HOME));
@@ -129,13 +99,5 @@ public class KeywordContentStatsPreferenceCategory extends TitledPreferenceCateg
             return true;
         });
         addPreference(hiddenAllTime);
-    }
-
-    private void showResetDialog(String title, Runnable onConfirm) {
-        new CustomDialog.Builder(getContext())
-                .setTitle(title)
-                .setOkButton(onConfirm)
-                .setCancelButton()
-                .show();
     }
 }

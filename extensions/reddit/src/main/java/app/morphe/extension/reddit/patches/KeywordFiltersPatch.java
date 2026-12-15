@@ -15,12 +15,12 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ListFilters;
 import app.morphe.extension.reddit.utils.RegexFilters;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -231,17 +231,15 @@ public final class KeywordFiltersPatch {
             List<Pattern> patterns = FILTERS.getPatterns();
             if (patterns.isEmpty()) return links;
 
-            List<Object> filtered = new ArrayList<>(links.size());
-            for (Object item : links) {
+            return ListFilters.removeIf(links, item -> {
                 if (item instanceof Link link && !isShown(link.getKindWithId())
                         && (RegexFilters.matches(patterns, link.getTitle())
                         || RegexFilters.matches(patterns, link.getSelftext()))) {
                     Logger.printDebug(() -> "Hiding post: " + link.getKindWithId());
-                    continue;
+                    return true;
                 }
-                filtered.add(item);
-            }
-            return filtered.size() == links.size() ? links : filtered;
+                return false;
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "filterLinks failure", ex);
             return links;
@@ -256,19 +254,17 @@ public final class KeywordFiltersPatch {
             List<Pattern> patterns = FILTERS.getPatterns();
             if (patterns.isEmpty()) return elements;
 
-            List<Object> filtered = new ArrayList<>(elements.size());
-            for (Object element : elements) {
+            return ListFilters.removeIf(elements, element -> {
                 if (element instanceof FeedElement feedElement) {
                     String linkId = feedElement.getLinkId();
                     if (linkId != null && isPostFiltered(patterns, getFullId(linkId))) {
                         Logger.printDebug(() -> "Hiding post: " + linkId);
-                        continue;
+                        return true;
                     }
                     setShown(linkId);
                 }
-                filtered.add(element);
-            }
-            return filtered.size() == elements.size() ? elements : filtered;
+                return false;
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "filterFeedElements failure", ex);
             return elements;

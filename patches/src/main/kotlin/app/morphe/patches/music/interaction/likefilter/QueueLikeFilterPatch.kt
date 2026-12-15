@@ -9,8 +9,6 @@ package app.morphe.patches.music.interaction.likefilter
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.classDefBy
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
@@ -20,6 +18,7 @@ import app.morphe.patches.music.interaction.jam.QueueStorageAbi
 import app.morphe.patches.music.interaction.jam.QueueVideoIdFingerprint
 import app.morphe.patches.music.interaction.jam.installNativeAccessor
 import app.morphe.patches.music.interaction.jam.installQueueConstructorCapture
+import app.morphe.patches.music.interaction.jam.installQueueListener
 import app.morphe.patches.music.interaction.jam.invokeOpcode
 import app.morphe.patches.music.interaction.jam.resolveQueueManagerConstructor
 import app.morphe.patches.music.interaction.jam.resolveStorage
@@ -36,7 +35,6 @@ import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
@@ -101,7 +99,7 @@ val queueLikeFilterPatch = patch(
             opaqueReceiver = true,
         )
         installLaneAccess(manager, storage)
-        installQueueListener(storage.listenerType)
+        installQueueListener(storage.listenerType, QUEUE_LISTENER, "$EXTENSION_CLASS->onQueueChanged()V")
         installQueueConstructorCapture(constructor, "$EXTENSION_CLASS->setQueue($QUEUE_ACCESS)V")
 
         // Songs added by the user are never removed.
@@ -163,29 +161,3 @@ private fun installLaneAccess(manager: MutableClass, storage: QueueStorageAbi) {
     )
 }
 
-/**
- * Makes the extension listener implement the app queue listener. Every callback tells the
- * extension that the queue changed.
- */
-private fun installQueueListener(listenerType: String) {
-    val listener = mutableClassDefBy(QUEUE_LISTENER)
-    classDefBy(listenerType).methods
-        .filter { AccessFlags.ABSTRACT.isSet(it.accessFlags) }
-        .forEach { callback ->
-            val returnDefault = when (callback.returnType.first()) {
-                'V' -> "return-void"
-                'L', '[' -> "const/4 v0, 0x0\nreturn-object v0"
-                'J', 'D' -> "const-wide/16 v0, 0x0\nreturn-wide v0"
-                else -> "const/4 v0, 0x0\nreturn v0"
-            }
-            listener.addPatchInterface(
-                listenerType,
-                callback.name,
-                """
-                    invoke-static { }, $EXTENSION_CLASS->onQueueChanged()V
-                    $returnDefault
-                """,
-                callback.parameterTypes.map { it.toString() },
-            )
-        }
-}

@@ -219,6 +219,13 @@ public final class AiProtocolDetector {
         return value;
     }
 
+    /**
+     * @return The base URL without its query, its fragment and its trailing slashes.
+     */
+    static String trimBaseUrl(String base) {
+        return trimBase(stripQueryAndFragment(base.trim()));
+    }
+
     private static String trimBase(String base) {
         String result = base.trim();
         while (result.endsWith("/")) {
