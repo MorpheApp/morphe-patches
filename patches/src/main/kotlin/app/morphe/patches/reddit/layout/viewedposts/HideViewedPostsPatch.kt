@@ -20,6 +20,8 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HideViewedPostsPatch;"
 private const val FEED_ELEMENT_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/HideViewedPostsPatch$FeedElement;"
+private const val LINK_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/HideViewedPostsPatch$Link;"
 
 @Suppress("unused")
 val hideViewedPostsPatch = patch(
@@ -53,7 +55,7 @@ val hideViewedPostsPatch = patch(
             "invoke-static { p1 }, $EXTENSION_CLASS->onPostsSeen(Ljava/util/List;)V"
         )
 
-        // Optional: older supported versions are not checked for this method.
+        // Optional: older supported versions are not checked for these methods.
         SwitchSessionFingerprint.methodOrNull?.addInstructions(
             0,
             """
@@ -63,6 +65,14 @@ val hideViewedPostsPatch = patch(
                 invoke-static { v0 }, $EXTENSION_CLASS->onSessionChanged(Z)V
             """
         )
+
+        LinkConstructorFingerprint.matchOrNull()?.let { match ->
+            match.classDef.interfaces.add(LINK_INTERFACE)
+            match.method.addInstruction(
+                match.instructionMatches.first().index + 1,
+                "invoke-static { p0 }, $EXTENSION_CLASS->onLinkCreated(Ljava/lang/Object;)V"
+            )
+        }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

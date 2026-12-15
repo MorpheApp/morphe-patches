@@ -52,6 +52,7 @@ import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.RegexFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.SeenFlairsPreference;
+import app.morphe.extension.reddit.settings.preference.ViewedPostsPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
@@ -382,6 +383,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (HideViewedPostsPatch.isPatchIncluded()) {
             group.addPreference(new HideViewedPostsPreference(context));
+            group.addPreference(new ViewedPostsPreference(context));
         }
 
         if (KeywordFiltersPatch.isPatchIncluded()) {
