@@ -9,7 +9,7 @@ package app.morphe.patches.youtube.misc.fix.guidecache
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_31_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_36_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.insertLiteralOverride
 
@@ -19,10 +19,10 @@ internal val fixGuideCachePatch = patch(
     dependsOn(versionCheckPatch)
 
     execute {
-        if (!is_21_28_or_greater || is_21_31_or_greater) return@execute
+        if (!is_21_28_or_greater || is_21_36_or_greater) return@execute
 
         // An empty guide cache can delay Subscriptions headers and navigation on startup (#4198).
-        // In 21.28.208 and 21.30.216, 1073815114 can select the account cache while 1073830184
+        // From 21.28 to 21.35, 1073815114 can select the account cache while 1073830184
         // is off, leaving fresh responses without the account required for saving.
         // Backport the unconditional account copy from 21.43.523 and 21.44.528 at this check only.
         GuideResponseAccountFingerprint.let {
