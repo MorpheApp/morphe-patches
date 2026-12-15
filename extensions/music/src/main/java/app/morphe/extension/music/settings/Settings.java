@@ -511,7 +511,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting SMART_LOUDNESS_CONFIRMED_GAIN = new IntegerSetting("morphe_music_smart_loudness_confirmed_gain", 3);
     public static final BooleanSetting SMART_LOUDNESS_AUTO_LIMIT = new BooleanSetting("morphe_music_smart_loudness_auto_limit", FALSE);
     public static final IntegerSetting SMART_LOUDNESS_SONG_BOOST = new IntegerSetting("morphe_music_smart_loudness_song_boost", 0);
-
+    public static final StringSetting SOUND_FX_CONFIG = new StringSetting("morphe_music_sound_fx_config", "", false, parent(SMART_LOUDNESS));
+    
     // Crossfade
     private static final Setting.Availability CROSSFADE_AVAILABILITY = new CrossfadeAvailability();
     public static final BooleanSetting CROSSFADE_ENABLED = new BooleanSetting("morphe_music_crossfade_enabled", FALSE, true);
