@@ -11,6 +11,7 @@
 package app.morphe.extension.youtube.shared;
 
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
@@ -582,13 +583,20 @@ public final class NavigationBar {
             // created right after the Create tab of the newer layout.
             lastYTNavigationEnumName = null;
 
-            for (NavigationButton buttonType : NavigationButton.values()) {
-                if (buttonType.ytEnumNames.contains(lastEnumName)) {
-                    Logger.printDebug(() -> "navigationTabLoaded: " + lastEnumName);
-                    viewToButtonMap.put(navigationButtonGroup, buttonType);
-                    navigationTabCreatedCallback(buttonType, navigationButtonGroup);
-                    return;
-                }
+            NavigationButton buttonType = NavigationButton.fromEnumName(lastEnumName);
+            if (buttonType == null) {
+                // Tabs created without a preceding enum invoke (the 'You' tab, and the
+                // Subscriptions button added by the classic layout) are identified from
+                // the created view instead of being dropped or mistaken for another tab.
+                buttonType = NavigationButton.resolveTab(lastEnumName,
+                        hasAvatarThumbnails(navigationButtonGroup),
+                        hasSubscriptionsIcon(navigationButtonGroup));
+            }
+            if (buttonType != null) {
+                Logger.printDebug(() -> "navigationTabLoaded: " + lastEnumName);
+                viewToButtonMap.put(navigationButtonGroup, buttonType);
+                navigationTabCreatedCallback(buttonType, navigationButtonGroup);
+                return;
             }
 
             // Unknown tabs do no harm, and are only relevant to developers.
@@ -605,12 +613,75 @@ public final class NavigationBar {
      * Unique hook just for the 'Create' and 'You' tab (all tabs in 21.43+).
      */
     public static void navigationImageResourceTabLoaded(View view) {
-        // 'You' tab has no YT enum name and the enum hook is not called for it.
-        // Compare the last enum to figure out which tab this actually is.
-        if (lastYTNavigationEnumName == null) {
-            lastYTNavigationEnumName = NavigationButton.LIBRARY.ytEnumNames.get(0);
-        }
+        // The 'You' tab has no YT enum name and the enum hook is not called for it.
+        // Identification, including the view based fallback for tabs created
+        // without an enum invoke, happens in navigationTabLoaded.
         navigationTabLoaded(view);
+    }
+
+    private static final int thumbnailLayoutId = ResourceUtils.getIdentifier(
+            ResourceType.ID, "thumbnail_layout");
+
+    private static final int tabImageId = ResourceUtils.getIdentifier(
+            ResourceType.ID, "image");
+
+    /**
+     * Drawable names of the Subscriptions navigation icon (unselected and selected
+     * variants). The grey subscribe button icon is not a navigation tab icon.
+     */
+    private static final String[] SUBSCRIPTIONS_ICON_NAMES = {
+            "yt_outline_subscriptions_black_24",
+            "yt_fill_subscriptions_black_24",
+            "yt_outline_subscriptions_cairo_black_24",
+            "yt_fill_subscriptions_cairo_black_24",
+            "yt_outline_experimental_subscriptions_black_24",
+            "yt_fill_experimental_subscriptions_black_24",
+            "yt_outline_experimental_subscriptions_vd_theme_24",
+            "yt_fill_experimental_subscriptions_vd_theme_24",
+    };
+
+    private static boolean hasAvatarThumbnails(View tabView) {
+        return thumbnailLayoutId != 0 && tabView.findViewById(thumbnailLayoutId) != null;
+    }
+
+    private static boolean hasSubscriptionsIcon(View tabView) {
+        if (tabImageId == 0) {
+            return false;
+        }
+        View imageView = tabView.findViewById(tabImageId);
+        if (!(imageView instanceof ImageView)) {
+            return false;
+        }
+        Drawable drawable = ((ImageView) imageView).getDrawable();
+        if (drawable == null) {
+            return false;
+        }
+        // Tab icons are wrapped in a StateListDrawable with the selected and
+        // unselected states. The child for the current state is the icon the
+        // button shows right now. Resources share constant states for a
+        // drawable, so identity comparison against freshly loaded icons is
+        // reliable.
+        if (drawable instanceof StateListDrawable) {
+            drawable = drawable.getCurrent();
+            if (drawable == null) {
+                return false;
+            }
+        }
+        Drawable.ConstantState iconState = drawable.getConstantState();
+        if (iconState == null) {
+            return false;
+        }
+        for (String iconName : SUBSCRIPTIONS_ICON_NAMES) {
+            int iconId = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, iconName);
+            if (iconId == 0) {
+                continue;
+            }
+            Drawable candidate = tabView.getContext().getDrawable(iconId);
+            if (candidate != null && candidate.getConstantState() == iconState) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -870,9 +941,8 @@ public final class NavigationBar {
          * Library tab, including if the user is in incognito mode or when logged out.
          */
         LIBRARY(
-                // Modern library tab with 'You' layout.
-                // The hooked YT code does not use an enum, and a dummy name is used here.
-                "YOU_LIBRARY_DUMMY_PLACEHOLDER_NAME",
+                // Modern library tab with 'You' layout has no YT enum name. It is
+                // identified from its avatar thumbnails when the tab view is created.
                 // User is logged out.
                 "ACCOUNT_CIRCLE",
                 "ACCOUNT_CIRCLE_CAIRO",
@@ -960,6 +1030,44 @@ public final class NavigationBar {
 
         NavigationButton(String... ytEnumNames) {
             this.ytEnumNames = Arrays.asList(ytEnumNames);
+        }
+
+        /**
+         * @return Button for a YT enum name, or null if the name is null or unknown.
+         */
+        @Nullable
+        static NavigationButton fromEnumName(@Nullable String ytEnumName) {
+            if (ytEnumName == null) {
+                return null;
+            }
+            for (NavigationButton button : values()) {
+                if (button.ytEnumNames.contains(ytEnumName)) {
+                    return button;
+                }
+            }
+            return null;
+        }
+
+        /**
+         * Resolves the button for a newly created tab view. The enum name is used when the
+         * app fired its enum invoke before creating the view. Tabs created without one (the
+         * 'You' tab, and the Subscriptions button added by the classic layout) are identified
+         * from the view: a Subscriptions icon means Subscriptions even if the view also has
+         * avatar thumbnails, and avatar thumbnails alone mean the 'You' tab.
+         *
+         * @return Button, or null if the tab cannot be identified.
+         */
+        @Nullable
+        static NavigationButton resolveTab(@Nullable String ytEnumName,
+                boolean hasAvatarThumbnails, boolean hasSubscriptionsIcon) {
+            NavigationButton button = fromEnumName(ytEnumName);
+            if (button != null) {
+                return button;
+            }
+            if (hasSubscriptionsIcon) {
+                return SUBSCRIPTIONS;
+            }
+            return hasAvatarThumbnails ? LIBRARY : null;
         }
     }
 }
