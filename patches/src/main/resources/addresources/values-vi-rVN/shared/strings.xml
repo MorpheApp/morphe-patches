@@ -92,6 +92,9 @@ Bạn có thể yêu cầu thêm ngôn ngữ hoặc cải thiện bản dịch h
   <string name="morphe_settings_export_file">Xuất ra tệp</string>
   <string name="morphe_settings_export_file_success">Đã xuất cài đặt thành công</string>
   <string name="morphe_settings_export_file_failed">Không thể xuất cài đặt</string>
+  <string name="morphe_settings_export_private_data_warning">"Cài đặt của bạn chứa dữ liệu riêng tư như khóa API, cookie hoặc mã thông báo tài khoản.
+
+Dữ liệu riêng tư giống như mật khẩu và không bao giờ được chia sẻ"</string>
   <string name="morphe_settings_copy_too_large_title">Cài đặt quá lớn để sao chép</string>
   <string name="morphe_settings_copy_too_large_message">"Cài đặt của bạn quá lớn để một số bàn phím có thể sao chép, và một phần cài đặt có thể bị mất.
 
@@ -99,6 +102,20 @@ Xuất cài đặt ra tệp để lưu tất cả, hoặc sao chép mà không b
   <string name="morphe_settings_copy_without_large">Sao chép không bao gồm phần lớn nhất</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Đã sao chép cài đặt, ngoại trừ: %s</string>
+  <string name="morphe_auto_export_title">Cài đặt tự động xuất</string>
+  <string name="morphe_auto_export_summary_off">Tắt</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Lưu vào %s</string>
+  <string name="morphe_auto_export_change_folder">Thay đổi thư mục</string>
+  <string name="morphe_auto_export_turn_off">Tắt</string>
+  <string name="morphe_auto_export_existing_title">Một tệp cài đặt đã tồn tại</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Nhập các cài đặt trong %s, hoặc thay thế tệp bằng các cài đặt hiện tại?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Không thể nhập tệp %s. Thay thế tệp này bằng các cài đặt hiện tại?</string>
+  <string name="morphe_auto_export_import">Nhập</string>
+  <string name="morphe_auto_export_overwrite">Ghi đè</string>
+  <string name="morphe_auto_export_write_failed">Không thể lưu tệp cài đặt</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Bản vá</string>
   <string name="morphe_settings_about_version">Phiên bản</string>

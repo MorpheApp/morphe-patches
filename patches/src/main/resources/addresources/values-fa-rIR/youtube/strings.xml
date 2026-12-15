@@ -997,15 +997,22 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_fix_transcript_title">رفع متن پیاده‌شده</string>
   <string name="morphe_fix_transcript_summary">شکست بررسی پیش‌شرطی را که می‌تواند مانع بارگذاری متن پیاده‌شده شود رفع می‌کند</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow عنوان‌های کلیک‌بیت و بندانگشتی‌ها را با نمونه‌های جمع‌سپاری‌شده جایگزین می‌کند که دقیق‌تر و کم‌جنجال‌تر هستند. عنوان‌ها توسط جامعه نوشته و رأی‌گیری می‌شوند و بندانگشتی‌ها فریم‌هایی هستند که از ویدیو گرفته شده‌اند
+  <string name="morphe_dearrow_about_summary">"DeArrow عناوین و تصاویر بندانگشتی کلیک‌بیت را با موارد crowdsourced جایگزین می‌کند که دقیق‌تر هستند و کمتر جنجال‌برانگیزند. عناوین توسط جامعه کاربران نوشته و رای‌گیری می‌شوند و تصاویر بندانگشتی، فریم‌هایی هستند که از ویدیو گرفته شده‌اند
 
-ویدیوها با پیشوند کوتاهی از شناسه هش‌شده ویدیو درخواست می‌شوند، بنابراین سرور نمی‌تواند دقیقاً بفهمد به کدام ویدیو نگاه می‌کنید. اگر ویدیویی بندانگشتی DeArrow نداشته باشد، تصویر اصلی یا یک فریم ثابت نمایش داده می‌شود"</string>
+اگر ویدیویی تصویر بندانگشتی DeArrow نداشته باشد، تصویر اصلی یا یک عکس ثابت نمایش داده می‌شود"</string>
   <string name="morphe_dearrow_account_connection_failure">جزئیات حساب کاربری موقتاً در دسترس نیست</string>
   <string name="morphe_dearrow_account_thumbnails_summary">برای مشاهدهٔ تصاویر بندانگشتی خود، اینجا ضربه بزنید</string>
   <string name="morphe_dearrow_account_thumbnails">شما &lt;b&gt;%s&lt;/b&gt; تصویر بندانگشتی ارسال کرده‌اید</string>
   <string name="morphe_dearrow_account_titles_summary">برای مشاهدهٔ عنوان‌های خود، اینجا ضربه بزنید</string>
   <string name="morphe_dearrow_account_titles">شما &lt;b&gt;%s&lt;/b&gt; عنوان ارسال کرده‌اید</string>
   <string name="morphe_dearrow_account_username_change">برای تغییر نام کاربری خود اینجا را لمس کنید. نام کاربری مشابه نام کاربری در SponsorBlock است</string>
+  <string name="morphe_dearrow_anonymize_title">ناشناس‌سازی استفاده از DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">درخواست‌ها شامل ویدیوهای دیگر نیز می‌شوند، بنابراین سرور DeArrow نمی‌تواند تشخیص دهد که شما در حال مشاهده کدام ویدیو هستید. ممکن است عناوین و تصاویر بندانگشتی دیرتر بارگذاری شوند</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow از پیش خصوصی است. این قابلیت برای دریافت عنوان‌ها و تصاویر بندانگشتی از ردیابی، کوکی‌ها یا حساب‌های کاربری استفاده نمی‌کند.
+
+با فعال بودن این تنظیم، هر درخواست همچنین اطلاعات ویدیوهای بسیار زیاد دیگری را می‌طلبد، بنابراین خود درخواست فاش نمی‌کند که شما در حال مشاهده کدام ویدیو هستید.
+
+در نتیجه، هر پاسخ حاوی داده‌های بیشتری است، لذا ممکن است عنوان‌ها و تصاویر بندانگشتی دیرتر بارگذاری شوند."</string>
   <string name="morphe_dearrow_api_url_title">نقطه پایانی API</string>
   <string name="morphe_dearrow_api_url_summary">نشانی نقطهٔ پایانی حافظهٔ پنهان تصاویر بندانگشتی DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">حالت غیررسمی</string>
@@ -2067,6 +2074,9 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_daily_video_limit_max_summary">حداکثر تعداد ویدیوهای منحصربه‌فرد برای تماشا در روز قبل از پنهان کردن فیدها. در نیمه‌شب به‌طور خودکار بازنشانی می‌شود</string>
   <string name="morphe_daily_video_limit_reached_message">حد ویدیوهای روزانه به پایان رسید (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">ثبت وقایع RenderNext</string>
+  <string name="morphe_debug_render_next_summary">نماها، متون و تصاویری را که RenderNext برای هر جزء لایه رسم می‌کند، ثبت می‌کند. این کار می‌تواند به یافتن بخش‌های داخلی اجزایی که ثبت وقایع Litho نمایش نمی‌دهد، کمک کند</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"متون رسم شده روی صفحه را ثبت می‌کند، که می‌تواند شامل داده‌های کاربر مانند نام کانال و نظرات شما باشد"</string>
   <string name="morphe_debug_save_push_notifications_title">ذخیره اعلان‌های فشاری</string>
   <string name="morphe_debug_save_push_notifications_summary">اعلان‌های فشاری دریافت‌شده را در فایلی در داده‌های برنامه ذخیره می‌کند. این فایل می‌تواند شامل اطلاعات خصوصی، مانند متن اعلان‌ها و نام کانال‌ها باشد</string>
   <string name="morphe_debug_saved_push_notifications_title">خروجی گرفتن از اعلان‌های فشاری ذخیره‌شده</string>
@@ -2572,9 +2582,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s به‌ازای هر ۱۰۰ ساعت ویدئو</string>
   <string name="morphe_vot_enabled_summary">یک دکمه روی پخش‌کننده ویدیو نمایش می‌دهد. برای فعال یا غیرفعال کردن ترجمه ضربه بزنید و برای تنظیمات سریع لمس کرده و نگه دارید</string>
-  <string name="morphe_vot_export_api_key_warning">"تنظیمات شما شامل یک کلید API OpenRouter است.
-
-هرگز نباید کلید API خود را به اشتراک بگذارید. هرکس به آن دسترسی داشته باشد می‌تواند از اعتبار OpenRouter شما استفاده کند"</string>
   <string name="morphe_vot_http_error_title">ترجمه در دسترس نیست</string>
   <string name="morphe_vot_http_error_message">"سرویس ترجمه خطای HTTP %s برگرداند. احتمالاً نشانی IP شما تا ۲۴ ساعت محدود شده است.
 

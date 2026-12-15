@@ -92,6 +92,9 @@ Um neue Sprachen zu übersetzen oder die vorhandenen Übersetzungen zu verbesser
   <string name="morphe_settings_export_file">In Datei exportieren</string>
   <string name="morphe_settings_export_file_success">Einstellungen erfolgreich exportiert</string>
   <string name="morphe_settings_export_file_failed">Exportieren der Einstellungen fehlgeschlagen </string>
+  <string name="morphe_settings_export_private_data_warning">"Deine Einstellungen enthalten private Daten wie einen API-Schlüssel, ein Cookie oder ein Konto-Token.
+
+Private Daten sind wie ein Passwort und sollten niemals weitergegeben werden"</string>
   <string name="morphe_settings_copy_too_large_title">Einstellungen zu groß zum Kopieren</string>
   <string name="morphe_settings_copy_too_large_message">"Ihre Einstellungen sind zu groß, um von einigen Tastaturen kopiert zu werden, und ein Teil der Einstellungen könnte verloren gehen.
 
@@ -99,6 +102,20 @@ Exportieren Sie die Einstellungen in eine Datei, um alle zu speichern, oder kopi
   <string name="morphe_settings_copy_without_large">Ohne Größte kopieren</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Einstellungen kopiert, ausgenommen: %s</string>
+  <string name="morphe_auto_export_title">Auto-Export-Einstellungen</string>
+  <string name="morphe_auto_export_summary_off">Deaktiviert</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Speichert unter %s</string>
+  <string name="morphe_auto_export_change_folder">Ordner ändern</string>
+  <string name="morphe_auto_export_turn_off">Ausschalten</string>
+  <string name="morphe_auto_export_existing_title">Eine Einstellungsdatei ist bereits vorhanden</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Einstellungen in %s importieren oder die Datei durch die aktuellen Einstellungen ersetzen?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Die Datei %s konnte nicht importiert werden. Durch die aktuellen Einstellungen ersetzen?</string>
+  <string name="morphe_auto_export_import">Importieren</string>
+  <string name="morphe_auto_export_overwrite">Überschreiben</string>
+  <string name="morphe_auto_export_write_failed">Einstellungsdatei konnte nicht gespeichert werden</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patches</string>
   <string name="morphe_settings_about_version">Version</string>

@@ -997,15 +997,22 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_fix_transcript_title">ট্ৰান্সক্ৰিপ্ট ঠিক কৰক</string>
   <string name="morphe_fix_transcript_summary">এটা প্ৰাক-চৰ্ত পৰীক্ষাৰ বিফলতা সমাধান কৰে যাৰ বাবে ট্ৰান্সক্ৰিপ্ট লোড হোৱাত বাধা আহিব পাৰে</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow-এ ক্লিকবেট শিৰোনাম আৰু থাম্বনেইলসমূহক ভিৰৰ দ্বাৰা সংগ্ৰহ কৰা অধিক সঠিক আৰু কম উত্তেজনাৰ শিৰোনাম আৰু থাম্বনেইলৰ সৈতে সলাই দিয়ে। শিৰোনামসমূহ সম্প্ৰদায়ৰ দ্বাৰা লিখা আৰু ভোট দিয়া হয়, আৰু থাম্বনেইলসমূহ ভিডিঅ’ৰ পৰা লোৱা ফ্ৰেম হয়
+  <string name="morphe_dearrow_about_summary">"DeArrow-এ ক্লিকবেট শিৰোনাম আৰু থাম্বনেইলসমূহক জনসমুদায়ৰ দ্বাৰা সংগ্ৰহ কৰা অধিক সঠিক আৰু কম উত্তেজনাপূৰ্ণ শিৰোনাম আৰু থাম্বনেইলৰ সৈতে সলনি কৰা হয়। শিৰোনামসমূহ জনসমুদায়ৰ দ্বাৰা লিখা আৰু ভোট দি নিৰ্বাচন কৰা হয়, আৰু থাম্বনেইলসমূহ ভিডিঅ'ৰ পৰা লোৱা ফ্ৰেমহে হয়
 
-ভিডিঅ’সমূহৰ বাবে হেচড ভিডিঅ’ ID-ৰ এটা চুটি প্ৰিফিক্সৰ দ্বাৰা অনুৰোধ কৰা হয়, যাতে চাৰ্ভাৰে ঠিককৈ ক’ব নোৱাৰে যে আপুনি কোনটো ভিডিঅ’ চাই আছে। যদি কোনো ভিডিঅ’ৰ DeArrow থাম্বনেইল নাথাকে, তেন্তে মূল থাম্বনেইল বা এটা স্টিল কেপচাৰ দেখুওৱা হয়"</string>
+যদি কোনো ভিডিঅ'ৰ DeArrow থাম্বনেইল নাথাকে, তেন্তে মূলটো বা এটা স্থিৰ কেপচাৰ দেখুওৱা হয়"</string>
   <string name="morphe_dearrow_account_connection_failure">পেৰাউণ্টৰ বিৱৰণে সাময়িকভাৱে উপলব্ধ নহয়</string>
   <string name="morphe_dearrow_account_thumbnails_summary">আপোনাৰ থাম্বনেইলসমূহ দেখতেলৈ ইয়াত ট্যাপ কৰক</string>
   <string name="morphe_dearrow_account_thumbnails">আপুনি &lt;b&gt;%s&lt;/b&gt; টা থাম্বনেইল জমা দিছে</string>
   <string name="morphe_dearrow_account_titles_summary">আপোনাৰ শিৰোনামসমূহ দেখতেলৈ ইয়াত টেপ কৰক</string>
   <string name="morphe_dearrow_account_titles">আপুনি &lt;b&gt;%s&lt;/b&gt; টা শিৰোনাম জমা দিছে</string>
   <string name="morphe_dearrow_account_username_change">আপোনাৰ ইউজাৰনেম সলনি কৰিবলৈ ইয়াত টেপ কৰক। ইউজাৰনেমটো SponsorBlock ৰ দৰেই হ\'ব</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow ব্যৱহাৰক বেনামী কৰক</string>
+  <string name="morphe_dearrow_anonymize_summary">অনুৰোধসমূহৰ ভিতৰত অন্যান্য ভিডিঅ\'ও অন্তৰ্ভুক্ত থাকে, সেয়েহে DeArrow চাৰ্ভাৰে আপুনি কোনটো ভিডিঅ\' চাই আছে সেয়া জানিব নোৱাৰে। শিৰোনাম আৰু থাম্বনেইলসমূহ লোড হ\'বলৈ অধিক সময় ল\'ব পাৰে</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow ইতিমধ্যে ব্যক্তিগত। ইয়াৰ দ্বাৰা শিৰোনাম আৰু থাম্বনেইল সংগ্ৰহ কৰিবলৈ কোনো ট্ৰেকিং, কুকিজ বা একাউণ্ট ব্যৱহাৰ কৰা নহয়।
+
+এই ছেটিংটো অন থাকিলে, প্ৰতিটো অনুৰোধত আন বহুতো ভিডিঅ’ৰ বাবেও অনুৰোধ জনোৱা হয়, সেয়েহে অনুৰোধটোৱে আপুনি কোনটো ভিডিঅ’ চাই আছে সেয়া প্ৰকাশ নকৰে।
+
+পৰিণামস্বৰূপে প্ৰতিটো উত্তৰত অধিক তথ্য থাকে, সেয়ে শিৰোনাম আৰু থাম্বনেইলবোৰ লোড হ'বলৈ অধিক সময় লাগিব পাৰে।"</string>
   <string name="morphe_dearrow_api_url_title">API এনডপইণ্ট</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow থাম্বনেইল কেছ এণ্ডপয়েণ্টৰ URL</string>
   <string name="morphe_dearrow_casual_mode_title">কেজুৱেল মোড</string>
@@ -2068,6 +2075,9 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_daily_video_limit_max_summary">ফিডবোৰ লুকুৱাৰ আগতে প্ৰতিদিনত চোৱাৰ বাবে অনন্য ভিডিঅ\'ৰ সৰ্বাধিক সংখ্যা। মাজৰাতি স্বয়ংক্ৰিয়ভাৱে ৰিছেট হয়</string>
   <string name="morphe_daily_video_limit_reached_message">দৈনিক ভিডিঅ\'ৰ সীমা সম্পূৰ্ণ হৈছে (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext লগিং</string>
+  <string name="morphe_debug_render_next_summary">প্ৰতিটো লেআউট কম্পোনেন্টৰ বাবে RenderNext-এ যিবোৰ ভিউ, টেক্সট আৰু ইমেজ অংকন কৰে তাৰ লগ ৰাখে। Litho লগিংত দেখা নাযোৱা কম্পোনেন্টৰ ভিতৰৰ অংশবোৰ বিচাৰি পাবলৈ ই সহায় কৰিব পাৰে</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"স্ক্ৰীনত অংকন কৰা টেক্সটবোৰৰ লগ ৰাখে, যাৰ ভিতৰত আপোনাৰ চেনেলৰ নাম আৰু মন্তব্যৰ দৰে ব্যৱহাৰকাৰীৰ ডাটা অন্তৰ্ভুক্ত থাকিব পাৰে"</string>
   <string name="morphe_debug_save_push_notifications_title">পুছ নোটিফিকেচন সংৰক্ষণ কৰক</string>
   <string name="morphe_debug_save_push_notifications_summary">প্ৰাপ্ত পুছ নোটিফিকেচনবোৰক এপ ডাটাৰ এটা ফাইলত সংৰক্ষণ কৰে। ফাইলটোত গোপনীয় তথ্য থাকিব পাৰে, যেনে নোটিফিকেচনৰ পাঠ আৰু চেনেলৰ নাম</string>
   <string name="morphe_debug_saved_push_notifications_title">সংৰক্ষিত পুছ নোটিফিকেচন এক্সপৰ্ট কৰক</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">প্ৰতি ১০০ ভিডিঅ\' ঘণ্টাৰ বাবে %s</string>
   <string name="morphe_vot_enabled_summary">ভিডিঅ\' প্লেয়াৰত এটা অভাৰলে বুটাম দেখুৱায়। অনুবাদটো সলনি কৰিবলৈ টেপ কৰক, দ্ৰুত ছেটিংছৰ বাবে টেপ কৰি ধৰি ৰাখক</string>
-  <string name="morphe_vot_export_api_key_warning">"আপোনাৰ ছেটিংছত এটা OpenRouter API কী আছে।
-
-আপোনাৰ API কী কেতিয়াও শ্বেয়াৰ নকৰিব। ইয়াৰ এক্সেছ থকা যিকোনো ব্যক্তিয়ে আপোনাৰ OpenRouter ক্ৰেডিট ব্যৱহাৰ কৰিব পাৰিব"</string>
   <string name="morphe_vot_http_error_title">অনুবাদ উপলব্ধ নহয়</string>
   <string name="morphe_vot_http_error_message">"অনুবাদ সেৱাই HTTP ত্ৰুটি %s প্ৰদান কৰিছে। আপোনাৰ IP ঠিকনাটো সম্ভৱত ২৪ ঘণ্টাৰ বাবে ৰেট-লিমিটেড কৰা হৈছে।
 

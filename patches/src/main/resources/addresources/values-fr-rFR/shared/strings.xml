@@ -93,6 +93,9 @@ Pour traduire de nouvelles langues ou améliorer les traductions existantes, vis
   <string name="morphe_settings_export_file">Exporter vers un fichier</string>
   <string name="morphe_settings_export_file_success">Paramètres exportés avec succès</string>
   <string name="morphe_settings_export_file_failed">Échec de l\'exportation des paramètres</string>
+  <string name="morphe_settings_export_private_data_warning">"Vos paramètres contiennent des données privées telles qu'une clé API, un cookie ou un jeton de compte.
+
+Les données privées sont comme un mot de passe et ne doivent jamais être partagées"</string>
   <string name="morphe_settings_copy_too_large_title">Paramètres trop volumineux pour être copiés</string>
   <string name="morphe_settings_copy_too_large_message">"Vos paramètres sont trop volumineux pour être copiés par certains claviers, et une partie des paramètres pourrait d'être perdue.
 
@@ -100,6 +103,20 @@ Exportez vos paramètres dans un fichier pour les enregistrer intégralement, ou
   <string name="morphe_settings_copy_without_large">Copier sans les plus volumineux</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Paramètres copiés, à l\'exception de : %s </string>
+  <string name="morphe_auto_export_title">Exportation automatique des paramètres</string>
+  <string name="morphe_auto_export_summary_off">Désactivée</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Enregistre dans %s</string>
+  <string name="morphe_auto_export_change_folder">Changer de dossier</string>
+  <string name="morphe_auto_export_turn_off">Désactiver</string>
+  <string name="morphe_auto_export_existing_title">Un fichier de paramètres existe déjà</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importer les paramètres de %s, ou remplacer le fichier par les paramètres actuels ?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Impossible d\'importer le fichier %s. Le remplacer par les paramètres actuels ?</string>
+  <string name="morphe_auto_export_import">Importer</string>
+  <string name="morphe_auto_export_overwrite">Écraser</string>
+  <string name="morphe_auto_export_write_failed">Impossible d\'enregistrer le fichier de paramètres</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patchs</string>
   <string name="morphe_settings_about_version">Version</string>

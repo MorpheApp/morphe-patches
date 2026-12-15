@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Жогору жана төмөн баскычтарын жашырат</string>
   <string name="morphe_hide_post_vote_count_title">Добаш саныны жашыруу</string>
   <string name="morphe_hide_post_vote_count_summary">Посттордун жана комментарийлердин Жогору жана Төмөн баскычтарынын ортосундагы упайды жашырат</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Билдирүүлөрдү өчүрүү үчүн сыргылтууну өчүрүү</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Солго сыргылтууда байкабастан өчүрдөн сактайт. Билдирүүлөрдү дагы деле \"Кенеен」 менюдан өчүрсө болот</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Посттун толук маалыматындагы сыргытууну өчүрүү</string>
   <string name="morphe_disable_post_detail_swipe_summary">Постто капталга сыргытуу кийинки же мурунку постту ачпайт</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Башкы лентаны автоматтык түрдө жаңыртууну өчүрүү</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Кээ бир убакыттан кийин колдонмого кайтып келгенде, башкы лента кайра жүктөлбөйт жана жогоруга жылбайт. Жаңыртуу үчүн төмөн тартуу функциясы иштей берет</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Чаттарды көбүкчөлөр катары ачуу</string>
+  <string name="morphe_chat_bubbles_summary">Кириш кутучасындагы чатты узак басып, андан соң «Көбүкчө катары ачуу» баскычын бассаңыз, ал башка колдонмолордун үстүндө терең терезеде калат. Биринчи жолу ачылган Android баракчасынан «Бардык сүйлөшүүлөр көбүкчө болушу мүмкүн» дегенди тандаңыз</string>
+  <string name="morphe_chat_bubbles_action">Көбүкчө катары ачуу</string>
+  <string name="morphe_chat_bubbles_allow">«Бардык сүйлөшүүлөр көбүкчө болушу мүмкүн» дегенди тандаңыз, андан соң кайрадан «Көбүкчө катары ачуу» баскычын басыңыз</string>
+  <string name="morphe_chat_bubbles_notifications">Чат көбүкчөлөрүн колдонуу үчүн Reddit билдирүүлөрүн күйгүзүңүз</string>
+  <string name="morphe_chat_bubbles_failed">Бул чатты көбүк катары ачуу мүмкүн болгон жок</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit чаты</string>
+  <string name="morphe_chat_bubbles_channel">Чат көбүктөрү</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Жабылган комментарийлерди эстеп калуу</string>
   <string name="morphe_remember_collapsed_comments_summary">Сиз жапкан комментарийлер постту кайра ачканда жабык бойдон калат</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">Жүктөөлөр</string>
   <string name="morphe_media_section_video_title">Видео</string>
   <string name="morphe_misc_screen_summary">Импорт/экспорт, тил, шилтемелер, бөлүшүү, купуялуулук жана каталарды издөө</string>
+  <string name="morphe_misc_section_inbox_title">Кириш кутучкасы</string>
   <string name="morphe_misc_section_links_title">Шилтемелер</string>
   <string name="morphe_misc_section_privacy_title">Купуялуулук</string>
   <string name="morphe_misc_section_sharing_title">Бөлүшүү</string>
+  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навигация</string>
   <string name="morphe_navigation_screen_summary">Навигациялык панель, жогорку панель жана каптал панель</string>
   <string name="morphe_navigation_bar_category_behavior">Жүрүм-туруму</string>

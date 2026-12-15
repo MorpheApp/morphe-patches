@@ -997,15 +997,22 @@ Er moet een transcript beschikbaar zijn. SRT en WebVTT maken gebruik van de besc
   <string name="morphe_fix_transcript_title">Transcriptie corrigeren</string>
   <string name="morphe_fix_transcript_summary">Lost een fout in de voorwaardecontrole op die kan voorkomen dat het transcript wordt geladen</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow vervangt clickbait-titels en miniaturen door crowdsourced alternatieven die nauwkeuriger en minder sensationeel zijn. Titels worden geschreven en gestemd door de community, en miniaturen zijn frames uit de video
+  <string name="morphe_dearrow_about_summary">"DeArrow vervangt clickbait-titels en miniaturen door door de gemeenschap verzamelde versies die nauwkeuriger zijn en minder sensationeel. Titels worden geschreven en beoordeeld door de gemeenschap, en miniaturen zijn frames uit de video
 
-Video's worden opgevraagd via een kort voorvoegsel van de gehashte video-ID, zodat de server niet precies kan zien naar welke video je kijkt. Als een video geen DeArrow-miniatuur heeft, wordt het origineel of een stilstaand beeld getoond"</string>
+Als een video geen DeArrow-miniatuur heeft, wordt het origineel of een stilstaande opname getoond"</string>
   <string name="morphe_dearrow_account_connection_failure">Accountgegevens zijn tijdelijk niet beschikbaar</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Tik hier om uw miniaturen te bekijken</string>
   <string name="morphe_dearrow_account_thumbnails">U heeft &lt;b&gt;%s&lt;/b&gt; miniaturen ingediend</string>
   <string name="morphe_dearrow_account_titles_summary">Tik hier om uw titels te bekijken</string>
   <string name="morphe_dearrow_account_titles">U heeft &lt;b&gt;%s&lt;/b&gt; titels ingediend</string>
   <string name="morphe_dearrow_account_username_change">Tik hier om uw gebruikersnaam te wijzigen. De gebruikersnaam is hetzelfde als op SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow-gebruik anonimiseren</string>
+  <string name="morphe_dearrow_anonymize_summary">Verzoeken bevatten andere video\'s, waardoor de DeArrow-server niet kan zien welke video u bekijkt. Titels en miniaturen kunnen trager laden</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow is al privé. Het maakt geen gebruik van tracking, cookies of accounts om titels en miniaturen op te halen.
+
+Met deze instelling ingeschakeld vraagt elk verzoek ook naar veel andere video’s, zodat het verzoek zelf niet onthult welke video je bekijkt.
+
+Elk antwoord bevat dan meer gegevens, waardoor titels en miniaturen langzamer kunnen laden."</string>
   <string name="morphe_dearrow_api_url_title">API-eindpunt</string>
   <string name="morphe_dearrow_api_url_summary">De URL van het DeArrow-miniaturencache-eindpunt</string>
   <string name="morphe_dearrow_casual_mode_title">Casuele modus</string>
@@ -2068,6 +2075,9 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_daily_video_limit_max_summary">Maximaal aantal unieke video\'s om per dag te bekijken voordat feeds worden verborgen. Wordt automatisch gereset om middernacht</string>
   <string name="morphe_daily_video_limit_reached_message">Dagelijkse videolimiet bereikt (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext-logging</string>
+  <string name="morphe_debug_render_next_summary">Logt de weergaven, teksten en afbeeldingen die RenderNext tekent voor elk lay-outcomponent. Dit kan helpen om de interne onderdelen van componenten te vinden die Litho-logging niet weergeeft</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Logt de teksten die op het scherm worden getekend, wat gebruikersgegevens kan bevatten zoals je kanaalnaam en reacties"</string>
   <string name="morphe_debug_save_push_notifications_title">Pushmeldingen opslaan</string>
   <string name="morphe_debug_save_push_notifications_summary">Slaat ontvangen pushmeldingen op in een bestand in de appgegevens. Het bestand kan privégegevens bevatten, zoals meldingsteksten en kanaalnamen</string>
   <string name="morphe_debug_saved_push_notifications_title">Opgeslagen pushmeldingen exporteren</string>
@@ -2573,9 +2583,6 @@ Automatische registratie stopt in incognito-modus wanneer de accountidentiteit n
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s per 100 video-uren</string>
   <string name="morphe_vot_enabled_summary">Toont een overlayknop in de videospeler. Tik om vertaling in of uit te schakelen, tik en houd vast voor snelle instellingen.</string>
-  <string name="morphe_vot_export_api_key_warning">"Je instellingen bevatten een OpenRouter API-sleutel.
-
-Je API-sleutel mag nooit worden gedeeld. Iedereen met toegang tot deze sleutel kan je OpenRouter-credits gebruiken"</string>
   <string name="morphe_vot_http_error_title">Vertaling niet beschikbaar</string>
   <string name="morphe_vot_http_error_message">"De vertaaldienst gaf HTTP-fout %s terug. Je IP-adres is waarschijnlijk voor maximaal 24 uur beperkt.
 

@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Приховує кнопки голосування за та проти</string>
   <string name="morphe_hide_post_vote_count_title">Приховати кількість голосів</string>
   <string name="morphe_hide_post_vote_count_summary">Приховує рахунок між кнопками голосування за та проти в дописах і коментарях</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Вимкнути видалення сповіщень свайпом</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Запобігає випадковому видаленню під час свайпа вліво. Сповіщення все ще можна видалити через меню «Більше»</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Вимкнути жест у деталях допису</string>
   <string name="morphe_disable_post_detail_swipe_summary">Жест убік у дописі більше не відкриває наступний або попередній допис</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Вимкнути автоматичне оновлення головної стрічки</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Повернення до застосунку через деякий час більше не перезавантажує головну стрічку й не прокручує її вгору. Оновлення потягуванням вниз і далі працює</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Відкривати чати як бульбашки</string>
+  <string name="morphe_chat_bubbles_summary">Утримуйте чат у розділі Вхідні $\rightarrow$ Чати та натисніть \"Відкрити як бульбашку\", щоб він залишався у плаваючому вікні поверх інших застосунків. Під час першого використання виберіть \"Усі розмови можуть бути бульбашками\" на сторінці Android, що відкриється</string>
+  <string name="morphe_chat_bubbles_action">Відкрити як бульбашку</string>
+  <string name="morphe_chat_bubbles_allow">Виберіть \"Усі розмови можуть бути бульбашками\", потім знову натисніть \"Відкрити як бульбашку\"</string>
+  <string name="morphe_chat_bubbles_notifications">Увімкніть сповіщення Reddit, щоб використовувати бульбашки чату</string>
+  <string name="morphe_chat_bubbles_failed">Не вдалося відкрити цей чат як бульбашку</string>
+  <string name="morphe_chat_bubbles_conversation_title">Чат Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Бульбашки чату</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запам\'ятовувати згорнуті коментарі</string>
   <string name="morphe_remember_collapsed_comments_summary">Коментарі, які ви згорнули, залишаються згорнутими під час повторного відкриття допису</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">Завантаження</string>
   <string name="morphe_media_section_video_title">Відео</string>
   <string name="morphe_misc_screen_summary">Імпорт/експорт, мова, посилання, поширення, конфіденційність та налагодження</string>
+  <string name="morphe_misc_section_inbox_title">Вхідні</string>
   <string name="morphe_misc_section_links_title">Посилання</string>
   <string name="morphe_misc_section_privacy_title">Конфіденційність</string>
   <string name="morphe_misc_section_sharing_title">Поширення</string>
+  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навігація</string>
   <string name="morphe_navigation_screen_summary">Панель навігації, верхня панель та бічна панель</string>
   <string name="morphe_navigation_bar_category_behavior">Поведінка</string>

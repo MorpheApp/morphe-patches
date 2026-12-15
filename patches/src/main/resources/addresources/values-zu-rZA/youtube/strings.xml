@@ -997,15 +997,22 @@ Kumele kube nokuhumushwa kwemibhalo okutholakala. I-SRT ne-WebVTT zisebenzisa iz
   <string name="morphe_fix_transcript_title">Lungisa i-transcript</string>
   <string name="morphe_fix_transcript_summary">Ixazulula ukwehluleka kokuhlola isimo esidingekayo okungavimbela ukuthi i-transcript ilandwe</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"I-DeArrow ibeka esikhundleni sezihloko nezithombe ezikhangisa kakhulu (clickbait) ezinembile futhi ezingadukisi kangako, ezenziwe ngumphakathi. Izihloko zibhalwa futhi zivotelwa umphakathi, kanti izithombe ziyizithombe ezithathwe kuvidiyo
+  <string name="morphe_dearrow_about_summary">"I-DeArrow ibeka esikhundleni sezihloko nezithombe ezikhangisa kakhulu ezinembile futhi ezingadukisi kangako, ezenziwe ngumphakathi. Izihloko zibhalwa futhi zivotelwa umphakathi, kanti izithombe ziyizithombe ezithathwe kuvidiyo
 
-Amavidiyo aceleka ngesisekelo esifushane se-hashed video ID, ngakho iserba ayikwazi ukusho ngqo ukuthi iyiphi ividiyo oyibukayo. Uma ividiyo ingenalo isithombe se-DeArrow, isithombe sokuqala noma isithombe esithathwe kuvidiyo siyabonakala"</string>
+Uma ividiyo ingenalo isithombe se-DeArrow, isithombe sokuqala noma isithombe esithathwe kuvidiyo siyabonakala"</string>
   <string name="morphe_dearrow_account_connection_failure">Imininingwane ye-akhawunti ayitholakali okwesikhashana</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Thinta lapha ukuze ubone imifanekiso ethumbelwe yakho</string>
   <string name="morphe_dearrow_account_thumbnails">Uthumele imifanekiso ethumbelwe e-&lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_dearrow_account_titles_summary">Thinta lapha ukuze ubone izihloko zakho</string>
   <string name="morphe_dearrow_account_titles">Uthumele izihloko ezi-&lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_dearrow_account_username_change">Thinta lapha ukuze ushintshe igama lakho lomsebenzisi. Igama lomsebenzisi lifana nalelo laku-SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Yenza ukusetshenziswa kwe-DeArrow kube yimfihlo</string>
+  <string name="morphe_dearrow_anonymize_summary">Izicelo zihlanganisa amanye amavidiyo, ngakho iserba ye-DeArrow ayikwazi ukwazi ukuthi yikuphi ividiyo oyibukayo. Izihloko nezithombe zengqophamsindo zingathatha isikhathi eside ukulanda</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"I-DeArrow isiyimfihlo. Ayisebenzisi ukulandelela, amakhuki noma ama-akhawunti ukuze ithole izihloko nezithombe zengqophamsindo.
+
+Ngesetingi elivuliwe, isicelo ngasinye sicele namanye amavidiyo amaningi, ngakho isicelo uqobo asivezi ukuthi yikuphi ividiyo oyibukayo.
+
+Iphendulo ngalinye libamba idatha eningi, ngakho izihloko nezithombe zengqophamsindo zingathatha isikhathi eside ukulanda."</string>
   <string name="morphe_dearrow_api_url_title">I-API endpoint</string>
   <string name="morphe_dearrow_api_url_summary">I-URL ye-endpoint ye-cache ye-thumbnail yeDeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Imodi yokuziphethela</string>
@@ -2068,6 +2075,9 @@ Uhlu lulandwa ku-GitHub futhi amavidiyo ahlukaniswa kudivayisi yakho"</string>
   <string name="morphe_daily_video_limit_max_summary">Isibalo esiphezulu samavidiyo ahlukileyo okubuka ngosuku ngaphambi kokufihla ama-feed. Kubuyela emuva ngokuzenzakalelayo phakathi kobusuku</string>
   <string name="morphe_daily_video_limit_reached_message">Ufinyelele emkhawulweni wamavidiyo wansuku zonke (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Ukubhala amalungu eRenderNext</string>
+  <string name="morphe_debug_render_next_summary">Ukubhala imibono, imibhalo nezithombe iRenderNext ezizidweba ekulayouti ngalinye lwenhlanganiso. Lokhu kungasiza ukuthola izingxenye ezangaphakathi zezinto iLitho logging engizikhombisizi</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Ukubhala imibhalo edwebwa esikrinini, okungase kube khona idatha yomsebenzisi efana negama lasechanelini lakho namakhomenti"</string>
   <string name="morphe_debug_save_push_notifications_title">Gcina izaziso ze-push</string>
   <string name="morphe_debug_save_push_notifications_summary">Gcina izaziso ze-push ezitholakele kufayela kudatha yohlelo. Ifayili lingase lihlanganise imininingwane eyimfihlo, efana nemibhalo yezaziso namagama ezinqubo</string>
   <string name="morphe_debug_saved_push_notifications_title">Thumela izaziso ze-push ezigcinwe ngaphandle</string>
@@ -2573,9 +2583,6 @@ Ukuqopshwa ngokuzenzakalelayo kuyama ku-incognito, lapho ubunikazi be-account lu
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s ngamahora ayi-100 evidiyo</string>
   <string name="morphe_vot_enabled_summary">Ikhombisa inkinobho engaphezu kwevidiyo kudlala-vidiyo. Thinta ukuvula/ukuvala ukuhumusha, thinta ubambe ukuze uthole izilungiselelo ezisheshayo</string>
-  <string name="morphe_vot_export_api_key_warning">"Izilungiselelo zakho zinokhiye we-OpenRouter API.
-
-Okhiye wakho we-API akufanele wabelane nakube yikuphi. Noma ubani onokufinyelela kuwo angasebenzisa ama-credits akho e-OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Ukuhumusha akutholakali</string>
   <string name="morphe_vot_http_error_message">"Inkonzo yokuhumusha ibuyise iphutha le-HTTP %s. Ikheli lakho le-IP kungenzeka livalwe kuze kube ngamahora angu-24.
 

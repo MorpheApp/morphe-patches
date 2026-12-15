@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Döljer knapparna för Upvote och Downvote</string>
   <string name="morphe_hide_post_vote_count_title">Dölj antal röster</string>
   <string name="morphe_hide_post_vote_count_summary">Döljer poängen mellan knapparna för Upvote och Downvote på inlägg och kommentarer</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Inaktivera svep för att ta bort aviseringar</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Förhindrar oavsiktlig radering när man sveper åt vänster. Aviseringar kan fortfarande tas bort från menyn Mer</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Inaktivera svepning i inläggsvy</string>
   <string name="morphe_disable_post_detail_swipe_summary">Att svepa i sidled i ett inlägg öppnar inte längre nästa eller föregående inlägg</string>
@@ -596,6 +599,15 @@ Detta kan inte stängas av i appen. Endast rensning av appdata ångrar detta."</
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Inaktivera automatisk uppdatering av hemflödet</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">När du återvänder till appen efter ett tag laddas hemflödet inte längre om och flyttas till toppen. Dra för att uppdatera fungerar fortfarande</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Öppna chattar som bubblor</string>
+  <string name="morphe_chat_bubbles_summary">Håll ner en chatt i Inkorgen $\rightarrow$ Chattar och tryck på Öppna som bubbla för att hålla den i ett flytande fönster över andra appar. Första gången, välj Alla konversationer kan bubblas på Android-sidan som öppnas</string>
+  <string name="morphe_chat_bubbles_action">Öppna som bubbla</string>
+  <string name="morphe_chat_bubbles_allow">Välj Alla konversationer kan bubblas, tryck sedan på Öppna som bubbla igen</string>
+  <string name="morphe_chat_bubbles_notifications">Slå på Reddit-aviseringar för att använda chattbubblor</string>
+  <string name="morphe_chat_bubbles_failed">Kunde inte öppna den här chatten som en bubbla</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-chatt</string>
+  <string name="morphe_chat_bubbles_channel">Chattbubblor</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Kom ihåg hopfällda kommentarer</string>
   <string name="morphe_remember_collapsed_comments_summary">Kommentarer du fäller ihop förblir hopfällda när du öppnar inlägget igen</string>
@@ -696,9 +708,11 @@ För att använda en äldre version måste du &lt;b&gt;avinstallera&lt;/b&gt; Re
   <string name="morphe_media_section_downloads_title">Nedladdningar</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Import/export, språk, länkar, delning, integritet och felsökning</string>
+  <string name="morphe_misc_section_inbox_title">Inkorg</string>
   <string name="morphe_misc_section_links_title">Länkar</string>
   <string name="morphe_misc_section_privacy_title">Integritet</string>
   <string name="morphe_misc_section_sharing_title">Delning</string>
+  <string name="morphe_misc_section_chat_title">Chatt</string>
   <string name="morphe_navigation_screen_title">Navigering</string>
   <string name="morphe_navigation_screen_summary">Navigeringsfält, toppfält och sidofält</string>
   <string name="morphe_navigation_bar_category_behavior">Beteende</string>

@@ -92,6 +92,9 @@ For å oversette nye språk eller forbedre de eksisterende oversettelsene, besø
   <string name="morphe_settings_export_file">Eksporter til fil</string>
   <string name="morphe_settings_export_file_success">Innstillinger eksportert vellykket</string>
   <string name="morphe_settings_export_file_failed">Eksportering av innstillinger mislyktes</string>
+  <string name="morphe_settings_export_private_data_warning">"Innstillingene dine inneholder private data som en API-nøkkel, en informasjonskapsel eller et kontotoken.
+
+Private data er som et passord, og bør aldri deles"</string>
   <string name="morphe_settings_copy_too_large_title">Innstillinger er for store til å kopieres</string>
   <string name="morphe_settings_copy_too_large_message">"Innstillingene dine er for store til at enkelte tastaturer kan kopiere dem, og deler av innstillingene kan gå tapt.
 
@@ -99,6 +102,20 @@ Eksporter innstillingene til en fil for å lagre alle, eller kopier uten de stø
   <string name="morphe_settings_copy_without_large">Kopier uten største</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Innstillinger kopiert, unntatt: %s</string>
+  <string name="morphe_auto_export_title">Innstillinger for auto-eksport</string>
+  <string name="morphe_auto_export_summary_off">Av</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Lagres til %s</string>
+  <string name="morphe_auto_export_change_folder">Endre mappe</string>
+  <string name="morphe_auto_export_turn_off">Slå av</string>
+  <string name="morphe_auto_export_existing_title">En innstillingsfil finnes allerede</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importer innstillingene i %s, eller erstatt filen med gjeldende innstillinger?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Filen %s kan ikke importeres. Erstatt den med gjeldende innstillinger?</string>
+  <string name="morphe_auto_export_import">Importer</string>
+  <string name="morphe_auto_export_overwrite">Overskriv</string>
+  <string name="morphe_auto_export_write_failed">Kunne ikke lagre innstillingsfilen</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patcher</string>
   <string name="morphe_settings_about_version">Versjon</string>

@@ -999,13 +999,20 @@ Prepis mora biti na voljo. SRT in WebVTT uporabljata razpoložljive časovne ži
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow zamenja zavajajoče naslove in sličice s tistimi, ki jih prispeva skupnost in so natančnejši ter manj senzacionalni. Naslove napiše in zanje glasuje skupnost, sličice pa so slike, posnete iz videoposnetka
 
-Videoposnetki so zahtevani s kratko predpono zgoščenega ID-ja videoposnetka, tako da strežnik ne more natančno ugotoviti, kateri videoposnetek gledate. Če videoposnetek nima sličice DeArrow, se prikaže izvirna sličica ali statični posnetek"</string>
+Če videoposnetek nima sličice DeArrow, se prikaže izvirna sličica ali statični posnetek"</string>
   <string name="morphe_dearrow_account_connection_failure">Podrobnosti o računu trenutno niso na voljo</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Dotaknite se tukaj za ogled svojih sličic</string>
   <string name="morphe_dearrow_account_thumbnails">Oddali ste &lt;b&gt;%s&lt;/b&gt; sličic</string>
   <string name="morphe_dearrow_account_titles_summary">Dotaknite se tukaj za ogled svojih naslovov</string>
   <string name="morphe_dearrow_account_titles">Oddali ste &lt;b&gt;%s&lt;/b&gt; naslovov</string>
   <string name="morphe_dearrow_account_username_change">Dotaknite se tukaj, da spremenite svoje uporabniško ime. Uporabniško ime je isto kot pri SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonimiziraj uporabo DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Zahtevki vključujejo tudi druge videoposnetke, zato DeArrow strežnik ne ve, katerega videoposnetka si ogleduješ. Naslovi in sličice se lahko nalijejo počasneje</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow je že zaseben. Za pridobivanje naslovov in sličic ne uporablja sledenja, piškotkov ali računov.
+
+Ko je ta nastavitev vklopljena, vsaka zahteva vpraša tudi za veliko drugih videoposnetkov, zato zahteva sama ne razkrije, katerega videoposnetka si ogleduješ.
+
+Vsak odgovor nato vsebuje več podatkov, zato se naslovi in sličice lahko nalijejo počasneje."</string>
   <string name="morphe_dearrow_api_url_title">Končna točka API-ja</string>
   <string name="morphe_dearrow_api_url_summary">URL predpomnilnika sličic DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Sproščeni način</string>
@@ -2068,6 +2075,9 @@ Seznam se prenese iz GitHub-a, videoposnetki pa se filtrirajo na vaši napravi"<
   <string name="morphe_daily_video_limit_max_summary">Maksimalno število edinstvenih videoposnetkov za ogled na dan pred skrivanjem feedov. Samodejno se ponastavi ob polnoči</string>
   <string name="morphe_daily_video_limit_reached_message">Dosegli ste dnevno omejitev videoposnetkov (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext beleževanje</string>
+  <string name="morphe_debug_render_next_summary">Beleži poglede, besedila in slike, ki jih RenderNext nariše za vsako komponento razporeda. To lahko pomaga pri iskanju notranjih delov komponent, ki jih Litho beleževanje ne prikaže</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Beleži besedila, narisana na zaslonu, kar lahko vključuje uporabniške podatke, kot so ime vašega kanala in komentarji"</string>
   <string name="morphe_debug_save_push_notifications_title">Shrani potisna obvestila</string>
   <string name="morphe_debug_save_push_notifications_summary">Prejete potisna obvestila shrani v datoteko v podatkih aplikacije. Datoteka lahko vsebuje zasebne informacije, kot so besedila obvestil in imena kanalov</string>
   <string name="morphe_debug_saved_push_notifications_title">Izvozi shranjena potisna obvestila</string>
@@ -2573,9 +2583,6 @@ Samodejno zaznavanje se ustavi v zasebnem načinu, ko identiteta računa ni na v
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s na 100 ur videa</string>
   <string name="morphe_vot_enabled_summary">Prikaže prekrivni gumb v video predvajalniku. Dotaknite se za preklop prevajanja, dotaknite se in zadržite za hitre nastavitve.</string>
-  <string name="morphe_vot_export_api_key_warning">"Vaše nastavitve vsebujejo API ključ OpenRouter.
-
-Vaš API ključ nikoli ne smete deliti. Kdorkoli, ki ima dostop do njega, lahko uporabi vaše kredite OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Prevod ni na voljo</string>
   <string name="morphe_vot_http_error_message">"Prevodna služba je vrnila HTTP napako %s. Vaš IP naslov je verjetno omejen za do 24 ur.
 

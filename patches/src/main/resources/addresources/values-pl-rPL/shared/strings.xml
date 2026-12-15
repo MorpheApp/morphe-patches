@@ -92,6 +92,9 @@ Aby przetłumaczyć aplikację na nowe języki lub poprawić istniejące tłumac
   <string name="morphe_settings_export_file">Wyeksportuj do pliku</string>
   <string name="morphe_settings_export_file_success">Ustawienia wyeksportowane pomyślnie</string>
   <string name="morphe_settings_export_file_failed">Nie udało się wyeksportować ustawień</string>
+  <string name="morphe_settings_export_private_data_warning">"Twoje ustawienia zawierają dane prywatne, takie jak klucz API, ciasteczka lub token konta.
+
+​Dane prywatne są jak hasło i nigdy nie należy ich udostępniać"</string>
   <string name="morphe_settings_copy_too_large_title">Zbyt duże ustawienia do skopiowania</string>
   <string name="morphe_settings_copy_too_large_message">"Twoje ustawienia są zbyt duże dla niektórych klawiatur i część z nich może zostać utracona podczas kopiowania.
 
@@ -99,6 +102,20 @@ Wyeksportuj ustawienia do pliku, aby zapisać je wszystkie, lub skopiuj bez najw
   <string name="morphe_settings_copy_without_large">Kopiuj bez największych</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Skopiowano ustawienia z wyłączeniem: %s</string>
+  <string name="morphe_auto_export_title">Automatyczny eksport ustawień</string>
+  <string name="morphe_auto_export_summary_off">Wyłączono</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Zapisuje w %s</string>
+  <string name="morphe_auto_export_change_folder">Zmień folder</string>
+  <string name="morphe_auto_export_turn_off">Wyłącz</string>
+  <string name="morphe_auto_export_existing_title">Plik ustawień już istnieje</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Zaimportować ustawienia z %s czy zastąpić plik bieżącymi ustawieniami?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Nie można zaimportować pliku %s. Zastąpić go bieżącymi ustawieniami?</string>
+  <string name="morphe_auto_export_import">Importuj</string>
+  <string name="morphe_auto_export_overwrite">Nadpisz</string>
+  <string name="morphe_auto_export_write_failed">Nie udało się zapisać pliku ustawień</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Modyfikacje</string>
   <string name="morphe_settings_about_version">Wersja</string>

@@ -997,15 +997,22 @@ Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na t
   <string name="morphe_fix_transcript_title">Ayusin ang transcript</string>
   <string name="morphe_fix_transcript_summary">Nilulutas ang isang failure ng precondition check na maaaring pumigil sa pag-load ng transcript</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"Pinapalitan ng DeArrow ang mga clickbait na pamagat at thumbnail ng mga crowdsourced na mas tumpak at hindi gaanong sensational. Ang mga pamagat ay isinusulat at ibinoboto ng komunidad, at ang mga thumbnail ay mga frame na kinuha mula sa video
+  <string name="morphe_dearrow_about_summary">"Pinapalitan ng DeArrow ang mga clickbait na pamagat at thumbnail ng mga crowdsourced na mas tumpak at hindi gaanong sensational. Ang mga pamagat ay isinusulat at binobotohan ng komunidad, at ang mga thumbnail ay mga frame na kinuha mula sa video
 
-Ang mga video ay hinihiling ng isang maikling prefix ng hashed video ID, kaya hindi masasabi ng server kung eksaktong video ang iyong tinitingnan. Kung walang DeArrow thumbnail ang isang video, ipinapakita ang orihinal o isang still capture"</string>
+Kung ang isang video ay walang DeArrow thumbnail, ipapakita ang orihinal o isang still capture"</string>
   <string name="morphe_dearrow_account_connection_failure">Pansamantalang hindi magagamit ang mga detalye ng account</string>
   <string name="morphe_dearrow_account_thumbnails_summary">I-tap dito upang tingnan ang iyong mga thumbnail</string>
   <string name="morphe_dearrow_account_thumbnails">Nagsumite ka na ng &lt;b&gt;%s&lt;/b&gt; na mga thumbnail</string>
   <string name="morphe_dearrow_account_titles_summary">I-tap dito upang tingnan ang iyong mga titulo</string>
   <string name="morphe_dearrow_account_titles">Nagsumite ka na ng &lt;b&gt;%s&lt;/b&gt; na mga titulo</string>
   <string name="morphe_dearrow_account_username_change">I-tap dito upang baguhin ang iyong username. Ang username ay katulad din ng sa SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Gawing anonymous ang paggamit ng DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Kasama sa mga request ang iba pang mga video, kaya hindi malalaman ng server ng DeArrow kung aling video ang iyong pinapanood. Maaaring mas mabagal mag-load ang mga pamagat at thumbnail</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"Private na ang DeArrow. Hindi ito gumagamit ng tracking, cookies o mga account para kumuha ng mga pamagat at thumbnail.
+
+Kapag naka-on ang setting na ito, humihiling din ang bawat request ng marami pang ibang mga video, kaya ang request mismo ay hindi nagsasabi kung aling video ang iyong pinapanood.
+
+Ang bawat tugon ay may mas maraming data, kaya maaaring mas mabagal mag-load ang mga pamagat at thumbnail."</string>
   <string name="morphe_dearrow_api_url_title">Endpoint ng API</string>
   <string name="morphe_dearrow_api_url_summary">Ang URL ng DeArrow thumbnail cache endpoint</string>
   <string name="morphe_dearrow_casual_mode_title">Kaswal na mode</string>
@@ -2068,6 +2075,9 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_daily_video_limit_max_summary">Maximum na bilang ng mga unique na video na panonoorin bawat araw bago itago ang mga feed. Awtomatikong nag-re-reset sa hatinggabi</string>
   <string name="morphe_daily_video_limit_reached_message">Naabot na ang daily video limit (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext logging</string>
+  <string name="morphe_debug_render_next_summary">I-log ang mga view, text at imahe na iginuguhit ng RenderNext para sa bawat layout component. Makakatulong ito upang mahanap ang mga panloob na bahagi ng mga component na hindi ipinapakita ng Litho logging</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"I-log ang mga text na iginuguhit sa screen, na maaaring maglaman ng data ng user gaya ng pangalan ng iyong channel at mga comment"</string>
   <string name="morphe_debug_save_push_notifications_title">I-save ang mga push notification</string>
   <string name="morphe_debug_save_push_notifications_summary">Isinasave ang mga natanggap na push notification sa isang file sa app data. Maaaring maglaman ang file ng pribadong impormasyon, gaya ng mga text ng notification at mga pangalan ng channel</string>
   <string name="morphe_debug_saved_push_notifications_title">I-export ang mga na-save na push notification</string>
@@ -2573,9 +2583,6 @@ Humihinto ang automatic recording sa incognito, kapag hindi available ang identi
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s bawat 100 oras ng video</string>
   <string name="morphe_vot_enabled_summary">Nagpapakita ng overlay button sa video player. I-tap para i-toggle ang pagsasalin, pindutin nang matagal para sa mabilisang settings</string>
-  <string name="morphe_vot_export_api_key_warning">"Mayroong API key ng OpenRouter sa iyong mga setting.
-
-Hindi dapat ibahagi ang iyong API key. Sinumang may access dito ay maaaring gumamit ng iyong mga kredito ng OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Hindi magagamit ang pagsasalin</string>
   <string name="morphe_vot_http_error_message">"Ang serbisyo ng pagsasalin ay nagbalik ng HTTP error %s. Malamang na nalimitahan ang iyong IP address sa loob ng hanggang 24 na oras.
 

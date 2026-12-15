@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">隐藏顶赞和踩按钮</string>
   <string name="morphe_hide_post_vote_count_title">隐藏投票数</string>
   <string name="morphe_hide_post_vote_count_summary">隐藏帖子和评论的赞成票与反对票按钮之间的分数</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">禁用滑动删除通知</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">防止向左滑动时意外删除。仍可通过“更多”菜单删除通知</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">禁用帖子详情滑动</string>
   <string name="morphe_disable_post_detail_swipe_summary">在帖子中向侧面滑动不再打开下一个或上一个帖子</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">禁用主页动态自动刷新</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">一段时间后返回应用时，不再重新加载主页动态并将其移至顶部。下拉刷新仍然有效</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">将聊天以气泡形式打开</string>
+  <string name="morphe_chat_bubbles_summary">在“收件箱” $\rightarrow$ “聊天”中长按某个聊天，然后点击“以气泡形式打开”，即可将其保留在其他应用之上的悬浮窗中。首次操作时，请在打开的 Android 页面中选择“所有对话都可以气泡化”</string>
+  <string name="morphe_chat_bubbles_action">以气泡形式打开</string>
+  <string name="morphe_chat_bubbles_allow">选择“所有对话都可以气泡化”，然后再次点击“以气泡形式打开”</string>
+  <string name="morphe_chat_bubbles_notifications">请开启 Reddit 通知以使用聊天气泡</string>
+  <string name="morphe_chat_bubbles_failed">无法将此聊天以气泡形式打开</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit 聊天</string>
+  <string name="morphe_chat_bubbles_channel">聊天气泡</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">记住已折叠的评论</string>
   <string name="morphe_remember_collapsed_comments_summary">你折叠的评论在重新打开帖子时保持折叠状态</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">下载</string>
   <string name="morphe_media_section_video_title">视频</string>
   <string name="morphe_misc_screen_summary">导入/导出、语言、链接、分享、隐私和调试</string>
+  <string name="morphe_misc_section_inbox_title">收件箱</string>
   <string name="morphe_misc_section_links_title">链接</string>
   <string name="morphe_misc_section_privacy_title">隐私</string>
   <string name="morphe_misc_section_sharing_title">分享</string>
+  <string name="morphe_misc_section_chat_title">聊天</string>
   <string name="morphe_navigation_screen_title">导航</string>
   <string name="morphe_navigation_screen_summary">导航栏、顶部栏和侧边栏</string>
   <string name="morphe_navigation_bar_category_behavior">行为</string>

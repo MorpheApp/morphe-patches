@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Skrije gumba za glasovanje navzgor in navzdol</string>
   <string name="morphe_hide_post_vote_count_title">Skrij število glasov</string>
   <string name="morphe_hide_post_vote_count_summary">Skrije rezultat med gumboma za glasovanje za in proti pri objavah in komentarjih</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Onemogoči drsenje za brisanje obvestil</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Prepreči nenamerno brisanje pri drsenju vlevo. Obvestila lahko še vedno izbrišete v meniju Več</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Onemogoči drsenje podrobnosti objave</string>
   <string name="morphe_disable_post_detail_swipe_summary">Stransko drsenje v objavi ne odpira več naslednje ali prejšnje objave</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Onemogoči samodejno osvežitev glavnega feeda</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Povratek v aplikacijo po nekaj časih ne bo več ponovno nalagal glavnega feeda in ga premikal na vrh. Povleka za osvežitev še vedno deluje</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Odpri klepete kot mehurčke</string>
+  <string name="morphe_chat_bubbles_summary">Dolgo pritisnite klepet v Prejemniku $\rightarrow$ Klepeti in tapnite Odpri kot mehurček, da ga obdržite v plavajočem oknu nad drugimi aplikacijami. Prvič izberite Vsi pogovori lahko imajo mehurčke na strani Androida, ki se odpre</string>
+  <string name="morphe_chat_bubbles_action">Odpri kot mehurček</string>
+  <string name="morphe_chat_bubbles_allow">Izberite Vsi pogovori lahko imajo mehurčke, nato ponovno tapnite Odpri kot mehurček</string>
+  <string name="morphe_chat_bubbles_notifications">Vklopite obvestila Reddita, da uporabite klepetne mehurčke</string>
+  <string name="morphe_chat_bubbles_failed">Tega klepeta ni bilo mogoče odpreti kot mehurčka</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit klepet</string>
+  <string name="morphe_chat_bubbles_channel">Klepetni mehurčki</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Zapomni si strnjene komentarje</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentarji, ki jih strnete, ostanejo strnjeni, ko znova odprete objavo</string>
@@ -696,9 +708,11 @@ Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicam
   <string name="morphe_media_section_downloads_title">Prenosi</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Uvoz/izvoz, jezik, povezave, deljenje, zasebnost in odhlabjanje</string>
+  <string name="morphe_misc_section_inbox_title">Nabiralnik</string>
   <string name="morphe_misc_section_links_title">Povezave</string>
   <string name="morphe_misc_section_privacy_title">Zasebnost</string>
   <string name="morphe_misc_section_sharing_title">Deljenje</string>
+  <string name="morphe_misc_section_chat_title">Klepet</string>
   <string name="morphe_navigation_screen_title">Navigacija</string>
   <string name="morphe_navigation_screen_summary">Navigacijska vrstica, zgornja vrstica in stranska vrstica</string>
   <string name="morphe_navigation_bar_category_behavior">Obnašanje</string>

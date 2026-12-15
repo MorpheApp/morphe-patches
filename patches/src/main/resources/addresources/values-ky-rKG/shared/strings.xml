@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Файлга экспорттоо</string>
   <string name="morphe_settings_export_file_success">Жөндөөлөр ийгиликтүү экспорттолду</string>
   <string name="morphe_settings_export_file_failed">Жөндөөлөрдү экспорттоо мүмкүн болгон жок</string>
+  <string name="morphe_settings_export_private_data_warning">"Сиздин жөндөөлөрүңүздө API ачкычы, куки же аккаунт токени сыяктуу жеке маалыматтар камтылган.
+
+Жеке маалыматтар сырсөзгө окшош, аларды эч качан бөлүшпөңүз"</string>
   <string name="morphe_settings_copy_too_large_title">Көчүрүү үчүн жөндөөлөр өтө чоң</string>
   <string name="morphe_settings_copy_too_large_message">"Сиздин жөндөөлөрүңүз айрым клавиатуралар көчүрө албагыс үчүн өтө чоң, жана жөндөөлөрдүн бир бөлүгү жоголушу мүмкүн.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">Эң чоңдорусуз көчүрүү</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Жөндөөлөр көчүрүлдү, төмөнкүлөрдү кошпогондо: %s</string>
+  <string name="morphe_auto_export_title">Автоматтык түрдө экспорттоо жөндөөлөрү</string>
+  <string name="morphe_auto_export_summary_off">Өчүк</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s жерине сакталат</string>
+  <string name="morphe_auto_export_change_folder">Папканы өзгөртүү</string>
+  <string name="morphe_auto_export_turn_off">Өчүрүү</string>
+  <string name="morphe_auto_export_existing_title">Жөндөөлөр файлы буйрукта бар</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s файлындагы жөндөөлөрдү импорттоо керекпи же файлды учурдагы жөндөөлөр менен алмаштыруу керекпи?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s файлын импорттоо мүмкүн эмес. Аны учурдагы жөндөөлөр менен алмаштыруу керекпи?</string>
+  <string name="morphe_auto_export_import">Импорттоо</string>
+  <string name="morphe_auto_export_overwrite">Үстүнө жазуу</string>
+  <string name="morphe_auto_export_write_failed">Жөндөөлөр файлын сактоого мүмкүн болгон жок</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчтар</string>
   <string name="morphe_settings_about_version">Версия</string>

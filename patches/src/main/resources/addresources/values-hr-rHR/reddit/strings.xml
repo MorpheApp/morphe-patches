@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Sakriva gumbe za pozitivno i negativno glasovanje</string>
   <string name="morphe_hide_post_vote_count_title">Sakrij broj glasova</string>
   <string name="morphe_hide_post_vote_count_summary">Sakriva rezultat između gumba za glasovanje ZA i PROTIV kod objava i komentara</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Onemogući povlačenje za brisanje obavijesti</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Sprječava slučajno brisanje pri povlačenju ulijevo. Obavijesti se i dalje mogu brisati iz izbornika Više</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Onemogući prevlačenje detalja posta</string>
   <string name="morphe_disable_post_detail_swipe_summary">Prevlačenje u stranu u postu više ne otvara sljedeći ili prethodni post</string>
@@ -596,6 +599,15 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije poni
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Onemogući automatsko osvježavanje početnog feeda</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Povratak u aplikaciju nakon nekog vremena više ne ponovno učitava početni feed i ne pomiče ga na vrh. Povlačenje za osvježavanje i dalje radi</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Otvori chatove kao mjehuriće</string>
+  <string name="morphe_chat_bubbles_summary">Dugo pritisnite chat u Inboxu → Chatovi i dodirnite Otvori kao mjehurić kako biste ga zadržali u plutajućem prozoru iznad ostalih aplikacija. Prvi put odaberite Svi razgovori mogu biti mjehurići na Android stranici koja se otvori</string>
+  <string name="morphe_chat_bubbles_action">Otvori kao mjehurić</string>
+  <string name="morphe_chat_bubbles_allow">Odaberite Svi razgovori mogu biti mjehurići, zatim ponovno dodirnite Otvori kao mjehurić</string>
+  <string name="morphe_chat_bubbles_notifications">Uključite Reddit obavijesti kako biste koristili mjehuriće za chat</string>
+  <string name="morphe_chat_bubbles_failed">Nije bilo moguće otvoriti ovaj chat kao mjehurić</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit chat</string>
+  <string name="morphe_chat_bubbles_channel">Mjehurići chata</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Zapamti sklopljene komentare</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentari koje sklopite ostaju sklopljeni kada ponovno otvorite objavu</string>
@@ -696,9 +708,11 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_media_section_downloads_title">Preuzimanja</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Uvoz/izvoz, jezik, poveznice, dijeljenje, privatnost i otklanjanje pogrešaka</string>
+  <string name="morphe_misc_section_inbox_title">Primljenik</string>
   <string name="morphe_misc_section_links_title">Poveznice</string>
   <string name="morphe_misc_section_privacy_title">Privatnost</string>
   <string name="morphe_misc_section_sharing_title">Dijeljenje</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigacija</string>
   <string name="morphe_navigation_screen_summary">Traka navigacije, gornja traka i bočna traka</string>
   <string name="morphe_navigation_bar_category_behavior">Kretanje</string>

@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ফাইলে রপ্তানি করুন</string>
   <string name="morphe_settings_export_file_success">সেটিং সফলভাবে এক্সপোর্ট করা হয়েছে</string>
   <string name="morphe_settings_export_file_failed">সেটিং এক্সপোর্ট করা যায়নি</string>
+  <string name="morphe_settings_export_private_data_warning">"আপনার সেটিংসে API কী, কুকি বা অ্যাকাউন্ট টোকেনের মতো ব্যক্তিগত ডেটা রয়েছে।
+
+ব্যক্তিগত ডেটা পাসওয়ার্ডের মতো, এবং এটি কখনোই শেয়ার করা উচিত নয়"</string>
   <string name="morphe_settings_copy_too_large_title">কপি করার জন্য সেটিংস অনেক বড়</string>
   <string name="morphe_settings_copy_too_large_message">"আপনার সেটিংস কিছু কিবোর্ডের জন্য কপি করার জন্য অনেক বড়, এবং সেটিংসের কিছু অংশ হারিয়ে যেতে পারে।
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">সবচেয়ে বড়গুলি বাদ দিয়ে কপি করুন</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">সেটিংস কপি করা হয়েছে, যা বাদ দেওয়া হয়েছে: %s</string>
+  <string name="morphe_auto_export_title">অটো-রপ্তানি সেটিংস</string>
+  <string name="morphe_auto_export_summary_off">বন্ধ</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s-এ সেভ করা হয়</string>
+  <string name="morphe_auto_export_change_folder">ফোল্ডার পরিবর্তন করুন</string>
+  <string name="morphe_auto_export_turn_off">বন্ধ করুন</string>
+  <string name="morphe_auto_export_existing_title">একটি সেটিংস ফাইল ইতিমধ্যে সেখানে আছে</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s-এ সেটিংস ইম্পোর্ট করবেন, নাকি বর্তমান সেটিংস দিয়ে ফাইলটি প্রতিস্থাপন করবেন?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s ফাইলটি ইম্পোর্ট করা যাচ্ছে না। বর্তমান সেটিংস দিয়ে এটি প্রতিস্থাপন করবেন?</string>
+  <string name="morphe_auto_export_import">আমদানি করুন</string>
+  <string name="morphe_auto_export_overwrite">ওভাররাইট করুন</string>
+  <string name="morphe_auto_export_write_failed">সেটিংস ফাইলটি সেভ করা যায়নি</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">প্যাচগুলি</string>
   <string name="morphe_settings_about_version">সংস্করণ</string>

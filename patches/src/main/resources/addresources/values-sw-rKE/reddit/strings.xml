@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Huficha vitufe vya Kupigia kura juu na Kupigia kura chini</string>
   <string name="morphe_hide_post_vote_count_title">Ficha idadi ya kura</string>
   <string name="morphe_hide_post_vote_count_summary">Huficha alama kati ya vitufe vya Kura ya Juu na Kura ya Chini ya machapisho na maoni</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Zima utelezi wa kufuta arifa</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Huzuia ufutaji wa bahati mbaya wakati wa kuteleza kushoto. Arifa bado zinaweza kufutwa kutoka kwenye menyu ya Zaidi</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Zima kutelezesha maelezo ya chapisho</string>
   <string name="morphe_disable_post_detail_swipe_summary">Kutelezesha pembeni katika chapisho hakufungui tena chapisho linalofuata au lililotangulia</string>
@@ -596,6 +599,15 @@ Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunak
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Zima upya-refresh wa kiotoma wa feed ya nyumbani</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Kurudi kwenye programu baada ya muda mrefu haitapakia tena feed ya nyumbani na kuihamisha juu. Kuvuta ili kupata upya bado inafanya kazi</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Fungua soga kama mapovu</string>
+  <string name="morphe_chat_bubbles_summary">Bonyeza na ushikilie soga katika Sanduku la Barua → Soga na uguse Fungua kama povu ili kuweka katika dirisha linaloelea juu ya programu zingine. Mara ya kwanza, chagua Mazungumzo yote yanaweza kuwa mapovu katika ukurasa wa Android utakaofunguka</string>
+  <string name="morphe_chat_bubbles_action">Fungua kama povu</string>
+  <string name="morphe_chat_bubbles_allow">Chagua Mazungumzo yote yanaweza kuwa mapovu, kisha uguse Fungua kama povu tena</string>
+  <string name="morphe_chat_bubbles_notifications">Washa arifa za Reddit ili kutumia mapovu ya soga</string>
+  <string name="morphe_chat_bubbles_failed">Hakuweza kufungua soga hii kama puto</string>
+  <string name="morphe_chat_bubbles_conversation_title">Soga ya Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Maputo ya soga</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Kumbuka maoni yaliyofupishwa</string>
   <string name="morphe_remember_collapsed_comments_summary">Maoni unayofupisha yanabaki yakiwa yamefupishwa unapofungua tena chapisho</string>
@@ -696,9 +708,11 @@ Ili kutumia toleo la zamani, lazima &lt;b&gt;uondoe&lt;/b&gt; Reddit na kisha us
   <string name="morphe_media_section_downloads_title">Pakua</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Uingizaji/uhamishaji, lugha, viungo, ushiriki, faragha na udhibiti wa hitilafu</string>
+  <string name="morphe_misc_section_inbox_title">Sanduku la kupokelea</string>
   <string name="morphe_misc_section_links_title">Viungo</string>
   <string name="morphe_misc_section_privacy_title">Faragha</string>
   <string name="morphe_misc_section_sharing_title">Ushiriki</string>
+  <string name="morphe_misc_section_chat_title">Soga</string>
   <string name="morphe_navigation_screen_title">Urambazaji</string>
   <string name="morphe_navigation_screen_summary">Upau wa urambazaji, upau wa juu na upau wa pembeni</string>
   <string name="morphe_navigation_bar_category_behavior">Tabia</string>

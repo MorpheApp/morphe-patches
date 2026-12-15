@@ -997,15 +997,22 @@ Second \"item\" text"</string>
   <string name="morphe_fix_transcript_title">Выправіць транскрыпцыю</string>
   <string name="morphe_fix_transcript_summary">Выпраўляе памылку праверкі папярэдніх умоў, якая можа перашкодзіць загрузцы тэксту відэа</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow замяняе клікбэйтныя загалоўкі і мініятуры на краўдсорсінгавыя, якія з'яўляюцца больш дакладнымі і менш сенсацыйнымі. Загалоўкі пішуцца і галасуюцца супольнасцю, а мініятуры ўяўляюць сабой кадры з відэа
+  <string name="morphe_dearrow_about_summary">"DeArrow замяняе клікбэйтныя загалоўкі і мініятураў на створаныя супольнасцю, якія больш дакладныя і менш сенсацыйныя. Загалоўкі пішуць і галосуюць за іх удзельнікі супольнасці, а мініятураў — гэта кадры, узятыя з відэа
 
-Відэа запытываюцца па кароткім прэфіксе хешаванага ID відэа, таму сервер не можа дакладна вызначыць, якое відэа вы праглядаеце. Калі для відэа няма мініятуры DeArrow, паказваецца арыгінальная мініятура або статычны кадр"</string>
+Калі ў відэа няма мініятуры DeArrow, паказваецца арыгінальная або стоп-кадр"</string>
   <string name="morphe_dearrow_account_connection_failure">Даныя ўліковага запісу часова недаступныя</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Націсніце тут, каб паглядзець вашы міняцюры</string>
   <string name="morphe_dearrow_account_thumbnails">Вы падалі &lt;b&gt;%s&lt;/b&gt; міняцюр</string>
   <string name="morphe_dearrow_account_titles_summary">Націсніце тут, каб паглядзець вашы загалоўкі</string>
   <string name="morphe_dearrow_account_titles">Вы падалі &lt;b&gt;%s&lt;/b&gt; загалоўкаў</string>
   <string name="morphe_dearrow_account_username_change">Націсніце тут, каб змяніць імя карыстальніка. Імя карыстальніка такое ж, як у SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Ананімізаваць выкарыстанне DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Запыты ўключаюць іншыя відэа, таму сервер DeArrow не можа ведаць, якое відэа вы глядзіце. Загалоўкі і мініятуры могуць загружацца павольней</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow ужо з'яўляецца прыватным. Ён не выкарыстоўвае адсочванне, файлы cookies або ўліхоўкі для атрымання загалоўкаў і мініятур.
+
+Пры ўключаніі гэтай налады кожны запыт таксама запытвае многа іншых відэа, таму сам запыт не раскрывае, якое відэа вы глядзіце.
+
+Пасля гэтага кожны адказ утрымлівае больш даных, таму загалоўкі і мініятуры могуць загружацца павольней."</string>
   <string name="morphe_dearrow_api_url_title">Канцавая кропка API</string>
   <string name="morphe_dearrow_api_url_summary">URL-адрас эндпоінта кэша мініятур DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Нефармальны рэжым</string>
@@ -2068,6 +2075,9 @@ Second \"item\" text"</string>
   <string name="morphe_daily_video_limit_max_summary">Максімальная колькасць унікальных відэа для прагляду ў дзень перад схаваннем стужак. Скідаецца аўтаматычна ў паўноч</string>
   <string name="morphe_daily_video_limit_reached_message">Дзённы ліміт відэа вычарпаны (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Лагаванне RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Запіс у лаг праглядаў, тэкстаў і выяваў, якія RenderNext малюе для кожнага кампанента макета. Гэта можа дапамагчы знайсці ўнутраныя часткі кампанентаў, якія не паказваюцца ў лагаванні Litho</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Запіс у лаг тэкстаў, намаляваных на экране, што можа ўключаць карыстальніцкія даныя, такія як назва вашага канала і каментарыі"</string>
   <string name="morphe_debug_save_push_notifications_title">Захаваць push-апавешчэнні</string>
   <string name="morphe_debug_save_push_notifications_summary">Захаваць атрыманыя push-апавешчэнні ў файл у даных праграмы. Файл можа ўключаць прыватную інфармацыю, такую як тэксты апавешчэнняў і назвы каналаў</string>
   <string name="morphe_debug_saved_push_notifications_title">Экспартаваць захаваныя push-апавешчэнні</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s за 100 відэагадзін</string>
   <string name="morphe_vot_enabled_summary">Паказвае кнопку паверх відэаплеяра. Націсніце, каб уключыць/выключыць пераклад, або націсніце і ўтрымайце для хуткага доступу да налад</string>
-  <string name="morphe_vot_export_api_key_warning">"Вашы налады ўтрымліваюць API-ключ OpenRouter.
-
-Ваш API-ключ ніколі не павінен перадавацца іншым. Любы, хто мае даступ да яго, можа выкарыстаць вашы крэдыты OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Пераклад недаступны</string>
   <string name="morphe_vot_http_error_message">"Служба перакладу вернула памылку HTTP %s. Ваша IP-адрас, верагодна, быў абмежаваны па колькасці запытаў на тэрмін да 24 гадзін.
 

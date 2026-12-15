@@ -92,6 +92,9 @@ Pentru a traduce limbi noi sau pentru a îmbunătăți traducerile existente, vi
   <string name="morphe_settings_export_file">Exportare în fișier</string>
   <string name="morphe_settings_export_file_success">Setările exportate cu succes</string>
   <string name="morphe_settings_export_file_failed">Eșec la exportarea setărilor</string>
+  <string name="morphe_settings_export_private_data_warning">"Setările tale conțin date private, cum ar fi o cheie API, un cookie sau un token de cont.
+
+Datele private sunt ca o parolă și nu ar trebui niciodată partajate"</string>
   <string name="morphe_settings_copy_too_large_title">Setările sunt prea mari pentru a fi copiate</string>
   <string name="morphe_settings_copy_too_large_message">"Setările tale sunt prea mari pentru a fi copiate de unele tastaturi, iar o parte din setări ar putea fi pierdute.
 
@@ -99,6 +102,20 @@ Exportă setările într-un fișier pentru a le salva pe toate sau copiază făr
   <string name="morphe_settings_copy_without_large">Copiază fără cele mai mari</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Setările au fost copiate, cu excepția: %s</string>
+  <string name="morphe_auto_export_title">Setări auto-export</string>
+  <string name="morphe_auto_export_summary_off">Oprit</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Salvează în %s</string>
+  <string name="morphe_auto_export_change_folder">Schimbați folderul</string>
+  <string name="morphe_auto_export_turn_off">Dezactivați</string>
+  <string name="morphe_auto_export_existing_title">Există deja un fișier de setări</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importați setările din %s sau înlocuiți fișierul cu setările actuale?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Fișierul %s nu poate fi importat. Îl înlocuiți cu setările actuale?</string>
+  <string name="morphe_auto_export_import">Importă</string>
+  <string name="morphe_auto_export_overwrite">Suprascrie</string>
+  <string name="morphe_auto_export_write_failed">Nu s-a putut salva fișierul de setări</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patch-uri</string>
   <string name="morphe_settings_about_version">Versiune</string>

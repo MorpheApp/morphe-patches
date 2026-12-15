@@ -997,15 +997,22 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_fix_transcript_title">Ուղղել տառադարձումը</string>
   <string name="morphe_fix_transcript_summary">Լուծում է նախնական պայմանի ստուգման սխալը, որը կարող է խոչընդոտել տեքստի բեռնմանը</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow-ն փոխարինում է կլիկբեյթ վերնագրերը և նկարները համայնքի կողմից ստեղծված այնպիսիներով, որոնք ավելի ճշգրիտ են և պակաս զգայական: Վերնագրերը գրվում և քվեարկվում են համայնքի կողմից, իսկ նկարները կադրեր են տեսանյութից
+  <string name="morphe_dearrow_about_summary">"DeArrow-ը փոխարինում է կլիկբեյթ վերնագրերը և նկարները համայնքային այնպիսինмиով, որոնք ավելի ճշգրիտ են և պակաս սենսացիոն: Վերնագրերը գրվում և քվեարկվում են համայնքի կողմից, իսկ նկարները տեսանյութից վերցված կադրերն են
 
-Տեսանյութերը հայցվում են հեշավորված տեսանյութի ID-ի կարճ նախդիրով, ուստի սերվերը չի կարող հստակ ասել, թե որ տեսանյութն եք դուք դիտում: Եթե տեսանյութը չունի DeArrow նկար, ցուցադրվում է բնօրինակը կամ կադրի լուսանկարը"</string>
+Եթե տեսանյութը չունի DeArrow նկար, ցուցադրվում է բնօրինակը կամ կադրի պատկերը"</string>
   <string name="morphe_dearrow_account_connection_failure">Հաշվի մանրամասները ժամանակավորապես հասանելի չեն</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Հպրեք այստեղ՝ ձեր նկարակները տեսնելու համար</string>
   <string name="morphe_dearrow_account_thumbnails">Դուք ներկայացրել եք &lt;b&gt;%s&lt;/b&gt; նկարակներ</string>
   <string name="morphe_dearrow_account_titles_summary">Հպրեք այստեղ՝ ձեր վերնագրերը տեսնելու համար</string>
   <string name="morphe_dearrow_account_titles">Դուք ներկայացրել եք &lt;b&gt;%s&lt;/b&gt; վերնագրեր</string>
   <string name="morphe_dearrow_account_username_change">Հպրեք այստեղ՝ օգտանունը փոխելու համար: Օգտանունը նույնն է, ինչ SponsorBlock-ում</string>
+  <string name="morphe_dearrow_anonymize_title">Անանունացնել DeArrow-ի օգտագործումը</string>
+  <string name="morphe_dearrow_anonymize_summary">Հարցումները ներառում են նաև այլ տեսանյութեր, ուստի DeArrow սերվերը չի կարող իմանալ, թե որ տեսանյութն եք դուք դիտում: Վերնագրերը և նկարները կարող են բեռնվել ավելի դանդաղ</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow-ն արդեն իսկ գաղտնի է: Այն չի օգտագործում հետևում, քուքիներ կամ հաշիվներ՝ վերնագրերն ու նկարները ստանալու համար:
+
+Այս կարգավորումը միացված լինելիս յուրաքանչյուր հարցում նաև տվյալներ է խնդրում բազմ sayıda այլ տեսանյութերի համար, ուստի հարցումն ինքնին չի բացահայտում, թե որ տեսանյութն եք դուք դիտում:
+
+Այնուամենայնիվ, յուրաքանչյուր պատասխան պարունակում է ավելի շատ տվյալներ, ուստի վերնագրերն ու նկարները կարող են բեռնվել ավելի դանդաղ:"</string>
   <string name="morphe_dearrow_api_url_title">API վերջնակետ</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow-ի նկարների քեշի վերջնակետի URL-ը</string>
   <string name="morphe_dearrow_casual_mode_title">Casual ռեժիմ</string>
@@ -2068,6 +2075,9 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_daily_video_limit_max_summary">Օրական դիտվող եզակի տեսանյութերի առավելագույն քանակը, նախքան ленտաները թաքցնելը: Ավտոմատ կերպով վերակայացվում է կեսգիշերին</string>
   <string name="morphe_daily_video_limit_reached_message">Տեսանյութերի օրական սահմանաչափը սպառված է (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext լոգավորում</string>
+  <string name="morphe_debug_render_next_summary">Լոգավորում է տեսարանները, տեքստերը և պատկերները, որոնք RenderNext-ը նկարում է յուրաքանչյուր դասավորության բաղադրիչի համար: Սա կարող է օգնել գտնել բաղադրիչների ներքին մասերը, որոնք Litho լոգավորումը չի ցույց տալիս</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Լոգավորում է էկրանին նկարված տեքստերը, որոնք կարող են ներառել օգտատիրոջ տվյալներ, ինչպիսիք են ձեր ալիքի անվանումը և մեկնաբանությունները"</string>
   <string name="morphe_debug_save_push_notifications_title">Պահպանել push ծանուցումները</string>
   <string name="morphe_debug_save_push_notifications_summary">Պահպանում է ստացված push ծանուցումները հավելվածի տվյալների ֆայլում: Ֆայլը կարող է ներառել գաղտնի տեղեկություններ, ինչպիսիք են ծանուցումների տեքստերը և ալիքների անվանումները</string>
   <string name="morphe_debug_saved_push_notifications_title">Արտահանել պահպանված push ծանուցումները</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s յուրաքանչյուր 100 տեսանյութի ժամի համար</string>
   <string name="morphe_vot_enabled_summary">Ցույց է տալիս վերադրվող կոճակ տեսանյութի նվագարկիչում: Հպեք՝ թարգմանությունը միացնելու/անջատելու համար, սեղմեք և պահեք՝ արագ կարգավորումների համար</string>
-  <string name="morphe_vot_export_api_key_warning">"Ձեր կարգավորումները պարունակում են OpenRouter API բանալի:
-
-Ձեր API բանալին երբեք չպետք է փոխանցվի ուրիշներին: Ով էլ որ հասանելիություն ունենա դրան, կարող է օգտագործել ձեր OpenRouter կրեդիտները"</string>
   <string name="morphe_vot_http_error_title">Թարգմանությունը հասանելի չէ</string>
   <string name="morphe_vot_http_error_message">"Թարգմանության ծառայությունը վերադարձրել է HTTP %s սխալը: Հավանաբար ձեր IP հասցեն սահմանափակվել է մինչև 24 ժամով:
 

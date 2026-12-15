@@ -999,13 +999,20 @@ Tekstityksen on oltava saatavilla. SRT ja WebVTT käyttävät saatavilla olevia 
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow korvaa klikkiotsikot ja pikkukuvat joukkoistetuilla vaihtoehdoilla, jotka ovat täsmällisempiä ja vähemmän sensaatiohakuisia. Otsikot kirjoitetaan ja äänestetään yhteisön toimesta, ja pikkukuvat ovat kehyksiä, jotka on otettu videosta
 
-Videoita pyydetään lyhyellä etuliitteellä hajautetusta video-ID:stä, joten palvelin ei voi tarkkaan tietää, mitä videota katsot. Jos videolla ei ole DeArrow-pikkukuvaa, alkuperäinen tai tilannekuva näytetään."</string>
+Jos videolla ei ole DeArrow-pikkukuvaa, alkuperäinen tai tilannekuva näytetään"</string>
   <string name="morphe_dearrow_account_connection_failure">Tilin tiedot eivät ole tilapäisesti käytettävissä</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Napauta tästä nähdäksesi pikkukuvasi</string>
   <string name="morphe_dearrow_account_thumbnails">Olet lähettänyt &lt;b&gt;%s&lt;/b&gt; pikkukuvaa</string>
   <string name="morphe_dearrow_account_titles_summary">Napauta tästä nähdäksesi otsikkosi</string>
   <string name="morphe_dearrow_account_titles">Olet lähettänyt &lt;b&gt;%s&lt;/b&gt; otsikkoa</string>
   <string name="morphe_dearrow_account_username_change">Napauta tästä vaihtaaksesi käyttäjänimesi. Käyttäjänimi on sama kuin SponsorBlockissa</string>
+  <string name="morphe_dearrow_anonymize_title">Anonymisoi DeArrow-käyttö</string>
+  <string name="morphe_dearrow_anonymize_summary">Pyynnöt sisältävät myös muita videoita, joten DeArrow-palvelin ei tiedä, mitä videota katsot. Otsikot ja pikkukuvat saattavat latautua hitaammin</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow on jo valmiiksi yksityinen. Se ei käytä seurantaa, evästeitä tai tilejä otsikoiden ja pikkukuvien hakemiseen.
+
+Kun tämä asetus on päällä, jokainen pyyntö kysyy myös monia muita videoita, jolloin itse pyyntö ei paljasta, mitä videota katsot.
+
+Jokainen vastaus sisältää tällöin enemmän tietoa, joten otsikot ja pikkukuvat saattavat latautua hitaammin."</string>
   <string name="morphe_dearrow_api_url_title">API-päätepiste</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow-pikkukuvien välimuistipäätepisteen URL-osoite</string>
   <string name="morphe_dearrow_casual_mode_title">Rento tila</string>
@@ -2068,6 +2075,9 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_daily_video_limit_max_summary">Enimmäismäärä uniikkeja videoita, jotka voi katsoa päivässä ennen syötteiden piilottamista. Nollautuu automaattisesti keskiyöllä</string>
   <string name="morphe_daily_video_limit_reached_message">Päivittäinen videorajoitus saavutettu (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext-lokitus</string>
+  <string name="morphe_debug_render_next_summary">Kirjaa näkymät, tekstit ja kuvat, jotka RenderNext piirtää kullekin asettelukomponentille. Tämä voi auttaa löytämään komponenttien sisäisiä osia, joita Litho-lokitus ei näytä</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Kirjaa näytölle piirrettävät tekstit, jotka voivat sisältää käyttäjätietoja, kuten kanavasi nimen ja kommentteja"</string>
   <string name="morphe_debug_save_push_notifications_title">Tallenna push-ilmoitukset</string>
   <string name="morphe_debug_save_push_notifications_summary">Tallentaa vastaanotetut push-ilmoitukset tiedostoon sovelluksen tietoihin. Tiedosto voi sisältää yksityisiä tietoja, kuten ilmoitustekstejä ja kanavien nimiä</string>
   <string name="morphe_debug_saved_push_notifications_title">Vie tallennetut push-ilmoitukset</string>
@@ -2573,9 +2583,6 @@ Automaattinen tallennus pysäytetään Incognito-tilassa, kun tilin tunnistetta 
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s per 100 videotuntia</string>
   <string name="morphe_vot_enabled_summary">Näyttää päällekkäispainikkeen videosoittimessa. Napauta kytkeäksesi käännöksen päälle tai pois. Napauta ja pidä painettuna avataksesi pika-asetukset.</string>
-  <string name="morphe_vot_export_api_key_warning">"Asetuksissasi on OpenRouter API -avain.
-
-API-avaintasi ei saa koskaan jakaa. Kuka tahansa, jolla on pääsy siihen, voi käyttää OpenRouter-saldoasi."</string>
   <string name="morphe_vot_http_error_title">Käännöstä ei ole saatavilla</string>
   <string name="morphe_vot_http_error_message">"Käännöspalvelu palautti HTTP-virheen %s. IP-osoitteesi on todennäköisesti rajoitettu enintään 24 tunniksi.
 

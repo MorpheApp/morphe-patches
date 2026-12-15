@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">ເຊື່ອງປຸ່ມ Upvote ແລະ Downvote</string>
   <string name="morphe_hide_post_vote_count_title">ເຊື່ອງຈຳນວນການໂຫວດ</string>
   <string name="morphe_hide_post_vote_count_summary">ເຊື່ອງຄະແນນລະຫວ່າງປຸ່ມ Upvote ແລະ Downvote ຂອງໂພສ ແລະ ຄຳຄິດເຫັນ</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">ປິດການໃຊ້ງານການປັດເພື່ອລຶບການແຈ້ງເຕືອນ</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">ປ້ອງກັນການລຶບໂດຍບັງເອີນໃນເວລາປັດໄປທາງຊ້າຍ. ການແຈ້ງເຕືອນຍັງສາມາດລຶບໄດ້ຈາກເມນູ ຕື່ມອີກ</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">ປິດການປັດລາຍລະອຽດຂອງໂພສ</string>
   <string name="morphe_disable_post_detail_swipe_summary">ການປັດໄປທາງຂ້າງໃນໂພສຈະບໍ່ເປີດໂພສຖັດໄປ ຫຼື ໂພສກ່ອນໜ້ານີ້ອີກຕໍ່ໄປ</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">ປິດການຣີເຟຣຊ ຟີດ ໜ້າຫຼັກ ໂດຍອັດຕະໂນມັດ</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">ການກັບຄືນມາທີ່ແອັບຫຼັງຈາກຜ່ານໄປໄລຍະໜຶ່ງ ຈະບໍ່ໂຫຼດ ຟີດ ໜ້າຫຼັກ ໃໝ່ ແລະ ເຄື່ອນຍ້າຍໄປທາງເທິງອີກຕໍ່ໄປ. ການດຶງລົງເພື່ອຣີເຟຣຊຍັງຄົງໃຊ້ງານໄດ້</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">ເປີດການແຊັດເປັນຟອງສບู่</string>
+  <string name="morphe_chat_bubbles_summary">ກົດແຊັດຄ້າງໄວ້ໃນ Inbox → Chats ແລະ ແຕະ ເປີດເປັນຟອງສບู่ ເພື່ອໃຫ້ມັນຢູ່ໃນໜ້າຕ່າງລອຍເທິງແອັບອື່ນໆ. ໃນຄັ້ງທຳອິດ, ໃຫ້ເລືອກ All conversations can bubble ໃນໜ້າ Android ທີ່ເປີດຂຶ້ນມາ</string>
+  <string name="morphe_chat_bubbles_action">ເປີດເປັນຟອງສບู่</string>
+  <string name="morphe_chat_bubbles_allow">ເລືອກ All conversations can bubble, ຈາກນັ້ນແຕະ ເປີດເປັນຟອງສບู่ ອີກຄັ້ງ</string>
+  <string name="morphe_chat_bubbles_notifications">ເປີດການແຈ້ງເຕືອນ Reddit ເພື່ອໃຊ້ຟອງສບู่ການແຊັດ</string>
+  <string name="morphe_chat_bubbles_failed">ບໍ່ສາມາດເປີດການສົນທະນານີ້ເປັນຟອງສບู่ໄດ້</string>
+  <string name="morphe_chat_bubbles_conversation_title">ການສົນທະນາ Reddit</string>
+  <string name="morphe_chat_bubbles_channel">ຟອງສບู่ການສົນທະນາ</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">ຈື່ຈຳຄຳຄິດເຫັນທີ່ຖືກຍຸບ</string>
   <string name="morphe_remember_collapsed_comments_summary">ຄຳຄິດເຫັນທີ່ທ່ານຍຸບຈະຍັງຄົງຖືກຍຸບຢູ່ ເມື່ອທ່ານເປີດໂພສຄືນໃໝ່</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">ການດາວໂຫຼດ</string>
   <string name="morphe_media_section_video_title">ວິດີໂອ</string>
   <string name="morphe_misc_screen_summary">ນຳເຂົ້າ/ສົ່ງອອກ, ພາສາ, ລິ້ງ, ການແບ່ງປັນ, ຄວາມເປັນສ່ວນຕົວ ແລະ ການກວດສອບຂໍ້ຜິດພາດ</string>
+  <string name="morphe_misc_section_inbox_title">ກ່ອງຂໍ້ຄວາມເຂົ້າ</string>
   <string name="morphe_misc_section_links_title">ລິ້ງ</string>
   <string name="morphe_misc_section_privacy_title">ຄວາມເປັນສ່ວນຕົວ</string>
   <string name="morphe_misc_section_sharing_title">ການແບ່ງປັນ</string>
+  <string name="morphe_misc_section_chat_title">ການສົນທະນາ</string>
   <string name="morphe_navigation_screen_title">ການນຳທາງ</string>
   <string name="morphe_navigation_screen_summary">ແຖບນຳທາງ, ແຖບດ້ານເທິງ ແລະ ແຖບດ້ານຂ້າງ</string>
   <string name="morphe_navigation_bar_category_behavior">ພຶດຕິກຳ</string>

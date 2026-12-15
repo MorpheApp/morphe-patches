@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ექსპორტი ფაილში</string>
   <string name="morphe_settings_export_file_success">პარამეტრები წარმატებით იქნა ექსპორტირებული</string>
   <string name="morphe_settings_export_file_failed">პარამეტრების ექსპორტი ვერ მოხერხდა</string>
+  <string name="morphe_settings_export_private_data_warning">"თქვენი პარამეტრები შეიცავს კონფიდენციალურ მონაცემებს, როგორიცაა API გასაღები, ქუქი ან ანგარიშის ტოკენი.
+
+კონფიდენციალური მონაცემები ჰგავს პაროლს და მათი გაზიარება არასოდესაა დასაშვები"</string>
   <string name="morphe_settings_copy_too_large_title">პარამეტრები ძალიან დიდია კოპირებისთვის</string>
   <string name="morphe_settings_copy_too_large_message">"თქვენი პარამეტრები ძალიან დიდია ზოგიერთი კლავიატურისთვის, რის გამოც ზოგიერთი მათგანი შესაძლოა დაიკარგოს.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">კოპირება ყველაზე დიდების გარეშე</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">პარამეტრები დაკოპირდა, გარდა: %s</string>
+  <string name="morphe_auto_export_title">ავტო-ექსპორტის პარამეტრები</string>
+  <string name="morphe_auto_export_summary_off">გამორთულია</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">ინახება %s-ში</string>
+  <string name="morphe_auto_export_change_folder">საფოლდერის შეცვლა</string>
+  <string name="morphe_auto_export_turn_off">გამორთვა</string>
+  <string name="morphe_auto_export_existing_title">პარამეტრების ფაილი უკვე არსებობს</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">ჩატვირთოთ პარამეტრები %s-დან, თუ ჩავანაცვლოთ ფაილი მიმდინარე პარამეტრებით?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">ფაილის %s ჩატვირთვა შეუძლებელია. ჩავანაცვლოთ იგი მიმდინარე პარამეტრებით?</string>
+  <string name="morphe_auto_export_import">ჩატვირთვა</string>
+  <string name="morphe_auto_export_overwrite">ჩანაცვლება</string>
+  <string name="morphe_auto_export_write_failed">პარამეტრების ფაილის შენახვა ვერ მოხერხდა</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">პატჩები</string>
   <string name="morphe_settings_about_version">ვერსია</string>

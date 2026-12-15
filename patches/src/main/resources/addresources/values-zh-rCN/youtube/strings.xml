@@ -36,46 +36,46 @@ Second \"item\" text"</string>
   <!-- 'Summarize the video' should be translated using the same localized wording YouTube displays for the suggestion of the Ask panel. -->
   <string name="morphe_ask_summarize_title">总结视频</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_failed">无法为此视频打开Ask</string>
+  <string name="morphe_ask_summarize_failed">无法为此视频打开「提问」</string>
   <string name="morphe_ask_summarize_flyout_menu_title">将Ask项目添加到弹出菜单</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">在动态推送弹出菜单中添加视频摘要项目</string>
   <string name="morphe_ask_summarize_loading">正在总结视频……</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_unavailable">您的账号或所在国家/地区暂不支持Ask功能</string>
+  <string name="morphe_ask_summarize_unavailable">您的账号或所在国家/地区暂不支持「提问」功能</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">自动播放控制</string>
   <string name="morphe_autoplay_control_ai_hint">停止在一段视频结束时自动开始播放下一段视频</string>
   <string name="morphe_autoplay_control_summary">添加一个播放器按钮和一条关于下一个视频的规则。播放列表和队列将继续播放，Mix 在播放一定数量的视频后停止，推荐视频则永不播放。点击按钮切换至下一个模式，长按显示列表</string>
-  <string name="morphe_autoplay_mix_length">Mix：%s 个视频</string>
-  <string name="morphe_autoplay_mix_no_limit">Mix：无限制</string>
+  <string name="morphe_autoplay_mix_length">合辑：%s 个视频</string>
+  <string name="morphe_autoplay_mix_no_limit">合辑：无限制</string>
   <string name="morphe_autoplay_mix_stop_after_title">合辑长度</string>
-  <string name="morphe_autoplay_mix_stop_after_summary">在自动模式下，Mix 在播放此数量的视频后停止。0 = 无限制</string>
+  <string name="morphe_autoplay_mix_stop_after_summary">在自动模式下，合辑在播放此数量的视频后停止。0 = 无限制</string>
   <string name="morphe_autoplay_mode_title">自动播放模式</string>
   <string name="morphe_autoplay_mode_entry_1">自动</string>
   <string name="morphe_autoplay_mode_entry_2">单个</string>
   <string name="morphe_autoplay_mode_entry_3">关闭</string>
   <!-- interaction.cast.castingPatch -->
-  <string name="morphe_cast_screen_title">投放</string>
-  <string name="morphe_cast_screen_summary">保持投放会话连接并无广告投放</string>
-  <string name="morphe_cast_ad_free_cast_menu_title">在投放菜单中无广告地显示投放设备</string>
-  <string name="morphe_cast_ad_free_cast_menu_summary">在投放菜单中第二次列出此网络的投放设备，标记为“(无广告)”。选择其中一个将通过此手机无广告地播放视频</string>
-  <string name="morphe_cast_ad_free_casting">正在投射到 %s</string>
+  <string name="morphe_cast_screen_title">投屏</string>
+  <string name="morphe_cast_screen_summary">保持投屏会话连接，并享受无广告投屏体验</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">在「投屏」菜单中列出无广告投屏设备</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">在「投屏」菜单中再次列出当前网络下的投屏设备，并标注为“(无广告)”。选择其中一台设备，即可通过此手机投放无广告的视频。</string>
+  <string name="morphe_cast_ad_free_casting">正在投屏到 %s</string>
   <string name="morphe_cast_ad_free_codecs_title">视频编解码器</string>
   <string name="morphe_cast_ad_free_codecs_summary">较新的编解码器可提供更好的质量和更高的分辨率，但较旧的投放设备可能无法播放</string>
   <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (所有设备，最高 1080p)</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 和 VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264、VP9 和 AV1</string>
-  <string name="morphe_cast_ad_free_failed">无法投射到 %s</string>
-  <string name="morphe_cast_ad_free_no_streams">此视频无法在无广告情况下投射。不支持直播流</string>
+  <string name="morphe_cast_ad_free_failed">无法投屏到 %s</string>
+  <string name="morphe_cast_ad_free_no_streams">此视频无法进行无广告投屏。不支持直播流</string>
   <string name="morphe_cast_ad_free_notification_channel">无广告投射</string>
   <string name="morphe_cast_ad_free_pause">暂停</string>
   <string name="morphe_cast_ad_free_play">播放</string>
   <string name="morphe_cast_ad_free_preparing">正在为 %s 准备视频</string>
   <string name="morphe_cast_ad_free_quality_title">视频质量</string>
-  <string name="morphe_cast_ad_free_quality_summary">向 Cast 设备发送最高质量。网络缓慢时将播放较低质量</string>
-  <string name="morphe_cast_ad_free_stop">停止投射</string>
-  <string name="morphe_restore_old_cast_behavior_title">恢复旧版 Cast 行为</string>
-  <string name="morphe_restore_old_cast_behavior_summary">在选择不同视频或关闭播放器时，Cast 会话保持连接，因此视频在电视上继续播放</string>
+  <string name="morphe_cast_ad_free_quality_summary">向投屏设备发送的最高画质。在网络缓慢时将播放较低画质</string>
+  <string name="morphe_cast_ad_free_stop">停止投屏</string>
+  <string name="morphe_restore_old_cast_behavior_title">恢复旧版投屏行为</string>
+  <string name="morphe_restore_old_cast_behavior_summary">在选择其他视频或关闭播放器时，仍保持投屏会话连接，防止视频在电视上被打断。</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
   <string name="morphe_channel_search_title">在频道中搜索</string>
   <string name="morphe_channel_search_summary">在频道页面上添加第二个搜索按钮，以仅搜索该频道</string>
@@ -128,9 +128,9 @@ Second \"item\" text"</string>
 
 如果此设备上安装了 Discord 应用程序，它将在登录的账户上显示该视频。否则，请使用您的 Discord 账户登录
 
-如果视频未显示，请在 Discord 的“活动隐私”设置中开启“与他人分享检测到的活动”
+如果视频未显示，请在 Discord 的「当前状态隐私」设置中开启「与他人分享检测到的活动」
 
-若要使其在后台播放期间继续工作，请将 YouTube 的电池使用情况设置为“不受限制”"</string>
+若要使其在后台播放期间继续工作，请将 YouTube 的电池使用情况设置为「无限制」"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">频道名称</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">视频标题</string>
   <string name="morphe_discord_rpc_button_label_summary">打开视频的按钮文本</string>
@@ -605,7 +605,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_like_subscribe_glow_summary">当创作者提到“赞”和“订阅”按钮时，防止这些按钮发光</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears if the user IP is from a specific region such as the USA or EU. -->
-  <string name="morphe_hide_ask_button_title">隐藏询问按钮</string>
+  <string name="morphe_hide_ask_button_title">隐藏「提问」按钮</string>
   <string name="morphe_hide_channel_profile_button_title">隐藏频道和订阅按钮</string>
   <string name="morphe_hide_channel_profile_button_summary">在操作栏开头隐藏频道头像和订阅按钮</string>
   <string name="morphe_hide_channel_profile_subscribe_button_summary">隐藏操作栏开头频道头像旁边的订阅和加入按钮</string>
@@ -656,8 +656,8 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">隐藏首页按钮</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_hide_you_button_title">隐藏“您”按钮</string>
-  <string name="morphe_hide_you_button_user_dialog_message">"这将隐藏用于访问“设置”的“您”按钮。
+  <string name="morphe_hide_you_button_title">隐藏「我」按钮</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"这将隐藏用于访问设置的「我」按钮。
 
 如需访问设置，请通过以下路径启用设置按钮：
 • 导航 → 导航栏 → 显示设置按钮
@@ -997,15 +997,22 @@ Android 辅助功能设置和发布商的刻意放置可能会优先生效。通
   <string name="morphe_fix_transcript_title">转录文本修复</string>
   <string name="morphe_fix_transcript_summary">修复了可能导致转录内容无法加载的前提条件检查失败问题</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow 会用更准确、更不耸人听闻的众包标题和缩略图来替换点击诱饵标题和缩略图。标题由社区撰写并投票决定，缩略图则是从视频中截取的帧
+  <string name="morphe_dearrow_about_summary">"DeArrow 将点击诱饵标题和缩略图替换为更准确、较少煽动性的众包内容。标题由社区编写并投票决定，缩略图则是从视频中截取的帧
 
-视频通过视频 ID 哈希值的一小段前缀来请求，因此服务器无法确切知道您正在观看的是哪个视频。如果某个视频没有 DeArrow 缩略图，则会显示原始缩略图或静态帧"</string>
+如果视频没有 DeArrow 缩略图，则显示原始缩略图或静态截屏"</string>
   <string name="morphe_dearrow_account_connection_failure">账户详情暂时不可用</string>
   <string name="morphe_dearrow_account_thumbnails_summary">点击这里查看您的缩略图</string>
   <string name="morphe_dearrow_account_thumbnails">您已提交 &lt;b&gt;%s&lt;/b&gt; 个缩略图</string>
   <string name="morphe_dearrow_account_titles_summary">点击这里查看您的标题</string>
   <string name="morphe_dearrow_account_titles">您已提交 &lt;b&gt;%s&lt;/b&gt; 个标题</string>
   <string name="morphe_dearrow_account_username_change">点击此处更改您的用户名。该用户名与 SponsorBlock 上的用户名相同</string>
+  <string name="morphe_dearrow_anonymize_title">匿名化 DeArrow 使用情况</string>
+  <string name="morphe_dearrow_anonymize_summary">请求中包含其他视频，因此 DeArrow 服务器无法得知您正在观看哪个视频。标题和缩略图的加载速度可能会变慢</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow 已经是私密的。它不使用追踪、Cookie 或账户来获取标题和缩略图。
+
+开启此设置后，每次请求还会请求许多其他视频，因此请求本身不会泄露您正在观看哪个视频。
+
+随后的每次响应都会包含更多数据，因此标题和缩略图的加载速度可能会变慢。"</string>
   <string name="morphe_dearrow_api_url_title">API 端点</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow 缩略图缓存端点的 URL</string>
   <string name="morphe_dearrow_casual_mode_title">休闲模式</string>
@@ -1230,8 +1237,8 @@ Android 辅助功能设置和发布商的刻意放置可能会优先生效。通
   <string name="morphe_hide_album_cards_summary">隐藏艺术家描述下方的专辑卡片</string>
   <string name="morphe_hide_artist_cards_title">隐藏艺人卡片</string>
   <string name="morphe_hide_artist_cards_summary">隐藏搜索结果顶部处的艺术家卡片</string>
-  <string name="morphe_hide_ask_gemini_button_title">隐藏“Ask Gemini”按钮</string>
-  <string name="morphe_hide_ask_gemini_button_summary">隐藏“就此视频提问”面板底部的“Ask Gemini”按钮</string>
+  <string name="morphe_hide_ask_gemini_button_title">隐藏「问问 Gemini」按钮</string>
+  <string name="morphe_hide_ask_gemini_button_summary">隐藏「询问有关此视频的问题」面板底部的「问问 Gemini」按钮</string>
   <string name="morphe_hide_auto_generated_chapters_title">隐藏自动生成的章节</string>
   <string name="morphe_hide_channel_bar_title">隐藏频道栏</string>
   <string name="morphe_hide_channel_bar_ai_hint">移除视频播放器下方的创作者头像、名称和订阅行</string>
@@ -2068,6 +2075,9 @@ Android 辅助功能设置和发布商的刻意放置可能会优先生效。通
   <string name="morphe_daily_video_limit_max_summary">在隐藏 Feed 之前每天可观看的唯一视频最大数量。将在午夜自动重置</string>
   <string name="morphe_daily_video_limit_reached_message">已达到每日视频上限 (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext 日志记录</string>
+  <string name="morphe_debug_render_next_summary">记录 RenderNext 为每个布局组件绘制的视图、文本和图像。这有助于查找 Litho 日志记录未显示的组件内部部分</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"记录屏幕上绘制的文本，其中可能包含用户数据，例如您的频道名称和评论"</string>
   <string name="morphe_debug_save_push_notifications_title">保存推送通知</string>
   <string name="morphe_debug_save_push_notifications_summary">将接收到的推送通知保存到应用数据文件中。该文件可能包含私密信息，例如通知文本和频道名称</string>
   <string name="morphe_debug_saved_push_notifications_title">导出已保存的推送通知</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">每 100 小时 %s</string>
   <string name="morphe_vot_enabled_summary">在视频播放器中显示悬浮按钮。点按可切换翻译，长按可打开快速设置。</string>
-  <string name="morphe_vot_export_api_key_warning">"您的设置包含 OpenRouter API 密钥。
-
-您的 API 密钥绝不能共享。任何访问它的人都可以使用您的 OpenRouter 积分"</string>
   <string name="morphe_vot_http_error_title">翻译不可用</string>
   <string name="morphe_vot_http_error_message">"翻译服务返回 HTTP 错误 %s。您的 IP 地址可能已被限制速率，最长 24 小时。
 

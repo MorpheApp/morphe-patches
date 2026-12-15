@@ -999,13 +999,20 @@ Second \"item\" text"</string>
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow замінює клікбейтні назви та мініатюри на ті, що надані спільнотою, точніші й менш сенсаційні. Назви пишуть і оцінюють голосуванням користувачі, а мініатюри - це кадри з відео
 
-Відео запитуються за коротким префіксом хешованого ідентифікатора відео, тому сервер не може точно визначити, яке саме відео ви переглядаєте. Якщо для відео немає мініатюри DeArrow, показується оригінальна мініатюра або знімок кадру"</string>
+Якщо для відео немає мініатюри DeArrow, показується оригінальна мініатюра або знімок кадру"</string>
   <string name="morphe_dearrow_account_connection_failure">Дані облікового запису тимчасово недоступні</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Натисніть тут, щоб переглянути свої мініатюри</string>
   <string name="morphe_dearrow_account_thumbnails">Ви надіслали &lt;b&gt;%s&lt;/b&gt; мініатюр</string>
   <string name="morphe_dearrow_account_titles_summary">Натисніть тут, щоб переглянути свої назви</string>
   <string name="morphe_dearrow_account_titles">Ви надіслали &lt;b&gt;%s&lt;/b&gt; назв</string>
   <string name="morphe_dearrow_account_username_change">Натисніть тут, щоб змінити ім\'я користувача. Ім\'я користувача таке саме, як у SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Анонімізувати використання DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Запити включають інші відео, тому сервер DeArrow не може визначити, яке відео ви переглядаєте. Заголовки та мініатюри можуть завантажуватися повільніше</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow вже є приватним. Він не використовує відстеження, файли cookie або облікові записи для отримання заголовків і мініатюр.
+
+Якщо цей параметр увімкнено, кожен запит також запитує дані для багатьох інших відео, тому сам запит не розкриває, яке відео ви переглядаєте.
+
+Кожна відповідь тоді містить більше даних, тому заголовки та мініатюри можуть завантажуватися повільніше."</string>
   <string name="morphe_dearrow_api_url_title">Кінцева точка API</string>
   <string name="morphe_dearrow_api_url_summary">URL-адреса кінцевої точки кешу мініатюр DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Звичайний режим</string>
@@ -2068,6 +2075,9 @@ Second \"item\" text"</string>
   <string name="morphe_daily_video_limit_max_summary">Максимальна кількість унікальних відео для перегляду на день перед приховуванням стрічок. Скидається автоматично опівночі</string>
   <string name="morphe_daily_video_limit_reached_message">Щоденний ліміт відео вичерпано (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Логування RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Логує представлення, тексти та зображення, які RenderNext малює для кожного компонента макета. Це може допомогти знайти внутрішні частини компонентів, які не відображаються в логах Litho</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Логує тексти, що відображаються на екрані, які можуть містити дані користувача, як-от назва вашого каналу та коментарі"</string>
   <string name="morphe_debug_save_push_notifications_title">Зберігати push-сповіщення</string>
   <string name="morphe_debug_save_push_notifications_summary">Зберігає отримані push-сповіщення у файл у даних застосунку. Файл може містити приватну інформацію, як-от тексти сповіщень і назви каналів</string>
   <string name="morphe_debug_saved_push_notifications_title">Експортувати збережені push-сповіщення</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s за 100 годин відео</string>
   <string name="morphe_vot_enabled_summary">Показує кнопку у відеоплеєрі. Натисніть, щоб перемкнути переклад, натисніть і утримуйте для швидких налаштувань</string>
-  <string name="morphe_vot_export_api_key_warning">"Ваші налаштування містять ключ API OpenRouter.
-
-Ваш ключ API ніколи не можна передавати іншим. Будь-хто з доступом до нього може використовувати ваші кредити OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Переклад недоступний</string>
   <string name="morphe_vot_http_error_message">"Сервіс перекладу повернув помилку HTTP %s. Ймовірно, вашу IP-адресу тимчасово обмежено на термін до 24 годин.
 

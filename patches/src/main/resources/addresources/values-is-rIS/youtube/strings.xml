@@ -999,13 +999,20 @@ Texti verður að vera tiltæk. SRT og WebVTT nota tiltæka tíðstempla; úthag
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow skiptir út smellubeitum í titlum og smámyndum fyrir notendafengin efni sem eru nákvæmari og minna æsandi. Titlar eru skrifaðir og kosið um af samfélaginu, og smámyndir eru rammar úr myndskeiðinu
 
-Myndskeið eru beðin um með stuttu forskeyti af dulkóðuðu myndskeiðsauðkenni, svo þjónninn getur ekki sagt nákvæmlega hvaða myndskeið þú ert að horfa á. Ef myndskeið hefur enga DeArrow-smámynd er upprunalega myndin eða kyrrmynd sýnd"</string>
+Ef myndskeið hefur enga DeArrow-smámynd er upprunalega myndin eða kyrrmynd sýnd"</string>
   <string name="morphe_dearrow_account_connection_failure">Upplýsingar um reikning eru tímabundið ekki tiltækar</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Snertu hér til að skoða þumblínurnar þínar</string>
   <string name="morphe_dearrow_account_thumbnails">Þú hefur sent inn &lt;b&gt;%s&lt;/b&gt; þumblínur</string>
   <string name="morphe_dearrow_account_titles_summary">Snertu hér til að skoða titlana þína</string>
   <string name="morphe_dearrow_account_titles">Þú hefur sent inn &lt;b&gt;%s&lt;/b&gt; titla</string>
   <string name="morphe_dearrow_account_username_change">Ýttu hér til að breyta notandanafninu þínu. Notandanafninu er sama og hjá SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Nafnlausa notkun á DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Beiðnir innihalda aðra myndbönd, svo DeArrow-þjónninn getur ekki séð hvaða myndband þú ert að horfa á. Titlar og þumblistir gætu hlaðist hægar</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow er þegar einkalegt. Það notar ekki rakningu, cookies eða reikninga til að sækja titla og þumblistir.
+
+Með þessari stillingu virkri biður hver beiðni einnig um mörg önnur myndbönd, svo beiðnin sjálf afslitar ekki hvaða myndband þú ert að horfa á.
+
+Hver svör innihalda þá meiri gögn, svo titlar og þumblistir gætu hlaðist hægar."</string>
   <string name="morphe_dearrow_api_url_title">Endapunktur API</string>
   <string name="morphe_dearrow_api_url_summary">Slóð á skyndiminni DeArrow smámynda</string>
   <string name="morphe_dearrow_casual_mode_title">Hversdagshamur</string>
@@ -2068,6 +2075,9 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_daily_video_limit_max_summary">Hámarkstala einstakra myndbanda til að horfa á á hverjum degi áður en uppgangar eru faldar. Endurstillist sjálfkrafa uppi á miðnætti</string>
   <string name="morphe_daily_video_limit_reached_message">Dagleg markmið fyrir myndbönd náð (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext skráning</string>
+  <string name="morphe_debug_render_next_summary">Skráir sýnilega hluti, texta og myndir sem RenderNext teiknar fyrir hvern uppsetningarþátt. Þetta getur hjálpað til við að finna innri hluta þátta sem Litho skráning sýnir ekki</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Skráir texta sem teiknaðir eru á skjá, sem getur falið í sér notendagögn eins og heiti rásar þinnar og athugasemdir"</string>
   <string name="morphe_debug_save_push_notifications_title">Vista tilkynningum</string>
   <string name="morphe_debug_save_push_notifications_summary">Vistar móttáknar push-tilkynningar í skrá í gögnum appsins. Skráin getur innihaldið einkalegar upplýsingar, svo sem texta tilkynninga og nöfn rása</string>
   <string name="morphe_debug_saved_push_notifications_title">Útfluta vistar tilkynningar</string>
@@ -2573,9 +2583,6 @@ Sjálfvirk skráning stöðvast í huliðsham, þegar auðkenni reiknings er ekk
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s á 100 klukkustundir af myndskeiðum</string>
   <string name="morphe_vot_enabled_summary">Sýnir yfirlagshnapp í myndspilaranum. Ýttu til að kveikja eða slökkva á þýðingu, ýttu og haltu fyrir flýtistillingar</string>
-  <string name="morphe_vot_export_api_key_warning">"Stillingarnar þínar innihalda OpenRouter API lykil.
-
-API lykillinn þinn ætti aldrei að deila. Hver sem hefur aðgang að honum getur notað OpenRouter-inneignina þína"</string>
   <string name="morphe_vot_http_error_title">Þýðing ekki tiltæk</string>
   <string name="morphe_vot_http_error_message">"Þýðingarþjónustan skilaði HTTP-villu %s. IP-talan þín hefur líklega verið takmörkuð í allt að 24 klukkustundir.
 

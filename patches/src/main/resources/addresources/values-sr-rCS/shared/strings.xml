@@ -92,6 +92,9 @@ Da biste preveli nove jezike ili poboljšali postojeće prevode, posetite morphe
   <string name="morphe_settings_export_file">Izvoz u fajl</string>
   <string name="morphe_settings_export_file_success">Podešavanja su uspešno izvezena</string>
   <string name="morphe_settings_export_file_failed">Izvoz podešavanja nije uspeo</string>
+  <string name="morphe_settings_export_private_data_warning">"Vaša podešavanja sadrže privatne podatke kao što su API ključ, kolačić ili token naloga.
+
+Privatni podaci su kao lozinka i nikada ih ne treba deliti"</string>
   <string name="morphe_settings_copy_too_large_title">Podešavanja su prevelika za kopiranje</string>
   <string name="morphe_settings_copy_too_large_message">"Vaša podešavanja su prevelika da bi ih neke tastature kopirale, pa deo podešavanja može biti izgubljen.
 
@@ -99,6 +102,20 @@ Izvezite podešavanja u datoteku da biste sačuvali sva, ili kopirajte bez najve
   <string name="morphe_settings_copy_without_large">Kopiraj bez najvećih</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Podešavanja su kopirana, izuzimajući: %s</string>
+  <string name="morphe_auto_export_title">Podešavanja za auto-izvoz</string>
+  <string name="morphe_auto_export_summary_off">Isključen</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Čuva se u %s</string>
+  <string name="morphe_auto_export_change_folder">Promeni folder</string>
+  <string name="morphe_auto_export_turn_off">Isključi</string>
+  <string name="morphe_auto_export_existing_title">Datoteka sa podešavanjima već postoji</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Uvezi podešavanja iz %s ili zameni datoteku trenutnim podešavanjima?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Datoteka %s ne može biti uvezeno. Zameniti je trenutnim podešavanjima?</string>
+  <string name="morphe_auto_export_import">Uvoz</string>
+  <string name="morphe_auto_export_overwrite">Prepiši</string>
+  <string name="morphe_auto_export_write_failed">Nije bilo moguće sačuvati datoteku sa podešavanjima</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Zakrpe</string>
   <string name="morphe_settings_about_version">Verzija</string>

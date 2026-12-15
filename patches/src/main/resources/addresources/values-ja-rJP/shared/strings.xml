@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ファイル出力</string>
   <string name="morphe_settings_export_file_success">設定のファイル出力に成功しました</string>
   <string name="morphe_settings_export_file_failed">設定のファイル出力に失敗しました</string>
+  <string name="morphe_settings_export_private_data_warning">"設定には API キー、クッキー、アカウントトークンなどのプライベートデータが含まれています
+
+プライベートデータはパスワードのようなものであり、決して共有しないでください"</string>
   <string name="morphe_settings_copy_too_large_title">設定が大きすぎてコピーできません</string>
   <string name="morphe_settings_copy_too_large_message">"設定内容が多すぎるため、一部のキーボードではコピーできず、設定の一部が失われる可能性があります。
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">最大の設定を除いてコピー</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">以下を除いて設定をコピーしました: %s</string>
+  <string name="morphe_auto_export_title">設定の自動エクスポート</string>
+  <string name="morphe_auto_export_summary_off">オフ</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s に保存します</string>
+  <string name="morphe_auto_export_change_folder">フォルダを変更</string>
+  <string name="morphe_auto_export_turn_off">オフにする</string>
+  <string name="morphe_auto_export_existing_title">設定ファイルが既に存在します</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s の設定をインポートしますか？それとも現在の設定でファイルを置き換えますか？</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">ファイル %s をインポートできません。現在の設定で置き換えますか？</string>
+  <string name="morphe_auto_export_import">インポート</string>
+  <string name="morphe_auto_export_overwrite">上書き</string>
+  <string name="morphe_auto_export_write_failed">設定ファイルを保存できませんでした</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">パッチ</string>
   <string name="morphe_settings_about_version">バージョン</string>

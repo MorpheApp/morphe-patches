@@ -92,6 +92,9 @@ Om nuwe tale te vertaal of bestaande vertalings te verbeter, besoek morphe.softw
   <string name="morphe_settings_export_file">Uitvoer na vyl</string>
   <string name="morphe_settings_export_file_success">Instellings is suksesvol uitgevoer</string>
   <string name="morphe_settings_export_file_failed">Instellings kon nie uitgevoer word nie</string>
+  <string name="morphe_settings_export_private_data_warning">"Jou instellings bevat privaat data soos 'n API-sleutel, 'n koekie, of 'n rekeningtoken.
+
+Privaat data is soos 'n wagwoord, en dit moet nooit gedeel word nie"</string>
   <string name="morphe_settings_copy_too_large_title">Instellings is te groot om te kopieer</string>
   <string name="morphe_settings_copy_too_large_message">"Jou instellings is te groot vir sommige sleutelborde om te kopieer, en 'n deel van die instellings mag verlore gaan.
 
@@ -99,6 +102,20 @@ Voer die instellings na 'n lêer uit om almal te stoor, of kopieer sonder die gr
   <string name="morphe_settings_copy_without_large">Kopieer sonder grootste</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Instellings gekopieer, uitgesluit: %s</string>
+  <string name="morphe_auto_export_title">Outomatiese uitvoer-instellings</string>
+  <string name="morphe_auto_export_summary_off">Af</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Stoor in %s</string>
+  <string name="morphe_auto_export_change_folder">Verander gids</string>
+  <string name="morphe_auto_export_turn_off">Skakel af</string>
+  <string name="morphe_auto_export_existing_title">\'n Instellingslêer is reeds daar</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importeer die instellings in %s, of vervang die lêer met die huidige instellings?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Die lêer %s kan nie geïmporteer word nie. Vervang dit met die huidige instellings?</string>
+  <string name="morphe_auto_export_import">Invoer</string>
+  <string name="morphe_auto_export_overwrite">Oorskryf</string>
+  <string name="morphe_auto_export_write_failed">Kon nie die instellingslêer stoor nie</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Veranderinge</string>
   <string name="morphe_settings_about_version">Weergawe</string>

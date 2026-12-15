@@ -999,13 +999,20 @@ Transkrypcja musi być dostępna. Pliki SRT i WebVTT wykorzystują jej dostępne
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow zastępuje zwodnicze tytuły i miniaturki na te tworzone przez społeczność, które są dokładniejsze i mniej sensacyjne. Tytuły są pisane i oceniane przez społeczność, a miniaturki to klatki wycięte z filmu
 
-​Filmy są pobierane za pomocą krótkiego prefiksu zakodowanego identyfikatora filmu, dzięki czemu serwer nie wie dokładnie, jaki film oglądasz. Jeśli film nie ma miniaturki DeArrow, wyświetlana jest oryginalna lub nieruchoma klatka"</string>
+Jeśli film nie ma miniaturki DeArrow, wyświetlana jest oryginalna lub nieruchoma klatka"</string>
   <string name="morphe_dearrow_account_connection_failure">Szczegóły konta są tymczasowo niedostępne</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Dotknij tutaj, aby zobaczyć swoje miniaturki</string>
   <string name="morphe_dearrow_account_thumbnails">Zgłoszone miniatury: &lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_dearrow_account_titles_summary">Dotknij tutaj, aby zobaczyć swoje tytuły</string>
   <string name="morphe_dearrow_account_titles">Zgłoszone tytuły: &lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_dearrow_account_username_change">Dotknij tutaj, aby zmienić swoją nazwę użytkownika. Nazwa użytkownika jest taka sama jak w SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonimizuj korzystanie z DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Zapytania obejmują inne filmy, więc serwer DeArrow nie może określić, który film oglądasz. Tytuły i miniatury mogą ładować się wolniej</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow jest już prywatne. Nie używa śledzenia, plików cookie ani kont do pobierania tytułów i miniatur.
+
+Przy włączonej tej opcji każde zapytanie prosi również o wiele innych filmów, dzięki czemu samo zapytanie nie ujawnia, który film oglądasz.
+
+Każda odpowiedź zawiera wtedy więcej danych, więc tytuły i miniatury mogą ładować się wolniej."</string>
   <string name="morphe_dearrow_api_url_title">Adres API</string>
   <string name="morphe_dearrow_api_url_summary">Adres API do miniaturek DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Tryb swobodny</string>
@@ -2019,7 +2026,7 @@ Zgłoszenia są publiczne i podlegają weryfikacji przed dodaniem kanału do lis
   <string name="morphe_aislist_submit_already_blocklisted">Ten kanał znajduje się już na liście blokad AiSList</string>
   <string name="morphe_aislist_submit_already_warnlisted">Ten kanał znajduje się już na liście ostrzeżeń AiSList</string>
   <string name="morphe_aislist_submit_category_title">Zgłaszanie kanałów AI</string>
-  <string name="morphe_aislist_submit_failed">AiSList jest niedostępny, spróbuj ponownie później</string>
+  <string name="morphe_aislist_submit_failed">Usługa AiSList jest niedostępna, spróbuj ponownie później</string>
   <string name="morphe_aislist_submit_failed_channel">Nie można znaleźć kanału tego filmu</string>
   <string name="morphe_aislist_submit_failed_conflict">AiSList nie mogło zapisać zgłoszenia, spróbuj ponownie później</string>
   <string name="morphe_aislist_submit_failed_rate_limit">Wysłano zbyt wiele zgłoszeń, spróbuj ponownie później</string>
@@ -2067,6 +2074,9 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_daily_video_limit_max_summary">Maksymalna liczba unikalnych filmów do obejrzenia dziennie przed ukryciem kart. Resetuje się automatycznie o północy</string>
   <string name="morphe_daily_video_limit_reached_message">Osiągnięto dzienny limit filmów (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Logowanie RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Loguje widoki, teksty i obrazy rysowane przez RenderNext dla każdego komponentu układu. Może to pomóc znaleźć wewnętrzne części komponentów, których nie pokazuje logowanie Litho</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Loguje teksty rysowane na ekranie, które mogą zawierać dane użytkownika, takie jak nazwa Twojego kanału i komentarze"</string>
   <string name="morphe_debug_save_push_notifications_title">Zapisuj powiadomienia push</string>
   <string name="morphe_debug_save_push_notifications_summary">Zapisuje otrzymane powiadomienia push do pliku w danych aplikacji. Plik może zawierać prywatne informacje, takie jak treści powiadomień i nazwy kanałów</string>
   <string name="morphe_debug_saved_push_notifications_title">Eksportuj zapisane powiadomienia push</string>
@@ -2572,9 +2582,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s za 100 godzin filmu</string>
   <string name="morphe_vot_enabled_summary">Wyświetla przycisk nakładki w odtwarzaczu. Dotknij, aby przełączyć tłumaczenie, przytrzymaj, aby otworzyć szybkie ustawienia</string>
-  <string name="morphe_vot_export_api_key_warning">"Twoje ustawienia zawierają klucz API OpenRouter.
-
-​Nigdy nie udostępniaj swojego klucza API. Każdy, kto ma do niego dostęp, może wykorzystać Twoje środki na OpenRouterze"</string>
   <string name="morphe_vot_http_error_title">Tłumaczenie niedostępne</string>
   <string name="morphe_vot_http_error_message">"Usługa tłumaczenia zwróciła błąd HTTP %s. Prawdopodobnie nałożono limit na Twój adres IP na maksymalnie 24 godziny.
 

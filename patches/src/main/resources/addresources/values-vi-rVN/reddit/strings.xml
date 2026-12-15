@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Ẩn các nút Bình chọn lên và Bình chọn xuống</string>
   <string name="morphe_hide_post_vote_count_title">Ẩn số lượt bình chọn</string>
   <string name="morphe_hide_post_vote_count_summary">Ẩn điểm số giữa các nút Bình chọn lên và Bình chọn xuống của bài viết và bình luận</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Tắt vuốt để xóa thông báo</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Ngăn việc xóa nhầm khi vuốt sang trái. Thông báo vẫn có thể được xóa từ menu Thêm</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Tắt vuốt chi tiết bài viết</string>
   <string name="morphe_disable_post_detail_swipe_summary">Vuốt sang hai bên trong bài viết sẽ không còn mở bài viết tiếp theo hoặc trước đó</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Tắt tự động làm mới bảng tin chính</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Khi quay lại ứng dụng sau một thời gian, bảng tin chính sẽ không còn tự động tải lại và di chuyển lên trên cùng. Tính năng kéo để làm mới vẫn hoạt động</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Mở trò chuyện dưới dạng bong bóng</string>
+  <string name="morphe_chat_bubbles_summary">Nhấn giữ một cuộc trò chuyện trong Hộp thư đến → Trò chuyện và nhấn Mở dưới dạng bong bóng để giữ cuộc trò chuyện trong một cửa sổ nổi trên các ứng dụng khác. Trong lần đầu tiên, hãy chọn Tất cả các cuộc hội thoại đều có thể hiển thị bong bóng trong trang Android hiện ra</string>
+  <string name="morphe_chat_bubbles_action">Mở dưới dạng bong bóng</string>
+  <string name="morphe_chat_bubbles_allow">Chọn Tất cả các cuộc hội thoại đều có thể hiển thị bong bóng, sau đó nhấn Mở dưới dạng bong bóng một lần nữa</string>
+  <string name="morphe_chat_bubbles_notifications">Bật thông báo Reddit để sử dụng bong bóng trò chuyện</string>
+  <string name="morphe_chat_bubbles_failed">Không thể mở cuộc trò chuyện này dưới dạng bong bóng</string>
+  <string name="morphe_chat_bubbles_conversation_title">Trò chuyện Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Bong bóng trò chuyện</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Ghi nhớ các bình luận đã thu gọn</string>
   <string name="morphe_remember_collapsed_comments_summary">Các bình luận bạn thu gọn sẽ vẫn được thu gọn khi mở lại bài đăng.</string>
@@ -696,9 +708,11 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_media_section_downloads_title">Tải xuống</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Nhập/xuất, ngôn ngữ, liên kết, chia sẻ, quyền riêng tư và gỡ lỗi</string>
+  <string name="morphe_misc_section_inbox_title">Hộp thư đến</string>
   <string name="morphe_misc_section_links_title">Liên kết</string>
   <string name="morphe_misc_section_privacy_title">Quyền riêng tư</string>
   <string name="morphe_misc_section_sharing_title">Chia sẻ</string>
+  <string name="morphe_misc_section_chat_title">Trò chuyện</string>
   <string name="morphe_navigation_screen_title">Điều hướng</string>
   <string name="morphe_navigation_screen_summary">Thanh điều hướng, thanh trên cùng và thanh bên</string>
   <string name="morphe_navigation_bar_category_behavior">Hành vi</string>

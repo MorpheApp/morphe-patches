@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">دوگمەکانی Upvote و Downvote دەشارێتەوە</string>
   <string name="morphe_hide_post_vote_count_title">شاردنەوەی ژمارەی دەنگدان</string>
   <string name="morphe_hide_post_vote_count_summary">نمرەکە لە نێوان دوگمەکانی Upvote و Downvote بۆ پۆست و کۆمێنتەکان دەشارێتەوە</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">بێکارکردنی ڕاکێشان بۆ سڕینەوەی ئاگادارکردنەوەکان</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">ڕێگری دەکات لە سڕینەوەی هەڵە لە کاتی ڕاکێشان بۆ لای چەپ. هێشتا دەکرێت ئاگادارکردنەوەکان لە مینیو «زیاتر» بسڕێنەوە</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">بێکارکردنی ڕاکێشانی وردەکاری بابەت</string>
   <string name="morphe_disable_post_detail_swipe_summary">ڕاکێشانی لایەنی لە بابەتێکدا چیتر بابەتەکەی داهاتوو یان پێشوو ناکاتەوە</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">ناچالاككوني نویكهنهوهي خوكاوي فيدي سهههونهي</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">قون لهي بهومانهي قهل لهي ءهوهي فيدي سهههونهي نوی نهكهقهكههه و نهي ههنوهي يهي سهوهنهي لهي سهوهنهي. كيشانهي بو نویكهنهوههه ههولههي هههي</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">کێشانەوەی چاتەکان وەک بوکڵ</string>
+  <string name="morphe_chat_bubbles_summary">پەستێکی درێژ لە چاتێک بکە لە Inbox → Chats و کلیک لەسەر Open as bubble بکە بۆ ئەوەی لە پەنجەرەیەکی گواستراودا بەسەر ئەپەکانی تردا بمێنێتەوە. بۆ جاری یەکەم، All conversations can bubble هەڵبژێرە لەو لاپەڕەی ئەندرۆیدەی کە دەکرێتەوە</string>
+  <string name="morphe_chat_bubbles_action">وەک بوکڵ بکەرەوە</string>
+  <string name="morphe_chat_bubbles_allow">All conversations can bubble هەڵبژێرە، پاشان دووبارە کلیک لەسەر Open as bubble بکە</string>
+  <string name="morphe_chat_bubbles_notifications">ئاگادارکردنەوەکانی Reddit چالاک بکە بۆ بەکارهێنانی بوکڵەکانی چات</string>
+  <string name="morphe_chat_bubbles_failed">نەتوانرا ئەم چاتە وەک بوکەڵە بکرێت</string>
+  <string name="morphe_chat_bubbles_conversation_title">چاتی Reddit</string>
+  <string name="morphe_chat_bubbles_channel">بوکەڵەکانی چات</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">بیرهێنانەوەی کۆمێنتە داخراوەکان</string>
   <string name="morphe_remember_collapsed_comments_summary">ئەو کۆمێنتانەی دایدەخەیت، داخراو دەمێننەوە کاتێک دووبارە پۆستەکە دەکەیتەوە</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">دابەزاندنەکان</string>
   <string name="morphe_media_section_video_title">ڤیدێۆ</string>
   <string name="morphe_misc_screen_summary">هاوێناندن/دەرکردن، زمان، لینکەکان، بەشکردن، تایبەتمەندی و دەبگیگینگی</string>
+  <string name="morphe_misc_section_inbox_title">سندوقی نامە</string>
   <string name="morphe_misc_section_links_title">لینکەکان</string>
   <string name="morphe_misc_section_privacy_title">تایبەتمەندیەتی</string>
   <string name="morphe_misc_section_sharing_title">بەشکردن</string>
+  <string name="morphe_misc_section_chat_title">چات</string>
   <string name="morphe_navigation_screen_title">ناڤیگەیشن</string>
   <string name="morphe_navigation_screen_summary">شریتی ناڤیگەیشن، شریتی سەرەوە و شریتی لاوەکی</string>
   <string name="morphe_navigation_bar_category_behavior">ڕەفتار</string>

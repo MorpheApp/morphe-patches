@@ -999,13 +999,20 @@ Divê transkrîptek hebe. SRT û WebVTT timestampên wan ên berdest bikar tîni
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow sernav û thumbnailên clickbaitê bi yên ku ji aliyê civakê ve hatine çêkirin, ku rasttir in û kêmtir sensasyonel in, diguhezîne. Sernav ji aliyê civakê ve tên nivîsandin û dengdan lê tê kirin, û thumbnail jî çarçoveyên ji vîdyoyê hatine girtin in
 
-Vîdyo bi pêşgirekî kurt a ID-ya vîdyoya hashed tê xwestin, ji ber vê yekê server nikare bi tevahî bibêje hûn li kîjan vîdyoyê dinêrin. Heke vîdyoyek thumbnaila DeArrow tune be, ya orjînal an wêneyekî statîk tê nîşandan"</string>
+Heke vîdyoyek thumbnaila DeArrow tune be, ya orjînal an wêneyekî statîk tê nîşandan"</string>
   <string name="morphe_dearrow_account_connection_failure">Hûrgiliyên hesabê bi demkî ne amade ne</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Li vir bitikîne da ku thumbnailên xwe bibînî</string>
   <string name="morphe_dearrow_account_thumbnails">Te &lt;b&gt;%s&lt;/b&gt; thumbnail pêşkêş kirin</string>
   <string name="morphe_dearrow_account_titles_summary">Li vir bitikîne da ku navên nivîsê yên xwe bibînî</string>
   <string name="morphe_dearrow_account_titles">Te &lt;b&gt;%s&lt;/b&gt; nav pêşkêş kirin</string>
   <string name="morphe_dearrow_account_username_change">Li vir bitikîne da ku navê xwe yê bikarhêner biguherînin. Navê bikarhêner wekî yê li ser SponsorBlock e</string>
+  <string name="morphe_dearrow_anonymize_title">Bikaranîya DeArrow bênav bike</string>
+  <string name="morphe_dearrow_anonymize_summary">Daxwaz vîdyoyên din jî di nav de hene, lewma servera DeArrow nikare bizanibe ku tu kîjan vîdyoyê temaşedikî. Naver û wêne yên piştperde dibe ku hêdî barkibin</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow jixwe taybet e. Ji bo girtina naver û wêne yên piştperde şopandinê, kûkiyên an hesaban nabikaran.
+
+Bi vê mîhengê, her daxwaz daxwaza gelek vîdyoyên din jî dike, lewma daxwaz bi xwe naxiyîne ku tu kîjan vîdyoyê temaşedikî.
+
+Paşê her bersiv daneyên zêdetir digire, lewma naver û wêne yên piştperde dibe ku hêdî barkibin."</string>
   <string name="morphe_dearrow_api_url_title">Endpointê API</string>
   <string name="morphe_dearrow_api_url_summary">URL-ya endpointa cache-ya thumbnailên DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Moda asayî</string>
@@ -2068,6 +2075,9 @@ Lîste ji GitHub tê daxistin û vîdyoyên li ser cîhaza te têne fîltrekirin
   <string name="morphe_daily_video_limit_max_summary">Hejmara herî zêde ya vîdyoyên cuda yên ku di rojê de werin temaşe kirin berî veşartina feedan. Di nîvê şevê de bi xwe ve tê nuhandin</string>
   <string name="morphe_daily_video_limit_reached_message">Sînorê rojane yê vîdyoyan gihîşt (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Logginga RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Dîtîm, nivîs û wêneyên ku RenderNext ji bo her pêkhatiya layoutê xêz dike log dike. Ev dikare bibe alîkar ku parçeyên hundurîn ên pêkhatiyan yên ku logginga Litho nîşan nade werin dîtin</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Nivîsên li ser ekranê xêzkirî log dike, ku dikare danyên bikaran wek navê kanala we û komentaran jî li wir hebin"</string>
   <string name="morphe_debug_save_push_notifications_title">Agahdariyên push biparêze</string>
   <string name="morphe_debug_save_push_notifications_summary">Agahdariyên push yên hatine girtin di fayleyekê de di daneyên aplikasyonê de diparêze. Fayle dikare agahiyên taybet, wekî nivîsên agahdariyê û navên kanal, beşdar bike</string>
   <string name="morphe_debug_saved_push_notifications_title">Agahdariyên push ên hatine parastin eksport bike</string>
@@ -2573,9 +2583,6 @@ Tomarkirina otomatîk di incognito de, gava nasnameya hesabê tune be, an gava h
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s her 100 saet vîdeoyê</string>
   <string name="morphe_vot_enabled_summary">Bişkojek li ser lîstikvanê vîdyoyê nîşan dide. Ji bo guhertina wergerê bitikîne, ji bo mîhengên bilez bitikîne û bigire</string>
-  <string name="morphe_vot_export_api_key_warning">"Mîhengên te API key ya OpenRouter dihewîne.
-
-API key ya te tu carî nabe parve kirin. Kesê ku bigihe wê dikare krediyên OpenRouter-ê yên te bikar bîne"</string>
   <string name="morphe_vot_http_error_title">Werger berdest nîn</string>
   <string name="morphe_vot_http_error_message">"Servîsa wergerê koda HTTP %s da. Dibe ku IP-ya te ji bo 24 demjimêran sînor kirî be.
 

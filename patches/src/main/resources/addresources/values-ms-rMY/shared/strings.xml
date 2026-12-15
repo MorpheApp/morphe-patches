@@ -92,6 +92,9 @@ Untuk menterjemah bahasa baharu atau menambah baik terjemahan sedia ada, layari 
   <string name="morphe_settings_export_file">Export ke fail</string>
   <string name="morphe_settings_export_file_success">Tetapan telah dieksport dengan jayanya</string>
   <string name="morphe_settings_export_file_failed">Gagal untuk membawa keluar tetapan</string>
+  <string name="morphe_settings_export_private_data_warning">"Tetapan anda mengandungi data peribadi seperti kunci API, kuki, atau token akaun.
+
+Data peribadi adalah seperti kata laluan, dan ia tidak seharusnya dikongsi"</string>
   <string name="morphe_settings_copy_too_large_title">Tetapan terlalu besar untuk disalin</string>
   <string name="morphe_settings_copy_too_large_message">"Tetapan anda terlalu besar untuk disalin oleh sesetengah papan kekunci, dan sebahagian tetapan mungkin akan hilang.
 
@@ -99,6 +102,20 @@ Eksport tetapan ke fail untuk menyimpan semuanya, atau salin tanpa tetapan yang 
   <string name="morphe_settings_copy_without_large">Salin tanpa yang terbesar</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Tetapan disalin, tidak termasuk: %s</string>
+  <string name="morphe_auto_export_title">Tetapan eksport automatik</string>
+  <string name="morphe_auto_export_summary_off">Matikan</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Simpan ke %s</string>
+  <string name="morphe_auto_export_change_folder">Tukar folder</string>
+  <string name="morphe_auto_export_turn_off">Matikan</string>
+  <string name="morphe_auto_export_existing_title">Fail tetapan sudah tersedia</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Import tetapan dalam %s, atau gantikan fail dengan tetapan semasa?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Fail %s tidak dapat diimport. Gantikannya dengan tetapan semasa?</string>
+  <string name="morphe_auto_export_import">Import</string>
+  <string name="morphe_auto_export_overwrite">Tulis ganti</string>
+  <string name="morphe_auto_export_write_failed">Tidak dapat menyimpan fail tetapan</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Tampalan</string>
   <string name="morphe_settings_about_version">Versi</string>

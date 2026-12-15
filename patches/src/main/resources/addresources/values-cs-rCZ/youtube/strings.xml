@@ -998,13 +998,20 @@ Vyhledávání odesílá ID videa, nikoli soubory cookie YouTube ani přihlašov
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow nahrazuje clickbaitové titulky a miniatury komunitními, které jsou přesnější a méně senzační. Titulky jsou psány a hodnoceny komunitou a miniatury jsou snímky z videa
 
-Videa jsou vyžádána krátkou předponou hashovaného ID videa, takže server nemůže přesně určit, na které video se díváte. Pokud video nemá miniaturu DeArrow, zobrazí se originální nebo statický snímek"</string>
+Pokud video nemá miniaturu DeArrow, zobrazí se originální nebo statický snímek"</string>
   <string name="morphe_dearrow_account_connection_failure">Údaje o účtu nejsou dočasně k dispozici</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Klepněte zde pro zobrazení vašich miniatur</string>
   <string name="morphe_dearrow_account_thumbnails">Odeslali jste &lt;b&gt;%s&lt;/b&gt; miniatur</string>
   <string name="morphe_dearrow_account_titles_summary">Klepněte zde pro zobrazení vašich názvů</string>
   <string name="morphe_dearrow_account_titles">Odeslali jste &lt;b&gt;%s&lt;/b&gt; názvů</string>
   <string name="morphe_dearrow_account_username_change">Klepněte sem pro změnu uživatelského jména. Uživatelské jméno je stejné jako na SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonymizovat používání DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Žádosti zahrnují i jiná videa, takže server DeArrow nemůže poznat, které video si prohlížíte. Tituly a miniatury se mohou načítat pomaleji</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow je již soukromý. K získání názvů a miniatur nepoužívá sledování, soubory cookie ani účty.
+
+Při zapnutí tohoto nastavení každá žádost vyžaduje i mnoho jiných videí, takže samotná žádost neodhalí, které video si prohlížíte.
+
+Každá odpověď pak obsahuje více dat, takže se názvy a miniatury mohou načítat pomaleji."</string>
   <string name="morphe_dearrow_api_url_title">Koncový bod API</string>
   <string name="morphe_dearrow_api_url_summary">URL koncového bodu mezipaměti náhledů DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Běžný režim</string>
@@ -2067,6 +2074,9 @@ Seznam se stahuje z GitHubu a videa jsou filtrována na vašem zařízení"</str
   <string name="morphe_daily_video_limit_max_summary">Maximální počet unikátních videí ke zhlédnutí za den před skrytím feedů. Automaticky se resetuje o půlnoci</string>
   <string name="morphe_daily_video_limit_reached_message">Denní limit videí byl dosažen (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Logování RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Loguje zobrazení, texty a obrázky, které RenderNext vykresluje pro každou komponentu rozvržení. To může pomoci najít vnitřní části komponent, které logování Litho nezobrazuje</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Loguje texty vykreslené na obrazovce, které mohou obsahovat uživatelská data, jako je název vašeho kanálu a komentáře"</string>
   <string name="morphe_debug_save_push_notifications_title">Ukládat push notifikace</string>
   <string name="morphe_debug_save_push_notifications_summary">Ukládá přijaté push notifikace do souboru v datech aplikace. Soubor může obsahovat soukromé informace, jako jsou texty notifikací a názvy kanálů</string>
   <string name="morphe_debug_saved_push_notifications_title">Exportovat uložené push notifikace</string>
@@ -2572,9 +2582,6 @@ Automatické nahrávání se zastaví v anonymním režimu, když není dostupn�
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s za 100 hodin videa</string>
   <string name="morphe_vot_enabled_summary">Zobrazuje překryvné tlačítko v přehrávači videa. Klepnutím přepnete překlad, klepnutím a podržením otevřete rychlá nastavení.</string>
-  <string name="morphe_vot_export_api_key_warning">"Vaše nastavení obsahuje API klíč OpenRouter.
-
-API klíč by se nikdy neměl sdílet. Kdokoli s přístupem k němu může používat vaše kredity OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Překlad nedostupný</string>
   <string name="morphe_vot_http_error_message">"Překladatelská služba vrátila chybu HTTP %s. Vaše IP adresa byla pravděpodobně omezena až na 24 hodin.
 

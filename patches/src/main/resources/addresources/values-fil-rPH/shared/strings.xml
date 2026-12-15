@@ -92,6 +92,9 @@ Upang isalin ang mga bagong wika o pagbutihin ang mga kasalukuyang pagsasalin, b
   <string name="morphe_settings_export_file">Mag-export sa file</string>
   <string name="morphe_settings_export_file_success">Matagumpay na na-export ang mga setting</string>
   <string name="morphe_settings_export_file_failed">Nabigong ma-export ang mga setting</string>
+  <string name="morphe_settings_export_private_data_warning">"Ang iyong mga setting ay naglalaman ng pribadong data tulad ng isang API key, cookie, o account token.
+
+Ang pribadong data ay tulad ng isang password, at hindi ito dapat ibahagi"</string>
   <string name="morphe_settings_copy_too_large_title">Masyadong malaki ang mga setting para makopya</string>
   <string name="morphe_settings_copy_too_large_message">"Ang iyong mga setting ay masyadong malaki para makopya ng ilang keyboard, at maaaring may mawala sa mga setting.
 
@@ -99,6 +102,20 @@ I-export ang mga setting sa isang file para ma-save ang lahat, o kopyahin nang w
   <string name="morphe_settings_copy_without_large">Kopyahin nang wala ang pinakamalaki</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Nakopya ang mga setting, maliban sa: %s</string>
+  <string name="morphe_auto_export_title">Mga setting ng auto-export</string>
+  <string name="morphe_auto_export_summary_off">Naka-off</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Nai-save sa %s</string>
+  <string name="morphe_auto_export_change_folder">Baguhin ang folder</string>
+  <string name="morphe_auto_export_turn_off">I-off</string>
+  <string name="morphe_auto_export_existing_title">Mayroon nang settings file doon</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">I-import ang mga settings sa %s, o palitan ang file ng kasalukuyang mga settings?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Hindi ma-import ang file na %s. Palitan ito ng kasalukuyang mga settings?</string>
+  <string name="morphe_auto_export_import">I-import</string>
+  <string name="morphe_auto_export_overwrite">I-overwrite</string>
+  <string name="morphe_auto_export_write_failed">Hindi ma-save ang settings file</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Mga patch</string>
   <string name="morphe_settings_about_version">Bersyon</string>

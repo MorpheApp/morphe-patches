@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">صادرکردن به فایل</string>
   <string name="morphe_settings_export_file_success">تنظیمات با موفقیت صادر شد</string>
   <string name="morphe_settings_export_file_failed">صادرکردن تنظیمات ناموفق بود</string>
+  <string name="morphe_settings_export_private_data_warning">"تنظیمات شما شامل داده‌های خصوصی مانند کلید API، کوکی یا توکن حساب است.
+
+داده‌های خصوصی مانند گذرواژه هستند و هرگز نباید به اشتراک گذاشته شوند"</string>
   <string name="morphe_settings_copy_too_large_title">تنظیمات برای کپی کردن بیش از حد بزرگ است</string>
   <string name="morphe_settings_copy_too_large_message">"تنظیمات شما برای کپی شدن در برخی صفحه‌کلیدها بیش از حد بزرگ است و ممکن است بخشی از تنظیمات از دست برود.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">کپی بدون موارد بزرگ</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">تنظیمات کپی شد، به استثنای: %s</string>
+  <string name="morphe_auto_export_title">تنظیمات صادرکردن خودکار</string>
+  <string name="morphe_auto_export_summary_off">خاموش</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">ذخیره در %s</string>
+  <string name="morphe_auto_export_change_folder">تغییر پوشه</string>
+  <string name="morphe_auto_export_turn_off">خاموش‌کردن</string>
+  <string name="morphe_auto_export_existing_title">یک فایل تنظیمات از قبل وجود دارد</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">تنظیمات موجود در %s وارد شوند یا فایل با تنظیمات فعلی جایگزین شود؟</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">فایل %s قابل وارد کردن نیست. آیا با تنظیمات فعلی جایگزین شود؟</string>
+  <string name="morphe_auto_export_import">واردکردن</string>
+  <string name="morphe_auto_export_overwrite">بازنویسی</string>
+  <string name="morphe_auto_export_write_failed">ذخیره فایل تنظیمات با خطا مواجه شد</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">پچ‌ها</string>
   <string name="morphe_settings_about_version">نسخه</string>

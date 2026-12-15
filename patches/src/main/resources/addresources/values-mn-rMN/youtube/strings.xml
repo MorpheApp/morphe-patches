@@ -999,13 +999,20 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow нь кликбейт гарчиг болон нүүр зургуудыг илүү нарийвчлалтай, бага сенсацичлагдсан, олон нийтийн оролцоотой хувилбараар сольдог. Гарчгуудыг олон нийт бичиж, санал хураадаг бөгөөд нүүр зургуудыг видеоноос авсан кадруудаар сольдог
 
-Видеонуудыг хашилагдсан видео ID-ийн богино урьдчилсан хэсгээр хүсдэг тул сервер таны яг аль видеог үзэж байгааг мэдэх боломжгүй. Хэрэв видео DeArrow-ын нүүр зураггүй бол эх эсвэл зогсоосон кадрыг харуулна"</string>
+Хэрэв видео DeArrow-ын нүүр зураггүй бол эх эсвэл зогсоосон кадрыг харуулна"</string>
   <string name="morphe_dearrow_account_connection_failure">Бүртгэлийн мэдээлэл түр зуур боломжгүй байна</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Өмгөц зургуудыг харахын тулд энд дарна уу</string>
   <string name="morphe_dearrow_account_thumbnails">Та &lt;b&gt;%s&lt;/b&gt; miniature зураг илгээсэн байна</string>
   <string name="morphe_dearrow_account_titles_summary">Гарчигlarını харахын тулд энд дарна уу</string>
   <string name="morphe_dearrow_account_titles">Та &lt;b&gt;%s&lt;/b&gt; гарчиг илгээсэн байна</string>
   <string name="morphe_dearrow_account_username_change">Хэрэглэгчийн нэрээ өөрчлөхөд энд дарна уу. Хэрэглэгчийн нэр нь SponsorBlock дээрхтэй ижил байна</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow-ийн хэрэглээг нэрээ нууцлах</string>
+  <string name="morphe_dearrow_anonymize_summary">Хүсэлтүүдэд бусад видеонууд багтдаг тул DeArrow сервер таны аль видеог үзэж байгааг мэдэх боломжгүй. Гарчиг болон нэвтэр зургууд удаан ачаалж магадгүй</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow нь хэдийнээ хувийн нууцлалтай. Энэ нь гарчиг болон нэвтэр зургуудыг татахдаа хяналтын систем, cookies эсвэл бүртгэлийг ашигладаггүй.
+
+Энэ тохиргоог идэвхжүүлснээр хүсэлт бүр олон бусад видеог мөн хүсэх тул хүсэлт өөрөө таны аль видеог үзэж байгааг илчилэхгүй.
+
+Үүний улмаас хариу бүр илүү их өгөгдөл агуулдаг тул гарчиг болон нэвтэр зургууд удаан ачаалж магадгүй."</string>
   <string name="morphe_dearrow_api_url_title">API төгсгөл</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow-ийн thumbnail кэшийн төгсгөлийн URL хаяг</string>
   <string name="morphe_dearrow_casual_mode_title">Чөлөөтэй горим</string>
@@ -2068,6 +2075,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_daily_video_limit_max_summary">Фийдийг нуухаас өмнө өдөрт үзэхдээ хамгийн ихдээ хэдэн өөр видео үзэх вэ. Шөнийн дунд автоматаар шинэчлэгдэнэ</string>
   <string name="morphe_daily_video_limit_reached_message">Өдрийн видеоны хязгаар reached (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext лог бүртгэл</string>
+  <string name="morphe_debug_render_next_summary">Layout-ийн бүрэлдэхүүн хэсэг бүрт RenderNext-ийн зурж буй view, текст болон зургуудыг логт бүртгэнэ. Энэ нь Litho лог бүртгэлд харагддаггүй бүрэлдэхүүн хэсгүүдийн дотоод хэсгүүдийг олоход тусална</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Дэлгэц дээр зурагдсан текстийг логт бүртгэнэ, үүнд таны сувгийн нэр болон сэтгэгдэл зэрэг хэрэглэгчийн мэдээлэл багтаж болно"</string>
   <string name="morphe_debug_save_push_notifications_title">Push мэдэгдлүүдийг хадгалах</string>
   <string name="morphe_debug_save_push_notifications_summary">Хүлээн авсан push мэдэгдлүүдийг аппликейшны өгөгдлийн файлд хадгална. Энэхүү файл нь мэдэгдлийн текст болон сувгийн нэр зэрэг хувийн мэдээлэл агуулж болно</string>
   <string name="morphe_debug_saved_push_notifications_title">Хадгалагдсан push мэдэгдлүүдийг экспортлох</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">100 видео цагт %s</string>
   <string name="morphe_vot_enabled_summary">Видео тоглуулагчид давхарлагдсан товчлуур харуулна. Орчуулгыг идэвхжүүлэхэд товшиж, хурдан тохиргоо руу орохын тулд удаан дарна уу</string>
-  <string name="morphe_vot_export_api_key_warning">"Таны тохиргоонд OpenRouter API түлхүүр байна.
-
-Таны API түлхүүрийг хэзээ ч бусадтай хуваалж болохгүй. Үүнд хандалттай хэн ч таны OpenRouter кредитийг ашиглах боломжтой"</string>
   <string name="morphe_vot_http_error_title">Орчуулга боломжгүй</string>
   <string name="morphe_vot_http_error_message">"Орчуулгын үйлчилгээ %s HTTP алдааг буцаалаа. Таны IP хаягийг 24 цагаас дээш хугацаагаар хязгаарласан байх магадлалтай.
 

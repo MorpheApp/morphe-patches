@@ -38,6 +38,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">அனைத்து அமைப்புகளையும் பார்த்ததாகக் குறிக்க வேண்டுமா?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">அனைத்து புதிய அமைப்புகள் மற்றும் விருப்பங்களில் இருந்தும் புள்ளி நீக்கப்படும். எதிர்கால புதுப்பிப்புகள் மூலம் சேர்க்கப்படும் அமைப்புகள் தொடர்ந்து முன்னிலைப்படுத்தப்படும்.</string>
   <string name="morphe_language_ai_hint">போனை விட வேறு மொழியில் செயலியைப் பயன்படுத்தவும்</string>
+  <string name="morphe_settings_export_private_data_warning">"உங்கள் அமைப்புகளில் API சாவி, குக்கீ அல்லது கணக்கு டோக்கன் போன்ற தனிப்பட்ட தரவுகள் உள்ளன.
+
+தனிப்பட்ட தரவுகள் கடவுச்சொல்லைப் போன்றவை, அவற்றை ஒருபோதும் பகிரக்கூடாது"</string>
   <string name="morphe_settings_copy_too_large_title">நகலெடுக்க அமைப்புகள் மிகப் பெரியவை</string>
   <string name="morphe_settings_copy_too_large_message">"சில விசைப்பலகைகளில் நகலெடுப்பதற்கு உங்கள் அமைப்புகள் மிகப் பெரியதாக உள்ளன, மேலும் அமைப்புகளின் சில பகுதிகள் இழக்கப்படலாம்.
 
@@ -45,6 +48,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">மிகப் பெரியவை இல்லாமல் நகலெடு</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">அமைப்புகள் நகலெடுக்கப்பட்டன, நீக்கப்பட்டது: %s</string>
+  <string name="morphe_auto_export_title">தானியங்கி ஏற்றுமதி அமைப்புகள்</string>
+  <string name="morphe_auto_export_summary_off">அணைக்கப்பட்டுள்ளது</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s இல் சேமிக்கப்படுகிறது</string>
+  <string name="morphe_auto_export_change_folder">கோப்புறையை மாற்றவும்</string>
+  <string name="morphe_auto_export_turn_off">முடக்கு</string>
+  <string name="morphe_auto_export_existing_title">அமைப்புகள் கோப்பு ஏற்கனவே உள்ளது</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s இல் உள்ள அமைப்புகளை இறக்குமதி செய்யவா, அல்லது தற்போதைய அமைப்புகளைக் கொண்டு கோப்பை மாற்றியமைக்கவா?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s கோப்பை இறக்குமதி செய்ய முடியாது. தற்போதைய அமைப்புகளைக் கொண்டு அதை மாற்றியமைக்கவா?</string>
+  <string name="morphe_auto_export_import">இறக்குமதி</string>
+  <string name="morphe_auto_export_overwrite">மேலெழுதவும்</string>
+  <string name="morphe_auto_export_write_failed">அமைப்புகள் கோப்பைச் சேமிக்க முடியவில்லை</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">பேட்ச்கள்</string>
   <string name="morphe_settings_about_version">பதிப்பு</string>

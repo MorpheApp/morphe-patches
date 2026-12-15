@@ -999,13 +999,20 @@ Ní mór trascríbhinn a bheith ar fáil. Úsáideann SRT agus WebVTT a stampaí
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"Cuireann DeArrow teidil agus mionsamhlacha cliceáil-bhaoite in ionad cinn a fhaightear ón slua, atá níos cruinne agus níos lú spreagthach. Scríobhann an pobal teidil agus vótálann siad orthu, agus is frámaí ón bhfíseán iad na mionsamhlacha
 
-Iarrtar físeáin le réimír ghearr den aitheantóir físeáin hasáilte, mar sin ní féidir leis an bhfreastalaí a rá go díreach cén físeán atá á fhéachaint agat. Mura bhfuil mionsamhail DeArrow ag físeán, taispeántar an bunaidh nó gabháil stadach"</string>
+Mura bhfuil mionsamhail DeArrow ag físeán, taispeántar an bunaidh nó gabháil stadach"</string>
   <string name="morphe_dearrow_account_connection_failure">Níl sonraí an chuntais ar fáil go sealadach</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Tapáil anseo chun do mhionsamhla a fheiceáil</string>
   <string name="morphe_dearrow_account_thumbnails">Tá &lt;b&gt;%s&lt;/b&gt; mionsamhlacha curtha isteach agat</string>
   <string name="morphe_dearrow_account_titles_summary">Tapáil anseo chun do theidil a fheiceáil</string>
   <string name="morphe_dearrow_account_titles">Tá &lt;b&gt;%s&lt;/b&gt; teideal curtha isteach agat</string>
   <string name="morphe_dearrow_account_username_change">Tapáil anseo chun d’ainm úsáideora a athrú. Tá an t-ainm úsáideora mar an gcéanna leis an gceann ar SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anóinamú úsáide DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Cuimsíonn iarrataí físeáin eile freisin, mar sin ní féidir le frithpháirt DeArrow a rá cén físeán atá á fhéachaint agat. Seans go mbeidh teitiú teitiúil agus thumbnails níos moile</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"Tá DeArrow príobháideach cheana féin. Ní úsáideann sé rianú, cacáin nó cuntas chun teitiúil agus thumbnails a fháil.
+
+Le socruithe seo leis, iarraíonn gach iarratas físeáin eile go leor freisin, ionas nach reveals an iarratas féin cén físeán atá á fhéachaint agat.
+
+Coinneann gach freagra níos mó sonraí ansin, mar sin seans go mbeidh teitiúil agus thumbnails níos moile."</string>
   <string name="morphe_dearrow_api_url_title">Ceannphointe API</string>
   <string name="morphe_dearrow_api_url_summary">URL críochphointe taisce mionsamhail DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Mód ócáideach</string>
@@ -2020,7 +2027,7 @@ Tá tuairiscí poiblí agus déantar athbhreithniú orthu sula gcuirtear cainéa
   <string name="morphe_aislist_submit_already_blocklisted">Tá an cainéal seo ar an liosta blocála AiSList cheana féin</string>
   <string name="morphe_aislist_submit_already_warnlisted">Tá an cainéal seo ar liosta rabhaidh AiSList cheana féin</string>
   <string name="morphe_aislist_submit_category_title">Tuairiscigh bealaí AI</string>
-  <string name="morphe_aislist_submit_failed">Níl AiSList ar fáil, déan iarracht arís níos déanaí</string>
+  <string name="morphe_aislist_submit_failed">Níl AiSList ar fáil; bain triail as arís níos déanaí.</string>
   <string name="morphe_aislist_submit_failed_channel">Ní féidir cainéal an fhíseáin seo a aimsiú</string>
   <string name="morphe_aislist_submit_failed_conflict">Níorbh fhéidir le AiSList an gearán a shábháil, déan iarracht arís ar ball</string>
   <string name="morphe_aislist_submit_failed_rate_limit">Seoladh an iomarca gearáin, déan iarracht arís ar ball</string>
@@ -2068,6 +2075,9 @@ Teorainneacha:
   <string name="morphe_daily_video_limit_max_summary">Uasmhéid físeán uathúil le féachaint orthu in aghaidh an lae sula gcuirtear fothaí i bhfolach. Athshocraíonn sé go huathoibríoch ag meán oíche.</string>
   <string name="morphe_daily_video_limit_reached_message">Sroichte an teorainn laethúil físeán (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Logáil RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Déanann sé logáil ar na radhairc, na téacsanna agus na híomhánna a tharraingíonn RenderNext do gach comhpháirt leagan amach. Is féidir leis seo cabhrú le codanna istigh de chomhpháirteanna a aimsiú, rudaí nach dtaispeánann logáil Litho.</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Déanann sé logáil ar na téacsanna a tharraingítear ar an scáileán; d’fhéadfadh sonraí úsáideora a bheith i gceist leo seo, amhail ainm do chainéil agus tuairimí."</string>
   <string name="morphe_debug_save_push_notifications_title">Sábháil fógraí brú</string>
   <string name="morphe_debug_save_push_notifications_summary">Sábhálann sé fógraí brú a fhaightear i gcomhad laistigh de shonraí an aip. Féadfaidh faisnéis phríobháideach a bheith sa chomhad, amhail téacsanna na bhfógraí agus ainmneacha cainéal</string>
   <string name="morphe_debug_saved_push_notifications_title">Easpórtáil fógraí brú sábháilte</string>
@@ -2573,9 +2583,6 @@ Stopann an taifeadadh uathoibríoch i mód incognito, nuair nach bhfuil sonraí 
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s in aghaidh gach 100 uair an chloig físe</string>
   <string name="morphe_vot_enabled_summary">Taispeánann sé cnaipe forleagan san imreoir físeáin. Tapáil chun an t-aistriúchán a scoránaigh, tapáil agus coinnigh le haghaidh socruithe tapa</string>
-  <string name="morphe_vot_export_api_key_warning">"Tá eochair API OpenRouter i do shocruithe.
-
-Níor cheart d'eochair API a roinnt choíche. Is féidir le duine ar bith a bhfuil rochtain aige uirthi do chreidmheasanna OpenRouter a úsáid."</string>
   <string name="morphe_vot_http_error_title">Aistriúchán ar fáil</string>
   <string name="morphe_vot_http_error_message">"D’fhill an tseirbhís aistriúcháin earráid HTTP %s. Is dócha go bhfuil teorainn ráta curtha le do sheoladh IP ar feadh suas le 24 uair an chloig.
 

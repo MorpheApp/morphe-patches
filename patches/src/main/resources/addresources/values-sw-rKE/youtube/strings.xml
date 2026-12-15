@@ -997,15 +997,22 @@ Nakala ya maandishi lazima ipatikane. SRT na WebVTT hutumia alama za muda zinazo
   <string name="morphe_fix_transcript_title">Rekebisha nakala ya maandishi</string>
   <string name="morphe_fix_transcript_summary">Hutatua hitilafu ya ukaguzi wa sharti ambalo linaweza kuzuia nakala ya maandishi isipakie</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow inabadilisha vichwa vya habari na picha za jalada za kuvutia watu na zile zinazotolewa na jamii ambazo ni sahihi zaidi na hazina msisimko wa kupitiliza. Vichwa vya habari huandikwa na kupigiwa kura na jamii, na picha za jalada ni fremu zilizotoka kwenye video
+  <string name="morphe_dearrow_about_summary">"DeArrow inabadilisha vichwa vya habari na picha za utangulizi za clickbait kuwa vile vilivyokusanywa kutoka kwa jamii ambavyo ni sahihi zaidi na havina msisimko wa kupitiliza. Vichwa vya habari huandikwa na kupigiwa kura na jamii, na picha za utangulizi ni fremu zilizotolewa kutoka kwenye video
 
-Video huombwa kwa kutumia kiambishi kifupi cha ID ya video iliyofichwa, hivyo seva haiwezi kujua hasa ni video gani unaitazama. Ikiwa video haina picha ya jalada ya DeArrow, picha ya asili au ya picha tuli huonyeshwa"</string>
+Ikiwa video haina picha ya utangulizi ya DeArrow, picha ya awali au picha tulivu huonyeshwa"</string>
   <string name="morphe_dearrow_account_connection_failure">Maelezo ya akaunti hayapatikani kwa muda</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Gusa hapa ili kuona picha zako ndogo</string>
   <string name="morphe_dearrow_account_thumbnails">Umetuma picha ndogo &lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_dearrow_account_titles_summary">Gusa hapa ili kuona vichwa vyako vya habari</string>
   <string name="morphe_dearrow_account_titles">Umetuma vichwa vya habari &lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_dearrow_account_username_change">Gusa hapa ili kubadilisha jina lako la mtumiaji. Jina la mtumiaji ni lile lile kama kwenye SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Fanya matumizi ya DeArrow kuwa ya siri</string>
+  <string name="morphe_dearrow_anonymize_summary">Maombi yanajumuisha video nyingine, hivyo seva ya DeArrow haiwezi kujua ni video gani unayotazama. Vichwa vya habari na picha za utangulizi zinaweza kuchukua muda mrefu kupakiwa</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow tayari ni ya faragha. Haitumii ufuatiliaji, kuki au akaunti ili kupata vichwa vya habari na picha ndogo.
+
+Ukiwa na mpangilio huu, kila ombi pia huomba video nyingine nyingi, hivyo ombi lenyewe halifichui ni video gani unayotazama.
+
+Kila jibu kisha linashikilia data zaidi, hivyo vichwa vya habari na picha ndogo zinaweza kupakia polepole."</string>
   <string name="morphe_dearrow_api_url_title">Anwani ya API</string>
   <string name="morphe_dearrow_api_url_summary">URL ya kidokezo cha cache ya DeArrow thumbnail</string>
   <string name="morphe_dearrow_casual_mode_title">Hali ya kawaida</string>
@@ -2068,6 +2075,9 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_daily_video_limit_max_summary">Idadi ya juu ya video za kipekee za kutazama kwa siku kabla ya kuficha feed. Inajisafisha kiotomatiki saa sita usiku</string>
   <string name="morphe_daily_video_limit_reached_message">Kikomo cha kila siku cha video kimefikishwa (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Kurekodi kwa RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Hurekodi views, maandishi na picha ambazo RenderNext huchora kwa kila kipengele cha layout. Hii inaweza kusaidia kupata sehemu za ndani za vipengele ambavyo kurekodi kwa Litho hakuonyeshi</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Hurekodi maandishi yaliyochorwa kwenye skrini, ambayo yanaweza kujumuisha data ya mtumiaji kama vile jina la chaneli yako na maoni"</string>
   <string name="morphe_debug_save_push_notifications_title">Hifadhi arifa za push</string>
   <string name="morphe_debug_save_push_notifications_summary">Hifadhi arifa za push zilizopokelewa kwenye faili katika data ya programu. Faili hiyo inaweza kujumuisha taarifa binafsi, kama vile maandishi ya arifa na majina ya chaneli</string>
   <string name="morphe_debug_saved_push_notifications_title">Export arifa za push zilizohifadhiwa</string>
@@ -2573,9 +2583,6 @@ Kurekodi kiotomatiki kunasimama katika hali ya incognito, wakati utambulisho wa 
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s kwa kila saa 100 za video</string>
   <string name="morphe_vot_enabled_summary">Inaonyesha kitufe cha jalada kwenye kichezaji cha video. Gusa ili kubadilisha tafsiri, gusa na ushikilie kwa mipangilio ya haraka</string>
-  <string name="morphe_vot_export_api_key_warning">"Mipangilio yako ina ufunguo wa API wa OpenRouter.
-
-Ufunguo wako wa API usishirikishwe kamwe. Mtu yeyote mwenye ufikiaji nao anaweza kutumia salio lako la OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Tafsiri haipatikani</string>
   <string name="morphe_vot_http_error_message">"Huduma ya tafsiri imerudisha hitilafu ya HTTP %s. Inaonekana anwani yako ya IP imezuiwa kwa muda wa hadi saa 24.
 

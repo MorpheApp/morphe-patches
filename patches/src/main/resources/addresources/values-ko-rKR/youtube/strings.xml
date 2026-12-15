@@ -1001,13 +1001,20 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow는 클릭을 유도하는 자극적인 제목과 썸네일을 보다 정확하고 덜 선정적인 크라우드소싱 콘텐츠로 대체합니다. 제목은 커뮤니티 사용자들이 작성하고 투표를 통해 선정하며, 썸네일은 동영상에서 추출한 프레임을 사용합니다
 
-동영상은 해시 처리된 동영상 ID의 앞부분을 이용해 요청되므로, 서버는 사용자가 정확히 어떤 동영상을 보고 있는지 알 수 없습니다. DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에서 캡처한 정지 화면이 표시됩니다"</string>
+DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에서 캡처한 정지 화면이 표시됩니다"</string>
   <string name="morphe_dearrow_account_connection_failure">계정 세부 정보를 일시적으로 사용할 수 없습니다</string>
   <string name="morphe_dearrow_account_thumbnails_summary">썸네일을 보려면 여기를 탭하세요</string>
   <string name="morphe_dearrow_account_thumbnails">썸네일 &lt;b&gt;%s&lt;/b&gt;개를 제출했습니다</string>
   <string name="morphe_dearrow_account_titles_summary">제목을 보려면 여기를 탭하세요</string>
   <string name="morphe_dearrow_account_titles">제목 &lt;b&gt;%s&lt;/b&gt;개를 제출했습니다</string>
   <string name="morphe_dearrow_account_username_change">여기를 탭하여 사용자 이름을 변경하세요. 사용자 이름은 SponsorBlock과 동일합니다</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow 사용 익명화</string>
+  <string name="morphe_dearrow_anonymize_summary">요청에 다른 동영상들이 포함되어 DeArrow 서버가 사용자가 어떤 동영상을 시청 중인지 알 수 없습니다. 제목과 썸네일 로딩 속도가 느려질 수 있습니다</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow는 이미 비공개입니다. 제목과 썸네일을 가져오기 위해 추적, 쿠키 또는 계정을 사용하지 않습니다.
+
+이 설정을 켜면 각 요청 시 다른 여러 동영상도 함께 요청하므로, 요청 자체만으로는 사용자가 어떤 동영상을 시청 중인지 드러나지 않습니다.
+
+이후 각 응답에 더 많은 데이터가 포함되므로 제목과 썸네일 로딩 속도가 느려질 수 있습니다."</string>
   <string name="morphe_dearrow_api_url_title">API 엔드포인트</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow 썸네일 캐시 엔드포인트 URL입니다. 이것이 무슨 역할을 하는지 모르는 경우에는 이 URL을 변경하지 마세요</string>
   <string name="morphe_dearrow_casual_mode_title">캐주얼 모드</string>
@@ -2069,6 +2076,9 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_daily_video_limit_max_summary">피드를 숨기기 전까지 하루에 시청할 수 있는 고유 동영상의 최대 개수입니다. 자정에 자동으로 초기화됩니다</string>
   <string name="morphe_daily_video_limit_reached_message">일일 동영상 제한에 도달했습니다 (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext 로깅</string>
+  <string name="morphe_debug_render_next_summary">각 레이아웃 구성 요소에 대해 RenderNext가 그리는 뷰, 텍스트 및 이미지를 기록합니다. 이는 Litho 로깅에 표시되지 않는 구성 요소의 내부 파트를 찾는 데 도움이 될 수 있습니다</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"화면에 그려지는 텍스트를 기록하며, 여기에는 채널 이름 및 댓글과 같은 사용자 데이터가 포함될 수 있습니다"</string>
   <string name="morphe_debug_save_push_notifications_title">푸시 알림 저장</string>
   <string name="morphe_debug_save_push_notifications_summary">수신된 푸시 알림을 앱 데이터의 파일로 저장합니다. 파일에는 알림 텍스트 및 채널 이름과 같은 개인 정보가 포함될 수 있습니다</string>
   <string name="morphe_debug_saved_push_notifications_title">저장된 푸시 알림 내보내기</string>
@@ -2574,9 +2584,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">동영상 100 시간당 %s</string>
   <string name="morphe_vot_enabled_summary">동영상 플레이어에 오버레이 버튼을 표시합니다. 버튼을 탭하여 번역 기능을 켜거나 끌 수 있고, 길게 탭하면 빠른 설정이 실행됩니다</string>
-  <string name="morphe_vot_export_api_key_warning">"설정에 OpenRouter API 키가 포함되어 있습니다
-
-API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 접근할 수 있는 사람은 누구나 사용자의 OpenRouter 크레딧을 사용할 수 있습니다"</string>
   <string name="morphe_vot_http_error_title">번역을 할 수 없음</string>
   <string name="morphe_vot_http_error_message">"번역 서비스가 HTTP 오류 %s를 반환하였니다. 현재 사용 중인 IP 주소가 최대 24시간 동안 사용 제한된 것으로 보입니다
 

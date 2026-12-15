@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">导出到文件</string>
   <string name="morphe_settings_export_file_success">设置导出成功</string>
   <string name="morphe_settings_export_file_failed">导出设置失败</string>
+  <string name="morphe_settings_export_private_data_warning">"您的设置包含私密数据，例如 API 密钥、Cookie 或账户令牌。
+
+私密数据就和密码一样，绝不应分享"</string>
   <string name="morphe_settings_copy_too_large_title">设置内容过多，无法复制</string>
   <string name="morphe_settings_copy_too_large_message">"您的设置内容过多，部分键盘可能无法复制，导致部分设置丢失。
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">不包含最大项复制</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">设置已复制，排除项：%s</string>
+  <string name="morphe_auto_export_title">自动导出设置</string>
+  <string name="morphe_auto_export_summary_off">关闭</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">保存至 %s</string>
+  <string name="morphe_auto_export_change_folder">更改文件夹</string>
+  <string name="morphe_auto_export_turn_off">关闭</string>
+  <string name="morphe_auto_export_existing_title">设置文件已存在</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">导入 %s 中的设置，还是用当前设置替换该文件？</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">无法导入文件 %s。是否用当前设置替换它？</string>
+  <string name="morphe_auto_export_import">导入</string>
+  <string name="morphe_auto_export_overwrite">覆盖</string>
+  <string name="morphe_auto_export_write_failed">无法保存设置文件</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">补丁</string>
   <string name="morphe_settings_about_version">版本</string>

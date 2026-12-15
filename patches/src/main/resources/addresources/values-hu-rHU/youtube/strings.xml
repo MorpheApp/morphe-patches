@@ -997,15 +997,22 @@ A szöveges átiratnak elérhetőnek kell lennie. Az SRT és a WebVTT a rendelke
   <string name="morphe_fix_transcript_title">Átirat javítása</string>
   <string name="morphe_fix_transcript_summary">Megoldja egy előfeltétel-ellenőrzési hibát, amely megakadályozhatja az átirat betöltését</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"A DeArrow a kattintásvadász címeket és miniatűröket közösségi forrásból származó, pontosabb és kevésbé szenzációhajhász tartalmakra cseréli. A címeket a közösség írja és szavazza meg, a miniatűrök pedig a videóból készült képkockák.
+  <string name="morphe_dearrow_about_summary">"A DeArrow lecseréli a clickbait címeket és bélyegképeket crowdsourcing alapú, pontosabb és kevésbé szenzációsképű alternatívákkal. A címeket a közösség írja és szavazza, a bélyegképek pedig a videóból vett képkadrok
 
-A videókat a hash-elt videóazonosító rövid előtagjával kérik le, így a szerver nem tudja pontosan, hogy melyik videót nézed. Ha egy videóhoz nincs DeArrow miniatűr, akkor az eredeti vagy egy állókép jelenik meg"</string>
+Ha egy videónak nincs DeArrow bélyegképe, az eredeti vagy egy egyetlen képkép jelenik meg"</string>
   <string name="morphe_dearrow_account_connection_failure">A fiókadatok átmenetileg nem érhetők el</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Koppintson ide a bélyegképek megtekintéséhez</string>
   <string name="morphe_dearrow_account_thumbnails">Ön &lt;b&gt;%s&lt;/b&gt; bélyegképet küldött be</string>
   <string name="morphe_dearrow_account_titles_summary">Koppintson ide a címek megtekintéséhez</string>
   <string name="morphe_dearrow_account_titles">Ön &lt;b&gt;%s&lt;/b&gt; címet küldött be</string>
   <string name="morphe_dearrow_account_username_change">Koppintson ide a felhasználónév módosításához. A felhasználónév megegyezik a SponsorBlock-on használt névvel</string>
+  <string name="morphe_dearrow_anonymize_title">A DeArrow használatának anonimizálása</string>
+  <string name="morphe_dearrow_anonymize_summary">A kérések más videókat is tartalmaznak, így a DeArrow szerver nem tudja, melyik videót nézed. A címek és a bélyegképek lassabban lehetnek betöltődni</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"A DeArrow már alapvetően privát. Nem használ nyomkövérést, sütiket vagy fiókokat a címek és borítóképek lekéréséhez.
+
+Ennek a beállítás bekapcsolásával minden kérés számos egyéb videót is lekérdez, így a kérés önmagában nem revelezi, hogy melyik videót nézed.
+
+Mindegyik válasz így több adatot tartalmaz, ezért a címek és borítóképek lassabban töltődhetnek."</string>
   <string name="morphe_dearrow_api_url_title">API végpont</string>
   <string name="morphe_dearrow_api_url_summary">A DeArrow bélyegkép cache végpont URL-je</string>
   <string name="morphe_dearrow_casual_mode_title">Alkalmi mód</string>
@@ -2068,6 +2075,9 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_daily_video_limit_max_summary">A naponta nézhető egyedi videók maximális száma a hírfolyamok rejtése előtt. Éjfélekor automatikusan alaphelyzetbe áll</string>
   <string name="morphe_daily_video_limit_reached_message">A napi videókquota elérte (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext naplózása</string>
+  <string name="morphe_debug_render_next_summary">Naplózza azokat a nézeteket, szövegeket és képeket, amelyeket a RenderNext minden egyes elrendezési komponenshez kirajzol. Ez segíthet megtalálni a komponensek olyan belső részeit, amelyeket a Litho naplózás nem mutat</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Naplózza a képernyőn megjelenő szövegeket, amelyek tartalmazhatnak felhasználói adatokat, például a csatorna nevét és hozzászólásokat"</string>
   <string name="morphe_debug_save_push_notifications_title">Push értesítések mentése</string>
   <string name="morphe_debug_save_push_notifications_summary">Menti a kapott push értesítéseket egy fájlba az alkalmazás adatain belül. A fájl olyan privát információkat tartalmazhat, mint például értesítési szövegek és csatornanévvel</string>
   <string name="morphe_debug_saved_push_notifications_title">Mentett push értesítések exportálása</string>
@@ -2573,9 +2583,6 @@ Az automatikus rögzítés abbamarad incognito módban, amikor a fiókazonosság
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s dollár 100 videóóra esetén</string>
   <string name="morphe_vot_enabled_summary">Fedőgombot jelenít meg a videolejátszóban. Koppintson a fordítás váltásához, tartsa lenyomva a gyorsbeállításokhoz.</string>
-  <string name="morphe_vot_export_api_key_warning">"A beállításaid tartalmaznak egy OpenRouter API kulcsot.
-
-A API kulcsodat soha nem szabad megosztani. Bárki, akinek hozzáférése van hozzá, felhasználhatja az OpenRouter jóváírásaidat"</string>
   <string name="morphe_vot_http_error_title">A fordítás nem elérhető</string>
   <string name="morphe_vot_http_error_message">"A fordításszolgáltatás HTTP hibát (%s) adott vissza. Az IP-címe valószínűleg korlátozva lett legfeljebb 24 órára.
 

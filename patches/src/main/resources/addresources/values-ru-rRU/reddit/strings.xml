@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Скрывает кнопки \"Голос за\" и \"Голос против\"</string>
   <string name="morphe_hide_post_vote_count_title">Скрыть количество голосов</string>
   <string name="morphe_hide_post_vote_count_summary">Скрывает оценку между кнопками \"За\" и \"Против\" в публикациях и комментариях</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Отключить удаление уведомлений свайпом</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Предотвращает случайное удаление при свайпе влево. Уведомления по-прежнему можно удалить через меню «Еще»</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Отключить смахивание в открытом посте</string>
   <string name="morphe_disable_post_detail_swipe_summary">Смахивание в стороны внутри поста больше не открывает следующий или предыдущий пост</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Отключить автообновление главной ленты</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">При возвращении в приложение спустя некоторое время главная лента больше не перезагружается и не прокручивается вверх. Обновление с помощью потягивания всё ещё работает</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Открывать чаты в виде пузырей</string>
+  <string name="morphe_chat_bubbles_summary">Удерживайте чат в разделе «Входящие» → «Чаты» и нажмите «Открыть в виде пузыря», чтобы закрепить его в плавающем окне поверх других приложений. При первом использовании выберите «Все беседы могут быть пузырями» на открывшейся странице Android</string>
+  <string name="morphe_chat_bubbles_action">Открыть в виде пузыря</string>
+  <string name="morphe_chat_bubbles_allow">Выберите «Все беседы могут быть пузырями», затем снова нажмите «Открыть в виде пузыря»</string>
+  <string name="morphe_chat_bubbles_notifications">Включите уведомления Reddit, чтобы использовать пузыри чата</string>
+  <string name="morphe_chat_bubbles_failed">Не удалось открыть этот чат в виде пузыря</string>
+  <string name="morphe_chat_bubbles_conversation_title">Чат Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Пузыри чата</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запоминать свёрнутые комментарии</string>
   <string name="morphe_remember_collapsed_comments_summary">Свёрнутые комментарии остаются свёрнутыми при повторном открытии поста</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">Загрузки</string>
   <string name="morphe_media_section_video_title">Видео</string>
   <string name="morphe_misc_screen_summary">Импорт/экспорт, язык, ссылки, общий доступ, конфиденциальность и отладка</string>
+  <string name="morphe_misc_section_inbox_title">Входящие</string>
   <string name="morphe_misc_section_links_title">Ссылки</string>
   <string name="morphe_misc_section_privacy_title">Конфиденциальность</string>
   <string name="morphe_misc_section_sharing_title">Общий доступ</string>
+  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навигация</string>
   <string name="morphe_navigation_screen_summary">Панель навигации, верхняя панель и боковая панель</string>
   <string name="morphe_navigation_bar_category_behavior">Поведение</string>

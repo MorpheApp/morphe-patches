@@ -92,6 +92,9 @@ Ukuze uhumushe izilimi ezintsha noma uthuthukise izihumushi ezikhona, vusela i-m
   <string name="morphe_settings_export_file">Thumela kufayela</string>
   <string name="morphe_settings_export_file_success">Izilungiselelo zithunyelwe ngempumelelo</string>
   <string name="morphe_settings_export_file_failed">Kwahluleka ukuthumela izilungiselelo</string>
+  <string name="morphe_settings_export_private_data_warning">"Izilungiselelo zakho ziqukethe idatha eyimfihlo efana ne-API key, i-cookie, noma i-account token.
+
+Idatha eyimfihlo ifana nephasiwedi, futhi akufanele yabelwane nanoma ubani"</string>
   <string name="morphe_settings_copy_too_large_title">Izilungiselelo zinkulu kakhulu ukuze zikopishwe</string>
   <string name="morphe_settings_copy_too_large_message">"Izilungiselelo zakho zinkulu kakhulu ukuze zikopiswe amakhibhodi amanye, futhi ingxenye yezilungiselelo ingase ilahleke.
 
@@ -99,6 +102,20 @@ Thumela izilungiselelo kufayela ukuze uzigcine zonke, noma ukopishe ngaphandle k
   <string name="morphe_settings_copy_without_large">Kopisha ngaphandle kwezinkulu</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Izilungiselelo zakopishwe, kukhishwe: %s</string>
+  <string name="morphe_auto_export_title">Izilungiselelo zoku-export ngokuzenzakalelayo</string>
+  <string name="morphe_auto_export_summary_off">Valiwe</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Kugcinwa ku-%s</string>
+  <string name="morphe_auto_export_change_folder">Shintsha ifolda</string>
+  <string name="morphe_auto_export_turn_off">Cima</string>
+  <string name="morphe_auto_export_existing_title">Kusekhona ifayela lezilungiselelo</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Ngena ngezilungiselelo ku-%s, noma uthinte ifayela ngezilungiselelo zamanje?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Ifayela %s alikwazi ukungeniswa. Lishintshe ngezilungiselelo zamanje?</string>
+  <string name="morphe_auto_export_import">Ngenisa</string>
+  <string name="morphe_auto_export_overwrite">Bhala phezu kwalo</string>
+  <string name="morphe_auto_export_write_failed">Akukwazekile ukugcina ifayela lezilungiselelo</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Ama-Patches</string>
   <string name="morphe_settings_about_version">Inguqulo</string>

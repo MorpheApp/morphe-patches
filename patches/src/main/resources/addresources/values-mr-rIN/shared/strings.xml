@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">फाईलमध्ये एक्सपोर्ट करा</string>
   <string name="morphe_settings_export_file_success">सेटिंग्ज यशस्वीरित्या एक्सपोर्ट केल्या</string>
   <string name="morphe_settings_export_file_failed">सेटिंग्ज एक्सपोर्ट करण्यात अयशस्वी</string>
+  <string name="morphe_settings_export_private_data_warning">"तुमच्या सेटिंग्जमध्ये API की, कुकी किंवा खाते टोकन सारखा खाजगी डेटा आहे.
+
+खाजगी डेटा पासवर्डसारखा असतो आणि तो कधीही शेअर केला जाऊ नये"</string>
   <string name="morphe_settings_copy_too_large_title">कॉपी करण्यासाठी सेटिंग्ज खूप मोठी आहेत</string>
   <string name="morphe_settings_copy_too_large_message">"काही कीबोर्ड्ससाठी तुमच्या सेटिंग्ज खूप मोठ्या आहेत, ज्यामुळे काही सेटिंग्ज गमावल्या जाऊ शकतात.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">सर्वात मोठ्या सेटिंग्जशिवाय कॉपी करा</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">सेटिंग्ज कॉपी केल्या, वगळून: %s</string>
+  <string name="morphe_auto_export_title">ऑटो-एक्सपोर्ट सेटिंग्ज</string>
+  <string name="morphe_auto_export_summary_off">बंद</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s मध्ये सेव्ह केले जाते</string>
+  <string name="morphe_auto_export_change_folder">फोल्डर बदला</string>
+  <string name="morphe_auto_export_turn_off">बंद करा</string>
+  <string name="morphe_auto_export_existing_title">सेटिंग्स फाईल आधीपासूनच आहे</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s मधील सेटिंग्ज इंपोर्ट करायच्या आहेत, की सध्याच्या सेटिंग्जनी फाईल रिप्लेस करायची आहे?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s फाईल इंपोर्ट करता येत नाही. ती सध्याच्या सेटिंग्जनी रिप्लेस करायची आहे?</string>
+  <string name="morphe_auto_export_import">इंपोर्ट करा</string>
+  <string name="morphe_auto_export_overwrite">ओव्हरराईट करा</string>
+  <string name="morphe_auto_export_write_failed">सेटिंग्स फाईल सेव्ह करता आली नाही</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">पॅचेस</string>
   <string name="morphe_settings_about_version">वर्जन</string>

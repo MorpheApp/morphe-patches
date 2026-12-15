@@ -92,6 +92,9 @@ Yeni dilleri çevirmek veya mevcut çevirileri iyileştirmek için morphe.softwa
   <string name="morphe_settings_export_file">Dosyaya aktar</string>
   <string name="morphe_settings_export_file_success">Ayarlar başarıyla dışa aktarıldı</string>
   <string name="morphe_settings_export_file_failed">Ayarlar dışa aktarılamadı</string>
+  <string name="morphe_settings_export_private_data_warning">"Ayarlarınız API anahtarı, çerez veya hesap belirteci gibi özel veriler içeriyor.
+
+Özel veriler parola gibidir ve asla paylaşılmamalıdır"</string>
   <string name="morphe_settings_copy_too_large_title">Kopyalamak için ayarlar çok büyük</string>
   <string name="morphe_settings_copy_too_large_message">"Ayarlarınız bazı klavyelerin kopyalaması için çok büyük ve ayarların bir kısmı kaybolabilir.
 
@@ -99,6 +102,20 @@ Tümünü kaydetmek için ayarları bir dosyaya dışa aktarın veya en büyük 
   <string name="morphe_settings_copy_without_large">En büyükler olmadan kopyala</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Şunlar hariç ayarlar kopyalandı: %s</string>
+  <string name="morphe_auto_export_title">Otomatik dışa aktarma ayarları</string>
+  <string name="morphe_auto_export_summary_off">Kapalı</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s konumuna kaydeder</string>
+  <string name="morphe_auto_export_change_folder">Klasörü değiştir</string>
+  <string name="morphe_auto_export_turn_off">Kapat</string>
+  <string name="morphe_auto_export_existing_title">Bir ayarlar dosyası zaten mevcut</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s içindeki ayarlar aktarılsın mı, yoksa dosya mevcut ayarlarla değiştirilsin mi?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s dosyası aktarılamıyor. Mevcut ayarlarla değiştirilsin mi?</string>
+  <string name="morphe_auto_export_import">İçe aktar</string>
+  <string name="morphe_auto_export_overwrite">Üzerine yaz</string>
+  <string name="morphe_auto_export_write_failed">Ayarlar dosyası kaydedilemedi</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Yamalar</string>
   <string name="morphe_settings_about_version">Sürüm</string>

@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">هەناردەکردن بۆ فایل</string>
   <string name="morphe_settings_export_file_success">ڕێکخستنەکان بە سەرکەوتوویی هەناردەکران</string>
   <string name="morphe_settings_export_file_failed">هەناردەکردنی ڕێکخستنەکان سەرکەوتوو نەبوو</string>
+  <string name="morphe_settings_export_private_data_warning">"ڕێکخستنەکانت داتای تایبەتی وەک کلیلێکی API، کووکی، یان تۆکنی هەژمارێکی تێدایە.
+
+داتای تایبەت وەک وشەی نهێنی وایە، و هەرگیز نابێت هاوبەش بکرێت"</string>
   <string name="morphe_settings_copy_too_large_title">ڕێکخستنەکان زۆر گەورەن بۆ کۆپیکردن</string>
   <string name="morphe_settings_copy_too_large_message">"ڕێکخستنەکانت زۆر گەورەن بۆ ئەوەی هەندێک کیبۆرد کۆپیان بکەن، و ڕەنگە بەشێکی ڕێکخستنەکان ون ببن.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">کۆپی بکە بەبێ گەورەترینەکان</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ڕێکخستنەکان کۆپی کران، بەبێ: %s</string>
+  <string name="morphe_auto_export_title">ڕێکخستنەکانی هەناردەکردنی خۆکار</string>
+  <string name="morphe_auto_export_summary_off">کوژاوە</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">پاشکەوت دەکرێت بۆ %s</string>
+  <string name="morphe_auto_export_change_folder">گۆڕینی فۆڵدەر</string>
+  <string name="morphe_auto_export_turn_off">داخاگراوە</string>
+  <string name="morphe_auto_export_existing_title">پەڕگەی ڕێکخستنێک پێشتر لێرەدا هەبووە</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">ڕێکخستنەکانی لە %s بهێنە ناوەوە، یان پەڕگەکە بە ڕێکخستنەکانی ئێستا بگۆڕە؟</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">پەڕگەی %s ناتوانرێت بهێنرێتە ناوەوە. بە ڕێکخستنەکانی ئێستا بگۆڕە؟</string>
+  <string name="morphe_auto_export_import">هاوردەکردن</string>
+  <string name="morphe_auto_export_overwrite">سەرنووسین</string>
+  <string name="morphe_auto_export_write_failed">نەتوانرا پەڕگەی ڕێکخستنەکان پاشکەوت بکرێت</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">پاتچەکان</string>
   <string name="morphe_settings_about_version">وەشان</string>

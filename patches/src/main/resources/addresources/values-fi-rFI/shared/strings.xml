@@ -92,6 +92,9 @@ Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä,
   <string name="morphe_settings_export_file">Vie tiedostoon</string>
   <string name="morphe_settings_export_file_success">Asetukset on viety onnistuneesti</string>
   <string name="morphe_settings_export_file_failed">Asetusten vienti epäonnistui</string>
+  <string name="morphe_settings_export_private_data_warning">"Asetuksesi sisältävät yksityisiä tietoja, kuten API-avaimen, evästeen tai tilitunnuksen.
+
+Yksityiset tiedot ovat kuten salasana, eikä niitä tule koskaan jakaa"</string>
   <string name="morphe_settings_copy_too_large_title">Asetukset liian suuret kopioitavaksi</string>
   <string name="morphe_settings_copy_too_large_message">"Asetuksesi ovat liian suuret jotta jotkin näppäimistöt voisivat kopioida ne, ja osa asetuksista saattaa hävitä.
 
@@ -99,6 +102,20 @@ Vie asetukset tiedostoon tallentaaksesi ne kaikki tai kopioi ilman suurimpia ase
   <string name="morphe_settings_copy_without_large">Kopioi ilman suurimpia</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Asetukset kopioitu, pois lukien: %s</string>
+  <string name="morphe_auto_export_title">Automaattisen viennin asetukset</string>
+  <string name="morphe_auto_export_summary_off">Pois</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Tallennetaan kohtaan %s</string>
+  <string name="morphe_auto_export_change_folder">Vaihda kansio</string>
+  <string name="morphe_auto_export_turn_off">Kytke pois</string>
+  <string name="morphe_auto_export_existing_title">Asetustiedosto on jo olemassa</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Tuodaan asetukset tiedostosta %s vai korvataan tiedosto nykyisillä asetuksilla?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Tiedostoa %s ei voida tuoda. Korvataanko se nykyisillä asetuksilla?</string>
+  <string name="morphe_auto_export_import">Tuo</string>
+  <string name="morphe_auto_export_overwrite">Korvaa</string>
+  <string name="morphe_auto_export_write_failed">Asetustiedostoa ei voitu tallentaa</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Lisäosat</string>
   <string name="morphe_settings_about_version">Versio</string>

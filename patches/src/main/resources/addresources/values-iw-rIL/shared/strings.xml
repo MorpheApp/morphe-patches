@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ייצוא לקובץ</string>
   <string name="morphe_settings_export_file_success">ההגדרות יוצאו בהצלחה</string>
   <string name="morphe_settings_export_file_failed">ייצוא ההגדרות נכשל</string>
+  <string name="morphe_settings_export_private_data_warning">"ההגדרות שלך מכילות נתונים פרטיים כגון מפתח API, עוגייה או אסימון חשבון.
+
+נתונים פרטיים הם כמו סיסמה, ואסור לשתף אותם לעולם"</string>
   <string name="morphe_settings_copy_too_large_title">ההגדרות גדולות מדי כדי להעתקה</string>
   <string name="morphe_settings_copy_too_large_message">"ההגדרות שלך גדולות מדי עבור חלק ממקלדות להעתקה, וייתכן שחלק מההגדרות יאבדו.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">העתק ללא הגדרות גדולות</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ההגדרות הועתקו, למעט: %s</string>
+  <string name="morphe_auto_export_title">הגדרות ייצוא אוטומטי</string>
+  <string name="morphe_auto_export_summary_off">כבוי</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">שומר ב-%s</string>
+  <string name="morphe_auto_export_change_folder">שנה תיקייה</string>
+  <string name="morphe_auto_export_turn_off">כיבוי</string>
+  <string name="morphe_auto_export_existing_title">קובץ הגדרות כבר קיים שם</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">לייבא את ההגדרות ב-%s, או להחליף את הקובץ בהגדרות הנוכחיות?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">לא ניתן לייבא את הקובץ %s. להחליפו בהגדרות הנוכחיות?</string>
+  <string name="morphe_auto_export_import">ייבוא</string>
+  <string name="morphe_auto_export_overwrite">דריסה</string>
+  <string name="morphe_auto_export_write_failed">לא ניתן לשמור את קובץ ההגדרות</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">טלאים</string>
   <string name="morphe_settings_about_version">גרסה</string>

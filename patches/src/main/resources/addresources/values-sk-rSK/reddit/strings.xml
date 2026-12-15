@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Skryje tlačidlá Pozitívneho a Negatívneho hlasu</string>
   <string name="morphe_hide_post_vote_count_title">Skryť počet hlasov</string>
   <string name="morphe_hide_post_vote_count_summary">Skryje skóre medzi tlačidlami Upvote a Downvote príspevkov a komentárov</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Zakázať potiahnutie na vymazanie oznámení</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Zabráni náhodnému vymazaniu pri potiahnutí doľava. Oznámenia sa stále dajú vymazať z ponuky Viac</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Zakázať potiahnutie v detailoch príspevku</string>
   <string name="morphe_disable_post_detail_swipe_summary">Bocné potiahnutie v príspevku už neotvorí nasledujúci ani predchádzajúci príspevok</string>
@@ -596,6 +599,15 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Zakázať automatické obnovenie domovského feedu</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Návrat do aplikácie po nejakom čase už nespustí opätovné načítanie domovského feedu a jeho presun na vrchol. Potiahnutie nadol pre obnovenie stále funguje</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Otvierať chaty ako bubliny</string>
+  <string name="morphe_chat_bubbles_summary">Dlho podržte chat v časti Inbox → Chaty a klepnite na Otvoriť ako bublinu, aby ste ho udržali v plávajúcom okne nad ostatnými aplikáciami. Pri prvom použití zvoľte Všetky konverzácie môžu byť bubliny na stránke Android, ktorá sa otvorí</string>
+  <string name="morphe_chat_bubbles_action">Otvoriť ako bublinu</string>
+  <string name="morphe_chat_bubbles_allow">Zvoľte Všetky konverzácie môžu byť bubliny a potom znova klepnite na Otvoriť ako bublinu</string>
+  <string name="morphe_chat_bubbles_notifications">Na použitie bublín chatu zapnite oznámenia Redditu</string>
+  <string name="morphe_chat_bubbles_failed">Tento chat sa nepodarilo otvoriť ako bublinu</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit chat</string>
+  <string name="morphe_chat_bubbles_channel">Bubliny chatu</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Pamätať si zbalené komentáre</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentáre, ktoré zbalíte, zostanú zbalené, keď príspevok znova otvoríte.</string>
@@ -696,9 +708,11 @@ Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b
   <string name="morphe_media_section_downloads_title">Sťahovania</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Import/export, jazyk, odkazy, zdieľanie, súkromie a ladenie</string>
+  <string name="morphe_misc_section_inbox_title">Prichodia</string>
   <string name="morphe_misc_section_links_title">Odkazy</string>
   <string name="morphe_misc_section_privacy_title">Súkromie</string>
   <string name="morphe_misc_section_sharing_title">Zdieľanie</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigácia</string>
   <string name="morphe_navigation_screen_summary">Navigačný panel, horný panel a bočný panel</string>
   <string name="morphe_navigation_bar_category_behavior">Správanie</string>

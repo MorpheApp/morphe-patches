@@ -92,6 +92,9 @@ Uute keelte tõlkimiseks või olemasolevate tõlgete parandamiseks külastage mo
   <string name="morphe_settings_export_file">Eksporteeri faili</string>
   <string name="morphe_settings_export_file_success">Seaded eksporditi edukalt</string>
   <string name="morphe_settings_export_file_failed">Seadete eksport ebaõnnestus</string>
+  <string name="morphe_settings_export_private_data_warning">"Teie seadistused sisaldavad privaatset infot, näiteks API-võtmet, küpsist või konto tokent.
+
+Privaatne info on sarnane parolile ja seda ei tohiks kunagi jagada"</string>
   <string name="morphe_settings_copy_too_large_title">Seaded on kopeerimiseks liiga suured</string>
   <string name="morphe_settings_copy_too_large_message">"Teie seaded on mõne klaviatuuri jaoks liiga suured, et neid kopeerima, ning osa seadetest võib kaduda.
 
@@ -99,6 +102,20 @@ Ekspordi seaded faili, et need kõik salvestada, või kopeeri ilma kõige mahuka
   <string name="morphe_settings_copy_without_large">Kopeerida suurimate ilma</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Seaded kopeeritud, väljaarvatud: %s</string>
+  <string name="morphe_auto_export_title">Autopeksportimise seaded</string>
+  <string name="morphe_auto_export_summary_off">Väljas</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Salvestatakse asukohta %s</string>
+  <string name="morphe_auto_export_change_folder">Muuda kaust</string>
+  <string name="morphe_auto_export_turn_off">Lülita välja</string>
+  <string name="morphe_auto_export_existing_title">Seadistuste fail on juba olemas</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Impordida seadistused failist %s või asendada fail praeguste seadistustega?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Faili %s ei õnnestunud importida. Asendada see praeguste seadistustega?</string>
+  <string name="morphe_auto_export_import">Impordi</string>
+  <string name="morphe_auto_export_overwrite">Kirjutage üle</string>
+  <string name="morphe_auto_export_write_failed">Seadistuste faili ei õnnestunud salvestada</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Parandused</string>
   <string name="morphe_settings_about_version">Versioon</string>

@@ -999,13 +999,20 @@ Transkript mövcud olmalıdır. SRT və WebVTT mövcud vaxt möhürlərindən is
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow diqqətçəkən başlıqları və miniatürləri daha dəqiq və daha az sensasiyalı olan ictimai variantlarla əvəzləyir. Başlıqlar icma tərəfindən yazılır və səsverməyə qoyulur, miniatürlər isə videodan götürülmüş kadrlar olur
 
-​Videolar parçalanmış video ID-sinin qısa prefiksi vasitəsilə sorğulanır, beləliklə server tam olaraq hansı videoya baxdığınızı bilə bilmir. Əgər videonun DeArrow miniatürü yoxdursa, orijinal və ya kadr çəkilişi göstərilir"</string>
+Əgər videonun DeArrow miniatürü yoxdursa, orijinal və ya kadr çəkilişi göstərilir"</string>
   <string name="morphe_dearrow_account_connection_failure">Hesab təfərrüatları müvəqqəti əlçatan deyil</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Miniatürlərinizə baxmaq üçün bura toxunun</string>
   <string name="morphe_dearrow_account_thumbnails">Siz &lt;b&gt;%s&lt;/b&gt; miniatür təqdim etmisiniz</string>
   <string name="morphe_dearrow_account_titles_summary">Başlıqlarınıza baxmaq üçün bura toxunun</string>
   <string name="morphe_dearrow_account_titles">Siz &lt;b&gt;%s&lt;/b&gt; başlıq təqdim etmisiniz</string>
   <string name="morphe_dearrow_account_username_change">İstifadəçi adınızı dəyişmək üçün bura toxunun. İstifadəçi adı SponsorBlock-dakı ilə eynidir</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow istifadəsini anonimləşdirin</string>
+  <string name="morphe_dearrow_anonymize_summary">Sorğulara digər videolar da daxildir, buna görə də DeArrow serveri hansı videoya baxdığınızı müəyyən edə bilmir. Başlıqlar və kiçik şəkillər daha gec yüklənə bilər</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow onsuz da məxfidir. Başlıqları və kiçik şəkilləri əldə etmək üçün izləmə, kukilər və ya hesablar istifadə etmir.
+
+Bu tənzimləmə aktiv olduqda, hər bir sorğu həmçinin bir çox digər videoları da tələb edir, beləliklə, sorğunun özü hansı videoya baxdığınızı aşkar etmir.
+
+Hər bir cavab daha çox məlumat saxladığı üçün başlıqlar və kiçik şəkillər daha gec yüklənə bilər."</string>
   <string name="morphe_dearrow_api_url_title">API son nöqtəsi</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow miniatür keşinin son dayanacağı URL-si</string>
   <string name="morphe_dearrow_casual_mode_title">Təsadüfi rejim</string>
@@ -2068,6 +2075,9 @@ Məhdudiyyətlər:
   <string name="morphe_daily_video_limit_max_summary">Lentləri gizlətməzdən əvvəl gündə izlənilə biləcək unikal videoların maksimum sayı. Gecə yarısı avtomatik sıfırlanır</string>
   <string name="morphe_daily_video_limit_reached_message">Gündəlik video limiti doldu (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext qeydiyyatı</string>
+  <string name="morphe_debug_render_next_summary">RenderNext-in hər bir layout komponenti üçün çəkdiyi görüntüləri, mətnləri və şəkilləri qeyd edir. Bu, Litho qeydiyyatının göstərmədiyi komponentlərin daxili hissələrini tapmağa kömək edə bilər</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Ekranda çəkilən mətnləri qeyd edir ki, bura kanal adınız və şərhləriniz kimi istifadəçi məlumatları daxil ola bilər"</string>
   <string name="morphe_debug_save_push_notifications_title">Təkan bildirişlərini saxla</string>
   <string name="morphe_debug_save_push_notifications_summary">Alınan təkan bildirişlərini tətbiq məlumatlarındakı bir faylda saxlayır. Fayl bildiriş mətnləri və kanal adları kimi şəxsi məlumatı ehtiva edə bilər</string>
   <string name="morphe_debug_saved_push_notifications_title">Saxlanılan təkan bildirişlərini ixrac et</string>
@@ -2573,9 +2583,6 @@ Məhdudiyyətlər:
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">Hər 100 video saatına %s</string>
   <string name="morphe_vot_enabled_summary">Video oynadıcıda örtük düyməsini göstərir. Tərcüməni dəyişmək üçün toxun, sürətli tənzimləmələr üçün isə toxunub saxla</string>
-  <string name="morphe_vot_export_api_key_warning">"Tənzimləmələriniz OpenRouter API açarını ehtiva edir.
-
-API açarınız heç vaxt paylaşılmamalıdır. Buna girişi olan hər bir kəs OpenRouter balansınızı istifadə edə bilər"</string>
   <string name="morphe_vot_http_error_title">Tərcümə əlçatan deyil</string>
   <string name="morphe_vot_http_error_message">"Tərcümə xidməti HTTP %s xətası qaytardı. IP ünvanınız deyəsən 24 saatlıq norma limitinə məruz qalıb.
 

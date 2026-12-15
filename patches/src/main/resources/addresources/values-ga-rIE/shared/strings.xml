@@ -92,6 +92,9 @@ Chun teangacha nua a aistriú nó chun na haistriúcháin atá ann cheana a fhea
   <string name="morphe_settings_export_file">Easpórtáil chuig comhad</string>
   <string name="morphe_settings_export_file_success">Easpórtáladh na socruithe go rathúil</string>
   <string name="morphe_settings_export_file_failed">Theip ar shocruithe a easpórtáil</string>
+  <string name="morphe_settings_export_private_data_warning">"Tá sonraí príobháideacha i do shocruithe, cosúil le híosraí API, cúice, nó token cuntas.
+
+Tá sonraí príobháideacha cosúil le pasfhocal, agus níor cheart iad a roinnt choíche"</string>
   <string name="morphe_settings_copy_too_large_title">Socruithe ró-mhór le cóipeáil</string>
   <string name="morphe_settings_copy_too_large_message">"Tá do shocruithe ró-mhór le go bhféadfaidh méarchláir áirithe iad a chóipeáil, agus d’fhéadfadh cuid de na socruithe a bheith caillte.
 
@@ -99,6 +102,20 @@ Easpórtáil na socruithe chuig comhad chun iad go léir a shábháil, nó déan
   <string name="morphe_settings_copy_without_large">Cóipeáil gan an ceann is mó</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Socruithe cóipeáilte, gan na nithe seo a áireamh: %s</string>
+  <string name="morphe_auto_export_title">Socruithe easpórtála uathoil</string>
+  <string name="morphe_auto_export_summary_off">As</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Sábháilte chuig %s</string>
+  <string name="morphe_auto_export_change_folder">Athraigh fillteán</string>
+  <string name="morphe_auto_export_turn_off">Múch</string>
+  <string name="morphe_auto_export_existing_title">Tá comhad socruithe ann cheana féin</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Iompórtáil na socruithe i %s, nó an bhfuil tú ag iarraidh an comhad a athsholáthar leis na socruithe reatha?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Ní féidir an comhad %s a iompórtáil. An bhfuil tú ag iarraidh é a athsholáthar leis na socruithe reatha?</string>
+  <string name="morphe_auto_export_import">Iompórtáil</string>
+  <string name="morphe_auto_export_overwrite">Scríobh thar</string>
+  <string name="morphe_auto_export_write_failed">Níorbh fhéidir an comhad socruithe a shábháil</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Paistí</string>
   <string name="morphe_settings_about_version">Leagan</string>

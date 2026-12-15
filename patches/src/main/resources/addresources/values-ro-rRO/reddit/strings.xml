@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Ascunde butoanele de Upvote și Downvote</string>
   <string name="morphe_hide_post_vote_count_title">Ascunde numărul de voturi</string>
   <string name="morphe_hide_post_vote_count_summary">Ascunde scorul dintre butoanele de Upvote și Downvote ale postărilor și comentariilor</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Dezactivează glisarea pentru ștergerea notificărilor</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Previne ștergerea accidentală prin glisare spre stânga. Notificările pot fi în continuare șterse din meniul Mai multe</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Dezactivează glisarea în detaliile postării</string>
   <string name="morphe_disable_post_detail_swipe_summary">Glisarea laterală într-o postare nu mai deschide postarea următoare sau anterioară</string>
@@ -596,6 +599,15 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Dezactivează actualizarea automată a feed-ului de start</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Reîntoarcerea în aplicație după un timp nu mai reîncarcă feed-ul de start și nu îl mai mută în partea de sus. Opțiunea „Trage pentru a actualiza” funcționează în continuare</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Deschide chaturile ca bule</string>
+  <string name="morphe_chat_bubbles_summary">Apasă lung pe un chat din Inbox → Chaturi și apasă Deschide ca bulă pentru a-l păstra într-o fereastră plutitoare peste alte aplicații. Prima dată, alege „Toate conversațiile pot fi bule” în pagina Android care se deschide</string>
+  <string name="morphe_chat_bubbles_action">Deschide ca bulă</string>
+  <string name="morphe_chat_bubbles_allow">Alege „Toate conversațiile pot fi bule”, apoi apasă din nou pe Deschide ca bulă</string>
+  <string name="morphe_chat_bubbles_notifications">Activează notificările Reddit pentru a utiliza bulele de chat</string>
+  <string name="morphe_chat_bubbles_failed">Nu s-a putut deschide acest chat ca bulă</string>
+  <string name="morphe_chat_bubbles_conversation_title">Chat Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Bule de chat</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Ține minte comentariile restrânse</string>
   <string name="morphe_remember_collapsed_comments_summary">Comentariile pe care le restrângi rămân restrânse când redeschizi postarea</string>
@@ -696,9 +708,11 @@ Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&
   <string name="morphe_media_section_downloads_title">Descărcări</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Import/export, limbă, linkuri, partajare, confidențialitate și depanare</string>
+  <string name="morphe_misc_section_inbox_title">Inbox</string>
   <string name="morphe_misc_section_links_title">Linkuri</string>
   <string name="morphe_misc_section_privacy_title">Confidențialitate</string>
   <string name="morphe_misc_section_sharing_title">Partajare</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigare</string>
   <string name="morphe_navigation_screen_summary">Bară de navigare, bară superioară și bară laterală</string>
   <string name="morphe_navigation_bar_category_behavior">Comportament</string>

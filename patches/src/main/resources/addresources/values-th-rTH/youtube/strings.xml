@@ -997,15 +997,22 @@ Second \"item\" text"</string>
   <string name="morphe_fix_transcript_title">แก้ไขข้อความถอดเสียง</string>
   <string name="morphe_fix_transcript_summary">แก้ไขข้อผิดพลาดในการตรวจสอบเงื่อนไขเบื้องต้นที่อาจทำให้การโหลดข้อความถอดเสียงไม่สำเร็จ</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow จะแทนที่ชื่อและภาพขนาดย่อที่คลิกเบตด้วยที่มาจาก crowdsource ซึ่งแม่นยำกว่าและไม่เร้าอารมณ์มากเกินไป ชื่อเขียนและโหวตโดยชุมชน และภาพขนาดย่อคือเฟรมจากวิดีโอ
+  <string name="morphe_dearrow_about_summary">"DeArrow จะแทนที่ชื่อคลิปและรูปตัวอย่างแบบ clickbait ด้วยข้อมูลจากชุมชนซึ่งมีความแม่นยำมากกว่าและลดการใช้คำที่เกินจริง โดยชื่อคลิปจะถูกเขียนและโหวตโดยชุมชน และรูปตัวอย่างจะเป็นเฟรมที่นำมาจากวิดีโอ
 
-วิดีโอถูกขอโดยใช้คำนำหน้าสั้นๆ ของรหัสวิดีโอที่แฮช ดังนั้นเซิร์ฟเวอร์ไม่สามารถบอกได้ว่าคุณกำลังดูวิดีโอใดกันแน่ หากวิดีโอไม่มีภาพขนาดย่อของ DeArrow จะแสดงภาพต้นฉบับหรือภาพนิ่ง"</string>
+หากวิดีโอไม่มีรูปตัวอย่างจาก DeArrow จะแสดงรูปต้นฉบับหรือภาพนิ่งที่จับภาพไว้"</string>
   <string name="morphe_dearrow_account_connection_failure">รายละเอียดบัญชีไม่สามารถใช้งานได้ชั่วคราว</string>
   <string name="morphe_dearrow_account_thumbnails_summary">แตะที่นี่เพื่อดูภาพขนาดย่อของคุณ</string>
   <string name="morphe_dearrow_account_thumbnails">คุณส่งภาพขนาดย่อไป &lt;b&gt;%s&lt;/b&gt; ภาพแล้ว</string>
   <string name="morphe_dearrow_account_titles_summary">แตะที่นี่เพื่อดูชื่อเรื่องของคุณ</string>
   <string name="morphe_dearrow_account_titles">คุณได้ส่งชื่อเรื่องไปแล้ว &lt;b&gt;%s&lt;/b&gt; รายการ</string>
   <string name="morphe_dearrow_account_username_change">แตะที่นี่เพื่อเปลี่ยนชื่อผู้ใช้ของคุณ ชื่อผู้ใช้จะเป็นชื่อเดียวกับใน SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">ปกปิดตัวตนการใช้งาน DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">คำขอจะรวมวิดีโออื่น ๆ ด้วย ดังนั้นเซิร์ฟเวอร์ DeArrow จะไม่สามารถทราบได้ว่าคุณกำลังรับชมวิดีโอใด ซึ่งอาจทำให้ชื่อคลิปและรูปตัวอย่างโหลดช้าลง</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow มีความเป็นส่วนตัวอยู่แล้ว โดยไม่มีการใช้การติดตาม คุกกี้ หรือบัญชีผู้ใช้เพื่อดึงชื่อคลิปและรูปตัวอย่าง
+
+เมื่อเปิดการตั้งค่านี้ แต่ละคำขอจะขอข้อมูลวิดีโออื่น ๆ จำนวนมากด้วย ดังนั้นตัวคำขอเองจะไม่เปิดเผยว่าคุณกำลังรับชมวิดีโอใด
+
+ส่งผลให้แต่ละการตอบกลับจะมีข้อมูลมากขึ้น ชื่อคลิปและรูปตัวอย่างจึงอาจโหลดช้าลง"</string>
   <string name="morphe_dearrow_api_url_title">จุดปลายทาง API</string>
   <string name="morphe_dearrow_api_url_summary">URL ของจุดปลายทางแคชรูปขนาดย่อ DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">โหมดทั่วไป</string>
@@ -2068,6 +2075,9 @@ Second \"item\" text"</string>
   <string name="morphe_daily_video_limit_max_summary">จำนวนวิดีโอที่ไม่ซ้ำกันสูงสุดที่จะรับชมต่อวันก่อนซ่อนฟีด จะรีเซ็ตโดยอัตโนมัติในเวลาเที่ยงคืน</string>
   <string name="morphe_daily_video_limit_reached_message">ถึงขีดจำกัดวิดีโอรายวันแล้ว (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">การบันทึก RenderNext</string>
+  <string name="morphe_debug_render_next_summary">บันทึกมุมมอง ข้อความ และรูปภาพที่ RenderNext วาดสำหรับแต่ละส่วนประกอบของเลย์เอาต์ สิ่งนี้สามารถช่วยค้นหาส่วนภายในของส่วนประกอบที่การบันทึกของ Litho ไม่แสดง</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"บันทึกข้อความที่วาดบนหน้าจอ ซึ่งอาจรวมถึงข้อมูลผู้ใช้ เช่น ชื่อช่องและความคิดเห็นของคุณ"</string>
   <string name="morphe_debug_save_push_notifications_title">บันทึกการแจ้งเตือนแบบพุช</string>
   <string name="morphe_debug_save_push_notifications_summary">บันทึกการแจ้งเตือนแบบพุชที่ได้รับลงในไฟล์ในข้อมูลแอป ไฟล์นี้อาจมีข้อมูลส่วนตัว เช่น ข้อความแจ้งเตือนและชื่อช่องทาง</string>
   <string name="morphe_debug_saved_push_notifications_title">ส่งออกการแจ้งเตือนแบบพุชที่บันทึกไว้</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s ต่อวิดีโอ 100 ชั่วโมง</string>
   <string name="morphe_vot_enabled_summary">แสดงปุ่มซ้อนทับในเครื่องเล่นวิดีโอ แตะเพื่อสลับการแปล แตะค้างเพื่อเปิดการตั้งค่าด่วน</string>
-  <string name="morphe_vot_export_api_key_warning">"การตั้งค่าของคุณมีคีย์ API OpenRouter อยู่
-
-คีย์ API ของคุณไม่ควรถูกเปิดเผย ใครก็ตามที่มีสิทธิ์เข้าถึงสามารถใช้เครดิต OpenRouter ของคุณได้"</string>
   <string name="morphe_vot_http_error_title">ไม่สามารถแปลได้</string>
   <string name="morphe_vot_http_error_message">"บริการแปลคืนค่าข้อผิดพลาด HTTP %s ที่อยู่ IP ของคุณอาจถูกจำกัดอัตราเป็นเวลาสูงสุด 24 ชั่วโมง
 

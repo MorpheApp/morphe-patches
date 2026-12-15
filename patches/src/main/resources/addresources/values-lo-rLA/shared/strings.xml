@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ສົ່ງອອກເປັນໄຟລ໌</string>
   <string name="morphe_settings_export_file_success">ສົ່ງອອກການຕັ້ງຄ່າສຳເລັດແລ້ວ</string>
   <string name="morphe_settings_export_file_failed">ສົ່ງອອກການຕັ້ງຄ່າບໍ່ສຳເລັດ</string>
+  <string name="morphe_settings_export_private_data_warning">"ການຕັ້ງຄ່າຂອງທ່ານມີຂໍ້ມູນສ່ວນຕົວ ເຊັ່ນ: ກຸນແຈ API, ຄຸກກີ້, ຫຼື ໂທເຄັນບັນຊີ.
+
+ຂໍ້ມູນສ່ວນຕົວແມ່ນຄືກັບລະຫັດຜ່ານ, ແລະ ບໍ່ຄວນແບ່ງປັນໃຫ້ຜູ້ອື່ນຢ່າງເດັດຂາດ"</string>
   <string name="morphe_settings_copy_too_large_title">ການຕັ້ງຄ່າໃຫຍ່ເກີນໄປທີ່ຈະຄັດລອກໄດ້</string>
   <string name="morphe_settings_copy_too_large_message">"ການຕັ້ງຄ່າຂອງທ່ານໃຫຍ່ເກີນໄປສຳລັບບາງຄີບອດທີ່ຈະຄັດລອກໄດ້, ແລະ ບາງສ່ວນຂອງການຕັ້ງຄ່າອາດຈະສູນຫາຍ.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">ຄັດລອກໂດຍບໍ່ລວມສ່ວນທີ່ໃຫຍ່ທີ່ສຸດ</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ຄັດລອກການຕັ້ງຄ່າແລ້ວ, ຍົກເວັ້ນ: %s</string>
+  <string name="morphe_auto_export_title">ການຕັ້ງຄ່າການສົ່ງອອກອັດຕະໂນມັດ</string>
+  <string name="morphe_auto_export_summary_off">ປິດ</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">ບັນທຶກໄວ້ທີ່ %s</string>
+  <string name="morphe_auto_export_change_folder">ປ່ຽນໂຟນເດີ</string>
+  <string name="morphe_auto_export_turn_off">ປິດ</string>
+  <string name="morphe_auto_export_existing_title">ມີໄຟລ໌ການຕັ້ງຄ່າຢູ່ທີ່ນັ້ນແລ້ວ</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">ນຳເຂົ້າການຕັ້ງຄ່າໃນ %s, ຫຼື ປ່ຽນແທນໄຟລ໌ດ້ວຍການຕັ້ງຄ່າປັດຈຸບັນ?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">ບໍ່ສາມາດນຳເຂົ້າໄຟລ໌ %s ໄດ້. ປ່ຽນແທນມັນດ້ວຍການຕັ້ງຄ່າປັດຈຸບັນຫຼືບໍ່?</string>
+  <string name="morphe_auto_export_import">ນຳເຂົ້າ</string>
+  <string name="morphe_auto_export_overwrite">ຂຽນທັບ</string>
+  <string name="morphe_auto_export_write_failed">ບໍ່ສາມາດບັນທຶກໄຟລ໌ການຕັ້ງຄ່າໄດ້</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">ແພັດຊ໌</string>
   <string name="morphe_settings_about_version">ເວີຊັນ</string>

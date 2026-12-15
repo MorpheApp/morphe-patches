@@ -997,15 +997,22 @@ Second \"item\" text"</string>
   <string name="morphe_fix_transcript_title">Исправить транскрипт</string>
   <string name="morphe_fix_transcript_summary">Устраняет сбой проверки предварительных условий, из-за которого может не загружаться расшифровка</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow заменяет кликбейтные заголовки и миниатюры на созданные сообществом, которые более точны и менее сенсационны. Заголовки пишутся и оцениваются сообществом, а миниатюры - это кадры из видео
+  <string name="morphe_dearrow_about_summary">"DeArrow заменяет кликбейтные заголовки и миниатюры на созданные сообществом, которые более точны и менее сенсационны. Заголовки пишутся и оцениваются сообществом, а миниатюры — это кадры из видео
 
-Видео запрашиваются по короткому префиксу хеша идентификатора видео, поэтому сервер не может точно определить, какое видео вы смотрите. Если для видео нет миниатюры DeArrow, показывается оригинал или статичный кадр"</string>
+Если для видео нет миниатюры DeArrow, показывается оригинал или статичный кадр"</string>
   <string name="morphe_dearrow_account_connection_failure">Данные аккаунта временно недоступны</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Нажмите здесь, чтобы посмотреть ваши миниатюры</string>
   <string name="morphe_dearrow_account_thumbnails">Вы отправили &lt;b&gt;%s&lt;/b&gt; миниатюры</string>
   <string name="morphe_dearrow_account_titles_summary">Нажмите здесь, чтобы посмотреть ваши названия</string>
   <string name="morphe_dearrow_account_titles">Вы отправили названий: &lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_dearrow_account_username_change">Нажмите здесь, чтобы изменить имя пользователя. Имя пользователя такое же, как в SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Анонимизация использования DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Запросы включают другие видео, поэтому сервер DeArrow не может определить, какое видео вы просматриваете. Заголовки и миниатюры могут загружаться медленнее</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow и так работает приватно. Он не использует отслеживание, куки или аккаунты для получения заголовков и миниатюр.
+
+При включении этого параметра каждый запрос также запрашивает данные о многих других видео, поэтому сам запрос не раскрывает, какое видео вы просматриваете.
+
+В результате каждый ответ содержит больше данных, поэтому заголовки и миниатюры могут загружаться медленнее."</string>
   <string name="morphe_dearrow_api_url_title">Конечная точка API</string>
   <string name="morphe_dearrow_api_url_summary">URL-адрес конечной точки кэша миниатюр DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Казуальный режим</string>
@@ -2068,6 +2075,9 @@ Second \"item\" text"</string>
   <string name="morphe_daily_video_limit_max_summary">Максимальное количество уникальных видео для просмотра в день перед скрытием лент. Сбрасывается автоматически в полночь</string>
   <string name="morphe_daily_video_limit_reached_message">Дневной лимит видео исчерпан (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Логирование RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Логирует представления, тексты и изображения, которые RenderNext отрисовывает для каждого компонента макета. Это может помочь найти внутренние части компонентов, которые не отображаются в логах Litho</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Логирует тексты, отрисовываемые на экране, которые могут включать пользовательские данные, такие как название вашего канала и комментарии"</string>
   <string name="morphe_debug_save_push_notifications_title">Сохранять push-уведомления</string>
   <string name="morphe_debug_save_push_notifications_summary">Сохраняет полученные push-уведомления в файл в данных приложения. Файл может содержать конфиденциальную информацию, такую как тексты уведомлений и названия каналов</string>
   <string name="morphe_debug_saved_push_notifications_title">Экспорт сохраненных push-уведомлений</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s за 100 часов видео</string>
   <string name="morphe_vot_enabled_summary">Отображает кнопку поверх видеопроигрывателя. Нажмите, чтобы включить или выключить перевод; нажмите и удерживайте для быстрых настроек.</string>
-  <string name="morphe_vot_export_api_key_warning">"В ваших настройках содержится ключ API OpenRouter.
-
-Вашим ключом API ни с кем делиться нельзя. Любой, у кого есть доступ к нему, может использовать ваши кредиты OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Перевод недоступен</string>
   <string name="morphe_vot_http_error_message">"Служба перевода вернула ошибку HTTP %s. Ваш IP-адрес, вероятно, был ограничен по скорости на срок до 24 часов.
 

@@ -997,15 +997,22 @@ Second \"item\" text"</string>
   <string name="morphe_fix_transcript_title">የንግግር ጽሁፉን አስተካክል</string>
   <string name="morphe_fix_transcript_summary">የንግግር ጽሁፉ እንዳይጫን ሊያደርግ የሚችልን ቅድመ ሁኔታ የፍተሻ ስህተት ይፈታዋል</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow የክሊክባይት ርዕሶችን እና ታምብናይሎችን ይበልጥ ትክክለኛ እና አነጋጋሪ ባልሆኑ፣ በህዝብ የተሰበሰቡ አማራጮች ይተካቸዋል:: ርዕሶች በማህበረሰቡ ተፅፈው ድምጽ ይሰጥባቸዋል፣ ታምብናይሎች ደግሞ ከቪዲዮው የተወሰዱ ፍሬሞች ናቸው
+  <string name="morphe_dearrow_about_summary">"DeArrow የክሊክቤይት ርዕሶችን እና থামብናይሎችን ይበልጥ ትክክለኛ እና ብዙም አነጋጋሪ ባልሆኑ በህዝብ የተሰበሰቡ በሆነው ይተካቸዋል። ርዕሶች በህብይስኑ ይጻፋሉ እንዲሁም ድምጽ ይሰጣቸዋል፣ থামብናይሎች ደግሞ ከቪዲዮው ውስጥ የተወሰዱ ፍሬሞች ናቸው
 
-ቪዲዮዎች የሚጠየቁት በhashed የቪዲዮ መታወቂያ አጭር ቅድመ-መያዣ (prefix) በመጠቀም ነው፣ ስለዚህ ሰርቨሩ በትክክል የትኛውን ቪዲዮ እያዩ እንደሆነ ማወቅ አይችልም:: አንድ ቪዲዮ የDeArrow ታምብናይል ከሌለው፣ ዋናው ወይም ቋሚ ምስል ይታያል"</string>
+አንድ ቪዲዮ የ DeArrow থামብናይል ከሌለው፣ ዋናው ወይም የተቀረጸ ምስል ይታያል"</string>
   <string name="morphe_dearrow_account_connection_failure">የአካውንት ዝርዝሮች ለጊዜው አይገኙም</string>
   <string name="morphe_dearrow_account_thumbnails_summary">ትምብኔዎችዎን ለማየት እዚህ ይጫኑ</string>
   <string name="morphe_dearrow_account_thumbnails">&lt;b&gt;%s&lt;/b&gt; ትምብኔዎችን አስገብተዋል</string>
   <string name="morphe_dearrow_account_titles_summary">ርዕሶቻችሁን ለማየት እዚህ ይጫኑ</string>
   <string name="morphe_dearrow_account_titles">&lt;b&gt;%s&lt;/b&gt; ርዕሶችን አስገብተዋል</string>
   <string name="morphe_dearrow_account_username_change">የተጠቃሚ ስምዎን ለመቀየር እዚህ ይጫኑ። የተጠቃሚ ስሙ በ SponsorBlock ላይ እንዳለው ተመሳሳይ ነው</string>
+  <string name="morphe_dearrow_anonymize_title">የ DeArrow አጠቃቀምን ስም አልባ አድርግ</string>
+  <string name="morphe_dearrow_anonymize_summary">ጥያቄዎች ሌሎች ቪዲዮዎችንም ያካትታሉ፣ ስለዚህ የ DeArrow ሰርቨር የትኛውን ቪዲዮ እያዩ እንደሆነ ሊያውቅ አይችልም። ርዕሶች እና থামብናይሎች በዝግታ ሊጫኑ ይችላሉ</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow ቀድሞውኑ ሚስጥራዊ ነው። ርዕሶችን እና থামብናይሎችን ለማግኘት የክትትል ዘዴዎችን፣ ኩኪዎችን ወይም አካውንቶችን አይጠቀምም
+
+ይህ ቅንብሩ ሲበራ፣ እያንዳንዱ ጥያቄ ሌሎች ብዙ ቪዲዮዎችንም ይጠይቃል፣ ስለዚህ ጥያቄው ራሱ የትኛውን ቪዲዮ እያዩ እንደሆነ አያሳውቅም
+
+እያንዳንዱ ምላሽ ብዙ መረጃዎችን ይይዛል፣ ስለዚህ ርዕሶች እና থামብናይሎች በዝግታ ሊጫኑ ይችላሉ።"</string>
   <string name="morphe_dearrow_api_url_title">የAPI መጨረሻ ነጥብ</string>
   <string name="morphe_dearrow_api_url_summary">የ DeArrow ድንክዬ ምስል ካሽ ኢንዶፖይንት URL</string>
   <string name="morphe_dearrow_casual_mode_title">ቀለል ያለ ሁኔታ</string>
@@ -2068,6 +2075,9 @@ Second \"item\" text"</string>
   <string name="morphe_daily_video_limit_max_summary">ፊዶችን ከመደበቅ በፊት በቀን ውስጥ የሚታዩ ከፍተኛ ልዩ የቪዲዮዎች ብዛት። እኩለ ሌሊት ላይ በራሱ ይቀየራል</string>
   <string name="morphe_daily_video_limit_reached_message">የዕለታዊ ቪዲዮ ገደብ ላይ ደረሰ (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">የRenderNext የሎግ መዝገብ</string>
+  <string name="morphe_debug_render_next_summary">RenderNext ለእያንዳንዱ የሌይአውት አካል የሚስላቸውን እይታዎች፣ ጽሑፎች እና ምስሎች ይመዘግባል። ይህ Litho logging የማይያሳያቸውን የአካላትን ውስጣዊ ክፍሎች ለማግኘት ይረዳል</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"በስክሪኑ ላይ የሚሳሉ ጽሑፎችን ይመዘግባል፣ ይህም እንደ የቻናል ስምዎ እና አስተያየቶች ያሉ የተጠቃሚ መረጃዎችን ሊያካትት ይችላል"</string>
   <string name="morphe_debug_save_push_notifications_title">የፑሽ ማሳወቂያዎችን አስቀምጥ</string>
   <string name="morphe_debug_save_push_notifications_summary">የደረሱ የፑሽ ማሳወቂያዎችን በऐप ዳታ ውስጥ ወደ ፋይል ያስቀምጣል። ፋይሉ እንደ ማሳወቂያ ጽሁፎች እና የቻናል ስሞች ያሉ የግል መረጃዎችን ሊያካትት ይችላል</string>
   <string name="morphe_debug_saved_push_notifications_title">የተቀመጡ የፑሽ ማሳወቂያዎችን ላክ</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">ለ 100 የቪዲዮ ሰዓታት %s</string>
   <string name="morphe_vot_enabled_summary">በቪዲዮ ማጫወቻው ላይ የተደራራቢ ቁልፍ ያሳያል። ትርጉሙን ለማብራት እና ለማጥፋት ይንኩ፣ ለፈጣን ቅንብሮች ደግሞ ተጭነው ይያዙ</string>
-  <string name="morphe_vot_export_api_key_warning">"የእርስዎ ቅንብሮች የ OpenRouter API ቁልፍን ይይዛሉ።
-
-የ API ቁልፍዎ በፍጹም መጋራት የለበትም። ቁልፉን የሚያገኝ ማንኛውም ሰው የእርስዎን የ OpenRouter ክሬዲቶች መጠቀም ይችላል"</string>
   <string name="morphe_vot_http_error_title">ትርጉም አይገኝም</string>
   <string name="morphe_vot_http_error_message">"የትርጉም አገልግሎቱ የ HTTP ስህተት %s መለሰ። የእርስዎ IP አድራሻ እስከ 24 ሰዓታት ድረስ የተገደበ ሊሆን ይችላል።
 

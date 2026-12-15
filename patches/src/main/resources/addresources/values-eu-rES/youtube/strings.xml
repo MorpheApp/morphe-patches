@@ -999,13 +999,20 @@ Transkripzio bat eskuragarri izan behar da. SRT eta WebVTT-k gai diren denbora-z
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow-ek clickbait izenburu eta miniaturak komunitateak egindako beste batzuekin ordezkatzen ditu, zehatzagoak eta ez hain sentsazionalistak. Komunitateak idazten eta bozkatzen ditu izenburuak, eta miniaturak bideotik hartutako fotogramak dira
 
-Bideoak bideo-ID hash-atutako prefixo labur baten bidez eskatzen dira, beraz, zerbitzariak ez daki zehazki zein bideo ari zaren ikusten. Bideo batek DeArrow miniaturarik ez badu, jatorrizkoa edo irudi geldia erakusten da"</string>
+Bideo batek DeArrow miniaturarik ez badu, jatorrizkoa edo irudi geldia erakusten da"</string>
   <string name="morphe_dearrow_account_connection_failure">Kontuaren xehetasunak une batez ez daude eskuragarri</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Sakatu hemen zure miniatureak ikusteko</string>
   <string name="morphe_dearrow_account_thumbnails">&lt;b&gt;%s&lt;/b&gt; thumbnail-ak bidali dituzu</string>
   <string name="morphe_dearrow_account_titles_summary">Sakatu hemen zure izburuak ikusteko</string>
   <string name="morphe_dearrow_account_titles">&lt;b&gt;%s&lt;/b&gt; izburuk bidali dituzu</string>
   <string name="morphe_dearrow_account_username_change">Sakatu hemen zure erabiltzaile-izena aldatzeko. Erabiltzaile-izena SponsorBlock-eko bera da</string>
+  <string name="morphe_dearrow_anonymize_title">Anonymizatzen DeArrow erabilera</string>
+  <string name="morphe_dearrow_anonymize_summary">Eskaeretan beste bideoak ere sartzen dira, beraz, DeArrow zerbitzarrak ez daki zein bideoa ikusi ari zaren. Izenburuak eta miniaturak motelago kargatu daitezke</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow pribatua dagoleba. Ez ditu jarraipenak, cookie-ak edo kontuak erabiltzen izenburuak eta miniaturak lortzeko.
+
+Ajustu hau aktibatuta, eskaera bakoitzak beste bideo asko ere eskatzen ditu, beraz, eskaerak berak ez du azaltzen zein bideoa ikusi ari zaren.
+
+Erantzun bakoitzak datu gehiago ditu, beraz, izenburuak eta miniaturak motelago kargatu daitezke."</string>
   <string name="morphe_dearrow_api_url_title">API endpoint-a</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow miniatura cache endpoint-aren URL-a</string>
   <string name="morphe_dearrow_casual_mode_title">Modu informala</string>
@@ -2068,6 +2075,9 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_daily_video_limit_max_summary">Eguneko bideo unikalen kopuru maximoa feed-ak ezkutatu aurretik. Gauerdian automatikoki berreskuratzen da</string>
   <string name="morphe_daily_video_limit_reached_message">Bideoen eguneroko limitea lortua da (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext logatzea</string>
+  <string name="morphe_debug_render_next_summary">RenderNext-ek layout komponentu bakoitzari hondartzen dion bistak, testuak eta irudiak logatzen ditu. Honek Litho logatzeak ez ditu erakutsen komponentuen barruko parteak aurkitzാൻ lagun dezake</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Pantailan hondartzen diren testuak logatzen ditu, eta horrek zure kanalaren izena eta komentarioak bezalako erabiltzaile datuak izan ditzake"</string>
   <string name="morphe_debug_save_push_notifications_title">Gorde push jakinarazpenak</string>
   <string name="morphe_debug_save_push_notifications_summary">Jakinarazpen push jasotuak aplikazioaren datuen fitxamen batean gordetzen ditu. Fitxamenak informazio pribatua izan dezake, jakinarazpen testuak eta kanalen izenak adibidez</string>
   <string name="morphe_debug_saved_push_notifications_title">Esportatu gorde dituzten push jakinarazpenak</string>
@@ -2573,9 +2583,6 @@ Grabaketa automatikoa geldiarazten da inkognito moduan, kontuaren identitatea es
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s 100 bideo orduko</string>
   <string name="morphe_vot_enabled_summary">Bideo-erreproduzigailuan gainjartze botoia erakusten du. Ukitu itzulpena aktibatzeko edo desaktibatzeko, eta sakatu eta eutsi ezarpen azkarrak irekitzeko</string>
-  <string name="morphe_vot_export_api_key_warning">"Zure ezarpenetan OpenRouter API gako bat dago.
-
-Zure API gakoa ez litzateke inoiz partekatu behar. Hura duen edonork zure OpenRouter kredituak erabili ditzake"</string>
   <string name="morphe_vot_http_error_title">Itzulpena ez dago eskuragarri</string>
   <string name="morphe_vot_http_error_message">"Itzulpen zerbitzuak HTTP %s errorea itzuli du. Zure IP helbidea gehiegi erabili da, 24 ordu arte mugatuta egon daiteke.
 

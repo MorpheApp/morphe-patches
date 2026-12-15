@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Paslepia „Upvote“ ir „Downvote“ mygtukus</string>
   <string name="morphe_hide_post_vote_count_title">Paslėpti balsavimų skaičių</string>
   <string name="morphe_hide_post_vote_count_summary">Paslepia balą tarp įrašų ir komentarų „Upvote“ bei „Downvote“ mygtukų</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Išjungti brūkstelėjimą norint ištrinti pranešimus</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Saugo nuo netyčinio ištrinimo brūkstelėjant į kairę. Pranešimus vis tiek galima ištrinti per „Daugiau“ meniu</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Išjungti įrašų detalių braukymą</string>
   <string name="morphe_disable_post_detail_swipe_summary">Braukiant šoniniu kryptimi įraše, nebebus atidaromas kitas arba ankstesnis įrašas</string>
@@ -596,6 +599,15 @@ Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išva
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Išjungti automatinį pagrindinio srauto atnaujinimą</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Grįžus į programėlę po kurio laiko, pagrindinis srautas nebebus automatiškai perkraunamas ir perkeltas į viršų. Traukiant žemyn atnaujinimo funkcija vis tiek veikia</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Atidaryti pokalbius kaip burbuliukus</string>
+  <string name="morphe_chat_bubbles_summary">Ilgai paspauskite pokalbį skiltyje „Inbox“ → „Chats“ ir bakstelėkite „Open as bubble“, kad jis liktų plauviančiame lange virš kitų programėlių. Pirmą kartą atidarytu Android puslapyje pasirinkite „All conversations can bubble“</string>
+  <string name="morphe_chat_bubbles_action">Atidaryti kaip burbuliuką</string>
+  <string name="morphe_chat_bubbles_allow">Pasirinkite „All conversations can bubble“, tada dar kartą bakstelėkite „Open as bubble“</string>
+  <string name="morphe_chat_bubbles_notifications">Įjunkite „Reddit“ pranešimus, kad naudotumėte pokalbių burbuliukus</string>
+  <string name="morphe_chat_bubbles_failed">Nepavyko atidaryti šio pokalbio kaip burbulo</string>
+  <string name="morphe_chat_bubbles_conversation_title">\"Reddit\" pokalbis</string>
+  <string name="morphe_chat_bubbles_channel">Pokalbių burbulai</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Įsiminti suskleistus komentarus</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentarai, kuriuos suskleidžiate, lieka suskleisti, kai vėl atidarote įrašą</string>
@@ -696,9 +708,11 @@ Norėdami naudoti senesnę versiją, turite &lt;b&gt;pašalinti&lt;/b&gt; „Red
   <string name="morphe_media_section_downloads_title">Atsisiuntimai</string>
   <string name="morphe_media_section_video_title">Vaizdo įrašai</string>
   <string name="morphe_misc_screen_summary">Importavimas/eksportavimas, kalba, nuorodos, bendrinimas, privatumas ir klaidų taisymas</string>
+  <string name="morphe_misc_section_inbox_title">Gaidinti laiškai</string>
   <string name="morphe_misc_section_links_title">Nuorodos</string>
   <string name="morphe_misc_section_privacy_title">Privatumas</string>
   <string name="morphe_misc_section_sharing_title">Bendrinimas</string>
+  <string name="morphe_misc_section_chat_title">Pokalbiai</string>
   <string name="morphe_navigation_screen_title">Naršymas</string>
   <string name="morphe_navigation_screen_summary">Naršymo juosta, viršutinė juosta ir šoninis meniu</string>
   <string name="morphe_navigation_bar_category_behavior">Elgsena</string>

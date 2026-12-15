@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">מסתיר את לחצני ההצבעה למעלה ולהורדה</string>
   <string name="morphe_hide_post_vote_count_title">הסתר ספירת הצבעות</string>
   <string name="morphe_hide_post_vote_count_summary">מסתיר את הניקוד בין לחצני ההצבעה למעלה וההצבעה למטה של פוסטים ותגובות</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">ביטול החלקה למחיקת התראות</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">מונע מחיקה מקרית בעת החלקה שמאלה. ניתן עדיין למחוק התראות מתפריט \'עוד\'</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">בטל החלקה בפירוט פוסט</string>
   <string name="morphe_disable_post_detail_swipe_summary">החלקה לצדדים בפוסט לא תפתח יותר את הפוסט הבא או הקודם</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">השבת רענון אוטומטי של פיד הבית</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">חזרה לאפליקציה לאחר זמן מה לא תטען יותר מחדש את פיד הבית ותעביר אותו לראש הדף. משיכה לרענון עדיין תעבוד</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">פתיחת צ\'אטים כבועות</string>
+  <string name="morphe_chat_bubbles_summary">לחצו לחיצה ארוכה על צ\'אט בתיבת הדואר הנכנס ← צ\'אטים והקישו על פתח כבועה כדי להשאיר אותו בחלון צף מעל אפליקציות אחרות. בפעם הראשונה, בחרו באפשרות כל השיחות יכולות להופיע כבועות בדף ה-Android שייפתח</string>
+  <string name="morphe_chat_bubbles_action">פתח כבועה</string>
+  <string name="morphe_chat_bubbles_allow">בחרו באפשרות כל השיחות יכולות להופיע כבועות, ולאחר מכן הקישו שוב על פתח כבועה</string>
+  <string name="morphe_chat_bubbles_notifications">הפעילו את ההתראות של Reddit כדי להשתמש בבועות צ\'אט</string>
+  <string name="morphe_chat_bubbles_failed">לא ניתן היה לפתוח את הצ\'אט הזה כבועה</string>
+  <string name="morphe_chat_bubbles_conversation_title">צ\'אט של Reddit</string>
+  <string name="morphe_chat_bubbles_channel">בועות צ\'אט</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">זכור תגובות מכווצות</string>
   <string name="morphe_remember_collapsed_comments_summary">תגובות שכיווצת יישארו מכווצות כשתפתח מחדש את הפוסט</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">הורדות</string>
   <string name="morphe_media_section_video_title">סרטון</string>
   <string name="morphe_misc_screen_summary">ייבוא/ייצוא, שפה, קישורים, שיתוף, פרטיות וניפוי שגיאות</string>
+  <string name="morphe_misc_section_inbox_title">תיבת דואר נכנס</string>
   <string name="morphe_misc_section_links_title">קישורים</string>
   <string name="morphe_misc_section_privacy_title">פרטיות</string>
   <string name="morphe_misc_section_sharing_title">שיתוף</string>
+  <string name="morphe_misc_section_chat_title">צ\'אט</string>
   <string name="morphe_navigation_screen_title">ניווט</string>
   <string name="morphe_navigation_screen_summary">סרגל ניווט, סרגל עליון וסרגל צד</string>
   <string name="morphe_navigation_bar_category_behavior">התנהגות</string>

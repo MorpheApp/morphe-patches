@@ -997,15 +997,22 @@ Transkriptas turi būti prieinamas. SRT ir WebVTT naudojami esami laiko žymenys
   <string name="morphe_fix_transcript_title">Pataisyti transkripciją</string>
   <string name="morphe_fix_transcript_summary">Išsprendžia išankstinės sąlygos patikros gedimą, kuris gali neleisti įkelti transkripcijos</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow pakeičia „clickbait“ pavadinimus ir miniatiūras bendruomenės pateiktais atitikmenimis, kurie yra tikslesni ir mažiau sensacingi. Pavadinimus rašo ir už juos balsuoja bendruomenė, o miniatiūros yra iš vaizdo įrašo paimti kadrai.
+  <string name="morphe_dearrow_about_summary">"DeArrow pakeičia „clickbait“ pavadinimus ir miniaturas bendruomenės pateiktomis, kurios yra tikslesnės ir mažiau skambios. Pavadinimus rašo ir vote bendruomenė, o miniaturai yra kadrai, paimti iš vaizdo įrašo
 
-Vaizdo įrašai užklausiami pagal trumpą maišyto vaizdo įrašo ID priešdėlį, todėl serveris negali tiksliai nustatyti, į kurį vaizdo įrašą žiūrite. Jei vaizdo įrašas neturi DeArrow miniatiūros, rodoma originali arba nejudančio kadro nuotrauka"</string>
+Jei vaizdo įrašui nėra DeArrow miniaturos, rodoma originali arba fiksuotas kadras"</string>
   <string name="morphe_dearrow_account_connection_failure">Paskyros duomenys laikinai neprieGameState</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Bakstelėkite čia, kad peržiūrėtumėte savo miniatiūras</string>
   <string name="morphe_dearrow_account_thumbnails">Pateikėte &lt;b&gt;%s&lt;/b&gt; miniatiūras</string>
   <string name="morphe_dearrow_account_titles_summary">Bakstelėkite čia, kad peržiūrėtumėte savo pavadinimus</string>
   <string name="morphe_dearrow_account_titles">Pateikėte &lt;b&gt;%s&lt;/b&gt; pavadinimų</string>
   <string name="morphe_dearrow_account_username_change">Bakstelėkite čia, kad pakeistumėte savo vartotojo vardą. Vartotojo vardas yra toks pats kaip ir „SponsorBlock“</string>
+  <string name="morphe_dearrow_anonymize_title">Anonimizuoti DeArrow naudojimą</string>
+  <string name="morphe_dearrow_anonymize_summary">UžREQUESTai apima ir kitus vaizdo įrašus, todėl DeArrow serveris negali žinoti, kurį vaizdo įrašą peržiūrite. Pavadinimai ir miniaturai gali krautis lėčiau</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow jau yra privatūs. Jaučiant pavadinimus ir miniaturas, jis nenaudoja sekimo, slapukų ar paskyrų.
+
+Įjungus šį nustatymą, kiekvienas užklausa taip pat prašo daugelio kitų vaizdo įrašų, todėl pati užklausa neatskleidžia, kokį vaizdo įrašą peržiūrite.
+
+Kiekviena resposta tada turi daugiau duomenų, todėl pavadinimai ir miniaturos gali įsikrauti lėčiau."</string>
   <string name="morphe_dearrow_api_url_title">API adresas</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow miniatiūrų talpyklos pabaigos taško URL adresas</string>
   <string name="morphe_dearrow_casual_mode_title">Kasdienis režimas</string>
@@ -2068,6 +2075,9 @@ Sąrašas atsisiunčiamas iš „GitHub“, o vaizdo įrašai filtruojami jūsų
   <string name="morphe_daily_video_limit_max_summary">Maksimalus unikalių vaizdo įrašų skaičius, kuriuos galima peržiūrėti per dieną prieš paslėpus naujienų srautus. Automatiškai nuliminuojama vidurnaktį</string>
   <string name="morphe_daily_video_limit_reached_message">Pasiektas kasdienis vaizdo įrašų limitas (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">\"RenderNext\" žurnalo įrašai</string>
+  <string name="morphe_debug_render_next_summary">Užrašo vaizdus, tekstus ir paveikslėlius, kuriuos \"RenderNext\" nupiešia kiekvienam maketo komponentui. Tai gali padėti rasti komponentų vidines dalis, kurių Litho žurnalas nerodo</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Užrašo ekrane nupieštus tekstus, kurie gali apimti vartotojo duomenis, pavyzdžiui, jūsų kanalo pavadinimą ir komentarus"</string>
   <string name="morphe_debug_save_push_notifications_title">Išsaugoti stumimo pranešimus</string>
   <string name="morphe_debug_save_push_notifications_summary">Išsaugo gautus stumimo pranešimus į failą programėlės duomenyse. Faile gali būti privatus informacija, pavyzdžiui, pranešimų tekstai ir kanalų pavadinimai</string>
   <string name="morphe_debug_saved_push_notifications_title">Eksportuoti išsaugytus stumimo pranešimus</string>
@@ -2573,9 +2583,6 @@ Automatinis įrašymas sustabdomas slaptajame režime, kai paskyros tapatybė ne
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s už 100 vaizdo įrašų valandų</string>
   <string name="morphe_vot_enabled_summary">Rodo perdangos mygtuką vaizdo įrašų grotuve. Bakstelėkite, kad perjungtumėte vertimą; palaikykite, kad atidarytumėte sparčiuosius nustatymus</string>
-  <string name="morphe_vot_export_api_key_warning">"Jūsų nustatymuose yra „OpenRouter“ API raktas.
-
-Jūsų API raktas niekada neturėtų būti dalijamas. Kiekvienas, turintis prieigą prie jo, gali naudoti jūsų „OpenRouter“ kreditus"</string>
   <string name="morphe_vot_http_error_title">Vertimas nepasiekiamas</string>
   <string name="morphe_vot_http_error_message">"Vertimo paslauga grąžino HTTP klaidą %s. Jūsų IP adresas greičiausiai gavo užklausų limitą iki 24 valandų.
 

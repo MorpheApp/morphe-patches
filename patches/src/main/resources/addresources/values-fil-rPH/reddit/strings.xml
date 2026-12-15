@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Itinatago ang mga button na Upvote at Downvote</string>
   <string name="morphe_hide_post_vote_count_title">Itago ang bilang ng boto</string>
   <string name="morphe_hide_post_vote_count_summary">Itinatago ang score sa pagitan ng mga button ng Upvote at Downvote ng mga post at komento</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">I-disable ang swipe para burahin ang mga notification</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Pinipigilan ang hindi sinasadyang pagbura kapag nag-swipe pakaliwa. Maaari pa ring burahin ang mga notification mula sa menu na Higit pa</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">I-disable ang post detail swipe</string>
   <string name="morphe_disable_post_detail_swipe_summary">Ang pag-swipe nang patagilid sa isang post ay hindi na magbubukas ng susunod o nakaraang post</string>
@@ -596,6 +599,15 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">I-disable ang auto-refresh ng home feed</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Ang pagbabalik sa app pagkatapos ng ilang sandali ay hindi na muling maglo-load ng home feed at ililipat ito sa itaas. Gumagana pa rin ang Pull to refresh</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Buksan ang mga chat bilang mga bubble</string>
+  <string name="morphe_chat_bubbles_summary">I-long-press ang isang chat sa Inbox → Chats at i-tap ang Buksan bilang bubble para panatilihin ito sa isang floating window sa ibabaw ng ibang mga app. Sa unang pagkakataon, piliin ang All conversations can bubble sa Android page na bubukas</string>
+  <string name="morphe_chat_bubbles_action">Buksan bilang bubble</string>
+  <string name="morphe_chat_bubbles_allow">Piliin ang All conversations can bubble, pagkatapos ay i-tap muli ang Buksan bilang bubble</string>
+  <string name="morphe_chat_bubbles_notifications">I-on ang mga notification ng Reddit para gamitin ang mga chat bubble</string>
+  <string name="morphe_chat_bubbles_failed">Hindi mabuksan ang chat na ito bilang bubble</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit chat</string>
+  <string name="morphe_chat_bubbles_channel">Mga chat bubble</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Tandaan ang mga naka-collapse na komento</string>
   <string name="morphe_remember_collapsed_comments_summary">Ang mga komentong i-collapse mo ay nananatiling naka-collapse kapag muling binuksan mo ang post</string>
@@ -696,9 +708,11 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_media_section_downloads_title">Mga Download</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Pag-import/export, wika, mga link, pagbabahagi, privacy at debugging</string>
+  <string name="morphe_misc_section_inbox_title">Inbox</string>
   <string name="morphe_misc_section_links_title">Mga link</string>
   <string name="morphe_misc_section_privacy_title">Pagkapribado</string>
   <string name="morphe_misc_section_sharing_title">Pagbabahagi</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Nabigasyon</string>
   <string name="morphe_navigation_screen_summary">Navigation bar, top bar at sidebar</string>
   <string name="morphe_navigation_bar_category_behavior">Gawi</string>

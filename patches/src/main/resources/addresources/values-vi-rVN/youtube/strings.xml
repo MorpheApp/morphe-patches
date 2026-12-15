@@ -997,15 +997,22 @@ Phải có sẵn bản chép lời. SRT và WebVTT sử dụng các dấu thời
   <string name="morphe_fix_transcript_title">Sửa bản chép lời</string>
   <string name="morphe_fix_transcript_summary">Khắc phục lỗi kiểm tra tiên quyết có thể ngăn tải bản chép lời</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow thay thế các tiêu đề và hình thu nhỏ giật gân bằng những cái do cộng đồng đóng góp, chính xác hơn và ít giật gân hơn. Tiêu đề được viết và bình chọn bởi cộng đồng, và hình thu nhỏ là các khung hình lấy từ video
+  <string name="morphe_dearrow_about_summary">"DeArrow thay thế các tiêu đề và hình thu nhỏ clickbait bằng những nội dung do cộng đồng đóng góp, chính xác hơn và ít giật gân hơn. Các tiêu đề được viết và bình chọn bởi cộng đồng, và hình thu nhỏ là các khung hình được trích xuất từ video
 
-Video được yêu cầu bằng một tiền tố ngắn của ID video đã băm, vì vậy máy chủ không thể biết chính xác bạn đang xem video nào. Nếu video không có hình thu nhỏ DeArrow, sẽ hiển thị bản gốc hoặc khung hình tĩnh"</string>
+Nếu một video không có hình thu nhỏ DeArrow, hình thu nhỏ gốc hoặc một ảnh chụp tĩnh sẽ được hiển thị"</string>
   <string name="morphe_dearrow_account_connection_failure">Chi tiết tài khoản tạm thời không khả dụng</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Chạm vào đây để xem các hình thu nhỏ của bạn</string>
   <string name="morphe_dearrow_account_thumbnails">Bạn đã gửi &lt;b&gt;%s&lt;/b&gt; hình thu nhỏ</string>
   <string name="morphe_dearrow_account_titles_summary">Chạm vào đây để xem các tiêu đề của bạn</string>
   <string name="morphe_dearrow_account_titles">Bạn đã gửi &lt;b&gt;%s&lt;/b&gt; tiêu đề</string>
   <string name="morphe_dearrow_account_username_change">Nhấn vào đây để thay đổi tên người dùng của bạn. Tên người dùng này giống với tên trên SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Ẩn danh việc sử dụng DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Các yêu cầu bao gồm cả các video khác, vì vậy máy chủ DeArrow không thể biết bạn đang xem video nào. Tiêu đề và hình thu nhỏ có thể tải chậm hơn</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow vốn đã riêng tư. Nó không sử dụng theo dõi, cookie hoặc tài khoản để lấy tiêu đề và hình thu nhỏ.
+
+Khi bật cài đặt này, mỗi yêu cầu cũng sẽ yêu cầu thêm nhiều video khác, vì vậy bản thân yêu cầu đó sẽ không tiết lộ video nào bạn đang xem.
+
+Khi đó mỗi phản hồi sẽ chứa nhiều dữ liệu hơn, nên tiêu đề và hình thu nhỏ có thể tải chậm hơn."</string>
   <string name="morphe_dearrow_api_url_title">Điểm cuối API</string>
   <string name="morphe_dearrow_api_url_summary">URL của điểm cuối bộ đệm hình thu nhỏ DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Chế độ thông thường</string>
@@ -2068,6 +2075,9 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_daily_video_limit_max_summary">Số lượng video duy nhất tối đa có thể xem mỗi ngày trước khi ẩn các nguồn cấp dữ liệu. Tự động đặt lại vào nửa đêm</string>
   <string name="morphe_daily_video_limit_reached_message">Đã đạt giới hạn video hàng ngày (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Nhật ký RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Ghi nhật ký các chế độ xem, văn bản và hình ảnh mà RenderNext vẽ cho mỗi thành phần bố cục. Điều này có thể giúp tìm thấy các phần bên trong của các thành phần mà nhật ký Litho không hiển thị</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Ghi nhật ký các văn bản được vẽ trên màn hình, có thể bao gồm dữ liệu người dùng như tên kênh và bình luận của bạn"</string>
   <string name="morphe_debug_save_push_notifications_title">Lưu thông báo đẩy</string>
   <string name="morphe_debug_save_push_notifications_summary">Lưu các thông báo đẩy nhận được vào một tệp trong dữ liệu ứng dụng. Tệp này có thể bao gồm thông tin riêng tư, chẳng hạn như nội dung thông báo và tên kênh</string>
   <string name="morphe_debug_saved_push_notifications_title">Xuất các thông báo đẩy đã lưu</string>
@@ -2573,9 +2583,6 @@ Ghi tự động dừng ở chế độ ẩn danh, khi danh tính tài khoản k
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s cho mỗi 100 giờ video</string>
   <string name="morphe_vot_enabled_summary">Hiển thị nút lớp phủ trong trình phát video. Chạm để bật/tắt bản dịch, chạm và giữ để mở cài đặt nhanh</string>
-  <string name="morphe_vot_export_api_key_warning">"Cài đặt của bạn đang chứa khóa API OpenRouter.
-
-Tuyệt đối không được chia sẻ khoá API. Bởi vì, bất kỳ ai có được nó đều có thể sử dụng số dư OpenRouter của bạn"</string>
   <string name="morphe_vot_http_error_title">Bản dịch không khả dụng</string>
   <string name="morphe_vot_http_error_message">"Dịch vụ dịch trả về lỗi HTTP %s. Có thể địa chỉ IP của bạn đã bị giới hạn tốc độ truy cập trong tối đa 24 giờ.
 

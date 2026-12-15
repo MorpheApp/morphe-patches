@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ወደ ፋይል ላክ</string>
   <string name="morphe_settings_export_file_success">ቅንብሮች በተሳካ ሁኔታ ተልከዋል</string>
   <string name="morphe_settings_export_file_failed">ቅንብሮችን መላክ አልተቻለም</string>
+  <string name="morphe_settings_export_private_data_warning">"የእርሶ ቅንብሮች እንደ API ቁልፍ፣ ኩኪ ወይም የគንታብቶክን ያሉ የግል መረጃዎችን ይዘዋል።
+
+የግል መረጃ እንደ የይለፍ ቃል ነው፣ እና በፍጹም መጋራት የለበትም"</string>
   <string name="morphe_settings_copy_too_large_title">ቅንብሮች ለመቅዳት በጣም ትልቅ ናቸው</string>
   <string name="morphe_settings_copy_too_large_message">"የእርስዎ ቅንብሮች ለአንዳንድ የቁልፍ ሰሌዳዎች ለመቅዳት በጣም ትልቅ ናቸው፣ እና የቅንብሮቹ የተወሰነ ክፍል ሊጠፋ ይችላል።
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">ትልቁን ትቶ ቅዳ</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ቅንብሮች ተቅዳዋል፣ የሚከተሉት ስል በይፋ አልተካተቱም፡ %s</string>
+  <string name="morphe_auto_export_title">የራስ-ወጪ ቅንብሮች</string>
+  <string name="morphe_auto_export_summary_off">ጠፍቷል</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">በ %s ላይ ያስቀምጣል</string>
+  <string name="morphe_auto_export_change_folder">ፎልደር ይቀይሩ</string>
+  <string name="morphe_auto_export_turn_off">አጥፋ</string>
+  <string name="morphe_auto_export_existing_title">የቅንብሮች ፋይል ቀድሞውኑ አለ</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">በ %s ውስጥ ያሉትን ቅንብሮች ያስመጡ፣ ወይም ፋይሉን አሁናዊዎቹን ቅንብሮች በመጠቀም ይቀይሩት?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">ፋይሉ %s ሊመጣ አልቻለም። አሁናዊዎቹን ቅንብሮች በመጠቀም ይቀይሩት?</string>
+  <string name="morphe_auto_export_import">ያስመጡ</string>
+  <string name="morphe_auto_export_overwrite">በላዩ ላይ ጻፍ</string>
+  <string name="morphe_auto_export_write_failed">የቅንብሮች ፋይሉን ማስቀመጥ አልተቻለም</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">ፓቾች</string>
   <string name="morphe_settings_about_version">ትዕይንት</string>

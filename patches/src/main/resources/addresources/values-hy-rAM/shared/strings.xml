@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Արտահանել ֆայլի մեջ</string>
   <string name="morphe_settings_export_file_success">Կարգավորումները հաջողությամբ արտահանվեցին</string>
   <string name="morphe_settings_export_file_failed">Կարգավորումների արտահանումը ձախողվեց</string>
+  <string name="morphe_settings_export_private_data_warning">"Ձեր կարգավորումները պարունակում են գաղտնի տվյալներ, ինչպիսիք են API բանալին, cookie-ն կամ հաշվի տոկենը:
+
+Գաղտնի տվյալները նման են գաղտնաբառի, և դրանք երբեք չպետք է տարածվեն"</string>
   <string name="morphe_settings_copy_too_large_title">Կարգավորումները չափազանց մեծ են պատճենելու համար</string>
   <string name="morphe_settings_copy_too_large_message">"Ձեր կարգավորումները չափազանց մեծ են որոշ ստեղնաշարերի համար, և կարգավորումների մի մասը կարող է կորչել
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">Պատճենել առանց ամենամեծների</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Կարգավորումները պատճենվեցին, բացառությամբ՝ %s</string>
+  <string name="morphe_auto_export_title">Ավտոարտահանման կարգավորումներ</string>
+  <string name="morphe_auto_export_summary_off">Անջատված</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Պահպանվում է %s-ում</string>
+  <string name="morphe_auto_export_change_folder">Փոխել թղթապանակը</string>
+  <string name="morphe_auto_export_turn_off">Անջատել</string>
+  <string name="morphe_auto_export_existing_title">Կարգավորումների ֆայլն արդեն առկա է</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Ներմուծե՞լ %s-ի կարգավորումները, թե՞ փոխարինել ֆայլը ընթացիկ կարգավորումներով։</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s ֆայլը հնարավոր չէ ներմուծել: Փոխարինե՞լ այն ընթացիկ կարգավորումներով։</string>
+  <string name="morphe_auto_export_import">Ներմուծել</string>
+  <string name="morphe_auto_export_overwrite">Վերագրել</string>
+  <string name="morphe_auto_export_write_failed">Չհաջողվեց պահպանել կարգավորումների ֆայլը</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Պատչեր</string>
   <string name="morphe_settings_about_version">Տարբերակ</string>

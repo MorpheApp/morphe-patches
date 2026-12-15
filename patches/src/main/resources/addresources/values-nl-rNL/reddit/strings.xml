@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Verbergt de knoppen voor upvotes en downvotes</string>
   <string name="morphe_hide_post_vote_count_title">Aantal stemmen verbergen</string>
   <string name="morphe_hide_post_vote_count_summary">Verbergt de score tussen de knoppen Upvote en Downvote van berichten en reacties</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Uitschakelen van vegen om meldingen te verwijderen</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Voorkomt onbedoeld verwijderen bij het naar links vegen. Meldingen kunnen nog steeds worden verwijderd via het menu Meer</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Swipe bij postdetails uitschakelen</string>
   <string name="morphe_disable_post_detail_swipe_summary">Door zijwaarts te swipen in een post wordt het volgende of vorige bericht niet meer geopend</string>
@@ -596,6 +599,15 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Automatisch vernieuwen van home-feed uitschakelen</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Wanneer je na een tijdje terugkeert naar de app, wordt de home-feed niet meer opnieuw geladen en naar boven verplaatst. \'Omlaag trekken om te vernieuwen\' werkt nog steeds</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Open chats als bellen</string>
+  <string name="morphe_chat_bubbles_summary">Houd een chat in Postvak in → Chats lang ingedrukt en tik op Openen als bel om deze in een zwevend venster boven andere apps te houden. Kies de eerste keer Alle gesprekken kunnen bellen op de Android-pagina die opent</string>
+  <string name="morphe_chat_bubbles_action">Openen als bel</string>
+  <string name="morphe_chat_bubbles_allow">Kies Alle gesprekken kunnen bellen en tik daarna opnieuw op Openen als bel</string>
+  <string name="morphe_chat_bubbles_notifications">Zet Reddit-meldingen aan om chatbellen te gebruiken</string>
+  <string name="morphe_chat_bubbles_failed">Deze chat kon niet als bubbel worden geopend</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-chat</string>
+  <string name="morphe_chat_bubbles_channel">Chatbubbels</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Samengevouwen reacties onthouden</string>
   <string name="morphe_remember_collapsed_comments_summary">Reacties die je samenvouwt, blijven samengevouwen wanneer je het bericht opnieuw opent</string>
@@ -696,9 +708,11 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_media_section_downloads_title">Downloads</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Import/export, taal, links, delen, privacy en debuggen</string>
+  <string name="morphe_misc_section_inbox_title">Inbox</string>
   <string name="morphe_misc_section_links_title">Links</string>
   <string name="morphe_misc_section_privacy_title">Privacy</string>
   <string name="morphe_misc_section_sharing_title">Delen</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigatie</string>
   <string name="morphe_navigation_screen_summary">Navigatiebalk, bovenbalk en zijbalk</string>
   <string name="morphe_navigation_bar_category_behavior">Gedrag</string>

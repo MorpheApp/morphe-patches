@@ -997,15 +997,22 @@ Ontdekking stuur die video-ID, nie YouTube-koekies of rekeningbesonderhede nie. 
   <string name="morphe_fix_transcript_title">Herstel transkripsie</string>
   <string name="morphe_fix_transcript_summary">Los \'n vooraf-kontrolfout op wat verhoed dat die transkripsie laai</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow vervang klikbait-titels en -duimnaels met gemeenskapsgedrewe weergawes wat meer akkuraat en minder sensasioneel is. Titels word deur die gemeenskap geskryf en daaroor gestem, en duimnaels is rame wat uit die video geneem is
+  <string name="morphe_dearrow_about_summary">"DeArrow vervang \"clickbait\"-titels en thumbnails met crowdsourced-ones wat meer akkuraat en minder sensasioneel is. Titels word deur die gemeenskap geskryf en gestem, en thumbnails is raampies wat uit die video geneem is
 
-Video's word met 'n kort voorvoegsel van die gehashte video-ID aangevra, sodat die bediener nie presies kan weet na watter video jy kyk nie. As 'n video geen DeArrow-duimnael het nie, word die oorspronklike duimnael of 'n stilstaande beeld gewys"</string>
+As 'n video geen DeArrow-thumbnail het nie, word die oorspronklike of 'n stilbeelde-opname gewys"</string>
   <string name="morphe_dearrow_account_connection_failure">Rekeningbesonderhede is tydelik nie beskikbaar nie</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Tik hier om jou miniature beelde te bekyk</string>
   <string name="morphe_dearrow_account_thumbnails">Jy het &lt;b&gt;%s&lt;/b&gt; miniature beelde ingedien</string>
   <string name="morphe_dearrow_account_titles_summary">Tik hier om jou titels te bekyk</string>
   <string name="morphe_dearrow_account_titles">Jy het &lt;b&gt;%s&lt;/b&gt; titels ingedien</string>
   <string name="morphe_dearrow_account_username_change">Tik hier om jou gebruikersnaam te verander. Die gebruikersnaam is dieselfde as op SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonymiseer DeArrow-gebruik</string>
+  <string name="morphe_dearrow_anonymize_summary">Versoeke sluit ander video\'s in, so die DeArrow-bediener kan nie bepaal watter video jy besig is om te kyk nie. Titels en thumbnails mag stadiger laai</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow is reeds privaat. Dit gebruik nie dopings, koekies of rekeninge om titels en miniature te haal nie.
+
+Met hierdie instelling aan, vra elke versoek ook vir baie ander video's, so die versoek self onthul nie watter video jy besig is om te kyk nie.
+
+Elke reaksie bevat dan meer data, dus mag titels en miniature stadiger laai."</string>
   <string name="morphe_dearrow_api_url_title">API-eindpunt</string>
   <string name="morphe_dearrow_api_url_summary">Die URL van die DeArrow-duimnaelkas-eindpunt</string>
   <string name="morphe_dearrow_casual_mode_title">Informele modus</string>
@@ -2068,6 +2075,9 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_daily_video_limit_max_summary">Maksimum aantal unieke video­s om per dag te kyk voordat feeds versteek word. Stel outomaties terug teen middernag</string>
   <string name="morphe_daily_video_limit_reached_message">Daaglikse video-limiet bereik (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext-logging</string>
+  <string name="morphe_debug_render_next_summary">Registre die aansigte, tekste en beelde wat RenderNext vir elke uitlegkomponent teken. Dit kan help om die innerlike dele van komponente te vind wat Litho-logging nie wys nie</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Registre die tekste wat op die skerm geteken word, wat gebruikersdata soos jou kanaalnaam en kommentare kan insluit"</string>
   <string name="morphe_debug_save_push_notifications_title">Stoor stootkennisgewings</string>
   <string name="morphe_debug_save_push_notifications_summary">Stoor ontvangde stootkennisgewings in \'n lêer in die toepassingdata. Die lêer kan privaat inligting insluit, soos kennisgewingtekste en kanaalname</string>
   <string name="morphe_debug_saved_push_notifications_title">Voer gestoorde stootkennisgewings uit</string>
@@ -2573,9 +2583,6 @@ Outomatiese opname stop in incognito, wanneer rekeningidentiteit onbeskikbaar is
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s per 100 video-ure</string>
   <string name="morphe_vot_enabled_summary">Wys \'n oorlegknoppie in die videospeler. Tik om vertaling aan/af te skakel, tik en hou vir vinnige instellings</string>
-  <string name="morphe_vot_export_api_key_warning">"Jou instellings bevat 'n OpenRouter API-sleutel.
-
-Jou API-sleutel moet nooit gedeel word nie. Enigeen met toegang daartoe kan jou OpenRouter-krediete gebruik"</string>
   <string name="morphe_vot_http_error_title">Vertaling nie beskikbaar nie</string>
   <string name="morphe_vot_http_error_message">"Die vertaaldiens het HTTP-fout %s teruggegee. Jou IP-adres is waarskynlik vir tot 24 uur beperk.
 

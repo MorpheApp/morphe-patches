@@ -92,6 +92,9 @@ Yangi tillarni tarjima qilish yoki mavjud tarjimalarni yaxshilash uchun morphe.s
   <string name="morphe_settings_export_file">Faylga eksport qilish</string>
   <string name="morphe_settings_export_file_success">Sozlamalar muvaffaqiyatli eksport qilindi</string>
   <string name="morphe_settings_export_file_failed">Sozlamalarni eksport qilishda xato yuz berdi</string>
+  <string name="morphe_settings_export_private_data_warning">"Sozlamalaringizda API kaliti, cookie yoki hisob tokeni kabi shaxsiy ma'lumotlar mavjud.
+
+Shaxsiy ma'lumotlar parol kabi maxfiy bo'lib, uni hech qachon boshqalar bilan baham ko'rmasligingiz kerak"</string>
   <string name="morphe_settings_copy_too_large_title">Sozlamalar nusxalash uchun juda katta</string>
   <string name="morphe_settings_copy_too_large_message">"Sizning sozlamalaringiz ba'zi klaviaturalar nusxalashi uchun juda katta va sozlamalarning bir qismi yo'qolishi mumkin.
 
@@ -99,6 +102,20 @@ Barcha sozlamalarni saqlash uchun ularni faylga eksport qiling yoki eng katta so
   <string name="morphe_settings_copy_without_large">Eng kattalarisiz nusxalash</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Sozlamalar nusxalandi, quyidagilar mustasno: %s</string>
+  <string name="morphe_auto_export_title">Avtomatik eksport sozlamalari</string>
+  <string name="morphe_auto_export_summary_off">O\"chirilgan</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s manziliga saqlanadi</string>
+  <string name="morphe_auto_export_change_folder">Papkani o\'zgartirish</string>
+  <string name="morphe_auto_export_turn_off">O\'chirish</string>
+  <string name="morphe_auto_export_existing_title">Sozlamalar fayli allaqachon mavjud</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s dagi sozlamalarni import qilish kerakmi yoki faylni joriy sozlamalar bilan almashtirasizmi?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s faylini import qilib bo\'lmadi. Uni joriy sozlamalar bilan almashtirasizmi?</string>
+  <string name="morphe_auto_export_import">Import</string>
+  <string name="morphe_auto_export_overwrite">Ustidan yozish</string>
+  <string name="morphe_auto_export_write_failed">Sozlamalar faylini saqlab bo\'lmadi</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patchlar</string>
   <string name="morphe_settings_about_version">Versiya</string>

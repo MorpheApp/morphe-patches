@@ -997,15 +997,22 @@ Ha de haver-hi una transcripció disponible. Els formats SRT i WebVTT utilitzen 
   <string name="morphe_fix_transcript_title">Corrigir transcripció</string>
   <string name="morphe_fix_transcript_summary">Resol un error de comprovació de precondició que pot impedir que es carregui la transcripció</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow substitueix els títols i miniatures clickbait per uns basats en la col·laboració popular que són més precisos i menys sensacionalistes. Els títols són escrits i votats per la comunitat, i les miniatures són fotogrames extrets del vídeo
+  <string name="morphe_dearrow_about_summary">"DeArrow substitueix els títols i thumbnails clickbait per uns generats per la comunitat que són més precisos i menys sensacionalistes. Els títols són escrits i votats per la comunitat, i els thumbnails són fotogrames extrets del vídeo
 
-Els vídeos es sol·liciten mitjançant un prefix curt de l'ID del vídeo hashat, de manera que el servidor no pot saber exactament quin vídeo esteu mirant. Si un vídeo no té una miniatura de DeArrow, es mostra l'original o una captura fixa"</string>
+Si un vídeo no té thumbnail de DeArrow, es mostra l'original o una captura fixa"</string>
   <string name="morphe_dearrow_account_connection_failure">Els detalls del compte no estan disponibles temporalment</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Toca aquí per veure les teves miniatures</string>
   <string name="morphe_dearrow_account_thumbnails">Has enviat &lt;b&gt;%s&lt;/b&gt; miniatures</string>
   <string name="morphe_dearrow_account_titles_summary">Toca aquí per veure els teus títols</string>
   <string name="morphe_dearrow_account_titles">Has enviat &lt;b&gt;%s&lt;/b&gt; títols</string>
   <string name="morphe_dearrow_account_username_change">Toca aquí per canviar el teu nom d\'usuari. El nom d\'usuari és el mateix que a SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonimitzar l\'ús de DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Les sol·licituds inclouen altres vídeos, de manera que el servidor de DeArrow no pot saber quin vídeo estàs mirant. Els títols i thumbnails poden carregar més lentament</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow ja és privat. No utilitza seguiment, galetes ni comptes per obtenir títols i miniatures.
+
+Amb aquest ajust activat, cada sol·licitud també demana molts altres vídeos, de manera que la sol·licitud en si no revela quin vídeo estàs mirant.
+
+Cada resposta conté més dades, per la qual cosa els títols i les miniatures poden carregar més lentament."</string>
   <string name="morphe_dearrow_api_url_title">Endpoint de l\'API</string>
   <string name="morphe_dearrow_api_url_summary">La URL de l\'endpoint de la memòria cau de miniatures de DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Mode casual</string>
@@ -2068,6 +2075,9 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_daily_video_limit_max_summary">Nombre màxim de vídeos únics per veure al dia abans d\'ocultar els feeds. Es restableix automàticament a la mitjanit</string>
   <string name="morphe_daily_video_limit_reached_message">S\'ha assolit el límit diari de vídeos (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Registres de RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Registra les vistes, els textos i les imatges que RenderNext dibuixa per a cada component de disposició. Això pot ajudar a trobar les parts internes dels components que el registre de Litho no mostra</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Registra els textos dibuixats a la pantalla, que poden incloure dades d'usuari com el nom del vostre canal i els comentaris"</string>
   <string name="morphe_debug_save_push_notifications_title">Desarar les notificacions push</string>
   <string name="morphe_debug_save_push_notifications_summary">Desa les notificacions push rebutades en un fitxer a les dades de l\'aplicació. El fitxer pot incloure informació privada, com els textos de les notificacions i els noms dels canals</string>
   <string name="morphe_debug_saved_push_notifications_title">Exportar les notificacions push desades</string>
@@ -2573,9 +2583,6 @@ El registre automàtic s'atura en mode incògnit, quan la identitat del compte n
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s per cada 100 hores de vídeo</string>
   <string name="morphe_vot_enabled_summary">Mostra un botó superposat al reproductor de vídeo. Toca per alternar la traducció, mantén premut per a la configuració ràpida</string>
-  <string name="morphe_vot_export_api_key_warning">"La teva configuració conté una clau API d'OpenRouter.
-
-La teva clau API mai s'ha de compartir. Qualsevol persona amb accés a ella pot utilitzar els teus crèdits d'OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Traducció no disponible</string>
   <string name="morphe_vot_http_error_message">"El servei de traducció ha retornat l'error HTTP %s. És probable que la teva adreça IP hagi estat limitada durant fins a 24 hores.
 

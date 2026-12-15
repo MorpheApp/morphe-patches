@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">추천 및 비추천 버튼을 숨깁니다</string>
   <string name="morphe_hide_post_vote_count_title">투표수 숨기기</string>
   <string name="morphe_hide_post_vote_count_summary">게시물과 댓글의 추천 및 비추천 버튼 사이의 점수를 숨깁니다</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">스와이프하여 알림 삭제 비활성화</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">왼쪽으로 스와이프할 때 실수로 삭제되는 것을 방지합니다. 알림은 여전히 \'더 보기\' 메뉴에서 삭제할 수 있습니다</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">게시물 상세 페이지 스와이프 비활성화</string>
   <string name="morphe_disable_post_detail_swipe_summary">게시물에서 옆으로 스와이프해도 더 이상 다음 또는 이전 게시물이 열리지 않습니다</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">홈 피드 자동 새로고침 비활성화</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">한동안 앱을 벗어났다가 돌아와도 더 이상 홈 피드를 다시 로드하거나 상단으로 이동시키지 않습니다. 당겨서 새로고침 기능은 여전히 작동합니다</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">채팅을 버블로 열기</string>
+  <string name="morphe_chat_bubbles_summary">받은 편지함 → 채팅에서 채팅을 길게 누른 다음 \"버블로 열기\"를 탭하면 다른 앱 위에 플로팅 창으로 유지할 수 있습니다. 처음 사용할 때는 열리는 Android 페이지에서 \"모든 대화의 버블 허용\"을 선택하세요</string>
+  <string name="morphe_chat_bubbles_action">버블로 열기</string>
+  <string name="morphe_chat_bubbles_allow">\"모든 대화의 버블 허용\"을 선택한 다음 다시 \"버블로 열기\"를 탭하세요</string>
+  <string name="morphe_chat_bubbles_notifications">채팅 버블을 사용하려면 Reddit 알림을 켜세요</string>
+  <string name="morphe_chat_bubbles_failed">이 채팅을 버블로 열 수 없습니다</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit 채팅</string>
+  <string name="morphe_chat_bubbles_channel">채팅 버블</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">접힌 댓글 기억하기</string>
   <string name="morphe_remember_collapsed_comments_summary">댓글을 접어 놓으면 게시물을 다시 열어도 해당 댓글이 접힌 상태로 유지됩니다</string>
@@ -692,9 +704,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">다운로드</string>
   <string name="morphe_media_section_video_title">동영상</string>
   <string name="morphe_misc_screen_summary">가져오기/내보내기, 언어, 링크, 공유, 개인정보 보호 및 디버깅</string>
+  <string name="morphe_misc_section_inbox_title">받은 편지함</string>
   <string name="morphe_misc_section_links_title">링크</string>
   <string name="morphe_misc_section_privacy_title">개인정보 보호</string>
   <string name="morphe_misc_section_sharing_title">공유</string>
+  <string name="morphe_misc_section_chat_title">채팅</string>
   <string name="morphe_navigation_screen_title">내비게이션</string>
   <string name="morphe_navigation_screen_summary">하단바, 상단바 및 사이드바</string>
   <string name="morphe_navigation_bar_category_behavior">동작</string>

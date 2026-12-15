@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">მალავს დადებითი და უარყოფითი ხმის მიცემის ღილაკებს</string>
   <string name="morphe_hide_post_vote_count_title">ხმების რაოდენობის დამალვა</string>
   <string name="morphe_hide_post_vote_count_summary">ამალებს ქულებს პოსტებისა და კომენტარების Upvote და Downvote ღილაკებს შორის</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">გამოთიშეთ შეტყობინებების წაშლა სვაიპით</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">თავიდან აგაცილებთ შეტყობინებების შემთხვევით წაშლას მარცხნივ სვაიპისას. შეტყობინებების წაშლა კვლავ შესაძლებელია „მეტი“ მენიუდან</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">გამოთიშეთ პოსტის დეტალების გადასვრიფვა</string>
   <string name="morphe_disable_post_detail_swipe_summary">პოსტში გვერდით გადასვრიფვას აღარ გახსნის მომდევნო ან წინა პოსტს</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">გამოთიშე მთავარი ფიდის ავტო-განახლება</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">აპლიკაციაში გარკვეული დროის შემდეგ დაბრუნება აღარ განაახლებს მთავარ ფიდს და აღარ გადაიყვანს მას ზედა ნაწილში. განახლება გასმევით კვლავ მუშაობს</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">ჩატების გახსნა ბუშტუკების სახით</string>
+  <string name="morphe_chat_bubbles_summary">Inbox → Chats-ში დააჭირეთ ჩატს დიდხანს და შეირჩიეთ „გახსნა ბუშტუკის სახით“, რათა ის სხვა აპლიკაციების ზემოთ მცურავ ფანჯარაში დარჩეს. პირველად, გახსნილ Android-ის გვერდზე შეირჩიეთ „ყველა საუბრის ბუშტუკად გარდაქმნა“</string>
+  <string name="morphe_chat_bubbles_action">გახსნა ბუშტუკის სახით</string>
+  <string name="morphe_chat_bubbles_allow">შეირჩიეთ „ყველა საუბრის ბუშტუკად გარდაქმნა“, შემდეგ კვლავ დააჭირეთ „გახსნა ბუშტუკის სახით“</string>
+  <string name="morphe_chat_bubbles_notifications">ჩატის ბუშტუკების გამოსაყენებლად ჩართეთ Reddit-ის შეტყობინებები</string>
+  <string name="morphe_chat_bubbles_failed">ამ ჩატის ბაბლაის სახით გახსნა ვერ მოხერხდა</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-ის ჩატი</string>
+  <string name="morphe_chat_bubbles_channel">ჩატის ბაბლაები</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">ჩაკეცილი კომენტარების დამახსოვრება</string>
   <string name="morphe_remember_collapsed_comments_summary">კომენტარები, რომლებსაც ჩაკეცავთ, ჩაკეცილი დარჩება პოსტის ხელახლა გახსნისას</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">ჩამოტვირთვები</string>
   <string name="morphe_media_section_video_title">ვიდეო</string>
   <string name="morphe_misc_screen_summary">იმპორტი/ექსპორტი, ენა, ბმულები, გაზიარება, კონფიდენციალურობა და დებაგინგი</string>
+  <string name="morphe_misc_section_inbox_title">შეტყობინებები</string>
   <string name="morphe_misc_section_links_title">ბმულები</string>
   <string name="morphe_misc_section_privacy_title">კონფიდენციალურობა</string>
   <string name="morphe_misc_section_sharing_title">გაზიარება</string>
+  <string name="morphe_misc_section_chat_title">ჩატი</string>
   <string name="morphe_navigation_screen_title">ნავიგაცია</string>
   <string name="morphe_navigation_screen_summary">ნავიგაციის პანელი, ზედა პანელი და გვერდითი პანელი</string>
   <string name="morphe_navigation_bar_category_behavior">ქცევა</string>

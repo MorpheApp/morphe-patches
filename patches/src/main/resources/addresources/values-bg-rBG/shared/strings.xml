@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Експортиране във файл</string>
   <string name="morphe_settings_export_file_success">Успешно експортирани настройки</string>
   <string name="morphe_settings_export_file_failed">Неуспешно експортиране на настройки</string>
+  <string name="morphe_settings_export_private_data_warning">"Настройките ви съдържат лични данни, като API ключ, бисквитка или токен за профил.
+
+Личните данни са като парола и не трябва да се споделят"</string>
   <string name="morphe_settings_copy_too_large_title">Настройките са твърде големи за копиране</string>
   <string name="morphe_settings_copy_too_large_message">"Вашите настройки са твърде големи за копиране от някои клавиатури и част от тях може да бъде загубена.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">Копирай без най-големите</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Настройките бяха копирани, с изключение на: %s</string>
+  <string name="morphe_auto_export_title">Настройки за автоматичен експорт</string>
+  <string name="morphe_auto_export_summary_off">Изкл</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Записва в %s</string>
+  <string name="morphe_auto_export_change_folder">Промяна на папката</string>
+  <string name="morphe_auto_export_turn_off">Изключване</string>
+  <string name="morphe_auto_export_existing_title">Вече съществува файл с настройки</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Импортиране на настройките в %s или замяна на файла с текущите настройки?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Файлът %s не може да бъде импортиран. Замяна на него с текущите настройки?</string>
+  <string name="morphe_auto_export_import">Импортиране</string>
+  <string name="morphe_auto_export_overwrite">Записване върху</string>
+  <string name="morphe_auto_export_write_failed">Не може да се запише файлът с настройки</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Пачове</string>
   <string name="morphe_settings_about_version">Версия</string>

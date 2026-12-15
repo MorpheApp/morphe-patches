@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">अपव्होट आणि डाऊनव्होट बटणे लपवते</string>
   <string name="morphe_hide_post_vote_count_title">मत संख्या लपवा</string>
   <string name="morphe_hide_post_vote_count_summary">पोस्ट आणि कमेंट्सच्या अपवोट आणि डाऊनवोट बटणांमधील स्कोअर लपवते</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">नोटिफिकेशन्स हटवण्यासाठी स्वाइप करणे बंद करा</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">डावीकडे स्वाइप करताना चुकून नोटिफिकेशन्स हटवले जाणे रोखते. नोटिफिकेशन्स अजूनही More मेनूमधून हटवता येतील</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">पोस्ट डिटेल स्वाइप अक्षम करा</string>
   <string name="morphe_disable_post_detail_swipe_summary">पोस्टमध्ये बाजूला स्वाइप केल्याने आता पुढची किंवा मागील पोस्ट उघडणार नाही</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">होम फीड ऑटो-रिफ्रेश अक्षम करा</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">काही वेळानंतर ॲपवर परत आल्यावर होम फीड पुन्हा लोड होऊन वरच्या बाजूला सरकत नाही. रिफ्रेश करण्यासाठी खाली ओढा हे अजूनही कार्य करते</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">चॅट्स बबल्स म्हणून उघडा</string>
+  <string name="morphe_chat_bubbles_summary">इनबॉक्स → चॅट्स मधील एखाद्या चॅटवर लाँग-प्रेस करा आणि इतर ॲप्सच्या वर फ्लोटिंग विंडोमध्ये ठेवण्यासाठी \'बबल म्हणून उघडा\' वर टॅप करा. पहिल्यांदा, उघडणाऱ्या अँड्रॉइड पेजवर \'सर्व संभाषणे बबल होऊ शकतात\' निवडा</string>
+  <string name="morphe_chat_bubbles_action">बबल म्हणून उघडा</string>
+  <string name="morphe_chat_bubbles_allow">\'सर्व संभाषणे बबल होऊ शकतात\' निवडा, त्यानंतर पुन्हा \'बबल म्हणून उघडा\' वर टॅप करा</string>
+  <string name="morphe_chat_bubbles_notifications">चॅट बबल्स वापरण्यासाठी Reddit सूचना सुरू करा</string>
+  <string name="morphe_chat_bubbles_failed">हे चॅट बबल म्हणून उघडता आले नाही</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit चॅट</string>
+  <string name="morphe_chat_bubbles_channel">चॅट बबल्स</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">कोलेप्स केलेल्या कमेंट्स लक्षात ठेवा</string>
   <string name="morphe_remember_collapsed_comments_summary">तुम्ही कोलेप्स केलेल्या कमेंट्स, पोस्ट पुन्हा उघडल्यावर सुद्धा कोलेप्स राहतील</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">डाउनलोड्स</string>
   <string name="morphe_media_section_video_title">व्हिडिओ</string>
   <string name="morphe_misc_screen_summary">इंपोर्ट/एक्सपोर्ट, भाषा, लिंक्स, शेअरिंग, गोपनीयता आणि डीबगिंग</string>
+  <string name="morphe_misc_section_inbox_title">इनबॉक्स</string>
   <string name="morphe_misc_section_links_title">लिंक्स</string>
   <string name="morphe_misc_section_privacy_title">गोपनीयता</string>
   <string name="morphe_misc_section_sharing_title">शेअरिंग</string>
+  <string name="morphe_misc_section_chat_title">चॅट</string>
   <string name="morphe_navigation_screen_title">नॅव्हिगेशन</string>
   <string name="morphe_navigation_screen_summary">नॅव्हिगेशन बार, टॉप बार आणि साइडबार</string>
   <string name="morphe_navigation_bar_category_behavior">वर्तन</string>

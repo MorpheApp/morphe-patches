@@ -997,15 +997,22 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_fix_transcript_title">ট্রান্সক্রিপ্ট ঠিক করুন</string>
   <string name="morphe_fix_transcript_summary">একটি প্রিকন্ডিশন চেক ব্যর্থতা সমাধান করে যা ট্রান্সক্রিপ্ট লোড হওয়া থেকে আটকাতে পারে</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow ক্লিকবেইট শিরোনাম এবং থাম্বনেইলগুলিকে ক্রাউডসোর্সড, আরও নির্ভুল এবং কম চাঞ্চল্যকর শিরোনাম ও থাম্বনেইল দিয়ে প্রতিস্থাপন করে। শিরোনামগুলি কমিউনিটি দ্বারা লেখা হয় এবং ভোট দেওয়া হয়, আর থাম্বনেইলগুলি ভিডিও থেকে নেওয়া ফ্রেম
+  <string name="morphe_dearrow_about_summary">"DeArrow ক্লিকবেট শিরোনাম এবং থাম্বনেইলগুলিকে ক্রাউডসোর্সড বিকল্প দিয়ে প্রতিস্থাপন করে যা অধিক নির্ভুল এবং কম চাঞ্চল্যকর। শিরোনামগুলি কমিউনিটির দ্বারা লেখা এবং ভোট দেওয়া হয়, এবং থাম্বনেইলগুলি ভিডিও থেকে নেওয়া ফ্রেম হয়
 
-হ্যাশ করা ভিডিও আইডির একটি ছোট প্রিফিক্স দিয়ে ভিডিওগুলির অনুরোধ করা হয়, তাই সার্ভার ঠিক বলতে পারে না যে আপনি কোন ভিডিওটি দেখছেন। কোনো ভিডিওতে DeArrow থাম্বনেইল না থাকলে, আসল বা একটি স্থির চিত্র দেখানো হয়"</string>
+যদি কোনো ভিডিওর DeArrow থাম্বনেইল না থাকে, তবে মূল থাম্বনেইল বা একটি স্টিল ক্যাপচার দেখানো হয়"</string>
   <string name="morphe_dearrow_account_connection_failure">অ্যাকাউন্টের বিবরণ সাময়িকভাবে উপলভ্য নয়</string>
   <string name="morphe_dearrow_account_thumbnails_summary">আপনার থাম্বনেইলগুলো দেখতে এখানে ট্যাপ করুন</string>
   <string name="morphe_dearrow_account_thumbnails">আপনি &lt;b&gt;%s&lt;/b&gt;টি থাম্বনেইল জমা দিয়েছেন</string>
   <string name="morphe_dearrow_account_titles_summary">আপনার শিরোনামগুলো দেখতে এখানে ট্যাপ করুন</string>
   <string name="morphe_dearrow_account_titles">আপনি &lt;b&gt;%s&lt;/b&gt;টি শিরোনাম জমা দিয়েছেন</string>
   <string name="morphe_dearrow_account_username_change">আপনার ইউজারনেম পরিবর্তন করতে এখানে ট্যাপ করুন। ইউজারনেমটি SponsorBlock-এর মতোই হবে</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow ব্যবহার বেনামী করুন</string>
+  <string name="morphe_dearrow_anonymize_summary">অনুরোধগুলিতে অন্যান্য ভিডিও অন্তর্ভুক্ত থাকে, তাই DeArrow সার্ভার বলতে পারে না আপনি কোন ভিডিওটি দেখছেন। শিরোনাম এবং থাম্বনেইল লোড হতে কিছুটা সময় নিতে পারে</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow ইতিমধ্যেই প্রাইভেট। এটি শিরোনাম এবং থাম্বনেইল সংগ্রহের জন্য ট্র্যাকিং, কুকিজ বা অ্যাকাউন্ট ব্যবহার করে না।
+
+এই সেটিংটি চালু থাকলে, প্রতিটি অনুরোধ আরও অনেক ভিডিওর জন্য জিজ্ঞাসা করে, তাই অনুরোধটি নিজেই প্রকাশ করে না যে আপনি কোন ভিডিওটি দেখছেন।
+
+এর ফলে প্রতিটি উত্তরে আরও বেশি ডেটা থাকে, তাই শিরোনাম এবং থাম্বনেইল লোড হতে দেরি হতে পারে।"</string>
   <string name="morphe_dearrow_api_url_title">API এন্ডপয়েন্ট</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow থাম্বনেইল ক্যাশ এন্ডপয়েন্টের URL</string>
   <string name="morphe_dearrow_casual_mode_title">নৈমিত্তিক মোড</string>
@@ -2068,6 +2075,9 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_daily_video_limit_max_summary">ফিডগুলো হাইড করার আগে প্রতিদিন দেখার জন্য সর্বোচ্চ ইউনিক ভিডিওর সংখ্যা। মধ্যরাতে স্বয়ংক্রিয়ভাবে রিসেট হয়</string>
   <string name="morphe_daily_video_limit_reached_message">দৈনিক ভিডিওর সীমায় পৌঁছেছেন (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext লগিং</string>
+  <string name="morphe_debug_render_next_summary">প্রতিটি লেআউট উপাদানের জন্য RenderNext যা ভিউ, টেক্সট এবং ইমেজ ড্র করে তা লগ করে। এটি উপাদানের অভ্যন্তরীণ অংশগুলি খুঁজে পেতে সাহায্য করতে পারে যা Litho লগিং দেখায় না</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"স্ক্রিনে ড্র করা টেক্সটগুলো লগ করে, যার মধ্যে আপনার চ্যানেলের নাম এবং কমেন্টের মতো ব্যবহারকারীর ডেটা অন্তর্ভুক্ত থাকতে পারে"</string>
   <string name="morphe_debug_save_push_notifications_title">পুশ নোটিফিকেশন সংরক্ষণ করুন</string>
   <string name="morphe_debug_save_push_notifications_summary">প্রাপ্ত পুশ নোটিফিকেশনগুলো অ্যাপ ডেটার একটি ফাইলে সংরক্ষণ করে। এই ফাইলে নোটিফিকেশন টেক্সট এবং চ্যানেলের নামের মতো ব্যক্তিগত তথ্য থাকতে পারে</string>
   <string name="morphe_debug_saved_push_notifications_title">সংরক্ষিত পুশ নোটিফিকেশন এক্সপোর্ট করুন</string>
@@ -2573,9 +2583,6 @@ Incognito মোডে, অ্যাকাউন্ট পরিচয় উপ
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">প্রতি ১০০ ভিডিও ঘণ্টায় %s</string>
   <string name="morphe_vot_enabled_summary">ভিডিও প্লেয়ারে একটি ওভারলে বাটন দেখায়। অনুবাদ টগল করতে ট্যাপ করুন, দ্রুত সেটিংসের জন্য ট্যাপ করে ধরে রাখুন</string>
-  <string name="morphe_vot_export_api_key_warning">"সেটিংসে একটি OpenRouter API কী রয়েছে।
-
-আপনার API কী কখনো শেয়ার করা উচিত নয়। এর অ্যাক্সেস থাকলে যে কেউ আপনার OpenRouter ক্রেডিট ব্যবহার করতে পারবে।"</string>
   <string name="morphe_vot_http_error_title">অনুবাদ পাওয়া যায়নি</string>
   <string name="morphe_vot_http_error_message">"অনুবাদ সার্ভিস থেকে HTTP এরর %s এসেছে। সম্ভবত আপনার IP অ্যাড্রেসের ওপর ২৪ ঘণ্টা পর্যন্ত সাময়িক নিষেধাজ্ঞা (Rate-limit) দেওয়া হয়েছে।
 

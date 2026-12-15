@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Nasconde i pulsanti Upvote e Downvote</string>
   <string name="morphe_hide_post_vote_count_title">Nascondi il numero di voti</string>
   <string name="morphe_hide_post_vote_count_summary">Nasconde il punteggio tra i pulsanti Upvote e Downvote dei post e dei commenti</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Disabilita scorrimento per eliminare le notifiche</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Impedisce l\'eliminazione accidentale durante lo scorrimento a sinistra. Le notifiche possono ancora essere eliminate dal menu Altro</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Disattiva swipe dettagli post</string>
   <string name="morphe_disable_post_detail_swipe_summary">Scorrere lateralmente in un post non aprirà più il post successivo o precedente</string>
@@ -596,6 +599,15 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Disabilita l\'aggiornamento automatico del feed home</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Ritornando all\'app dopo un po\' di tempo, il feed home non verrà più ricaricato e spostato all\'inizio. L\'aggiornamento tramite trascinamento continua a funzionare</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Apri le chat come bolle</string>
+  <string name="morphe_chat_bubbles_summary">Tieni premuta una chat in Posta in arrivo → Chat e tocca Apri come bolla per mantenerla in una finestra fluttuante sopra le altre app. La prima volta, scegli \"Tutte le conversazioni possono essere bolle\" nella pagina Android che si apre</string>
+  <string name="morphe_chat_bubbles_action">Apri come bolla</string>
+  <string name="morphe_chat_bubbles_allow">Scegli \"Tutte le conversazioni possono essere bolle\", quindi tocca di nuovo Apri come bolla</string>
+  <string name="morphe_chat_bubbles_notifications">Attiva le notifiche di Reddit per utilizzare le bolle di chat</string>
+  <string name="morphe_chat_bubbles_failed">Impossibile aprire questa chat come bolla</string>
+  <string name="morphe_chat_bubbles_conversation_title">Chat di Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Bolle di chat</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Ricorda i commenti compressi</string>
   <string name="morphe_remember_collapsed_comments_summary">I commenti che comprimi restano compressi quando riapri il post</string>
@@ -696,9 +708,11 @@ Per utilizzare una versione precedente, devi &lt;b&gt;disinstallare&lt;/b&gt; Re
   <string name="morphe_media_section_downloads_title">Download</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Importa/esporta, lingua, link, condivisione, privacy e debug</string>
+  <string name="morphe_misc_section_inbox_title">Posta in arrivo</string>
   <string name="morphe_misc_section_links_title">Link</string>
   <string name="morphe_misc_section_privacy_title">Privacy</string>
   <string name="morphe_misc_section_sharing_title">Condivisione</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigazione</string>
   <string name="morphe_navigation_screen_summary">Barra di navigazione, barra superiore e barra laterale</string>
   <string name="morphe_navigation_bar_category_behavior">Comportamento</string>

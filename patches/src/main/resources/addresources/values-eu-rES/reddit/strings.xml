@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Upvote eta Downvote botoiak ezkutatzen ditu</string>
   <string name="morphe_hide_post_vote_count_title">Ezkutatu botoen kopurua</string>
   <string name="morphe_hide_post_vote_count_summary">Argitalpenen eta iruzkinen boto positibo eta negatibo botoien arteko puntuazioa ezkutatzen du</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Desaktibu ezabatzeko irraspena jak notificationetan</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Ezabapen accidentalak saihesten ditu ezkerrerantz irraspen egitean. Jaknotificationsak Gehiago menutik ezabatu daitezke oraindik</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Desaktibatu postu-detalleko irraspena</string>
   <string name="morphe_disable_post_detail_swipe_summary">Postu batean alboz irrastea ez du hurrengo edo aurreko postuaIreki</string>
@@ -596,6 +599,15 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Desaktibatu home feed-en eguneraketa automatikoa</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Handik gutxira aplikazioan itzultzean, home feed-a ez da berriz kargatuko eta goizera ez da mugituko. Behera tira eguneratzeko aukera oraindik funtzionatzen du</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Ireki txatak burbuilak</string>
+  <string name="morphe_chat_bubbles_summary">Lututu txat bat Sarrera → Txatak bidean eta ukitu Burbuilas ireki beste aplikazioen gainean leiatz flotante batean mantentzeko. Lehen aldiz, Azerasin dena burbuil bihurtu daiteke aukeratu irekitzen den Android orrian</string>
+  <string name="morphe_chat_bubbles_action">Burbuilas ireki</string>
+  <string name="morphe_chat_bubbles_allow">Azerasin dena burbuil bihurtu daiteke aukeratu, eta gero ukitu berriro Burbuilas ireki</string>
+  <string name="morphe_chat_bubbles_notifications">Aktibatu Reddit-en jakinarazpenak txat-burbuilak erabiltzeko</string>
+  <string name="morphe_chat_bubbles_failed">Ez daiteke txat hau burbuilka ireki</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit txata</string>
+  <string name="morphe_chat_bubbles_channel">Txat burbuilkak</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Gogoratu itxitako iruzkinak</string>
   <string name="morphe_remember_collapsed_comments_summary">Itxi dituzun iruzkinak itxita geratzen dira postua berriro irekitzean</string>
@@ -696,9 +708,11 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_media_section_downloads_title">Deskargak</string>
   <string name="morphe_media_section_video_title">Bideoa</string>
   <string name="morphe_misc_screen_summary">Inportatzea/esportatzea, hizkuntza, estekak, partekatzea, pribatutasuna eta debug-atzea</string>
+  <string name="morphe_misc_section_inbox_title">Sarrera</string>
   <string name="morphe_misc_section_links_title">Estekak</string>
   <string name="morphe_misc_section_privacy_title">Pribatutasuna</string>
   <string name="morphe_misc_section_sharing_title">Partekatzea</string>
+  <string name="morphe_misc_section_chat_title">Txata</string>
   <string name="morphe_navigation_screen_title">Nabigazioa</string>
   <string name="morphe_navigation_screen_summary">Nabigazio-barra, goiko barra eta albo-barra</string>
   <string name="morphe_navigation_bar_category_behavior">Jokonomendua</string>

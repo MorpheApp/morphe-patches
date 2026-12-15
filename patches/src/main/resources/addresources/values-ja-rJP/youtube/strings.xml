@@ -999,13 +999,20 @@ Androidのユーザー補助設定や、配信者が意図的に配置した設�
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow は、クリックベイト的なタイトルやサムネイルを、より正確でセンセーショナルさが抑えられた、クラウド ソーシングによるものに置き換えます。タイトルはコミュニティによって作成・投票され、サムネイルは動画から切り出されたフレームが使用されます
 
-動画は、ハッシュ化された動画 ID の短いプレフィックスでリクエストされるため、サーバーはユーザーがどの動画を閲覧しているかを正確に把握することはできません。動画に DeArrow のサムネイルがない場合は、元の画像または静止画が表示されます"</string>
+動画に DeArrow のサムネイルがない場合は、元の画像または静止画が表示されます"</string>
   <string name="morphe_dearrow_account_connection_failure">アカウントの詳細情報は一時的にご利用いただけません</string>
   <string name="morphe_dearrow_account_thumbnails_summary">作成したサムネイルを表示するには、ここをタップしてください</string>
   <string name="morphe_dearrow_account_thumbnails">合計で &lt;b&gt;%s&lt;/b&gt; 個のサムネイルを送信しました</string>
   <string name="morphe_dearrow_account_titles_summary">作成したタイトルを表示するには、ここをタップしてください</string>
   <string name="morphe_dearrow_account_titles">合計で &lt;b&gt;%s&lt;/b&gt; 個のタイトルを送信しました</string>
   <string name="morphe_dearrow_account_username_change">ここをタップしてユーザー名を変更してください。ユーザー名は SponsorBlock と同じです</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow利用の匿名化</string>
+  <string name="morphe_dearrow_anonymize_summary">リクエストに他の動画が含まれるため、DeArrowサーバーはどの動画を視聴しているか判別できなくなります。タイトルとサムネイルの読み込みが遅くなる場合があります</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrowはすでにプライベートです。タイトルやサムネイルを取得するために、トラッキング、クッキー、アカウントは使用しません。
+
+この設定をオンにすると、各リクエストで他の多くの動画も同時に要求されるため、リクエスト自体からどの動画を視聴しているかがわからなくなります。
+
+その結果、各レスポンスが保持するデータ量が増えるため、タイトルとサムネイルの読み込みが遅くなる場合があります。"</string>
   <string name="morphe_dearrow_api_url_title">API エンドポイント</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow がサムネイルのキャッシュを取得するエンドポイントの URL</string>
   <string name="morphe_dearrow_casual_mode_title">カジュアル モード</string>
@@ -2069,6 +2076,9 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_daily_video_limit_max_summary">フィードを非表示にする前に1日に視聴できるユニークな動画の最大数です。深夜に自動的にリセットされます</string>
   <string name="morphe_daily_video_limit_reached_message">1日の動画制限に達しました (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext ログ出力</string>
+  <string name="morphe_debug_render_next_summary">RenderNext が各レイアウトコンポーネントに描画するビュー、テキスト、画像をログに記録します。これにより、Litho のログには表示されないコンポーネントの内部パーツを特定するのに役立ちます</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"画面上に描画されたテキストをログに記録します。これには、チャンネル名やコメントなどのユーザーデータが含まれる場合があります"</string>
   <string name="morphe_debug_save_push_notifications_title">プッシュ通知を保存</string>
   <string name="morphe_debug_save_push_notifications_summary">受信したプッシュ通知をアプリデータのファイルに保存します。このファイルには、通知テキストやチャネル名などの個人情報が含まれる場合があります</string>
   <string name="morphe_debug_saved_push_notifications_title">保存済みプッシュ通知をエクスポート</string>
@@ -2574,9 +2584,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">100ビデオ時間あたり%s</string>
   <string name="morphe_vot_enabled_summary">プレーヤー オーバーレイにボタンを表示します。タップするとオン / オフを切り替えます。長押しすると簡易設定メニューを表示します</string>
-  <string name="morphe_vot_export_api_key_warning">"設定にOpenRouter APIキーが含まれています。
-
-APIキーは決して共有しないでください。アクセス権を持つ人は誰でもOpenRouterのクレジットを使用できます"</string>
   <string name="morphe_vot_http_error_title">翻訳できません</string>
   <string name="morphe_vot_http_error_message">"翻訳サービスはHTTPエラー%sを返しました。あなたのIPアドレスは最大24時間レート制限されている可能性があります。
 

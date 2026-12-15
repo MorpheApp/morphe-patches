@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Файл руу экспортлох</string>
   <string name="morphe_settings_export_file_success">Тохиргоог амжилттай экспортлолоо</string>
   <string name="morphe_settings_export_file_failed">Тохиргоог экспортлох үйлдэл амжилтгүй боллоо</string>
+  <string name="morphe_settings_export_private_data_warning">"Таны тохиргоонд API түлхүүр, куки эсвэл бүртгэлийн токен гэх мэт хувийн өгөгдөл багтсан байна
+
+Хувийн өгөгдөл нь нууц үгтэй адил бөгөөд үүнийг хэзээ ч бусадтай хуваалж болохгүй"</string>
   <string name="morphe_settings_copy_too_large_title">Тохиргоо хуулахад хэтэрхий том байна</string>
   <string name="morphe_settings_copy_too_large_message">"Таны тохиргоо зарим гар утсанд хууллахад хэтэрхий том байгаа тул зарим тохиргоо алгаарч магадгүй.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">Хамгийн том тохиргоогүйгээр хуулах</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Тохиргоог хууллаа, дараах тохиргоог хассан: %s</string>
+  <string name="morphe_auto_export_title">Автоматаар экспортлох тохиргоо</string>
+  <string name="morphe_auto_export_summary_off">Унтраасан</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s хавтсанд хадгална</string>
+  <string name="morphe_auto_export_change_folder">Хавтас өөрчлөх</string>
+  <string name="morphe_auto_export_turn_off">Унтраах</string>
+  <string name="morphe_auto_export_existing_title">Тохиргооны файл аль хэдийн байна</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s файлын тохиргоог импортлох уу, эсвэл одоогийн тохиргоогоор солих уу?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s файлыг импортлох боломжгүй байна. Одоогийн тохиргоогоор солих уу?</string>
+  <string name="morphe_auto_export_import">Импортлох</string>
+  <string name="morphe_auto_export_overwrite">Дахин бичих</string>
+  <string name="morphe_auto_export_write_failed">Тохиргооны файлыг хадгалахад алдаа гарлаа</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчууд</string>
   <string name="morphe_settings_about_version">Хувилбар</string>

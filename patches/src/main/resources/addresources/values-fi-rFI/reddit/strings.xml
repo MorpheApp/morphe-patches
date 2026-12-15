@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Piilottaa ylä- ja aläänestyspainikkeet</string>
   <string name="morphe_hide_post_vote_count_title">Piilota äänten määrä</string>
   <string name="morphe_hide_post_vote_count_summary">Piilottaa pisteet julkaisujen ja kommenttien Ylös- ja Alas-painikkeiden väliltä</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Poista pyyhkäisemällä poistettavat ilmoitukset</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Estää vahingossa tapahtuvat poistot vasemmalle pyyhkäistessä. Ilmoitukset voidaan edelleen poistaa Lisää-valikon kautta</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Poista julkaisun tietojen pyyhkäisy käytöstä</string>
   <string name="morphe_disable_post_detail_swipe_summary">Sivuttaispyyhkäisy julkaisussa ei enää avaa seuraavaa tai edellistä julkaisua</string>
@@ -596,6 +599,15 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Poista kotisyötteen automaattinen päivitys</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Sovellukseen palaaminen hetken kuluttua ei enää lataa kotisyötettä uudelleen eikä siirrä sitä alkuun. Vedä päivittääkseen toimii edelleen</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Avaa keskustelut kuplina</string>
+  <string name="morphe_chat_bubbles_summary">Pidä keskustelua painettuna kohdassa Saapuneet → Keskustelut ja napauta Avaa kuplana, jotta se pysyy kelluvassa ikkunassa muiden sovellusten päällä. Valitse ensimmäisellä kerralla Kaikki keskustelut voivat olla kuplia avautuvalla Android-sivulla</string>
+  <string name="morphe_chat_bubbles_action">Avaa kuplana</string>
+  <string name="morphe_chat_bubbles_allow">Valitse Kaikki keskustelut voivat olla kuplia ja napauta sitten uudelleen Avaa kuplana</string>
+  <string name="morphe_chat_bubbles_notifications">Ota Reddit-ilmoitukset käyttöön käyttääksesi keskustelukuplia</string>
+  <string name="morphe_chat_bubbles_failed">Tätä keskustelua ei voitu avata kuplana</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-chat</string>
+  <string name="morphe_chat_bubbles_channel">Chat-kuplat</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Muista tiivistetyt kommentit</string>
   <string name="morphe_remember_collapsed_comments_summary">Tiivistämäsi kommentit pysyvät tiivistettyinä, kun avaat postauksen uudelleen</string>
@@ -696,9 +708,11 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_media_section_downloads_title">Lataukset</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Tuonti/vienti, kieli, linkit, jakaminen, tietosuoja ja vianetsintä</string>
+  <string name="morphe_misc_section_inbox_title">Saapuneet</string>
   <string name="morphe_misc_section_links_title">Linkit</string>
   <string name="morphe_misc_section_privacy_title">Tietosuoja</string>
   <string name="morphe_misc_section_sharing_title">Jakaminen</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigointi</string>
   <string name="morphe_navigation_screen_summary">Navigointipalkki, yläpalkki ja sivupalkki</string>
   <string name="morphe_navigation_bar_category_behavior">Käyttäytyminen</string>

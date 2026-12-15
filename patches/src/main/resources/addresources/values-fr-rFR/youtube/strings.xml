@@ -998,15 +998,22 @@ Une transcription doit être disponible. Les formats SRT et WebVTT utilisent les
   <string name="morphe_fix_transcript_title">Corriger la transcription</string>
   <string name="morphe_fix_transcript_summary">Résout une erreur de vérification de précondition qui peut empêcher le chargement de la transcription</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow remplace les titres et les miniatures racoleurs par des versions proposées par la communauté, plus fidèles au contenu et moins sensationnalistes. Les titres sont rédigés et soumis au vote de la communauté, tandis que les miniatures sont des images extraites de la vidéo
+  <string name="morphe_dearrow_about_summary">"DeArrow remplace les titres et les miniatures racoleurs par des propositions de la communauté, plus fidèles au contenu et moins sensationnalistes. Les titres sont rédigés et soumis au vote de la communauté, tandis que les miniatures sont des images extraites de la vidéo.
 
-Les vidéos sont recherchées à l'aide d'un court préfixe de l'identifiant vidéo haché, ce qui empêche le serveur de savoir précisément quelle vidéo vous regardez. Si aucune miniature DeArrow n'est disponible pour une vidéo, la miniature originale ou une capture d'écran de la vidéo est affichée"</string>
+Si aucune miniature DeArrow n'est disponible pour une vidéo, la miniature d'origine ou une capture d'écran est affichée"</string>
   <string name="morphe_dearrow_account_connection_failure">Les détails du compte sont temporairement indisponibles</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Appuyez ici pour voir vos miniatures</string>
   <string name="morphe_dearrow_account_thumbnails">Vous avez soumis &lt;b&gt;%s&lt;/b&gt; miniatures</string>
   <string name="morphe_dearrow_account_titles_summary">Appuyez ici pour voir vos titres</string>
   <string name="morphe_dearrow_account_titles">Vous avez soumis &lt;b&gt;%s&lt;/b&gt; titres</string>
   <string name="morphe_dearrow_account_username_change">Appuyez ici pour modifier votre nom d\'utilisateur. Le nom d\'utilisateur est le même que sur SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonymiser l\'utilisation de DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Les requêtes incluent d\'autres vidéos, donc le serveur DeArrow ne peut donc pas savoir quelle vidéo vous regardez. Les titres et miniatures peuvent se charger plus lentement</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow respecte déjà votre vie privée. Il n'utilise ni suivi, ni cookies, ni comptes pour récupérer les titres et les miniatures.
+
+Avec ce paramètre activé, chaque requête demande également de nombreuses autres vidéos, de sorte que la requête elle-même ne révèle pas quelle vidéo vous regardez.
+
+Chaque réponse contient alors davantage de données, ce qui peut ralentir le chargement des titres et des miniatures."</string>
   <string name="morphe_dearrow_api_url_title">Point de terminaison de l\'API</string>
   <string name="morphe_dearrow_api_url_summary">L\'URL du point de terminaison au cache des miniatures DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Mode décontracté</string>
@@ -2070,6 +2077,9 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
   <string name="morphe_daily_video_limit_max_summary">Nombre maximum de vidéos uniques à regarder par jour avant de masquer les flux. Réinitialisation automatique à minuit</string>
   <string name="morphe_daily_video_limit_reached_message">Limite quotidienne de vidéos atteinte (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Journalisation RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Enregistre les vues, les textes et les images que RenderNext affiche pour chaque composant de mise en page. Cela peut aider à trouver les parties internes des composants que la journalisation Litho n\'affiche pas</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Enregistre les textes affichés à l’écran, ce qui peut inclure des données utilisateur telles que le nom de votre chaîne et vos commentaires"</string>
   <string name="morphe_debug_save_push_notifications_title">Enregistrer les notifications push</string>
   <string name="morphe_debug_save_push_notifications_summary">Enregistre les notifications push reçues dans un fichier situé dans les données de l\'application. Le fichier peut inclure des informations privées, telles que les textes des notifications et le nom des chaînes</string>
   <string name="morphe_debug_saved_push_notifications_title">Exporter les notifications push enregistrées</string>
@@ -2575,9 +2585,6 @@ L'enregistrement automatique s'arrête en navigation privée, lorsque l'identit�
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s pour 100 heures de vidéo</string>
   <string name="morphe_vot_enabled_summary">Affiche un bouton overlay dans le lecteur vidéo. Appuyez dessus pour basculer la traduction, appuyez longuement pour accéder aux paramètres rapides.</string>
-  <string name="morphe_vot_export_api_key_warning">"Vos paramètres contiennent une clé API OpenRouter.
-
-Votre clé API ne doit jamais être partagée. Toute personne ayant accès à celle-ci peut utiliser vos crédits OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Traduction indisponible</string>
   <string name="morphe_vot_http_error_message">"Le service de traduction a renvoyé une erreur HTTP %s. Il est probable que votre adresse IP ait été limitée temporairement jusqu'à 24 heures.
 

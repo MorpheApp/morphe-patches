@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Oculta los botones de voto positivo y voto negativo</string>
   <string name="morphe_hide_post_vote_count_title">Ocultar recuento de votos</string>
   <string name="morphe_hide_post_vote_count_summary">Oculta la puntuación entre los botones de voto positivo y voto negativo de las publicaciones y comentarios</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Desactivar deslizar para eliminar notificaciones</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Evita la eliminación accidental al deslizar hacia la izquierda. Las notificaciones aún pueden eliminarse desde el menú Más</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Desactivar deslizamiento de detalles de publicación</string>
   <string name="morphe_disable_post_detail_swipe_summary">Al deslizar lateralmente en una publicación, ya no se abrirá la publicación siguiente o anterior</string>
@@ -596,6 +599,15 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Desactivar actualización automática del feed de inicio</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Al volver a la aplicación después de un tiempo, el feed de inicio ya no se recarga ni se desplaza hacia arriba. Deslizar para actualizar sigue funcionando</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Abrir chats como burbujas</string>
+  <string name="morphe_chat_bubbles_summary">Mantén presionado un chat en Bandeja de entrada → Chats y pulsa Abrir como burbuja para mantenerlo en una ventana flotante sobre otras aplicaciones. La primera vez, elige Todas las conversaciones pueden mostrar burbujas en la página de Android que se abra</string>
+  <string name="morphe_chat_bubbles_action">Abrir como burbuja</string>
+  <string name="morphe_chat_bubbles_allow">Elige Todas las conversaciones pueden mostrar burbujas y luego pulsa Abrir como burbuja de nuevo</string>
+  <string name="morphe_chat_bubbles_notifications">Activa las notificaciones de Reddit para usar las burbujas de chat</string>
+  <string name="morphe_chat_bubbles_failed">No se pudo abrir este chat como una burbuja</string>
+  <string name="morphe_chat_bubbles_conversation_title">Chat de Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Burbujas de chat</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Recordar comentarios contraídos</string>
   <string name="morphe_remember_collapsed_comments_summary">Los comentarios que contraigas seguirán contraídos cuando vuelvas a abrir la publicación</string>
@@ -696,9 +708,11 @@ Para usar una versión anterior, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddit y l
   <string name="morphe_media_section_downloads_title">Descargas</string>
   <string name="morphe_media_section_video_title">Vídeo</string>
   <string name="morphe_misc_screen_summary">Importar/exportar, idioma, enlaces, compartir, privacidad y depuración</string>
+  <string name="morphe_misc_section_inbox_title">Bandeja de entrada</string>
   <string name="morphe_misc_section_links_title">Enlaces</string>
   <string name="morphe_misc_section_privacy_title">Privacidad</string>
   <string name="morphe_misc_section_sharing_title">Compartir</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navegación</string>
   <string name="morphe_navigation_screen_summary">Barra de navegación, barra superior y barra lateral</string>
   <string name="morphe_navigation_bar_category_behavior">Comportamiento</string>

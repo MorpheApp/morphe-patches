@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Menyembunyikan tombol Upvote dan Downvote</string>
   <string name="morphe_hide_post_vote_count_title">Sembunyikan jumlah vote</string>
   <string name="morphe_hide_post_vote_count_summary">Menyembunyikan skor di antara tombol Upvote dan Downvote pada postingan dan komentar</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Nonaktifkan geser untuk menghapus notifikasi</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Mencegah penghapusan tidak sengaja saat menggeser ke kiri. Notifikasi masih dapat dihapus dari menu Lainnya</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Nonaktifkan geser detail postingan</string>
   <string name="morphe_disable_post_detail_swipe_summary">Menggeser ke samping dalam postingan tidak lagi membuka postingan berikutnya atau sebelumnya</string>
@@ -596,6 +599,15 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Nonaktifkan penyegaran otomatis feed beranda</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Kembali ke aplikasi setelah beberapa saat tidak lagi memuat ulang feed beranda dan memindahkannya ke atas. Tarik untuk menyegarkan tetap berfungsi</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Buka chat sebagai gelembung</string>
+  <string name="morphe_chat_bubbles_summary">Tekan lama chat di Kotak Masuk $\rightarrow$ Chat dan ketuk Buka sebagai gelembung untuk menjaganya tetap dalam jendela mengambang di atas aplikasi lain. Untuk pertama kali, pilih Semua percakapan dapat menjadi gelembung di halaman Android yang terbuka</string>
+  <string name="morphe_chat_bubbles_action">Buka sebagai gelembung</string>
+  <string name="morphe_chat_bubbles_allow">Pilih Semua percakapan dapat menjadi gelembung, lalu ketuk Buka sebagai gelembung lagi</string>
+  <string name="morphe_chat_bubbles_notifications">Aktifkan notifikasi Reddit untuk menggunakan gelembung chat</string>
+  <string name="morphe_chat_bubbles_failed">Tidak dapat membuka chat ini sebagai gelembung</string>
+  <string name="morphe_chat_bubbles_conversation_title">Chat Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Gelembung chat</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Ingat komentar yang diciutkan</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentar yang Anda ciutkan akan tetap ciut saat Anda membuka kembali postingan</string>
@@ -696,9 +708,11 @@ Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan
   <string name="morphe_media_section_downloads_title">Unduhan</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Impor/ekspor, bahasa, tautan, berbagi, privasi dan debugging</string>
+  <string name="morphe_misc_section_inbox_title">Kotak masuk</string>
   <string name="morphe_misc_section_links_title">Tautan</string>
   <string name="morphe_misc_section_privacy_title">Privasi</string>
   <string name="morphe_misc_section_sharing_title">Berbagi</string>
+  <string name="morphe_misc_section_chat_title">Obrolan</string>
   <string name="morphe_navigation_screen_title">Navigasi</string>
   <string name="morphe_navigation_screen_summary">Bilah navigasi, bilah atas dan bilah sisi</string>
   <string name="morphe_navigation_bar_category_behavior">Perilaku</string>

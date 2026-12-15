@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">يخفي زري التصويت بالإيجاب والتصويت بالسلب</string>
   <string name="morphe_hide_post_vote_count_title">إخفاء عدد التصويتات</string>
   <string name="morphe_hide_post_vote_count_summary">يخفي النتيجة الموجودة بين زري التصويت بالإيجاب والتصويت بالسلب للمنشورات والتعليقات</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">تعطيل السحب لحذف الإشعارات</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">يمنع الحذف غير المقصود عند السحب لليسار. لا يزال من الممكن حذف الإشعارات من قائمة \"المزيد\"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">تعطيل السحب في تفاصيل المنشور</string>
   <string name="morphe_disable_post_detail_swipe_summary">لن يؤدي السحب جانبيًا في المنشور بعد الآن إلى فتح المنشور التالي أو السابق</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">تعطيل تحديث خلاصة الصفحة الرئيسية تلقائيًا</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">عند العودة إلى التطبيق بعد فترة، لن يتم إعادة تحميل خلاصة الصفحة الرئيسية ونقلها إلى الأعلى. لا يزال خيار السحب للتحديث يعمل</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">فتح الدردشات كفقاعات</string>
+  <string name="morphe_chat_bubbles_summary">اضغط مطولاً على دردشة في \"البريد الوارد ← الدردشات\" وانقر على \"فتح كفقاعة\" لإبقائها في نافذة عائمة فوق التطبيقات الأخرى. في المرة الأولى، اختر \"جميع المحادثات يمكن أن تظهر كفقاعات\" في صفحة أندرويد التي تظهر</string>
+  <string name="morphe_chat_bubbles_action">فتح كفقاعة</string>
+  <string name="morphe_chat_bubbles_allow">اختر \"جميع المحادثات يمكن أن تظهر كفقاعات\"، ثم انقر على \"فتح كفقاعة\" مرة أخرى</string>
+  <string name="morphe_chat_bubbles_notifications">قم بتفعيل إشعارات Reddit لاستخدام فقاعات الدردشة</string>
+  <string name="morphe_chat_bubbles_failed">تعذر فتح هذه الدردشة كفقاعة</string>
+  <string name="morphe_chat_bubbles_conversation_title">دردشة Reddit</string>
+  <string name="morphe_chat_bubbles_channel">فقاعات الدردشة</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">تذكّر التعليقات المطوية</string>
   <string name="morphe_remember_collapsed_comments_summary">التعليقات التي تطويها تبقى مطوية عند إعادة فتح المنشور</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">التنزيلات</string>
   <string name="morphe_media_section_video_title">الفيديو</string>
   <string name="morphe_misc_screen_summary">الاستيراد/التصدير، واللغة، والروابط، والمشاركة، والخصوصية وتصحيح الأخطاء</string>
+  <string name="morphe_misc_section_inbox_title">البريد الوارد</string>
   <string name="morphe_misc_section_links_title">الروابط</string>
   <string name="morphe_misc_section_privacy_title">الخصوصية</string>
   <string name="morphe_misc_section_sharing_title">المشاركة</string>
+  <string name="morphe_misc_section_chat_title">الدردشة</string>
   <string name="morphe_navigation_screen_title">التنقل</string>
   <string name="morphe_navigation_screen_summary">شريط التنقل، والشريط العلوي والشريط الجانبي</string>
   <string name="morphe_navigation_bar_category_behavior">السلوك</string>

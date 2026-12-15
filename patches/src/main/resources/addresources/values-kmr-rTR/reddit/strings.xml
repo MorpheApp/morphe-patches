@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Bişkojan Upvote û Downvote veşêre</string>
   <string name="morphe_hide_post_vote_count_title">Hejmara dengdanê veşêre</string>
   <string name="morphe_hide_post_vote_count_summary">Score-a di navbera bişkojan Upvote û Downvote yên post û komentaran de veşêre</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Swipekirina ji bo jêbirina agahdariyên ragire</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Rê li ber jêbirina bi şaşî digire gava hûn ber bi çepê ve swipe dikin. Agahdarî hîn dikarin ji menyuya \'Zêdetir\' werin jêbirin</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Swipekirina hûrgulyên postê bêkar bike</string>
   <string name="morphe_disable_post_detail_swipe_summary">Bi swipekirina li pevê postekî êdî postên din ên pêşîn an paşîn nayên vekirin</string>
@@ -596,6 +599,15 @@ Ev di hundirê sepanê de nayê vekirin. Tenê paqijkirina daneyên sepanê wê 
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Nûkirina otomatîk a feeda serike rawestîne</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Piştî demekê vegere appê, êdî feeda serike nû nabe û naçe serê rûpelê. Kêşana jê bo nûkirinê hîn jî dixebite</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Chatan wek balonan veke</string>
+  <string name="morphe_chat_bubbles_summary">Li Inbox → Chatan chatekî dirêj bitikîne û li ser \"Wek balon veke\" bitikîne da ku ew di pencereyekê de li ser sepanên din bimîne. Cara yekem, di rûpela Android a ku vedibe la \"Hemû axaftin dikarin bibin balon\" hilbijêre</string>
+  <string name="morphe_chat_bubbles_action">Wek balon veke</string>
+  <string name="morphe_chat_bubbles_allow">\"Hemû axaftin dikarin bibin balon\" hilbijêre, paşê careke din li \"Wek balon veke\" bitikîne</string>
+  <string name="morphe_chat_bubbles_notifications">Ji bo bikaranîna balonên chatê, agahdariyên Reddit veke</string>
+  <string name="morphe_chat_bubbles_failed">Nevêroya vê chatê wekî bulbulê nehat vekirin</string>
+  <string name="morphe_chat_bubbles_conversation_title">Chatê Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Bulbulên chatê</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Komentên qelskirî bîranîn bike</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentên ku we qels kirine, gava hûn postê dîsa vedikin, qels dimînin</string>
@@ -696,9 +708,11 @@ Ji bo bikaranîna versiyoneke kevin, divê hûn Reddit &lt;b&gt;jêderkeşin&lt;
   <string name="morphe_media_section_downloads_title">Daxistin</string>
   <string name="morphe_media_section_video_title">Vîdyo</string>
   <string name="morphe_misc_screen_summary">Import/export, ziman, girêdan, parvekirin, dîtî û debugging</string>
+  <string name="morphe_misc_section_inbox_title">Inbox</string>
   <string name="morphe_misc_section_links_title">Girêdan</string>
   <string name="morphe_misc_section_privacy_title">Dîtî</string>
   <string name="morphe_misc_section_sharing_title">Parvekirin</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navîgasyon</string>
   <string name="morphe_navigation_screen_summary">Şirîta navîgasyonê, şirîta jorîn û şirîta lateral</string>
   <string name="morphe_navigation_bar_category_behavior">Rêviyî</string>

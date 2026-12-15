@@ -372,6 +372,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">மேல்வாக்கு மற்றும் கீழ்வாக்கு பொத்தான்களை மறைக்கிறது</string>
   <string name="morphe_hide_post_vote_count_title">வாக்கு எண்ணிக்கையை மறைக்கவும்</string>
   <string name="morphe_hide_post_vote_count_summary">பதிவுகள் மற்றும் கருத்துகளின் Upvote மற்றும் Downvote பொத்தான்களுக்கு இடையே உள்ள மதிப்பெண்ணை மறைக்கிறது</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">அறிவிப்புகளை நீக்க ஸ்வைப் செய்வதை முடக்கு</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">இடதுபுறமாக ஸ்வைப் செய்யும்போது தவறுதலாக நீக்குவதைத் தடுக்கிறது. அறிவிப்புகளை இன்னும் \'கூடுதல்\' மெனுவிலிருந்து நீக்க முடியும்</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">பதிவு விவர ஸ்வைப்பை முடக்கு</string>
   <string name="morphe_disable_post_detail_swipe_summary">பதிவில் பக்கவாட்டில் ஸ்வைப்பு செய்வது இனி அடுத்த அல்லது முந்தைய பதிவைத் திறக்காது</string>
@@ -550,6 +553,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">ஹோம் ஃபீட் தானியங்கி புதுப்பிப்பை முடக்கு</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">சிறிது நேரத்திற்குப் பிறகு செயலிக்குத் திரும்பும்போது, ஹோம் ஃபீட் இனி தானாகப் புதுப்பிக்கப்பட்டு அதன் உச்சிக்கு நகராது. இழுத்து புதுப்பிக்கும் வசதி இன்னும் செயல்படும்</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">சாட்களை பபுள்களாகத் திறக்கவும்</string>
+  <string name="morphe_chat_bubbles_summary">Inbox → Chats-இல் ஒரு சாட்டை நீண்ட நேரம் அழுத்தி, மற்ற செயலிகளுக்கு மேலே மிதக்கும் விண்டோவில் வைத்திருக்க \"Open as bubble\" என்பதைத் தட்டவும். முதல் முறை, திறக்கும் ஆண்ட்ராய்டு பக்கத்தில் \"All conversations can bubble\" என்பதைத் தேர்ந்தெடுக்கவும்</string>
+  <string name="morphe_chat_bubbles_action">பபுளாகத் திறக்கவும்</string>
+  <string name="morphe_chat_bubbles_allow">\"All conversations can bubble\" என்பதைத் தேர்ந்தெடுத்து, மீண்டும் \"Open as bubble\" என்பதைத் தட்டவும்</string>
+  <string name="morphe_chat_bubbles_notifications">சாட் பபுள்களைப் பயன்படுத்த Reddit அறிவிப்புகளை ஆன் செய்யவும்</string>
+  <string name="morphe_chat_bubbles_failed">இந்த சாட்டை குமிழியாகத் திறக்க முடியவில்லை</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit சாட்</string>
+  <string name="morphe_chat_bubbles_channel">சாட் குமிழ்கள்</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <!-- misc.downloads.downloadsPatch -->
   <string name="morphe_allow_video_downloads_title">வீடியோ பதிவிறக்கங்களை அனுமதி</string>
@@ -641,9 +653,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">பதிவிறக்கங்கள்</string>
   <string name="morphe_media_section_video_title">வீடியோ</string>
   <string name="morphe_misc_screen_summary">இறக்குமதி/ஏற்றுமதி, மொழி, இணைப்புகள், பகிர்தல், தனியுரிமை மற்றும் பிழைத்திருத்தம்</string>
+  <string name="morphe_misc_section_inbox_title">இன்பாக்ஸ்</string>
   <string name="morphe_misc_section_links_title">இணைப்புகள்</string>
   <string name="morphe_misc_section_privacy_title">தனியுரிமை</string>
   <string name="morphe_misc_section_sharing_title">பகிர்தல்</string>
+  <string name="morphe_misc_section_chat_title">சாட்</string>
   <string name="morphe_navigation_screen_title">வழிசெலுத்தல்</string>
   <string name="morphe_navigation_screen_summary">வழிசெலுத்தல் பட்டை, மேல் பட்டை மற்றும் பக்கவாட்டுப் பட்டை</string>
   <string name="morphe_navigation_bar_category_behavior">நடத்தை</string>

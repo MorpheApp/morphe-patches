@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Дээшлүүлэн санал өгөх болон доошлуулан санал өгөх товчнуудыг нууна</string>
   <string name="morphe_hide_post_vote_count_title">Сэтгэгээний тоог нуух</string>
   <string name="morphe_hide_post_vote_count_summary">Пост болон сэтгэгээний Дээшээ болон Доошоо товчнуудын хоорондох оноог нууна</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Мэдэгдлийг арргуулах swipe-ийг идэвхгүй болгох</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Зүүн тийш гүйлгэхэд санамсаргүй устгахаас сэргийлнэ. Мэдэгдлийг \"Илүү\" цэснээс устгах боломжтой хэвээр үлдэнэ</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Постын дэлгэрэнгүйг гүйлгэхийг идэвхгүй болгох</string>
   <string name="morphe_disable_post_detail_swipe_summary">Пост дотор хажуу тийш гүйлгэхэд дараах эсвэл өмнөх пост нээгдэхгүй болно</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Нүүр хуудасны фидийг автоматаар шинэчлэхийг идэвхгүй болгох</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Хэсэг хугацааны дараа аппликейшнд эргэж орох үед нүүр хуудасны фид дахин ачаалагдаж, дээгүүр рүү шилжихгүй болно. Доошоо татаж шинэчлэх функц хэвээр ажиллана</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Чатуудыг хөөхөөр нээх</string>
+  <string name="morphe_chat_bubbles_summary">Оролтын хайрцаг → Чатууд хэсгээс чат дээрээ удаан дарж, \"Хөөхөөр нээх\" гэснийг сонгосноор бусад апп-уудын дээр хөвж буй цонхноор харах боломжтой. Анх удаа нээхдээ Android-ийн хуудаснаас \"Бүх харилцан яриа хөөж болно\" гэснийг сонгоно уу</string>
+  <string name="morphe_chat_bubbles_action">Хөөхөөр нээх</string>
+  <string name="morphe_chat_bubbles_allow">\"Бүх харилцан яриа хөөж болно\" гэдгийг сонгоод, дахин \"Хөөхөөр нээх\" товчийг дарна уу</string>
+  <string name="morphe_chat_bubbles_notifications">Чат хөөх функцийг ашиглахын тулд Reddit-ийн мэдэгдлийг асаана уу</string>
+  <string name="morphe_chat_bubbles_failed">Энэ чатыг бөмбөлгөн хэлбэрээр нээж чадсангүй</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit чат</string>
+  <string name="morphe_chat_bubbles_channel">Чатын бөмбөлгөнүүд</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Нугалаа сэтгэгдлийг санаж байх</string>
   <string name="morphe_remember_collapsed_comments_summary">Таны нугалсан сэтгэгдлүүд постыг дахин нээх үед нугалсан хэвээр байна</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">Татаж авсан файлууд</string>
   <string name="morphe_media_section_video_title">Видео</string>
   <string name="morphe_misc_screen_summary">Импорт/экспорт, хэл, холбоос, хуваалцах, нууцлал болон алдаа засах</string>
+  <string name="morphe_misc_section_inbox_title">Оролтын хайрцаг</string>
   <string name="morphe_misc_section_links_title">Холбоосууд</string>
   <string name="morphe_misc_section_privacy_title">Нууцлал</string>
   <string name="morphe_misc_section_sharing_title">Хуваалцах</string>
+  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навигаци</string>
   <string name="morphe_navigation_screen_summary">Навигацийн тэнгил, дээд хэсэг болон хажуугийн цэс</string>
   <string name="morphe_navigation_bar_category_behavior">Үйл ажиллагаа</string>

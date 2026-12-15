@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">دکمه‌های رأی مثبت و رأی منفی را پنهان می‌کند</string>
   <string name="morphe_hide_post_vote_count_title">پنهان‌کردن تعداد رای‌ها</string>
   <string name="morphe_hide_post_vote_count_summary">امتیاز بین دکمه‌های رای مثبت و رای منفی پست‌ها و نظرات را پنهان می‌کند</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">غیرفعال کردن کشیدن برای حذف اعلان‌ها</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">از حذف تصادفی هنگام کشیدن به چپ جلوگیری می‌کند. اعلان‌ها همچنان از طریق منوی «بیشتر» قابل حذف هستند</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">غیرفعال‌کردن کشیدن در جزئیات پست</string>
   <string name="morphe_disable_post_detail_swipe_summary">کشیدن به طرفین در یک پست دیگر پست بعدی یا قبلی را باز نمی‌کند</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">غیرفعال کردن به‌روزرسانی خودکار فید خانه</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">بازگشت به برنامه پس از مدتی دیگر باعث بارگذاری مجدد فید خانه و انتقال آن به بالا نمی‌شود. قابلیت کشیدن برای به‌روزرسانی همچنان فعال است</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">باز کردن چت‌ها به صورت حباب</string>
+  <string name="morphe_chat_bubbles_summary">یک چت را در Inbox ← Chats فشار دهید و نگه دارید، سپس روی Open as bubble ضربه بزنید تا آن را در یک پنجره شناور روی سایر برنامه‌ها نگه دارید. در اولین بار، در صفحه‌ی اندروید که باز می‌شود، گزینه‌ی All conversations can bubble را انتخاب کنید</string>
+  <string name="morphe_chat_bubbles_action">باز کردن به صورت حباب</string>
+  <string name="morphe_chat_bubbles_allow">گزینه‌ی All conversations can bubble را انتخاب کنید، سپس دوباره روی Open as bubble ضربه بزنید</string>
+  <string name="morphe_chat_bubbles_notifications">برای استفاده از حباب‌های چت، اعلان‌های Reddit را فعال کنید</string>
+  <string name="morphe_chat_bubbles_failed">امکان باز کردن این گفتگو به صورت حباب وجود ندارد</string>
+  <string name="morphe_chat_bubbles_conversation_title">گفتگوی ردیت</string>
+  <string name="morphe_chat_bubbles_channel">حباب‌های گفتگو</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">به‌خاطر سپردن دیدگاه‌های جمع‌شده</string>
   <string name="morphe_remember_collapsed_comments_summary">دیدگاه‌هایی که جمع می‌کنید، هنگام باز کردن دوباره پست، جمع‌شده باقی می‌مانند</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">دانلودها</string>
   <string name="morphe_media_section_video_title">ویدئو</string>
   <string name="morphe_misc_screen_summary">واردات/صادرات، زبان، لینک‌ها، اشتراک‌گذاری، حریم خصوصی و عیب‌یابی</string>
+  <string name="morphe_misc_section_inbox_title">صندوق ورودی</string>
   <string name="morphe_misc_section_links_title">لینک‌ها</string>
   <string name="morphe_misc_section_privacy_title">حریم خصوصی</string>
   <string name="morphe_misc_section_sharing_title">اشتراک‌گذاری</string>
+  <string name="morphe_misc_section_chat_title">گفتگو</string>
   <string name="morphe_navigation_screen_title">پیمایش</string>
   <string name="morphe_navigation_screen_summary">نوار پیمایش، نوار بالا و نوار کناری</string>
   <string name="morphe_navigation_bar_category_behavior">رفتار</string>

@@ -92,6 +92,9 @@ Per traduir nous idiomes o millorar les traduccions existents, visita morphe.sof
   <string name="morphe_settings_export_file">Exportar a un fitxer</string>
   <string name="morphe_settings_export_file_success">Configuració exportada correctament</string>
   <string name="morphe_settings_export_file_failed">Error en exportar la configuració</string>
+  <string name="morphe_settings_export_private_data_warning">"Els vostres ajustos contenen dades privades, com una clau API, una cookie o un token de compte.
+
+Les dades privades són com una contrasenya i mai s'han de compartir"</string>
   <string name="morphe_settings_copy_too_large_title">La configuració és massa gran per copiar</string>
   <string name="morphe_settings_copy_too_large_message">"La vostra configuració és massa gran perquè alguns teclats la puguin copiar i part d'ella es pot perdre.
 
@@ -99,6 +102,20 @@ Exporteu la configuració a un fitxer per desar-ho tot, o copieu-la sense els el
   <string name="morphe_settings_copy_without_large">Copiar sense els més grans</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Configuració copiada, excloent: %s</string>
+  <string name="morphe_auto_export_title">Configuració de l\'autoexportació</string>
+  <string name="morphe_auto_export_summary_off">Desactivat</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Desat a %s</string>
+  <string name="morphe_auto_export_change_folder">Canvia la carpeta</string>
+  <string name="morphe_auto_export_turn_off">Desactiva</string>
+  <string name="morphe_auto_export_existing_title">Ja hi ha un fitxer de configuració</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importeu la configuració de %s, o substituiu el fitxer per la configuració actual?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">El fitxer %s no es pot importar. Substituiu-lo per la configuració actual?</string>
+  <string name="morphe_auto_export_import">Importa</string>
+  <string name="morphe_auto_export_overwrite">Sobreescriu</string>
+  <string name="morphe_auto_export_write_failed">No s\'ha pogut desar el fitxer de configuració</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patxes</string>
   <string name="morphe_settings_about_version">Versió</string>

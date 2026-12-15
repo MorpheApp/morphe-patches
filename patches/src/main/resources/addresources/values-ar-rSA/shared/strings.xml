@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">تصدير إلى ملف</string>
   <string name="morphe_settings_export_file_success">تم تصدير الإعدادات بنجاح</string>
   <string name="morphe_settings_export_file_failed">فشل تصدير الإعدادات</string>
+  <string name="morphe_settings_export_private_data_warning">"تحتوي إعداداتك على بيانات خاصة مثل مفتاح API، أو ملف تعريف ارتباط، أو رمز حساب.
+
+البيانات الخاصة تشبه كلمة المرور، ويجب عدم مشاركتها أبدًا"</string>
   <string name="morphe_settings_copy_too_large_title">الإعدادات كبيرة جدًا لنسخها</string>
   <string name="morphe_settings_copy_too_large_message">"إعداداتك كبيرة جدًا بحيث لا تستطيع بعض لوحات المفاتيح نسخها، وقد يتم فقدان جزء من الإعدادات.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">نسخ بدون الأكبر حجمًا</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">تم نسخ الإعدادات، باستثناء: %s</string>
+  <string name="morphe_auto_export_title">إعدادات التصدير التلقائي</string>
+  <string name="morphe_auto_export_summary_off">متوقف</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">يتم الحفظ في %s</string>
+  <string name="morphe_auto_export_change_folder">تغيير المجلد</string>
+  <string name="morphe_auto_export_turn_off">إيقاف</string>
+  <string name="morphe_auto_export_existing_title">يوجد ملف إعدادات بالفعل</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">هل تريد استيراد الإعدادات في %s، أو استبدال الملف بالإعدادات الحالية؟</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">لا يمكن استيراد الملف %s. هل تريد استبداله بالإعدادات الحالية؟</string>
+  <string name="morphe_auto_export_import">استيراد</string>
+  <string name="morphe_auto_export_overwrite">كتابة فوق الملف</string>
+  <string name="morphe_auto_export_write_failed">تعذر حفظ ملف الإعدادات</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">التعديلات</string>
   <string name="morphe_settings_about_version">الإصدار</string>

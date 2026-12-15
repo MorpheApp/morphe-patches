@@ -997,15 +997,22 @@ Prepis musí byť k dispozícii. Formáty SRT a WebVTT využívajú dostupné č
   <string name="morphe_fix_transcript_title">Opraviť prepis</string>
   <string name="morphe_fix_transcript_summary">Rieši zlyhanie kontroly predpokladov, ktoré môže zabrániť načítaniu prepisu</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow nahrádza clickbaitové titulky a miniatúry crowdsourcovanými, ktoré sú presnejšie a menej senzáciechtivé. Titulky sú písané a hlasované komunitou a miniatúry sú snímky z videa
+  <string name="morphe_dearrow_about_summary">"DeArrow nahradí clickbaitové názvy a náhľady tými od komunity, ktoré sú presnejšie a menej senzačnú. Názvy píše a hlasuje o nich komunita a náhľady sú snímky z videa
 
-Videá sú vyžadované krátkym prefixom hashed video ID, takže server nemôže presne zistiť, na ktoré video sa pozeráte. Ak video nemá DeArrow miniatúru, zobrazí sa originál alebo statický záber"</string>
+Ak video nemá náhľad DeArrow, zobrazí sa originálny alebo zachytený statický snímok"</string>
   <string name="morphe_dearrow_account_connection_failure">Podrobnosti o účte sú dočasne nedostupné</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Ťuknite sem, aby ste si pozreli svoje miniatúry</string>
   <string name="morphe_dearrow_account_thumbnails">Pridali ste &lt;b&gt;%s&lt;/b&gt; náhľadov</string>
   <string name="morphe_dearrow_account_titles_summary">Ťuknite sem, aby ste si pozreli svoje názovky</string>
   <string name="morphe_dearrow_account_titles">Pridali ste &lt;b&gt;%s&lt;/b&gt; titulov</string>
   <string name="morphe_dearrow_account_username_change">Ťuknite sem na zmenu používateľského mena. Používateľské meno je rovnaké ako v SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonymizovať používanie DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Požiadavky zahŕňajú aj ďalšie videá, takže server DeArrow nemôže vedieť, ktoré video si práve prezeráte. Názvy a náhľady sa môžu načítavať pomalšie</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow je už súkromné. Na získavanie názvov a náhľadov nepoužíva sledovanie, súbory cookie ani účty.
+
+Pri zapnutí tohto nastavenia každý request žiada aj o mnoho ďalších videí, takže samotný request neprezradí, ktoré video si práve prezeráte.
+
+Každá odpoveď potom obsahuje viac dát, takže názvy a náhľady sa môžu načítavať pomalšie."</string>
   <string name="morphe_dearrow_api_url_title">Koncový bod API</string>
   <string name="morphe_dearrow_api_url_summary">URL adresa koncového bodu vyrovnávacej pamäte náhľadov DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Bežný režim</string>
@@ -2068,6 +2075,9 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_daily_video_limit_max_summary">Maximálny počet unikátnych videí na sledovanie za deň pred skrytím feedov. Automaticky sa resetuje o polnoči</string>
   <string name="morphe_daily_video_limit_reached_message">Denný limit videí bol dosiahnutý (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Logovanie RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Loguje zobrazenia, texty a obrázky, ktoré RenderNext vykresľuje pre každú komponentu rozloženia. To môže pomôcť pri hľadaní vnútorných častí komponentov, ktoré logovanie Litho nezobrazuje</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Loguje texty vykreslené na obrazovke, ktoré môžu obsahovať používateľské údaje, ako napríklad názov vášho kanála a komentáre"</string>
   <string name="morphe_debug_save_push_notifications_title">Ukladať push notifikácie</string>
   <string name="morphe_debug_save_push_notifications_summary">Ukladá prijaté push notifikácie do súboru v údajoch aplikácie. Súbor môže obsahovať súkromné informácie, ako sú texty notifikácií a názvy kanálov</string>
   <string name="morphe_debug_saved_push_notifications_title">Exportovať uložené push notifikácie</string>
@@ -2573,9 +2583,6 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s za 100 hodín videa</string>
   <string name="morphe_vot_enabled_summary">Zobrazuje prekryvné tlačidlo v prehrávači videa. Klepnutím prepnete preklad, podržaním otvoríte rýchle nastavenia</string>
-  <string name="morphe_vot_export_api_key_warning">"Vo vašich nastaveniach je API kľúč OpenRouter.
-
-Váš API kľúč by sa nikdy nemal zdieľať. Každý, kto k nemu má prístup, môže využívať vaše kredity OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Preklad nie je k dispozícii</string>
   <string name="morphe_vot_http_error_message">"Prekladová služba vrátila HTTP chybu %s. Vaša IP adresa bola pravdepodobne obmedzená na maximálne 24 hodín.
 

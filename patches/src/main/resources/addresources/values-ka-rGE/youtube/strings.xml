@@ -997,15 +997,22 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_fix_transcript_title">ტრანსკრიპტის გასწორება</string>
   <string name="morphe_fix_transcript_summary">ასწორებს წინაპირობის შემოწმების შეცდომას, რომელმაც შესაძლოა ტრანსკრიპტის ჩატვირთვა შეაფერხოს</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow ანაცვლებს კლიკბეიტურ სათაურებსა და მინయాტურებს საზოგადოების მიერ შექმნილით, რომლებიც უფრო ზუსტია და ნაკლებად სენსაციური. სათაურებს წერს და ხსნის საზოგადოება, ხოლო მინიატურები არის კადრები აღებული ვიდეოდან
+  <string name="morphe_dearrow_about_summary">"DeArrow ანაცვლებს კლიკბეით სათაურებსა და მინიატურებს საზოგადოების მიერ შექმნილით, რომლებიც უფრო ზუსტია და ნაკლებად სენსაციური. სათაურებს საზოგადოება წერს და ხვდება, ხოლო მინიატურები ვიდეოდან აღებული კადრებია
 
-ვიდეოები მოთხოვნილია ჰეშირებული ვიდეო ID-ის მოკლე პრეფიქსით, ამიტომ სერვერმა ზუსტად ვერ განსაზღვრავს, რომელ ვიდეოს ნახულობთ. თუ ვიდეოს არ აქვს DeArrow-ის მინიატურა, ჩნდება ორიგინალი ან სტატიკური კადრი"</string>
+თუ ვიდეოს არ აქვს DeArrow-ის მინიატურა, გამოჩნდება ორიგინალი ან სტატიკური კადრი"</string>
   <string name="morphe_dearrow_account_connection_failure">ანგარიშის დეტალები დროებით მიუწვდომელია</string>
   <string name="morphe_dearrow_account_thumbnails_summary">დააჭირეთ აქ თქვენი მინ choseურის სურათების სანახავად</string>
   <string name="morphe_dearrow_account_thumbnails">თქვენ გაგზავნეთ &lt;b&gt;%s&lt;/b&gt; მინ choseურის სურათი</string>
   <string name="morphe_dearrow_account_titles_summary">დააჭირეთ აქ თქვენი სათაურების სანახავად</string>
   <string name="morphe_dearrow_account_titles">თქვენ გაგზავნეთ &lt;b&gt;%s&lt;/b&gt; სათაური</string>
   <string name="morphe_dearrow_account_username_change">დააჭირეთ აქ მომხმარებლის სახელის შესაცვლელად. მომხმარებლის სახელი იგივეა, რაც SponsorBlock-ზე</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow-ის გამოყენების ანონიმზირება</string>
+  <string name="morphe_dearrow_anonymize_summary">მოთხოვნები მოიცავს სხვა ვიდეოებსაც, ამიტომ DeArrow-ის სერვერმა ვერ განსაზღვრავს, რომელ ვიდეოს უყურებთ. სათაურები და მინიმალური სურათები შესაძლოა უფრო ნელა ჩაიტვირთოს</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow უკვე არის კონფიდენციალური. იგი არ იყენებს თრექინგს, ქუქი-ფაილებს ან ანგარიშებს სათაურებისა და მინიატურების მოსაზიდად.
+
+ამ პარამეტრის ჩართვისას, თითოეული მოთხოვნა ასევე მოითხოვს ბევრ სხვა ვიდეოს, ამრიგად, თავად მოთხოვნა არ ამხელებს იმას, თუ რომელ ვიდეოს ნახულობთ.
+
+შემდეგ თითოეული პასუხი შეიცავს მეტ მონაცემს, ამიტომ სათაურები და მინიატურები შესაძლოა უფრო ნელა ჩაიტვირთოს."</string>
   <string name="morphe_dearrow_api_url_title">API-ის ბოლო წერტილი</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow-ის მინიატურების ქეშის endpoint-ის URL</string>
   <string name="morphe_dearrow_casual_mode_title">არაფორმალური რეჟიმი</string>
@@ -2068,6 +2075,9 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_daily_video_limit_max_summary">უნიკალური ვიდეოების მაქსიმალური რაოდენობა დღეში, სანამ ფიდები დამალვას მოხდება. ავტომატურად ამის resetting acontece შუაღამისას</string>
   <string name="morphe_daily_video_limit_reached_message">ვიდეოების დღიური ლიმიტი исчерფულია (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext-ის ლოგირება</string>
+  <string name="morphe_debug_render_next_summary">ლოგირებს იმ ხედებს, ტექსტებსა და სურათებს, რომლებსაც RenderNext ხატავს თითოეული განლაგების კომპონენტისთვის. ეს დაგეხმარებათ კომპონენტების იმ შიდა ნაწილების პოვნაში, რომლებსაც Litho-ს ლოგირება არ აჩვენებს</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"ლოგირებს ეკრანზე დახატულ ტექსტებს, რაც შეიძლება მოიცავდეს მომხმარებლის მონაცემებს, როგორიცაა თქვენი არხის სახელი და კომენტარები"</string>
   <string name="morphe_debug_save_push_notifications_title">Push შეტყობინებების შენახვა</string>
   <string name="morphe_debug_save_push_notifications_summary">ინახავს მიღებულ push შეტყობინებებს ფაილში, რომელიც განთავსებულია აპლიკაციის მონაცემებში. ფაილი შეიძლება შეიცავდეს კონფიდენციალურ ინფორმაციას, როგორიცაა შეტყობინებების ტექსტები და არხების სახელები</string>
   <string name="morphe_debug_saved_push_notifications_title">შენახული push შეტყობინებების ექსპორტი</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s ყოველ 100 ვიდეო საათზე</string>
   <string name="morphe_vot_enabled_summary">აჩვენებს ზემოთ მდებარე ღილაკს ვიდეო პლეერში. დააჭირეთ თარგმანის გადასართავად, დააჭირეთ და გეჭიროთ სწრაფი პარამეტრებისთვის</string>
-  <string name="morphe_vot_export_api_key_warning">"თქვენი პარამეტრები შეიცავს OpenRouter API გასაღებს.
-
-თქვენი API გასაღები არასოდეს უნდა გააზიაროთ. ნებისმიერს, ვისაც მასზე წვდომა აქვს, შეუძლია გამოიყენოს თქვენი OpenRouter კრედიტები"</string>
   <string name="morphe_vot_http_error_title">თარგმანი მიუწვდომელია</string>
   <string name="morphe_vot_http_error_message">"თარგმნის სერვისმა დააბრუნა HTTP შეცდომა %s. სავარაუდოდ, თქვენი IP მისამართი შეზღუდულია 24 საათამდე.
 

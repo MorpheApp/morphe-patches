@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">আপভোট এবং ডাউনভোট বোতামগুলো লুকিয়ে রাখে</string>
   <string name="morphe_hide_post_vote_count_title">ভোট সংখ্যা লুকান</string>
   <string name="morphe_hide_post_vote_count_summary">পোস্ট এবং কমেন্টের আপভোট এবং ডাউনভোট বাটনের মাঝের স্কোরটি লুকায়</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">নোটিফিকেশন মুছে ফেলার সোয়াইপ অপশনটি নিষ্ক্রিয় করুন</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">বামে সোয়াইপ করার সময় ভুলবশত মুছে ফেলা প্রতিরোধ করে। নোটিফিকেশনগুলো এখনও \'More\' মেনু থেকে মুছে ফেলা যাবে</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">পোস্ট ডিটেইল সোয়াইপ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_post_detail_swipe_summary">একটি পোস্টের পাশে সোয়াইপ করলে এখন আর পরবর্তী বা পূর্ববর্তী পোস্ট খুলবে না</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">হোম ফিড অটো-রিফ্রেশ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">কিছুক্ষণ পর অ্যাপে ফিরে আসলে আর হোম ফিড রিলোড হবে না এবং এটি শীর্ষে চলে যাবে না। পুল টু রিফ্রেশ এখনও কাজ করবে</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">চ্যাটগুলো বাবল হিসেবে খুলুন</string>
+  <string name="morphe_chat_bubbles_summary">ইনবক্স → চ্যাট-এ কোনো চ্যাট লং-প্রেস করুন এবং অন্যান্য অ্যাপের ওপর একটি ফ্লোটিং উইন্ডোতে রাখতে \"বাবল হিসেবে খুলুন\"-এ ট্যাপ করুন। প্রথমবার, খোলা অ্যান্ড্রয়েড পেজটিতে \"সব কথোপকথন বাবল হতে পারে\" বিকল্পটি বেছে নিন</string>
+  <string name="morphe_chat_bubbles_action">বাবল হিসেবে খুলুন</string>
+  <string name="morphe_chat_bubbles_allow">\"সব কথোপকথন বাবল হতে পারে\" বেছে নিন, তারপর আবার \"বাবল হিসেবে খুলুন\"-এ ট্যাপ করুন</string>
+  <string name="morphe_chat_bubbles_notifications">চ্যাট বাবল ব্যবহার করতে Reddit নোটিফিকেশন চালু করুন</string>
+  <string name="morphe_chat_bubbles_failed">এই চ্যাটটি বাবল হিসেবে খোলা সম্ভব হয়নি</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit চ্যাট</string>
+  <string name="morphe_chat_bubbles_channel">চ্যাট বাবলস</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">ভাঁজ করা মন্তব্য মনে রাখুন</string>
   <string name="morphe_remember_collapsed_comments_summary">আপনি যে মন্তব্যগুলি ভাঁজ করেন, পোস্টটি আবার খুললে সেগুলি ভাঁজ করা অবস্থায় থাকে</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">ডাউনলোড</string>
   <string name="morphe_media_section_video_title">ভিডিও</string>
   <string name="morphe_misc_screen_summary">আমদানি/রপ্তানি, ভাষা, লিঙ্ক, শেয়ারিং, গোপনীয়তা এবং ডিবাগিং</string>
+  <string name="morphe_misc_section_inbox_title">ইনবক্স</string>
   <string name="morphe_misc_section_links_title">লিঙ্ক</string>
   <string name="morphe_misc_section_privacy_title">গোপনীয়তা</string>
   <string name="morphe_misc_section_sharing_title">শেয়ারিং</string>
+  <string name="morphe_misc_section_chat_title">চ্যাট</string>
   <string name="morphe_navigation_screen_title">নেভিগেশন</string>
   <string name="morphe_navigation_screen_summary">নেভিগেশন বার, টপ বার এবং সাইডবার</string>
   <string name="morphe_navigation_bar_category_behavior">আচরণ</string>

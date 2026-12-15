@@ -997,15 +997,22 @@ Bir transkript mevcut olmalıdır. SRT ve WebVTT mevcut zaman damgalarını kull
   <string name="morphe_fix_transcript_title">Transkript\'i düzelt</string>
   <string name="morphe_fix_transcript_summary">Transkriptin yüklenmesini engelleyebilecek bir ön koşul denetimi hatasını giderir</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow, tıklama tuzağı başlıkları ve küçük resimleri, daha doğru ve daha az sansasyonel olan topluluk kaynaklı olanlarla değiştirir. Başlıklar topluluk tarafından yazılır ve oylanır, küçük resimler ise videodan alınan karelerdir
+  <string name="morphe_dearrow_about_summary">"DeArrow, tık tuzağı başlıkları ve küçük resimleri, topluluk tarafından sağlanan daha doğru ve daha az sansasyonel olanlarla değiştirir. Başlıklar topluluk tarafından yazılır ve oylanır, küçük resimler ise videodan alınan karelerdir
 
-Videolar, karma video kimliğinin kısa bir önekiyle istenir; bu nedenle sunucu tam olarak hangi videoya baktığınızı söyleyemez. Bir videoda DeArrow küçük resmi yoksa, orijinal veya sabit bir kare gösterilir"</string>
+Bir videonun DeArrow küçük resmi yoksa, orijinali veya bir anlık görüntü gösterilir"</string>
   <string name="morphe_dearrow_account_connection_failure">Hesap ayrıntıları geçici olarak kullanılamıyor</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Küçük resimlerinizi görüntülemek için buraya dokunun</string>
   <string name="morphe_dearrow_account_thumbnails">&lt;b&gt;%s&lt;/b&gt; küçük resim gönderdiniz</string>
   <string name="morphe_dearrow_account_titles_summary">Başlıklarınızı görüntülemek için buraya dokunun</string>
   <string name="morphe_dearrow_account_titles">&lt;b&gt;%s&lt;/b&gt; başlık gönderdiniz</string>
   <string name="morphe_dearrow_account_username_change">Kullanıcı adınızı değiştirmek için buraya dokunun. Kullanıcı adı SponsorBlock ile aynıdır</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow kullanımını anonimleştir</string>
+  <string name="morphe_dearrow_anonymize_summary">İstekler diğer videoları da içerir, bu nedenle DeArrow sunucusu hangi videoyu izlediğinizi anlayamaz. Başlıklar ve küçük resimler daha yavaş yüklenebilir</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow zaten gizlidir. Başlıkları ve küçük resimleri getirmek için takip, çerezler veya hesaplar kullanmaz.
+
+Bu ayar açıkken, her istek aynı zamanda birçok diğer videoyu da ister, böylece isteğin kendisi hangi videoyu izlediğinizi ifşa etmez.
+
+Her yanıt daha fazla veri içerir, bu nedenle başlıklar ve küçük resimler daha yavaş yüklenebilir."</string>
   <string name="morphe_dearrow_api_url_title">API uç noktası</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow kapak resim önbelleğinin URL\'si</string>
   <string name="morphe_dearrow_casual_mode_title">Gündelik mod</string>
@@ -2068,6 +2075,9 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_daily_video_limit_max_summary">Akışları gizlemeden önce günde izlenebilecek maksimum benzersiz video sayısı. Gece yarısı otomatik olarak sıfırlanır</string>
   <string name="morphe_daily_video_limit_reached_message">Günlük video sınırına ulaşıldı (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext günlüğü</string>
+  <string name="morphe_debug_render_next_summary">RenderNext\'in her düzen bileşeni için çizdiği görünümleri, metinleri ve görüntüleri günlüğe kaydeder. Bu, Litho günlüğünün göstermediği bileşenlerin iç kısımlarını bulmaya yardımcı olabilir</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Ekran üzerine çizilen ve kanal adınız ile yorumlarınız gibi kullanıcı verilerini içerebilen metinleri günlüğe kaydeder"</string>
   <string name="morphe_debug_save_push_notifications_title">Anlık bildirimleri kaydet</string>
   <string name="morphe_debug_save_push_notifications_summary">Alınan anlık bildirimleri uygulama verilerindeki bir dosyaya kaydeder. Dosya; bildirim metinleri ve kanal adları gibi özel bilgiler içerebilir</string>
   <string name="morphe_debug_saved_push_notifications_title">Kaydedilen anlık bildirimleri dışa aktar</string>
@@ -2574,9 +2584,6 @@ Gizli moddayken, hesap kimliği kullanılamadığında veya farklı bir hesaba g
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">100 video saati başına %s</string>
   <string name="morphe_vot_enabled_summary">Video oynatıcıda bir ekran üstü düğmesi gösterir. Çeviriyi açıp kapatmak için dokunun, hızlı ayarlar için basılı tutun.</string>
-  <string name="morphe_vot_export_api_key_warning">"Ayarlarınızda bir OpenRouter API anahtarı var.
-
-API anahtarınız asla paylaşılmamalıdır. Ona erişimi olan herkes OpenRouter kredilerinizi kullanabilir"</string>
   <string name="morphe_vot_http_error_title">Çeviri kullanılamıyor</string>
   <string name="morphe_vot_http_error_message">"Çeviri hizmeti HTTP hatası %s döndürdü. IP adresiniz muhtemelen 24 saate kadar oran sınırlandırıldı.
 

@@ -997,15 +997,22 @@ Transkript mora biti dostupan. SRT i WebVTT koriste dostupne vremenske oznake; i
   <string name="morphe_fix_transcript_title">Popravi transkript</string>
   <string name="morphe_fix_transcript_summary">Rešava grešku u proveri preduslova koja može sprečiti učitavanje transkripta</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow zamenjuje naslove i sličice koji su mamac za klikove onima koje je prikupila zajednica, a koji su precizniji i manje senzacionalistički. Naslove pišu i o njima glasaju članovi zajednice, a sličice su kadrovi preuzeti iz video snimka
+  <string name="morphe_dearrow_about_summary">"DeArrow zamenjuje clickbait naslove i sličice onima koje su prikupljene zajednicom, a koje su tačnije i manje senzacionalističke. Naslove piše i o njima glasa zajednica, a sličice su kadrovi preuzeti iz video zapisa
 
-Video snimci se zahtevaju kratkim prefiksom hešovanog ID-ja, tako da server ne može tačno da zna koji video gledate. Ako video nema DeArrow sličicu, prikazuje se originalna sličica ili snimak kadra"</string>
+Ako video nema DeArrow sličicu, prikazuje se originalna ili snimak ekrana"</string>
   <string name="morphe_dearrow_account_connection_failure">Detalji naloga trenutno nisu dostupni</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Dodirnite ovde da biste videli svoje sličice</string>
   <string name="morphe_dearrow_account_thumbnails">Poslali ste &lt;b&gt;%s&lt;/b&gt; sličica</string>
   <string name="morphe_dearrow_account_titles_summary">Dodirnite ovde da biste videli svoje naslove</string>
   <string name="morphe_dearrow_account_titles">Poslali ste &lt;b&gt;%s&lt;/b&gt; naslova</string>
   <string name="morphe_dearrow_account_username_change">Dodirnite ovde da biste promenili svoje korisničko ime. Korisničko ime je isto kao na SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonimizuj korišćenje DeArrow-a</string>
+  <string name="morphe_dearrow_anonymize_summary">Zahtevi uključuju i druge video zapise, tako da DeArrow server ne može znati koji video gledate. Naslovi i sličice se mogu učitavati sporije</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow je već privatan. On ne koristi praćenje, kolačiće ili naloge za preuzimanje naslova i sličica.
+
+Kada je ovo podešavanje uključeno, svaki zahtev takođe traži i mnoge druge video zapise, tako da sam zahtev ne otkriva koji video gledate.
+
+Svaki odgovor tada sadrži više podataka, pa se naslovi i sličice mogu učitavati sporije."</string>
   <string name="morphe_dearrow_api_url_title">API krajnja tačka</string>
   <string name="morphe_dearrow_api_url_summary">URL krajnje tačke keša DeArrow sličica</string>
   <string name="morphe_dearrow_casual_mode_title">Opušteni režim</string>
@@ -2068,6 +2075,9 @@ Lista se preuzima sa GitHub-a, a video snimci se filtriraju na vašem uređaju"<
   <string name="morphe_daily_video_limit_max_summary">Maksimalan broj jedinstvenih video-zapisa za gledanje po danu pre skrivanja feed-ova. Automatski se resetuje u ponoć</string>
   <string name="morphe_daily_video_limit_reached_message">Dnevni limit video-zapisa je dostignut (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext zapisivanje</string>
+  <string name="morphe_debug_render_next_summary">Zapisuje prikaze, tekstove i slike koje RenderNext iscrtava za svaku komponentu izgleda. Ovo može pomoći u pronalaženju unutrašnjih delova komponenti koje Litho zapisivanje ne prikazuje</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Zapisuje tekstove iscrtane na ekranu, što može uključivati korisničke podatke kao što su naziv vašeg kanala i komentari"</string>
   <string name="morphe_debug_save_push_notifications_title">Sačuvaj push obaveštenja</string>
   <string name="morphe_debug_save_push_notifications_summary">Čuva primljena push obaveštenja u datoteku u podacima aplikacije. Datoteka može sadržati privatne informacije, kao što su tekstovi obaveštenja i nazivi kanala</string>
   <string name="morphe_debug_saved_push_notifications_title">Izvezi sačuvana push obaveštenja</string>
@@ -2573,9 +2583,6 @@ Automatsko beleženje staje u privatnom režimu, kada identitet naloga nije dost
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s po 100 sati videa</string>
   <string name="morphe_vot_enabled_summary">Prikazuje preklopno dugme u video plejeru. Dodirnite za uključivanje ili isključivanje prevoda, dodirnite i zadržite za brza podešavanja</string>
-  <string name="morphe_vot_export_api_key_warning">"Vaša podešavanja sadrže OpenRouter API ključ.
-
-Vaš API ključ nikada ne treba deliti. Svako ko ima pristup njemu može da koristi vaše OpenRouter kredite"</string>
   <string name="morphe_vot_http_error_title">Prevod nije dostupan</string>
   <string name="morphe_vot_http_error_message">"Usluga prevoda je vratila HTTP grešku %s. Vaša IP adresa je verovatno ograničena na do 24 sata.
 

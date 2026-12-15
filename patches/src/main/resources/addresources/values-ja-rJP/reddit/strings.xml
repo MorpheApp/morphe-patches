@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">アップボートとダウンボートのボタンを非表示にします</string>
   <string name="morphe_hide_post_vote_count_title">投票数を非表示</string>
   <string name="morphe_hide_post_vote_count_summary">投稿とコメントのアップボートボタンとダウンボートボタンの間にあるスコアを非表示にします</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">通知のスワイプ削除を無効にする</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">左にスワイプした際の誤削除を防ぎます。通知は引き続き「詳細」メニューから削除できます</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">投稿詳細のスワイプを無効にする</string>
   <string name="morphe_disable_post_detail_swipe_summary">投稿内で横にスワイプしても、次または前の投稿は開かなくなります</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">ホームフィードの自動更新を無効化</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">しばらく経ってからアプリに戻っても、ホームフィードが再読み込みされてトップに移動することがなくなります。プルして更新は引き続き利用可能です</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">チャットをバブルで開く</string>
+  <string name="morphe_chat_bubbles_summary">「受信トレイ」→「チャット」でチャットを長押しし、「バブルで開く」をタップすると、他のアプリの上にフローティングウィンドウとして表示されます。初回利用時は、開いたAndroidの設定ページで「すべての会話をバブルに表示」を選択してください</string>
+  <string name="morphe_chat_bubbles_action">バブルで開く</string>
+  <string name="morphe_chat_bubbles_allow">「すべての会話をバブルに表示」を選択し、もう一度「バブルで開く」をタップしてください</string>
+  <string name="morphe_chat_bubbles_notifications">チャットバブルを使用するには、Redditの通知をオンにしてください</string>
+  <string name="morphe_chat_bubbles_failed">このチャットをバブルとして開けませんでした</string>
+  <string name="morphe_chat_bubbles_conversation_title">Redditチャット</string>
+  <string name="morphe_chat_bubbles_channel">チャットバブル</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">閉じたコメントを記憶</string>
   <string name="morphe_remember_collapsed_comments_summary">閉じたコメントを記憶し、再度投稿を開いたときに閉じた状態で表示します</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">ダウンロード一覧</string>
   <string name="morphe_media_section_video_title">動画</string>
   <string name="morphe_misc_screen_summary">インポート/エクスポート、言語、リンク、共有、プライバシー、デバッグ</string>
+  <string name="morphe_misc_section_inbox_title">受信トレイ</string>
   <string name="morphe_misc_section_links_title">リンク</string>
   <string name="morphe_misc_section_privacy_title">プライバシー</string>
   <string name="morphe_misc_section_sharing_title">共有</string>
+  <string name="morphe_misc_section_chat_title">チャット</string>
   <string name="morphe_navigation_screen_title">ナビゲーション</string>
   <string name="morphe_navigation_screen_summary">ナビゲーションバー、トップバー、サイドバー</string>
   <string name="morphe_navigation_bar_category_behavior">動作</string>

@@ -1000,13 +1000,20 @@ Second \"item\" text"</string>
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"يستبدل DeArrow العناوين والصور المصغّرة التي تعتمد على طُعم النقر بتلك المقدَّمة من المجتمع، والتي تكون أكثر دقةً وأقل إثارة. تُكتب العناوين ويصوِّت عليها المجتمع، والصور المصغّرة هي إطارات مأخوذة من الفيديو
 
-تُطلب الفيديوهات ببادئة قصيرة من معرّف الفيديو المجزّأ، لذا لا يمكن للخادم معرفة الفيديو الذي تشاهده بالضبط. إذا لم يكن للفيديو صورة مصغّرة من DeArrow، فتُعرض الصورة الأصلية أو لقطة ثابتة"</string>
+إذا لم يكن للفيديو صورة مصغّرة من DeArrow، فتُعرض الصورة الأصلية أو لقطة ثابتة"</string>
   <string name="morphe_dearrow_account_connection_failure">تفاصيل الحساب غير متاحة مؤقتًا</string>
   <string name="morphe_dearrow_account_thumbnails_summary">انقر هنا لعرض الصور المصغرة الخاصة بك</string>
   <string name="morphe_dearrow_account_thumbnails">لقد قمت بإرسال &lt;b&gt;%s&lt;/b&gt; صورة مصغرة</string>
   <string name="morphe_dearrow_account_titles_summary">انقر هنا لعرض العناوين الخاصة بك</string>
   <string name="morphe_dearrow_account_titles">لقد قمت بإرسال &lt;b&gt;%s&lt;/b&gt; عنوان</string>
   <string name="morphe_dearrow_account_username_change">انقر هنا لتغيير اسم المستخدم الخاص بك. اسم المستخدم هو نفسه المستخدم في SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">إخفاء هوية استخدام DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">تتضمن الطلبات فيديوهات أخرى، لذا لا يمكن لخادم DeArrow معرفة الفيديو الذي تشاهده. قد يتم تحميل العناوين والصور المصغرة بشكل أبطأ</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"إن DeArrow خاص بالفعل؛ فهو لا يستخدم التتبع أو ملفات تعريف الارتباط أو الحسابات لجلب العناوين والصور المصغرة.
+
+عند تفعيل هذا الإعداد، يطلب كل طلب بيانات العديد من الفيديوهات الأخرى أيضاً، بحيث لا يكشف الطلب نفسه عن الفيديو الذي تشاهده.
+
+وبالتالي، تحتوي كل استجابة على بيانات أكثر، لذا قد يتم تحميل العناوين والصور المصغرة بشكل أبطأ."</string>
   <string name="morphe_dearrow_api_url_title">نقطة نهاية API</string>
   <string name="morphe_dearrow_api_url_summary">عنوان URL لنقطة نهاية ذاكرة التخزين المؤقت لمصغرات DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">الوضع العادي</string>
@@ -2021,7 +2028,7 @@ Second \"item\" text"</string>
   <string name="morphe_aislist_submit_already_blocklisted">هذه القناة موجودة بالفعل في قائمة حظر AiSList</string>
   <string name="morphe_aislist_submit_already_warnlisted">هذه القناة موجودة بالفعل في قائمة تحذير AiSList</string>
   <string name="morphe_aislist_submit_category_title">الإبلاغ عن قنوات الذكاء الاصطناعي</string>
-  <string name="morphe_aislist_submit_failed">AiSList غير متاح، حاول مرة أخرى لاحقاً</string>
+  <string name="morphe_aislist_submit_failed">AiSList غير متاح، حاول مرة أخرى لاحقًا</string>
   <string name="morphe_aislist_submit_failed_channel">تعذّر العثور على قناة هذا الفيديو</string>
   <string name="morphe_aislist_submit_failed_conflict">تعذّر على AiSList حفظ البلاغ، حاول مرة أخرى لاحقًا</string>
   <string name="morphe_aislist_submit_failed_rate_limit">تم إرسال عدد كبير جدًا من البلاغات، حاول مرة أخرى لاحقًا</string>
@@ -2069,6 +2076,9 @@ Second \"item\" text"</string>
   <string name="morphe_daily_video_limit_max_summary">أقصى عدد من الفيديوهات الفريدة التي يمكن مشاهدتها يوميًا قبل إخفاء الخلاصات. يتم إعادة الضبط تلقائيًا عند منتصف الليل</string>
   <string name="morphe_daily_video_limit_reached_message">تم الوصول إلى الحد اليومي للفيديوهات (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">تسجيل RenderNext</string>
+  <string name="morphe_debug_render_next_summary">يسجل العروض والنصوص والصور التي يرسمها RenderNext لكل مكون تخطيط. يمكن أن يساعد هذا في العثور على الأجزاء الداخلية للمكونات التي لا يظهرها تسجيل Litho</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"يسجل النصوص المرسومة على الشاشة، والتي قد تتضمن بيانات المستخدم مثل اسم قناتك وتعليقاتك"</string>
   <string name="morphe_debug_save_push_notifications_title">حفظ الإشعارات الفورية</string>
   <string name="morphe_debug_save_push_notifications_summary">حفظ الإشعارات الفورية المستلمة في ملف ضمن بيانات التطبيق. قد يتضمن الملف معلومات خاصة، مثل نصوص الإشعارات وأسماء القنوات</string>
   <string name="morphe_debug_saved_push_notifications_title">تصدير الإشعارات الفورية المحفوظة</string>
@@ -2574,9 +2584,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">‎%s لكل 100 ساعة فيديو‎</string>
   <string name="morphe_vot_enabled_summary">يعرض زر متراكب في مشغّل الفيديو. انقر لتشغيل أو إيقاف الترجمة، واضغط مع الاستمرار للوصول إلى الإعدادات السريعة.</string>
-  <string name="morphe_vot_export_api_key_warning">"تحتوي إعداداتك على مفتاح OpenRouter API.
-
-يجب ألا تتم مشاركة مفتاح API الخاص بك أبدًا. يمكن لأي شخص لديه حق الوصول إليه استخدام أرصدة OpenRouter الخاصة بك"</string>
   <string name="morphe_vot_http_error_title">الترجمة غير متوفرة</string>
   <string name="morphe_vot_http_error_message">"خدمة الترجمة أعادت خطأ HTTP ‏%s.
 يبدو أن عنوان IP الخاص بك قد خضع لتقييد مؤقت لمدة تصل إلى 24 ساعة.

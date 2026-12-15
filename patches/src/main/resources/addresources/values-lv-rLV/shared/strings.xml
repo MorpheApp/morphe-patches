@@ -92,6 +92,9 @@ Lai tulkotu jaunas valodas vai uzlabotu esošos tulkojumus, apmeklējiet morphe.
   <string name="morphe_settings_export_file">Eksportēt failā</string>
   <string name="morphe_settings_export_file_success">Iestatījumi veiksmīgi eksportēti</string>
   <string name="morphe_settings_export_file_failed">Iestatījumu eksportēšana neizdevās</string>
+  <string name="morphe_settings_export_private_data_warning">"Jūsu iestatījumos ir privāti dati, piemēram, API atslēga, failu cookie vai konta marķērs.
+
+Privāti dati ir līdzīgi paroles, un tos nedrīkst nekad kopīgot"</string>
   <string name="morphe_settings_copy_too_large_title">Iestatījumi pārāk lieli, lai tos kopētu</string>
   <string name="morphe_settings_copy_too_large_message">"Jūsu iestatījumi ir pārāk lieli, lai dažas tastatūras varētu tos kopēt, un daļa no iestatījumiem var tikt zaudēta.
 
@@ -99,6 +102,20 @@ Eksportējiet iestatījumus failā, lai saglabātu visus, vai kopējiet bez liel
   <string name="morphe_settings_copy_without_large">Kopēt bez lielākajiem</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Iestatījumi nokopēti, izņemot: %s</string>
+  <string name="morphe_auto_export_title">Autoeksporta iestatījumi</string>
+  <string name="morphe_auto_export_summary_off">Izslēgts</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Saglabāt %s</string>
+  <string name="morphe_auto_export_change_folder">Mainīt mapi</string>
+  <string name="morphe_auto_export_turn_off">Izeslēgt</string>
+  <string name="morphe_auto_export_existing_title">Iestatījumu fails jau eksistē</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importēt iestatījumus no %s vai aizstāt failu ar pašreizējiem iestatījumiem?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Failu %s nevar importēt. Aizstāt to ar pašreizējiem iestatījumiem?</string>
+  <string name="morphe_auto_export_import">Importēt</string>
+  <string name="morphe_auto_export_overwrite">Pārrakstīt</string>
+  <string name="morphe_auto_export_write_failed">Neizdevās saglabāt iestatījumu failu</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Lāpījumi</string>
   <string name="morphe_settings_about_version">Versija</string>

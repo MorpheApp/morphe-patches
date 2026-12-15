@@ -92,6 +92,9 @@ Ili kutafsiri lugha mpya au kuboresha tafsiri zilizopo, tembelea morphe.software
   <string name="morphe_settings_export_file">Export kwenda kwenye faili</string>
   <string name="morphe_settings_export_file_success">Mipangilio imetolewa kwa mafanikio</string>
   <string name="morphe_settings_export_file_failed">Imeshindwa kutoa mipangilio</string>
+  <string name="morphe_settings_export_private_data_warning">"Mipangilio yako ina data binafsi kama vile ufunguo wa API, kuki, au tokeni ya akaunti.
+
+Data binafsi ni kama nywila, na haipaswi kushirikiwa kamwe"</string>
   <string name="morphe_settings_copy_too_large_title">Mipangilio ni mikubwa mno kunakiliwa</string>
   <string name="morphe_settings_copy_too_large_message">"Mipangilio yako ni mikubwa mno kwa baadhi ya kibodi kunakili, na sehemu ya mipangilio inaweza kupotea.
 
@@ -99,6 +102,20 @@ Hamisha mipangilio kwenye faili ili kuhifadhi yote, au nakili bila mipangilio mi
   <string name="morphe_settings_copy_without_large">Nakili bila kubwa zaidi</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Mipangilio imenakiliwa, isipokuwa: %s</string>
+  <string name="morphe_auto_export_title">Mipangilio ya auto-export</string>
+  <string name="morphe_auto_export_summary_off">Zimwa</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Hifadhi kwenye %s</string>
+  <string name="morphe_auto_export_change_folder">Badili folda</string>
+  <string name="morphe_auto_export_turn_off">Zima</string>
+  <string name="morphe_auto_export_existing_title">Faili la mipangilio tayari lipo</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Import mipangilio katika %s, au badilisha faili kwa mipangilio ya sasa?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Faili %s haliwezi ku-importwa. Libadilishe kwa mipangilio ya sasa?</string>
+  <string name="morphe_auto_export_import">Importi</string>
+  <string name="morphe_auto_export_overwrite">Andika juu</string>
+  <string name="morphe_auto_export_write_failed">Haikuweza kuhifadhi faili la mipangilio</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patch</string>
   <string name="morphe_settings_about_version">Toleo</string>

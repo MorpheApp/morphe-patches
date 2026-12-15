@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Файлға экспорттау</string>
   <string name="morphe_settings_export_file_success">Баптаулар сәтті экспортталды</string>
   <string name="morphe_settings_export_file_failed">Баптауларды экспорттау сәтсіз аяқталды</string>
+  <string name="morphe_settings_export_private_data_warning">"Параметрлеріңізде API кілті, куки немесе аккаунт токені сияқты жеке деректер бар.
+
+Жеке деректер құпия сөз сияқты, сондықтан оларды ешқашан бөліспеу керек"</string>
   <string name="morphe_settings_copy_too_large_title">Көшіру үшін баптаулар тым үлкен</string>
   <string name="morphe_settings_copy_too_large_message">"Сіздің баптауларыңыз кейбір пернетақталар көшіруі үшін тым үлкен, сондықтан баптаулардың бір бөлігі жоғалуы мүмкін.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">Ең үлкендерінсіз көшіру</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Баптаулар көшірілді, келесілер қосылмады: %s</string>
+  <string name="morphe_auto_export_title">Автоматты экспорт баптаулары</string>
+  <string name="morphe_auto_export_summary_off">Өшірулі</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s жеріне сақталады</string>
+  <string name="morphe_auto_export_change_folder">Папканы өзгерту</string>
+  <string name="morphe_auto_export_turn_off">Өшіру</string>
+  <string name="morphe_auto_export_existing_title">Параметрлер файлы бар</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s параметрлерін импорттау керек пе, әлде файлды ағымдағы параметрлермен алмастыру керек пе?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s файлын импорттау мүмкін емес. Оны ағымдағы параметрлермен алмастыру керек пе?</string>
+  <string name="morphe_auto_export_import">Импорттау</string>
+  <string name="morphe_auto_export_overwrite">Үстіне жазу</string>
+  <string name="morphe_auto_export_write_failed">Параметрлер файлын сақтау мүмкін болмады</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчтар</string>
   <string name="morphe_settings_about_version">Нұсқасы</string>

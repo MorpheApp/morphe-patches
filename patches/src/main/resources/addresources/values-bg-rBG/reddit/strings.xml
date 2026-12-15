@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Скрива бутоните за гласуване „Нагоре“ и „Надолу“</string>
   <string name="morphe_hide_post_vote_count_title">Скриване на броя гласове</string>
   <string name="morphe_hide_post_vote_count_summary">Скрива резултата между бутоните за гласуване „Нагоре“ и „Надолу“ на publicaciones и коментари</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Деактивиране на плъзгане за изтриване на известия</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Предотвратява случайно изтриване при плъзгане наляво. Известията все още могат да бъдат изтрити от менюто \"Още\"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Деактивиране на плъзгането в детайлите на публикация</string>
   <string name="morphe_disable_post_detail_swipe_summary">Плъзгането настрани в публикация вече не отваря следващата или предходната публикация</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Деактивиране на автоматичното опресняване на началния фийд</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Връщането в приложението след известно време вече не презарежда началния фийд и не го премества най-горе. Плъзгането за опресняване все още работи</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Отваряне на чатове като балони</string>
+  <string name="morphe_chat_bubbles_summary">Задръжте за чат в Входящи → Чатове и докоснете „Отвори като балон“, за да го запазите в плаващ прозорец над другите приложения. При първия път изберете „Всички разговори могат да бъдат балони“ в отварящата се страница на Android</string>
+  <string name="morphe_chat_bubbles_action">Отвори като балон</string>
+  <string name="morphe_chat_bubbles_allow">Изберете „Всички разговори могат да бъдат балони“, след което докоснете отново „Отвори като балон“</string>
+  <string name="morphe_chat_bubbles_notifications">Включете известията на Reddit, за да използвате чат балони</string>
+  <string name="morphe_chat_bubbles_failed">Този чат не можа да бъде отворен като балон</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit чат</string>
+  <string name="morphe_chat_bubbles_channel">Балони за чат</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запомняне на свитите коментари</string>
   <string name="morphe_remember_collapsed_comments_summary">Коментарите, които свиеш, остават свити, когато отвориш отново публикацията</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">Изтегляния</string>
   <string name="morphe_media_section_video_title">Видео</string>
   <string name="morphe_misc_screen_summary">Импортиране/експортиране, език, връзки, споделяне, поверителност и отстраняване на грешки</string>
+  <string name="morphe_misc_section_inbox_title">Входящи</string>
   <string name="morphe_misc_section_links_title">Връзки</string>
   <string name="morphe_misc_section_privacy_title">Поверителност</string>
   <string name="morphe_misc_section_sharing_title">Споделяне</string>
+  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навигация</string>
   <string name="morphe_navigation_screen_summary">Навигационна лента, горна лента и странична лента</string>
   <string name="morphe_navigation_bar_category_behavior">Поведение</string>

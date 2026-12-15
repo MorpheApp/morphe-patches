@@ -92,6 +92,9 @@ Za prevajanje novih jezikov ali izboljšanje že obstoječih prevodov obiščite
   <string name="morphe_settings_export_file">Izvozi v datoteko</string>
   <string name="morphe_settings_export_file_success">Nastavitve so bile uspešno izvožene</string>
   <string name="morphe_settings_export_file_failed">Izvoz nastavitev je spodletel</string>
+  <string name="morphe_settings_export_private_data_warning">"Vaše nastavitve vsebujejo zasebne podatke, kot so API ključ, piškotek ali žeton računa.
+
+Zasebni podatki so kot geslo in ga nikoli ne smete deliti"</string>
   <string name="morphe_settings_copy_too_large_title">Nastavitve so prevelike za kopiranje</string>
   <string name="morphe_settings_copy_too_large_message">"Vaše nastavitve so za nekatere tipkovnice prevelike za kopiranje, zato lahko del nastavitev izgine.
 
@@ -99,6 +102,20 @@ Izvozi nastavitve v datoteko, da jih shraniš vse, ali pa kopiraj brez največji
   <string name="morphe_settings_copy_without_large">Kopiraj brez največjih</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Nastavitve kopirane, razen: %s</string>
+  <string name="morphe_auto_export_title">Nastavitve samodejnega izvoza</string>
+  <string name="morphe_auto_export_summary_off">Izklopljeno</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Shrani v %s</string>
+  <string name="morphe_auto_export_change_folder">Spremeni mapo</string>
+  <string name="morphe_auto_export_turn_off">Izklopi</string>
+  <string name="morphe_auto_export_existing_title">Datoteka z nastavitvami je že prisotna</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Uvozi nastavitve v %s ali nadpisuj datoteko z trenutnimi nastavitvami?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Datoteke %s ni mogoče uvoziti. Jo nadpisi z trenutnimi nastavitvami?</string>
+  <string name="morphe_auto_export_import">Uvozi</string>
+  <string name="morphe_auto_export_overwrite">Nadpisi</string>
+  <string name="morphe_auto_export_write_failed">Datoteke z nastavitvami ni bilo mogoče shraniti</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Popravkov</string>
   <string name="morphe_settings_about_version">Različica</string>

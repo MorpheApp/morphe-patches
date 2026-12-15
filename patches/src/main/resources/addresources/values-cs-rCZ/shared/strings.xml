@@ -92,6 +92,9 @@ Chcete-li přeložit nové jazyky nebo zlepšit stávající překlady, navštiv
   <string name="morphe_settings_export_file">Exportovat do souboru</string>
   <string name="morphe_settings_export_file_success">Nastavení úspěšně exportováno</string>
   <string name="morphe_settings_export_file_failed">Nepodařilo se exportovat nastavení</string>
+  <string name="morphe_settings_export_private_data_warning">"Vaše nastavení obsahují privátní data, jako je API klíč, cookie nebo token účtu.
+
+Privátní data jsou jako heslo a nikdy by neměla být sdílena"</string>
   <string name="morphe_settings_copy_too_large_title">Nastavení je příliš rozsáhlé pro kopírování</string>
   <string name="morphe_settings_copy_too_large_message">"Vaše nastavení je pro některé klávesnice příliš rozsáhlé a část dat může být ztracena.
 
@@ -99,6 +102,20 @@ Pro uložení všech dat exportujte nastavení do souboru, nebo kopírujte bez t
   <string name="morphe_settings_copy_without_large">Kopírovat bez největších</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Nastavení bylo zkopírováno, s vynecháním: %s</string>
+  <string name="morphe_auto_export_title">Nastavení automatického exportu</string>
+  <string name="morphe_auto_export_summary_off">Vypnuto</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Ukládá do %s</string>
+  <string name="morphe_auto_export_change_folder">Změnit složku</string>
+  <string name="morphe_auto_export_turn_off">Vypnout</string>
+  <string name="morphe_auto_export_existing_title">Soubor s nastavením již existuje</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importovat nastavení z %s, nebo nahradit soubor aktuálním nastavením?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Soubor %s nelze importovat. Nahradit jej aktuálním nastavením?</string>
+  <string name="morphe_auto_export_import">Importovat</string>
+  <string name="morphe_auto_export_overwrite">Přepsat</string>
+  <string name="morphe_auto_export_write_failed">Nepodařilo se uložit soubor s nastavením</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Záplaty</string>
   <string name="morphe_settings_about_version">Verze</string>

@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">파일로 내보내기</string>
   <string name="morphe_settings_export_file_success">설정을 성공적으로 내보냈습니다</string>
   <string name="morphe_settings_export_file_failed">설정을 내보낼 수 없습니다</string>
+  <string name="morphe_settings_export_private_data_warning">"설정에 API 키, 쿠키 또는 계정 토큰과 같은 개인 데이터가 포함되어 있습니다.
+
+개인 데이터는 비밀번호와 같으므로 절대 공유해서는 안 됩니다"</string>
   <string name="morphe_settings_copy_too_large_title">복사하기에 설정이 너무 큽니다</string>
   <string name="morphe_settings_copy_too_large_message">"설정이 너무 커서 일부 키보드에서 복사할 수 없으며, 설정의 일부가 손실될 수 있습니다.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">가장 큰 항목 제외하고 복사</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">다음 항목을 제외하고 설정을 복사했습니다: %s</string>
+  <string name="morphe_auto_export_title">자동 내보내기 설정</string>
+  <string name="morphe_auto_export_summary_off">사용 안함</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s에 저장됩니다</string>
+  <string name="morphe_auto_export_change_folder">폴더 변경</string>
+  <string name="morphe_auto_export_turn_off">끄기</string>
+  <string name="morphe_auto_export_existing_title">설정 파일이 이미 존재합니다</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s의 설정을 가져오시겠습니까, 아니면 현재 설정으로 파일을 교체하시겠습니까?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s 파일을 가져올 수 없습니다. 현재 설정으로 교체하시겠습니까?</string>
+  <string name="morphe_auto_export_import">가져오기</string>
+  <string name="morphe_auto_export_overwrite">덮어쓰기</string>
+  <string name="morphe_auto_export_write_failed">설정 파일을 저장할 수 없습니다</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">패치</string>
   <string name="morphe_settings_about_version">버전</string>

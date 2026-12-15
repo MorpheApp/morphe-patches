@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Експортирај во датотека</string>
   <string name="morphe_settings_export_file_success">Поставките се извезени успешно</string>
   <string name="morphe_settings_export_file_failed">Извоз на поставките не успеа</string>
+  <string name="morphe_settings_export_private_data_warning">"Вашите поставки содржат приватни податоци како што се API клуч, колачиње или токен за сметка.
+
+Приватните податоци се како лозинка и никогаш не треба да се споделуваат"</string>
   <string name="morphe_settings_copy_too_large_title">Подесувањата се преголеми за копирање</string>
   <string name="morphe_settings_copy_too_large_message">"Вашите подесувања се преголеми за копирање на некои тастатури и дел од подесувањата може да се изгубат.
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">Копирај без најголемите</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Подесувањата се копирани, исклучувајќи ги: %s</string>
+  <string name="morphe_auto_export_title">Поставки за автоматски извоз</string>
+  <string name="morphe_auto_export_summary_off">Исклучено</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Зачувува во %s</string>
+  <string name="morphe_auto_export_change_folder">Промени ја папката</string>
+  <string name="morphe_auto_export_turn_off">Исклучи</string>
+  <string name="morphe_auto_export_existing_title">Веќе постои датотека со поставки</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Да ли да ги увезете поставките во %s или да ја замените датотеката со тековните поставки?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Датотеката %s не може да се увезе. Да ли да ја замените со тековните поставки?</string>
+  <string name="morphe_auto_export_import">Увези</string>
+  <string name="morphe_auto_export_overwrite">Презапиши</string>
+  <string name="morphe_auto_export_write_failed">Не успеа зачувувањето на датотеката со поставки</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Поправки</string>
   <string name="morphe_settings_about_version">Верзија</string>

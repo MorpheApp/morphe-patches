@@ -997,15 +997,22 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_fix_transcript_title">Транскриптти оңдоо</string>
   <string name="morphe_fix_transcript_summary">Транскрипттин жүктөлүшүнө тоскоол болгон алдын ала текшерүүнүн катасын оңдойт</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow кликбейт аталыштарын жана миниатюраларды такыраак жана аз сенсациялуу, коомчулук тарабынан түзүлгөн варианттар менен алмаштырат. Аталыштарды коомчулук жазып, добуш берет, ал эми миниатюралар видеодон алынган кадрлар болуп саналат
+  <string name="morphe_dearrow_about_summary">"DeArrow кликбейт аттуу аталыштарды жана миниатюраларды коомчулук тарабынан түзүлгөн, такыраак жана аз сенсациялуу варианттары менен алмаштырат. Аталыштар коомчулук тарабынан жазылат жана колдо Evet, ал эми миниатюралар видеодон алынган кадрлар болуп саналат
 
-Видеолор хэштелген видео ID'синин кыска префикси аркылуу суралат, ошондуктан сервер сиз так кайсы видеону көрүп жатканыңызды биле албайт. Эгерде видеонун DeArrow миниатюрасы жок болсо, түпкү же стоп-кадр көрсөтүлөт"</string>
+Эгерде видеодо DeArrow миниатюрасы жок болсо, оригиналдуусу же стоп-кадр көрсөтүлөт"</string>
   <string name="morphe_dearrow_account_connection_failure">Аккаунттун маалыматтары убактылуу жеткиликсиз</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Кичи-сүрөттөрдү көрүү үчүн бул жерди басыңыз</string>
   <string name="morphe_dearrow_account_thumbnails">Сиз &lt;b&gt;%s&lt;/b&gt; кичи-сүрөттү жөнөттүңүз</string>
   <string name="morphe_dearrow_account_titles_summary">Аталыштарды көрүү үчүн бул жерди басыңыз</string>
   <string name="morphe_dearrow_account_titles">Сиз &lt;b&gt;%s&lt;/b&gt; аталышты жөнөттүңүз</string>
   <string name="morphe_dearrow_account_username_change">Колдонуучу атын өзгөртүү үчүн бул жерди басыңыз. Колдонуучу аты SponsorBlock\'тогудай эле болот</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow колдонуусун анонимдүү кылуу</string>
+  <string name="morphe_dearrow_anonymize_summary">Суроо-талаптарга башка видеолор да кирет, ошондуктан DeArrow сервери сиз кайсы видеону көрүп жатканыңызды биле албайт. Аталыштар жана миниатюралар жайылуу убактысы жай болушу мүмкүн</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow алдыින් эле купуя. Ал аталыштарды жана миниатюраларды алуу үчүн көзөмөлдөөнү, кукилерди же аккаунттарды колдонбойт.
+
+Бул жөндөө күйгөндө, ар бир суроо-талап көптөгөн башка видеолорду да сурайт, ошондуктан суроо-талаптын өзү сиз кайсы видеону көрүп жатканыңызды ачыкка чыгарбайт.
+
+Ошондуктан ар бир жооп көбүрөөк маалыматты камтыйт, демек аталыштар жана миниатюралар жайылуу убактысы жай болушу мүмкүн."</string>
   <string name="morphe_dearrow_api_url_title">API чекити</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow миниатюраларынын кэш чекиттеринин URL дареги</string>
   <string name="morphe_dearrow_casual_mode_title">Casual режими</string>
@@ -2064,6 +2071,9 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_daily_video_limit_max_summary">Ленталарды жашырганга чейин күнүнө көрүүгө мүмкүн болгон уникалдуу видеолордун максималдуу саны. Түн ортосунда автоматтуу түрдө кайрылат</string>
   <string name="morphe_daily_video_limit_reached_message">Күнүмдүк видео лимити толду (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext логгинг</string>
+  <string name="morphe_debug_render_next_summary">RenderNext ар бир лейаут компоненти үчүн чийген көрүнүштөрдү, тексттерди жана сүрөттөрдү логго жазат. Бул Litho логгинг көрсөтпөгөн компоненттердин ички бөлүктөрүн табууга жардам берет</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Экранга чийилген тексттерди логго жазат, ага сиздин каналдын аты жана комментарийлери сыяктуу колдонуучунун маалыматтары кириши мүмкүн"</string>
   <string name="morphe_debug_save_push_notifications_title">Пуш-билдирүүлөрдү сактоо</string>
   <string name="morphe_debug_save_push_notifications_summary">Алынган пуш-билдирүүлөрдү тиркеменин маалыматтарындагы файлга сактайт. Файл билдирүүлөрдүн текстери жана каналдардын аттары сыяктуу купуя маалыматтарды камтышы мүмкүн</string>
   <string name="morphe_debug_saved_push_notifications_title">Сакталган пуш-билдирүүлөрдү экспорттоо</string>
@@ -2569,9 +2579,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">100 видео саатына %s</string>
   <string name="morphe_vot_enabled_summary">Видео ойноткучта үстүңкү баскычты көрсөтөт. Котормону күйгүзүү/өчүрүү үчүн басыңыз, тез жөндөөлөр үчүн басып туруңуз</string>
-  <string name="morphe_vot_export_api_key_warning">"Сиздин жөндөөлөрүңүздө OpenRouter API ачкычы бар.
-
-Сиздин API ачкычыңыз эч качан бөлүшүлбөшү керек. Ага мүмкүнчүлүгү бар адамга сиздин OpenRouter кредиттериңизди колдоно алат"</string>
   <string name="morphe_vot_http_error_title">Котормо жеткиликсиз</string>
   <string name="morphe_vot_http_error_message">"Котормо кызматы HTTP %s катасын кайтарды. Сиздин IP дарегиңизге 24 саатка чейин чектөө коюлган болушу мүмкүн.
 

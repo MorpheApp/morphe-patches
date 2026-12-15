@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Skjuler knappene for oppstemming og nedstemming</string>
   <string name="morphe_hide_post_vote_count_title">Skjul stemmeantall</string>
   <string name="morphe_hide_post_vote_count_summary">Skjuler poengsummen mellom oppstemming- og nedstemningsknappene på innlegg og kommentarer</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Deaktiver sveip for å slette varsler</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Forhindrer utilsiktet sletting ved sveiping til venstre. Varsler kan fortsatt slettes fra Mer-menyen</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Deaktiver sveiping i innleggsdetaljer</string>
   <string name="morphe_disable_post_detail_swipe_summary">Sveiping til siden i et innlegg åpner ikke lenger neste eller forrige innlegg</string>
@@ -596,6 +599,15 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette."</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Deaktiver auto-oppdatering av hjem-feed</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Når du returnerer til appen etter en stund, lastes ikke hjem-feeden lenger på nytt og flyttes til toppen. Dra for å oppdatere fungerer fortsatt</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Åpne chatter som bobler</string>
+  <string name="morphe_chat_bubbles_summary">Hold inne en chat i Innboks $\rightarrow$ Chatter og trykk på Åpne som boble for å holde den i et flytende vindu over andre apper. Første gangen velger du Alle samtaler kan boble på Android-siden som åpnes</string>
+  <string name="morphe_chat_bubbles_action">Åpne som boble</string>
+  <string name="morphe_chat_bubbles_allow">Velg Alle samtaler kan boble, og trykk deretter på Åpne som boble igjen</string>
+  <string name="morphe_chat_bubbles_notifications">Slå på Reddit-varsler for å bruke chatbobler</string>
+  <string name="morphe_chat_bubbles_failed">Kunne ikke åpne denne chatten som en boble</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-chat</string>
+  <string name="morphe_chat_bubbles_channel">Chatbobler</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Husk sammenbrettede kommentarer</string>
   <string name="morphe_remember_collapsed_comments_summary">Kommentarer du bretter sammen, forblir sammenbrettet når du åpner innlegget på nytt</string>
@@ -696,9 +708,11 @@ For å bruke en eldre versjon må du &lt;b&gt;avinstallere&lt;/b&gt; Reddit og d
   <string name="morphe_media_section_downloads_title">Nedlastinger</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Import/eksport, språk, lenker, deling, personvern og feilsøking</string>
+  <string name="morphe_misc_section_inbox_title">Innboks</string>
   <string name="morphe_misc_section_links_title">Lenker</string>
   <string name="morphe_misc_section_privacy_title">Personvern</string>
   <string name="morphe_misc_section_sharing_title">Deling</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigasjon</string>
   <string name="morphe_navigation_screen_summary">Navigasjonsfelt, topplinje og sidefelt</string>
   <string name="morphe_navigation_bar_category_behavior">Atferd</string>

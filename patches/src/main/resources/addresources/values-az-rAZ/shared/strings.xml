@@ -92,6 +92,9 @@ Yeni dilləri tərcümə etmək və ya mövcud tərcümələri təkmilləşdirm�
   <string name="morphe_settings_export_file">Fayla köçür</string>
   <string name="morphe_settings_export_file_success">Tənzimləmələr uğurla köçürüldü</string>
   <string name="morphe_settings_export_file_failed">Tənzimləmələri köçürmək olmadı</string>
+  <string name="morphe_settings_export_private_data_warning">"Tənzimləmələriniz API açarı, kuki və ya hesab tokeni kimi şəxsi məlumatlar ehtiva edir.
+
+Şəxsi məlumatlar parol kimidir və bu heç vaxt paylaşılmamalıdır"</string>
   <string name="morphe_settings_copy_too_large_title">Ayarlar kopyalamaq üçün çox böyükdür</string>
   <string name="morphe_settings_copy_too_large_message">"Ayarlarınız bəzi klaviaturaların kopyalaması üçün çox böyükdür və ayarların bir hissəsi itə bilər.
 
@@ -99,6 +102,20 @@ Hamısını saxlamaq üçün ayarları fayla ixrac edin və ya ən böyük ayarl
   <string name="morphe_settings_copy_without_large">Ən böyüklər olmadan kopyala</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Ayarlar kopyalandı, bunlar istisna olmaqla: %s</string>
+  <string name="morphe_auto_export_title">Avtomatik ixrac tənzimləmələri</string>
+  <string name="morphe_auto_export_summary_off">Qapalı</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s ünvanına saxlayır</string>
+  <string name="morphe_auto_export_change_folder">Qovluğu dəyişdir</string>
+  <string name="morphe_auto_export_turn_off">Qapat</string>
+  <string name="morphe_auto_export_existing_title">Tənzimləmələr faylı artıq mövcuddur</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s daxilindəki tənzimləmələri idxal edək, yoxsa faylı cari tənzimləmələrlə əvəz edək?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s faylı idxal edilə bilmir. Onu cari tənzimləmələrlə əvəz etmək istəyirsiniz?</string>
+  <string name="morphe_auto_export_import">İdxal et</string>
+  <string name="morphe_auto_export_overwrite">Üstünə yaz</string>
+  <string name="morphe_auto_export_write_failed">Tənzimləmələr faylı saxlanıla bilmədi</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Yamaqlar</string>
   <string name="morphe_settings_about_version">Versiya</string>

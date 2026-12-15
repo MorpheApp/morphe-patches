@@ -999,13 +999,20 @@ Transkripts jābūt pieejamam. SRT un WebVTT izmanto pieejamos laika zīmju inte
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow aizstāj klikšķu vilinošus nosaukumus un miniatūras ar kopienas izveidotiem, kas ir precīzāki un mazāk sensacionāli. Nosaukumus raksta un par tiem balso kopiena, bet miniatūras ir kadri, kas uzņemti no video
 
-Video tiek pieprasīti, izmantojot īsu hašēta video ID prefiksu, tādēļ serveris nevar precīzi noteikt, kuru video jūs skatāties. Ja video nav DeArrow miniatūras, tiek rādīta oriģinālā vai fiksēta kadra kopija"</string>
+Ja video nav DeArrow miniatūras, tiek rādīta oriģinālā vai fiksēta kadra kopija"</string>
   <string name="morphe_dearrow_account_connection_failure">Konta informācija pagaidām nav pieejama</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Pieskarieties šeit, lai aplūkotu savas miniaturas</string>
   <string name="morphe_dearrow_account_thumbnails">Jūs iesendāvāt &lt;b&gt;%s&lt;/b&gt; miniaturas</string>
   <string name="morphe_dearrow_account_titles_summary">Pieskarieties šeit, lai aplūkotu savus nosaukumus</string>
   <string name="morphe_dearrow_account_titles">Jūs esat iesniegusi &lt;b&gt;%s&lt;/b&gt; nosaukumus</string>
   <string name="morphe_dearrow_account_username_change">Pieskarieties šeit, lai mainītu lietotājvārdu. Lietotājvārds ir tas pats, kas SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonimizēt DeArrow lietošanu</string>
+  <string name="morphe_dearrow_anonymize_summary">Pieprasījumi ietver arī citas video, tāpēc DeArrow serveris nevarat zināt, kuru video jūs skatāties. Virsraksti un miniaturētie attēli var ielādēties lēnāk</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow jau ir privāts. Tas neizmanto izsekošanu, failus vai kontus, lai iegūtu virsrakstus un miniaturētos attēlus.
+
+Ieslēdzot šo iestatījumu, katrā pieprasījumā tiek pieprasīti arī daudzi citi video, tāpēc pats pieprasījums neatklāj, kuru video jūs skatāties.
+
+Katrā atbildē tad ir vairāk datu, tāpēc virsraksti un miniaturētie attēli var ielādēties lēnāk."</string>
   <string name="morphe_dearrow_api_url_title">API gala punkts</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow miniatūru kešatmiņas galapunkta URL adrese</string>
   <string name="morphe_dearrow_casual_mode_title">Neformālais režīms</string>
@@ -2068,6 +2075,9 @@ Saraksts tiek lejupielādēts no GitHub, un video tiek filtrēti jūsu ierīcē"
   <string name="morphe_daily_video_limit_max_summary">Maksimālais unikālu video skaits, ko drīkst skatīt dienā, pirms tiek slēpts feeds. Automātiski atsakātīs pusnaktī</string>
   <string name="morphe_daily_video_limit_reached_message">Sniegts dienas video limits (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext žurnālveikšana</string>
+  <string name="morphe_debug_render_next_summary">Reģistrē skatījumus, tekstus un attēlus, kurus RenderNext zīmē katram izkārtojuma komponentam. Tas var palīdzēt atrast komponentu iekšējās daļas, kuras Litho žurnālveikšana neparāda</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Reģistrē ekrānā zīmētos tekstus, kas var ietvert lietotāja datus, piemēram, jūsu kanāla nosaukumu un komentārus"</string>
   <string name="morphe_debug_save_push_notifications_title">Saglabāt push paziņojumus</string>
   <string name="morphe_debug_save_push_notifications_summary">Saglabā saņemtos push paziņojumus failā lietotnes datijos. Fajls var saturēt privātu informāciju, piemēram, paziņojumu tekstu un kanālu nosērumus</string>
   <string name="morphe_debug_saved_push_notifications_title">Eksportēt saglabātos push paziņojumus</string>
@@ -2573,9 +2583,6 @@ Automātiskā reģistrācija pārtraucas incognito režīmā, ja konta identitā
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s par 100 video stundām</string>
   <string name="morphe_vot_enabled_summary">Rāda pārklājuma pogu video spēlētājā. Pieskarieties, lai pārslēgtu tulkojumu, vai nospiediet un aizturiet, lai piekļūtu ātrajām iestatījumiem</string>
-  <string name="morphe_vot_export_api_key_warning">"Jūsu iestatījumos ir OpenRouter API atslēga.
-
-Jūsu API atslēgu nekad nedrīkst kopīgot. Ikviens, kam ir piekļuve tai, var izmantot jūsu OpenRouter kredītus"</string>
   <string name="morphe_vot_http_error_title">Tulkojums nav pieejams</string>
   <string name="morphe_vot_http_error_message">"Tulkošanas pakalpojums atgrieza HTTP kļūdu %s. Jūsu IP adrese, visticamāk, ir ierobežota līdz pat 24 stundām.
 

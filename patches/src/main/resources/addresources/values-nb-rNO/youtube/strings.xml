@@ -997,15 +997,22 @@ En transkripsjon må være tilgjengelig. SRT og WebVTT bruker tilgjengelige tids
   <string name="morphe_fix_transcript_title">Fiks transkripsjon</string>
   <string name="morphe_fix_transcript_summary">Løser en forhåndsvilkårsjekkfeil som kan hindre transkripsjonen i å lastes inn</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow erstatter clickbait-titler og miniatyrbilder med kollektivt skapte som er mer nøyaktige og mindre sensasjonelle. Titler skrives og stemmes på av fellesskapet, og miniatyrbilder er bilder tatt fra videoen
+  <string name="morphe_dearrow_about_summary">"DeArrow erstatter clickbait-titler og miniatyrbilder med folkemengde-baserte alternativer som er mer nøyaktige og mindre sensasjonelle. Titler skrives og stemmes på av fellesskapet, og miniatyrbilder er rammer hentet fra videoen
 
-Videoer blir forespurt med et kort prefiks av den hashet video-ID-en, så serveren kan ikke vite nøyaktig hvilken video du ser på. Hvis en video ikke har DeArrow-miniatyrbilde, vises originalen eller et stillbilde"</string>
+Hvis en video ikke har et DeArrow-miniatyrbilde, vises originalen eller et stillbilde"</string>
   <string name="morphe_dearrow_account_connection_failure">Kontoopplysninger er midlertidig utilgjengelige</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Trykk her for å se miniatyrbildene dine</string>
   <string name="morphe_dearrow_account_thumbnails">Du har sendt inn &lt;b&gt;%s&lt;/b&gt; miniatyrbilder</string>
   <string name="morphe_dearrow_account_titles_summary">Trykk her for å se titlene dine</string>
   <string name="morphe_dearrow_account_titles">Du har sendt inn &lt;b&gt;%s&lt;/b&gt; titler</string>
   <string name="morphe_dearrow_account_username_change">Trykk her for å endre brukernavnet ditt. Brukernavnet er det samme som på SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonymiser bruk av DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Forespørsler inkluderer andre videoer, slik at DeArrow-serveren ikke kan vite hvilken video du ser på. Titler og miniatyrbilder kan bruke lengre tid på å lastes</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow er allerede privat. Den bruker ikke sporing, informasjonskapsler eller kontoer for å hente titler og miniatyrbilder.
+
+Med denne innstillingen på, ber hver forespørsel også om mange andre videoer, slik at forespørselen i seg selv ikke avslører hvilken video du ser på.
+
+Hver respons inneholder da mer data, så titler og miniatyrbilder kan lastes saktere."</string>
   <string name="morphe_dearrow_api_url_title">API-endepunkt</string>
   <string name="morphe_dearrow_api_url_summary">URL-en til DeArrow-hurtigkache-endepunktet</string>
   <string name="morphe_dearrow_casual_mode_title">Uformell modus</string>
@@ -2068,6 +2075,9 @@ Listen lastes ned fra GitHub og videoer filtreres på enheten din"</string>
   <string name="morphe_daily_video_limit_max_summary">Maksimalt antall unike videoer som kan sees per dag før feeds skjules. Nullstilles automatisk ved midnatt</string>
   <string name="morphe_daily_video_limit_reached_message">Daglig videogrense nådd (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext-logging</string>
+  <string name="morphe_debug_render_next_summary">Logger for visninger, tekster og bilder som RenderNext tegner for hver layoutkomponent. Dette kan bidra til å finne de indre delene av komponenter som Litho-logging ikke viser</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Logger tekster som tegnes på skjermen, noe som kan inkludere brukerdata som kanalnavnet ditt og kommentarer"</string>
   <string name="morphe_debug_save_push_notifications_title">Lagre push-varslinger</string>
   <string name="morphe_debug_save_push_notifications_summary">Lagrer mottatte push-varslinger til en fil i app-dataene. Filen kan inneholde privat informasjon, som varslingstekster og kanalnavn</string>
   <string name="morphe_debug_saved_push_notifications_title">Eksporter lagrede push-varslinger</string>
@@ -2573,9 +2583,6 @@ Automatisk opptak stopper i inkognito-modus når kontoidentiteten er utilgjengel
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s per 100 videotimer</string>
   <string name="morphe_vot_enabled_summary">Viser en overlay-knapp i videospilleren. Trykk for å slå oversettelse av/på, trykk og hold for hurtiginnstillinger</string>
-  <string name="morphe_vot_export_api_key_warning">"Innstillingene dine inneholder en OpenRouter API-nøkkel.
-
-API-nøkkelen din bør aldri deles. Alle med tilgang til den kan bruke OpenRouter-kredittene dine"</string>
   <string name="morphe_vot_http_error_title">Oversettelse ikke tilgjengelig</string>
   <string name="morphe_vot_http_error_message">"Oversettelsestjenesten returnerte HTTP-feil %s. Din IP-adresse er sannsynligvis begrenset i opptil 24 timer.
 

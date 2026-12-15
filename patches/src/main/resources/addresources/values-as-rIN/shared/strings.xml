@@ -92,6 +92,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ফাইললৈ এক্সপোর্ট কৰক</string>
   <string name="morphe_settings_export_file_success">ছেটিংছবোৰ সফলতাৰে এক্সপোর্ট কৰা হৈছে</string>
   <string name="morphe_settings_export_file_failed">ছেটিংছ এক্সপোর্ট কৰাত ব্যৰ্থ হৈছে</string>
+  <string name="morphe_settings_export_private_data_warning">"আপোনাৰ ছেটিংছত API key, cookie, বা account token-ৰ দৰে ব্যক্তিগত তথ্য আছে।
+
+ব্যক্তিগত তথ্য এটা পাছৱৰ্ডৰ দৰে, আৰু ই কেতিয়াও শ্বেয়াৰ কৰিব নালাগে"</string>
   <string name="morphe_settings_copy_too_large_title">কপি কৰিবলৈ ছেটিঙসমূহ অতি ডাঙৰ</string>
   <string name="morphe_settings_copy_too_large_message">"কিছুমান কীবৰ্ডৰ বাবে আপোনাৰ ছেটিঙসমূহ অতি ডাঙৰ, আৰু ছেটিঙৰ কিছু অংশ হেৰাই যাব পাৰে।
 
@@ -99,6 +102,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">আটাইতকৈ ডাঙৰবোৰ বাদ দি কপি কৰক</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ছেটিঙসমূহ কপি কৰা হ’ল, বাদ দিয়া হ’ল: %s</string>
+  <string name="morphe_auto_export_title">অটো-এক্সপোর্ট ছেটিংছ</string>
+  <string name="morphe_auto_export_summary_off">বন্ধ</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s ত সংৰক্ষণ কৰা হয়</string>
+  <string name="morphe_auto_export_change_folder">ফোল্ডাৰ সলনি কৰক</string>
+  <string name="morphe_auto_export_turn_off">বন্ধ কৰক</string>
+  <string name="morphe_auto_export_existing_title">এটা ছেটিংছ ফাইল ইতিমধ্যে আছে</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s ত থকা ছেটিংছসমূহ ইমপৰ্ট কৰিবনে, নে ফাইলটো বৰ্তমানৰ ছেটিংছেৰে সলনি কৰিবনে?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s ফাইলটো ইমপৰ্ট কৰিব পৰা নাই। ইয়াক বৰ্তমানৰ ছেটিংছেৰে সলনি কৰিবনে?</string>
+  <string name="morphe_auto_export_import">ইমপৰ্ট</string>
+  <string name="morphe_auto_export_overwrite">অভাৰৰাইট</string>
+  <string name="morphe_auto_export_write_failed">ছেটিংছ ফাইলটো সংৰক্ষণ কৰিব পৰা নগ’ল</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">পেচসমূহ</string>
   <string name="morphe_settings_about_version">সংস্কৰণ</string>

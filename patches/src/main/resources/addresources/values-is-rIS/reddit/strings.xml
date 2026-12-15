@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Felur hnappana fyrir já- og nei-atkvæði</string>
   <string name="morphe_hide_post_vote_count_title">Fela fjölda atkvæða</string>
   <string name="morphe_hide_post_vote_count_summary">Felur stigin á milli upp- og niðurátkvæðahnappa færslna og athugasemda</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Óvirkja stríka til að eyða tilkynningum</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Kemur í veg fyrir óviljuga eyðingu þegar stríkað er til vinstra. Tilkynningum má samt eyða úr \"Meira\" valkostnum</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Óvirkja glíðun í smáatriðum færsluna</string>
   <string name="morphe_disable_post_detail_swipe_summary">Glíðun til hliðna í færslu opnar ekki lengur næstu eða fyrri færslu</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Slökkva á sjálfvirkri endurnýjun heimastraums</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Þegar verið er að snúa aftur í appið eftirn lítið bil endurnýist heimastraumurinn ekki sjálfvirkt né færist hann upp í toppinn. Að draga til endurnýjunar virkar samt</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Opna spjall sem blöð</string>
+  <string name="morphe_chat_bubbles_summary">Ýttu holdandi á spjall í Innkoma → Spjall og smelltu við Opna sem blöð til að halda því í flotandi glugga yfir öðrum forritum. Veldu Äll spjall mættu vera bløð í fyrsta skiptinu á Android-síðunni sem opnast</string>
+  <string name="morphe_chat_bubbles_action">Opna sem blöð</string>
+  <string name="morphe_chat_bubbles_allow">Veldu Äll spjall mættu vera bløð og smelltu svo við Opna sem blöð aftur</string>
+  <string name="morphe_chat_bubbles_notifications">Kveiktu á tilkynningum Reddit til æø áí spjallbløðum</string>
+  <string name="morphe_chat_bubbles_failed">Gat ekki opnað þennan spjall sem bólgu</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-spjall</string>
+  <string name="morphe_chat_bubbles_channel">Spjallbólgur</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Muna samandregnar athugasemdir</string>
   <string name="morphe_remember_collapsed_comments_summary">Athugasemdir sem þú dregur saman haldast samandregnar þegar þú opnar færsluna aftur</string>
@@ -696,9 +708,11 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_media_section_downloads_title">Niðurhal</string>
   <string name="morphe_media_section_video_title">Myndband</string>
   <string name="morphe_misc_screen_summary">Innflutningur/útflutningur, tungumál, tenglar, deiling, persónuvernd og villugreining</string>
+  <string name="morphe_misc_section_inbox_title">Pósthólf</string>
   <string name="morphe_misc_section_links_title">Tenglar</string>
   <string name="morphe_misc_section_privacy_title">Persónuvernd</string>
   <string name="morphe_misc_section_sharing_title">Deiling</string>
+  <string name="morphe_misc_section_chat_title">Spjall</string>
   <string name="morphe_navigation_screen_title">Leiðsögn</string>
   <string name="morphe_navigation_screen_summary">Leiðsögustika, efsta stika og hliðarslíða</string>
   <string name="morphe_navigation_bar_category_behavior">Hegðun</string>

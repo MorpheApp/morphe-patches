@@ -997,15 +997,22 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_fix_transcript_title">ट्रांसक्रिप्ट को ठीक करें</string>
   <string name="morphe_fix_transcript_summary">एक पूर्व शर्त जांच विफलता को हल करता है जो ट्रांसक्रिप्ट को लोड होने से रोक सकता है</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow क्लिकबेट शीर्षकों और थंबनेल को क्राउडसोर्स किए गए शीर्षकों और थंबनेल से बदल देता है जो अधिक सटीक और कम सनसनीखेज होते हैं। शीर्षक समुदाय द्वारा लिखे और वोट किए जाते हैं, और थंबनेल वीडियो से लिए गए फ्रेम होते हैं
+  <string name="morphe_dearrow_about_summary">"DeArrow क्लिकबेट टाइटल और थंबनेल को क्राउडसोर्स्ड विकल्पों से बदल देता है जो अधिक सटीक और कम सनसनीखेज होते हैं। टाइटल समुदाय द्वारा लिखे और वोट किए जाते हैं, और थंबनेल वीडियो से लिए गए फ्रेम होते हैं
 
-वीडियो हैश किए गए वीडियो आईडी के छोटे उपसर्ग द्वारा अनुरोध किए जाते हैं, इसलिए सर्वर यह नहीं बता सकता कि आप कौन सा वीडियो देख रहे हैं। यदि किसी वीडियो में DeArrow थंबनेल नहीं है, तो मूल या स्थिर कैप्चर दिखाया जाता है"</string>
+यदि किसी वीडियो का DeArrow थंबनेल नहीं है, तो मूल या स्टिल कैप्चर दिखाया जाता है"</string>
   <string name="morphe_dearrow_account_connection_failure">अकाउंट का विवरण अस्थायी रूप से उपलब्ध नहीं है</string>
   <string name="morphe_dearrow_account_thumbnails_summary">अपने थंबनेल देखने के लिए यहां टैप करें</string>
   <string name="morphe_dearrow_account_thumbnails">आपने &lt;b&gt;%s&lt;/b&gt; थंबनेल सबमिट किए हैं</string>
   <string name="morphe_dearrow_account_titles_summary">अपने शीर्षक देखने के लिए यहां टैप करें</string>
   <string name="morphe_dearrow_account_titles">आपने &lt;b&gt;%s&lt;/b&gt; शीर्षक सबमिट किए हैं</string>
   <string name="morphe_dearrow_account_username_change">अपना यूजरनेम बदलने के लिए यहां टैप करें। यूजरनेम SponsorBlock की तरह ही है</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow उपयोग को गुमनाम करें</string>
+  <string name="morphe_dearrow_anonymize_summary">अनुरोधों में अन्य वीडियो भी शामिल होते हैं, इसलिए DeArrow सर्वर यह नहीं बता सकता कि आप कौन सा वीडियो देख रहे हैं। टाइटल और थंबनेल लोड होने में अधिक समय लग सकता है</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow पहले से ही प्राइवेट है। यह टाइटल और थंबनेल प्राप्त करने के लिए ट्रैकिंग, कुकीज़ या अकाउंट का उपयोग नहीं करता है।
+
+इस सेटिंग को चालू करने पर, प्रत्येक अनुरोध कई अन्य वीडियो के लिए भी पूछता है, जिससे अनुरोध स्वयं यह प्रकट नहीं करता कि आप कौन सा वीडियो देख रहे हैं।
+
+प्रत्येक प्रतिक्रिया में अधिक डेटा होता है, इसलिए टाइटल और थंबनेल लोड होने में अधिक समय लग सकता है।"</string>
   <string name="morphe_dearrow_api_url_title">API एंडपॉइंट</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow थंबनेल कैश एंडपॉइंट का URL</string>
   <string name="morphe_dearrow_casual_mode_title">कैज़ुअल मोड</string>
@@ -2068,6 +2075,9 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_daily_video_limit_max_summary">फ़ीड छिपाने से पहले प्रतिदिन देखे जाने वाले अद्वितीय वीडियो की अधिकतम संख्या। यह आधी रात को अपने आप रीसेट हो जाता है</string>
   <string name="morphe_daily_video_limit_reached_message">दैनिक वीडियो सीमा पूरी हो गई (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext लॉगिंग</string>
+  <string name="morphe_debug_render_next_summary">उन व्यूज़, टेक्स्ट और इमेज को लॉग करता है जिन्हें RenderNext प्रत्येक लेआउट कंपोनेंट के लिए ड्रा करता है। यह कंपोनेंट्स के उन आंतरिक हिस्सों को खोजने में मदद कर सकता है जिन्हें Litho लॉगिंग नहीं दिखाता है</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"स्क्रीन पर ड्रा किए गए टेक्स्ट को लॉग करता है, जिसमें आपके चैनल का नाम और कमेंट्स जैसे यूज़र डेटा शामिल हो सकते हैं"</string>
   <string name="morphe_debug_save_push_notifications_title">पुश नोटिफ़िकेशन सेव करें</string>
   <string name="morphe_debug_save_push_notifications_summary">प्राप्त पुश नोटिफ़िकेशन को ऐप डेटा की एक फ़ाइल में सेव करता है। फ़ाइल में निजी जानकारी हो सकती है, जैसे नोटिफ़िकेशन टेक्स्ट और चैनल के नाम</string>
   <string name="morphe_debug_saved_push_notifications_title">सेव किए गए पुश नोटिफ़िकेशन एक्सपोर्ट करें</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">प्रति 100 वीडियो घंटे %s</string>
   <string name="morphe_vot_enabled_summary">वीडियो प्लेयर में एक ओवरले बटन दिखाता है। अनुवाद टॉगल करने के लिए टैप करें, त्वरित सेटिंग्स के लिए टैप करके रखें</string>
-  <string name="morphe_vot_export_api_key_warning">"आपकी सेटिंग्स में एक OpenRouter API कुंजी शामिल है।
-
-आपकी API कुंजी कभी भी साझा नहीं की जानी चाहिए। जो भी व्यक्ति इसके पास पहुंच रखता है, वह आपके OpenRouter क्रेडिट का उपयोग कर सकता है"</string>
   <string name="morphe_vot_http_error_title">अनुवाद उपलब्ध नहीं है</string>
   <string name="morphe_vot_http_error_message">"अनुवाद सेवा ने HTTP त्रुटि %s लौटाई है। आपके IP पते को संभवतः 24 घंटे तक के लिए दर-सीमित किया गया है।
 

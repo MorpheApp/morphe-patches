@@ -995,15 +995,22 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_fix_transcript_title">修正轉錄稿</string>
   <string name="morphe_fix_transcript_summary">解決可能阻止載入字幕的預先檢查失敗問題</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow 以更準確且不那麼誇大的社群提交內容取代點擊誘餌標題和縮圖。標題由社群撰寫和投票，縮圖則取自影片的畫面
+  <string name="morphe_dearrow_about_summary">"DeArrow 將標題黨的標題和縮圖替換為更準確且較不煽動的群眾外包內容。標題由社群撰寫並投票決定，而縮圖則是從影片中擷取的畫面
 
-影片是透過雜湊影片 ID 的短前綴來請求，因此伺服器無法確切知道您正在查看哪部影片。如果影片沒有 DeArrow 縮圖，則會顯示原始影片或靜態擷取畫面"</string>
+如果影片沒有 DeArrow 縮圖，則顯示原圖或靜止畫面擷圖"</string>
   <string name="morphe_dearrow_account_connection_failure">帳戶詳細資訊暫時無法使用</string>
   <string name="morphe_dearrow_account_thumbnails_summary">輕觸這裡查看你的縮圖</string>
   <string name="morphe_dearrow_account_thumbnails">你已提交 &lt;b&gt;%s&lt;/b&gt; 個縮圖</string>
   <string name="morphe_dearrow_account_titles_summary">輕觸這裡查看你的標題</string>
   <string name="morphe_dearrow_account_titles">你已提交 &lt;b&gt;%s&lt;/b&gt; 個標題</string>
   <string name="morphe_dearrow_account_username_change">點擊此處以更改您的使用者名稱。使用者名稱與 SponsorBlock 上的相同</string>
+  <string name="morphe_dearrow_anonymize_title">匿名化 DeArrow 使用情況</string>
+  <string name="morphe_dearrow_anonymize_summary">請求包含其他影片，因此 DeArrow 伺服器無法得知您正在觀看哪部影片。標題和縮圖的載入速度可能會較慢</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow 本身就是私密的。它不使用追蹤、Cookie 或帳戶來獲取標題和縮圖。
+
+開啟此設定後，每次請求還會要求獲取許多其他影片的資訊，因此請求本身不會洩漏您正在觀看哪部影片。
+
+由於每次回應包含更多數據，因此標題和縮圖的載入速度可能會較慢。"</string>
   <string name="morphe_dearrow_api_url_title">API 端點</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow 縮圖快取端點的 URL</string>
   <string name="morphe_dearrow_casual_mode_title">休閒模式</string>
@@ -2066,6 +2073,9 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_daily_video_limit_max_summary">在隱藏動態饋送前，每天可觀看的最多不重複影片數量。將於午夜自動重置</string>
   <string name="morphe_daily_video_limit_reached_message">已達到每日影片限制 (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext 記錄</string>
+  <string name="morphe_debug_render_next_summary">記錄 RenderNext 為每個佈局元件繪製的視圖、文本和圖像。這有助於找到 Litho 記錄未顯示的元件內部零件</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"記錄螢幕上繪製的文本，其中可能包含您的頻道名稱和評論等使用者數據"</string>
   <string name="morphe_debug_save_push_notifications_title">儲存推播通知</string>
   <string name="morphe_debug_save_push_notifications_summary">將接收到的推播通知儲存至應用程式資料中的檔案。該檔案可能包含私密資訊，例如通知文字和頻道名稱</string>
   <string name="morphe_debug_saved_push_notifications_title">匯出已儲存的推播通知</string>
@@ -2570,9 +2580,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">每 100 小時影片 %s 元</string>
   <string name="morphe_vot_enabled_summary">在影片播放器中顯示疊加按鈕。輕觸可切換翻譯，長按可開啟快速設定。</string>
-  <string name="morphe_vot_export_api_key_warning">"您的設定包含 OpenRouter API 金鑰。
-
-您的 API 金鑰不應與他人分享。具有存取權的人可以使用您的 OpenRouter 額度"</string>
   <string name="morphe_vot_http_error_title">翻譯不可用</string>
   <string name="morphe_vot_http_error_message">"翻譯服務傳回 HTTP 錯誤 %s。您的 IP 位址可能已被限制速率，長達 24 小時。
 

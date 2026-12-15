@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Oculta os botóns de Voto positivo e Voto negativo</string>
   <string name="morphe_hide_post_vote_count_title">Ocultar o reconto de votos</string>
   <string name="morphe_hide_post_vote_count_summary">Oculta a puntuación entre os botóns de Voto a favor e Voto en contra das publicacións e comentarios</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Desactivar deslizamento para borrar notificacións</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Evita a eliminación accidental ao deslizar cara á esquerda. As notificacións aínda poden borrarse desde o menú Máis</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Desactivar o deslizamento nos detalles da publicación</string>
   <string name="morphe_disable_post_detail_swipe_summary">Deslizar lateralmente nunha publicación xa non abre a seguinte nin a anterior</string>
@@ -596,6 +599,15 @@ Isto non se pode desactivar na aplicación. Só borrar os datos da aplicación o
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Desactivar a actualización automática do feed de inicio</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Ao volver á aplicación despois dun tempo, xa non se recarga o feed de inicio nin se move ao inicio. A función de deslizar para actualizar segue funcionando</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Abrir chats como burbullas</string>
+  <string name="morphe_chat_bubbles_summary">Mantén premido un chat en Bandexa de entrada → Chats e toca en Abrir como burbulla para mantelo nunha ventá flotante sobre outras aplicacións. A primeira vez, escolle Todas as conversacións poden ser burbullas na páxina de Android que se abra</string>
+  <string name="morphe_chat_bubbles_action">Abrir como burbulla</string>
+  <string name="morphe_chat_bubbles_allow">Escolle Todas as conversacións poden ser burbullas e logo toca de novo en Abrir como burbulla</string>
+  <string name="morphe_chat_bubbles_notifications">Activa as notificacións de Reddit para usar as burbullas de chat</string>
+  <string name="morphe_chat_bubbles_failed">Non foi posible abrir este chat como burbulla</string>
+  <string name="morphe_chat_bubbles_conversation_title">Chat de Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Burbullas de chat</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Lembrar comentarios colapsados</string>
   <string name="morphe_remember_collapsed_comments_summary">Os comentarios que colapsas permanecen colapsados cando reabres a publicación</string>
@@ -696,9 +708,11 @@ Para usar unha versión máis antiga, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddi
   <string name="morphe_media_section_downloads_title">Descargas</string>
   <string name="morphe_media_section_video_title">Vídeo</string>
   <string name="morphe_misc_screen_summary">Importación/exportación, idioma, ligazóns, compartir, privacidade e depuración</string>
+  <string name="morphe_misc_section_inbox_title">Bandexa de entrada</string>
   <string name="morphe_misc_section_links_title">Ligazóns</string>
   <string name="morphe_misc_section_privacy_title">Privacidade</string>
   <string name="morphe_misc_section_sharing_title">Compartir</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navegación</string>
   <string name="morphe_navigation_screen_summary">Barra de navegación, barra superior e barra lateral</string>
   <string name="morphe_navigation_bar_category_behavior">Comportamento</string>

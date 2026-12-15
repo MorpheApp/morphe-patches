@@ -999,13 +999,20 @@ Transkript peab olema saadaval. SRT ja WebVTT kasutavad selle olemasolevaid ajat
   <!-- layout.dearrow.deArrowPatch -->
   <string name="morphe_dearrow_about_summary">"DeArrow asendab klikipeibutuslikud pealkirjad ja pisipildid täpsemate ja vähem sensatsiooniliste kogukonna loodud versioonidega. Pealkirjad kirjutab kogukond ning nende üle hääletatakse. Pisipildid on videost võetud kaadrid
 
-Videoid küsitakse räsitud video ID lühikese prefiksi abil, et server ei saaks täpselt teada, millist videot sa vaatad. Kui videol ei ole DeArrow pisipilti, kuvatakse originaalpilt või videost võetud kaader"</string>
+Kui videol ei ole DeArrow pisipilti, kuvatakse originaalpilt või videost võetud kaader"</string>
   <string name="morphe_dearrow_account_connection_failure">Kontoandmed ei ole hetkel saadaval</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Puudutage siia, et näha oma miniatuure</string>
   <string name="morphe_dearrow_account_thumbnails">Oled esitanud &lt;b&gt;%s&lt;/b&gt; väiculepildi</string>
   <string name="morphe_dearrow_account_titles_summary">Puuduta siia, et vaadata oma pealkirju</string>
   <string name="morphe_dearrow_account_titles">Oled esitanud &lt;b&gt;%s&lt;/b&gt; pealkirja</string>
   <string name="morphe_dearrow_account_username_change">Kasutajanime muutmiseks puuduta siia. Kasutajanimi on sama mis SponsorBlockis</string>
+  <string name="morphe_dearrow_anonymize_title">Anonimiseeri DeArrow kasutamine</string>
+  <string name="morphe_dearrow_anonymize_summary">Päringud sisaldavad ka teisi videoid, mistõttu ei saa DeArrow server teada, millist videot vaadate. Pealkirjad ja pisi-pildid võivad laadida aeglasemalt</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow on juba privaatne. Pealkirjade ja pisi-piltide kuvamiseks ei kasutata jälitamist, küpsiseid ega kontosid.
+
+Selle seadega on aktiveerituna iga päring küsib ka paljude teiste videode kohta, nii et päring ise ei paljasta, millist videot vaadate.
+
+Iga vastus sisaldab siis rohkem andmeid, mistõttu võivad pealkirjad ja pisi-pildid laadida aeglasemalt."</string>
   <string name="morphe_dearrow_api_url_title">API lõpppunkt</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow\'i pisipiltide vahemälu lõpppunkti URL</string>
   <string name="morphe_dearrow_casual_mode_title">Vaba režiim</string>
@@ -2068,6 +2075,9 @@ Nimekiri allalaaditakse GitHubist ja videod filtreeritakse teie seadmel"</string
   <string name="morphe_daily_video_limit_max_summary">Maksimaalne unikaalsete videote vaatamise arv päevas enne voogude peitmist. Läbeneb automaatselt südaööl</string>
   <string name="morphe_daily_video_limit_reached_message">Päevane videoliimitus on saavutatud (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNexti logimine</string>
+  <string name="morphe_debug_render_next_summary">Logib vaateid, tekste ja pilte, mida RenderNext joonistab iga paigutuse komponendi jaoks. See võib aidata leida komponentide siseosia, mida Litho logimine ei näita</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Logib ekraanile joonistatud tekste, mis võivad sisaldada kasutajandmeid, nagu teie kanali nimi ja kommentaarid"</string>
   <string name="morphe_debug_save_push_notifications_title">Salvesta push-teavitusi</string>
   <string name="morphe_debug_save_push_notifications_summary">Salvestab vastuvõetud push-teavitused rakenduse andmetesse faili. Fail võib sisaldada privaatset infot, näiteks teavituste tekste ja kanalite nimesid</string>
   <string name="morphe_debug_saved_push_notifications_title">Eksporteeri salvestatud push-teavitused</string>
@@ -2573,9 +2583,6 @@ Automaatne salvestamine peatub incognito režiimis, kui konto identiteet pole sa
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s iga 100 videotunni kohta</string>
   <string name="morphe_vot_enabled_summary">Kuvab videopleieris pealisnupu. Puudutage tõlgimise lülitamiseks, hoidke all kiirseadete jaoks</string>
-  <string name="morphe_vot_export_api_key_warning">"Teie seadetes on OpenRouteri API võti.
-
-Teie API võtit ei tohi kunagi jagada. Kõik, kellel on sellele juurdepääs, saavad kasutada teie OpenRouteri krediite"</string>
   <string name="morphe_vot_http_error_title">Tõlge pole saadaval</string>
   <string name="morphe_vot_http_error_message">"Tõlketeenus tagastas HTTP-vea %s. Teie IP-aadress on tõenäoliselt piiratud kuni 24 tunniga.
 

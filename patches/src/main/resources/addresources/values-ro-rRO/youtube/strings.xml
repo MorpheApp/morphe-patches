@@ -997,15 +997,24 @@ O transcriere trebuie să fie disponibilă. Formatele SRT și WebVTT utilizează
   <string name="morphe_fix_transcript_title">Corectați transcrierea</string>
   <string name="morphe_fix_transcript_summary">Elimină o eroare de verificare a precondițiilor care poate împiedica încărcarea transcrierii</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow înlocuiește titlurile și miniaturile clickbait cu cele furnizate de comunitate, care sunt mai precise și mai puțin senzaționale. Titlurile sunt scrise și votate de comunitate, iar miniaturile sunt cadre extrase din videoclip
+  <string name="morphe_dearrow_about_summary">"DeArrow înlocuiește titlurile și miniaturile clickbait cu unele crowdsourcite, care sunt mai precise și mai puțin senzaționaliste. Titlurile sunt scrise și votate de către comunitate, iar miniaturile sunt cadre extrase din videoclip
 
-Videoclipurile sunt solicitate printr-un prefix scurt al ID-ului video cu hash, astfel încât serverul nu poate spune exact la ce videoclip te uiți. Dacă un videoclip nu are miniatură DeArrow, se afișează originalul sau o captură statică"</string>
+
+
+Dacă un videoclip nu are o miniatură DeArrow, este afișată originala sau o captură statică"</string>
   <string name="morphe_dearrow_account_connection_failure">Detaliile contului nu sunt disponibile temporar</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Apasă aici pentru a-ți vedea miniaturile</string>
   <string name="morphe_dearrow_account_thumbnails">Ai trimis &lt;b&gt;%s&lt;/b&gt; miniaturi</string>
   <string name="morphe_dearrow_account_titles_summary">Apasă aici pentru a-ți vedea titlurile</string>
   <string name="morphe_dearrow_account_titles">Ai trimis &lt;b&gt;%s&lt;/b&gt; titluri</string>
   <string name="morphe_dearrow_account_username_change">Apasă aici pentru a-ți schimba numele de utilizator. Numele de utilizator este același ca pe SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonimizarea utilizării DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Solicitările includ și alte videoclipuri, astfel încât serverul DeArrow nu poate identifica videoclipul pe care îl vizionați. Titlurile și miniaturile s-ar putea încărca mai greu</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow este deja privat. Acesta nu utilizează urmărire, cookie-uri sau conturi pentru a prelua titlurile și miniaturile.
+
+Cu această setare activată, fiecare cerere solicită și multe alte videoclipuri, astfel încât cererea în sine nu dezvăluie ce videoclip vizionați.
+
+Fiecare răspuns conține apoi mai multe date, deci titlurile și miniaturile se pot încărca mai greu."</string>
   <string name="morphe_dearrow_api_url_title">Endpoint API</string>
   <string name="morphe_dearrow_api_url_summary">URL-ul punctului final al cache-ului DeArrow pentru miniaturi</string>
   <string name="morphe_dearrow_casual_mode_title">Modul casual</string>
@@ -2068,6 +2077,9 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_daily_video_limit_max_summary">Numărul maxim de videoclipuri unice de vizionat pe zi înainte de ascunderea feed-urilor. Se resetează automat la miezul nopții</string>
   <string name="morphe_daily_video_limit_reached_message">Limita zilnică de videoclipuri a fost atinsă (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Jurnalizare RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Jurnalizează vizualizările, textele și imaginile pe care RenderNext le desenează pentru fiecare componentă de layout. Acest lucru poate ajuta la găsirea părților interne ale componentelor pe care jurnalizarea Litho nu le afișează</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Jurnalizează textele desenate pe ecran, care pot include date ale utilizatorului, cum ar fi numele canalului și comentariile tale"</string>
   <string name="morphe_debug_save_push_notifications_title">Salvează notificările push</string>
   <string name="morphe_debug_save_push_notifications_summary">Salvează notificările push primite într-un fișier în datele aplicației. Fișierul poate include informații private, cum ar fi textele notificărilor și numele canalelor</string>
   <string name="morphe_debug_saved_push_notifications_title">Exportă notificările push salvate</string>
@@ -2573,9 +2585,6 @@ Această bibliotecă este stocată pe acest dispozitiv și partajată între con
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s per 100 de ore de video</string>
   <string name="morphe_vot_enabled_summary">Afișează un buton suprapus în playerul video. Atingeți pentru a comuta traducerea, atingeți și mențineți apăsat pentru setări rapide</string>
-  <string name="morphe_vot_export_api_key_warning">"Setările dvs. conțin o cheie API OpenRouter.
-
-Cheia API nu trebuie niciodată distribuită. Oricine are acces la aceasta poate utiliza creditele dvs. OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Traducere indisponibilă</string>
   <string name="morphe_vot_http_error_message">"Serviciul de traducere a returnat o eroare HTTP %s. Adresa dvs. IP a fost probabil limitată pentru până la 24 de ore.
 

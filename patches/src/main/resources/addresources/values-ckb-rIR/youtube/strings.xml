@@ -997,15 +997,22 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_fix_transcript_title">چاککردنی دەقی نووسراو</string>
   <string name="morphe_fix_transcript_summary">چارەسەری شکستێکی پشکنینی پێشەکی دەکات کە ڕەنگە ڕێگری بکات لە بارکربوونی دەقەکەی ڤیدیۆکە</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow ناونیشان و وێنەی سەرکێشی کلیکبایت دەگۆڕێت بۆ ئەوانەی لەلایەن کۆمەڵگەوە کۆکراونەتەوە کە وردترن و کەمتر سەرنجڕاکێشن. ناونیشانەکان لەلایەن کۆمەڵگەوە دەنووسرێن و دەنگ لێ دەدرێت، و وێنەکانی سەرکێشیش فریمین کە لە ڤیدیۆکە وەرگیراون
+  <string name="morphe_dearrow_about_summary">"DeArrow ناونیشان و وێنەی سەرکێشییەکانی clickbait دەگۆڕێت بۆ ئەوانەی کە لەلایەن کۆمەڵگەوە کۆکراونەتەوە، کە وردترن و کەمتر سەرنجڕاکێشن. ناونیشانەکان لەلایەن کۆمەڵگەوە دەنووسرێن و دەخرێنە سەر ڕاپرسی، و وێنەی سەرکێشەکانیش فریمین کە لە ناو ڤیدیۆکە وەگیراون
 
-ڤیدیۆکان لە ڕێگەی پێشەکییەکی کورت لە IDی هاشکراوی ڤیدیۆکە داوا دەکرێن، بۆ ئەوەی سێرڤەر نەزانێت بە تەواوی سەیری کام ڤیدیۆت دەکەیت. ئەگەر ڤیدیۆیەک وێنەی سەرکێشی DeArrowی نەبێت، وێنەی ئەسڵییەکە یان وێنەیەکی وەستاو نیشان دەدرێت"</string>
+ئەگەر ڤیدیۆیەک وێنەی سەرکێشی DeArrowـی نەبێت، وێنەی ئەسڵی یان وێنەیەکی ڕاوەستانراو پیشان دەدرێت"</string>
   <string name="morphe_dearrow_account_connection_failure">زانیارییەکانی هەژمار بە شێوەیەکی کاتی بەردەست نین</string>
   <string name="morphe_dearrow_account_thumbnails_summary">لێرە کرتە بکە بۆ بینینی وێنە کورتکراوەکانت</string>
   <string name="morphe_dearrow_account_thumbnails">تۆ &lt;b&gt;%s&lt;/b&gt; وێنەی کورتکراو ناردووە</string>
   <string name="morphe_dearrow_account_titles_summary">لێرە کلیک بکە بۆ بینینی ناونیشانەکانت</string>
   <string name="morphe_dearrow_account_titles">تۆ &lt;b&gt;%s&lt;/b&gt; ناونیشانت ناردووە</string>
   <string name="morphe_dearrow_account_username_change">لێرە کلیک بکە بۆ گۆڕینی ناوی بەکارهێنەرەکەت. ناوی بەکارهێنەرەکە هەمان ناوە لە SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">ناناسنامەکردنی بەکارهێنانی DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">داواکارییەکان ڤیدیۆی تریش دەگرێتەوە، بۆیە سێرڤەری DeArrow ناتوانێت بزانێت تۆ سەیری کام ڤیدیۆ دەکەیت. ڕەنگە ناونیشان و وێنەی سەرکێشەکان خاوتر بارببن</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow پێشتر تایبەتییە. بۆ هێنانی ناونیشان و وێنەی پێشوەکە، بەکارهێنانی شوێنکەوتنی، کوکیز یان ئەکاونت ناکات.
+
+کاتێک ئەم ڕێکخستنە چالاک بێت، هەر داخواستێک داوای زۆر ڤیدیۆی تریش دەکات، بۆیە خودی داخواستەکە ئاشکرا ناکات کە تۆ سەیری کام ڤیدیۆ دەکەیت.
+
+پاشان هەر وەڵامێک داتای زیاتری تێدایە، بۆیە ڕەنگە ناونیشان و وێنەکانی پێشوەکە خاوتر لۆد بن."</string>
   <string name="morphe_dearrow_api_url_title">خاڵی کۆتایی API</string>
   <string name="morphe_dearrow_api_url_summary">ناونیشانی endpointی کاشی وێنۆچکەکانی DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">مۆدی ئاسایی</string>
@@ -2069,6 +2076,9 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_daily_video_limit_max_summary">زۆرترین ژمارەی ڤیدیۆی جیاواز کە دەکرێت لە ڕۆژێکدا بینرێن پێش ئەوەی فیدەکان بشاردرێنەوە. لە نیوەی شەودا بە شێوەیەکی ئۆتۆماتیکی نوێ دەبێتەوە</string>
   <string name="morphe_daily_video_limit_reached_message">کۆتایی سنووری ڕۆژانەی ڤیدیۆکان گەیشت (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">تۆمارکردنی RenderNext</string>
+  <string name="morphe_debug_render_next_summary">ئەو دیمەنانە، دەقانە و وێنانە تۆمار دەکات کە RenderNext بۆ هەر پێکهاتەیەکی ڕێکخستن دەکێشێت. ئەمە دەتوانێت یارمەتیدەر بێت بۆ دۆزینەوەی بەشە ناوخۆییەکانی ئەو پێکهاتانەی کە تۆمارکردنی Litho نیشانی نادەن</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"ئەو دەقانە تۆمار دەکات کە لەسەر شاشە دەکێشرێن، کە دەکرێت داتای بەکارهێنەر لەوانە ناوەکەی چەناڵەکەت و کۆمێنتەکانی لەخۆبگرێت"</string>
   <string name="morphe_debug_save_push_notifications_title">پاشکەوتکردنی ئاگادارکردنەوەکانی پاڵدان</string>
   <string name="morphe_debug_save_push_notifications_summary">ئاگادارکردنەوەکانی پاڵدانی وەرگیراو لە فایلێکدا لە داتای ئەپەکەدا پاشکەوت دەکات. فایلەکە دەکرێت زانیاری تایبەتی تێدا بێت، وەک دەقەکانی ئاگادارکردنەوە و ناوی چەناڵەکان</string>
   <string name="morphe_debug_saved_push_notifications_title">هەناردەکردنی ئاگادارکردنەوەکانی پاڵدانی پاشکەوتکراو</string>
@@ -2574,9 +2584,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s بۆ هەر ١٠٠ کاتژمێر ڤیدیۆ</string>
   <string name="morphe_vot_enabled_summary">دوگمەیەکی سەرپۆش لە پلەیەری ڤیدیۆدا نیشان دەدات. کلیک بکە بۆ گۆڕینی وەرگێڕان، کلیکی درێژ بکە بۆ ڕێکخستنە خێراکان</string>
-  <string name="morphe_vot_export_api_key_warning">"ڕێکخستنەکانت کلیلێکی API OpenRouterـیان تێدایە.
-
-نابێت هەرگیز کلیلەکەی API-ت بڵاو بکەیتەوە. هەر کەسێک دەستی پێ بگات دەتوانێت کرێدیتەکانی OpenRouter-ت بەکاربهێنێت"</string>
   <string name="morphe_vot_http_error_title">وەرگێڕان بەردەست نییە</string>
   <string name="morphe_vot_http_error_message">"خزمەتگوزاری وەرگێڕان هەڵەی HTTP %sی گەڕاندەوە. ئەگەری زۆر هەیە ناونیشانی IP-ت بۆ ماوەی ٢٤ کاتژمێر سنووردار کرابێت.
 

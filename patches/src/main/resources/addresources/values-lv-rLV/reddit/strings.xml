@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Slēpj pogas Balsošana par</string>
   <string name="morphe_hide_post_vote_count_title">Slēpt balsu skaitu</string>
   <string name="morphe_hide_post_vote_count_summary">Slēpj rezultātu starp rakstu un komentāru balsu pieauguma un samazinājuma pogām</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Aizliegt paziņojumu dzēšanu ar slaidīšanu</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Novērš nejaušu dzēšanu, slaidējot pa kreisi. Paziņojumus joprojām var dzēst no izvēlnes \"Vairāk\"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Aizliegt raksta detaļām slaucēšanu</string>
   <string name="morphe_disable_post_detail_swipe_summary">Saucot sānu veidā rakstā, vairs netiks atvērts nākamais vai iepriekšējais raksts</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Atslēgt sākuma plūmes automātisko atsvaidzināšanu</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Atgriežoties lietotnē pēc kāda laika, sākuma plūme vairs netiek atsvaidzināta un pārvietota uz augšu. Velkot uz leju, lai atsvaidzinātu, funkcija joprojām darbojas</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Atvērt čatu kā burbuli</string>
+  <string name="morphe_chat_bubbles_summary">Ienākuma → Čati sadaļā ilgi nospiediet čatu un pieskarieties pie Atvērt kā burbuli, lai tas paliktu pelējošā logā virs citām lietotnēm. Pirmajā reizē atvērtajā Android lapā izvēlieties Visas sarunas var būt burbuli</string>
+  <string name="morphe_chat_bubbles_action">Atvērt kā burbuli</string>
+  <string name="morphe_chat_bubbles_allow">Izvēlieties Visas sarunas var būt burbuli, pēc tam vēlreiz pieskarieties pie Atvērt kā burbuli</string>
+  <string name="morphe_chat_bubbles_notifications">Lai izmantotu čatu burbuli, ieslēdziet Reddit paziņojumus</string>
+  <string name="morphe_chat_bubbles_failed">Neizdevās atvērt šo tērzēšanu kā uznirstošo lodziņu</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit tērzēšana</string>
+  <string name="morphe_chat_bubbles_channel">Tērzēšanas uznirstošās lodziņas</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Atcerēties saliektos komentārus</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentāri, kurus saliekat, paliek saliekti, kad atverat ierakstu vēlreiz</string>
@@ -696,9 +708,11 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_media_section_downloads_title">Lejupielādes</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Importēšana/eksportēšana, valoda, saites, kopīgošana, privātums un atklādošana</string>
+  <string name="morphe_misc_section_inbox_title">Ienākšies</string>
   <string name="morphe_misc_section_links_title">Saites</string>
   <string name="morphe_misc_section_privacy_title">Konfidencialitāte</string>
   <string name="morphe_misc_section_sharing_title">Kopīgošana</string>
+  <string name="morphe_misc_section_chat_title">Tērzēšana</string>
   <string name="morphe_navigation_screen_title">Navigācija</string>
   <string name="morphe_navigation_screen_summary">Navigācijas josla, augšējā josla un sānu josla</string>
   <string name="morphe_navigation_bar_category_behavior">Uzvedība</string>

@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Blendet die Upvote- und Downvote-Schaltflächen aus</string>
   <string name="morphe_hide_post_vote_count_title">Stimmenanzahl ausblenden</string>
   <string name="morphe_hide_post_vote_count_summary">Blendet die Punktzahl zwischen den Upvote- und Downvote-Schaltflächen von Beiträgen und Kommentaren aus</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Wischen zum Löschen von Benachrichtigungen deaktivieren</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Verhindert das versehentliche Löschen beim Wischen nach links. Benachrichtigungen können weiterhin über das Menü \"Mehr\" gelöscht werden</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Post-Detail-Swipe deaktivieren</string>
   <string name="morphe_disable_post_detail_swipe_summary">Durch seitliches Wischen in einem Post wird nicht mehr der nächste oder vorherige Post geöffnet</string>
@@ -596,6 +599,15 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Automatisches Aktualisieren des Home-Feeds deaktivieren</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Wenn man nach einer Weile zur App zurückkehrt, wird der Home-Feed nicht mehr neu geladen und an den Anfang verschoben. „Nach unten ziehen zum Aktualisieren“ funktioniert weiterhin</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Chats als Blasen öffnen</string>
+  <string name="morphe_chat_bubbles_summary">Halte einen Chat unter Posteingang $\rightarrow$ Chats gedrückt und tippe auf \"Als Blase öffnen\", um ihn in einem schwebenden Fenster über anderen Apps zu behalten. Wähle beim ersten Mal auf der sich öffnenden Android-Seite \"Alle Konversationen können Blasen sein\"</string>
+  <string name="morphe_chat_bubbles_action">Als Blase öffnen</string>
+  <string name="morphe_chat_bubbles_allow">Wähle \"Alle Konversationen können Blasen sein\" und tippe dann erneut auf \"Als Blase öffnen\"</string>
+  <string name="morphe_chat_bubbles_notifications">Aktiviere Reddit-Benachrichtigungen, um Chat-Blasen zu verwenden</string>
+  <string name="morphe_chat_bubbles_failed">Dieser Chat konnte nicht als Bubble geöffnet werden</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-Chat</string>
+  <string name="morphe_chat_bubbles_channel">Chat-Bubbles</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Eingeklappte Kommentare merken</string>
   <string name="morphe_remember_collapsed_comments_summary">Kommentare, die du einklappst, bleiben eingeklappt, wenn du den Beitrag wieder öffnest</string>
@@ -696,9 +708,11 @@ Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt
   <string name="morphe_media_section_downloads_title">Downloads</string>
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_misc_screen_summary">Import/Export, Sprache, Links, Teilen, Datenschutz und Debugging</string>
+  <string name="morphe_misc_section_inbox_title">Posteingang</string>
   <string name="morphe_misc_section_links_title">Links</string>
   <string name="morphe_misc_section_privacy_title">Privatsphäre</string>
   <string name="morphe_misc_section_sharing_title">Teilen</string>
+  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigation</string>
   <string name="morphe_navigation_screen_summary">Navigationsleiste, obere Leiste und Seitenleiste</string>
   <string name="morphe_navigation_bar_category_behavior">Verhalten</string>

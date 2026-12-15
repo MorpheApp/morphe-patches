@@ -408,6 +408,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Թաքցնում է Դրական և Բացասական քվեարկության կոճակները</string>
   <string name="morphe_hide_post_vote_count_title">Թաքցնել քվեների քանակը</string>
   <string name="morphe_hide_post_vote_count_summary">Թաքցնում է միավորները հրապարակումների և մեկնաբանությունների Upvote և Downvote կոճակների միջև</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Անջատել ծանուցումների ջնջումը սվայպի միջոցով</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Կանխում է պատահական ջնջումը ձախ սվայպի ժամանակ: Ծանուցումները դեռ կարելի է ջնջել «Ավելին» մենյուից</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Անջատել հրապարակման մանրամասների սահումը</string>
   <string name="morphe_disable_post_detail_swipe_summary">Հրապարակման մեջ կողմնակի սահումն այլևս չի բացի հաջորդ կամ նախորդ հրապարակումը</string>
@@ -596,6 +599,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Անջատել գլխավոր հոսքի ավտոմատ թարմացումը</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Որոշ ժամանակ անց հավելված վերադառնալիս այլևս չի թարմացնի գլխավոր լիգան և չի տեղափոխի այն վերև։ Թարմացնելու համար քաշելու ֆունկցիան դեռևս աշխատում է</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Բացել չատերը որպես պղպջակներ</string>
+  <string name="morphe_chat_bubbles_summary">Սեղմեք և պահեք չատը «Մուտք» → «Չատեր» բաժնում, ապա սեղմեք «Բացել որպես պղպջակ», որպեսզի այն մնա լողացող պատուհանի մեջ՝ այլ հավելվածների վրայով: Առաջին անգամ, բացվող Android էջում ընտրեք «Բոլոր զրույցները կարող են լինել պղպջակներ» տարբերակը</string>
+  <string name="morphe_chat_bubbles_action">Բացել որպես պղպջակ</string>
+  <string name="morphe_chat_bubbles_allow">Ընտրեք «Բոլոր զրույցները կարող են լինել պղպջակներ», ապա նորից սեղմեք «Բացել որպես պղպջակ»</string>
+  <string name="morphe_chat_bubbles_notifications">Միացրեք Reddit-ի ծանուցումները՝ չատի պղպջակներն օգտագործելու համար</string>
+  <string name="morphe_chat_bubbles_failed">Չհաջողվեց բացել այս չաթը որպես պղպջակ</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-ի չաթ</string>
+  <string name="morphe_chat_bubbles_channel">Չաթի պղպջակներ</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Հիշել փակված մեկնաբանությունները</string>
   <string name="morphe_remember_collapsed_comments_summary">Ձեր փակած մեկնաբանությունները կմնան փակ, երբ նորից բացեք հրապարակումը</string>
@@ -696,9 +708,11 @@ Second \"item\" text"</string>
   <string name="morphe_media_section_downloads_title">Ներբեռնումներ</string>
   <string name="morphe_media_section_video_title">Տեսանյութ</string>
   <string name="morphe_misc_screen_summary">Ներմուծում/արտահանում, լեզու, հղումներ, կիսում, գաղտնիություն և 디բագինգ</string>
+  <string name="morphe_misc_section_inbox_title">Մուտքային զամբյուղ</string>
   <string name="morphe_misc_section_links_title">Հղումներ</string>
   <string name="morphe_misc_section_privacy_title">Գաղտնիություն</string>
   <string name="morphe_misc_section_sharing_title">Կիսում</string>
+  <string name="morphe_misc_section_chat_title">Չաթ</string>
   <string name="morphe_navigation_screen_title">Նավիգացիա</string>
   <string name="morphe_navigation_screen_summary">Նավիգացիայի վահանակ, վերևի վահանակ և կողային վահանակ</string>
   <string name="morphe_navigation_bar_category_behavior">Պատկերագործություն</string>

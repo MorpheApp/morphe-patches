@@ -997,15 +997,22 @@ Transkript mavjud bo'lishi kerak. SRT va WebVTT mavjud vaqt belgilaridan foydala
   <string name="morphe_fix_transcript_title">Transkriptni tuzatish</string>
   <string name="morphe_fix_transcript_summary">Transkriptni yuklashni to\'sishi mumkin bo\'lgan shart tekshiruvi xatosini tuzatadi</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow klikbeyt sarlavhalar va muqovalarini aniqroq va kamroq shov-shuvli, jamoaviy yig'ilgan variantlar bilan almashtiradi. Sarlavhalar hamjamiyat tomonidan yoziladi va ovoz beriladi, muqovalar esa videodan olingan kadrlar hisoblanadi
+  <string name="morphe_dearrow_about_summary">"DeArrow clickbait sarlavhalar va muqovalarini jamiyat tomonidan taqdim etilgan, aniqroq va kamroq shov-shuvli variantlarga almashtiradi. Sarlavhalar hamjamiyat tomonidan yoziladi va ovoz beriladi, muqovalar esa videodan olingan kadrlar hisoblanadi
 
-Videolar xeshlangan video ID'sining qisqa prefiksi orqali so'raladi, shuning uchun server siz aynan qaysi videoni ko'rayotganingizni aniq ayta olmaydi. Agar videoning DeArrow muqovasi bo'lmasa, asl nusxa yoki kadr ko'rsatiladi"</string>
+Agar videoda DeArrow muqovasi bo'lmasa, asl muqova yoki videodan olingan kadr ko'rsatiladi"</string>
   <string name="morphe_dearrow_account_connection_failure">Hisob ma\'lumotlari vaqtincha mavjud emas</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Muqova rasmlaringizni ko\'rish uchun bu yerga teging</string>
   <string name="morphe_dearrow_account_thumbnails">Siz &lt;b&gt;%s&lt;/b&gt; ta muqova rasmi yubordingiz</string>
   <string name="morphe_dearrow_account_titles_summary">Sarlavhalaringizni ko\'rish uchun bu yerga teging</string>
   <string name="morphe_dearrow_account_titles">Siz &lt;b&gt;%s&lt;/b&gt; ta sarlavha yubordingiz</string>
   <string name="morphe_dearrow_account_username_change">Foydalanuvchi nomini o\'zgartirish uchun bu yerga teging. Foydalanuvchi nomi SponsorBlock-dagidek bo\'ladi</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow foydalanishini anonimlashtirish</string>
+  <string name="morphe_dearrow_anonymize_summary">So\'rovlar boshqa videolarni ham o\'z ichiga oladi, shuning uchun DeArrow serveri siz aynan qaysi videoni tomosha qilayotganingizni bilolmaydi. Sarlavhalar va muqovalar sekinroq yuklanishi mumkin</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow allaqachon maxfiydir. U sarlavhalar va kichik rasmlarni olish uchun kuzatuvlar, kukilar yoki akkauntlardan foydalanmaydi.
+
+Ushbu sozlama yoqilganda, har bir so'rov shuningdek ko'plab boshqa videolarni ham so'raydi, shuning uchun so'rovning o'zi siz qaysi videoni ko'rayotganingizni oshkor qilmaydi.
+
+Har bir javob ko'proq ma'lumotni saqlaydi, shuning uchun sarlavhalar va kichik rasmlar sekinroq yuklanishi mumkin."</string>
   <string name="morphe_dearrow_api_url_title">API endpoint</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow miniatyura keshi manzili</string>
   <string name="morphe_dearrow_casual_mode_title">Oddiy rejim</string>
@@ -2068,6 +2075,9 @@ Ro'yxat GitHub'dan yuklab olinadi va videolar qurilmangizda filtrlanadi"</string
   <string name="morphe_daily_video_limit_max_summary">Feedlarni yashirishdan oldin kuniga ko\'rish mumkin bo\'lgan noyob videolarning maksimal soni. Yarim tunda avtomatik ravishda tiklanadi</string>
   <string name="morphe_daily_video_limit_reached_message">Kunlik video limiti yetdi (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext loglari</string>
+  <string name="morphe_debug_render_next_summary">RenderNext har bir maket komponenti uchun chizadigan ko\'rinishlar, matnlar va tasvirlarni loglaydi. Bu Litho loglarida ko\'rinmaydigan komponentlarning ichki qismlarini topishga yordam berishi mumkin</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Ekranda chizilgan matnlarni loglaydi, bunga foydalanuvchi ma'lumotlari, masalan, kanalingiz nomi va izohlar kirishi mumkin"</string>
   <string name="morphe_debug_save_push_notifications_title">Push-bildirishnomalarni saqlash</string>
   <string name="morphe_debug_save_push_notifications_summary">Qabul qilingan push-bildirishnomalarni ilova ma\'lumotlaridagi faylga saqlaydi. Fayl bildirishnoma matnlari va kanal nomlari kabi shaxsiy ma\'lumotlarni o\'z ichiga olishi mumkin</string>
   <string name="morphe_debug_saved_push_notifications_title">Saqlangan push-bildirishnomalarni eksport qilish</string>
@@ -2573,9 +2583,6 @@ Avtomatik yozish inkognito rejimida, akkaunt identifikatori mavjud bo'lmaganda y
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">Soatiga 100 ta video uchun %s</string>
   <string name="morphe_vot_enabled_summary">Video pleyerdagi ustma-ust tugmani ko\'rsatadi. Tarjimani yoqish/o\'chirish uchun bosing, tezkor sozlamalar uchun esa bosib turing</string>
-  <string name="morphe_vot_export_api_key_warning">"Sizning sozlamalaringizda OpenRouter API kaliti mavjud.
-
-Sizning API kalitingiz hech kim bilan baham ko'rilmasligi kerak. Uni kirish huquqiga ega bo'lgan har kim sizning OpenRouter kreditingizdan foydalanishi mumkin"</string>
   <string name="morphe_vot_http_error_title">Tarjima mavjud emas</string>
   <string name="morphe_vot_http_error_message">"Tarjima xizmati HTTP xatolik %s ni qaytardi. Sizning IP manzilingiz 24 soatgacha cheklanishi mumkin.
 

@@ -997,15 +997,22 @@ Second \"item\" text"</string>
   <string name="morphe_fix_transcript_title">תיקון תמליל</string>
   <string name="morphe_fix_transcript_summary">פותר כשל בבדיקת תנאי מוקדם שעלול למנוע טעינה של התמלול</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow מחליף כותרות ומיניאטורות קליקבייט בכאלה שמגיעות מהקהל, שהן מדויקות יותר ופחות סנסציוניות. הכותרות נכתבות ומוצבעות על ידי הקהילה, והמיניאטורות הן פריימים שנלקחו מהסרטון
+  <string name="morphe_dearrow_about_summary">"DeArrow מחליף כותרות ותמונות ממוזערות של קליקבייט באלו שהגיעו מהקהילה, שהן מדויקות יותר ופחות סנסציוניות. הכותרות נכתבות ומקבלות הצבעה מהקהילה, והתמונות הממוזערות הן פריימים שנלקחו מהסרטון
 
-הסרטונים מתבקשים באמצעות קידומת קצרה של מזהה הווידאו המגובב, כך שהשרת לא יכול לדעת בדיוק איזה סרטון אתה מסתכל. אם לסרטון אין מיניאטורה של DeArrow, מוצגת התמונה המקורית או תמונת סטילס"</string>
+אם לסרטון אין תמונה ממוזערת של DeArrow, תוצג התמונה המקורית או צילום מסך סטטי"</string>
   <string name="morphe_dearrow_account_connection_failure">פרטי החשבון אינם זמינים באופן זמני</string>
   <string name="morphe_dearrow_account_thumbnails_summary">הקש כאן כדי להציג את התמונות הממוזערות שלך</string>
   <string name="morphe_dearrow_account_thumbnails">שלחת &lt;b&gt;%s&lt;/b&gt; תמונות ממוזערות</string>
   <string name="morphe_dearrow_account_titles_summary">הקש כאן כדי להציג את הכותרות שלך</string>
   <string name="morphe_dearrow_account_titles">שלחת &lt;b&gt;%s&lt;/b&gt; כותרות</string>
   <string name="morphe_dearrow_account_username_change">הקש כאן כדי לשנות את שם המשתמש שלך. שם המשתמש הוא זהה לזה שב-SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">הסתרת זהות בשימוש ב-DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">הבקשות כוללות סרטונים אחרים, כך ששרת DeArrow אינו יכול לדעת באיזה סרטון אתה צופה. כותרות ותמונות ממוזערות עשויות להיטען לאט יותר</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow הוא כבר פרטי. הוא אינו משתמש במעקב, בעוגיות או בחשבונות כדי להביא כותרות ותמונות מקדימות.
+
+כאשר הגדרה זו מופעלת, כל בקשה מבקשת גם סרטונים רבים אחרים, כך שהבקשה עצמה אינה חושפת באיזה סרטון אתה צופה.
+
+כל תגובה מכילה אז יותר נתונים, לכן כותרות ותמונות מקדימות עשויות להיטען לאט יותר."</string>
   <string name="morphe_dearrow_api_url_title">נקודת קצה API</string>
   <string name="morphe_dearrow_api_url_summary">נקודת הקצה של מטמון התמונות הממוזערות של DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">מצב קז\'ואל</string>
@@ -2068,6 +2075,9 @@ Second \"item\" text"</string>
   <string name="morphe_daily_video_limit_max_summary">מספר מקסימלי של סרטונים ייחודיים לצפייה ביום לפני הסתרת פידים. מתאפס אוטומטית בחצות</string>
   <string name="morphe_daily_video_limit_reached_message">הגבלה יומית לסרטונים הגיעה לסופה (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">רישום RenderNext</string>
+  <string name="morphe_debug_render_next_summary">רושם את התצוגות, הטקסטים והתמונות ש-RenderNext מצייר עבור כל רכיב פריסה. הדבר יכול לסייע במציאת החלקים הפנימיים של רכיבים שרישום Litho אינו מציג</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"רושם את הטקסטים המצוירים על המסך, אשר עשויים לכלול נתוני משתמש כגון שם הערוץ והתגובות שלך"</string>
   <string name="morphe_debug_save_push_notifications_title">שמירת הודעות פוש</string>
   <string name="morphe_debug_save_push_notifications_summary">שומר הודעות פוש שהתקבלו לקובץ בנתוני האפליקציה. הקובץ עשוי לכלול מידע פרטי, כגון טקסטים של הודעות ושמות ערוצים</string>
   <string name="morphe_debug_saved_push_notifications_title">ייצוא הודעות פוש שנשמרו</string>
@@ -2573,9 +2583,6 @@ AVC (H.264)
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s לכל 100 שעות וידאו</string>
   <string name="morphe_vot_enabled_summary">מציג כפתור צף בנגן הווידאו. הקש כדי להפעיל או לכבות את התרגום, הקש והחזק להגדרות מהירות</string>
-  <string name="morphe_vot_export_api_key_warning">"ההגדרות שלך מכילות מפתח API של OpenRouter.
-
-לעולם אסור לשתף את מפתח ה-API שלך. כל מי שיש לו גישה אליו יכול להשתמש בזכויות שלך ב-OpenRouter"</string>
   <string name="morphe_vot_http_error_title">תרגום לא זמין</string>
   <string name="morphe_vot_http_error_message">"שירות התרגום החזיר שגיאת HTTP %s. כתובת ה-IP שלך כנראה הוגבלה לתעבורה עד 24 שעות.
 

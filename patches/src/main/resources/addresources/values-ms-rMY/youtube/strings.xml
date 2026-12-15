@@ -997,15 +997,22 @@ Transkrip mestilah tersedia. SRT dan WebVTT menggunakan penanda masa yang tersed
   <string name="morphe_fix_transcript_title">Betulkan transkrip</string>
   <string name="morphe_fix_transcript_summary">Menyelesaikan kegagalan pemeriksaan prasyarat yang boleh menghalang transkrip daripada dimuatkan</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow menggantikan tajuk dan imej kenit clickbait dengan tajuk hasil sumber ramai yang lebih tepat dan kurang sensasi. Tajuk ditulis dan diundi oleh komuniti, dan imej kenit adalah bingkai yang diambil daripada video
+  <string name="morphe_dearrow_about_summary">"DeArrow menggantikan tajuk dan imej kenit clickbait dengan tajuk dan imej kenit sumbangan komuniti yang lebih tepat dan kurang sensasi. Tajuk ditulis dan diundi oleh komuniti, dan imej kenit adalah bingkai yang diambil daripada video
 
-Video diminta melalui awalan pendek ID video yang dihash, jadi pelayan tidak dapat mengenal pasti dengan tepat video yang anda lihat. Jika video tidak mempunyai imej kenit DeArrow, imej asal atau tangkapan pegun akan dipaparkan"</string>
+Jika video tidak mempunyai imej kenit DeArrow, imej asal atau tangkapan pegun akan dipaparkan"</string>
   <string name="morphe_dearrow_account_connection_failure">Butiran akaun tidak tersedia buat sementara waktu</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Ketik di sini untuk melihat gambar kenit anda</string>
   <string name="morphe_dearrow_account_thumbnails">Anda telah menghantar &lt;b&gt;%s&lt;/b&gt; gambar kenit</string>
   <string name="morphe_dearrow_account_titles_summary">Ketik di sini untuk melihat tajuk anda</string>
   <string name="morphe_dearrow_account_titles">Anda telah menghantar &lt;b&gt;%s&lt;/b&gt; tajuk</string>
   <string name="morphe_dearrow_account_username_change">Ketik di sini untuk menukar nama pengguna anda. Nama pengguna adalah sama seperti di SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Tanpa nama penggunaan DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Permintaan termasuk video lain, jadi pelayan DeArrow tidak dapat mengetahui video mana yang sedang anda tonton. Tajuk dan imej kenit mungkin dimuatkan lebih lambat</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow sudah sedia peribadi. Ia tidak menggunakan penjejakan, kuki atau akaun untuk mengambil tajuk dan gambar kenit.
+
+Dengan tetapan ini diaktifkan, setiap permintaan juga meminta banyak video lain, jadi permintaan itu sendiri tidak mendedahkan video mana yang anda sedang tonton.
+
+Setiap respons kemudiannya mengandungi lebih banyak data, jadi tajuk dan gambar kenit mungkin dimuatkan lebih lambat."</string>
   <string name="morphe_dearrow_api_url_title">Titik akhir API</string>
   <string name="morphe_dearrow_api_url_summary">URL titik akhir cache imej kecil DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Mod santai</string>
@@ -2068,6 +2075,9 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_daily_video_limit_max_summary">Jumlah maksimum video unik untuk ditonton setiap hari sebelum menyembunyikan suapan. Set semula secara automatik pada tengah malam</string>
   <string name="morphe_daily_video_limit_reached_message">Had video harian telah dicapai (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Log RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Log paparan, teks dan imej yang dilukis oleh RenderNext bagi setiap komponen susun atur. Ini boleh membantu mencari bahagian dalaman komponen yang tidak dipaparkan oleh log Litho</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Log teks yang dilukis pada skrin, yang mungkin termasuk data pengguna seperti nama saluran dan komen anda"</string>
   <string name="morphe_debug_save_push_notifications_title">Simpan notifikasi tolak</string>
   <string name="morphe_debug_save_push_notifications_summary">Menyimpan notifikasi tolak yang diterima ke fail dalam data aplikasi. Fail tersebut mungkin mengandungi maklumat peribadi, seperti teks notifikasi dan nama saluran</string>
   <string name="morphe_debug_saved_push_notifications_title">Eksport notifikasi tolak yang disimpan</string>
@@ -2573,9 +2583,6 @@ Rakaman automatik terhenti dalam mod inkognito, apabila identiti akaun tidak ter
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s bagi setiap 100 jam video</string>
   <string name="morphe_vot_enabled_summary">Menunjukkan butang tindihan dalam pemain video. Ketik untuk tukar terjemahan, ketik dan tahan untuk tetapan pantas</string>
-  <string name="morphe_vot_export_api_key_warning">"Tetapan anda mengandungi kunci API OpenRouter.
-
-Kunci API anda tidak seharusnya dikongsi. Sesiapa yang mempunyai akses kepadanya boleh menggunakan kredit OpenRouter anda"</string>
   <string name="morphe_vot_http_error_title">Terjemahan tidak tersedia</string>
   <string name="morphe_vot_http_error_message">"Perkhidmatan terjemahan mengembalikan ralat HTTP %s. Alamat IP anda berkemungkinan telah dihadkan kadar sehingga 24 jam.
 
