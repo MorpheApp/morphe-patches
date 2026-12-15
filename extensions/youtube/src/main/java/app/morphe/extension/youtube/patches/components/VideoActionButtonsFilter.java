@@ -10,6 +10,8 @@
 
 package app.morphe.extension.youtube.patches.components;
 
+import com.google.protobuf.InvalidProtocolBufferException;
+
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,6 +19,7 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -168,6 +171,7 @@ public final class VideoActionButtonsFilter extends Filter {
     private final ByteArrayFilterGroupList bufferGroupList = new ByteArrayFilterGroupList();
     private final StringFilterGroup channelProfile;
     private final StringFilterGroup likeSubscribeGlow;
+    private final StringFilterGroup minimalActionBarGroup;
     private final StringFilterGroup moreButton;
     private final StringFilterGroup subscribeButton;
 
@@ -181,7 +185,11 @@ public final class VideoActionButtonsFilter extends Filter {
                 Settings.HIDE_CHANNEL_PROFILE_BUTTON,
                 COMPACT_CHANNEL_BAR_PREFIX
         );
-        addIdentifierCallbacks(actionBarGroup, channelBarGroup);
+        minimalActionBarGroup = new StringFilterGroup(
+                null,
+                COMPACTIFY_VIDEO_ACTION_BAR_PREFIX
+        );
+        addIdentifierCallbacks(actionBarGroup, channelBarGroup, minimalActionBarGroup);
 
         // The minimal layout draws no action bar without the channel in its element, so the channel is hidden here.
         channelProfile = new StringFilterGroup(
@@ -254,6 +262,9 @@ public final class VideoActionButtonsFilter extends Filter {
                 return bufferGroupList.check(buffer).isFiltered();
             }
             return false;
+        } else if (matchedGroup == minimalActionBarGroup) {
+            return HIDE_ACTION_BUTTON && ElementHostsPatch.isRenderNextContext(contextInterface)
+                    && hasOnlyHiddenActions(buffer);
         } else if (matchedGroup == channelProfile || matchedGroup == subscribeButton) {
             // Only the Subscribe and Join buttons next to the channel avatar in the action bar,
             // or in the channel bar above it.
@@ -318,6 +329,20 @@ public final class VideoActionButtonsFilter extends Filter {
         }
 
         return bytes;
+    }
+
+    private static boolean hasOnlyHiddenActions(byte[] bytes) {
+        try {
+            LockupModel lockupModel = Element.parseFrom(bytes).getType().getComponentType().getModel().getLockupModel();
+            if (!lockupModel.getViewModel().hasVideoActionBarViewModel()) {
+                return false;
+            }
+            List<VideoActionBarItem> actions = lockupModel.getViewModel().getVideoActionBarViewModel().getActionsList();
+            return !actions.isEmpty() && getShownActions(actions).isEmpty();
+        } catch (InvalidProtocolBufferException ex) {
+            Logger.printException(() -> "hasOnlyHiddenActions failure", ex);
+        }
+        return false;
     }
 
     private static List<VideoActionBarItem> getShownActions(List<VideoActionBarItem> actions) {
