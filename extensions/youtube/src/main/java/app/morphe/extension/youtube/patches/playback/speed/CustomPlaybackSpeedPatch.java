@@ -14,6 +14,7 @@ package app.morphe.extension.youtube.patches.playback.speed;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
+import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
@@ -35,6 +36,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
+
+import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
@@ -195,6 +198,22 @@ public class CustomPlaybackSpeedPatch {
     public static boolean useNewFlyoutMenu(boolean useNewFlyout) {
         // If using old speed Turn off A/B flyout that breaks old playback speed menu.
         return useNewFlyout && !Settings.RESTORE_OLD_SPEED_MENU.get();
+    }
+
+    /**
+     * Injection point.
+     * The view of the old playback speed menu was created. The menu is a dialog at the bottom of the screen
+     * that cannot be dragged, unlike the other menus, so it can be dragged downward to dismiss it.
+     */
+    public static View onOldPlaybackSpeedMenuViewCreated(@Nullable Dialog dialog, @Nullable View view) {
+        if (dialog == null || view == null) return view;
+
+        try {
+            return SheetBottomDialog.addDragToDismiss(dialog, view);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onOldPlaybackSpeedMenuViewCreated failure", ex);
+            return view;
+        }
     }
 
     /**
