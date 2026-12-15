@@ -282,7 +282,7 @@ final class ElementVideoParser {
      * @return If the element is known to not be the card of a single video, such as a mix, a playlist,
      *         a shelf or a part of the player, which can have the thumbnail of a single video.
      */
-    private static boolean isCollection(ElementModel model) {
+    static boolean isCollection(ElementModel model) {
         if (model.hasCompactPlaylistModel() || model.hasHorizontalShelfModel()
                 || model.hasShortsShelfModel() || model.hasShelfHeaderModel()) {
             return true;

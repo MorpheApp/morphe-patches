@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6489
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -53,7 +53,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWith
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.WatchEndpoint;
 import app.morphe.extension.youtube.innertube.WatchProgress;
 
-public class FlyoutUtilsTest {
+public class FlyoutVideoParserTest {
     private static final String VIDEO_A = "dQw4w9WgXcQ";
     private static final String VIDEO_B = "9bZkp7q19f0";
     private static final String SHORT_ID = "jNQXAC9IVRw";
@@ -103,10 +103,10 @@ public class FlyoutUtilsTest {
                                         .setRendererContext(RendererContext.newBuilder()
                                                 .setAccessibilityContext(AccessibilityContext.newBuilder()
                                                         .setLabel("Video A - 3 minutes")))))).build());
-        FlyoutUtils.ElementVideo.Resolution video = FlyoutUtils.ElementVideo.resolve(videoCard);
+        FlyoutVideoParser.Result video = FlyoutVideoParser.parse(videoCard);
         assertEquals(VIDEO_A, video.videoId());
-        assertFalse(video.shortVideo());
-        assertFalse(video.nonVideo());
+        assertFalse(video.isShort());
+        assertFalse(video.isNotVideo());
 
         byte[] emptyContentIdVideo = withExtraField(buildElement("lockup.eml", ElementModel.newBuilder()
                 .setLockupModel(LockupModel.newBuilder()
@@ -114,7 +114,7 @@ public class FlyoutUtilsTest {
                                 .setLockupViewModel(LockupViewModel.newBuilder()
                                         .setContentType(1)))).build()),
                 thumbnailBytes(VIDEO_B, true).toByteArray());
-        assertEquals(VIDEO_B, FlyoutUtils.ElementVideo.resolve(emptyContentIdVideo).videoId());
+        assertEquals(VIDEO_B, FlyoutVideoParser.parse(emptyContentIdVideo).videoId());
 
         byte[] shortCard = buildElement("lockup.eml", ElementModel.newBuilder()
                 .setLockupModel(LockupModel.newBuilder()
@@ -122,10 +122,10 @@ public class FlyoutUtilsTest {
                                 .setLockupViewModel(LockupViewModel.newBuilder()
                                         .setContentId(SHORT_ID)
                                         .setContentType(3)))).build());
-        FlyoutUtils.ElementVideo.Resolution shortRes = FlyoutUtils.ElementVideo.resolve(shortCard);
+        FlyoutVideoParser.Result shortRes = FlyoutVideoParser.parse(shortCard);
         assertEquals(SHORT_ID, shortRes.videoId());
-        assertTrue(shortRes.shortVideo());
-        assertFalse(shortRes.nonVideo());
+        assertTrue(shortRes.isShort());
+        assertFalse(shortRes.isNotVideo());
 
         byte[] playlistCard = buildElement("lockup.eml", ElementModel.newBuilder()
                 .setLockupModel(LockupModel.newBuilder()
@@ -133,9 +133,9 @@ public class FlyoutUtilsTest {
                                 .setLockupViewModel(LockupViewModel.newBuilder()
                                         .setContentId(PLAYLIST_ID)
                                         .setContentType(2)))).build());
-        FlyoutUtils.ElementVideo.Resolution playlist = FlyoutUtils.ElementVideo.resolve(playlistCard);
+        FlyoutVideoParser.Result playlist = FlyoutVideoParser.parse(playlistCard);
         assertEquals("", playlist.videoId());
-        assertTrue(playlist.nonVideo());
+        assertTrue(playlist.isNotVideo());
 
         byte[] mixIdWithoutCollectionThumb = buildElement("lockup.eml", ElementModel.newBuilder()
                 .setLockupModel(LockupModel.newBuilder()
@@ -143,7 +143,7 @@ public class FlyoutUtilsTest {
                                 .setLockupViewModel(LockupViewModel.newBuilder()
                                         .setContentId(MIX_ID)
                                         .setContentType(1)))).build());
-        assertTrue(FlyoutUtils.ElementVideo.resolve(mixIdWithoutCollectionThumb).nonVideo());
+        assertTrue(FlyoutVideoParser.parse(mixIdWithoutCollectionThumb).isNotVideo());
 
         byte[] mixCollectionCard = buildElement("lockup.eml", ElementModel.newBuilder()
                 .setLockupModel(LockupModel.newBuilder()
@@ -154,13 +154,13 @@ public class FlyoutUtilsTest {
                                         .setContentImage(ContentImage.newBuilder()
                                                 .setCollectionThumbnailViewModel(
                                                         CollectionThumbnailViewModel.getDefaultInstance()))))).build());
-        assertTrue(FlyoutUtils.ElementVideo.resolve(mixCollectionCard).nonVideo());
+        assertTrue(FlyoutVideoParser.parse(mixCollectionCard).isNotVideo());
 
         byte[] actionBar = buildElement("compactify_video_action_bar.eml", ElementModel.newBuilder()
                 .setLockupModel(LockupModel.newBuilder()
                         .setViewModel(LockupViewModelHolder.newBuilder()
                                 .setVideoActionBarViewModel(VideoActionBarViewModel.getDefaultInstance()))).build());
-        assertTrue(FlyoutUtils.ElementVideo.resolve(actionBar).nonVideo());
+        assertTrue(FlyoutVideoParser.parse(actionBar).isNotVideo());
     }
 
     @Test
@@ -175,9 +175,9 @@ public class FlyoutUtilsTest {
                                 .setVideoData(VideoData.newBuilder()
                                         .setThumbnail(VideoThumbnail.newBuilder()
                                                 .setImage(thumbnailBytes(VIDEO_A, true)))))).build());
-        FlyoutUtils.ElementVideo.Resolution video = FlyoutUtils.ElementVideo.resolve(classicVideo);
+        FlyoutVideoParser.Result video = FlyoutVideoParser.parse(classicVideo);
         assertEquals(VIDEO_A, video.videoId());
-        assertFalse(video.nonVideo());
+        assertFalse(video.isNotVideo());
 
         byte[] classicMix = buildElement("video_lockup_with_attachment.eml", ElementModel.newBuilder()
                 .setVideoWithContextModel(VideoWithContextModel.newBuilder()
@@ -187,9 +187,9 @@ public class FlyoutUtilsTest {
                                         .setThumbnail(VideoThumbnail.newBuilder()
                                                 .setImage(thumbnailBytes(VIDEO_A, false))
                                                 .setIsMix(true))))).build());
-        FlyoutUtils.ElementVideo.Resolution mix = FlyoutUtils.ElementVideo.resolve(classicMix);
+        FlyoutVideoParser.Result mix = FlyoutVideoParser.parse(classicMix);
         assertEquals("", mix.videoId());
-        assertTrue(mix.nonVideo());
+        assertTrue(mix.isNotVideo());
 
         byte[] classicPlaylist = buildElement("video_lockup_with_attachment.eml", ElementModel.newBuilder()
                 .setVideoWithContextModel(VideoWithContextModel.newBuilder()
@@ -198,7 +198,7 @@ public class FlyoutUtilsTest {
                                         .setThumbnail(VideoThumbnail.newBuilder()
                                                 .setImage(thumbnailBytes(VIDEO_A, false))
                                                 .setVideoCountText("24 videos"))))).build());
-        assertTrue(FlyoutUtils.ElementVideo.resolve(classicPlaylist).nonVideo());
+        assertTrue(FlyoutVideoParser.parse(classicPlaylist).isNotVideo());
     }
 
     private static byte[] withExtraField(byte[] element, byte[] fieldBytes) throws Exception {
@@ -217,37 +217,37 @@ public class FlyoutUtilsTest {
                         .setData(ShortsVideoCellData.newBuilder()
                                 .setAccessibilityText("Short clip - 1M views"))).build()),
                 reelOnTap(SHORT_ID).toByteArray());
-        FlyoutUtils.ElementVideo.Resolution shortCell = FlyoutUtils.ElementVideo.resolve(shortCellBytes);
+        FlyoutVideoParser.Result shortCell = FlyoutVideoParser.parse(shortCellBytes);
         assertEquals(SHORT_ID, shortCell.videoId());
-        assertTrue(shortCell.shortVideo());
-        assertFalse(shortCell.nonVideo());
+        assertTrue(shortCell.isShort());
+        assertFalse(shortCell.isNotVideo());
 
         byte[] pivotShortBytes = withExtraField(buildElement("shorts_pivot_item.eml", ElementModel.newBuilder()
                 .setShortsPivotItemModel(ShortsPivotItemModel.newBuilder()
                         .setData(ShortsVideoCellData.newBuilder()
                                 .setAccessibilityText("Channel Short - 50K views"))).build()),
                 ("shorts-shelf-item-" + SHORT_ID).getBytes(StandardCharsets.US_ASCII));
-        FlyoutUtils.ElementVideo.Resolution pivotShort = FlyoutUtils.ElementVideo.resolve(pivotShortBytes);
+        FlyoutVideoParser.Result pivotShort = FlyoutVideoParser.parse(pivotShortBytes);
         assertEquals(SHORT_ID, pivotShort.videoId());
-        assertTrue(pivotShort.shortVideo());
+        assertTrue(pivotShort.isShort());
 
         byte[] gridVideoBytes = withExtraField(buildElement("grid_video_wrapper.eml", ElementModel.newBuilder()
                 .setGridVideoModel(GridVideoModel.newBuilder()
                         .setAccessibilityText("Grid video - 10 minutes")).build()),
                 thumbnailBytes(VIDEO_B, true).toByteArray());
-        assertEquals(VIDEO_B, FlyoutUtils.ElementVideo.resolve(gridVideoBytes).videoId());
+        assertEquals(VIDEO_B, FlyoutVideoParser.parse(gridVideoBytes).videoId());
 
         byte[] gridCollection = buildElement("grid_video.eml", ElementModel.newBuilder()
                 .setGridVideoModel(GridVideoModel.newBuilder()
                         .setData(GridVideoData.newBuilder()
                                 .setThumbnail(GridVideoThumbnail.newBuilder()
                                         .setCollectionCountText(ByteString.copyFromUtf8("12 episodes"))))).build());
-        assertTrue(FlyoutUtils.ElementVideo.resolve(gridCollection).nonVideo());
+        assertTrue(FlyoutVideoParser.parse(gridCollection).isNotVideo());
 
         byte[] compactPlaylist = buildElement("compact_playlist.eml", ElementModel.newBuilder()
                 .setCompactPlaylistModel(CompactPlaylistModel.newBuilder()
                         .setData(CompactPlaylistData.newBuilder().setAccessibilityText("Playlist"))).build());
-        assertTrue(FlyoutUtils.ElementVideo.resolve(compactPlaylist).nonVideo());
+        assertTrue(FlyoutVideoParser.parse(compactPlaylist).isNotVideo());
 
         byte[] compactVideoBytes = withExtraField(WatchProgress.Element.newBuilder()
                 .setType(WatchProgress.ElementType.newBuilder()
@@ -260,24 +260,24 @@ public class FlyoutUtilsTest {
                                                                         .setProgress(0.5f))))))))
                 .build()
                 .toByteArray(), watchOnTap(VIDEO_A).toByteArray());
-        assertEquals(VIDEO_A, FlyoutUtils.ElementVideo.resolve(compactVideoBytes).videoId());
+        assertEquals(VIDEO_A, FlyoutVideoParser.parse(compactVideoBytes).videoId());
     }
 
     @Test
     public void multiItemShelfDefersToTappedTitleAndMatchesEarliestWebpOrShortPrefix() {
         byte[] shelf = buildElement("horizontal_shelf.eml", ElementModel.newBuilder()
                 .setHorizontalShelfModel(HorizontalShelfModel.getDefaultInstance()).build());
-        FlyoutUtils.ElementVideo.Resolution shelfRes = FlyoutUtils.ElementVideo.resolve(shelf);
+        FlyoutVideoParser.Result shelfRes = FlyoutVideoParser.parse(shelf);
         assertEquals("", shelfRes.videoId());
-        assertFalse(shelfRes.shortVideo());
-        assertFalse(shelfRes.nonVideo());
+        assertFalse(shelfRes.isShort());
+        assertFalse(shelfRes.isNotVideo());
 
         byte[] shortsShelf = buildElement("shorts_shelf.eml", ElementModel.newBuilder()
                 .setShortsShelfModel(ShortsShelfModel.getDefaultInstance()).build());
-        FlyoutUtils.ElementVideo.Resolution shortsShelfRes = FlyoutUtils.ElementVideo.resolve(shortsShelf);
+        FlyoutVideoParser.Result shortsShelfRes = FlyoutVideoParser.parse(shortsShelf);
         assertEquals("", shortsShelfRes.videoId());
-        assertTrue(shortsShelfRes.shortVideo());
-        assertFalse(shortsShelfRes.nonVideo());
+        assertTrue(shortsShelfRes.isShort());
+        assertFalse(shortsShelfRes.isNotVideo());
 
         // Card 1 uses webp thumbnail (VIDEO_A), followed by Card 2 using jpg thumbnail (VIDEO_B).
         byte[] shelfPayload = ("First Shelf Video https://i.ytimg.com/vi_webp/" + VIDEO_A + "/mqdefault.webp "
@@ -285,8 +285,58 @@ public class FlyoutUtilsTest {
                 + "Third Shelf Short shorts-shelf-item-" + SHORT_ID)
                 .getBytes(StandardCharsets.UTF_8);
 
-        assertEquals(VIDEO_A, FlyoutUtils.ElementVideo.findAfterTitle(shelfPayload, "First Shelf Video - 5 minutes"));
-        assertEquals(VIDEO_B, FlyoutUtils.ElementVideo.findAfterTitle(shelfPayload, "Second Shelf Video - 8 minutes"));
-        assertEquals(SHORT_ID, FlyoutUtils.ElementVideo.findAfterTitle(shelfPayload, "Third Shelf Short - 10K views"));
+        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfDescription(shelfPayload, "First Shelf Video - 5 minutes"));
+        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfDescription(shelfPayload, "Second Shelf Video - 8 minutes"));
+        assertEquals(SHORT_ID, FlyoutVideoParser.findVideoIdOfDescription(shelfPayload, "Third Shelf Short - 10K views"));
+    }
+
+    private static byte[] shelf(String... titlesAndVideoIds) {
+        StringBuilder text = new StringBuilder();
+        for (int i = 0; i < titlesAndVideoIds.length; i += 2) {
+            text.append(titlesAndVideoIds[i]).append(" https://i.ytimg.com/vi/")
+                    .append(titlesAndVideoIds[i + 1]).append("/hqdefault.jpg ");
+        }
+        return text.toString().getBytes(StandardCharsets.UTF_8);
+    }
+
+    @Test
+    public void titlesWithTheSameStartFindTheirOwnVideo() {
+        byte[] series = shelf(
+                "Space walk: episode 1", VIDEO_A,
+                "Space walk: episode 2", VIDEO_B);
+        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfTitle(series, "Space walk: episode 1"));
+        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfTitle(series, "Space walk: episode 2"));
+        // The end of a title can be cut off or changed.
+        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfTitle(series, "Space walk: episode one"));
+    }
+
+    @Test
+    public void metadataIsMatchedAsAWhole() {
+        byte[] channel = shelf(
+                "The Nature Channel • 1M views", VIDEO_A,
+                "The Nature Channel • 2M views", VIDEO_B);
+        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfText(channel, "The Nature Channel • 2M views"));
+        assertEquals("", FlyoutVideoParser.findVideoIdOfText(channel, "The Nature Channel • 3M views"));
+    }
+
+    @Test
+    public void findsTitlesWithSpecialCharacters() {
+        byte[] shelf = shelf(
+                "宇宙の旅 (4K) [HDR]", VIDEO_A,
+                "C++ \\E .* étoiles", VIDEO_B);
+        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfTitle(shelf, "宇宙の旅 (4K) [HDR]"));
+        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfTitle(shelf, "C++ \\E .* étoiles"));
+        assertEquals("", FlyoutVideoParser.findVideoIdOfTitle(shelf, "• - "));
+        assertEquals("", FlyoutVideoParser.findVideoIdOfTitle(shelf, ""));
+    }
+
+    @Test
+    public void unknownBuffersHaveNoVideo() {
+        for (byte[] buffer : new byte[][]{null, {}, "not an element".getBytes(StandardCharsets.US_ASCII)}) {
+            FlyoutVideoParser.Result result = FlyoutVideoParser.parse(buffer);
+            assertEquals("", result.videoId());
+            assertFalse(result.isShort());
+            assertFalse(result.isNotVideo());
+        }
     }
 }
