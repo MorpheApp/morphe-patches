@@ -57,8 +57,7 @@ public class SavePlaylistRequest {
         try {
             byte[] requestBody = PlaylistRoutes.savePlaylistBody(libraryId, playlistId);
             HttpURLConnection connection = PlaylistRoutes.getConnection(PlaylistRoutes.EDIT_PLAYLIST, requestHeader);
-            connection.setFixedLengthStreamingMode(requestBody.length);
-            connection.getOutputStream().write(requestBody);
+            Requester.writeBody(connection, requestBody);
             int responseCode = connection.getResponseCode();
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
                 return Requester.parseJSONObject(connection);

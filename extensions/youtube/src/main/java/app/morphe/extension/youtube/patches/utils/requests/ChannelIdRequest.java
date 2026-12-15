@@ -123,10 +123,6 @@ public class ChannelIdRequest {
         return request == null ? "" : request.videoTitle;
     }
 
-    private static void handleConnectionError(String toastMessage, @Nullable Exception ex) {
-        Logger.printInfo(() -> toastMessage, ex);
-    }
-
     @Nullable
     private JSONObject sendRequest(String videoId) {
         Utils.verifyOffMainThread();
@@ -142,17 +138,16 @@ public class ChannelIdRequest {
             if (future != null && future.isCancelled()) {
                 return null; // Canceled before the request was sent.
             }
-            connection.setFixedLengthStreamingMode(requestBody.length);
-            connection.getOutputStream().write(requestBody);
+            Requester.writeBody(connection, requestBody);
             int responseCode = connection.getResponseCode();
             if (responseCode == 200 && connection.getContentLength() != 0) {
                 return Requester.parseJSONObject(connection);
             }
-            handleConnectionError("Channel id request failed with code: " + responseCode, null);
+            Logger.printInfo(() -> "Channel id request failed with code: " + responseCode);
         } catch (SocketTimeoutException ex) {
-            handleConnectionError("Connection timeout", ex);
+            Logger.printInfo(() -> "Connection timeout", ex);
         } catch (IOException ex) {
-            handleConnectionError("Network error", ex);
+            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
             Logger.printException(() -> "sendRequest failed", ex);
         } finally {

@@ -270,8 +270,7 @@ public final class PlaylistCleanupRequest {
     private static RemoveResult send(Route.CompiledRoute route, byte[] body, Map<String, String> requestHeader) {
         try {
             HttpURLConnection connection = PlaylistRoutes.getConnection(route, requestHeader);
-            connection.setFixedLengthStreamingMode(body.length);
-            connection.getOutputStream().write(body);
+            Requester.writeBody(connection, body);
             final int responseCode = connection.getResponseCode();
             if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
                 Logger.printInfo(() -> "Remove from playlist failed with code: " + responseCode);

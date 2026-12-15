@@ -18,7 +18,6 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -689,12 +688,9 @@ final class FeedThumbnailStoryboard {
         connection.setRequestProperty("X-YouTube-Client-Name", clientNameId);
         connection.setRequestProperty("X-YouTube-Client-Version", clientVersion);
         connection.setDoOutput(true);
-        connection.setFixedLengthStreamingMode(payload.length);
 
         try {
-            try (OutputStream output = connection.getOutputStream()) {
-                output.write(payload);
-            }
+            Requester.writeBody(connection, payload);
             final int status = connection.getResponseCode();
             if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {
                 closeQuietly(connection.getErrorStream());

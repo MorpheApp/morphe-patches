@@ -111,7 +111,7 @@ public final class AiSListSubmitRequest {
             connection = openPostConnection(BROWSE_URL);
             connection.setRequestProperty("X-YouTube-Client-Name", WEB_CLIENT_NAME_ID);
             connection.setRequestProperty("X-YouTube-Client-Version", WEB_CLIENT_VERSION);
-            writeBody(connection, createBrowseBody(channelId));
+            Requester.writeBody(connection, createBrowseBody(channelId).getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
             if (responseCode != HttpURLConnection.HTTP_OK) {
@@ -156,7 +156,7 @@ public final class AiSListSubmitRequest {
             body.put("username", username);
 
             connection = openPostConnection(SUBMIT_URL);
-            writeBody(connection, body.toString());
+            Requester.writeBody(connection, body.toString().getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
             if (responseCode == HttpURLConnection.HTTP_OK) {
@@ -227,11 +227,5 @@ public final class AiSListSubmitRequest {
         connection.setConnectTimeout(TIMEOUT_MS);
         connection.setReadTimeout(TIMEOUT_MS);
         return connection;
-    }
-
-    private static void writeBody(HttpURLConnection connection, String body) throws Exception {
-        byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
-        connection.setFixedLengthStreamingMode(bytes.length);
-        connection.getOutputStream().write(bytes);
     }
 }

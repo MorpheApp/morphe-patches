@@ -19,7 +19,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URLEncoder;
 import java.util.ArrayList;
@@ -595,10 +594,7 @@ public final class LocalQueuePatch {
     private static JSONObject fetchPlayerDetails(String videoId) throws IOException, JSONException {
         byte[] requestBody = ChannelIdRoutes.createBody(videoId);
         HttpURLConnection connection = ChannelIdRoutes.getConnection(ChannelIdRoutes.GET_TITLE);
-        connection.setFixedLengthStreamingMode(requestBody.length);
-        try (OutputStream output = connection.getOutputStream()) {
-            output.write(requestBody);
-        }
+        Requester.writeBody(connection, requestBody);
         if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
             Logger.printDebug(() -> "Player request failed for: " + videoId);
             connection.disconnect();

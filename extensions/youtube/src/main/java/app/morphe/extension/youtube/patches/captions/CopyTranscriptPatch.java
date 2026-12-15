@@ -26,7 +26,6 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
@@ -387,23 +386,6 @@ public final class CopyTranscriptPatch {
         });
     }
 
-    /**
-     * @return Name of the track language in the app language, such as "English (auto-generated)".
-     */
-    private static String trackName(CaptionTrackRequest.Track track) {
-        Locale appLocale = Requester.getAppLocale();
-        String language = Locale.forLanguageTag(track.languageCode()).getDisplayName(appLocale);
-        if (language.isEmpty()) {
-            language = track.languageCode();
-        } else {
-            // Such as "español", which the app shows as "Español".
-            language = language.substring(0, 1).toUpperCase(appLocale) + language.substring(1);
-        }
-        return track.automatic()
-                ? str("morphe_copy_transcript_auto_generated", language)
-                : language;
-    }
-
     private static SheetBottomDialog.SlideDialog createOptionsSheet(Context context, String videoId,
             CaptionTrackRequest.Captions captions, List<TranscriptFormat.Chapter> headings) {
         LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context, str("morphe_copy_transcript_title"));
@@ -423,7 +405,7 @@ public final class CopyTranscriptPatch {
         List<CaptionTrackRequest.Track> tracks = captions.tracks();
         CaptionTrackRequest.Track defaultTrack = captions.transcriptTrack(Requester.getAppLocale());
         ChoiceGroup<CaptionTrackRequest.Track> languages = ChoiceGroup.list(context);
-        languages.setOptions(tracks, CopyTranscriptPatch::trackName);
+        languages.setOptions(tracks, TranscriptExportSource::trackName);
         languages.setChecked(tracks.contains(defaultTrack) ? defaultTrack : tracks.get(0));
 
         // The list can be long, such as for videos with many uploaded tracks.

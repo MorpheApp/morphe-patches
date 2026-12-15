@@ -13,7 +13,6 @@ package app.morphe.extension.youtube.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
@@ -21,10 +20,9 @@ import android.util.AttributeSet;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.BulletPointPreference;
+import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.WebViewCheck;
 import app.morphe.extension.youtube.settings.Settings;
@@ -35,14 +33,7 @@ public class SpoofVideoStreamsSideEffectsPreference extends Preference {
     @Nullable
     private ClientType currentClientType;
 
-    private final SharedPreferences.OnSharedPreferenceChangeListener listener = (sharedPreferences, str) -> {
-        // Because this listener may run before the Morphe settings fragment updates Settings,
-        // this could show the prior config and not the current.
-        //
-        // Push this call to the end of the main run queue,
-        // so all other listeners are done and Settings is up to date.
-        Utils.runOnMainThread(this::updateUI);
-    };
+    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateUI);
 
     public SpoofVideoStreamsSideEffectsPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
@@ -64,13 +55,13 @@ public class SpoofVideoStreamsSideEffectsPreference extends Preference {
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);
         updateUI();
-        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(listener);
+        listener.register();
     }
 
     @Override
     protected void onPrepareForRemoval() {
         super.onPrepareForRemoval();
-        Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener);
+        listener.unregister();
     }
 
     private void updateUI() {

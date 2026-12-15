@@ -41,10 +41,7 @@ final class MixPlaylistRequest {
         try {
             byte[] body = PlaylistRoutes.getSetVideoIdBody(seedVideoId, playlistId, Requester.getAppLocale());
             connection = PlaylistRoutes.getConnection(new Route(Route.Method.POST, MIX_PATH).compile(), headers);
-            connection.setFixedLengthStreamingMode(body.length);
-            try (var output = connection.getOutputStream()) {
-                output.write(body);
-            }
+            Requester.writeBody(connection, body);
             if (connection.getResponseCode() == Requester.HTTP_STATUS_CODE_SUCCESS) {
                 return parse(Requester.parseJSONObject(connection), playlistId);
             }

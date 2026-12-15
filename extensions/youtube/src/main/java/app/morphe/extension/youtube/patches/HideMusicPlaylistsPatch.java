@@ -11,11 +11,9 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
 
 import androidx.annotation.Nullable;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -26,6 +24,7 @@ import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.youtube.patches.utils.PlaylistPageMenuItem;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -38,26 +37,21 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class HideMusicPlaylistsPatch {
 
     /**
-     * Playlist pages use the playlist id with this prefix as their browse id.
-     */
-    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
-
-    /**
      * Separator of the words and of the ids in their settings.
      */
     private static final String LINE_SEPARATOR = "\n";
 
-    private static final int MENU_ITEM_ID = View.generateViewId();
-
     /**
-     * Browse id of the page the user is on.
+     * Item of the action bar menu that marks the playlist that is open.
      */
-    private static String currentBrowseId = "";
-
-    /**
-     * Mark as music playlist item of the action bar menu that was created last.
-     */
-    private static WeakReference<MenuItem> menuItemRef = new WeakReference<>(null);
+    private static final PlaylistPageMenuItem MENU_ITEM = new PlaylistPageMenuItem((menuItem, playlistId) -> {
+        menuItem.setVisible(playlistId != null);
+        if (playlistId != null) {
+            menuItem.setTitle(str(getMarkedIds().contains(playlistId)
+                    ? "morphe_music_playlist_unmark"
+                    : "morphe_music_playlist_mark"));
+        }
+    });
 
     /**
      * Value of {@link Settings#MUSIC_PLAYLIST_WORDS} that {@link #words} was made from.
@@ -134,8 +128,7 @@ public final class HideMusicPlaylistsPatch {
             if (!Settings.HIDE_MUSIC_PLAYLISTS.get()) {
                 return;
             }
-            currentBrowseId = browseId == null ? "" : browseId;
-            updateMenuItem();
+            MENU_ITEM.setBrowseId(browseId);
         } catch (Exception ex) {
             Logger.printException(() -> "setBrowseId failure", ex);
         }
@@ -155,39 +148,20 @@ public final class HideMusicPlaylistsPatch {
      */
     public static void addMenuItem(Menu menu) {
         try {
-            if (!Settings.HIDE_MUSIC_PLAYLISTS.get() || menu.findItem(MENU_ITEM_ID) != null) {
+            if (!Settings.HIDE_MUSIC_PLAYLISTS.get() || MENU_ITEM.isAdded(menu)) {
                 return;
             }
 
-            MenuItem menuItem = menu.add(Menu.NONE, MENU_ITEM_ID, Menu.NONE, str("morphe_music_playlist_mark"));
+            MenuItem menuItem = MENU_ITEM.add(menu, Menu.NONE, str("morphe_music_playlist_mark"),
+                    HideMusicPlaylistsPatch::toggleCurrentPlaylist);
             menuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-            menuItem.setOnMenuItemClickListener(item -> {
-                toggleCurrentPlaylist();
-                return true;
-            });
-            menuItemRef = new WeakReference<>(menuItem);
-            updateMenuItem();
         } catch (Exception ex) {
             Logger.printException(() -> "addMenuItem failure", ex);
         }
     }
 
-    private static void updateMenuItem() {
-        MenuItem menuItem = menuItemRef.get();
-        if (menuItem == null) {
-            return;
-        }
-        String playlistId = getCurrentPlaylistId();
-        menuItem.setVisible(playlistId != null);
-        if (playlistId != null) {
-            menuItem.setTitle(str(getMarkedIds().contains(playlistId)
-                    ? "morphe_music_playlist_unmark"
-                    : "morphe_music_playlist_mark"));
-        }
-    }
-
     private static void toggleCurrentPlaylist() {
-        String playlistId = getCurrentPlaylistId();
+        String playlistId = MENU_ITEM.getPlaylistId();
         if (playlistId == null) {
             return;
         }
@@ -197,16 +171,7 @@ public final class HideMusicPlaylistsPatch {
             ids.add(playlistId);
         }
         setMarkedIds(ids);
-        updateMenuItem();
+        MENU_ITEM.update();
         Utils.showToastShort(str(marked ? "morphe_music_playlist_marked" : "morphe_music_playlist_unmarked"));
-    }
-
-    @Nullable
-    private static String getCurrentPlaylistId() {
-        String browseId = currentBrowseId;
-        if (browseId.length() > PLAYLIST_BROWSE_ID_PREFIX.length() && browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX)) {
-            return browseId.substring(PLAYLIST_BROWSE_ID_PREFIX.length());
-        }
-        return null;
     }
 }

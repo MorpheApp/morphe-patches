@@ -85,10 +85,6 @@ public class GetMixPlaylistRequest {
         return cache.get(videoId);
     }
 
-    private static void handleConnectionError(String toastMessage, @Nullable Exception ex) {
-        Logger.printInfo(() -> toastMessage, ex);
-    }
-
     @Nullable
     private static JSONObject sendRequest(String videoId, Map<String, String> requestHeader) {
         Objects.requireNonNull(videoId);
@@ -100,17 +96,16 @@ public class GetMixPlaylistRequest {
         try {
             byte[] requestBody = PlaylistRoutes.getMixPlaylistBody(videoId);
             HttpURLConnection connection = PlaylistRoutes.getConnection(PlaylistRoutes.GET_MIX_PLAYLIST, requestHeader);
-            connection.setFixedLengthStreamingMode(requestBody.length);
-            connection.getOutputStream().write(requestBody);
+            Requester.writeBody(connection, requestBody);
             final int responseCode = connection.getResponseCode();
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
                 return Requester.parseJSONObject(connection);
             }
-            handleConnectionError("Get mix playlist failed with code: " + responseCode, null);
+            Logger.printInfo(() -> "Get mix playlist failed with code: " + responseCode);
         } catch (SocketTimeoutException ex) {
-            handleConnectionError("Connection timeout", ex);
+            Logger.printInfo(() -> "Connection timeout", ex);
         } catch (IOException ex) {
-            handleConnectionError("Network error", ex);
+            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
             Logger.printException(() -> "send failed", ex);
         } finally {

@@ -64,10 +64,6 @@ public class ConfigRequest {
         }
     }
 
-    private static void handleConnectionError(String toastMessage, @Nullable Exception ex) {
-        Logger.printInfo(() -> toastMessage, ex);
-    }
-
     @Nullable
     private static ConfigGroup parse(HttpURLConnection connection) {
         try (InputStream inputStream = connection.getInputStream()) {
@@ -115,17 +111,16 @@ public class ConfigRequest {
         try {
             byte[] requestBody = ConfigRoutes.configBody();
             HttpURLConnection connection = ConfigRoutes.getConnection(ConfigRoutes.GET_CONFIG, requestHeader);
-            connection.setFixedLengthStreamingMode(requestBody.length);
-            connection.getOutputStream().write(requestBody);
+            Requester.writeBody(connection, requestBody);
             final int responseCode = connection.getResponseCode();
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS && connection.getContentLength() != 0) {
                 return parse(connection);
             }
-            handleConnectionError("Config request failed with code: " + responseCode, null);
+            Logger.printInfo(() -> "Config request failed with code: " + responseCode);
         } catch (SocketTimeoutException ex) {
-            handleConnectionError("Connection timeout", ex);
+            Logger.printInfo(() -> "Connection timeout", ex);
         } catch (IOException ex) {
-            handleConnectionError("Network error", ex);
+            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
             Logger.printException(() -> "sendRequest failed", ex);
         } finally {

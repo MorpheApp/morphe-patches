@@ -20,7 +20,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -734,10 +733,7 @@ final class YouTubeChatSource implements Runnable {
                     connection.setRequestProperty("X-Goog-Visitor-Id", visitorData);
                 }
                 byte[] bytes = requestBody.getBytes(StandardCharsets.UTF_8);
-                connection.setFixedLengthStreamingMode(bytes.length);
-                try (OutputStream output = connection.getOutputStream()) {
-                    output.write(bytes);
-                }
+                Requester.writeBody(connection, bytes);
             }
 
             final int status = connection.getResponseCode();

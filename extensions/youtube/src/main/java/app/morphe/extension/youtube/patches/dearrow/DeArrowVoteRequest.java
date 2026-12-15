@@ -16,7 +16,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -240,12 +239,9 @@ final class DeArrowVoteRequest {
                     DeArrowBrandingRequest.API_URL, POST_BRANDING);
             connection.setRequestProperty("Content-Type", "application/json");
             connection.setDoOutput(true);
-            connection.setFixedLengthStreamingMode(bodyBytes.length);
             connection.setConnectTimeout(TIMEOUT_MILLISECONDS);
             connection.setReadTimeout(TIMEOUT_MILLISECONDS);
-            try (OutputStream output = connection.getOutputStream()) {
-                output.write(bodyBytes);
-            }
+            Requester.writeBody(connection, bodyBytes);
 
             final int responseCode = connection.getResponseCode();
             Logger.printDebug(() -> "DeArrow vote response code: " + responseCode

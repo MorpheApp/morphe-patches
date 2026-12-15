@@ -13,7 +13,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.preference.Preference;
@@ -34,7 +33,6 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.WebViewProfiles;
 import app.morphe.extension.shared.spoof.WebsiteSignIn;
@@ -70,10 +68,7 @@ public abstract class WebsiteSignInPreference extends Preference implements Pref
         setOnPreferenceClickListener(this);
     }
 
-    private final SharedPreferences.OnSharedPreferenceChangeListener listener = (sharedPreferences, str) -> {
-        // Settings may not be updated yet, so the UI is updated after the other listeners.
-        Utils.runOnMainThread(this::updateUI);
-    };
+    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateUI);
 
     @Nullable
     private Dialog signInDialog;
@@ -112,13 +107,13 @@ public abstract class WebsiteSignInPreference extends Preference implements Pref
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);
         updateUI();
-        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(listener);
+        listener.register();
     }
 
     @Override
     protected void onPrepareForRemoval() {
         super.onPrepareForRemoval();
-        Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener);
+        listener.unregister();
         dismissSignInDialog();
     }
 

@@ -26,7 +26,6 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -44,6 +43,7 @@ import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
+import app.morphe.extension.youtube.patches.utils.PlaylistPageMenuItem;
 import app.morphe.extension.youtube.patches.utils.requests.GetPlaylistsRequest;
 import app.morphe.extension.youtube.patches.utils.requests.PlaylistCleanupRequest;
 import app.morphe.extension.youtube.patches.utils.requests.PlaylistCleanupRequest.Entry;
@@ -58,11 +58,6 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public final class PlaylistCleanupPatch {
 
-    /**
-     * Playlist pages use the playlist id with this prefix as their browse id.
-     */
-    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
-
     private static final String WATCH_LATER_PLAYLIST_ID = "WL";
 
     /**
@@ -72,17 +67,11 @@ public final class PlaylistCleanupPatch {
 
     private static final int MENU_SEARCH_ID = ResourceUtils.getIdIdentifier("menu_search");
 
-    private static final int MENU_ITEM_ID = View.generateViewId();
-
     /**
-     * Browse id of the page the user is on.
+     * Cleanup item of the action bar menu, shown only while a playlist is open.
      */
-    private static String currentBrowseId = "";
-
-    /**
-     * Cleanup item of the action bar menu that was created last.
-     */
-    private static WeakReference<MenuItem> menuItemRef = new WeakReference<>(null);
+    private static final PlaylistPageMenuItem MENU_ITEM = new PlaylistPageMenuItem(
+            (menuItem, playlistId) -> menuItem.setVisible(playlistId != null && !AuthUtils.isNotLoggedIn()));
 
     /**
      * Only one cleanup runs at a time, as two would remove from the same playlist.
@@ -239,8 +228,7 @@ public final class PlaylistCleanupPatch {
                 return;
             }
 
-            currentBrowseId = browseId == null ? "" : browseId;
-            updateMenuItem();
+            MENU_ITEM.setBrowseId(browseId);
         } catch (Exception ex) {
             Logger.printException(() -> "setBrowseId failure", ex);
         }
@@ -266,38 +254,25 @@ public final class PlaylistCleanupPatch {
                 return;
             }
 
-            if (menu.findItem(MENU_SEARCH_ID) == null || menu.findItem(MENU_ITEM_ID) != null) {
+            if (menu.findItem(MENU_SEARCH_ID) == null || MENU_ITEM.isAdded(menu)) {
                 return;
             }
 
-            MenuItem menuItem = menu.add(Menu.NONE, MENU_ITEM_ID, Menu.NONE,
-                    str("morphe_playlist_cleanup_menu_item"));
+            MenuItem menuItem = MENU_ITEM.add(menu, Menu.NONE, str("morphe_playlist_cleanup_menu_item"),
+                    PlaylistCleanupPatch::onMenuItemClick);
             menuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-            menuItem.setOnMenuItemClickListener(item -> {
-                onMenuItemClick();
-                return true;
-            });
-            menuItemRef = new WeakReference<>(menuItem);
-            updateMenuItem();
         } catch (Exception ex) {
             Logger.printException(() -> "addMenuItem failure", ex);
         }
     }
 
-    private static void updateMenuItem() {
-        MenuItem menuItem = menuItemRef.get();
-        if (menuItem != null) {
-            menuItem.setVisible(isPlaylistBrowseId(currentBrowseId) && !AuthUtils.isNotLoggedIn());
-        }
-    }
-
     private static void onMenuItemClick() {
-        String browseId = currentBrowseId;
+        String playlistId = MENU_ITEM.getPlaylistId();
         Activity activity = Utils.getActivity();
-        if (!isPlaylistBrowseId(browseId) || activity == null) {
+        if (playlistId == null || activity == null) {
             return;
         }
-        startCleanup(activity, browseId.substring(PLAYLIST_BROWSE_ID_PREFIX.length()));
+        startCleanup(activity, playlistId);
     }
 
     /**
@@ -510,10 +485,5 @@ public final class PlaylistCleanupPatch {
         // Removing by video removes every entry of the video, also one that is kept.
         selected.removeIf(entry -> entry.setVideoId.isEmpty() && keptVideoIds.contains(entry.videoId));
         return selected;
-    }
-
-    private static boolean isPlaylistBrowseId(String browseId) {
-        return browseId.length() > PLAYLIST_BROWSE_ID_PREFIX.length()
-                && browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX);
     }
 }

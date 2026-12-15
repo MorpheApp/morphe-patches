@@ -33,7 +33,10 @@ record TranscriptExportSource(CaptionTrackRequest.Track track, String name, Stri
         return str("morphe_export_transcript_translation", target, label);
     }
 
-    private static String trackName(CaptionTrackRequest.Track track) {
+    /**
+     * @return Name of the track language in the app language, such as "English (auto-generated)".
+     */
+    static String trackName(CaptionTrackRequest.Track track) {
         Locale appLocale = Requester.getAppLocale();
         String language = Locale.forLanguageTag(track.languageCode()).getDisplayName(appLocale);
         if (language.isEmpty()) {
