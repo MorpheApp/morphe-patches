@@ -207,11 +207,14 @@ public final class PlaybackSessionPatch {
         }
 
         // Swiping the task away can destroy the activity while keeping this process alive.
+        // A recreation during the same launch must not drop a startup check already pending.
+        boolean wasCheckingStartup = checkingStartup;
         cancelStartup();
         owner = new WeakReference<>(activity);
         startupDeadline = 0;
         Intent intent = activity.getIntent();
-        if ((firstActivity || state == null) && intent != null && Intent.ACTION_MAIN.equals(intent.getAction())
+        if ((firstActivity || state == null || wasCheckingStartup)
+                && intent != null && Intent.ACTION_MAIN.equals(intent.getAction())
                 && intent.getData() == null) {
             checkingStartup = saved != null;
             Logger.printDebug(() -> checkingStartup ? "Saved playback session found on launch"
@@ -582,8 +585,14 @@ public final class PlaybackSessionPatch {
                 return;
             }
             if (player == StartupPlayer.OPEN) {
-                cancelStartup();
-                Logger.printDebug(() -> "Playback session restore skipped because a player is already open: " + type);
+                // The old player can still report as open from the destroyed activity.
+                // Poll until the startup deadline instead of dropping the restore at once.
+                String readiness = "player=" + player;
+                if (!readiness.equals(startupWaitReason)) {
+                    startupWaitReason = readiness;
+                    Logger.printDebug(() -> "Waiting to restore playback session: " + readiness);
+                }
+                Utils.runOnMainThreadDelayed(() -> restoreIfReady(activity), STARTUP_POLL_MS);
                 return;
             }
             var request = beginRestore();
