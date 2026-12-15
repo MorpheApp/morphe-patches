@@ -1285,7 +1285,12 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPosts) {
-            return isCommunityPostHidden(contextInterface);
+            if (isCommunityPostHidden(contextInterface)) {
+                return true;
+            }
+            return ElementHostsPatch.isRenderNextContext(contextInterface)
+                    && (Settings.HIDE_POST_COMMENTS_PREVIEW.get() || Settings.HIDE_POST_DISLIKE_BUTTON.get())
+                    && !isCommunityPostPage();
         }
 
         if (matchedGroup == communityPostsNew) {
