@@ -25,7 +25,7 @@ internal object MarkLinkAsReadFingerprint : Fingerprint(
 )
 
 /**
- * Marks posts as seen when the user scrolls past them.
+ * Marks posts as seen when they are visible in a feed.
  */
 internal object MarkLinksAsSeenFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",

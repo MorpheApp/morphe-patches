@@ -11,22 +11,25 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
-import android.database.sqlite.SQLiteStatement;
 
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ListFilters;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Leaves posts the user has already viewed out of the Home, Following and Popular feeds
- * the next time a feed page loads.
+ * Hides posts the user has already viewed from the Home, Following and Popular feeds.
+ * <p>
+ * The ids of viewed posts are saved in a database. Each feed page is filtered when it loads,
+ * so posts that are viewed in a loaded page stay until the feed loads again.
  */
 @SuppressWarnings("unused")
 public final class HideViewedPostsPatch {
@@ -43,39 +46,82 @@ public final class HideViewedPostsPatch {
         String getLinkId();
     }
 
-    private static final String DATABASE_NAME = "morphe_viewed_posts.db";
-    private static final int DATABASE_VERSION = 1;
-    private static final String TABLE_VIEWED = "viewed";
     private static final String POST_ID_PREFIX = "t3_";
-    private static final int MAX_POSTS = 10000;
 
-    @Nullable
-    private static Store store;
+    private static final class ViewedPostsDatabase extends SQLiteOpenHelper {
+        static final String NAME = "morphe_viewed_posts.db";
+        private static final int VERSION = 1;
 
-    private static final class Store extends SQLiteOpenHelper {
-        private Store(Context context) {
-            super(context, DATABASE_NAME, null, DATABASE_VERSION);
+        /**
+         * Number of most recently viewed posts to keep.
+         */
+        private static final int MAX_POSTS = 10000;
+
+        ViewedPostsDatabase(Context context) {
+            super(context, NAME, null, VERSION);
         }
 
         @Override
         public void onCreate(SQLiteDatabase db) {
-            db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_VIEWED
-                    + " (id TEXT PRIMARY KEY, opened INTEGER NOT NULL, time INTEGER NOT NULL)");
-        }
-
-        @Override
-        public void onOpen(SQLiteDatabase db) {
-            if (!db.isReadOnly()) {
-                db.execSQL("DELETE FROM " + TABLE_VIEWED
-                        + " WHERE id NOT IN (SELECT id FROM " + TABLE_VIEWED
-                        + " ORDER BY time DESC LIMIT " + MAX_POSTS + ")");
-            }
+            db.execSQL("CREATE TABLE viewed (id TEXT PRIMARY KEY, opened INTEGER NOT NULL, time INTEGER NOT NULL)");
         }
 
         @Override
         public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+            // Only one version exists.
+        }
+
+        @Override
+        public void onOpen(SQLiteDatabase db) {
+            db.execSQL("DELETE FROM viewed WHERE id NOT IN"
+                    + " (SELECT id FROM viewed ORDER BY time DESC LIMIT " + MAX_POSTS + ")");
+        }
+
+        /**
+         * @param opened If the posts were opened, and not only seen in a feed.
+         *               A post that was opened stays opened if it is seen again.
+         */
+        void add(List<String> postIds, boolean opened, long time) {
+            final int openedValue = opened ? 1 : 0;
+            SQLiteDatabase db = getWritableDatabase();
+            db.beginTransaction();
+            try {
+                for (String id : postIds) {
+                    db.execSQL("INSERT OR IGNORE INTO viewed (id, opened, time) VALUES (?, ?, ?)",
+                            new Object[]{id, openedValue, time});
+                    db.execSQL("UPDATE viewed SET opened = MAX(opened, ?), time = ? WHERE id = ?",
+                            new Object[]{openedValue, time, id});
+                }
+                db.setTransactionSuccessful();
+            } finally {
+                db.endTransaction();
+            }
+        }
+
+        /**
+         * @return The post ids that were viewed.
+         */
+        Set<String> getViewed(Set<String> postIds, boolean openedOnly) {
+            String sql = "SELECT id FROM viewed WHERE id IN ("
+                    + String.join(",", Collections.nCopies(postIds.size(), "?")) + ")"
+                    + (openedOnly ? " AND opened = 1" : "");
+
+            Set<String> viewed = new HashSet<>();
+            try (Cursor cursor = getReadableDatabase().rawQuery(sql, postIds.toArray(new String[0]))) {
+                while (cursor.moveToNext()) {
+                    viewed.add(cursor.getString(0));
+                }
+            }
+            return viewed;
+        }
+
+        void clear() {
+            getWritableDatabase().delete("viewed", null, null);
         }
     }
+
+    @Nullable
+    private static ViewedPostsDatabase database;
 
     private HideViewedPostsPatch() {
     }
@@ -88,102 +134,73 @@ public final class HideViewedPostsPatch {
         return false; // Modified during patching.
     }
 
-    private static synchronized Store getStore() {
-        if (store == null) {
-            store = new Store(Utils.getContext());
+    private static synchronized ViewedPostsDatabase getDatabase() {
+        if (database == null) {
+            database = new ViewedPostsDatabase(Utils.getContext());
         }
-        return store;
+        return database;
     }
 
-    private static String stripPrefix(String linkId) {
-        return linkId.startsWith(POST_ID_PREFIX)
-                ? linkId.substring(POST_ID_PREFIX.length())
-                : linkId;
+    private static String getFullId(String linkId) {
+        return linkId.startsWith(POST_ID_PREFIX) ? linkId : POST_ID_PREFIX + linkId;
+    }
+
+    private static void addViewed(List<String> postIds, boolean opened) {
+        final long now = System.currentTimeMillis();
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                getDatabase().add(postIds, opened, now);
+            } catch (Exception ex) {
+                Logger.printException(() -> "addViewed failure", ex);
+            }
+        });
     }
 
     /**
-     * Injection point.
+     * Forgets all viewed posts.
+     */
+    public static void clearViewed() {
+        // Do not create the database if the feature was never used.
+        if (!Utils.getContext().getDatabasePath(ViewedPostsDatabase.NAME).exists()) return;
+
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                getDatabase().clear();
+            } catch (Exception ex) {
+                Logger.printException(() -> "clearViewed failure", ex);
+            }
+        });
+    }
+
+    /**
+     * Injection point. Called when the user opens a post.
+     *
+     * @param linkId Null if Reddit resumes the hooked coroutine.
      */
     public static void onPostOpened(@Nullable String linkId) {
         try {
-            // The hooked method is a coroutine and is called again with null when it resumes.
-            if (linkId == null || Settings.HIDE_VIEWED_POSTS.get() == ViewedPosts.OFF) {
-                return;
-            }
+            if (linkId == null || Settings.HIDE_VIEWED_POSTS.get() == ViewedPosts.OFF) return;
 
-            String id = stripPrefix(linkId);
-            if (id.isEmpty()) {
-                return;
-            }
-
-            final long now = System.currentTimeMillis();
-            Utils.runOnBackgroundThread(() -> {
-                try {
-                    SQLiteDatabase db = getStore().getWritableDatabase();
-                    try (SQLiteStatement statement = db.compileStatement(
-                            "INSERT OR REPLACE INTO " + TABLE_VIEWED + " (id, opened, time) VALUES (?, 1, ?)")) {
-                        statement.bindString(1, id);
-                        statement.bindLong(2, now);
-                        statement.executeInsert();
-                    }
-                } catch (Exception ex) {
-                    Logger.printException(() -> "onPostOpened background failure", ex);
-                }
-            });
+            addViewed(List.of(getFullId(linkId)), true);
         } catch (Exception ex) {
             Logger.printException(() -> "onPostOpened failure", ex);
         }
     }
 
     /**
-     * Injection point.
+     * Injection point. Called when posts are visible in a feed.
+     *
+     * @param linkIds Null if Reddit resumes the hooked coroutine.
      */
-    public static void onPostsSeen(@Nullable List<?> linkIds) {
+    public static void onPostsSeen(@Nullable List<String> linkIds) {
         try {
-            if (linkIds == null || linkIds.isEmpty()
-                    || Settings.HIDE_VIEWED_POSTS.get() != ViewedPosts.OPENED_OR_SEEN) {
-                return;
-            }
+            if (linkIds == null || Settings.HIDE_VIEWED_POSTS.get() != ViewedPosts.OPENED_OR_SEEN) return;
 
-            List<String> ids = new ArrayList<>(linkIds.size());
-            for (Object item : linkIds) {
-                if (item instanceof String linkId) {
-                    String id = stripPrefix(linkId);
-                    if (!id.isEmpty()) {
-                        ids.add(id);
-                    }
-                }
+            List<String> postIds = new ArrayList<>(linkIds.size());
+            for (String linkId : linkIds) {
+                postIds.add(getFullId(linkId));
             }
-            if (ids.isEmpty()) {
-                return;
-            }
-
-            final long now = System.currentTimeMillis();
-            Utils.runOnBackgroundThread(() -> {
-                try {
-                    SQLiteDatabase db = getStore().getWritableDatabase();
-                    db.beginTransaction();
-                    try (SQLiteStatement insertIgnore = db.compileStatement(
-                            "INSERT OR IGNORE INTO " + TABLE_VIEWED + " (id, opened, time) VALUES (?, 0, ?)");
-                         SQLiteStatement updateTime = db.compileStatement(
-                                 "UPDATE " + TABLE_VIEWED + " SET time = ? WHERE id = ?")) {
-                        for (String id : ids) {
-                            insertIgnore.bindString(1, id);
-                            insertIgnore.bindLong(2, now);
-                            if (insertIgnore.executeInsert() == -1) {
-                                updateTime.bindLong(1, now);
-                                updateTime.bindString(2, id);
-                                updateTime.executeUpdateDelete();
-                            }
-                        }
-                        db.setTransactionSuccessful();
-                    } finally {
-                        db.endTransaction();
-                    }
-                } catch (Exception ex) {
-                    Logger.printException(() -> "onPostsSeen background failure", ex);
-                }
-            });
+            addViewed(postIds, false);
         } catch (Exception ex) {
             Logger.printException(() -> "onPostsSeen failure", ex);
         }
@@ -197,63 +214,30 @@ public final class HideViewedPostsPatch {
      */
     public static List<?> filterFeedElements(@Nullable Object feedType, List<?> elements) {
         try {
-            ViewedPosts setting = Settings.HIDE_VIEWED_POSTS.get();
-            if (setting == ViewedPosts.OFF || !isFilteredFeed(feedType)) {
-                return elements;
-            }
+            ViewedPosts viewedPosts = Settings.HIDE_VIEWED_POSTS.get();
+            if (viewedPosts == ViewedPosts.OFF || !isFilteredFeed(feedType)) return elements;
 
-            final int size = elements.size();
-            Set<String> ids = new HashSet<>();
-            for (int i = 0; i < size; i++) {
-                if (elements.get(i) instanceof FeedElement feedElement) {
-                    String linkId = feedElement.getLinkId();
-                    if (linkId != null) {
-                        String id = stripPrefix(linkId);
-                        if (!id.isEmpty()) {
-                            ids.add(id);
-                        }
-                    }
+            Set<String> postIds = new HashSet<>();
+            for (Object element : elements) {
+                String postId = getPostId(element);
+                if (postId != null) {
+                    postIds.add(postId);
                 }
             }
-            if (ids.isEmpty()) {
-                return elements;
-            }
+            if (postIds.isEmpty()) return elements;
 
-            Set<String> viewedIds = queryViewed(ids, setting == ViewedPosts.OPENED);
-            if (viewedIds.isEmpty()) {
-                return elements;
-            }
+            Set<String> viewed = getDatabase().getViewed(postIds, viewedPosts == ViewedPosts.OPENED);
+            if (viewed.isEmpty()) return elements;
 
-            List<Object> filtered = new ArrayList<>(size);
-            int lastHiddenIndex = -1;
-            int lastHiddenFilteredIndex = -1;
-            boolean keptFeedElement = false;
-
-            for (int i = 0; i < size; i++) {
-                Object element = elements.get(i);
-                if (element instanceof FeedElement feedElement) {
-                    String linkId = feedElement.getLinkId();
-                    if (linkId != null && viewedIds.contains(stripPrefix(linkId))) {
-                        lastHiddenIndex = i;
-                        lastHiddenFilteredIndex = filtered.size();
-                        continue;
-                    }
-                    keptFeedElement = true;
-                }
-                filtered.add(element);
-            }
-
-            if (lastHiddenIndex >= 0 && !keptFeedElement) {
+            List<?> filtered = ListFilters.removeIf(elements,
+                    element -> viewed.contains(getPostId(element)));
+            if (filtered.isEmpty()) {
                 // Keep one post, so the feed is not empty and loads the next page on scroll.
-                filtered.add(lastHiddenFilteredIndex, elements.get(lastHiddenIndex));
+                filtered = new ArrayList<>(elements.subList(elements.size() - 1, elements.size()));
             }
 
-            final int hiddenCount = size - filtered.size();
-            if (hiddenCount == 0) {
-                return elements;
-            }
-
-            Logger.printDebug(() -> "Hiding " + hiddenCount + " viewed posts");
+            final int hiddenCount = elements.size() - filtered.size();
+            Logger.printDebug(() -> "Hiding viewed posts: " + hiddenCount);
             return filtered;
         } catch (Exception ex) {
             Logger.printException(() -> "filterFeedElements failure", ex);
@@ -262,50 +246,19 @@ public final class HideViewedPostsPatch {
     }
 
     private static boolean isFilteredFeed(@Nullable Object feedType) {
-        if (!(feedType instanceof Enum<?> type)) {
-            return false;
-        }
+        if (!(feedType instanceof Enum<?> type)) return false;
 
-        String name = type.name();
-        return "HOME".equals(name) || "FOLLOWING".equals(name) || "POPULAR".equals(name);
+        return switch (type.name()) {
+            case "HOME", "FOLLOWING", "POPULAR" -> true;
+            default -> false;
+        };
     }
 
-    private static Set<String> queryViewed(Set<String> ids, boolean openedOnly) {
-        StringBuilder sql = new StringBuilder("SELECT id FROM " + TABLE_VIEWED + " WHERE id IN (");
-        final int count = ids.size();
-        for (int i = 0; i < count; i++) {
-            if (i > 0) {
-                sql.append(',');
-            }
-            sql.append('?');
-        }
-        sql.append(')');
-        if (openedOnly) {
-            sql.append(" AND opened = 1");
-        }
+    @Nullable
+    private static String getPostId(Object element) {
+        if (!(element instanceof FeedElement feedElement)) return null;
 
-        Set<String> found = new HashSet<>();
-        String[] args = ids.toArray(new String[0]);
-        SQLiteDatabase db = getStore().getReadableDatabase();
-        try (Cursor cursor = db.rawQuery(sql.toString(), args)) {
-            while (cursor.moveToNext()) {
-                found.add(cursor.getString(0));
-            }
-        }
-        return found;
-    }
-
-    public static void clear() {
-        try {
-            Utils.runOnBackgroundThread(() -> {
-                try {
-                    getStore().getWritableDatabase().delete(TABLE_VIEWED, null, null);
-                } catch (Exception ex) {
-                    Logger.printException(() -> "clear background failure", ex);
-                }
-            });
-        } catch (Exception ex) {
-            Logger.printException(() -> "clear failure", ex);
-        }
+        String linkId = feedElement.getLinkId();
+        return linkId == null ? null : getFullId(linkId);
     }
 }

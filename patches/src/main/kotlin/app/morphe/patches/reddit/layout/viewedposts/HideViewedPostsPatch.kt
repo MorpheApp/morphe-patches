@@ -13,11 +13,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.layout.flair.FeedElementGetLinkIdFingerprint
 import app.morphe.patches.reddit.layout.flair.FeedElementProcessorFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
-import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
-import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
-import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HideViewedPostsPatch;"
@@ -27,19 +24,13 @@ private const val FEED_ELEMENT_INTERFACE =
 @Suppress("unused")
 val hideViewedPostsPatch = patch(
     name = "Hide viewed posts",
-    description = "Adds an option to hide posts you have already viewed from the Home, Following and Popular feeds. This patch works with Reddit 2026.40.0 and newer."
+    description = "Adds an option to hide posts you have already viewed from the Home, Following and Popular feeds."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch)
+    dependsOn(settingsPatch)
 
     execute {
-        if (!is_2026_40_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
-                "'Hide viewed posts' does not work with Reddit 2026.39.0 and earlier"
-            )
-        }
-
         // The feed type and the feed elements of each feed page.
         FeedElementProcessorFingerprint.method.addInstructions(
             0,

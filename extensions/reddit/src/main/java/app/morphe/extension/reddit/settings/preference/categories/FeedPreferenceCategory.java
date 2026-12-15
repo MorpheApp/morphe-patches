@@ -47,6 +47,7 @@ import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.FlairFiltersPreference;
+import app.morphe.extension.reddit.settings.preference.HideViewedPostsPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.RegexFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
@@ -380,10 +381,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
         }
 
         if (HideViewedPostsPatch.isPatchIncluded()) {
-            group.addPreference(new CustomDialogListPreference(
-                    context,
-                    Settings.HIDE_VIEWED_POSTS
-            ));
+            group.addPreference(new HideViewedPostsPreference(context));
         }
 
         if (KeywordFiltersPatch.isPatchIncluded()) {
