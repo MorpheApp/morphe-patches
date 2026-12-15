@@ -24,6 +24,7 @@ import app.morphe.patcher.string
 import app.morphe.patches.shared.CurrentAudioVideoFormatToStringFingerprint
 import app.morphe.patches.shared.initialResolutionField
 import app.morphe.patches.shared.misc.videoinformation.VideoQualityFingerprint
+import app.morphe.patches.shared.misc.videoquality.VideoQualityPickerCommandFingerprint
 import app.morphe.patches.youtube.video.information.PlaybackStartDescriptorToStringFingerprint
 import app.morphe.patches.youtube.video.information.SetVideoQualityFingerprint
 import app.morphe.patches.youtube.video.information.VideoQualitySetterFingerprint
@@ -649,15 +650,8 @@ internal object VideoQualityMenuQualitiesFingerprint : Fingerprint(
     )
 )
 
-private object VideoQualityItemOnClickParentFingerprint : Fingerprint(
-    returnType = "V",
-    filters = listOf(
-        string("VIDEO_QUALITIES_MENU_BOTTOM_SHEET_FRAGMENT")
-    )
-)
-
 internal object VideoQualityItemOnClickFingerprint : Fingerprint(
-    classFingerprint = VideoQualityItemOnClickParentFingerprint,
+    classFingerprint = VideoQualityPickerCommandFingerprint,
     name = "onItemClick",
     returnType = "V",
     parameters = listOf(

@@ -19,6 +19,7 @@ import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.shared.layout.comments.hookCommentsInfoButton
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -162,17 +163,7 @@ val hideLayoutComponentsPatch = patch(
         // endregion
 
         // region hide comments info button
-        InformationButtonFingerprint.let {
-            it.method.apply {
-                val checkCastIndex = it.instructionMatches[1].index
-                val viewRegister = getInstruction<OneRegisterInstruction>(checkCastIndex).registerA
-
-                addInstruction(
-                    checkCastIndex + 1,
-                    "invoke-static { v$viewRegister }, $COMMENTS_FILTER->hideCommentsInfoButton(Landroid/view/View;)V"
-                )
-            }
-        }
+        hookCommentsInfoButton("$COMMENTS_FILTER->hideCommentsInfoButton(Landroid/view/View;)V")
         //endregion
 
         // region hide repeat button

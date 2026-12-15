@@ -648,17 +648,6 @@ internal object MediaRouteButtonSetVisibilityFingerprint : Fingerprint(
     parameters = listOf("I")
 )
 
-/**
- * With the cast icon awareness, the media route button opens the companion of the watch page
- * instead of the cast devices. 21.30+, and its second flag 21.45+.
- */
-internal object MediaRouteButtonClickFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/libraries/youtube/mdx/mediaroute/MdxMediaRouteButton;",
-    name = "performClick",
-    returnType = "Z",
-    parameters = listOf()
-)
-
 internal object PivotBarRendererListFingerprint : Fingerprint(
     parameters = listOf("L"),
     returnType = "V",

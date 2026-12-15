@@ -255,3 +255,14 @@ internal object PlaybackStartParametersConstructorFingerprint : Fingerprint(
         )
     )
 )
+
+/**
+ * The Cast button. Its click opens the device picker, or the controller of a running cast.
+ * With the cast icon awareness of YouTube, it opens the companion of the watch page instead.
+ */
+internal object MdxMediaRouteButtonPerformClickFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/libraries/youtube/mdx/mediaroute/MdxMediaRouteButton;",
+    name = "performClick",
+    returnType = "Z",
+    parameters = listOf()
+)

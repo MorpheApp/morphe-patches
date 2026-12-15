@@ -25,16 +25,6 @@ internal object MusicActivityOnCreateFingerprint : Fingerprint(
 )
 
 /**
- * The Cast button. Its click opens the device picker, or the controller of a running cast.
- */
-internal object MdxMediaRouteButtonPerformClickFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/libraries/youtube/mdx/mediaroute/MdxMediaRouteButton;",
-    name = "performClick",
-    returnType = "Z",
-    parameters = listOf()
-)
-
-/**
  * MedialibPlayer.seekTo(positionMillis, ...), for seeks from the app and from the media session.
  */
 internal object MedialibPlayerSeekToFingerprint : Fingerprint(
