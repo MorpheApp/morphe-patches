@@ -37,6 +37,7 @@ import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.CommandRouterPatch;
 import app.morphe.extension.youtube.patches.components.AdvancedVideoQualityMenuFilter;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
+import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.patches.utils.ShowSheetCommand;
 import app.morphe.extension.youtube.settings.Settings;
@@ -125,7 +126,7 @@ public final class AdvancedVideoQualityMenuPatch {
             return;
         }
 
-        recyclerView.getViewTreeObserver().addOnDrawListener(() -> {
+        FlyoutUtils.addListDrawListener(recyclerView, () -> {
             try {
                 final int advancedItemIndex = AdvancedVideoQualityMenuFilter.advancedQualityItemIndex;
                 if (advancedItemIndex < 0

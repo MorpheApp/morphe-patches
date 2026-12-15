@@ -925,6 +925,29 @@ public final class FlyoutUtils {
         }, 0);
     }
 
+    /**
+     * Adds a draw listener to the window of a Litho list while the list is in a window,
+     * as the app does with its own draw listener of the list.
+     * The app creates a list for every feed, page and menu while it is open,
+     * so a listener kept after the list leaves its window keeps the list in memory.
+     */
+    public static void addListDrawListener(RecyclerView list, ViewTreeObserver.OnDrawListener listener) {
+        list.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(@NonNull View view) {
+                view.getViewTreeObserver().addOnDrawListener(listener);
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(@NonNull View view) {
+                view.getViewTreeObserver().removeOnDrawListener(listener);
+            }
+        });
+        if (list.isAttachedToWindow()) {
+            list.getViewTreeObserver().addOnDrawListener(listener);
+        }
+    }
+
     public static void dismissFlyout() {
         if (flyoutDialog != null) {
             flyoutDialog.dismiss();
