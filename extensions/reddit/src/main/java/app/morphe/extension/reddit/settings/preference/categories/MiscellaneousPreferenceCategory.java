@@ -15,6 +15,7 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.ChatBubblesPatch;
+import app.morphe.extension.reddit.patches.DisableNotificationSwipeDeletePatch;
 import app.morphe.extension.reddit.patches.EnableDebuggingPatch;
 import app.morphe.extension.reddit.patches.OpenLinksDirectlyPatch;
 import app.morphe.extension.reddit.patches.OpenLinksExternallyPatch;
@@ -81,6 +82,14 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
 
         addPreference(new SortedListPreference(context, BaseSettings.MORPHE_LANGUAGE));
         addPreference(new CustomDialogListPreference(context, SharedSettings.PATCHES_UPDATE_NOTICE));
+
+        if (DisableNotificationSwipeDeletePatch.isPatchIncluded()) {
+            addSection(context, "morphe_misc_section_inbox_title", group ->
+                    group.addPreference(new BooleanSettingPreference(
+                            context,
+                            Settings.DISABLE_NOTIFICATION_SWIPE_DELETE
+                    )));
+        }
 
         addSection(context, "morphe_misc_section_links_title",
                 group -> addLinksPreferences(context, group));
