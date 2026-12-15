@@ -547,6 +547,11 @@ public final class GlassMenusPatch {
         @Nullable
         private Drawable blur;
         /**
+         * Size of the blur when it was last checked, on a device with the window blur of One UI.
+         */
+        private int blurWidth;
+        private int blurHeight;
+        /**
          * Blurs the app behind the menu while the system does not.
          */
         private final AppBackdropDrawable appBackdrop;
@@ -670,6 +675,8 @@ public final class GlassMenusPatch {
                         windowManager.removeCrossWindowBlurEnabledListener(blurListener);
                     }
                     blur = null;
+                    blurWidth = 0;
+                    blurHeight = 0;
                     blurEnabled = false;
                     setBackgroundLayers();
                 }
@@ -846,6 +853,27 @@ public final class GlassMenusPatch {
                 removeMenuBackgrounds(anyColor ? view.getRootView() : view);
                 if (scanLitho) hideLithoFills();
                 updatePanel();
+
+                // The window blur of One UI keeps blurring the area the blur had when it was first drawn, so a menu
+                // that grows is blurred only in part, such as the menu of the player when the items of Morphe are
+                // added at its top. The blur is created again when its size changes, and the old one stops blurring.
+                if (blur != null && BlurRegion.isSamsungWindowBlurSupported()) {
+                    final int width = view.getWidth() - panelInsets.left - panelInsets.right;
+                    final int height = view.getHeight() - panelInsets.top - panelInsets.bottom;
+                    if (width != blurWidth || height != blurHeight) {
+                        final boolean resized = blurWidth > 0 && blurHeight > 0;
+                        blurWidth = width;
+                        blurHeight = height;
+                        Drawable newBlur = resized ? BlurRegion.create(view) : null;
+                        if (newBlur != null) {
+                            BlurRegion.setBlurRadius(blur, 0);
+                            blur = newBlur;
+                            setBackgroundLayers();
+                            onBlurEnabledChanged(blurEnabled);
+                            updateCorners(true);
+                        }
+                    }
+                }
                 appBackdrop.invalidateIfMoved();
             } catch (Throwable ex) {
                 Logger.printException(() -> "GlassSurface onPreDraw failure", ex);
