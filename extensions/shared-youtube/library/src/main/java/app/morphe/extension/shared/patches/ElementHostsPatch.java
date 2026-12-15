@@ -722,7 +722,7 @@ public final class ElementHostsPatch {
             return false;
         }
         setTextLayout(unit, newLayout);
-        view.invalidate();
+        invalidateDrawnUnit(view, unit);
         return true;
     }
 
@@ -759,8 +759,23 @@ public final class ElementHostsPatch {
             return false;
         }
         setTextLayout(unit, laidOutLayout);
-        view.invalidate();
+        invalidateDrawnUnit(view, unit);
         return true;
+    }
+
+    /**
+     * Draws a RenderNext view again after a paint unit it draws changed. The layers that draw the paint unit
+     * keep what they have drawn until their display list is discarded, such as the cells of the Shorts shelves.
+     */
+    private static void invalidateDrawnUnit(View view, Object unit) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && view instanceof PaintUnitsInterface paintUnits) {
+            forEachLayer(paintUnits, (layer, renderNode) -> {
+                if (layer instanceof PaintUnitsInterface layerUnits && isDrawnBy(layerUnits, unit)) {
+                    renderNode.discardDisplayList();
+                }
+            });
+        }
+        view.invalidate();
     }
 
     /**
