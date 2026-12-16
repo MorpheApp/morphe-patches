@@ -11,7 +11,13 @@ import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.shared.ui.Dim.dp;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
@@ -30,6 +36,7 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -40,13 +47,16 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.DownloadMode;
+import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.youtube.patches.components.ShortsFilter;
+import app.morphe.extension.youtube.patches.utils.requests.VideoDetailsRequest;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.videoplayer.ShortsDownloadButton;
 
 /**
  * Adds buttons to the Shorts player: the clear screen of the Shorts player menu, and a download button.
+ * Below them, right above the like button, the view count of the Short with a play icon.
  * <p>
  * The buttons are views on top of the overlay of the Short, placed above the topmost action button (like)
  * and styled like the action buttons. When all action buttons are hidden, they are placed where the
@@ -157,6 +167,19 @@ public final class ShortsActionButtonsPatch {
     /** Views with an alpha this low are not visible. */
     private static final float MIN_VISIBLE_ALPHA = 0.01f;
 
+    /**
+     * Video ids whose view count was requested: false while it is fetched, true once the request ended.
+     * Used only on the main thread.
+     */
+    private static final Map<String, Boolean> viewCountRequests = Utils.createSizeRestrictedMap(100);
+
+    /**
+     * The Short that plays, and the column whose overlay was shown in full first while it played,
+     * which the view count of the Short is shown in. Used only on the main thread.
+     */
+    private static String playingVideoId = "";
+    private static WeakReference<Column> playingColumnRef = new WeakReference<>(null);
+
     private static final int OVERLAY_CONTAINER_ID = ResourceUtils.getIdIdentifier("reel_player_overlay_container");
     /** The bottom of the overlay with the channel, title and action buttons of the Short. */
     private static final int FOOTER_CONTAINER_ID = ResourceUtils.getIdIdentifier("reel_player_footer_container");
@@ -194,6 +217,36 @@ public final class ShortsActionButtonsPatch {
         return false;
     }
 
+    private static boolean isViewCountShown() {
+        return isPatchIncluded() && Settings.SHORTS_VIEW_COUNT.get();
+    }
+
+    /**
+     * @return The formatted view count of the video, "" while it is fetched,
+     *         or null if it could not be fetched.
+     */
+    @Nullable
+    private static String getViewCount(String videoId, Runnable onFetched) {
+        VideoDetailsRequest.VideoDetails details = VideoDetailsRequest.get(videoId);
+        if (details != null) {
+            return ReturnYouTubeDislike.formatLikeCount(details.viewCount);
+        }
+        Boolean ended = viewCountRequests.get(videoId);
+        if (ended == null) {
+            viewCountRequests.put(videoId, Boolean.FALSE);
+            VideoDetailsRequest.fetch(Collections.singletonList(videoId), () -> false, isComplete -> {
+                if (isComplete) {
+                    Utils.runOnMainThread(() -> {
+                        viewCountRequests.put(videoId, Boolean.TRUE);
+                        onFetched.run();
+                    });
+                }
+            });
+            return "";
+        }
+        return ended ? null : "";
+    }
+
     /**
      * @return If the clear screen of the Shorts fragment that started playback last is on.
      */
@@ -220,7 +273,7 @@ public final class ShortsActionButtonsPatch {
             if (!(view instanceof ViewGroup root) || roots.containsKey(root)) {
                 return;
             }
-            if (!HIDE_LABELS && !isAnyButtonShown()) {
+            if (!HIDE_LABELS && !isAnyButtonShown() && !isViewCountShown()) {
                 return;
             }
 
@@ -397,6 +450,75 @@ public final class ShortsActionButtonsPatch {
         DownloadsPatch.downloadVideoWithoutAppButton(videoId);
     }
 
+    /**
+     * An outlined play icon with round corners, in the style of the icons of the action buttons.
+     */
+    private static final class PlayIconDrawable extends Drawable {
+        /** The icons of the action buttons are drawn on a grid of this size. */
+        private static final float GRID = 24;
+        private static final float STROKE = 2;
+        /** About as high as the heart of the like button and the bubble of the comments button. */
+        private static final float LEFT = 6f;
+        private static final float RIGHT = 21f;
+        private static final float TOP = 3.5f;
+        private static final float BOTTOM = 20.5f;
+
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path path = new Path();
+
+        PlayIconDrawable() {
+            paint.setColor(Color.WHITE);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+        }
+
+        @Override
+        protected void onBoundsChange(Rect bounds) {
+            final float scale = Math.min(bounds.width(), bounds.height()) / GRID;
+            final float left = bounds.exactCenterX() - GRID / 2 * scale;
+            final float top = bounds.exactCenterY() - GRID / 2 * scale;
+            paint.setStrokeWidth(STROKE * scale);
+            path.rewind();
+            path.moveTo(left + LEFT * scale, top + TOP * scale);
+            path.lineTo(left + RIGHT * scale, top + GRID / 2 * scale);
+            path.lineTo(left + LEFT * scale, top + BOTTOM * scale);
+            path.close();
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            canvas.drawPath(path, paint);
+        }
+
+        @Override
+        public int getIntrinsicWidth() {
+            return ICON_SIZE;
+        }
+
+        @Override
+        public int getIntrinsicHeight() {
+            return ICON_SIZE;
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+            invalidateSelf();
+        }
+
+        @Override
+        public void setColorFilter(@Nullable ColorFilter colorFilter) {
+            paint.setColorFilter(colorFilter);
+            invalidateSelf();
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
+    }
+
     private static final class Column {
         private final WeakReference<ViewGroup> overlayRef;
         /** The added buttons, or null if no button is shown. */
@@ -424,10 +546,33 @@ public final class ShortsActionButtonsPatch {
         /** Translations of the moved cells before they were moved, and the translations they were given. */
         private final Map<View, float[]> shifts = new WeakHashMap<>();
 
+        /** The view count, the bottommost cell of the layout, or null if it is not shown. */
+        @Nullable
+        private ViewGroup viewCountCell;
+        @Nullable
+        private TextView viewCountLabel;
+        /**
+         * The Short the overlay showed when it was last shown in full while the Short played,
+         * or null if not known. The view count is of this Short.
+         */
+        @Nullable
+        private String viewCountVideoId;
+        /** The action buttons when {@link #viewCountVideoId} was set. If they change, the overlay shows another Short. */
+        private int viewCountButtonsKey;
+        private final Rect visibleRect = new Rect();
+
         Column(ViewGroup overlay) {
             overlayRef = new WeakReference<>(overlay);
             layout = createLayout(overlay.getContext());
             if (layout != null) {
+                if (isViewCountShown()) {
+                    viewCountCell = createViewCountCell(overlay.getContext());
+                    viewCountLabel = (TextView) viewCountCell.getChildAt(1);
+                    layout.addView(viewCountCell, new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT
+                    ));
+                }
                 overlay.addView(layout, new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -455,7 +600,33 @@ public final class ShortsActionButtonsPatch {
                     ));
                 }
             }
-            return layout.getChildCount() == 0 ? null : layout;
+            return layout.getChildCount() == 0 && !isViewCountShown() ? null : layout;
+        }
+
+        /**
+         * @return The view count: a play icon and the count as its label, which are shown even if the labels are hidden.
+         *         It is not a button.
+         */
+        private static ViewGroup createViewCountCell(Context context) {
+            LinearLayout cell = new LinearLayout(context);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+            cell.setMinimumWidth(MIN_CELL_WIDTH);
+
+            ImageView icon = new ImageView(context);
+            icon.setImageDrawable(new PlayIconDrawable());
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            cell.addView(icon, new LinearLayout.LayoutParams(ICON_SIZE, ICON_SIZE));
+
+            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+            labelParams.topMargin = LABEL_TOP_MARGIN;
+            labelParams.bottomMargin = BUTTON_GAP;
+            // Empty while the count is fetched, with the height of a line, so the buttons above do not move.
+            cell.addView(createLabel(context, ""), labelParams);
+            return cell;
         }
 
         /**
@@ -560,6 +731,9 @@ public final class ShortsActionButtonsPatch {
             if (layout == null) {
                 return;
             }
+            if (viewCountCell != null) {
+                updateViewCount(overlay, buttons, footer);
+            }
             if (clearScreen) {
                 hideLayout();
                 return;
@@ -595,6 +769,80 @@ public final class ShortsActionButtonsPatch {
             final float x = Math.round(iconPosition[0] + (topIcon.getWidth() - layout.getWidth()) / 2f);
             final float y = Math.round(iconPosition[1] - (pitch > 0 || !HIDE_LABELS ? 0 : BUTTON_GAP) - layout.getHeight());
             show(layout, x, y, getVisibleAlpha(overlay, topButton));
+        }
+
+        /**
+         * Shows the view count of the Short of the overlay.
+         * <p>
+         * The Shorts player keeps the overlays of the Shorts next to the one shown, and reuses them for other Shorts.
+         * The Short of an overlay is known while it is shown in full, as the Short that plays.
+         * It stays known while the overlay shows the same action buttons.
+         */
+        private void updateViewCount(ViewGroup overlay, List<View> buttons, @Nullable View footer) {
+            final int key = getButtonsKey(buttons, footer);
+            boolean known = false;
+            if (VideoInformation.isShortsPlayerInFront()) {
+                String videoId = VideoInformation.getLoadedVideoId();
+                if (!videoId.equals(playingVideoId)) {
+                    playingVideoId = videoId;
+                    playingColumnRef = new WeakReference<>(null);
+                }
+                if (!videoId.isEmpty() && isShownInFull(overlay) && isPlayingColumnFree()) {
+                    playingColumnRef = new WeakReference<>(this);
+                    viewCountVideoId = videoId;
+                    viewCountButtonsKey = key;
+                    known = true;
+                }
+            }
+            if (!known && key != viewCountButtonsKey) {
+                viewCountVideoId = null;
+            }
+
+            String count = viewCountVideoId == null ? "" : getViewCount(viewCountVideoId, overlay::invalidate);
+            final int visibility = count == null ? View.GONE : View.VISIBLE;
+            if (viewCountCell.getVisibility() != visibility) {
+                viewCountCell.setVisibility(visibility);
+            }
+            if (count != null && !count.contentEquals(viewCountLabel.getText())) {
+                viewCountLabel.setText(count);
+                viewCountCell.setContentDescription(count);
+            }
+        }
+
+        /**
+         * @return If the Short that plays can be of this overlay: it is not of another overlay that is still kept.
+         *         A Short that played on while its overlay was scrolled away, until the next Short loads,
+         *         is of that overlay.
+         */
+        private boolean isPlayingColumnFree() {
+            Column column = playingColumnRef.get();
+            if (column == null || column == this) {
+                return true;
+            }
+            ViewGroup overlay = column.overlayRef.get();
+            return overlay == null || !overlay.isAttachedToWindow();
+        }
+
+        /**
+         * @return If no part of the overlay is off the screen, such as while it is scrolled to another Short.
+         */
+        private boolean isShownInFull(ViewGroup overlay) {
+            return overlay.getGlobalVisibleRect(visibleRect)
+                    && visibleRect.width() >= overlay.getWidth() && visibleRect.height() >= overlay.getHeight();
+        }
+
+        /**
+         * @return A hash of the action buttons and their descriptions, which tell the like and comment
+         *         counts of the Short.
+         */
+        private static int getButtonsKey(List<View> buttons, @Nullable View footer) {
+            int key = System.identityHashCode(footer);
+            for (View button : buttons) {
+                CharSequence description = button.getContentDescription();
+                key = 31 * key + System.identityHashCode(button);
+                key = 31 * key + (description == null ? 0 : description.toString().hashCode());
+            }
+            return key;
         }
 
         private static void setCellSizes(LinearLayout layout, int cellWidth, int minCellHeight, int iconSize) {
