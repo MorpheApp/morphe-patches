@@ -916,8 +916,13 @@ public final class PageAmbientColors {
             final boolean inPage = root != null
                     && (isInside(view, root) || (isDrawn(view) && isInsideOtherPage(view, root)));
             if (!inPage) {
-                // Another background of the view can already show the glow.
-                renderNextViews.putIfAbsent(view, Boolean.FALSE);
+                // The view is drawn again once it is in the glowing page, also if it showed the glow before, as
+                // a card of the feed that is drawn again while the watch page covers the feed. Its other
+                // backgrounds that still show the glow are drawn again with their own color.
+                if (Boolean.TRUE.equals(renderNextViews.put(view, Boolean.FALSE))) {
+                    clearRenderNextView(view);
+                    handler.post(() -> ElementHostsPatch.invalidateWithLayers(view));
+                }
                 keepRenderNextColor(unit);
                 return color;
             }
