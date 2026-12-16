@@ -130,6 +130,7 @@ message StreamTag {
 message PlayerConfig {
   optional AudioConfig audioConfig = 55405814;
   optional ExoPlayerConfig exoPlayerConfig = 57825011;
+  optional PlaybackStartConfig playbackStartConfig = 60102073;
   optional AndroidMedialibConfig androidMedialibConfig = 78958444;
   optional MediaCommonConfig mediaCommonConfig = 215771584;
   optional PlayerGestureConfig playerGestureConfig = 262192541;
@@ -141,6 +142,10 @@ message PlayerConfig {
 
 message AudioConfig {
   optional bool muteOnStart = 4;
+}
+
+// Server-supplied start position (e.g. watch-history resume offset).
+message PlaybackStartConfig {
 }
 
 message ExoPlayerConfig {
