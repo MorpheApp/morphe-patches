@@ -17,8 +17,12 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patcher.util.p0Register
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 /**
  * Draws the top bars behind the status bar. 21.29 and older read it with a single
@@ -161,12 +165,38 @@ internal object DisplayCutoutConstructorFingerprint : Fingerprint(
 /**
  * Insets handed to the views of the edge to edge layout: system window insets,
  * display cutout, mandatory system gesture insets and stable insets.
+ * Newer targets also take if the keyboard is visible.
  */
 internal object WindowInsetsConstructorFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     returnType = "V",
-    parameters = listOf("Landroid/graphics/Rect;", "L", "Landroid/graphics/Rect;", "Landroid/graphics/Rect;", "Z"),
     filters = listOf(
         string("Null mandatorySystemGestureInsets")
+    )
+)
+
+/**
+ * Field of the stable insets, the fourth parameter of [WindowInsetsConstructorFingerprint].
+ */
+internal val stableInsetsField: FieldReference
+    get() = WindowInsetsConstructorFingerprint.originalMethod.let { method ->
+        val stableInsetsRegister = method.p0Register + 4
+        method.implementation!!.instructions.single { instruction ->
+            instruction.opcode == Opcode.IPUT_OBJECT
+                    && (instruction as TwoRegisterInstruction).registerA == stableInsetsRegister
+        }.let { (it as ReferenceInstruction).reference as FieldReference }
+    }
+
+/**
+ * Insets of the player overlays in fullscreen and in multi-window, on each side the largest of
+ * the display cutout and the stable insets, and with 21.25+ also of the system window insets.
+ */
+internal object PlayerOverlaysInsetsFingerprint : Fingerprint(
+    returnType = "Landroid/graphics/Rect;",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, reference = { stableInsetsField }),
+        methodCall(smali = "Ljava/lang/Math;->max(II)I"),
+        methodCall(smali = "Landroid/graphics/Rect;-><init>(IIII)V"),
+        methodCall(smali = "Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V")
     )
 )

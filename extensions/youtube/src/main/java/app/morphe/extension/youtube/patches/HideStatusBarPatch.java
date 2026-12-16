@@ -167,15 +167,15 @@ public final class HideStatusBarPatch {
     private static volatile int maxWindowInsetTop = -1;
 
     /**
+     * If the status bar was hidden when the window insets last changed,
+     * see {@link #setSystemWindowInsetTop(Rect, View)} and {@link #getPlayerOverlaysStableInsets(Rect)}.
+     */
+    private static volatile boolean systemWindowStatusBarHidden;
+
+    /**
      * Height of the status bar background view last logged, see {@link #hideStatusBarBackground(View)}.
      */
     private static int lastStatusBarBackgroundHeight = -1;
-
-    /**
-     * Last system window insets logged, see {@link #setSystemWindowInsetTop(Rect, View)}.
-     */
-    @Nullable
-    private static volatile String lastInsetTopLog;
 
     /**
      * Last top inset logged as kept within the status bar over the window, see {@link #limitInsetTop(Rect, String)}.
@@ -732,32 +732,38 @@ public final class HideStatusBarPatch {
             if (insets == null) {
                 return;
             }
-
-            final int insetTop = systemWindowInsets.top;
-            final boolean statusBarVisible = isStatusBarVisible(decorView);
-            if (!statusBarVisible) {
-                systemWindowInsets.top = watchingVideo && !AVOID_CUTOUT
-                        ? 0 : getDisplayCutoutInsetTop(insets);
+            final boolean statusBarHidden = !isStatusBarVisible(decorView);
+            systemWindowStatusBarHidden = statusBarHidden;
+            if (!statusBarHidden) {
+                return;
             }
 
-            // The player overlays in fullscreen can also make room for the top of the mandatory gesture insets
-            // and of the stable insets, which keep the height of the hidden status bar on some devices
-            // (https://github.com/MorpheApp/morphe-patches/issues/6508).
-            final String insetTopLog = "System window inset top: " + insetTop + " -> " + systemWindowInsets.top
-                    + ", status bar visible: " + statusBarVisible + ", watching: " + watchingVideo
-                    + ", player type: " + PlayerType.getCurrent()
-                    + ", display cutout top: " + getDisplayCutoutInsetTop(insets)
-                    + (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
-                    ? ", mandatory gesture insets: " + insets.getMandatorySystemGestureInsets()
-                    + ", stable insets: " + insets.getStableInsets()
-                    : ", stable inset top: " + insets.getStableInsetTop());
-            if (!insetTopLog.equals(lastInsetTopLog)) {
-                lastInsetTopLog = insetTopLog;
-                Logger.printDebug(() -> insetTopLog);
-            }
+            systemWindowInsets.top = watchingVideo && !AVOID_CUTOUT
+                    ? 0 : getDisplayCutoutInsetTop(insets);
         } catch (Exception ex) {
             Logger.printException(() -> "setSystemWindowInsetTop failure", ex);
         }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * In fullscreen and in multi-window the player overlays make room for the display cutout and for
+     * the stable insets, which keep the height of the status bar also when it is hidden. The top bar
+     * of the overlays is then laid out below an empty bar
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/6508">issue 6508</a>).
+     * While the status bar is hidden the top stable inset is left out, and the overlays still make room
+     * for a display cutout at the top. The status bar can still be shown, such as in multi-window,
+     * so it is left out only if the status bar was hidden when the window insets last changed.
+     */
+    public static Rect getPlayerOverlaysStableInsets(Rect insets) {
+        if (insets.top != 0 && systemWindowStatusBarHidden
+                && (HIDE_STATUS_BAR || getHiddenTabletopStatusBar() != null)) {
+            Rect overlaysInsets = new Rect(insets);
+            overlaysInsets.top = 0;
+            return overlaysInsets;
+        }
+        return insets;
     }
 
     /**
