@@ -343,6 +343,36 @@ internal fun navigationBarBlurSourceDrawFingerprint(blurClass: ClassDef) = Finge
 )
 
 /**
+ * The draw method of [NavigationBarBlurDrawFingerprint] that keeps the recorded blur, 21.45+.
+ * The last filter sets the field that tells the blur is recorded, right after the view is drawn into it.
+ */
+internal fun navigationBarBlurRecordedSetFingerprint(blurClass: ClassDef) = Fingerprint(
+    definingClass = blurClass.type,
+    name = "draw",
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Canvas;"),
+    filters = listOf(
+        methodCall(smali = "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V"),
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, definingClass = "this", type = "Z")
+    )
+)
+
+/**
+ * The read of the field set by [navigationBarBlurRecordedSetFingerprint], which decides if the recorded blur
+ * is drawn again instead of drawing the view into it.
+ */
+internal fun navigationBarBlurRecordedGetFingerprint(blurClass: ClassDef, recordedField: String) = Fingerprint(
+    definingClass = blurClass.type,
+    name = "draw",
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Canvas;"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", name = recordedField, type = "Z"),
+        methodCall(smali = "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V")
+    )
+)
+
+/**
  * Gives the blurred background of the navigation bar its tint color, read from the theme.
  * The last filter calls the method that makes the tint paint, [NavigationBarBlurTintFingerprint].
  */
