@@ -710,7 +710,9 @@ internal fun mediaBrowserClientAllowlistFingerprint(allowlistType: String, clien
     )
 )
 
-/** YTM's media browser caller and client types store the app's package name. */
+/**
+ * Stores the package name of the app that opened the browser or requested playback.
+ */
 internal fun mediaBrowserPackageNameFingerprint(type: String) = Fingerprint(
     definingClass = type,
     name = "<init>",
@@ -853,4 +855,31 @@ internal object SearchRequestHandlerFingerprint : Fingerprint(
         ),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
     )
+)
+
+// Gemini voice searches
+
+/**
+ * Receives requests to play something by name. The patch takes over the Google app's
+ * search here while Android Auto is connected.
+ */
+internal object PlayFromSearchFingerprint : Fingerprint(
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        string("MSC: onPlayFromSearch(). appPkg: '%s' query: '%s'"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchBeforeWithin(8))
+    )
+)
+
+/**
+ * Lets YouTube Music build the queue and start playback for the result selected by the patch.
+ */
+internal object PlayFromMediaIdFingerprint : Fingerprint(
+    classFingerprint = PlayFromSearchFingerprint,
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "Landroid/os/Bundle;"),
+    filters = listOf(string("MSC: onPlayFromMediaId(). appPkg: '%s' mediaId: '%s'"))
 )
