@@ -593,6 +593,7 @@ public final class NavigationBarPatch {
      * until the size of the page changes, and drops it only when the background of the bar is hidden, so the
      * background is hidden and shown again. Otherwise, the copy recorded while the bar slid in, moved back by the
      * slide, stays once the bar is in place, and the blur shows the page below the bar, which is empty.
+     * On Android 12 and 13 the same goes for the views copied into the blur ({@link BlurSourceWatcher}).
      */
     private static void drawNavigationBarBlurAgain() {
         View navigationBar = blurNavigationBarRef.get();
@@ -1174,7 +1175,8 @@ public final class NavigationBarPatch {
                 if (!blurDrawn || hash != drawnStateHash) {
                     blurDrawn = true;
                     drawnStateHash = hash;
-                    navigationBar.invalidate();
+                    // Invalidating the bar alone draws again the old copy the app may keep.
+                    drawNavigationBarBlurAgain();
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "BlurSourceWatcher onPreDraw failure", ex);
