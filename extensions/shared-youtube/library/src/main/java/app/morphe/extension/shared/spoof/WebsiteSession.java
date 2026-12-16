@@ -1807,15 +1807,29 @@ public final class WebsiteSession {
         /**
          * Starts the player of the page if it has not started by itself,
          * and loads the video again if the player has stopped before it sent the PoToken.
+         * <p>
+         * The player of a page that has already made a session requests a video loaded in it at once.
+         * A page hidden for minutes, as with the screen off, can make no request for it at all,
+         * also when its player is started, while a new page still makes the session
+         * (<a href="https://github.com/MorpheApp/morphe-patches/issues/6523">issue 6523</a>).
+         * The page is then given up, so the video opens in a new page in the time left.
          */
         private void checkPlayer() {
             String videoId = pendingVideoId;
-            if (pending == null || videoId == null || rendererGone) {
+            CompletableFuture<Session> future = pending;
+            if (future == null || videoId == null || rendererGone) {
                 return;
             }
             final long now = SystemClock.elapsedRealtime();
             if (!sabrRequestSeen) {
                 if (now - openTime >= START_PLAYER_DELAY_MILLISECONDS) {
+                    if (loadedInPage && madeSession && !adShown && webView.getWindowVisibility() != View.VISIBLE) {
+                        Logger.printDebug(() -> "Website session: " + logName()
+                                + ": the player of the hidden page made no request for the video loaded in it");
+                        future.completeExceptionally(new PageFailedException(
+                                "The player of the hidden page made no request"));
+                        return;
+                    }
                     openTime = now;
                     webView.evaluateJavascript(START_PLAYER_SCRIPT, null);
                 }
