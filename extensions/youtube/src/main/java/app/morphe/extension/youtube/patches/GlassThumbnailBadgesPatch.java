@@ -12,7 +12,6 @@ import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
@@ -30,7 +29,6 @@ import android.view.SurfaceView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -59,6 +57,7 @@ import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
+import app.morphe.extension.youtube.shared.GlassFinish;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -88,9 +87,6 @@ public final class GlassThumbnailBadgesPatch {
     private static final float BLUR_RADIUS_DP = 8;
     /** Darkens the blurred thumbnail, so the white texts can be read over a bright thumbnail. */
     private static final int TINT_COLOR = 0x4D000000;
-    private static final int SHEEN_TOP_COLOR = 0x14FFFFFF;
-    private static final int RIM_COLOR = 0x33FFFFFF;
-    private static final float RIM_WIDTH_DP = 0.7f;
     /** Shown over the glass of a pressed button. */
     public static final int PRESSED_COLOR = 0x40000000;
     /** The thumbnail behind a badge is at least this many times as large. */
@@ -318,15 +314,6 @@ public final class GlassThumbnailBadgesPatch {
 
     // region inline player
 
-    @RequiresApi(Build.VERSION_CODES.S)
-    private static boolean isWindowBlurEnabled(View view) {
-        if (BlurRegion.isSamsungWindowBlurSupported()) {
-            return true;
-        }
-        WindowManager manager = view.getContext().getSystemService(WindowManager.class);
-        return manager != null && manager.isCrossWindowBlurEnabled();
-    }
-
     /**
      * @param badge The badge, relative to the view.
      * @return If the badge is over the surface of a video, which is below the window, such as the inline player.
@@ -382,8 +369,7 @@ public final class GlassThumbnailBadgesPatch {
      */
     public static final class Glass {
         private final Paint tintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint sheenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final GlassFinish finish = new GlassFinish();
         private final Paint clearPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
         private final Rect sourceRect = new Rect();
@@ -406,14 +392,9 @@ public final class GlassThumbnailBadgesPatch {
         /** The window blur behind the badge, while the card plays its video. Null until needed. */
         @Nullable
         private Drawable windowBlur;
-        /** The top and bottom of the badge the gradient was made for. */
-        private float shaderTop = Float.NaN;
-        private float shaderBottom = Float.NaN;
 
         public Glass() {
             tintPaint.setColor(TINT_COLOR);
-            rimPaint.setStyle(Paint.Style.STROKE);
-            rimPaint.setColor(RIM_COLOR);
             clearPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
         }
 
@@ -511,7 +492,7 @@ public final class GlassThumbnailBadgesPatch {
         @RequiresApi(Build.VERSION_CODES.S)
         private boolean drawOverVideo(Canvas canvas, View owner, RectF bounds, float[] radii, int alpha,
                                       boolean clear, float density) {
-            if (!isWindowBlurEnabled(owner) || !isOverSurfaceView(owner, ownerBounds)) {
+            if (!BlurRegion.isWindowBlurEnabled(owner) || !isOverSurfaceView(owner, ownerBounds)) {
                 return false;
             }
             Drawable blur = windowBlur;
@@ -606,20 +587,9 @@ public final class GlassThumbnailBadgesPatch {
          * Draws the tint, the sheen at the top and the rim, inside the badge the canvas is clipped to.
          */
         private void drawFinish(Canvas canvas, RectF bounds, int alpha, float density) {
-            if (bounds.top != shaderTop || bounds.bottom != shaderBottom) {
-                shaderTop = bounds.top;
-                shaderBottom = bounds.bottom;
-                sheenPaint.setShader(new LinearGradient(0, bounds.top, 0, bounds.centerY(),
-                        SHEEN_TOP_COLOR, Color.TRANSPARENT, Shader.TileMode.CLAMP));
-            }
             tintPaint.setAlpha(Color.alpha(TINT_COLOR) * alpha / 255);
-            sheenPaint.setAlpha(alpha);
-            rimPaint.setAlpha(Color.alpha(RIM_COLOR) * alpha / 255);
             canvas.drawPath(path, tintPaint);
-            canvas.drawRect(bounds, sheenPaint);
-            // Half of the stroke is outside the badge, which the canvas is clipped to.
-            rimPaint.setStrokeWidth(RIM_WIDTH_DP * density * 2);
-            canvas.drawPath(path, rimPaint);
+            finish.draw(canvas, path, bounds, alpha, density);
         }
 
         /**
@@ -969,7 +939,7 @@ public final class GlassThumbnailBadgesPatch {
     /**
      * @return The drawables Litho mounts on the host, see {@link #mountedDrawablePaths}.
      */
-    private static List<Drawable> findMountedDrawables(ViewGroup host) {
+    static List<Drawable> findMountedDrawables(ViewGroup host) {
         List<Drawable> drawables = new ArrayList<>();
         try {
             if (mountedDrawablePaths == null) {

@@ -14,6 +14,7 @@ import android.os.Build;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.view.View;
+import android.view.WindowManager;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -104,6 +105,18 @@ public final class BlurRegion {
     public static boolean isSamsungWindowBlurSupported() {
         initialize();
         return samsungWindowBlurSupported;
+    }
+
+    /**
+     * @return If the windows behind the window of the view are blurred now. Android can turn the blur off at any
+     *         time, such as with the battery saver.
+     */
+    public static boolean isWindowBlurEnabled(View view) {
+        if (isSamsungWindowBlurSupported()) {
+            return true;
+        }
+        WindowManager manager = view.getContext().getSystemService(WindowManager.class);
+        return manager != null && manager.isCrossWindowBlurEnabled();
     }
 
     /**
