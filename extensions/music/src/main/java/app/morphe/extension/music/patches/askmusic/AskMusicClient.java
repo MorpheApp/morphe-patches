@@ -113,9 +113,12 @@ final class AskMusicClient {
             the lyrics, and showMeaningFirst is true if the user asked for the meaning.
             memory is one short new fact about the tastes of the user worth remembering, or empty.
             soundFx: include action="apply" ONLY when the user asks to tune sound/EQ/bass/reverb/drive/DJ vibe/\
-            slowed+reverb/nightcore/speed/8D audio, or action="reset" to turn off effects. Fields when applying: \
-            preset ("Flat"|"Bass boost"|"DJ Club"|"Slowed + reverb"|"Nightcore"|"8D"|"Custom"), \
+            DeepField/360/panoramic/vocal clarity/jazz/pop/rock/CRL/vinyl/slowed+reverb/nightcore/speed/8D audio, \
+            or action="reset" to turn off effects. Fields when applying: \
+            preset ("Flat"|"Panoramic 360°"|"Hi-Fi Live"|"Clear Vocal"|"Mega Bass"|"Bass boost"|"DJ Club"|\
+            "Vinyl"|"Jazz"|"Pop"|"Rock"|"CRL"|"Slowed + reverb"|"Nightcore"|"8D"|"Custom"), \
             eq (10 dB values -12..12 for 31,62,125,250,500,1k,2k,4k,8k,16k Hz), bass (0..12), \
+            megaBass (0..100), vocalClarity (0..100), pano360 (bool), panoWidth (0..100), \
             reverb (0..100), drive (0..100), room (0..100), speed (0.5..1.6), pitchFollows (bool), \
             8d (bool), 8dMode (0=round,1=ear2ear), 8dAmt (0..100), 8dTpm (1..20), 8dBassCenter (bool).
             """;
@@ -246,14 +249,30 @@ final class AskMusicClient {
                     for (int i = 0; i < Math.min(10, eq.length()); i++) {
                         p.eqDb[i] = Math.max(-12f, Math.min(12f, (float) eq.optDouble(i, p.eqDb[i])));
                     }
-                    settingsList.add(new SoundSetting("Custom EQ", "Modified"));
+                    settingsList.add(new SoundSetting("10-Band EQ", "Modified"));
                 }
             }
 
-            if (fx.has("bass")) {
-                float b = (float) fx.optDouble("bass", p.bassDb);
-                p.bassDb = Math.max(0f, Math.min(12f, b));
-                settingsList.add(new SoundSetting("Bass", String.format(Locale.US, "+%.0f dB", p.bassDb)));
+            if (fx.has("pano360") || fx.has("panoWidth")) {
+                if (fx.has("pano360")) p.panoramic360 = fx.optBoolean("pano360", p.panoramic360);
+                if (fx.has("panoWidth")) p.panoramicWidthPct = Math.max(0, Math.min(100, fx.optInt("panoWidth", p.panoramicWidthPct)));
+                if (p.panoramic360) {
+                    settingsList.add(new SoundSetting("360° Panoramic", p.panoramicWidthPct + "% Width"));
+                }
+            }
+
+            if (fx.has("megaBass") || fx.has("bass")) {
+                if (fx.has("bass")) p.bassDb = Math.max(0f, Math.min(12f, (float) fx.optDouble("bass", p.bassDb)));
+                if (fx.has("megaBass")) p.megaBassPct = Math.max(0, Math.min(100, fx.optInt("megaBass", p.megaBassPct)));
+                settingsList.add(new SoundSetting("Sub-Bass & Punch",
+                        p.megaBassPct > 0 ? p.megaBassPct + "% Mega" : String.format(Locale.US, "+%.0f dB", p.bassDb)));
+            }
+
+            if (fx.has("vocalClarity")) {
+                p.vocalClarityPct = Math.max(0, Math.min(100, fx.optInt("vocalClarity", p.vocalClarityPct)));
+                if (p.vocalClarityPct > 0) {
+                    settingsList.add(new SoundSetting("Vocal Clarity", p.vocalClarityPct + "%"));
+                }
             }
 
             if (fx.has("reverb") || fx.has("drive")) {
@@ -274,7 +293,7 @@ final class AskMusicClient {
                 if (fx.has("8dAmt")) p.eightDAmountPct = Math.max(0, Math.min(100, fx.optInt("8dAmt", p.eightDAmountPct)));
                 if (fx.has("8dTpm")) p.eightDTurnsPerMin = Math.max(1f, Math.min(20f, (float) fx.optDouble("8dTpm", p.eightDTurnsPerMin)));
                 if (fx.has("8dBassCenter")) p.eightDBassCenter = fx.optBoolean("8dBassCenter", p.eightDBassCenter);
-                settingsList.add(new SoundSetting("8D Audio", p.eightDMode == 0 ? "Round the head" : "Ear to ear"));
+                settingsList.add(new SoundSetting("8D Spatial", p.eightDMode == 0 ? "Round the head" : "Ear to ear"));
             }
 
             Utils.runOnMainThread(() -> SoundFxEngine.applyAndSave(p));
