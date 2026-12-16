@@ -28,13 +28,13 @@ public final class SoundFxEngine {
         public float speed = 1.0f;                 // 0.50..2.00
         public boolean pitchFollows = true;
 
-        // DeepField & Spatial Audio extensions
-        public boolean panoramic360 = false;       // 360 Panoramic Surround
-        public int panoramicWidthPct = 50;         // 0..100
-        public int megaBassPct = 0;                // 0..100 (Sub-harmonic boost)
-        public int vocalClarityPct = 0;            // 0..100 (Mid presence boost)
+        // Vivo DeepField Sound Lab
+        public boolean panoramic360 = false;
+        public int panoramicWidthPct = 65;         // 0..100
+        public int megaBassPct = 0;                // 0..100
+        public int vocalClarityPct = 0;            // 0..100
 
-        // 8D Audio
+        // 8D Spatial Rotation
         public boolean eightDEnabled = false;
         public int eightDMode = 0;                 // 0 = Round the head, 1 = Ear to ear
         public int eightDAmountPct = 100;          // 0..100
@@ -142,59 +142,125 @@ public final class SoundFxEngine {
         p.speed = 1.0f;
         p.pitchFollows = true;
         p.panoramic360 = false;
-        p.panoramicWidthPct = 50;
+        p.panoramicWidthPct = 65;
         p.megaBassPct = 0;
         p.vocalClarityPct = 0;
         p.eightDEnabled = false;
 
         switch (presetName) {
+            case "Panoramic 360°":
+                p.enabled = true;
+                System.arraycopy(new float[]{2f, 2f, 1f, 0f, 0f, 1f, 2f, 2.5f, 3f, 2.5f}, 0, p.eqDb, 0, 10);
+                p.panoramic360 = true;
+                p.panoramicWidthPct = 85;
+                p.vocalClarityPct = 55;
+                p.megaBassPct = 20;
+                p.reverbPct = 18;
+                p.roomPct = 60;
+                break;
+            case "Hi-Fi Live":
+                p.enabled = true;
+                System.arraycopy(new float[]{2.5f, 2f, 1f, -0.5f, 0f, 1f, 2f, 3f, 3.5f, 3f}, 0, p.eqDb, 0, 10);
+                p.panoramic360 = true;
+                p.panoramicWidthPct = 75;
+                p.vocalClarityPct = 45;
+                p.reverbPct = 28;
+                p.roomPct = 70;
+                break;
+            case "Clear Vocal":
+                p.enabled = true;
+                System.arraycopy(new float[]{-1f, -0.5f, 0f, -1f, 1f, 2.5f, 4f, 4.5f, 3f, 2f}, 0, p.eqDb, 0, 10);
+                p.vocalClarityPct = 85;
+                p.panoramic360 = true;
+                p.panoramicWidthPct = 40;
+                break;
+            case "Mega Bass":
+                p.enabled = true;
+                System.arraycopy(new float[]{5.5f, 4.5f, 2.5f, -1.5f, 0f, 0.5f, 1.5f, 2f, 2f, 1.5f}, 0, p.eqDb, 0, 10);
+                p.bassDb = 5.0f;
+                p.megaBassPct = 75;
+                p.vocalClarityPct = 40;
+                break;
             case "Bass boost":
                 p.enabled = true;
-                float[] bass = {6f, 5f, 3.5f, 1.5f, 0f, 0f, 0.5f, 1f, 1.5f, 1.5f};
-                System.arraycopy(bass, 0, p.eqDb, 0, 10);
-                p.bassDb = 6f;
-                p.megaBassPct = 40;
-                p.drivePct = 15;
+                System.arraycopy(new float[]{4.5f, 4f, 2f, -1f, 0f, 0f, 1f, 1.5f, 2f, 1.5f}, 0, p.eqDb, 0, 10);
+                p.bassDb = 4.0f;
+                p.megaBassPct = 35;
+                p.vocalClarityPct = 25;
                 break;
             case "DJ Club":
                 p.enabled = true;
-                float[] dj = {7f, 6f, 3.5f, 0.5f, -1f, 0.5f, 2.5f, 4f, 5f, 4.5f};
-                System.arraycopy(dj, 0, p.eqDb, 0, 10);
-                p.bassDb = 8f;
-                p.megaBassPct = 75;
-                p.drivePct = 25;
-                p.reverbPct = 15;
+                System.arraycopy(new float[]{6f, 5f, 2.5f, -1.5f, 0f, 1f, 2.5f, 3.5f, 4.5f, 4f}, 0, p.eqDb, 0, 10);
+                p.bassDb = 5.5f;
+                p.megaBassPct = 80;
+                p.vocalClarityPct = 45;
+                p.drivePct = 14;
+                p.reverbPct = 12;
                 p.panoramic360 = true;
                 p.panoramicWidthPct = 70;
                 break;
-            case "DeepField 360°":
+            case "Vinyl":
                 p.enabled = true;
+                System.arraycopy(new float[]{2f, 2.5f, 2f, 1.5f, 1f, 0.5f, 0f, -1f, -2.5f, -4f}, 0, p.eqDb, 0, 10);
+                p.drivePct = 24;
+                p.reverbPct = 10;
+                p.roomPct = 35;
+                break;
+            case "Jazz":
+                p.enabled = true;
+                System.arraycopy(new float[]{2f, 2.5f, 1.5f, 0.5f, 1f, 1.5f, 1f, 1.5f, 2.5f, 2f}, 0, p.eqDb, 0, 10);
+                p.vocalClarityPct = 30;
+                p.reverbPct = 16;
+                p.roomPct = 45;
                 p.panoramic360 = true;
-                p.panoramicWidthPct = 90;
-                p.vocalClarityPct = 45;
-                p.reverbPct = 30;
+                p.panoramicWidthPct = 55;
+                break;
+            case "Pop":
+                p.enabled = true;
+                System.arraycopy(new float[]{2.5f, 2f, 1f, -0.5f, 0f, 1f, 2.5f, 3f, 3.5f, 2.5f}, 0, p.eqDb, 0, 10);
+                p.bassDb = 2.0f;
+                p.megaBassPct = 25;
+                p.vocalClarityPct = 50;
+                break;
+            case "Rock":
+                p.enabled = true;
+                System.arraycopy(new float[]{4f, 3f, 1.5f, -1f, -0.5f, 1f, 2.5f, 3.5f, 4f, 3.5f}, 0, p.eqDb, 0, 10);
+                p.bassDb = 3.0f;
+                p.drivePct = 20;
+                p.vocalClarityPct = 35;
+                p.panoramic360 = true;
+                p.panoramicWidthPct = 60;
+                break;
+            case "CRL":
+                p.enabled = true;
+                System.arraycopy(new float[]{6f, 5f, 2f, -1.5f, -0.5f, 1f, 2.5f, 4f, 5f, 4.5f}, 0, p.eqDb, 0, 10);
+                p.bassDb = 5.0f;
+                p.megaBassPct = 70;
+                p.vocalClarityPct = 55;
+                p.reverbPct = 24;
                 p.roomPct = 65;
+                p.panoramic360 = true;
+                p.panoramicWidthPct = 85;
                 break;
             case "Slowed + reverb":
                 p.enabled = true;
-                float[] slowed = {2f, 2.5f, 1.5f, 0.5f, 0f, 0f, -0.5f, -1f, -1.5f, -2f};
-                System.arraycopy(slowed, 0, p.eqDb, 0, 10);
-                p.bassDb = 3f;
-                p.reverbPct = 45;
-                p.roomPct = 75;
+                System.arraycopy(new float[]{2f, 2f, 1f, -0.5f, 0f, 0.5f, 0f, -0.5f, -1.5f, -2f}, 0, p.eqDb, 0, 10);
+                p.bassDb = 2.5f;
+                p.reverbPct = 42;
+                p.roomPct = 72;
                 p.speed = 0.85f;
                 p.pitchFollows = true;
                 p.panoramic360 = true;
+                p.panoramicWidthPct = 70;
                 break;
             case "Nightcore":
                 p.enabled = true;
-                float[] nc = {2f, 1.5f, 1f, 0f, 0.5f, 1.5f, 2.5f, 3f, 3.5f, 3f};
-                System.arraycopy(nc, 0, p.eqDb, 0, 10);
+                System.arraycopy(new float[]{1.5f, 1f, 0.5f, 0f, 0.5f, 1.5f, 2.5f, 3f, 3.5f, 3f}, 0, p.eqDb, 0, 10);
                 p.speed = 1.22f;
                 p.pitchFollows = true;
-                p.vocalClarityPct = 30;
+                p.vocalClarityPct = 40;
                 break;
-            case "8D Spatial":
+            case "8D":
                 p.enabled = true;
                 p.eightDEnabled = true;
                 p.eightDMode = 0;
@@ -202,8 +268,10 @@ public final class SoundFxEngine {
                 p.eightDTurnsPerMin = 6.0f;
                 p.eightDBassCenter = true;
                 p.panoramic360 = true;
-                p.reverbPct = 25;
-                p.roomPct = 60;
+                p.panoramicWidthPct = 75;
+                p.vocalClarityPct = 35;
+                p.reverbPct = 22;
+                p.roomPct = 58;
                 break;
             default: // Flat
                 break;
@@ -276,7 +344,7 @@ public final class SoundFxEngine {
             p.speed = (float) o.optDouble("speed", 1.0);
             p.pitchFollows = o.optBoolean("pitchFollows", true);
             p.panoramic360 = o.optBoolean("pano360", false);
-            p.panoramicWidthPct = o.optInt("panoWidth", 50);
+            p.panoramicWidthPct = o.optInt("panoWidth", 65);
             p.megaBassPct = o.optInt("megaBass", 0);
             p.vocalClarityPct = o.optInt("vocalClarity", 0);
             p.eightDEnabled = o.optBoolean("8d", false);
@@ -323,6 +391,10 @@ public final class SoundFxEngine {
         return Math.max(min, Math.min(max, v));
     }
 
+    // =========================================================================
+    // Precision Biquad Filter + 3-Way DeepField Spatial DSP
+    // =========================================================================
+
     private static final class Biquad {
         float b0 = 1f, b1 = 0f, b2 = 0f, a1 = 0f, a2 = 0f;
         float z1L, z2L, z1R, z2R;
@@ -357,7 +429,7 @@ public final class SoundFxEngine {
             double w0 = 2.0 * Math.PI * fc / sr;
             double cosW0 = Math.cos(w0);
             double sinW0 = Math.sin(w0);
-            double alpha = sinW0 / 2.0 * Math.sqrt((a + 1.0 / a) * (1.0 / 0.85 - 1.0) + 2.0);
+            double alpha = sinW0 / 2.0 * Math.sqrt((a + 1.0 / a) * (1.0 / 0.90 - 1.0) + 2.0);
             double twoSqrtAAlpha = 2.0 * Math.sqrt(a) * alpha;
 
             double a0 = (a + 1.0) + (a - 1.0) * cosW0 + twoSqrtAAlpha;
@@ -366,27 +438,6 @@ public final class SoundFxEngine {
             b2 = (float) ((a * ((a + 1.0) - (a - 1.0) * cosW0 - twoSqrtAAlpha)) / a0);
             a1 = (float) ((-2.0 * ((a - 1.0) + (a + 1.0) * cosW0)) / a0);
             a2 = (float) (((a + 1.0) + (a - 1.0) * cosW0 - twoSqrtAAlpha) / a0);
-        }
-
-        void setHighShelf(int sr, float fc, float dbGain) {
-            if (Math.abs(dbGain) < 0.05f) {
-                bypass = true;
-                return;
-            }
-            bypass = false;
-            double a = Math.pow(10.0, dbGain / 40.0);
-            double w0 = 2.0 * Math.PI * fc / sr;
-            double cosW0 = Math.cos(w0);
-            double sinW0 = Math.sin(w0);
-            double alpha = sinW0 / 2.0 * Math.sqrt((a + 1.0 / a) * (1.0 / 0.85 - 1.0) + 2.0);
-            double twoSqrtAAlpha = 2.0 * Math.sqrt(a) * alpha;
-
-            double a0 = (a + 1.0) - (a - 1.0) * cosW0 + twoSqrtAAlpha;
-            b0 = (float) ((a * ((a + 1.0) + (a - 1.0) * cosW0 + twoSqrtAAlpha)) / a0);
-            b1 = (float) ((-2.0 * a * ((a - 1.0) + (a + 1.0) * cosW0)) / a0);
-            b2 = (float) ((a * ((a + 1.0) + (a - 1.0) * cosW0 - twoSqrtAAlpha)) / a0);
-            a1 = (float) ((2.0 * ((a - 1.0) - (a + 1.0) * cosW0)) / a0);
-            a2 = (float) (((a + 1.0) - (a - 1.0) * cosW0 - twoSqrtAAlpha) / a0);
         }
 
         float processL(float x) {
@@ -408,13 +459,24 @@ public final class SoundFxEngine {
         final int sampleRate;
         final Biquad[] eq = new Biquad[10];
         final Biquad bassShelf = new Biquad();
-        final Biquad subHarmonicFilter = new Biquad();
-        final Biquad vocalPresenceFilter = new Biquad();
+        final Biquad antiMudCarve = new Biquad();
+        final Biquad vocalPresence = new Biquad();
+        final Biquad vocalAir = new Biquad();
         volatile boolean dirty = true;
+        float headroomScale = 1.0f;
 
-        final float lpCoeff;
+        // 18Hz DC Blocker
+        float dcInL = 0f, dcOutL = 0f, dcInR = 0f, dcOutR = 0f;
+
+        // 120Hz Low/High Crossover for DeepField & 8D
+        final float lpCoeff120;
         float lpBassL = 0f, lpBassR = 0f;
         float occL = 0f, occR = 0f;
+
+        // Stereo Decorrelation & Haas Delay
+        final float[] sideDelay = new float[64];
+        int sideIdx = 0;
+        final int panoDelaySamples;
         final float[] haasL = new float[64];
         final float[] haasR = new float[64];
         int haasIdx = 0;
@@ -427,7 +489,6 @@ public final class SoundFxEngine {
         final int[] combIdxR = new int[4];
         final float[] combLpL = new float[4];
         final float[] combLpR = new float[4];
-
         final float[][] apL = new float[2][];
         final float[][] apR = new float[2][];
         final int[] apIdxL = new int[2];
@@ -436,7 +497,8 @@ public final class SoundFxEngine {
         DspState(int sampleRate) {
             this.sampleRate = sampleRate;
             for (int i = 0; i < 10; i++) eq[i] = new Biquad();
-            this.lpCoeff = (float) (1.0 - Math.exp(-2.0 * Math.PI * 140.0 / sampleRate));
+            this.lpCoeff120 = (float) (1.0 - Math.exp(-2.0 * Math.PI * 120.0 / sampleRate));
+            this.panoDelaySamples = Math.min(48, Math.max(6, Math.round(0.00032f * sampleRate)));
 
             int[] combBase = {1116, 1188, 1277, 1356};
             int[] apBase = {556, 441};
@@ -462,12 +524,32 @@ public final class SoundFxEngine {
         void syncFilters(Profile p) {
             if (!dirty) return;
             dirty = false;
+
+            float maxPositiveBoost = 0f;
             for (int i = 0; i < 10; i++) {
-                eq[i].setPeaking(sampleRate, BAND_FREQS[i], 1.41f, p.eqDb[i]);
+                eq[i].setPeaking(sampleRate, BAND_FREQS[i], 1.6f, p.eqDb[i]);
+                if (p.eqDb[i] > maxPositiveBoost) maxPositiveBoost = p.eqDb[i];
             }
-            bassShelf.setLowShelf(sampleRate, 85f, p.bassDb);
-            subHarmonicFilter.setLowShelf(sampleRate, 60f, p.megaBassPct > 0 ? 6f : 0f);
-            vocalPresenceFilter.setHighShelf(sampleRate, 2200f, p.vocalClarityPct > 0 ? 4.5f : 0f);
+
+            // Combine Tone Bass + DeepField Mega Bass strictly below 75 Hz
+            float totalSubBoostDb = p.bassDb + (p.megaBassPct / 100f) * 5.0f;
+            bassShelf.setLowShelf(sampleRate, 68f, Math.min(11.0f, totalSubBoostDb));
+
+            // Studio Anti-Mud Carve at 260 Hz so heavy bass never clouds the singer's voice
+            float mudCutDb = (totalSubBoostDb > 1.5f)
+                    ? -Math.min(2.8f, totalSubBoostDb * 0.25f) : 0f;
+            antiMudCarve.setPeaking(sampleRate, 260f, 1.2f, mudCutDb);
+
+            // Crystal Clear Vocal Presence (2.3 kHz) & Air (7.5 kHz)
+            float vocalDb = (p.vocalClarityPct / 100f) * 4.5f;
+            vocalPresence.setPeaking(sampleRate, 2350f, 1.05f, vocalDb);
+            vocalAir.setPeaking(sampleRate, 7500f, 1.2f, vocalDb * 0.55f);
+
+            // Dynamic headroom protection so boosted bass never pushes vocals into clipping fuzz
+            float effectivePeakBoost = Math.max(maxPositiveBoost, totalSubBoostDb);
+            headroomScale = (effectivePeakBoost > 1.5f)
+                    ? (float) Math.pow(10.0, -(effectivePeakBoost * 0.38) / 20.0)
+                    : 1.0f;
         }
 
         void processStereo(ByteBuffer buf, int sizeInBytes, boolean isFloat, Profile p) {
@@ -477,22 +559,16 @@ public final class SoundFxEngine {
             final int frames = sizeInBytes / frameBytes;
 
             final boolean hasDrive = p.drivePct > 0;
-            final float driveGain = 1.0f + (p.drivePct / 100f) * 3.2f;
+            final float driveGain = 1.0f + (p.drivePct / 100f) * 2.2f;
             final float driveNorm = (float) Math.tanh(driveGain);
-            final float driveWet = (p.drivePct / 100f) * 0.65f;
+            final float driveWet = (p.drivePct / 100f) * 0.38f;
 
             final boolean hasReverb = p.reverbPct > 0;
-            final float revFeedback = 0.68f + (p.roomPct / 100f) * 0.20f;
-            final float revWet = (p.reverbPct / 100f) * 0.42f;
+            final float revFeedback = 0.65f + (p.roomPct / 100f) * 0.20f;
+            final float revWet = (p.reverbPct / 100f) * 0.34f;
 
             final boolean hasPano = p.panoramic360 && p.panoramicWidthPct > 0;
-            final float panoFactor = 1.0f + (p.panoramicWidthPct / 100f) * 0.55f;
-
-            final boolean hasMegaBass = p.megaBassPct > 0;
-            final float subGain = (p.megaBassPct / 100f) * 0.55f;
-
-            final boolean hasVocal = p.vocalClarityPct > 0;
-            final float vocalWet = (p.vocalClarityPct / 100f) * 0.40f;
+            final float panoSideBoost = 1.0f + (p.panoramicWidthPct / 100f) * 0.65f;
 
             final boolean has8D = p.eightDEnabled && p.eightDAmountPct > 0;
             final float amt8D = p.eightDAmountPct / 100f;
@@ -506,44 +582,66 @@ public final class SoundFxEngine {
                 float l = isFloat ? buf.getFloat(pos) : (buf.getShort(pos) / 32768f);
                 float r = isFloat ? buf.getFloat(pos + 4) : (buf.getShort(pos + 2) / 32768f);
 
-                // 1. 10-Band EQ + Bass Shelf
+                // 1. 18Hz DC Blocker + Headroom Protection
+                float nextDcL = l - dcInL + 0.997f * dcOutL;
+                dcInL = l; dcOutL = nextDcL;
+                float nextDcR = r - dcInR + 0.997f * dcOutR;
+                dcInR = r; dcOutR = nextDcR;
+                l = nextDcL * headroomScale;
+                r = nextDcR * headroomScale;
+
+                // 2. 10-Band Powered Equalizer
                 for (int b = 0; b < 10; b++) {
                     if (!eq[b].bypass) {
                         l = eq[b].processL(l);
                         r = eq[b].processR(r);
                     }
                 }
+
+                // 3. Isolated Sub-Bass + Anti-Mud Carve + Vocal Clarity
                 if (!bassShelf.bypass) {
                     l = bassShelf.processL(l);
                     r = bassShelf.processR(r);
                 }
-
-                // 2. DeepField Sub-Harmonic Mega Bass (Punchy club kick)
-                if (hasMegaBass) {
-                    float subL = subHarmonicFilter.processL(l);
-                    float subR = subHarmonicFilter.processR(r);
-                    float kickSub = (float) Math.sin(subL * 3.14159f) * subGain;
-                    l += kickSub;
-                    r += kickSub;
+                if (!antiMudCarve.bypass) {
+                    l = antiMudCarve.processL(l);
+                    r = antiMudCarve.processR(r);
+                }
+                if (!vocalPresence.bypass) {
+                    l = vocalPresence.processL(l);
+                    r = vocalPresence.processR(r);
+                }
+                if (!vocalAir.bypass) {
+                    l = vocalAir.processL(l);
+                    r = vocalAir.processR(r);
                 }
 
-                // 3. Crystal Clear Vocal Presence
-                if (hasVocal) {
-                    float vcL = vocalPresenceFilter.processL(l);
-                    float vcR = vocalPresenceFilter.processR(r);
-                    l = l * (1f - vocalWet) + vcL * vocalWet;
-                    r = r * (1f - vocalWet) + vcR * vocalWet;
+                // 4. Crossover Split (<120Hz Bass vs >120Hz Mids/Highs) for Panoramic 360° & 8D
+                float bassMono = 0f, hiL = l, hiR = r;
+                if (hasPano || (has8D && p.eightDBassCenter)) {
+                    lpBassL += lpCoeff120 * (l - lpBassL);
+                    lpBassR += lpCoeff120 * (r - lpBassR);
+                    bassMono = 0.5f * (lpBassL + lpBassR);
+                    hiL = l - lpBassL;
+                    hiR = r - lpBassR;
                 }
 
-                // 4. Vivo 360° Panoramic Surround Widening
+                // 5. Vivo 360° Panoramic Surround (Only widens >120Hz Side; keeps vocals & bass solid!)
                 if (hasPano) {
-                    float mid = 0.5f * (l + r);
-                    float side = 0.5f * (l - r) * panoFactor;
-                    l = mid + side;
-                    r = mid - side;
+                    float mid = 0.5f * (hiL + hiR);
+                    float side = 0.5f * (hiL - hiR);
+                    sideDelay[sideIdx] = side;
+                    float delayedSide = sideDelay[(sideIdx - panoDelaySamples + 64) & 63];
+                    sideIdx = (sideIdx + 1) & 63;
+
+                    float wideSide = side * panoSideBoost + delayedSide * 0.16f;
+                    hiL = mid + wideSide;
+                    hiR = mid - wideSide;
+                    l = bassMono + hiL;
+                    r = bassMono + hiR;
                 }
 
-                // 5. Warm Tube Drive
+                // 6. Warm Tube Drive
                 if (hasDrive) {
                     float dl = (float) Math.tanh(l * driveGain) / driveNorm;
                     float dr = (float) Math.tanh(r * driveGain) / driveNorm;
@@ -551,24 +649,17 @@ public final class SoundFxEngine {
                     r = r * (1f - driveWet) + dr * driveWet;
                 }
 
-                // 6. 8D Spatial Panning
+                // 7. 8D Spatial Panning
                 if (has8D) {
                     angle += stepRad;
                     if (angle > Math.PI * 2.0) angle -= Math.PI * 2.0;
                     else if (angle < 0.0) angle += Math.PI * 2.0;
 
-                    float bassMono = 0f;
-                    float hiL = l, hiR = r;
-                    if (p.eightDBassCenter) {
-                        lpBassL += lpCoeff * (l - lpBassL);
-                        lpBassR += lpCoeff * (r - lpBassR);
-                        bassMono = 0.5f * (lpBassL + lpBassR);
-                        hiL = l - lpBassL;
-                        hiR = r - lpBassR;
-                    }
+                    float panInL = p.eightDBassCenter ? (l - lpBassL) : l;
+                    float panInR = p.eightDBassCenter ? (r - lpBassR) : r;
 
-                    haasL[haasIdx] = hiL;
-                    haasR[haasIdx] = hiR;
+                    haasL[haasIdx] = panInL;
+                    haasR[haasIdx] = panInR;
                     float sinA = (float) Math.sin(angle);
                     float pan = sinA * amt8D;
 
@@ -593,11 +684,11 @@ public final class SoundFxEngine {
                         outHiR = outHiR * (1f - amt8D * 0.45f) + occR * (amt8D * 0.45f);
                     }
 
-                    l = bassMono + outHiL;
-                    r = bassMono + outHiR;
+                    l = (p.eightDBassCenter ? bassMono : 0f) + outHiL;
+                    r = (p.eightDBassCenter ? bassMono : 0f) + outHiR;
                 }
 
-                // 7. Stereo Schroeder Reverb
+                // 8. Stereo Schroeder Reverb
                 if (hasReverb) {
                     float inMono = (l + r) * 0.25f;
                     float outL = 0f, outR = 0f;
@@ -631,11 +722,11 @@ public final class SoundFxEngine {
                         apIdxR[a] = (iR + 1) % apR[a].length;
                         outR = vR;
                     }
-                    l = l * (1f - revWet * 0.3f) + outL * revWet;
-                    r = r * (1f - revWet * 0.3f) + outR * revWet;
+                    l = l * (1f - revWet * 0.25f) + outL * revWet;
+                    r = r * (1f - revWet * 0.25f) + outR * revWet;
                 }
 
-                // 8. Soft Peak Limiter
+                // 9. Transparent Soft Peak Limiter
                 l = softLimit(l);
                 r = softLimit(r);
 
@@ -651,10 +742,11 @@ public final class SoundFxEngine {
         }
 
         private static float softLimit(float x) {
+            if (!Float.isFinite(x)) return 0f;
             float abs = Math.abs(x);
-            if (abs <= 0.88f) return x;
+            if (abs <= 0.92f) return x;
             float sign = x >= 0f ? 1f : -1f;
-            return sign * (0.88f + 0.12f * (float) Math.tanh((abs - 0.88f) / 0.12f));
+            return sign * (0.92f + 0.08f * (float) Math.tanh((abs - 0.92f) / 0.08f));
         }
     }
 }
