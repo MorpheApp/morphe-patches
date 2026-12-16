@@ -102,6 +102,11 @@ public final class ElementHostsPatch {
          * Draws the paint unit where its bounds are, on a canvas of the view that draws it.
          */
         void patch_draw(Canvas canvas);
+
+        /**
+         * @return The id of the node that the paint unit draws.
+         */
+        int patch_getNodeId();
     }
 
     /**
@@ -149,6 +154,16 @@ public final class ElementHostsPatch {
          */
         @Nullable
         String patch_getElementKeyPath();
+    }
+
+    /**
+     * Interface added to the RenderNext node tree processor class during patching.
+     */
+    public interface NodeTreeProcessorInterface {
+        /**
+         * Measures the node again, and resizes its element if the size changed.
+         */
+        void patch_relayoutNode(int nodeId);
     }
 
     /**
@@ -694,6 +709,20 @@ public final class ElementHostsPatch {
     public static void setTextLayout(@Nullable Object unit, Layout layout) {
         if (unit instanceof TextPaintUnitInterface textUnit) {
             textUnit.patch_setLayout(layout);
+        }
+    }
+
+    /**
+     * Measures a RenderNext text again, and resizes its element if the text size changed.
+     * Must be called on the main thread.
+     *
+     * @param view The view that draws the text paint unit.
+     */
+    public static void relayoutText(View view, Object unit) {
+        WeakReference<Object> reference = rootViewProcessors.get(getRootView(view));
+        Object processor = reference == null ? null : reference.get();
+        if (processor instanceof NodeTreeProcessorInterface tree && unit instanceof PaintUnitInterface paintUnit) {
+            tree.patch_relayoutNode(paintUnit.patch_getNodeId());
         }
     }
 
