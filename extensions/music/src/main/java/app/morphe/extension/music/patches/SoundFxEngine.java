@@ -21,6 +21,8 @@ public final class SoundFxEngine {
     public static final int[] BAND_FREQS = {31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000};
     public static final String[] BAND_LABELS = {"31", "62", "125", "250", "500", "1k", "2k", "4k", "8k", "16k"};
 
+    private static final double TWO_PI = Math.PI * 2.0;
+
     public static final class Profile {
         public boolean enabled = false;
         public String preset = "Flat";
@@ -81,6 +83,7 @@ public final class SoundFxEngine {
     }
 
     private static final Object WRITE_LOCK = new Object();
+    private static final Object SPEED_SYNC_LOCK = new Object();
     private static final Object LOAD_LOCK = new Object();
 
     private static volatile Profile activeProfile = new Profile();
@@ -146,13 +149,16 @@ public final class SoundFxEngine {
             }
             Profile clean = sanitizeProfile(p.copy());
             activeProfile = clean;
-
             saveToSettings(clean);
+        }
 
+        // Sync speed settings outside WRITE_LOCK using the latest published profile
+        synchronized (SPEED_SYNC_LOCK) {
             try {
-                float targetSpeed = clean.enabled ? clamp(clean.speed, 0.5f, 2.0f) : 1.0f;
-                float targetPitch = (clean.enabled && clean.pitchFollows) ? targetSpeed : 1.0f;
-                PlaybackSpeedPatch.saveSettings(targetSpeed, targetPitch, clean.enabled && clean.pitchFollows);
+                Profile latest = activeProfile;
+                float targetSpeed = latest.enabled ? clamp(latest.speed, 0.5f, 2.0f) : 1.0f;
+                float targetPitch = (latest.enabled && latest.pitchFollows) ? targetSpeed : 1.0f;
+                PlaybackSpeedPatch.saveSettings(targetSpeed, targetPitch, latest.enabled && latest.pitchFollows);
             } catch (Exception ex) {
                 Logger.printDebug(() -> "Speed sync skipped: " + ex.getMessage());
             }
@@ -160,7 +166,9 @@ public final class SoundFxEngine {
     }
 
     public static void applyPreset(Profile p, String presetName) {
-        p.preset = presetName;
+        if (p == null) return;
+        String name = (presetName != null) ? presetName : "Flat";
+        p.preset = name;
         for (int i = 0; i < 10; i++) p.eqDb[i] = 0f;
         p.bassDb = 0f;
         p.reverbPct = 0;
@@ -170,55 +178,64 @@ public final class SoundFxEngine {
         p.pitchFollows = true;
         p.eightDEnabled = false;
 
-        switch (presetName) {
+        switch (name) {
             case "Bass boost":
-                // Car Subwoofer / Extra Bass punch tuning
+                // Crisp DJ Drum "Dum" Punch + Jazz/Pop Clarity (no muddy continuous drone)
                 p.enabled = true;
-                float[] bass = {7.5f, 6.5f, 3.0f, -2.5f, -0.5f, 0f, 1.0f, 2.0f, 2.0f, 1.5f};
+                float[] bass = {3.5f, 6.0f, 3.5f, -2.5f, -1.0f, 0.5f, 2.0f, 3.0f, 3.0f, 2.0f};
                 System.arraycopy(bass, 0, p.eqDb, 0, 10);
-                p.bassDb = 9.0f;
-                p.drivePct = 18;
+                p.bassDb = 8.0f;
+                p.drivePct = 0;
+                break;
+            case "Jazz":
+                p.enabled = true;
+                float[] jazz = {2.0f, 3.5f, 2.0f, -1.5f, -0.5f, 0.5f, 2.5f, 3.5f, 3.0f, 2.5f};
+                System.arraycopy(jazz, 0, p.eqDb, 0, 10);
+                p.bassDb = 3.0f;
                 break;
             case "DJ Club":
                 p.enabled = true;
-                float[] dj = {6.0f, 5.0f, 2.5f, -2.0f, -0.5f, 0.5f, 2.5f, 3.5f, 4.0f, 3.0f};
+                float[] dj = {3.0f, 4.5f, 2.0f, -2.0f, -0.5f, 0.5f, 2.0f, 3.0f, 3.5f, 2.5f};
                 System.arraycopy(dj, 0, p.eqDb, 0, 10);
-                p.bassDb = 7.0f;
-                p.drivePct = 18;
-                p.reverbPct = 18;
-                p.roomPct = 48;
+                p.bassDb = 4.5f;
+                p.drivePct = 8;
+                p.reverbPct = 14;
+                p.roomPct = 45;
                 break;
             case "Slowed + reverb":
                 p.enabled = true;
-                float[] slowed = {3.5f, 3.0f, 1.0f, -1.0f, 0f, 0.5f, 0.5f, 0f, -1.0f, -1.5f};
+                float[] slowed = {2.0f, 2.0f, 0.5f, -0.5f, 0f, 0.5f, 0.5f, 0f, -1.0f, -1.5f};
                 System.arraycopy(slowed, 0, p.eqDb, 0, 10);
-                p.bassDb = 4.5f;
-                p.reverbPct = 45;
-                p.roomPct = 70;
+                p.bassDb = 2.5f;
+                p.reverbPct = 38;
+                p.roomPct = 68;
                 p.speed = 0.85f;
                 p.pitchFollows = true;
                 break;
             case "Nightcore":
                 p.enabled = true;
-                float[] nc = {2.5f, 2.0f, 0.5f, 0f, 0.5f, 1.5f, 2.5f, 3.5f, 3.5f, 3.0f};
+                float[] nc = {2.0f, 1.5f, 0.5f, 0f, 0.5f, 1.5f, 2.5f, 3.5f, 3.5f, 3.0f};
                 System.arraycopy(nc, 0, p.eqDb, 0, 10);
                 p.speed = 1.22f;
                 p.pitchFollows = true;
                 break;
             case "8D":
                 p.enabled = true;
-                float[] eightD = {3.0f, 2.5f, 0.5f, -0.5f, 0f, 0.5f, 1.5f, 1.5f, 1.5f, 1.0f};
+                float[] eightD = {1.5f, 1.0f, 0f, -0.5f, 0f, 0.5f, 1.5f, 1.5f, 1.5f, 1.0f};
                 System.arraycopy(eightD, 0, p.eqDb, 0, 10);
-                p.bassDb = 3.5f;
                 p.eightDEnabled = true;
                 p.eightDMode = 0;
                 p.eightDAmountPct = 100;
                 p.eightDTurnsPerMin = 6.0f;
                 p.eightDBassCenter = true;
-                p.reverbPct = 24;
+                p.reverbPct = 20;
                 p.roomPct = 58;
                 break;
-            default: // Flat
+            case "Flat":
+                break;
+            default:
+                p.preset = "Flat";
+                p.enabled = false;
                 break;
         }
     }
@@ -277,11 +294,11 @@ public final class SoundFxEngine {
 
             int origPos = buffer.position();
             boolean sameSrc = session.lastSrcRef != null && session.lastSrcRef.get() == buffer;
+            int pendingRemaining = (session.pendingProcessed != null) ? session.pendingProcessed.remaining() : 0;
             boolean isPartialRetry = sameSrc
-                    && session.pendingProcessed != null
-                    && session.pendingProcessed.remaining() == toProcess
-                    && origPos == session.expectedSrcPos
-                    && toProcess == session.expectedSrcRemaining;
+                    && pendingRemaining > 0
+                    && pendingRemaining == session.expectedSrcRemaining
+                    && origPos == session.expectedSrcPos;
 
             if (!isPartialRetry) {
                 if (session.dsp == null || session.dsp.sampleRate != sampleRate) {
@@ -308,19 +325,21 @@ public final class SoundFxEngine {
 
             ByteBuffer processed = session.pendingProcessed;
             int procStartPos = processed.position();
-            int written = track.write(processed, toProcess, writeMode);
+            int writeSize = isPartialRetry ? Math.min(toProcess, pendingRemaining) : toProcess;
+            int availableBeforeWrite = isPartialRetry ? pendingRemaining : toProcess;
+            int written = track.write(processed, writeSize, writeMode);
             if (written > 0) {
                 buffer.position(origPos + written);
                 processed.position(procStartPos + written);
                 session.expectedSrcPos = origPos + written;
-                session.expectedSrcRemaining = toProcess - written;
+                session.expectedSrcRemaining = availableBeforeWrite - written;
                 if (session.expectedSrcRemaining <= 0) {
                     session.lastSrcRef = null;
                 }
             } else if (written == 0) {
                 processed.position(procStartPos);
                 session.expectedSrcPos = origPos;
-                session.expectedSrcRemaining = toProcess;
+                session.expectedSrcRemaining = availableBeforeWrite;
             } else {
                 session.resetPending();
             }
@@ -362,12 +381,13 @@ public final class SoundFxEngine {
             }
             session.dsp.processStereo(scratch, toProcess, isFloat, profile);
         }
-        scratch.rewind();
+        scratch.position(0);
+        scratch.limit(toProcess);
         return scratch;
     }
 
     private static Profile sanitizeProfile(Profile p) {
-        if (p.preset == null) p.preset = "Flat";
+        if (p.preset == null || p.preset.trim().isEmpty()) p.preset = "Flat";
         for (int i = 0; i < 10; i++) {
             p.eqDb[i] = clamp(Float.isFinite(p.eqDb[i]) ? p.eqDb[i] : 0f, -12f, 12f);
         }
@@ -462,7 +482,6 @@ public final class SoundFxEngine {
         return p;
     }
 
-    // 64-bit double precision Biquad for exact low-frequency response at all sample rates
     private static final class Biquad {
         double b0 = 1.0, b1 = 0.0, b2 = 0.0, a1 = 0.0, a2 = 0.0;
         double z1L, z2L, z1R, z2R;
@@ -487,7 +506,7 @@ public final class SoundFxEngine {
             }
             bypass = false;
             double a = Math.pow(10.0, dbGain / 40.0);
-            double w0 = 2.0 * Math.PI * fc / sr;
+            double w0 = TWO_PI * fc / sr;
             double cosW0 = Math.cos(w0);
             double alpha = Math.sin(w0) / (2.0 * q);
             double a0 = 1.0 + alpha / a;
@@ -507,10 +526,10 @@ public final class SoundFxEngine {
             }
             bypass = false;
             double a = Math.pow(10.0, dbGain / 40.0);
-            double w0 = 2.0 * Math.PI * fc / sr;
+            double w0 = TWO_PI * fc / sr;
             double cosW0 = Math.cos(w0);
             double sinW0 = Math.sin(w0);
-            double alpha = sinW0 / 2.0 * Math.sqrt((a + 1.0 / a) * (1.0 / 0.88 - 1.0) + 2.0);
+            double alpha = sinW0 / 2.0 * Math.sqrt((a + 1.0 / a) * (1.0 / 0.90 - 1.0) + 2.0);
             double twoSqrtAAlpha = 2.0 * Math.sqrt(a) * alpha;
 
             double a0 = (a + 1.0) + (a - 1.0) * cosW0 + twoSqrtAAlpha;
@@ -555,10 +574,16 @@ public final class SoundFxEngine {
         float dcInL = 0f, dcOutL = 0f;
         float dcInR = 0f, dcOutR = 0f;
 
-        // 2-Band Subwoofer Crossover (~140Hz) for Car Subwoofer RMS punch
+        // Dynamic Kick Transient Punch (~145Hz crossover, active ONLY when bassDb > 0.1)
         final float bassLpCoeff;
+        final float kickFastAtkCoeff;
+        final float kickFastRelCoeff;
+        final float kickSlowAtkCoeff;
+        final float kickSlowRelCoeff;
         float bassLpL = 0f, bassLpR = 0f;
-        boolean wasBassWarmActive = false;
+        float kickFastEnv = 0f;
+        float kickSlowEnv = 0f;
+        boolean wasBassPunchActive = false;
 
         // Analog drive warm low-pass
         final float driveLpCoeff;
@@ -602,12 +627,13 @@ public final class SoundFxEngine {
         final int[] apIdxR = new int[2];
         boolean wasReverbActive = false;
 
-        // Look-Ahead Limiter (~1.8ms)
+        // Look-Ahead Limiter (~1.8ms) with Peak Hold (anti-micro-pumping)
         final float[] limBufL;
         final float[] limBufR;
         final int limMask;
         final int lookAheadLen;
         int limIdx = 0;
+        int limHoldSamples = 0;
         float limEnv = 0f;
         float limGain = 1.0f;
         final float limEnvRelCoeff;
@@ -622,23 +648,29 @@ public final class SoundFxEngine {
             }
 
             this.paramSmoothCoeff = (float) (1.0 - Math.exp(-1.0 / (0.015 * sampleRate)));
-            this.dcR = clamp((float) (1.0 - (2.0 * Math.PI * 20.0 / sampleRate)), 0.990f, 0.9995f);
-            this.bassLpCoeff = (float) (1.0 - Math.exp(-2.0 * Math.PI * 140.0 / sampleRate));
-            this.driveLpCoeff = (float) (1.0 - Math.exp(-2.0 * Math.PI * 8200.0 / sampleRate));
-            this.lpCoeff = (float) (1.0 - Math.exp(-2.0 * Math.PI * 125.0 / sampleRate));
+            this.dcR = clamp((float) (1.0 - (TWO_PI * 20.0 / sampleRate)), 0.990f, 0.9995f);
 
-            this.occMinCoeffBase = (float) (1.0 - Math.exp(-2.0 * Math.PI * 2600.0 / sampleRate));
-            this.occHighElevCoeff = (float) (1.0 - Math.exp(-2.0 * Math.PI * 5200.0 / sampleRate));
-            this.occMaxCoeff = Math.min(0.98f, (float) (1.0 - Math.exp(-2.0 * Math.PI * 16500.0 / sampleRate)));
+            this.bassLpCoeff = (float) (1.0 - Math.exp(-TWO_PI * Math.min(145.0, sampleRate * 0.40) / sampleRate));
+            this.kickFastAtkCoeff = (float) (1.0 - Math.exp(-1.0 / (0.0015 * sampleRate)));
+            this.kickFastRelCoeff = (float) (1.0 - Math.exp(-1.0 / (0.045 * sampleRate)));
+            this.kickSlowAtkCoeff = (float) (1.0 - Math.exp(-1.0 / (0.090 * sampleRate)));
+            this.kickSlowRelCoeff = (float) (1.0 - Math.exp(-1.0 / (0.200 * sampleRate)));
+
+            this.driveLpCoeff = (float) (1.0 - Math.exp(-TWO_PI * Math.min(8200.0, sampleRate * 0.44) / sampleRate));
+            this.lpCoeff = (float) (1.0 - Math.exp(-TWO_PI * Math.min(125.0, sampleRate * 0.40) / sampleRate));
+
+            this.occMinCoeffBase = (float) (1.0 - Math.exp(-TWO_PI * Math.min(2600.0, sampleRate * 0.30) / sampleRate));
+            this.occHighElevCoeff = (float) (1.0 - Math.exp(-TWO_PI * Math.min(5200.0, sampleRate * 0.40) / sampleRate));
+            this.occMaxCoeff = Math.min(0.98f, (float) (1.0 - Math.exp(-TWO_PI * Math.min(16500.0, sampleRate * 0.45) / sampleRate)));
 
             int haasSize = nextPow2(Math.max(64, Math.round(0.002f * sampleRate)));
             this.haasL = new float[haasSize];
             this.haasR = new float[haasSize];
             this.haasMask = haasSize - 1;
 
-            this.revHpCoeff = (float) (1.0 - Math.exp(-2.0 * Math.PI * 220.0 / sampleRate));
-            this.revInLpCoeff = (float) (1.0 - Math.exp(-2.0 * Math.PI * 7800.0 / sampleRate));
-            this.revTankDamp = (float) Math.exp(-2.0 * Math.PI * 4800.0 / sampleRate);
+            this.revHpCoeff = (float) (1.0 - Math.exp(-TWO_PI * Math.min(220.0, sampleRate * 0.30) / sampleRate));
+            this.revInLpCoeff = (float) (1.0 - Math.exp(-TWO_PI * Math.min(7800.0, sampleRate * 0.44) / sampleRate));
+            this.revTankDamp = (float) Math.exp(-TWO_PI * Math.min(4800.0, sampleRate * 0.40) / sampleRate);
 
             int revPreSize = nextPow2(Math.max(128, Math.round(0.032f * sampleRate)));
             this.revPreBuf = new float[revPreSize];
@@ -649,13 +681,13 @@ public final class SoundFxEngine {
             float scale = sampleRate / 44100f;
             for (int i = 0; i < 4; i++) {
                 int lenL = Math.max(64, Math.round(combBase[i] * scale));
-                int lenR = lenL + Math.max(12, Math.round(23 * scale));
+                int lenR = lenL + Math.max(4, Math.round(23 * scale));
                 combL[i] = new float[lenL];
                 combR[i] = new float[lenR];
             }
             for (int i = 0; i < 2; i++) {
                 int lenL = Math.max(32, Math.round(apBase[i] * scale));
-                int lenR = lenL + Math.max(8, Math.round(17 * scale));
+                int lenR = lenL + Math.max(3, Math.round(17 * scale));
                 apL[i] = new float[lenL];
                 apR[i] = new float[lenR];
             }
@@ -665,9 +697,14 @@ public final class SoundFxEngine {
             this.limBufL = new float[limSize];
             this.limBufR = new float[limSize];
             this.limMask = limSize - 1;
-            this.limEnvRelCoeff = (float) (1.0 - Math.exp(-1.0 / (0.025 * sampleRate)));
+            this.limEnvRelCoeff = (float) (1.0 - Math.exp(-1.0 / (0.055 * sampleRate)));
             this.limAtkCoeff = (float) (1.0 - Math.exp(-4.6 / this.lookAheadLen));
-            this.limRelCoeff = (float) (1.0 - Math.exp(-1.0 / (0.028 * sampleRate)));
+            this.limRelCoeff = (float) (1.0 - Math.exp(-1.0 / (0.055 * sampleRate)));
+        }
+
+        void resetBassPunchState() {
+            bassLpL = bassLpR = 0f;
+            kickFastEnv = kickSlowEnv = 0f;
         }
 
         void reset8DState() {
@@ -703,9 +740,9 @@ public final class SoundFxEngine {
             for (int i = 0; i < 10; i++) eq[i].reset();
             bassShelf.reset();
             dcInL = dcOutL = dcInR = dcOutR = 0f;
-            bassLpL = bassLpR = 0f;
+            resetBassPunchState();
             driveLpL = driveLpR = 0f;
-            wasBassWarmActive = false;
+            wasBassPunchActive = false;
             wasDriveActive = false;
             was8DActive = false;
             wasReverbActive = false;
@@ -714,6 +751,7 @@ public final class SoundFxEngine {
             Arrays.fill(limBufL, 0f);
             Arrays.fill(limBufR, 0f);
             limIdx = 0;
+            limHoldSamples = 0;
             limEnv = 0f;
             limGain = 1.0f;
             currentPreGain = targetPreGain;
@@ -728,6 +766,8 @@ public final class SoundFxEngine {
             dcOutR = flushDenormal(dcOutR);
             bassLpL = flushDenormal(bassLpL);
             bassLpR = flushDenormal(bassLpR);
+            kickFastEnv = flushDenormal(kickFastEnv);
+            kickSlowEnv = flushDenormal(kickSlowEnv);
             driveLpL = flushDenormal(driveLpL);
             driveLpR = flushDenormal(driveLpR);
             lpBassL = flushDenormal(lpBassL);
@@ -766,11 +806,9 @@ public final class SoundFxEngine {
             }
             if (p.bassDb != syncedBass) {
                 syncedBass = p.bassDb;
-                // 118Hz Low-Shelf covers deep sub-bass + heavy kick slam
-                bassShelf.setLowShelf(sampleRate, 118f, p.bassDb);
+                bassShelf.setLowShelf(sampleRate, 95f, p.bassDb * 0.65f);
             }
 
-            // Minimal pre-gain drop so Extra Bass hits with full force
             float headroomDb = Math.min(2.0f, Math.max(0f, maxEqBoost) * 0.12f);
             targetPreGain = (float) Math.pow(10.0, -headroomDb / 20.0);
         }
@@ -782,16 +820,13 @@ public final class SoundFxEngine {
             final int frameBytes = isFloat ? 8 : 4;
             final int frames = sizeInBytes / frameBytes;
 
-            // Car Subwoofer / Extra Bass 2-Band Punch parameters
-            final float lowEqLift = Math.max(0f, Math.max(p.eqDb[0], p.eqDb[1]));
-            final float bassFrac = clamp((p.bassDb / 12.0f) + (lowEqLift / 22.0f), 0f, 1.45f);
-            final boolean hasBassWarm = bassFrac > 0.02f;
-            if (!hasBassWarm && wasBassWarmActive) {
-                bassLpL = bassLpR = 0f;
+            // Strict Gate: Dynamic Kick Punch activates ONLY when Bass Boost (bassDb > 0.1) is ON
+            final boolean hasBassPunch = p.bassDb > 0.1f;
+            if (!hasBassPunch && wasBassPunchActive) {
+                resetBassPunchState();
             }
-            wasBassWarmActive = hasBassWarm;
-            final float bassDrive = 1.0f + bassFrac * 0.92f;
-            final float bassScale = 1.0f + Math.min(0.24f, bassFrac * 0.19f);
+            wasBassPunchActive = hasBassPunch;
+            final float bassAmt = clamp(p.bassDb / 12.0f, 0f, 1.0f);
 
             // Warm Analog Drive
             final boolean hasDrive = p.drivePct > 0;
@@ -823,8 +858,11 @@ public final class SoundFxEngine {
                 reset8DState();
             }
             was8DActive = has8D;
+            if (has8D) {
+                angle = Double.isFinite(angle) ? (((angle % TWO_PI) + TWO_PI) % TWO_PI) : 0.0;
+            }
             final float amt8D = p.eightDAmountPct / 100f;
-            final double stepRad = (2.0 * Math.PI * (p.eightDTurnsPerMin / 60.0) / sampleRate)
+            final double stepRad = (TWO_PI * (p.eightDTurnsPerMin / 60.0) / sampleRate)
                     * (p.eightDReverse ? -1.0 : 1.0);
             final float maxHaasDelay = Math.max(4f, 0.00045f * sampleRate);
             final float heightFrac = p.eightDHeightPct / 100f;
@@ -853,7 +891,7 @@ public final class SoundFxEngine {
                 float l = dcL * currentPreGain;
                 float r = dcRVal * currentPreGain;
 
-                // 10-Band EQ + 118Hz Bass Shelf
+                // 10-Band EQ + 95Hz Bass Shelf
                 for (int b = 0; b < 10; b++) {
                     if (!eq[b].bypass) {
                         l = eq[b].processL(l);
@@ -865,18 +903,23 @@ public final class SoundFxEngine {
                     r = bassShelf.processR(r);
                 }
 
-                // 2-Band Car Subwoofer Punch Engine (<140Hz processed separately)
-                if (hasBassWarm) {
+                // Dynamic DJ Kick / Drum Transient Expander (Active ONLY when bassDb > 0.1f)
+                if (hasBassPunch) {
                     bassLpL += bassLpCoeff * (l - bassLpL);
                     bassLpR += bassLpCoeff * (r - bassLpR);
                     float hiL = l - bassLpL;
                     float hiR = r - bassLpR;
 
-                    float shapedLowL = (float) Math.tanh(bassLpL * bassDrive) * bassScale;
-                    float shapedLowR = (float) Math.tanh(bassLpR * bassDrive) * bassScale;
+                    float lowMag = Math.max(Math.abs(bassLpL), Math.abs(bassLpR));
+                    kickFastEnv += (lowMag > kickFastEnv ? kickFastAtkCoeff : kickFastRelCoeff) * (lowMag - kickFastEnv);
+                    kickSlowEnv += (lowMag > kickSlowEnv ? kickSlowAtkCoeff : kickSlowRelCoeff) * (lowMag - kickSlowEnv);
 
-                    l = hiL + shapedLowL;
-                    r = hiR + shapedLowR;
+                    float transientExcess = Math.max(0f, kickFastEnv - kickSlowEnv * 1.05f);
+                    float punchFactor = Math.min(1.0f, (transientExcess / (kickSlowEnv + 0.04f)) * 0.90f);
+                    float kickGain = 1.0f + bassAmt * (0.20f + 1.45f * punchFactor);
+
+                    l = hiL + bassLpL * kickGain;
+                    r = hiR + bassLpR * kickGain;
                 }
 
                 // Warm Analog Drive
@@ -892,8 +935,8 @@ public final class SoundFxEngine {
                 // 8D Binaural Spatializer
                 if (has8D) {
                     angle += stepRad;
-                    if (angle > Math.PI * 2.0) angle -= Math.PI * 2.0;
-                    else if (angle < 0.0) angle += Math.PI * 2.0;
+                    if (angle >= TWO_PI) angle -= TWO_PI;
+                    else if (angle < 0.0) angle += TWO_PI;
 
                     float bassMono = 0f;
                     float hiL = l, hiR = r;
@@ -998,10 +1041,13 @@ public final class SoundFxEngine {
                     r = r * (1f - revWet * 0.25f) + outR * revWet;
                 }
 
-                // High-Ceiling Limiter (1.12f) + Soft-Knee Clipper -> max subwoofer impact
+                // Look-Ahead Limiter (1.12f) with Peak Hold + Soft-Knee Clipper
                 float inPeak = Math.max(Math.abs(l), Math.abs(r));
-                if (inPeak > limEnv) {
+                if (inPeak >= limEnv) {
                     limEnv = inPeak;
+                    limHoldSamples = lookAheadLen;
+                } else if (limHoldSamples > 0) {
+                    limHoldSamples--;
                 } else {
                     limEnv += limEnvRelCoeff * (inPeak - limEnv);
                 }
