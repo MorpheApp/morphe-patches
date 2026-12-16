@@ -2814,7 +2814,8 @@ public final class PageAmbientColors {
         /**
          * Draws nothing while a page with a transparent top bar glows. On a page that keeps the
          * top bar of the theme, it is filled as the top bar when the page scrolls, and is drawn
-         * with the glow as the top bar.
+         * with the glow as the top bar. The app also fills it while a channel slides in, so the
+         * page under it does not show in the status bar, and the fill is drawn as the page.
          */
         boolean hiddenWhenLit;
 
@@ -2854,7 +2855,12 @@ public final class PageAmbientColors {
                     }
                     return;
                 }
-                if (light.page != Page.FEED_COLORED) return;
+                if (light.page != Page.FEED_COLORED) {
+                    if (original != null && Color.alpha(original.getColor()) * original.getAlpha() / 255 == 255) {
+                        drawOverlay(canvas, viewRef.get(), original, getBounds(), true, outsidePage);
+                    }
+                    return;
+                }
             }
             drawOverlay(canvas, viewRef.get(), original, getBounds(), opaque, outsidePage);
         }
