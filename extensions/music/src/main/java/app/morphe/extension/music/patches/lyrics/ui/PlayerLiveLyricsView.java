@@ -538,6 +538,17 @@ public final class PlayerLiveLyricsView extends View
     }
 
     @Override
+    protected void onVisibilityChanged(@NonNull View changedView, int visibility) {
+        super.onVisibilityChanged(changedView, visibility);
+        // The player page can be hidden while lyrics load, which hides the strip. When it is
+        // shown again nothing else re-evaluates it, so the strip would stay gone until the
+        // next lyrics event (for example a track change).
+        if (visibility == View.VISIBLE && isLiveLyricsEnabled()) {
+            syncVisibilityAndLoop();
+        }
+    }
+
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         setAlpha(isPressed() ? 0.65f : 1.0f);
