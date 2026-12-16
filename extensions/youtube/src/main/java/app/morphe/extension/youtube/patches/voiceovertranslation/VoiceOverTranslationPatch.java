@@ -159,8 +159,9 @@ public class VoiceOverTranslationPatch {
                 // System TTS has no pause API, so fall back to stop+restart for it.
                 // Edge TTS pauses in place to avoid restarting the segment and re-arming
                 // audio focus (which would clip the first frames after resume).
-                if (tts != null && tts.isSpeaking()) {
-                    Logger.printDebug(() -> "Stopping system TTS for video state: " + state);
+                // A queued MediaPlayer setup has nothing to pause yet. Cancel it so
+                // it cannot start on the main thread after this observer returns.
+                if (!isTestSpeaking && ttsEngine.isSpeaking() && !ttsEngine.hasPlayer()) {
                     stopTts();
                 } else {
                     Logger.printDebug(() -> "Pausing Edge TTS for video state: " + state);
@@ -234,8 +235,6 @@ public class VoiceOverTranslationPatch {
         }
         Utils.verifyOnMainThread();
 
-        propagatePlaybackSpeedIfChanged();
-
         PlayerType currentPlayerType = PlayerType.getCurrent();
         if (!currentPlayerType.isMaximizedOrFullscreen()
                 && currentPlayerType != PlayerType.WATCH_WHILE_MINIMIZED
@@ -253,7 +252,8 @@ public class VoiceOverTranslationPatch {
             return; // paused, ended, or loading
         }
 
-        TTSPrefetcher.updateTime(timeMs);
+        propagatePlaybackSpeedIfChanged();
+        TTSPrefetcher.updateTime(currentVideoId, segments, timeMs);
 
         final long prevVideoTimeMs = lastVideoTimeMs;
         lastVideoTimeMs = timeMs;
@@ -590,25 +590,33 @@ public class VoiceOverTranslationPatch {
         final long speakFromMs = Math.max(lastVideoTimeMs, seg.playbackStartMs);
         final long availableMs = seg.playbackEndMs - speakFromMs;
 
+        // Only the video clock may start speech. The prefetcher owns synthesis,
+        // including the current slot. A late result just populates the cache.
+        final boolean systemVoice = TTS_ENGINE_SYSTEM.equals(voice);
+        byte[] cached = systemVoice ? null : TTSCache.get(currentVideoId, index, voice, lang, seg.text);
+        if (!systemVoice && cached == null) {
+            lastSpokenIndex = -1;
+            return;
+        }
+
         // Exact if cached, otherwise estimated from char count.
         final long speechDurationMs = getSpeechDurationMs(seg, index, voice, lang);
 
-        // Calculate if we should seek into the audio (e.g. after a short seek within segment).
+        // A cold cache or a seek may put us well inside a slot. Match the
+        // position the clip would have reached at its original fitted rate.
         long startTimeMs = 0;
-        if (wasExplicitSeek) {
-            final long timeIntoSegment = lastVideoTimeMs - seg.playbackStartMs;
-            if (timeIntoSegment > SEEK_INTO_THRESHOLD_MS) {
-                // Approximate audio position assuming natural speed. The TTS clip is usually
-                // shorter than the video segment, so clamp to its length to avoid seeking past
-                // the end.
-                startTimeMs = Math.min(timeIntoSegment, speechDurationMs);
+        final long elapsedMs = speakFromMs - seg.playbackStartMs;
+        if (!systemVoice && elapsedMs > SEEK_INTO_THRESHOLD_MS) {
+            final float slotRate = calculateSpeechRate(speechDurationMs, seg.playbackEndMs - seg.playbackStartMs);
+            startTimeMs = (long) (elapsedMs * slotRate);
+            if (startTimeMs >= speechDurationMs) {
+                wasExplicitSeek = false;
+                return;
             }
-            final long startTimeMsFinal = startTimeMs;
-            Logger.printDebug(() -> "Explicit seek resume. timeIntoSegment: " + timeIntoSegment
-                    + "ms, startTimeMs: " + startTimeMsFinal + "ms");
-            // Reset the flag so future segments at normal playback start from the beginning.
-            wasExplicitSeek = false;
+        } else if (systemVoice && wasExplicitSeek && elapsedMs > SEEK_INTO_THRESHOLD_MS) {
+            startTimeMs = Math.min(elapsedMs, speechDurationMs);
         }
+        wasExplicitSeek = false;
 
         // Rate must be based on the audio that will actually play, not the full clip.
         final long remainingSpeechMs = Math.max(0, speechDurationMs - startTimeMs);
@@ -617,7 +625,7 @@ public class VoiceOverTranslationPatch {
         currentTtsBaseRate = rate;
         lastAppliedPlaybackSpeed = VideoInformation.getPlaybackSpeed();
 
-        if (TTS_ENGINE_SYSTEM.equals(voice)) {
+        if (systemVoice) {
             ensureTts();
             if (!ttsReady) {
                 // Retry this segment after Android initializes System TTS.
@@ -640,43 +648,9 @@ public class VoiceOverTranslationPatch {
         PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100.0f);
         // Multiply by playback speed so TTS keeps pace with non-1.0x video.
         final float playbackRate = rate * VideoInformation.getPlaybackSpeed();
-        byte[] cached = TTSCache.get(currentVideoId, index, voice, lang, seg.text);
-        if (cached != null) {
-            final long playbackId = ttsEngine.markBusy();
-            ttsEngine.play(cached, volume, playbackRate, startTimeMs, playbackId,
-                    VoiceOverTranslationPatch::triggerNextSegmentCheck);
-            return;
-        }
-
-        // Synthesize at natural speed so the result can be cached and reused at any rate;
-        // playback rate is applied by MediaPlayer instead.
         final long playbackId = ttsEngine.markBusy();
-        final String videoIdSnapshot = currentVideoId;
-        final long startTimeMsSnapshot = startTimeMs;
-        Utils.runOnBackgroundThread(() -> {
-            byte[] data;
-            try {
-                data = ttsEngine.prefetch(seg.text, voice, lang);
-            } catch (Exception ex) {
-                logError(() -> "On-demand synthesis failed for segment " + index, ex);
-                Utils.runOnMainThread(VoiceOverTranslationPatch::triggerNextSegmentCheck);
-                return;
-            }
-            if (data.length > 0) {
-                TTSCache.put(videoIdSnapshot, index, voice, lang, seg.text, data);
-            }
-            final byte[] finalData = data;
-            Utils.runOnMainThread(() -> {
-                if (finalData.length > 0 && playbackId == ttsEngine.getPlaybackId()) {
-                    // Re-read playback speed in case it changed during synthesis.
-                    final float playbackRateNow = rate * VideoInformation.getPlaybackSpeed();
-                    ttsEngine.play(finalData, volume, playbackRateNow, startTimeMsSnapshot, playbackId,
-                            VoiceOverTranslationPatch::triggerNextSegmentCheck);
-                } else {
-                    triggerNextSegmentCheck();
-                }
-            });
-        });
+        ttsEngine.play(cached, volume, playbackRate, startTimeMs, playbackId,
+                VoiceOverTranslationPatch::triggerNextSegmentCheck);
     }
 
     private static void triggerNextSegmentCheck() {
