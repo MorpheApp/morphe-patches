@@ -856,6 +856,8 @@ public final class NavigationBar {
          * Only shown when 'Show Watch later' is turned on.
          */
         WATCH_LATER("WATCH_LATER", "WATCH_LATER_FILLED", "WATCH_LATER_CAIRO"),
+        DOWNLOADS("OFFLINE_DOWNLOAD", "OFFLINE_DOWNLOAD_CAIRO", "YT_FILL_DOWNLOAD_24"),
+        HISTORY("WATCH_HISTORY", "WATCH_HISTORY_CAIRO"),
         /**
          * Only shown when 'Show Series in navigation bar' is turned on.
          */
@@ -895,7 +897,8 @@ public final class NavigationBar {
          */
         boolean closesSearch() {
             return this == HOME || this == SHORTS || this == SUBSCRIPTIONS
-                    || this == NOTIFICATIONS || this == SERIES || this == WATCH_LATER || this == LIBRARY;
+                    || this == NOTIFICATIONS || this == SERIES || this == WATCH_LATER
+                    || this == DOWNLOADS || this == HISTORY || this == LIBRARY;
         }
 
         /**
