@@ -35,6 +35,16 @@ public final class GlassFinish {
     }
 
     /**
+     * Draws inside the shape, clipping the canvas to it.
+     */
+    public void drawClipped(Canvas canvas, Path shape, RectF bounds, int alpha, float density) {
+        final int saveCount = canvas.save();
+        canvas.clipPath(shape);
+        draw(canvas, shape, bounds, alpha, density);
+        canvas.restoreToCount(saveCount);
+    }
+
+    /**
      * Draws inside the shape, which the canvas is clipped to.
      *
      * @param shape  The outline of the shape.

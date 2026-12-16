@@ -38,19 +38,14 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import java.lang.ref.WeakReference;
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
-import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
-import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
@@ -58,6 +53,7 @@ import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.shared.GlassFinish;
+import app.morphe.extension.youtube.shared.LithoMountedDrawables;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -97,10 +93,6 @@ public final class GlassThumbnailBadgesPatch {
     private static final int MAX_BADGE_PART_OF_ESTIMATE = 2;
     /** Space around the estimated duration badge where its parts are looked for. */
     private static final int BADGE_PART_SLOP_DP = 4;
-    /** Depth of the fields of a host that are searched for the drawables Litho mounts on it. */
-    private static final int MAX_MOUNT_FIELD_DEPTH = 4;
-    /** Times the fields of a host are searched, if no drawable is found. */
-    private static final int MAX_MOUNT_FIELD_SEARCHES = 5;
 
     /**
      * The blurred thumbnail is slightly more vivid and darker, which looks like tinted glass.
@@ -154,15 +146,6 @@ public final class GlassThumbnailBadgesPatch {
     private static WeakReference<SurfaceView> inlineSurfaceRef = new WeakReference<>(null);
     /** Used only on the main thread, see {@link #isOverSurfaceView(View, RectF)}. */
     private static final int[] surfaceLocation = new int[2];
-
-    /**
-     * Fields from a host to the drawables Litho mounts on it, such as the background and the text of the duration
-     * badge. Litho has no public method for them, and its fields are obfuscated, so they are found by their values.
-     * Null until found.
-     */
-    @Nullable
-    private static List<Field[]> mountedDrawablePaths;
-    private static int mountFieldSearches;
 
     /** The badge of the inline player that is hidden below a glass duration badge, and the card of the glass. */
     private static WeakReference<View> hiddenPlayerBadgeRef = new WeakReference<>(null);
@@ -497,22 +480,16 @@ public final class GlassThumbnailBadgesPatch {
             }
             Drawable blur = windowBlur;
             if (blur == null) {
-                blur = BlurRegion.create(owner);
+                blur = BlurRegion.create(owner, BLUR_RADIUS_DP);
                 if (blur == null) {
                     return false;
                 }
-                BlurRegion.setBlurRadius(blur, Math.round(BLUR_RADIUS_DP * density));
                 windowBlur = blur;
             }
-            // Top left, top right, bottom left and bottom right.
-            BlurRegion.setCornerRadii(blur, radii[0], radii[2], radii[6], radii[4]);
             if (clear) {
                 canvas.drawPath(path, clearPaint);
             }
-            blur.setBounds(Math.round(bounds.left), Math.round(bounds.top),
-                    Math.round(bounds.right), Math.round(bounds.bottom));
-            blur.setAlpha(alpha);
-            blur.draw(canvas);
+            BlurRegion.draw(canvas, blur, bounds, radii, alpha);
 
             final int saveCount = canvas.save();
             canvas.clipPath(path);
@@ -909,7 +886,7 @@ public final class GlassThumbnailBadgesPatch {
 
         Rect badge = new Rect();
         List<Drawable> drawables = new ArrayList<>();
-        for (Drawable drawable : findMountedDrawables(host)) {
+        for (Drawable drawable : LithoMountedDrawables.find(host)) {
             Rect bounds = drawable.getBounds();
             if (!bounds.isEmpty() && Rect.intersects(bounds, search)
                     && bounds.width() <= maxWidth && bounds.height() <= maxHeight) {
@@ -934,159 +911,6 @@ public final class GlassThumbnailBadgesPatch {
             }
         }
         return new DurationBadge(host, badge, drawables, icons, null);
-    }
-
-    /**
-     * @return The drawables Litho mounts on the host, see {@link #mountedDrawablePaths}.
-     */
-    static List<Drawable> findMountedDrawables(ViewGroup host) {
-        List<Drawable> drawables = new ArrayList<>();
-        try {
-            if (mountedDrawablePaths == null) {
-                if (mountFieldSearches >= MAX_MOUNT_FIELD_SEARCHES) {
-                    return drawables;
-                }
-                mountFieldSearches++;
-                List<Field[]> paths = new ArrayList<>();
-                searchMountedDrawables(host, host, new ArrayList<>(), paths,
-                        Collections.newSetFromMap(new IdentityHashMap<>()));
-                if (paths.isEmpty()) {
-                    return drawables;
-                }
-                mountedDrawablePaths = paths;
-            }
-            // In the order they are drawn, as a background is drawn below its text.
-            for (Field[] path : mountedDrawablePaths) {
-                followPath(host, host, path, 0, drawables);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "findMountedDrawables failure", ex);
-        }
-        return drawables;
-    }
-
-    /**
-     * @return If the fields of a value of the class are searched: classes of the app, not of the platform.
-     */
-    private static boolean isSearchedClass(Class<?> type) {
-        if (type.isPrimitive() || type.isArray() || type.isEnum()) {
-            return false;
-        }
-        String name = type.getName();
-        return !name.startsWith("java.") && !name.startsWith("javax.") && !name.startsWith("android.")
-                && !name.startsWith("kotlin.") && !View.class.isAssignableFrom(type)
-                && !Drawable.class.isAssignableFrom(type) && !CharSequence.class.isAssignableFrom(type);
-    }
-
-    /**
-     * Calls the action for the value and, if it is an array or a collection, for each of its items.
-     */
-    private static void forEachItem(@Nullable Object value, Consumer<Object> action) {
-        if (value == null) {
-            return;
-        }
-        if (value instanceof Object[] array) {
-            for (Object item : array) {
-                if (item != null) {
-                    action.accept(item);
-                }
-            }
-        } else if (value instanceof Collection<?> collection) {
-            for (Object item : collection.toArray()) {
-                if (item != null) {
-                    action.accept(item);
-                }
-            }
-        } else if (value instanceof Map<?, ?> map) {
-            for (Object item : map.values().toArray()) {
-                if (item != null) {
-                    action.accept(item);
-                }
-            }
-        } else {
-            action.accept(value);
-        }
-    }
-
-    private static void searchMountedDrawables(ViewGroup host, Object value, List<Field> path,
-                                               List<Field[]> paths, Set<Object> visited) {
-        if (path.size() >= MAX_MOUNT_FIELD_DEPTH || !visited.add(value)) {
-            return;
-        }
-        for (Class<?> type = value.getClass(); type != null
-                && (value == host ? ElementHostsPatch.LithoHostInterface.class.isAssignableFrom(type) : isSearchedClass(type));
-             type = type.getSuperclass()) {
-            for (Field field : type.getDeclaredFields()) {
-                if (Modifier.isStatic(field.getModifiers()) || field.getType().isPrimitive()) {
-                    continue;
-                }
-                final Object fieldValue;
-                try {
-                    field.setAccessible(true);
-                    fieldValue = field.get(value);
-                } catch (Exception ex) {
-                    // Some fields cannot be read, such as of a class of the platform. They are not searched.
-                    Logger.printDebug(() -> "Field not searched: " + field, ex);
-                    continue;
-                }
-                path.add(field);
-                forEachItem(fieldValue, item -> {
-                    if (item instanceof Drawable drawable) {
-                        if (drawable.getCallback() == host && !containsPath(paths, path)) {
-                            paths.add(path.toArray(new Field[0]));
-                        }
-                    } else if (item != host && isSearchedClass(item.getClass())) {
-                        searchMountedDrawables(host, item, path, paths, visited);
-                    }
-                });
-                path.remove(path.size() - 1);
-            }
-        }
-    }
-
-    private static boolean containsItem(List<?> list, Object item) {
-        for (Object known : list) {
-            if (known == item) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static boolean containsPath(List<Field[]> paths, List<Field> path) {
-        for (Field[] known : paths) {
-            if (known.length == path.size()) {
-                boolean same = true;
-                for (int i = 0; i < known.length && same; i++) {
-                    same = known[i].equals(path.get(i));
-                }
-                if (same) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    private static void followPath(ViewGroup host, Object value, Field[] path, int index, List<Drawable> found) {
-        if (index == path.length) {
-            if (value instanceof Drawable drawable && drawable.getCallback() == host && !containsItem(found, drawable)) {
-                found.add(drawable);
-            }
-            return;
-        }
-        Field field = path[index];
-        if (!field.getDeclaringClass().isInstance(value)) {
-            return;
-        }
-        final Object fieldValue;
-        try {
-            fieldValue = field.get(value);
-        } catch (Exception ex) {
-            Logger.printException(() -> "followPath failure", ex);
-            return;
-        }
-        forEachItem(fieldValue, item -> followPath(host, item, path, index + 1, found));
     }
 
     /**

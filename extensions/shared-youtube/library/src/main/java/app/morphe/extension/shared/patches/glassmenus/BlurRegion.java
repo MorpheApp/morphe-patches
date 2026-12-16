@@ -9,6 +9,8 @@ package app.morphe.extension.shared.patches.glassmenus;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.PowerManager;
@@ -162,6 +164,33 @@ public final class BlurRegion {
             Logger.printException(() -> "Could not create the background blur", ex);
             return null;
         }
+    }
+
+    /**
+     * @param radiusDp How much the windows behind are blurred.
+     * @return A drawable that blurs behind the window within its bounds, or null if it is not available.
+     */
+    @Nullable
+    public static Drawable create(View view, float radiusDp) {
+        Drawable blur = create(view);
+        if (blur != null) {
+            setBlurRadius(blur, Math.round(radiusDp * view.getResources().getDisplayMetrics().density));
+        }
+        return blur;
+    }
+
+    /**
+     * Draws the blur within the bounds.
+     *
+     * @param radii The corner radii, as of {@code Path.addRoundRect(RectF, float[], Path.Direction)}.
+     */
+    public static void draw(Canvas canvas, Drawable blur, RectF bounds, float[] radii, int alpha) {
+        // Top left, top right, bottom left and bottom right.
+        setCornerRadii(blur, radii[0], radii[2], radii[6], radii[4]);
+        blur.setBounds(Math.round(bounds.left), Math.round(bounds.top),
+                Math.round(bounds.right), Math.round(bounds.bottom));
+        blur.setAlpha(alpha);
+        blur.draw(canvas);
     }
 
     public static void setBlurRadius(Drawable blur, int radius) {

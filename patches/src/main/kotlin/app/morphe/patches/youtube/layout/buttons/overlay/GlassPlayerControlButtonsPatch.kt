@@ -7,18 +7,15 @@
 
 package app.morphe.patches.youtube.layout.buttons.overlay
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.youtube.layout.buttons.action.QuickActionsElementSyntheticFingerprint
+import app.morphe.patches.youtube.layout.buttons.action.addQuickActionsContainerHook
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/GlassPlayerControlsPatch;"
@@ -47,18 +44,7 @@ val glassPlayerControlButtonsPatch = patch(
             SwitchPreference("morphe_glass_player_control_buttons", summary = true),
         )
 
-        QuickActionsElementSyntheticFingerprint.let {
-            it.method.apply {
-                val checkCastIndex = it.instructionMatches.last().index
-                val containerRegister = getInstruction<OneRegisterInstruction>(checkCastIndex).registerA
-
-                addInstruction(
-                    checkCastIndex + 1,
-                    "invoke-static { v$containerRegister }, " +
-                            "$EXTENSION_CLASS->onQuickActionsContainer(Landroid/view/View;)V"
-                )
-            }
-        }
+        addQuickActionsContainerHook("$EXTENSION_CLASS->onQuickActionsContainer(Landroid/view/ViewGroup;)V")
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

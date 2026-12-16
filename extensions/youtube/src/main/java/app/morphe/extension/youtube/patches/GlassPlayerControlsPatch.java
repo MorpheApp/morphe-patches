@@ -39,6 +39,7 @@ import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.GlassFinish;
+import app.morphe.extension.youtube.shared.LithoMountedDrawables;
 import app.morphe.extension.youtube.shared.VideoSurfaces;
 
 /**
@@ -73,7 +74,8 @@ public final class GlassPlayerControlsPatch {
     }
 
     /**
-     * @return The background drawn as glass, or the background itself if the glass is off or it already is glass.
+     * @return The background drawn as glass, or the background itself if the glass is off, or if it already
+     *         is glass.
      */
     public static Drawable toGlass(Drawable background) {
         if (!ENABLED || background instanceof GlassBackground) {
@@ -88,10 +90,9 @@ public final class GlassPlayerControlsPatch {
      * @param container The container of the quick actions of the fullscreen player, such as the like and the
      *                  share buttons, and the more videos button.
      */
-    public static void onQuickActionsContainer(View container) {
+    public static void onQuickActionsContainer(ViewGroup container) {
         try {
-            if (!ENABLED || !(container instanceof ViewGroup)
-                    || container.getBackground() instanceof QuickActionsGlass) {
+            if (!ENABLED || container.getBackground() instanceof QuickActionsGlass) {
                 return;
             }
             container.setBackground(new QuickActionsGlass(container.getBackground()));
@@ -107,36 +108,12 @@ public final class GlassPlayerControlsPatch {
     @RequiresApi(Build.VERSION_CODES.S)
     private static int getShownAlpha(int alpha, View view, @Nullable View ancestor) {
         float shown = alpha / 255f;
-        while (view != null && view != ancestor) {
+        while (view != null && view != ancestor && shown > 0) {
             shown *= view.getAlpha() * view.getTransitionAlpha();
             ViewParent parent = view.getParent();
             view = parent instanceof View parentView ? parentView : null;
         }
         return Math.round(shown * 255);
-    }
-
-    @RequiresApi(Build.VERSION_CODES.S)
-    @Nullable
-    private static Drawable createWindowBlur(View host) {
-        Drawable blur = BlurRegion.create(host);
-        if (blur != null) {
-            final float density = host.getResources().getDisplayMetrics().density;
-            BlurRegion.setBlurRadius(blur, Math.round(BLUR_RADIUS_DP * density));
-        }
-        return blur;
-    }
-
-    /**
-     * @param radii The corner radii of the shape, as of {@link Path#addRoundRect(RectF, float[], Path.Direction)}.
-     */
-    @RequiresApi(Build.VERSION_CODES.S)
-    private static void drawWindowBlur(Canvas canvas, Drawable blur, RectF shape, float[] radii, int alpha) {
-        // Top left, top right, bottom left and bottom right.
-        BlurRegion.setCornerRadii(blur, radii[0], radii[2], radii[6], radii[4]);
-        blur.setBounds(Math.round(shape.left), Math.round(shape.top),
-                Math.round(shape.right), Math.round(shape.bottom));
-        blur.setAlpha(alpha);
-        blur.draw(canvas);
     }
 
     /**
@@ -146,7 +123,10 @@ public final class GlassPlayerControlsPatch {
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private abstract static class WatchedGlass extends DrawableWrapper {
-        private final ViewTreeObserver.OnPreDrawListener watcher = this::onPreDraw;
+        private final ViewTreeObserver.OnPreDrawListener watcher = () -> {
+            onPreDraw();
+            return true;
+        };
         @Nullable
         private ViewTreeObserver watchedObserver;
         private WeakReference<View> surfaceRef = new WeakReference<>(null);
@@ -171,7 +151,7 @@ public final class GlassPlayerControlsPatch {
             watchedObserver = observer;
         }
 
-        private boolean onPreDraw() {
+        private void onPreDraw() {
             try {
                 View host = getCallback() instanceof View view ? view : null;
                 if (host == null || !host.isAttachedToWindow() || host.getBackground() != this) {
@@ -180,7 +160,7 @@ public final class GlassPlayerControlsPatch {
                         observer.removeOnPreDrawListener(watcher);
                     }
                     watchedObserver = null;
-                    return true;
+                    return;
                 }
                 if (hasChanged(host)) {
                     invalidateSelf();
@@ -188,7 +168,6 @@ public final class GlassPlayerControlsPatch {
             } catch (Exception ex) {
                 Logger.printException(() -> "onPreDraw failure", ex);
             }
-            return true;
         }
 
         /**
@@ -241,17 +220,14 @@ public final class GlassPlayerControlsPatch {
             super.draw(canvas);
 
             if (glass) {
-                final int saveCount = canvas.save();
-                canvas.clipPath(path);
-                finish.draw(canvas, path, shape, getAlpha(), host.getResources().getDisplayMetrics().density);
-                canvas.restoreToCount(saveCount);
+                finish.drawClipped(canvas, path, shape, getAlpha(), host.getResources().getDisplayMetrics().density);
             }
         }
 
         private boolean drawWindowBlur(Canvas canvas, View host) {
             Drawable blur = windowBlur;
             if (blur == null) {
-                blur = createWindowBlur(host);
+                blur = BlurRegion.create(host, BLUR_RADIUS_DP);
                 if (blur == null) {
                     return false;
                 }
@@ -259,7 +235,7 @@ public final class GlassPlayerControlsPatch {
             }
             blurAlpha = getShownAlpha(getAlpha(), host, null);
             invalidatedAlpha = blurAlpha;
-            GlassPlayerControlsPatch.drawWindowBlur(canvas, blur, shape, radii, blurAlpha);
+            BlurRegion.draw(canvas, blur, shape, radii, blurAlpha);
             watch(host);
             return true;
         }
@@ -437,7 +413,7 @@ public final class GlassPlayerControlsPatch {
             final float density = container.getResources().getDisplayMetrics().density;
             for (int i = 0, count = pills.size(); i < count; i++) {
                 if (i == windowBlurs.size()) {
-                    Drawable blur = createWindowBlur(container);
+                    Drawable blur = BlurRegion.create(container, BLUR_RADIUS_DP);
                     if (blur == null) {
                         return;
                     }
@@ -445,14 +421,11 @@ public final class GlassPlayerControlsPatch {
                 }
                 Pill pill = pills.get(i);
                 Arrays.fill(radii, Math.min(pill.shape.width(), pill.shape.height()) / 2);
-                drawWindowBlur(canvas, windowBlurs.get(i), pill.shape, radii, pill.blurAlpha);
+                BlurRegion.draw(canvas, windowBlurs.get(i), pill.shape, radii, pill.blurAlpha);
 
                 path.reset();
                 path.addRoundRect(pill.shape, radii, Path.Direction.CW);
-                final int saveCount = canvas.save();
-                canvas.clipPath(path);
-                finish.draw(canvas, path, pill.shape, pill.finishAlpha, density);
-                canvas.restoreToCount(saveCount);
+                finish.drawClipped(canvas, path, pill.shape, pill.finishAlpha, density);
             }
             watch(container);
         }
@@ -478,7 +451,7 @@ public final class GlassPlayerControlsPatch {
                         || host.getVisibility() != View.VISIBLE) {
                     continue;
                 }
-                for (Drawable drawable : GlassThumbnailBadgesPatch.findMountedDrawables(host)) {
+                for (Drawable drawable : LithoMountedDrawables.find(host)) {
                     Rect bounds = drawable.getBounds();
                     if (!drawable.isVisible() || bounds.isEmpty() || !containsButton(host, bounds)) {
                         continue;

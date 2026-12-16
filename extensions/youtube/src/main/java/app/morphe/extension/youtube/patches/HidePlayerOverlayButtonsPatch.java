@@ -21,6 +21,8 @@ import android.widget.RelativeLayout;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
@@ -299,13 +301,12 @@ public final class HidePlayerOverlayButtonsPatch {
             return;
         }
 
-        final int length = PILL_BACKGROUND_RESOURCE_NAMES.length;
-        PillBackground[] pills = new PillBackground[GlassPlayerControlsPatch.ENABLED ? length + 1 : length];
-        for (int i = 0; i < length; i++) {
-            pills[i] = new PillBackground(PILL_BACKGROUND_RESOURCE_NAMES[i]);
+        List<PillBackground> pills = new ArrayList<>();
+        for (String name : PILL_BACKGROUND_RESOURCE_NAMES) {
+            pills.add(new PillBackground(name));
         }
         if (GlassPlayerControlsPatch.ENABLED) {
-            pills[length] = new PillBackground(GLASS_FULLSCREEN_BUTTON_RESOURCE_NAME);
+            pills.add(new PillBackground(GLASS_FULLSCREEN_BUTTON_RESOURCE_NAME));
         }
 
         controlsView.getViewTreeObserver().addOnPreDrawListener(() -> {
