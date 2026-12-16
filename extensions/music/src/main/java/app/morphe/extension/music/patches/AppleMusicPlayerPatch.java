@@ -138,6 +138,10 @@ public final class AppleMusicPlayerPatch {
          */
         private static final float SHOWN_ALPHA = 0.99f;
         private static final int OPAQUE = 255;
+        /**
+         * A page with at least this much alpha is seen by the user.
+         */
+        private static final float MOSTLY_OPAQUE_ALPHA = 0.5f;
         private static final int PLAYER_VIEW_PAGER_ID =
                 ResourceUtils.getIdentifier(ResourceType.ID, "player_view_pager");
         /**
@@ -221,6 +225,7 @@ public final class AppleMusicPlayerPatch {
 
         private void update() {
             if (!findPlayerPage() || !isFullPlayerShown()) {
+                logState("Full player is not shown");
                 endSwipe();
                 deactivate();
                 return;
@@ -232,6 +237,7 @@ public final class AppleMusicPlayerPatch {
 
             // The player hides the artwork while it shows a video.
             if (!thumbnail.isShown()) {
+                logState("Player artwork is not shown");
                 deactivate();
                 return;
             }
@@ -247,9 +253,11 @@ public final class AppleMusicPlayerPatch {
 
             Bitmap bitmap = getSquareArtwork();
             if (bitmap == null) {
+                logState("Player artwork is not square");
                 deactivate();
                 return;
             }
+            logState("Showing the player artwork");
 
             if (thumbnail.getWidth() == 0 || thumbnail.getHeight() == 0) return;
 
@@ -313,6 +321,8 @@ public final class AppleMusicPlayerPatch {
             swipeBitmaps.clear();
             swipeOffsets.clear();
             boolean moved = false;
+            // A page is centered and shown while the player is at rest.
+            boolean centeredPageShown = false;
             for (ImageView image : pagerImages) {
                 image.getLocationInWindow(viewLocation);
                 final float offset = viewLocation[0] + image.getWidth() / 2f - pagerCenter;
@@ -324,6 +334,8 @@ public final class AppleMusicPlayerPatch {
                 if (bitmap == null) continue;
 
                 moved |= Math.abs(offset) > MIN_SWIPE_OFFSET;
+                centeredPageShown |= Math.abs(offset) <= MIN_SWIPE_OFFSET
+                        && isMostlyOpaque(image, pager);
                 swipeBitmaps.add(bitmap);
                 swipeOffsets.add(offset * width / pagerWidth);
             }
@@ -340,9 +352,14 @@ public final class AppleMusicPlayerPatch {
                     && now - thumbnailHiddenTime < SWIPE_SETTLE_MS;
             if (moved) {
                 lastSwipeTime = now;
-            } else if ((thumbnail.isShown() && thumbnail.getAlpha() >= SHOWN_ALPHA
-                    && getSquareArtwork() != null)
-                    || (!justHidden && now - lastSwipeTime > SWIPE_SETTLE_MS)) {
+            } else if (thumbnail.isShown() && thumbnail.getAlpha() >= SHOWN_ALPHA
+                    && getSquareArtwork() != null) {
+                return false;
+            } else if (centeredPageShown && (!thumbnail.isShown() || getSquareArtwork() == null)) {
+                // After the player is opened from the miniplayer, the app shows the song in its
+                // pager and not in the player artwork. The pager is drawn in the same way.
+                logState("Using the page of the pager as the artwork");
+            } else if (!justHidden && now - lastSwipeTime > SWIPE_SETTLE_MS) {
                 return false;
             } else {
                 // Check again, even if nothing else is redrawn.
@@ -470,6 +487,31 @@ public final class AppleMusicPlayerPatch {
                 image.setImageAlpha(OPAQUE);
             }
             hiddenPagerImages.clear();
+        }
+
+        /**
+         * @return If the view is visible, with the alpha of its parents up to the pager included.
+         */
+        private static boolean isMostlyOpaque(View view, ViewGroup pager) {
+            float alpha = 1;
+            for (View current = view; current != null; ) {
+                if (current.getVisibility() != View.VISIBLE) return false;
+                alpha *= current.getAlpha();
+                if (current == pager || !(current.getParent() instanceof View parent)) break;
+                current = parent;
+            }
+            return alpha >= MOSTLY_OPAQUE_ALPHA;
+        }
+
+        private String lastState = "";
+
+        /**
+         * Logs why the artwork is drawn the way it is, but only when that changes.
+         */
+        private void logState(String state) {
+            if (state.equals(lastState)) return;
+            lastState = state;
+            Logger.printDebug(() -> "Apple Music player: " + state);
         }
 
         private void findPagerImages(ViewGroup group, int minWidth) {
