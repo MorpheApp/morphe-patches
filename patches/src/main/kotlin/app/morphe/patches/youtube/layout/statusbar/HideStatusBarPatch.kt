@@ -25,9 +25,12 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.YouTubeActivityOnCreateFingerprint
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
@@ -138,17 +141,16 @@ val hideStatusBarPatch = patch(
             }
         }
 
-        // The player overlays in fullscreen make room for the stable insets, which keep the height
-        // of the status bar also when it is hidden.
-        PlayerOverlaysInsetsFingerprint.let {
-            it.method.apply {
-                val index = it.instructionMatches.first().index
-                val register = getInstruction<TwoRegisterInstruction>(index).registerA
+        // The player overlays in fullscreen make room for insets that can keep the height
+        // of the hidden status bar, or that were read before the screen was rotated.
+        PlayerOverlaysInsetsFingerprint.method.apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
 
                 addInstructions(
-                    index + 1,
+                    index,
                     """
-                        invoke-static { v$register }, $EXTENSION_CLASS->getPlayerOverlaysStableInsets(Landroid/graphics/Rect;)Landroid/graphics/Rect;
+                        invoke-static { v$register }, $EXTENSION_CLASS->getPlayerOverlaysInsets(Landroid/graphics/Rect;)Landroid/graphics/Rect;
                         move-result-object v$register
                     """
                 )
