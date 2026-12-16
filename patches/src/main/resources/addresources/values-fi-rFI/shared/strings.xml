@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Merkitse kaikki asetukset luetuiksi</string>
   <string name="morphe_settings_new_indicator_clear_summary">Poista piste kaikista uusista asetuksista ja vaihtoehdoista</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Merkitäkö kaikki asetukset luetuiksi?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Piste poistetaan kaikista uusista asetuksista ja vaihtoehdoista. Tulevien päivitysten myötä lisätyt asetukset korostetaan edelleen.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Piste poistetaan kaikista uusista asetuksista ja vaihtoehdoista. Tulevien päivitysten lisäämät asetukset korostetaan edelleen</string>
   <string name="morphe_show_menu_icons_title">Näytä Morphe-asetuskuvakkeet</string>
   <string name="morphe_settings_menu_copy_path">Kopioitu: %s</string>
   <string name="morphe_language_title">Morphen kieli</string>
@@ -348,7 +348,7 @@ Jos haluat mahdollisimman toimintavarman kokemuksen, &lt;b&gt;poista&lt;/b&gt; t
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Etsi asetuksia kuvaamalla, mitä haluat. Käyttää laitteen Gemma AI:ta</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Tekoälyhaku on saatavilla uudemmissa puhelimissa</string>
   <string name="morphe_settings_ai_search_delete_title">Poistetaanko tekoälyhaun lataus?</string>
-  <string name="morphe_settings_ai_search_delete_message">Vapauttaa %s. Jos valitset Gemma Embeddings uudelleen, se ladataan uudelleen Wi-Fi-yhteyden kautta.</string>
+  <string name="morphe_settings_ai_search_delete_message">Vapauttaa %s. Jos valitset Gemma Embeddings uudelleen, se ladataan uudelleen Wi-Fi-yhteydellä</string>
   <string name="morphe_settings_ai_search_delete_confirm">Poista</string>
   <string name="morphe_settings_ai_search_delete_keep">Pidä</string>
   <string name="morphe_settings_assistant_downloading">Geminiä valmistellaan… %s%%</string>
@@ -359,20 +359,20 @@ Jos haluat mahdollisimman toimintavarman kokemuksen, &lt;b&gt;poista&lt;/b&gt; t
   <string name="morphe_settings_assistant_model_failed">Tekoälyhakua ei voitu käynnistää tässä puhelimessa. Käytetään sanahakua</string>
   <string name="morphe_settings_assistant_model_download">Lataa tekoälyhaku</string>
   <string name="morphe_settings_assistant_model_download_title">Ladataanko tekoälyhaku?</string>
-  <string name="morphe_settings_assistant_model_download_message">Tekoälyhaku löytää asetukset tarkoituksesi perusteella, ei vain kirjoittamiesi sanojen perusteella. Se lataa %s:n kerran ja toimii puhelimessasi, joten kirjoittamasi teksti ei koskaan poistu sieltä.</string>
+  <string name="morphe_settings_assistant_model_download_message">Tekoälyhaku löytää asetukset sen mukaan, mitä tarkoitat, ei vain kirjoittamiesi sanojen perusteella. Se lataa %s:n kerran ja toimii puhelimessasi, joten kirjoittamasi tiedot eivät koskaan poistu sieltä</string>
   <string name="morphe_settings_assistant_model_download_confirm">Lataa</string>
   <string name="morphe_settings_assistant_model_cancel">Peruuta lataus</string>
   <string name="morphe_settings_assistant_model_downloading">Ladataan tekoälyhakua… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Tarkistetaan latausta…</string>
   <string name="morphe_settings_assistant_model_loading">Käynnistetään tekoälyhakua…</string>
   <string name="morphe_settings_assistant_model_indexing">Valmistellaan tekoälyhakua… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Lataus epäonnistui. Tarkista yhteys ja yritä uudelleen.</string>
-  <string name="morphe_settings_assistant_model_no_space">Tallennustilaa ei ole riittävästi. Lataus vaatii %s vapaata tilaa.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Lataus epäonnistui. Tarkista yhteys ja yritä uudelleen</string>
+  <string name="morphe_settings_assistant_model_no_space">Tallennustilaa ei ole riittävästi. Lataus vaatii %s vapaata tilaa</string>
   <string name="morphe_settings_assistant_no_match">Morphe ei osaa vielä tehdä sitä</string>
   <string name="morphe_settings_assistant_reason_match">Vastaa hakua ”%s”</string>
   <string name="morphe_settings_assistant_linked_reason">%s mainitsi tämän yläpuolella</string>
   <string name="morphe_settings_assistant_more">Muita asetuksia, jotka voivat auttaa</string>
   <string name="morphe_settings_assistant_builtin_header">%s:n omissa asetuksissa</string>
-  <string name="morphe_settings_assistant_builtin_help">Napauta avataksesi %s:n asetukset ja seuraa sitten polkua.</string>
+  <string name="morphe_settings_assistant_builtin_help">Napauta avataksesi %s:n asetukset ja seuraa sitten polkua</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, avaa %2$s-asetukset</string>
 </resources>

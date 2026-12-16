@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Пазначыць усе налады як праглядзеныя</string>
   <string name="morphe_settings_new_indicator_clear_summary">Выдаліць крапку з усіх новых налад і опцый</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Пазначыць усе налады як праглядзеныя?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Крапка выдалена з усіх новых налад і опцый. Налады, дададзеныя ў будучых абнаўленнях, будуць пазначаны.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Кропка выдаляецца з усіх новых налад і опцый. Налады, даданыя будучымі абнаўленнямі, застануцца выдзяленымі</string>
   <string name="morphe_show_menu_icons_title">Паказваць іконкі настуроўкаў Morphe</string>
   <string name="morphe_settings_menu_copy_path">Скопіявана: %s</string>
   <string name="morphe_language_title">Мова Morphe</string>
@@ -348,7 +348,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Знайдзіце налады, апісаўшы тое, што вам патрэбна. Выкарыстоўвае Gemma AI на прыладзе</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Пошук з ШІ даступны на новеешых тэлефонах</string>
   <string name="morphe_settings_ai_search_delete_title">Выдаліць загрузку пошуку з ШІ?</string>
-  <string name="morphe_settings_ai_search_delete_message">Звызваляе %s. Калі вы зноў выбереце Gemma Embeddings, яны будуць паніжаны праз Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Звызваляе %s. Калі вы зноў выбереце Gemma Embeddings, яны будуць паноўно спампоўвацца праз Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Выдаліць</string>
   <string name="morphe_settings_ai_search_delete_keep">Захаваць</string>
   <string name="morphe_settings_assistant_downloading">Падрыхтоўка Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">Шукаць з дапамогай ШІ на гэтым тэлефоне не ўдалося. Замест гэтага будзе выкарыстаны пошук па словах</string>
   <string name="morphe_settings_assistant_model_download">Спампаваць пошук ШІ</string>
   <string name="morphe_settings_assistant_model_download_title">Спампаваць пошук ШІ?</string>
-  <string name="morphe_settings_assistant_model_download_message">Пошук ШІ знаходзіць налады па сэнсе, а не толькі па словах, якія вы ўводзіце. Ён спампоўвае %s адзін раз і працуе на вашым тэлефоне, таму ўведзеныя даныя ніколі не пакідаюць прыладу.</string>
+  <string name="morphe_settings_assistant_model_download_message">ШІ-пошук знаходзіць налады па сэнсе, а не толькі па словах, якія вы ўводзіце. Ён адзін раз спампоўвае %s і працуе на вашым тэлефоне, таму ўведзеныя вамі даныя ніколі не пакідаюць прыладу</string>
   <string name="morphe_settings_assistant_model_download_confirm">Спампаваць</string>
   <string name="morphe_settings_assistant_model_cancel">Адменіць спампоўванне</string>
   <string name="morphe_settings_assistant_model_downloading">Спампоўванне пошуку ШІ… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Праверка спампоўвання…</string>
   <string name="morphe_settings_assistant_model_loading">Пачынаю пошук AI…</string>
   <string name="morphe_settings_assistant_model_indexing">Падрыхтоўка пошуку ШІ… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Загрузка памылка. Праверце падключэнне і паспрабуйце зноў.</string>
-  <string name="morphe_settings_assistant_model_no_space">Недастаткова месца ў памяці. Для загрузкі патрабуецца %s вольнага месца.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Спампоўванне памылковае. Праверце падключэнне і паспрабуйце зноў</string>
+  <string name="morphe_settings_assistant_model_no_space">Недастаткова памяці. Для спампоўвання патрабуецца %s вольнага месца</string>
   <string name="morphe_settings_assistant_no_match">Morphe пакуль не ўмее гэтага рабіць</string>
   <string name="morphe_settings_assistant_reason_match">Адпавядае \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Згадана %s вышэй</string>
   <string name="morphe_settings_assistant_more">Іншыя налады, якія могуць дапамагчы</string>
   <string name="morphe_settings_assistant_builtin_header">У наладах %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Націсніце, каб адкрыць налады %s, а затым прайдзіце па шляху.</string>
+  <string name="morphe_settings_assistant_builtin_help">Націсніце, каб адкрыць налады %s, затым прайдзіце па шляху</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, адкрый налады %2$s</string>
 </resources>

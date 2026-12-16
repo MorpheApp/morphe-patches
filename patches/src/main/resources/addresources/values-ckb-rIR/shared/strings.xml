@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">هەموو ڕێکخستنەکان وەک بینراو نیشان بدە</string>
   <string name="morphe_settings_new_indicator_clear_summary">خاڵەکە لە هەموو ڕێکخستن و بژاردە نوێیەکان لابدە</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">هەموو ڕێکخستنەکان وەک بینراو نیشان بدە؟</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">خاڵەکە لە هەموو ڕێکخستن و بژاردە نوێیەکان لادەبرێت. ئەو ڕێکخستنانەی لە نوێکارییەکانی داهاتوودا زیاد دەکرێن هێشتا نیشان دەدرێن.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">نیشانەی خاڵەکە لە هەموو ڕێکخستن و بژاردە نوێیەکان لادەبرێت. ئەو ڕێکخستنانەی بە نوێکارییەکانی داهاتوو زیاد دەکرێن هێشتا نیشانەیان دەمێنێت</string>
   <string name="morphe_show_menu_icons_title">نیشاندانی نیشانەکانی ڕێکخستنەکانی Morphe</string>
   <string name="morphe_settings_menu_copy_path">کۆپی کرا: %s</string>
   <string name="morphe_language_title">زمانی مورفە</string>
@@ -348,7 +348,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">ڕێکخستنەکان بدۆزەرەوە بەوەی باس بکەیت چی دەوێت. Gemma AI لەسەر ئامێرەکە بەکاردەهێنێت</string>
   <string name="morphe_settings_ai_search_summary_unavailable">گەڕانی AI لە مۆبایلە نوێترەکاندا بەردەستە</string>
   <string name="morphe_settings_ai_search_delete_title">داگرتنی گەڕانی AI بسڕیتەوە؟</string>
-  <string name="morphe_settings_ai_search_delete_message">بڕی %s ئازاد دەکات. ئەگەر دووبارە Gemma Embeddings هەڵبژێریت، دووبارە لەڕێگەی Wi-Fi دایبەزێت.</string>
+  <string name="morphe_settings_ai_search_delete_message">%s ئازاد دەکات. ئەگەر دووبارە Gemma Embeddings هەڵبژێریت، دووبارە لە ڕێگەی Wi-Fi دایبەزێنرێت</string>
   <string name="morphe_settings_ai_search_delete_confirm">سڕینەوە</string>
   <string name="morphe_settings_ai_search_delete_keep">بمێنێت</string>
   <string name="morphe_settings_assistant_downloading">ئامادەکردنی Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">گەڕانی AI نەتوانی دابەستێت لەم تەلەفۆنە. لەجیاتی ئەوە گەڕانی وشەکان بەکاردێت</string>
   <string name="morphe_settings_assistant_model_download">دابەزاندنی گەڕانی AI</string>
   <string name="morphe_settings_assistant_model_download_title">گەڕانی AI دابەزێنە؟</string>
-  <string name="morphe_settings_assistant_model_download_message">گەڕانی AI ڕێکخستنەکان بەپێی مەبەستەکەت دەدۆزێتەوە، نەک تەنها بەپێی ئەو وشانەی تایپ دەکەیت. یەکجار %s دابەزێنێت و لەسەر تەلەفۆنەکەت کاردەکات، بۆیە ئەوەی تایپی دەکەیت هەرگیز تەلەفۆنەکە جێـنابهێڵێت.</string>
+  <string name="morphe_settings_assistant_model_download_message">گەڕانی AI ڕێکخستنەکان بەپێی مەبەستی تۆ دەدۆزێتەوە، نەک تەنها بەپێی ئەو وشانەی دەینوسیت. یەکجار %s دایبەزێنێت و لەسەر مۆبایلەکەت کاردەکات، بۆیە ئەوەی دەینوسیت هەرگیز مۆبایلەکەت نابێت</string>
   <string name="morphe_settings_assistant_model_download_confirm">دابەزاندن</string>
   <string name="morphe_settings_assistant_model_cancel">پسوتاندنی دابەزاندن</string>
   <string name="morphe_settings_assistant_model_downloading">داگرتنی گەڕانی AI... %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">پشکنینی دابەزاندنەکە…</string>
   <string name="morphe_settings_assistant_model_loading">دەستپێکردنی گەڕانی AI…</string>
   <string name="morphe_settings_assistant_model_indexing">ئامادەکردنی گەڕانی AI... %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">داگرتنی هەڵە بوو. گرێدانی تۆڕەکەت بپشکنە و دووبارە هەوڵ بدەوە.</string>
-  <string name="morphe_settings_assistant_model_no_space">بۆردی کۆگا پێویستە %s بەتاڵ بێت.</string>
+  <string name="morphe_settings_assistant_model_download_failed">داگرتنی فایلەکە سەرکەوتوو نەبوو. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەوە</string>
+  <string name="morphe_settings_assistant_model_no_space">بۆردی کۆگاکە پێویستی بە زیاترە. بۆ داگرتنی فایلەکە پێویستی بە %s بۆشە</string>
   <string name="morphe_settings_assistant_no_match">Morphe هێشتا ناتوانێت ئەوە بکات</string>
   <string name="morphe_settings_assistant_reason_match">گونجاوە لەگەڵ “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">لە لایەن %s لە سەرەوە ئاماژەی پێکراوە</string>
   <string name="morphe_settings_assistant_more">ڕێکخستنەکانی تر کە ڕەنگە یارمەتیدەر بن</string>
   <string name="morphe_settings_assistant_builtin_header">لە ڕێکخستنەکانی %s</string>
-  <string name="morphe_settings_assistant_builtin_help">کلیک بکە بۆ کردنەوەی ڕێکخستنەکانی %s، پاشان ڕێگاکە پەیڕەو بکە.</string>
+  <string name="morphe_settings_assistant_builtin_help">کلیک بکە بۆ کردنەوەی ڕێکخستنەکانی %s، پاشان ڕێگاکە پەیڕەو بکە</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, ڕێکخستنەکانی %2$s بکەرەوە</string>
 </resources>

@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">সকলো ছেটিংছ দেখা গৈছে বুলি চিহ্নিত কৰক</string>
   <string name="morphe_settings_new_indicator_clear_summary">সকলো নতুন ছেটিংছ আৰু অপচনৰ পৰা ডটটো আঁতৰ কৰক</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">সকলো ছেটিংছ দেখা গৈছে বুলি চিহ্নিত কৰিবনে?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">সকলো নতুন ছেটিংছ আৰু অপচনৰ পৰা ডটটো আঁতৰ কৰা হৈছে। ভৱিষ্যতৰ আপডেটৰ দ্বাৰা যোগ কৰা ছেটিংছবোৰত তথাপিও হাইলাইট কৰা হ\'ব।</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">সকলো নতুন ছেটিং আৰু বিকল্পৰ পৰা ডটটো আঁতৰ কৰা হৈছে। ভৱিষ্যতৰ আপডেটৰ দ্বাৰা যোগ কৰা ছেটিংবোৰত এতিয়াও হাইলাইট কৰা থাকিব</string>
   <string name="morphe_show_menu_icons_title">Morphe ছেটিংছ আইকনবোৰ দেখুৱাওক</string>
   <string name="morphe_settings_menu_copy_path">কপি কৰা হৈছে: %s</string>
   <string name="morphe_language_title">Morphe ভাষা</string>
@@ -348,7 +348,7 @@ MicroG-ৰ বাবে ব্যাটাৰী অপ্টিমাইজে�
   <string name="morphe_settings_ai_search_summary_embedding_gemma">আপুনি কি বিচাৰে তাৰ বৰ্ণনা কৰি ছেটিংছবোৰ বিচাৰি উলিয়াওক। ই ডিভাইচত থকা Gemma AI ব্যৱহাৰ কৰে</string>
   <string name="morphe_settings_ai_search_summary_unavailable">নতুন ফোনত AI চাৰ্চ উপলব্ধ আছে</string>
   <string name="morphe_settings_ai_search_delete_title">AI চাৰ্চ ডাউনলোডটো ডিলিট কৰিবনে?</string>
-  <string name="morphe_settings_ai_search_delete_message">%s খালী কৰে। যদি আপুনি পুনৰ Gemma Embeddings বাছি লয়, তেন্তে ই Wi-Fi ৰ সহায়ত পুনৰ ডাউনলোড হ\'ব।</string>
+  <string name="morphe_settings_ai_search_delete_message">%s খালী কৰিব। যদি আপুনি পুনৰ Gemma Embeddings বাছন কৰে, তেন্তে ই Wi-Fi ৰ সহায়ত পুনৰ ডাউনলোড হ\'ব</string>
   <string name="morphe_settings_ai_search_delete_confirm">ডিলিট কৰক</string>
   <string name="morphe_settings_ai_search_delete_keep">ৰাখক</string>
   <string name="morphe_settings_assistant_downloading">Gemini প্ৰস্তুত কৰা হৈছে… %s%%</string>
@@ -359,20 +359,20 @@ MicroG-ৰ বাবে ব্যাটাৰী অপ্টিমাইজে�
   <string name="morphe_settings_assistant_model_failed">এই ফোনটোত AI search আৰম্ভ কৰিব পৰা নগ\'ল। তাৰ পৰিবৰ্তে word search ব্যৱহাৰ কৰা হৈছে</string>
   <string name="morphe_settings_assistant_model_download">AI search ডাউনলোড কৰক</string>
   <string name="morphe_settings_assistant_model_download_title">AI search ডাউনলোড কৰিব নেকি?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI search-এ কেৱল আপুনি টাইপ কৰা শব্দৰ দ্বাৰেই নহয়, বৰঞ্চ আপুনি কি বুজাব বিচাৰিছে তাৰ ওপৰতো ভিত্তি কৰি ছেটিংছবোৰ বিচাৰি উলিয়ায়। ই এবাৰ %s ডাউনলোড কৰে আৰু আপোনাৰ ফোনটোতে চলে, গতিকে আপুনি কি টাইপ কৰে সেয়া কেতিয়াও ফোনৰ পৰা বাহিৰলৈ নাযায়।</string>
+  <string name="morphe_settings_assistant_model_download_message">AI চাৰ্চে আপুনি কি বুজাব বিচাৰিছে তাৰ ওপৰত ভিত্তি কৰি ছেটিংবোৰ বিচাৰি উলিয়ায়, কেৱল আপুনি টাইপ কৰা শব্দৰ ওপৰত নহয়। ই %s একবার ডাউনলোড কৰে আৰু আপোনাৰ ফোনত চলে, গতিকে আপুনি কি টাইপ কৰে সেয়া কেতিয়াও ফোনৰ পৰা বাহিৰলৈ নাযায়</string>
   <string name="morphe_settings_assistant_model_download_confirm">ডাউনলোড কৰক</string>
   <string name="morphe_settings_assistant_model_cancel">ডাউনলোড বাতিল কৰক</string>
   <string name="morphe_settings_assistant_model_downloading">AI চাৰ্চ ডাউনলোড কৰা হৈছে… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">ডাউনলোডটো পৰীক্ষা কৰা হৈছে...</string>
   <string name="morphe_settings_assistant_model_loading">AI সন্ধান আৰম্ভ হৈছে…</string>
   <string name="morphe_settings_assistant_model_indexing">AI চাৰ্চ প্ৰস্তুত কৰা হৈছে… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">ডাউনলোড বিফল হৈছে। আপোনাৰ সংযোগটো পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
-  <string name="morphe_settings_assistant_model_no_space">পৰ্যাপ্ত ষ্টোৰেজ নাই। ডাউনলোডৰ বাবে %s খালী ঠাইৰ প্ৰয়োজন।</string>
+  <string name="morphe_settings_assistant_model_download_failed">ডাউনলোড বিফল হৈছে। আপোনাৰ সংযোগটো পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক</string>
+  <string name="morphe_settings_assistant_model_no_space">পৰ্যাপ্ত ষ্টোৰেজ নাই। ডাউনলোডৰ বাবে %s খালী স্থানৰ প্ৰয়োজন</string>
   <string name="morphe_settings_assistant_no_match">Morphe-এ এতিয়াও সেইটো কৰিব নোৱাৰে</string>
   <string name="morphe_settings_assistant_reason_match">“%s” ৰ সৈতে মিল আছে</string>
   <string name="morphe_settings_assistant_linked_reason">ওপৰত %s দ্বাৰা উল্লেখ কৰা হৈছে</string>
   <string name="morphe_settings_assistant_more">অন্যান্য ছেটিংস যিবোৰে সহায় কৰিব পাৰে</string>
   <string name="morphe_settings_assistant_builtin_header">%s-ৰ নিজৰ ছেটিংছত</string>
-  <string name="morphe_settings_assistant_builtin_help">%s-ৰ ছেটিংছ খুলিবলৈ টেপ কৰক, তাৰ পিছত পথটো অনুসৰণ কৰক।</string>
+  <string name="morphe_settings_assistant_builtin_help">%s ৰ ছেটিং খোল কৰিবলৈ টেপ কৰক, তাৰ পিছত পথটো অনুসৰণ কৰক</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s ছেটিংছ খোলক</string>
 </resources>

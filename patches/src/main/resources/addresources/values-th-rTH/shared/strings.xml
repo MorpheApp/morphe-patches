@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">ทำเครื่องหมายว่าดูการตั้งค่าทั้งหมดแล้ว</string>
   <string name="morphe_settings_new_indicator_clear_summary">นำจุดออกจากรายการการตั้งค่าและตัวเลือกใหม่ทั้งหมด</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">ทำเครื่องหมายว่าดูการตั้งค่าทั้งหมดแล้วใช่หรือไม่?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">จุดจะถูกนำออกจากการตั้งค่าและตัวเลือกใหม่ทั้งหมด ส่วนการตั้งค่าที่เพิ่มเข้ามาจากการอัปเดตในอนาคตจะยังคงถูกไฮไลต์ไว้</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">จุดแจ้งเตือนจะถูกลบออกจากการตั้งค่าและตัวเลือกใหม่ทั้งหมด ส่วนการตั้งค่าที่เพิ่มเข้ามาในการอัปเดตในอนาคตจะยังคงมีการเน้นข้อความไว้</string>
   <string name="morphe_show_menu_icons_title">แสดงไอคอนการตั้งค่า Morphe</string>
   <string name="morphe_settings_menu_copy_path">คัดลอกแล้ว: %s</string>
   <string name="morphe_language_title">ภาษา Morphe</string>
@@ -348,7 +348,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">ค้นหาการตั้งค่าโดยระบุสิ่งที่คุณต้องการ ใช้ Gemma AI บนอุปกรณ์</string>
   <string name="morphe_settings_ai_search_summary_unavailable">การค้นหาด้วย AI พร้อมใช้งานบนโทรศัพท์รุ่นใหม่กว่า</string>
   <string name="morphe_settings_ai_search_delete_title">ลบข้อมูลดาวน์โหลดการค้นหาด้วย AI หรือไม่?</string>
-  <string name="morphe_settings_ai_search_delete_message">คืนพื้นที่ %s หากคุณเลือก Gemma Embeddings อีกครั้ง ระบบจะดาวน์โหลดอีกครั้งผ่าน Wi-Fi</string>
+  <string name="morphe_settings_ai_search_delete_message">คืนพื้นที่ %s หากคุณเลือกใช้ Gemma Embeddings อีกครั้ง ระบบจะดาวน์โหลดผ่าน Wi-Fi อีกครั้ง</string>
   <string name="morphe_settings_ai_search_delete_confirm">ลบ</string>
   <string name="morphe_settings_ai_search_delete_keep">เก็บไว้</string>
   <string name="morphe_settings_assistant_downloading">กำลังเตรียม Gemini… %s%%</string>
@@ -359,14 +359,14 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">ไม่สามารถเริ่มการค้นหาด้วย AI บนโทรศัพท์เครื่องนี้ได้ กำลังใช้การค้นหาด้วยคำแทน</string>
   <string name="morphe_settings_assistant_model_download">ดาวน์โหลดการค้นหาด้วย AI</string>
   <string name="morphe_settings_assistant_model_download_title">ดาวน์โหลดการค้นหาด้วย AI หรือไม่?</string>
-  <string name="morphe_settings_assistant_model_download_message">การค้นหาด้วย AI ช่วยค้นหาการตั้งค่าตามความหมายที่คุณต้องการ ไม่ใช่เพียงแค่คำที่คุณพิมพ์เท่านั้น โดยจะดาวน์โหลด %s เพียงครั้งเดียวและทำงานบนโทรศัพท์ของคุณ ดังนั้นสิ่งที่คุณพิมพ์จะไม่มีวันหลุดออกไปจากเครื่อง</string>
+  <string name="morphe_settings_assistant_model_download_message">การค้นหาด้วย AI จะค้นหาการตั้งค่าตามความหมายที่คุณต้องการ ไม่ใช่เพียงแค่คำที่คุณพิมพ์ ระบบจะดาวน์โหลด %s เพียงครั้งเดียวและทำงานบนโทรศัพท์ของคุณ ดังนั้นสิ่งที่คุณพิมพ์จะไม่มีวันหลุดออกจากเครื่อง</string>
   <string name="morphe_settings_assistant_model_download_confirm">ดาวน์โหลด</string>
   <string name="morphe_settings_assistant_model_cancel">ยกเลิกการดาวน์โหลด</string>
   <string name="morphe_settings_assistant_model_downloading">กำลังดาวน์โหลดการค้นหาด้วย AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">กำลังตรวจสอบการดาวน์โหลด…</string>
   <string name="morphe_settings_assistant_model_loading">กำลังเริ่ม AI search…</string>
   <string name="morphe_settings_assistant_model_indexing">กำลังเตรียมการค้นหาด้วย AI… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">การดาวน์โหลดล้มเหลว โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
+  <string name="morphe_settings_assistant_model_download_failed">ดาวน์โหลดล้มเหลว โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
   <string name="morphe_settings_assistant_model_no_space">พื้นที่จัดเก็บไม่เพียงพอ การดาวน์โหลดต้องการพื้นที่ว่าง %s</string>
   <string name="morphe_settings_assistant_no_match">Morphe ยังไม่สามารถทำสิ่งนี้ได้ในขณะนี้</string>
   <string name="morphe_settings_assistant_reason_match">ตรงกับ “%s”</string>

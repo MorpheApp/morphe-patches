@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Marcar todas as configurações como vistas</string>
   <string name="morphe_settings_new_indicator_clear_summary">Remover o ponto de todas as novas configurações e opções</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Marcar todas as configurações como vistas?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">O ponto é removido de todas as novas configurações e opções. Configurações adicionadas por atualizações futuras continuarão destacadas.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">O ponto é removido de todas as novas definições e opções. As definições adicionadas por atualizações futuras continuarão a ser destacadas</string>
   <string name="morphe_show_menu_icons_title">Mostrar ícones das definições do Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copiado: %s</string>
   <string name="morphe_language_title">Idioma do Morphe</string>
@@ -348,7 +348,7 @@ Se quiser a experiência mais tranquila, então &lt;b&gt;desinstale&lt;/b&gt; es
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Encontre configurações descrevendo o que você deseja. Usa o Gemma AI no dispositivo</string>
   <string name="morphe_settings_ai_search_summary_unavailable">A pesquisa por IA está disponível em telefones mais recentes</string>
   <string name="morphe_settings_ai_search_delete_title">Excluir o download da pesquisa por IA?</string>
-  <string name="morphe_settings_ai_search_delete_message">Libera %s. Se você escolher Gemma Embeddings novamente, ele será baixado novamente via Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Liberta %s. Se escolher as Gemma Embeddings novamente, serão descarregadas novamente via Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Eliminar</string>
   <string name="morphe_settings_ai_search_delete_keep">Manter</string>
   <string name="morphe_settings_assistant_downloading">Preparando o Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Se quiser a experiência mais tranquila, então &lt;b&gt;desinstale&lt;/b&gt; es
   <string name="morphe_settings_assistant_model_failed">A pesquisa por IA não pôde ser iniciada neste telefone. Usando a pesquisa por palavra em vez disso</string>
   <string name="morphe_settings_assistant_model_download">Transferir pesquisa por IA</string>
   <string name="morphe_settings_assistant_model_download_title">Transferir pesquisa por IA?</string>
-  <string name="morphe_settings_assistant_model_download_message">A pesquisa por IA encontra definições pelo que pretende dizer, não apenas pelas palavras que digita. É transferida %s uma vez e funciona no seu telefone, portanto, o que digita nunca sai dele.</string>
+  <string name="morphe_settings_assistant_model_download_message">A pesquisa por IA encontra definições com base no que pretende, não apenas pelas palavras que digita. Descarrega %s uma vez e corre no seu telemóvel, por isso o que digita nunca sai do dispositivo</string>
   <string name="morphe_settings_assistant_model_download_confirm">Transferir</string>
   <string name="morphe_settings_assistant_model_cancel">Cancelar transferência</string>
   <string name="morphe_settings_assistant_model_downloading">Baixando a busca de IA… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">A verificar a transferência…</string>
   <string name="morphe_settings_assistant_model_loading">Iniciando a pesquisa de IA…</string>
   <string name="morphe_settings_assistant_model_indexing">Preparando a busca de IA… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Falha no download. Verifique a sua ligação e tente novamente.</string>
-  <string name="morphe_settings_assistant_model_no_space">Armazenamento insuficiente. O download precisa de %s livres.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Falha no descarregamento. Verifique a sua ligação e tente novamente</string>
+  <string name="morphe_settings_assistant_model_no_space">Armazenamento insuficiente. O descarregamento requer %s livres</string>
   <string name="morphe_settings_assistant_no_match">O Morphe ainda não consegue fazer isso</string>
   <string name="morphe_settings_assistant_reason_match">Corresponde a “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Mencionado por %s acima</string>
   <string name="morphe_settings_assistant_more">Outras definições que podem ajudar</string>
   <string name="morphe_settings_assistant_builtin_header">Nas próprias configurações de %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Toque para abrir as configurações de %s e siga o caminho.</string>
+  <string name="morphe_settings_assistant_builtin_help">Toque para abrir as definições de %s e, em seguida, siga o caminho</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, abra as configurações de %2$s</string>
 </resources>

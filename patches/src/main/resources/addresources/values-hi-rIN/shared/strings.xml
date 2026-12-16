@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">सभी सेटिंग्स को देखा गया चिह्नित करें</string>
   <string name="morphe_settings_new_indicator_clear_summary">सभी नई सेटिंग्स और विकल्पों से डॉट हटाएँ</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">सभी सेटिंग्स को देखा गया चिह्नित करें?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">सभी नई सेटिंग्स और विकल्पों से डॉट हटा दिया गया है। भविष्य के अपडेट द्वारा जोड़ी गई सेटिंग्स अभी भी हाइलाइट की जाएंगी।</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">सभी नई सेटिंग्स और विकल्पों से डॉट हटा दिया गया है। भविष्य के अपडेट द्वारा जोड़ी गई सेटिंग्स अभी भी हाइलाइट की रहेंगी</string>
   <string name="morphe_show_menu_icons_title">Morphe सेटिंग्स आइकन दिखाएँ</string>
   <string name="morphe_settings_menu_copy_path">कॉपी किया गया: %s</string>
   <string name="morphe_language_title">Morphe की भाषा</string>
@@ -348,7 +348,7 @@ MicroG के लिए बैटरी ऑप्टिमाइजेशन क
   <string name="morphe_settings_ai_search_summary_embedding_gemma">आप जो चाहते हैं उसका वर्णन करके सेटिंग खोजें। यह डिवाइस पर Gemma AI का उपयोग करता है</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI खोज नए फ़ोन पर उपलब्ध है</string>
   <string name="morphe_settings_ai_search_delete_title">AI खोज डाउनलोड को हटा दें?</string>
-  <string name="morphe_settings_ai_search_delete_message">%s खाली करता है। यदि आप फिर से Gemma Embeddings चुनते हैं, तो यह वाई-फाई पर फिर से डाउनलोड हो जाएगा।</string>
+  <string name="morphe_settings_ai_search_delete_message">%s खाली करता है। यदि आप फिर से Gemma Embeddings चुनते हैं, तो यह वाई-फ़ाई पर फिर से डाउनलोड हो जाएगा</string>
   <string name="morphe_settings_ai_search_delete_confirm">हटाएँ</string>
   <string name="morphe_settings_ai_search_delete_keep">रखें</string>
   <string name="morphe_settings_assistant_downloading">Gemini तैयार किया जा रहा है… %s%%</string>
@@ -359,20 +359,20 @@ MicroG के लिए बैटरी ऑप्टिमाइजेशन क
   <string name="morphe_settings_assistant_model_failed">इस फ़ोन पर AI सर्च शुरू नहीं हो सका। इसके बजाय वर्ड सर्च का उपयोग किया जा रहा है</string>
   <string name="morphe_settings_assistant_model_download">AI सर्च डाउनलोड करें</string>
   <string name="morphe_settings_assistant_model_download_title">AI सर्च डाउनलोड करें?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI सर्च आपके मतलब के हिसाब से सेटिंग्स खोजता है, न कि केवल आपके द्वारा टाइप किए गए शब्दों से। यह एक बार %s डाउनलोड करता है और आपके फ़ोन पर चलता है, इसलिए आप जो टाइप करते हैं वह कभी फ़ोन से बाहर नहीं जाता।</string>
+  <string name="morphe_settings_assistant_model_download_message">AI सर्च आपके मतलब के आधार पर सेटिंग्स खोजता है, न कि केवल आपके द्वारा टाइप किए गए शब्दों के आधार पर। यह एक बार %s डाउनलोड करता है और आपके फ़ोन पर चलता है, इसलिए आप जो टाइप करते हैं वह कभी फ़ोन से बाहर नहीं जाता</string>
   <string name="morphe_settings_assistant_model_download_confirm">डाउनलोड करें</string>
   <string name="morphe_settings_assistant_model_cancel">डाउनलोड रद्द करें</string>
   <string name="morphe_settings_assistant_model_downloading">AI सर्च डाउनलोड हो रहा है… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">डाउनलोड की जांच की जा रही है…</string>
   <string name="morphe_settings_assistant_model_loading">AI सर्च शुरू हो रहा है…</string>
   <string name="morphe_settings_assistant_model_indexing">AI सर्च तैयार हो रहा है… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">डाउनलोड विफल रहा। अपना कनेक्शन जांचें और फिर से प्रयास करें।</string>
-  <string name="morphe_settings_assistant_model_no_space">पर्याप्त स्टोरेज नहीं है। डाउनलोड के लिए %s खाली जगह की आवश्यकता है।</string>
+  <string name="morphe_settings_assistant_model_download_failed">डाउनलोड विफल रहा। अपना कनेक्शन जांचें और फिर से प्रयास करें</string>
+  <string name="morphe_settings_assistant_model_no_space">पर्याप्त स्टोरेज नहीं है। डाउनलोड के लिए %s खाली जगह की आवश्यकता है</string>
   <string name="morphe_settings_assistant_no_match">Morphe अभी ऐसा नहीं कर सकता</string>
   <string name="morphe_settings_assistant_reason_match">“%s” से मेल खाता है</string>
   <string name="morphe_settings_assistant_linked_reason">ऊपर %s द्वारा उल्लेख किया गया</string>
   <string name="morphe_settings_assistant_more">अन्य सेटिंग्स जो मदद कर सकती हैं</string>
   <string name="morphe_settings_assistant_builtin_header">%s की अपनी सेटिंग्स में</string>
-  <string name="morphe_settings_assistant_builtin_help">%s की सेटिंग्स खोलने के लिए टैप करें, फिर पथ का पालन करें।</string>
+  <string name="morphe_settings_assistant_builtin_help">%s की सेटिंग्स खोलने के लिए टैप करें, फिर पथ का पालन करें</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s सेटिंग्स खोलें</string>
 </resources>

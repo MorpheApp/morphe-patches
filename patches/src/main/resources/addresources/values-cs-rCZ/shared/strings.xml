@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Označit všechna nastavení jako přečtená</string>
   <string name="morphe_settings_new_indicator_clear_summary">Odstraní tečku ze všech nových nastavení a možností</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Označit všechna nastavení jako přečtená?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Tečka je odstraněna ze všech nových nastavení a možností. Nastavení přidaná v budoucích aktualizacích budou stále zvýrazněna.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Tečka je odstraněna ze všech nových nastavení a možností. Nastavení přidaná v budoucích aktualizacích budou stále zvýrazněna</string>
   <string name="morphe_show_menu_icons_title">Zobrazit ikony nastavení Morphe</string>
   <string name="morphe_settings_menu_copy_path">Zkopírováno: %s</string>
   <string name="morphe_language_title">Jazyk Morphe</string>
@@ -348,7 +348,7 @@ Pokud chcete mít co nejméně problémů, &lt;b&gt;odinstalujte&lt;/b&gt; tuto 
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Najděte nastavení popisem toho, co chcete. Využívá zařízení Gemma AI</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI vyhledávání je k dispozici v novějších telefonech</string>
   <string name="morphe_settings_ai_search_delete_title">Smazat stažená data pro AI vyhledávání?</string>
-  <string name="morphe_settings_ai_search_delete_message">Uvolní %s. Pokud znovu zvolíte Gemma Embeddings, dojde k opětovnému stažení přes Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Uvolní %s. Pokud znovu vyberete Gemma Embeddings, budou staženy znovu přes Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Smazat</string>
   <string name="morphe_settings_ai_search_delete_keep">Ponechat</string>
   <string name="morphe_settings_assistant_downloading">Příprava Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Pokud chcete mít co nejméně problémů, &lt;b&gt;odinstalujte&lt;/b&gt; tuto 
   <string name="morphe_settings_assistant_model_failed">AI vyhledávání nelze v tomto telefonu spustit. Místo toho bude použito vyhledávání slov</string>
   <string name="morphe_settings_assistant_model_download">Stáhnout AI vyhledávání</string>
   <string name="morphe_settings_assistant_model_download_title">Stáhnout AI vyhledávání?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI vyhledávání najde nastavení podle toho, co máte na mysli, nejen podle slov, která napíšete. %s se stáhne jednou a běží ve vašem telefonu, takže to, co napíšete, telefon nikdy neopustí.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI vyhledávání hledá nastavení podle toho, co máte na mysli, nikoliv pouze podle slov, která napíšete. Stáhne %s jednou a spouští se ve vašem telefonu, takže to, co napíšete, z něj nikdy neodejde</string>
   <string name="morphe_settings_assistant_model_download_confirm">Stáhnout</string>
   <string name="morphe_settings_assistant_model_cancel">Zrušit stahování</string>
   <string name="morphe_settings_assistant_model_downloading">Stahování AI vyhledávání… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Kontrola stahování…</string>
   <string name="morphe_settings_assistant_model_loading">Spouštění AI vyhledávání…</string>
   <string name="morphe_settings_assistant_model_indexing">Příprava AI vyhledávání… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Stahování selhalo. Zkontrolujte připojení a zkuste to znovu.</string>
-  <string name="morphe_settings_assistant_model_no_space">Nedostatek místa ve úložišti. Pro stahování je zapotřebí %s volného místa.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Stahování se nezdařilo. Zkontrolujte připojení a zkuste to znovu</string>
+  <string name="morphe_settings_assistant_model_no_space">Nedostatek úložného prostoru. Pro stahování je zapotřebí %s volného místa</string>
   <string name="morphe_settings_assistant_no_match">Morphe to zatím neumí</string>
   <string name="morphe_settings_assistant_reason_match">Odpovídá výrazu „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Zmíněno výše uživatelem %s</string>
   <string name="morphe_settings_assistant_more">Další nastavení, které by mohlo pomoci</string>
   <string name="morphe_settings_assistant_builtin_header">V vlastním nastavení %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Klepnutím otevřete nastavení %s a poté postupujte podle cesty.</string>
+  <string name="morphe_settings_assistant_builtin_help">Klepnutím otevřete nastavení %s a poté postupujte podle cesty</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, otevři nastavení %2$s</string>
 </resources>

@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Tüm ayarları görüldü olarak işaretle</string>
   <string name="morphe_settings_new_indicator_clear_summary">Tüm yeni ayarlar ve seçeneklerdeki noktayı kaldır</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Tüm ayarlar görüldü olarak işaretlensin mi?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Nokta tüm yeni ayarlar ve seçeneklerden kaldırılır. Gelecekteki güncellemelerle eklenen ayarlar hala vurgulanmaya devam eder.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Nokta tüm yeni ayar ve seçeneklerden kaldırılır. Gelecek güncellemelerle eklenen ayarlar hala vurgulanmaya devam eder</string>
   <string name="morphe_show_menu_icons_title">Morphe ayar simgelerini göster</string>
   <string name="morphe_settings_menu_copy_path">Kopyalandı: %s</string>
   <string name="morphe_language_title">Morphe dili</string>
@@ -102,7 +102,7 @@ Tümünü kaydetmek için ayarları bir dosyaya dışa aktarın veya en büyük 
   <string name="morphe_settings_copy_without_large">En büyükler olmadan kopyala</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Şunlar hariç ayarlar kopyalandı: %s</string>
-  <string name="morphe_auto_export_title">Otomatik dışa aktarma ayarları</string>
+  <string name="morphe_auto_export_title">Ayarları otomatik dışa aktar</string>
   <string name="morphe_auto_export_summary_off">Kapalı</string>
   <!-- %s is the path of the folder the settings file is saved to -->
   <string name="morphe_auto_export_summary_location">%s konumuna kaydeder</string>
@@ -348,7 +348,7 @@ En sorunsuz deneyimi istiyorsanız, bunu &lt;b&gt;kaldırın&lt;/b&gt; ve öneri
   <string name="morphe_settings_ai_search_summary_embedding_gemma">İstediğiniz şeyi açıklayarak ayarları bulun. Cihaz içi Gemma AI\'yı kullanır</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Yapay zeka araması daha yeni telefonlarda mevcuttur</string>
   <string name="morphe_settings_ai_search_delete_title">Yapay zeka araması indirmesi silinsin mi?</string>
-  <string name="morphe_settings_ai_search_delete_message">%s yer açar. Gemma Embeddings\'i tekrar seçerseniz, Wi-Fi üzerinden yeniden indirilir.</string>
+  <string name="morphe_settings_ai_search_delete_message">%s alan açar. Gemma Embeddings\'i tekrar seçerseniz, Wi-Fi üzerinden yeniden indirilir</string>
   <string name="morphe_settings_ai_search_delete_confirm">Sil</string>
   <string name="morphe_settings_ai_search_delete_keep">Koru</string>
   <string name="morphe_settings_assistant_downloading">Gemini hazırlanıyor… %s%%</string>
@@ -359,20 +359,20 @@ En sorunsuz deneyimi istiyorsanız, bunu &lt;b&gt;kaldırın&lt;/b&gt; ve öneri
   <string name="morphe_settings_assistant_model_failed">Bu telefonda AI araması başlatılamadı. Bunun yerine kelime araması kullanılıyor</string>
   <string name="morphe_settings_assistant_model_download">AI aramasını indir</string>
   <string name="morphe_settings_assistant_model_download_title">AI araması indirilsin mi?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI araması, ayarları sadece yazdığınız kelimelere göre değil, ne demek istediğinize göre bulur. %s bir kez indirilir ve telefonunuzda çalışır, böylece yazdıklarınız asla cihazdan çıkmaz.</string>
+  <string name="morphe_settings_assistant_model_download_message">Yapay zeka araması, ayarları yalnızca yazdığınız kelimelere göre değil, ne demek istediğinize göre bulur. %s dosyasını bir kez indirir ve telefonunuzda çalıştırır, böylece yazdıklarınız cihazdan asla çıkmaz</string>
   <string name="morphe_settings_assistant_model_download_confirm">İndir</string>
   <string name="morphe_settings_assistant_model_cancel">İndirmeyi iptal et</string>
   <string name="morphe_settings_assistant_model_downloading">Yapay zeka araması indiriliyor… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">İndirme kontrol ediliyor…</string>
   <string name="morphe_settings_assistant_model_loading">AI araması başlatılıyor…</string>
   <string name="morphe_settings_assistant_model_indexing">Yapay zeka araması hazırlanıyor… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">İndirme başarısız oldu. Bağlantınızı kontrol edin ve tekrar deneyin.</string>
-  <string name="morphe_settings_assistant_model_no_space">Yetersiz depolama alanı. İndirme için %s boş alan gerekiyor.</string>
+  <string name="morphe_settings_assistant_model_download_failed">İndirme başarısız oldu. Bağlantınızı kontrol edin ve tekrar deneyin</string>
+  <string name="morphe_settings_assistant_model_no_space">Yetersiz depolama alanı. İndirme işlemi için %s boş alan gerekiyor</string>
   <string name="morphe_settings_assistant_no_match">Morphe bunu henüz yapamıyor</string>
   <string name="morphe_settings_assistant_reason_match">“%s” ile eşleşiyor</string>
   <string name="morphe_settings_assistant_linked_reason">Yukarıda %s tarafından belirtildi</string>
   <string name="morphe_settings_assistant_more">Yardımcı olabilecek diğer ayarlar</string>
   <string name="morphe_settings_assistant_builtin_header">%s\'nin kendi ayarlarında</string>
-  <string name="morphe_settings_assistant_builtin_help">%s\'nin ayarlarını açmak için dokunun, ardından yolu takip edin.</string>
+  <string name="morphe_settings_assistant_builtin_help">%s ayarlarını açmak için dokunun, ardından yolu takip edin</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s ayarlarını aç</string>
 </resources>

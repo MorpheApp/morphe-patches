@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Бардык жөндөөлөрдү көрүлгөн деп белгилөө</string>
   <string name="morphe_settings_new_indicator_clear_summary">Бардык жаңы жөндөөлөрдөн жана параметрлерден чекитти алып салуу</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Бардык жөндөөлөрдү көрүлгөн деп белгилөйсүзбү?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Бардык жаңы жөндөөлөрдөн жана параметрлерден чекит алынды. Келечектеги жаңыртуулар аркылуу кошулган жөндөөлөр дагы деле белгиленет.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Бардык жаңы жөндөөлөрдөн жана опциялардан чекит алынат. Келечектеги жаңыртуулар аркылуу кошулган жөндөөлөр белгиленген бойдон калат</string>
   <string name="morphe_show_menu_icons_title">Morphe жөндөөлөрүнүн белгилерин көрсөтүү</string>
   <string name="morphe_settings_menu_copy_path">Көчүрүлдү: %s</string>
   <string name="morphe_language_title">Morphe тили</string>
@@ -348,7 +348,7 @@ MicroG үчүн батареяны оптималаштырууну өчүрүү
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Эмнени каалап жатканыңызды сүрөттөө менен жөндөөлөрдү табыңыз. Түзмөктөгү Gemma AI колдонулат</string>
   <string name="morphe_settings_ai_search_summary_unavailable">ЖИ издөөлүү жаңы телефондордо жеткиликтүү</string>
   <string name="morphe_settings_ai_search_delete_title">ЖИ издөө жүктөөсүн өчүрүү керекпи?</string>
-  <string name="morphe_settings_ai_search_delete_message">%s боштот. Эгер Gemma Embeddingsти кайра тандасаңыз, ал Wi-Fi аркылуу кайра жүктөлөт.</string>
+  <string name="morphe_settings_ai_search_delete_message">%s бошотулат. Эгерде сиз кайрадан Gemma Embeddings\'ти тандасаңыз, ал Wi-Fi аркылуу кайра жүктөлөт</string>
   <string name="morphe_settings_ai_search_delete_confirm">Өчүрүү</string>
   <string name="morphe_settings_ai_search_delete_keep">Калтыруу</string>
   <string name="morphe_settings_assistant_downloading">Gemini даярдалууда… %s%%</string>
@@ -359,20 +359,20 @@ MicroG үчүн батареяны оптималаштырууну өчүрүү
   <string name="morphe_settings_assistant_model_failed">Бул телефондо AI издөө иштей элек. Анын ордуна сөз менен издөө колдонулууда</string>
   <string name="morphe_settings_assistant_model_download">AI издөөнү жүктөп алуу</string>
   <string name="morphe_settings_assistant_model_download_title">AI издөөнү жүктөө керекпи?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI издөө жөндөөлөрдү сиз жазган сөздөр менен гана эмес, сиздин эмнени айткыңыз келгенине жараша табат. Ал %s бир жолу жүктөлөт жана телефонуңузда иштейт, ошондуктан сиз жазгандарыңыз телефондон эч качан чыкпайт.</string>
+  <string name="morphe_settings_assistant_model_download_message">ЖИ издөө сиз жазган сөздөр менен гана эмес, сиздин эмнени айткыңыз келгенине жараша жөндөөлөрдү табат. Ал %s бир жолу жүктөп алып, телефонуңузда иштейт, ошондуктан сиз жазгандарыңыз эч качан телефондон чыкпайт</string>
   <string name="morphe_settings_assistant_model_download_confirm">Жүктөө</string>
   <string name="morphe_settings_assistant_model_cancel">Жүктөөнү жокко чыгаруу</string>
   <string name="morphe_settings_assistant_model_downloading">ЖИ издөөлүү жүктөлүүдө… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Жүктөө текшерилүүдө…</string>
   <string name="morphe_settings_assistant_model_loading">AI издөө иштей баштады…</string>
   <string name="morphe_settings_assistant_model_indexing">ЖИ издөө даярдалууда… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Жүктөө ката oldu. Байланышты текшерип, кайра аракет кылыңыз.</string>
-  <string name="morphe_settings_assistant_model_no_space">Сактоочу жай жетишсиз. Жүктөө үчүн %s бош жай керек.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Жүктөө кошпой калды. Байланышты текшерип, кайра аракет кылыңыз</string>
+  <string name="morphe_settings_assistant_model_no_space">Стокторум жетишсиз. Жүктөө үчүн %s бош орун керек</string>
   <string name="morphe_settings_assistant_no_match">Morphe азырынча муну жасай албайт</string>
   <string name="morphe_settings_assistant_reason_match">«%s» менен дал келет</string>
   <string name="morphe_settings_assistant_linked_reason">Жогоруда %s тарабынан айтылган</string>
   <string name="morphe_settings_assistant_more">Жардам бериши мүмкүн болгон башка жөндөөлөр</string>
   <string name="morphe_settings_assistant_builtin_header">%s\'нүн өз жөндөөлөрүндө</string>
-  <string name="morphe_settings_assistant_builtin_help">%s\'нүн жөндөөлөрүн ачуу үчүн басыңыз, андан кийин көрсөтүлгөн жолду seuraңыз.</string>
+  <string name="morphe_settings_assistant_builtin_help">%s жөндөөлөрүн ачуу үчүн басыңыз, андан кийин көрсөтүлгөн жолду кубаңыз</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s жөндөөлөрүн ачыңыз</string>
 </resources>

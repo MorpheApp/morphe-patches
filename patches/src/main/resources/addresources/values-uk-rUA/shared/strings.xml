@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Позначити всі налаштування як переглянуті</string>
   <string name="morphe_settings_new_indicator_clear_summary">Видалити крапку з усіх нових налаштувань і параметрів</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Позначити всі налаштування як переглянуті?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Крапку видалено з усіх нових налаштувань і параметрів. Налаштування, додані в майбутніх оновленнях, все одно будуть виділені.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Крапку видалено з усіх нових налаштувань і параметрів. Налаштування, додані в майбутніх оновленнях, все одно будуть виділені</string>
   <string name="morphe_show_menu_icons_title">Показувати значки в налаштуваннях Morphe</string>
   <string name="morphe_settings_menu_copy_path">Скопійовано: %s</string>
   <string name="morphe_language_title">Мова налаштувань Morphe</string>
@@ -92,7 +92,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Експорт до файлу</string>
   <string name="morphe_settings_export_file_success">Налаштування успішно експортовано</string>
   <string name="morphe_settings_export_file_failed">Не вдалося експортувати налаштування</string>
-  <string name="morphe_settings_export_private_data_warning">"Ваші налаштування містять приватні дані, такі як API-ключ, кукі або токен облікового запису.
+  <string name="morphe_settings_export_private_data_warning">"Ваші налаштування містять приватні дані, такі як ключ API, файл cookie або токен облікового запису.
 
 Приватні дані подібні до пароля, і їх ніколи не слід поширювати"</string>
   <string name="morphe_settings_copy_too_large_title">Налаштування занадто великі для копіювання</string>
@@ -348,7 +348,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Шукайте налаштування, описуючи те, що вам потрібно. Використовує Gemma AI на пристрої</string>
   <string name="morphe_settings_ai_search_summary_unavailable">ШІ-пошук доступний на новіших телефонах</string>
   <string name="morphe_settings_ai_search_delete_title">Видалити завантаження ШІ-пошуку?</string>
-  <string name="morphe_settings_ai_search_delete_message">Звільнить %s. Якщо ви знову виберете Gemma Embeddings, їх буде завантажено через Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Звільнить %s. Якщо ви знову виберете Gemma Embeddings, їх буде завантажено через Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Видалити</string>
   <string name="morphe_settings_ai_search_delete_keep">Залишити</string>
   <string name="morphe_settings_assistant_downloading">Підготовка Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">ШІ-пошук не вдалося запустити на цьому телефоні. Замість нього використано пошук за словами</string>
   <string name="morphe_settings_assistant_model_download">Завантажити ШІ-пошук</string>
   <string name="morphe_settings_assistant_model_download_title">Завантажити ШІ-пошук?</string>
-  <string name="morphe_settings_assistant_model_download_message">ШІ-пошук знаходить налаштування за змістом, а не лише за словами, які ви вводите. Він завантажує %s один раз і працює на вашому телефоні, тому введені вами дані нікуди не передаються.</string>
+  <string name="morphe_settings_assistant_model_download_message">ШІ-пошук знаходить налаштування за змістом, а не лише за словами, які ви вводите. Він завантажує %s один раз і працює на вашому телефоні, тому введені вами дані нікуди не передаються</string>
   <string name="morphe_settings_assistant_model_download_confirm">Завантажити</string>
   <string name="morphe_settings_assistant_model_cancel">Скасувати завантаження</string>
   <string name="morphe_settings_assistant_model_downloading">Завантаження ШІ-пошуку… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Перевірка завантаження…</string>
   <string name="morphe_settings_assistant_model_loading">Запуск ШІ-пошуку…</string>
   <string name="morphe_settings_assistant_model_indexing">Підготовка ШІ-пошуку… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Помилка завантаження. Перевірте з\'єднання та спробуйте ще раз.</string>
-  <string name="morphe_settings_assistant_model_no_space">Недостатньо пам\'яті. Для завантаження потрібно %s вільного місця.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Помилка завантаження. Перевірте з\'єднання та спробуйте ще раз</string>
+  <string name="morphe_settings_assistant_model_no_space">Недостатньо пам\'яті. Для завантаження потрібно %s вільного місця</string>
   <string name="morphe_settings_assistant_no_match">Morphe ще не вміє цього робити</string>
   <string name="morphe_settings_assistant_reason_match">Відповідає запиту \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Згадано %s вище</string>
   <string name="morphe_settings_assistant_more">Інші налаштування, які можуть допомогти</string>
   <string name="morphe_settings_assistant_builtin_header">У власних налаштуваннях %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Натисніть, щоб відкрити налаштування %s, а потім перейдіть за вказаним шляхом.</string>
+  <string name="morphe_settings_assistant_builtin_help">Натисніть, щоб відкрити налаштування %s, а потім перейдіть за вказаним шляхом</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, відкрити налаштування %2$s</string>
 </resources>

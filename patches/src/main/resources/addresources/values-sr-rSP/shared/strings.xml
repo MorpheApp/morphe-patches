@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Обележи сва подешавања као виђена</string>
   <string name="morphe_settings_new_indicator_clear_summary">Уклони тачку са свих нових подешавања и опција</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Обележити сва подешавања као виђена?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Тачка је уклоњена са свих нових подешавања и опција. Подешавања додана будућим ажурирањима и даље ће бити истакнута.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Тачка је уклоњена из свих нових подешавања и опција. Подешавања додата будућим ажурирањима и даље ће бити истакнута</string>
   <string name="morphe_show_menu_icons_title">Прикажи иконице подешавања Morphe-а</string>
   <string name="morphe_settings_menu_copy_path">Копирано: %s</string>
   <string name="morphe_language_title">Језик Morphe-a</string>
@@ -348,7 +348,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Пронађите подешавања описом онога што желите. Користи Gemma AI на уређају</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI претрага је доступна на новијим телефонима</string>
   <string name="morphe_settings_ai_search_delete_title">Обрисати преузете податке за AI претрагу?</string>
-  <string name="morphe_settings_ai_search_delete_message">Ослобађа %s. Ако поново изаберете Gemma Embeddings, поново ће се преуззети путем Wi-Fi мреже.</string>
+  <string name="morphe_settings_ai_search_delete_message">Ослобађа %s. Ако поново изаберете Gemma Embeddings, поново ће се преуззети путем Wi-Fi мреже</string>
   <string name="morphe_settings_ai_search_delete_confirm">Обриши</string>
   <string name="morphe_settings_ai_search_delete_keep">Зачувај</string>
   <string name="morphe_settings_assistant_downloading">Припрема се Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">АИ претрага није могла да се покрене на овом телефону. Уместо тога се користи претрага по речима</string>
   <string name="morphe_settings_assistant_model_download">Преузмите АИ претрагу</string>
   <string name="morphe_settings_assistant_model_download_title">Преузмети АИ претрагу?</string>
-  <string name="morphe_settings_assistant_model_download_message">АИ претрага проналази подешавања на основу онога што мислите, а не само на основу речи које куцате. Она једнократно преузима %s и ради на вашем телефону, тако да оно што куцате никада не напушта уређај.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI претрага проналази подешавања на основу онога што мислите, а не само по речима које куцате. Преузима %s једном и ради на вашем телефону, тако да оно што куцате никада не напушта уређај</string>
   <string name="morphe_settings_assistant_model_download_confirm">Преузми</string>
   <string name="morphe_settings_assistant_model_cancel">Откажи преузимање</string>
   <string name="morphe_settings_assistant_model_downloading">Преузимање АИ претраге… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Провера се преузимање…</string>
   <string name="morphe_settings_assistant_model_loading">Покреће се AI претрага…</string>
   <string name="morphe_settings_assistant_model_indexing">Припрема АИ претраге… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Преузимање није успело. Проверите повезивање и покушајте поново.</string>
-  <string name="morphe_settings_assistant_model_no_space">Недостатак простора за складиштење. За преузимање је потребно %s слободно.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Преузимање није успело. Проверите своју конекцију и покушајте поново</string>
+  <string name="morphe_settings_assistant_model_no_space">Нема довољно простора. За преузимање је потребно %s слободно</string>
   <string name="morphe_settings_assistant_no_match">Morphe још увек не може то да уради</string>
   <string name="morphe_settings_assistant_reason_match">Подudara се са „%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Поменуо је %s изнад</string>
   <string name="morphe_settings_assistant_more">Остала подешавања која могу помоћи</string>
   <string name="morphe_settings_assistant_builtin_header">У сопственим подешавањима %s</string>
-  <string name="morphe_settings_assistant_builtin_help">За tapping да отворите подешавања %s, а затим пратите путању.</string>
+  <string name="morphe_settings_assistant_builtin_help">Закуцајте да отворите подешавања за %s, а затим пратите путњу</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, отвори подешавања %2$s</string>
 </resources>

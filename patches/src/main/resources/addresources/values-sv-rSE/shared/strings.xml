@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Markera alla inställningar som sedda</string>
   <string name="morphe_settings_new_indicator_clear_summary">Ta bort punkten från alla nya inställningar och alternativ</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Markera alla inställningar som sedda?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkten tas bort från alla nya inställningar och alternativ. Inställningar som läggs till i framtida uppdateringar markeras fortfarande.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkten tas bort från alla nya inställningar och alternativ. Inställningar som läggs till i framtida uppdateringar kommer fortfarande att vara markerade</string>
   <string name="morphe_show_menu_icons_title">Visa ikoner för Morphe-inställningar</string>
   <string name="morphe_settings_menu_copy_path">Kopierat: %s</string>
   <string name="morphe_language_title">Språk för Morphe</string>
@@ -348,7 +348,7 @@ Om du vill ha den mest problemfria upplevelsen &lt;b&gt;avinstallerar&lt;/b&gt; 
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Hitta inställningar genom att beskriva vad du vill ha. Använder Gemma AI på enheten</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI-sökning är tillgänglig på nyare telefoner</string>
   <string name="morphe_settings_ai_search_delete_title">Ta bort nedladdningen av AI-sökning?</string>
-  <string name="morphe_settings_ai_search_delete_message">Frigör %s. Om du väljer Gemma Embeddings igen laddas det ner igen via Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Frigör %s. Om du väljer Gemma-inbäddningar igen laddas de ner på nytt via Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Radera</string>
   <string name="morphe_settings_ai_search_delete_keep">Behåll</string>
   <string name="morphe_settings_assistant_downloading">Förbereder Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Om du vill ha den mest problemfria upplevelsen &lt;b&gt;avinstallerar&lt;/b&gt; 
   <string name="morphe_settings_assistant_model_failed">AI-sökning kunde inte startas på den här telefonen. Använder ordsökning istället</string>
   <string name="morphe_settings_assistant_model_download">Ladda ned AI-sökning</string>
   <string name="morphe_settings_assistant_model_download_title">Ladda ned AI-sökning?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI-sökning hittar inställningar baserat på vad du menar, inte bara efter orden du skriver. Den laddar ned %s en gång och körs på din telefon, så det du skriver lämnar aldrig enheten.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-sökning hittar inställningar baserat på vad du menar, inte bara efter orden du skriver. Den laddar ner %s en gång och körs på din telefon, så det du skriver lämnar aldrig enheten</string>
   <string name="morphe_settings_assistant_model_download_confirm">Ladda ned</string>
   <string name="morphe_settings_assistant_model_cancel">Avbryt nedladdning</string>
   <string name="morphe_settings_assistant_model_downloading">Laddar ned AI-sökning… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Kontrollerar nedladdningen…</string>
   <string name="morphe_settings_assistant_model_loading">Startar AI-sökning…</string>
   <string name="morphe_settings_assistant_model_indexing">Förbereder AI-sökning… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Nedladdningen misslyckades. Kontrollera anslutningen och försök igen.</string>
-  <string name="morphe_settings_assistant_model_no_space">Otillräckligt lagringsutrymme. Nedladdningen kräver %s ledigt.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Nedladdningen misslyckades. Kontrollera anslutningen och försök igen</string>
+  <string name="morphe_settings_assistant_model_no_space">Otillräckligt lagringsutrymme. Nedladdningen kräver %s ledigt</string>
   <string name="morphe_settings_assistant_no_match">Morphe kan inte göra det än</string>
   <string name="morphe_settings_assistant_reason_match">Matchar ”%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Nämnd av %s ovan</string>
   <string name="morphe_settings_assistant_more">Andra inställningar som kan hjälpa</string>
   <string name="morphe_settings_assistant_builtin_header">I %s:s egna inställningar</string>
-  <string name="morphe_settings_assistant_builtin_help">Tryck för att öppna %s:s inställningar, följ sedan sökvägen.</string>
+  <string name="morphe_settings_assistant_builtin_help">Tryck för att öppna inställningarna för %s, och följ sedan sökvägen</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, öppna %2$s inställningar</string>
 </resources>
