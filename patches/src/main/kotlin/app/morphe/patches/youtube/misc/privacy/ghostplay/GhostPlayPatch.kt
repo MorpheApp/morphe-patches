@@ -40,6 +40,7 @@ import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.request.mediaRequestPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.toolbar.actionBarMenuHookPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.hookVideoStarted
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
@@ -114,6 +115,8 @@ val ghostPlayPatch = patch(
         playerResponseMethodHookPatch,
         startVideoInformerPatch,
         navigationBarHookPatch,
+        // The toolbar button follows the color of the icons of the action bar.
+        actionBarMenuHookPatch,
         playerOverlayButtonsSettingsPatch,
         playerOverlayButtonsHookPatch,
         fixProtoLibraryPatch,

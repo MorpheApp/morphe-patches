@@ -20,12 +20,12 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.youtube.patches.utils.PlaylistPageMenuItem;
 import app.morphe.extension.youtube.patches.utils.SearchDialog;
 import app.morphe.extension.youtube.patches.utils.SearchResultsSheet;
 import app.morphe.extension.youtube.patches.utils.requests.PlaylistSearchRequest;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ActionBarMenu;
 
 /**
  * Adds a search button to the action bar of a playlist page, which searches only that playlist.
@@ -87,7 +87,7 @@ public final class PlaylistSearchPatch {
                 Logger.printException(() -> "addSearchMenuItem drawable not found");
                 return;
             }
-            icon.mutate().setTint(ThemeUtils.getAppForegroundColor());
+            icon.mutate().setTint(ActionBarMenu.getIconColor());
 
             // Placed before the search item of YouTube.
             MenuItem menuItem = MENU_ITEM.add(menu, searchItem.getOrder() - 1,

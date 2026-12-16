@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.litho.relayout.LithoViewOnMeasureFingerprint
@@ -23,29 +22,14 @@ import app.morphe.patches.youtube.misc.navigation.addSearchResultsHook
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.toolbar.actionBarMenuHookPatch
+import app.morphe.patches.youtube.misc.toolbar.addActionBarMenuHook
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-
-/**
- * Calls the extension method with the menu of the action bar of a page, which a playlist page has of its own,
- * after the menu is created. Every patch that adds an item hooks the same return, so the match is redone
- * after the instructions of the patches before it.
- *
- * @param descriptor Static method that takes the menu, such as "Lfoo;->addMenuItem(Landroid/view/Menu;)V".
- */
-internal fun addActionBarMenuHook(descriptor: String) {
-    ActionBarCreateMenuFingerprint.let {
-        it.clearMatch()
-        it.method.addInstructionsAtControlFlowLabel(
-            it.instructionMatches.last().index,
-            "invoke-static { p0 }, $descriptor"
-        )
-    }
-}
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/PlaylistSearchPatch;"
 private const val SAVE_TO_PLAYLIST_EXTENSION_CLASS =
@@ -65,6 +49,7 @@ val playlistSearchPatch = patch(
         addResourcesPatch,
         settingsPatch,
         browseIdHookPatch,
+        actionBarMenuHookPatch,
         // The playlists of the Save to playlist menu are found in its Litho elements.
         lithoFilterPatch,
         patch {
@@ -114,11 +99,11 @@ val playlistSearchPatch = patch(
         // that the search filters out are measured with no height here.
         LithoViewOnMeasureFingerprint.method.addInstructions(
             0,
-            """
-                invoke-static { p0 }, $SAVE_TO_PLAYLIST_EXTENSION_CLASS->isRowHidden(Landroid/view/View;)Z
+            $$"""
+                invoke-static { p0 }, $$SAVE_TO_PLAYLIST_EXTENSION_CLASS->isRowHidden(Landroid/view/View;)Z
                 move-result t0
                 if-eqz t0, :measure_row
-                invoke-static { p1 }, Landroid/view/View${'$'}MeasureSpec;->getSize(I)I
+                invoke-static { p1 }, Landroid/view/View$MeasureSpec;->getSize(I)I
                 move-result t0
                 const/4 t1, 0x0
                 invoke-virtual { p0, t0, t1 }, Landroid/view/View;->setMeasuredDimension(II)V

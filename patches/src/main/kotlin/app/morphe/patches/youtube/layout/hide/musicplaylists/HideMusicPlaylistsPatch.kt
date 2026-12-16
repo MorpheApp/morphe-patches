@@ -14,13 +14,14 @@ import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
-import app.morphe.patches.youtube.interaction.playlistsearch.addActionBarMenuHook
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.navigation.addBrowseIdHook
 import app.morphe.patches.youtube.misc.navigation.addSearchResultsHook
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.toolbar.actionBarMenuHookPatch
+import app.morphe.patches.youtube.misc.toolbar.addActionBarMenuHook
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/HideMusicPlaylistsPatch;"
@@ -40,6 +41,7 @@ val hideMusicPlaylistsPatch = patch(
         settingsPatch,
         lithoFilterPatch,
         browseIdHookPatch,
+        actionBarMenuHookPatch,
     )
 
     execute {

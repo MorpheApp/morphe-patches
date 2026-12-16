@@ -37,10 +37,10 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.ToolbarButtons;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ActionBarMenu;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
@@ -86,6 +86,11 @@ public final class GhostPlayToolbarButton {
                 refreshAll();
             });
             ShortsPlayerState.getOnChange().addObserver((Boolean open) -> refreshAll());
+            ActionBarMenu.getOnIconColorChange().addObserver(color -> {
+                for (LinearLayout pill : attachedButtons.keySet()) {
+                    updateButtonVisual(pill, false);
+                }
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "GhostPlayToolbarButton listener setup failure", ex);
         }
@@ -270,7 +275,10 @@ public final class GhostPlayToolbarButton {
         lastRenderedStates.put(pill, active + ":" + rem);
 
         String resName = active ? "morphe_ghost_play_button_on" : "morphe_ghost_play_button_off";
-        icon.setImageDrawable(ToolbarButtons.getToolbarIconDrawable(resName));
+        final int color = ActionBarMenu.getIconColor();
+        Drawable drawable = ToolbarButtons.getToolbarIconDrawable(resName);
+        drawable.setTint(color);
+        icon.setImageDrawable(drawable);
 
         pill.setPadding(Dim.dp(6), Dim.dp(4), Dim.dp(6), Dim.dp(4));
         pill.setBackground(null);
@@ -278,7 +286,7 @@ public final class GhostPlayToolbarButton {
         timerLabel.setVisibility(timed ? View.VISIBLE : View.GONE);
         if (timed) {
             timerLabel.setText(str("morphe_ghost_play_toolbar_timed_badge", rem));
-            timerLabel.setTextColor(ThemeUtils.getAppForegroundColor());
+            timerLabel.setTextColor(color);
         }
         pill.setContentDescription(str(active
                 ? "morphe_ghost_play_session_on_toast"
