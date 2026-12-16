@@ -51,6 +51,9 @@ public final class ViewCountFilter extends BufferPhraseFilter {
      */
     private static final byte[] METADATA_TAG = encodeMetadataTag();
 
+    @Nullable
+    private static volatile ViewCountFilter instance;
+
     private static byte[] encodeMetadataTag() {
         try {
             return ProtoNode.encode(output -> output.writeTag(
@@ -60,13 +63,43 @@ public final class ViewCountFilter extends BufferPhraseFilter {
         }
     }
 
+    public ViewCountFilter() {
+        instance = this;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The Shorts of the grids of Shorts (shorts_video_cell.e) are hidden here, so their list items are removed
+     * when they are created. When the Litho filter hides a Short, RenderNext has already laid out the grid,
+     * and the Short leaves an empty cell.
+     */
+    public static byte[] onElementLoaded(byte[] bytes) {
+        ViewCountFilter filter = instance;
+        try {
+            if (filter != null && filter.isHiddenShort(bytes)) {
+                return KeywordContentFilter.EMPTY_BYTE_ARRAY;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onElementLoaded failure", ex);
+        }
+
+        return bytes;
+    }
+
+    private boolean isHiddenShort(byte[] bytes) {
+        return FeedVideoCardsPatch.getElementText(bytes).contains(KeywordContentFilter.SHORTS_CELL_TEMPLATE)
+                && isActiveForFeedContext(null)
+                && isElementFiltered(bytes, KeywordContentFilter.SHORTS_CELL_TEMPLATE, startsWithFilter);
+    }
+
     @Override
     protected void reparseIfNeeded() {
         // Nothing to parse. The settings are read for each video.
     }
 
     @Override
-    protected boolean isActiveForFeedContext(ContextInterface contextInterface) {
+    protected boolean isActiveForFeedContext(@Nullable ContextInterface contextInterface) {
         return KeywordContentFilter.isActiveForFeedContext(contextInterface, Settings.HIDE_VIDEOS_BY_VIEWS_HOME,
                 Settings.HIDE_VIDEOS_BY_VIEWS_SEARCH, Settings.HIDE_VIDEOS_BY_VIEWS_SUBSCRIPTIONS);
     }
@@ -74,7 +107,7 @@ public final class ViewCountFilter extends BufferPhraseFilter {
     @Override
     @Nullable
     protected String matchBuffer(byte[] buffer, CharSequence path, StringFilterGroup matchedGroup,
-                                 ContextInterface contextInterface) {
+                                 @Nullable ContextInterface contextInterface) {
         final long minimum = Settings.HIDE_VIDEOS_BY_VIEWS_MINIMUM.get();
         final long maximum = Settings.HIDE_VIDEOS_BY_VIEWS_MAXIMUM.get();
         if (minimum <= 0 && maximum <= 0) {

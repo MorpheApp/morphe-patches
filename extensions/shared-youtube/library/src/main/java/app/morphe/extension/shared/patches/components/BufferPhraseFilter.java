@@ -132,12 +132,13 @@ public abstract class BufferPhraseFilter extends Filter {
     protected abstract void reparseIfNeeded();
 
     /**
-     * @param contextInterface Context of the Litho element that is filtered.
+     * @param contextInterface Context of the Litho element that is filtered,
+     *                         or {@code null} when the element is filtered from an element hook.
      * @return whether filtering is active for the current feed / search context.
      * Only consulted when the matched group is {@link #isFeedGroup(StringFilterGroup)}.
      * Other path callbacks are assumed to be self-gated by their own {@link app.morphe.extension.shared.settings.BooleanSetting}.
      */
-    protected abstract boolean isActiveForFeedContext(ContextInterface contextInterface);
+    protected abstract boolean isActiveForFeedContext(@Nullable ContextInterface contextInterface);
 
     /**
      * @return whether the buffer of the path is searched. Paths that are not searched do not change the
