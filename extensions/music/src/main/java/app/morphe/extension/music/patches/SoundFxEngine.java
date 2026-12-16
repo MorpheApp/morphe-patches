@@ -584,7 +584,6 @@ public final class SoundFxEngine {
             a2 = (1.0 - alpha) / a0;
         }
 
-        // Linkwitz-Riley 2nd-Order (12dB/oct, Q = 0.5) Low-Pass
         void setLR2LowPass(int sr, float fc) {
             if (fc <= 0f || fc >= sr * 0.45f) {
                 bypass = true;
@@ -604,7 +603,6 @@ public final class SoundFxEngine {
             a2 = (1.0 - alpha) / a0;
         }
 
-        // Linkwitz-Riley 2nd-Order (12dB/oct, Q = 0.5) Polarity-Inverted High-Pass (sums flat with LR2 LP)
         void setLR2HighPassInverted(int sr, float fc) {
             if (fc <= 0f || fc >= sr * 0.45f) {
                 bypass = true;
@@ -690,6 +688,7 @@ public final class SoundFxEngine {
         final Biquad[] eq = new Biquad[10];
         final Biquad subsonicHpf = new Biquad();
         final Biquad bassShelf = new Biquad();
+        final Biquad kickPunch = new Biquad();
         final Biquad antiMudCarve = new Biquad();
         final Biquad vocalPresence = new Biquad();
         final Biquad vocalAir = new Biquad();
@@ -721,10 +720,17 @@ public final class SoundFxEngine {
         int expectedSrcPos = -1;
         long pendingSig = 0L;
 
-        // Dedicated <115Hz Bass Tightener + Virtual Bass
+        // DJ Bass Transient Shaper + Slow-Attack Tightener + Virtual Bass
+        float bassFastEnv = 0f;
+        float bassSlowEnv = 0f;
         float bassEnvPeak = 0f;
+        final float bassFastAttackCoeff;
+        final float bassFastReleaseCoeff;
+        final float bassSlowAttackCoeff;
+        final float bassSlowReleaseCoeff;
         final float bassAttackCoeff;
         final float bassReleaseCoeff;
+
         final float lpCoeff95;
         float virtBassLp = 0f;
         final float driveDcCoeff;
@@ -809,10 +815,15 @@ public final class SoundFxEngine {
             this.revHpCoeff = (float) Math.exp(-2.0 * Math.PI * 160.0 / sampleRate);
             this.rampCoeff = (float) (1.0 - Math.exp(-1.0 / (0.012 * sampleRate)));
 
-            this.bassAttackCoeff = (float) Math.exp(-1.0 / (0.0005 * sampleRate));
-            this.bassReleaseCoeff = (float) Math.exp(-1.0 / (0.150 * sampleRate));
+            // DJ Kick Transient Shaper (1.2ms fast vs 22ms slow) + 15ms Slow-Attack Bass Tightener
+            this.bassFastAttackCoeff = (float) Math.exp(-1.0 / (0.0012 * sampleRate));
+            this.bassFastReleaseCoeff = (float) Math.exp(-1.0 / (0.035 * sampleRate));
+            this.bassSlowAttackCoeff = (float) Math.exp(-1.0 / (0.022 * sampleRate));
+            this.bassSlowReleaseCoeff = (float) Math.exp(-1.0 / (0.120 * sampleRate));
+            this.bassAttackCoeff = (float) Math.exp(-1.0 / (0.015 * sampleRate));
+            this.bassReleaseCoeff = (float) Math.exp(-1.0 / (0.110 * sampleRate));
 
-            // 1.8ms Lookahead Limiter setup
+            // 1.8ms Lookahead Limiter setup (punchy 115ms recovery)
             this.lookaheadSamples = clampInt(Math.round(0.0018f * sampleRate), 16, 384);
             int lookRingSize = 64;
             while (lookRingSize < lookaheadSamples + 4) lookRingSize <<= 1;
@@ -822,7 +833,7 @@ public final class SoundFxEngine {
             this.dqIdx = new long[lookRingSize];
             this.dqVal = new float[lookRingSize];
             this.lookAttackCoeff = (float) Math.exp(-1.0 / Math.max(4.0, lookaheadSamples / 4.5));
-            this.lookReleaseCoeff = (float) Math.exp(-1.0 / (0.180 * sampleRate));
+            this.lookReleaseCoeff = (float) Math.exp(-1.0 / (0.115 * sampleRate));
 
             // Haas & Panoramic rings
             this.panoDelaySamples = Math.max(4, Math.round(0.00032f * sampleRate));
@@ -986,7 +997,7 @@ public final class SoundFxEngine {
             driveDcInL = driveDcOutL = driveDcInR = driveDcOutR = 0f;
             virtBassLp = 0f;
             occL = occR = 0f;
-            bassEnvPeak = 0f;
+            bassFastEnv = bassSlowEnv = bassEnvPeak = 0f;
 
             Arrays.fill(lookL, 0f);
             Arrays.fill(lookR, 0f);
@@ -998,6 +1009,7 @@ public final class SoundFxEngine {
             subsonicHpf.resetState();
             for (int i = 0; i < 10; i++) eq[i].resetState();
             bassShelf.resetState();
+            kickPunch.resetState();
             antiMudCarve.resetState();
             vocalPresence.resetState();
             vocalAir.resetState();
@@ -1032,9 +1044,9 @@ public final class SoundFxEngine {
             float clampedBass = safeFloat(p.bassDb, 0f, 12f, 0f);
             int clampedMegaBass = clampInt(p.megaBassPct, 0, 100);
             float totalSubBoostDb = clampedBass + (clampedMegaBass / 100f) * 5.0f;
-            float clampedSubBoost = Math.min(11.0f, totalSubBoostDb);
+            float clampedSubBoost = Math.min(9.5f, totalSubBoostDb);
 
-            bassBoostActive = (clampedSubBoost > 0.5f || clampedEq[0] > 1.0f || clampedEq[1] > 1.0f);
+            bassBoostActive = (totalSubBoostDb > 0.5f || clampedEq[0] > 1.0f || clampedEq[1] > 1.0f);
 
             // Device-aware subsonic protection (protects tiny phone speakers while unlocking full 22Hz on IEMs/BT)
             if (bassBoostActive) {
@@ -1046,25 +1058,37 @@ public final class SoundFxEngine {
                 subsonicHpf.resetState();
             }
 
-            // 85Hz Low-Shelf delivers deep sub-bass + audible 60-100Hz punch
-            bassShelf.setLowShelf(sampleRate, 85f, clampedSubBoost);
+            // 72Hz Low-Shelf (deep sub weight) + 78Hz Kick-Punch Peak (physical chest-thump!)
+            bassShelf.setLowShelf(sampleRate, 72f, clampedSubBoost);
 
+            float punchDb = 0f;
+            if (bassBoostActive) {
+                punchDb = Math.min(3.5f, clampedSubBoost * 0.25f + (clampedMegaBass / 100f) * 1.2f);
+                if (clampedEq[0] > 2.0f && punchDb < 1.5f) {
+                    punchDb = Math.min(2.8f, clampedEq[0] * 0.25f);
+                }
+            }
+            kickPunch.setPeaking(sampleRate, 78f, 1.15f, punchDb);
+
+            // Carve only true boxy mud at 310Hz (preserves 150-250Hz kick body!)
             float mudCutDb = (clampedSubBoost > 1.5f)
-                    ? -Math.min(2.2f, clampedSubBoost * 0.22f) : 0f;
-            antiMudCarve.setPeaking(sampleRate, 250f, 1.15f, mudCutDb);
+                    ? -Math.min(1.6f, clampedSubBoost * 0.16f) : 0f;
+            antiMudCarve.setPeaking(sampleRate, 310f, 1.35f, mudCutDb);
 
             int clampedVocal = clampInt(p.vocalClarityPct, 0, 100);
             float vocalDb = (clampedVocal / 100f) * 4.5f;
             vocalPresence.setPeaking(sampleRate, 2400f, 1.05f, vocalDb);
             vocalAir.setPeaking(sampleRate, 8000f, 1.2f, vocalDb * 0.60f);
 
-            float subStack = Math.max(0f, Math.max(clampedEq[0], clampedEq[1])) * 0.65f + clampedSubBoost;
+            float subStack = Math.max(0f, Math.max(clampedEq[0], clampedEq[1])) * 0.60f
+                    + clampedSubBoost + punchDb * 0.45f;
             float vocalStack = Math.max(0f, Math.max(clampedEq[6], clampedEq[7])) + vocalDb * 0.75f;
             float airStack = Math.max(0f, Math.max(clampedEq[8], clampedEq[9])) + vocalDb * 0.45f;
             float effectivePeakBoost = Math.max(maxPositiveBoost, Math.max(subStack, Math.max(vocalStack, airStack)));
 
+            // Preserves energetic club loudness while leaving dynamic headroom for beats
             targetHeadroomScale = (effectivePeakBoost > 1.0f)
-                    ? (float) Math.pow(10.0, -(effectivePeakBoost * 0.50) / 20.0)
+                    ? Math.max(0.54f, (float) Math.pow(10.0, -(effectivePeakBoost * 0.36) / 20.0))
                     : 1.0f;
             if (!headroomInitialized) {
                 curHeadroomScale = targetHeadroomScale;
@@ -1138,10 +1162,19 @@ public final class SoundFxEngine {
             final float targetVirtBassMix = Math.min(0.30f,
                     (clampedMegaBass / 100f) * 0.22f * devVirtScale + speakerVirtBoost);
 
+            // DJ Punch transient sensitivity scaled by active bass settings
+            final float clampedBass = safeFloat(p.bassDb, 0f, 12f, 0f);
+            final float subIntensity = clamp((clampedBass + (clampedMegaBass / 100f) * 5.0f) / 9.0f, 0f, 1.2f);
+            final float eqBassMax = Math.max(safeFloat(p.eqDb[0], -12f, 12f, 0f),
+                    safeFloat(p.eqDb[1], -12f, 12f, 0f));
+            final float eqBassIntensity = clamp(eqBassMax / 8.0f, 0f, 1.0f);
+            final float targetPunchFactor = bassBoostActive
+                    ? Math.min(2.2f, 0.85f + subIntensity * 0.95f + eqBassIntensity * 0.40f)
+                    : 0f;
+
             final boolean hasBassControl = bassBoostActive || targetVirtBassMix > 0.001f;
             final boolean needPostBassSplit = hasPano || (has8D && p.eightDBassCenter) || hasBassControl;
 
-            // Clean one-time state resets when effects turn off
             if (!hasDrive && wasDriveEnabled) {
                 driveLrLp.resetState();
                 driveLrHp.resetState();
@@ -1153,7 +1186,7 @@ public final class SoundFxEngine {
             if (!needPostBassSplit && wasBassSplitEnabled) {
                 postLrLp.resetState();
                 postLrHp.resetState();
-                bassEnvPeak = 0f;
+                bassFastEnv = bassSlowEnv = bassEnvPeak = 0f;
                 virtBassLp = 0f;
                 curVirtBassMix = 0f;
             }
@@ -1213,7 +1246,7 @@ public final class SoundFxEngine {
                 if (!Float.isFinite(l)) l = 0f;
                 if (!Float.isFinite(r)) r = 0f;
 
-                // Smooth 12ms parameter glides (zero-click transitions on Ask Music / Undo / Presets)
+                // Smooth 12ms parameter glides
                 curHeadroomScale += (targetHeadroomScale - curHeadroomScale) * rampCoeff;
                 curDriveWet += (targetDriveWet - curDriveWet) * rampCoeff;
                 curRevWet += (targetRevWet - curRevWet) * rampCoeff;
@@ -1238,7 +1271,6 @@ public final class SoundFxEngine {
 
                     float satL = ((float) Math.tanh(hiDriveL * driveGain + 0.14f) - 0.139092f) / driveNorm;
                     float satR = ((float) Math.tanh(hiDriveR * driveGain + 0.14f) - 0.139092f) / driveNorm;
-                    // Remove asymmetric DC bias cleanly
                     float trimL = satL - driveDcInL + driveDcCoeff * driveDcOutL;
                     driveDcInL = satL; driveDcOutL = trimL;
                     float trimR = satR - driveDcInR + driveDcCoeff * driveDcOutR;
@@ -1248,7 +1280,7 @@ public final class SoundFxEngine {
                     r = driveBassR + hiDriveR * (1f - curDriveWet) + trimR * curDriveWet;
                 }
 
-                // 4. Device-Aware Subsonic Protection + 10-Band EQ + 85Hz Bass Shelf + Anti-Mud + Vocal Clarity
+                // 4. Device-Aware Subsonic Protection + 10-Band EQ + Bass Shelf + 78Hz Kick Punch + Mud Carve + Vocal Clarity
                 if (!subsonicHpf.bypass) {
                     l = subsonicHpf.processL(l);
                     r = subsonicHpf.processR(r);
@@ -1263,6 +1295,10 @@ public final class SoundFxEngine {
                     l = bassShelf.processL(l);
                     r = bassShelf.processR(r);
                 }
+                if (!kickPunch.bypass) {
+                    l = kickPunch.processL(l);
+                    r = kickPunch.processR(r);
+                }
                 if (!antiMudCarve.bypass) {
                     l = antiMudCarve.processL(l);
                     r = antiMudCarve.processR(r);
@@ -1276,7 +1312,7 @@ public final class SoundFxEngine {
                     r = vocalAir.processR(r);
                 }
 
-                // 5. Post-EQ LR2 115Hz Crossover + Dynamic Bass Tightener + Virtual Sub-Bass Harmonics
+                // 5. Post-EQ LR2 115Hz Crossover + DJ Kick Transient Punch + Slow-Attack Bass Tightener
                 float bassL = 0f, bassR = 0f, bassMono = 0f, hiL = l, hiR = r;
                 if (needPostBassSplit) {
                     bassL = postLrLp.processL(l);
@@ -1284,7 +1320,7 @@ public final class SoundFxEngine {
                     hiL = postLrHp.processL(l);
                     hiR = postLrHp.processR(r);
 
-                    // Psychoacoustic Virtual Bass Harmonics (95-220Hz warm overtones for speakers & earbuds)
+                    // Psychoacoustic Virtual Bass Harmonics (95-220Hz warm overtones)
                     if (curVirtBassMix > 0.001f) {
                         float subMono = 0.5f * (bassL + bassR);
                         float sat = (float) Math.tanh(subMono * 2.4f + 0.15f) - 0.148885f;
@@ -1296,21 +1332,37 @@ public final class SoundFxEngine {
                         virtBassLp = 0f;
                     }
 
-                    // Dynamic Program-Dependent Bass Tightener (controls <115Hz without touching vocals!)
                     if (bassBoostActive) {
-                        float bassPeak = Math.max(Math.abs(bassL), Math.abs(bassR));
-                        bassEnvPeak = (bassPeak > bassEnvPeak)
-                                ? (bassEnvPeak * bassAttackCoeff + bassPeak * (1f - bassAttackCoeff))
+                        // A. DJ Kick Transient Shaper (boosts 1-18ms kick attack, leaves drone untouched!)
+                        float rawBassPeak = Math.max(Math.abs(bassL), Math.abs(bassR));
+                        bassFastEnv = (rawBassPeak > bassFastEnv)
+                                ? (bassFastEnv * bassFastAttackCoeff + rawBassPeak * (1f - bassFastAttackCoeff))
+                                : (bassFastEnv * bassFastReleaseCoeff);
+                        bassSlowEnv = (rawBassPeak > bassSlowEnv)
+                                ? (bassSlowEnv * bassSlowAttackCoeff + rawBassPeak * (1f - bassSlowAttackCoeff))
+                                : (bassSlowEnv * bassSlowReleaseCoeff);
+
+                        float transientDelta = Math.max(0f, bassFastEnv - bassSlowEnv);
+                        float punchGain = 1.0f + Math.min(0.58f, transientDelta * targetPunchFactor);
+                        bassL *= punchGain;
+                        bassR *= punchGain;
+
+                        // B. 15ms Slow-Attack Bass Tightener (lets transient SLAM through, tames long tail boom)
+                        float punchedPeak = Math.max(Math.abs(bassL), Math.abs(bassR));
+                        bassEnvPeak = (punchedPeak > bassEnvPeak)
+                                ? (bassEnvPeak * bassAttackCoeff + punchedPeak * (1f - bassAttackCoeff))
                                 : (bassEnvPeak * bassReleaseCoeff);
-                        if (bassEnvPeak > 0.42f) {
-                            float compTarget = Math.min(0.64f, 0.42f + (bassEnvPeak - 0.42f) * 0.35f);
+                        if (bassEnvPeak > 0.62f) {
+                            float compTarget = Math.min(0.86f, 0.62f + (bassEnvPeak - 0.62f) * 0.45f);
                             float bassGain = compTarget / bassEnvPeak;
                             bassL *= bassGain;
                             bassR *= bassGain;
                         }
-                        bassL = softLimitRange(bassL, 0.64f, 0.12f); // max 0.76f
-                        bassR = softLimitRange(bassR, 0.64f, 0.12f);
+                        bassL = softLimitRange(bassL, 0.78f, 0.14f); // max 0.92f
+                        bassR = softLimitRange(bassR, 0.78f, 0.14f);
                     } else {
+                        bassFastEnv = 0f;
+                        bassSlowEnv = 0f;
                         bassEnvPeak = 0f;
                     }
                     bassMono = 0.5f * (bassL + bassR);
@@ -1318,7 +1370,7 @@ public final class SoundFxEngine {
                     if (bLevel > bufBassOut) bufBassOut = bLevel;
                 }
 
-                // 6. Vivo 360° Panoramic Surround (Center-locked vocals, wide >115Hz ambience)
+                // 6. Vivo 360° Panoramic Surround
                 if (hasPano) {
                     float mid = 0.5f * (hiL + hiR);
                     float side = 0.5f * (hiL - hiR);
@@ -1336,7 +1388,7 @@ public final class SoundFxEngine {
                     r = bassR + hiR;
                 }
 
-                // 7. True 8D Spatial Engine (Stereo Rotation Crossfeed + Interpolated Haas + HRTF + Room Early Reflections)
+                // 7. True 8D Spatial Engine
                 if (has8D) {
                     angle += stepRad;
                     if (angle >= Math.PI * 2.0) angle -= Math.PI * 2.0;
@@ -1367,18 +1419,15 @@ public final class SoundFxEngine {
 
                     haasIdx = (haasIdx + 1) & ringMask;
 
-                    // Constant-power near/far gain curve (no volume dip on sides)
                     float absPan = Math.abs(pan);
                     float nearLift = 1.0f + absPan * 0.12f;
                     float gainL = (pan > 0f) ? Math.max(0.20f, 1.0f - pan * 0.76f) : nearLift;
                     float gainR = (pan < 0f) ? Math.max(0.20f, 1.0f + pan * 0.76f) : nearLift;
 
-                    // Stereo Rotation Crossfeed (rotates hard-panned instruments around the head)
                     float cross = (p.eightDMode == 0) ? (absPan * 0.34f * curAmt8D) : (absPan * 0.16f * curAmt8D);
                     float outHiL = delL * gainL * (1f - cross * 0.45f) + delR * gainL * cross;
                     float outHiR = delR * gainR * (1f - cross * 0.45f) + delL * gainR * cross;
 
-                    // Mode 0: Round the head (Front/Back Pinna Shadowing + Elevation)
                     if (p.eightDMode == 0) {
                         float front = 0.5f + 0.5f * (float) Math.cos(angle);
                         float alpha = (0.34f + 0.66f * front) * heightFactor;
@@ -1389,7 +1438,6 @@ public final class SoundFxEngine {
                         outHiR = outHiR * (1f - shadowMix) + occR * shadowMix;
                     }
 
-                    // 8D Binaural Room Early Reflections (connects Room slider directly to 8D space!)
                     if (hasEarly) {
                         float earlyIn = 0.5f * (outHiL + outHiR);
                         earlyLp += 0.45f * (earlyIn - earlyLp);
@@ -1478,7 +1526,7 @@ public final class SoundFxEngine {
                     dqTail = (dqTail + 1) & lookMask;
 
                     float windowPeak = dqVal[dqHead];
-                    float targetGain = (windowPeak > 0.88f) ? (0.88f / windowPeak) : 1.0f;
+                    float targetGain = (windowPeak > 0.91f) ? (0.91f / windowPeak) : 1.0f;
                     if (targetGain < limiterGain) {
                         limiterGain = targetGain + (limiterGain - targetGain) * lookAttackCoeff;
                     } else {
@@ -1493,8 +1541,8 @@ public final class SoundFxEngine {
                     lookR[lookWriteIdx] = r;
                     lookWriteIdx = (lookWriteIdx + 1) & lookMask;
 
-                    l = clamp(softLimitRange(outL, 0.90f, 0.08f), -0.98f, 0.98f);
-                    r = clamp(softLimitRange(outR, 0.90f, 0.08f), -0.98f, 0.98f);
+                    l = clamp(softLimitRange(outL, 0.92f, 0.06f), -0.98f, 0.98f);
+                    r = clamp(softLimitRange(outR, 0.92f, 0.06f), -0.98f, 0.98f);
 
                     float outPeak = Math.max(Math.abs(l), Math.abs(r));
                     if (outPeak > bufPeakOut) bufPeakOut = outPeak;
