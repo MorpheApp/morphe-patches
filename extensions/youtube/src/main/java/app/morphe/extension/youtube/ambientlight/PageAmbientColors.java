@@ -1556,7 +1556,14 @@ public final class PageAmbientColors {
         private void onPreDraw() {
             try {
                 View root = rootRef.get();
-                if (root == null || !isLit() || !isCurrent() || !root.isShown()) return;
+                if (root == null || !isLit() || !root.isShown()) return;
+                if (!isCurrent()) {
+                    // The page left with back is still drawn while the next one slides in, and
+                    // the app sets some of its backgrounds again, as the loading frame filled
+                    // with the page color, which would cover its glow until it is cleared again.
+                    if (isHandingOver()) rewrapOverlayViews(root);
+                    return;
+                }
                 updateStatusBar(true);
                 rewrapAroundViews(root);
                 View paneBackground = paneBackgroundRef.get();
@@ -1575,19 +1582,7 @@ public final class PageAmbientColors {
                     View decor = root.getRootView();
                     redrawUnlit(decor);
                 }
-                for (View view : overlayViews.keySet()) {
-                    if (view == null) continue;
-                    Drawable background = view.getBackground();
-                    if (background instanceof Overlay || !isInside(view, root)) continue;
-                    if (opaqueViews.containsKey(view)) {
-                        makeOpaqueToolbar(view);
-                        continue;
-                    }
-                    if (background == null) continue;
-                    Drawable overlay = overlayFor(view, background, ThemeUtils.getAppBackgroundColor(),
-                            isOverlay(view));
-                    if (overlay != null) view.setBackground(overlay);
-                }
+                rewrapOverlayViews(root);
                 // Litho mounts the images of a row while the list scrolls, without a layout.
                 if (scrolled) {
                     scrolled = false;
@@ -1625,6 +1620,23 @@ public final class PageAmbientColors {
             }
             handler.removeCallbacks(sampleRunnable);
             handler.postDelayed(sampleRunnable, SCROLL_SAMPLE_INTERVAL_MS + SCROLL_SAMPLE_DELAY_MS);
+        }
+
+        /** The backgrounds the app set again over the glow are drawn with it over them again. */
+        private static void rewrapOverlayViews(View root) {
+            for (View view : overlayViews.keySet()) {
+                if (view == null) continue;
+                Drawable background = view.getBackground();
+                if (background instanceof Overlay || !isInside(view, root)) continue;
+                if (opaqueViews.containsKey(view)) {
+                    makeOpaqueToolbar(view);
+                    continue;
+                }
+                if (background == null) continue;
+                Drawable overlay = overlayFor(view, background, ThemeUtils.getAppBackgroundColor(),
+                        isOverlay(view));
+                if (overlay != null) view.setBackground(overlay);
+            }
         }
 
         /**
