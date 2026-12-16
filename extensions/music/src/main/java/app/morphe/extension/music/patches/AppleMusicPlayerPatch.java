@@ -281,10 +281,8 @@ public final class AppleMusicPlayerPatch {
 
             view.animate().cancel();
             if (view.getAlpha() != thumbnail.getAlpha()) view.setAlpha(thumbnail.getAlpha());
-            // Animated album artwork is center cropped, so the still artwork under it
-            // must be cropped the same way. Otherwise the artwork is stretched in height.
-            view.setArtwork(bitmap, width, height,
-                    AnimatedArtworkPatch.currentSquareArtworkFile() != null);
+            // The animated album artwork is stretched in the same way as the still artwork.
+            view.setArtwork(bitmap, width, height);
             updateVideo(view, width, height);
             hidePagerImages(playerPage);
             addSwipeView();
@@ -871,10 +869,6 @@ public final class AppleMusicPlayerPatch {
         private final List<Float> offsets = new ArrayList<>(2);
         private int artworkWidth;
         private int artworkHeight;
-        /**
-         * If the artwork is center cropped to the view width, like the animated album artwork.
-         */
-        private boolean crop;
 
         ArtworkView(Context context) {
             super(context);
@@ -885,11 +879,7 @@ public final class AppleMusicPlayerPatch {
             setClipToPadding(false);
         }
 
-        void setArtwork(Bitmap bitmap, int width, int height, boolean cropped) {
-            if (crop != cropped) {
-                crop = cropped;
-                invalidate();
-            }
+        void setArtwork(Bitmap bitmap, int width, int height) {
             if (artworks.size() == 1 && artworks.get(0) == bitmap && offsets.get(0) == 0
                     && width == artworkWidth && height == artworkHeight) {
                 return;
@@ -905,10 +895,6 @@ public final class AppleMusicPlayerPatch {
          * @param pageOffsets Horizontal position of each square artwork.
          */
         void setPages(List<Bitmap> bitmaps, List<Float> pageOffsets, int width, int height) {
-            if (crop) {
-                crop = false;
-                invalidate();
-            }
             if (bitmaps.equals(artworks) && pageOffsets.equals(offsets)
                     && width == artworkWidth && height == artworkHeight) {
                 return;
@@ -937,13 +923,7 @@ public final class AppleMusicPlayerPatch {
         }
 
         private void drawPage(Canvas canvas, Bitmap bitmap, float offset) {
-            int inset = 0;
-            if (crop) {
-                // Center crop.
-                final float cropWidth = (float) bitmap.getHeight() * artworkWidth / artworkHeight;
-                inset = Math.max(0, Math.round((bitmap.getWidth() - cropWidth) / 2));
-            }
-            source.set(inset, 0, bitmap.getWidth() - inset, bitmap.getHeight());
+            source.set(0, 0, bitmap.getWidth(), bitmap.getHeight());
             pageBounds.set(offset, 0, offset + artworkWidth, artworkHeight);
             canvas.drawBitmap(bitmap, source, pageBounds, bitmapPaint);
         }
