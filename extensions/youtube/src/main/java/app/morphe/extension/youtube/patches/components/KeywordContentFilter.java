@@ -166,9 +166,9 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
 
     private static final String CHANNEL_CARD_TEMPLATE = "compact_channel.e";
 
-    private static final String SHORTS_CELL_TEMPLATE = "shorts_video_cell.e";
+    static final String SHORTS_CELL_TEMPLATE = "shorts_video_cell.e";
 
-    private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
+    static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
     @Nullable
     private static volatile KeywordContentFilter instance;
@@ -382,16 +382,17 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     }
 
     @Override
-    protected boolean isActiveForFeedContext(ContextInterface contextInterface) {
+    protected boolean isActiveForFeedContext(@Nullable ContextInterface contextInterface) {
         return isActiveForFeedContext(contextInterface, Settings.HIDE_KEYWORD_CONTENT_HOME,
                 Settings.HIDE_KEYWORD_CONTENT_SEARCH, Settings.HIDE_KEYWORD_CONTENT_SUBSCRIPTIONS);
     }
 
     /**
+     * @param contextInterface Context of the Litho element, or null if not filtering an element.
      * @return If the setting of the feed that is shown is on: the home feed, the search results or
      *         the Subscriptions feed. The videos below the player are treated as the home feed.
      */
-    static boolean isActiveForFeedContext(ContextInterface contextInterface, BooleanSetting home,
+    static boolean isActiveForFeedContext(@Nullable ContextInterface contextInterface, BooleanSetting home,
                                           BooleanSetting search, BooleanSetting subscriptions) {
         // Must check player type first, as search bar can be active behind the player.
         if (PlayerType.getCurrent().isMaximizedOrFullscreen()) {
@@ -411,8 +412,9 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
             return false;
         }
 
-        NavigationBar.NavigationButton selectedNavButton =
-                NavigationBar.NavigationButton.getSelectedNavigationButton(contextInterface);
+        NavigationBar.NavigationButton selectedNavButton = contextInterface == null
+                ? NavigationBar.NavigationButton.getSelectedNavigationButton()
+                : NavigationBar.NavigationButton.getSelectedNavigationButton(contextInterface);
         if (selectedNavButton == null) {
             return hideHome; // Unknown tab, treat the same as home.
         }
