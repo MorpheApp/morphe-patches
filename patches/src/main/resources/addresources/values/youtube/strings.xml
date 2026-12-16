@@ -1050,6 +1050,31 @@ A transcript must be available. SRT and WebVTT use its available timestamps; exp
     <string name="morphe_copy_transcript_chapters_title">Include chapters</string>
     <string name="morphe_copy_transcript_chapters_summary">A copied transcript has the title of each chapter before its lines</string>
     <string name="morphe_copy_transcript_chapter_number">Chapter %s</string>
+
+    <!-- layout.captions.transcriptSearchPatch -->
+    <string name="morphe_transcript_search_category_title">Transcript search</string>
+    <string name="morphe_transcript_search_title">Enable transcript search</string>
+    <string name="morphe_transcript_search_ai_hint">Find spoken words or phrases in the video transcript and jump to their timestamps</string>
+    <string name="morphe_transcript_search_summary">Adds a search button to the transcript panel to find spoken words, highlight matches on the seekbar, and jump between matches</string>
+    <string name="morphe_transcript_search_flyout_title">Show in player menu</string>
+    <string name="morphe_transcript_search_flyout_summary">Adds a Search transcript item to the video player menu</string>
+    <string name="morphe_transcript_search_menu_title">Search transcript</string>
+    <string name="morphe_transcript_search_hint">Search spoken words</string>
+    <string name="morphe_transcript_search_line_one">1 line</string>
+    <string name="morphe_transcript_search_line_many">%s lines</string>
+    <string name="morphe_transcript_search_no_transcript">No transcript available for this video</string>
+    <string name="morphe_transcript_search_no_matches">No matches found</string>
+    <string name="morphe_transcript_search_error">Could not load transcript</string>
+    <string name="morphe_transcript_search_match_one">1 match</string>
+    <string name="morphe_transcript_search_match_many">%s matches</string>
+    <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+    <string name="morphe_transcript_search_open_list">Show match list</string>
+    <string name="morphe_transcript_search_previous">Previous match</string>
+    <string name="morphe_transcript_search_next">Next match</string>
+    <string name="morphe_transcript_search_close">Close transcript search</string>
+    <string name="morphe_transcript_search_precision_word">Word time</string>
+    <string name="morphe_transcript_search_precision_line">Line start</string>
+    <string name="morphe_transcript_search_truncated">Showing matches from first %s min (transcript size limit reached)</string>
     <string name="morphe_copy_transcript_language_title">Language</string>
     <string name="morphe_copy_transcript_auto_generated">%s (auto-generated)</string>
 

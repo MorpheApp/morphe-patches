@@ -29,6 +29,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -112,6 +114,43 @@ public final class CaptionTrackRequest {
     public record Line(long startMs, long durationMs, String text) {
     }
 
+    /**
+     * Thread-safe cancellation handle for both {@code /player} and {@code timedtext} requests.
+     */
+    public static final class CancelToken {
+        private final AtomicBoolean cancelled = new AtomicBoolean();
+        private final AtomicReference<HttpURLConnection> activeConnection = new AtomicReference<>();
+
+        public boolean isCancelled() {
+            return cancelled.get();
+        }
+
+        void checkNotCancelled() throws IOException {
+            if (cancelled.get()) {
+                throw new IOException("Caption request cancelled");
+            }
+        }
+
+        void attach(HttpURLConnection connection) throws IOException {
+            activeConnection.set(connection);
+            if (cancelled.get()) {
+                activeConnection.compareAndSet(connection, null);
+                connection.disconnect();
+                throw new IOException("Caption request cancelled");
+            }
+        }
+
+        void detach(HttpURLConnection connection) {
+            activeConnection.compareAndSet(connection, null);
+        }
+
+        @Nullable
+        public HttpURLConnection cancel() {
+            cancelled.set(true);
+            return activeConnection.getAndSet(null);
+        }
+    }
+
     private CaptionTrackRequest() {
     }
 
@@ -119,11 +158,32 @@ public final class CaptionTrackRequest {
      * Must be called off the main thread.
      */
     public static Captions fetchCaptions(String videoId) throws IOException, JSONException {
-        return fetchCaptions(videoId, false);
+        return fetchCaptions(videoId, false, null);
+    }
+
+    public static Captions fetchCaptions(String videoId, @Nullable CancelToken cancelToken)
+            throws IOException, JSONException {
+        return fetchCaptions(videoId, false, cancelToken);
     }
 
     static Captions fetchCaptions(String videoId, boolean export) throws IOException, JSONException {
+        return fetchCaptions(videoId, export, null);
+    }
+
+    private static Captions fetchCaptions(String videoId, boolean export, @Nullable CancelToken cancelToken)
+            throws IOException, JSONException {
         Utils.verifyOffMainThread();
+        return fetchCaptionsUnchecked(videoId, export, cancelToken);
+    }
+
+    static Captions fetchCaptionsUnchecked(String videoId, @Nullable CancelToken cancelToken)
+            throws IOException, JSONException {
+        return fetchCaptionsUnchecked(videoId, false, cancelToken);
+    }
+
+    private static Captions fetchCaptionsUnchecked(String videoId, boolean export, @Nullable CancelToken cancelToken)
+            throws IOException, JSONException {
+        if (cancelToken != null) cancelToken.checkNotCancelled();
 
         JSONObject client = new JSONObject()
                 .put("clientName", "ANDROID")
@@ -144,11 +204,13 @@ public final class CaptionTrackRequest {
         connection.setDoOutput(true);
         JSONObject renderer;
         try {
+            if (cancelToken != null) cancelToken.attach(connection);
             try (OutputStream output = connection.getOutputStream()) {
                 output.write(body.toString().getBytes(StandardCharsets.UTF_8));
             }
-            renderer = new JSONObject(readJson(connection, export));
+            renderer = new JSONObject(readJson(connection, export, cancelToken));
         } finally {
+            if (cancelToken != null) cancelToken.detach(connection);
             connection.disconnect();
         }
         return parseCaptions(renderer);
@@ -222,7 +284,7 @@ public final class CaptionTrackRequest {
             // The signed URL comes from an independent, unauthenticated player request.
             // Headers captured from the native player cannot establish its account context.
             connection.setRequestProperty("User-Agent", USER_AGENT);
-            response = readJson(connection, preserveSource);
+            response = readJson(connection, preserveSource, null);
         } finally {
             connection.disconnect();
         }
@@ -316,7 +378,7 @@ public final class CaptionTrackRequest {
         return true;
     }
 
-    private static long readMilliseconds(JSONObject event, String key, long fallback) {
+    static long readMilliseconds(JSONObject event, String key, long fallback) {
         Object value = event.opt(key);
         if (value instanceof Integer number) return number;
         if (value instanceof Long number) return number;
@@ -326,6 +388,37 @@ public final class CaptionTrackRequest {
         } catch (NumberFormatException ex) {
             Logger.printDebug(() -> "Invalid caption event time: " + key + "", ex);
             return fallback;
+        }
+    }
+
+    @Nullable
+    public static JSONArray fetchTimedTextEvents(String trackUrl, @Nullable CancelToken cancelToken)
+            throws IOException, JSONException {
+        Utils.verifyOffMainThread();
+        return fetchTimedTextEventsUnchecked(trackUrl, cancelToken);
+    }
+
+    @Nullable
+    static JSONArray fetchTimedTextEventsUnchecked(String trackUrl, @Nullable CancelToken cancelToken)
+            throws IOException, JSONException {
+        if (cancelToken != null) cancelToken.checkNotCancelled();
+
+        String cookies = trackUrl.contains("tlang=") && Utils.getContext() != null
+                ? CaptionCookiesPatch.getCookiesForRequest(trackUrl)
+                : null;
+        HttpURLConnection connection = openTimedText(trackUrl);
+        try {
+            if (cookies != null && !cookies.isEmpty()) {
+                connection.setRequestProperty("User-Agent", CaptionCookiesPatch.getUserAgent());
+                connection.setRequestProperty("Cookie", cookies);
+            } else {
+                connection.setRequestProperty("User-Agent", USER_AGENT);
+            }
+            if (cancelToken != null) cancelToken.attach(connection);
+            return new JSONObject(readJson(connection, false, cancelToken)).optJSONArray("events");
+        } finally {
+            if (cancelToken != null) cancelToken.detach(connection);
+            connection.disconnect();
         }
     }
 
@@ -348,7 +441,12 @@ public final class CaptionTrackRequest {
         return connection;
     }
 
-    private static String readJson(HttpURLConnection connection, boolean export) throws IOException, JSONException {
+    private static String readJson(
+            HttpURLConnection connection,
+            boolean export,
+            @Nullable CancelToken cancelToken
+    ) throws IOException, JSONException {
+        if (cancelToken != null) cancelToken.checkNotCancelled();
         final int status = connection.getResponseCode();
         if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {
             try (InputStream error = connection.getErrorStream()) {
@@ -360,9 +458,11 @@ public final class CaptionTrackRequest {
             byte[] buffer = new byte[8192];
             int count;
             while ((count = input.read(buffer)) != -1) {
+                if (cancelToken != null) cancelToken.checkNotCancelled();
                 if (bytes.size() + count > MAX_RESPONSE_BYTES) throw new IOException("Caption response too large");
                 bytes.write(buffer, 0, count);
             }
+            if (cancelToken != null) cancelToken.checkNotCancelled();
             String text = bytes.toString(StandardCharsets.UTF_8.name());
             // Only pay for a second, reporting decode when a literal replacement character
             // and malformed input are indistinguishable. Other clients keep tolerant decoding.

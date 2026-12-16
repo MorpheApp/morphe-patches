@@ -16,6 +16,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.youtube.patches.LoopVideoPatch;
 import app.morphe.extension.youtube.patches.SaveToWatchLaterPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.TranscriptSearchPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.videoplayer.CopyVideoLinkButton;
 import app.morphe.extension.youtube.videoplayer.LoopVideoButton;
@@ -32,7 +33,9 @@ public enum LauncherAction {
     SCREENSHOT,
     WATCH_LATER,
     /** Copies a link that opens the video at the time of now. */
-    TIMESTAMP_URL;
+    TIMESTAMP_URL,
+    /** Opens spoken word search for the transcript of the playing video. */
+    TRANSCRIPT_SEARCH;
 
     /** What an action needs from the player. */
     interface Host {
@@ -53,6 +56,7 @@ public enum LauncherAction {
         return switch (this) {
             case LOOP -> LoopVideoPatch.isPatchIncluded();
             case WATCH_LATER -> SaveToWatchLaterPatch.isPatchIncluded();
+            case TRANSCRIPT_SEARCH -> TranscriptSearchPatch.isPatchIncluded() && Settings.TRANSCRIPT_SEARCH.get();
             default -> true;
         };
     }
@@ -74,6 +78,7 @@ public enum LauncherAction {
             case SCREENSHOT -> "morphe_hold_gesture_launcher_action_screenshot";
             case WATCH_LATER -> "morphe_save_to_watch_later_title";
             case TIMESTAMP_URL -> "morphe_hold_gesture_launcher_action_timestamp_url";
+            case TRANSCRIPT_SEARCH -> "morphe_transcript_search_menu_title";
         });
     }
 
@@ -84,6 +89,7 @@ public enum LauncherAction {
             case SCREENSHOT -> VideoFrameSaver.save(host.playerView(), host::flashShutter);
             case WATCH_LATER -> SaveToWatchLaterPatch.saveVideo(VideoInformation.getVideoId());
             case TIMESTAMP_URL -> CopyVideoLinkButton.copyLink(true);
+            case TRANSCRIPT_SEARCH -> TranscriptSearchPatch.openFromPlayer();
         }
     }
 }
