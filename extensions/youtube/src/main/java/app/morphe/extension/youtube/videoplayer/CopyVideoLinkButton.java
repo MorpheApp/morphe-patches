@@ -16,14 +16,55 @@ import android.os.Build;
 import android.view.View;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
+import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
 public class CopyVideoLinkButton {
     private static final boolean COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON = Settings.COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON.get();
+
+    private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
+            && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
+
+    private static final String FLYOUT_ICON_NAME = USE_EXPERIMENTAL_ICONS
+            ? "yt_outline_experimental_copy_vd_theme_24"
+            : "yt_outline_copy_black_24";
+
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
+    /**
+     * Called by {@link FlyoutUtils} for the menu of the Shorts player, which has no copy link item.
+     */
+    public static int addFlyoutButton(Object flyoutPanel, int nextButtonIndex) {
+        try {
+            if (!Settings.SHORTS_COPY_LINK_FLYOUT_BUTTON.get()) {
+                return nextButtonIndex;
+            }
+
+            return FlyoutUtils.addFlyoutButton(
+                    flyoutPanel,
+                    ResourceUtils.getDrawable(FLYOUT_ICON_NAME),
+                    str("morphe_shorts_copy_link_flyout_title"),
+                    v -> {
+                        FlyoutUtils.dismissFlyout();
+                        copyLink(COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON);
+                    },
+                    nextButtonIndex
+            );
+        } catch (Exception ex) {
+            Logger.printException(() -> "addFlyoutButton failure", ex);
+            return nextButtonIndex;
+        }
+    }
 
     /**
      * Injection point.
