@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Märgi kõik seadingud nähtudaks</string>
   <string name="morphe_settings_new_indicator_clear_summary">Eemaldab täpi kõigilt uutelt seadingutelt ja valikutelt</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Märgata kõik seadingud nähtudaks?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Täpp eemaldatakse kõigilt uutelt seadingutelt ja valikutelt. Tulevate uuendustega lisatud seadingud on endiselt tõstatud esile.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkt eemaldatakse kõigilt uutelt seadetest ja valikutest. Tulevate uuendustega lisatud seaded on ikka rõhitud</string>
   <string name="morphe_show_menu_icons_title">Kuva Morphe seadete ikoonid</string>
   <string name="morphe_settings_menu_copy_path">Kopeeritud: %s</string>
   <string name="morphe_language_title">Morphe keel</string>
@@ -110,10 +110,10 @@ Ekspordi seaded faili, et need kõik salvestada, või kopeeri ilma kõige mahuka
   <string name="morphe_auto_export_turn_off">Lülita välja</string>
   <string name="morphe_auto_export_existing_title">Seadistuste fail on juba olemas</string>
   <!-- %s is the name of the settings file -->
-  <string name="morphe_auto_export_existing_message">Impordida seadistused failist %s või asendada fail praeguste seadistustega?</string>
+  <string name="morphe_auto_export_existing_message">Kas importida seadistused failist %s või asendada fail praeguste seadistustega?</string>
   <!-- %s is the name of the settings file -->
   <string name="morphe_auto_export_unreadable_message">Faili %s ei õnnestunud importida. Asendada see praeguste seadistustega?</string>
-  <string name="morphe_auto_export_import">Impordi</string>
+  <string name="morphe_auto_export_import">Import</string>
   <string name="morphe_auto_export_overwrite">Kirjutage üle</string>
   <string name="morphe_auto_export_write_failed">Seadistuste faili ei õnnestunud salvestada</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
@@ -304,8 +304,8 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <!-- misc.crashlog.crashLogPatch -->
   <string name="morphe_crash_log_saved_documents">Krahviloog salvestati kasutaja dokumentidesse: %s</string>
   <string name="morphe_crash_log_saved">Krahviloog salvestatud: %s</string>
-  <string name="morphe_crash_log_native_saved_documents">Native krahviloog salvestati kasutaja dokumentidesse: %s</string>
-  <string name="morphe_crash_log_native_saved">Native krahviloog salvestatud: %s</string>
+  <string name="morphe_crash_log_native_saved_documents">Süsteemi krahviloog salvestati kasutaja dokumentidesse: %s</string>
+  <string name="morphe_crash_log_native_saved">Süsteemi krahviloog salvestatud: %s</string>
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
   <string name="morphe_video_quality_default_entry_1">Automaatne</string>
@@ -348,7 +348,7 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Leia seadeid, kirjeldades, mida soovite. Kasutab seadmes Gemma AI-d</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI-otsing on saadaval uuematel telefonidel</string>
   <string name="morphe_settings_ai_search_delete_title">Kustutada AI-otsingu allalaadimine?</string>
-  <string name="morphe_settings_ai_search_delete_message">Vabastab %s. Kui valite uuesti Gemma Embeddings, siis see laaditakse Wi-Fi abil uuesti alla.</string>
+  <string name="morphe_settings_ai_search_delete_message">Vabastab %s. Kui valite uuesti Gemma Embeddings, allatakse see Wi-Fi abil uuesti</string>
   <string name="morphe_settings_ai_search_delete_confirm">Kustuta</string>
   <string name="morphe_settings_ai_search_delete_keep">Säilita</string>
   <string name="morphe_settings_assistant_downloading">Geminit valmistatakse… %s%%</string>
@@ -359,20 +359,20 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <string name="morphe_settings_assistant_model_failed">AI-otsingut ei õnnistunud selles telefonis käivitada. Kasutatakse selle asemel sõnaotsingut</string>
   <string name="morphe_settings_assistant_model_download">Laadi alla AI-otsing</string>
   <string name="morphe_settings_assistant_model_download_title">Laadi AI-otsing alla?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI-otsing leiab seaded vastavalt sellele, mida sa mõtled, mitte ainult sõnade põhjal, mida sa trükid. See laadib %s üks kord alla ja töötab sinu telefonis, nii et trükitud tekst ei lahi seadmest kunagi välja.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-otsing leiab seaded vastavalt sellele, mida sa mõtled, mitte ainult sõnade põhjal, mida sa trükid. See laadib %s üks kord alla ja töötab sinu telefonis, nii et trükitud tekst ei lahi seadmest kunagi välja</string>
   <string name="morphe_settings_assistant_model_download_confirm">Laadi alla</string>
   <string name="morphe_settings_assistant_model_cancel">Tühista allalaadimine</string>
   <string name="morphe_settings_assistant_model_downloading">Laaditakse AI-otsingut alla… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Kontrollitakse allalaadimist…</string>
   <string name="morphe_settings_assistant_model_loading">Käivitatakse AI-otsingut…</string>
   <string name="morphe_settings_assistant_model_indexing">AI-otsingut valmistatakse… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Allalaadimine nurjus. Kontrolli ühendust ja proovi uuesti.</string>
-  <string name="morphe_settings_assistant_model_no_space">Salvestusruumi ei ole piisavalt. Allalaadimiseks on vaja %s vaba ruumi.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Allalaadimine nurjus. Kontrolli ühendust ja proovi uuesti</string>
+  <string name="morphe_settings_assistant_model_no_space">Salvestusruumi ei ole piisavalt. Allalaadimiseks on vaja %s vaba ruumi</string>
   <string name="morphe_settings_assistant_no_match">Morphe ei suuda seda veel teha</string>
   <string name="morphe_settings_assistant_reason_match">Vastab sõnale „%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Ülalpool mainitud %s poolt</string>
   <string name="morphe_settings_assistant_more">Muud seaded, mis võivad aidata</string>
   <string name="morphe_settings_assistant_builtin_header">%s oma seadetes</string>
-  <string name="morphe_settings_assistant_builtin_help">Puuduta, et avada %s seaded, seejärel järgi teekonda.</string>
+  <string name="morphe_settings_assistant_builtin_help">Puuduta, et avada %s seaded, seejärel jälgi juhiseid</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, ava %2$s seadeid</string>
 </resources>

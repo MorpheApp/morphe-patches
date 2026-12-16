@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Маркирай всички настройки като видени</string>
   <string name="morphe_settings_new_indicator_clear_summary">Премахни точката от всички нови настройки и опции</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Маркирай всички настройки като видени?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Точката се премахва от всички нови настройки и опции. Настройките, добавени чрез бъдещи актуализации, ще бъдат подчертани.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Точката се премахва от всички нови настройки и опции. Настройките, добавени от бъдещи актуализации, все още ще бъдат подчертани</string>
   <string name="morphe_show_menu_icons_title">Покажи икони за настройки на Morphe</string>
   <string name="morphe_settings_menu_copy_path">Копирано: %s</string>
   <string name="morphe_language_title">Език на Morphe</string>
@@ -348,7 +348,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Намирайте настройки, като опишете какво искате. Използва Gemma AI на устройството</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI търсенето е available на по-новите телефони</string>
   <string name="morphe_settings_ai_search_delete_title">Да се изтрие ли изтегленото AI търсене?</string>
-  <string name="morphe_settings_ai_search_delete_message">Освобождава %s. Ако изберете отново Gemma Embeddings, те ще бъдат изтеглени отново чрез Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Освобождава %s. Ако изберете Gemma Embeddings отново, те ще бъдат изтеглени отново през Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Да се изтрие ли</string>
   <string name="morphe_settings_ai_search_delete_keep">Запази</string>
   <string name="morphe_settings_assistant_downloading">Подготовка на Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">AI търсенето не можа да бъде стартирано на този телефон. Използва се търсене по ключови думи вместо това</string>
   <string name="morphe_settings_assistant_model_download">Изтеглете AI търсене</string>
   <string name="morphe_settings_assistant_model_download_title">Изтеглите ли AI търсене?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI търсенето намира настройките според това, което имате предвид, а не само по думите, които въвеждате. То изтегля %s веднъж и работи на вашия телефон, така че това, което пишете, никога не го напуска.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI търсенето намира настройки по смисъла, а не само по думите, които въвеждате. То изтегля %s веднъж и работи на вашия телефон, така че това, което пишете, никога не напуска устройството</string>
   <string name="morphe_settings_assistant_model_download_confirm">Изтегли</string>
   <string name="morphe_settings_assistant_model_cancel">Отказ от изтегляне</string>
   <string name="morphe_settings_assistant_model_downloading">Изтегляне на AI търсене… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Проверка на изтеглянето...</string>
   <string name="morphe_settings_assistant_model_loading">Стартиране на AI търсене...</string>
   <string name="morphe_settings_assistant_model_indexing">Подготовка на AI търсене… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Изтеглянето не успя. Проверете връзката си и опитайте отново.</string>
-  <string name="morphe_settings_assistant_model_no_space">Недостатъчно място за съхранение. За изтеглянето са необходими %s свободно място.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Изтеглянето е неуспешно. Проверете връзката си и опитайте отново</string>
+  <string name="morphe_settings_assistant_model_no_space">Недостатъчно място за съхранение. За изтеглянето са необходими %s свободно място</string>
   <string name="morphe_settings_assistant_no_match">Morphe все още не може да направи това</string>
   <string name="morphe_settings_assistant_reason_match">Съвпада с „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Споменато от %s по-горе</string>
   <string name="morphe_settings_assistant_more">Други настройки, които може да помогнат</string>
   <string name="morphe_settings_assistant_builtin_header">В собствените настройки на %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Докоснете, за да отворите настройките на %s, след което следвайте пътя.</string>
+  <string name="morphe_settings_assistant_builtin_help">Докоснете, за да отворите настройките на %s, след което следвайте пътя</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, отвори настройките на %2$s</string>
 </resources>

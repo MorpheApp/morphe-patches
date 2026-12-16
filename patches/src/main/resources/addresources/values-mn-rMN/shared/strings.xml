@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Бүх тохиргоог үзсэн гэж тэмдэглэх</string>
   <string name="morphe_settings_new_indicator_clear_summary">Бүх шинэ тохиргоо болон сонголтуудаас цэгийг устгах</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Бүх тохиргоог үзсэн гэж тэмдэглэх үү?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Бүх шинэ тохиргоо болон сонголтуудаас цэгийг устгалаа. Ирээдүйн шинэчлэлтээр нэмэгдсэн тохиргоонууд хэвээрээ тэмдэглэгдэнэ.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Бүх шинэ тохиргоо болон сонголтуудаас цэг арилна. Ирээдүйн шинэчлэлтээр нэмэгдсэн тохиргоонууд хэвээрээ тэмдэглэгдэнэ</string>
   <string name="morphe_show_menu_icons_title">Morphe тохиргооны дүржлэгүүдийг харуулах</string>
   <string name="morphe_settings_menu_copy_path">Хууллагдлаа: %s</string>
   <string name="morphe_language_title">Morphe хэл</string>
@@ -348,7 +348,7 @@ MicroG-ийн батерейны оновчлолыг идэвхгүй болг�
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Хэрэгцээт зүйлээ тодорхойлж тохиргоог хайх. Төхөөрөмж дээрх Gemma AI-г ашиглана</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI хайлт нь сүүлийн үеийн ухаалаг утсан дээр боломжтой</string>
   <string name="morphe_settings_ai_search_delete_title">AI хайлтын татаж авсан файлыг устгах уу?</string>
-  <string name="morphe_settings_ai_search_delete_message">%s зай чөлөөлнө. Хэрэв та Gemma Embeddings-ийг дахин сонговол Wi-Fi ашиглан дахин татаж авна.</string>
+  <string name="morphe_settings_ai_search_delete_message">%s зайг чөлөөлнө. Хэрэв та Gemma Embeddings-ийг дахин сонговол Wi-Fi-аар дахин татаж авна</string>
   <string name="morphe_settings_ai_search_delete_confirm">Устгах</string>
   <string name="morphe_settings_ai_search_delete_keep">Хэвээр үлдээх</string>
   <string name="morphe_settings_assistant_downloading">Gemini-г бэлдэж байна… %s%%</string>
@@ -359,20 +359,20 @@ MicroG-ийн батерейны оновчлолыг идэвхгүй болг�
   <string name="morphe_settings_assistant_model_failed">Энэ утсан дээр AI хайлтыг эхлүүлж чадсангүй. Үүний оронд үгээр хайх функцийг ашиглаж байна</string>
   <string name="morphe_settings_assistant_model_download">AI хайлтыг татаж авах</string>
   <string name="morphe_settings_assistant_model_download_title">AI хайлтыг татаж авах уу?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI хайлт нь зөвхөн таны бичсэн үгээр бус, таны хэлэх гэсэн утгаар тохиргоог олдог. Энэ нь %s-ийг нэг удаа татаж аваад таны утас дээр ажиллах учраас таны бичсэн зүйл утаснаас гарахгүй юм.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI хайлт нь зөвхөн таны бичсэн үгээр бус, утга санаагаар тохиргоог хайж олно. Энэ нь %s-ийг нэг удаа татаж аваад таны утсан дээр ажиллах тул таны бичсэн зүйл хэзээ ч утсаас гарсандуугүй</string>
   <string name="morphe_settings_assistant_model_download_confirm">Татаж авах</string>
   <string name="morphe_settings_assistant_model_cancel">Татаж авахыг цуцлах</string>
   <string name="morphe_settings_assistant_model_downloading">AI хайлт татаж байна… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Татаж авсныг шалгаж байна…</string>
   <string name="morphe_settings_assistant_model_loading">AI хайлт эхэлж байна…</string>
   <string name="morphe_settings_assistant_model_indexing">AI хайлтыг бэлдэж байна… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Татаж авах үйлдэл амжилтгүй боллоо. Интернетийн холболтоо шалгаад дахин оролдоно уу.</string>
-  <string name="morphe_settings_assistant_model_no_space">Хадгалах зай хангалтгүй. Татаж авахын тулд %s чөлөөтэй зай шаардлагатай.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Татаж авах үйлдэл амжилтгүй боллоо. Холболтоо шалгаад дахин оролдоно уу</string>
+  <string name="morphe_settings_assistant_model_no_space">Хадгалах зай хангалтгүй. Татаж авахад %s чөлөөтэй зай шаардлагатай</string>
   <string name="morphe_settings_assistant_no_match">Morphe одоогоор үүнийг хийх боломжгүй</string>
   <string name="morphe_settings_assistant_reason_match">“%s”-тэй тохирч байна</string>
   <string name="morphe_settings_assistant_linked_reason">Дээр %s-аас дурдсан</string>
   <string name="morphe_settings_assistant_more">Тусламж болж магадгүй бусад тохиргоонууд</string>
   <string name="morphe_settings_assistant_builtin_header">%s-ийн өөрийн тохиргоонд</string>
-  <string name="morphe_settings_assistant_builtin_help">%s-ийн тохиргоог нээхийн тулд товшоод, заасан замаар орно уу.</string>
+  <string name="morphe_settings_assistant_builtin_help">%s-ийн тохиргоог нээхийн тулд товшоод, заасан замаар орно уу</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s-ийн тохиргоог нээ</string>
 </resources>

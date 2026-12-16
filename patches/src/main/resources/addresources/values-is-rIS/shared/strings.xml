@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Merkja allar stillingar sem sínar</string>
   <string name="morphe_settings_new_indicator_clear_summary">Fjarlæga punktinn úr öllum nýjum stillingum og valkostum</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Merkja allar stillingar sem sínar?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkturinn er fjarlægður úr öllum nýjum stillingum og valkostum. Stillingar sem bætast við í næstu uppfærslum verða samt hálitnar.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkturinn er fjarlægður úr öllum nýjum stillingum og valkostum. Stillingar sem bættast við í framtíðaruppfærslum verða samt með áherslu</string>
   <string name="morphe_show_menu_icons_title">Sýna Morphe stillingartákn</string>
   <string name="morphe_settings_menu_copy_path">Afritað: %s</string>
   <string name="morphe_language_title">Morphe tungumál</string>
@@ -348,7 +348,7 @@ Ef þú vilt sem minnst vesen, þá skaltu &lt;b&gt;fjarlægja&lt;/b&gt; þetta 
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Finndu stillingar með því að lýsa því sem þú vilt. Notað er Gemma AI á tækinu</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Gervigreindarleit er í boði á nýrri símanum</string>
   <string name="morphe_settings_ai_search_delete_title">Eyða niðurhlaðningi gervigreindarleitar?</string>
-  <string name="morphe_settings_ai_search_delete_message">Frelsar %s. Ef þú velur Gemma Embeddings aftur, er það sýnt niður aftur yfir Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Frelsar %s. Ef þú velur Gemma Embeddings aftur er hún sýnað niður aftur í Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Eyða</string>
   <string name="morphe_settings_ai_search_delete_keep">Helda</string>
   <string name="morphe_settings_assistant_downloading">Búi Gemini til… %s%%</string>
@@ -359,20 +359,20 @@ Ef þú vilt sem minnst vesen, þá skaltu &lt;b&gt;fjarlægja&lt;/b&gt; þetta 
   <string name="morphe_settings_assistant_model_failed">AI-leit gat ekki byrjað á þessum síma. Notast er við orðaleit í stað þess</string>
   <string name="morphe_settings_assistant_model_download">Sækja AI-leit</string>
   <string name="morphe_settings_assistant_model_download_title">Sækja AI-leit?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI-leit finnur stillingar eftir því hvað þú átt við, ekki aðeins eftir orðunum sem þú slærð inn. Hún sækir %s einu sinni og keyrir á símanum þínum, svo það sem þú slærð inn fer aldrei út úr honum.</string>
+  <string name="morphe_settings_assistant_model_download_message">Gervigreindarleit finnur stillingar eftir því hvað þú átt við, ekki aðeins eftir orðunum sem þú slærð inn. Hún sækir %s einu sinni og køyrst á símanum þínum, svo það sem þú slærð inn fer aldrei út úr honum</string>
   <string name="morphe_settings_assistant_model_download_confirm">Sækja</string>
   <string name="morphe_settings_assistant_model_cancel">Hætta við niðurhal</string>
   <string name="morphe_settings_assistant_model_downloading">Sæki AI leit… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Athugum niðurhal…</string>
   <string name="morphe_settings_assistant_model_loading">Hefur átt á AI-leit…</string>
   <string name="morphe_settings_assistant_model_indexing">Búir til AI leit… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Niðurhaling mislaukast. Athugaðu tenginguna og prófaðu aftur.</string>
-  <string name="morphe_settings_assistant_model_no_space">Ekki nóg pláss. Niðurhalingin þarf %s frítt pláss.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Niðurherjun mistókst. Athugaðu tenginguna og reyndu aftur</string>
+  <string name="morphe_settings_assistant_model_no_space">Ekki nóg geymslupláss. Niðurherjunin þarf %s frjálst</string>
   <string name="morphe_settings_assistant_no_match">Morphe getur ekki gert það enn þá</string>
   <string name="morphe_settings_assistant_reason_match">Samsvarar „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Nefnt af %s að ofan</string>
   <string name="morphe_settings_assistant_more">Aðrar stillingar sem gætu hjálpað</string>
   <string name="morphe_settings_assistant_builtin_header">Í eigin stillingum %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Snertu til að opna stillingar %s og fylgðu síðan leiðinni.</string>
+  <string name="morphe_settings_assistant_builtin_help">Tappaðu til að opna stillingar %s og fylgðu þá leiðinni</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, opnaðu stillingar %2$s</string>
 </resources>

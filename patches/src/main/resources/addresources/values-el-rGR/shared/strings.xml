@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Σήμανση όλων των ρυθμίσεων ως προβλεφθείσες</string>
   <string name="morphe_settings_new_indicator_clear_summary">Αφαίρεση της τελείας από όλες τις νέες ρυθμίσεις και επιλογές</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Σήμανση όλων των ρυθμίσεων ως προβλεφθείσες;</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Η τελεία αφαιρείται από όλες τις νέες ρυθμίσεις και επιλογές. Οι ρυθμίσεις που θα προστεθούν σε μελλοντικές ενημερώσεις θα συνεχίσουν να εμφανίζονται έντονα.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Η τελεία αφαιρείται από όλες τις νέες ρυθμίσεις και επιλογές. Οι ρυθμίσεις που προστίθενται από μελλοντικές ενημερώσεις θα εξακολουθούν να είναι επισημάνιζόμενες</string>
   <string name="morphe_show_menu_icons_title">Εμφάνιση εικονιδίων στις ρυθμίσεις του Morphe</string>
   <string name="morphe_settings_menu_copy_path">Αντιγράφηκε: %s</string>
   <string name="morphe_language_title">Γλώσσα ρυθμίσεων του Morphe</string>
@@ -348,7 +348,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Βρείτε ρυθμίσεις περιγράφοντας αυτό που θέλετε. Χρησιμοποιεί το Gemma AI στη συσκευή</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Η αναζήτηση AI είναι διαθέσιμη σε νεότερα τηλέφωνα</string>
   <string name="morphe_settings_ai_search_delete_title">Διαγραφή της λήψης της αναζήτησης AI;</string>
-  <string name="morphe_settings_ai_search_delete_message">Απελευθερώνει %s. Εάν επιλέξετε ξανά τα Gemma Embeddings, θα ληχθούν ξανά μέσω Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Ελευθερώνει %s. Εάν επιλέξετε ξανά τα Gemma Embeddings, θα κατεβούν ξανά μέσω Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Διαγραφή</string>
   <string name="morphe_settings_ai_search_delete_keep">Διατήρηση</string>
   <string name="morphe_settings_assistant_downloading">Προετοιμασία Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">Η αναζήτηση AI δεν μπορούσε να ξεκινήσει σε αυτό το τηλέφωνο. Χρήση αναζήτησης λέξεων αντί για αυτό</string>
   <string name="morphe_settings_assistant_model_download">Λήψη αναζήτησης AI</string>
   <string name="morphe_settings_assistant_model_download_title">Λήψη αναζήτησης AI;</string>
-  <string name="morphe_settings_assistant_model_download_message">Η αναζήτηση AI βρίσκει ρυθμίσεις βάσει αυτού που εννοείτε, όχι μόνο βάσει των λέξεων που πληκτρολογείτε. Κατεβάζει το %s μία φορά και εκτελείται στο τηλέφωνό σας, επομένως αυτό που πληκτρολογείτε δεν το εγκαταλείπει ποτέ.</string>
+  <string name="morphe_settings_assistant_model_download_message">Η αναζήτηση AI βρίσκει ρυθμίσεις βάσει αυτού που εννοείτε, όχι μόνο βάσει των λέξεων που πληκτρολογείτε. Κατεβάζει το %s μία φορά και εκτελείται στο τηλέφωνό σας, επομένως ό,τι πληκτρολογείτε δεν φεύγει ποτέ από αυτό</string>
   <string name="morphe_settings_assistant_model_download_confirm">Λήψη</string>
   <string name="morphe_settings_assistant_model_cancel">Ακύρωση λήψης</string>
   <string name="morphe_settings_assistant_model_downloading">Λήθηση αναζήτησης AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Έλεγχος της λήψης…</string>
   <string name="morphe_settings_assistant_model_loading">Έναρξη αναζήτησης AI…</string>
   <string name="morphe_settings_assistant_model_indexing">Προετοιμασία αναζήτησης AI… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Η λήψη απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
-  <string name="morphe_settings_assistant_model_no_space">Ανεπαρκής αποθηκευτικός χώρος. Η λήψη απαιτεί %s ελεύθερο.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Αποτυχία λήψης. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά</string>
+  <string name="morphe_settings_assistant_model_no_space">Ανεπαρκής αποθηκευτικός χώρος. Η λήψη απαιτεί %s ελεύθερο</string>
   <string name="morphe_settings_assistant_no_match">Το Morphe δεν μπορεί να το κάνει αυτό ακόμα</string>
   <string name="morphe_settings_assistant_reason_match">Συμβά upίτει με το “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Αναφέρθηκε από τον/την %s παραπάνω</string>
   <string name="morphe_settings_assistant_more">Άλλες ρυθμίσεις που ενδέχεται να βοηθήσουν</string>
   <string name="morphe_settings_assistant_builtin_header">Στις δικές τις ρυθμίσεις του/της %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Πατήστε για να ανοίξετε τις ρυθμίσεις του/της %s, και στη συνέχεια ακολουθήστε τη διαδρομή.</string>
+  <string name="morphe_settings_assistant_builtin_help">Πατήστε για να ανοίξετε τις ρυθμίσεις του %s, και στη συνέχεια ακολουθήστε τη διαδρομή</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, άνοιξε τις ρυθμίσεις του %2$s</string>
 </resources>

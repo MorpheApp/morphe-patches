@@ -167,6 +167,12 @@ public final class HideStatusBarPatch {
     private static volatile int maxWindowInsetTop = -1;
 
     /**
+     * If the status bar was hidden when the window insets last changed,
+     * see {@link #setSystemWindowInsetTop(Rect, View)} and {@link #getPlayerOverlaysStableInsets(Rect)}.
+     */
+    private static volatile boolean systemWindowStatusBarHidden;
+
+    /**
      * Height of the status bar background view last logged, see {@link #hideStatusBarBackground(View)}.
      */
     private static int lastStatusBarBackgroundHeight = -1;
@@ -723,7 +729,12 @@ public final class HideStatusBarPatch {
         try {
             View decorView = view.getRootView();
             WindowInsets insets = decorView.getRootWindowInsets();
-            if (insets == null || isStatusBarVisible(decorView)) {
+            if (insets == null) {
+                return;
+            }
+            final boolean statusBarHidden = !isStatusBarVisible(decorView);
+            systemWindowStatusBarHidden = statusBarHidden;
+            if (!statusBarHidden) {
                 return;
             }
 
@@ -732,6 +743,27 @@ public final class HideStatusBarPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "setSystemWindowInsetTop failure", ex);
         }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * In fullscreen and in multi-window the player overlays make room for the display cutout and for
+     * the stable insets, which keep the height of the status bar also when it is hidden. The top bar
+     * of the overlays is then laid out below an empty bar
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/6508">issue 6508</a>).
+     * While the status bar is hidden the top stable inset is left out, and the overlays still make room
+     * for a display cutout at the top. The status bar can still be shown, such as in multi-window,
+     * so it is left out only if the status bar was hidden when the window insets last changed.
+     */
+    public static Rect getPlayerOverlaysStableInsets(Rect insets) {
+        if (insets.top != 0 && systemWindowStatusBarHidden
+                && (HIDE_STATUS_BAR || getHiddenTabletopStatusBar() != null)) {
+            Rect overlaysInsets = new Rect(insets);
+            overlaysInsets.top = 0;
+            return overlaysInsets;
+        }
+        return insets;
     }
 
     /**

@@ -609,14 +609,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_ai_votes">%s AI</string>
   <string name="morphe_music_soundproof_sheet_no_votes_title">이 아티스트에 대한 투표가 아직 없습니다</string>
   <string name="morphe_music_soundproof_sheet_unavailable_title">SoundProof 데이터베이스를 아직 사용할 수 없습니다</string>
-  <string name="morphe_music_soundproof_sheet_unavailable_summary">백그라운드에서 다운로드 중입니다. 사용 가능해질 때까지 트랙이 건너뛰어지지 않습니다.</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_summary">백그라운드에서 다운로드 중입니다. 이용 가능해질 때까지 트랙이 건너뛰어지지 않습니다</string>
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_sheet_source">SoundProof 데이터베이스의 커뮤니티 투표</string>
   <string name="morphe_music_soundproof_sheet_vote_human">인간</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
   <string name="morphe_music_soundproof_sheet_never_skip_artist">이 아티스트를 절대 건너뛰지 않음</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">투표가 마감되었습니다: SoundProof 중재자가 이 아티스트를 확인했습니다</string>
-  <string name="morphe_music_soundproof_sheet_live_failed">SoundProof에 연결할 수 없습니다. 투표 결과는 일일 데이터베이스에서 가져오며, 현재 투표는 불가능합니다.</string>
+  <string name="morphe_music_soundproof_sheet_live_failed">SoundProof에 연결할 수 없습니다. 투표 결과는 일일 데이터베이스 기준이며, 현재 투표는 이용 불가합니다</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof 투표에 실패했습니다</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"아티스트 데이터는 하루에 한 번 다운로드되는 SoundProof-Dumps(github.com/NuclearBlox/SoundProof-Dumps)에서 제공됩니다. 건너뛰기를 사용하면 재생 중인 곡에 대한 정보가 전송되지 않습니다. SoundProof 시트를 열면 최신 투표 결과 확인 및 투표를 위해 현재 아티스트 이름이 SoundProof 서버로 전송됩니다. 서버는 IP 주소로 투표자를 구분하므로, 다른 네트워크에서는 투표 결과가 다르게 표시될 수 있습니다.
@@ -645,12 +645,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_fullscreen_animated_player_summary">모든 애니메이션 아트워크를 플레이어 배경으로 표시하며, 5초 후 또는 아트워크를 탭했을 때 플레이어 컨트롤을 숨깁니다</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">전체 화면 플레이어에서 상태 표시줄 숨기기</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">플레이어 컨트롤이 숨겨진 동안 상태 표시줄을 숨깁니다</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;루프 형태의 Canvas 비디오를 플레이어 배경으로 표시합니다. Spotify 가사와 동일하게 Spotify 토큰을 사용합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 아트워크&lt;/b&gt;&lt;br&gt;플레이어 아트워크 위에 애니메이션 앨범 아트워크를 표시합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 비디오 샷&lt;/b&gt;&lt;br&gt;루프 형태의 비디오 샷을 플레이어 배경으로 표시합니다. 계정은 필요하지 않으나, Yandex Music은 모든 국가에서 제공되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;기본 아트워크&lt;/b&gt;&lt;br&gt;둘 이상 활성화된 경우, 곡에 해당 아트워크가 있으면 기본 아트워크가 사용됩니다. 플레이어에 비디오가 표시되는 동안에는 애니메이션 아트워크가 표시되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;전체 화면 플레이어&lt;/b&gt;&lt;br&gt;모든 소스의 애니메이션 아트워크를 플레이어 배경으로 표시합니다. 5초 후 또는 아트워크를 탭하면 플레이어 컨트롤이 숨겨지며, 곡 정보, 라이브 가사 및 진행 상태가 표시되는 바가 나타납니다. 다시 탭하면 컨트롤이 표시되고, 가사를 탭하면 가사 창이 열립니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;글래스 액션 버튼&lt;/b&gt;&lt;br&gt;좋아요 및 공유와 같은 플레이어 액션 버튼을 글래스 캡슐 형태로 그립니다. 애니메이션 아트워크 유무와 상관없이 작동합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;면책 조항&lt;/b&gt;&lt;br&gt;Spotify Canvas는 사용자의 Spotify 계정으로 비공식 Spotify API를 사용합니다. 주의해서 사용하시기 바랍니다.</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;루핑 Canvas 비디오를 플레이어 배경으로 표시합니다. Spotify 가사와 동일하게 Spotify 토큰을 사용합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 아트워크&lt;/b&gt;&lt;br&gt;플레이어 아트워크 위에 애니메이션 앨범 아트워크를 표시합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 비디오 샷&lt;/b&gt;&lt;br&gt;루핑 비디오 샷을 플레이어 배경으로 표시합니다. 계정은 필요하지 않지만, Yandex Music은 모든 국가에서 사용할 수 없습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;기본 아트워크&lt;/b&gt;&lt;br&gt;두 가지 이상의 옵션이 활성화된 경우, 곡에 해당 아트워크가 있으면 기본 아트워크가 사용됩니다. 플레이어에 비디오가 표시되는 동안에는 애니메이션 아트워크가 표시되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;전체 화면 플레이어&lt;/b&gt;&lt;br&gt;모든 소스의 애니메이션 아트워크를 플레이어 배경으로 표시합니다. 플레이어 컨트롤은 5초 후 또는 아트워크를 탭하면 숨겨지며, 곡 정보, 라이브 가사 및 진행률을 표시하는 바가 나타납니다. 다시 탭하면 컨트롤이 표시되고, 가사를 탭하면 가사 창이 열립니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;글래스 액션 버튼&lt;/b&gt;&lt;br&gt;좋아요 및 공유와 같은 플레이어의 액션 버튼을 글래스 캡슐 형태로 그립니다. 애니메이션 아트워크 유무와 관계없이 작동합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;면책 조항&lt;/b&gt;&lt;br&gt;Spotify Canvas는 Spotify 계정으로 비공식 Spotify API를 사용합니다. 주의해서 사용하십시오.</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music 플레이어</string>
   <string name="morphe_music_apple_music_player_summary">플레이어 상단에 곡 아트워크를 배경과 어우러지게 화면 끝까지 표시합니다. 뮤직 비디오는 변경되지 않음</string>
   <!-- layout.lyrics.lyricsPatch -->
-  <string name="morphe_music_lyrics_device_unavailable">이 기기 파일에서는 가사를 사용할 수 없습니다.</string>
+  <string name="morphe_music_lyrics_device_unavailable">이 기기 파일에서는 가사를 사용할 수 없습니다</string>
   <string name="morphe_music_lyrics_enabled_title">서드파티 가사 사용하기</string>
   <string name="morphe_music_lyrics_enabled_summary">서드파티 서비스의 가사를 표시합니다. 가사를 찾을 수 없는 경우에는 내장된 가사를 대신 표시합니다</string>
   <string name="morphe_music_lyrics_keep_screen_on_title">가사 보는 동안 화면 켜두기</string>
@@ -809,7 +809,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_show_copy_button_title">복사 버튼 표시하기</string>
   <string name="morphe_music_lyrics_show_copy_button_summary">탭하여 표시된 가사를 복사하고, 길게 탭하여 원본 소스와 TTML 파일을 저장하세요</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">가사 선택을 위해 길게 누르기</string>
-  <string name="morphe_music_lyrics_long_press_share_mode_summary">가사 한 줄을 길게 탭하여 단어나 줄을 복사하는 대신 공유할 1~5줄을 선택하세요</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_summary">가사 줄을 길게 눌러 단어나 줄을 복사하는 대신 공유할 1~5줄을 선택하세요</string>
   <string name="morphe_music_lyrics_show_translate_button_title">번역 버튼 표시하기</string>
   <string name="morphe_music_lyrics_show_translate_button_summary">번역을 켜거나 끄려면 탭하세요; 번역만 표시하려면 길게 탭하세요. 활성화된 번역 제공자를 설정된 순서대로 사용합니다</string>
   <string name="morphe_music_lyrics_show_romanize_button_title">로마자 표기 또는 음역 버튼 표시하기</string>
@@ -831,8 +831,8 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">다운로드 실패 - 다시 시도하려면 껐다가 다시 켜세요</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">일본어</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">중국어</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — 빠른 형태소 분석기 &amp; 루비</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB) — 전체 일본어 단어 사전</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB), 빠른 형태소 분석기 &amp; 루비</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB), 전체 일본어 단어 사전</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">우선순위 &amp; 폴백 순서</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji 우선 (SudachiDict 폴백)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict 우선 (Kuromoji 폴백)</string>
@@ -842,7 +842,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_custom_font_title">사용자 정의 가사 글꼴</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">기본 시스템 글꼴 (.ttf 또는 .otf 글꼴 파일을 업로드하려면 탭하세요)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">활성 글꼴: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">가사 보기 전체에서 사용할 .ttf 또는 .otf 글꼴 파일(SF Pro Bold, Inter Bold 또는 Inter ExtraBold 등)을 기기 저장소에서 업로드하세요.</string>
+  <string name="morphe_music_lyrics_custom_font_dialog_message">가사 뷰 전체에 사용할 .ttf 또는 .otf 글꼴 파일(SF Pro Bold, Inter Bold 또는 Inter ExtraBold 등)을 기기 저장소에서 업로드하세요</string>
   <string name="morphe_music_lyrics_custom_font_choose">글꼴 업로드</string>
   <string name="morphe_music_lyrics_custom_font_reset">기본값으로 초기화</string>
   <string name="morphe_music_lyrics_custom_font_applied">사용자 정의 가사 글꼴이 적용되었습니다: %s</string>
@@ -850,7 +850,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_custom_font_invalid">유효하지 않거나 지원되지 않는 글꼴 파일입니다 (.ttf 또는 .otf 필요)</string>
   <string name="morphe_music_lyrics_share_preview_title">가사 공유</string>
   <string name="morphe_music_lyrics_share_button">공유</string>
-  <string name="morphe_music_lyrics_share_select_hint">1~5행을 탭하세요</string>
+  <string name="morphe_music_lyrics_share_select_hint">1~5줄을 탭하세요</string>
   <string name="morphe_music_lyrics_share_max_lines">최대 5행</string>
   <string name="morphe_music_lyrics_share_failed">가사 공유 카드를 생성하지 못했습니다</string>
   <string name="morphe_music_lyrics_share_bg_blur">흐림</string>
@@ -881,7 +881,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_share_layer_weekday">요일</string>
   <string name="morphe_music_lyrics_share_guess">맞히기</string>
   <string name="morphe_music_lyrics_share_guess_prompt">노래를 맞혀보세요?</string>
-  <string name="morphe_music_lyrics_share_guess_caption">노래를 맞혀보세요! 질문이 여기 있습니다.</string>
+  <string name="morphe_music_lyrics_share_guess_caption">노래를 맞춰보세요! 문제는 여기에 있습니다</string>
   <string name="morphe_music_lyrics_share_mode_lyrics">가사</string>
   <string name="morphe_music_lyrics_share_mode_story">스토리</string>
   <string name="morphe_music_lyrics_share_mode_word_cloud">워드 클라우드</string>
@@ -1065,7 +1065,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">미니 플레이어와 MediaSession에서 다음 가사 줄이 표시되는 시점을 조정합니다. 예를 들어 잠금 화면에서 가사가 늦게 표시된다면 음수 값을 사용하세요</string>
   <string name="morphe_settings_music_lyrics_metadata_title">필터</string>
   <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM 유사성 필터 사용</string>
-  <string name="morphe_music_lyrics_embedding_filter_summary">다운로드된 온디바이스 임베딩 모델을 사용하여 저장된 필터와 일치하는 라인 및 제목 장식을 제거합니다. 고유 명사와 불용어만 텍스트를 보호합니다. AI 검색 모델이 필요하며, 다운로드 전까지는 켤 수 없습니다.</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">다운로드한 온디바이스 임베딩 모델을 사용하여 저장된 필터와 일치하는 줄 및 제목 장식을 제거합니다. 고유 명사와 불용어만 텍스트를 보호합니다. AI 검색 모델이 필요하며, 다운로드 전까지는 활성화할 수 없습니다</string>
   <string name="morphe_music_lyrics_custom_regex_title">메타데이터 정규식</string>
   <string name="morphe_music_lyrics_custom_regex_summary">가사를 검색하기 전과 두 제목이 일치하는지 판단할 때 제목, 아티스트, 앨범에 적용할 정규식입니다. 비워 두면 두 기능 모두 비활성화됩니다. 기본값은 \'Official Video\', \'Remaster\', \'【插曲】\', \'- Topic\'과 같은 불필요한 문구를 제거합니다</string>
   <string name="morphe_music_lyrics_text_filter_title">가사 필터 정규식</string>
@@ -1187,8 +1187,8 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_ai_config_api_token_label">API 키 (선택 사항)</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_label">추가 요청 본문 (선택 사항 JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">추가 요청 헤더 (선택 사항 JSON)</string>
-  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">이름과 값을 모두 큰따옴표로 묶어 입력하세요 (예시: {\"api-key\": \"abc\"}). 따옴표로 묶지 않은 값에 /, : 또는 숫자가 포함되어 있으면 입력이 거부됩니다. 값을 비워 두면 해당 헤더가 제거됩니다</string>
-  <string name="morphe_music_lyrics_ai_config_extra_body_hint">이름과 값을 큰따옴표로 묶어 입력하세요 (예시: {\"temperature\": 0.3}). 따옴표로 묶지 않은 값에 / 또는 :가 포함되어 있으면 입력이 거부됩니다. 모델과 메시지는 여기에서 설정할 수 없습니다</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">이름과 값을 큰따옴표로 묶어 입력하세요. 예: {\"api-key\": \"abc\"}. 따옴표로 묶지 않은 값에 / : 또는 숫자가 포함되어 있으면 입력이 거부됩니다. 값을 비워 두면 해당 헤더가 제거됩니다</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">이름과 값을 큰따옴표로 묶어 입력하세요. 예: {\"temperature\": 0.3}. 따옴표로 묶지 않은 값에 / 또는 :가 포함되어 있으면 입력이 거부됩니다. 모델과 메시지는 여기에서 설정할 수 없습니다</string>
   <string name="morphe_music_lyrics_ai_config_protocol_label">프로토콜</string>
   <string name="morphe_music_lyrics_ai_config_protocol_title">프로토콜 선택</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">추론 강도</string>
@@ -1215,7 +1215,7 @@ LOGIN_INFO"</string>
   <string name="morphe_crossfade_duration_600ms">600 밀리초</string>
   <string name="morphe_crossfade_duration_800ms">800 밀리초</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">캐스팅 중 크로스페이드</string>
-  <string name="morphe_music_crossfade_cast_disclaimer_message">캐스팅 중에는 크로스페이드를 지원하지 않습니다. 캐스팅은 계속할 수 있으며, 캐스팅을 중단할 때까지 곡이 크로스페이드 없이 변경됩니다.</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">캐스팅 중에는 크로스페이드를 지원하지 않습니다. 캐스팅은 계속할 수 있으며, 캐스팅을 중단할 때까지 곡이 크로스페이드 없이 변경됩니다</string>
   <string name="morphe_music_crossfade_on_seek_title">탐색 시 크로스페이드</string>
   <string name="morphe_music_crossfade_on_seek_summary">탐색 시 바로 건너뛰지 않고 새로운 위치로 부드럽게 전환됩니다</string>
   <string name="morphe_music_crossfade_pause_fade_title">일시 중지 시 페이드 아웃</string>
@@ -1228,9 +1228,9 @@ LOGIN_INFO"</string>
 
 크로스페이드를 켜면 이러한 설정이 자동으로 변경됩니다. 설정 화면을 나가면 앱이 재시작됩니다."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">활성화</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">\'비디오 스트림 스푸핑\'이 켜져 있는 동안에는 외부 PoToken 제공자(PotHelper)가 사용되지 않습니다.</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">\'비디오 스트림 스푸핑\'이 켜져 있는 동안에는 외부 PoToken 제공자(PotHelper)가 사용되지 않습니다</string>
   <string name="morphe_music_crossfade_setup_dialog_title">크로스페이드 설정하기</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">크로스페이드에는 \'Spoof video streams\' 패치가 필요합니다. 해당 패치를 포함하여 앱을 다시 패치해 주세요.</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">크로스페이드 기능을 사용하려면 \'Spoof video streams\' 패치가 필요합니다. 해당 패치를 포함하여 앱을 다시 패치하세요</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">동기화된 단어를 부드럽게 애니메이션 처리</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">노래가 나올 때 각 단어를 부드러운 스윕, 글로우 및 약간의 리프트 효과로 강조합니다. 배터리를 절약하거나 성능이 낮은 기기에서 선명한 채우기를 사용하려면 이 기능을 끄십시오</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1267,10 +1267,10 @@ LOGIN_INFO"</string>
   <string name="morphe_music_smart_loudness_gain_warning">+3 dB 이상의 부스트는 왜곡을 일으킬 수 있습니다. 현재 최대 부스트는 +%s dB입니다</string>
   <string name="morphe_music_smart_loudness_auto_limit">왜곡 자동 감소</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">부스트를 +2 dB로 제한합니다. 이 기능 없이 더 높은 부스트를 사용하려면 확인이 필요합니다</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">조용한 트랙을 최대 +%s dB까지 부스트하시겠습니까? 큰 소리 부분은 압축되고 크로스페이드가 겹치는 트랙을 제한하지만, 오디오 클리핑 및 왜곡이 발생할 수 있습니다.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">작은 소리의 트랙을 최대 +%s dB까지 증폭할까요? 큰 부분은 압축되고 크로스페이드가 겹치는 트랙을 제한하지만, 여전히 오디오 클리핑 및 왜곡이 발생할 수 있습니다</string>
   <string name="morphe_music_smart_loudness_song_boost">곡 볼륨 부스트</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">신호 진폭을 최대 2배(+6 dB)까지 높입니다. 게인이 너무 높으면 특히 소리가 큰 트랙에서 클리핑이 발생할 수 있습니다.</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">모든 곡을 %s%%만큼 증폭하시겠습니까? 게인이 높으면 클리핑과 왜곡이 발생할 수 있습니다. 높은 볼륨은 청력, 스피커 및 헤드폰에 손상을 줄 수 있습니다.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">신호 진폭을 최대 2배(+6 dB)까지 요청합니다. 게인이 높으면 특히 큰 소리의 트랙에서 클리핑이 발생할 수 있습니다</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">모든 곡을 %s%% 증폭할까요? 게인이 높으면 클리핑 및 왜곡이 발생할 수 있습니다. 높은 볼륨은 청력, 스피커 및 헤드폰에 손상을 줄 수 있습니다</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">스마트 다운로드</string>
   <string name="morphe_music_smart_downloads_screen_summary">자주 재생하는 곡을 자동으로 다운로드합니다</string>
@@ -1407,63 +1407,63 @@ LOGIN_INFO"</string>
   <string name="morphe_music_smart_downloads_protect_title">곡 보호</string>
   <string name="morphe_music_smart_downloads_done">완료</string>
   <string name="morphe_music_smart_downloads_confirm_clear_title">모든 곡을 제거하시겠습니까?</string>
-  <string name="morphe_music_smart_downloads_confirm_clear_msg">고정 및 보호된 곡은 유지됩니다.</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">고정 및 보호된 곡은 유지됩니다</string>
   <string name="morphe_music_smart_downloads_clear_btn">제거</string>
   <string name="morphe_music_smart_downloads_cleared_toast">곡이 제거되었습니다</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">예: 업그레이드 버튼 숨기기, 가사 표시, 스폰서 세그먼트 건너뛰기</string>
-  <string name="morphe_settings_assistant_offtopic_note">YouTube Music 앱을 맞춤 설정하고 수정하는 설정만 찾을 수 있습니다. \"업그레이드 버튼 숨기기\" 또는 \"가사 표시\"와 같은 내용을 시도해 보세요.</string>
+  <string name="morphe_settings_assistant_offtopic_note">YouTube Music 앱을 맞춤 설정하고 수정하는 설정만 찾을 수 있습니다. \"업그레이드 버튼 숨기기\" 또는 \"가사 표시\"와 같은 내용을 시도해 보세요</string>
   <string name="morphe_music_builtin_restricted_mode_title">제한 모드</string>
   <string name="morphe_music_builtin_restricted_mode_path">설정 &gt; 일반 &gt; 제한 모드</string>
-  <string name="morphe_music_builtin_restricted_mode_does">성인용일 수 있는 노래와 동영상을 숨깁니다.</string>
+  <string name="morphe_music_builtin_restricted_mode_does">성인용 콘텐츠일 수 있는 노래와 동영상을 숨깁니다</string>
   <string name="morphe_music_builtin_captions_title">자막</string>
   <string name="morphe_music_builtin_captions_path">설정 &gt; 일반 &gt; 자막</string>
-  <string name="morphe_music_builtin_captions_does">자막 설정을 지정합니다.</string>
+  <string name="morphe_music_builtin_captions_does">자막 설정을 구성합니다</string>
   <string name="morphe_music_builtin_equalizer_title">이퀄라이저</string>
   <string name="morphe_music_builtin_equalizer_path">설정 &gt; 재생 &gt; 이퀄라이저</string>
-  <string name="morphe_music_builtin_equalizer_does">저음 및 고음과 같은 사운드를 조절합니다.</string>
+  <string name="morphe_music_builtin_equalizer_does">베이스 및 트레블과 같은 사운드를 조정합니다</string>
   <string name="morphe_music_builtin_autoplay_title">자동재생</string>
   <string name="morphe_music_builtin_autoplay_path">설정 &gt; 재생 &gt; 자동재생</string>
-  <string name="morphe_music_builtin_autoplay_does">대기열이 끝나면 유사한 곡을 추가합니다.</string>
+  <string name="morphe_music_builtin_autoplay_does">대기열이 끝나면 유사한 노래를 추가합니다</string>
   <string name="morphe_music_builtin_external_devices_title">외부 장치에서 재생 시작 허용</string>
   <string name="morphe_music_builtin_external_devices_path">설정 &gt; 재생 &gt; 외부 장치에서 재생 시작 허용</string>
-  <string name="morphe_music_builtin_external_devices_does">차량 블루투스나 헤드셋에서 음악을 시작할 수 있게 합니다.</string>
+  <string name="morphe_music_builtin_external_devices_does">자동차 블루투스나 헤드셋에서 음악을 시작할 수 있도록 합니다</string>
   <string name="morphe_music_builtin_double_tap_seek_title">더블 탭하여 탐색</string>
   <string name="morphe_music_builtin_double_tap_seek_path">설정 &gt; 재생 &gt; 더블 탭하여 탐색</string>
-  <string name="morphe_music_builtin_double_tap_seek_does">더블 탭 시 건너뛸 시간을 초 단위로 설정합니다.</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">두 번 탭할 때 건너뛸 시간을 설정합니다</string>
   <string name="morphe_music_builtin_audio_quality_mobile_title">모바일 네트워크 오디오 품질</string>
   <string name="morphe_music_builtin_audio_quality_mobile_path">설정 &gt; 데이터 절약 &gt; 모바일 네트워크 오디오 품질</string>
-  <string name="morphe_music_builtin_audio_quality_mobile_does">모바일 데이터 이용 시 스트리밍 품질을 설정합니다.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">모바일 데이터 사용 시 스트리밍 품질을 설정합니다</string>
   <string name="morphe_music_builtin_audio_quality_wifi_title">Wi-Fi 오디오 품질</string>
   <string name="morphe_music_builtin_audio_quality_wifi_path">설정 &gt; 데이터 절약 &gt; Wi-Fi 오디오 품질</string>
-  <string name="morphe_music_builtin_audio_quality_wifi_does">Wi-Fi에서의 스트리밍 품질을 설정합니다.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Wi-Fi 사용 시 스트리밍 품질 설정</string>
   <string name="morphe_music_builtin_limit_mobile_data_title">모바일 데이터 사용 제한</string>
   <string name="morphe_music_builtin_limit_mobile_data_path">설정 &gt; 데이터 절약 &gt; 모바일 데이터 사용 제한</string>
-  <string name="morphe_music_builtin_limit_mobile_data_does">Wi-Fi에서만 HD 비디오를 스트리밍합니다.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Wi-Fi에서만 HD 동영상 스트리밍</string>
   <string name="morphe_music_builtin_no_music_videos_title">뮤직 비디오 재생 안 함</string>
   <string name="morphe_music_builtin_no_music_videos_path">설정 &gt; 데이터 절약 &gt; 뮤직 비디오 재생 안 함</string>
-  <string name="morphe_music_builtin_no_music_videos_does">뮤직 비디오 대신 오디오 전용 버전을 재생합니다.</string>
+  <string name="morphe_music_builtin_no_music_videos_does">뮤직 비디오 대신 오디오 전용 버전 재생</string>
   <string name="morphe_music_builtin_no_podcast_videos_title">팟캐스트 비디오 재생 안 함</string>
   <string name="morphe_music_builtin_no_podcast_videos_path">설정 &gt; 데이터 절약 &gt; 팟캐스트 동영상 재생 안 함</string>
-  <string name="morphe_music_builtin_no_podcast_videos_does">팟캐스트 에피소드를 오디오로만 재생합니다.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">팟캐스트 에피소드를 오디오로만 재생합니다</string>
   <string name="morphe_music_builtin_device_files_title">기기 파일 표시</string>
   <string name="morphe_music_builtin_device_files_path">설정 &gt; 다운로드 및 저장공간 &gt; 기기 파일 표시</string>
-  <string name="morphe_music_builtin_device_files_does">휴대전화에 저장된 오디오 파일을 표시합니다.</string>
+  <string name="morphe_music_builtin_device_files_does">휴대전화에 저장된 오디오 파일을 표시합니다</string>
   <string name="morphe_music_builtin_download_wifi_title">Wi-Fi에서만 다운로드</string>
   <string name="morphe_music_builtin_download_wifi_path">설정 &gt; 다운로드 및 저장공간 &gt; Wi-Fi에서만 다운로드</string>
-  <string name="morphe_music_builtin_download_wifi_does">Wi-Fi에서만 다운로드합니다.</string>
+  <string name="morphe_music_builtin_download_wifi_does">Wi-Fi에서만 다운로드합니다</string>
   <string name="morphe_music_builtin_download_quality_title">다운로드 품질</string>
   <string name="morphe_music_builtin_download_quality_path">설정 &gt; 다운로드 및 저장공간 &gt; 오디오 품질 / 동영상 품질</string>
-  <string name="morphe_music_builtin_download_quality_does">다운로드 품질을 설정합니다.</string>
+  <string name="morphe_music_builtin_download_quality_does">다운로드 품질을 설정합니다</string>
   <string name="morphe_music_builtin_smart_downloads_title">스마트 다운로드</string>
   <string name="morphe_music_builtin_smart_downloads_path">설정 &gt; 다운로드 및 저장공간 &gt; 스마트 다운로드</string>
-  <string name="morphe_music_builtin_smart_downloads_does">최근에 재생한 곡을 자동으로 다운로드합니다.</string>
+  <string name="morphe_music_builtin_smart_downloads_does">최근에 재생한 곡을 자동으로 다운로드합니다</string>
   <string name="morphe_music_builtin_notifications_title">알림</string>
   <string name="morphe_music_builtin_notifications_path">설정 &gt; 알림</string>
-  <string name="morphe_music_builtin_notifications_does">YouTube Music에서 보낼 알림을 선택합니다.</string>
+  <string name="morphe_music_builtin_notifications_does">YouTube Music에서 보낼 알림을 선택합니다</string>
   <string name="morphe_music_builtin_history_title">시청 및 검색 기록</string>
   <string name="morphe_music_builtin_history_path">설정 &gt; 개인정보 보호 및 데이터 &gt; 시청 기록 일시중지 / 검색 기록 일시중지</string>
-  <string name="morphe_music_builtin_history_does">시청 기록 또는 검색 기록을 일시중지합니다.</string>
+  <string name="morphe_music_builtin_history_does">시청 또는 검색 기록을 일시중지합니다</string>
   <!-- interaction.askmusic.askMusicPatch -->
   <string name="morphe_music_ask_music_screen_title">Music Studio에 문의하기</string>
   <string name="morphe_music_ask_music_screen_summary">곡 찾기, 플레이리스트 만들기, 가사 설명을 도와주는 AI와 채팅하세요</string>
@@ -1537,7 +1537,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_ask_music_error">응답을 가져올 수 없습니다: %s</string>
   <string name="morphe_music_ask_music_retry">다시 시도</string>
   <string name="morphe_music_ask_music_questions">빠른 힌트</string>
-  <string name="morphe_music_ask_music_questions_hint">기억나지 않는다면, 아래에 기억나는 내용을 입력하세요.</string>
+  <string name="morphe_music_ask_music_questions_hint">기억나지 않는 경우, 기억나는 내용을 아래에 입력하세요</string>
   <string name="morphe_music_ask_music_questions_submit">힌트 제출</string>
   <string name="morphe_music_ask_music_questions_submitted">제출됨</string>
   <string name="morphe_music_ask_music_questions_none">옵션을 선택하거나 \'기억나지 않음\'을 탭하세요</string>

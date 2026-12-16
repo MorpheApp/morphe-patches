@@ -10,6 +10,7 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.hookVideoIntent
+import app.morphe.patches.youtube.shared.hookVideoIntentInterceptor
 import app.morphe.patches.youtube.shared.openVideoIntentPatch
 
 private const val EXTENSION_CLASS =
@@ -40,6 +41,9 @@ val openChannelOfLiveAvatarPatch = patch(
         // and one that opens the live video is marked.
         hookElement("$EXTENSION_CLASS->onElementLoaded")
 
+        // RenderNext keeps the accessibility label of the live ring in its native code,
+        // so the marked command of the live ring is recognized too.
+        hookVideoIntentInterceptor(EXTENSION_CLASS, "onWatchCommand")
         hookVideoIntent(EXTENSION_CLASS, detectVideo = true, detectShorts = true)
     }
 }

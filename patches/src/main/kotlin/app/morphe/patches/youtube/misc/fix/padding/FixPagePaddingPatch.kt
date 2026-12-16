@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.misc.fix.padding
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
@@ -30,7 +31,7 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/FixPagePaddingPatch;"
 
 internal val fixPagePaddingPatch = patch(
-    description = "Fixes layout padding glitches in incognito search and watch history."
+    description = "Fixes layout padding glitches in incognito search, watch history and the subscriptions feed."
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -93,6 +94,23 @@ internal val fixPagePaddingPatch = patch(
                         """
                     )
                 }
+            }
+        }
+
+        // The top padding of a feed list can be set after the list was laid out, such as the height
+        // of the filter bar of the subscriptions feed, and then the first row stays under the padding.
+        FeedListPaddingFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val paddingInstruction = getInstruction<FiveRegisterInstruction>(index)
+
+                replaceInstruction(
+                    index,
+                    "invoke-static { v${paddingInstruction.registerC}, v${paddingInstruction.registerD}, " +
+                            "v${paddingInstruction.registerE}, v${paddingInstruction.registerF}, " +
+                            "v${paddingInstruction.registerG} }, " +
+                            "$EXTENSION_CLASS->setFeedListPadding(Landroid/view/View;IIII)V"
+                )
             }
         }
 

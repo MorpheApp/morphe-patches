@@ -32,6 +32,7 @@ import app.morphe.extension.reddit.patches.HidePeopleAlsoSearchForSectionPatch;
 import app.morphe.extension.reddit.patches.HidePostHeaderElementsPatch;
 import app.morphe.extension.reddit.patches.HideTrendingShelvesPatch;
 import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
+import app.morphe.extension.reddit.patches.HideViewedPostsPatch;
 import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
@@ -46,10 +47,12 @@ import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.FlairFiltersPreference;
+import app.morphe.extension.reddit.settings.preference.HideViewedPostsPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.RegexFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.SeenFlairsPreference;
+import app.morphe.extension.reddit.settings.preference.ViewedPostsPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
@@ -88,6 +91,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 HideCommunityHighlightsPatch.isPatchIncluded() ||
                 ContentTypeFilterPatch.isPatchIncluded() ||
                 FlairFiltersPatch.isPatchIncluded() ||
+                HideViewedPostsPatch.isPatchIncluded() ||
                 KeywordFiltersPatch.isPatchIncluded() ||
                 SubredditFiltersPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
@@ -375,6 +379,11 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.FLAIR_FILTERS_REMEMBER_SEEN
             ));
             group.addPreference(new SeenFlairsPreference(context));
+        }
+
+        if (HideViewedPostsPatch.isPatchIncluded()) {
+            group.addPreference(new HideViewedPostsPreference(context));
+            group.addPreference(new ViewedPostsPreference(context));
         }
 
         if (KeywordFiltersPatch.isPatchIncluded()) {

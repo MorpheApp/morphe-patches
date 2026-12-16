@@ -138,6 +138,23 @@ val hideStatusBarPatch = patch(
             }
         }
 
+        // The player overlays in fullscreen make room for the stable insets, which keep the height
+        // of the status bar also when it is hidden.
+        PlayerOverlaysInsetsFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.first().index
+                val register = getInstruction<TwoRegisterInstruction>(index).registerA
+
+                addInstructions(
+                    index + 1,
+                    """
+                        invoke-static { v$register }, $EXTENSION_CLASS->getPlayerOverlaysStableInsets(Landroid/graphics/Rect;)Landroid/graphics/Rect;
+                        move-result-object v$register
+                    """
+                )
+            }
+        }
+
         // Without the edge to edge top bar, the views laid out with the window insets are not told
         // when the system UI changes, and they are laid out again only if the window insets change.
         // The views are told the same as with the edge to edge top bar, by sending a value to the subject

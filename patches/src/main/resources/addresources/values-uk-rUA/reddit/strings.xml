@@ -332,7 +332,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (ярлик)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Або вставте посилання на власну стрічку</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Власна стрічка</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Ваші власні стрічки з\'являться тут після того, як ви один раз відкриєте \"Власні стрічки\" в бічному меню Reddit. Ви також можете вставити посилання на стрічку, наприклад reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Ваші власні стрічки з\'являться тут після того, як ви один раз відкриєте \"Власні стрічки\" в бічному меню Reddit. Ви також можете вставити посилання на стрічку, наприклад reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Видалити зі списку</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Чернетки</string>
   <string name="morphe_navigation_bar_shortcut_explore">Огляд</string>
@@ -358,9 +358,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Профіль</string>
   <string name="morphe_navigation_bar_tab_search">Пошук</string>
   <string name="morphe_navigation_bar_tabs_title">Редагувати панель навігації</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Перетягуйте, щоб змінити порядок. \"Головну\" не можна видалити. Якщо видалити \"Ви\", цей розділ показуватиметься як значок у верхній панелі. Зміни набудуть чинності після перезапуску Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Перетягуйте, щоб змінити порядок. \"Головну\" та \"Ви\" не можна видалити. Зміни набудуть чинності після перезапуску Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Панель вміщує до %s кнопок. Видаліть одну, щоб додати іншу.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Перетягуйте, щоб змінити порядок. \"Головну\" не можна видалити. Якщо видалити \"Ви\", цей розділ показуватиметься як значок у верхній панелі. Зміни набудуть чинності після перезапуску Reddit</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Перетягуйте, щоб змінити порядок. \"Головну\" та \"Ви\" не можна видалити. Зміни набудуть чинності після перезапуску Reddit</string>
+  <string name="morphe_navigation_bar_tabs_full">Панель вміщує до %s кнопок. Видаліть одну, щоб додати іншу</string>
   <string name="morphe_navigation_bar_tabs_removed">Видалено</string>
   <string name="morphe_subreddit_create_button_title">Кнопка \"Створити\" у спільнотах</string>
   <string name="morphe_subreddit_create_button_summary">Показує кнопку \"Створити допис\" у спільнотах, коли кнопку \"Створити\" видалено з панелі навігації</string>
@@ -409,8 +409,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_count_title">Приховати кількість голосів</string>
   <string name="morphe_hide_post_vote_count_summary">Приховує рахунок між кнопками голосування за та проти в дописах і коментарях</string>
   <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
-  <string name="morphe_disable_notification_swipe_delete_title">Вимкнути видалення сповіщень свайпом</string>
-  <string name="morphe_disable_notification_swipe_delete_summary">Запобігає випадковому видаленню під час свайпа вліво. Сповіщення все ще можна видалити через меню «Більше»</string>
+  <string name="morphe_disable_notification_swipe_delete_title">Вимкнути видалення сповіщень жестом</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Запобігає випадковому видаленню під час жесту вліво. Сповіщення все ще можна видалити через меню \"Більше\"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Вимкнути жест у деталях допису</string>
   <string name="morphe_disable_post_detail_swipe_summary">Жест убік у дописі більше не відкриває наступний або попередній допис</string>
@@ -503,7 +503,7 @@ Second \"item\" text"</string>
 
 Це не можна вимкнути в застосунку. Скасувати це можна лише очищенням даних застосунку."</string>
   <string name="morphe_nsfw_blocked_title">Контент NSFW вимкнено назавжди</string>
-  <string name="morphe_nsfw_blocked_message">Цей контент недоступний, оскільки контент NSFW вимкнено назавжди.</string>
+  <string name="morphe_nsfw_blocked_message">Цей контент недоступний, оскільки контент NSFW вимкнено назавжди</string>
   <string name="morphe_remove_nsfw_dialog_title">Видалити діалог попередження NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Автоматично підтверджує попередження про контент для дорослих під час відвідування сабреддіту</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -589,6 +589,24 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Пауза</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Приховати панель \"Відео для вас\"</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Приховати переглянуті дописи</string>
+  <string name="morphe_hide_viewed_posts_summary">Дописи, які ви переглянули, поки ця функція увімкнена, не відображатимуться наступного разу під час завантаження стрічки «Головна», «Підписки» або «Популярне». Сторінки без нових дописів зберігають один допис, щоб стрічка продовжувала завантажуватися. Список переглянутих дописів зберігається на вашому пристрої, а вибір параметра «Вимк.» очищає його</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Вимк.</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Дописи, які я відкривав</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Дописи, які я відкривав або бачив у стрічці</string>
+  <string name="morphe_viewed_posts_title">Переглянуті дописи</string>
+  <string name="morphe_viewed_posts_summary">Шукайте та відкривайте знову дописи, збережені функцією \"Приховати переглянуті дописи\"</string>
+  <string name="morphe_viewed_posts_empty">Переглянутих дописів поки немає. Увімкніть \"Приховати переглянуті дописи\" та перегляньте стрічку</string>
+  <string name="morphe_viewed_posts_search_hint">Пошук за назвою або спільнотою</string>
+  <string name="morphe_viewed_posts_no_match">Дописів не знайдено</string>
+  <string name="morphe_viewed_posts_filter_all">Усі</string>
+  <string name="morphe_viewed_posts_filter_opened">Відкрито</string>
+  <string name="morphe_viewed_posts_filter_seen">Переглянуто</string>
+  <string name="morphe_viewed_posts_just_now">Зараз</string>
+  <string name="morphe_viewed_posts_remove">Видалити</string>
+  <string name="morphe_viewed_posts_clear">Очистити все</string>
+  <string name="morphe_viewed_posts_clear_confirm">Видалити всі дописи з цього списку? Вони можуть знову зуявитися у ваших стрічках</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Навігація клавішами гучності</string>
   <string name="morphe_volume_key_navigation_summary">У стрічках клавіша зменшення гучності переводить до наступного допису, а клавіша збільшення гучності до попереднього. На сторінці допису клавіші дозволяють перемикатися між коментарями верхнього рівня та змінювати гучність під час відтворення аудіо чи відео</string>
@@ -601,7 +619,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Повернення до застосунку через деякий час більше не перезавантажує головну стрічку й не прокручує її вгору. Оновлення потягуванням вниз і далі працює</string>
   <!-- misc.chatbubbles.chatBubblesPatch -->
   <string name="morphe_chat_bubbles_title">Відкривати чати як бульбашки</string>
-  <string name="morphe_chat_bubbles_summary">Утримуйте чат у розділі Вхідні $\rightarrow$ Чати та натисніть \"Відкрити як бульбашку\", щоб він залишався у плаваючому вікні поверх інших застосунків. Під час першого використання виберіть \"Усі розмови можуть бути бульбашками\" на сторінці Android, що відкриється</string>
+  <string name="morphe_chat_bubbles_summary">Натисніть і утримуйте чат у розділі Вхідні → Чати та натисніть \"Відкрити як бульбашку\", щоб він залишався у плаваючому вікні поверх інших застосунків. Під час першого використання виберіть \"Усі розмови можуть бути бульбашками\" на сторінці Android, що відкриється</string>
   <string name="morphe_chat_bubbles_action">Відкрити як бульбашку</string>
   <string name="morphe_chat_bubbles_allow">Виберіть \"Усі розмови можуть бути бульбашками\", потім знову натисніть \"Відкрити як бульбашку\"</string>
   <string name="morphe_chat_bubbles_notifications">Увімкніть сповіщення Reddit, щоб використовувати бульбашки чату</string>
@@ -733,76 +751,76 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Оновіть стрічку, щоб застосувати зміни</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">наприклад, зробити нижню панель прозорою, вимкнути автовідтворення відео</string>
-  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу лише налаштування для зміни вигляду та роботи застосунку %s. Спробуйте щось на кшталт \"приховати рекламні дописи\" або \"зробити панель прозорою\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Відкриває редактор: перетягуйте кнопки, щоб змінити їхній порядок, натисніть \"Видалити\", щоб приховати одну, використовуйте \"Додати\", щоб повернути \"Пошук\", \"Чат\", \"Створити\" або \"Вхідні\", або додайте ярлик спільноти. Перезапустіть Reddit після збереження.</string>
-  <string name="morphe_finer_text_size_ai_hint">Відкриває повзунок розміру тексту Reddit із точнішими кроками від 85% до 200%.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу лише налаштування для зміни вигляду та роботи застосунку %s. Спробуйте щось на кшталт \"приховати рекламні дописи\" або \"зробити панель прозорою\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Відкриває редактор: перетягуйте кнопки, щоб змінити їхній порядок, натисніть \"Видалити\", щоб приховати одну, використовуйте \"Додати\", щоб повернути \"Пошук\", \"Чат\", \"Створити\" або \"Вхідні\", або додайте ярлик спільноти. Перезапустіть Reddit після збереження</string>
+  <string name="morphe_finer_text_size_ai_hint">Відкриває повзунок розміру тексту Reddit із точнішими кроками від 85% до 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Темний режим</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Налаштування &gt; Темний режим &gt; Темний режим</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Перемикає Reddit між світлим і темним режимами.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Перемикає Reddit між світлим і темним режимами</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Автоматичний темний режим</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Налаштування &gt; Темний режим &gt; Автоматичний темний режим</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Відповідає темному режиму вашого телефону або перемикається під час сходу та заходу сонця.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Відповідає темному режиму вашого телефону або перемикається під час сходу та заходу сонця</string>
   <string name="morphe_reddit_builtin_themes_title">Світла та темна теми</string>
   <string name="morphe_reddit_builtin_themes_path">Налаштування &gt; Темний режим &gt; Світла тема / Темна тема</string>
-  <string name="morphe_reddit_builtin_themes_does">Вибирає кольорову тему Reddit, наприклад Нічну або Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Вибирає кольорову тему Reddit, наприклад Нічну або Midnight (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Типовий вигляд</string>
   <string name="morphe_reddit_builtin_default_view_path">Налаштування &gt; Параметри вигляду &gt; Типовий вигляд</string>
-  <string name="morphe_reddit_builtin_default_view_does">Показує стрічки як великі картки або компактні рядки.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Показує стрічки як великі картки або компактні рядки</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Мініатюри</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Налаштування &gt; Параметри вигляду &gt; Мініатюри</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Завжди показувати, ніколи не показувати або дотримуватися налаштувань спільноти для мініатюр дописів.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Завжди показувати, ніколи не показувати або дотримуватися налаштувань спільноти для мініатюр дописів</string>
   <string name="morphe_reddit_builtin_show_mature_title">Показувати контент для дорослих</string>
   <string name="morphe_reddit_builtin_show_mature_path">Налаштування &gt; Параметри вигляду &gt; Показувати контент для дорослих</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Показує або приховує дописи для дорослих (NSFW). Потрібно підтвердити, що вам виповнилося 18 років.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Показує або приховує дописи для дорослих (NSFW). Потрібно підтвердити, що вам виповнилося 18 років</string>
   <string name="morphe_reddit_builtin_blur_mature_title">Розмивати медіаконтент для дорослих</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Налаштування &gt; Параметри вигляду &gt; Розмивати медіаконтент для дорослих, доки ви не натиснете для перегляду</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">Розмиває зображення та відео для дорослих, доки ви на них не натиснете.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Розмиває зображення та відео для дорослих, доки ви на них не натиснете</string>
   <string name="morphe_reddit_builtin_low_data_title">Режим економії даних</string>
   <string name="morphe_reddit_builtin_low_data_path">Налаштування &gt; Використання даних &gt; Режим економії даних</string>
-  <string name="morphe_reddit_builtin_low_data_does">Використовує менше даних для відео, зображень та анімацій.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Використовує менше даних для відео, зображень та анімацій</string>
   <string name="morphe_reddit_builtin_text_size_title">Збільшити розмір тексту</string>
   <string name="morphe_reddit_builtin_text_size_path">Налаштування &gt; Спеціальні можливості &gt; Збільшити розмір тексту</string>
-  <string name="morphe_reddit_builtin_text_size_does">Збільшує або зменшує текст у Reddit.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Збільшує або зменшує текст у Reddit</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Автоматичне відтворення попереднього перегляду відео</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Налаштування &gt; Спеціальні можливості &gt; Медіа та анімація &gt; Автоматичне відтворення попереднього перегляду відео</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Відтворює відео автоматично завжди, лише через Wi-Fi або ніколи.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Відтворює відео автоматично завжди, лише через Wi-Fi або ніколи</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Автоматичне відтворення анімованих зображень</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Налаштування &gt; Спеціальні можливості &gt; Медіа та анімація &gt; Автоматичне відтворення анімованих зображень</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Автоматично відтворює GIF-файли.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Автоматично відтворює GIF-файли</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Зменшити рух</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Налаштування &gt; Спеціальні можливості &gt; Медіа та анімація &gt; Зменшити рух</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Вимикає другорядні анімації та переходи екрана.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Вимикає другорядні анімації та переходи екрана</string>
   <string name="morphe_reddit_builtin_language_title">Мова та переклад</string>
   <string name="morphe_reddit_builtin_language_path">Налаштування &gt; Налаштування мови &gt; Мова та переклад</string>
-  <string name="morphe_reddit_builtin_language_does">Встановлює мову застосунку, мови, якими ви користуєтеся, та переклади.</string>
+  <string name="morphe_reddit_builtin_language_does">Встановлює мову застосунку, мови, якими ви користуєтеся, та переклади</string>
   <string name="morphe_reddit_builtin_open_links_title">Відкрити посилання</string>
   <string name="morphe_reddit_builtin_open_links_path">Налаштування &gt; Додатково &gt; Відкрити посилання</string>
-  <string name="morphe_reddit_builtin_open_links_does">Відкриває вебпосилання всередині Reddit або у вашому типовому браузері.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Відкриває вебпосилання всередині Reddit або у вашому типовому браузері</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Сортування коментарів за замовчуванням</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Налаштування &gt; Додатково &gt; Сортування коментарів за замовчуванням</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">Сортує коментарі за замовчуванням за параметрами: Найкращі, Топові, Нові, Старі та іншими.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Типово сортує коментарі за найкращими, топовими, новими, старими та іншими</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Кнопка переходу до коментарів</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Налаштування &gt; Додатково &gt; Кнопка переходу до коментарів</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Показує кнопку, яка переходить до наступного коментаря верхнього рівня.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Показує кнопку, яка переходить до наступного коментаря верхнього рівня</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Підсвічування ключових слів у коментарях</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Налаштування &gt; Додатково &gt; Підсвічування ключових слів у коментарях</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Підсвічує ключові слова в коментарях, на які можна натиснути для пошуку.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Підсвічує ключові слова в коментарях, на які можна натиснути для пошуку</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Атрибуція збережених зображень</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Налаштування &gt; Додатково &gt; Атрибуція збережених зображень</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Додає посилання на Reddit до зображень, які ви зберігаєте або надсилаєте.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Додає посилання на Reddit до зображень, які ви зберігаєте або надсилаєте</string>
   <string name="morphe_reddit_builtin_notifications_title">Сповіщення</string>
   <string name="morphe_reddit_builtin_notifications_path">Налаштування &gt; Налаштування облікового запису &gt; Керування сповіщеннями</string>
-  <string name="morphe_reddit_builtin_notifications_does">Визначає, які повідомлення та дії надсилатимуть вам push-сповіщення або сповіщення в папку \"Вхідні\".</string>
+  <string name="morphe_reddit_builtin_notifications_does">Визначає, які повідомлення та дії надсилатимуть вам push-сповіщення або сповіщення у теку \"Вхідні\"</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Дозволи чату</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Налаштування &gt; Налаштування облікового запису &gt; Дозволи чату</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Керує тим, хто може надсилати вам повідомлення в чаті та запити на чат.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Керує тим, хто може надсилати вам повідомлення в чаті та запити на чат</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Приглушені спільноти</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Налаштування &gt; Налаштування облікового запису &gt; Керування приглушеними спільнотами</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Список спільнот, які ви приглушили, щоб вони не показувалися у ваших стрічках.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Список спільнот, які ви приглушили, щоб вони не показувалися у ваших стрічках</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Заблоковані облікові записи</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Налаштування &gt; Налаштування облікового запису &gt; Керування заблокованими обліковими записами</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Виводить список і дозволяє розблокувати облікові записи, які ви заблокували.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Виводить список і дозволяє розблокувати облікові записи, які ви заблокували</string>
   <string name="morphe_reddit_builtin_account_title">Налаштування облікового запису</string>
   <string name="morphe_reddit_builtin_account_path">Налаштування &gt; Налаштування облікового запису</string>
-  <string name="morphe_reddit_builtin_account_does">Електронна пошта, пароль, підключені облікові записи та місцезнаходження.</string>
+  <string name="morphe_reddit_builtin_account_does">Електронна пошта, пароль, підключені облікові записи та місцезнаходження</string>
 </resources>

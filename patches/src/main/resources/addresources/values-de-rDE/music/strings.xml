@@ -609,14 +609,14 @@ Damit dies auch bei der Wiedergabe im Hintergrund funktioniert, setzen Sie die A
   <string name="morphe_music_soundproof_sheet_ai_votes">%s KI</string>
   <string name="morphe_music_soundproof_sheet_no_votes_title">Noch keine Stimmen für diesen Künstler</string>
   <string name="morphe_music_soundproof_sheet_unavailable_title">SoundProof-Datenbank ist noch nicht verfügbar</string>
-  <string name="morphe_music_soundproof_sheet_unavailable_summary">Sie wird im Hintergrund heruntergeladen. Es wird kein Titel übersprungen, bis sie verfügbar ist.</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_summary">Es wird im Hintergrund heruntergeladen. Kein Titel wird übersprungen, bis er verfügbar ist</string>
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_sheet_source">Community-Stimmen aus der SoundProof-Datenbank</string>
   <string name="morphe_music_soundproof_sheet_vote_human">Mensch</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">KI</string>
   <string name="morphe_music_soundproof_sheet_never_skip_artist">Diesen Künstler niemals überspringen</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">Abstimmung ist geschlossen: Ein SoundProof-Moderator hat diesen Künstler geprüft</string>
-  <string name="morphe_music_soundproof_sheet_live_failed">SoundProof konnte nicht erreicht werden. Die Stimmen stammen aus der täglichen Datenbank, und eine Abstimmung ist nicht verfügbar.</string>
+  <string name="morphe_music_soundproof_sheet_live_failed">SoundProof konnte nicht erreicht werden. Die Stimmen stammen aus der täglichen Datenbank und die Abstimmung ist nicht verfügbar</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof-Abstimmung fehlgeschlagen</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"Künstlerdaten stammen von SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) und werden einmal täglich heruntergeladen. Wenn du dies überspringst, werden keine Informationen über das gespielte Lied gesendet. Das Öffnen des SoundProof-Blatts sendet den aktuellen Künstlernamen an den SoundProof-Server, um aktuelle Stimmen anzuzeigen und abzustimmen. Der Server unterscheidet Wähler anhand der IP-Adresse, sodass deine Stimme in einem anderen Netzwerk anders angezeigt werden kann.
@@ -645,12 +645,12 @@ Die Datenbank ist unter der ODC Open Database License (ODbL) lizenziert. Einträ
   <string name="morphe_music_fullscreen_animated_player_summary">Zeigt alle animierten Cover als Player-Hintergrund an und blendet die Player-Steuerung nach 5 Sekunden oder beim Tippen auf das Cover aus</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Statusleiste im Vollbild-Player ausblenden</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Blendet die Statusleiste aus, während die Player-Steuerung ausgeblendet ist</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Zeigt das Loop-Canvas-Video als Hintergrund des Players an. Verwendet Ihren Spotify-Token, genau wie die Spotify-Songtexte.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music Artwork&lt;/b&gt;&lt;br&gt;Zeigt das animierte Album-Artwork über dem Artwork des Players an.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music Video-Shots&lt;/b&gt;&lt;br&gt;Zeigt den Loop-Video-Shot als Hintergrund des Players an. Es ist kein Konto erforderlich, aber Yandex Music ist nicht in allen Ländern verfügbar.&lt;br&gt;&lt;br&gt;&lt;b&gt;Bevorzugtes Artwork&lt;/b&gt;&lt;br&gt;Wenn mehr als eines aktiviert ist, wird das bevorzugte Artwork verwendet, sofern der Song dieses besitzt. Animiertes Artwork wird nicht angezeigt, während der Player ein Video zeigt.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vollbild-Player&lt;/b&gt;&lt;br&gt;Zeigt das animierte Artwork aller Quellen als Hintergrund des Players an. Die Player-Steuerungen werden nach 5 Sekunden oder beim Tippen auf das Artwork ausgeblendet, und eine Leiste zeigt den Song, die Live-Songtexte und den Fortschritt an. Tippen Sie, um die Steuerungen erneut anzuzeigen, oder tippen Sie auf die Songtexte, um diese zu öffnen.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass-Aktionsschaltflächen&lt;/b&gt;&lt;br&gt;Zeichnet die Aktionsschaltflächen des Players, wie Like und Teilen, als Glaskapseln. Funktioniert mit oder ohne animiertes Artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Haftungsausschluss&lt;/b&gt;&lt;br&gt;Spotify Canvas verwendet eine inoffizielle Spotify-API mit Ihrem Spotify-Konto. Nutzen Sie dies mit Vorsicht.</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Zeigt das Loop-Canvas-Video als Hintergrund des Players an. Verwendet Ihren Spotify-Token, genau wie die Spotify-Songtexte.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music Artwork&lt;/b&gt;&lt;br&gt;Zeigt das animierte Album-Artwork über dem Player-Artwork an.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music Video Shots&lt;/b&gt;&lt;br&gt;Zeigt den Loop-Video-Shot als Hintergrund des Players an. Ein Konto ist nicht erforderlich, aber Yandex Music ist nicht in allen Ländern verfügbar.&lt;br&gt;&lt;br&gt;&lt;b&gt;Bevorzugtes Artwork&lt;/b&gt;&lt;br&gt;Wenn mehr als eines aktiviert ist, wird das bevorzugte Artwork verwendet, sofern der Song es besitzt. Animiertes Artwork wird nicht angezeigt, während der Player ein Video zeigt.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vollbild-Player&lt;/b&gt;&lt;br&gt;Zeigt das animierte Artwork aller Quellen als Hintergrund des Players an. Die Player-Steuerungen werden nach 5 Sekunden oder beim Tippen auf das Artwork ausgeblendet, und eine Leiste zeigt den Song, die Live-Songtexte und den Fortschritt an. Tippen Sie, um die Steuerungen erneut anzuzeigen, oder tippen Sie auf die Songtexte, um diese zu öffnen.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass-Aktionsschaltflächen&lt;/b&gt;&lt;br&gt;Zeigt die Aktionsschaltflächen des Players, wie Like und Teilen, als Glaskapseln an. Funktioniert mit oder ohne animiertes Artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Haftungsausschluss&lt;/b&gt;&lt;br&gt;Spotify Canvas verwendet eine inoffizielle Spotify-API mit Ihrem Spotify-Konto. Verwenden Sie diese mit Vorsicht</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music Player</string>
   <string name="morphe_music_apple_music_player_summary">Zeigt das Song-Artwork oben im Player von Rand zu Rand an, wobei es in den Hintergrund übergeht. Musikvideos werden nicht verändert</string>
   <!-- layout.lyrics.lyricsPatch -->
-  <string name="morphe_music_lyrics_device_unavailable">Songtexte sind für diese Gerätedatei nicht verfügbar.</string>
+  <string name="morphe_music_lyrics_device_unavailable">Songtexte sind für diese Gerätedatei nicht verfügbar</string>
   <string name="morphe_music_lyrics_enabled_title">Texte von Drittanbietern verwenden</string>
   <string name="morphe_music_lyrics_enabled_summary">Zeigt Liedtexte von einem Drittanbieter, greift aber auf die integrierten Liedtexte zurück, wenn keine gefunden werden.</string>
   <string name="morphe_music_lyrics_keep_screen_on_title">Bildschirm beim Anzeigen von Liedtexten eingeschaltet lassen</string>
@@ -807,7 +807,7 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_show_copy_button_title">Schaltfläche zum Kopieren anzeigen</string>
   <string name="morphe_music_lyrics_show_copy_button_summary">Tippe, um den angezeigten Songtext zu kopieren; tippe und halte, um die Rohquelle und die TTML-Datei zu speichern</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Gedrückt halten zum Auswählen von Songtexten</string>
-  <string name="morphe_music_lyrics_long_press_share_mode_summary">Halte eine Textzeile gedrückt, um 1–5 Zeilen zum Teilen auszuwählen, anstatt das Wort oder die Zeile zu kopieren</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_summary">Halten Sie eine Songtextzeile gedrückt, um 1-5 Zeilen zum Teilen auszuwählen, anstatt das Wort oder die Zeile zu kopieren</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Übersetzen-Schaltfläche anzeigen</string>
   <string name="morphe_music_lyrics_show_translate_button_summary">Tippe zum Umschalten der Übersetzung; lange drücken für nur die Übersetzung. Verwendet die aktivierten Übersetzungsanbieter in der aufgelisteten Reihenfolge</string>
   <string name="morphe_music_lyrics_show_romanize_button_title">Romanisieren oder Transkribieren-Schaltfläche anzeigen</string>
@@ -829,8 +829,8 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Download fehlgeschlagen - schalte dies aus und wieder ein, um es erneut zu versuchen</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">Japanisch</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">Chinesisch</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — schneller morphologischer Analysator &amp; Ruby</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB) — vollständiges japanisches Wortwörterbuch</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB), schneller morphologischer Analysator &amp; Ruby</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB), vollständiges japanisches Wortwörterbuch</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Priorität &amp; Fallback-Reihenfolge</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji-Priorität (SudachiDict-Fallback)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict-Priorität (Kuromoji-Fallback)</string>
@@ -840,7 +840,7 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_custom_font_title">Benutzerdefinierte Songtext-Schriftart</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Standard-Systemschriftart (tippen, um eine .ttf- oder .otf-Schriftdatei hochzuladen)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktive Schriftart: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Laden Sie eine .ttf- oder .otf-Schriftdatei (z. B. SF Pro Bold, Inter Bold oder Inter ExtraBold) aus Ihrem Gerätespeicher hoch, um sie in der Songtext-Ansicht zu verwenden.</string>
+  <string name="morphe_music_lyrics_custom_font_dialog_message">Laden Sie eine .ttf- oder .otf-Schriftdatei (z. B. SF Pro Bold, Inter Bold oder Inter ExtraBold) aus Ihrem Gerätespeicher hoch, um sie in der Songtextansicht zu verwenden</string>
   <string name="morphe_music_lyrics_custom_font_choose">Schriftart hochladen</string>
   <string name="morphe_music_lyrics_custom_font_reset">Auf Standard zurücksetzen</string>
   <string name="morphe_music_lyrics_custom_font_applied">Benutzerdefinierte Songtext-Schriftart angewendet: %s</string>
@@ -848,7 +848,7 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_custom_font_invalid">Ungültige oder nicht unterstützte Schriftartdatei (.ttf oder .otf erforderlich)</string>
   <string name="morphe_music_lyrics_share_preview_title">Songtext teilen</string>
   <string name="morphe_music_lyrics_share_button">Teilen</string>
-  <string name="morphe_music_lyrics_share_select_hint">1–5 Zeilen antippen</string>
+  <string name="morphe_music_lyrics_share_select_hint">Tippen Sie 1-5 Zeilen an</string>
   <string name="morphe_music_lyrics_share_max_lines">Maximal 5 Zeilen</string>
   <string name="morphe_music_lyrics_share_failed">Songtext-Share-Card konnte nicht erstellt werden</string>
   <string name="morphe_music_lyrics_share_bg_blur">Weichzeichner</string>
@@ -879,7 +879,7 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_share_layer_weekday">Wochentag</string>
   <string name="morphe_music_lyrics_share_guess">Raten</string>
   <string name="morphe_music_lyrics_share_guess_prompt">Rate das Lied?</string>
-  <string name="morphe_music_lyrics_share_guess_caption">Rate das Lied! Die Frage findest du hier.</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Rate den Song! Die Frage steht hier</string>
   <string name="morphe_music_lyrics_share_mode_lyrics">Songtexte</string>
   <string name="morphe_music_lyrics_share_mode_story">Story</string>
   <string name="morphe_music_lyrics_share_mode_word_cloud">Wortwolke</string>
@@ -1046,8 +1046,8 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_mini_track_format_menu_summary">Vorlage für die Künstlerzeile und Timing der Animation</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Minimale Bildschirmzeit (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maximale Bildschirmzeit (ms)</string>
-  <string name="morphe_music_lyrics_mini_artist_timing_explanation">Nur für mehrzeilige Animationen. Behalte jeden Frame für mindestens die Mindestzeit bei. Beim Maximum rückt die Künstlerzeile weiter, selbst wenn der Songtext gleich bleibt.</string>
-  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Das Minimum muss 0 oder größer sein. Das Maximum muss größer als 0 und mindestens so groß wie das Minimum sein.</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_explanation">Nur für mehrzeilige Animationen. Behalten Sie jeden Frame für mindestens die Mindestzeit bei. Bei der maximalen Zeit wird die Künstlerzeile aktualisiert, auch wenn der Songtext gleich bleibt</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum muss 0 oder größer sein. Maximum muss größer als 0 und mindestens so groß wie das Minimum sein</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Zeilenlängenbeschränkungen</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Zeilenlimits für Songtexte und Künstler für den Miniplayer und die MediaSession sowie die Gewichtung von Zeichen in voller Breite</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limit für Songtextzeile
@@ -1063,7 +1063,7 @@ Teilt das ausgefüllte Track-Format in zyklische Frames auf. 0 deaktiviert die A
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Verschiebt den Zeitpunkt, zu dem die nächste Zeile im Miniplayer und in der MediaSession angezeigt wird. Verwende einen negativen Wert, wenn Zeilen zu spät erscheinen, zum Beispiel auf dem Sperrbildschirm</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filter</string>
   <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM-Ähnlichkeitsfilter verwenden</string>
-  <string name="morphe_music_lyrics_embedding_filter_summary">Entfernt außerdem Zeilen und Titeldekorationen, die mit den von Ihnen gespeicherten Filtern übereinstimmen, unter Verwendung des heruntergeladenen On-Device-Embedding-Modells. Eigennamen und Stoppwörter schützen den Text. Erfordert das KI-Suchmodell; kann nicht aktiviert werden, bis es heruntergeladen wurde.</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Entfernt außerdem Zeilen und Titeldekorationen, die mit den gespeicherten Filtern übereinstimmen, unter Verwendung des heruntergeladenen On-Device-Embedding-Modells. Eigennamen und Stoppwörter schützen den Text. Erfordert das KI-Suchmodell; kann nicht aktiviert werden, bis dieses heruntergeladen wurde</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metadaten-RegEx</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regulärer Ausdruck, der auf Titel, Interpreten und Alben angewendet wird, bevor Songtexte gesucht werden und beim Bewerten, ob zwei Titel übereinstimmen. Leer lassen, um beides zu deaktivieren. Die Standardeinstellung entfernt häufiges Beiwerk wie \"Official Video\", \"Remaster\", \"【插曲】\" und \"- Topic\".</string>
   <string name="morphe_music_lyrics_text_filter_title">RegEx für Songtextfilter</string>
@@ -1174,7 +1174,7 @@ Songtexte stammen von Drittanbieterdiensten, die keine Verbindung zu Morphe habe
   <string name="morphe_music_lyrics_ai_config_fetching_models">Modelle werden abgerufen…</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models">Modelle abrufen</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models_success">Modell auswählen</string>
-  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Modelle konnten nicht abgerufen werden. Überprüfe den API-Schlüssel oder die Verbindung.</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Modelle konnten nicht abgerufen werden. Überprüfe den API-Schlüssel oder die Verbindung</string>
   <string name="morphe_music_lyrics_ai_config_search_models_hint">Modelle suchen</string>
   <string name="morphe_music_lyrics_ai_config_prompt_label">Prompt</string>
   <string name="morphe_music_lyrics_ai_config_ruby_prompt_label">Ruby-Prompt (Kana)</string>
@@ -1185,8 +1185,8 @@ Songtexte stammen von Drittanbieterdiensten, die keine Verbindung zu Morphe habe
   <string name="morphe_music_lyrics_ai_config_api_token_label">API-Schlüssel (optional)</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_label">Zusätzlicher Request-Body (optionales JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Zusätzliche Anforderungs-Header (optionales JSON)</string>
-  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Namen und Werte in Anführungszeichen setzen, z. B. {\"api-key\": \"abc\"}. Ein Wert ohne Anführungszeichen, der / : oder eine Zahl enthält, wird abgelehnt. Ein leerer Wert entfernt einen Header.</string>
-  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Namen und Werte in Anführungszeichen setzen, z. B. {\"temperature\": 0.3}. Ein Wert ohne Anführungszeichen, der / oder : enthält, wird abgelehnt. Modell und Nachrichten können hier nicht eingestellt werden.</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Namen und Werte in Anführungszeichen setzen, z. B. {\"api-key\": \"abc\"}. Ein Wert ohne Anführungszeichen, der / : oder eine Zahl enthält, wird abgelehnt. Ein leerer Wert entfernt einen Header</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Namen und Werte in Anführungszeichen setzen, z. B. {\"temperature\": 0.3}. Ein Wert ohne Anführungszeichen, der / oder : enthält, wird abgelehnt. Modell und Nachrichten können hier nicht eingestellt werden</string>
   <string name="morphe_music_lyrics_ai_config_protocol_label">Protokoll</string>
   <string name="morphe_music_lyrics_ai_config_protocol_title">Protokoll auswählen</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Reasoning-Aufwand</string>
@@ -1213,7 +1213,7 @@ Songtexte stammen von Drittanbieterdiensten, die keine Verbindung zu Morphe habe
   <string name="morphe_crossfade_duration_600ms">600 Millisekunden</string>
   <string name="morphe_crossfade_duration_800ms">800 Millisekunden</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Überblenden während des Castens</string>
-  <string name="morphe_music_crossfade_cast_disclaimer_message">Überblenden wird während des Castens nicht unterstützt. Du kannst weiterhin casten, und die Songs werden ohne Überblendung wechseln, bis du das Casten beendest.</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade wird während des Castens nicht unterstützt. Sie können weiterhin casten, und die Songs wechseln ohne Crossfade, bis Sie das Casten beenden</string>
   <string name="morphe_music_crossfade_on_seek_title">Überblenden beim Suchen</string>
   <string name="morphe_music_crossfade_on_seek_summary">Blendet beim Suchen in die neue Position über, anstatt zu springen</string>
   <string name="morphe_music_crossfade_pause_fade_title">Ausblenden beim Pausieren</string>
@@ -1226,9 +1226,9 @@ Songtexte stammen von Drittanbieterdiensten, die keine Verbindung zu Morphe habe
 
 Das Aktivieren von Crossfade ändert diese Einstellungen für Sie. Die App startet neu, wenn Sie die Einstellungen verlassen."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Einschalten</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Der externe PoToken-Anbieter (PotHelper) wird nicht verwendet, während \"Videostreams vortäuschen\" aktiviert ist.</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Der externe PoToken-Provider (PotHelper) wird nicht verwendet, wenn \"Videostreams vortäuschen\" aktiviert ist</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Nahtlose Wiedergabe einrichten</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Für das Überblenden wird der Patch \"Videostreams vortäuschen\" benötigt. Patche die App erneut und schließe diesen ein.</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade benötigt den Patch \"Videostreams vortäuschen\". Patchen Sie die App erneut inklusive dieses Patches</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Synchronisierte Wörter fließend animieren</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Hebt jedes Wort beim Singen mit einem sanften Wischer, Leuchten und leichtem Anheben hervor. Zum Energiesparen oder für eine scharfe Darstellung auf langsameren Geräten ausschalten</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1265,10 +1265,10 @@ Das Aktivieren von Crossfade ändert diese Einstellungen für Sie. Die App start
   <string name="morphe_music_smart_loudness_gain_warning">Ein Boost über +3 dB kann zu Verzerrungen führen. Der aktuelle maximale Boost beträgt +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Verzerrungen automatisch reduzieren</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Begrenzt den Boost auf +2 dB. Ein höherer Boost ohne diese Option muss bestätigt werden</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Leise Titel um bis zu +%s dB verstärken? Laute Passagen werden komprimiert und Crossfade begrenzt überlappende Titel, aber das Audio kann dennoch clippen und verzerren.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Leise Titel um bis zu +%s dB verstärken? Laute Passagen werden komprimiert und Crossfade begrenzt überlappende Titel, aber das Audio kann dennoch clippen und verzerren</string>
   <string name="morphe_music_smart_loudness_song_boost">Lautstärkeboost für Songs</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Erhöht die Signalamplitude um bis zu das Doppelte (+6 dB). Ein höherer Verstärkungsfaktor kann zu Clipping führen, insbesondere bei lauten Tracks.</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Alle Songs um %s%% verstärken? Ein höherer Verstärkungsfaktor kann zu Clipping und Verzerrungen führen. Hohe Lautstärken können Ihr Gehör, Ihre Lautsprecher und Ihre Kopfhörer schädigen.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Fordert bis zu die doppelte Signalamplitude (+6 dB) an. Höherer Gain kann zu Clipping führen, insbesondere bei lauten Titeln</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Alle Songs um %s%% verstärken? Höherer Gain kann zu Clipping und Verzerrungen führen. Hohe Lautstärke kann Ihr Gehör, Ihre Lautsprecher und Kopfhörer schädigen</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Smart-Downloads</string>
   <string name="morphe_music_smart_downloads_screen_summary">Lade Songs, die du oft abspielst, automatisch herunter</string>
@@ -1405,63 +1405,63 @@ Speicher
   <string name="morphe_music_smart_downloads_protect_title">Songs schützen</string>
   <string name="morphe_music_smart_downloads_done">Fertig</string>
   <string name="morphe_music_smart_downloads_confirm_clear_title">Alle Songs entfernen?</string>
-  <string name="morphe_music_smart_downloads_confirm_clear_msg">Angeheftete und geschützte Songs bleiben erhalten.</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Angeheftete und geschützte Songs bleiben erhalten</string>
   <string name="morphe_music_smart_downloads_clear_btn">Entfernen</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Songs entfernt</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">z. B. Upgrade-Button ausblenden, Songtexte anzeigen, gesponserte Segmente überspringen</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ich finde nur Einstellungen zum Anpassen und Modden der YouTube Music App. Versuche es mit etwas wie \"Upgrade-Button ausblenden\" oder \"Songtexte anzeigen\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ich finde nur Einstellungen zum Anpassen und Modden der YouTube Music App. Versuchen Sie es mit etwas wie \"Upgrade-Button ausblenden\" oder \"Songtexte anzeigen\"</string>
   <string name="morphe_music_builtin_restricted_mode_title">Eingeschränkter Modus</string>
   <string name="morphe_music_builtin_restricted_mode_path">Einstellungen &gt; Allgemein &gt; Eingeschränkter Modus</string>
-  <string name="morphe_music_builtin_restricted_mode_does">Blendet Songs und Videos aus, die nicht jugendfrei sein könnten.</string>
+  <string name="morphe_music_builtin_restricted_mode_does">Blendet Songs und Videos aus, die für Erwachsene bestimmt sein könnten</string>
   <string name="morphe_music_builtin_captions_title">Untertitel</string>
   <string name="morphe_music_builtin_captions_path">Einstellungen &gt; Allgemein &gt; Untertitel</string>
-  <string name="morphe_music_builtin_captions_does">Legt die Untertitel-Einstellungen fest.</string>
+  <string name="morphe_music_builtin_captions_does">Legt Untertitel-Einstellungen fest</string>
   <string name="morphe_music_builtin_equalizer_title">Equalizer</string>
   <string name="morphe_music_builtin_equalizer_path">Einstellungen &gt; Wiedergabe &gt; Equalizer</string>
-  <string name="morphe_music_builtin_equalizer_does">Passt den Klang an, z. B. Bass und Höhen.</string>
+  <string name="morphe_music_builtin_equalizer_does">Passt den Sound an, z. B. Bass und Höhen</string>
   <string name="morphe_music_builtin_autoplay_title">Autoplay</string>
   <string name="morphe_music_builtin_autoplay_path">Einstellungen &gt; Wiedergabe &gt; Autoplay</string>
-  <string name="morphe_music_builtin_autoplay_does">Fügt ähnliche Songs hinzu, wenn deine Warteschlange endet.</string>
+  <string name="morphe_music_builtin_autoplay_does">Fügt ähnliche Songs hinzu, wenn deine Warteschlange endet</string>
   <string name="morphe_music_builtin_external_devices_title">Externen Geräten erlauben, die Wiedergabe zu starten</string>
   <string name="morphe_music_builtin_external_devices_path">Einstellungen &gt; Wiedergabe &gt; Externen Geräten erlauben, die Wiedergabe zu starten</string>
-  <string name="morphe_music_builtin_external_devices_does">Ermöglicht es, dass Auto-Bluetooth oder Headsets Musik starten.</string>
+  <string name="morphe_music_builtin_external_devices_does">Ermöglicht es, Musik über Auto-Bluetooth oder Headsets zu starten</string>
   <string name="morphe_music_builtin_double_tap_seek_title">Doppeltippen zum Springen</string>
   <string name="morphe_music_builtin_double_tap_seek_path">Einstellungen &gt; Wiedergabe &gt; Doppeltippen zum Springen</string>
-  <string name="morphe_music_builtin_double_tap_seek_does">Legt fest, wie viele Sekunden ein Doppeltipp überspringt.</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Legt fest, wie viele Sekunden bei einem Doppeltipp übersprungen werden</string>
   <string name="morphe_music_builtin_audio_quality_mobile_title">Audioqualität im Mobilfunknetz</string>
   <string name="morphe_music_builtin_audio_quality_mobile_path">Einstellungen &gt; Datensparen &gt; Audioqualität im Mobilfunknetz</string>
-  <string name="morphe_music_builtin_audio_quality_mobile_does">Legt die Streaming-Qualität bei mobilen Daten fest.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Legt die Streaming-Qualität bei mobilen Daten fest</string>
   <string name="morphe_music_builtin_audio_quality_wifi_title">Audioqualität über WLAN</string>
   <string name="morphe_music_builtin_audio_quality_wifi_path">Einstellungen &gt; Datensparen &gt; Audioqualität über WLAN</string>
-  <string name="morphe_music_builtin_audio_quality_wifi_does">Legt die Streaming-Qualität über WLAN fest.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Legt die Streaming-Qualität bei WLAN fest</string>
   <string name="morphe_music_builtin_limit_mobile_data_title">Mobile Datennutzung begrenzen</string>
   <string name="morphe_music_builtin_limit_mobile_data_path">Einstellungen &gt; Datensparen &gt; Mobile Datennutzung begrenzen</string>
-  <string name="morphe_music_builtin_limit_mobile_data_does">Streamt HD-Videos nur über WLAN.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Streamt HD-Videos nur über WLAN</string>
   <string name="morphe_music_builtin_no_music_videos_title">Keine Musikvideos abspielen</string>
   <string name="morphe_music_builtin_no_music_videos_path">Einstellungen &gt; Datensparen &gt; Keine Musikvideos abspielen</string>
-  <string name="morphe_music_builtin_no_music_videos_does">Spielt anstelle von Musikvideos nur die Audioversionen ab.</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Spielt nur Audio-Versionen anstelle von Musikvideos ab</string>
   <string name="morphe_music_builtin_no_podcast_videos_title">Keine Podcast-Videos abspielen</string>
   <string name="morphe_music_builtin_no_podcast_videos_path">Einstellungen &gt; Datensparen &gt; Keine Podcast-Videos abspielen</string>
-  <string name="morphe_music_builtin_no_podcast_videos_does">Spielt Podcast-Episoden nur als Audio ab.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Spielt Podcast-Episoden nur als Audio ab</string>
   <string name="morphe_music_builtin_device_files_title">Gerätedateien anzeigen</string>
   <string name="morphe_music_builtin_device_files_path">Einstellungen &gt; Downloads &amp; Speicher &gt; Gerätedateien anzeigen</string>
-  <string name="morphe_music_builtin_device_files_does">Zeigt die auf Ihrem Telefon gespeicherten Audiodateien an.</string>
+  <string name="morphe_music_builtin_device_files_does">Zeigt auf Ihrem Telefon gespeicherte Audiodateien an</string>
   <string name="morphe_music_builtin_download_wifi_title">Nur über WLAN herunterladen</string>
   <string name="morphe_music_builtin_download_wifi_path">Einstellungen &gt; Downloads &amp; Speicher &gt; Nur über WLAN herunterladen</string>
-  <string name="morphe_music_builtin_download_wifi_does">Downloads nur über WLAN.</string>
+  <string name="morphe_music_builtin_download_wifi_does">Downloads nur über WLAN</string>
   <string name="morphe_music_builtin_download_quality_title">Download-Qualität</string>
   <string name="morphe_music_builtin_download_quality_path">Einstellungen &gt; Downloads &amp; Speicher &gt; Audioqualität / Videoqualität</string>
-  <string name="morphe_music_builtin_download_quality_does">Legt die Qualität der Downloads fest.</string>
+  <string name="morphe_music_builtin_download_quality_does">Legt die Qualität der Downloads fest</string>
   <string name="morphe_music_builtin_smart_downloads_title">Smart-Downloads</string>
   <string name="morphe_music_builtin_smart_downloads_path">Einstellungen &gt; Downloads &amp; Speicher &gt; Smart-Downloads</string>
-  <string name="morphe_music_builtin_smart_downloads_does">Lädt kürzlich gespielte Songs automatisch herunter.</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Lädt kürzlich gespielte Songs automatisch herunter</string>
   <string name="morphe_music_builtin_notifications_title">Benachrichtigungen</string>
   <string name="morphe_music_builtin_notifications_path">Einstellungen &gt; Benachrichtigungen</string>
-  <string name="morphe_music_builtin_notifications_does">Legt fest, welche Benachrichtigungen YouTube Music an Sie sendet.</string>
+  <string name="morphe_music_builtin_notifications_does">Wählt aus, welche Benachrichtigungen YouTube Music Ihnen sendet</string>
   <string name="morphe_music_builtin_history_title">Wiedergabe- und Suchverlauf</string>
   <string name="morphe_music_builtin_history_path">Einstellungen &gt; Datenschutz &amp; Daten &gt; Wiedergabeverlauf pausieren / Suchverlauf pausieren</string>
-  <string name="morphe_music_builtin_history_does">Pausiert Ihren Wiedergabe- oder Suchverlauf.</string>
+  <string name="morphe_music_builtin_history_does">Pausiert Ihren Wiedergabe- oder Suchverlauf</string>
   <!-- interaction.askmusic.askMusicPatch -->
   <string name="morphe_music_ask_music_screen_title">Music Studio fragen</string>
   <string name="morphe_music_ask_music_screen_summary">Chatte mit einer KI, die Songs findet, Playlists erstellt und Songtexte erklärt</string>
@@ -1535,7 +1535,7 @@ Speicher
   <string name="morphe_music_ask_music_error">Antwort konnte nicht abgerufen werden: %s</string>
   <string name="morphe_music_ask_music_retry">Wiederholen</string>
   <string name="morphe_music_ask_music_questions">Schnelle Hinweise</string>
-  <string name="morphe_music_ask_music_questions_hint">Wenn Sie sich nicht an diese erinnern, geben Sie unten ein, woran Sie sich erinnern.</string>
+  <string name="morphe_music_ask_music_questions_hint">Wenn Sie sich nicht an diese erinnern, geben Sie unten ein, woran Sie sich erinnern</string>
   <string name="morphe_music_ask_music_questions_submit">Hinweise absenden</string>
   <string name="morphe_music_ask_music_questions_submitted">Abgesendet</string>
   <string name="morphe_music_ask_music_questions_none">Wählen Sie eine Option oder tippen Sie auf \"Ich erinnere mich nicht\"</string>

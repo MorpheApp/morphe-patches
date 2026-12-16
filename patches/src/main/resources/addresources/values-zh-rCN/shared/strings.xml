@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">将所有设置标记为已读</string>
   <string name="morphe_settings_new_indicator_clear_summary">移除所有新设置和选项旁的小圆点</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">将所有设置标记为已读吗？</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">所有新设置和选项的小圆点将被移除。未来更新中添加的设置仍会突出显示。</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">所有新设置和选项中的小圆点将被移除。未来更新中添加的设置仍会高亮显示</string>
   <string name="morphe_show_menu_icons_title">显示Morphe设置图标</string>
   <string name="morphe_settings_menu_copy_path">已复制：%s</string>
   <string name="morphe_language_title">Morphe 语言</string>
@@ -348,7 +348,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">通过描述您的需求来查找设置。使用设备端 Gemma AI</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI 搜索可在较新的手机上使用</string>
   <string name="morphe_settings_ai_search_delete_title">删除 AI 搜索下载的内容吗？</string>
-  <string name="morphe_settings_ai_search_delete_message">释放 %s 空间。如果您再次选择 Gemma Embeddings，它将在 Wi-Fi 下重新下载。</string>
+  <string name="morphe_settings_ai_search_delete_message">释放 %s。如果您再次选择 Gemma Embeddings，它将在 Wi-Fi 下重新下载</string>
   <string name="morphe_settings_ai_search_delete_confirm">删除</string>
   <string name="morphe_settings_ai_search_delete_keep">保留</string>
   <string name="morphe_settings_assistant_downloading">正在准备 Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">此手机无法启动 AI 搜索。将改为使用词语搜索</string>
   <string name="morphe_settings_assistant_model_download">下载 AI 搜索</string>
   <string name="morphe_settings_assistant_model_download_title">下载 AI 搜索吗？</string>
-  <string name="morphe_settings_assistant_model_download_message">AI 搜索能根据您的意图而不仅仅是您输入的词语来查找设置。它仅下载一次 %s 并在您的手机上运行，因此您输入的内容永远不会离开设备。</string>
+  <string name="morphe_settings_assistant_model_download_message">AI 搜索根据您的意图而非仅凭输入的词汇来查找设置。它会下载一次 %s 并在您的手机上运行，因此您输入的内容绝不会离开设备</string>
   <string name="morphe_settings_assistant_model_download_confirm">下载</string>
   <string name="morphe_settings_assistant_model_cancel">取消下载</string>
   <string name="morphe_settings_assistant_model_downloading">正在下载 AI 搜索… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">正在检查下载内容……</string>
   <string name="morphe_settings_assistant_model_loading">正在启动 AI 搜索……</string>
   <string name="morphe_settings_assistant_model_indexing">正在准备 AI 搜索… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">下载失败。请检查您的网络连接并重试。</string>
-  <string name="morphe_settings_assistant_model_no_space">存储空间不足。下载需要 %s 剩余空间。</string>
+  <string name="morphe_settings_assistant_model_download_failed">下载失败。请检查网络连接后重试</string>
+  <string name="morphe_settings_assistant_model_no_space">存储空间不足。下载需要 %s 的可用空间</string>
   <string name="morphe_settings_assistant_no_match">Morphe 尚不支持此操作</string>
   <string name="morphe_settings_assistant_reason_match">匹配 “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">由上方的 %s 提及</string>
   <string name="morphe_settings_assistant_more">其他可能有所帮助的设置</string>
   <string name="morphe_settings_assistant_builtin_header">在 %s 的自有设置中</string>
-  <string name="morphe_settings_assistant_builtin_help">点击打开 %s 的设置，然后按照路径操作。</string>
+  <string name="morphe_settings_assistant_builtin_help">点击打开 %s 的设置，然后按照路径操作</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s，打开 %2$s 设置</string>
 </resources>

@@ -75,7 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Đánh dấu tất cả cài đặt là đã xem</string>
   <string name="morphe_settings_new_indicator_clear_summary">Xóa dấu chấm khỏi tất cả các cài đặt và tùy chọn mới</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Đánh dấu tất cả cài đặt là đã xem?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Dấu chấm sẽ bị xóa khỏi tất cả các cài đặt và tùy chọn mới. Các cài đặt được thêm vào bởi các bản cập nhật trong tương lai vẫn sẽ được làm nổi bật.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Dấu chấm được xóa khỏi tất cả các cài đặt và tùy chọn mới. Các cài đặt được thêm vào bởi các bản cập nhật trong tương lai vẫn sẽ được làm nổi bật</string>
   <string name="morphe_show_menu_icons_title">Hiện biểu tượng cài đặt Morphe</string>
   <string name="morphe_settings_menu_copy_path">Đã sao chép: %s</string>
   <string name="morphe_language_title">Ngôn ngữ thiết lập Morphe</string>
@@ -348,7 +348,7 @@ Nếu bạn muốn có trải nghiệm ổn định và ít lỗi, thì hãy &lt
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Tìm cài đặt bằng cách mô tả điều bạn muốn. Sử dụng Gemma AI trên thiết bị</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Tìm kiếm AI khả dụng trên các điện thoại mới hơn</string>
   <string name="morphe_settings_ai_search_delete_title">Xóa bản tải xuống tìm kiếm AI?</string>
-  <string name="morphe_settings_ai_search_delete_message">Giải phóng %s. Nếu bạn chọn lại Gemma Embeddings, nó sẽ được tải lại qua Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Giải phóng %s. Nếu bạn chọn Gemma Embeddings một lần nữa, nó sẽ được tải xuống lại qua Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Xoá</string>
   <string name="morphe_settings_ai_search_delete_keep">Giữ lại</string>
   <string name="morphe_settings_assistant_downloading">Đang chuẩn bị Gemini… %s%%</string>
@@ -359,20 +359,20 @@ Nếu bạn muốn có trải nghiệm ổn định và ít lỗi, thì hãy &lt
   <string name="morphe_settings_assistant_model_failed">Không thể khởi động Tìm kiếm AI trên điện thoại này. Thay vào đó sẽ sử dụng tìm kiếm theo từ khóa</string>
   <string name="morphe_settings_assistant_model_download">Tải xuống Tìm kiếm AI</string>
   <string name="morphe_settings_assistant_model_download_title">Tải xuống Tìm kiếm AI?</string>
-  <string name="morphe_settings_assistant_model_download_message">Tìm kiếm AI tìm cài đặt theo ý muốn của bạn, không chỉ dựa trên những từ bạn nhập. Tính năng này tải xuống %s một lần và chạy trên điện thoại của bạn, vì vậy nội dung bạn nhập sẽ không bao giờ rời khỏi thiết bị.</string>
+  <string name="morphe_settings_assistant_model_download_message">Tìm kiếm AI tìm thấy các cài đặt theo ý nghĩa của bạn, không chỉ theo những từ bạn nhập. Nó tải xuống %s một lần và chạy trên điện thoại của bạn, vì vậy những gì bạn nhập sẽ không bao giờ rời khỏi thiết bị</string>
   <string name="morphe_settings_assistant_model_download_confirm">Tải về</string>
   <string name="morphe_settings_assistant_model_cancel">Hủy tải xuống</string>
   <string name="morphe_settings_assistant_model_downloading">Đang tải xuống tìm kiếm AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Đang kiểm tra bản tải xuống…</string>
   <string name="morphe_settings_assistant_model_loading">Đang khởi động tìm kiếm AI…</string>
   <string name="morphe_settings_assistant_model_indexing">Đang chuẩn bị tìm kiếm AI… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Tải xuống thất bại. Vui lòng kiểm tra kết nối và thử lại.</string>
-  <string name="morphe_settings_assistant_model_no_space">Không đủ dung lượng lưu trữ. Bản tải xuống cần %s trống.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Tải xuống thất bại. Kiểm tra kết nối của bạn và thử lại</string>
+  <string name="morphe_settings_assistant_model_no_space">Không đủ bộ nhớ lưu trữ. Việc tải xuống cần %s trống</string>
   <string name="morphe_settings_assistant_no_match">Morphe chưa thể thực hiện điều đó</string>
   <string name="morphe_settings_assistant_reason_match">Khớp với “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Được nhắc đến bởi %s ở trên</string>
   <string name="morphe_settings_assistant_more">Các cài đặt khác có thể hữu ích</string>
   <string name="morphe_settings_assistant_builtin_header">Trong cài đặt riêng của %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Nhấn để mở cài đặt của %s, sau đó đi theo đường dẫn.</string>
+  <string name="morphe_settings_assistant_builtin_help">Nhấn để mở cài đặt của %s, sau đó đi theo đường dẫn</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, mở cài đặt %2$s</string>
 </resources>

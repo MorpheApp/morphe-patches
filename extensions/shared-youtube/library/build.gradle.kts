@@ -33,6 +33,8 @@ dependencies {
     compileOnly(libs.morphe.extensions.library)
     compileOnly(project(":extensions:shared:library"))
     compileOnly(project(":extensions:shared-youtube:stub"))
+    testImplementation(libs.morphe.extensions.library)
+    testImplementation(project(":extensions:shared:library"))
 }
 
 protobuf {

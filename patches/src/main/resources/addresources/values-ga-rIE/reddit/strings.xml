@@ -332,7 +332,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Comhrá (aicearra)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Nó greamaigh nasc chuig fotha saincheaptha</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Fotha saincheaptha</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Taispeántar do bheatha saincheaptha anseo tar éis duit Fothaí Saincheaptha a oscailt ó roghchlár taobh Reddit uair amháin. Is féidir leat nasc chuig fotha a ghreamú isteach freisin, m.sh. reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Taispeántar do bheatha saincheaptha anseo tar éis duit Fothaí Saincheaptha a oscailt ó roghchlár taobh Reddit uair amháin. Is féidir leat nasc chuig fotha a ghreamú isteach freisin, m.sh. reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Bain den liosta</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Dréachtaí</string>
   <string name="morphe_navigation_bar_shortcut_explore">Taiscéal</string>
@@ -358,9 +358,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Próifíl</string>
   <string name="morphe_navigation_bar_tab_search">Cuardaigh</string>
   <string name="morphe_navigation_bar_tabs_title">Cuir an barra nascleanúna in eagar</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Tarraing chun an t-ord a athrú. Ní féidir \'Baile\' a bhaint. Má bhaineann tú é, feicfear mar dheilbhín é sa bharra uachtarach. Tiocfaidh na hathruithe i bhfeidhm tar éis duit Reddit a atosú.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Tarraing chun athordú. Ní féidir Baile agus Tú a bhaint. Tiocfaidh na hathruithe i bhfeidhm tar éis Reddit a atosú.</string>
-  <string name="morphe_navigation_bar_tabs_full">Is féidir suas le %s cnaipe a bheith ar an mbarra. Bain ceann amháin chun ceann eile a chur leis.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Tarraing chun an t-ord a athrú. Ní féidir \'Home\' a bhaint. Má bhaineann tú é, feicfear mar dheilbhín é sa bharra uachtarach. Tiocfaidh na hathruithe i bhfeidhm tar éis Reddit a atosú</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Tarraing chun an t-ord a athrú. Ní féidir \'Baile\' ná \'Tú\' a bhaint. Tiocfaidh na hathruithe i bhfeidhm tar éis Reddit a atosú</string>
+  <string name="morphe_navigation_bar_tabs_full">Is féidir suas le %s cnaipe a bheith ar an mbarra. Bain ceann amháin chun ceann eile a chur leis</string>
   <string name="morphe_navigation_bar_tabs_removed">Bainte</string>
   <string name="morphe_subreddit_create_button_title">Cruthaigh cnaipe i bpobail</string>
   <string name="morphe_subreddit_create_button_summary">Taispeánann sé cnaipe Cruthaigh post i bpobail nuair a bhaintear Cruthaigh den bharra nascleanúna.</string>
@@ -409,8 +409,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_count_title">Folaigh líon na vótaí</string>
   <string name="morphe_hide_post_vote_count_summary">Folaíonn sé an scór idir na cnaipí Vóta Suas agus Vóta Síos de phoist agus de thráchtanna</string>
   <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
-  <string name="morphe_disable_notification_swipe_delete_title">Díghníomhnaigh sleamhnú chun fógraí a scriosadh</string>
-  <string name="morphe_disable_notification_swipe_delete_summary">Cosnaíonn sé scriosadhne accidentally nuair a sleamhnaítear ar chlé. Is féidir fógraí a scriosadh fós ón ripsté a thuilleadh</string>
+  <string name="morphe_disable_notification_swipe_delete_title">Díchumasaigh an gníomh scuabtha chun fógraí a scriosadh</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Cuireann sé cosc ​​ar scriosadh de thaisme nuair a shvaiptear ar chlé. Is féidir fógraí a scriosadh fós ón roghchlár \'Tuilleadh\'.</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Díchumasaigh svaidhpeáil sonraí an phoist</string>
   <string name="morphe_disable_post_detail_swipe_summary">Ní osclaíonn swipeáil ar thaobh i bpostáil an chéad phostáil eile nó an phostáil roimhe sin a thuilleadh</string>
@@ -503,7 +503,7 @@ Second \"item\" text"</string>
 
 Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí shonraí na haipe a ghlanadh."</string>
   <string name="morphe_nsfw_blocked_title">Tá ábhar NSFW díchumasaithe go buan</string>
-  <string name="morphe_nsfw_blocked_message">Níl an t-ábhar seo ar fáil toisc go bhfuil ábhar nach bhfuil oiriúnach don ionad oibre (NSFW) díchumasaithe go buan.</string>
+  <string name="morphe_nsfw_blocked_message">Níl an t-ábhar seo ar fáil mar go bhfuil ábhar NSFW díchumasaithe go buan</string>
   <string name="morphe_remove_nsfw_dialog_title">Bain an comhrá rabhaidh NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Glacann sé go huathoibríoch leis an rabhadh faoi ábhar NSFW nuair a thugtar cuairt ar fho-reddit</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -589,6 +589,24 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <string name="morphe_video_background_pause">Sos</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Folaigh an tseilf \'Físeáin duit\'</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Folaigh postanna atá féachtha</string>
+  <string name="morphe_hide_viewed_posts_summary">Fágfar postanna a bhféach tú orthu agus an rogha seo uphraithe amach an chéad uair a luchtálann an próiféid Baile, Leanúint nó Mórán. Coinníonn le leathanaigh gan phost nua post amháin, ionas go leanann an próiféid ag luchtáil. Fanann an liosta postanna atá féachtha ar do ghlacaire, agus glanann rogha \"Dhíchoimríonn\" é</string>
+  <string name="morphe_hide_viewed_posts_entry_off">As</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Postálacha a d\'oscail mé</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Postálacha a d\'oscail mé nó a chonaic mé i bifoth</string>
+  <string name="morphe_viewed_posts_title">Postálacha feicthe</string>
+  <string name="morphe_viewed_posts_summary">Cuardaigh agus oscail arís na postálacha a sábháil \'Cuir postálacha feicthe i bhfolach\'</string>
+  <string name="morphe_viewed_posts_empty">Níl aon phostálacha feicthe go fóill. Cuir an rogha \'Cuir postálacha feicthe i bhfolach\' ar siúl agus brabhsáil an bifotha</string>
+  <string name="morphe_viewed_posts_search_hint">Cuardaigh teideal nó pobal</string>
+  <string name="morphe_viewed_posts_no_match">Níor aimsíodh aon phost</string>
+  <string name="morphe_viewed_posts_filter_all">Gach</string>
+  <string name="morphe_viewed_posts_filter_opened">Oscailte</string>
+  <string name="morphe_viewed_posts_filter_seen">Feiceáilte</string>
+  <string name="morphe_viewed_posts_just_now">Díreach anois</string>
+  <string name="morphe_viewed_posts_remove">Bain</string>
+  <string name="morphe_viewed_posts_clear">Glan gach rud</string>
+  <string name="morphe_viewed_posts_clear_confirm">Bain gach post as an liosta seo? Is féidir leo féachaint ar do aithrisí arís</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Nascleanúint trí eochracha toirte</string>
   <string name="morphe_volume_key_navigation_summary">I bhfothaí, téann an cnaipe chun an toirt a laghdú chuig an bpostáil eile, agus téann an cnaipe chun an toirt a mhéadú chuig an bpostáil roimhe sin. Ar leathanach postála, léimeann na cnaipí idir tuairimí ag an leibhéal uachtarach, agus athraíonn siad an toirt fad is atá fuaim nó físeán á sheinm.</string>
@@ -600,14 +618,14 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <string name="morphe_disable_home_feed_auto_refresh_title">Díchumasaigh athnuachan uathoibríoch ar an bhfotha baile</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Nuair a fhilltear ar an aip tar éis tamaill, ní dhéantar an fotha baile a athlódáil ná a bhogadh go dtí an barr a thuilleadh. Oibríonn an gníomh tarraingthe chun athnuachan a dhéanamh i gcónaí.</string>
   <!-- misc.chatbubbles.chatBubblesPatch -->
-  <string name="morphe_chat_bubbles_title">Oscail comhráití mar phuicí</string>
-  <string name="morphe_chat_bubbles_summary">Brúigh go fada ar chomhráit sa Bosca Teacht → Comhráití agus tapáil ar Oscail mar phuic agus iad a choinneáil i bhfuinneog uimhriúcháin os cionn apps eile. An chéad uair, roghnaigh Is féidir le gach comhráit a bheith mar phuic ar an leathanach Android a osclaíonn</string>
-  <string name="morphe_chat_bubbles_action">Oscail mar phuic</string>
-  <string name="morphe_chat_bubbles_allow">Roghnaigh Is féidir le gach comhráit a bheith mar phuic, ansin tapáil ar Oscail mar phuic arís</string>
-  <string name="morphe_chat_bubbles_notifications">Cuir fógraí Reddit ar chun puicí comhráite a úsáid</string>
-  <string name="morphe_chat_bubbles_failed">Níorbh fhéidir an comhrá seo a oscailt mar phuileóg</string>
+  <string name="morphe_chat_bubbles_title">Oscail comhráite mar bhoilgeoga</string>
+  <string name="morphe_chat_bubbles_summary">Brúigh agus coinnigh comhrá sa rannán Bosca Isteach → Comhráite, agus tapáil \'Oscail mar bhoilgeog\' chun é a choinneáil i bhfuinneog ar snámh os cionn aipeanna eile. An chéad uair, roghnaigh \'Is féidir le gach comhrá a bheith ina bhoilgeog\' ar an leathanach Android a osclaítear.</string>
+  <string name="morphe_chat_bubbles_action">Oscail mar bhoilgeog</string>
+  <string name="morphe_chat_bubbles_allow">Roghnaigh Is féidir le gach comhrá a bheith ina mboilgeog, ansin tapáil Oscail mar bhoilgeog arís</string>
+  <string name="morphe_chat_bubbles_notifications">Cas air fógraí Reddit chun boilgeoga comhrá a úsáid</string>
+  <string name="morphe_chat_bubbles_failed">Níorbh fhéidir an comhrá seo a oscailt mar bhoilgeog</string>
   <string name="morphe_chat_bubbles_conversation_title">Comhrá Reddit</string>
-  <string name="morphe_chat_bubbles_channel">Puileóigi comhrá</string>
+  <string name="morphe_chat_bubbles_channel">Bolgáin chomhrá</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Cuimhnigh ar thráchtanna fillte</string>
   <string name="morphe_remember_collapsed_comments_summary">Fanann tráchtanna a fhilleann tú fillte nuair a athosclaíonn tú an post</string>
@@ -734,75 +752,75 @@ Chun leagan níos sine a úsáid, ní mór duit Reddit a &lt;b&gt;dhíshuiteáil
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">m.sh. déan an barra bun trédhearcach, stop físeáin ó sheinm go huathoibríoch</string>
   <string name="morphe_settings_assistant_offtopic_note">Ní fhaighim ach socruithe chun an aip %s a shaincheapadh agus a mhodhnú. Bain triail as rudaí ar nós \"folaigh postálacha cur chun cinn\" nó \"déan an barra trédhearcach\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Osclaíonn sé eagarthóir: tarraing cnaipí chun athordú a dhéanamh, tapáil Bain chun ceann a cheilt, bain úsáid as Cuir leis chun Cuardaigh, Comhrá, Cruthaigh nó Bosca Isteach a thabhairt ar ais, nó cuir aicearra pobail leis. Atosaigh Reddit tar éis duit na hathruithe a shábháil.</string>
-  <string name="morphe_finer_text_size_ai_hint">Osclaíonn sé an sleamhnán méid téacs ar Reddit, le céimeanna níos míne ó 85% go 200%.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Osclaíonn sé seo eagarthóir: tarraing cnaipí chun iad a athordú, tapáil \'Bain\' chun ceann a cheilt, úsáid \'Cuir leis\' chun \'Cuardach\', \'Comhrá\', \'Cruthaigh\' nó \'Bosca Isteach\' a thabhairt ar ais, nó cuir aicearra pobail leis. Atosaigh Reddit tar éis duit na hathruithe a shábháil.</string>
+  <string name="morphe_finer_text_size_ai_hint">Osclaíonn sé an sleamhnán méid téacs ar Reddit, le céimeanna níos míne ó 85% go 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mód dorcha</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Socruithe &gt; Mód Dorcha &gt; Mód Dorcha</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Athraíonn sé Reddit idir an modh geal agus an modh dorcha.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Athraíonn Reddit idir an téama geal agus an téama dorcha</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Modh Dorcha Uathoibríoch</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Socruithe &gt; Mód Dorcha &gt; Mód Dorcha Uathoibríoch</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Leanann sé mód dorcha do ghutháin, nó athraíonn sé ag éirí na gréine agus ag luí na gréine.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Leanann sé mód dorcha do ghutháin, nó athraíonn sé ag éirí na gréine agus ag luí na gréine</string>
   <string name="morphe_reddit_builtin_themes_title">Téama éadrom agus téama dorcha</string>
   <string name="morphe_reddit_builtin_themes_path">Socruithe &gt; Mód dorcha &gt; Téama geal / Téama dorcha</string>
-  <string name="morphe_reddit_builtin_themes_does">Roghnaíonn sé téama datha Reddit, ar nós Oíche nó Meán Oíche (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Roghnaíonn sé téama datha Reddit, ar nós Oíche nó Meán Oíche (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Amharc réamhshocraithe</string>
   <string name="morphe_reddit_builtin_default_view_path">Socruithe &gt; Roghanna amhairc &gt; Amharc réamhshocraithe</string>
-  <string name="morphe_reddit_builtin_default_view_does">Taispeánann sé fothaí mar chártaí móra nó mar shraitheanna dlútha.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Taispeánann sé fothaí mar chártaí móra nó mar shraitheanna dlútha</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Mionsamhla</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Socruithe &gt; Roghanna amhairc &gt; Mionsamhla</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Taispeánann sé i gcónaí, ní thaispeánann sé riamh, nó leanann sé an pobal i gcomhair mionsamhlacha postálacha.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Taispeánann sé i gcónaí, ní thaispeánann sé riamh, nó leanann sé an pobal maidir le mionsamhla postálacha</string>
   <string name="morphe_reddit_builtin_show_mature_title">Taispeáin ábhar do dhaoine fásta</string>
   <string name="morphe_reddit_builtin_show_mature_path">Socruithe &gt; Roghanna amhairc &gt; Taispeáin ábhar do dhaoine fásta</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Taispeánann nó folaíonn sé postálacha d’aosaigh (nach bhfuil oiriúnach don ionad oibre). Caithfidh tú a dheimhniú go bhfuil tú os cionn 18 mbliana d’aois.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Taispeánann nó folaíonn sé poist aibí (NSFW). Ní ​​mór duit a dheimhniú go bhfuil tú os cionn 18 mbliana d\'aois</string>
   <string name="morphe_reddit_builtin_blur_mature_title">Ceil meáin d’aosaigh</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Socruithe &gt; Roghanna amhairc &gt; Déan meáin d’aosaigh doiléir go dtí go dteagmhaíonn tú leo chun iad a fheiceáil</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">Déanann sé íomhánna agus físeáin d\'aosaigh doiléir go dtí go tapálann tú orthu.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Déanann sé íomhánna agus físeáin d’aosaigh a dhoiléiriú go dtí go dtapálann tú orthu</string>
   <string name="morphe_reddit_builtin_low_data_title">Mód sonraí íseal</string>
   <string name="morphe_reddit_builtin_low_data_path">Socruithe &gt; Úsáid sonraí &gt; Mód íseal-sonraí</string>
-  <string name="morphe_reddit_builtin_low_data_does">Úsáideann sé níos lú sonraí le haghaidh físeán, íomhánna agus beochan.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Úsáideann sé níos lú sonraí le haghaidh físeán, íomhánna agus beochan</string>
   <string name="morphe_reddit_builtin_text_size_title">Méadaigh méid an téacs</string>
   <string name="morphe_reddit_builtin_text_size_path">Socruithe &gt; Inrochtaineacht &gt; Méadaigh méid an téacs</string>
-  <string name="morphe_reddit_builtin_text_size_does">Déanann sé téacs Reddit níos mó nó níos lú.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Déanann sé téacs Reddit níos mó nó níos lú</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Réamhamhairc físeáin a sheinm go huathoibríoch</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Socruithe &gt; Inrochtaineacht &gt; Meáin agus beochan &gt; Seinn réamhamhairc físe go huathoibríoch</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Seinn físeáin go huathoibríoch i gcónaí, ar Wi-Fi amháin, nó ná seinn riamh iad.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Seinn físeáin go huathoibríoch i gcónaí, ar Wi-Fi amháin, nó ná seinn riamh</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Íomhánna beoite a sheinm go huathoibríoch</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Socruithe &gt; Inrochtaineacht &gt; Meáin agus beochan &gt; Íomhánna beoite a sheinm go huathoibríoch</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Seinneann sé GIFanna go huathoibríoch.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Seinntear GIFanna go huathoibríoch</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Laghdaigh gluaiseacht</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Socruithe &gt; Inrochtaineacht &gt; Meáin agus beochana &gt; Laghdaigh gluaiseacht</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Laghdaíonn sé beochan agus aistrithe scáileáin nach bhfuil riachtanach.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Laghdaíonn sé beochan agus aistrithe scáileáin nach bhfuil riachtanach</string>
   <string name="morphe_reddit_builtin_language_title">Teanga agus aistriúcháin</string>
   <string name="morphe_reddit_builtin_language_path">Socruithe &gt; Socruithe teanga &gt; Teanga agus aistriúcháin</string>
-  <string name="morphe_reddit_builtin_language_does">Socraíonn sé teanga an afeidhmchláir, na teangacha a léann tú, agus aistriúcháin.</string>
+  <string name="morphe_reddit_builtin_language_does">Socraíonn sé teanga an aip, na teangacha a léann tú, agus aistriúcháin</string>
   <string name="morphe_reddit_builtin_open_links_title">Oscail na naisc</string>
   <string name="morphe_reddit_builtin_open_links_path">Socruithe &gt; Ard-roghanna &gt; Oscail naisc</string>
-  <string name="morphe_reddit_builtin_open_links_does">Osclaíonn sé naisc ghréasáin laistigh de Reddit nó sa bhrabhsálaí réamhshocraithe agat.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Osclaíonn sé naisc ghréasáin laistigh de Reddit nó sa bhrabhsálaí réamhshocraithe agat</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Sórtáil réamhshocraithe ar thuairimí</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Socruithe &gt; Ard-roghanna &gt; Sórtáil réamhshocraithe do thuairimí</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">Sórtálann sé tuairimí de réir Is Fearr, Barr, Nua, Sean agus níos mó de réir réamhshocraithe.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Déanann sé tuairimí a shórtáil de réir \'Is Fearr\', \'Barr\', \'Nua\', \'Sean\' agus eile, de réir réamhshocraithe</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Cnaipe léim chuig trácht</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Socruithe &gt; Ardroghanna &gt; Cnaipe léim chuig trácht</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Taispeánann sé an cnaipe a léimeann chuig an gcéad trácht eile ar an leibhéal is airde.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Taispeánann sé an cnaipe a léimeann chuig an gcéad trácht eile ar an leibhéal is airde</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Aibhsiú eochairfhocal i dtuairimí</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Socruithe &gt; Ardroghanna &gt; Aibhsiú eochairfhocal i dtuairimí</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Leagann sé béim ar eochairfhocail i dtuairimí ar féidir leat sconna orthu chun cuardach a dhéanamh.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Leagann sé béim ar eochairfhocail i dtuairimí ar féidir leat sconna orthu chun cuardach a dhéanamh</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Creidiúint íomhá shábháilte</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Socruithe &gt; Ardroghanna &gt; Lua íomhá sábháilte</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Cuireann sé aitheantas Reddit le híomhánna a shábhálann nó a roinneann tú.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Cuireann sé aitheantas Reddit le híomhánna a shábhálann nó a roinneann tú</string>
   <string name="morphe_reddit_builtin_notifications_title">Fógraí</string>
   <string name="morphe_reddit_builtin_notifications_path">Socruithe &gt; Socruithe cuntais &gt; Bainistigh fógraí</string>
-  <string name="morphe_reddit_builtin_notifications_does">Roghnaigh cé na teachtaireachtaí agus cé na gníomhaíochtaí a spreagann fógraí brú nó fógraí sa bhosca isteach duit.</string>
+  <string name="morphe_reddit_builtin_notifications_does">Roghnaíonn sé cé na teachtaireachtaí agus an ghníomhaíocht a sheolann fógraí brú nó fógraí sa bhosca isteach chugat</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Ceadanna comhrá</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Socruithe &gt; Socruithe cuntais &gt; Ceadanna comhrá</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Rialaíonn sé cé ar féidir leo comhráite agus iarratais ar chomhrá a sheoladh chugat.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Rialaíonn sé cé ar féidir leo comhráite agus iarratais ar chomhrá a sheoladh chugat</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Pobail balbhaithe</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Socruithe &gt; Socruithe cuntais &gt; Bainistigh pobail atá balbhaithe</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Liostaíonn sé pobail atá balbhaithe agat, ionas nach mbeidh siad le feiceáil i do chuid fothaí.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Liostaíonn sé pobail atá balbhaithe agat, ionas nach mbeidh siad le feiceáil i d’fhothaí</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Cuntais bhlocáilte</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Socruithe &gt; Socruithe cuntais &gt; Bainistigh cuntais bhloicithe</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Liostaíonn sé cuntais atá blocáilte agat, agus díbhlocálann sé iad.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Liostaíonn sé cuntais atá blocáilte agat, agus díbhlocálann sé iad</string>
   <string name="morphe_reddit_builtin_account_title">Socruithe cuntais</string>
   <string name="morphe_reddit_builtin_account_path">Socruithe &gt; Socruithe cuntais</string>
-  <string name="morphe_reddit_builtin_account_does">Ríomhphost, pasfhocal, cuntais nasctha agus suíomh.</string>
+  <string name="morphe_reddit_builtin_account_does">Ríomhphost, pasfhocal, cuntais nasctha agus suíomh</string>
 </resources>

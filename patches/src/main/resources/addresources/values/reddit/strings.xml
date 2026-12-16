@@ -663,6 +663,25 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
     <string name="morphe_hide_videos_for_you_shelf_title">Hide \'Videos for you\' shelf</string>
 
+    <!-- layout.viewedposts.hideViewedPostsPatch -->
+    <string name="morphe_hide_viewed_posts_title">Hide viewed posts</string>
+    <string name="morphe_hide_viewed_posts_summary">Posts you viewed while this is on are left out the next time the Home, Following or Popular feed loads. Pages with no new post keep one post, so the feed keeps loading. The list of viewed posts stays on your device, and choosing Off clears it</string>
+    <string name="morphe_hide_viewed_posts_entry_off">Off</string>
+    <string name="morphe_hide_viewed_posts_entry_opened">Posts I opened</string>
+    <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Posts I opened or saw in a feed</string>
+    <string name="morphe_viewed_posts_title">Viewed posts</string>
+    <string name="morphe_viewed_posts_summary">Search and reopen the posts saved by Hide viewed posts</string>
+    <string name="morphe_viewed_posts_empty">No viewed posts yet. Turn on Hide viewed posts and browse the feed</string>
+    <string name="morphe_viewed_posts_search_hint">Search title or community</string>
+    <string name="morphe_viewed_posts_no_match">No posts found</string>
+    <string name="morphe_viewed_posts_filter_all">All</string>
+    <string name="morphe_viewed_posts_filter_opened">Opened</string>
+    <string name="morphe_viewed_posts_filter_seen">Seen</string>
+    <string name="morphe_viewed_posts_just_now">Just now</string>
+    <string name="morphe_viewed_posts_remove">Remove</string>
+    <string name="morphe_viewed_posts_clear">Clear all</string>
+    <string name="morphe_viewed_posts_clear_confirm">Remove all posts from this list? They can appear in your feeds again</string>
+
     <!-- layout.volumekeys.volumeKeyNavigationPatch -->
     <string name="morphe_volume_key_navigation_title">Volume key navigation</string>
     <string name="morphe_volume_key_navigation_summary">On feeds, volume down goes to the next post and volume up to the previous one. On a post\'s page, the keys jump between top-level comments, and change the volume while audio or video plays</string>

@@ -916,8 +916,13 @@ public final class PageAmbientColors {
             final boolean inPage = root != null
                     && (isInside(view, root) || (isDrawn(view) && isInsideOtherPage(view, root)));
             if (!inPage) {
-                // Another background of the view can already show the glow.
-                renderNextViews.putIfAbsent(view, Boolean.FALSE);
+                // The view is drawn again once it is in the glowing page, also if it showed the glow before, as
+                // a card of the feed that is drawn again while the watch page covers the feed. Its other
+                // backgrounds that still show the glow are drawn again with their own color.
+                if (Boolean.TRUE.equals(renderNextViews.put(view, Boolean.FALSE))) {
+                    clearRenderNextView(view);
+                    handler.post(() -> ElementHostsPatch.invalidateWithLayers(view));
+                }
                 keepRenderNextColor(unit);
                 return color;
             }
@@ -1551,7 +1556,14 @@ public final class PageAmbientColors {
         private void onPreDraw() {
             try {
                 View root = rootRef.get();
-                if (root == null || !isLit() || !isCurrent() || !root.isShown()) return;
+                if (root == null || !isLit() || !root.isShown()) return;
+                if (!isCurrent()) {
+                    // The page left with back is still drawn while the next one slides in, and
+                    // the app sets some of its backgrounds again, as the loading frame filled
+                    // with the page color, which would cover its glow until it is cleared again.
+                    if (isHandingOver()) rewrapOverlayViews(root);
+                    return;
+                }
                 updateStatusBar(true);
                 rewrapAroundViews(root);
                 View paneBackground = paneBackgroundRef.get();
@@ -1570,19 +1582,7 @@ public final class PageAmbientColors {
                     View decor = root.getRootView();
                     redrawUnlit(decor);
                 }
-                for (View view : overlayViews.keySet()) {
-                    if (view == null) continue;
-                    Drawable background = view.getBackground();
-                    if (background instanceof Overlay || !isInside(view, root)) continue;
-                    if (opaqueViews.containsKey(view)) {
-                        makeOpaqueToolbar(view);
-                        continue;
-                    }
-                    if (background == null) continue;
-                    Drawable overlay = overlayFor(view, background, ThemeUtils.getAppBackgroundColor(),
-                            isOverlay(view));
-                    if (overlay != null) view.setBackground(overlay);
-                }
+                rewrapOverlayViews(root);
                 // Litho mounts the images of a row while the list scrolls, without a layout.
                 if (scrolled) {
                     scrolled = false;
@@ -1620,6 +1620,23 @@ public final class PageAmbientColors {
             }
             handler.removeCallbacks(sampleRunnable);
             handler.postDelayed(sampleRunnable, SCROLL_SAMPLE_INTERVAL_MS + SCROLL_SAMPLE_DELAY_MS);
+        }
+
+        /** The backgrounds the app set again over the glow are drawn with it over them again. */
+        private static void rewrapOverlayViews(View root) {
+            for (View view : overlayViews.keySet()) {
+                if (view == null) continue;
+                Drawable background = view.getBackground();
+                if (background instanceof Overlay || !isInside(view, root)) continue;
+                if (opaqueViews.containsKey(view)) {
+                    makeOpaqueToolbar(view);
+                    continue;
+                }
+                if (background == null) continue;
+                Drawable overlay = overlayFor(view, background, ThemeUtils.getAppBackgroundColor(),
+                        isOverlay(view));
+                if (overlay != null) view.setBackground(overlay);
+            }
         }
 
         /**
@@ -2797,7 +2814,8 @@ public final class PageAmbientColors {
         /**
          * Draws nothing while a page with a transparent top bar glows. On a page that keeps the
          * top bar of the theme, it is filled as the top bar when the page scrolls, and is drawn
-         * with the glow as the top bar.
+         * with the glow as the top bar. The app also fills it while a channel slides in, so the
+         * page under it does not show in the status bar, and the fill is drawn as the page.
          */
         boolean hiddenWhenLit;
 
@@ -2837,7 +2855,12 @@ public final class PageAmbientColors {
                     }
                     return;
                 }
-                if (light.page != Page.FEED_COLORED) return;
+                if (light.page != Page.FEED_COLORED) {
+                    if (original != null && Color.alpha(original.getColor()) * original.getAlpha() / 255 == 255) {
+                        drawOverlay(canvas, viewRef.get(), original, getBounds(), true, outsidePage);
+                    }
+                    return;
+                }
             }
             drawOverlay(canvas, viewRef.get(), original, getBounds(), opaque, outsidePage);
         }

@@ -1009,6 +1009,12 @@ public class StreamingDataRequest {
                 builder.clearStickyQualitySelectionConfig();
             }
 
+            if (appConfig.hasPlaybackStartConfig()) {
+                builder.setPlaybackStartConfig(appConfig.getPlaybackStartConfig());
+            } else {
+                builder.clearPlaybackStartConfig();
+            }
+
             if (appConfig.getAudioConfig().getMuteOnStart()) {
                 builder.setAudioConfig(builder.getAudioConfig().toBuilder().setMuteOnStart(true));
             }

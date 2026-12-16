@@ -226,7 +226,7 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_lock_hint">아래로 당겨서 고정</string>
   <string name="morphe_hold_gesture_lock_release">떼어서 %s 고정</string>
   <string name="morphe_hold_gesture_press_to_swipe_summary">\'화면을 길게 탭하여 스와이프\'가 켜져 있는 동안에는 사용되지 않습니다. 탭하여 변경하세요</string>
-  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">길게 누르기 제스처와 스와이프 컨트롤의 \'화면을 길게 탭하여 스와이프\' 제스처는 모두 탭하고 유지하는 것으로 시작하므로, 둘 중 하나만 사용할 수 있습니다.</string>
+  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">길게 누르기 제스처와 스와이프 컨트롤의 누른 채 스와이프 제스처는 모두 탭하고 유지하는 것으로 시작하므로, 둘 중 하나만 설정할 수 있습니다</string>
   <string name="morphe_hold_gesture_press_to_swipe_toast">\'화면을 길게 탭하여 스와이프\'가 켜져 있는 동안에는 길게 누르기 제스처를 사용할 수 없습니다</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">화면을 길게 탭하여 스와이프 제스처를 사용합니다</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">화면을 길게 탭하여 스와이프 끄기</string>
@@ -380,7 +380,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_load_playlists_failed">재생목록을 불러올 수 없습니다</string>
   <string name="morphe_playlist_cleanup_not_logged_in">재생목록을 정리하려면 로그인하세요</string>
   <string name="morphe_playlist_cleanup_not_editable">본인의 재생목록만 정리할 수 있습니다</string>
-  <string name="morphe_playlist_cleanup_message">%1$s에 %2$s개의 동영상이 있습니다. 처음과 끝은 재생목록 페이지에 표시된 순서를 기준으로 합니다.</string>
+  <string name="morphe_playlist_cleanup_message">%1$s에 %2$s개의 동영상이 있습니다. 처음과 마지막은 재생목록 페이지에 표시된 순서를 나타냅니다</string>
   <string name="morphe_playlist_cleanup_keep_first">앞부분 동영상만 유지하고 나머지는 삭제</string>
   <string name="morphe_playlist_cleanup_keep_number">유지할 동영상 개수:</string>
   <string name="morphe_playlist_cleanup_keep_last">마지막 동영상들만 유지하고 나머지는 제거</string>
@@ -391,7 +391,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_remove_all">모든 동영상 제거</string>
   <string name="morphe_playlist_cleanup_preview">%2$s개의 동영상 중 %1$s개 제거</string>
   <string name="morphe_playlist_cleanup_remove">제거</string>
-  <string name="morphe_playlist_cleanup_confirm">%3$s에서 %2$s개의 동영상 중 %1$s개를 제거하시겠습니까? 이 작업은 취소할 수 없습니다.</string>
+  <string name="morphe_playlist_cleanup_confirm">%3$s에서 %2$s개의 동영상 중 %1$s개를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다</string>
   <string name="morphe_playlist_cleanup_progress">%2$s개의 동영상 중 %1$s개 제거됨</string>
   <string name="morphe_playlist_cleanup_stop">중지</string>
   <string name="morphe_playlist_cleanup_done">%s개의 동영상이 제거되었습니다. 변경 사항을 확인하려면 재생목록을 새로고침하세요</string>
@@ -407,6 +407,9 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_hint">재생목록 검색</string>
   <string name="morphe_playlist_search_no_results">이 재생목록에서 아무것도 찾을 수 없습니다</string>
   <string name="morphe_playlist_search_results">재생목록 검색 결과</string>
+  <string name="morphe_save_to_playlist_search_title">\'재생목록에 저장\' 메뉴에서 검색</string>
+  <string name="morphe_save_to_playlist_search_summary">\'재생목록에 저장\' 메뉴에 검색 필드를 추가하여 이름으로 재생목록을 찾을 수 있게 합니다</string>
+  <string name="morphe_save_to_playlist_search_hint">재생목록 검색</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">포스트 이미지를 전체 화면으로 열기</string>
   <string name="morphe_open_post_images_fullscreen_summary">포스트의 이미지를 탭하면 피드 대신 전체 화면으로 열립니다</string>
@@ -456,14 +459,11 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_save_queue">현재 재생목록을 재생목록에 저장</string>
   <string name="morphe_queue_restore_title">세션 간에 현재 재생목록 유지하기</string>
   <string name="morphe_queue_restore_summary">앱을 다시 시작한 후에도 현재 재생목록이 유지됩니다</string>
-  <string name="morphe_save_to_watch_later_already_exists_toast">이 동영상은 이미 \'나중에 볼 동영상\' 재생목록에 저장되어 있습니다</string>
   <string name="morphe_save_to_watch_later_button_title">\'나중에 볼 동영상에 저장\' 버튼 표시하기</string>
   <string name="morphe_save_to_watch_later_button_summary">버튼을 탭하여 \'나중에 볼 동영상\'에 저장할 수 있고, 길게 탭하면 현재 재생목록 옵션이 실행됩니다</string>
-  <string name="morphe_save_to_watch_later_error_toast">이 동영상을 \'나중에 볼 동영상\' 재생목록에 저장할 수 없습니다</string>
   <string name="morphe_save_to_watch_later_flyout_button_title">플레이어 설정 메뉴에 \'나중에 볼 동영상에 저장\' 메뉴 표시하기</string>
   <string name="morphe_save_to_watch_later_flyout_button_summary">플레이어 설정 메뉴로 현재 시청 중인 동영상을 \'나중에 볼 동영상’에 저장할 수 있습니다</string>
   <string name="morphe_save_to_watch_later_redirect_playlist_id_title">나중에 볼 동영상을 재생목록으로 리디렉션하기</string>
-  <string name="morphe_save_to_watch_later_success_toast">동영상을 \'나중에 볼 동영상\' 재생목록에 성공적으로 저장하였습니다</string>
   <string name="morphe_swap_save_and_queue_actions_title">저장과 현재 재생목록 작업 교환하기</string>
   <string name="morphe_swap_save_and_queue_actions_summary">버튼을 탭하여 현재 재생목록 옵션을 실행할 수 있고, 길게 탭하면 \'나중에 볼 동영상\'에 저장됩니다</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
@@ -735,9 +735,9 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_3">음소거 해제 시 표시</string>
   <string name="morphe_auto_captions_style_entry_4">음소거 시 표시</string>
   <string name="morphe_caption_known_audio_languages_title">알려진 언어</string>
-  <string name="morphe_caption_known_audio_languages_summary">이해하는 언어의 자동 자막을 숨깁니다.</string>
-  <string name="morphe_auto_captions_style_summary">모드를 선택하면 동영상과 Shorts에 적용됩니다. 이후의 CC 변경 사항은 각각 별도로 기억됩니다.</string>
-  <string name="morphe_caption_shorts_mode_migrated">CC 설정을 선택할 때까지 Shorts에 이 모드가 적용됩니다.</string>
+  <string name="morphe_caption_known_audio_languages_summary">이해하는 언어의 자동 자막 숨기기</string>
+  <string name="morphe_auto_captions_style_summary">모드를 선택하면 동영상과 Shorts에 적용됩니다. 이후의 CC 변경 사항은 각각 별도로 기억됩니다</string>
+  <string name="morphe_caption_shorts_mode_migrated">CC 설정을 선택할 때까지 Shorts에서 이 모드를 사용합니다</string>
   <string name="morphe_shorts_auto_captions_style_title">Shorts 자동 자막 표시 여부</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">일반 동영상과 동일하게 설정</string>
   <string name="morphe_caption_known_languages_empty">선택된 이해 가능 언어 없음</string>
@@ -745,14 +745,14 @@ Second \"item\" text"</string>
   <string name="morphe_caption_reset_cc_summary">저장된 설정 또는 해제 선택 사항을 지우고 현재 표시 모드로 돌아갑니다</string>
   <string name="morphe_caption_reset_watch_cc">동영상 선택 사항 지우기</string>
   <string name="morphe_caption_reset_shorts_cc">Shorts 선택 사항 지우기</string>
-  <string name="morphe_caption_visibility_reset_hint">모드를 변경하면 동영상 및 Shorts에 대해 기억된 수동 CC 선택 사항이 삭제됩니다.</string>
-  <string name="morphe_caption_known_picker_hint">여기에서 선택한 언어로 오디오가 제공될 때 자동 자막을 숨깁니다.</string>
+  <string name="morphe_caption_visibility_reset_hint">모드를 변경하면 동영상과 Shorts에 대해 기억된 수동 CC 선택 사항이 초기화됩니다</string>
+  <string name="morphe_caption_known_picker_hint">여기에서 선택한 언어로 오디오가 재생될 때 자동 자막을 숨깁니다</string>
   <string name="morphe_caption_reset_cc_empty">저장된 수동 자막 선택 사항이 없습니다</string>
   <string name="morphe_caption_reset_watch_done">동영상에 현재 자막 표시 모드가 적용됩니다</string>
   <string name="morphe_caption_reset_shorts_done">Shorts에 현재 자막 표시 모드 사용</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">추가 자동 번역 언어</string>
-  <string name="morphe_auto_translate_additional_languages_summary">자동 번역 메뉴에 언어를 추가합니다</string>
+  <string name="morphe_auto_translate_additional_languages_summary">메뉴에 라벨이 지정된 번역 대상을 추가합니다. 사용 가능 여부는 선택한 소스에 따라 다릅니다</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">자막 쿠키</string>
   <string name="morphe_caption_cookies_summary">Timed Text API (자막 데이터 API) 요청에 설정될 쿠키입니다</string>
@@ -773,9 +773,9 @@ Second \"item\" text"</string>
   <string name="morphe_captions_presentation_title">디자인 및 동작</string>
   <string name="morphe_caption_visibility_group_title">표시 여부</string>
   <string name="morphe_caption_languages_group_title">언어</string>
-  <string name="morphe_caption_visibility_explanation">동영상 및 Shorts에 적용됩니다. 수동 CC 선택 사항은 별도로 기억되며, 이 모드를 변경할 때까지 우선 적용됩니다.</string>
+  <string name="morphe_caption_visibility_explanation">동영상과 Shorts에 적용됩니다. 수동 CC 선택 사항은 별도로 기억되며 이 모드를 변경할 때까지 우선 적용됩니다</string>
   <string name="morphe_community_captions_title">커뮤니티 자막 활성화</string>
-  <string name="morphe_community_captions_summary">현재 YouTube 동영상 ID를 NekoCap으로 보내 공개 자막을 찾습니다. 자막 내용은 트랙을 선택할 때만 가져옵니다.</string>
+  <string name="morphe_community_captions_summary">공개 자막을 찾기 위해 현재 YouTube 동영상 ID를 NekoCap으로 전송합니다. 자막 내용은 트랙을 선택했을 때만 가져옵니다</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
   <string name="morphe_community_captions_track">"%1$s · %2$s
 %3$s · 좋아요 %4$s개"</string>
@@ -784,12 +784,17 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unverified">검증되지 않음</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">선택됨 · %s</string>
-  <string name="morphe_community_captions_no_video">커뮤니티 자막을 활성화하고 시청 플레이어에서 동영상을 여세요.</string>
-  <string name="morphe_community_captions_no_tracks">사용 가능한 NekoCap 트랙이 아직 없습니다. 검색될 때까지 기다린 후 다시 시도하세요.</string>
+  <string name="morphe_community_captions_no_video">커뮤니티 자막을 활성화하고 재생 플레이어에서 동영상을 여세요</string>
+  <string name="morphe_community_captions_no_tracks">아직 사용할 수 있는 NekoCap 트랙이 없습니다. 검색될 때까지 기다린 후 다시 시도하세요</string>
+  <string name="morphe_community_captions_confirmed_empty">이 동영상에 대한 공개 NekoCap 트랙이 없습니다</string>
+  <string name="morphe_community_captions_checking">NekoCap에서 자막을 확인하는 중…</string>
+  <string name="morphe_community_captions_short_end">커뮤니티 자막이 단축된 종료 마커와 함께 로드되었습니다. 원본 파일이 불완전할 수 있습니다</string>
+  <string name="morphe_community_captions_retry">NekoCap을 확인하지 못했습니다. 다시 조회하십시오</string>
+  <string name="morphe_community_captions_unsupported">NekoCap 자막에 사용할 수 없는 형식이 필요합니다</string>
   <string name="morphe_community_captions_off">NekoCap 끄기</string>
   <string name="morphe_community_captions_loading">커뮤니티 자막을 불러오는 중…</string>
-  <string name="morphe_community_captions_raw_format">이 NekoCap 트랙은 지원되지 않는 자막 파일 형식을 사용합니다. 현재 자막이 유지됩니다.</string>
-  <string name="morphe_community_captions_error">커뮤니티 자막을 불러올 수 없습니다. 현재 자막이 유지됩니다.</string>
+  <string name="morphe_community_captions_raw_format">이 NekoCap 트랙은 지원되지 않는 자막 파일 형식을 사용합니다. 현재 자막이 유지됩니다</string>
+  <string name="morphe_community_captions_error">커뮤니티 자막을 로드할 수 없습니다. 현재 자막이 유지됩니다</string>
   <string name="morphe_community_captions_ready">이 동영상에 커뮤니티 자막이 설정되었습니다</string>
   <string name="morphe_captions_about_visibility_title">자동 자막 표시 여부</string>
   <string name="morphe_captions_about_visibility_summary">"자막이 YouTube 설정을 따를지, 항상 표시될지, 항상 꺼져 있을지, 또는 오디오가 음소거 또는 음소거 해제되었을 때만 표시될지 선택하세요.
@@ -802,29 +807,29 @@ Second \"item\" text"</string>
 
 자동 번역 메뉴를 사용하여 즐겨찾기를 정렬하고 최근 언어 또는 추가 언어의 표시 여부를 선택하세요. 변경 사항을 저장한 후 종료하시기 바랍니다."</string>
   <string name="morphe_captions_about_bilingual_title">이중 언어 자막</string>
-  <string name="morphe_captions_about_bilingual_summary">"보조 언어를 선택한 다음, 동영상의 자막 메뉴에서 이중 언어 자막을 켜세요. 두 언어를 모두 표시하려면 이 두 단계가 모두 필요합니다.
+  <string name="morphe_captions_about_bilingual_summary">"보조 언어를 선택하세요. 플레이어 메뉴에서 이중 언어 자막이 이미 켜져 있는 경우, 재시작 후 번역이 활성화될 수 있습니다.
 
-업로드된 트랙이나 YouTube 번역이 있는 경우 이를 사용합니다. 업로드된 트랙은 자체 타이밍과 스타일을 유지합니다. 외부 번역 제공업체를 통해 두 번째 언어를 공급받을 수도 있으며, 이 경우 자막 텍스트가 선택한 서비스로 전송됩니다.
+업로드된 트랙은 타이밍과 스타일이 유지됩니다. 트랙을 사용할 수 없거나 로드 속도가 느린 경우, Google 또는 Microsoft를 통해 어느 한 쪽 언어가 번역될 수 있습니다. 이 과정에서 자막 텍스트가 해당 서비스로 전송됩니다.
 
-상태 메시지를 통해 두 번째 언어가 준비 중인지 또는 사용할 수 없는지 확인할 수 있습니다."</string>
+상태 메시지를 통해 보조 언어가 준비 중인지 또는 사용할 수 없는지 확인할 수 있습니다"</string>
   <string name="morphe_captions_about_stable_title">안정적인 자막 블록</string>
   <string name="morphe_captions_about_stable_summary">"안정적인 자막 블록을 활성화하면 지원되는 자동 자막을 빈번하게 바뀌는 조각 대신 완전한 블록 단위로 읽을 수 있습니다. 블록은 탐색 후에도 원본 자막 타이밍을 따릅니다.
 
 타이밍이 허용하는 경우, 텍스트를 제거하거나 선택한 글꼴 크기를 줄이지 않고 두 줄 이내에 블록을 맞춥니다. 업로드된 자막은 원래 레이아웃을 유지합니다."</string>
   <string name="morphe_captions_about_appearance_title">디자인 및 레이아웃</string>
-  <string name="morphe_captions_about_appearance_summary">"플레이어 메뉴에서 자막 맞춤설정 또는 크기 및 스타일을 여세요. 변경사항은 자동으로 저장됩니다. 단일 및 이중 언어 프로필은 독립적입니다. 이중 언어의 경우 공통 스타일을 사용하거나 기본 및 보조 스타일을 각각 맞춤설정할 수 있으며, 간격과 표시 순서는 공통으로 유지됩니다.
+  <string name="morphe_captions_about_appearance_summary">"플레이어 메뉴에서 자막 맞춤설정 또는 크기 및 스타일을 여세요. 변경 사항은 자동으로 저장됩니다. 단일 및 이중 언어 프로필은 서로 독립적입니다. 이중 언어 설정에서는 공통 스타일을 사용하거나 기본 및 보조 언어를 각각 맞춤설정할 수 있으며, 간격과 표시 순서는 공통으로 유지됩니다.
 
-크기, 글꼴, 색상, 불투명도, 텍스트 가장자리 및 배경을 조정하세요. 자동 너비는 지원되는 Stable 블록에 대해 읽기 쉬운 너비를 선택하고, 수동 너비는 최대치를 설정합니다. 자동 위치는 플레이어의 배치를 유지합니다. 수동 위치는 전체 화면 검은색 표시줄을 포함하여 안전한 플레이어 영역 내에서 일반 자막을 이동시킵니다. 자동 제어를 끄면 마지막 수동 값으로 복원됩니다.
+크기, 글꼴, 색상, 불투명도, 텍스트 가장자리 및 배경을 조정하세요. 자동 너비는 지원되는 안정적인 블록에 대해 읽기 쉬운 너비를 선택하고, 수동 너비는 최대치를 설정합니다. 자동 위치는 플레이어의 배치를 유지합니다. 수동 위치는 전체 화면 검은색 바를 포함하여 안전한 플레이어 영역 내에서 일반 자막을 이동시킵니다. 자동 제어를 끄면 마지막 수동 값으로 복원됩니다.
 
-Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용될 수 있습니다. 재설정을 통해 프로필에 적절한 범위를 선택할 수 있습니다."</string>
+이 프로필은 Android 자막 설정과 독립적입니다. 게시자의 배치가 우선 적용될 수 있습니다. 초기화를 통해 프로필에 적절한 범위를 선택할 수 있습니다"</string>
   <string name="morphe_captions_about_publisher_title">게시자 서식</string>
   <string name="morphe_captions_about_publisher_summary">"지원되는 업로드 자막은 글꼴, 상대적 텍스트 크기, 색상, 투명도, 배경, 텍스트 가장자리 및 배치를 유지하며, 한 줄 내의 차이점도 포함됩니다. 루비 문자, 세로 텍스트, 회전된 문자 및 팩트 텍스트는 지원되는 조합에 대해 보존됩니다.
 
 가라오케 및 애니메이션 변경 사항은 자막과 함께 제공된 타이밍을 따릅니다. 지원되지 않는 조합은 플레이어의 원래 렌더링 또는 읽기 쉬운 대체 옵션을 사용합니다."</string>
   <string name="morphe_captions_about_playback_title">재생 모드</string>
-  <string name="morphe_captions_about_playback_summary">"탐색하거나 전체 화면으로 전환할 때 자막이 플레이어를 따라갑니다. 미니플레이어 지원 여부는 YouTube 버전에 따라 다릅니다. PiP 재생이 지원되는 경우 Picture-in-Picture에서 자막을 활성화하세요.
+  <string name="morphe_captions_about_playback_summary">"탐색하거나 전체 화면으로 전환할 때 자막이 플레이어를 따라갑니다. PIP 자막 및 미니플레이어 자막을 사용하면 각 컴팩트 플레이어에서 자막을 계속 표시할 수 있습니다. 미니멀 바는 플레이어를 확장할 때까지 자막을 숨깁니다
 
-컴팩트 플레이어에서는 두 언어가 모두 표시될 공간이 부족할 경우 기본 언어만 표시될 수 있습니다."</string>
+두 언어가 모두 표시되지 않는 경우 컴팩트 플레이어에는 기본 언어만 표시될 수 있습니다"</string>
   <string name="morphe_captions_about_limitations_title">제한 사항</string>
   <string name="morphe_captions_about_limitations_summary">"자막 및 번역 가능 여부는 동영상과 선택한 서비스에 따라 다릅니다. 두 번째 언어가 나타나는 데 시간이 걸리거나 사용할 수 없을 수 있습니다.
 
@@ -847,13 +852,14 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_caption_position_slider_title">위치</string>
   <string name="morphe_caption_position_automatic">YouTube (자동)</string>
   <string name="morphe_caption_appearance_style">스타일</string>
-  <string name="morphe_caption_appearance_style_summary">명시적인 Android 자막 스타일이 우선 적용됩니다. 색상과 불투명도는 별도로 상속될 수 있습니다.</string>
+  <string name="morphe_caption_appearance_style_summary">자막 프로필은 Android 자막 설정과 독립적입니다. 색상과 불투명도는 별도로 상속될 수 있습니다</string>
   <string name="morphe_caption_appearance_back">뒤로</string>
   <string name="morphe_caption_appearance_layout">레이아웃</string>
   <string name="morphe_caption_appearance_background">배경</string>
   <string name="morphe_caption_appearance_edge">가장자리</string>
   <string name="morphe_caption_appearance_profile_single">단일</string>
   <string name="morphe_caption_appearance_profile_bilingual">이중 언어</string>
+  <string name="morphe_caption_font_added">글꼴이 추가되었습니다. 최신 선택 사항이 유지되었습니다</string>
   <string name="morphe_caption_appearance_primary">기본</string>
   <string name="morphe_caption_appearance_secondary">보조</string>
   <string name="morphe_caption_appearance_independent">언어별로 사용자 지정</string>
@@ -864,7 +870,7 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_caption_appearance_primary_below">기본 언어를 아래에 배치</string>
   <string name="morphe_caption_appearance_primary_above">기본 언어를 위에 배치</string>
   <string name="morphe_caption_appearance_none">없음</string>
-  <string name="morphe_caption_appearance_accessibility">Android 자막 설정이 여기에서의 선택 사항보다 우선 적용될 수 있습니다.</string>
+  <string name="morphe_caption_appearance_accessibility">Android 자막 설정은 이 프로필을 변경하지 않습니다</string>
   <string name="morphe_caption_menu_appearance_title">크기 및 스타일</string>
   <string name="morphe_caption_menu_appearance_summary">자막 크기, 색상 및 스타일 조정</string>
   <string name="morphe_caption_appearance_editor_summary">크기, 색상 및 이중 언어 스타일 조정</string>
@@ -874,13 +880,14 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_caption_appearance_bottom">하단</string>
   <string name="morphe_caption_appearance_top">상단</string>
   <string name="morphe_caption_appearance_auto_save">변경사항이 자동으로 저장됩니다</string>
+  <string name="morphe_caption_appearance_preview_primary_only">기본 언어만 표시 가능합니다</string>
   <string name="morphe_caption_appearance_reset_primary">기본 스타일 초기화</string>
   <string name="morphe_caption_appearance_reset_secondary">보조 스타일 초기화</string>
   <string name="morphe_caption_appearance_reset_bilingual">이중 언어 프로필 전체 초기화</string>
   <string name="morphe_caption_appearance_reset_single">단일 프로필 초기화</string>
-  <string name="morphe_caption_appearance_reset_primary_detail">기본 텍스트, 크기, 줄 배경 및 가장자리 기본값을 복원합니다. 공유 설정과 보조 모양은 그대로 유지됩니다.</string>
-  <string name="morphe_caption_appearance_reset_secondary_detail">보조 텍스트, 크기, 줄 배경 및 가장자리 기본값을 복원합니다. 공유 설정과 기본 모양은 그대로 유지됩니다.</string>
-  <string name="morphe_caption_appearance_reset_profile_detail">이 프로필의 모든 설정을 기본값으로 복원합니다.</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">기본 텍스트, 크기, 줄 배경 및 테두리 기본값을 복원합니다. 공유 설정과 보조 모양은 그대로 유지됩니다</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">보조 텍스트, 크기, 줄 배경 및 가장자리 기본값을 복원합니다. 공유 설정 및 기본 모양은 그대로 유지됩니다</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">이 프로필의 모든 설정을 기본값으로 복원합니다</string>
   <string name="morphe_caption_appearance_shared_window">창 배경 (공유)</string>
   <string name="morphe_caption_appearance_matches_primary">기본 색상과 일치 (%s)</string>
   <string name="morphe_caption_appearance_matches_primary_style">기본 스타일과 일치</string>
@@ -905,12 +912,14 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_caption_appearance_sans_serif">산세리프</string>
   <string name="morphe_caption_appearance_serif">세리프</string>
   <string name="morphe_caption_appearance_monospace">고정폭</string>
+  <string name="morphe_caption_appearance_add_font">글꼴 추가</string>
   <string name="morphe_caption_appearance_condensed">축소형</string>
   <string name="morphe_caption_appearance_custom_font_remove_hint">길게 눌러 글꼴 제거</string>
   <string name="morphe_caption_appearance_custom_font_remove_title">%s 제거?</string>
-  <string name="morphe_caption_appearance_custom_font_remove_message">모든 캡션 프로필에서 이 글꼴을 제거하시겠습니까? 이 글꼴을 사용하는 프로필은 기본 글꼴을 사용하게 됩니다.</string>
-  <string name="morphe_caption_appearance_custom_font_remove_failed">글꼴을 제거할 수 없습니다.</string>
-  <string name="morphe_caption_appearance_custom_font_invalid">글꼴을 불러올 수 없습니다. 유효한 TTF 또는 OTF 파일을 선택하세요.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">모든 자막 프로필에서 이 글꼴을 삭제하시겠습니까? 이 글꼴을 사용하는 프로필은 기본 글꼴을 사용하게 됩니다</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">글꼴을 삭제할 수 없습니다</string>
+  <string name="morphe_caption_appearance_custom_font_unavailable">선택한 글꼴을 사용할 수 없습니다. 자막에 기본 글꼴이 사용됩니다</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">글꼴을 로드할 수 없습니다. 유효한 TTF 또는 OTF 파일을 선택하세요</string>
   <string name="morphe_caption_appearance_hard_shadow">하드 섀도우</string>
   <string name="morphe_caption_appearance_soft_shadow">부드러운 그림자</string>
   <string name="morphe_caption_appearance_white">하얀</string>
@@ -921,12 +930,13 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_caption_appearance_red">빨강</string>
   <string name="morphe_caption_appearance_blue">파랑</string>
   <string name="morphe_caption_appearance_single">단일 자막</string>
-  <string name="morphe_caption_preview_primary">오늘 아침 호수는 잔잔합니다.</string>
-  <string name="morphe_caption_preview_secondary">El lago está tranquilo esta mañana.</string>
+  <string name="morphe_caption_preview_primary">오늘 아침 호수가 매우 평온합니다</string>
+  <!-- These companion samples intentionally differ from the language of the editor. -->
   <string name="morphe_caption_vertical_offset_title">자막 세로 오프셋</string>
   <string name="morphe_caption_vertical_offset_summary">양수 값은 일반 플레이어에서 자막의 위치를 올립니다. 초기화하면 원래 위치로 복원됩니다</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">PIP 모드의 자막</string>
+  <string name="morphe_captions_in_miniplayer_title">미니플레이어 자막</string>
   <string name="morphe_captions_about_export_title">스크립트 내보내기</string>
   <string name="morphe_captions_about_export_summary">"[고급]에서 [스크립트 복사]를 활성화한 다음 동영상의 스크립트 패널을 엽니다. [복사]를 누르면 텍스트가 클립보드에 저장되며, [내보내기]를 누르면 Android 문서 선택기를 사용하여 TXT, SRT 또는 WebVTT 파일로 저장됩니다.
 
@@ -969,15 +979,16 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">자동 번역 메뉴</string>
   <string name="morphe_caption_translation_menu_summary">즐겨찾기, 최근 사용 언어 및 추가 언어</string>
+  <string name="morphe_caption_recent_history_hint">최근 사용 언어를 끄면 저장 시 기록이 삭제됩니다</string>
   <string name="morphe_caption_translation_menu_recent">최근 사용 언어 표시</string>
   <string name="morphe_caption_translation_menu_additional">더 많은 언어 표시</string>
   <string name="morphe_caption_language_search">언어 검색</string>
   <string name="morphe_caption_language_app">앱 언어</string>
   <string name="morphe_caption_language_selected">선택된 언어</string>
   <string name="morphe_caption_language_no_matches">일치하는 언어 없음</string>
-  <string name="morphe_caption_language_priority_hint">사용 가능한 첫 번째 언어가 사용됩니다.</string>
+  <string name="morphe_caption_language_priority_hint">자동 자막을 포함하여 사용 가능한 자막 트랙이 번역보다 우선하여 순서대로 확인됩니다</string>
   <string name="morphe_caption_language_available">사용 가능한 언어</string>
-  <string name="morphe_caption_language_limit">최대 %s개 언어까지 가능합니다. 다른 언어를 추가하려면 하나를 삭제하세요.</string>
+  <string name="morphe_caption_language_limit">최대 %s개의 언어까지 가능합니다. 다른 언어를 추가하려면 기존 언어 하나를 삭제하세요</string>
   <string name="morphe_caption_menu_favorites_summary">즐겨찾기: %s</string>
   <string name="morphe_caption_menu_recent_enabled">최근 사용 언어 켜짐</string>
   <string name="morphe_caption_menu_additional_enabled">추가 언어 켜짐</string>
@@ -987,14 +998,31 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_caption_blocks_too_large">이 플레이어에서는 두 가지 자막 언어를 동시에 표시할 공간이 부족합니다. 기본 자막 언어만 표시합니다</string>
   <string name="morphe_dual_captions_enabled_title">이중 언어 자막</string>
   <string name="morphe_secondary_caption_language_title">보조 언어</string>
-  <string name="morphe_secondary_caption_language_summary">언어를 선택한 후, 플레이어의 자막 메뉴에서 이중 언어 자막을 켜세요. 업로드된 트랙은 타이밍과 스타일이 유지됩니다. 외부 서비스에서 자막을 번역하는 경우, 앱이 해당 서비스로 자막 텍스트를 전송합니다.</string>
+  <string name="morphe_secondary_caption_language_summary">이중 언어 자막이 켜져 있는 경우 언어를 선택하면 번역이 활성화될 수 있습니다. 업로드된 트랙은 타이밍과 스타일이 유지됩니다. 제공업체 번역의 경우 자막 텍스트가 Google 또는 Microsoft로 전송됩니다</string>
   <string name="morphe_stable_caption_blocks_title">안정적인 자막 블록</string>
-  <string name="morphe_stable_caption_blocks_ai_hint">자동 생성된 자막이 단어별로 깜빡이는 대신 전체 문장으로 그룹화되어 표시되게 하세요</string>
-  <string name="morphe_stable_caption_blocks_summary">자동 자막을 전체 블록으로 표시</string>
-  <string name="morphe_caption_secondary_status_preparing">두 번째 자막을 준비하는 중...</string>
-  <string name="morphe_caption_secondary_status_unavailable">두 번째 자막을 사용할 수 없습니다</string>
-  <string name="morphe_caption_secondary_status_retry">보조 자막 번역을 일시적으로 사용할 수 없습니다</string>
-  <string name="morphe_caption_secondary_menu_hint">플레이어 메뉴에서 이중 언어 자막을 켜세요.</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">단어별 변경을 줄이기 위해 자동 생성된 자막을 블록으로 그룹화합니다</string>
+  <string name="morphe_stable_caption_blocks_summary">타이밍과 공간이 허용되는 경우 자동 자막을 블록 단위로 표시합니다</string>
+  <string name="morphe_caption_primary_rendition">기본 · %s</string>
+  <string name="morphe_caption_showing_original">번역을 사용할 수 없으므로 원본 자막을 표시합니다</string>
+  <string name="morphe_caption_resume_for_translation">두 번째 언어를 불러오려면 재생을 재개하세요</string>
+  <string name="morphe_caption_companion_held">이 자막에 대한 번역이 너무 늦게 도착했습니다</string>
+  <string name="morphe_caption_companion_hidden_for_space">두 언어를 모두 보려면 플레이어 크기를 키우세요</string>
+  <string name="morphe_caption_companion_rendition">동반 자막 · %s</string>
+  <string name="morphe_caption_provider_disclosure">언어 번역을 위해 Google 또는 Microsoft가 자막 텍스트를 수신할 수 있습니다</string>
+  <string name="morphe_caption_additional_target">추가 번역</string>
+  <string name="morphe_caption_read_paused">일시중지된 자막 읽기</string>
+  <string name="morphe_caption_retry_ready">자막 번역 준비 완료</string>
+  <string name="morphe_caption_retry_failed">자막 번역을 여전히 사용할 수 없습니다</string>
+  <string name="morphe_caption_upload_retry">업로드된 자막 다시 시도</string>
+  <string name="morphe_caption_retry_action">자막 번역 재시도</string>
+  <string name="morphe_caption_retry_not_ready">이 자막들은 아직 재시도할 수 없습니다</string>
+  <string name="morphe_caption_secondary_status_preparing">두 번째 언어를 준비하는 중…</string>
+  <string name="morphe_caption_same_language">두 언어가 동일합니다. 설정에서 다른 보조 언어를 선택하세요</string>
+  <string name="morphe_caption_secondary_status_unavailable">두 번째 언어를 사용할 수 없습니다</string>
+  <string name="morphe_caption_secondary_status_retry">번역을 일시적으로 사용할 수 없습니다</string>
+  <string name="morphe_caption_secondary_choose">이중 언어 자막을 위한 언어를 선택하세요</string>
+  <string name="morphe_caption_secondary_menu_on">이중 언어 자막이 켜져 있습니다. 변경 사항은 재시작 후 적용됩니다</string>
+  <string name="morphe_caption_secondary_menu_hint">플레이어 메뉴에서 이중 언어 자막을 켜세요</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">스크립트 수정하기</string>
   <string name="morphe_fix_transcript_summary">스크립트가 불러오지 않을 수 있는 사전 조건 검사 실패 문제를 해결할 수 있습니다</string>
@@ -1113,14 +1141,9 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <!-- layout.feedcards.feedCardLayoutPatch -->
   <string name="morphe_feed_card_layout_title">피드 카드 레이아웃</string>
   <string name="morphe_feed_card_layout_entry_1">클래식</string>
-  <string name="morphe_feed_card_layout_entry_2">카드</string>
-  <string name="morphe_feed_card_layout_entry_3">좋아요, 댓글 및 저장 버튼이 있는 카드</string>
-  <string name="morphe_feed_card_layout_entry_4">아바타 글로우가 있는 카드</string>
-  <string name="morphe_feed_card_layout_entry_5">좋아요, 댓글 및 저장 버튼과 아바타 글로우가 있는 카드</string>
-  <string name="morphe_feed_card_layout_comments">댓글</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">자동 피드 새로고침 비활성화하기</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">홈 및 구독 피드가 만료된 후 자동으로 새로 고쳐지지 않도록 합니다</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">홈 및 구독 피드와 재생목록이 만료된 후 자동으로 새로 고쳐지지 않도록 합니다</string>
   <string name="morphe_disable_home_button_feed_refresh_title">홈 버튼 피드 새로고침 비활성화</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">홈 버튼을 두 번 탭했을 때 홈 피드가 새로고침되는 것을 방지합니다. 피드는 상단으로 스크롤만 됩니다</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -1583,6 +1606,19 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">정보 카드 숨기기</string>
   <string name="morphe_hide_info_cards_ai_hint">동영상 모서리에 나타나는 팝업 i-아이콘 배너와 추천 링크를 제거합니다</string>
+  <!-- layout.hide.musicplaylists.hideMusicPlaylistsPatch -->
+  <string name="morphe_hide_music_playlists_title">음악 재생목록 숨기기</string>
+  <string name="morphe_hide_music_playlists_summary">\'재생목록에 저장\' 메뉴에서 음악 재생목록을 숨깁니다. 음악 재생목록은 아래에서 선택하거나 재생목록 페이지의 메뉴로 표시한 재생목록, 또는 이름에 아래 단어 중 하나가 포함된 재생목록입니다</string>
+  <string name="morphe_music_playlist_words_title">음악 재생목록 단어</string>
+  <string name="morphe_music_playlist_words_summary">이름에 다음 단어나 구문 중 하나가 포함된 재생목록은 음악 재생목록으로 간주됩니다. 줄 바꿈으로 구분하여 입력하세요</string>
+  <string name="morphe_music_playlists_select_title">음악 재생목록 선택</string>
+  <string name="morphe_music_playlists_select_summary">내 재생목록 중 음악 재생목록으로 지정할 항목을 선택하세요</string>
+  <string name="morphe_music_playlists_select_count">선택된 재생목록: %s</string>
+  <string name="morphe_music_playlists_failed">재생목록을 불러올 수 없습니다</string>
+  <string name="morphe_music_playlist_mark">음악 재생목록으로 표시</string>
+  <string name="morphe_music_playlist_unmark">음악 재생목록 표시 해제</string>
+  <string name="morphe_music_playlist_marked">음악 재생목록으로 표시됨</string>
+  <string name="morphe_music_playlist_unmarked">더 이상 음악 재생목록으로 표시되지 않음</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">잠금 화면 메뉴 숨기기</string>
@@ -2135,14 +2171,14 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_ghost_play_channel_removed_toast">\"%s\"이 자동 고스트 채널에서 제거되었습니다</string>
   <string name="morphe_ghost_play_channels_add_current">재생 중: %s</string>
   <string name="morphe_ghost_play_channels_added_badge">추가 일자</string>
-  <string name="morphe_ghost_play_channels_empty">아직 추가된 채널이 없습니다. \"검색 &amp; 추가\"로 전환하여 이름, @핸들 또는 URL로 채널을 찾아보세요</string>
+  <string name="morphe_ghost_play_channels_empty">추가된 채널이 아직 없습니다. \"검색 &amp; 추가\"로 전환하여 이름, @핸들 또는 URL로 채널을 찾아보세요</string>
   <string name="morphe_ghost_play_channels_filter_hint">이름, @핸들 또는 주제로 추가된 채널 필터링...</string>
   <string name="morphe_ghost_play_channels_filter_no_match">필터와 일치하는 추가된 채널이 없습니다</string>
   <string name="morphe_ghost_play_channels_loading_details">최근 동영상 불러오는 중…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">최근 동영상이 없습니다. (탭하여 다시 시도)</string>
   <string name="morphe_ghost_play_channels_recent_videos">최근 동영상</string>
-  <string name="morphe_ghost_play_channels_search_count">%s개의 채널을 찾았습니다 — \'추가\'를 눌러 자동 고스트 모드를 활성화하세요</string>
-  <string name="morphe_ghost_play_channels_search_error">검색에 실패했습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
+  <string name="morphe_ghost_play_channels_search_count">%s개의 채널을 찾았습니다. 추가를 눌러 자동 고스트 모드를 활성화하세요</string>
+  <string name="morphe_ghost_play_channels_search_error">검색에 실패했습니다. 연결 상태를 확인하고 다시 시도하세요</string>
   <string name="morphe_ghost_play_channels_search_guide">채널 이름, @핸들 또는 YouTube 채널 URL을 입력하고 검색을 누르세요</string>
   <string name="morphe_ghost_play_channels_search_hint">채널 이름, @핸들 또는 URL...</string>
   <string name="morphe_ghost_play_channels_search_no_results">해당 검색어와 일치하는 채널을 찾을 수 없습니다</string>
@@ -2167,7 +2203,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_ghost_play_flyout_button_summary">동영상의 세 개의 점 메뉴에 \"고스트 모드로 재생\"을 추가합니다</string>
   <string name="morphe_ghost_play_history_title">로컬 고스트 기록</string>
   <string name="morphe_ghost_play_history_clear_confirm_title">로컬 Ghost 기록을 지우시겠습니까?</string>
-  <string name="morphe_ghost_play_history_clear_confirm_message">기기에 저장된 모든 Ghost 모드 항목이 제거되며, 이 작업은 취소할 수 없습니다.</string>
+  <string name="morphe_ghost_play_history_clear_confirm_message">기기에 저장된 모든 고스트 모드 항목이 삭제되며, 이 작업은 취소할 수 없습니다</string>
   <string name="morphe_ghost_play_history_cleared_toast">로컬 Ghost 기록이 삭제되었습니다</string>
   <string name="morphe_ghost_play_history_empty">아직 로컬 Ghost 기록이 없습니다</string>
   <string name="morphe_ghost_play_history_item_removed_toast">로컬 Ghost 기록에서 제거됨</string>
@@ -2188,7 +2224,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_ghost_play_local_history_summary">이 기기에서만 Ghost 모드 동영상 및 재생 위치를 기억합니다 (YouTube로 전송되지 않음)</string>
   <string name="morphe_ghost_play_manage_channels_title">채널 자동 고스트 모드</string>
   <string name="morphe_ghost_play_manage_channels_summary">항상 고스트 모드로 재생될 채널을 검색, 추가, 확인 및 관리합니다</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%s개의 채널이 구성되었습니다 — 탭하여 검색, 검사 또는 삭제하세요</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s개의 채널이 구성되었습니다. 탭하여 검색, 검사 또는 삭제하세요</string>
   <string name="morphe_ghost_play_mode_active_title">고스트 모드 활성</string>
   <string name="morphe_ghost_play_mode_active_summary">설정하면 피드, 관련 동영상 또는 검색에서 일반적으로 여는 모든 동영상이 점 세 개 메뉴를 사용하지 않고 고스트 모드로 재생되며, 검색 내용이 검색 기록에 저장되지 않습니다</string>
   <string name="morphe_ghost_play_persist_mode_title">재시작 후에도 고스트 모드 기억하기</string>
@@ -2218,23 +2254,23 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_ghost_play_quick_timer_sub">탭하여 지속 시간 선택</string>
   <string name="morphe_ghost_play_save_to_history_failed_toast">YouTube 시청 기록에 저장하지 못했습니다</string>
   <string name="morphe_ghost_play_saved_to_history_toast">YouTube 시청 기록에 저장됨</string>
-  <string name="morphe_ghost_play_session_off_toast">고스트 모드 꺼짐 — 일반 재생으로 돌아갑니다</string>
-  <string name="morphe_ghost_play_session_on_toast">고스트 모드 켜짐 — 동영상이 기록이나 추천에 영향을 주지 않습니다</string>
+  <string name="morphe_ghost_play_session_off_toast">고스트 모드가 꺼져 있습니다</string>
+  <string name="morphe_ghost_play_session_on_toast">고스트 모드가 켜져 있습니다</string>
   <string name="morphe_ghost_play_state_off">사용 안함</string>
   <string name="morphe_ghost_play_state_on">켜짐</string>
-  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">타이머 해제됨 — 고스트 모드 유지</string>
-  <string name="morphe_ghost_play_timer_custom_hint">사용자 지정 분 (1–720)…</string>
+  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">타이머가 취소되었으며 고스트 모드가 유지됩니다</string>
+  <string name="morphe_ghost_play_timer_custom_hint">사용자 지정 분 (1-720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">1분에서 720분 사이의 시간을 입력하세요</string>
   <string name="morphe_ghost_play_timer_set_toast">고스트 모드가 %s분 동안 활성화되었습니다</string>
   <string name="morphe_ghost_play_toolbar_button_title">상단 바에 고스트 모드 토글 표시</string>
   <string name="morphe_ghost_play_toolbar_button_summary">상단 바 아이콘 옆에 컴팩트한 고스트 모드 토글을 배치합니다. (탭하여 전환, 길게 눌러 빠른 제어)</string>
   <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
-  <string name="morphe_ghost_play_video_active_toast">Ghost 모드 활성화됨 — 시청 기록 및 추천 동영상이 보호됩니다</string>
+  <string name="morphe_ghost_play_video_active_toast">이 동영상에 고스트 모드가 켜져 있습니다</string>
   <string name="morphe_ghost_play_video_off_toast">이 동영상에 대해 고스트 모드 꺼짐</string>
   <string name="morphe_ghost_play_view_history_title">로컬 Ghost 기록 열기</string>
   <string name="morphe_ghost_play_view_history_summary">기기에 저장된 기록을 확인, 검색, Ghost 모드로 이어보기 또는 삭제하세요</string>
   <string name="morphe_ghost_play_view_history_summary_empty">아직 기록된 동영상이 없습니다 (이 기기에만 저장됨)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">기기에 %1$s개의 동영상이 저장됨 (%2$s) — 탭하여 보기 또는 이어보기</string>
+  <string name="morphe_ghost_play_view_history_summary_count">기기에 저장된 동영상 %1$s개 (%2$s). 탭하여 보기 또는 다시 시작</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">YouTube 스낵바에 메시지 표시하기</string>
   <string name="morphe_native_snackbar_summary">플레이어 버튼 확인 메시지와 같은 Morphe 메시지를 팝업창 대신 YouTube 스낵바(팝업 메시지바)에 표시합니다</string>
@@ -2653,79 +2689,88 @@ AVC (H.264)
   <string name="morphe_watch_later">나중에 볼 동영상</string>
   <string name="morphe_get_caption_cookies_loading">자막 쿠키를 가져오는 중...</string>
   <string name="morphe_export_transcript_title">스크립트 저장</string>
+  <string name="morphe_export_transcript_source">스크립트 소스 선택</string>
+  <string name="morphe_export_transcript_loading">스크립트 소스를 불러오는 중</string>
+  <string name="morphe_export_transcript_format">스크립트 저장 · %s</string>
+  <string name="morphe_export_transcript_translation">%1$s (%2$s에서 번역됨)</string>
+  <string name="morphe_export_transcript_incomplete">일부 자막의 시간이 누락되었거나 잘못되었습니다. 대신 모든 텍스트를 TXT로 저장하시겠습니까?</string>
   <string name="morphe_export_transcript_saved">스크립트가 저장됨</string>
+  <string name="morphe_export_transcript_retry">다시 시도</string>
+  <string name="morphe_export_transcript_source_error">스크립트를 읽을 수 없습니다. 사용 가능한 소스를 다시 불러오시겠습니까?</string>
+  <string name="morphe_export_transcript_prepare_error">이 스크립트를 내보내기 위해 준비할 수 없습니다. 스크립트 데이터가 기록되지 않았습니다</string>
+  <string name="morphe_export_transcript_destination_error">문서가 불완전할 수 있습니다. 저장 위치를 선택하고 다시 시도하시겠습니까?</string>
   <string name="morphe_export_transcript_error">스크립트를 저장할 수 없습니다</string>
-  <string name="morphe_captions_about_community_ass_summary">ASS/SSA 커뮤니티 트랙은 작성된 스타일과 애니메이션을 위해 libass를 사용합니다. 레이아웃은 일반적인 모양 제어보다는 스크립트를 따릅니다. 글꼴이 없는 경우 결과가 달라질 수 있습니다. 일부 루팅 설치와 같이 네이티브 라이브러리를 로드할 수 없는 경우, 이러한 트랙은 목록에 표시되지 않습니다.</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA 커뮤니티 트랙은 작성된 스타일과 애니메이션을 위해 libass를 사용합니다. 레이아웃은 일반적인 모양 제어보다는 스크립트를 따릅니다. 글꼴이 없으면 결과가 달라질 수 있습니다. 일부 루팅 설치 환경과 같이 네이티브 라이브러리를 로드할 수 없는 경우 해당 트랙은 목록에 표시되지 않습니다</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">예: Shorts 숨기기, 스폰서 구간 건너뛰기, 동영상 자동 재생 중지</string>
-  <string name="morphe_settings_assistant_offtopic_note">YouTube 앱을 맞춤 설정하고 수정하는 설정만 찾을 수 있습니다. \"Shorts 숨기기\"나 \"스폰서 구간 건너뛰기\"와 같은 설정을 시도해 보세요.</string>
+  <string name="morphe_settings_assistant_offtopic_note">YouTube 앱을 사용자 정의하고 수정하는 설정만 찾을 수 있습니다. \"Shorts 숨기기\" 또는 \"후원 세그먼트 건너뛰기\"와 같은 내용을 입력해 보세요</string>
   <string name="morphe_youtube_builtin_appearance_title">디자인</string>
   <string name="morphe_youtube_builtin_appearance_path">설정 &gt; 일반 &gt; 디자인</string>
-  <string name="morphe_youtube_builtin_appearance_does">라이트 또는 다크 테마를 선택하거나 휴대전화 설정을 따릅니다.</string>
+  <string name="morphe_youtube_builtin_appearance_does">밝은 테마 또는 어두운 테마를 선택하거나 휴대전화 설정을 따릅니다</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">피드에서 재생</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_path">설정 &gt; 일반 &gt; 피드에서 재생</string>
-  <string name="morphe_youtube_builtin_playback_in_feeds_does">피드를 스크롤할 때 동영상을 재생할지 여부를 선택합니다.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">피드를 스크롤할 때 동영상을 재생할지 여부를 선택합니다</string>
   <string name="morphe_youtube_builtin_rotate_shorts_title">Shorts 회전</string>
   <string name="morphe_youtube_builtin_rotate_shorts_path">설정 &gt; 일반 &gt; Shorts 회전</string>
-  <string name="morphe_youtube_builtin_rotate_shorts_does">휴대전화를 돌렸을 때 Shorts를 가로 모드로 표시합니다.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">휴대전화를 돌렸을 때 Shorts를 가로 모드로 표시합니다</string>
   <string name="morphe_youtube_builtin_location_title">위치</string>
   <string name="morphe_youtube_builtin_location_path">설정 &gt; 일반 &gt; 위치</string>
-  <string name="morphe_youtube_builtin_location_does">YouTube에서 콘텐츠를 표시할 국가를 변경합니다.</string>
+  <string name="morphe_youtube_builtin_location_does">YouTube에 표시될 콘텐츠의 국가를 변경합니다</string>
   <string name="morphe_youtube_builtin_restricted_mode_title">제한 모드</string>
   <string name="morphe_youtube_builtin_restricted_mode_path">설정 &gt; 일반 &gt; 제한 모드</string>
-  <string name="morphe_youtube_builtin_restricted_mode_does">이 기기에서 부적절할 수 있는 동영상을 숨깁니다.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">이 기기에서 부적절할 수 있는 동영상을 숨깁니다</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_title">전문 통계 사용 설정</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_path">설정 &gt; 일반 &gt; 전문 통계 사용 설정</string>
-  <string name="morphe_youtube_builtin_stats_for_nerds_does">플레이어 메뉴에 기술적인 비디오 통계를 추가합니다.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">플레이어 메뉴에 기술적인 동영상 통계를 추가합니다</string>
   <string name="morphe_youtube_builtin_autoplay_next_title">다음 동영상 자동 재생</string>
   <string name="morphe_youtube_builtin_autoplay_next_path">설정 &gt; 재생 &gt; 다음 동영상 자동 재생</string>
-  <string name="morphe_youtube_builtin_autoplay_next_does">현재 동영상이 끝나면 추천 동영상을 재생합니다.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">현재 동영상이 끝나면 추천 동영상을 재생합니다</string>
   <string name="morphe_youtube_builtin_double_tap_seek_title">두 번 탭하여 탐색</string>
   <string name="morphe_youtube_builtin_double_tap_seek_path">설정 &gt; 재생 &gt; 두 번 탭하여 탐색</string>
-  <string name="morphe_youtube_builtin_double_tap_seek_does">두 번 탭했을 때 건너뛸 시간을 초 단위로 설정합니다.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">두 번 탭했을 때 건너뛸 시간을 초 단위로 설정합니다</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_title">화면 채우기 확대</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_path">설정 &gt; 재생 &gt; 화면 채우기 확대</string>
-  <string name="morphe_youtube_builtin_zoom_to_fill_does">전체 화면 모드에서 항상 동영상을 화면에 꽉 차게 확대합니다.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">전체 화면 시 항상 동영상을 화면에 꽉 차게 확대합니다</string>
   <string name="morphe_youtube_builtin_picture_in_picture_title">PIP 모드</string>
   <string name="morphe_youtube_builtin_picture_in_picture_path">설정 &gt; 재생 &gt; PIP 모드</string>
-  <string name="morphe_youtube_builtin_picture_in_picture_does">앱을 종료해도 작은 창에서 계속 재생됩니다.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">앱을 종료해도 작은 창에서 계속 재생합니다</string>
   <string name="morphe_youtube_builtin_captions_title">자막</string>
   <string name="morphe_youtube_builtin_captions_path">설정 &gt; 자막</string>
-  <string name="morphe_youtube_builtin_captions_does">자막을 켜고 크기와 스타일을 설정합니다.</string>
+  <string name="morphe_youtube_builtin_captions_does">자막을 켜고 크기와 스타일을 설정합니다</string>
   <string name="morphe_youtube_builtin_data_saving_title">데이터 절약 모드</string>
   <string name="morphe_youtube_builtin_data_saving_path">설정 &gt; 데이터 절약 &gt; 데이터 절약 모드</string>
-  <string name="morphe_youtube_builtin_data_saving_does">모바일 데이터를 적게 사용하도록 설정을 조정합니다.</string>
+  <string name="morphe_youtube_builtin_data_saving_does">모바일 데이터를 적게 사용하도록 설정을 조정합니다</string>
   <string name="morphe_youtube_builtin_video_quality_title">동영상 화질 환경설정</string>
   <string name="morphe_youtube_builtin_video_quality_path">설정 &gt; 동영상 화질 환경설정</string>
-  <string name="morphe_youtube_builtin_video_quality_does">모바일 및 Wi-Fi의 기본 동영상 화질을 설정합니다.</string>
+  <string name="morphe_youtube_builtin_video_quality_does">모바일 및 Wi-Fi에서의 기본 동영상 화질을 설정합니다</string>
   <string name="morphe_youtube_builtin_background_play_title">백그라운드 재생</string>
   <string name="morphe_youtube_builtin_background_play_path">설정 &gt; 백그라운드 &amp; 다운로드 &gt; 백그라운드 재생</string>
-  <string name="morphe_youtube_builtin_background_play_does">화면이 꺼져 있거나 다른 앱을 사용하는 중에도 오디오를 계속 재생합니다.</string>
+  <string name="morphe_youtube_builtin_background_play_does">화면이 꺼져 있거나 다른 앱을 사용 중일 때도 오디오를 계속 재생합니다</string>
   <string name="morphe_youtube_builtin_download_quality_title">다운로드 화질</string>
   <string name="morphe_youtube_builtin_download_quality_path">설정 &gt; 백그라운드 &amp; 다운로드 &gt; 다운로드 화질</string>
-  <string name="morphe_youtube_builtin_download_quality_does">다운로드한 동영상의 화질을 설정합니다.</string>
+  <string name="morphe_youtube_builtin_download_quality_does">다운로드한 동영상의 화질을 설정합니다</string>
   <string name="morphe_youtube_builtin_download_wifi_title">Wi-Fi를 통해서만 다운로드</string>
   <string name="morphe_youtube_builtin_download_wifi_path">설정 &gt; 백그라운드 &amp; 다운로드 &gt; Wi-Fi를 통해서만 다운로드</string>
-  <string name="morphe_youtube_builtin_download_wifi_does">Wi-Fi에서만 다운로드합니다.</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Wi-Fi에서만 다운로드합니다</string>
   <string name="morphe_youtube_builtin_app_language_title">앱 언어</string>
   <string name="morphe_youtube_builtin_app_language_path">설정 &gt; 언어 &gt; 앱 언어</string>
-  <string name="morphe_youtube_builtin_app_language_does">YouTube 메뉴의 언어를 설정합니다.</string>
+  <string name="morphe_youtube_builtin_app_language_does">YouTube 메뉴의 언어를 설정합니다</string>
   <string name="morphe_youtube_builtin_preferred_languages_title">선호하는 언어</string>
   <string name="morphe_youtube_builtin_preferred_languages_path">설정 &gt; 언어 &gt; 선호하는 언어</string>
-  <string name="morphe_youtube_builtin_preferred_languages_does">동영상을 시청하고 싶은 언어를 선택합니다.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">동영상을 시청하려는 언어를 선택합니다</string>
   <string name="morphe_youtube_builtin_bedtime_reminder_title">취침 시간이 되면 알려주세요</string>
   <string name="morphe_youtube_builtin_bedtime_reminder_path">설정 &gt; 시간 관리 &gt; 취침 시간 알림 설정</string>
-  <string name="morphe_youtube_builtin_bedtime_reminder_does">취침 시간에 시청을 중단하도록 알려줍니다.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">취침 시간이 되면 시청을 중단하도록 알려줍니다</string>
   <string name="morphe_youtube_builtin_break_reminder_title">휴식 시간 알림 설정</string>
   <string name="morphe_youtube_builtin_break_reminder_path">설정 &gt; 시간 관리 &gt; 휴식 시간 알림 설정</string>
-  <string name="morphe_youtube_builtin_break_reminder_does">설정한 시간이 지나면 휴식을 취하도록 알려줍니다.</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">설정한 시간이 지나면 휴식을 취하도록 알려줍니다</string>
   <string name="morphe_youtube_builtin_notifications_title">알림</string>
   <string name="morphe_youtube_builtin_notifications_path">설정 &gt; 알림</string>
-  <string name="morphe_youtube_builtin_notifications_does">YouTube에서 보낼 알림을 선택합니다.</string>
+  <string name="morphe_youtube_builtin_notifications_does">YouTube에서 보낼 알림을 선택합니다</string>
   <string name="morphe_youtube_builtin_watch_history_title">시청 기록</string>
   <string name="morphe_youtube_builtin_watch_history_path">설정 &gt; 기록 &amp; 개인정보 보호 &gt; 시청 기록 일시중지 / 삭제</string>
-  <string name="morphe_youtube_builtin_watch_history_does">시청 기록을 일시중지하거나 삭제합니다.</string>
+  <string name="morphe_youtube_builtin_watch_history_does">시청 기록을 일시중지하거나 삭제합니다</string>
   <string name="morphe_youtube_builtin_search_history_title">검색 기록</string>
   <string name="morphe_youtube_builtin_search_history_path">설정 &gt; 기록 &amp; 개인정보 보호 &gt; 검색 기록 일시중지 / 삭제</string>
-  <string name="morphe_youtube_builtin_search_history_does">검색 기록을 일시중지하거나 삭제합니다.</string>
+  <string name="morphe_youtube_builtin_search_history_does">검색 기록을 일시중지하거나 삭제합니다</string>
 </resources>

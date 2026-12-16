@@ -140,6 +140,29 @@ public final class FixPagePaddingPatch {
         return adjustedPadding;
     }
 
+    /**
+     * Injection point.
+     * <p>
+     * Sets the padding of a feed or browse list. The top padding can grow after the list was laid out,
+     * such as when the filter bar of the subscriptions feed is shown above the list. The app then scrolls
+     * the list back by the filter bar height, but it does so before the padding is set, while the list
+     * is still at the top, so the scroll does nothing and the first row stays under the filter bar.
+     * The list is scrolled back by the growth of the top padding when it is at the top, as the app does
+     * when it sets that padding itself.
+     *
+     * @param view The RecyclerView of the feed/browse list.
+     */
+    public static void setFeedListPadding(View view, int left, int top, int right, int bottom) {
+        final int topPaddingGrowth = top - view.getPaddingTop();
+        final boolean scrollToTop = topPaddingGrowth > 0 && !view.canScrollVertically(-1);
+
+        view.setPadding(left, top, right, bottom);
+
+        if (scrollToTop) {
+            view.scrollBy(0, -topPaddingGrowth);
+        }
+    }
+
     private static int getFeedListBottomPaddingWithoutKeyboard(View view, int bottomPadding) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             return bottomPadding;
