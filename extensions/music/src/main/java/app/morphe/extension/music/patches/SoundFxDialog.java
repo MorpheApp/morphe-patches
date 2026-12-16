@@ -6,10 +6,8 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
@@ -35,7 +33,9 @@ public final class SoundFxDialog {
 
     private static final int ACCENT_ORANGE = Color.parseColor("#FF7A1A");
     private static final String[] PRESETS = {
-            "Flat", "Bass boost", "DJ Club", "Slowed + reverb", "Nightcore", "8D"
+            "Flat", "Panoramic 360°", "Hi-Fi Live", "Clear Vocal", "Mega Bass",
+            "Bass boost", "DJ Club", "Vinyl", "Jazz", "Pop", "Rock", "CRL",
+            "Slowed + reverb", "Nightcore", "8D"
     };
 
     private final Context context;
@@ -45,9 +45,18 @@ public final class SoundFxDialog {
 
     private Switch masterSwitch;
     private final List<TextView> presetChips = new ArrayList<>();
+
+    // Vivo DeepField Sound Lab Controls
+    private Switch panoSwitch;
+    private SeekBar panoWidthSeek, megaBassSeek, vocalClaritySeek;
+    private TextView panoWidthVal, megaBassVal, vocalClarityVal;
+
+    // 10-Band EQ & Tone
     private final VerticalEqSlider[] eqBars = new VerticalEqSlider[10];
     private SeekBar bassSeek, reverbSeek, driveSeek;
     private TextView bassVal, reverbVal, driveVal;
+
+    // Speed & 8D
     private SeekBar speedPitchSeek, tempoSeek;
     private TextView speedPitchVal, tempoVal;
     private Switch eightDSwitch, bassCenterSwitch, reverseSwitch;
@@ -101,7 +110,7 @@ public final class SoundFxDialog {
         header.addView(resetBtn);
 
         TextView titleTv = new TextView(context);
-        titleTv.setText("Sound");
+        titleTv.setText("Sound Lab");
         titleTv.setTextColor(Color.WHITE);
         titleTv.setTextSize(17);
         titleTv.setTypeface(Typeface.DEFAULT_BOLD);
@@ -153,7 +162,7 @@ public final class SoundFxDialog {
         masterRow.addView(masterSwitch);
         body.addView(masterRow);
 
-        // Preset Chips
+        // Preset Chips (DeepField + Genre + Hydra Presets)
         HorizontalScrollView presetScroll = new HorizontalScrollView(context);
         presetScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout presetRow = new LinearLayout(context);
@@ -179,11 +188,50 @@ public final class SoundFxDialog {
         presetScroll.addView(presetRow);
         LinearLayout.LayoutParams psLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        psLp.bottomMargin = dp(14);
+        psLp.bottomMargin = dp(12);
         body.addView(presetScroll, psLp);
 
+        // Dedicated DeepField Sound Lab Card
+        body.addView(makeSectionTitle("DeepField Spatial Lab"));
+        LinearLayout deepFieldCard = makeGlassCard();
+        panoSwitch = addToggleRow(deepFieldCard, "360° Panoramic Surround", checked -> {
+            if (syncingUi) return;
+            if (checked) enableCustomMaster();
+            profile.panoramic360 = checked;
+            saveLive();
+        });
+        panoWidthVal = addSliderRow(deepFieldCard, "Soundstage Width", 0, 100, v -> {
+            panoWidthVal.setText(v + "%");
+            if (!syncingUi) {
+                enableCustomMaster();
+                profile.panoramic360 = true;
+                syncPanoSwitchQuietly(true);
+                profile.panoramicWidthPct = v;
+                saveLive();
+            }
+        }, sb -> panoWidthSeek = sb);
+
+        megaBassVal = addSliderRow(deepFieldCard, "Mega Bass (Sub-Punch)", 0, 100, v -> {
+            megaBassVal.setText(v + "%");
+            if (!syncingUi) {
+                enableCustomMaster();
+                profile.megaBassPct = v;
+                saveLive();
+            }
+        }, sb -> megaBassSeek = sb);
+
+        vocalClarityVal = addSliderRow(deepFieldCard, "Clear Vocal Presence", 0, 100, v -> {
+            vocalClarityVal.setText(v + "%");
+            if (!syncingUi) {
+                enableCustomMaster();
+                profile.vocalClarityPct = v;
+                saveLive();
+            }
+        }, sb -> vocalClaritySeek = sb);
+        body.addView(deepFieldCard);
+
         // Equalizer Card (10-Band Vertical Bars)
-        body.addView(makeSectionTitle("Equalizer"));
+        body.addView(makeSectionTitle("10-Band Equalizer"));
         LinearLayout eqCard = makeGlassCard();
         LinearLayout eqRow = new LinearLayout(context);
         eqRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -192,11 +240,8 @@ public final class SoundFxDialog {
             final int bandIdx = i;
             VerticalEqSlider bar = new VerticalEqSlider(context, SoundFxEngine.BAND_LABELS[i], db -> {
                 if (syncingUi) return;
-                profile.enabled = true;
-                profile.preset = "Custom";
+                enableCustomMaster();
                 profile.eqDb[bandIdx] = db;
-                masterSwitch.setChecked(true);
-                refreshPresetChipStyles();
                 saveLive();
             });
             eqBars[i] = bar;
@@ -208,12 +253,11 @@ public final class SoundFxDialog {
         // Tone Card (Bass, Reverb, Drive)
         body.addView(makeSectionTitle("Tone"));
         LinearLayout toneCard = makeGlassCard();
-        bassVal = addSliderRow(toneCard, "Bass", 0, 24, v -> { // 0..12 dB (0.5 step)
+        bassVal = addSliderRow(toneCard, "Sub-Bass (<70Hz)", 0, 24, v -> {
             float db = v / 2f;
             bassVal.setText(String.format(Locale.US, "+%.0f dB", db));
             if (!syncingUi) {
-                profile.enabled = true;
-                profile.preset = "Custom";
+                enableCustomMaster();
                 profile.bassDb = db;
                 saveLive();
             }
@@ -222,18 +266,16 @@ public final class SoundFxDialog {
         reverbVal = addSliderRow(toneCard, "Reverb", 0, 100, v -> {
             reverbVal.setText(v + "%");
             if (!syncingUi) {
-                profile.enabled = true;
-                profile.preset = "Custom";
+                enableCustomMaster();
                 profile.reverbPct = v;
                 saveLive();
             }
         }, sb -> reverbSeek = sb);
 
-        driveVal = addSliderRow(toneCard, "Drive", 0, 100, v -> {
+        driveVal = addSliderRow(toneCard, "Warm Drive", 0, 100, v -> {
             driveVal.setText(v + "%");
             if (!syncingUi) {
-                profile.enabled = true;
-                profile.preset = "Custom";
+                enableCustomMaster();
                 profile.drivePct = v;
                 saveLive();
             }
@@ -243,12 +285,11 @@ public final class SoundFxDialog {
         // Speed Card (Pitch Follows vs Tempo Pitch Kept)
         body.addView(makeSectionTitle("Speed"));
         LinearLayout speedCard = makeGlassCard();
-        speedPitchVal = addSliderRow(speedCard, "Slowed or sped up (pitch follows)", 0, 110, v -> { // 0.50x..1.60x
+        speedPitchVal = addSliderRow(speedCard, "Slowed or sped up (pitch follows)", 0, 110, v -> {
             float sp = 0.50f + v / 100f;
             speedPitchVal.setText(String.format(Locale.US, "%.2fx", sp));
             if (!syncingUi) {
-                profile.enabled = true;
-                profile.preset = "Custom";
+                enableCustomMaster();
                 profile.speed = sp;
                 profile.pitchFollows = true;
                 syncSpeedSliders();
@@ -260,8 +301,7 @@ public final class SoundFxDialog {
             float sp = 0.50f + v / 100f;
             tempoVal.setText(String.format(Locale.US, "%.2fx", sp));
             if (!syncingUi) {
-                profile.enabled = true;
-                profile.preset = "Custom";
+                enableCustomMaster();
                 profile.speed = sp;
                 profile.pitchFollows = false;
                 syncSpeedSliders();
@@ -279,7 +319,7 @@ public final class SoundFxDialog {
         eightDSwitch = makeOrangeSwitch();
         eightDSwitch.setOnCheckedChangeListener((b, checked) -> {
             if (syncingUi) return;
-            if (checked) profile.enabled = true;
+            if (checked) enableCustomMaster();
             profile.eightDEnabled = checked;
             saveLive();
             syncUiFromProfile();
@@ -343,7 +383,7 @@ public final class SoundFxDialog {
             }
         }, sb -> amtSeek = sb);
 
-        turnsVal = addSliderRow(eightDCard, "Turns a minute", 10, 200, v -> { // 1.0..20.0
+        turnsVal = addSliderRow(eightDCard, "Turns a minute", 10, 200, v -> {
             float tpm = Math.max(1.0f, v / 10f);
             turnsVal.setText(String.format(Locale.US, "%.1f", tpm));
             if (!syncingUi) {
@@ -398,6 +438,23 @@ public final class SoundFxDialog {
         startRadarTicker();
     }
 
+    private void enableCustomMaster() {
+        profile.enabled = true;
+        profile.preset = "Custom";
+        boolean prev = syncingUi;
+        syncingUi = true;
+        masterSwitch.setChecked(true);
+        syncingUi = prev;
+        refreshPresetChipStyles();
+    }
+
+    private void syncPanoSwitchQuietly(boolean checked) {
+        boolean prev = syncingUi;
+        syncingUi = true;
+        panoSwitch.setChecked(checked);
+        syncingUi = prev;
+    }
+
     private void startRadarTicker() {
         radarTicker = new Runnable() {
             @Override
@@ -421,6 +478,14 @@ public final class SoundFxDialog {
         syncingUi = true;
         masterSwitch.setChecked(profile.enabled);
         refreshPresetChipStyles();
+
+        panoSwitch.setChecked(profile.panoramic360);
+        panoWidthSeek.setProgress(profile.panoramicWidthPct);
+        panoWidthVal.setText(profile.panoramicWidthPct + "%");
+        megaBassSeek.setProgress(profile.megaBassPct);
+        megaBassVal.setText(profile.megaBassPct + "%");
+        vocalClaritySeek.setProgress(profile.vocalClarityPct);
+        vocalClarityVal.setText(profile.vocalClarityPct + "%");
 
         for (int i = 0; i < 10; i++) {
             eqBars[i].setDb(profile.eqDb[i]);
@@ -454,7 +519,7 @@ public final class SoundFxDialog {
         boolean prev = syncingUi;
         syncingUi = true;
         int spIdx = Math.max(0, Math.min(110, Math.round((profile.speed - 0.50f) * 100f)));
-        int defIdx = 50; // 1.00x
+        int defIdx = 50;
         if (profile.pitchFollows) {
             speedPitchSeek.setProgress(spIdx);
             speedPitchVal.setText(String.format(Locale.US, "%.2fx", profile.speed));
@@ -485,10 +550,6 @@ public final class SoundFxDialog {
         modeEarBtn.setTextColor(!round ? Color.WHITE : Color.parseColor("#A1A1AA"));
         modeEarBtn.setBackground(!round ? pillBg("#3BFFFFFF", 14, "#55FFFFFF") : null);
     }
-
-    // -------------------------------------------------------------------------
-    // Liquid Glass UI Builders
-    // -------------------------------------------------------------------------
 
     private interface IntConsumer { void accept(int value); }
     private interface SeekRef { void set(SeekBar sb); }
@@ -539,7 +600,7 @@ public final class SoundFxDialog {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, dp(6), 0, dp(4));
+        row.setPadding(0, dp(4), 0, dp(6));
 
         TextView tv = new TextView(context);
         tv.setText(label);
@@ -639,10 +700,6 @@ public final class SoundFxDialog {
         return Math.round(v * context.getResources().getDisplayMetrics().density);
     }
 
-    // =========================================================================
-    // Custom Views: 10-Band Vertical EQ Slider + Live 8D Radar Circle
-    // =========================================================================
-
     @SuppressLint("ViewConstructor")
     private static final class VerticalEqSlider extends View {
         interface OnChange { void onDbChanged(float db); }
@@ -669,7 +726,6 @@ public final class SoundFxDialog {
             float cx = w / 2f;
             float d = getResources().getDisplayMetrics().density;
 
-            // Top dB value
             paint.setColor(Math.abs(db) >= 0.5f ? Color.WHITE : Color.parseColor("#A1A1AA"));
             paint.setTextSize(10.5f * d);
             paint.setTextAlign(Paint.Align.CENTER);
@@ -677,7 +733,6 @@ public final class SoundFxDialog {
             int disp = Math.round(db);
             canvas.drawText((disp >= 0 ? "+" : "") + disp, cx, 13f * d, paint);
 
-            // Track
             float topY = 24f * d;
             float botY = h - 22f * d;
             float trackH = Math.max(20f, botY - topY);
@@ -688,22 +743,18 @@ public final class SoundFxDialog {
             canvas.drawRoundRect(new RectF(cx - trackW / 2f, topY, cx + trackW / 2f, botY),
                     trackW / 2f, trackW / 2f, paint);
 
-            // Thumb Y
-            float norm = (12f - db) / 24f; // 0 = +12, 1 = -12
+            float norm = (12f - db) / 24f;
             float thumbY = topY + norm * trackH;
 
-            // Active orange fill from 0dB center to thumb
             paint.setColor(ACCENT_ORANGE);
             float fTop = Math.min(midY, thumbY);
             float fBot = Math.max(midY, thumbY);
             canvas.drawRoundRect(new RectF(cx - trackW / 2f, fTop, cx + trackW / 2f, fBot),
                     trackW / 2f, trackW / 2f, paint);
 
-            // White thumb circle
             paint.setColor(Color.WHITE);
             canvas.drawCircle(cx, thumbY, 6.5f * d, paint);
 
-            // Bottom frequency label
             paint.setColor(Color.parseColor("#CBD5E1"));
             paint.setTextSize(10f * d);
             paint.setTypeface(Typeface.DEFAULT);
@@ -724,7 +775,6 @@ public final class SoundFxDialog {
                 case MotionEvent.ACTION_MOVE:
                     float clamped = Math.max(topY, Math.min(botY, event.getY()));
                     float rawDb = 12f - ((clamped - topY) / trackH) * 24f;
-                    // Snap to 0.5 dB
                     float snapped = Math.round(rawDb * 2f) / 2f;
                     if (Math.abs(snapped - db) >= 0.4f) {
                         db = snapped;
