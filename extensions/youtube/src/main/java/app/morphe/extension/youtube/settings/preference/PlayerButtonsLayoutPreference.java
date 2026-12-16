@@ -470,10 +470,12 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         }
 
         /**
-         * Only the bottom buttons have a circle behind them, and a button gets or loses it when it is moved.
+         * The top buttons have a circle behind them only if turned on, so a button gets or loses it when it is moved.
          */
         private static void updateCircle(View view, boolean isTop) {
-            view.getBackground().setTint(isTop ? Color.TRANSPARENT : getButtonBackgroundColor());
+            view.getBackground().setTint(isTop && !Settings.PLAYER_TOP_BUTTONS_BACKGROUND.get()
+                    ? Color.TRANSPARENT
+                    : getButtonBackgroundColor());
         }
 
         private void placeAppButtons(boolean animate) {
