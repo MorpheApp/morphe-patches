@@ -13,8 +13,9 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
- * YouTube Music reads the caller object to log `appPkg` in `onPlayFromSearch`.
- * The hook needs the register holding that object to check which app sent the search.
+ * A Gemini search reaches `onPlayFromSearch` with the Google app as the caller.
+ * The hook checks the caller's package name so YouTube Music still handles searches
+ * from other apps.
  */
 internal object PlayFromSearchFingerprint : Fingerprint(
     isStatic = false,
@@ -22,13 +23,15 @@ internal object PlayFromSearchFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/String;", "Landroid/os/Bundle;"),
     filters = listOf(
         string("MSC: onPlayFromSearch(). appPkg: '%s' query: '%s'"),
+        // The field read before the format string supplies the caller object logged as "appPkg".
         fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchBeforeWithin(8))
     )
 )
 
 /**
- * YouTube Music starts playback on the session that received the search. Look for `onPlayFromMediaId`
- * on the callback class identified by [PlayFromSearchFingerprint].
+ * The patch calls `onPlayFromMediaId` on the callback that received the search
+ * so YouTube Music can queue the selected result. Both methods take a `String`
+ * and a `Bundle`, so the log message tells them apart.
  */
 internal object PlayFromMediaIdFingerprint : Fingerprint(
     classFingerprint = PlayFromSearchFingerprint,

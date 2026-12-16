@@ -1,9 +1,9 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3341
- *
- * Original hard forked code:
- * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
+ * https://github.com/MorpheApp/morphe-patches/pull/3852
+ * https://github.com/MorpheApp/morphe-patches/pull/4931
+ * https://github.com/MorpheApp/morphe-patches/pull/5153
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -27,14 +27,16 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 internal const val MUSIC_BROWSER_SERVICE_CLASS =
     "Lcom/google/android/apps/youtube/music/mediabrowser/MusicBrowserService;"
 
+// Field number of singleColumnBrowseResultsRenderer in the browse response.
 private const val SINGLE_COLUMN_BROWSE = 58_173_949L
 private const val GRID_PHONE_BROWSE_ITEM_PRESENT_FLAG = 0x40000L
 private const val NEXT_COMMAND_PRESENT_FLAG = 0x1L
 private const val RELOAD_COMMAND_PRESENT_FLAG = 0x2L
 
 /**
- * Both the Playlists folder and individual media items use this constructor.
- * It identifies where the media ID, title and artwork are available together.
+ * The Android Auto patch reads the media ID and title here to identify the Playlists
+ * folder. For playable items, [mediaDescriptionFingerprint] uses the same constructor
+ * to find the methods that create the media ID and artwork URI.
  */
 internal val MEDIA_DESCRIPTION_CONSTRUCTOR_CALL = methodCall(
     definingClass = "Landroid/support/v4/media/MediaDescriptionCompat;",
@@ -55,8 +57,9 @@ internal val MEDIA_DESCRIPTION_CONSTRUCTOR_CALL = methodCall(
 // MusicBrowserService startup
 
 /**
- * MusicBrowserService inherits `onCreate` from a generated superclass. The write
- * to a field on MusicBrowserService distinguishes it from other generated methods.
+ * MusicBrowserService calls `super.onCreate()` to initialize its dependencies.
+ * Hooking the generated superclass gives the patch access to the search and browse
+ * clients even when a voice request starts the service before the user opens the app.
  */
 internal object MusicBrowserServiceOnCreateFingerprint : Fingerprint(
     name = "onCreate",
@@ -68,6 +71,7 @@ internal object MusicBrowserServiceOnCreateFingerprint : Fingerprint(
             parameters = emptyList(),
             returnType = "Ljava/lang/Object;"
         ),
+        // Other services call generatedComponent() too. This write identifies MusicBrowserService.
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = MUSIC_BROWSER_SERVICE_CLASS
@@ -76,7 +80,8 @@ internal object MusicBrowserServiceOnCreateFingerprint : Fingerprint(
 )
 
 /**
- * The provider returns Object. The cast identifies the browse client, search client or settings controller.
+ * Each provider returns `Object`. The cast tells us which dependency it supplies,
+ * and the preceding field read identifies the component that holds the provider.
  */
 internal fun dependencyProviderFingerprint(
     dependencyType: String,
@@ -96,11 +101,12 @@ internal fun dependencyProviderFingerprint(
     )
 )
 
-// Phone browse requests
+// Requesting Home and Library pages
 
 /**
- * YouTube Music compares the browse ID with "FEmusic_home" to recognize Home.
- * The playlist getter reads that same field from a Library item's tap actions.
+ * A browse endpoint identifies the page that opens when the user taps an item.
+ * The comparison with "FEmusic_home" reveals which field holds the page ID.
+ * The patch reads that same field to identify playlists in the Library.
  */
 internal object CreatePhoneBrowseRequestFingerprint : Fingerprint(
     returnType = "L",
@@ -112,13 +118,14 @@ internal object CreatePhoneBrowseRequestFingerprint : Fingerprint(
         ),
         string("FEmusic_home", location = MatchAfterImmediately())
     ),
-    // apply(Object) makes the same comparison but declares Object as its return type.
+    // Exclude apply(Object), which makes the same Home check and returns Object.
     custom = { method, _ -> method.returnType != "Ljava/lang/Object;" }
 )
 
 /**
- * Playlist search creates a browse request, sets its browse ID and empty tracking data, then sends it.
- * The phone browse bridge reuses these four methods with the requested browse ID.
+ * Playlist search shows how YouTube Music requests a page by its browse ID.
+ * The patch reuses these calls to load Home and the Library, replacing
+ * "FEplaylist_filter_search" with the requested page's ID.
  */
 internal object PhoneBrowseRequestCallsFingerprint : Fingerprint(
     filters = listOf(
@@ -135,6 +142,7 @@ internal object PhoneBrowseRequestCallsFingerprint : Fingerprint(
             returnType = "V",
             location = MatchAfterImmediately()
         ),
+        // YouTube Music requires clickTrackingParams even when empty. This call sets them.
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
             parameters = emptyList(),
@@ -150,8 +158,8 @@ internal object PhoneBrowseRequestCallsFingerprint : Fingerprint(
 )
 
 /**
- * The request contains several strings. The "continuation" label identifies the
- * field that carries the token for the next page of Home.
+ * Home uses a browse ID for the first page and a continuation token for the next.
+ * The request stores both as strings, so use the "continuation" key to find the token field.
  */
 internal object PhoneBrowseContinuationFingerprint : Fingerprint(
     definingClass = { PhoneBrowseRequestCallsFingerprint.instructionMatches.first().methodReference.returnType },
@@ -168,11 +176,12 @@ internal object PhoneBrowseContinuationFingerprint : Fingerprint(
     )
 )
 
-// Library pages
+// Reading the Library grid
 
 /**
- * The first Library page uses the single-column browse layout. The tab getter
- * also reads the response field used by `patch_getResponse`.
+ * Home and the Library share a response class. The patch reads the tabs on the
+ * first Library page and exposes the protobuf field used by the tabs getter
+ * so Android Auto can parse Home responses.
  */
 internal object PhoneBrowseResponseTabsFingerprint : Fingerprint(
     accessFlags = listOf(
@@ -186,8 +195,9 @@ internal object PhoneBrowseResponseTabsFingerprint : Fingerprint(
 )
 
 /**
- * A tab may have no sections. The null check separates the call that gets
- * the section list from the call that reads its contents.
+ * When building the tabs, YouTube Music skips any tab without a section list.
+ * The calls on either side of that null check let the patch read the sections
+ * and find the Library grid.
  */
 internal object PhoneBrowseTabContentsFingerprint : Fingerprint(
     returnType = "V",
@@ -215,7 +225,8 @@ internal object PhoneBrowseTabContentsFingerprint : Fingerprint(
 )
 
 /**
- * The Library refresh handler is in the same class as the pagination decoder and both grid readers.
+ * The reload handler keeps its name after obfuscation. It identifies the Library
+ * presenter that reads the grid and decodes later pages.
  */
 internal object HandleMusicReloadShelfEventFingerprint : Fingerprint(
     name = "handleMusicReloadShelfEvent",
@@ -225,7 +236,7 @@ internal object HandleMusicReloadShelfEventFingerprint : Fingerprint(
 )
 
 /**
- * The grid can hold several kinds of items. The field read after the browse item
+ * The Library grid contains several item types. The field guarded by the browse item
  * flag tells us which class needs the playlist getters.
  */
 internal object GridRendererItemsFingerprint : Fingerprint(
@@ -240,8 +251,8 @@ internal object GridRendererItemsFingerprint : Fingerprint(
 )
 
 /**
- * Two methods take a Library grid and return a list. The one that reads
- * pagination commands checks for both NEXT and RELOAD.
+ * Two methods take the same grid and return a `List`. The checks for the next page
+ * and reload flags identify the one that collects commands for loading more items.
  */
 internal object GridPaginationCommandsFingerprint : Fingerprint(
     definingClass = { GridRendererItemsFingerprint.originalMethod.definingClass },
@@ -256,7 +267,9 @@ internal object GridPaginationCommandsFingerprint : Fingerprint(
 )
 
 /**
- * Extracts the Library grid from a later page, either directly or from its first section.
+ * Later Library pages can contain the grid directly or inside the first section.
+ * The decoder handles both layouts without reading `this`, so the patch can call
+ * a static copy without opening the Library.
  */
 internal object LibraryPaginationDecoderFingerprint : Fingerprint(
     classFingerprint = HandleMusicReloadShelfEventFingerprint,
@@ -271,8 +284,8 @@ internal object LibraryPaginationDecoderFingerprint : Fingerprint(
 )
 
 /**
- * Use the parameter type from [LibraryPaginationDecoderFingerprint] to find the
- * getter that supplies the next page's protobuf to the decoder.
+ * The Library decoder takes the protobuf for the next page. Its parameter type
+ * identifies the getter for that message on the browse response.
  */
 internal object PhoneBrowseResponsePaginationProtoFingerprint : Fingerprint(
     definingClass = { PhoneBrowseResponseTabsFingerprint.originalMethod.definingClass },
@@ -281,10 +294,11 @@ internal object PhoneBrowseResponsePaginationProtoFingerprint : Fingerprint(
     parameters = { emptyList() }
 )
 
-// Library items and playback
+// Playlist details and playback
 
 /**
- * Reads the BrowseEndpoint, which identifies the page a command opens.
+ * A Library item can have two tap actions. The patch reads the browse endpoint of
+ * each action to check whether it opens a playlist.
  */
 internal fun browseEndpointFromCommandFingerprint(
     commandType: String,
@@ -299,7 +313,8 @@ internal val phoneBrowseItemType
     get() = GridRendererItemsFingerprint.instructionMatches.last().fieldReference.type
 
 /**
- * The title and subtitle have the same type. Both layouts format the title first.
+ * The title and subtitle have the same type. In each Library layout, the first text
+ * field formatted after `setTypeface` is the title and the second is the subtitle.
  */
 internal object PhoneBrowseItemTextFingerprint : Fingerprint(
     returnType = "V",
@@ -322,8 +337,8 @@ internal object PhoneBrowseItemTextFingerprint : Fingerprint(
 )
 
 /**
- * Several Library layouts display thumbnails. Use `matchAll()` so `browseItemFields`
- * can check that they all read the same artwork fields.
+ * Several Library layouts match here. They must all read the same artwork field
+ * on the item and the same thumbnail field on the decoded message.
  */
 internal object PhoneBrowseItemArtworkFingerprint : Fingerprint(
     returnType = "V",
@@ -347,6 +362,10 @@ internal object PhoneBrowseItemArtworkFingerprint : Fingerprint(
     strings = listOf("thumbnailOverlayColor")
 )
 
+/**
+ * The Library stores artwork as an encoded message. YouTube Music's decoder uses
+ * its protobuf registry to unpack the message before the patch reads the thumbnail.
+ */
 internal fun decodeThumbnailFingerprint(thumbnailFieldType: String) = Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Lcom/google/protobuf/MessageLite;",
@@ -362,7 +381,8 @@ internal fun decodeThumbnailFingerprint(thumbnailFieldType: String) = Fingerprin
 )
 
 /**
- * The media item builder encodes the playback command before converting the artwork to a URI.
+ * The two static calls produce the media ID and artwork URI passed to the constructor.
+ * The first call also tells us which type of playback command the media ID encoder accepts.
  */
 internal fun mediaDescriptionFingerprint(thumbnailDetailsType: String) = Fingerprint(
     parameters = listOf("L"),
@@ -389,8 +409,9 @@ internal fun formatTextFingerprint(textType: String) = Fingerprint(
 )
 
 /**
- * The first two parameters are both strings. A playlist request leaves the
- * starting song ID null and passes the playlist ID as the second argument.
+ * The Library supplies a playlist ID, but the media ID encoder takes a playback command.
+ * To build one without specifying a starting song, pass null for the first argument
+ * and the playlist ID for the second.
  */
 internal fun playlistPlaybackCommandFingerprint(commandType: String) = Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
@@ -409,7 +430,8 @@ internal fun playlistPlaybackCommandFingerprint(commandType: String) = Fingerpri
 )
 
 /**
- * Both the browser client and the media session caller store the package name in their constructor.
+ * The media browser and the media session both wrap the caller's package name in
+ * an object. The constructor's assignment tells us which field holds that name.
  */
 internal fun mediaBrowserPackageNameFingerprint(type: String) = Fingerprint(
     definingClass = type,
@@ -425,11 +447,12 @@ internal fun mediaBrowserPackageNameFingerprint(type: String) = Fingerprint(
     )
 )
 
-// Catalog and upload searches
+// Searching the catalog and uploads
 
 /**
- * The query and params fields are both strings. Their labels distinguish the
- * user's search text from the parameters used to request the Uploads tab.
+ * A search for uploaded music can return the Uploads tab without its tracks.
+ * The patch requests the tracks by keeping the original "query" and putting
+ * the tab's filter in "params".
  */
 internal object PhoneSearchRequestFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
@@ -439,7 +462,7 @@ internal object PhoneSearchRequestFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/String;", location = MatchAfterWithin(2)),
         string("params"),
         fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/String;", location = MatchAfterWithin(2)),
-        // Unlike the query and params, YTM reads the search type before its label.
+        // YouTube Music checks the search type before writing its key, so look back for the field.
         string("musicSearchRequestType"),
         fieldAccess(
             type = { SearchRequestTypeFingerprint.originalClassDef.type },
@@ -450,8 +473,8 @@ internal object PhoneSearchRequestFingerprint : Fingerprint(
 )
 
 /**
- * YouTube Music loads the sender and search policy before submitting the query.
- * Match the submission first, then look back for the two inputs.
+ * The Search screen passes a request, a callback and a search policy to the sender.
+ * The extension reuses the sender and policy without the screen's callback.
  */
 internal object PhoneSearchSubmissionFingerprint : Fingerprint(
     returnType = "V",
@@ -463,15 +486,16 @@ internal object PhoneSearchSubmissionFingerprint : Fingerprint(
             parameters = listOf("L", "L", "L"),
             returnType = "V"
         ),
+        // Work back from the submit call to the policy getter and then the sender field.
         methodCall(parameters = emptyList(), returnType = "L", location = MatchBeforeWithin(3)),
         fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchBeforeWithin(2))
     )
 )
 
 /**
- * When the Search screen supplies a callback, the sender loads the response converter
- * from a static field. [searchFutureFingerprint] uses the type of that field to find
- * the method that accepts the converter directly.
+ * The method that takes the Search screen's callback loads a response converter
+ * from a static field. The extension reads the same field to pass the converter
+ * to the method that returns a future.
  */
 internal fun searchResponseConverterFingerprint(submit: MethodReference) = Fingerprint(
     definingClass = submit.definingClass,
@@ -482,8 +506,8 @@ internal fun searchResponseConverterFingerprint(submit: MethodReference) = Finge
 )
 
 /**
- * The method returning a future takes the same request and policy types as `submit`.
- * The extension supplies the matching converter and its own executor.
+ * Both search methods take the same request and policy. The one returning a
+ * `ListenableFuture` lets the extension cancel a search when a new request arrives.
  */
 internal fun searchFutureFingerprint(submit: MethodReference, converterType: String) = Fingerprint(
     definingClass = submit.definingClass,
@@ -494,8 +518,8 @@ internal fun searchFutureFingerprint(submit: MethodReference, converterType: Str
 )
 
 /**
- * The decoder declares Object as its return type. Its constructor call reveals
- * which class wraps the decoded response and which protobuf it stores.
+ * The decoder declares `Object` as its return type. The constructor it calls reveals
+ * which class wraps the response and which protobuf to expose through `patch_getResponse`.
  */
 internal fun searchResponseDecoderFingerprint(senderType: String) = Fingerprint(
     definingClass = senderType,
@@ -507,6 +531,10 @@ internal fun searchResponseDecoderFingerprint(senderType: String) = Fingerprint(
     )
 )
 
+/**
+ * Both Gemini and Android Auto search the catalog. Android Auto also searches uploads.
+ * The enum names identify the fields for each search type after obfuscation.
+ */
 internal object SearchRequestTypeFingerprint : Fingerprint(
     name = "<clinit>",
     returnType = "V",
