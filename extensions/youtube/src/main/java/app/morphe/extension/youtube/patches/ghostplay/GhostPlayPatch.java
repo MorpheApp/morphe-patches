@@ -62,6 +62,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupMod
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModelHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.QuickActionButton;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.QuickActionsModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelActionBarItem;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelActionBarViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelChannelBarViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelMetapanelItem;
@@ -1302,7 +1303,10 @@ public final class GhostPlayPatch {
     @Nullable
     private static ReelActionBarViewModel withStandaloneShortsActionBarCommands(ReelActionBarViewModel actionBar)
             throws InvalidProtocolBufferException {
-        for (VideoActionBarItemContent button : actionBar.getButtonsList()) {
+        for (VideoActionBarItemContent item : actionBar.getButtonsList()) {
+            VideoActionBarItemContent button = item.hasReelActionBarItem()
+                    ? item.getReelActionBarItem().getButton()
+                    : item;
             LikeButtonViewModel likeButton = button.hasLikeDislikeButtons()
                     ? button.getLikeDislikeButtons().getLikeButton().getLikeButton()
                     : button.getLikeButton();
@@ -1346,6 +1350,18 @@ public final class GhostPlayPatch {
     @Nullable
     private static VideoActionBarItemContent withShortsButtonCommand(VideoActionBarItemContent button,
                                                                      String videoId) {
+        if (button.hasReelActionBarItem()) {
+            // A button in an item of its own, such as in the action bar of a Short of older app versions.
+            ReelActionBarItem item = button.getReelActionBarItem();
+            VideoActionBarItemContent itemButton = withShortsButtonCommand(item.getButton(), videoId);
+            if (itemButton == null) {
+                return null;
+            }
+            if (itemButton == item.getButton()) {
+                return button;
+            }
+            return button.toBuilder().setReelActionBarItem(item.toBuilder().setButton(itemButton)).build();
+        }
         if (button.hasLikeDislikeButtons()) {
             // The Like and Dislike buttons in one item, such as of a Short with a heart as its Like button.
             VideoActionBarLikeDislike pair = button.getLikeDislikeButtons();
