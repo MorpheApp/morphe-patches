@@ -162,16 +162,22 @@ public final class GlassNavigationBarLayout {
          */
         public final int minWidth;
         /**
+         * The width of the content of each button, in the same order as {@link #views}.
+         */
+        public final int[] contentWidths;
+        /**
          * The top and the bottom of the content of the buttons shown, in the coordinates of the buttons.
          * The bottom is not more than the top if no button is laid out.
          */
         public final int contentTop;
         public final int contentBottom;
 
-        Buttons(List<View> views, int contentWidth, int minWidth, int contentTop, int contentBottom) {
+        Buttons(List<View> views, int contentWidth, int minWidth, int[] contentWidths,
+                int contentTop, int contentBottom) {
             this.views = views;
             this.contentWidth = contentWidth;
             this.minWidth = minWidth;
+            this.contentWidths = contentWidths;
             this.contentTop = contentTop;
             this.contentBottom = contentBottom;
         }
@@ -253,6 +259,8 @@ public final class GlassNavigationBarLayout {
             buttons.add(button);
         }
 
+        // The content width of each button, before sorting for the median below.
+        final int[] buttonContentWidths = Arrays.copyOf(contentWidths, buttons.size());
         // A long label, which the app cuts, does not make every button wider.
         Arrays.sort(contentWidths, 0, buttons.size());
         final int contentWidth = buttons.isEmpty() ? 0 : contentWidths[buttons.size() / 2];
@@ -260,7 +268,7 @@ public final class GlassNavigationBarLayout {
         for (View button : buttons) {
             minWidth = Math.max(minWidth, button.getMinimumWidth());
         }
-        return new Buttons(buttons, contentWidth, minWidth, contentTop, contentBottom);
+        return new Buttons(buttons, contentWidth, minWidth, buttonContentWidths, contentTop, contentBottom);
     }
 
     /**
@@ -286,6 +294,113 @@ public final class GlassNavigationBarLayout {
             }
         }
         return changed;
+    }
+
+    /**
+     * The result of {@link #fitButtonsProtecting}: how many buttons are visible and the width
+     * each button gets, so the caller can center them without the total exceeding the capsule.
+     */
+    public static final class FittedButtons {
+        /**
+         * The number of buttons shown.
+         */
+        public final int visibleCount;
+        /**
+         * The width of each shown button.
+         */
+        public final int buttonWidth;
+        /**
+         * If a button was hidden or shown.
+         */
+        public final boolean changed;
+
+        FittedButtons(int visibleCount, int buttonWidth, boolean changed) {
+            this.visibleCount = visibleCount;
+            this.buttonWidth = buttonWidth;
+            this.changed = changed;
+        }
+    }
+
+    /**
+     * Fits the buttons like {@link #fitButtons}, but keeps the protected button visible even if it
+     * would be hidden from the end, such as the Settings button. The buttons always fit the most
+     * width of the capsule: if one more button fits at a width that is not below the least width
+     * of a button and not below the width of the protected button with its label, every button is
+     * made narrower for it. Otherwise the last shown button that is not the selected one is hidden
+     * instead of the protected button, so the number of shown buttons and their width do not change.
+     * The width of the protected button is its content width, see {@link Buttons#contentWidths}.
+     *
+     * @return The number of shown buttons, their width, and if a button was hidden or shown.
+     */
+    public static FittedButtons fitButtonsProtecting(List<View> buttons, int barWidth, int contentWidth,
+                                                     int appMinWidth, int widthPercent, int spacing, int margin,
+                                                     boolean fullWidth, @Nullable View selected,
+                                                     @Nullable View protectedButton, int protectedContentWidth,
+                                                     Set<View> hidden) {
+        final int[] layout = getButtonsLayout(barWidth, buttons.size(), contentWidth, appMinWidth,
+                widthPercent, spacing, margin, fullWidth);
+        final int shown = layout[0];
+        final int buttonWidth = layout[1];
+        final int selectedIndex = buttons.indexOf(selected);
+        final int protectedIndex = protectedButton == null ? -1 : buttons.indexOf(protectedButton);
+        if (protectedIndex < 0) {
+            return new FittedButtons(Math.min(buttons.size(), shown), buttonWidth,
+                    fitButtons(buttons, shown, selected, hidden));
+        }
+
+        // The buttons fitButtons shows: a prefix, and the selected button if it is past the prefix.
+        final int lastShown = selectedIndex >= shown ? shown - 2 : shown - 1;
+        boolean[] visible = new boolean[buttons.size()];
+        int visibleCount = 0;
+        for (int i = 0; i < buttons.size(); i++) {
+            visible[i] = i <= lastShown || i == selectedIndex;
+            if (visible[i]) visibleCount++;
+        }
+        if (visible[protectedIndex]) {
+            return new FittedButtons(visibleCount, buttonWidth, fitButtons(buttons, shown, selected, hidden));
+        }
+
+        final int maxWidth = Math.max(0, (barWidth - 2 * margin) * widthPercent / 100);
+        final int saneMinWidth = Math.max(Math.max(MIN_BUTTON_WIDTH, appMinWidth),
+                protectedContentWidth + MIN_BUTTON_SPACING);
+        final int fittedWidth = Math.min(buttonWidth, maxWidth / (visibleCount + 1));
+        final int shownWidth;
+        if (fittedWidth >= saneMinWidth) {
+            visible[protectedIndex] = true;
+            visibleCount++;
+            shownWidth = fittedWidth;
+        } else {
+            // The last shown button that is not the selected one, the same end fitButtons hides from.
+            int victim = -1;
+            for (int i = buttons.size() - 1; i >= 0; i--) {
+                if (visible[i] && i != selectedIndex && i != protectedIndex) {
+                    victim = i;
+                    break;
+                }
+            }
+            if (victim < 0) {
+                return new FittedButtons(visibleCount, buttonWidth,
+                        fitButtons(buttons, shown, selected, hidden));
+            }
+            visible[victim] = false;
+            visible[protectedIndex] = true;
+            shownWidth = buttonWidth;
+        }
+
+        boolean changed = false;
+        for (int i = 0, count = buttons.size(); i < count; i++) {
+            View button = buttons.get(i);
+            if (visible[i]) {
+                if (hidden.remove(button)) {
+                    button.setVisibility(View.VISIBLE);
+                    changed = true;
+                }
+            } else if (hidden.add(button)) {
+                button.setVisibility(View.GONE);
+                changed = true;
+            }
+        }
+        return new FittedButtons(visibleCount, shownWidth, changed);
     }
 
     /**

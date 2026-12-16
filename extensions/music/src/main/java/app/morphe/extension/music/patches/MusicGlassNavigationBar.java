@@ -920,22 +920,26 @@ public final class MusicGlassNavigationBar {
                         final int layoutWidth = cardWidth > 0
                                 ? Math.min(pivotBar.getWidth(), cardWidth + 2 * MARGIN_HORIZONTAL)
                                 : pivotBar.getWidth();
-                        final int[] layout = GlassNavigationBarLayout.getButtonsLayout(layoutWidth,
-                                buttons.views.size(), buttons.contentWidth, buttons.minWidth,
-                                mergedEnabled ? 100 : widthPercent, buttonSpacing, MARGIN_HORIZONTAL,
-                                fullWidth);
-                        final int shown = layout[0];
-
                         // The Settings button is the only way to the Morphe settings when the Library button is
-                        // hidden, so it is shown even if the other buttons do not all fit.
-                        final int effectiveShown = shown + (Settings.HIDE_NAVIGATION_BAR_LIBRARY_BUTTON.get()
-                                && buttons.views.indexOf(NavigationBarPatch.getSettingsButtonView()) >= shown ? 1 : 0);
-                        if (GlassNavigationBarLayout.fitButtons(buttons.views, effectiveShown, selected, hiddenButtons)) {
+                        // hidden, so it stays visible even if the other buttons do not all fit, without the
+                        // shown buttons becoming wider than the capsule.
+                        final View settingsButton = Settings.HIDE_NAVIGATION_BAR_LIBRARY_BUTTON.get()
+                                ? NavigationBarPatch.getSettingsButtonView() : null;
+                        final int settingsIndex = settingsButton == null
+                                ? -1 : buttons.views.indexOf(settingsButton);
+                        final GlassNavigationBarLayout.FittedButtons fitted =
+                                GlassNavigationBarLayout.fitButtonsProtecting(buttons.views, layoutWidth,
+                                        buttons.contentWidth, buttons.minWidth,
+                                        mergedEnabled ? 100 : widthPercent, buttonSpacing, MARGIN_HORIZONTAL,
+                                        fullWidth, selected, settingsButton,
+                                        settingsIndex >= 0 ? buttons.contentWidths[settingsIndex] : 0,
+                                        hiddenButtons);
+                        if (fitted.changed) {
                             layoutChanged = true;
                         }
-                        if (buttons.views.size() > effectiveShown && !logged[1]) {
+                        if (buttons.views.size() > fitted.visibleCount && !logged[1]) {
                             logged[1] = true;
-                            Logger.printDebug(() -> "Glass navigation bar buttons shown: " + effectiveShown
+                            Logger.printDebug(() -> "Glass navigation bar buttons shown: " + fitted.visibleCount
                                     + " of " + buttons.views.size());
                         }
 
@@ -946,7 +950,7 @@ public final class MusicGlassNavigationBar {
                                 ? (pivotBar.getWidth() - layoutWidth) / 2 + MARGIN_HORIZONTAL
                                 : MARGIN_HORIZONTAL;
                         final int horizontalPadding = Math.max(minHorizontalPadding,
-                                (pivotBar.getWidth() - effectiveShown * layout[1]) / 2);
+                                (pivotBar.getWidth() - fitted.visibleCount * fitted.buttonWidth) / 2);
                         if (tabs.getPaddingLeft() != horizontalPadding || tabs.getPaddingRight() != horizontalPadding) {
                             if (appTabsPadding[0] < 0 || tabs.getPaddingLeft() != horizontalPadding) {
                                 appTabsPadding[0] = tabs.getPaddingLeft();
