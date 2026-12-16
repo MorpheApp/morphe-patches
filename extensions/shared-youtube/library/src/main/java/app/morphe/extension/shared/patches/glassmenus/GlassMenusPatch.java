@@ -546,10 +546,22 @@ public final class GlassMenusPatch {
         @Nullable
         private Drawable blur;
         /**
+         * The blur replaced on a device with the window blur of One UI. A new blur blurs only from a frame after it is
+         * drawn, so the old one still blurs until then, or the menu is not blurred for a frame.
+         */
+        @Nullable
+        private Drawable oldBlur;
+        private boolean blurDrawn;
+        /**
          * Size of the blur when it was last checked, on a device with the window blur of One UI.
          */
         private int blurWidth;
         private int blurHeight;
+        /**
+         * Size of the panel on the frame before, on a device with the window blur of One UI.
+         */
+        private int lastPanelWidth;
+        private int lastPanelHeight;
         /**
          * Blurs the app behind the menu while the system does not.
          */
@@ -674,8 +686,11 @@ public final class GlassMenusPatch {
                         windowManager.removeCrossWindowBlurEnabledListener(blurListener);
                     }
                     blur = null;
+                    oldBlur = null;
                     blurWidth = 0;
                     blurHeight = 0;
+                    lastPanelWidth = 0;
+                    lastPanelHeight = 0;
                     blurEnabled = false;
                     setBackgroundLayers();
                 }
@@ -691,14 +706,21 @@ public final class GlassMenusPatch {
          * The background of the view: the blur and the tint, drawn within the panel of the menu.
          */
         private void setBackgroundLayers() {
-            List<Drawable> drawables = new ArrayList<>(3);
-            if (blur != null) {
+            List<Drawable> drawables = new ArrayList<>(4);
+            for (Drawable drawable : new Drawable[]{oldBlur, blur}) {
+                if (drawable == null) continue;
                 // The blur draws a render node, which only a canvas with hardware acceleration can draw, so it is
                 // left out of a picture of the menu drawn without it, such as the snapshot of a closing menu.
-                drawables.add(new DrawableWrapper(blur) {
+                drawables.add(new DrawableWrapper(drawable) {
                     @Override
                     public void draw(@NonNull Canvas canvas) {
-                        if (canvas.isHardwareAccelerated()) super.draw(canvas);
+                        if (!canvas.isHardwareAccelerated()) return;
+                        super.draw(canvas);
+                        if (getDrawable() == blur && oldBlur != null && !blurDrawn) {
+                            blurDrawn = true;
+                            // The old blur stops blurring on the next frame, also if the menu does not change.
+                            view.postInvalidateOnAnimation();
+                        }
                     }
                 });
             }
@@ -855,21 +877,43 @@ public final class GlassMenusPatch {
 
                 // The window blur of One UI keeps blurring the area the blur had when it was first drawn, so a menu
                 // that grows is blurred only in part, such as the menu of the player when the items of Morphe are
-                // added at its top. The blur is created again when its size changes, and the old one stops blurring.
+                // added at its top. The blur is created again when its size changes, and the old one stops blurring
+                // once the new one was drawn. A blur created again on every frame never blurs, so while the size
+                // changes on every frame, such as while the menu is dragged, the old blur is kept until the size stays
+                // the same for a frame.
                 if (blur != null && BlurRegion.isSamsungWindowBlurSupported()) {
+                    if (oldBlur != null && blurDrawn) {
+                        BlurRegion.setBlurRadius(oldBlur, 0);
+                        oldBlur = null;
+                        setBackgroundLayers();
+                    }
                     final int width = view.getWidth() - panelInsets.left - panelInsets.right;
                     final int height = view.getHeight() - panelInsets.top - panelInsets.bottom;
+                    final boolean sizeHeld = width == lastPanelWidth && height == lastPanelHeight;
+                    lastPanelWidth = width;
+                    lastPanelHeight = height;
                     if (width != blurWidth || height != blurHeight) {
                         final boolean resized = blurWidth > 0 && blurHeight > 0;
-                        blurWidth = width;
-                        blurHeight = height;
-                        Drawable newBlur = resized ? BlurRegion.create(view) : null;
-                        if (newBlur != null) {
-                            BlurRegion.setBlurRadius(blur, 0);
-                            blur = newBlur;
-                            setBackgroundLayers();
-                            onBlurEnabledChanged(blurEnabled);
-                            updateCorners(true);
+                        if (resized && !sizeHeld) {
+                            // Checked again on the next frame, also if the menu is not drawn again by itself.
+                            view.postInvalidateOnAnimation();
+                        } else {
+                            blurWidth = width;
+                            blurHeight = height;
+                            Drawable newBlur = resized ? BlurRegion.create(view) : null;
+                            if (newBlur != null) {
+                                // A blur not drawn yet does not blur, and the old one still does.
+                                if (oldBlur == null) {
+                                    oldBlur = blur;
+                                } else {
+                                    BlurRegion.setBlurRadius(blur, 0);
+                                }
+                                blurDrawn = false;
+                                blur = newBlur;
+                                setBackgroundLayers();
+                                onBlurEnabledChanged(blurEnabled);
+                                updateCorners(true);
+                            }
                         }
                     }
                 }
