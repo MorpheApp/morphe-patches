@@ -45,12 +45,22 @@ public final class ParentClipping {
     /**
      * Turns off the clipping of the parents of the view, up to and including the last parent,
      * or up to the content view of the window if the last parent is null.
-     * Does nothing if the owner already turned it off.
+     * If the owner already turned it off, only turns it off again where it was turned on.
      *
      * @param owner Identifies the caller in {@link #restore(Object)}.
      */
     public static void disable(Object owner, View view, @Nullable ViewGroup lastParent) {
-        if (ownerParents.containsKey(owner)) return;
+        List<ViewGroup> turnedOff = ownerParents.get(owner);
+        if (turnedOff != null) {
+            // Another patch can turn the clipping on again, such as the rounded artwork
+            // of the glass miniplayer when the player opens.
+            for (ViewGroup group : turnedOff) {
+                if (group.getClipChildren()) group.setClipChildren(false);
+                if (group.getClipToPadding()) group.setClipToPadding(false);
+                if (group.getClipToOutline()) group.setClipToOutline(false);
+            }
+            return;
+        }
 
         List<ViewGroup> parents = new ArrayList<>();
         for (ViewParent parent = view.getParent(); parent instanceof ViewGroup group;
