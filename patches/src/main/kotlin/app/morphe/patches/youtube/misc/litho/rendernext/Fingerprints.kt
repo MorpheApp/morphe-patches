@@ -167,6 +167,15 @@ internal object PaintUnitGetBoundsFingerprint : Fingerprint(
 )
 
 /**
+ * The id of the node that a RenderNext paint unit draws.
+ */
+internal object PaintUnitGetNodeIdFingerprint : Fingerprint(
+    definingClass = PAINT_UNIT_CLASS,
+    returnType = "I",
+    parameters = listOf()
+)
+
+/**
  * Draws a RenderNext paint unit, where its bounds are, on the canvas of the view that draws it.
  */
 internal object PaintUnitDrawFingerprint : Fingerprint(
@@ -339,6 +348,23 @@ internal object NodeTreeProcessorAttachFingerprint : Fingerprint(
         methodCall(
             definingClass = "Lcom/google/android/libraries/multiplatform/elements/runtime/ElementsRuntimeImpl;",
             name = "jniAttachNodeTreeProcessor"
+        )
+    )
+)
+
+/**
+ * Measures a RenderNext node again, and resizes its element if the size changed.
+ */
+internal object NodeTreeProcessorRelayoutNodeFingerprint : Fingerprint(
+    definingClass = NODE_TREE_PROCESSOR_CLASS,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I", "Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            definingClass = "this",
+            name = "jniRelayout"
         )
     )
 )

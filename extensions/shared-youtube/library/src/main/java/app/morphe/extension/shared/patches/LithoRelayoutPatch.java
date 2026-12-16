@@ -61,8 +61,9 @@ import app.morphe.extension.shared.patches.ElementHostsPatch.TextContentInterfac
  * again or mounted again one per frame, so a single frame does not mount all the views.
  * <p>
  * RenderNext lays out its elements in its native code, and does not lay out a text again when only
- * the text hook would change it. An outdated text of RenderNext is instead drawn again with its updated text,
- * in the bounds that RenderNext laid out, if the span gives an updated text. A text can also be drawn
+ * the text hook would change it. If the span gives an updated text, an outdated text of RenderNext is measured
+ * again, so its element fits the updated text. If the size did not change, the updated text is drawn
+ * in the bounds that RenderNext laid out. A text can also be drawn
  * with a placeholder until it is updated, such as a loading text, in the bounds laid out for the text.
  */
 @SuppressWarnings("unused")
@@ -626,6 +627,7 @@ public final class LithoRelayoutPatch {
                 if (span.isOutdated() && span.canRelayoutHost(view)) {
                     CharSequence updatedText = span.getUpdatedText(spanned);
                     if (updatedText != null) {
+                        ElementHostsPatch.relayoutText(view, unit);
                         final boolean replaced = ElementHostsPatch.replaceText(view, unit, layout, updatedText,
                                 span.allowsEllipsizedReplacement());
                         Logger.printDebug(() -> (replaced ? "Updated RenderNext text: " : "RenderNext text does not fit: ")
