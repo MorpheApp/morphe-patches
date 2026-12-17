@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.music.layout.playlisttags.libraryItemsHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -46,6 +47,7 @@ val hideLayoutComponentsPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         lithoFilterPatch,
+        libraryItemsHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -62,6 +64,8 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_music_hide_grid_shelves"),
             SwitchPreference("morphe_music_hide_filter_bar"),
             SwitchPreference("morphe_music_hide_horizontal_shelves", titleKey = "morphe_hide_horizontal_shelves_title"),
+            SwitchPreference("morphe_music_hide_library_episodes_for_later", summary = true),
+            SwitchPreference("morphe_music_hide_library_liked_music", summary = true),
             SwitchPreference("morphe_music_hide_list_shelves"),
             SwitchPreference("morphe_music_hide_new_button", summary = true),
             SwitchPreference("morphe_music_hide_new_from_shelf"),

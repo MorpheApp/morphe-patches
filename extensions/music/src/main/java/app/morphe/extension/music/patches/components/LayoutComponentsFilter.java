@@ -12,6 +12,7 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.PlaylistTagsProto;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -28,6 +29,8 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String LIST_ITEM_EXTRA_DETAILS_PATH = "music_list_item_extra_details.e";
     private static final String TIMED_LYRICS_IDENTIFIER = "timed_lyrics";
     private static final String TOGGLE_BUTTON_PATH = "toggle_button.e";
+    private static final String LIKED_MUSIC_BROWSE_ID = "VLLM";
+    private static final String EPISODES_FOR_LATER_BROWSE_ID = "VLSE";
 
     /**
      * Resource id of the search box, resolved on first use.
@@ -175,6 +178,30 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void hideNewButton(View view) {
         Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);
+    }
+
+    public static boolean isLibraryFilterEnabled() {
+        return Settings.HIDE_LIBRARY_LIKED_MUSIC.get()
+                || Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get();
+    }
+
+    /**
+     * @param item The Library playlist of the item, or null if it is not a playlist.
+     * @return If the Library item should be hidden by one of the Library hide options.
+     */
+    public static boolean shouldHideLibraryItem(byte[] bytes, @Nullable PlaylistTagsProto.GridItem item) {
+        if (Settings.HIDE_LIBRARY_LIKED_MUSIC.get()
+                && isBrowseId(item, LIKED_MUSIC_BROWSE_ID)) {
+            return true;
+        }
+        return Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
+                && isBrowseId(item, EPISODES_FOR_LATER_BROWSE_ID);
+    }
+
+    private static boolean isBrowseId(@Nullable PlaylistTagsProto.GridItem item, String browseId) {
+        if (item == null) return false;
+        if (browseId.equals(item.browseId())) return true;
+        return browseId.startsWith("VL") && browseId.substring(2).equals(item.playlistId());
     }
 
     /**
