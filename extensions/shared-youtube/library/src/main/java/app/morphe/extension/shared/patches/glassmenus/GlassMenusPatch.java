@@ -576,6 +576,18 @@ public final class GlassMenusPatch {
         private boolean laidOut;
         private final ViewTreeObserver.OnGlobalLayoutListener layoutListener = () -> laidOut = true;
         /**
+         * A menu can stay attached while the app is in the background, and its blur drawable loses
+         * the blur when the window is shown again. The blur is created again when the window regains focus.
+         */
+        private final ViewTreeObserver.OnWindowFocusChangeListener windowFocusListener = hasFocus -> {
+            if (!hasFocus) return;
+            try {
+                recreateBlur();
+            } catch (Throwable ex) {
+                Logger.printException(() -> "GlassSurface focus failure", ex);
+            }
+        };
+        /**
          * When the menu was attached. Litho is checked on every frame right after, so the menu is not shown
          * opaque before the glass, and then less often.
          */
@@ -701,6 +713,7 @@ public final class GlassMenusPatch {
                 attachedTime = SystemClock.uptimeMillis();
                 view.getViewTreeObserver().addOnPreDrawListener(this);
                 view.getViewTreeObserver().addOnGlobalLayoutListener(layoutListener);
+                view.getViewTreeObserver().addOnWindowFocusChangeListener(windowFocusListener);
                 if (Logger.isDebugEnabled()) {
                     view.postDelayed(this::logViewTree, 800);
                 }
@@ -714,6 +727,7 @@ public final class GlassMenusPatch {
             try {
                 view.getViewTreeObserver().removeOnPreDrawListener(this);
                 view.getViewTreeObserver().removeOnGlobalLayoutListener(layoutListener);
+                view.getViewTreeObserver().removeOnWindowFocusChangeListener(windowFocusListener);
                 for (Drawable drawable : hiddenDrawables) {
                     drawable.setColorFilter(null);
                 }
@@ -738,6 +752,30 @@ public final class GlassMenusPatch {
             } catch (Throwable ex) {
                 Logger.printException(() -> "GlassSurface detach failure", ex);
             }
+        }
+
+        /**
+         * Creates the blur again after the window of the menu was hidden and shown, as the old one can
+         * stop blurring. The system blur state is read again too.
+         */
+        private void recreateBlur() {
+            if (blur == null) return;
+
+            Drawable newBlur = BlurRegion.create(view);
+            if (newBlur != null) {
+                BlurRegion.setBlurRadius(blur, 0);
+                blur = newBlur;
+                oldBlur = null;
+                blurDrawn = false;
+                blurWidth = 0;
+                blurHeight = 0;
+                lastPanelWidth = 0;
+                lastPanelHeight = 0;
+                setBackgroundLayers();
+            }
+            onBlurEnabledChanged(newBlur != null && BlurRegion.isWindowBlurEnabled(view));
+            updateCorners(true);
+            view.postInvalidateOnAnimation();
         }
 
         /**
