@@ -1884,6 +1884,17 @@ public final class FeedViewCountPatch {
             final int height = bottom - top;
 
             textPaint.setTextSize(Math.min(maxTextSize, height * TEXT_SIZE_OF_HEIGHT));
+            if (duration != null) {
+                // The badge can reach below the duration badge with its padding, but its content ends before it,
+                // so neither badge covers the other's text, as on the small thumbnails of the rows of a playlist.
+                final int start = rtl ? frame.right - margin : frame.left + margin;
+                final int room = (rtl ? start - duration.right : duration.left - start) - px(PADDING_DP) - px(GAP_DP);
+                // The icon and the text scale with the text size.
+                final float content = textPaint.getTextSize() * ICON_SIZE_OF_TEXT + textPaint.measureText(viewCount);
+                if (room > 0 && content > room) {
+                    textPaint.setTextSize(textPaint.getTextSize() * room / content);
+                }
+            }
             final float iconSize = textPaint.getTextSize() * ICON_SIZE_OF_TEXT;
             final int width = Math.round(px(PADDING_DP) * 2 + iconSize + px(GAP_DP)
                     + textPaint.measureText(viewCount));
