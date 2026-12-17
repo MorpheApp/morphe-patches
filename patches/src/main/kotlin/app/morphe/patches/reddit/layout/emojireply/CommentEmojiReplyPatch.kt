@@ -67,7 +67,7 @@ val commentEmojiReplyPatch = patch(
         // The shared extension prepends its context hook during finalization.
         redditApplicationOnCreateHook.fingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Application;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Application;)V"
         )
 
         if (is_2026_49_0_or_greater) {

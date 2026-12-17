@@ -46,7 +46,7 @@ internal fun patchesUpdateNoticePatch(
 
         mainActivityFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $PATCHES_UPDATE_NOTICE_EXTENSION_CLASS->showNoticeIfNeeded(Landroid/app/Activity;)V",
+            "invoke-static { p0 }, $PATCHES_UPDATE_NOTICE_EXTENSION_CLASS->showNoticeIfNeeded(Landroid/app/Activity;)V",
         )
     }
 }

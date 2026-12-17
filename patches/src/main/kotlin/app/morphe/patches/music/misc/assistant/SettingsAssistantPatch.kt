@@ -50,7 +50,7 @@ val settingsAssistantPatch = patch(
 
         MusicActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+            "invoke-static { p0 }, $EXTENSION_CLASS->" +
                     "onMainActivityCreated(Landroid/app/Activity;)V"
         )
     }

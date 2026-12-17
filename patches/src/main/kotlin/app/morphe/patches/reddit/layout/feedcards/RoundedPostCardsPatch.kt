@@ -267,7 +267,7 @@ val roundedPostCardsPatch = patch(
         // Tapping a card in the stack scrolls to it.
         MainActivityOnResumeFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onMainActivityResumed(Landroid/app/Activity;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->onMainActivityResumed(Landroid/app/Activity;)V"
         )
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
