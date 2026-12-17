@@ -24,7 +24,7 @@ private const val MEDIA_SESSION_CALLBACK =
 @Suppress("unused")
 val androidAutoGeminiPatch = patch(
     name = "Gemini support for Android Auto",
-    description = "Plays music and saved playlists when Gemini sends a voice search to YouTube Music in Android Auto.",
+    description = "Adds Gemini support when connected to Auto. Say \"Hey Google, play ... on Morphe Music\"",
 ) {
     dependsOn(androidAutoPatch)
 
