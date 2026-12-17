@@ -57,10 +57,24 @@ public class ChangeMiniplayerColorPatch {
     }
 
     /**
-     * @return If the miniplayer gets the color of the album art. The glass miniplayer has a tint instead.
+     * @return If the miniplayer gets the color of the album art or a custom color. The glass miniplayer has a tint instead.
      */
     private static boolean changeColor() {
         return Settings.CHANGE_MINIPLAYER_COLOR.get() && !Settings.MINIPLAYER_GLASS.get();
+    }
+
+    /**
+     * @return The custom miniplayer color, if it is enabled, otherwise {@code color}.
+     */
+    private static int getMiniplayerColor(int color) {
+        if (changeColor() && Settings.CUSTOM_MINIPLAYER_COLOR.get()) {
+            try {
+                return Color.parseColor(Settings.CUSTOM_MINIPLAYER_COLOR_VALUE.get());
+            } catch (Exception ex) {
+                Logger.printException(() -> "Invalid custom miniplayer color", ex);
+            }
+        }
+        return color;
     }
 
     /**
@@ -87,11 +101,12 @@ public class ChangeMiniplayerColorPatch {
             if (matchNavigationBarEnabled()) postNavigationBarColor(color);
             notifyGlass();
 
-            if (changeColor()) return color;
+            if (changeColor()) return getMiniplayerColor(color);
         }
 
         final Integer defaultColor = defaultMiniplayerColor;
-        return defaultColor != null ? defaultColor : color;
+        final int fallbackColor = defaultColor != null ? defaultColor : color;
+        return changeColor() ? getMiniplayerColor(fallbackColor) : fallbackColor;
     }
 
     /**
@@ -162,7 +177,7 @@ public class ChangeMiniplayerColorPatch {
             if (miniplayer == null || miniplayerColor == null) return;
 
             Logger.printDebug(() -> "Resetting miniplayer to the theme color");
-            miniplayer.patch_setColor(miniplayerColor);
+            miniplayer.patch_setColor(getMiniplayerColor(miniplayerColor));
             miniplayer.patch_resetColors();
         });
     }
