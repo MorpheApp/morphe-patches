@@ -97,7 +97,7 @@ final class AndroidAutoSearchResponseParser {
     private static final int VIDEO_TYPE_UPLOADED_TRACK = 6;
 
     /**
-     * In the artist menu, playlist IDs start with RDEM for "Start mix" and RDAO for "Shuffle play".
+     * Artist menu playlist IDs start with RDEM for "Start mix" and RDAO for "Shuffle play".
      */
     private static final String ARTIST_RADIO_PREFIX = "RDEM";
 
@@ -120,8 +120,7 @@ final class AndroidAutoSearchResponseParser {
     }
 
     /**
-     * Android Auto can show a song under "Top result" instead of "Songs".
-     * Keep its category so a request for an album with the same title can rule it out.
+     * "Top result" is a heading. Keep the media type for requests like "play the album".
      */
     record SearchResult(String title, String subtitle, String artworkUrl, byte[] playCommandBytes,
                         boolean preservePlaybackCommand, ResultCategory category, boolean topResult,
@@ -140,7 +139,7 @@ final class AndroidAutoSearchResponseParser {
         }
 
         /**
-         * Public playlists can copy a mix's title. The playback command identifies a generated mix.
+         * A personal mix and public playlists can share the same title.
          */
         boolean isMix() {
             return category == ResultCategory.PLAYLISTS
@@ -207,8 +206,8 @@ final class AndroidAutoSearchResponseParser {
     }
 
     /**
-     * The main match has its own Play button. Related items alongside it keep normal priority.
-     * In a separate compact list without a heading, each row counts as a top result.
+     * Related rows beside the main result have normal priority.
+     * In a separate compact list without a heading, every row is a top result.
      */
     private enum ResultLayout {
         ROW, TOP_RESULT, TOP_RESULT_ROW
@@ -225,13 +224,13 @@ final class AndroidAutoSearchResponseParser {
             addRowSearchResult(results, row, ResultLayout.ROW);
         }
 
-        // YouTube Music can also send the top match and related results together in one list.
+        // Some responses combine the main match and related rows in one list.
         for (ProtoMessage item : topResult.repeatedMessageField(TOP_RESULT_ITEMS)) {
             addRowSearchResult(results, item.messageField(TOP_RESULT_MAIN_ITEM), ResultLayout.TOP_RESULT);
             addRowSearchResult(results, item.messageField(TOP_RESULT_RELATED_ROW), ResultLayout.ROW);
         }
 
-        // Rows under a heading such as "Listen again" keep their usual categories and priority.
+        // A heading such as "Listen again" puts these rows outside "Top result".
         ProtoMessage group = model.messagePath(COMPACT_RESULT_GROUP, COMPACT_RESULT_CONTENT);
         String heading = group.messageField(COMPACT_RESULT_HEADER).stringField(TEXT_CONTENT);
         ResultLayout layout = heading.isEmpty() ? ResultLayout.TOP_RESULT_ROW : ResultLayout.ROW;

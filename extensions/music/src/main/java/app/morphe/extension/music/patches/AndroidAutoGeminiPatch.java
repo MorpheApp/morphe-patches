@@ -26,16 +26,14 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Without Premium, YouTube Music's voice search can return only podcasts for a song request.
- * When Android Auto is connected, the patch uses the search behind the car's search box
- * to find a result that YouTube Music can play.
+ * Without Premium, voice search can return only podcasts for a song.
+ * Reuse Android Auto's typed search for Gemini requests.
  */
 @SuppressWarnings("unused")
 public final class AndroidAutoGeminiPatch {
 
     /**
-     * Gives the patch access to {@code onPlayFromMediaId} on the same session that received
-     * the search. YouTube Music uses the result's encoded playback command as its media ID.
+     * Calls {@code onPlayFromMediaId} on the session that received the search.
      */
     public interface MediaSessionCallback {
         void patch_playFromMediaId(String mediaId, @Nullable Bundle extras);
@@ -50,10 +48,10 @@ public final class AndroidAutoGeminiPatch {
     private AndroidAutoGeminiPatch() {}
 
     /**
-     * Injection point in {@code onPlayFromSearch}. The Google app uses the same package name
-     * for Gemini and its other voice searches, so this hook handles both in Android Auto.
+     * Injection point in {@code onPlayFromSearch}. Gemini and other Google app
+     * voice searches arrive under the same package name.
      *
-     * @return true if the patch took over playback, false to let YouTube Music handle the request.
+     * @return true to skip the original search, even if no match is found.
      */
     @MainThread
     public static boolean handlePlayFromSearch(MediaSessionCallback sessionCallback, @Nullable String query,
@@ -61,7 +59,7 @@ public final class AndroidAutoGeminiPatch {
         if (!GOOGLE_APP_PACKAGE.equals(requestingPackage) || !isAndroidAutoConnected()) return false;
 
         try {
-            // Even when YouTube Music handles the new request, a late result could interrupt it.
+            // A late result could interrupt the next song.
             if (pendingVoiceSearch != null) {
                 pendingVoiceSearch.cancel(false);
                 pendingVoiceSearch = null;
@@ -70,7 +68,7 @@ public final class AndroidAutoGeminiPatch {
             GeminiSearch search = GeminiSearch.from(query, extras);
             if (search == null || search.text().isEmpty()) return false;
 
-            // "LM" always refers to the user's own likes. A title search can find a public playlist.
+            // "LM" opens the user's likes. Searching by name can find a public playlist.
             if (search.matchesLikedMusic()) {
                 String mediaId = createPlaylistMediaId(LIKED_MUSIC_PLAYLIST_ID);
                 if (mediaId == null) return false;
@@ -96,13 +94,13 @@ public final class AndroidAutoGeminiPatch {
         var mediaIdFuture = new CompletableFuture<String>();
         pendingVoiceSearch = mediaIdFuture;
 
-        // The timeout covers both the search and any pages of saved playlists.
+        // One timeout covers the search and any Library pages.
         Runnable timeout = () -> mediaIdFuture.cancel(false);
         mainHandler.postDelayed(timeout, REQUEST_TIMEOUT_MS);
         mediaIdFuture.whenCompleteAsync((mediaId, error) -> {
             mainHandler.removeCallbacks(timeout);
 
-            // Cancelling a search cannot remove a result already queued on the main thread.
+            // The result may already be queued on the main thread when we cancel.
             if (pendingVoiceSearch != mediaIdFuture) return;
             pendingVoiceSearch = null;
             if (mediaIdFuture.isCancelled()) return;
@@ -111,7 +109,7 @@ public final class AndroidAutoGeminiPatch {
                 return;
             }
 
-            // A search can finish after the car disconnects or MusicBrowserService restarts.
+            // The car can disconnect or MusicBrowserService can restart during a search.
             if (mediaId == null || client != getPhoneSearchClient() || !isAndroidAutoConnected()) return;
             try {
                 sessionCallback.patch_playFromMediaId(mediaId, playbackExtras);

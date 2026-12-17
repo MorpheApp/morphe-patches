@@ -528,8 +528,7 @@ public final class AndroidAutoPatch {
     // Library > Playlists: native grid loading and pagination
 
     /**
-     * A public playlist can share a name with a private one. Prefer the saved playlist
-     * and use the search result if the Library is unavailable or has no match.
+     * Prefer a saved playlist over a public one with the same name.
      */
     static void findLibraryPlaylist(Predicate<String> matchesTitle, CompletableFuture<String> mediaIdFuture,
                                     @Nullable String fallbackMediaId) {

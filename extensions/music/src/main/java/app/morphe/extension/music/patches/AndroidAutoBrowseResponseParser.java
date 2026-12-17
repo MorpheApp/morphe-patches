@@ -411,8 +411,7 @@ final class AndroidAutoBrowseResponseParser {
     }
 
     /**
-     * The menu can offer several playback actions. An artist radio request needs
-     * "Start mix" even when "Shuffle play" appears first.
+     * Artist radio needs "Start mix" even when "Shuffle play" comes first.
      */
     static ProtoMessage menuPlayCommand(ProtoMessage menu, Predicate<ProtoMessage> matches) {
         for (ProtoMessage menuItem : menu.repeatedMessageField(MENU_ITEMS)) {
