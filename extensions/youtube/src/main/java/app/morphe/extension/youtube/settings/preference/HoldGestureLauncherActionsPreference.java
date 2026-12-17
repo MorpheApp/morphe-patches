@@ -38,7 +38,7 @@ public class HoldGestureLauncherActionsPreference extends Preference {
         for (LauncherAction action : LauncherAction.fromSettings()) {
             titles.add(action.title());
         }
-        return String.join(str("morphe_caption_language_separator"), titles);
+        return SummaryLabels.join(titles);
     }
 
     @Override
@@ -55,7 +55,7 @@ public class HoldGestureLauncherActionsPreference extends Preference {
         }
 
         new MultiChoiceDialog.Builder(getContext(), getTitle(), choices, saved)
-                .setOrdered(Integer.MAX_VALUE, "", getTitle(),
+                .setOrdered(getTitle(),
                         str("morphe_hold_gesture_launcher_actions_available"),
                         str("morphe_hold_gesture_launcher_actions_empty"))
                 .setOnSave(picked -> {

@@ -25,6 +25,7 @@ import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
 import app.morphe.extension.youtube.patches.captions.CaptionLanguage;
 import app.morphe.extension.youtube.patches.captions.CaptionLanguageChoices;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.settings.preference.SummaryLabels;
 
 /** A single editor for automatic language priority or shortcuts in Auto-translate. */
 @SuppressWarnings({"unused", "deprecation"})
@@ -46,7 +47,7 @@ public final class CaptionLanguageOrderPreference extends Preference {
         List<String> order = readOrder();
         List<String> labels = new ArrayList<>(order.size());
         for (String code : order) labels.add(CaptionLanguagePreference.label(getContext(), code));
-        String languages = String.join(str("morphe_caption_language_separator"), labels);
+        String languages = SummaryLabels.join(labels);
         if (!isAutoTranslateMenu()) {
             return order.isEmpty() ? str("morphe_caption_language_order_empty") : languages;
         }

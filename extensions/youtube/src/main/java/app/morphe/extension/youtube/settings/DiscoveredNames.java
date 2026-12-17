@@ -17,6 +17,7 @@ import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.utils.StringLists;
 
 /**
  * Names of the items of a menu that were seen, such as the items of the feed video menu, so the
@@ -42,13 +43,7 @@ public final class DiscoveredNames {
 
     private Set<String> load() {
         if (names == null) {
-            names = new LinkedHashSet<>();
-            for (String line : setting.get().split("\n")) {
-                final String name = line.trim();
-                if (!name.isEmpty()) {
-                    names.add(name);
-                }
-            }
+            names = new LinkedHashSet<>(StringLists.splitDistinct(setting.get(), "\n"));
         }
         return names;
     }

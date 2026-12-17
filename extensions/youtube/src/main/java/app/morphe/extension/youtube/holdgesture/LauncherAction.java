@@ -17,6 +17,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.utils.StringLists;
 import app.morphe.extension.youtube.patches.LoopVideoPatch;
 import app.morphe.extension.youtube.patches.SaveToWatchLaterPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -74,11 +75,14 @@ public enum LauncherAction {
      */
     public static List<LauncherAction> fromSettings() {
         List<LauncherAction> actions = new ArrayList<>();
-        for (String name : Settings.HOLD_GESTURE_LAUNCHER_ACTIONS.get().split(",")) {
-            for (LauncherAction action : values()) {
-                if (action.name().equals(name.trim()) && action.isAvailable() && !actions.contains(action)) {
+        for (String name : StringLists.splitDistinct(Settings.HOLD_GESTURE_LAUNCHER_ACTIONS.get(), ",")) {
+            try {
+                final LauncherAction action = valueOf(name);
+                if (action.isAvailable()) {
                     actions.add(action);
                 }
+            } catch (IllegalArgumentException ex) {
+                // An action of a newer or older version of the patches.
             }
         }
         return actions;

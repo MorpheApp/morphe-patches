@@ -69,7 +69,7 @@ public class PlaybackSpeedCyclePreference extends Preference {
         for (String speed : savedSpeeds()) {
             labels.add(label(speed));
         }
-        return String.join(str("morphe_caption_language_separator"), labels);
+        return SummaryLabels.join(labels);
     }
 
     @Override
@@ -89,7 +89,7 @@ public class PlaybackSpeedCyclePreference extends Preference {
 
         new MultiChoiceDialog.Builder(getContext(), getTitle(), choices, saved)
                 .setMessage(str("morphe_playback_speed_button_cycle_speeds_summary"))
-                .setOrdered(Integer.MAX_VALUE, "",
+                .setOrdered(
                         str("morphe_playback_speed_button_cycle_speeds_picked"),
                         str("morphe_playback_speed_button_cycle_speeds_available"),
                         str("morphe_playback_speed_button_cycle_speeds_empty"))

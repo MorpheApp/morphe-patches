@@ -117,7 +117,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     /** Where the long press was, in the window, in dp. */
     private float pressX;
     private float pressY;
-    private LauncherAction[] launcherActions = new LauncherAction[0];
+    private List<LauncherAction> launcherActions = List.of();
     /** Null until the launcher is open. */
     @Nullable
     private RadialLayout launcherLayout;
@@ -370,7 +370,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         final HoldGesture.Config config = new HoldGesture.Config(
                 Settings.HOLD_GESTURE_SPEED_SWIPE.get(),
                 Settings.HOLD_GESTURE_LOCK.get(),
-                launcherActions.length > 0,
+                !launcherActions.isEmpty(),
                 step.speed, minSpeed, maxSpeed,
                 Settings.HOLD_GESTURE_SPEED_SENSITIVITY.get().stepDistance);
 
@@ -542,14 +542,14 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         if (layout == null) {
             final RectF area = launcher.safeArea();
             layout = RadialLayout.create(pressX - left, pressY - top, fingerInViewX, fingerInViewY,
-                    area.left, area.top, area.right, area.bottom, launcherActions.length);
+                    area.left, area.top, area.right, area.bottom, launcherActions.size());
             launcherLayout = layout;
-            final HoldLauncherView.Item[] items = new HoldLauncherView.Item[launcherActions.length];
+            final HoldLauncherView.Item[] items = new HoldLauncherView.Item[launcherActions.size()];
             for (int i = 0; i < items.length; i++) {
-                final LauncherAction action = launcherActions[i];
+                final LauncherAction action = launcherActions.get(i);
                 items[i] = new HoldLauncherView.Item(new LauncherIcon(action), action.label(), action.isOn());
             }
-            Logger.printDebug(() -> "Launcher opens with: " + List.of(launcherActions));
+            Logger.printDebug(() -> "Launcher opens with: " + launcherActions);
             launcher.open(layout, items, fingerInViewX, fingerInViewY);
             haptic(HapticFeedbackConstants.KEYBOARD_TAP);
         }
@@ -557,7 +557,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         final int selected = layout.select(fingerInViewX, fingerInViewY, launcherSelected);
         if (selected != launcherSelected) {
             launcherSelected = selected;
-            Logger.printDebug(() -> "Launcher points at: " + (selected < 0 ? "nothing" : launcherActions[selected]));
+            Logger.printDebug(() -> "Launcher points at: " + (selected < 0 ? "nothing" : launcherActions.get(selected)));
             if (selected >= 0) {
                 haptic(HapticFeedbackConstants.CLOCK_TICK);
             }
@@ -570,7 +570,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         Logger.printDebug(() -> "Hold ends: " + outcome + " at " + speed + "x");
         gesture = null;
         final LauncherAction picked = outcome == Outcome.LAUNCHER && launcherSelected >= 0
-                ? launcherActions[launcherSelected]
+                ? launcherActions.get(launcherSelected)
                 : null;
         if (launcherLayout != null) {
             launcherLayout = null;
@@ -601,10 +601,8 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     /**
      * @return The actions of the launcher. Empty if the launcher is off.
      */
-    private static LauncherAction[] launcherActions() {
-        if (!Settings.HOLD_GESTURE_LAUNCHER.get()) return new LauncherAction[0];
-
-        return LauncherAction.fromSettings().toArray(new LauncherAction[0]);
+    private static List<LauncherAction> launcherActions() {
+        return Settings.HOLD_GESTURE_LAUNCHER.get() ? LauncherAction.fromSettings() : List.of();
     }
 
     private void runLauncherAction(LauncherAction action) {

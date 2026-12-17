@@ -13,7 +13,6 @@ import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
-import java.text.Collator;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -22,6 +21,7 @@ import java.util.Set;
 
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
+import app.morphe.extension.shared.utils.StringLists;
 import app.morphe.extension.youtube.patches.captions.CaptionLanguage;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -37,14 +37,7 @@ public class TranslateExcludedLanguagesPreference extends Preference {
     }
 
     private static List<String> savedLanguages() {
-        List<String> languages = new ArrayList<>();
-        for (String code : Settings.TRANSLATE_EXCLUDE.get().split(",")) {
-            final String trimmed = code.trim();
-            if (!trimmed.isEmpty() && !languages.contains(trimmed)) {
-                languages.add(trimmed);
-            }
-        }
-        return languages;
+        return StringLists.splitDistinct(Settings.TRANSLATE_EXCLUDE.get(), ",");
     }
 
     private Locale getLocale() {
@@ -67,7 +60,7 @@ public class TranslateExcludedLanguagesPreference extends Preference {
         for (String code : saved) {
             labels.add(label(code, locale));
         }
-        return String.join(str("morphe_caption_language_separator"), labels);
+        return SummaryLabels.join(labels);
     }
 
     @Override
@@ -84,8 +77,7 @@ public class TranslateExcludedLanguagesPreference extends Preference {
         for (String code : codes) {
             choices.add(new Choice(code, label(code, locale)));
         }
-        Collator collator = Collator.getInstance(locale);
-        choices.sort((first, second) -> collator.compare(first.label().toString(), second.label().toString()));
+        Choice.sortByLabel(choices, locale);
 
         new MultiChoiceDialog.Builder(getContext(), getTitle(), choices, saved)
                 .setSearch(str("morphe_caption_language_search"), str("morphe_caption_language_no_matches"))

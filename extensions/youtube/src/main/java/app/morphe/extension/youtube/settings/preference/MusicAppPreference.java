@@ -21,11 +21,11 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 import android.util.AttributeSet;
 
-import java.text.Collator;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -114,12 +114,12 @@ public class MusicAppPreference extends Preference {
 
         List<Choice> choices = new ArrayList<>();
         choices.add(new Choice(DEFAULT_APP, str("morphe_custom_music_package_name_entry_default")));
-        Collator collator = Collator.getInstance();
+        Locale locale = context.getResources().getConfiguration().getLocales().get(0);
         for (Map<String, String> group : List.of(musicChoices, otherChoices)) {
             List<Choice> sorted = new ArrayList<>();
             group.forEach((packageName, label) -> sorted.add(new Choice(packageName,
                     withPackage(label, packageName))));
-            sorted.sort((first, second) -> collator.compare(first.label().toString(), second.label().toString()));
+            Choice.sortByLabel(sorted, locale);
             choices.addAll(sorted);
         }
 
