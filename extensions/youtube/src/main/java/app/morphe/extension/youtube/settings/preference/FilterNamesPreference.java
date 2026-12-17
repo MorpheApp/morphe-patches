@@ -53,7 +53,7 @@ public class FilterNamesPreference extends Preference {
         List<String> filters = Utils.getFilterStrings(getFilterSetting());
         return filters.isEmpty()
                 ? str(getKey() + "_summary")
-                : String.join(", ", filters);
+                : String.join(str("morphe_caption_language_separator"), filters);
     }
 
     @Override

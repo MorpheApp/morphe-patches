@@ -69,7 +69,7 @@ public class PlaybackSpeedCyclePreference extends Preference {
         for (String speed : savedSpeeds()) {
             labels.add(label(speed));
         }
-        return String.join(", ", labels);
+        return String.join(str("morphe_caption_language_separator"), labels);
     }
 
     @Override
