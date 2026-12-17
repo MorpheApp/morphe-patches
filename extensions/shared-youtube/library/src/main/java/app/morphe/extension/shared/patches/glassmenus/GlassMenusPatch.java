@@ -22,6 +22,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
+import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.NinePatchDrawable;
 import android.graphics.drawable.ShapeDrawable;
@@ -395,7 +396,12 @@ public final class GlassMenusPatch {
             final int color = SolidColors.colorOf(background);
             if (!(anyColor || accountSwitcher ? isOpaque(color) : isMenuColor(decor.getContext(), color))) return;
 
-            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            // The window keeps the margins of its background around the panel, so the dialog keeps its size.
+            Rect margins = new Rect();
+            Drawable windowBackground = decor.getBackground();
+            if (windowBackground != null) windowBackground.getPadding(margins);
+            window.setBackgroundDrawable(new InsetDrawable(new ColorDrawable(Color.TRANSPARENT),
+                    margins.left, margins.top, margins.right, margins.bottom));
             window.setDimAmount(dimAmount());
             // The panel keeps the shape of its background.
             GlassSurface.apply(content, CORNERS_AUTO, false, background, anyColor);
