@@ -1918,6 +1918,12 @@ public final class PageAmbientColors {
                     // Still a ColorDrawable, which the app may expect its background to be.
                     return new ColorLight(view, color, false);
                 }
+                // Some bars of a channel without a banner have the plain black background of the app,
+                // which is darker than a dark theme color. Fill them as the page with the glow.
+                if (Color.alpha(value) == 255 && AmbientLightMath.luma(pageColor) <= 64
+                        && AmbientLightMath.luma(value) <= 24) {
+                    return new ColorLight(view, color, true);
+                }
                 return null;
             }
             if (always) return new ToolbarLight(view, background);
