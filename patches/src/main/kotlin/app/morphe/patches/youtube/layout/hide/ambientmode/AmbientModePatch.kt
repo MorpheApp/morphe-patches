@@ -41,6 +41,7 @@ import app.morphe.patches.youtube.misc.navigation.EXTENSION_BROWSE_PAGE_INTERFAC
 import app.morphe.patches.youtube.misc.navigation.EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE
 import app.morphe.patches.youtube.misc.navigation.addBrowsePageHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseViewHook
+import app.morphe.patches.youtube.misc.navigation.addDownloadsViewHook
 import app.morphe.patches.youtube.misc.navigation.addSearchResultsPageHook
 import app.morphe.patches.youtube.misc.navigation.addSearchResultsViewHook
 import app.morphe.patches.youtube.misc.navigation.addSearchViewHook
@@ -249,7 +250,8 @@ val ambientModePatch = patch(
         )
 
         //
-        // Interface ambient colors (home feeds, channel pages and the search pages).
+        // Interface ambient colors (home feeds, channel pages, the search pages, the pages of the 'You' tab, playlists
+        // and the comments opened from a notification).
         //
         addBrowsePageHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setBrowsePage(${EXTENSION_BROWSE_PAGE_INTERFACE}Ljava/lang/String;)V"
@@ -265,6 +267,9 @@ val ambientModePatch = patch(
         )
         addSearchViewHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onSearchViewCreated(Ljava/lang/Object;Landroid/view/View;)V"
+        )
+        addDownloadsViewHook(
+            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onDownloadsViewCreated(Ljava/lang/Object;Landroid/view/View;)V"
         )
         BackgroundPromoBindFingerprint.let {
             it.method.apply {

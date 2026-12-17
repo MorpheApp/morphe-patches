@@ -232,6 +232,22 @@ internal object SearchFragmentOnCreateViewFingerprint : Fingerprint(
 )
 
 /**
+ * The page of the downloads, which is not a browse page.
+ */
+internal object DownloadsFragmentOnCreateViewFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Landroid/view/View;",
+    parameters = listOf(
+        "Landroid/view/LayoutInflater;",
+        "Landroid/view/ViewGroup;",
+        "Landroid/os/Bundle;"
+    ),
+    filters = listOf(
+        resourceLiteral(ResourceType.LAYOUT, "downloads_page_fragment_with_constraint_layout")
+    )
+)
+
+/**
  * Controller of the tabs of a page with tabs, such as the tabs at the top of Home or the tabs of a channel.
  */
 internal object TabListControllerFingerprint : Fingerprint(

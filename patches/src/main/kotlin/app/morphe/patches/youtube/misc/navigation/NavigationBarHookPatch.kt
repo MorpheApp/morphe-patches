@@ -241,6 +241,16 @@ fun addSearchViewHook(descriptor: String) {
     SearchFragmentOnCreateViewFingerprint.method.addCreatedViewHook(descriptor)
 }
 
+/**
+ * Calls the extension method with the page and the view it returns when the downloads page creates its view.
+ *
+ * @param descriptor Static extension method with an Object parameter, the page,
+ *                   and a View parameter. The View can be null.
+ */
+fun addDownloadsViewHook(descriptor: String) {
+    DownloadsFragmentOnCreateViewFingerprint.method.addCreatedViewHook(descriptor)
+}
+
 internal val browseIdHookPatch = patch(description = "Hooks the browse id of the page that is shown.") {
     dependsOn(sharedExtensionPatch)
 
