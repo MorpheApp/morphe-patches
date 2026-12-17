@@ -74,6 +74,7 @@ internal fun discordRpcPatch(
                 key = "morphe_discord_rpc_templates_category",
                 preferences = setOf(
                     ListPreference("morphe_discord_rpc_activity_name"),
+                    TextPreference("morphe_discord_rpc_custom_activity_name"),
                     TextPreference("morphe_discord_rpc_details_template"),
                     TextPreference("morphe_discord_rpc_state_template"),
                     TextPreference("morphe_discord_rpc_button_label")

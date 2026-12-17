@@ -39,7 +39,11 @@ public final class DiscordRpcPatch {
         /**
          * Title of the song or video.
          */
-        TITLE(null);
+        TITLE(null),
+        /**
+         * Custom text from the settings, with the same placeholders as the templates.
+         */
+        CUSTOM(null);
 
         /**
          * The fixed name, or null if the name is from the track.
@@ -52,6 +56,10 @@ public final class DiscordRpcPatch {
         }
 
         String getText(Track track) {
+            if (this == CUSTOM) {
+                return DiscordPresence.renderTemplate(
+                        SharedYouTubeSettings.DISCORD_RPC_CUSTOM_ACTIVITY_NAME, track);
+            }
             if (text != null) return text;
             return this == AUTHOR ? track.author : track.title;
         }

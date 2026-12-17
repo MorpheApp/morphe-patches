@@ -127,7 +127,7 @@ final class DiscordPresence {
      * Fills in the placeholders {song.name}, {artist.name} and {album.name} of YouTube Music,
      * and {video.name} and {channel.name} of YouTube. A blank template uses the default template.
      */
-    private static String renderTemplate(StringSetting setting, Track track) {
+    static String renderTemplate(StringSetting setting, Track track) {
         String template = setting.get();
         if (template.isBlank()) {
             template = setting.defaultValue;
