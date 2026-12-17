@@ -25,7 +25,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.translation.TextTranslator;
 import app.morphe.extension.youtube.patches.ChatTranslator;
-import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationProvider;
+import app.morphe.extension.youtube.patches.ChatTranslator.TranslationProvider;
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationStyle;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -53,7 +53,6 @@ final class NiconicoCommentTranslator {
             String targetLanguage,
             String excludedLanguages,
             TranslationProvider provider,
-            String deepLApiKey,
             TranslationStyle style
     ) {
     }
@@ -94,8 +93,7 @@ final class NiconicoCommentTranslator {
             EXECUTOR.execute(() -> {
                 List<NiconicoComment> translated = translateBatch(
                         comments, config, CACHE,
-                        (texts, language) -> ChatTranslator.translate(
-                                texts, language, config.provider(), config.deepLApiKey()));
+                        ChatTranslator::translate);
                 onReady.accept(translated);
             });
         } catch (RejectedExecutionException ex) {
@@ -106,10 +104,9 @@ final class NiconicoCommentTranslator {
 
     private static Config currentConfig() {
         return new Config(
-                TextTranslator.resolveLanguage(Settings.NICONICO_COMMENTS_TRANSLATE_LANGUAGE.get()),
-                Settings.NICONICO_COMMENTS_TRANSLATE_EXCLUDE.get(),
-                Settings.NICONICO_COMMENTS_TRANSLATE_PROVIDER.get(),
-                Settings.NICONICO_COMMENTS_TRANSLATE_DEEPL_API_KEY.get().trim(),
+                TextTranslator.resolveLanguage(Settings.TRANSLATE_LANGUAGE.get()),
+                Settings.TRANSLATE_EXCLUDE.get(),
+                Settings.TRANSLATE_PROVIDER.get(),
                 Settings.NICONICO_COMMENTS_TRANSLATE_STYLE.get()
         );
     }

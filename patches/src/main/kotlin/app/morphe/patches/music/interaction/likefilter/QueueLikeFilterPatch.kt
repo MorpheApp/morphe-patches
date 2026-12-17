@@ -61,8 +61,8 @@ val queueLikeFilterPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
-            // Keep the toggle directly above the minimum, even though the Player screen
+        PreferenceScreen.PLAYER_PLAYBACK.addPreferences(
+            // Keep the toggle directly above the minimum, even though the category
             // otherwise sorts its preferences by title.
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_music_queue_like_filter", summary = true),

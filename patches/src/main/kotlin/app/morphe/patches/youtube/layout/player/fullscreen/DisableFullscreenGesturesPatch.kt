@@ -15,9 +15,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_40_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
@@ -58,9 +57,8 @@ val disableFullscreenGesturesPatch = patch(
             gesturePreferences += SwitchPreference("morphe_restore_pinch_to_zoom")
         }
         PreferenceScreen.GESTURES.addPreferences(
-            PreferenceScreenPreference(
+            switchesDialogPreference(
                 key = "morphe_disable_fullscreen_gestures",
-                sorting = Sorting.UNSORTED,
                 preferences = gesturePreferences
             )
         )

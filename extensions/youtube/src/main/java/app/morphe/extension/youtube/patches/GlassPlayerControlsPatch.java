@@ -54,6 +54,7 @@ import java.util.WeakHashMap;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
+import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.GlassFinish;
@@ -83,7 +84,7 @@ public final class GlassPlayerControlsPatch {
             && !Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get();
 
     /** The tint of the glass that is the custom color. */
-    public static final String TINT_CUSTOM = "custom";
+    public static final String TINT_CUSTOM = ColorListPreference.CUSTOM_COLOR;
     /** The tint of the glass that is the colors of the video. */
     public static final String TINT_AMBIENT = "ambient";
 

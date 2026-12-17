@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5134
+ * https://github.com/MorpheApp/morphe-patches/pull/6591
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -13,6 +14,9 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import app.morphe.extension.youtube.patches.LoopVideoPatch;
 import app.morphe.extension.youtube.patches.SaveToWatchLaterPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -22,7 +26,7 @@ import app.morphe.extension.youtube.videoplayer.LoopVideoButton;
 
 /**
  * What an item of the launcher does with the video that plays.
- * The names are the values of the settings that put actions into the launcher.
+ * The names are the values of the setting that puts actions into the launcher.
  */
 public enum LauncherAction {
     /** Keeps touches from the app until the screen is unlocked again. */
@@ -38,7 +42,7 @@ public enum LauncherAction {
     interface Host {
         void lockScreen();
 
-        /** A view inside of the player, if there is a player. */
+        /** A view inside the player, if there is a player. */
         @Nullable
         View playerView();
 
@@ -64,17 +68,36 @@ public enum LauncherAction {
         return this == LOOP && Settings.LOOP_VIDEO.get();
     }
 
-    /** Says what running the action does now. */
-    String label() {
+    /**
+     * @return The actions of the setting, each one once, without those of patches that were not
+     *         used on the app.
+     */
+    public static List<LauncherAction> fromSettings() {
+        List<LauncherAction> actions = new ArrayList<>();
+        for (String name : Settings.HOLD_GESTURE_LAUNCHER_ACTIONS.get().split(",")) {
+            for (LauncherAction action : values()) {
+                if (action.name().equals(name.trim()) && action.isAvailable() && !actions.contains(action)) {
+                    actions.add(action);
+                }
+            }
+        }
+        return actions;
+    }
+
+    /** Names the action in the settings. */
+    public String title() {
         return str(switch (this) {
             case SCREEN_LOCK -> "morphe_hold_gesture_launcher_action_screen_lock";
-            case LOOP -> isOn()
-                    ? "morphe_hold_gesture_launcher_action_loop_off"
-                    : "morphe_hold_gesture_launcher_action_loop";
+            case LOOP -> "morphe_hold_gesture_launcher_action_loop";
             case SCREENSHOT -> "morphe_hold_gesture_launcher_action_screenshot";
             case WATCH_LATER -> "morphe_save_to_watch_later_title";
             case TIMESTAMP_URL -> "morphe_hold_gesture_launcher_action_timestamp_url";
         });
+    }
+
+    /** Says what running the action does now. */
+    String label() {
+        return isOn() ? str("morphe_hold_gesture_launcher_action_loop_off") : title();
     }
 
     void run(Host host) {

@@ -40,6 +40,8 @@ import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
@@ -75,8 +77,6 @@ private val downloadsResourcePatch = patch {
     execute {
         PreferenceScreen.DOWNLOADS.addPreferences(
             ListPreference("morphe_download_mode"),
-            SwitchPreference("morphe_shorts_download_flyout_button", summary = true),
-            SwitchPreference("morphe_feed_download_flyout_button", summary = true),
             SwitchPreference("morphe_download_force_4k", summary = true),
             ListPreference(
                 "morphe_download_audio_language",
@@ -89,13 +89,22 @@ private val downloadsResourcePatch = patch {
                 tag = "app.morphe.extension.youtube.settings.preference.DownloadQualityAboutPreference"
             ),
             exportDownloadFolderPreference(),
-            SwitchPreference("morphe_external_downloader_overlay_button", summary = true),
             TextPreference(
                 "morphe_external_downloader_name",
                 tag = "app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference",
             ),
             SwitchPreference("morphe_external_downloader_quick_menu", summary = true),
-            SwitchPreference("morphe_external_downloader_mark_watched", summary = true)
+            SwitchPreference("morphe_external_downloader_mark_watched", summary = true),
+            PreferenceCategory(
+                key = "morphe_external_downloader_buttons_category",
+                titleKey = "morphe_buttons_category_title",
+                sorting = Sorting.UNSORTED,
+                preferences = setOf(
+                    SwitchPreference("morphe_external_downloader_overlay_button", summary = true),
+                    SwitchPreference("morphe_feed_download_flyout_button", summary = true),
+                    SwitchPreference("morphe_shorts_download_flyout_button", summary = true)
+                )
+            )
         )
 
         // The thin and bold icons are in the app.

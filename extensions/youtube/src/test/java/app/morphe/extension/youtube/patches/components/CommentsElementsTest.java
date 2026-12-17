@@ -206,7 +206,7 @@ public class CommentsElementsTest {
     public void removesTopicPreviews() {
         var element = carousel(new String[]{"Comments"}, teaser(true), teaser(false), teaser(true));
 
-        var result = CommentsElements.filterCarousel(element, true, Collections.emptyList());
+        var result = CommentsElements.filterCarousel(element, true, Collections.emptyList(), null);
 
         assertNotNull(result);
         assertEquals(2, dataOf(result).getCarouselItemDatas(0).getCarouselItemViewModel()
@@ -217,14 +217,14 @@ public class CommentsElementsTest {
     public void keepsPreviewsWithoutAnyAuthor() {
         var element = carousel(new String[]{"Comments"}, teaser(false));
 
-        assertNull(CommentsElements.filterCarousel(element, true, Collections.emptyList()));
+        assertNull(CommentsElements.filterCarousel(element, true, Collections.emptyList(), null));
     }
 
     @Test
     public void filtersTitlesAndTopicPreviews() {
         var element = carousel(new String[]{"Comments", "Ask"}, teaser(true), teaser(false));
 
-        var result = CommentsElements.filterCarousel(element, true, List.of("Ask"));
+        var result = CommentsElements.filterCarousel(element, true, List.of("Ask"), null);
 
         assertNotNull(result);
         var data = dataOf(result);
@@ -239,6 +239,6 @@ public class CommentsElementsTest {
     public void keepsTopicPreviewsWhenSettingIsOff() {
         var element = carousel(new String[]{"Comments"}, teaser(true), teaser(false));
 
-        assertNull(CommentsElements.filterCarousel(element, false, List.of("Ask")));
+        assertNull(CommentsElements.filterCarousel(element, false, List.of("Ask"), null));
     }
 }

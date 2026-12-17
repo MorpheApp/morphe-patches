@@ -610,6 +610,12 @@ object PreferenceScreen : BasePreferenceScreen(
         parent = GESTURES,
         legacyKey = "morphe_settings_screen_11_swipe_controls"
     )
+    val TRANSLATION = Screen(
+        key = "morphe_translation_screen",
+        titleKey = "morphe_niconico_comments_translation_title",
+        sorting = Sorting.UNSORTED,
+        parent = GENERAL
+    )
 
     val VIDEO_QUALITY = VIDEO.Category(
         key = "morphe_video_quality_category",
@@ -638,7 +644,37 @@ object PreferenceScreen : BasePreferenceScreen(
     val PLAYER_BACKGROUND = PLAYER.Category(key = "morphe_player_background_category")
     val PLAYER_END_SCREEN = PLAYER.Category(key = "morphe_player_end_screen_category")
     val PLAYER_COMPONENTS = PLAYER.Category(key = "morphe_player_components_category")
+    val PLAYER_PANELS = PLAYER.Category(key = "morphe_player_panels_category")
 
+    val GENERAL_PLAYLISTS = GENERAL.Category(
+        key = "morphe_general_playlists_category",
+        titleKey = "morphe_feed_playlists_category_title"
+    )
+    val GENERAL_POPUPS = GENERAL.Category(key = "morphe_general_popups_category")
+
+    val COMMENTS_SECTION = COMMENTS.Category(key = "morphe_comments_section_category")
+    val COMMENTS_BUTTONS = COMMENTS.Category(
+        key = "morphe_comments_buttons_category",
+        titleKey = "morphe_buttons_category_title"
+    )
+
+    val SHORTS_AUTOPLAY = SHORTS.Category(key = "morphe_shorts_autoplay_category")
+    val SHORTS_MENU = SHORTS.Category(key = "morphe_shorts_menu_category")
+
+    val SHORTS_PLAYER_BUTTONS = SHORTS_PLAYER.Category(
+        key = "morphe_shorts_player_buttons_category",
+        titleKey = "morphe_buttons_category_title"
+    )
+    val SHORTS_PLAYER_SUGGESTED_ACTIONS = SHORTS_PLAYER.Category(key = "morphe_shorts_player_suggested_actions_category")
+    val SHORTS_PLAYER_VIDEO_DETAILS = SHORTS_PLAYER.Category(key = "morphe_shorts_player_video_details_category")
+    val SHORTS_PLAYER_OVERLAY = SHORTS_PLAYER.Category(
+        key = "morphe_shorts_player_overlay_category",
+        titleKey = "morphe_swipe_overlay_category_title"
+    )
+
+    val FEED_SHELVES = FEED.Category(key = "morphe_feed_shelves_category")
+    val FEED_CHANNELS = FEED.Category(key = "morphe_feed_channels_category")
+    val FEED_BANNERS = FEED.Category(key = "morphe_feed_banners_category")
     val FEED_THUMBNAILS = FEED.Category(key = "morphe_feed_thumbnails_category")
     val FEED_VIDEO_MENU = FEED.Category(key = "morphe_feed_video_menu_category")
     val FEED_POSTS = FEED.Category(key = "morphe_feed_posts_category")

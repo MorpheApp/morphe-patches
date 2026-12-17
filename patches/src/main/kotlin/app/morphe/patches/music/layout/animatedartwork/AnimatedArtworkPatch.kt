@@ -22,6 +22,7 @@ import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -52,26 +53,38 @@ val animatedArtworkPatch = patch(
                 key = "morphe_music_animated_artwork_screen",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference("morphe_music_apple_music_artwork", summary = true),
-                    SwitchPreference("morphe_music_spotify_canvas", summary = true),
-                    NonInteractivePreference(
-                        key = "morphe_music_animated_artwork_spotify_token",
-                        tag = "app.morphe.extension.music.settings.preference.SpotifyTokenPreference",
-                        selectable = true,
-                        dependency = "morphe_music_spotify_canvas"
-                    ),
-                    SwitchPreference("morphe_music_yandex_music_video_shot", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_artwork_background_brightness",
                         summaryKey = null,
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
-                    ListPreference("morphe_music_animated_artwork_priority"),
                     SwitchPreference("morphe_music_glass_action_buttons", summary = true),
-                    SwitchPreference("morphe_music_fullscreen_animated_player", summary = true),
-                    SwitchPreference("morphe_music_fullscreen_exclude_apple_artwork", summary = true),
-                    SwitchPreference("morphe_music_fullscreen_hide_status_bar", summary = true),
+                    PreferenceCategory(
+                        key = "morphe_music_animated_artwork_sources_category",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_music_apple_music_artwork", summary = true),
+                            SwitchPreference("morphe_music_spotify_canvas", summary = true),
+                            NonInteractivePreference(
+                                key = "morphe_music_animated_artwork_spotify_token",
+                                tag = "app.morphe.extension.music.settings.preference.SpotifyTokenPreference",
+                                selectable = true,
+                                dependency = "morphe_music_spotify_canvas"
+                            ),
+                            SwitchPreference("morphe_music_yandex_music_video_shot", summary = true),
+                            ListPreference("morphe_music_animated_artwork_priority")
+                        )
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_music_animated_artwork_fullscreen_category",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_music_fullscreen_animated_player", summary = true),
+                            SwitchPreference("morphe_music_fullscreen_exclude_apple_artwork", summary = true),
+                            SwitchPreference("morphe_music_fullscreen_hide_status_bar", summary = true)
+                        )
+                    ),
                     screenInfoPreferenceCategory(
                         key = "morphe_music_animated_artwork_about_category",
                         preferences = setOf(
