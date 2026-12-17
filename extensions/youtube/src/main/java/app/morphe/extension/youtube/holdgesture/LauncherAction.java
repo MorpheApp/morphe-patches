@@ -84,17 +84,6 @@ public enum LauncherAction {
         return actions;
     }
 
-    /**
-     * @return The value of the setting for the actions.
-     */
-    public static String toValue(List<LauncherAction> actions) {
-        List<String> names = new ArrayList<>(actions.size());
-        for (LauncherAction action : actions) {
-            names.add(action.name());
-        }
-        return String.join(",", names);
-    }
-
     /** Names the action in the settings. */
     public String title() {
         return str(switch (this) {

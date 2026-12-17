@@ -1776,13 +1776,13 @@ public class Settings extends SharedYouTubeSettings {
 
         final int count = Math.max(3, Math.min(DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOT_COUNT.get(),
                 DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS.size()));
-        List<LauncherAction> actions = new ArrayList<>(count);
+        List<String> actions = new ArrayList<>(count);
         for (EnumSetting<LauncherAction> slot : DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS.subList(0, count)) {
-            if (!actions.contains(slot.get())) {
-                actions.add(slot.get());
+            if (!actions.contains(slot.get().name())) {
+                actions.add(slot.get().name());
             }
         }
-        HOLD_GESTURE_LAUNCHER_ACTIONS.save(LauncherAction.toValue(actions));
+        HOLD_GESTURE_LAUNCHER_ACTIONS.save(String.join(",", actions));
         DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOT_COUNT.resetToDefault();
         for (EnumSetting<LauncherAction> slot : DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS) {
             slot.resetToDefault();
