@@ -39,8 +39,10 @@ import app.morphe.patches.shared.misc.fix.proto.immutableMethodRef
 import app.morphe.patches.shared.misc.fix.proto.mutableCopyMethodRef
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
+import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -249,7 +251,7 @@ val navigationBarPatch = patch(
     hideSubscriptionsAppShortcutOption()
 
     execute {
-        val navPreferences = mutableSetOf(
+        val buttonPreferences = setOf(
             SwitchPreference("morphe_hide_home_button"),
             SwitchPreference("morphe_hide_shorts_button"),
             SwitchPreference("morphe_hide_create_button"),
@@ -268,20 +270,27 @@ val navigationBarPatch = patch(
                 tag = "app.morphe.extension.youtube.settings.preference.NavigationButtonsOrderPreference",
                 selectable = true
             ),
-            SwitchPreference("morphe_swap_create_with_notifications_button", summary = true),
+            SwitchPreference("morphe_swap_create_with_notifications_button", summary = true)
+        )
+
+        val appearancePreferences = mutableSetOf<BasePreference>(
             SwitchPreference("morphe_hide_navigation_bar"),
             SwitchPreference("morphe_narrow_navigation_buttons", summary = true),
             SwitchPreference("morphe_hide_navigation_button_labels")
         )
-
         if (is_21_35_or_greater) {
-            navPreferences += SwitchPreference("morphe_disable_toolbar_navigation_tabs", summary = true)
+            appearancePreferences += SwitchPreference("morphe_disable_toolbar_navigation_tabs", summary = true)
         }
-
-        navPreferences += listOf(
+        appearancePreferences += listOf(
             SwitchPreference("morphe_hide_navigation_new_content_dot"),
             SwitchPreference("morphe_navigation_bar_animations", summary = true),
-            ListPreference("morphe_navigation_bar_style"),
+            ListPreference("morphe_navigation_bar_style")
+        )
+        if (is_20_31_or_greater) {
+            appearancePreferences += SwitchPreference("morphe_disable_auto_hide_navigation_bar", summary = true)
+        }
+
+        val glassPreferences = setOf(
             SwitchPreference("morphe_navigation_bar_glass", summary = true),
             NonInteractivePreference(
                 key = "morphe_navigation_bar_glass_opacity",
@@ -304,15 +313,30 @@ val navigationBarPatch = patch(
             )
         )
 
-        if (is_20_31_or_greater) {
-            navPreferences += SwitchPreference("morphe_disable_auto_hide_navigation_bar", summary = true)
-        }
-
         PreferenceScreen.NAVIGATION.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_navigation_bar_screen",
                 sorting = Sorting.UNSORTED,
-                preferences = navPreferences
+                preferences = setOf(
+                    PreferenceCategory(
+                        key = "morphe_navigation_bar_buttons_category",
+                        titleKey = "morphe_buttons_category_title",
+                        sorting = Sorting.UNSORTED,
+                        preferences = buttonPreferences
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_navigation_bar_appearance_category",
+                        titleKey = "morphe_appearance_title",
+                        sorting = Sorting.UNSORTED,
+                        preferences = appearancePreferences
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_navigation_bar_glass_category",
+                        titleKey = "morphe_glass_category_title",
+                        sorting = Sorting.UNSORTED,
+                        preferences = glassPreferences
+                    )
+                )
             )
         )
 

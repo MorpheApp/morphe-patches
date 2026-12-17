@@ -650,7 +650,7 @@ object PreferenceScreen : BasePreferenceScreen(
 
     val SHORTS_PLAYER_BUTTONS = SHORTS_PLAYER.Category(
         key = "morphe_shorts_player_buttons_category",
-        titleKey = "morphe_ghost_play_cat_buttons_title"
+        titleKey = "morphe_buttons_category_title"
     )
     val SHORTS_PLAYER_SUGGESTED_ACTIONS = SHORTS_PLAYER.Category(key = "morphe_shorts_player_suggested_actions_category")
     val SHORTS_PLAYER_VIDEO_DETAILS = SHORTS_PLAYER.Category(key = "morphe_shorts_player_video_details_category")
