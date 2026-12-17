@@ -39,9 +39,7 @@ val shareMusicServiceLinksPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        CreateChooserFingerprint.matchAll()
-            .filterNot { it.classDef.type.startsWith("Lapp/morphe/extension/") }
-            .forEach { it.method.addShareButtons() }
+        CreateChooserFingerprint.matchAll().forEach { it.method.addShareButtons() }
 
         resourceXml("AndroidManifest.xml").use { manifest ->
             manifest.appendActivityWithoutLayout(

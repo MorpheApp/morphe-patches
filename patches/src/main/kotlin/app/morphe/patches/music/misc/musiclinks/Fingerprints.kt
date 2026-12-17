@@ -19,5 +19,6 @@ internal val createChooserCall = methodCall(definingClass = "Landroid/content/In
  * Opens a system share sheet. The app does it in several places, such as for Share with other apps.
  */
 internal object CreateChooserFingerprint : Fingerprint(
-    filters = listOf(createChooserCall)
+    filters = listOf(createChooserCall),
+    custom = { _, classDef -> !classDef.type.startsWith("Lapp/morphe/extension/") }
 )
