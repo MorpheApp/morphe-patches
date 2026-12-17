@@ -108,7 +108,7 @@ val hideStatusBarPatch = patch(
 
         YouTubeActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static { p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Activity;)V",
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Activity;)V",
         )
 
         // The status bar background view keeps the height of the hidden status bar

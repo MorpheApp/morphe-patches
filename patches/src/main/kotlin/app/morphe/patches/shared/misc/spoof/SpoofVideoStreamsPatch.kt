@@ -127,7 +127,7 @@ internal fun spoofVideoStreamsPatch(
     execute {
         mainActivityFingerprint.method.addInstruction(
             0,
-            "invoke-static { p0 }, $EXTENSION_WEBVIEW_CHECK_CLASS->showDialogIfNeeded(Landroid/app/Activity;)V"
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_WEBVIEW_CHECK_CLASS->showDialogIfNeeded(Landroid/app/Activity;)V"
         )
 
         mainActivityOnCreateFingerprints.forEach { fingerprint ->

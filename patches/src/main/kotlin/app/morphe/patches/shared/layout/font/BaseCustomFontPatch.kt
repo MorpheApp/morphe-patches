@@ -64,7 +64,7 @@ fun baseCustomFontPatch(
         // must be replaced with the custom font before any view is created.
         applicationInitFingerprint.method.addInstruction(
             0,
-            "invoke-static { p0 }, $EXTENSION_CLASS->applyCustomFont(Landroid/content/Context;)V"
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->applyCustomFont(Landroid/content/Context;)V"
         )
 
         // YouTube Sans is loaded from bundled fonts and does not use the platform default typeface.

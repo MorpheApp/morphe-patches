@@ -397,8 +397,8 @@ internal fun modifyActivityForSettingsInjection(
     activityOnCreateMethod.addInstructions(
         0,
         """
-            invoke-super { p0, p1 }, ${activityOnCreateClass.superclass}->onCreate(Landroid/os/Bundle;)V
-            invoke-static { p0 }, $extensionClassType->initialize(Landroid/app/Activity;)V
+            invoke-super/range { p0 .. p1 }, ${activityOnCreateClass.superclass}->onCreate(Landroid/os/Bundle;)V
+            invoke-static/range { p0 .. p0 }, $extensionClassType->initialize(Landroid/app/Activity;)V
             return-void
         """
     )

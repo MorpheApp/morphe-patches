@@ -105,7 +105,7 @@ internal fun installPlaybackSessionHooks() {
 
     YouTubeActivityOnCreateFingerprint.method.addInstruction(
         0,
-        "invoke-static { p0, p1 }, " +
+        "invoke-static/range { p0 .. p1 }, " +
                 "$EXTENSION_SESSION_CLASS->initialize(Landroid/app/Activity;Landroid/os/Bundle;)V"
     )
 

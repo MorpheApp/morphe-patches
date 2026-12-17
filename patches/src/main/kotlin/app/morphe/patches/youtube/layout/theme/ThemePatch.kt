@@ -560,7 +560,7 @@ val themePatch = baseThemePatch(
         if (!usePatchedThemeColor) {
             MainActivityOnCreateFingerprint.method.addInstruction(
                 0,
-                "invoke-static { p0 }, $THEME_COLOR_EXTENSION_CLASS" +
+                "invoke-static/range { p0 .. p0 }, $THEME_COLOR_EXTENSION_CLASS" +
                         "->setSplashScreenTheme(Landroid/app/Activity;)V"
             )
         }

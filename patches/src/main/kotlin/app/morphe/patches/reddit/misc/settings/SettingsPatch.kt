@@ -140,13 +140,13 @@ val settingsPatch = patch(
         // Disable Play Store updates allows downgrading, but older app data can cause app crashes and other problems.
         RedditActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static { p0 }, $APP_DOWNGRADE_EXTENSION_CLASS->showDowngradeNoticeIfNeeded(Landroid/app/Activity;)V"
+            "invoke-static/range { p0 .. p0 }, $APP_DOWNGRADE_EXTENSION_CLASS->showDowngradeNoticeIfNeeded(Landroid/app/Activity;)V"
         )
 
         // The Morphe settings open on the activity in front, as the last created activity can be closed.
         RedditActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static { p0 }, $EXTENSION_CLASS->onMainActivityCreated(Landroid/app/Activity;)V"
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onMainActivityCreated(Landroid/app/Activity;)V"
         )
 
         // Turn off Google Play in app update prompt.
@@ -310,7 +310,7 @@ val settingsPatch = patch(
                 addInstructions(
                     insertIndex + 1,
                     """
-                        invoke-static { p0 }, $EXTENSION_CLASS->hook(Landroid/app/Activity;)Z
+                        invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->hook(Landroid/app/Activity;)Z
                         move-result t0
                         if-eqz t0, :ignore
                         return-void
