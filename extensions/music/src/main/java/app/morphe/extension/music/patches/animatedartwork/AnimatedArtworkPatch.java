@@ -168,8 +168,6 @@ public final class AnimatedArtworkPatch {
     @Nullable
     private static volatile Song currentSong;
 
-    private static volatile boolean musicPlaying;
-
     // Full-screen player only.
 
     /**
@@ -353,30 +351,13 @@ public final class AnimatedArtworkPatch {
     public static void onSetPlaybackState(@Nullable PlaybackState state) {
         if (!ENABLED || state == null) return;
 
-        final int playbackState = state.getState();
-        musicPlaying = playbackState == PlaybackState.STATE_PLAYING
-                || playbackState == PlaybackState.STATE_BUFFERING;
-        if (FULLSCREEN_PLAYER) {
-            currentPlaybackState = state;
+        try {
+            if (FULLSCREEN_PLAYER) {
+                currentPlaybackState = state;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onSetPlaybackState failure", ex);
         }
-
-        Utils.runOnMainThreadNowOrLater(() -> {
-            AnimatedArtworkView artworkView = artworkViewRef.get();
-            if (artworkView != null) {
-                artworkView.updatePlayback();
-            }
-            for (WeakReference<AnimatedArtworkView> ref : extraArtworkViews) {
-                AnimatedArtworkView extra = ref.get();
-                if (extra != null) {
-                    extra.updatePlayback();
-                }
-            }
-            extraArtworkViews.removeIf(ref -> ref.get() == null);
-        });
-    }
-
-    static boolean isMusicPlaying() {
-        return musicPlaying;
     }
 
     @Nullable

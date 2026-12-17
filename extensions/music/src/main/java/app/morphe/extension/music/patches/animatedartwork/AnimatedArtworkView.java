@@ -56,6 +56,7 @@ import java.util.Map;
 
 import app.morphe.extension.music.patches.AppleMusicPlayerPatch;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
+import app.morphe.extension.music.shared.ArtworkOverlayCleaner;
 import app.morphe.extension.music.shared.ParentClipping;
 import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.music.settings.Settings;
@@ -65,7 +66,7 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 
 /**
  * Plays an artwork video in a loop over the player artwork, or as the background of the full
- * player, while the player artwork is shown and the music plays.
+ * player, while the player artwork is shown.
  */
 @SuppressLint("ViewConstructor")
 final class AnimatedArtworkView extends TextureView
@@ -168,6 +169,8 @@ final class AnimatedArtworkView extends TextureView
     private ViewGroup playerPage;
     @Nullable
     private View miniplayer;
+    @Nullable
+    private ArtworkOverlayCleaner overlayCleaner;
 
     // Full-screen player only.
     /**
@@ -221,11 +224,6 @@ final class AnimatedArtworkView extends TextureView
      * If the video shows its first frame. Until then the view is transparent.
      */
     private boolean rendering;
-    /**
-     * Videos with an aspect ratio this close to square count as square.
-     */
-    private static final float SQUARE_VIDEO_TOLERANCE = 0.05f;
-
     private int videoWidth;
     private int videoHeight;
 
@@ -354,6 +352,7 @@ final class AnimatedArtworkView extends TextureView
 
     void remove() {
         resetFullscreenState();
+        restoreOverlay();
         playbackErrorListener = null;
         if (getParent() instanceof ViewGroup parent) {
             parent.removeView(this);
@@ -382,14 +381,15 @@ final class AnimatedArtworkView extends TextureView
     }
 
     /**
-     * Plays the video while the music plays and the view is shown, and pauses it otherwise.
+     * Plays the video while the view is shown, including while the music is paused,
+     * and pauses it otherwise.
      */
     void updatePlayback() {
         MediaPlayer player = this.player;
         if (player == null || !prepared) return;
 
         try {
-            final boolean play = AnimatedArtworkPatch.isMusicPlaying() && isShown();
+            final boolean play = isShown() && getWindowVisibility() == VISIBLE;
             if (play != player.isPlaying()) {
                 if (play) {
                     player.start();
@@ -425,6 +425,9 @@ final class AnimatedArtworkView extends TextureView
     @Override
     protected void onDetachedFromWindow() {
         resetFullscreenState();
+        restoreOverlay();
+        playerPage = null;
+        miniplayer = null;
         getViewTreeObserver().removeOnPreDrawListener(this);
         super.onDetachedFromWindow();
     }
@@ -474,6 +477,15 @@ final class AnimatedArtworkView extends TextureView
                 setParentClipping(!shown);
                 // Keep the player artwork until the first frame, then show only the video.
                 setThumbnailImageAlpha(shown && rendering ? IMAGE_ALPHA_TRANSPARENT : IMAGE_ALPHA_OPAQUE);
+                if (shown && rendering && playerPage != null) {
+                    if (overlayCleaner == null) {
+                        overlayCleaner = new ArtworkOverlayCleaner(thumbnail);
+                    }
+                    // Hide the dimming of the double tap to seek overlay at the artwork bounds.
+                    overlayCleaner.clearViewsAbove(playerPage);
+                } else {
+                    restoreOverlay();
+                }
                 if (fullscreenOverlay != null) {
                     if (!shown || !rendering) {
                         resetFullscreenState();
@@ -498,9 +510,12 @@ final class AnimatedArtworkView extends TextureView
      * @return If the full player is shown.
      */
     private boolean updatePlayerPageBounds() {
-        if (playerPage == null) {
+        if (playerPage == null || !playerPage.isAttachedToWindow()) {
             playerPage = PlayerPage.find(this);
-            if (playerPage == null) return false;
+            if (playerPage == null) {
+                miniplayer = null;
+                return false;
+            }
             miniplayer = PlayerPage.findMiniplayer(playerPage);
         }
 
@@ -835,6 +850,12 @@ final class AnimatedArtworkView extends TextureView
         }
     }
 
+    private void restoreOverlay() {
+        if (overlayCleaner != null) {
+            overlayCleaner.restore();
+        }
+    }
+
     private void setThumbnailImageAlpha(int alpha) {
         // The Apple Music player keeps the player artwork hidden while it draws its own.
         if (alpha == IMAGE_ALPHA_OPAQUE && AppleMusicPlayerPatch.hidesArtwork(thumbnail)) return;
@@ -941,13 +962,6 @@ final class AnimatedArtworkView extends TextureView
         final int width = getWidth();
         final int height = getHeight();
         if (videoWidth <= 0 || videoHeight <= 0 || width == 0 || height == 0) return;
-
-        // The Apple Music player stretches its artwork in height, and so does a square video.
-        // Other videos are still cropped, so they are not distorted.
-        if (embedded && Math.abs((float) videoWidth / videoHeight - 1) <= SQUARE_VIDEO_TOLERANCE) {
-            setTransform(new Matrix());
-            return;
-        }
 
         final float widthScale = (float) width / videoWidth;
         final float heightScale = (float) height / videoHeight;
