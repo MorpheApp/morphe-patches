@@ -648,8 +648,8 @@ public final class LyricsManager {
         suppressForRequest = -1;
         currentVideoId = videoId;
         loadedForVideoId = videoId;
-        final Lyrics shown = currentLyrics;
-        if (shown != null && !shown.isEmpty()) {
+        // A lookup that was still loading is cancelled above, so it also has to be loaded again.
+        if (state == State.LOADING || hasLyrics()) {
             staleLyricsDropped = true;
         }
         setState(State.NOT_FOUND, null);
