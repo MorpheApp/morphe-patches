@@ -9,7 +9,6 @@ package app.morphe.patches.youtube.layout.restorehomefeed
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patches.youtube.misc.sectionlist.SectionListControllerFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -28,21 +27,13 @@ internal object SectionListShowFeedFingerprint : Fingerprint(
 )
 
 /**
- * 20.26. Reads if the list already has content from a field, which is the second match.
+ * 20.26. Only has the flag if the content is replaced in place.
  */
 internal object SectionListShowFeedLegacyFingerprint : Fingerprint(
     classFingerprint = SectionListControllerFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
-    parameters = listOf("L", "L", "Landroid/os/Bundle;", "Z"),
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IPUT_OBJECT),
-        fieldAccess(
-            opcode = Opcode.IGET_BOOLEAN,
-            definingClass = "this",
-            location = MatchAfterWithin(5)
-        )
-    )
+    parameters = listOf("L", "L", "Landroid/os/Bundle;", "Z")
 )
 
 /**

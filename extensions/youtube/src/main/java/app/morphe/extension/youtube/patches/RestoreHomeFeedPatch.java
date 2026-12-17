@@ -10,8 +10,10 @@ package app.morphe.extension.youtube.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
+import android.graphics.Rect;
 import android.view.View;
 import android.view.ViewParent;
+import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
@@ -19,7 +21,10 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -62,7 +67,8 @@ public final class RestoreHomeFeedPatch {
         Object patch_getMessage();
 
         /**
-         * @return Name of the page, such as "browse-feedFEwhat_to_watch". Can be empty.
+         * @return Name of the page, such as "browse-feedFEwhat_to_watch", an id that is different
+         * for each refresh, or empty.
          */
         String patch_getPageName();
     }
@@ -106,9 +112,48 @@ public final class RestoreHomeFeedPatch {
     private static WeakReference<Activity> feedsActivityRef = new WeakReference<>(null);
 
     /**
-     * List that was last filled with a feed of Home.
+     * List of the Home feed. The other sections of the Home page, such as Music, have their own lists.
      */
     private static WeakReference<FeedList> homeListRef = new WeakReference<>(null);
+
+    /**
+     * Lists that were already filled with a feed.
+     */
+    private static final Set<FeedList> filledLists = Collections.newSetFromMap(new WeakHashMap<>());
+
+    /**
+     * If the Home feed was on screen when the button was last updated.
+     */
+    private static boolean homeListVisible;
+
+    /**
+     * Opening another section of the Home page scrolls the list off screen.
+     */
+    private static final ViewTreeObserver.OnScrollChangedListener SCROLL_LISTENER =
+            RestoreHomeFeedPatch::onHomeListMoved;
+
+    /**
+     * After returning to Home the list is not on screen until its layout is done.
+     */
+    private static final ViewTreeObserver.OnGlobalLayoutListener LAYOUT_LISTENER =
+            RestoreHomeFeedPatch::onHomeListMoved;
+
+    private static final View.OnAttachStateChangeListener ATTACH_LISTENER = new View.OnAttachStateChangeListener() {
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            ViewTreeObserver observer = view.getViewTreeObserver();
+            observer.addOnScrollChangedListener(SCROLL_LISTENER);
+            observer.addOnGlobalLayoutListener(LAYOUT_LISTENER);
+            refreshButton();
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            ViewTreeObserver observer = view.getViewTreeObserver();
+            observer.removeOnScrollChangedListener(SCROLL_LISTENER);
+            observer.removeOnGlobalLayoutListener(LAYOUT_LISTENER);
+        }
+    };
 
     /**
      * Browse id of the shown page, empty for the search results, or null if no page was shown yet.
@@ -117,7 +162,7 @@ public final class RestoreHomeFeedPatch {
     private static String shownBrowseId;
 
     /**
-     * Unnamed feed that was loaded before the app told which page is shown.
+     * Feed that may be of Home, and was loaded before the app told which page is shown.
      */
     @Nullable
     private static Object startupMessage;
@@ -165,7 +210,7 @@ public final class RestoreHomeFeedPatch {
             startupMessage = null;
             startupListRef = new WeakReference<>(null);
             if (message != null && list != null && HOME_BROWSE_ID.equals(browseId)) {
-                onHomeFeed(list, message, false);
+                onHomeFeed(list, message);
             }
 
             refreshButton();
@@ -185,10 +230,8 @@ public final class RestoreHomeFeedPatch {
     /**
      * Injection point.
      * Called before a list shows a feed, which can be of any page and can be a feed that was shown before.
-     *
-     * @param replacesContent If the list already has content, such as when it is refreshed.
      */
-    public static void onFeedShown(FeedList list, @Nullable Feed feed, boolean replacesContent) {
+    public static void onFeedShown(FeedList list, @Nullable Feed feed) {
         if (!Settings.RESTORE_HOME_FEED.get() || feed == null) {
             return;
         }
@@ -197,21 +240,25 @@ public final class RestoreHomeFeedPatch {
             Object message = feed.patch_getMessage();
             String pageName = feed.patch_getPageName();
 
-            final boolean isHomeFeed;
-            if (pageName.isEmpty()) {
-                // Use the shown page instead. Other lists of Home, such as of a panel, cannot be refreshed.
-                isHomeFeed = isHomeShown() && isInRefreshLayout(list);
-                if (!isHomeFeed && shownBrowseId == null && isInRefreshLayout(list)) {
+            FeedList homeList = homeListRef.get();
+            final boolean isNewList = filledLists.add(list);
+
+            if (pageName.startsWith(PAGE_NAME_PREFIX)) {
+                if (pageName.equals(PAGE_NAME_PREFIX + HOME_BROWSE_ID)) {
+                    onHomeFeed(list, message);
+                }
+            } else if (list == homeList) {
+                onHomeFeed(list, message);
+            } else if (isNewList && (homeList == null || !pageName.isEmpty()) && isInRefreshLayout(list)) {
+                // The name does not tell the page, so use the shown page. The lists of the other sections
+                // of the Home page are not used, as they are first filled with an unnamed feed without videos.
+                // The lists of panels are not used, as they cannot be refreshed.
+                if (isHomeShown()) {
+                    onHomeFeed(list, message);
+                } else if (shownBrowseId == null) {
                     startupMessage = message;
                     startupListRef = new WeakReference<>(list);
                 }
-            } else {
-                isHomeFeed = pageName.equals(PAGE_NAME_PREFIX + HOME_BROWSE_ID)
-                        || pageName.equals(HOME_BROWSE_ID);
-            }
-
-            if (isHomeFeed) {
-                onHomeFeed(list, message, replacesContent);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onFeedShown failure", ex);
@@ -235,7 +282,7 @@ public final class RestoreHomeFeedPatch {
 
             Object message = page.patch_getMessage();
             for (Page kept : shown.pages) {
-                if (kept.message == message) {
+                if (kept.message.equals(message)) {
                     return; // Page of a restored feed.
                 }
             }
@@ -245,27 +292,30 @@ public final class RestoreHomeFeedPatch {
         }
     }
 
-    private static void onHomeFeed(FeedList list, Object message, boolean replacesContent) {
+    private static void onHomeFeed(FeedList list, Object message) {
         clearFeedsOfOtherAccount();
-        homeListRef = new WeakReference<>(list);
 
-        KeptFeed shown = getShownFeed();
-        if (newerFeed != null && newerFeed.message == message) {
+        if (homeListRef.get() != list) {
+            homeListRef = new WeakReference<>(list);
+            View listView = list.patch_getListView();
+            if (listView != null) {
+                listView.removeOnAttachStateChangeListener(ATTACH_LISTENER);
+                listView.addOnAttachStateChangeListener(ATTACH_LISTENER);
+                if (listView.isAttachedToWindow()) {
+                    ATTACH_LISTENER.onViewAttachedToWindow(listView);
+                }
+            }
+        }
+
+        // The same feed is shown again if it is restored, or if the app creates the page again.
+        if (newerFeed != null && newerFeed.message.equals(message)) {
             showingNewer = true;
-        } else if (olderFeed != null && olderFeed.message == message) {
+        } else if (olderFeed != null && olderFeed.message.equals(message)) {
             showingNewer = false;
         } else {
-            KeptFeed feed = new KeptFeed(message);
-            if (shown == null || replacesContent) {
-                olderFeed = shown;
-                newerFeed = feed;
-                showingNewer = true;
-            } else if (showingNewer) {
-                // The app created the page again, which is not a refresh.
-                newerFeed = feed;
-            } else {
-                olderFeed = feed;
-            }
+            olderFeed = getShownFeed();
+            newerFeed = new KeptFeed(message);
+            showingNewer = true;
         }
 
         refreshButton();
@@ -290,8 +340,12 @@ public final class RestoreHomeFeedPatch {
         showingNewer = true;
     }
 
+    private static boolean isPlayerOpen() {
+        return PlayerType.getCurrent().isMaximizedOrFullscreen() || ShortsPlayerState.isOpen();
+    }
+
     private static boolean isHomeShown() {
-        if (PlayerType.getCurrent().isMaximizedOrFullscreen() || ShortsPlayerState.isOpen()) {
+        if (isPlayerOpen()) {
             return false;
         }
 
@@ -300,6 +354,18 @@ public final class RestoreHomeFeedPatch {
                 ? tab == NavigationButton.HOME
                 // The browse id can still be of Home after the Subscriptions tab is opened.
                 : HOME_BROWSE_ID.equals(shownBrowseId) && tab != NavigationButton.SUBSCRIPTIONS;
+    }
+
+    private static boolean isHomeListVisible() {
+        FeedList list = homeListRef.get();
+        View listView = list == null ? null : list.patch_getListView();
+        return listView != null && listView.isShown() && listView.getGlobalVisibleRect(new Rect());
+    }
+
+    private static void onHomeListMoved() {
+        if (homeListVisible != isHomeListVisible()) {
+            BUTTON.update();
+        }
     }
 
     private static boolean isInRefreshLayout(FeedList list) {
@@ -324,9 +390,9 @@ public final class RestoreHomeFeedPatch {
                 return;
             }
 
-            // The app can replace the list of Home, so the list that was last filled may not be the shown list.
-            if (!(SectionList.findClosest(button) instanceof FeedList list)) {
-                Logger.printDebug(() -> "No list to restore the feed to");
+            FeedList list = homeListRef.get();
+            if (list == null || !isHomeListVisible()) {
+                refreshButton();
                 return;
             }
 
@@ -347,7 +413,9 @@ public final class RestoreHomeFeedPatch {
 
     private static void updateButton(View button) {
         clearFeedsOfOtherAccount();
-        final boolean show = newerFeed != null && olderFeed != null && isHomeShown()
+        homeListVisible = isHomeListVisible();
+        // The selected tab is not checked, as it can be wrong after going back to Home.
+        final boolean show = newerFeed != null && olderFeed != null && homeListVisible && !isPlayerOpen()
                 && (showingNewer || Settings.RESTORE_HOME_FEED_REDO.get());
 
         button.setVisibility(show ? View.VISIBLE : View.GONE);

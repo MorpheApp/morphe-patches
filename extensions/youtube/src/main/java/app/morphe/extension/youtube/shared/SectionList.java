@@ -101,11 +101,8 @@ public final class SectionList {
         return true;
     }
 
-    /**
-     * @return The shown list closest to the view, which is the list of the page or panel of the view.
-     */
     @Nullable
-    public static Access findClosest(View view) {
+    private static Access findClosest(View view) {
         List<ViewParent> ancestors = new ArrayList<>();
         for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
             ancestors.add(parent);

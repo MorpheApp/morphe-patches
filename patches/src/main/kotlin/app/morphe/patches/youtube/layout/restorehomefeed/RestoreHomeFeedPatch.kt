@@ -8,7 +8,6 @@
 package app.morphe.patches.youtube.layout.restorehomefeed
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
@@ -98,11 +97,17 @@ val restoreHomeFeedPatch = patch(
             invoke-direct { v1, p1 }, $feedClass-><init>(${messageField.type})V
         """
 
-        if (is_21_02_or_greater) {
-            SectionListShowFeedFingerprint.let {
-                it.classDef.addPatchInterface(
-                    FEED_LIST_INTERFACE,
-                    "patch_showFeed",
+        val showFeedFingerprint = if (is_21_02_or_greater) {
+            SectionListShowFeedFingerprint
+        } else {
+            SectionListShowFeedLegacyFingerprint
+        }
+
+        showFeedFingerprint.let {
+            it.classDef.addPatchInterface(
+                FEED_LIST_INTERFACE,
+                "patch_showFeed",
+                if (is_21_02_or_greater) {
                     """
                         $createFeed
                         move-object v0, p0
@@ -114,35 +119,20 @@ val restoreHomeFeedPatch = patch(
                         invoke-direct/range { v0 .. v6 }, ${it.method}
                         return-void
                     """
-                )
-                it.method.addInstruction(
-                    0,
-                    "invoke-static { p0, p1, p6 }, $EXTENSION_CLASS->" +
-                            "onFeedShown($FEED_LIST_INTERFACE${FEED_INTERFACE}Z)V"
-                )
-            }
-        } else {
-            SectionListShowFeedLegacyFingerprint.let {
-                val hasContentField = it.instructionMatches.last().fieldReference
-
-                it.classDef.addPatchInterface(
-                    FEED_LIST_INTERFACE,
-                    "patch_showFeed",
+                } else {
                     """
                         $createFeed
                         const/4 v0, 0x0
                         invoke-virtual { p0, v1, v0, v0, v0 }, ${it.method}
                         return-void
                     """
-                )
-                it.method.addInstructions(
-                    0,
-                    """
-                        iget-boolean t0, p0, $hasContentField
-                        invoke-static { p0, p1, t0 }, $EXTENSION_CLASS->onFeedShown($FEED_LIST_INTERFACE${FEED_INTERFACE}Z)V
-                    """
-                )
-            }
+                }
+            )
+            it.method.addInstruction(
+                0,
+                "invoke-static { p0, p1 }, $EXTENSION_CLASS->" +
+                        "onFeedShown($FEED_LIST_INTERFACE$FEED_INTERFACE)V"
+            )
         }
 
         SectionListAddPageFingerprint.let {
