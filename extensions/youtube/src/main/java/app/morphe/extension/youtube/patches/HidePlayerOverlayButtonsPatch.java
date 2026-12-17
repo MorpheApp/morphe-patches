@@ -21,6 +21,8 @@ import android.widget.RelativeLayout;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
@@ -194,11 +196,11 @@ public final class HidePlayerOverlayButtonsPatch {
             if (Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get()) {
                 forEachImageViewRecursive(rootView, imageView -> imageView.setBackground(null));
                 stylePillBackgrounds(rootView);
-            } else if (CONTROL_BUTTONS_BACKGROUND_OPACITY_CHANGED) {
+            } else if (CONTROL_BUTTONS_BACKGROUND_OPACITY_CHANGED || GlassPlayerControlsPatch.ENABLED) {
                 forEachImageViewRecursive(rootView, imageView -> {
                     Drawable background = imageView.getBackground();
                     if (background != null) {
-                        imageView.setBackground(applyControlButtonsBackgroundOpacity(background));
+                        imageView.setBackground(styleButtonBackground(background));
                     }
                 });
 
@@ -220,6 +222,13 @@ public final class HidePlayerOverlayButtonsPatch {
             "time_bar_chapter_title",
             "time_bar_timeline_title",
     };
+
+    /**
+     * The fullscreen button, styled with the pills only for the glass. Its background is otherwise
+     * styled by {@link app.morphe.extension.youtube.videoplayer.PlayerOverlayButton}, which the other
+     * bottom buttons copy it from.
+     */
+    private static final String GLASS_FULLSCREEN_BUTTON_RESOURCE_NAME = "fullscreen_button";
 
     private static class PillBackground {
         private final int id;
@@ -272,7 +281,7 @@ public final class HidePlayerOverlayButtonsPatch {
             Drawable.ConstantState state = background.getConstantState();
             if (state != null && state == backgroundSnapshot) return;
 
-            Drawable styled = applyControlButtonsBackgroundOpacity(background);
+            Drawable styled = styleButtonBackground(background);
             if (styled != background) {
                 pill.setBackground(styled);
             }
@@ -292,9 +301,12 @@ public final class HidePlayerOverlayButtonsPatch {
             return;
         }
 
-        PillBackground[] pills = new PillBackground[PILL_BACKGROUND_RESOURCE_NAMES.length];
-        for (int i = 0, length = pills.length; i < length; i++) {
-            pills[i] = new PillBackground(PILL_BACKGROUND_RESOURCE_NAMES[i]);
+        List<PillBackground> pills = new ArrayList<>();
+        for (String name : PILL_BACKGROUND_RESOURCE_NAMES) {
+            pills.add(new PillBackground(name));
+        }
+        if (GlassPlayerControlsPatch.ENABLED) {
+            pills.add(new PillBackground(GLASS_FULLSCREEN_BUTTON_RESOURCE_NAME));
         }
 
         controlsView.getViewTreeObserver().addOnPreDrawListener(() -> {
@@ -313,9 +325,10 @@ public final class HidePlayerOverlayButtonsPatch {
      * Also used for the bottom overlay buttons, which copy their background from the
      * fullscreen button instead of declaring one in a layout.
      *
-     * @return the drawable to use, unchanged if the opacity is left at the app default.
+     * @return the drawable to use, with the opacity of the settings and drawn as glass if that is on,
+     *         unchanged if both are left at the app default. Safe to apply again to the drawable it returns.
      */
-    public static Drawable applyControlButtonsBackgroundOpacity(Drawable background) {
+    public static Drawable styleButtonBackground(Drawable background) {
         if (CONTROL_BUTTONS_BACKGROUND_OPACITY_CHANGED
                 && !Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get()) {
             // Mutate so the color does not leak into the same drawable used elsewhere.
@@ -323,7 +336,7 @@ public final class HidePlayerOverlayButtonsPatch {
             setSolidColorOpacityRecursive(background);
         }
 
-        return background;
+        return GlassPlayerControlsPatch.toGlass(background);
     }
 
     /**

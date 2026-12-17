@@ -395,7 +395,7 @@ public class PlayerOverlayButton {
                         ? newConstantState.newDrawable().mutate()
                         : sourceButtonBackground;
                 button.setBackground(
-                        HidePlayerOverlayButtonsPatch.applyControlButtonsBackgroundOpacity(newBackground));
+                        HidePlayerOverlayButtonsPatch.styleButtonBackground(newBackground));
                 sourceBackgroundSnapshot = newConstantState;
             }
 
@@ -452,7 +452,7 @@ public class PlayerOverlayButton {
         Drawable.ConstantState state = background.getConstantState();
         if (state != null && state == sourceButtonBackgroundSnapshot) return;
 
-        Drawable styled = HidePlayerOverlayButtonsPatch.applyControlButtonsBackgroundOpacity(background);
+        Drawable styled = HidePlayerOverlayButtonsPatch.styleButtonBackground(background);
         if (styled != background) {
             sourceButton.setBackground(styled);
         }
