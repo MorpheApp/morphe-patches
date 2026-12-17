@@ -196,6 +196,7 @@ public final class PlaybackSessionPatch {
 
     static void initializeActivity(Activity activity, @Nullable Bundle state) {
         if (activity == owner.get()) return;
+        RestoredMiniplayerLabel.resetSplashScreenShowing();
         boolean firstActivity = !initialized;
         if (firstActivity) {
             storage = new AtomicFile(new File(activity.getNoBackupFilesDir(), "morphe_playback_session.json"));
