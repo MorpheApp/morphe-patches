@@ -35,9 +35,9 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.7.0-dev.4](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;318 patches total
+> **[v2.7.0-dev.5](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;320 patches total
 <details>
-<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;74 patches</summary>
+<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;75 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -110,6 +110,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Scrobbling](#scrobbling) | Adds options to add played tracks to Last.fm and ListenBrainz. |  |
 | [Settings assistant](#settings-assistant) | Adds AI search to the settings search: describe what you want to do, and on-device Gemini Nano or a downloaded AI model finds the settings. |  |
 | [Settings menu filter](#settings-menu-filter) | Adds an option to hide items on the standard YouTube Music settings screen by their visible name. |  |
+| [Share links of other music services](#share-links-of-other-music-services) | Adds a button to the system share sheet of songs that copies the Spotify, Apple Music, Deezer or TIDAL link of the song. The title and artist are sent to Apple Music or Deezer to find their link, and to ListenBrainz to find the Spotify link. |  |
 | [Shuffle only unplayed album tracks](#shuffle-only-unplayed-album-tracks) | Adds an option to shuffle only the album tracks that have not played yet when shuffle is turned on during an album. |  |
 | [Skip silence](#skip-silence) | Adds an option to automatically skip silent pauses in audio playback. |  |
 | [Smart downloads](#smart-downloads) | Adds an option to automatically download the songs that are played often, and to remove them when they are no longer played. |  |
@@ -125,12 +126,12 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;142 patches</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;143 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;21.49.128 | 🧪&nbsp;21.47.485 | 🧪&nbsp;21.46.524 | 21.35.448 | 21.28.208 | 21.23.492 | 20.26.46 |
+| 🧪&nbsp;21.50.522 | 🧪&nbsp;21.49.128 | 🧪&nbsp;21.47.485 | 21.35.448 | 21.28.208 | 21.23.492 | 20.26.46 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
@@ -155,7 +156,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Check watch history domain name resolution](#check-watch-history-domain-name-resolution) | Checks if the device DNS server is preventing user watch history from being saved. |  |
 | [Comment search](#comment-search) | Adds a button to the comments to show only the loaded comments that contain the searched words. |  |
 | [Copy text](#copy-text) | Adds options to copy the video title and comments, and to select text of video descriptions and posts, by tapping and holding them. |  |
-| [Copy video link](#copy-video-link) | Adds options to display buttons in the video player to copy video links. |  |
+| [Copy video link](#copy-video-link) | Adds options to display buttons in the video player to copy video links, and an item to the menu of the Shorts player. |  |
 | [Custom branding](#custom-branding) | Adds options to change the app icon and app name. For mounted (root) installations the branding is applied while patching, because it cannot be changed from the app settings. | • App name<br>• Custom icon<br>• App icon |
 | [Custom font](#custom-font) | Adds an option to show the app with the device system font or a custom TTF or OTF font file instead of YouTube Sans. |  |
 | [Custom player overlay opacity](#custom-player-overlay-opacity) | Adds an option to change the opacity of the video player background when player controls are visible. |  |
@@ -194,6 +195,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Fullscreen video scale](#fullscreen-video-scale) | Adds options to stretch or zoom videos to fill the screen in fullscreen mode, or to align videos to the top or bottom of the screen. |  |
 | [Ghost mode](#ghost-mode) | Adds a ghost mode to watch videos without affecting YouTube watch history or recommendations. |  |
 | [Glass menus](#glass-menus) | Adds an option to show the menus as frosted glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
+| [Glass player control buttons](#glass-player-control-buttons) | Adds an option to draw the background of the player control buttons, of the video time and of the fullscreen quick actions as frosted glass. |  |
 | [Glass thumbnail badges](#glass-thumbnail-badges) | Adds an option to draw the badges on the thumbnails of feed videos as frosted glass. |  |
 | [GmsCore support](#gmscore-support) | Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services. |  |
 | [Hide Shorts components](#hide-shorts-components) | Adds options to hide components related to Shorts. | • Hide Shorts app shortcut<br>• Hide Shorts widget |
@@ -256,7 +258,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Series tracking](#series-tracking) | Adds a series library to History with local progress and episode continuation. This patch works with YouTube 21.02 and newer. |  |
 | [Settings assistant](#settings-assistant) | Adds AI search to the settings search: describe what you want to do, and on-device Gemini Nano or a downloaded AI model finds the settings. |  |
 | [Settings menu filter](#settings-menu-filter) | Adds an option to hide items on the standard YouTube settings screen by their visible name. |  |
-| [Shorts action buttons](#shorts-action-buttons) | Adds Clear Screen and Download buttons to the Shorts player. The Clear Screen button works with YouTube 21.20 and newer. |  |
+| [Shorts action buttons](#shorts-action-buttons) | Adds Clear Screen and Download buttons and the view count to the Shorts player. The Clear Screen button works with YouTube 21.20 and newer. |  |
 | [Shorts autoplay](#shorts-autoplay) | Adds options to automatically play the next Short, and a Shorts player menu item to turn it on or off. |  |
 | [Shorts icon style](#shorts-icon-style) | Adds an option to change the style of the Shorts action button icons. | • Custom icons |
 | [Skip silence](#skip-silence) | Adds an option to automatically skip silent pauses in audio playback. |  |
