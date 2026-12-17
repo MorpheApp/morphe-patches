@@ -396,6 +396,9 @@ public final class GlassThumbnailBadgesPatch {
         private WeakReference<View> sourceRef = new WeakReference<>(null);
         /** The image of the thumbnail that RenderNext draws on the view, or null if the view is an image view. */
         private WeakReference<Object> sourceUnitRef = new WeakReference<>(null);
+        /** The view of a thumbnail whose image is not loaded yet, found by the last search of the source. */
+        @Nullable
+        private View pendingSource;
         @Nullable
         private RenderNode node;
         /** If the last glass was drawn over the video of the inline player. */
@@ -454,6 +457,12 @@ public final class GlassThumbnailBadgesPatch {
 
                 View source = findSource(owner, ownerBounds);
                 if (source == null) {
+                    View pending = pendingSource;
+                    pendingSource = null;
+                    if (pending != null) {
+                        // The thumbnail does not draw the card again when its image is loaded.
+                        watch(pending, owner);
+                    }
                     return false;
                 }
                 Object sourceUnit = sourceUnitRef.get();
@@ -619,6 +628,7 @@ public final class GlassThumbnailBadgesPatch {
          */
         @Nullable
         private View findSource(View owner, RectF badge) {
+            pendingSource = null;
             View cached = sourceRef.get();
             Object cachedUnit = sourceUnitRef.get();
             if (cached != null && (cachedUnit == null
@@ -674,22 +684,33 @@ public final class GlassThumbnailBadgesPatch {
         private boolean isSource(View owner, View view, Object unit, RectF badge) {
             if (view.getAlpha() <= 0 || !ElementHostsPatch.isDrawnBy(view, unit)
                     || !(unit instanceof ElementHostsPatch.ImagePaintUnitInterface image)
-                    || image.patch_getDrawable() == null || !isShownIn(view, owner)) {
+                    || !isShownIn(view, owner)) {
                 return false;
             }
             getSourceRect(owner, view, unit, candidateRect);
-            return isSourceRect(badge);
+            if (!isSourceRect(badge)) {
+                return false;
+            }
+            if (image.patch_getDrawable() == null) {
+                pendingSource = view;
+                return false;
+            }
+            return true;
         }
 
         private boolean isSource(View owner, ImageView image, RectF badge) {
-            if (image.getAlpha() <= 0 || image.getDrawable() == null) {
-                return false;
-            }
-            if (!isShownIn(image, owner)) {
+            if (image.getAlpha() <= 0 || !isShownIn(image, owner)) {
                 return false;
             }
             getRectIn(owner, image, candidateRect);
-            return isSourceRect(badge);
+            if (!isSourceRect(badge)) {
+                return false;
+            }
+            if (image.getDrawable() == null) {
+                pendingSource = image;
+                return false;
+            }
+            return true;
         }
 
         private boolean isSourceRect(RectF badge) {
