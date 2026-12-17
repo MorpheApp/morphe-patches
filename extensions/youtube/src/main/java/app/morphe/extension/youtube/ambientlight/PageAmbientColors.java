@@ -70,7 +70,8 @@ import app.morphe.extension.youtube.shared.PlayerType;
  * Feed pages (home, subscriptions) take the color of the thumbnails near the top of the screen,
  * and follow them when the page is scrolled. Channel pages take it from the banner and avatar.
  * The search pages, the 'You' tab and its pages, such as the history, the playlists and the downloads,
- * the notifications and the comments a notification opens glow with the colors of the feed.
+ * the notifications, the comments a notification opens and the list of all the subscribed channels
+ * glow with the colors of the feed.
  * YouTube's own glow of a page, such as the one of the 'You' tab with the color of the avatar,
  * is hidden, so all pages glow alike.
  * The glow is the background of the whole page with all its tabs, and the page colored
@@ -84,8 +85,9 @@ public final class PageAmbientColors {
     private enum Page {
         NONE, FEED, CHANNEL,
         /**
-         * The search pages, the 'You' tab and its pages, the notifications and the comments
-         * a notification opens, which glow with the colors of the feed.
+         * The search pages, the 'You' tab and its pages, the notifications, the comments a
+         * notification opens and the list of all the subscribed channels, which glow with the
+         * colors of the feed.
          */
         FEED_COLORED
     }
@@ -97,11 +99,11 @@ public final class PageAmbientColors {
             "FEwhat_to_watch", "FEsubscriptions", "FEtrending", "FEexplore"
     };
     /**
-     * The 'You' tab, the history, the notifications tab, the notifications opened from the top bar
-     * and the comments a notification opens.
+     * The 'You' tab, the history, the notifications tab, the notifications opened from the top bar,
+     * the comments a notification opens and the list of all the subscribed channels.
      */
     private static final String[] FEED_COLORED_BROWSE_IDS = {
-            "FElibrary", "FEhistory", "FEactivity", "FEnotifications_inbox", "FEcomment_stream"
+            "FElibrary", "FEhistory", "FEactivity", "FEnotifications_inbox", "FEcomment_stream", "FEchannels"
     };
     /** Playlists, also Watch later and Liked videos, are their id after this prefix. */
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
