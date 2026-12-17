@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.misc.translation
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -43,10 +44,12 @@ internal val translationProviderSettingsPatch = patch {
 
     execute {
         PreferenceScreen.TRANSLATION.addPreferences(
-            TextPreference(
+            NonInteractivePreference(
                 "morphe_translate_exclude",
                 titleKey = "morphe_live_chat_translate_exclude_title",
-                summaryKey = "morphe_live_chat_translate_exclude_summary",
+                summaryKey = null,
+                tag = "app.morphe.extension.youtube.settings.preference.TranslateExcludedLanguagesPreference",
+                selectable = true,
             ),
             ListPreference(
                 "morphe_translate_provider",
