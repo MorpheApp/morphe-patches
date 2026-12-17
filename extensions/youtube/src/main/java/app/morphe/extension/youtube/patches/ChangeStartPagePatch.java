@@ -43,6 +43,7 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
         PREMIUM_MEMBER_HUB("FEpremium_member_hub", TRUE),
         PURCHASES("FEpurchases", TRUE),
         SUBSCRIPTIONS("FEsubscriptions", TRUE),
+        YOU("FEaccount", TRUE),
         YOUR_CLIPS("FEclips", TRUE),
         YOUR_VIDEOS("FEmy_videos", TRUE),
 
