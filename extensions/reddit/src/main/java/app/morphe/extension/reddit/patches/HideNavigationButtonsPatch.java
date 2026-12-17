@@ -174,9 +174,34 @@ public final class HideNavigationButtonsPatch {
      * @return The maximum number of navigation bar buttons.
      */
     public static int getMaxVisibleTabs(boolean searchTabInBar) {
-        return GlassNavigationBarPatch.isSearchButtonEnabled() && !searchTabInBar
+        return getMaxVisibleTabs(GlassNavigationBarPatch.isSearchButtonEnabled(), searchTabInBar);
+    }
+
+    static int getMaxVisibleTabs(boolean searchButtonEnabled, boolean searchTabInBar) {
+        return searchButtonEnabled && !searchTabInBar
                 ? MAX_VISIBLE_TABS_WITH_SEARCH_BUTTON
                 : MAX_VISIBLE_TABS;
+    }
+
+    static List<String> capVisibleTabs(List<String> names, int cap) {
+        final int maxVisible = Math.max(1, cap);
+        List<String> result = new ArrayList<>(names);
+        // Auto-scroll is always kept and does not count toward the limit.
+        final int autoScrollIndex = result.indexOf(NavigationShortcuts.AUTO_SCROLL_ID);
+        if (autoScrollIndex >= 0) {
+            result.remove(autoScrollIndex);
+        }
+        if (result.size() > maxVisible) {
+            boolean hasHome = result.contains(TAB_HOME);
+            result = new ArrayList<>(result.subList(0, maxVisible));
+            if (hasHome && !result.contains(TAB_HOME)) {
+                result.set(maxVisible - 1, TAB_HOME);
+            }
+        }
+        if (autoScrollIndex >= 0) {
+            result.add(Math.min(autoScrollIndex, result.size()), NavigationShortcuts.AUTO_SCROLL_ID);
+        }
+        return result;
     }
 
     /**
@@ -594,21 +619,8 @@ public final class HideNavigationButtonsPatch {
 
             // A saved list can have more buttons than the bar holds. Home is always kept.
             // Auto-scroll is always kept and does not count toward the limit.
-            int maxVisible = Math.max(1, getMaxVisibleTabs(visibleNames.contains(TAB_SEARCH)) - unmappedItems.size());
-            final int autoScrollIndex = visibleNames.indexOf(NavigationShortcuts.AUTO_SCROLL_ID);
-            if (autoScrollIndex >= 0) {
-                visibleNames.remove(autoScrollIndex);
-            }
-            if (visibleNames.size() > maxVisible) {
-                boolean hasHome = visibleNames.contains(TAB_HOME);
-                visibleNames = new ArrayList<>(visibleNames.subList(0, maxVisible));
-                if (hasHome && !visibleNames.contains(TAB_HOME)) {
-                    visibleNames.set(maxVisible - 1, TAB_HOME);
-                }
-            }
-            if (autoScrollIndex >= 0) {
-                visibleNames.add(Math.min(autoScrollIndex, visibleNames.size()), NavigationShortcuts.AUTO_SCROLL_ID);
-            }
+            int maxVisible = getMaxVisibleTabs(visibleNames.contains(TAB_SEARCH)) - unmappedItems.size();
+            visibleNames = capVisibleTabs(visibleNames, maxVisible);
 
             List<Object> result = new ArrayList<>(visibleNames.size() + unmappedItems.size());
             for (String name : visibleNames) {

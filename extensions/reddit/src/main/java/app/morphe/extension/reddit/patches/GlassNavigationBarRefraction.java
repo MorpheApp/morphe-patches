@@ -83,9 +83,17 @@ final class GlassNavigationBarRefraction {
     static {
         final float density = getDensity();
         final int refraction = SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_REFRACTION);
-        SHIFT_PX = refraction / 100f * MAX_SHIFT_DP * density;
-        MARGIN_PX = (int) Math.ceil(SHIFT_PX);
+        SHIFT_PX = computeShiftPx(refraction);
+        MARGIN_PX = computeMarginPx(SHIFT_PX);
         BAND_PX = BAND_DP * density;
+    }
+
+    static float computeShiftPx(int refractionPercent) {
+        return refractionPercent / 100f * MAX_SHIFT_DP * getDensity();
+    }
+
+    static int computeMarginPx(float shiftPx) {
+        return (int) Math.ceil(shiftPx);
     }
 
     /**
@@ -93,6 +101,8 @@ final class GlassNavigationBarRefraction {
      */
     static final class Layer {
         private final RenderNode node;
+        private float shiftPx;
+        private int marginPx;
         @Nullable
         private RuntimeShader shader;
         private float sourceLeft;
@@ -104,7 +114,25 @@ final class GlassNavigationBarRefraction {
         private long lastUsed;
 
         private Layer(String name) {
+            this(name, SHIFT_PX, MARGIN_PX);
+        }
+
+        private Layer(String name, float shiftPx, int marginPx) {
             this.node = new RenderNode(name);
+            this.shiftPx = shiftPx;
+            this.marginPx = marginPx;
+        }
+
+        static Layer create(String name, float shiftPx, int marginPx) {
+            return new Layer(name, shiftPx, marginPx);
+        }
+
+        void setShift(float shiftPx, int marginPx) {
+            if (this.shiftPx != shiftPx || this.marginPx != marginPx) {
+                this.shiftPx = shiftPx;
+                this.marginPx = marginPx;
+                this.recorded = false;
+            }
         }
 
         void draw(Canvas canvas, RenderNode source, float sourceLeft, float sourceTop,
@@ -134,7 +162,7 @@ final class GlassNavigationBarRefraction {
                     || this.width != width
                     || this.height != height
                     || this.radius != radius) {
-                final int margin = MARGIN_PX;
+                final int margin = this.marginPx;
                 final int nodeWidth = (int) Math.ceil(width) + 2 * margin;
                 final int nodeHeight = (int) Math.ceil(height) + 2 * margin;
                 node.setPosition(0, 0, nodeWidth, nodeHeight);
@@ -152,7 +180,7 @@ final class GlassNavigationBarRefraction {
                 shader.setFloatUniform("origin", (float) margin, (float) margin);
                 shader.setFloatUniform("size", width, height);
                 shader.setFloatUniform("radius", clampedRadius);
-                shader.setFloatUniform("shift", SHIFT_PX);
+                shader.setFloatUniform("shift", this.shiftPx);
                 shader.setFloatUniform("band", band);
                 node.setRenderEffect(RenderEffect.createRuntimeShaderEffect(shader, "content"));
 
@@ -164,7 +192,7 @@ final class GlassNavigationBarRefraction {
                 this.recorded = true;
             }
 
-            canvas.translate(sourceLeft - MARGIN_PX, sourceTop - MARGIN_PX);
+            canvas.translate(sourceLeft - this.marginPx, sourceTop - this.marginPx);
             canvas.drawRenderNode(node);
         }
 

@@ -13,6 +13,7 @@ import android.preference.Preference;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -111,6 +112,14 @@ public class SeekBarPreference extends Preference {
         setPersistent(false);
     }
 
+    @Nullable
+    protected View onCreateDialogHeader(Context context, int value) {
+        return null;
+    }
+
+    protected void onPendingValueChanged(int value) {
+    }
+
     @Override
     protected void onClick() {
         showDialog();
@@ -146,6 +155,7 @@ public class SeekBarPreference extends Preference {
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 pending[0] = progressToValue(config, progress);
                 updateLabel(currentLabel, pending[0], config);
+                onPendingValueChanged(pending[0]);
             }
 
             @Override public void onStartTrackingTouch(SeekBar bar) {}
@@ -194,6 +204,14 @@ public class SeekBarPreference extends Preference {
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(0, Dim.dp8, 0, Dim.dp8);
+        View header = onCreateDialogHeader(context, pending[0]);
+        if (header != null) {
+            LinearLayout.LayoutParams headerParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            headerParams.bottomMargin = Dim.dp8;
+            content.addView(header, headerParams);
+        }
         content.addView(seekRow,
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -215,6 +233,7 @@ public class SeekBarPreference extends Preference {
                     pending[0] = defaultValue;
                     seekBar.setProgress(valueToProgress(config, defaultValue));
                     updateLabel(currentLabel, defaultValue, config);
+                    onPendingValueChanged(defaultValue);
                 })
                 .keepOpenOnNeutralClick()
                 .show();

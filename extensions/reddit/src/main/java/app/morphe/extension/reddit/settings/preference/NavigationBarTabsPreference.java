@@ -34,6 +34,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import app.morphe.extension.reddit.patches.CustomFeedShortcut;
+import app.morphe.extension.reddit.patches.GlassNavigationBarPreview;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
 import app.morphe.extension.reddit.patches.NavigationShortcuts;
@@ -101,8 +102,12 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         List<String> initialVisible = new ArrayList<>(visibleTabs);
         List<String> initialRemoved = new ArrayList<>(removedTabs);
         final int textColor = ThemeUtils.getDialogTextColor();
+        GlassNavigationBarPreview preview = GlassNavigationBarPreview.isSupported()
+                && context.getResources().getConfiguration().screenHeightDp >= 600
+                ? new GlassNavigationBarPreview(context)
+                : null;
 
-        Editor editor = new Editor(context, textColor);
+        Editor editor = new Editor(context, textColor, preview);
         String initialFavorite = editor.pendingFavorite;
         String initialCustomFeedPath = editor.pendingCustomFeedPath;
         String initialCustomFeedName = editor.pendingCustomFeedName;
@@ -161,6 +166,14 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                 })
                 .build();
 
+        if (preview != null) {
+            LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            previewParams.bottomMargin = Dim.dp12;
+            customDialog.addContent(preview, previewParams);
+        }
+
         TextView messageView = new TextView(context);
         messageView.setText(str(NavigationProfileButtonPatch.isPatchIncluded()
                 ? "morphe_navigation_bar_tabs_dialog_summary_profile"
@@ -192,6 +205,8 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         final TextView removedHeading;
         final LinearLayout removedContainer;
         final List<View> plusButtons = new ArrayList<>();
+        @Nullable
+        final GlassNavigationBarPreview preview;
 
         @Nullable
         View draggingRow;
@@ -204,9 +219,10 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         @Nullable
         String pendingCustomFeedName = CustomFeedShortcut.getChosenName();
 
-        Editor(Context context, int textColor) {
+        Editor(Context context, int textColor, @Nullable GlassNavigationBarPreview preview) {
             this.context = context;
             this.textColor = textColor;
+            this.preview = preview;
 
             content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
@@ -293,6 +309,10 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         }
 
         void updateEditorState() {
+            if (preview != null) {
+                preview.setLabelOverrides(pendingFavorite, pendingCustomFeedName);
+                preview.setTabs(collectTags(visibleContainer));
+            }
             removedHeading.setVisibility(
                     removedContainer.getChildCount() == 0 ? View.GONE : View.VISIBLE);
 
@@ -360,8 +380,13 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                     getEditorTabLabel(tabName),
                     textColor, showHandle ? 0 : Dim.dp8);
             if (NavigationShortcuts.isConfigurable(tabName)) {
-                label.setOnClickListener(v -> promptShortcutConfig(tabName, () ->
-                        label.setText(getEditorTabLabel(tabName))));
+                label.setOnClickListener(v -> promptShortcutConfig(tabName, () -> {
+                    label.setText(getEditorTabLabel(tabName));
+                    if (preview != null) {
+                        preview.setLabelOverrides(pendingFavorite, pendingCustomFeedName);
+                        preview.refresh();
+                    }
+                }));
             }
             row.addView(label, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
 
@@ -470,6 +495,9 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                         if (offset > next.getHeight() / 2f) {
                             container.removeView(next);
                             container.addView(next, index);
+                            if (preview != null) {
+                                preview.setTabs(collectTags(container));
+                            }
                             dragStartY += next.getHeight();
                             offset -= next.getHeight();
                         }
@@ -478,6 +506,9 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                         if (-offset > previous.getHeight() / 2f) {
                             container.removeView(previous);
                             container.addView(previous, index);
+                            if (preview != null) {
+                                preview.setTabs(collectTags(container));
+                            }
                             dragStartY -= previous.getHeight();
                             offset += previous.getHeight();
                         }

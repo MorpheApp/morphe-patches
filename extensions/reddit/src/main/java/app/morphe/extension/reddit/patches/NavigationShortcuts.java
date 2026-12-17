@@ -430,6 +430,43 @@ public final class NavigationShortcuts {
         }
     }
 
+    @Nullable
+    private static Shortcut findShortcut(@Nullable String id) {
+        if (id == null) {
+            return null;
+        }
+        for (Shortcut shortcut : SHORTCUTS) {
+            if (shortcut.id.equals(id)) {
+                return shortcut;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    static String getIconName(String id) {
+        Shortcut shortcut = findShortcut(id);
+        return shortcut == null ? null : shortcut.iconName;
+    }
+
+    @Nullable
+    static String getBarLabel(String id, @Nullable String favorite, @Nullable String customFeedName) {
+        Shortcut shortcut = findShortcut(id);
+        if (shortcut == null) {
+            return null;
+        }
+        if (FAVORITE_ID.equals(id) && favorite != null) {
+            return favorite;
+        }
+        if (CUSTOM_FEED_ID.equals(id) && customFeedName != null) {
+            return customFeedName;
+        }
+        if (shortcut.labelId != 0) {
+            return Utils.getContext().getString(shortcut.labelId);
+        }
+        return null;
+    }
+
     /**
      * @param favoriteSubreddit Subreddit of the Favorite shortcut, or null if none is chosen.
      * @param customFeedName    Name of the Custom feed shortcut feed, or null if none is chosen.

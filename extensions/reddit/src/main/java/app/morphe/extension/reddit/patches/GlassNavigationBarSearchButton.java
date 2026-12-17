@@ -42,6 +42,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStrength;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -74,7 +75,7 @@ final class GlassNavigationBarSearchButton extends View {
     /**
      * Space between the button under the side rail and the bottom of the screen.
      */
-    private static final int RAIL_BOTTOM_MARGIN = Dim.dp16;
+    static final int RAIL_BOTTOM_MARGIN = Dim.dp16;
 
     /**
      * Space around the circle for its shadow, in pixels.
@@ -258,16 +259,47 @@ final class GlassNavigationBarSearchButton extends View {
         return super.dispatchTouchEvent(event);
     }
 
+    @Nullable
+    static Drawable loadIcon(Context context) {
+        if (SEARCH_ICON == 0) {
+            return null;
+        }
+        Drawable drawable = context.getDrawable(SEARCH_ICON);
+        return drawable != null ? drawable.mutate() : null;
+    }
+
+    static void drawButtonShadow(Canvas canvas, float size, GlassStrength strength) {
+        GlassNavigationBarEdge.drawShadow(canvas, 0, 0, size, size, size / 2f, strength);
+    }
+
+    static void drawButtonFace(Canvas canvas, float size, boolean dark,
+                               GlassStrength strength, boolean frosted,
+                               int opacityPercent, int shinePercent, int grainPercent,
+                               Paint circlePaint, @Nullable Drawable icon) {
+        final float radius = size / 2f;
+        circlePaint.setColor((int) (GlassNavigationBarPatch.getGlassColor(
+                dark, opacityPercent, strength, frosted) >>> 32));
+        canvas.drawCircle(radius, radius, radius, circlePaint);
+
+        GlassNavigationBarEdge.drawEdges(canvas, 0, 0, size, size, radius, dark,
+                strength, frosted, shinePercent, grainPercent);
+
+        if (icon != null) {
+            final int iconStart = (int) ((size - ICON_SIZE) / 2f);
+            icon.setBounds(iconStart, iconStart, iconStart + ICON_SIZE, iconStart + ICON_SIZE);
+            icon.setTint(dark ? Color.WHITE : ICON_COLOR_LIGHT);
+            icon.draw(canvas);
+        }
+    }
+
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         try {
             final int size = getWidth() - 2 * SHADOW_MARGIN;
-            final float radius = size / 2f;
             final boolean dark = GlassNavigationBarPatch.isGlassDark();
 
             canvas.translate(SHADOW_MARGIN, SHADOW_MARGIN);
-            GlassNavigationBarEdge.drawShadow(canvas, 0, 0, size, size, radius);
-
+            drawButtonShadow(canvas, size, GlassNavigationBarPatch.STRENGTH);
             if (GlassNavigationBarPatch.FROSTED_ENABLED && getParent() instanceof View parent) {
                 // The page behind the navigation bar fills the parent.
                 getLocationInWindow(location);
@@ -280,16 +312,11 @@ final class GlassNavigationBarSearchButton extends View {
                         GlassNavigationBarPatch.getPageColor()
                 );
             }
-
-            circlePaint.setColor((int) (GlassNavigationBarPatch.getGlassColor(dark) >>> 32));
-            canvas.drawCircle(radius, radius, radius, circlePaint);
-
-            GlassNavigationBarEdge.drawEdges(canvas, 0, 0, size, size, radius, dark);
-
-            final int iconStart = (size - ICON_SIZE) / 2;
-            icon.setBounds(iconStart, iconStart, iconStart + ICON_SIZE, iconStart + ICON_SIZE);
-            icon.setTint(dark ? Color.WHITE : ICON_COLOR_LIGHT);
-            icon.draw(canvas);
+            drawButtonFace(canvas, size, dark,
+                    GlassNavigationBarPatch.STRENGTH, GlassNavigationBarPatch.FROSTED_ENABLED,
+                    GlassNavigationBarPatch.OPACITY_PERCENT,
+                    GlassNavigationBarShine.SHINE_PERCENT, GlassNavigationBarShine.GRAIN_PERCENT,
+                    circlePaint, icon);
         } catch (Exception ex) {
             Logger.printException(() -> "onDraw failure", ex);
         }

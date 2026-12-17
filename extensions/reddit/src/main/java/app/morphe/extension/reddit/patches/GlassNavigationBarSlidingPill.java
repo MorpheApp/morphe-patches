@@ -49,7 +49,8 @@ final class GlassNavigationBarSlidingPill {
         }
     }
 
-    private static final long ANIMATION_DURATION_MS = 320;
+    static final long ANIMATION_DURATION_MS = 320;
+    static final PathInterpolator INTERPOLATOR = new PathInterpolator(0.2f, 0, 0, 1);
 
     /**
      * Width and position of each button in the row, filled by the row while it measures.
@@ -120,7 +121,7 @@ final class GlassNavigationBarSlidingPill {
         if (animator == null) {
             animator = ValueAnimator.ofFloat(0, 1);
             animator.setDuration(ANIMATION_DURATION_MS);
-            animator.setInterpolator(new PathInterpolator(0.2f, 0, 0, 1));
+            animator.setInterpolator(INTERPOLATOR);
             animator.addUpdateListener(animation -> {
                 fraction = animation.getAnimatedFraction();
                 redraw();
