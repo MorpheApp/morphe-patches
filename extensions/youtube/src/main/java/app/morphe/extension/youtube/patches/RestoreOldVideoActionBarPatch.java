@@ -167,7 +167,7 @@ public class RestoreOldVideoActionBarPatch {
      */
     private static final int TITLE_STYLE_FIELD = 22;
     private static final long TITLE_STYLE_MULTIPLE_LINES = 5;
-    private static final int LAYOUT_STYLE_CLASSIC = 4;
+    public static final int LAYOUT_STYLE_CLASSIC = 4;
     private static final int LAYOUT_STYLE_MINIMAL = 6;
     /**
      * Channel name beside the avatar, and the subscribe button at the end of the row, as on tablets.
@@ -373,21 +373,29 @@ public class RestoreOldVideoActionBarPatch {
                 // The action bar of the large screens keeps its layout, but the buttons that the server sends
                 // without an icon name, such as the like and dislike buttons, get the icon of the button.
                 VideoActionBarModel actionBarModel = componentType.getModel().getVideoActionBarModel();
-                VideoActionBarData data = actionBarModel.getVideoActionBarData();
+                final boolean inHolder = actionBarModel.getVideoActionBarDataHolder().hasVideoActionBarData();
+                VideoActionBarData data = inHolder
+                        ? actionBarModel.getVideoActionBarDataHolder().getVideoActionBarData()
+                        : actionBarModel.getVideoActionBarData();
                 VideoActionBarViewModel actionBar = VideoActionBarViewModel.newBuilder()
                         .addAllActions(data.getActionsList())
                         .build();
                 VideoActionBarViewModel newActionBar = withButtonIcons(actionBar);
-                return newActionBar == actionBar
-                        ? bytes
-                        : element.toBuilder()
+                if (newActionBar == actionBar) {
+                    return bytes;
+                }
+                VideoActionBarData newData = data.toBuilder()
+                        .clearActions()
+                        .addAllActions(newActionBar.getActionsList())
+                        .build();
+                return element.toBuilder()
                         .setType(element.getType().toBuilder()
                                 .setComponentType(componentType.toBuilder()
                                         .setModel(componentType.getModel().toBuilder()
-                                                .setVideoActionBarModel(actionBarModel.toBuilder()
-                                                        .setVideoActionBarData(data.toBuilder()
-                                                                .clearActions()
-                                                                .addAllActions(newActionBar.getActionsList()))))))
+                                                .setVideoActionBarModel(inHolder
+                                                        ? actionBarModel.toBuilder().setVideoActionBarDataHolder(
+                                                        actionBarModel.getVideoActionBarDataHolder().toBuilder().setVideoActionBarData(newData))
+                                                        : actionBarModel.toBuilder().setVideoActionBarData(newData)))))
                         .build().toByteArray();
             }
 

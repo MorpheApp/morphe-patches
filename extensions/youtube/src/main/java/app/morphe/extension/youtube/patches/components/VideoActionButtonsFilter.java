@@ -32,11 +32,13 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Component
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarData;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItem;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItemContent;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarOverflow;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
+import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -142,6 +144,10 @@ public final class VideoActionButtonsFilter extends Filter {
     private static final String COMPACT_CHANNEL_BAR_PREFIX = "compact_channel_bar.e";
     private static final String COMPACTIFY_VIDEO_ACTION_BAR_PREFIX = "compactify_video_action_bar.e";
     private static final String ELEMENT_BUTTON_ID = "id.elements.button";
+    /**
+     * Type of the item of the Stop ads button.
+     */
+    private static final int ITEM_TYPE_STOP_ADS = 2;
     /**
      * State of a button that does nothing when tapped, such as the Comments button of a video
      * that cannot have comments, which shows the number of comments.
@@ -296,14 +302,25 @@ public final class VideoActionButtonsFilter extends Filter {
 
             if (model.hasVideoActionBarModel()) {
                 VideoActionBarModel actionBarModel = model.getVideoActionBarModel();
-                newModel.setVideoActionBarModel(actionBarModel.toBuilder()
-                        .setVideoActionBarData(actionBarModel.getVideoActionBarData().toBuilder()
-                                .clearActions()
-                                .addAllActions(getShownActions(actionBarModel.getVideoActionBarData().getActionsList()))));
+                VideoActionBarModel.Builder newActionBarModel = actionBarModel.toBuilder();
+                if (actionBarModel.hasVideoActionBarData()) {
+                    newActionBarModel.setVideoActionBarData(withShownActions(actionBarModel.getVideoActionBarData()));
+                }
+                if (actionBarModel.getVideoActionBarDataHolder().hasVideoActionBarData()) {
+                    newActionBarModel.setVideoActionBarDataHolder(actionBarModel.getVideoActionBarDataHolder().toBuilder()
+                            .setVideoActionBarData(withShownActions(actionBarModel.getVideoActionBarDataHolder().getVideoActionBarData())));
+                }
+                newModel.setVideoActionBarModel(newActionBarModel);
             } else if (model.getLockupModel().getViewModel().hasVideoActionBarViewModel()) {
                 LockupModel lockupModel = model.getLockupModel();
                 VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
                 List<VideoActionBarItem> shownActions = getShownActions(actionBar.getActionsList());
+                if (actionBar.getLayoutStyle() == RestoreOldVideoActionBarPatch.LAYOUT_STYLE_CLASSIC) {
+                    // The classic layout has no More menu, the only one that draws the Stop ads item,
+                    // and gives the item no width, which leaves a gap between the buttons,
+                    // or a row with no button in the layout with two rows.
+                    shownActions.removeIf(action -> action.getItemType() == ITEM_TYPE_STOP_ADS);
+                }
                 VideoActionBarViewModel.Builder newActionBar = actionBar.toBuilder()
                         .clearActions()
                         .addAllActions(shownActions);
@@ -343,6 +360,13 @@ public final class VideoActionButtonsFilter extends Filter {
             Logger.printException(() -> "hasOnlyHiddenActions failure", ex);
         }
         return false;
+    }
+
+    private static VideoActionBarData withShownActions(VideoActionBarData data) {
+        return data.toBuilder()
+                .clearActions()
+                .addAllActions(getShownActions(data.getActionsList()))
+                .build();
     }
 
     private static List<VideoActionBarItem> getShownActions(List<VideoActionBarItem> actions) {

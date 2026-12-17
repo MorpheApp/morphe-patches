@@ -343,6 +343,12 @@ message ChannelBarHeaderViewModel {
 
 message VideoActionBarModel {
     VideoActionBarData videoActionBarData = 17;
+    // Where the server now sends the items, instead of the field above.
+    VideoActionBarDataHolder videoActionBarDataHolder = 18;
+}
+
+message VideoActionBarDataHolder {
+    VideoActionBarData videoActionBarData = 37057;
 }
 
 message VideoActionBarData {
@@ -372,6 +378,8 @@ message VideoActionBarSize {
 
 message VideoActionBarItem {
     VideoActionBarItemContent content = 10;
+    // 2: the Stop ads button, which only the More menu draws.
+    int32 itemType = 13;
 }
 
 // Only the fields that the layouts place differently are declared.
