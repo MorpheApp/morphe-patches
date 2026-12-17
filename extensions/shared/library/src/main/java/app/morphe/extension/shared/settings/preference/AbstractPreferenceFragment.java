@@ -543,10 +543,18 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
      * @return App name, kind and date, suggested as the name of an exported file.
      */
     public static String exportFileName(String kind) {
+        return exportFileName(kind, null);
+    }
+
+    private static String exportFileName(String kind, @Nullable String versionInfo) {
         String appName = Utils.getApplicationName().replaceAll("\\s+", "_");
         String date = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
 
-        return appName + "_" + kind + "_" + date + ".txt";
+        String fileName = appName + "_" + kind + "_" + date;
+        if (versionInfo != null) {
+            fileName += versionInfo;
+        }
+        return fileName + ".txt";
     }
 
     public void exportActivity() {
@@ -556,7 +564,8 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     }
 
     private void exportSettingsText(String textToExport) {
-        exportTextActivity(exportFileName("Settings"), textToExport, success -> showLocalizedToast(
+        String versionInfo = "(" + Utils.getAppVersionName() + " - " + Utils.getPatchesReleaseVersion() + ")";
+        exportTextActivity(exportFileName("Settings", versionInfo), textToExport, success -> showLocalizedToast(
                 success ? "morphe_settings_export_file_success" : "morphe_settings_export_file_failed",
                 success ? "Settings exported successfully" : "Failed to export settings"));
     }
