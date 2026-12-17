@@ -144,7 +144,7 @@ val navigationBarPatch = patch(
             )
         )
 
-        PreferenceScreen.MINIPLAYER.addPreferences(
+        PreferenceScreen.MINIPLAYER_GLASS.addPreferences(
             SwitchPreference("morphe_music_miniplayer_glass", summary = true),
             SwitchPreference("morphe_music_miniplayer_glass_merge_navigation_bar", summary = true),
             // Corner radius, artwork padding, rim brightness and opacity, with a preview.

@@ -351,6 +351,11 @@ object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morph
         parent = PLAYER
     )
 
+    val MINIPLAYER_GLASS = MINIPLAYER.Category(
+        key = "morphe_music_miniplayer_glass_category",
+        titleKey = "morphe_glass_category_title"
+    )
+
     val PLAYER_BUTTONS = PLAYER.Category(
         key = "morphe_music_player_buttons_category",
         titleKey = "morphe_buttons_category_title"
