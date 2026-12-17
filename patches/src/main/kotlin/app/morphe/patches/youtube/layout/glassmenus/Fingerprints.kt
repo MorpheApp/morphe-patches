@@ -12,6 +12,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
 
 /**
  * onCreateView of the sheet to save a video to a playlist, a dialog of its own.
@@ -20,6 +21,24 @@ internal object AddToPlaylistCreateViewFingerprint : Fingerprint(
     returnType = "Landroid/view/View;",
     filters = listOf(
         resourceLiteral(ResourceType.LAYOUT, "playlist_add_to_fragment"),
+    )
+)
+
+/**
+ * Creates the view of the account switcher, the dialog of the account button at the top of the You tab.
+ */
+internal object AccountSwitcherCreateViewFingerprint : Fingerprint(
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Landroid/content/Context;"),
+    filters = listOf(
+        resourceLiteral(
+            ResourceType.LAYOUT,
+            if (is_21_05_or_greater) "fusion_account_selector_layout_old" else "fusion_account_selector_layout"
+        ),
+        methodCall(
+            smali = "Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;",
+            location = MatchAfterWithin(2)
+        ),
     )
 )
 

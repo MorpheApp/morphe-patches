@@ -153,6 +153,12 @@ public final class GlassMenusPatch {
     private static final Set<View> glassViews = Collections.newSetFromMap(new WeakHashMap<>());
 
     /**
+     * Views of the account switcher, which cover the window background of their dialog. That window background
+     * keeps the color of the default dialog theme, also in the dark theme.
+     */
+    private static final Set<View> accountSwitcherViews = Collections.newSetFromMap(new WeakHashMap<>());
+
+    /**
      * How often the fills of Litho are checked while a menu is shown.
      */
     private static final long LITHO_SCAN_INTERVAL_MS = 150;
@@ -319,6 +325,20 @@ public final class GlassMenusPatch {
     }
 
     /**
+     * Injection point (YouTube only): the view of the account switcher, the dialog of the account button at the top
+     * of the You tab. Its dialog is styled when it is shown.
+     */
+    public static void onAccountSwitcherView(@Nullable View view) {
+        if (view == null || !isEnabled()) return;
+
+        try {
+            accountSwitcherViews.add(view);
+        } catch (Throwable ex) {
+            Logger.printException(() -> "onAccountSwitcherView failure", ex);
+        }
+    }
+
+    /**
      * Injection point: a dialog of a dialog fragment of the app was shown.
      * <p>
      * Some menus, such as the video quality and the download quality, are a dialog whose window is a panel at the
@@ -366,15 +386,27 @@ public final class GlassMenusPatch {
             if (window.getAttributes().height != WindowManager.LayoutParams.WRAP_CONTENT) return;
 
             View content = decor.findViewById(android.R.id.content);
-            Drawable background = decor.getBackground();
-            if (content == null || background == null || glassViews.contains(content)) return;
+            if (content == null || glassViews.contains(content)) return;
+            // The panel of the account switcher is its view, not the window background.
+            View panel = content instanceof ViewGroup group && group.getChildCount() > 0 ? group.getChildAt(0) : null;
+            final boolean accountSwitcher = panel != null && accountSwitcherViews.contains(panel);
+            Drawable background = accountSwitcher ? panel.getBackground() : decor.getBackground();
+            if (background == null) return;
             final int color = SolidColors.colorOf(background);
-            if (!(anyColor ? isOpaque(color) : isMenuColor(decor.getContext(), color))) return;
+            if (!(anyColor || accountSwitcher ? isOpaque(color) : isMenuColor(decor.getContext(), color))) return;
 
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
             window.setDimAmount(dimAmount());
-            // The panel keeps the shape of the window background.
+            // The panel keeps the shape of its background.
             GlassSurface.apply(content, CORNERS_AUTO, false, background, anyColor);
+            if (accountSwitcher) {
+                // The theme of the dialog also gives a translucent background to the views of the window around
+                // the content, which shows outside the round corners of the glass.
+                for (ViewParent parent = content.getParent(); parent instanceof View frame && frame != decor;
+                     parent = frame.getParent()) {
+                    frame.setBackground(null);
+                }
+            }
         } catch (Throwable ex) {
             Logger.printException(() -> "styleWindowPanel failure", ex);
         }
