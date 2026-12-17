@@ -29,13 +29,9 @@ import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
-import java.lang.ref.WeakReference;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
-import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -213,6 +209,18 @@ public final class MiniplayerPatch {
     private static final boolean HIDE_OVERLAY_BUTTONS_ENABLED =
             Settings.MINIPLAYER_HIDE_OVERLAY_BUTTONS.get()
                     && Settings.MINIPLAYER_HIDE_OVERLAY_BUTTONS.isAvailable();
+
+    /**
+     * 21.29+ has no modern 3 of its own, and shows modern 4 for it.
+     */
+    private static final boolean RESTORE_MODERN_3_CONTROLS =
+            VersionCheckPatch.IS_21_29_OR_GREATER && CURRENT_TYPE == MODERN_3;
+
+    /**
+     * The modern 3 of older versions keeps its buttons, and shows them only after a tap.
+     */
+    private static final boolean HIDE_ACTION_BUTTON = HIDE_OVERLAY_BUTTONS_ENABLED
+            && (CURRENT_TYPE == MODERN_4 || RESTORE_MODERN_3_CONTROLS);
 
     private static final boolean MINIPLAYER_ROUNDED_CORNERS_ENABLED =
             CURRENT_TYPE.isModern() && !Settings.MINIPLAYER_DISABLE_ROUNDED_CORNERS.get()
@@ -944,141 +952,13 @@ public final class MiniplayerPatch {
             RestoredMiniplayerControls.bind(view);
         }
 
-        if (CURRENT_TYPE == MODERN_4) {
-            Utils.hideViewByRemovingFromParentUnderCondition(HIDE_OVERLAY_BUTTONS_ENABLED, view);
-        } else {
-            restoreModern3Button(view);
-        }
-    }
-
-    /**
-     * Modern type 3 buttons that are already put back before each draw.
-     */
-    private static final Set<View> watchedModern3Buttons =
-            Collections.newSetFromMap(new WeakHashMap<>());
-
-    /**
-     * Modern type 3 still builds these controls, but newer experiment defaults leave them gone.
-     * Keep the type's rewind, play/pause and fast-forward controls drawable.
-     */
-    public static void restoreModern3Button(View view) {
-        if (CURRENT_TYPE != MODERN_3) {
-            return;
-        }
-
-        try {
-            showModern3Button(view);
-            if (watchedModern3Buttons.add(view)) {
-                view.getViewTreeObserver().addOnPreDrawListener(() -> {
-                    showModern3Button(view);
-                    return true;
-                });
-                Logger.printDebug(() -> "Miniplayer modern 3 control restored: id=0x"
-                        + Integer.toHexString(view.getId()));
+        Utils.hideViewByRemovingFromParentUnderCondition(HIDE_ACTION_BUTTON, view);
+        if (RESTORE_MODERN_3_CONTROLS && !HIDE_ACTION_BUTTON) {
+            try {
+                Modern3MiniplayerControls.bind(view);
+            } catch (Exception ex) {
+                Logger.printException(() -> "hideMiniplayerActionButton failure", ex);
             }
-        } catch (Exception ex) {
-            Logger.printException(() -> "restoreModern3Button failure", ex);
-        }
-    }
-
-    private static void showModern3Button(View view) {
-        if (view.getVisibility() != View.VISIBLE) {
-            view.setVisibility(View.VISIBLE);
-        }
-        if (view.getAlpha() != 1.0f) {
-            view.setAlpha(1.0f);
-        }
-        if (VersionCheckPatch.IS_21_29_OR_GREATER) {
-            placeInModern3Row(view);
-        }
-    }
-
-    private static WeakReference<View> modern3PlayButton = new WeakReference<>(null);
-
-    /**
-     * The play button is still styled by the app, with a white icon on a dark translucent circle.
-     * Rewind and forward are left with a black icon and no background, which vanishes on the
-     * video, so they are given a copy of the play button's circle, its padding, and a white icon.
-     */
-    private static void styleLikeModern3PlayButton(View view) {
-        if (view instanceof ImageView imageView) {
-            ColorStateList white = ColorStateList.valueOf(0xFFFFFFFF);
-            if (!white.equals(imageView.getImageTintList())) {
-                imageView.setImageTintList(white);
-            }
-        }
-
-        if (view.getTag(MODERN_3_STYLED_TAG) != null) {
-            return;
-        }
-        View play = modern3PlayButton.get();
-        if (play == null) {
-            return;
-        }
-        Drawable background = play.getBackground();
-        Drawable.ConstantState state = background == null ? null : background.getConstantState();
-        if (state == null) {
-            return;
-        }
-
-        view.setBackground(state.newDrawable(view.getResources()).mutate());
-        view.setPadding(play.getPaddingLeft(), play.getPaddingTop(),
-                play.getPaddingRight(), play.getPaddingBottom());
-        view.setTag(MODERN_3_STYLED_TAG, Boolean.TRUE);
-    }
-
-    /** Any id the app does not use for a tag of its own on these buttons. */
-    private static final int MODERN_3_STYLED_TAG = 0x7e3d0001;
-
-    /** Space between the rewind, play and forward buttons. */
-    private static final int MODERN_3_ROW_GAP_DP = 12;
-
-    /** Space between the row and the bottom edge of the miniplayer. */
-    private static final int MODERN_3_ROW_BOTTOM_MARGIN_DP = 6;
-
-    /**
-     * 21.29+ still builds the modern 3 buttons, but the code that laid them out went with the
-     * type, so all of them end up in the top left corner. They are moved into a row along the
-     * bottom middle instead. A translation is used rather than new layout parameters because it
-     * leaves the app's own layout alone, and touches follow it all the same.
-     */
-    private static void placeInModern3Row(View view) {
-        if (!(view.getParent() instanceof View parent)) {
-            return;
-        }
-        final int width = view.getWidth();
-        final int height = view.getHeight();
-        if (width == 0 || height == 0 || parent.getWidth() == 0) {
-            return;
-        }
-
-        final int slot;
-        final int id = view.getId();
-        if (id == ResourceUtils.getIdIdentifier("modern_miniplayer_rewind_button")) {
-            slot = -1;
-            styleLikeModern3PlayButton(view);
-        } else if (id == ResourceUtils.getIdIdentifier("modern_miniplayer_forward_button")) {
-            slot = 1;
-            styleLikeModern3PlayButton(view);
-        } else if (id == ResourceUtils.getIdIdentifier("modern_miniplayer_overlay_action_button")) {
-            slot = 0;
-            modern3PlayButton = new WeakReference<>(view);
-        } else {
-            return;
-        }
-
-        final float density = view.getResources().getDisplayMetrics().density;
-        final float gap = MODERN_3_ROW_GAP_DP * density;
-        final float left = (parent.getWidth() - width) / 2f + slot * (width + gap);
-        final float top = parent.getHeight() - height - MODERN_3_ROW_BOTTOM_MARGIN_DP * density;
-
-        final float translationX = left - view.getLeft();
-        final float translationY = top - view.getTop();
-        if (view.getTranslationX() != translationX) {
-            view.setTranslationX(translationX);
-        }
-        if (view.getTranslationY() != translationY) {
-            view.setTranslationY(translationY);
         }
     }
 
@@ -1095,7 +975,7 @@ public final class MiniplayerPatch {
     }
 
     private static boolean showRestoredMiniplayerActionButton() {
-        return !MINIMAL_BAR_SELECTED && !(CURRENT_TYPE == MODERN_4 && HIDE_OVERLAY_BUTTONS_ENABLED)
+        return !MINIMAL_BAR_SELECTED && !HIDE_ACTION_BUTTON
                 && PlaybackSessionPatch.isPatchIncluded() && Settings.MINIPLAYER_RESTORE_SESSION.get();
     }
 

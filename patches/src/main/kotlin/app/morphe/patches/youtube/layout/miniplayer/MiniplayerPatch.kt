@@ -108,7 +108,7 @@ val miniplayerPatch = patch(
             if (!is_21_29_or_greater) {
                 preferences += ListPreference("morphe_miniplayer_type")
             } else {
-                // Only modern 4 is left, plus the minimal bar rebuilt on top of it.
+                // Only modern 4 is left, plus the minimal bar and modern 3 rebuilt on top of it.
                 preferences += ListPreference(
                     key = "morphe_miniplayer_type",
                     entriesKey = "morphe_miniplayer_type_21_29_entries",
@@ -146,9 +146,7 @@ val miniplayerPatch = patch(
         preferences += SwitchPreference("morphe_miniplayer_snap_to_sides", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_disable_auto_move_on_scroll", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_disable_horizontal_drag", summary = true)
-        if (!is_21_29_or_greater) {
-            preferences += SwitchPreference("morphe_miniplayer_hide_overlay_buttons")
-        }
+        preferences += SwitchPreference("morphe_miniplayer_hide_overlay_buttons")
         if (!is_21_32_or_greater) {
             preferences += TextPreference("morphe_miniplayer_width_dip", inputType = InputType.NUMBER)
         }
@@ -721,8 +719,6 @@ val miniplayerPatch = patch(
             MiniplayerModernExpandButtonFingerprint to "hideMiniplayerExpandClose",
             MiniplayerModernCloseButtonFingerprint to "hideMiniplayerExpandClose",
             MiniplayerModernActionButtonFingerprint to "hideMiniplayerActionButton",
-            MiniplayerModernRewindButtonFingerprint to "restoreModern3Button",
-            MiniplayerModernForwardButtonFingerprint to "restoreModern3Button",
         )
         if (!is_21_29_or_greater) {
             fingerprints += MiniplayerModernOverlayViewFingerprint to "adjustMiniplayerOpacity"
