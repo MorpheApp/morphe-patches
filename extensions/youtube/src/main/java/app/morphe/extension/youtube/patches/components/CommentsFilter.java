@@ -325,6 +325,10 @@ public class CommentsFilter extends Filter {
             if (!VersionCheckPatch.IS_20_31_OR_GREATER) {
                 return false;
             }
+            // A comment has no composer buttons, and its buffer is large and laid out again while the comments scroll.
+            if (Utils.contains(path, COMMENT_PATH)) {
+                return false;
+            }
             return commentComposerButtonsGroupList.check(buffer).isFiltered();
         }
 
