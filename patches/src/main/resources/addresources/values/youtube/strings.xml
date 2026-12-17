@@ -216,7 +216,6 @@ Export folder: %s"</string>
 
     <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
     <string name="morphe_disable_haptic_feedback_title">Haptic feedback</string>
-    <string name="morphe_disable_haptic_feedback_summary">Choose which interactions trigger device vibration</string>
     <string name="morphe_disable_haptic_feedback_chapters_title">Disable chapters haptics</string>
     <string name="morphe_disable_haptic_feedback_precise_seeking_title">Disable precise seeking haptics</string>
     <string name="morphe_disable_haptic_feedback_seek_undo_title">Disable seek undo haptics</string>
@@ -1177,6 +1176,7 @@ Each response then holds more data, so titles and thumbnails may load slower."</
     <string name="morphe_dearrow_titles_title">DeArrow titles</string>
     <string name="morphe_dearrow_titles_ai_hint">Replace clickbait video titles with accurate crowdsourced ones</string>
     <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+    <string name="morphe_dearrow_titles_where_title">Where to replace titles</string>
     <string name="morphe_dearrow_titles_home_title">Home tab</string>
     <string name="morphe_dearrow_titles_icon_title">Show DeArrow icon</string>
     <string name="morphe_dearrow_titles_icon_summary">Shows the DeArrow icon on the titles of videos with a crowdsourced title or thumbnail, or a still capture thumbnail. Tap the icon to show the original title and thumbnail</string>
@@ -1381,7 +1381,6 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_channel_watermark_title">Hide channel watermark</string>
     <string name="morphe_hide_chapters_button_title">Hide Chapters button</string>
     <string name="morphe_hide_community_posts_title">Hide community posts</string>
-    <string name="morphe_hide_community_posts_screen_summary">Choose where to hide community posts</string>
     <string name="morphe_hide_compact_banner_title">Hide compact banners</string>
     <string name="morphe_hide_compact_banner_summary">Hides compact banners and spacing between some components</string>
     <string name="morphe_hide_crowdfunding_box_title">Hide crowdfunding box</string>
@@ -1600,7 +1599,6 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_video_details_section_title">Hide \'Video details\' section</string>
 
     <string name="morphe_hide_filter_bar_screen_title">Filter bar</string>
-    <string name="morphe_hide_filter_bar_screen_summary">Choose where to hide the scrolling filter bar</string>
     <string name="morphe_hide_filter_bar_in_comments_title">Hide in comments</string>
     <string name="morphe_hide_filter_bar_in_feed_title">Hide in feeds</string>
     <string name="morphe_hide_filter_bar_in_feed_ai_hint">The row of topic chips at the top of Home, such as All, Music and Gaming</string>
@@ -2002,7 +2000,6 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
     <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Disable landscape swipe-down gesture</string>
     <string name="morphe_disable_fullscreen_gestures_title">Fullscreen gestures</string>
-    <string name="morphe_disable_fullscreen_gestures_summary">Player gestures in fullscreen mode</string>
     <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Disable portrait swipe-up gesture</string>
     <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Swiping up in fullscreen opens a list of other videos</string>
     <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Disable portrait swipe-down gesture</string>
@@ -2894,6 +2891,7 @@ Tap here to open OpenRouter.ai"</string>
     <string name="morphe_clear_all">Clear all</string>
     <string name="morphe_haptic_feedback_title">Enable haptic feedback</string>
     <string name="morphe_hide_dislike_button_title">Hide Dislike button</string>
+    <string name="morphe_hide_where_title">Where to hide</string>
     <string name="morphe_hide_in_channel_page_title">Hide in channel page</string>
     <string name="morphe_hide_in_search_results_title">Hide in search results</string>
     <string name="morphe_hide_in_watch_history_title">Hide in watch history</string>

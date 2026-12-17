@@ -46,6 +46,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.shared.misc.spans.addSpanFilter
 import app.morphe.patches.shared.misc.spans.inclusiveSpanPatch
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
@@ -336,9 +337,8 @@ val hideLayoutComponentsPatch = patch(
                         selectable = true
                     ),
                     SwitchPreference("morphe_unwatched_videos_button", summary = true),
-                    PreferenceCategory(
+                    switchesDialogPreference(
                         key = "morphe_unwatched_videos_screens",
-                        sorting = Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_unwatched_videos_home"),
                             SwitchPreference("morphe_unwatched_videos_subscriptions"),
@@ -362,11 +362,17 @@ val hideLayoutComponentsPatch = patch(
                 key = "morphe_hide_keyword_content_screen",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference("morphe_hide_keyword_content_home"),
-                    SwitchPreference("morphe_hide_keyword_content_subscriptions"),
-                    SwitchPreference("morphe_hide_keyword_content_search"),
-                    SwitchPreference("morphe_hide_keyword_content_comments"),
-                    SwitchPreference("morphe_hide_keyword_content_posts"),
+                    switchesDialogPreference(
+                        key = "morphe_hide_keyword_content_where",
+                        titleKey = "morphe_hide_where_title",
+                        preferences = setOf(
+                            SwitchPreference("morphe_hide_keyword_content_home"),
+                            SwitchPreference("morphe_hide_keyword_content_subscriptions"),
+                            SwitchPreference("morphe_hide_keyword_content_search"),
+                            SwitchPreference("morphe_hide_keyword_content_comments"),
+                            SwitchPreference("morphe_hide_keyword_content_posts"),
+                        )
+                    ),
                     TextPreference("morphe_hide_keyword_content_phrases", inputType = InputType.TEXT_MULTI_LINE),
                     PreferenceCategory(
                         key = "morphe_hide_keyword_content_stats_category",
@@ -395,9 +401,15 @@ val hideLayoutComponentsPatch = patch(
                 key = "morphe_hide_videos_by_views_screen",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference("morphe_hide_videos_by_views_home"),
-                    SwitchPreference("morphe_hide_videos_by_views_search"),
-                    SwitchPreference("morphe_hide_videos_by_views_subscriptions"),
+                    switchesDialogPreference(
+                        key = "morphe_hide_videos_by_views_where",
+                        titleKey = "morphe_hide_where_title",
+                        preferences = setOf(
+                            SwitchPreference("morphe_hide_videos_by_views_home"),
+                            SwitchPreference("morphe_hide_videos_by_views_search"),
+                            SwitchPreference("morphe_hide_videos_by_views_subscriptions"),
+                        )
+                    ),
                     TextPreference("morphe_hide_videos_by_views_minimum", inputType = InputType.NUMBER),
                     TextPreference("morphe_hide_videos_by_views_maximum", inputType = InputType.NUMBER),
                     screenInfoPreferenceCategory(
@@ -416,9 +428,15 @@ val hideLayoutComponentsPatch = patch(
                 key = "morphe_hide_videos_by_duration_screen",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference("morphe_hide_videos_by_duration_home"),
-                    SwitchPreference("morphe_hide_videos_by_duration_search"),
-                    SwitchPreference("morphe_hide_videos_by_duration_subscriptions"),
+                    switchesDialogPreference(
+                        key = "morphe_hide_videos_by_duration_where",
+                        titleKey = "morphe_hide_where_title",
+                        preferences = setOf(
+                            SwitchPreference("morphe_hide_videos_by_duration_home"),
+                            SwitchPreference("morphe_hide_videos_by_duration_search"),
+                            SwitchPreference("morphe_hide_videos_by_duration_subscriptions"),
+                        )
+                    ),
                     TextPreference("morphe_hide_videos_by_duration_minimum", inputType = InputType.NUMBER),
                     TextPreference("morphe_hide_videos_by_duration_maximum", inputType = InputType.NUMBER),
                     screenInfoPreferenceCategory(
@@ -433,7 +451,7 @@ val hideLayoutComponentsPatch = patch(
                     )
                 )
             ),
-            PreferenceScreenPreference(
+            switchesDialogPreference(
                 key = "morphe_hide_filter_bar_screen",
                 preferences = setOf(
                     SwitchPreference("morphe_hide_filter_bar_in_channel_page", titleKey = "morphe_hide_in_channel_page_title"),
@@ -540,7 +558,7 @@ val hideLayoutComponentsPatch = patch(
         )
 
         PreferenceScreen.FEED_POSTS.addPreferences(
-            PreferenceScreenPreference(
+            switchesDialogPreference(
                 key = "morphe_hide_community_posts_screen",
                 titleKey = "morphe_hide_community_posts_title",
                 preferences = setOf(

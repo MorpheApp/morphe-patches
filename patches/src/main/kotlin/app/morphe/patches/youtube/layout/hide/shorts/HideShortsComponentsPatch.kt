@@ -32,6 +32,7 @@ import app.morphe.patches.shared.misc.fix.proto.parseProtoWithRegistry
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.layout.shortsactionbuttons.shortsActionButtonsLayoutPatch
@@ -156,7 +157,8 @@ private val hideShortsComponentsResourcePatch = patch {
             )
 
         PreferenceScreen.SHORTS.addPreferences(
-            PreferenceCategory(
+            switchesDialogPreference(
+                key = "morphe_hide_shorts_where",
                 titleKey = "morphe_hide_shorts_category_title",
                 preferences = setOf(
                     SwitchPreference("morphe_hide_shorts_channel", titleKey = "morphe_hide_in_channel_page_title"),

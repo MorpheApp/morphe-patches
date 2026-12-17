@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/2712
+ * https://github.com/MorpheApp/morphe-patches/pull/6591
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -29,6 +30,7 @@ import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.AbsListView;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
@@ -52,6 +54,7 @@ import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
+import app.morphe.extension.shared.settings.preference.SwitchesDialogPreference;
 import app.morphe.extension.shared.settings.preference.URLLinkPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ColorDot;
@@ -364,7 +367,11 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         if (targetScreen == null) return;
         if (!(item instanceof BaseSearchResultItem.PreferenceSearchItem prefItem)) return;
 
-        Preference targetPreference = prefItem.preference;
+        // A switch of a dialog is not in the list, so its row is the target.
+        final Preference targetPreference =
+                prefItem.preference.getParent() instanceof SwitchesDialogPreference switchesDialog
+                        ? switchesDialog
+                        : prefItem.preference;
 
         PreferenceScreen subPage = searchViewController.getSubPage();
         if (targetScreen == fragment.getPreferenceScreenForSearch() || targetScreen == subPage) {
@@ -372,9 +379,11 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         }
 
         // The view of the fragment is not shown while searching on a sub-page.
-        View postView = subPage != null
-                ? subPage.getDialog().getWindow().getDecorView()
-                : fragment.getView();
+        Window subPageWindow = subPage != null && subPage.getDialog() != null
+                ? subPage.getDialog().getWindow()
+                : null;
+        View postView = subPageWindow != null ? subPageWindow.getDecorView() : fragment.getView();
+        if (postView == null) return;
         postView.post(() -> {
             ListView listView = targetScreen == fragment.getPreferenceScreenForSearch()
                     ? getPreferenceListView()
