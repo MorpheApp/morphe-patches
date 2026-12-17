@@ -39,7 +39,11 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactCh
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.DislikeButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementContainer;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementLayoutLength;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementProperties;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementType;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.EnvironmentSubscriptionConfig;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeStatusEntityKey;
@@ -179,6 +183,15 @@ public class RestoreOldVideoActionBarPatch {
     private static final ElementTemplate CHANNEL_BAR_TEMPLATE = new ElementTemplate(
             "compact_channel_bar.e", "compact_channel_bar.e-js", 391108665, 6, 5);
     private static final int CHANNEL_BAR_ENVIRONMENT_FIELD = 4;
+    /**
+     * Unit of a length of the layout properties of an element.
+     */
+    private static final int LENGTH_UNIT_DP = 1;
+    /**
+     * Padding that the video action bar template gives the list of the buttons on phones,
+     * with the classic layout style. Tablets always use the default layout.
+     */
+    private static final int TWO_ROWS_BUTTONS_PADDING_DP = 10;
     /**
      * Folder of the templates that the app ships in the APK. A file is named as the uri of
      * its template, with an underscore instead of the bar before the hash.
@@ -682,6 +695,7 @@ public class RestoreOldVideoActionBarPatch {
                 }
 
                 VideoActionBarViewModel.Builder buttons = actionBar.toBuilder().clearActions();
+                // The hidden buttons are removed when the element is loaded.
                 for (int i = 1, count = actionBar.getActionsCount(); i < count; i++) {
                     VideoActionBarItem action = actionBar.getActions(i);
                     VideoActionBarItemContent content = action.getContent();
@@ -694,8 +708,26 @@ public class RestoreOldVideoActionBarPatch {
 
                 // The buttons start where the avatar of the row above starts.
                 buttons.setLayoutConfig(actionBar.getLayoutConfig().toBuilder().clearEnableMarginStartAdjustment());
-                newRenderer.addTertiaryContents(elementRow(row,
-                        withActionBar(element, componentType, lockupModel, buttons.build())));
+                // The template starts the buttons after the padding that the layout with the channel has,
+                // so that the avatar is not at the edge of the screen. The app ignores the layout properties
+                // of the element of the row, so the template is put in a container, and moved back by the padding
+                // that the template gives the list of the buttons on phones with the classic layout style.
+                ElementProperties properties = element.getProperties();
+                Element buttonsElement = withActionBar(element, componentType, lockupModel, buttons.build()).toBuilder()
+                        .setProperties(properties.toBuilder()
+                                .clearIdentifierProperties()
+                                .setLayoutProperties(properties.getLayoutProperties().toBuilder()
+                                        .setMargin(properties.getLayoutProperties().getMargin().toBuilder()
+                                                .setStart(ElementLayoutLength.newBuilder()
+                                                        .setValue(-TWO_ROWS_BUTTONS_PADDING_DP)
+                                                        .setUnit(LENGTH_UNIT_DP)))))
+                        .build();
+                newRenderer.addTertiaryContents(elementRow(row, Element.newBuilder()
+                        .setType(ElementType.newBuilder().setContainer(ElementContainer.getDefaultInstance()))
+                        .setProperties(ElementProperties.newBuilder()
+                                .setIdentifierProperties(properties.getIdentifierProperties()))
+                        .addChildren(buttonsElement)
+                        .build()));
                 changed = true;
             }
 

@@ -10,10 +10,31 @@ option java_outer_classname = "FeedCardLayoutOuterClass";
 message Element {
     ElementType type = 1;
     ElementProperties properties = 2;
+    // Elements inside a container element.
+    repeated Element children = 3;
 }
 
 message ElementProperties {
     ElementIdentifierProperties identifierProperties = 183314536;
+    ElementLayoutProperties layoutProperties = 168772996;
+}
+
+// Only the fields that the layouts change are declared.
+message ElementLayoutProperties {
+    ElementLayoutEdges margin = 8;
+}
+
+message ElementLayoutEdges {
+    ElementLayoutLength start = 5;
+}
+
+message ElementLayoutLength {
+    float value = 1;
+    int32 unit = 2;
+}
+
+// Element that lays out its children.
+message ElementContainer {
 }
 
 message ElementIdentifierProperties {
@@ -22,6 +43,7 @@ message ElementIdentifierProperties {
 
 message ElementType {
     ComponentType componentType = 168777401;
+    ElementContainer container = 158796327;
 }
 
 message ComponentType {

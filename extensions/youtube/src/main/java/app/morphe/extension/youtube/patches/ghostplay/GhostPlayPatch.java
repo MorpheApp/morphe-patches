@@ -988,6 +988,14 @@ public final class GhostPlayPatch {
             }
 
             Element element = Element.parseFrom(bytes);
+            if (element.getType().hasContainer() && element.getChildrenCount() == 1) {
+                // The buttons of the layout with two rows, in the container of RestoreOldVideoActionBarPatch.
+                return element.toBuilder()
+                        .setChildren(0, Element.parseFrom(restoreActionButtons(element.getChildren(0).toByteArray(), elementText)))
+                        .build()
+                        .toByteArray();
+            }
+
             ComponentType componentType = element.getType().getComponentType();
             ElementModel newModel = withActionCommands(componentType.getModel());
             if (newModel == null) {
