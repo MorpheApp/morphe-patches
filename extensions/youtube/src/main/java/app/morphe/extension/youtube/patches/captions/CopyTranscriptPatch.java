@@ -48,6 +48,7 @@ import app.morphe.extension.youtube.patches.ChaptersHookPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
+import app.morphe.extension.youtube.videoplayer.CopyVideoLinkButton;
 
 /**
  * Copies the transcript of a video, from a button in the transcript panel
@@ -83,10 +84,6 @@ public final class CopyTranscriptPatch {
 
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
-
-    private static final String COPY_ICON = USE_EXPERIMENTAL_ICONS
-            ? "yt_outline_experimental_copy_vd_theme_24"
-            : "yt_outline_copy_black_24";
 
     /**
      * If the captions of the options sheet are loading, so pressing and holding again does not
@@ -162,7 +159,7 @@ public final class CopyTranscriptPatch {
      */
     private static View createCopyButton(ViewGroup headerRow, ImageView closeButton) {
         return createHeaderButton(headerRow, closeButton, COPY_BUTTON_TAG,
-                ResourceUtils.getDrawable(COPY_ICON), "morphe_copy_transcript_title",
+                ResourceUtils.getDrawable(CopyVideoLinkButton.COPY_ICON), "morphe_copy_transcript_title",
                 view -> copyTranscript(), view -> { showOptionsSheet(view); return true; });
     }
 
@@ -216,7 +213,7 @@ public final class CopyTranscriptPatch {
         var resource = new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions));
         nextButtonIndex = FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
-                ResourceUtils.getDrawable(COPY_ICON),
+                ResourceUtils.getDrawable(CopyVideoLinkButton.COPY_ICON),
                 str("morphe_copy_transcript_title"),
                 v -> {
                     FlyoutUtils.dismissFlyout();
@@ -235,7 +232,7 @@ public final class CopyTranscriptPatch {
 
     private static Drawable exportIcon() {
         int id = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, EXPORT_ICON);
-        return id == 0 ? ResourceUtils.getDrawable(COPY_ICON) : ResourceUtils.getDrawable(EXPORT_ICON);
+        return id == 0 ? ResourceUtils.getDrawable(CopyVideoLinkButton.COPY_ICON) : ResourceUtils.getDrawable(EXPORT_ICON);
     }
 
     private static void startExport(Context context, @Nullable String videoId) {
