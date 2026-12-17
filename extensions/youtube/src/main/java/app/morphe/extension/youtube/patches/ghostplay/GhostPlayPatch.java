@@ -197,6 +197,7 @@ public final class GhostPlayPatch {
     /**
      * Standalone Shorts templates used on older YouTube versions instead of {@link #REEL_PLAYER_OVERLAY_TEMPLATE}.
      */
+    private static final String SHORTS_ACTION_BAR_TEMPLATE = "shorts_action_bar.e";
     private static final String REEL_ACTION_BAR_TEMPLATE = "reel_action_bar.e";
     private static final String REEL_METAPANEL_TEMPLATE = "reel_metapanel.e";
 
@@ -1022,6 +1023,7 @@ public final class GhostPlayPatch {
                 || elementText.contains(COMPACT_CHANNEL_BAR_TEMPLATE)
                 || elementText.contains(QUICK_ACTIONS_TEMPLATE)
                 || elementText.contains(REEL_PLAYER_OVERLAY_TEMPLATE)
+                || elementText.contains(SHORTS_ACTION_BAR_TEMPLATE)
                 || elementText.contains(REEL_ACTION_BAR_TEMPLATE)
                 || elementText.contains(REEL_METAPANEL_TEMPLATE);
     }
