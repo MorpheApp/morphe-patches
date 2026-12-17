@@ -73,7 +73,8 @@ final class DeezerLinks {
      */
     @Nullable
     static String findSong(String title, String artist) throws Exception {
-        String query = "artist:\"" + artist + "\" track:\"" + title + "\"";
+        // A quote in the title or artist would end the quoted search term.
+        String query = "artist:\"" + artist.replace('"', ' ') + "\" track:\"" + title.replace('"', ' ') + "\"";
         JSONArray songs = Requester.parseJSONObjectAndDisconnect(MusicLinks.openConnection(
                 API_URL + "search?limit=1&q=" + Uri.encode(query))).getJSONArray("data");
         return songs.length() == 0 ? null : songs.getJSONObject(0).getString("link");

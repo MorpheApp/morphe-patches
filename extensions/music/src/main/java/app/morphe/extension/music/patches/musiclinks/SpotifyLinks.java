@@ -80,10 +80,10 @@ final class SpotifyLinks {
 
     /**
      * Spotify IDs of the songs with a title and an artist, from ListenBrainz, as the search of Spotify
-     * needs an account. The album is required, but can be empty.
+     * needs an account. The album (release) is required, but can be empty.
      */
-    private static final String ID_FROM_METADATA_URL =
-            "https://labs.api.listenbrainz.org/spotify-id-from-metadata/json?release_name=";
+    private static final String ID_FROM_METADATA_URL = "https://labs.api.listenbrainz.org/"
+            + "spotify-id-from-metadata/json?release_name=&artist_name=%s&track_name=%s";
 
     private SpotifyLinks() {
     }
@@ -160,10 +160,10 @@ final class SpotifyLinks {
      */
     @Nullable
     static String findSong(String title, String artist) throws Exception {
-        HttpURLConnection connection = MusicLinks.openConnection(ID_FROM_METADATA_URL
-                + "&artist_name=" + Uri.encode(artist) + "&track_name=" + Uri.encode(title));
-        JSONArray ids = Requester.parseJSONArray(connection).getJSONObject(0).getJSONArray("spotify_track_ids");
-        connection.disconnect();
+        HttpURLConnection connection = MusicLinks.openConnection(
+                String.format(ID_FROM_METADATA_URL, Uri.encode(artist), Uri.encode(title)));
+        JSONArray ids = new JSONArray(Requester.parseStringAndDisconnect(connection))
+                .getJSONObject(0).getJSONArray("spotify_track_ids");
         return ids.length() == 0 ? null : SITE_URL + ItemType.TRACK.path + "/" + ids.getString(0);
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6548
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -33,6 +33,9 @@ public final class ShareMusicServiceLinkActivity extends Activity {
 
     private static final String EXTRA_VIDEO_ID = "morphe_video_id";
 
+    @Nullable
+    private CustomDialog dialog;
+
     static Intent createIntent(Context context, String videoId) {
         return new Intent(context, ShareMusicServiceLinkActivity.class).putExtra(EXTRA_VIDEO_ID, videoId);
     }
@@ -47,7 +50,7 @@ public final class ShareMusicServiceLinkActivity extends Activity {
             return;
         }
 
-        CustomDialog dialog = new CustomDialog.Builder(this)
+        dialog = new CustomDialog.Builder(this)
                 .setTitle(str("morphe_music_share_music_service_link_title"))
                 .setCancelButton()
                 .build();
@@ -62,6 +65,17 @@ public final class ShareMusicServiceLinkActivity extends Activity {
         }
         dialog.getDialog().setOnDismissListener(d -> finish());
         dialog.show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        // Still open if the activity is recreated, such as when the screen rotates. The listener is
+        // removed first, as it would also finish the new activity.
+        if (dialog != null) {
+            dialog.getDialog().setOnDismissListener(null);
+            dialog.dismiss();
+        }
+        super.onDestroy();
     }
 
     private static void copyLink(Service service, String videoId) {

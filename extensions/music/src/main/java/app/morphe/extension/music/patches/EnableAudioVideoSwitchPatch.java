@@ -1360,7 +1360,7 @@ public final class EnableAudioVideoSwitchPatch {
                 .toLowerCase(Locale.ROOT)).find();
     }
 
-    static String normalize(String value) {
+    public static String normalize(String value) {
         String text = stripDecorations(Normalizer.normalize(value, Normalizer.Form.NFKC)).toLowerCase(Locale.ROOT);
         // Keep letters of every script.
         text = text.replaceAll("[^\\p{L}\\p{N} ]+", " ");

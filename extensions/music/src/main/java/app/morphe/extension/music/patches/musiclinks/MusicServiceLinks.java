@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6548
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -23,6 +23,7 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.musiclinks.MusicLinks.Item;
 import app.morphe.extension.music.shared.WebRequests;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
@@ -54,6 +55,8 @@ final class MusicServiceLinks {
             "\\s*[(\\[][^)\\]]*\\b(?:official|video|audio|lyrics?|visuali[sz]er|clip)\\b[^)\\]]*[)\\]]",
             Pattern.CASE_INSENSITIVE);
 
+    private static final String DEFAULT_COUNTRY = "us";
+
     private record Song(String title, String artist) {
     }
 
@@ -80,26 +83,47 @@ final class MusicServiceLinks {
         Song song = readSong(videoId);
         if (song == null) return null;
 
+        try {
+            String link = findSong(service, song);
+            if (link != null) return link;
+        } catch (Exception ex) {
+            // The service can be unavailable, and the search link needs no request.
+            Logger.printInfo(() -> "Could not find " + song + " on " + service.displayName, ex);
+        }
+        return searchLink(service, song);
+    }
+
+    /**
+     * @return Link of the song itself, or null if it is not found.
+     */
+    @Nullable
+    private static String findSong(Service service, Song song) throws Exception {
+        return switch (service) {
+            case SPOTIFY -> SpotifyLinks.findSong(song.title(), song.artist());
+            case APPLE_MUSIC -> AppleMusicLinks.findSong(song.title(), song.artist(), getCountry());
+            case DEEZER -> DeezerLinks.findSong(song.title(), song.artist());
+            case TIDAL -> null;
+        };
+    }
+
+    private static String searchLink(Service service, Song song) {
         String query = Uri.encode(Item.query(song.title(), song.artist()));
         return switch (service) {
-            case SPOTIFY -> {
-                String link = SpotifyLinks.findSong(song.title(), song.artist());
-                // The mobile website of Spotify only searches the segment after "results", while the
-                // desktop one searches "results". Links shared from a phone are mostly opened on one.
-                yield link != null ? link : "https://open.spotify.com/search/results/" + query;
-            }
+            // The mobile website of Spotify only searches the segment after "results", while the
+            // desktop one searches "results". Links shared from a phone are mostly opened on one.
+            case SPOTIFY -> "https://open.spotify.com/search/results/" + query;
+            case APPLE_MUSIC -> "https://music.apple.com/" + getCountry() + "/search?term=" + query;
+            case DEEZER -> "https://www.deezer.com/search/" + query;
             case TIDAL -> "https://tidal.com/search?q=" + query;
-            case DEEZER -> {
-                String link = DeezerLinks.findSong(song.title(), song.artist());
-                yield link != null ? link : "https://www.deezer.com/search/" + query;
-            }
-            case APPLE_MUSIC -> {
-                String country = Requester.getAppLocale().getCountry().toLowerCase(Locale.ROOT);
-                if (country.isEmpty()) country = "us";
-                String link = AppleMusicLinks.findSong(song.title(), song.artist(), country);
-                yield link != null ? link : "https://music.apple.com/" + country + "/search?term=" + query;
-            }
         };
+    }
+
+    /**
+     * @return Country of the Apple Music store. Regions such as "419" (Latin America) have none.
+     */
+    private static String getCountry() {
+        String country = Requester.getAppLocale().getCountry().toLowerCase(Locale.ROOT);
+        return country.length() == 2 ? country : DEFAULT_COUNTRY;
     }
 
     @Nullable

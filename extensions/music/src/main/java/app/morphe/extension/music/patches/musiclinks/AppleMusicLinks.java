@@ -7,16 +7,22 @@
 
 package app.morphe.extension.music.patches.musiclinks;
 
+import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.normalize;
+
 import android.net.Uri;
 
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -55,7 +61,8 @@ final class AppleMusicLinks {
 
     /** The country of the link is required, as the lookup only finds items sold in the given country. */
     private static final String LOOKUP_URL = "https://itunes.apple.com/lookup?id=%s&country=%s";
-    private static final String SEARCH_URL = "https://itunes.apple.com/search?entity=song&limit=1&term=%s&country=%s";
+    private static final String SEARCH_URL = "https://itunes.apple.com/search?entity=song&limit=10&term=%s&country=%s";
+    /** The "uo" parameter that the search adds to its links. */
     private static final Pattern TRACKING_PARAMETER = Pattern.compile("[?&]uo=\\d+");
 
     private AppleMusicLinks() {
@@ -102,9 +109,38 @@ final class AppleMusicLinks {
     static String findSong(String title, String artist, String country) throws Exception {
         JSONArray results = Requester.parseJSONObjectAndDisconnect(MusicLinks.openConnection(
                 String.format(SEARCH_URL, Uri.encode(Item.query(title, artist)), country))).getJSONArray("results");
-        if (results.length() == 0) return null;
-        // Removes the "uo" parameter that the search adds for tracking.
-        return TRACKING_PARAMETER.matcher(results.getJSONObject(0).getString("trackViewUrl")).replaceAll("");
+        JSONObject song = findMatch(results, title, artist);
+        return song == null ? null : TRACKING_PARAMETER.matcher(song.getString("trackViewUrl")).replaceAll("");
+    }
+
+    /**
+     * The search also finds covers and songs of other artists, which can even come first.
+     *
+     * @return Result with the same title, or else the first one that differs only in the text in
+     *         brackets, such as "(Remastered 2011)". Null if there is none by one of the artists.
+     */
+    @Nullable
+    static JSONObject findMatch(JSONArray results, String title, String artist) throws JSONException {
+        Set<String> artists = splitArtists(artist);
+        JSONObject otherVersion = null;
+        for (int i = 0; i < results.length(); i++) {
+            JSONObject song = results.getJSONObject(i);
+            String songTitle = song.getString("trackName");
+            if (!normalize(songTitle).equals(normalize(title))
+                    || Collections.disjoint(splitArtists(song.getString("artistName")), artists)) continue;
+
+            if (songTitle.equalsIgnoreCase(title)) return song;
+            if (otherVersion == null) otherVersion = song;
+        }
+        return otherVersion;
+    }
+
+    private static Set<String> splitArtists(String artists) {
+        Set<String> names = new HashSet<>();
+        for (String name : artists.split("[,&]")) {
+            names.add(normalize(name));
+        }
+        return names;
     }
 
     private static Item readPlaylist(String playlistUrl, String country) throws Exception {
