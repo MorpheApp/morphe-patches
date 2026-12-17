@@ -784,6 +784,8 @@ public final class PageAmbientColors {
     private static final Map<Drawable, Boolean> lithoPending = new WeakHashMap<>();
     /** Litho backgrounds of the page color the glow shows through. Main thread. */
     private static final Map<Drawable, Boolean> lithoSeeThrough = new WeakHashMap<>();
+    /** The last Litho fill of a color other than the page color that covers its whole view. Main thread. */
+    private static final Map<View, Drawable> lithoHostFills = new WeakHashMap<>();
 
     /**
      * Injection point, from the Litho color hook of the Ambient mode patch.
@@ -826,12 +828,24 @@ public final class PageAmbientColors {
                     return Color.TRANSPARENT;
                 }
             }
+            View host = hostOf(drawable);
             if (replacement == color) {
                 lithoSeeThrough.remove(drawable);
                 lithoPending.remove(drawable);
+                Rect bounds = drawable.getBounds();
+                if (host != null && bounds.left == 0 && bounds.top == 0 && bounds.width() == host.getWidth()
+                        && bounds.height() == host.getHeight() && lithoHostFills.put(host, drawable) != drawable) {
+                    // A fill over it that was chosen before it stays as well.
+                    for (Drawable seeThrough : new ArrayList<>(lithoSeeThrough.keySet())) {
+                        View seeThroughHost = seeThrough == null ? null : hostOf(seeThrough);
+                        if (seeThroughHost != null && seeThroughHost != host && isInside(seeThroughHost, host)
+                                && seeThrough.getBounds().equals(bounds)) {
+                            handler.post(() -> chooseColorAgain(seeThrough));
+                        }
+                    }
+                }
                 return color;
             }
-            View host = hostOf(drawable);
             PageLight light = shownLight();
             View root = light == null ? null : light.rootRef.get();
             if (host == null || !host.isAttachedToWindow() || root == null) {
@@ -854,6 +868,19 @@ public final class PageAmbientColors {
                 // feed under an opened channel, is chosen again when its page is shown again.
                 if (!inPage && width >= minWidth) lithoPending.put(drawable, Boolean.TRUE);
                 return color;
+            }
+            // A fill that covers a fill of another color stays, as the rows of a playlist over
+            // the background revealed when a row is swiped to remove it.
+            final Rect bounds = drawable.getBounds();
+            for (View view = host; view != null && view != root && !(view instanceof RecyclerView)
+                    && view.getWidth() == bounds.width() && view.getHeight() == bounds.height();
+                 view = parentOf(view)) {
+                Drawable covered = lithoHostFills.get(view);
+                if (covered != null && covered != drawable && hostOf(covered) == view
+                        && covered.getBounds().equals(bounds)) {
+                    lithoSeeThrough.remove(drawable);
+                    return color;
+                }
             }
             lithoSeeThrough.put(drawable, Boolean.TRUE);
             return AmbientColorMath.seeThroughLithoColor(color, replacement);
