@@ -593,4 +593,12 @@ public class LyricsFontAndShareTest {
         assertFalse(app.morphe.extension.music.settings.Settings.isWordAnimCharacter());
         assertFalse(app.morphe.extension.music.settings.Settings.isWordAnimKaraoke());
     }
+
+    @Test
+    public void reloadIncrementsFontRevision() {
+        int before = LyricsFontManager.revision();
+        LyricsFontManager.reload(null);
+        int after = LyricsFontManager.revision();
+        assertEquals(before + 1, after);
+    }
 }
