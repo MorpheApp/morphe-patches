@@ -7,7 +7,9 @@
 
 package app.morphe.extension.music.patches.components;
 
+import android.app.Activity;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -31,6 +33,8 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String TOGGLE_BUTTON_PATH = "toggle_button.e";
     private static final String LIKED_MUSIC_BROWSE_ID = "VLLM";
     private static final String EPISODES_FOR_LATER_BROWSE_ID = "VLSE";
+    private static final int EXTENDED_FLOATING_ACTION_BUTTON =
+            ResourceUtils.getIdentifier(ResourceType.ID, "extended_floating_action_button");
 
     /**
      * Resource id of the search box, resolved on first use.
@@ -178,6 +182,33 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void hideNewButton(View view) {
         Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);
+    }
+
+    /**
+     * Injection point.
+     * Watches the windows of the app for the floating Play button of Liked music and other playlists.
+     */
+    public static void watchFloatingPlayButton(Activity activity) {
+        if (!Settings.HIDE_FLOATING_PLAY_BUTTON.get() || EXTENDED_FLOATING_ACTION_BUTTON == 0) return;
+
+        try {
+            View root = activity.getWindow().getDecorView();
+            ViewTreeObserver observer = root.getViewTreeObserver();
+            observer.addOnGlobalLayoutListener(() -> {
+                if (!Settings.HIDE_FLOATING_PLAY_BUTTON.get()) return;
+                try {
+                    View button = root.findViewById(EXTENDED_FLOATING_ACTION_BUTTON);
+                    if (button != null) {
+                        Utils.hideViewByRemovingFromParentUnderCondition(
+                                Settings.HIDE_FLOATING_PLAY_BUTTON, button);
+                    }
+                } catch (Exception ex) {
+                    Logger.printException(() -> "watchFloatingPlayButton failure", ex);
+                }
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "watchFloatingPlayButton failure", ex);
+        }
     }
 
     public static boolean isLibraryFilterEnabled() {
