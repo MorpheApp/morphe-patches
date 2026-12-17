@@ -488,11 +488,6 @@ val hideLayoutComponentsPatch = patch(
                     )
                 )
             ),
-            SwitchPreference("morphe_hide_album_cards", summary = true),
-            SwitchPreference("morphe_hide_artist_cards", summary = true),
-            SwitchPreference("morphe_hide_channel_buttons", summary = true),
-            SwitchPreference("morphe_hide_compact_banner", summary = true),
-            ListPreference("morphe_hide_expandable_card"),
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_hide_account_menu"),
                 NonInteractivePreference(
@@ -511,46 +506,57 @@ val hideLayoutComponentsPatch = patch(
                         SwitchPreference("morphe_hide_account_menu_privacy_tos_footer")
                     )
                 )
-            ),
-            SwitchPreference("morphe_hide_floating_microphone_button", summary = true),
+            )
+        )
+
+        PreferenceScreen.FEED_SHELVES.addPreferences(
+            SwitchPreference("morphe_hide_album_cards", summary = true),
+            SwitchPreference("morphe_hide_artist_cards", summary = true),
             SwitchPreference("morphe_hide_history_shelf"),
             SwitchPreference("morphe_hide_horizontal_shelves", summary = true),
             SwitchPreference("morphe_hide_image_shelf", summary = true),
-            SwitchPreference("morphe_hide_get_premium_button"),
+            SwitchPreference("morphe_hide_live_streams", summary = true),
+            SwitchPreference("morphe_hide_members_only_videos", summary = true),
+            SwitchPreference("morphe_hide_mix_playlists"),
+            SwitchPreference("morphe_hide_movies_section"),
+            SwitchPreference("morphe_hide_playables", summary = true),
+            SwitchPreference("morphe_hide_search_term_thumbnails", summary = true),
+            SwitchPreference("morphe_hide_ticket_shelf"),
+            SwitchPreference("morphe_hide_web_search_results", summary = true),
+            SwitchPreference("morphe_hide_you_may_like_section")
+        )
+
+        PreferenceScreen.FEED_CHANNELS.addPreferences(
+            SwitchPreference("morphe_hide_channel_buttons", summary = true),
+            SwitchPreference("morphe_hide_compact_banner", summary = true),
+            ListPreference("morphe_hide_expandable_card"),
             SwitchPreference("morphe_hide_handle", summary = true),
+            SwitchPreference("morphe_hide_latest_videos_button", summary = true),
+            SwitchPreference("morphe_hide_notify_me_button", summary = true),
+            SwitchPreference("morphe_hide_show_more_button", summary = true),
+            SwitchPreference("morphe_hide_subscribed_channels_bar"),
+            SwitchPreference("morphe_hide_subscribed_channels_bar_names", summary = true),
+            SwitchPreference("morphe_hide_view_channel_button"),
+            SwitchPreference("morphe_hide_visit_channel_button"),
+            SwitchPreference("morphe_hide_visit_community_button")
+        )
+
+        PreferenceScreen.FEED_BANNERS.addPreferences(
+            SwitchPreference("morphe_hide_floating_microphone_button", summary = true),
+            SwitchPreference("morphe_hide_get_premium_button"),
             SwitchPreference(
                 "morphe_hide_help_feedback_menu",
                 titleKey = "morphe_hide_player_flyout_help_title",
                 summary = true
             ),
             SwitchPreference("morphe_hide_invite_to_message_card", summary = true),
-            SwitchPreference("morphe_hide_latest_videos_button", summary = true),
-            SwitchPreference("morphe_hide_live_streams", summary = true),
-            SwitchPreference("morphe_hide_members_only_videos", summary = true),
-            SwitchPreference("morphe_hide_mix_playlists"),
-            SwitchPreference("morphe_hide_movies_section"),
             SwitchPreference("morphe_hide_notifications_menu_header", summary = true),
-            SwitchPreference("morphe_hide_notify_me_button", summary = true),
-            SwitchPreference("morphe_hide_playables", summary = true),
-            SwitchPreference("morphe_hide_search_term_thumbnails", summary = true),
-            SwitchPreference("morphe_hide_show_more_button", summary = true),
-            SwitchPreference("morphe_hide_subscribed_channels_bar"),
-            SwitchPreference("morphe_hide_subscribed_channels_bar_names", summary = true),
             SwitchPreference("morphe_hide_surveys", summary = true),
-            SwitchPreference("morphe_hide_ticket_shelf"),
-            SwitchPreference("morphe_hide_unavailable_videos_hidden_banner", summary = true),
-            SwitchPreference("morphe_hide_view_channel_button"),
-            SwitchPreference("morphe_hide_visit_channel_button"),
-            SwitchPreference("morphe_hide_visit_community_button"),
-            SwitchPreference("morphe_hide_web_search_results", summary = true)
+            SwitchPreference("morphe_hide_unavailable_videos_hidden_banner", summary = true)
         )
 
         PreferenceScreen.APPEARANCE.addPreferences(
             SwitchPreference("morphe_hide_youtube_doodles", summary = true)
-        )
-
-        PreferenceScreen.FEED.addPreferences(
-            SwitchPreference("morphe_hide_you_may_like_section")
         )
 
         PreferenceScreen.FEED_THUMBNAILS.addPreferences(

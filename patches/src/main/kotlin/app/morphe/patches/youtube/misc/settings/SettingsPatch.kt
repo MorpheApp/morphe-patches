@@ -645,6 +645,9 @@ object PreferenceScreen : BasePreferenceScreen(
     val PLAYER_END_SCREEN = PLAYER.Category(key = "morphe_player_end_screen_category")
     val PLAYER_COMPONENTS = PLAYER.Category(key = "morphe_player_components_category")
 
+    val FEED_SHELVES = FEED.Category(key = "morphe_feed_shelves_category")
+    val FEED_CHANNELS = FEED.Category(key = "morphe_feed_channels_category")
+    val FEED_BANNERS = FEED.Category(key = "morphe_feed_banners_category")
     val FEED_THUMBNAILS = FEED.Category(key = "morphe_feed_thumbnails_category")
     val FEED_VIDEO_MENU = FEED.Category(key = "morphe_feed_video_menu_category")
     val FEED_POSTS = FEED.Category(key = "morphe_feed_posts_category")
