@@ -38,6 +38,8 @@ import java.util.Map;
 
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
@@ -1116,6 +1118,26 @@ public final class ShortsFilter extends Filter {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "hideEmptyBottomActionBar failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The header with the Shorts title, back, search and menu buttons is a native view group.
+     */
+    public static void hideShortsHeader(View view) {
+        try {
+            if (!Settings.HIDE_SHORTS_HEADER.get() || view == null) {
+                return;
+            }
+            final int headerId = ResourceUtils.getIdentifier(ResourceType.ID, "reel_static_header_group");
+            View header = headerId == 0 ? null : view.findViewById(headerId);
+            if (header != null) {
+                header.setVisibility(View.GONE);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideShortsHeader failure", ex);
         }
     }
 
