@@ -545,6 +545,7 @@ val hideLayoutComponentsPatch = patch(
         PreferenceScreen.FEED_SHELVES.addPreferences(
             SwitchPreference("morphe_hide_album_cards", summary = true),
             SwitchPreference("morphe_hide_artist_cards", summary = true),
+            SwitchPreference("morphe_hide_course_cards"),
             SwitchPreference("morphe_hide_history_shelf"),
             SwitchPreference("morphe_hide_horizontal_shelves", summary = true),
             SwitchPreference("morphe_hide_image_shelf", summary = true),
@@ -553,6 +554,8 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_mix_playlists"),
             SwitchPreference("morphe_hide_movies_section"),
             SwitchPreference("morphe_hide_playables", summary = true),
+            SwitchPreference("morphe_hide_playlist_cards"),
+            SwitchPreference("morphe_hide_podcast_cards"),
             SwitchPreference("morphe_hide_search_term_thumbnails", summary = true),
             SwitchPreference("morphe_hide_ticket_shelf"),
             SwitchPreference("morphe_hide_web_search_results", summary = true),

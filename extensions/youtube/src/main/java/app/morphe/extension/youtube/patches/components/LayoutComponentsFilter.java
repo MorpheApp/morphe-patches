@@ -208,6 +208,15 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String LOCKUP_MIX_ICON = "_mix_";
 
     /**
+     * Parts of the names of the icons on the thumbnails of course, playlist and podcast cards,
+     * such as "yt_outline_experimental_graduation_cap_black_24",
+     * "yt_outline_experimental_playlist_black_24" and "yt_outline_experimental_podcast_black_24".
+     */
+    private static final String LOCKUP_COURSE_ICON = "_graduation_cap_";
+    private static final String LOCKUP_PLAYLIST_ICON = "_playlist_";
+    private static final String LOCKUP_PODCAST_ICON = "_podcast_";
+
+    /**
      * Template of the cards of a newer layout, which have no url of the mix.
      */
     private static final String LOCKUP_TEMPLATE = "lockup.e";
@@ -2283,8 +2292,11 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static byte[] hideMixCards(byte[] bytes) {
         try {
-            if (Settings.HIDE_MIX_PLAYLISTS.get() && (isMixCard(bytes) || isVideoLockupMix(bytes))) {
-                Logger.printDebug(() -> "Hiding mix playlist card");
+            if ((Settings.HIDE_MIX_PLAYLISTS.get() && (isMixCard(bytes) || isVideoLockupMix(bytes)))
+                    || (Settings.HIDE_COURSE_CARDS.get() && isPlaylistCard(bytes, LOCKUP_COURSE_ICON))
+                    || (Settings.HIDE_PODCAST_CARDS.get() && isPlaylistCard(bytes, LOCKUP_PODCAST_ICON))
+                    || (Settings.HIDE_PLAYLIST_CARDS.get() && isPlaylistCard(bytes, LOCKUP_PLAYLIST_ICON))) {
+                Logger.printDebug(() -> "Hiding playlist card");
                 return EMPTY_BYTE_ARRAY;
             }
         } catch (Exception ex) {
@@ -2292,6 +2304,26 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         return bytes;
+    }
+
+    /**
+     * @return If the element is a card of the card layout (lockup.e) for a playlist, course or
+     *         podcast, identified by the icon on its thumbnail.
+     */
+    private static boolean isPlaylistCard(byte[] buffer, String icon) throws InvalidProtocolBufferException {
+        // The icon is checked first, so that only the few cards with the icon are parsed.
+        final String elementText = FeedVideoCardsPatch.getElementText(buffer);
+        if (!elementText.contains(LOCKUP_TEMPLATE) || !elementText.contains(icon)) {
+            return false;
+        }
+
+        ElementModel model = Element.parseFrom(buffer).getType().getComponentType().getModel();
+        if (!model.hasLockupModel()) {
+            return false;
+        }
+
+        LockupViewModel lockup = model.getLockupModel().getViewModel().getLockupViewModel();
+        return lockup.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST;
     }
 
     /**
