@@ -193,8 +193,7 @@ final class GlassNavigationBarBlur {
         PAGE_NODE.setClipToBounds(false);
         FEED_NODE.setClipToBounds(false);
 
-        final float density = getDensity();
-        BLUR_RADIUS = GlassNavigationBarPatch.BLUR_PERCENT * MAX_BLUR_RADIUS_DP * density / 100;
+        BLUR_RADIUS = getBlurRadiusPx(GlassNavigationBarPatch.BLUR_PERCENT);
         // Refraction shows the page from a little outside the shape near its edges.
         BLUR_MARGIN = (int) Math.ceil(BLUR_RADIUS)
                 + (REFRACTION_ENABLED ? GlassNavigationBarRefraction.getMarginPx() : 0);
@@ -250,45 +249,30 @@ final class GlassNavigationBarBlur {
                     0, 0, 0, 1, 0
             }));
         }
-        return RenderEffect.createChainEffect(
-                RenderEffect.createBlurEffect(radiusPx, radiusPx, Shader.TileMode.CLAMP),
-                RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colors))
-        );
+        final RenderEffect colorEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colors));
+        // A blur effect without a radius cannot be created. The bar is then not frosted,
+        // but the settings preview can still load this class.
+        return radiusPx > 0
+                ? RenderEffect.createChainEffect(
+                        RenderEffect.createBlurEffect(radiusPx, radiusPx, Shader.TileMode.CLAMP),
+                        colorEffect)
+                : colorEffect;
     }
 
-    static int marginPx(float blurPx, int refractionPercent) {
-        int refractionMargin = 0;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && refractionPercent > 0) {
-            refractionMargin = GlassNavigationBarRefraction.computeMarginPx(
-                    GlassNavigationBarRefraction.computeShiftPx(refractionPercent));
-        }
-        return (int) Math.ceil(blurPx) + refractionMargin;
+    static float getBlurRadiusPx(int blurPercent) {
+        return blurPercent * MAX_BLUR_RADIUS_DP * getDensity() / 100;
     }
 
-    static void drawBlur(Canvas canvas, RenderNode target, RenderNode source,
-                         float left, float top, float width, float height, float cornerRadius,
-                         @ColorInt int pageColor, float blurPx, RenderEffect effect,
-                         boolean effectChanged, int refractionPercent,
-                         @Nullable Object refractionLayer) {
-        if (!canvas.isHardwareAccelerated() || blurPx <= 0 || width <= 0 || height <= 0
-                || !source.hasDisplayList()) {
-            return;
-        }
-
-        final int margin = marginPx(blurPx, refractionPercent);
+    /**
+     * Draws a blurred area of the page inside a glass shape.
+     *
+     * @param node       Blurred area, which is larger than the shape by the margin on each side.
+     * @param refraction Layer that refracts the area at the edge of the shape, or null for no refraction.
+     */
+    static void drawBlurredArea(Canvas canvas, RenderNode node, @Nullable GlassNavigationBarRefraction.Layer refraction,
+                                int margin, float left, float top, float width, float height, float cornerRadius) {
         final int shapeLeft = (int) Math.floor(left);
         final int shapeTop = (int) Math.floor(top);
-        final int nodeLeft = shapeLeft - margin;
-        final int nodeTop = shapeTop - margin;
-        final int nodeWidth = (int) Math.ceil(left + width) - shapeLeft + 2 * margin;
-        final int nodeHeight = (int) Math.ceil(top + height) - shapeTop + 2 * margin;
-        if (!recordNodeContent(target, source, nodeLeft, nodeTop, nodeWidth, nodeHeight, pageColor)) {
-            return;
-        }
-
-        if (effectChanged || Build.VERSION.SDK_INT == Build.VERSION_CODES.S) {
-            target.setRenderEffect(effect);
-        }
 
         CAPSULE_PATH.rewind();
         CAPSULE_PATH.addRoundRect(left, top, left + width, top + height,
@@ -296,18 +280,14 @@ final class GlassNavigationBarBlur {
 
         final int saveCount = canvas.save();
         canvas.clipPath(CAPSULE_PATH);
-        canvas.translate(nodeLeft, nodeTop);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                && refractionPercent > 0
-                && refractionLayer instanceof GlassNavigationBarRefraction.Layer layer) {
-            final float shiftPx = GlassNavigationBarRefraction.computeShiftPx(refractionPercent);
-            layer.setShift(shiftPx, GlassNavigationBarRefraction.computeMarginPx(shiftPx));
-            layer.draw(canvas, target,
+        canvas.translate(shapeLeft - margin, shapeTop - margin);
+        if (refraction != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            refraction.draw(canvas, node,
                     margin + (left - shapeLeft),
                     margin + (top - shapeTop),
                     width, height, cornerRadius);
         } else {
-            canvas.drawRenderNode(target);
+            canvas.drawRenderNode(node);
         }
         canvas.restoreToCount(saveCount);
     }
@@ -351,22 +331,8 @@ final class GlassNavigationBarBlur {
         backgroundColor = color;
         recordCapsuleBackdrop();
 
-        CAPSULE_PATH.rewind();
-        CAPSULE_PATH.addRoundRect(left, top, left + width, top + height,
-                cornerRadius, cornerRadius, Path.Direction.CW);
-
-        final int saveCount = canvas.save();
-        canvas.clipPath(CAPSULE_PATH);
-        canvas.translate(blurLeft, capsuleTop - BLUR_MARGIN);
-        if (REFRACTION_ENABLED) {
-            GlassNavigationBarRefraction.BAR.draw(canvas, BLUR_NODE,
-                    BLUR_MARGIN + (left - capsuleLeft),
-                    BLUR_MARGIN + (top - capsuleTop),
-                    width, height, cornerRadius);
-        } else {
-            canvas.drawRenderNode(BLUR_NODE);
-        }
-        canvas.restoreToCount(saveCount);
+        drawBlurredArea(canvas, BLUR_NODE, REFRACTION_ENABLED ? GlassNavigationBarRefraction.BAR : null,
+                BLUR_MARGIN, left, top, width, height, cornerRadius);
     }
 
     /**
@@ -498,21 +464,19 @@ final class GlassNavigationBarBlur {
      */
     private static void recordNode(RenderNode target, RenderNode source, int left, int top,
                                    int width, int height, @ColorInt int color) {
-        if (!recordNodeContent(target, source, left, top, width, height, color)) {
+        if (width <= 0 || height <= 0) {
             return; // Not drawn yet.
         }
+
+        recordArea(target, source, left, top, width, height, color);
         // Android 12.0 can keep showing the old blurred content until the node gets a new effect.
         if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S) {
             target.setRenderEffect(createRenderEffect(effectDark));
         }
     }
 
-    static boolean recordNodeContent(RenderNode target, RenderNode source, int left, int top,
-                                     int width, int height, @ColorInt int color) {
-        if (width <= 0 || height <= 0) {
-            return false;
-        }
-
+    static void recordArea(RenderNode target, RenderNode source, int left, int top,
+                           int width, int height, @ColorInt int color) {
         target.setPosition(0, 0, width, height);
         RecordingCanvas recording = target.beginRecording(width, height);
         try {
@@ -522,6 +486,5 @@ final class GlassNavigationBarBlur {
         } finally {
             target.endRecording();
         }
-        return true;
     }
 }

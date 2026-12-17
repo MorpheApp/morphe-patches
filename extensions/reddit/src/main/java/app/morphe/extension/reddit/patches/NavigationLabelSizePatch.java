@@ -20,7 +20,7 @@ public final class NavigationLabelSizePatch {
     /**
      * Font size of the design system style the labels use.
      */
-    private static final float DEFAULT_FONT_SIZE_SP = 10;
+    static final float DEFAULT_FONT_SIZE_SP = 10;
 
     /**
      * Height added to the bar for each sp the font grows, which covers the taller line.
@@ -63,7 +63,18 @@ public final class NavigationLabelSizePatch {
             return original;
         }
 
-        final float addedFontSize = DEFAULT_FONT_SIZE_SP * (PERCENT - 100) / 100;
+        return getBarRowHeight(original, PERCENT);
+    }
+
+    /**
+     * @param labelSizePercent Size of the labels, which only makes the bar taller above 100%.
+     */
+    static float getBarRowHeight(float original, int labelSizePercent) {
+        if (labelSizePercent <= 100) {
+            return original;
+        }
+
+        final float addedFontSize = DEFAULT_FONT_SIZE_SP * (labelSizePercent - 100) / 100;
         final float fontScale = Resources.getSystem().getConfiguration().fontScale;
         return original + addedFontSize * fontScale * BAR_HEIGHT_DP_PER_FONT_SP;
     }

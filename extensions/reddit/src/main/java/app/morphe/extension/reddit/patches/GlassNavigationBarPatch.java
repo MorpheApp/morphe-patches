@@ -15,11 +15,11 @@ import static app.morphe.extension.reddit.utils.ComposeUtils.unpackSecond;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Path;
-import android.graphics.RectF;
 import android.os.Build;
 import android.view.View;
 
@@ -307,6 +307,13 @@ public final class GlassNavigationBarPatch {
         }
     }
 
+    /**
+     * Look of the glass shapes.
+     */
+    record GlassLook(GlassStrength strength, boolean frosted, int opacityPercent,
+                     int shinePercent, int grainPercent) {
+    }
+
     private static final class BarSelection {
         final WeakReference<Object> bar;
         /**
@@ -347,7 +354,7 @@ public final class GlassNavigationBarPatch {
     /**
      * Corner radius if the ends are not round.
      */
-    static final float CORNER_RADIUS_DP = 18;
+    private static final float CORNER_RADIUS_DP = 18;
 
     /**
      * Height of the row of buttons. The bar also covers the system navigation bar below it.
@@ -364,11 +371,11 @@ public final class GlassNavigationBarPatch {
     /**
      * Black at 7% opacity.
      */
-    static final long PILL_COLOR_LIGHT = 0x12000000L << 32;
+    private static final long PILL_COLOR_LIGHT = 0x12000000L << 32;
     /**
      * White at 14% opacity.
      */
-    static final long PILL_COLOR_DARK = 0x24FFFFFFL << 32;
+    private static final long PILL_COLOR_DARK = 0x24FFFFFFL << 32;
 
     /**
      * A taller system navigation bar has buttons and can be almost opaque.
@@ -379,13 +386,13 @@ public final class GlassNavigationBarPatch {
      * Rail height needed for Reddit to show the buttons in the middle of the rail.
      */
     private static final float RAIL_CENTERED_MIN_HEIGHT_DP = 500;
-    private static final float RAIL_GAP_DP = 12;
+    static final float RAIL_GAP_DP = 12;
 
     /**
      * Narrower windows show the bottom navigation bar instead of the side rail.
      */
     private static final int SIDE_RAIL_MIN_WIDTH_DP = 600;
-    static final float SEARCH_BUTTON_GAP_DP = 10;
+    private static final float SEARCH_BUTTON_GAP_DP = 10;
 
     /**
      * How much larger the glass behind the menu button and the avatar is than the button.
@@ -398,10 +405,6 @@ public final class GlassNavigationBarPatch {
     private static final float MIN_TOP_BAR_BUTTON_DP = 12;
 
     static final boolean GLASS_ENABLED = Settings.GLASS_NAVIGATION_BAR.get();
-    static final GlassStrength STRENGTH = GLASS_ENABLED
-            ? Settings.GLASS_NAVIGATION_BAR_STRENGTH.get()
-            : GlassStrength.CLEAR;
-    static final int OPACITY_PERCENT = SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_OPACITY);
     static final int BLUR_PERCENT = SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_BLUR);
     private static final int HEIGHT_PERCENT = SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_HEIGHT);
     private static final int WIDTH_PERCENT = SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_WIDTH);
@@ -409,7 +412,7 @@ public final class GlassNavigationBarPatch {
      * How much taller the row of buttons is, so a capsule taller than the default fits in it.
      */
     private static final float BAR_ROW_EXTRA_HEIGHT_DP = GLASS_ENABLED
-            ? Math.max(0, BAR_CAPSULE_HEIGHT_DP * (HEIGHT_PERCENT - 100) / 100)
+            ? getBarRowExtraHeightDp(HEIGHT_PERCENT)
             : 0;
     /**
      * How far the bottom bar is lifted.
@@ -449,6 +452,17 @@ public final class GlassNavigationBarPatch {
             && GLASS_ENABLED
             && Settings.GLASS_NAVIGATION_BAR_STYLE.get() == GlassStyle.FROSTED
             && BLUR_PERCENT > 0;
+
+    /**
+     * Look of the glass of this app start.
+     */
+    static final GlassLook LOOK = new GlassLook(
+            GLASS_ENABLED ? Settings.GLASS_NAVIGATION_BAR_STRENGTH.get() : GlassStrength.CLEAR,
+            FROSTED_ENABLED,
+            SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_OPACITY),
+            GLASS_ENABLED ? SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_SHINE) : 0,
+            GLASS_ENABLED ? SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_GRAIN) : 0
+    );
 
     /**
      * If the Reddit theme is dark, which can be different from the system theme.
@@ -529,8 +543,6 @@ public final class GlassNavigationBarPatch {
     @Nullable
     private static int[] barItemWidths;
 
-    private static final RectF PILL_RECT = new RectF();
-
     private static int navBarInteractionModeResId = -1;
 
     /**
@@ -599,7 +611,7 @@ public final class GlassNavigationBarPatch {
             setRailShown(false);
 
             // The buttons sit inside the capsule, which leaves room for the search button on its side.
-            final float side = getSidePadding(getScreenWidthDp())
+            final float side = getSidePadding(getScreenWidthDp(), WIDTH_PERCENT)
                     + BAR_CAPSULE_INSET_DP * WIDTH_PERCENT / 100;
             final float searchSpace = isSearchButtonShown()
                     ? BAR_CAPSULE_HEIGHT_DP * HEIGHT_PERCENT / 100 + SEARCH_BUTTON_GAP_DP
@@ -1279,6 +1291,9 @@ public final class GlassNavigationBarPatch {
         return topBarButtonGlassHeightPx;
     }
 
+    /**
+     * @return How much smaller the icon and the label of a bottom bar button are drawn.
+     */
     static float getBarButtonContentScale(boolean showLabels, boolean labelBesideIcon, int heightPercent) {
         if (!showLabels || labelBesideIcon) {
             return 1;
@@ -1287,15 +1302,16 @@ public final class GlassNavigationBarPatch {
                 / BAR_BUTTON_CONTENT_HEIGHT_DP);
     }
 
-    static boolean isRailCentered() {
-        if (GLASS_ENABLED) {
-            return isRailCentered;
-        }
-        Activity activity = Utils.getActivity();
-        Context context = activity == null ? Utils.getContext() : activity;
-        return context.getResources().getConfiguration().screenHeightDp > RAIL_CENTERED_MIN_HEIGHT_DP;
+    /**
+     * @return If the buttons of the side rail are centered in a window as tall as this one.
+     */
+    static boolean isRailCenteredInWindow() {
+        return getWindowConfiguration().screenHeightDp > RAIL_CENTERED_MIN_HEIGHT_DP;
     }
 
+    /**
+     * @return Width of the side rail in pixels, or 0 if its glass was not drawn yet.
+     */
     static float getRailWidthPx() {
         return railWidthPx;
     }
@@ -1317,10 +1333,14 @@ public final class GlassNavigationBarPatch {
     }
 
     static int getScreenWidthDp() {
+        return getWindowConfiguration().screenWidthDp;
+    }
+
+    private static Configuration getWindowConfiguration() {
         // Split screen windows are narrower than the display.
         Activity activity = Utils.getActivity();
         Context context = activity == null ? Utils.getContext() : activity;
-        return context.getResources().getConfiguration().screenWidthDp;
+        return context.getResources().getConfiguration();
     }
 
     /**
@@ -1340,13 +1360,34 @@ public final class GlassNavigationBarPatch {
     /**
      * @return Space on each side of the navigation bar, in the unit of the width.
      */
-    private static float getSidePadding(float width) {
-        return width * (100 - WIDTH_PERCENT) / 200;
+    private static float getSidePadding(float width, int widthPercent) {
+        return width * (100 - widthPercent) / 200;
     }
 
+    /**
+     * @return Space between each side of the bar and the capsule, in pixels.
+     */
     static float getCapsuleSidePx(float width, float density, int widthPercent) {
-        return width * (100 - widthPercent) / 200
+        return getSidePadding(width, widthPercent)
                 + BAR_CAPSULE_INSET_DP * density * widthPercent / 100;
+    }
+
+    /**
+     * @return Height the capsule is drawn at. It does not go behind a system navigation bar with buttons.
+     */
+    static float getDrawnCapsuleHeightPx(float capsuleHeight, float rowHeight, float lift,
+                                         boolean threeButtonNavigation) {
+        final float top = (rowHeight - capsuleHeight) / 2;
+        return threeButtonNavigation
+                ? Math.min(capsuleHeight, rowHeight - top + lift)
+                : capsuleHeight;
+    }
+
+    /**
+     * @return Space the search button takes from the capsule, in pixels. The button is as tall as the capsule.
+     */
+    static float getSearchButtonSpacePx(float capsuleHeight, float density) {
+        return capsuleHeight + SEARCH_BUTTON_GAP_DP * density;
     }
 
     /**
@@ -1377,13 +1418,10 @@ public final class GlassNavigationBarPatch {
         final float rowHeight = getBarRowHeightPx(density);
 
         float left = getCapsuleSidePx(width, density, WIDTH_PERCENT);
-        float height = getBarCapsuleHeightPx(density);
-        final float top = (rowHeight - height) / 2;
-
-        if (isThreeButtonNavigation(barHeight, rowHeight, density)) {
-            // Do not draw the capsule behind the system navigation bar.
-            height = Math.min(height, rowHeight - top + getLift());
-        }
+        final float fullHeight = getBarCapsuleHeightPx(density);
+        final float top = (rowHeight - fullHeight) / 2;
+        final float height = getDrawnCapsuleHeightPx(fullHeight, rowHeight, getLift(),
+                isThreeButtonNavigation(barHeight, rowHeight, density));
 
         float capsuleWidth = width - 2 * left;
         if (isSearchButtonShown()) {
@@ -1394,7 +1432,7 @@ public final class GlassNavigationBarPatch {
                     Math.round(barHeight - top - height)
             );
 
-            final float buttonWidth = height + SEARCH_BUTTON_GAP_DP * density;
+            final float buttonWidth = getSearchButtonSpacePx(height, density);
             capsuleWidth -= buttonWidth;
             if (ViewDirection.isRightToLeft() != SEARCH_BUTTON_AT_START) {
                 left += buttonWidth;
@@ -1409,9 +1447,12 @@ public final class GlassNavigationBarPatch {
         drawCapsule(scope, left, top, capsuleWidth, height, density, true);
     }
 
+    /**
+     * @return If the system navigation bar has three buttons, or null if unknown.
+     */
     @SuppressLint("DiscouragedApi")
     @Nullable
-    private static Boolean isThreeButtonNavigationMode() {
+    static Boolean isThreeButtonNavigationMode() {
         try {
             final Resources res = Utils.getContext().getResources();
             if (navBarInteractionModeResId < 0) {
@@ -1427,10 +1468,6 @@ public final class GlassNavigationBarPatch {
             Logger.printException(() -> "isThreeButtonNavigation failure", ex);
         }
         return null;
-    }
-
-    static boolean isThreeButtonNavigation() {
-        return Boolean.TRUE.equals(isThreeButtonNavigationMode());
     }
 
     private static boolean isThreeButtonNavigation(float barHeight, float rowHeight, float density) {
@@ -1490,20 +1527,20 @@ public final class GlassNavigationBarPatch {
         final boolean dark = isGlassDark();
         Canvas canvas = scope.patch_getCanvas().patch_getNativeCanvas();
 
-        GlassNavigationBarEdge.drawShadow(canvas, left, top, width, height, radius);
+        GlassNavigationBarEdge.drawShadow(canvas, left, top, width, height, radius, LOOK.strength());
 
         if (FROSTED_ENABLED && hasPageBehind) {
             GlassNavigationBarBlur.drawBackdrop(scope, left, top, width, height, radius, pageColor);
         }
 
         scope.patch_drawRoundRect(
-                getGlassColor(dark),
+                getGlassColor(dark, LOOK),
                 pack(left, top),
                 pack(width, height),
                 pack(radius, radius)
         );
 
-        GlassNavigationBarEdge.drawEdges(canvas, left, top, width, height, radius, dark);
+        GlassNavigationBarEdge.drawEdges(canvas, left, top, width, height, radius, dark, LOOK);
     }
 
     /**
@@ -1540,25 +1577,24 @@ public final class GlassNavigationBarPatch {
         final boolean dark = isGlassDark();
         Canvas canvas = scope.patch_getCanvas().patch_getNativeCanvas();
 
-        GlassNavigationBarEdge.drawShadow(canvas, left, top, width, height, radius);
+        GlassNavigationBarEdge.drawShadow(canvas, left, top, width, height, radius, LOOK.strength());
 
         if (FROSTED_ENABLED) {
             GlassNavigationBarBlur.drawTopBarBackdrop(scope, left, top, width, height, radius);
         }
 
         scope.patch_drawRoundRect(
-                getGlassColor(dark),
+                getGlassColor(dark, LOOK),
                 pack(left, top),
                 pack(width, height),
                 pack(radius, radius)
         );
 
-        GlassNavigationBarEdge.drawOutline(canvas, left, top, width, height, radius, dark);
+        GlassNavigationBarEdge.drawOutline(canvas, left, top, width, height, radius, dark, LOOK);
     }
 
-    static float getBarRowHeightPx(float density, int heightPercent) {
-        final float extra = Math.max(0, BAR_CAPSULE_HEIGHT_DP * (heightPercent - 100) / 100);
-        return (BAR_ROW_HEIGHT_DP + extra) * density;
+    static float getBarRowExtraHeightDp(int heightPercent) {
+        return Math.max(0, BAR_CAPSULE_HEIGHT_DP * (heightPercent - 100) / 100);
     }
 
     /**
@@ -1583,39 +1619,9 @@ public final class GlassNavigationBarPatch {
         }
     }
 
-    static float computeBarPillRect(RectF outRect, float buttonLeft, float buttonWidth,
-                                    float capsuleTop, float capsuleHeight,
-                                    float density, boolean roundEnds) {
-        final float inset = BAR_PILL_INSET_DP * density;
-        final float left = buttonLeft + inset;
-        final float right = buttonLeft + buttonWidth - inset;
-        final float top = capsuleTop + inset;
-        final float bottom = capsuleTop + capsuleHeight - inset;
-        if (right <= left || bottom <= top) {
-            outRect.setEmpty();
-            return 0;
-        }
-        outRect.set(left, top, right, bottom);
+    static float getPillRadius(float width, float height, float density, boolean roundEnds) {
         return roundEnds
-                ? (bottom - top) / 2
-                : (CORNER_RADIUS_DP - BAR_PILL_INSET_DP) * density;
-    }
-
-    static float computeRailPillRect(RectF outRect, float capsuleLeft, float capsuleWidth,
-                                     float buttonTop, float buttonHeight,
-                                     float density, boolean roundEnds) {
-        final float inset = BAR_PILL_INSET_DP * density;
-        final float left = capsuleLeft + inset;
-        final float right = capsuleLeft + capsuleWidth - inset;
-        final float top = buttonTop + inset;
-        final float bottom = buttonTop + buttonHeight - inset;
-        if (right <= left || bottom <= top) {
-            outRect.setEmpty();
-            return 0;
-        }
-        outRect.set(left, top, right, bottom);
-        return roundEnds
-                ? Math.min(right - left, bottom - top) / 2
+                ? Math.min(width, height) / 2
                 : (CORNER_RADIUS_DP - BAR_PILL_INSET_DP) * density;
     }
 
@@ -1627,16 +1633,18 @@ public final class GlassNavigationBarPatch {
      */
     static void drawBarPill(ContentDrawScope scope, float buttonLeft, float buttonWidth) {
         final float density = getDensity();
-        final float capsuleHeight = getBarCapsuleHeightPx(density);
-        final float capsuleTop = (getBarRowHeightPx(density) - capsuleHeight) / 2;
-        final float radius = computeBarPillRect(
-                PILL_RECT, buttonLeft, buttonWidth, capsuleTop, capsuleHeight,
-                density, Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS.get());
-        if (PILL_RECT.isEmpty()) {
+        final float inset = BAR_PILL_INSET_DP * density;
+        final float pillWidth = buttonWidth - 2 * inset;
+        final float pillHeight = getBarCapsuleHeightPx(density) - 2 * inset;
+        if (pillWidth <= 0 || pillHeight <= 0) {
             return;
         }
 
-        drawPill(scope, PILL_RECT.left, PILL_RECT.top, PILL_RECT.width(), PILL_RECT.height(), radius);
+        final float top = (getBarRowHeightPx(density) - pillHeight) / 2;
+        final float radius = getPillRadius(pillWidth, pillHeight, density,
+                Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS.get());
+
+        drawPill(scope, buttonLeft + inset, top, pillWidth, pillHeight, radius);
     }
 
     private static void drawRailPill(ContentDrawScope scope) {
@@ -1649,15 +1657,18 @@ public final class GlassNavigationBarPatch {
 
         // The pill is inset from the rail capsule, which is inset from the rail.
         final float density = getDensity();
-        final float railGap = RAIL_GAP_DP * density;
-        final float radius = computeRailPillRect(
-                PILL_RECT, railGap, width - 2 * railGap, 0, height,
-                density, Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS.get());
-        if (PILL_RECT.isEmpty()) {
+        final float inset = BAR_PILL_INSET_DP * density;
+        final float sideInset = RAIL_GAP_DP * density + inset;
+        final float pillWidth = width - 2 * sideInset;
+        final float pillHeight = height - 2 * inset;
+        if (pillWidth <= 0 || pillHeight <= 0) {
             return;
         }
 
-        drawPill(scope, PILL_RECT.left, PILL_RECT.top, PILL_RECT.width(), PILL_RECT.height(), radius);
+        final float radius = getPillRadius(pillWidth, pillHeight, density,
+                Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS.get());
+
+        drawPill(scope, sideInset, inset, pillWidth, pillHeight, radius);
     }
 
     /**
@@ -1666,11 +1677,15 @@ public final class GlassNavigationBarPatch {
     static void drawPill(ContentDrawScope scope, float left, float top,
                          float width, float height, float radius) {
         scope.patch_drawRoundRect(
-                ThemePatch.getPillColor(isGlassDark() ? PILL_COLOR_DARK : PILL_COLOR_LIGHT),
+                getPillColor(isGlassDark()),
                 pack(left, top),
                 pack(width, height),
                 pack(radius, radius)
         );
+    }
+
+    static long getPillColor(boolean dark) {
+        return ThemePatch.getPillColor(dark ? PILL_COLOR_DARK : PILL_COLOR_LIGHT);
     }
 
     static int getPageColor() {
@@ -1693,20 +1708,16 @@ public final class GlassNavigationBarPatch {
         return isGlassDark(Settings.GLASS_NAVIGATION_BAR_COLOR.get(), isDarkTheme);
     }
 
-    static long getGlassColor(boolean dark, int opacityPercent, GlassStrength strength, boolean frosted) {
-        final int effectiveOpacity = strength == GlassStrength.SOLID
-                ? Math.max(opacityPercent, SOLID_MIN_OPACITY_PERCENT)
-                : opacityPercent;
-        final float opacity = frosted ? FROSTED_OPACITY : 1;
-        final long alpha = Math.round(255 * effectiveOpacity * opacity / 100);
+    static long getGlassColor(boolean dark, GlassLook look) {
+        final int opacityPercent = look.strength() == GlassStrength.SOLID
+                ? Math.max(look.opacityPercent(), SOLID_MIN_OPACITY_PERCENT)
+                : look.opacityPercent();
+        final float opacity = look.frosted() ? FROSTED_OPACITY : 1;
+        final long alpha = Math.round(255 * opacityPercent * opacity / 100);
         // Follows the background of the Theme patch, if it is used.
         final int rgb = ThemePatch.getGlassColor(dark ? GLASS_RGB_DARK : GLASS_RGB_LIGHT, dark) & 0xFFFFFF;
         final long argb = (alpha << 24) | rgb;
 
         return argb << 32;
-    }
-
-    static long getGlassColor(boolean dark) {
-        return getGlassColor(dark, OPACITY_PERCENT, STRENGTH, FROSTED_ENABLED);
     }
 }

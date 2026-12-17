@@ -18,13 +18,10 @@ import app.morphe.extension.shared.settings.IntegerSetting;
 /**
  * Slider for navigation bar settings that previews changes live inside the dialog.
  */
-@SuppressWarnings({"deprecation", "unused"})
+@SuppressWarnings("deprecation")
 public final class NavigationBarSeekBarPreference extends SeekBarSettingPreference {
 
     private final IntegerSetting setting;
-    @Nullable
-    private GlassNavigationBarPreview preview;
-    private int lastPreviewValue = Integer.MIN_VALUE;
 
     public NavigationBarSeekBarPreference(Context context, IntegerSetting setting) {
         super(context, setting);
@@ -33,25 +30,14 @@ public final class NavigationBarSeekBarPreference extends SeekBarSettingPreferen
 
     @Nullable
     @Override
-    protected View onCreateDialogHeader(Context context, int value) {
-        if (!GlassNavigationBarPreview.isSupported()) {
-            preview = null;
-            return null;
-        }
-        GlassNavigationBarPreview view = new GlassNavigationBarPreview(context);
-        view.setOverride(setting, value);
-        view.refresh();
-        preview = view;
-        lastPreviewValue = value;
-        return view;
+    protected View createDialogHeader(Context context) {
+        return GlassNavigationBarPreview.isSupported()
+                ? new GlassNavigationBarPreview(context)
+                : null;
     }
 
     @Override
-    protected void onPendingValueChanged(int value) {
-        if (preview != null && lastPreviewValue != value) {
-            lastPreviewValue = value;
-            preview.setOverride(setting, value);
-            preview.refresh();
-        }
+    protected void updateDialogHeader(View header, int value) {
+        ((GlassNavigationBarPreview) header).setPendingValue(setting, value);
     }
 }

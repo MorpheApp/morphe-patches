@@ -53,6 +53,11 @@ import app.morphe.extension.shared.ui.Dim;
 @SuppressWarnings("deprecation")
 public final class NavigationBarTabsPreference extends Preference implements SettingPreference {
 
+    /**
+     * Shorter windows need the space for the list of tabs.
+     */
+    private static final int PREVIEW_MIN_HEIGHT_DP = 600;
+
     public NavigationBarTabsPreference(Context context) {
         super(context);
 
@@ -103,7 +108,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         List<String> initialRemoved = new ArrayList<>(removedTabs);
         final int textColor = ThemeUtils.getDialogTextColor();
         GlassNavigationBarPreview preview = GlassNavigationBarPreview.isSupported()
-                && context.getResources().getConfiguration().screenHeightDp >= 600
+                && context.getResources().getConfiguration().screenHeightDp >= PREVIEW_MIN_HEIGHT_DP
                 ? new GlassNavigationBarPreview(context)
                 : null;
 
@@ -308,11 +313,14 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             return count;
         }
 
-        void updateEditorState() {
+        private void updatePreview() {
             if (preview != null) {
-                preview.setLabelOverrides(pendingFavorite, pendingCustomFeedName);
-                preview.setTabs(collectTags(visibleContainer));
+                preview.setTabs(collectTags(visibleContainer), pendingFavorite, pendingCustomFeedName);
             }
+        }
+
+        void updateEditorState() {
+            updatePreview();
             removedHeading.setVisibility(
                     removedContainer.getChildCount() == 0 ? View.GONE : View.VISIBLE);
 
@@ -382,10 +390,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             if (NavigationShortcuts.isConfigurable(tabName)) {
                 label.setOnClickListener(v -> promptShortcutConfig(tabName, () -> {
                     label.setText(getEditorTabLabel(tabName));
-                    if (preview != null) {
-                        preview.setLabelOverrides(pendingFavorite, pendingCustomFeedName);
-                        preview.refresh();
-                    }
+                    updatePreview();
                 }));
             }
             row.addView(label, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
@@ -495,9 +500,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                         if (offset > next.getHeight() / 2f) {
                             container.removeView(next);
                             container.addView(next, index);
-                            if (preview != null) {
-                                preview.setTabs(collectTags(container));
-                            }
+                            updatePreview();
                             dragStartY += next.getHeight();
                             offset -= next.getHeight();
                         }
@@ -506,9 +509,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                         if (-offset > previous.getHeight() / 2f) {
                             container.removeView(previous);
                             container.addView(previous, index);
-                            if (preview != null) {
-                                preview.setTabs(collectTags(container));
-                            }
+                            updatePreview();
                             dragStartY -= previous.getHeight();
                             offset += previous.getHeight();
                         }
@@ -606,20 +607,6 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         if (shortcutLabel != null) {
             return shortcutLabel;
         }
-        if (labelResId != 0) {
-            return context.getString(labelResId);
-        }
-        return switch (tabName) {
-            case HideNavigationButtonsPatch.TAB_HOME -> str("morphe_navigation_bar_tab_home");
-            case "Communities", "MyCommunities" -> str("morphe_navigation_bar_tab_communities");
-            case "Answers" -> str("morphe_navigation_bar_tab_answers");
-            case HideNavigationButtonsPatch.TAB_POST -> str("morphe_navigation_bar_tab_create");
-            case "Chat" -> str("morphe_navigation_bar_tab_chat");
-            case "Inbox", "UnifiedInbox" -> str("morphe_navigation_bar_tab_inbox");
-            case "Games" -> str("morphe_navigation_bar_tab_games");
-            case HideNavigationButtonsPatch.TAB_PROFILE -> str("morphe_navigation_bar_tab_profile");
-            case HideNavigationButtonsPatch.TAB_SEARCH -> str("morphe_navigation_bar_tab_search");
-            default -> tabName;
-        };
+        return HideNavigationButtonsPatch.getTabLabel(context, tabName, labelResId);
     }
 }

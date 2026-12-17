@@ -431,10 +431,7 @@ public final class NavigationShortcuts {
     }
 
     @Nullable
-    private static Shortcut findShortcut(@Nullable String id) {
-        if (id == null) {
-            return null;
-        }
+    private static Shortcut findShortcut(String id) {
         for (Shortcut shortcut : SHORTCUTS) {
             if (shortcut.id.equals(id)) {
                 return shortcut;
@@ -443,28 +440,33 @@ public final class NavigationShortcuts {
         return null;
     }
 
+    /**
+     * @return Name of the Reddit icon of a shortcut, or null if the tab is not a shortcut.
+     */
     @Nullable
     static String getIconName(String id) {
         Shortcut shortcut = findShortcut(id);
         return shortcut == null ? null : shortcut.iconName;
     }
 
+    /**
+     * @param favoriteSubreddit Subreddit of the Favorite shortcut, or null if none is chosen.
+     * @param customFeedName    Name of the Custom feed shortcut feed, or null if none is chosen.
+     * @return The navigation bar label of a shortcut, or null if the tab is not a shortcut.
+     */
     @Nullable
-    static String getBarLabel(String id, @Nullable String favorite, @Nullable String customFeedName) {
+    static String getBarLabel(String id, @Nullable String favoriteSubreddit, @Nullable String customFeedName) {
         Shortcut shortcut = findShortcut(id);
         if (shortcut == null) {
             return null;
         }
-        if (FAVORITE_ID.equals(id) && favorite != null) {
-            return favorite;
+        if (FAVORITE_ID.equals(id) && favoriteSubreddit != null) {
+            return favoriteSubreddit;
         }
         if (CUSTOM_FEED_ID.equals(id) && customFeedName != null) {
             return customFeedName;
         }
-        if (shortcut.labelId != 0) {
-            return Utils.getContext().getString(shortcut.labelId);
-        }
-        return null;
+        return Utils.getContext().getString(shortcut.labelId);
     }
 
     /**
@@ -481,12 +483,8 @@ public final class NavigationShortcuts {
         if (CUSTOM_FEED_ID.equals(id) && customFeedName != null) {
             return customFeedName;
         }
-        for (Shortcut shortcut : SHORTCUTS) {
-            if (shortcut.id.equals(id)) {
-                return str(shortcut.editorLabelKey);
-            }
-        }
-        return null;
+        Shortcut shortcut = findShortcut(id);
+        return shortcut == null ? null : str(shortcut.editorLabelKey);
     }
 
     /**

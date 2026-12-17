@@ -7,6 +7,10 @@
 
 package app.morphe.extension.reddit.patches;
 
+import static app.morphe.extension.shared.StringRef.str;
+
+import android.content.Context;
+
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -177,16 +181,23 @@ public final class HideNavigationButtonsPatch {
         return getMaxVisibleTabs(GlassNavigationBarPatch.isSearchButtonEnabled(), searchTabInBar);
     }
 
+    /**
+     * @param searchButtonEnabled If the glass Search button is enabled in the settings,
+     *                            which the bar only uses after a restart.
+     */
     static int getMaxVisibleTabs(boolean searchButtonEnabled, boolean searchTabInBar) {
         return searchButtonEnabled && !searchTabInBar
                 ? MAX_VISIBLE_TABS_WITH_SEARCH_BUTTON
                 : MAX_VISIBLE_TABS;
     }
 
-    static List<String> capVisibleTabs(List<String> names, int cap) {
-        final int maxVisible = Math.max(1, cap);
+    /**
+     * A saved list can have more buttons than the bar holds. Home is always kept.
+     * Auto-scroll is always kept and does not count toward the limit.
+     */
+    static List<String> capVisibleTabs(List<String> names, int limit) {
+        final int maxVisible = Math.max(1, limit);
         List<String> result = new ArrayList<>(names);
-        // Auto-scroll is always kept and does not count toward the limit.
         final int autoScrollIndex = result.indexOf(NavigationShortcuts.AUTO_SCROLL_ID);
         if (autoScrollIndex >= 0) {
             result.remove(autoScrollIndex);
@@ -322,6 +333,28 @@ public final class HideNavigationButtonsPatch {
             fallback.put(name, 0);
         }
         return fallback;
+    }
+
+    /**
+     * @param labelResId Label of the offered tab, or 0 if unknown.
+     * @return The label of a Reddit tab or the Search tab.
+     */
+    public static String getTabLabel(Context context, String tabName, int labelResId) {
+        if (labelResId != 0) {
+            return context.getString(labelResId);
+        }
+        return switch (tabName) {
+            case TAB_HOME -> str("morphe_navigation_bar_tab_home");
+            case "Communities", "MyCommunities" -> str("morphe_navigation_bar_tab_communities");
+            case "Answers" -> str("morphe_navigation_bar_tab_answers");
+            case TAB_POST -> str("morphe_navigation_bar_tab_create");
+            case "Chat" -> str("morphe_navigation_bar_tab_chat");
+            case "Inbox", "UnifiedInbox" -> str("morphe_navigation_bar_tab_inbox");
+            case "Games" -> str("morphe_navigation_bar_tab_games");
+            case TAB_PROFILE -> str("morphe_navigation_bar_tab_profile");
+            case TAB_SEARCH -> str("morphe_navigation_bar_tab_search");
+            default -> tabName;
+        };
     }
 
     /**
@@ -617,9 +650,7 @@ public final class HideNavigationButtonsPatch {
             List<String> visibleNames = new ArrayList<>(seenOffered.size());
             computeTabLists(seenOffered.keySet(), visibleNames, new ArrayList<>());
 
-            // A saved list can have more buttons than the bar holds. Home is always kept.
-            // Auto-scroll is always kept and does not count toward the limit.
-            int maxVisible = getMaxVisibleTabs(visibleNames.contains(TAB_SEARCH)) - unmappedItems.size();
+            final int maxVisible = getMaxVisibleTabs(visibleNames.contains(TAB_SEARCH)) - unmappedItems.size();
             visibleNames = capVisibleTabs(visibleNames, maxVisible);
 
             List<Object> result = new ArrayList<>(visibleNames.size() + unmappedItems.size());

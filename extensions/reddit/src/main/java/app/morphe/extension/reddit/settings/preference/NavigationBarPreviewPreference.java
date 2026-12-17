@@ -22,21 +22,29 @@ import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
- * Non-interactive preference row displaying a live {@link GlassNavigationBarPreview}.
+ * Row with a live {@link GlassNavigationBarPreview}, which follows the saved settings.
  */
-@SuppressWarnings({"deprecation", "unused"})
+@SuppressWarnings("deprecation")
 public final class NavigationBarPreviewPreference extends Preference {
 
-    private static final String KEY = "morphe_navigation_bar_preview";
-
-    private final SettingsChangeListener listener = new SettingsChangeListener(this::scheduleRefresh);
     @Nullable
     private GlassNavigationBarPreview preview;
-    private boolean refreshPosted;
+    private final Runnable refreshPreview = () -> {
+        if (preview != null) {
+            preview.refresh();
+        }
+    };
+    private final SettingsChangeListener listener = new SettingsChangeListener(() -> {
+        if (preview != null) {
+            // A preset changes many settings at once.
+            preview.removeCallbacks(refreshPreview);
+            preview.post(refreshPreview);
+        }
+    });
 
     public NavigationBarPreviewPreference(Context context) {
         super(context);
-        setKey(KEY);
+        setKey("morphe_navigation_bar_preview");
         setPersistent(false);
         setSelectable(false);
     }
@@ -56,42 +64,19 @@ public final class NavigationBarPreviewPreference extends Preference {
     @SuppressLint("MissingSuperCall")
     @Override
     protected View onCreateView(ViewGroup parent) {
+        preview = new GlassNavigationBarPreview(getContext());
+
         FrameLayout container = new FrameLayout(getContext());
-        container.setClickable(false);
-        container.setFocusable(false);
-        container.setPaddingRelative(Dim.dp16, Dim.dp8, Dim.dp16, 0);
-
-        GlassNavigationBarPreview view = new GlassNavigationBarPreview(getContext());
-        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+        container.setPaddingRelative(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp12);
+        container.addView(preview, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT);
-        params.bottomMargin = Dim.dp12;
-        container.addView(view, params);
-
-        preview = view;
-        refreshPosted = false;
+                FrameLayout.LayoutParams.WRAP_CONTENT));
         return container;
     }
 
     @Override
     protected void onBindView(View view) {
         super.onBindView(view);
-        if (preview != null) {
-            preview.refresh();
-        }
-    }
-
-    private void scheduleRefresh() {
-        GlassNavigationBarPreview target = preview;
-        if (target == null || refreshPosted) {
-            return;
-        }
-        refreshPosted = true;
-        target.post(() -> {
-            refreshPosted = false;
-            if (target == preview) {
-                target.refresh();
-            }
-        });
+        refreshPreview.run();
     }
 }
