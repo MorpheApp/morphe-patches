@@ -64,6 +64,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
+import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.translation.TextTranslator;
@@ -532,8 +533,7 @@ public final class TranscriptSearchPatch {
                     }
                 }
 
-                List<TranscriptExportSource> sources = TranscriptExportSource.choices(
-                        videoId, captions, CopyTranscriptPatch.preferredLanguage(videoId));
+                List<TranscriptExportSource> sources = buildSources(videoId, captions);
                 if (sources.isEmpty()) {
                     Utils.runOnMainThread(() -> onTranscriptEmpty(gen));
                     return;
@@ -554,6 +554,30 @@ public final class TranscriptSearchPatch {
                 Utils.runOnMainThread(() -> onTranscriptError(gen));
             }
         });
+    }
+
+    private static List<TranscriptExportSource> buildSources(String videoId, Captions captions) {
+        String preferred = CopyTranscriptPatch.preferredLanguage(videoId);
+        String appLanguage = Requester.getAppLocale().toLanguageTag();
+        List<TranscriptExportSource> sources = TranscriptExportSource.choices(
+                videoId, captions, preferred != null ? preferred : appLanguage);
+        if (preferred != null) {
+            List<TranscriptExportSource> appSources = TranscriptExportSource.choices(videoId, captions, appLanguage);
+            if (!appSources.isEmpty() && appSources.get(0).target() != null) {
+                TranscriptExportSource appTranslation = appSources.get(0);
+                boolean exists = false;
+                for (TranscriptExportSource source : sources) {
+                    if (appTranslation.url().equals(source.url())) {
+                        exists = true;
+                        break;
+                    }
+                }
+                if (!exists) {
+                    sources.add(appTranslation);
+                }
+            }
+        }
+        return sources;
     }
 
     private static TranscriptExportSource chooseSource(
