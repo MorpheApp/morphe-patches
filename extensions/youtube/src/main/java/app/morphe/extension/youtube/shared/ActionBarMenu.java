@@ -48,6 +48,20 @@ public final class ActionBarMenu {
     }
 
     /**
+     * Drops the color of the action bar of the page that was left, so the icons use the app foreground color
+     * again if the toolbar of the new page keeps its menu.
+     * <p>
+     * Must be called from the main thread.
+     */
+    public static void resetIconColor() {
+        if (iconColor == null) {
+            return;
+        }
+        iconColor = null;
+        onIconColorChange.invoke(getIconColor());
+    }
+
+    /**
      * Called on the main thread with the new color of the icons.
      */
     public static Event<Integer> getOnIconColorChange() {
