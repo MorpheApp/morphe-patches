@@ -55,22 +55,42 @@ public abstract class ColorListPreference extends IconListPreference {
     }
 
     /**
-     * @return The color of the entry. The custom color is the color it is set to.
+     * The value of the entry for the custom color, by default.
+     */
+    public static final String CUSTOM_COLOR = "custom";
+
+    /**
+     * @return The setting of the custom color of the {@link #CUSTOM_COLOR} entry, if the list has one.
+     */
+    @Nullable
+    protected StringSetting getCustomColorSetting() {
+        return null;
+    }
+
+    /**
+     * @return The color of the entry. The custom color is the color it is set to, and an entry
+     *         that is not a hex color is transparent, an empty dot.
      */
     @ColorInt
-    protected abstract int getEntryColor(String value);
+    protected int getEntryColor(String value) {
+        StringSetting customColor = getCustomColorSetting();
+        return colorOf(customColor != null && CUSTOM_COLOR.equals(value) ? customColor.get() : value);
+    }
 
     /**
      * @return The key of the setting of the custom color if the entry is the custom color, or null.
      */
     @Nullable
-    protected abstract String getCustomColorKey(String value);
+    protected String getCustomColorKey(String value) {
+        StringSetting customColor = getCustomColorSetting();
+        return customColor != null && CUSTOM_COLOR.equals(value) ? customColor.key : null;
+    }
 
     /**
      * @return The color of a value that is a hex color, or transparent for any other value.
      */
     @ColorInt
-    protected static int colorOf(String value) {
+    private static int colorOf(String value) {
         if (!value.startsWith("#")) {
             return Color.TRANSPARENT;
         }

@@ -54,6 +54,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.translation.TextTranslator;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.settings.Settings;
@@ -83,7 +84,7 @@ public final class LiveChatTranslatePatch {
     /** The translated text keeps the color of the message. */
     public static final String TEXT_COLOR_MESSAGE = "none";
     /** The translated text has the custom color of the settings. */
-    public static final String TEXT_COLOR_CUSTOM = "custom";
+    public static final String TEXT_COLOR_CUSTOM = ColorListPreference.CUSTOM_COLOR;
 
     /** Included in the start of the component path of every chat row. */
     private static final String LIVE_CHAT = "live_chat";

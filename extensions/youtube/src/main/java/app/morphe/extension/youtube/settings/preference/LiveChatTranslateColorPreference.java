@@ -10,10 +10,8 @@ package app.morphe.extension.youtube.settings.preference;
 import android.content.Context;
 import android.util.AttributeSet;
 
-import androidx.annotation.Nullable;
-
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
-import app.morphe.extension.youtube.patches.LiveChatTranslatePatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -39,18 +37,7 @@ public class LiveChatTranslateColorPreference extends ColorListPreference {
     }
 
     @Override
-    protected int getEntryColor(String value) {
-        // The color of the message is the empty dot of a transparent color.
-        return colorOf(LiveChatTranslatePatch.TEXT_COLOR_CUSTOM.equals(value)
-                ? Settings.LIVE_CHAT_TRANSLATE_COLOR.get()
-                : value);
-    }
-
-    @Nullable
-    @Override
-    protected String getCustomColorKey(String value) {
-        return LiveChatTranslatePatch.TEXT_COLOR_CUSTOM.equals(value)
-                ? Settings.LIVE_CHAT_TRANSLATE_COLOR.key
-                : null;
+    protected StringSetting getCustomColorSetting() {
+        return Settings.LIVE_CHAT_TRANSLATE_COLOR;
     }
 }

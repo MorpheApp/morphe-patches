@@ -21,6 +21,7 @@ import android.util.AttributeSet;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.youtube.patches.GlassPlayerControlsPatch;
@@ -50,20 +51,8 @@ public class GlassTintPreference extends ColorListPreference {
     }
 
     @Override
-    protected int getEntryColor(String value) {
-        if (GlassPlayerControlsPatch.TINT_CUSTOM.equals(value)) {
-            return colorOf(Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT_CUSTOM_COLOR.get());
-        }
-        // No tint is the empty dot of a transparent color.
-        return colorOf(value);
-    }
-
-    @Nullable
-    @Override
-    protected String getCustomColorKey(String value) {
-        return GlassPlayerControlsPatch.TINT_CUSTOM.equals(value)
-                ? Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT_CUSTOM_COLOR.key
-                : null;
+    protected StringSetting getCustomColorSetting() {
+        return Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT_CUSTOM_COLOR;
     }
 
     @Override
