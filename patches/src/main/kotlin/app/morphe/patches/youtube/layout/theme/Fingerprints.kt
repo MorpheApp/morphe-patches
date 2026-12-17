@@ -528,7 +528,9 @@ internal object PageTransitionTopBarBackgroundFeatureFlagFingerprint : Fingerpri
 internal object TabsBarTransparentTopBarFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
         methodCall(definingClass = "Lcom/google/android/libraries/youtube/rendering/ui/tabs/DefaultTabsBar;"),
-        literal(45830993L)
+        literal(45830993L),
+        literal(0xFF000000.toInt(), location = MatchAfterWithin(30)),
+        opcode(Opcode.OR_INT_2ADDR, location = MatchAfterWithin(5))
     )
 )
 
