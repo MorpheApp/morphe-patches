@@ -68,6 +68,7 @@ import app.morphe.extension.music.patches.lyrics.ui.WordSweepAnimator.EmphasisSa
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.Settings.WordHighlightMode;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
@@ -263,6 +264,11 @@ public final class PlayerLiveLyricsView extends View
     private int lastMeasuredHeight = -1;
 
     private int lastFrameKind = KIND_NONE;
+    private static int artistViewId;
+    private static int titleViewId;
+    @Nullable
+    private View hiddenArtistView;
+    private int hiddenArtistVisibility = View.VISIBLE;
     private long lastCapturedNow;
     private long lastPositionMs;
     private float lastSweepX;
@@ -520,6 +526,7 @@ public final class PlayerLiveLyricsView extends View
             Logger.printException(() -> "PlayerLiveLyricsView detach failure", ex);
         }
         ACTIVE_VIEWS.remove(this);
+        restoreArtist();
         super.onDetachedFromWindow();
     }
 
@@ -946,9 +953,58 @@ public final class PlayerLiveLyricsView extends View
             }
         }
 
+        updateArtistVisibility();
         updateFrameLoop();
         if (getVisibility() == View.VISIBLE) {
             invalidate();
+        }
+    }
+
+    /**
+     * Hides the artist row while the live lyrics strip is active and the setting is enabled.
+     */
+    private void updateArtistVisibility() {
+        final boolean hide = isLiveLyricsEnabled()
+                && Settings.LYRICS_HIDE_ARTIST.get()
+                && (shouldShow() || pendingTrackTransition
+                        || currentState == LyricsManager.State.LOADING);
+        if (!hide) {
+            restoreArtist();
+            return;
+        }
+        if (hiddenArtistView != null) {
+            if (hiddenArtistView.getVisibility() != View.GONE) {
+                hiddenArtistView.setVisibility(View.GONE);
+            }
+            return;
+        }
+        if (!(getParent() instanceof ViewGroup container)) return;
+        if (artistViewId == 0) {
+            artistViewId = ResourceUtils.getIdentifier(ResourceType.ID, "artist");
+        }
+        if (artistViewId == 0) return;
+        View artist = container.findViewById(artistViewId);
+        if (artist == null) return;
+
+        View target = artist;
+        if (artist.getParent() instanceof ViewGroup row && row != container) {
+            if (titleViewId == 0) {
+                titleViewId = ResourceUtils.getIdentifier(ResourceType.ID, "title");
+            }
+            // Hide the row that holds the artist and its badges, unless it also holds the title.
+            if (titleViewId == 0 || row.findViewById(titleViewId) == null) {
+                target = row;
+            }
+        }
+        hiddenArtistView = target;
+        hiddenArtistVisibility = target.getVisibility();
+        target.setVisibility(View.GONE);
+    }
+
+    private void restoreArtist() {
+        if (hiddenArtistView != null) {
+            hiddenArtistView.setVisibility(hiddenArtistVisibility);
+            hiddenArtistView = null;
         }
     }
 
