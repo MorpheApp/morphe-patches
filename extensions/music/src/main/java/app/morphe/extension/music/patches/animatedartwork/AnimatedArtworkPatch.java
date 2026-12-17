@@ -94,6 +94,19 @@ public final class AnimatedArtworkPatch {
      */
     static final boolean FULLSCREEN_PLAYER = ENABLED && Settings.FULLSCREEN_ANIMATED_PLAYER.get();
 
+    /**
+     * Apple Music artwork is square, and mostly cut off when it is shown as the player background.
+     */
+    private static final boolean FULLSCREEN_EXCLUDE_APPLE_ARTWORK =
+            FULLSCREEN_PLAYER && Settings.FULLSCREEN_EXCLUDE_APPLE_ARTWORK.get();
+
+    /**
+     * @return If the artwork of the source is shown as the background of the full-screen player.
+     */
+    private static boolean isFullscreenPlayer(ArtworkSource source) {
+        return FULLSCREEN_PLAYER && !(FULLSCREEN_EXCLUDE_APPLE_ARTWORK && source == ArtworkSource.APPLE_MUSIC);
+    }
+
     private static final boolean GLASS_ACTION_BUTTONS = Settings.GLASS_ACTION_BUTTONS.get();
 
     private static final String CACHE_FOLDER_NAME = "apple_music_artwork";
@@ -250,7 +263,8 @@ public final class AnimatedArtworkPatch {
      */
     @Nullable
     public static File currentSquareArtworkFile() {
-        return ENABLED && !FULLSCREEN_PLAYER && !artworkSource.isPlayerBackground() ? artworkFile : null;
+        return ENABLED && !isFullscreenPlayer(artworkSource) && !artworkSource.isPlayerBackground()
+                ? artworkFile : null;
     }
 
     /**
@@ -440,7 +454,7 @@ public final class AnimatedArtworkPatch {
         Utils.verifyOnMainThread();
         ImageView thumbnail = thumbnailRef.get();
         File file = artworkFile;
-        final boolean playerBackground = FULLSCREEN_PLAYER || artworkSource.isPlayerBackground();
+        final boolean playerBackground = isFullscreenPlayer(artworkSource) || artworkSource.isPlayerBackground();
 
         AnimatedArtworkView artworkView = artworkViewRef.get();
         if (artworkView != null && !artworkView.shows(thumbnail, file, playerBackground)) {

@@ -142,6 +142,8 @@ public final class AppleMusicPlayerPatch {
          * A page with at least this much alpha is seen by the user.
          */
         private static final float MOSTLY_OPAQUE_ALPHA = 0.5f;
+        private static final int MINIPLAYER_THUMBNAILS_ID =
+                ResourceUtils.getIdentifier(ResourceType.ID, "swipeable_mini_player_thumbnail_container");
         private static final int PLAYER_VIEW_PAGER_ID =
                 ResourceUtils.getIdentifier(ResourceType.ID, "player_view_pager");
         /**
@@ -466,7 +468,7 @@ public final class AppleMusicPlayerPatch {
             final int height = thumbnail.getHeight();
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View child = group.getChildAt(i);
-                if (isPatchView(child)) continue;
+                if (isPatchView(child) || isMiniplayerView(child)) continue;
 
                 if (child instanceof ViewGroup childGroup) {
                     hidePagerImages(childGroup);
@@ -478,6 +480,14 @@ public final class AppleMusicPlayerPatch {
                     hiddenPagerImages.add(image);
                 }
             }
+        }
+
+        /**
+         * The glass miniplayer scales the player artwork down to the miniplayer, but the views
+         * still report their large size, so they must not be taken for the artwork.
+         */
+        private boolean isMiniplayerView(View view) {
+            return view == miniplayer || view.getId() == MINIPLAYER_THUMBNAILS_ID;
         }
 
         private void restorePagerImages() {
