@@ -321,13 +321,21 @@ public final class AdsFilter extends Filter {
     }
 
     /**
-     * @return If the path is the root of the element, {@code identifier|CellType|}, and not
-     *         an element nested in it, such as a video of a shelf.
+     * @return If the path is the root of the element, {@code identifier|CellType|}, or {@code identifier|}
+     *         when RenderNext draws the element, and not an element nested in it, such as a video of a shelf.
      */
     private static boolean isRootPath(@Nullable String identifier, CharSequence path) {
-        return identifier != null
-                && path.length() == identifier.length() + ROOT_PATH_END.length()
-                && Utils.endsWith(path, ROOT_PATH_END);
+        if (identifier == null) {
+            return false;
+        }
+        final int identifierLength = identifier.length();
+        if (path.length() == identifierLength + ROOT_PATH_END.length()
+                && Utils.startsWith(path, identifier) && Utils.endsWith(path, ROOT_PATH_END)) {
+            return true;
+        }
+        // RenderNext only has the root of the element, whose path is the identifier followed by the separator.
+        return path.length() == identifierLength + 1
+                && Utils.startsWith(path, identifier) && path.charAt(identifierLength) == '|';
     }
 
     /**

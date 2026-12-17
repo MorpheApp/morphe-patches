@@ -396,20 +396,14 @@ public final class ElementHostsPatch {
     }
 
     /**
-     * @return The identifier of an element, such as video_metadata.eml-fe, which is the start of the first text
-     *         with a template name, such as video_metadata.eml-fe|e9138002c0b28eb4. Null if none is found.
+     * @return The identifier of an element, such as video_metadata.eml-fe or lockup.e-w, which is the start of the
+     *         first text with a template name, such as video_metadata.eml-fe|e9138002c0b28eb4. Null if none is found.
      */
     @Nullable
     static String findElementIdentifier(byte[] element) {
         for (int index = indexOfTemplateExtension(element, 0); index >= 0;
              index = indexOfTemplateExtension(element, index + 1)) {
-            int end = index + TEMPLATE_EXTENSION.length;
-            while (end < element.length && isIdentifierChar(element[end])) {
-                end++;
-            }
-            if (end >= element.length || element[end] != '|') {
-                continue;
-            }
+            int end = templateExtensionEnd(element, index);
             // The printable bytes after the separator, which can go on past the end of the text.
             int printableEnd = end + 1;
             while (printableEnd < element.length
@@ -437,16 +431,54 @@ public final class ElementHostsPatch {
     }
 
     private static final byte[] TEMPLATE_EXTENSION = ".eml".getBytes(StandardCharsets.US_ASCII);
+    private static final byte[] SHORT_TEMPLATE_EXTENSION = ".e".getBytes(StandardCharsets.US_ASCII);
+
+    private static boolean isAsciiLetterOrDigit(byte value) {
+        return (value >= 'a' && value <= 'z') || (value >= 'A' && value <= 'Z')
+                || (value >= '0' && value <= '9');
+    }
+
+    private static boolean startsWith(byte[] bytes, int index, byte[] prefix) {
+        if (index + prefix.length > bytes.length) {
+            return false;
+        }
+        for (int i = 0; i < prefix.length; i++) {
+            if (bytes[index + i] != prefix[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * @return The end of the template extension at the index, if a template name with one of the known extensions
+     *         starts there and is followed by the separator, or -1 if it is not a template name.
+     */
+    private static int templateExtensionEnd(byte[] bytes, int index) {
+        int end;
+        if (startsWith(bytes, index, TEMPLATE_EXTENSION)) {
+            end = index + TEMPLATE_EXTENSION.length;
+            while (end < bytes.length && isIdentifierChar(bytes[end])) {
+                end++;
+            }
+        } else if (startsWith(bytes, index, SHORT_TEMPLATE_EXTENSION)) {
+            // The newer A/B test templates, such as lockup.e-w|hash or video_metadata.e|hash.
+            end = index + SHORT_TEMPLATE_EXTENSION.length;
+            while (end < bytes.length && (bytes[end] == '-'
+                    || (end > index + SHORT_TEMPLATE_EXTENSION.length && isAsciiLetterOrDigit(bytes[end])))) {
+                end++;
+            }
+        } else {
+            return -1;
+        }
+        return end < bytes.length && bytes[end] == '|' ? end : -1;
+    }
 
     private static int indexOfTemplateExtension(byte[] bytes, int from) {
-        outer:
-        for (int i = from, last = bytes.length - TEMPLATE_EXTENSION.length; i <= last; i++) {
-            for (int j = 0; j < TEMPLATE_EXTENSION.length; j++) {
-                if (bytes[i + j] != TEMPLATE_EXTENSION[j]) {
-                    continue outer;
-                }
+        for (int i = from; i < bytes.length; i++) {
+            if (bytes[i] == '.' && templateExtensionEnd(bytes, i) > 0) {
+                return i;
             }
-            return i;
         }
         return -1;
     }

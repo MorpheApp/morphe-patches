@@ -66,4 +66,17 @@ public class HiddenElementTest {
         assertTrue(context.isHomeFeedOrRelatedVideo());
         assertTrue(ElementHostsPatch.isUnknownValueRead(context));
     }
+
+    @Test
+    public void elementsOfTheNewerTemplateNamesAreFound() {
+        ContextInterface context = ElementHostsPatch.getElementContext(
+                "\u000elockup.e-w|123".getBytes(StandardCharsets.US_ASCII));
+        assertNotNull(context);
+        assertEquals("lockup.e-w", context.patch_getIdentifier());
+
+        ContextInterface shelf = ElementHostsPatch.getElementContext(
+                "\u0016horizontal_shelf.e|123".getBytes(StandardCharsets.US_ASCII));
+        assertNotNull(shelf);
+        assertEquals("horizontal_shelf.e", shelf.patch_getIdentifier());
+    }
 }
