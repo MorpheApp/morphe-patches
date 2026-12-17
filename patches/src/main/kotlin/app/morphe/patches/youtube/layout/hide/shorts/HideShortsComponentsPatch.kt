@@ -122,6 +122,7 @@ private val hideShortsComponentsResourcePatch = patch {
                 SwitchPreference("morphe_hide_shorts_sound_button"),
 
                 // Upper and middle area of the player.
+                SwitchPreference("morphe_hide_shorts_header", summary = true),
                 SwitchPreference("morphe_hide_shorts_join_button", titleKey = "morphe_hide_join_button_title"),
                 SwitchPreference("morphe_hide_shorts_subscribe_button", titleKey = "morphe_hide_subscribe_button_title"),
                 SwitchPreference("morphe_hide_shorts_gesture_hints"),
@@ -217,6 +218,16 @@ val hideShortsComponentsPatch = patch(
     execute {
         addLithoFilter(EXTENSION_FILTER)
         setExtensionIsPatchIncluded(EXTENSION_FILTER)
+
+        // region Hide the Shorts header.
+
+        // The header with the back, search and menu buttons is a native view group.
+        ShortsPlayerViewCreatedFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p1 }, $EXTENSION_FILTER->hideShortsHeader(Landroid/view/View;)V"
+        )
+
+        // endregion
 
         // region Hide the empty bar below a Short.
 
