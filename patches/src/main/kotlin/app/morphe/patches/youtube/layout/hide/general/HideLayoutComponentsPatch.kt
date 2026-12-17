@@ -215,6 +215,34 @@ val hideLayoutComponentsPatch = patch(
             )
         )
 
+        PreferenceScreen.COMMENTS_SECTION.addPreferences(
+            SwitchPreference("morphe_hide_comments_channel_guidelines"),
+            SwitchPreference("morphe_hide_comments_by_members_header"),
+            SwitchPreference("morphe_hide_comments_section"),
+            SwitchPreference("morphe_hide_comments_section_in_home_feed"),
+            SwitchPreference("morphe_hide_comments_community_guidelines"),
+            SwitchPreference("morphe_hide_comments_contexts"),
+            SwitchPreference("morphe_hide_comments_filter_bar_options", summary = true),
+            SwitchPreference("morphe_hide_comments_gifs_and_images", summary = true),
+            SwitchPreference("morphe_hide_comments_none_yet"),
+            SwitchPreference("morphe_hide_comments_preview_comment", summary = true),
+            SwitchPreference("morphe_hide_comments_preview_comment_cards", summary = true),
+            SwitchPreference("morphe_hide_comments_topics", summary = true),
+            SwitchPreference("morphe_hide_comments_visit_the_community_section")
+        )
+
+        PreferenceScreen.COMMENTS_BUTTONS.addPreferences(
+            SwitchPreference("morphe_hide_comments_create_a_short_button"),
+            SwitchPreference("morphe_hide_comments_dislike_button", titleKey = "morphe_hide_dislike_button_title"),
+            SwitchPreference("morphe_hide_comments_emoji_button"),
+            SwitchPreference("morphe_hide_comments_gif_button"),
+            SwitchPreference("morphe_hide_comments_info_button"),
+            SwitchPreference("morphe_hide_comments_menu_button", summary = true),
+            SwitchPreference("morphe_hide_comments_thanks_button", titleKey = "morphe_hide_thanks_button_title"),
+            SwitchPreference("morphe_hide_comments_timestamp_button"),
+            SwitchPreference("morphe_hide_comments_translate_button", titleKey = "morphe_hide_translate_button_title")
+        )
+
         PreferenceScreen.COMMENTS.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference(
@@ -230,28 +258,6 @@ val hideLayoutComponentsPatch = patch(
                 )
             ),
             SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
-            SwitchPreference("morphe_hide_comments_channel_guidelines"),
-            SwitchPreference("morphe_hide_comments_by_members_header"),
-            SwitchPreference("morphe_hide_comments_section"),
-            SwitchPreference("morphe_hide_comments_section_in_home_feed"),
-            SwitchPreference("morphe_hide_comments_community_guidelines"),
-            SwitchPreference("morphe_hide_comments_contexts"),
-            SwitchPreference("morphe_hide_comments_create_a_short_button"),
-            SwitchPreference("morphe_hide_comments_dislike_button", titleKey = "morphe_hide_dislike_button_title"),
-            SwitchPreference("morphe_hide_comments_emoji_button"),
-            SwitchPreference("morphe_hide_comments_filter_bar_options", summary = true),
-            SwitchPreference("morphe_hide_comments_gif_button"),
-            SwitchPreference("morphe_hide_comments_gifs_and_images", summary = true),
-            SwitchPreference("morphe_hide_comments_info_button"),
-            SwitchPreference("morphe_hide_comments_menu_button", summary = true),
-            SwitchPreference("morphe_hide_comments_none_yet"),
-            SwitchPreference("morphe_hide_comments_preview_comment", summary = true),
-            SwitchPreference("morphe_hide_comments_preview_comment_cards", summary = true),
-            SwitchPreference("morphe_hide_comments_thanks_button", titleKey = "morphe_hide_thanks_button_title"),
-            SwitchPreference("morphe_hide_comments_timestamp_button"),
-            SwitchPreference("morphe_hide_comments_topics", summary = true),
-            SwitchPreference("morphe_hide_comments_translate_button", titleKey = "morphe_hide_translate_button_title"),
-            SwitchPreference("morphe_hide_comments_visit_the_community_section"),
             SwitchPreference("morphe_sanitize_comments_highlighted_search_links", summary = true),
             PreferenceScreenPreference(
                 "morphe_live_chat_screen",

@@ -645,6 +645,12 @@ object PreferenceScreen : BasePreferenceScreen(
     val PLAYER_END_SCREEN = PLAYER.Category(key = "morphe_player_end_screen_category")
     val PLAYER_COMPONENTS = PLAYER.Category(key = "morphe_player_components_category")
 
+    val COMMENTS_SECTION = COMMENTS.Category(key = "morphe_comments_section_category")
+    val COMMENTS_BUTTONS = COMMENTS.Category(
+        key = "morphe_comments_buttons_category",
+        titleKey = "morphe_buttons_category_title"
+    )
+
     val SHORTS_AUTOPLAY = SHORTS.Category(key = "morphe_shorts_autoplay_category")
     val SHORTS_MENU = SHORTS.Category(key = "morphe_shorts_menu_category")
 
