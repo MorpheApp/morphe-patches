@@ -8,7 +8,9 @@
 package app.morphe.extension.youtube.patches;
 
 import android.content.res.Resources;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -17,6 +19,10 @@ import android.graphics.drawable.DrawableWrapper;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.PixelCopy;
 import android.view.SurfaceView;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,6 +39,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
@@ -59,6 +67,11 @@ public final class GlassPlayerControlsPatch {
             && isPatchIncluded()
             && Settings.GLASS_PLAYER_CONTROL_BUTTONS.get()
             && !Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get();
+
+    /** The tint of the glass that is the custom color. */
+    public static final String TINT_CUSTOM = "custom";
+    /** The tint of the glass that is the colors of the video. */
+    public static final String TINT_AMBIENT = "ambient";
 
     private static final float BLUR_RADIUS_DP = 12;
     /** How many layouts above a control are searched for the video, as the controls are deep in the player. */
@@ -102,6 +115,165 @@ public final class GlassPlayerControlsPatch {
     }
 
     /**
+     * @param drawn   The glass the tint is drawn on, which is drawn again as the colors of the video change,
+     *                or null to only get the tint.
+     * @param surface The video below the glass.
+     * @return The color the glass is tinted with, as strong as the intensity of the settings, or transparent.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private static int getTint(@Nullable WatchedGlass drawn, @Nullable View surface) {
+        final String tint = Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT.get();
+        final int color;
+        if (TINT_AMBIENT.equals(tint)) {
+            if (!(surface instanceof SurfaceView video)) {
+                return Color.TRANSPARENT;
+            }
+            color = drawn == null ? VideoTint.get() : VideoTint.get(drawn, video);
+        } else {
+            String value = TINT_CUSTOM.equals(tint) ? Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT_CUSTOM_COLOR.get() : tint;
+            if (!value.startsWith("#")) {
+                return Color.TRANSPARENT;
+            }
+            try {
+                color = Color.parseColor(value);
+            } catch (IllegalArgumentException ex) {
+                return Color.TRANSPARENT;
+            }
+        }
+        if (Color.alpha(color) == 0) {
+            return Color.TRANSPARENT;
+        }
+        final int intensity = Math.max(0, Math.min(100, Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT_INTENSITY.get()));
+        return (color & 0xFFFFFF) | (Math.round(intensity * 2.55f) << 24);
+    }
+
+    /**
+     * The colors of the video, copied from its surface at times while the glass is drawn with them.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private static final class VideoTint {
+        private static final long SAMPLE_INTERVAL_MS = 500;
+        private static final int SAMPLE_WIDTH = 16;
+        private static final int SAMPLE_HEIGHT = 9;
+        /** How far the color goes toward the new colors of the video each frame. */
+        private static final float STEP = 0.12f;
+        private static final long STEP_INTERVAL_MS = 12;
+
+        private static final Handler handler = new Handler(Looper.getMainLooper());
+        private static final Runnable sampleAgain = VideoTint::sample;
+        /** The glass drawn since the colors were last copied, drawn again when they change. */
+        private static final Set<WatchedGlass> drawnGlass = Collections.newSetFromMap(new WeakHashMap<>());
+        private static WeakReference<SurfaceView> videoRef = new WeakReference<>(null);
+        @Nullable
+        private static Bitmap sample;
+        private static boolean sampling;
+        private static long lastSample;
+        private static long lastDrawn;
+        private static long lastStep;
+        /** The color the glass is drawn with, which goes toward the colors of the video. */
+        private static int current = Color.TRANSPARENT;
+        private static int target = Color.TRANSPARENT;
+
+        static int get() {
+            return current;
+        }
+
+        static int get(WatchedGlass glass, SurfaceView video) {
+            drawnGlass.add(glass);
+            videoRef = new WeakReference<>(video);
+            lastDrawn = SystemClock.uptimeMillis();
+            if (!sampling && lastDrawn - lastSample >= SAMPLE_INTERVAL_MS) {
+                sample();
+            }
+            return current;
+        }
+
+        /**
+         * Goes toward the colors of the video. Called before each frame of the glass.
+         */
+        static void step() {
+            final long now = SystemClock.uptimeMillis();
+            if (current == target || now - lastStep < STEP_INTERVAL_MS) {
+                return;
+            }
+            lastStep = now;
+            final int blended = Color.rgb(
+                    Math.round(Color.red(current) + (Color.red(target) - Color.red(current)) * STEP),
+                    Math.round(Color.green(current) + (Color.green(target) - Color.green(current)) * STEP),
+                    Math.round(Color.blue(current) + (Color.blue(target) - Color.blue(current)) * STEP));
+            current = blended == current ? target : blended;
+        }
+
+        private static void sample() {
+            SurfaceView video = videoRef.get();
+            // Stops once the glass is not drawn, as when the controls are hidden.
+            if (sampling || video == null || !video.isAttachedToWindow()
+                    || SystemClock.uptimeMillis() - lastDrawn > 2 * SAMPLE_INTERVAL_MS
+                    || !video.getHolder().getSurface().isValid()) {
+                return;
+            }
+            Bitmap bitmap = sample;
+            if (bitmap == null) {
+                bitmap = Bitmap.createBitmap(SAMPLE_WIDTH, SAMPLE_HEIGHT, Bitmap.Config.ARGB_8888);
+                sample = bitmap;
+            }
+            sampling = true;
+            try {
+                PixelCopy.request(video, bitmap, VideoTint::onSampled, handler);
+            } catch (IllegalArgumentException ex) {
+                sampling = false;
+            }
+        }
+
+        private static void onSampled(int result) {
+            sampling = false;
+            lastSample = SystemClock.uptimeMillis();
+            Bitmap bitmap = sample;
+            if (result == PixelCopy.SUCCESS && bitmap != null) {
+                final int color = colorOf(bitmap);
+                if (color != target) {
+                    target = color;
+                    if (current == Color.TRANSPARENT) {
+                        current = color;
+                    }
+                    for (WatchedGlass glass : drawnGlass) {
+                        glass.invalidateSelf();
+                    }
+                    drawnGlass.clear();
+                }
+            }
+            handler.removeCallbacks(sampleAgain);
+            handler.postDelayed(sampleAgain, SAMPLE_INTERVAL_MS);
+        }
+
+        /**
+         * @return The color of the video, mostly of its vivid parts, as bright as a tint shows.
+         */
+        private static int colorOf(Bitmap bitmap) {
+            float[] hsv = new float[3];
+            float red = 0, green = 0, blue = 0, total = 0;
+            for (int y = 0; y < SAMPLE_HEIGHT; y++) {
+                for (int x = 0; x < SAMPLE_WIDTH; x++) {
+                    final int pixel = bitmap.getPixel(x, y);
+                    Color.colorToHSV(pixel, hsv);
+                    final float weight = 0.05f + hsv[1] * hsv[2];
+                    red += Color.red(pixel) * weight;
+                    green += Color.green(pixel) * weight;
+                    blue += Color.blue(pixel) * weight;
+                    total += weight;
+                }
+            }
+            Color.colorToHSV(Color.rgb(Math.round(red / total), Math.round(green / total), Math.round(blue / total)), hsv);
+            // A gray video is a white tint, a colored one its hue.
+            if (hsv[1] > 0.1f) {
+                hsv[1] = Math.max(hsv[1], 0.5f);
+            }
+            hsv[2] = Math.max(hsv[2], 0.8f);
+            return Color.HSVToColor(hsv);
+        }
+    }
+
+    /**
      * @return The alpha, faded with the view and the views it is drawn in up to the ancestor, such as while the
      *         controls fade out.
      */
@@ -130,6 +302,8 @@ public final class GlassPlayerControlsPatch {
         @Nullable
         private ViewTreeObserver watchedObserver;
         private WeakReference<View> surfaceRef = new WeakReference<>(null);
+        /** The tint the glass was last drawn with. */
+        private int drawnTint;
 
         WatchedGlass(@Nullable Drawable background) {
             super(background);
@@ -162,7 +336,12 @@ public final class GlassPlayerControlsPatch {
                     watchedObserver = null;
                     return;
                 }
-                if (hasChanged(host)) {
+                VideoTint.step();
+                final int tint = getTint(null, surfaceRef.get());
+                final boolean tintChanged = tint != drawnTint;
+                // Once, even if the glass is then not drawn.
+                drawnTint = tint;
+                if (hasChanged(host) || tintChanged) {
                     invalidateSelf();
                 }
             } catch (Exception ex) {
@@ -180,6 +359,15 @@ public final class GlassPlayerControlsPatch {
                 surfaceRef = new WeakReference<>(surface);
             }
             return surface instanceof SurfaceView;
+        }
+
+        /**
+         * @return The tint to draw the glass with, once it can be drawn.
+         */
+        final int tint() {
+            final int tint = getTint(this, surfaceRef.get());
+            drawnTint = tint;
+            return tint;
         }
 
         final boolean canDrawGlass(Canvas canvas, View host) {
@@ -220,7 +408,8 @@ public final class GlassPlayerControlsPatch {
             super.draw(canvas);
 
             if (glass) {
-                finish.drawClipped(canvas, path, shape, getAlpha(), host.getResources().getDisplayMetrics().density);
+                finish.drawClipped(canvas, path, shape, getAlpha(), host.getResources().getDisplayMetrics().density,
+                        tint());
             }
         }
 
@@ -411,6 +600,7 @@ public final class GlassPlayerControlsPatch {
                 return;
             }
             final float density = container.getResources().getDisplayMetrics().density;
+            final int tint = tint();
             for (int i = 0, count = pills.size(); i < count; i++) {
                 if (i == windowBlurs.size()) {
                     Drawable blur = BlurRegion.create(container, BLUR_RADIUS_DP);
@@ -425,7 +615,7 @@ public final class GlassPlayerControlsPatch {
 
                 path.reset();
                 path.addRoundRect(pill.shape, radii, Path.Direction.CW);
-                finish.drawClipped(canvas, path, pill.shape, pill.finishAlpha, density);
+                finish.drawClipped(canvas, path, pill.shape, pill.finishAlpha, density, tint);
             }
             watch(container);
         }

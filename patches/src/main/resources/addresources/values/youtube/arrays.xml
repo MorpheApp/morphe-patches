@@ -1508,4 +1508,27 @@
         <item>AUTHOR</item>
         <item>TITLE</item>
     </string-array>
+    <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+    <string-array name="morphe_glass_player_control_buttons_tint_entries">
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_none</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_blue</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_green</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_purple</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_pink</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_orange</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_cyan</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_custom</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_ambient</item>
+    </string-array>
+    <string-array name="morphe_glass_player_control_buttons_tint_entry_values">
+        <item>none</item>
+        <item>#3EA6FF</item>
+        <item>#2BA640</item>
+        <item>#A970FF</item>
+        <item>#FF4E86</item>
+        <item>#FF8A00</item>
+        <item>#00D4E6</item>
+        <item>custom</item>
+        <item>ambient</item>
+    </string-array>
 </resources>

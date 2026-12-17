@@ -23,6 +23,7 @@ public final class GlassFinish {
     private static final int RIM_COLOR = 0x33FFFFFF;
     private static final float RIM_WIDTH_DP = 0.7f;
 
+    private final Paint tintPaint = new Paint();
     private final Paint sheenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     /** The top and bottom of the shape the gradient was made for. */
@@ -38,8 +39,23 @@ public final class GlassFinish {
      * Draws inside the shape, clipping the canvas to it.
      */
     public void drawClipped(Canvas canvas, Path shape, RectF bounds, int alpha, float density) {
+        drawClipped(canvas, shape, bounds, alpha, density, Color.TRANSPARENT);
+    }
+
+    /**
+     * Draws inside the shape, clipping the canvas to it.
+     *
+     * @param tint A color the glass is tinted with below the sheen, or transparent.
+     */
+    public void drawClipped(Canvas canvas, Path shape, RectF bounds, int alpha, float density, int tint) {
         final int saveCount = canvas.save();
         canvas.clipPath(shape);
+        final int tintAlpha = Color.alpha(tint) * alpha / 255;
+        if (tintAlpha > 0) {
+            tintPaint.setColor(tint);
+            tintPaint.setAlpha(tintAlpha);
+            canvas.drawRect(bounds, tintPaint);
+        }
         draw(canvas, shape, bounds, alpha, density);
         canvas.restoreToCount(saveCount);
     }
