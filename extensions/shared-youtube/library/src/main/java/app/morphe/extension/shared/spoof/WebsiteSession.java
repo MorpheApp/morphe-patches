@@ -208,6 +208,19 @@ public final class WebsiteSession {
     private static final long TIMEOUT_MILLISECONDS = 12 * 1000;
 
     /**
+     * The longest time a hidden page whose player makes no request for the video is waited for, see
+     * {@link Page#checkPlayer()}. That time is not counted in {@link #TIMEOUT_MILLISECONDS}, since a new page
+     * needs all of it to make the session (<a href="https://github.com/MorpheApp/morphe-patches/issues/6523">issue 6523</a>).
+     */
+    private static final long HIDDEN_PAGE_MAX_MILLISECONDS = START_PLAYER_DELAY_MILLISECONDS
+            + 2 * WATCHDOG_INTERVAL_MILLISECONDS;
+
+    /**
+     * How long the session of a video is waited for.
+     */
+    private static final long SESSION_WAIT_MILLISECONDS = TIMEOUT_MILLISECONDS + HIDDEN_PAGE_MAX_MILLISECONDS;
+
+    /**
      * Pages opened for the session of a video. A page that fails, such as when its renderer is gone,
      * or it cannot be loaded, is replaced by a new page, in the time of {@link #TIMEOUT_MILLISECONDS}.
      */
@@ -675,8 +688,18 @@ public final class WebsiteSession {
      * The page failed, and another page can make the session.
      */
     private static final class PageFailedException extends Exception {
+        /**
+         * If the page is hidden and its player made no request for the video, see {@link Page#checkPlayer()}.
+         */
+        final boolean hiddenPage;
+
         PageFailedException(String message) {
+            this(message, false);
+        }
+
+        PageFailedException(String message, boolean hiddenPage) {
             super(message);
+            this.hiddenPage = hiddenPage;
         }
     }
 
@@ -960,7 +983,7 @@ public final class WebsiteSession {
             }
         }
         try {
-            return started.future.get(TIMEOUT_MILLISECONDS, TimeUnit.MILLISECONDS);
+            return started.future.get(SESSION_WAIT_MILLISECONDS, TimeUnit.MILLISECONDS);
         } catch (Exception ex) {
             Logger.printInfo(() -> "Could not get the website session of " + videoId, ex);
             return null;
@@ -983,7 +1006,7 @@ public final class WebsiteSession {
             return null;
         }
         try {
-            Session session = started.future.get(TIMEOUT_MILLISECONDS, TimeUnit.MILLISECONDS);
+            Session session = started.future.get(SESSION_WAIT_MILLISECONDS, TimeUnit.MILLISECONDS);
             return session == null ? null : session.visitorData;
         } catch (Exception ex) {
             // The fetch of the streams reports it.
@@ -997,14 +1020,17 @@ public final class WebsiteSession {
     @Nullable
     private static Session load(String videoId, ClientType client) {
         final long start = System.currentTimeMillis();
-        final long deadline = SystemClock.elapsedRealtime() + TIMEOUT_MILLISECONDS;
+        // Start of the time of the pages, see TIMEOUT_MILLISECONDS.
+        long timeoutStart = start;
+        long deadline = SystemClock.elapsedRealtime() + TIMEOUT_MILLISECONDS;
         for (int attempt = 1; ; attempt++) {
+            final long pageDeadline = deadline;
             CompletableFuture<PageLoad> pageLoadFuture = new CompletableFuture<>();
             Utils.runOnMainThread(() -> {
                 Page page = null;
                 try {
                     page = takePage(client);
-                    pageLoadFuture.complete(new PageLoad(page, page.load(videoId, deadline)));
+                    pageLoadFuture.complete(new PageLoad(page, page.load(videoId, pageDeadline)));
                 } catch (Exception ex) {
                     if (page != null) {
                         releasePage(page, false);
@@ -1016,9 +1042,9 @@ public final class WebsiteSession {
             boolean pageWorks = false;
             try {
                 PageLoad pageLoad = pageLoadFuture.get(Math.max(TIMEOUT_MILLISECONDS
-                        - (System.currentTimeMillis() - start), 0), TimeUnit.MILLISECONDS);
+                        - (System.currentTimeMillis() - timeoutStart), 0), TimeUnit.MILLISECONDS);
                 page = pageLoad.page;
-                final long remaining = TIMEOUT_MILLISECONDS - (System.currentTimeMillis() - start);
+                final long remaining = TIMEOUT_MILLISECONDS - (System.currentTimeMillis() - timeoutStart);
                 Session session = pageLoad.session.get(Math.max(remaining, 0), TimeUnit.MILLISECONDS);
                 pageWorks = true;
                 final int blocked = page.blockedRequests.getAndSet(0);
@@ -1042,8 +1068,15 @@ public final class WebsiteSession {
                         + (System.currentTimeMillis() - start) + " ms", ex);
                 // A page that showed an ad is not stuck, and its player can load the next video.
                 pageWorks = page != null && page.adShown;
+                if (ex.getCause() instanceof PageFailedException failed && failed.hiddenPage) {
+                    // The new page has the time the hidden page took, see HIDDEN_PAGE_MAX_MILLISECONDS.
+                    final long newTimeoutStart = Math.min(System.currentTimeMillis(),
+                            start + HIDDEN_PAGE_MAX_MILLISECONDS);
+                    deadline += newTimeoutStart - timeoutStart;
+                    timeoutStart = newTimeoutStart;
+                }
                 if (attempt >= MAX_PAGE_ATTEMPTS || !(ex.getCause() instanceof PageFailedException)
-                        || System.currentTimeMillis() - start >= TIMEOUT_MILLISECONDS) {
+                        || System.currentTimeMillis() - timeoutStart >= TIMEOUT_MILLISECONDS) {
                     return null;
                 }
             } finally {
@@ -1059,8 +1092,9 @@ public final class WebsiteSession {
                 }
             }
             final int nextAttempt = attempt + 1;
+            final long timeLeft = TIMEOUT_MILLISECONDS - (System.currentTimeMillis() - timeoutStart);
             Logger.printDebug(() -> "Website session: loading the video again for " + videoId + ", attempt: "
-                    + nextAttempt + ", time left: " + (TIMEOUT_MILLISECONDS - (System.currentTimeMillis() - start)) + " ms");
+                    + nextAttempt + ", time left: " + timeLeft + " ms");
         }
     }
 
@@ -1812,7 +1846,7 @@ public final class WebsiteSession {
          * A page hidden for minutes, as with the screen off, can make no request for it at all,
          * also when its player is started, while a new page still makes the session
          * (<a href="https://github.com/MorpheApp/morphe-patches/issues/6523">issue 6523</a>).
-         * The page is then given up, so the video opens in a new page in the time left.
+         * The page is then given up, so the video opens in a new page, see {@link #HIDDEN_PAGE_MAX_MILLISECONDS}.
          */
         private void checkPlayer() {
             String videoId = pendingVideoId;
@@ -1827,7 +1861,7 @@ public final class WebsiteSession {
                         Logger.printDebug(() -> "Website session: " + logName()
                                 + ": the player of the hidden page made no request for the video loaded in it");
                         future.completeExceptionally(new PageFailedException(
-                                "The player of the hidden page made no request"));
+                                "The player of the hidden page made no request", true));
                         return;
                     }
                     openTime = now;
