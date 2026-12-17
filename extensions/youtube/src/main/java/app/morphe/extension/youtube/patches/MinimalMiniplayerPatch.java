@@ -1221,6 +1221,11 @@ public final class MinimalMiniplayerPatch {
                 updateVideoClip();
                 onEnd.run();
                 morphFadeFrom = 0f;
+
+                // The navigation bar can move or appear while the bar morphs in, such as on startup.
+                if (barShapeApplied && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED) {
+                    reapplyBarBounds();
+                }
             }
         });
 
@@ -1401,18 +1406,22 @@ public final class MinimalMiniplayerPatch {
 
     /**
      * YouTube asks for the bounds when the navigation bar goes away for the keyboard, which is
-     * before the keyboard is reported as shown, and does not ask again once it is.
+     * before the keyboard is reported as shown, and does not ask again once it is. The bar also
+     * follows the navigation bar of the app, whose own layout can change without the window bottom changing.
      */
     private static final ViewTreeObserver.OnGlobalLayoutListener windowLayoutListener = () -> {
-        final int windowBottom = windowBottomFor(ENABLED ? barPlayerLayout() : otherPlayerLayout());
-        if (windowBottom == lastWindowBottom) return;
-        lastWindowBottom = windowBottom;
-
-        // Not from inside the layout pass the change is reported from.
+        // The bar also follows the navigation bar of the app, which can be laid out, shown, or
+        // moved after the bar was placed, such as on startup. The window bottom alone does not
+        // change then, so the bar is placed again for every layout change.
         if (ENABLED) {
+            // Not from inside the layout pass the change is reported from.
             Utils.runOnMainThread(MinimalMiniplayerPatch::reapplyBarBounds);
             return;
         }
+
+        final int windowBottom = windowBottomFor(otherPlayerLayout());
+        if (windowBottom == lastWindowBottom) return;
+        lastWindowBottom = windowBottom;
 
         Utils.runOnMainThread(() -> {
             if (restingBounds.isEmpty() || PlayerType.getCurrent() != PlayerType.WATCH_WHILE_MINIMIZED) {
