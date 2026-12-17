@@ -1364,7 +1364,8 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_account_menu_badges_title">Hide Badges</string>
     <string name="morphe_hide_account_menu_downloads_title">Hide Downloads</string>
     <string name="morphe_hide_account_menu_filter_strings_title">Library / You bottom menu filter</string>
-    <string name="morphe_hide_account_menu_filter_strings_summary">Enter the Library / You bottom menu names to filter by, separated by new lines</string>
+    <string name="morphe_filter_names_discovered_hint">Items are listed here once they were shown in the app</string>
+    <string name="morphe_hide_account_menu_filter_strings_summary">Library / You bottom menu items to hide</string>
     <string name="morphe_hide_account_menu_liked_videos_title">Hide \'Liked videos\'</string>
     <string name="morphe_hide_account_menu_privacy_tos_footer_title">Hide \'Privacy Policy\' \'Terms of Service\' footer</string>
     <string name="morphe_hide_account_menu_watch_later_title">Hide \'Watch later\'</string>
@@ -1394,7 +1395,7 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_expandable_card_entry_3">Hide all</string>
     <string name="morphe_hide_feed_flyout_menu_title">Enable feed flyout menu filter</string>
     <string name="morphe_hide_feed_flyout_menu_filter_strings_title">Feed flyout menu filter</string>
-    <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Enter the flyout menu names to filter by, separated by new lines</string>
+    <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Flyout menu items to hide</string>
     <string name="morphe_hide_floating_microphone_button_title">Hide floating microphone button</string>
     <string name="morphe_hide_floating_microphone_button_summary">Hides floating microphone button in the lower-right corner of search suggestions screen</string>
     <string name="morphe_hide_get_premium_button_title">Hide \'Get Premium\' button</string>
@@ -1501,7 +1502,7 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_channel_screen_summary">Choose which components appear on channel page</string>
     <string name="morphe_hide_channel_tab_title">Enable channel tab filter</string>
     <string name="morphe_hide_channel_tab_filter_strings_title">Channel tab filter</string>
-    <string name="morphe_hide_channel_tab_filter_strings_summary">Enter the channel tab names to filter by, separated by new lines</string>
+    <string name="morphe_hide_channel_tab_filter_strings_summary">Channel tabs to hide</string>
     <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
     <string name="morphe_hide_community_button_title">Hide Community button</string>
     <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1521,7 +1522,7 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_comments_carousel_summary">"• Enter a keyword or full name (e.g., Ask, Community, Hype, Listen)
 • Hiding all items hides the entire comments section"</string>
     <string name="morphe_hide_comments_carousel_filter_strings_title">Comments carousel filter</string>
-    <string name="morphe_hide_comments_carousel_filter_strings_summary">Enter the comments carousel names to filter by, separated by new lines</string>
+    <string name="morphe_hide_comments_carousel_filter_strings_summary">Comments carousel items to hide</string>
     <string name="morphe_hide_comments_channel_guidelines_title">Hide channel guidelines</string>
     <string name="morphe_hide_comments_contexts_title">Hide context messages</string>
     <string name="morphe_hide_comments_create_a_short_button_title">Hide \'Create a Short\' button</string>

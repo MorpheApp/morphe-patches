@@ -222,9 +222,11 @@ val hideLayoutComponentsPatch = patch(
                     summary = true,
                     tag = "app.morphe.extension.shared.settings.preference.BulletPointSwitchPreference"
                 ),
-                TextPreference(
+                NonInteractivePreference(
                     "morphe_hide_comments_carousel_filter_strings",
-                    inputType = InputType.TEXT_MULTI_LINE
+                    summaryKey = null,
+                    tag = "app.morphe.extension.youtube.settings.preference.FilterNamesPreference",
+                    selectable = true
                 )
             ),
             SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
@@ -467,9 +469,11 @@ val hideLayoutComponentsPatch = patch(
                 preferences = setOf(
                     noTitleUnsortedPreferenceCategory(
                         SwitchPreference("morphe_hide_channel_tab"),
-                        TextPreference(
+                        NonInteractivePreference(
                             "morphe_hide_channel_tab_filter_strings",
-                            inputType = InputType.TEXT_MULTI_LINE
+                            summaryKey = null,
+                            tag = "app.morphe.extension.youtube.settings.preference.FilterNamesPreference",
+                            selectable = true
                         )
                     ),
                     SwitchPreference("morphe_hide_community_button"),
@@ -491,9 +495,11 @@ val hideLayoutComponentsPatch = patch(
             ListPreference("morphe_hide_expandable_card"),
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_hide_account_menu"),
-                TextPreference(
+                NonInteractivePreference(
                     "morphe_hide_account_menu_filter_strings",
-                    inputType = InputType.TEXT_MULTI_LINE
+                    summaryKey = null,
+                    tag = "app.morphe.extension.youtube.settings.preference.FilterNamesPreference",
+                    selectable = true
                 ),
                 switchesDialogPreference(
                     key = "morphe_hide_account_menu_items",
@@ -589,9 +595,11 @@ val hideLayoutComponentsPatch = patch(
         PreferenceScreen.FEED_VIDEO_MENU.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_hide_feed_flyout_menu"),
-                TextPreference(
+                NonInteractivePreference(
                     "morphe_hide_feed_flyout_menu_filter_strings",
-                    inputType = InputType.TEXT_MULTI_LINE
+                    summaryKey = null,
+                    tag = "app.morphe.extension.youtube.settings.preference.FilterNamesPreference",
+                    selectable = true
                 )
             )
         )
