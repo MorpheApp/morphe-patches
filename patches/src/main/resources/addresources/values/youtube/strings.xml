@@ -240,12 +240,7 @@ Export folder: %s"</string>
     <string name="morphe_hold_gesture_launcher_action_screen_lock">Lock screen</string>
     <string name="morphe_hold_gesture_launcher_action_screenshot">Save frame</string>
     <string name="morphe_hold_gesture_launcher_action_timestamp_url">Copy link at current time</string>
-    <string name="morphe_hold_gesture_launcher_slot_1_title">Action 1</string>
-    <string name="morphe_hold_gesture_launcher_slot_2_title">Action 2</string>
-    <string name="morphe_hold_gesture_launcher_slot_3_title">Action 3</string>
-    <string name="morphe_hold_gesture_launcher_slot_4_title">Action 4</string>
-    <string name="morphe_hold_gesture_launcher_slot_5_title">Action 5</string>
-    <string name="morphe_hold_gesture_launcher_slot_count_title">Number of actions</string>
+    <string name="morphe_hold_gesture_launcher_actions_title">Launcher actions</string>
     <string name="morphe_hold_gesture_lock_title">Drag down to lock the speed</string>
     <string name="morphe_hold_gesture_lock_summary">After tapping and holding, drag down to keep the speed when the finger is lifted. Tap the badge or tap and hold again to unlock</string>
     <string name="morphe_hold_gesture_lock_badge_always_title">Always show the lock badge</string>
@@ -472,7 +467,6 @@ Info: May not work on live streams"</string>
     <string name="morphe_post_translate_failed">Could not translate the post</string>
     <string name="morphe_post_translate_flyout">Translate</string>
     <string name="morphe_post_translate_flyout_original">Show original</string>
-    <string name="morphe_post_translate_language_title">Post translation language</string>
     <string name="morphe_post_translate_same_language">The post is already in the translation language</string>
 
     <!-- interaction.reload.reloadVideoButtonPatch -->
@@ -816,7 +810,6 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_glass_player_control_buttons_tint_entry_custom">Custom</string>
     <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (colors of the video)</string>
     <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Glass player controls tint color</string>
-    <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">The custom color of the glass of the player controls</string>
     <string name="morphe_glass_player_control_buttons_tint_intensity_title">Glass player controls tint intensity</string>
     <string name="morphe_glass_player_control_buttons_tint_intensity_summary">How strong the color of the glass of the player controls is</string>
 
@@ -1862,7 +1855,6 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_live_chat_translate_bold_title">Bold translated text</string>
     <string name="morphe_live_chat_translate_bold_summary">Shows the translated text in bold</string>
     <string name="morphe_live_chat_translate_color_title">Translated text color</string>
-    <string name="morphe_live_chat_translate_color_summary">Set the hex color of the translated text</string>
     <string name="morphe_live_chat_translate_copied">Message copied to clipboard</string>
     <string name="morphe_live_chat_translate_copy_button_title">Show copy message button</string>
     <string name="morphe_live_chat_translate_copy_button_summary">Adds a small copy button to every chat message</string>
@@ -1877,8 +1869,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_live_chat_translate_style_title">Translation style</string>
     <string name="morphe_live_chat_translate_style_original_and_translated">Original (translated)</string>
     <string name="morphe_live_chat_translate_style_translated_and_original">(Translated) original</string>
-    <string name="morphe_live_chat_translate_use_color_title">Custom translated text color</string>
-    <string name="morphe_live_chat_translate_use_color_summary">Applies a custom color to the translated text</string>
+    <string name="morphe_live_chat_translate_text_color_entry_message">Same as the message</string>
 
     <!-- layout.livering.openChannelOfLiveAvatarPatch -->
     <string name="morphe_open_channel_of_live_avatar_title">Open channel from live avatar</string>
@@ -2226,7 +2217,6 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_theme_color_light_entry_13">Light orange</string>
     <string name="morphe_theme_color_light_entry_14">Light red</string>
     <string name="morphe_theme_color_light_custom_title">Custom light background</string>
-    <string name="morphe_theme_color_light_custom_summary">Set the background color of the light theme</string>
 
     <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
     <string name="morphe_bypass_image_region_restrictions_title">Bypass image region restrictions</string>
@@ -2498,6 +2488,7 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_feed_playlists_category_title">Playlists</string>
     <string name="morphe_shorts_player_screen_title">Shorts player</string>
     <string name="morphe_shorts_player_screen_summary">Choose which components appear in the Shorts player</string>
+    <string name="morphe_translation_screen_summary">Language and service used to translate live chat, comments and posts</string>
 
     <!-- misc.spoof.appversion.spoofAppVersionPatch -->
     <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Restore old captions behavior</string>

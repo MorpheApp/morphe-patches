@@ -610,6 +610,12 @@ object PreferenceScreen : BasePreferenceScreen(
         parent = GESTURES,
         legacyKey = "morphe_settings_screen_11_swipe_controls"
     )
+    val TRANSLATION = Screen(
+        key = "morphe_translation_screen",
+        titleKey = "morphe_niconico_comments_translation_title",
+        sorting = Sorting.UNSORTED,
+        parent = GENERAL
+    )
 
     val VIDEO_QUALITY = VIDEO.Category(
         key = "morphe_video_quality_category",

@@ -14,6 +14,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -75,15 +76,12 @@ val holdGesturePatch = patch(
                     SwitchPreference("morphe_hold_gesture_lock_badge_always", summary = true),
                     SwitchPreference("morphe_hold_gesture_unlock_on_video_change", summary = true),
                     SwitchPreference("morphe_hold_gesture_launcher", summary = true),
-                    ListPreference("morphe_hold_gesture_launcher_slot_count"),
-                    *(1..5).map { slot ->
-                        ListPreference(
-                            key = "morphe_hold_gesture_launcher_slot_$slot",
-                            tag = "app.morphe.extension.youtube.settings.preference.HoldGestureLauncherActionPreference",
-                            entriesKey = "morphe_hold_gesture_launcher_action_entries",
-                            entryValuesKey = "morphe_hold_gesture_launcher_action_entry_values"
-                        )
-                    }.toTypedArray(),
+                    NonInteractivePreference(
+                        "morphe_hold_gesture_launcher_actions",
+                        summaryKey = null,
+                        tag = "app.morphe.extension.youtube.settings.preference.HoldGestureLauncherActionsPreference",
+                        selectable = true,
+                    ),
                 )
             )
         )

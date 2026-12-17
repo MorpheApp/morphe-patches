@@ -52,12 +52,10 @@ import app.morphe.extension.youtube.ambientlight.AmbientLightController.BatteryS
 import app.morphe.extension.youtube.ambientlight.AmbientSettingsMigration;
 import app.morphe.extension.youtube.cast.CastCodecs;
 import app.morphe.extension.youtube.cast.CastQuality;
-import app.morphe.extension.youtube.holdgesture.HoldGestureController.LauncherSlotAvailability;
 import app.morphe.extension.youtube.holdgesture.HoldGestureController.Sensitivity;
 import app.morphe.extension.youtube.holdgesture.HoldGestureController.SpeedStep;
 import app.morphe.extension.youtube.holdgesture.LauncherAction;
 import app.morphe.extension.youtube.niconicocomments.NiconicoCommentsController.CommentFilter;
-import app.morphe.extension.youtube.niconicocomments.NiconicoCommentsController.TranslateDeepLAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.NativeQueueAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.NotLocalQueueAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.QueueType;
@@ -68,6 +66,7 @@ import app.morphe.extension.youtube.patches.ChangeFormFactorPatch.FormFactor;
 import app.morphe.extension.youtube.patches.ChangeHeaderPatch.HeaderLogo;
 import app.morphe.extension.youtube.patches.ChangePipActionsPatch.PipAction;
 import app.morphe.extension.youtube.patches.ChangeStartPagePatch.StartPage;
+import app.morphe.extension.youtube.patches.ChatTranslator.TranslationProvider;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch.ThumbScaleType;
 import app.morphe.extension.youtube.patches.DisableContinueWatchingPromptPatch.ContinueWatchingPromptMode;
@@ -83,8 +82,7 @@ import app.morphe.extension.youtube.patches.FullscreenVideoScalePatch.VideoScale
 import app.morphe.extension.youtube.patches.FullscreenVideoScalePatch.VideoVerticalAlignment;
 import app.morphe.extension.youtube.patches.InAppDownloadsPatch.MarkDownloadsWatchedAvailability;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch.RestoreOldPlayerButtonsAvailability;
-import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.DeepLAvailability;
-import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationProvider;
+import app.morphe.extension.youtube.patches.LiveChatTranslatePatch;
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationStyle;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniPlayerDisableResumingAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerAnyModernAvailability;
@@ -276,7 +274,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting POST_IMAGE_DOWNLOAD = new BooleanSetting("morphe_post_image_download", TRUE, true);
     public static final BooleanSetting OPEN_POST_IMAGES_FULLSCREEN = new BooleanSetting("morphe_open_post_images_fullscreen", FALSE, true);
     public static final BooleanSetting POST_TRANSLATE = new BooleanSetting("morphe_post_translate", TRUE, true);
-    public static final StringSetting POST_TRANSLATE_LANGUAGE = new StringSetting("morphe_post_translate_language", "default", parent(POST_TRANSLATE));
     public static final BooleanSetting FEED_VIEW_COUNT = new BooleanSetting("morphe_feed_view_count", FALSE, true);
     public static final StringSetting FEED_VIEW_COUNT_PATHS = new StringSetting("morphe_feed_view_count_paths", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting FEED_GLASS_BADGES = new BooleanSetting("morphe_feed_glass_badges", FALSE, true, new GlassMenusAvailability());
@@ -818,12 +815,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HOLD_GESTURE_LOCK_BADGE_ALWAYS = new BooleanSetting("morphe_hold_gesture_lock_badge_always", FALSE, parent(HOLD_GESTURE_LOCK));
     public static final BooleanSetting HOLD_GESTURE_UNLOCK_ON_VIDEO_CHANGE = new BooleanSetting("morphe_hold_gesture_unlock_on_video_change", TRUE, parent(HOLD_GESTURE_LOCK));
     public static final BooleanSetting HOLD_GESTURE_LAUNCHER = new BooleanSetting("morphe_hold_gesture_launcher", TRUE, parent(HOLD_GESTURE));
-    public static final IntegerSetting HOLD_GESTURE_LAUNCHER_SLOT_COUNT = new IntegerSetting("morphe_hold_gesture_launcher_slot_count", 4, parent(HOLD_GESTURE_LAUNCHER));
-    public static final EnumSetting<LauncherAction> HOLD_GESTURE_LAUNCHER_SLOT_1 = new EnumSetting<>("morphe_hold_gesture_launcher_slot_1", LauncherAction.SCREEN_LOCK, new LauncherSlotAvailability(1));
-    public static final EnumSetting<LauncherAction> HOLD_GESTURE_LAUNCHER_SLOT_2 = new EnumSetting<>("morphe_hold_gesture_launcher_slot_2", LauncherAction.LOOP, new LauncherSlotAvailability(2));
-    public static final EnumSetting<LauncherAction> HOLD_GESTURE_LAUNCHER_SLOT_3 = new EnumSetting<>("morphe_hold_gesture_launcher_slot_3", LauncherAction.SCREENSHOT, new LauncherSlotAvailability(3));
-    public static final EnumSetting<LauncherAction> HOLD_GESTURE_LAUNCHER_SLOT_4 = new EnumSetting<>("morphe_hold_gesture_launcher_slot_4", LauncherAction.WATCH_LATER, new LauncherSlotAvailability(4));
-    public static final EnumSetting<LauncherAction> HOLD_GESTURE_LAUNCHER_SLOT_5 = new EnumSetting<>("morphe_hold_gesture_launcher_slot_5", LauncherAction.TIMESTAMP_URL, new LauncherSlotAvailability(5));
+    public static final StringSetting HOLD_GESTURE_LAUNCHER_ACTIONS = new StringSetting("morphe_hold_gesture_launcher_actions", "SCREEN_LOCK,LOOP,SCREENSHOT,WATCH_LATER", parentsAll(HOLD_GESTURE, HOLD_GESTURE_LAUNCHER));
 
     // Live chat (Player)
     public static final BooleanSetting HIDE_LIVE_CHAT_AI_CHAT_SUMMARY = new BooleanSetting("morphe_hide_live_chat_ai_chat_summary", FALSE);
@@ -839,18 +831,20 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_LIVE_CHAT_TOP_FANS_BUTTON = new BooleanSetting("morphe_hide_live_chat_top_fans_button", FALSE);
     public static final BooleanSetting SHOW_LIVE_CHAT_ALL_MESSAGES = new BooleanSetting("morphe_show_live_chat_all_messages", FALSE);
 
+    // Translation (General)
+    public static final StringSetting TRANSLATE_LANGUAGE = new StringSetting("morphe_translate_language", "default");
+    public static final StringSetting TRANSLATE_EXCLUDE = new StringSetting("morphe_translate_exclude", "");
+    public static final EnumSetting<TranslationProvider> TRANSLATE_PROVIDER = new EnumSetting<>("morphe_translate_provider", TranslationProvider.GOOGLE);
+    public static final StringSetting TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_translate_deepl_api_key", "", ImportExport.INCLUDE_SENSITIVE, parentNot(TRANSLATE_PROVIDER, TranslationProvider.GOOGLE));
+
     // Live chat translation (Player)
     public static final int LIVE_CHAT_TRANSLATE_MAX_LENGTH_NO_LIMIT = 500;
     public static final BooleanSetting LIVE_CHAT_TRANSLATE = new BooleanSetting("morphe_live_chat_translate", FALSE);
-    public static final StringSetting LIVE_CHAT_TRANSLATE_LANGUAGE = new StringSetting("morphe_live_chat_translate_language", "default", parent(LIVE_CHAT_TRANSLATE));
-    public static final StringSetting LIVE_CHAT_TRANSLATE_EXCLUDE = new StringSetting("morphe_live_chat_translate_exclude", "", parent(LIVE_CHAT_TRANSLATE));
-    public static final EnumSetting<TranslationProvider> LIVE_CHAT_TRANSLATE_PROVIDER = new EnumSetting<>("morphe_live_chat_translate_provider", TranslationProvider.GOOGLE, parent(LIVE_CHAT_TRANSLATE));
-    public static final StringSetting LIVE_CHAT_TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_live_chat_translate_deepl_api_key", "", ImportExport.INCLUDE_SENSITIVE, new DeepLAvailability());
     public static final BooleanSetting LIVE_CHAT_TRANSLATE_COPY_BUTTON = new BooleanSetting("morphe_live_chat_translate_copy_button", FALSE, parent(LIVE_CHAT_TRANSLATE));
     public static final EnumSetting<TranslationStyle> LIVE_CHAT_TRANSLATE_STYLE = new EnumSetting<>("morphe_live_chat_translate_style", TranslationStyle.ORIGINAL_AND_TRANSLATED, parent(LIVE_CHAT_TRANSLATE));
     public static final BooleanSetting LIVE_CHAT_TRANSLATE_BOLD = new BooleanSetting("morphe_live_chat_translate_bold", FALSE, parent(LIVE_CHAT_TRANSLATE));
-    public static final BooleanSetting LIVE_CHAT_TRANSLATE_USE_COLOR = new BooleanSetting("morphe_live_chat_translate_use_color", TRUE, parent(LIVE_CHAT_TRANSLATE));
-    public static final StringSetting LIVE_CHAT_TRANSLATE_COLOR = new StringSetting("morphe_live_chat_translate_color", "#38BDF8", parentsAll(LIVE_CHAT_TRANSLATE, LIVE_CHAT_TRANSLATE_USE_COLOR));
+    public static final StringSetting LIVE_CHAT_TRANSLATE_TEXT_COLOR = new StringSetting("morphe_live_chat_translate_text_color", LiveChatTranslatePatch.TEXT_COLOR_CUSTOM, parent(LIVE_CHAT_TRANSLATE));
+    public static final StringSetting LIVE_CHAT_TRANSLATE_COLOR = new StringSetting("morphe_live_chat_translate_color", "#38BDF8", parent(LIVE_CHAT_TRANSLATE));
     public static final IntegerSetting LIVE_CHAT_TRANSLATE_MAX_LENGTH = new IntegerSetting("morphe_live_chat_translate_max_length", LIVE_CHAT_TRANSLATE_MAX_LENGTH_NO_LIMIT, parent(LIVE_CHAT_TRANSLATE));
 
     // Loop count (Player)
@@ -899,10 +893,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final int NICONICO_COMMENTS_MAX_REFRESH_RATE_NO_LIMIT = 150;
     public static final IntegerSetting NICONICO_COMMENTS_MAX_REFRESH_RATE = new IntegerSetting("morphe_niconico_comments_max_refresh_rate", NICONICO_COMMENTS_MAX_REFRESH_RATE_NO_LIMIT, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_TRANSLATE = new BooleanSetting("morphe_niconico_comments_translate", FALSE, parent(NICONICO_COMMENTS));
-    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_LANGUAGE = new StringSetting("morphe_niconico_comments_translate_language", "default", parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
-    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_EXCLUDE = new StringSetting("morphe_niconico_comments_translate_exclude", "", parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
-    public static final EnumSetting<TranslationProvider> NICONICO_COMMENTS_TRANSLATE_PROVIDER = new EnumSetting<>("morphe_niconico_comments_translate_provider", TranslationProvider.GOOGLE, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
-    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_niconico_comments_translate_deepl_api_key", "", ImportExport.INCLUDE_SENSITIVE, new TranslateDeepLAvailability());
     public static final EnumSetting<TranslationStyle> NICONICO_COMMENTS_TRANSLATE_STYLE = new EnumSetting<>("morphe_niconico_comments_translate_style", TranslationStyle.TRANSLATED_ONLY, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
     public static final BooleanSetting NICONICO_COMMENTS_LIVE_STREAMS = new BooleanSetting("morphe_niconico_comments_live_streams", TRUE, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_LIVE_PREMIERES = new BooleanSetting("morphe_niconico_comments_live_premieres", TRUE, parent(NICONICO_COMMENTS));
@@ -1372,6 +1362,23 @@ public class Settings extends SharedYouTubeSettings {
     private static final IntegerSetting DEPRECATED_SHOW_SETTINGS_BUTTON_INDEX = new IntegerSetting("morphe_show_settings_button_index", 5);
     private static final IntegerSetting DEPRECATED_SHOW_TOOLBAR_SETTINGS_BUTTON_INDEX = new IntegerSetting("morphe_show_toolbar_settings_button_index", 3);
     private static final BooleanSetting DEPRECATED_VOT_HIDE_EXPORT_WARNING = new BooleanSetting("morphe_vot_hide_export_warning", FALSE, false, ImportExport.EXCLUDE);
+    private static final BooleanSetting DEPRECATED_LIVE_CHAT_TRANSLATE_USE_COLOR = new BooleanSetting("morphe_live_chat_translate_use_color", TRUE);
+    private static final IntegerSetting DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOT_COUNT = new IntegerSetting("morphe_hold_gesture_launcher_slot_count", 4);
+    private static final List<EnumSetting<LauncherAction>> DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS = List.of(
+            new EnumSetting<>("morphe_hold_gesture_launcher_slot_1", LauncherAction.SCREEN_LOCK),
+            new EnumSetting<>("morphe_hold_gesture_launcher_slot_2", LauncherAction.LOOP),
+            new EnumSetting<>("morphe_hold_gesture_launcher_slot_3", LauncherAction.SCREENSHOT),
+            new EnumSetting<>("morphe_hold_gesture_launcher_slot_4", LauncherAction.WATCH_LATER),
+            new EnumSetting<>("morphe_hold_gesture_launcher_slot_5", LauncherAction.TIMESTAMP_URL));
+    private static final StringSetting DEPRECATED_POST_TRANSLATE_LANGUAGE = new StringSetting("morphe_post_translate_language", "default");
+    private static final StringSetting DEPRECATED_LIVE_CHAT_TRANSLATE_LANGUAGE = new StringSetting("morphe_live_chat_translate_language", "default");
+    private static final StringSetting DEPRECATED_LIVE_CHAT_TRANSLATE_EXCLUDE = new StringSetting("morphe_live_chat_translate_exclude", "");
+    private static final EnumSetting<TranslationProvider> DEPRECATED_LIVE_CHAT_TRANSLATE_PROVIDER = new EnumSetting<>("morphe_live_chat_translate_provider", TranslationProvider.GOOGLE);
+    private static final StringSetting DEPRECATED_LIVE_CHAT_TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_live_chat_translate_deepl_api_key", "");
+    private static final StringSetting DEPRECATED_NICONICO_COMMENTS_TRANSLATE_LANGUAGE = new StringSetting("morphe_niconico_comments_translate_language", "default");
+    private static final StringSetting DEPRECATED_NICONICO_COMMENTS_TRANSLATE_EXCLUDE = new StringSetting("morphe_niconico_comments_translate_exclude", "");
+    private static final EnumSetting<TranslationProvider> DEPRECATED_NICONICO_COMMENTS_TRANSLATE_PROVIDER = new EnumSetting<>("morphe_niconico_comments_translate_provider", TranslationProvider.GOOGLE);
+    private static final StringSetting DEPRECATED_NICONICO_COMMENTS_TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_niconico_comments_translate_deepl_api_key", "");
 
     static {
         if (!DEPRECATED_RESTORE_OLD_VIDEO_ACTION_BAR.isSetToDefault()) {
@@ -1432,6 +1439,21 @@ public class Settings extends SharedYouTubeSettings {
         migrateOldSettingToNew(DEPRECATED_DISABLE_SIGNIN_TO_TV_POPUP, DISABLE_SIGN_IN_TO_TV_POPUP);
         migrateOldSettingToNew(DEPRECATED_EXPAND_LIVESTREAM_DVR_DURATION, EXPAND_LIVE_STREAM_DVR_DURATION);
         migrateOldSettingToNew(DEPRECATED_EXTERNAL_DOWNLOADER, EXTERNAL_DOWNLOADER_OVERLAY_BUTTON);
+        migrateHoldGestureLauncherSlots();
+        if (!DEPRECATED_LIVE_CHAT_TRANSLATE_USE_COLOR.get()) {
+            LIVE_CHAT_TRANSLATE_TEXT_COLOR.save(LiveChatTranslatePatch.TEXT_COLOR_MESSAGE);
+            DEPRECATED_LIVE_CHAT_TRANSLATE_USE_COLOR.resetToDefault();
+        }
+        // Each translating patch kept its own copy. Live chat is migrated last, so its values win.
+        migrateOldSettingToNew(DEPRECATED_POST_TRANSLATE_LANGUAGE, TRANSLATE_LANGUAGE);
+        migrateOldSettingToNew(DEPRECATED_NICONICO_COMMENTS_TRANSLATE_LANGUAGE, TRANSLATE_LANGUAGE);
+        migrateOldSettingToNew(DEPRECATED_NICONICO_COMMENTS_TRANSLATE_EXCLUDE, TRANSLATE_EXCLUDE);
+        migrateOldSettingToNew(DEPRECATED_NICONICO_COMMENTS_TRANSLATE_PROVIDER, TRANSLATE_PROVIDER);
+        migrateOldSettingToNew(DEPRECATED_NICONICO_COMMENTS_TRANSLATE_DEEPL_API_KEY, TRANSLATE_DEEPL_API_KEY);
+        migrateOldSettingToNew(DEPRECATED_LIVE_CHAT_TRANSLATE_LANGUAGE, TRANSLATE_LANGUAGE);
+        migrateOldSettingToNew(DEPRECATED_LIVE_CHAT_TRANSLATE_EXCLUDE, TRANSLATE_EXCLUDE);
+        migrateOldSettingToNew(DEPRECATED_LIVE_CHAT_TRANSLATE_PROVIDER, TRANSLATE_PROVIDER);
+        migrateOldSettingToNew(DEPRECATED_LIVE_CHAT_TRANSLATE_DEEPL_API_KEY, TRANSLATE_DEEPL_API_KEY);
         // The setting hid both buttons before it was split.
         if (!DEPRECATED_HIDE_CHAPTERS_TIMELINE_BUTTON.isSetToDefault()) {
             HIDE_CHAPTERS_BUTTON.save(DEPRECATED_HIDE_CHAPTERS_TIMELINE_BUTTON.get());
@@ -1926,6 +1948,31 @@ public class Settings extends SharedYouTubeSettings {
             zone.save(action);
         }
         oldSetting.resetToDefault();
+    }
+
+    /**
+     * The launcher had a list of actions for each slot, and a number of slots that were used.
+     */
+    private static void migrateHoldGestureLauncherSlots() {
+        boolean changed = !DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOT_COUNT.isSetToDefault();
+        for (EnumSetting<LauncherAction> slot : DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS) {
+            changed |= !slot.isSetToDefault();
+        }
+        if (!changed) return;
+
+        final int count = Math.max(3, Math.min(DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOT_COUNT.get(),
+                DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS.size()));
+        List<LauncherAction> actions = new ArrayList<>(count);
+        for (EnumSetting<LauncherAction> slot : DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS.subList(0, count)) {
+            if (!actions.contains(slot.get())) {
+                actions.add(slot.get());
+            }
+        }
+        HOLD_GESTURE_LAUNCHER_ACTIONS.save(LauncherAction.toValue(actions));
+        DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOT_COUNT.resetToDefault();
+        for (EnumSetting<LauncherAction> slot : DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS) {
+            slot.resetToDefault();
+        }
     }
 
     // Register SeekBar UI configs so the single shared SeekBarPreference class knows the
