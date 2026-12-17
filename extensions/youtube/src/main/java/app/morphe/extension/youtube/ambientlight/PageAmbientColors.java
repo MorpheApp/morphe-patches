@@ -2574,14 +2574,15 @@ public final class PageAmbientColors {
     }
 
     /**
-     * @return If what is drawn at these bounds of the view covers the whole header of a playlist it is in,
-     *         unlike its thumbnail and its texts.
+     * @return If what is drawn at these bounds of the view is a background of the header of a playlist
+     *         it is in: as wide as the header from its top, below its top bar, unlike its thumbnail and its texts.
+     *         The blurred image of the thumbnail can end above the bottom of the header, which only its shade reaches.
      */
     private static boolean coversHeader(View view, int left, int top, int right, int bottom, @Nullable View root) {
         for (View current = view; current != null && current != root; current = parentOf(current)) {
             if (hasId(current, COLLAPSING_HEADER_CONTAINER_ID)) {
                 return current.getWidth() > 0 && current.getHeight() > 0 && left <= 0 && top <= 0
-                        && right >= current.getWidth() && bottom >= current.getHeight();
+                        && right >= current.getWidth() && bottom > top;
             }
             left += current.getLeft();
             top += current.getTop();
