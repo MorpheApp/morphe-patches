@@ -786,6 +786,8 @@ public final class PageAmbientColors {
     private static final Map<Drawable, Boolean> lithoSeeThrough = new WeakHashMap<>();
     /** The last Litho fill of a color other than the page color that covers its whole view. Main thread. */
     private static final Map<View, Drawable> lithoHostFills = new WeakHashMap<>();
+    /** Litho fills filled with the color of the glow behind them, and that color. Main thread. */
+    private static final Map<Drawable, Integer> lithoGlowFills = new WeakHashMap<>();
 
     /**
      * Injection point, from the Litho color hook of the Ambient mode patch.
@@ -809,6 +811,7 @@ public final class PageAmbientColors {
                 }
                 return color;
             }
+            lithoGlowFills.remove(drawable);
             // The header of a playlist is filled with the color of its thumbnail, see BLUR_HEADER_BACKGROUND.
             View header = hostOf(drawable);
             Rect headerBounds = drawable.getBounds();
@@ -869,8 +872,8 @@ public final class PageAmbientColors {
                 if (!inPage && width >= minWidth) lithoPending.put(drawable, Boolean.TRUE);
                 return color;
             }
-            // A fill that covers a fill of another color stays, as the rows of a playlist over
-            // the background revealed when a row is swiped to remove it.
+            // A fill that covers a fill of another color, as the rows of a playlist over the background
+            // revealed when a row is swiped to remove it, is filled with the color of the glow behind it.
             final Rect bounds = drawable.getBounds();
             for (View view = host; view != null && view != root && !(view instanceof RecyclerView)
                     && view.getWidth() == bounds.width() && view.getHeight() == bounds.height();
@@ -879,7 +882,9 @@ public final class PageAmbientColors {
                 if (covered != null && covered != drawable && hostOf(covered) == view
                         && covered.getBounds().equals(bounds)) {
                     lithoSeeThrough.remove(drawable);
-                    return color;
+                    final int glow = light.glowColorAt(host, bounds);
+                    lithoGlowFills.put(drawable, glow);
+                    return glow;
                 }
             }
             lithoSeeThrough.put(drawable, Boolean.TRUE);
@@ -1137,8 +1142,19 @@ public final class PageAmbientColors {
      * The drawables that left the page get their color back, and those mounted in it lose it.
      */
     private static void updateLithoDrawables(View root) {
-        if (lithoPending.isEmpty() && lithoSeeThrough.isEmpty()) return;
+        if (lithoPending.isEmpty() && lithoSeeThrough.isEmpty() && lithoGlowFills.isEmpty()) return;
         List<Drawable> changed = new ArrayList<>();
+        // The color of the glow behind a fill changes as it scrolls and as the glow fades.
+        PageLight light = lithoGlowFills.isEmpty() ? null : lights.get(root);
+        for (Map.Entry<Drawable, Integer> entry : lithoGlowFills.entrySet()) {
+            Drawable drawable = entry.getKey();
+            if (drawable == null) continue;
+            View host = hostOf(drawable);
+            if (host != null && (!isInside(host, root) || !host.isShown())) continue;
+            if (host == null || light == null || light.glowColorAt(host, drawable.getBounds()) != entry.getValue()) {
+                changed.add(drawable);
+            }
+        }
         for (Iterator<Drawable> iterator = lithoSeeThrough.keySet().iterator(); iterator.hasNext(); ) {
             Drawable drawable = iterator.next();
             if (drawable == null) continue;
@@ -1175,7 +1191,9 @@ public final class PageAmbientColors {
 
     private static void restoreLithoDrawables() {
         List<Drawable> drawables = new ArrayList<>(lithoSeeThrough.keySet());
+        drawables.addAll(lithoGlowFills.keySet());
         lithoSeeThrough.clear();
+        lithoGlowFills.clear();
         for (Drawable drawable : drawables) {
             if (drawable != null) chooseColorAgain(drawable);
         }
@@ -2007,6 +2025,36 @@ public final class PageAmbientColors {
                 root.getLocationInWindow(location);
                 drawGlow(canvas, bounds, location[0], location[1], false);
             }
+        }
+
+        private final Bitmap glowSample = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+        private final Canvas glowSampleCanvas = new Canvas(glowSample);
+        private final Rect glowSampleBounds = new Rect();
+        private final int[] glowSampleLocation = new int[2];
+
+        /**
+         * @return The opaque color of the page and its glow at the center of these bounds of the view,
+         *         or of their part on the page, as of a row swiped beyond the side of the page.
+         */
+        int glowColorAt(View view, Rect bounds) {
+            View root = rootRef.get();
+            view.getLocationInWindow(glowSampleLocation);
+            int x = bounds.centerX();
+            if (root != null) {
+                root.getLocationInWindow(location);
+                final int pageLeft = location[0] - glowSampleLocation[0];
+                final int pageRight = pageLeft + root.getWidth() - 1;
+                x = Math.max(Math.max(bounds.left, pageLeft),
+                        Math.min(x, Math.min(bounds.right - 1, pageRight)));
+            }
+            final int y = bounds.centerY();
+            glowSample.eraseColor(ThemeUtils.getAppBackgroundColor() | 0xFF000000);
+            glowSampleBounds.set(x, y, x + 1, y + 1);
+            glowSampleCanvas.save();
+            glowSampleCanvas.translate(-x, -y);
+            drawGlow(glowSampleCanvas, glowSampleBounds, glowSampleLocation[0], glowSampleLocation[1], false);
+            glowSampleCanvas.restore();
+            return glowSample.getPixel(0, 0) | 0xFF000000;
         }
 
         /**
