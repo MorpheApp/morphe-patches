@@ -36,6 +36,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupVie
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.QuickActionButton;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.QuickActionsModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelActionBar;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelActionBarItem;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelActionBarViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelChannelBarViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelMetapanel;
@@ -849,6 +850,56 @@ public class GhostPlayLogicTest {
                 .getOnTap().getInnertubeCommand().getLikeEndpoint().getTarget().getVideoId());
 
         ToggleButtonViewModel saveToggle = restoredBar.getButtons(2).getToggleButton();
+        assertEquals("cEPM0VKuppU", saveToggle.getDefaultButtonViewModel().getButtonViewModel()
+                .getOnTap().getInnertubeCommand().getAddToPlaylistEndpoint().getVideoId());
+    }
+
+    @Test
+    public void restoresShortsActionBarOnOlderLayouts() throws Exception {
+        // Real percent-encoded URL-safe Base64 LikeStatusEntityKey for videoId "cEPM0VKuppU".
+        String likeStatusEntityKey = "EgtjRVBNMFZLdXBwVSA-KAE%3D";
+        Element shortsActionBar = wrapElement("shorts_action_bar.e", ElementModel.newBuilder()
+                .setLockupModel(LockupModel.newBuilder()
+                        .setViewModel(LockupViewModelHolder.newBuilder()
+                                .setReelActionBarViewModel(ReelActionBarViewModel.newBuilder()
+                                        .addButtons(VideoActionBarItemContent.newBuilder()
+                                                .setReelActionBarItem(ReelActionBarItem.newBuilder()
+                                                        .setButton(VideoActionBarItemContent.newBuilder()
+                                                                .setLikeButton(LikeButtonViewModel.newBuilder()
+                                                                        .setLikeStatusEntityKey(likeStatusEntityKey)
+                                                                        .setToggleButtonViewModel(ToggleButtonViewModelHolder.newBuilder()
+                                                                                .setToggleButtonViewModel(signedOutToggleButton(
+                                                                                        signInCommandWithoutNext(), true)))))))
+                                        .addButtons(VideoActionBarItemContent.newBuilder()
+                                                .setReelActionBarItem(ReelActionBarItem.newBuilder()
+                                                        .setButton(VideoActionBarItemContent.newBuilder()
+                                                                .setToggleButton(signedOutToggleButton(
+                                                                        signInCommandWithoutNext(), false))))))))
+                .build());
+        byte[] barBytes = shortsActionBar.toByteArray();
+        assertSame(barBytes, restoreActions(barBytes));
+
+        // Simulate an anonymized reel_item_watch request without videoId in the request body.
+        GhostPlayPatch.processRequestHeaders(
+                "https://youtubei.googleapis.com/youtubei/v1/reel/reel_item_watch",
+                sampleAuthHeaders(), null, true, false, false, false, false);
+
+        byte[] restoredBarBytes = restoreActions(barBytes);
+        assertNotSame(barBytes, restoredBarBytes);
+        ReelActionBarViewModel restoredBar = Element.parseFrom(restoredBarBytes)
+                .getType().getComponentType().getModel().getLockupModel().getViewModel()
+                .getReelActionBarViewModel();
+
+        ToggleButtonViewModel likeToggle = restoredBar.getButtons(0).getReelActionBarItem()
+                .getButton().getLikeButton().getToggleButtonViewModel().getToggleButtonViewModel();
+        assertFalse(likeToggle.getIsTogglingDisabled());
+        assertEquals(0, likeToggle.getDefaultButtonViewModel().getButtonViewModel()
+                .getOnTap().getInnertubeCommand().getLikeEndpoint().getStatus());
+        assertEquals("cEPM0VKuppU", likeToggle.getDefaultButtonViewModel().getButtonViewModel()
+                .getOnTap().getInnertubeCommand().getLikeEndpoint().getTarget().getVideoId());
+
+        ToggleButtonViewModel saveToggle = restoredBar.getButtons(1).getReelActionBarItem()
+                .getButton().getToggleButton();
         assertEquals("cEPM0VKuppU", saveToggle.getDefaultButtonViewModel().getButtonViewModel()
                 .getOnTap().getInnertubeCommand().getAddToPlaylistEndpoint().getVideoId());
     }
