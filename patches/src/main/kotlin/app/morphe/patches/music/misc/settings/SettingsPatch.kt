@@ -351,6 +351,15 @@ object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morph
         parent = PLAYER
     )
 
+    val PLAYER_BUTTONS = PLAYER.Category(
+        key = "morphe_music_player_buttons_category",
+        titleKey = "morphe_buttons_category_title"
+    )
+    val PLAYER_PLAYBACK = PLAYER.Category(
+        key = "morphe_music_player_playback_category",
+        titleKey = "morphe_settings_group_playback_title"
+    )
+
     val VIDEO_QUALITY = VIDEO.Category(
         key = "morphe_video_quality_category",
         categorySorting = Sorting.UNSORTED

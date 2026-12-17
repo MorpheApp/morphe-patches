@@ -33,7 +33,7 @@ val playlistTrackTapPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_PLAYBACK.addPreferences(
             ListPreference("morphe_music_playlist_track_tap_action")
         )
 

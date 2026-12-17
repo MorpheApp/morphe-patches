@@ -39,7 +39,7 @@ val rememberShuffleStatePatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_PLAYBACK.addPreferences(
             SwitchPreference("morphe_music_remember_shuffle_state")
         )
 
