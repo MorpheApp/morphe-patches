@@ -149,6 +149,17 @@ public class ThemePatch extends BaseThemePatch {
     /**
      * Injection point.
      * <p>
+     * When the transparent top bar flags are turned off for the tabs bar, a transparent color
+     * from a page with a server background would be made opaque black ({@code 0 | 0xFF000000}).
+     */
+    @ColorInt
+    public static int getTabsBarColor(@ColorInt int color) {
+        return color == Color.TRANSPARENT ? ThemeUtils.getAppBackgroundColor() : color;
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Called with the original color of a Litho background drawable, before {@link #getValue(int)}.
      * The feed video cards keep their color, otherwise they are not visible on the feed background.
      */
