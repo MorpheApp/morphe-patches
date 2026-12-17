@@ -174,17 +174,43 @@ val downloadsPatch = patch(
         )
 
         // Open the external downloader with the playlist link, instead of saving the playlist.
-        YouTubeOfflinePlaylistEndpointFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { p3, p4 }, $EXTENSION_CLASS->offlinePlaylistEndpointOnClick(Ljava/lang/String;Ljava/lang/Enum;)Z
-                move-result v0
-                if-eqz v0, :show_native_downloader
-                return-void
-                :show_native_downloader
-                nop
-            """
-        )
+        // Unlock the qualities of the playlist, so the quality picker offers the same qualities
+        // as a video download.
+        YouTubeOfflinePlaylistEndpointFingerprint.let {
+            val offlineabilityType = it.method.parameterTypes[1].toString()
+            val unlockOfflineabilityMethod = it.classDef.addMethod(
+                name = "patch_unlockPlaylistOfflineability",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                returnType = offlineabilityType,
+                parameters = listOf(offlineabilityType),
+                smali = """
+                    invoke-static { p0 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->unlockOfflineability(Ljava/lang/Object;)[B
+                    move-result-object v0
+                    if-eqz v0, :keep_offlineability
+
+                    ${parseProtoWithRegistry(offlineabilityType, "v0", "v1", "v2")}
+                    check-cast v0, $offlineabilityType
+                    return-object v0
+
+                    :keep_offlineability
+                    return-object p0
+                """
+            )
+            it.method.addInstructions(
+                0,
+                """
+                    invoke-static { p1 }, $unlockOfflineabilityMethod
+                    move-result-object p1
+
+                    invoke-static { p3, p4 }, $EXTENSION_CLASS->offlinePlaylistEndpointOnClick(Ljava/lang/String;Ljava/lang/Enum;)Z
+                    move-result v0
+                    if-eqz v0, :show_native_downloader
+                    return-void
+                    :show_native_downloader
+                    nop
+                """
+            )
+        }
 
         // Add the Download button to the playlist page headers, which only Premium accounts get.
         hookElement("$EXTENSION_IN_APP_DOWNLOADS_CLASS->addPlaylistDownloadButton")
