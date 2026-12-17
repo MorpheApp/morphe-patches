@@ -41,6 +41,7 @@ import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.ListPopupWindow;
 import android.widget.PopupWindow;
+import android.widget.ScrollView;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.ColorInt;
@@ -559,6 +560,7 @@ public final class GlassMenusPatch {
         private final Rect panelInsets = new Rect();
         private final Rect panel = new Rect();
         private final Rect fillBounds = new Rect();
+        private final Rect scrollBounds = new Rect();
         private final Outline fillOutline = new Outline();
         private final int[] viewLocation = new int[2];
         private final int[] hostLocation = new int[2];
@@ -860,6 +862,15 @@ public final class GlassMenusPatch {
                 if (!drawn || !fillBounds.intersect(0, 0, width, height)) continue;
 
                 panel.union(fillBounds);
+                // Menu items injected above the list of the app are outside the fills of the list.
+                // They are inside the same scroll view as the list, so the glass panel reaches the
+                // top and bottom of that scroll view while keeping the horizontal panel insets.
+                View scroll = findScrollViewAncestor(host);
+                if (scroll != null && scroll.isShown() && boundsInView(scroll, scrollBounds)
+                        && scrollBounds.left < panel.right && scrollBounds.right > panel.left) {
+                    panel.top = Math.min(panel.top, scrollBounds.top);
+                    panel.bottom = Math.max(panel.bottom, scrollBounds.bottom);
+                }
                 final long area = (long) fillBounds.width() * fillBounds.height();
                 if (area > largestArea) {
                     largestArea = area;
@@ -902,6 +913,42 @@ public final class GlassMenusPatch {
                 updateCorners(true);
                 view.invalidate();
             }
+        }
+
+        @Nullable
+        private View findScrollViewAncestor(View host) {
+            for (View current = host; current != null && current != view;
+                 current = current.getParent() instanceof View parent ? parent : null) {
+                if (current instanceof ScrollView) {
+                    return current;
+                }
+            }
+            return null;
+        }
+
+        /**
+         * @return If the visible bounds of the view, clipped by its ancestors inside the menu, are not empty.
+         */
+        private boolean boundsInView(View target, Rect out) {
+            final int width = target.getWidth();
+            final int height = target.getHeight();
+            if (width <= 0 || height <= 0) return false;
+            target.getLocationInWindow(hostLocation);
+            out.set(hostLocation[0] - viewLocation[0], hostLocation[1] - viewLocation[1],
+                    hostLocation[0] - viewLocation[0] + width, hostLocation[1] - viewLocation[1] + height);
+            ViewParent parent = target.getParent();
+            while (parent instanceof ViewGroup group && group != view) {
+                if (group.getClipChildren()) {
+                    group.getLocationInWindow(hostLocation);
+                    final int left = hostLocation[0] - viewLocation[0];
+                    final int top = hostLocation[1] - viewLocation[1];
+                    if (!out.intersect(left, top, left + group.getWidth(), top + group.getHeight())) {
+                        return false;
+                    }
+                }
+                parent = group.getParent();
+            }
+            return out.intersect(0, 0, view.getWidth(), view.getHeight());
         }
 
         private void onSystemBlurEnabledChanged(boolean enabled) {
