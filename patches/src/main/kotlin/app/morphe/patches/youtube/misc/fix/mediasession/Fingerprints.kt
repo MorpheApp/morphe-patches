@@ -37,13 +37,29 @@ internal object MediaSessionOwnerFeatureFlagFingerprint : Fingerprint(
 )
 
 /**
- * Starts the media session shared by all players.
+ * Starts the media session shared by all players. Does nothing if the session is active.
  */
 internal object MediaSessionStartFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
+        // Session.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        // Session is active.
+        methodCall(returnType = "Z", parameters = listOf()),
         string("MediaSession setActive(true)")
+    )
+)
+
+/**
+ * Constructor of the class of [MediaSessionStartFingerprint].
+ */
+internal object MediaSessionConstructorFingerprint : Fingerprint(
+    classFingerprint = MediaSessionStartFingerprint,
+    name = "<init>",
+    filters = listOf(
+        // Super constructor.
+        methodCall(opcode = Opcode.INVOKE_DIRECT, definingClass = "Ljava/lang/Object;", name = "<init>")
     )
 )
 
