@@ -296,19 +296,22 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_channel_bar"),
             SwitchPreference("morphe_hide_channel_watermark"),
             SwitchPreference("morphe_hide_chapters_button"),
-            SwitchPreference("morphe_hide_crowdfunding_box"),
-            SwitchPreference("morphe_hide_emergency_box"),
             SwitchPreference("morphe_hide_in_this_video_button"),
-            SwitchPreference("morphe_hide_info_panels", summary = true),
             SwitchPreference("morphe_hide_join_membership_button", titleKey = "morphe_hide_join_button_title"),
             SwitchPreference("morphe_hide_live_chat_replay_button", summary = true),
-            SwitchPreference("morphe_hide_medical_panels"),
             SwitchPreference("morphe_hide_player_gesture_hints", summary = true),
-            SwitchPreference("morphe_hide_subscribers_community_guidelines"),
             SwitchPreference("morphe_hide_sync_button"),
             SwitchPreference("morphe_hide_tap_and_hold_gradient", summary = true),
             SwitchPreference("morphe_hide_video_title", summary = true),
             SwitchPreference("morphe_sanitize_video_subtitle", summary = true)
+        )
+
+        PreferenceScreen.PLAYER_PANELS.addPreferences(
+            SwitchPreference("morphe_hide_crowdfunding_box"),
+            SwitchPreference("morphe_hide_emergency_box"),
+            SwitchPreference("morphe_hide_info_panels", summary = true),
+            SwitchPreference("morphe_hide_medical_panels"),
+            SwitchPreference("morphe_hide_subscribers_community_guidelines")
         )
 
         if (is_20_31_or_greater) {

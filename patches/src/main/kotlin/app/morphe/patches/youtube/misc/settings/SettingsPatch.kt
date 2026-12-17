@@ -644,6 +644,7 @@ object PreferenceScreen : BasePreferenceScreen(
     val PLAYER_BACKGROUND = PLAYER.Category(key = "morphe_player_background_category")
     val PLAYER_END_SCREEN = PLAYER.Category(key = "morphe_player_end_screen_category")
     val PLAYER_COMPONENTS = PLAYER.Category(key = "morphe_player_components_category")
+    val PLAYER_PANELS = PLAYER.Category(key = "morphe_player_panels_category")
 
     val GENERAL_PLAYLISTS = GENERAL.Category(
         key = "morphe_general_playlists_category",
