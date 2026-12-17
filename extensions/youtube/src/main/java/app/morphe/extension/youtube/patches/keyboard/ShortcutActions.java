@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5993
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -8,353 +8,348 @@
 package app.morphe.extension.youtube.patches.keyboard;
 
 import android.app.Activity;
-import android.content.Context;
+import android.graphics.Rect;
 import android.media.AudioManager;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.SystemClock;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
+
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.patches.MiniplayerPatch;
+import app.morphe.extension.youtube.patches.MinimalMiniplayerPatch;
 import app.morphe.extension.youtube.patches.OpenVideosFullscreenHookPatch;
-import app.morphe.extension.youtube.patches.PlaybackPauser;
-import app.morphe.extension.youtube.patches.PlayerControlsHider;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.VideoState;
 
 /**
- * What each shortcut does, kept apart from which key asks for it.
- *
- * <p>Every action here is one a person could already reach by touch. None of them reaches into the
- * player directly: they go through the same controllers the buttons and gestures use, so a
- * shortcut and a tap end up in the same place.
+ * What each shortcut does. The shortcuts use the same controls the buttons and gestures use.
+ * <p>
+ * Methods return if the shortcut could be used, otherwise the app should receive the key.
  */
 final class ShortcutActions {
 
     /**
-     * How far a step moves, which is about one frame of thirty per second video.
-     *
-     * <p>Seeking is by milliseconds against a decoder that lands on a nearby frame, so this is a
-     * nudge of roughly a frame rather than a frame exactly.
+     * About one frame of a 30 fps video.
      */
-    private static final long STEP_MS = 33;
+    private static final long STEP_MILLISECONDS = 33;
 
-    /**
-     * How much one press changes the speed by.
-     */
     private static final float SPEED_STEP = 0.25f;
-
     private static final float SPEED_MINIMUM = 0.25f;
+    private static final float HOLD_SPEED_MULTIPLIER = 2;
 
     /**
-     * How long the controls are kept away after a shortcut that would bring them up.
+     * How often to check if the expanding miniplayer is the full player.
      */
-    private static final long HIDE_CONTROLS_MS = 1_200;
+    private static final int EXPAND_CHECK_ATTEMPTS = 25;
+    private static final long EXPAND_CHECK_INTERVAL_MILLISECONDS = 100;
 
-    /**
-     * The speed playback was at before space was held down, or null when it is not being held.
-     */
-    @Nullable
-    private static Float speedBeforeHold;
+    private static final String SWIPE_REFRESH_LAYOUT_CLASS =
+            "androidx.swiperefreshlayout.widget.SwipeRefreshLayout";
+
+    private static final int NEXT_BUTTON_ID
+            = ResourceUtils.getIdIdentifier("player_control_next_button");
+    private static final int PREVIOUS_BUTTON_ID
+            = ResourceUtils.getIdIdentifier("player_control_previous_button");
+    private static final int MINIPLAYER_EXPAND_ID
+            = ResourceUtils.getIdIdentifier("modern_miniplayer_expand");
+    private static final int PLAYER_OVERLAYS_ID
+            = ResourceUtils.getIdIdentifier("player_overlays");
+
+    private static WeakReference<MediaSession> mediaSessionRef = new WeakReference<>(null);
+
+    private static boolean holdSpeedActive;
+    private static float speedBeforeHold;
+    private static float heldSpeed;
 
     private ShortcutActions() {
     }
 
-    /**
-     * @return Whether a video is open, which is what the shortcuts that drive playback need.
-     */
-    static boolean playerIsOpen() {
-        return !PlayerType.getCurrent().isNoneOrHidden();
+    static void setMediaSession(MediaSession session) {
+        if (mediaSessionRef.get() != session) {
+            mediaSessionRef = new WeakReference<>(session);
+        }
     }
 
     /**
-     * @return Whether playback was asked to change. False when no media session has been made yet,
-     * which lets a caller hand the key back rather than swallowing it to no effect.
+     * @return If a regular video is open. Shorts and videos playing in the feed are not included.
      */
+    static boolean isVideoOpen() {
+        PlayerType type = PlayerType.getCurrent();
+        return !type.isNoneHiddenOrSlidingMinimized() && type != PlayerType.INLINE_MINIMAL;
+    }
+
+    /**
+     * Hides the controls when the key is pressed, as the player can show them before the release.
+     */
+    static boolean prepareTogglePlayPause() {
+        if (mediaSessionRef.get() == null) {
+            Logger.printDebug(() -> "Cannot change playback, media session is null");
+            return false;
+        }
+
+        PlayerControlsHider.hideControls();
+        return true;
+    }
+
     static boolean togglePlayPause() {
-        // Started for either branch, so that the first pause from the keyboard is covered too.
-        hideControls();
-
-        // The media session is asked first. The app only writes down its own idea of the state
-        // when it builds the play and pause button, so on a video opened without the controls
-        // ever being shown that idea is still the one it started with, and every press would
-        // read as a video that is not playing and ask for it to be played again.
-        Boolean playing = PlaybackPauser.isPlaying();
-        if (playing == null) {
-            playing = VideoState.getCurrent() == VideoState.PLAYING;
+        if (!prepareTogglePlayPause()) {
+            return false;
         }
 
-        return playing ? PlaybackPauser.pause() : PlaybackPauser.play();
+        setPlaying(!isPlaying());
+        return true;
     }
 
-    /**
-     * Starts hiding the controls as soon as a playback key is pressed. Waiting until key-up lets
-     * YouTube draw the overlay once before the shortcut action is dispatched.
-     */
-    static void preparePlayPause() {
-        hideControls();
-    }
-
-    /**
-     * Seeks by the length chosen in the settings.
-     */
-    static void seek(boolean forward) {
-        hideControls();
-        final long offsetMs = Settings.KEYBOARD_SHORTCUT_SEEK_LENGTH.get().milliseconds;
-        VideoInformation.seekToRelative(forward ? offsetMs : -offsetMs);
-    }
-
-    /**
-     * Moves about a frame, stopping playback first so that the picture stays where it was put.
-     */
-    static void step(boolean forward) {
-        if (VideoState.getCurrent() == VideoState.PLAYING) {
-            PlaybackPauser.pause();
-        }
-
-        hideControls();
-        VideoInformation.seekToRelative(forward ? STEP_MS : -STEP_MS);
-    }
-
-    static void seekToFraction(int tenths) {
-        final long length = VideoInformation.getVideoLength();
-        if (length <= 0) {
+    private static void setPlaying(boolean play) {
+        MediaSession session = mediaSessionRef.get();
+        if (session == null) {
             return;
         }
 
-        hideControls();
-        VideoInformation.seekTo(length * tenths / 10);
-    }
-
-    static void seekToStart() {
-        hideControls();
-        VideoInformation.seekTo(0);
-    }
-
-    static void seekToEnd() {
-        final long length = VideoInformation.getVideoLength();
-        if (length <= 0) {
-            return;
-        }
-
-        hideControls();
-        // Not the very end, which is the player deciding the video finished rather than a seek.
-        VideoInformation.seekTo(Math.max(0, length - 1_000));
-    }
-
-    static void changeSpeed(boolean faster) {
-        final float current = VideoInformation.getPlaybackSpeed();
-        final float wanted = faster ? current + SPEED_STEP : current - SPEED_STEP;
-        final float clamped = Math.max(SPEED_MINIMUM,
-                Math.min(VideoInformation.PLAYBACK_SPEED_MAXIMUM, wanted));
-
-        if (clamped != current) {
-            VideoInformation.setPlaybackSpeed(clamped);
-            Logger.printDebug(() -> "Playback speed set to " + clamped);
-        }
-    }
-
-    /**
-     * Speeds playback up for as long as a key is held down, and puts it back on release.
-     *
-     * @param holding    Whether the key is still down.
-     * @param multiplier How much faster playback runs while it is.
-     */
-    static void holdSpeed(boolean holding, float multiplier) {
-        if (holding) {
-            if (speedBeforeHold != null) {
-                return;
-            }
-
-            final float before = VideoInformation.getPlaybackSpeed();
-            final float held = Math.min(VideoInformation.PLAYBACK_SPEED_MAXIMUM,
-                    before * multiplier);
-            if (held == before) {
-                return;
-            }
-
-            speedBeforeHold = before;
-            VideoInformation.setPlaybackSpeed(held);
-            Logger.printDebug(() -> "Holding playback at " + held + ", was " + before);
-            return;
-        }
-
-        Float before = speedBeforeHold;
-        if (before == null) {
-            return;
-        }
-
-        speedBeforeHold = null;
-        VideoInformation.setPlaybackSpeed(before);
-        Logger.printDebug(() -> "Playback speed put back to " + before);
-    }
-
-    /**
-     * @return Whether playback is currently sped up because a key is being held.
-     */
-    static boolean isHoldingSpeed() {
-        return speedBeforeHold != null;
-    }
-
-    static void changeVolume(boolean up) {
-        AudioManager audio = audioManager();
-        if (audio == null) {
-            return;
-        }
-
-        audio.adjustStreamVolume(AudioManager.STREAM_MUSIC,
-                up ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER,
-                AudioManager.FLAG_SHOW_UI);
-    }
-
-    /**
-     * Silences the stream the player uses, rather than the player itself, because that is the only
-     * mute the app offers a way into.
-     */
-    static void toggleMute() {
-        AudioManager audio = audioManager();
-        if (audio == null) {
-            return;
-        }
-
-        audio.adjustStreamVolume(AudioManager.STREAM_MUSIC,
-                AudioManager.ADJUST_TOGGLE_MUTE, AudioManager.FLAG_SHOW_UI);
-    }
-
-    /** How often to check whether the expanding miniplayer has reached the full player. */
-    private static final int EXPAND_FULLSCREEN_ATTEMPTS = 25;
-    private static final long EXPAND_FULLSCREEN_RETRY_MS = 100;
-
-    static void toggleFullscreen() {
-        PlayerType type = PlayerType.getCurrent();
-        Logger.printDebug(() -> "Keyboard F: player=" + type);
-        if (type == PlayerType.WATCH_WHILE_FULLSCREEN) {
-            OpenVideosFullscreenHookPatch.exitFullscreenMode();
-        } else if (type == PlayerType.WATCH_WHILE_MINIMIZED) {
-            if (expandMiniplayer()) {
-                enterFullscreenAfterExpansion(EXPAND_FULLSCREEN_ATTEMPTS);
-            }
+        MediaController.TransportControls controls = session.getController().getTransportControls();
+        if (play) {
+            controls.play();
         } else {
-            OpenVideosFullscreenHookPatch.enterFullscreenMode();
+            controls.pause();
         }
     }
 
-    private static void enterFullscreenAfterExpansion(int attemptsRemaining) {
-        PlayerType type = PlayerType.getCurrent();
-        if (type == PlayerType.WATCH_WHILE_MAXIMIZED) {
-            Logger.printDebug(() -> "Keyboard F: miniplayer expanded, entering fullscreen");
+    private static boolean isPlaying() {
+        // VideoState is not set until the player controls are shown for the first time.
+        MediaSession session = mediaSessionRef.get();
+        PlaybackState state = session == null ? null : session.getController().getPlaybackState();
+        if (state != null) {
+            switch (state.getState()) {
+                case PlaybackState.STATE_PLAYING, PlaybackState.STATE_BUFFERING -> {
+                    return true;
+                }
+                case PlaybackState.STATE_PAUSED, PlaybackState.STATE_STOPPED -> {
+                    return false;
+                }
+            }
+        }
+
+        return VideoState.getCurrent() == VideoState.PLAYING;
+    }
+
+    static boolean seek(boolean forward) {
+        final long milliseconds = Settings.KEYBOARD_SHORTCUT_SEEK_LENGTH.get().milliseconds;
+        PlayerControlsHider.hideControls();
+        VideoInformation.seekToRelative(forward ? milliseconds : -milliseconds);
+        return true;
+    }
+
+    /**
+     * Pauses and moves about one frame.
+     */
+    static boolean step(boolean forward) {
+        PlayerControlsHider.hideControls();
+        if (isPlaying()) {
+            setPlaying(false);
+        }
+        VideoInformation.seekToRelative(forward ? STEP_MILLISECONDS : -STEP_MILLISECONDS);
+        return true;
+    }
+
+    /**
+     * @param tenth 0 is the start of the video, and 10 is the end.
+     */
+    static boolean seekToTenth(int tenth) {
+        final long length = VideoInformation.getVideoLength();
+        if (length <= 0) {
+            return false;
+        }
+
+        PlayerControlsHider.hideControls();
+        VideoInformation.seekTo(length * tenth / 10);
+        return true;
+    }
+
+    static boolean changeSpeed(boolean faster) {
+        final float current = VideoInformation.getPlaybackSpeed();
+        final float changed = Utils.clamp(current + (faster ? SPEED_STEP : -SPEED_STEP),
+                SPEED_MINIMUM, VideoInformation.PLAYBACK_SPEED_MAXIMUM);
+        if (changed != current) {
+            VideoInformation.setPlaybackSpeed(changed);
+        }
+        return true;
+    }
+
+    /**
+     * Plays at double speed until {@link #stopHoldSpeed()}.
+     */
+    static void startHoldSpeed() {
+        if (holdSpeedActive) {
+            return;
+        }
+
+        holdSpeedActive = true;
+        speedBeforeHold = VideoInformation.getPlaybackSpeed();
+        heldSpeed = Math.min(speedBeforeHold * HOLD_SPEED_MULTIPLIER,
+                VideoInformation.PLAYBACK_SPEED_MAXIMUM);
+        // Not a speed the user selected, and must not be remembered as the default speed.
+        VideoInformation.changePlaybackSpeed(heldSpeed);
+    }
+
+    /**
+     * @return If the speed was held.
+     */
+    static boolean stopHoldSpeed() {
+        if (!holdSpeedActive) {
+            return false;
+        }
+
+        holdSpeedActive = false;
+        // Keep the speed if something else changed it, such as another video starting.
+        if (VideoInformation.getPlaybackSpeed() == heldSpeed) {
+            VideoInformation.changePlaybackSpeed(speedBeforeHold);
+        }
+        return true;
+    }
+
+    static boolean changeVolume(Activity activity, boolean louder) {
+        return adjustVolume(activity, louder ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER);
+    }
+
+    /**
+     * Mutes the media volume, as the app has no mute for only the player.
+     */
+    static boolean toggleMute(Activity activity) {
+        return adjustVolume(activity, AudioManager.ADJUST_TOGGLE_MUTE);
+    }
+
+    private static boolean adjustVolume(Activity activity, int direction) {
+        activity.getSystemService(AudioManager.class).adjustStreamVolume(
+                AudioManager.STREAM_MUSIC, direction, AudioManager.FLAG_SHOW_UI);
+        return true;
+    }
+
+    static boolean toggleFullscreen(Activity activity) {
+        switch (PlayerType.getCurrent()) {
+            case WATCH_WHILE_FULLSCREEN -> OpenVideosFullscreenHookPatch.exitFullscreenMode();
+            case WATCH_WHILE_MAXIMIZED -> OpenVideosFullscreenHookPatch.enterFullscreenMode();
+            case WATCH_WHILE_MINIMIZED -> {
+                if (!expandMiniplayer(activity)) {
+                    return false;
+                }
+                enterFullscreenAfterExpanding(EXPAND_CHECK_ATTEMPTS);
+            }
+            default -> {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static void enterFullscreenAfterExpanding(int attemptsRemaining) {
+        if (PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MAXIMIZED) {
             OpenVideosFullscreenHookPatch.enterFullscreenMode();
         } else if (attemptsRemaining > 0) {
-            Utils.runOnMainThreadDelayed(
-                    () -> enterFullscreenAfterExpansion(attemptsRemaining - 1),
-                    EXPAND_FULLSCREEN_RETRY_MS);
+            Utils.runOnMainThreadDelayed(() -> enterFullscreenAfterExpanding(attemptsRemaining - 1),
+                    EXPAND_CHECK_INTERVAL_MILLISECONDS);
         } else {
-            Logger.printDebug(() -> "Keyboard F: expansion timed out at player=" + type);
+            Logger.printDebug(() -> "Miniplayer did not expand");
         }
     }
 
-    /**
-     * Opens search, by pressing the button in the bar at the top.
-     *
-     * <p>The toolbar names its buttons by the order they were built, which changes with whether
-     * there is a cast device around, so the button is looked for by the word the app itself puts
-     * on it instead.
-     */
-    static void openSearch() {
-        Views.clickByDescription("menu_search");
-    }
-
-    static void playNext() {
-        Views.click("player_control_next_button_touch_area");
-    }
-
-    static void playPrevious() {
-        Views.click("player_control_previous_button_touch_area");
-    }
-
-    /**
-     * Puts the player away into the corner, or brings it back out.
-     *
-     * <p>Going back is what shrinks the player, and there is no button for it. Coming back out is
-     * a press on the small player, which is the only thing it answers to.
-     */
-    static void toggleMiniplayer() {
-        PlayerType type = PlayerType.getCurrent();
-        Logger.printDebug(() -> "Keyboard I: player=" + type);
-
-        if (type == PlayerType.WATCH_WHILE_MINIMIZED) {
-            expandMiniplayer();
-            return;
-        }
-
-        // Only from maximized. Going back out of full screen leaves full screen rather than
-        // shrinking the player, which is not what was asked for.
-        if (type != PlayerType.WATCH_WHILE_MAXIMIZED) {
-            Logger.printDebug(() -> "Not shrinking the player, it is " + type);
-            return;
-        }
-
-        Activity activity = Utils.getActivity();
-        if (activity != null) {
-            activity.onBackPressed();
-        }
-    }
-
-    private static boolean expandMiniplayer() {
-        boolean expanded = Views.tap("modern_miniplayer_expand")
-                || Views.tap("player_overlays")
-                || MiniplayerPatch.expandModernMiniplayer();
-        Logger.printDebug(() -> "Keyboard miniplayer expansion requested=" + expanded);
-        return expanded;
-    }
-
-    /**
-     * Reloads the feed, the way pulling it down does.
-     *
-     * <p>The layout the feed hangs in already reloads, spinner and all, when it receives the
-     * refresh key, so that key is handed to it. The feeds build that layout in code without an
-     * identifier, so it is found by its class, which keeps its name.
-     *
-     * @return Whether a reload was asked for.
-     */
-    static boolean refreshFeed() {
-        for (View view : Views.byClassName("androidx.swiperefreshlayout.widget.SwipeRefreshLayout")) {
-            // The feeds of the other tabs stay in the window while they are not on screen.
-            if (!view.isShown()) {
-                continue;
+    static boolean toggleMiniplayer(Activity activity) {
+        return switch (PlayerType.getCurrent()) {
+            case WATCH_WHILE_MINIMIZED -> expandMiniplayer(activity);
+            case WATCH_WHILE_MAXIMIZED -> {
+                activity.onBackPressed();
+                yield true;
             }
+            // Going back in fullscreen only exits fullscreen.
+            default -> false;
+        };
+    }
 
-            if (view.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_REFRESH))) {
-                Logger.printDebug(() -> "Reloading the feed");
-                return true;
-            }
-        }
+    private static boolean expandMiniplayer(Activity activity) {
+        // The expand button does not always have a click listener, and then only handles touches.
+        return MinimalMiniplayerPatch.clickModernExpandButton()
+                || tapView(activity, MINIPLAYER_EXPAND_ID)
+                || tapView(activity, PLAYER_OVERLAYS_ID);
+    }
 
-        Logger.printDebug(() -> "No feed on screen to reload");
-        return false;
+    static boolean playNext(Activity activity) {
+        return clickPlayerButton(activity, NEXT_BUTTON_ID);
+    }
+
+    static boolean playPrevious(Activity activity) {
+        return clickPlayerButton(activity, PREVIOUS_BUTTON_ID);
+    }
+
+    private static boolean clickPlayerButton(Activity activity, int id) {
+        // Does not check if the button is shown, as the button can be used while the controls
+        // are hidden. The visibility of the button itself is if there is a video to change to.
+        return clickView(findView(activity, view -> view.getId() == id
+                && view.getVisibility() == View.VISIBLE && isClickable(view)));
+    }
+
+    static boolean openSearch(Activity activity) {
+        // The ids of the toolbar buttons depend on the order the buttons are created in.
+        String description = ResourceUtils.getString("menu_search");
+        return clickView(findView(activity, view -> isClickable(view)
+                && view.getContentDescription() != null
+                && description.contentEquals(view.getContentDescription())));
     }
 
     /**
-     * Keeps the controls away when the viewer asked for this with the keyboard, since they reached
-     * for the shortcut rather than for the buttons.
+     * Reloads the feed the same as pulling it down.
      */
-    private static void hideControls() {
-        if (Settings.KEYBOARD_SHORTCUTS_HIDE_CONTROLS.get()) {
-            PlayerControlsHider.hideFor(HIDE_CONTROLS_MS);
-        }
+    static boolean refreshFeed(Activity activity) {
+        // The layout has no id. Feeds of other tabs can also be in the window, but are not shown.
+        View feed = findView(activity, view ->
+                SWIPE_REFRESH_LAYOUT_CLASS.equals(view.getClass().getName()) && view.isShown());
+        // The layout reloads when it receives the refresh key.
+        return feed != null && feed.dispatchKeyEvent(
+                new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_REFRESH));
     }
 
     @Nullable
-    private static AudioManager audioManager() {
-        Activity activity = Utils.getActivity();
-        if (activity == null) {
-            return null;
+    private static View findView(Activity activity, Utils.MatchFilter<View> filter) {
+        return Utils.getChildView((ViewGroup) activity.getWindow().getDecorView(), true, filter);
+    }
+
+    private static boolean isClickable(View view) {
+        return view.isClickable() && view.isEnabled();
+    }
+
+    private static boolean clickView(@Nullable View view) {
+        return view != null && view.performClick();
+    }
+
+    private static boolean tapView(Activity activity, int id) {
+        Rect bounds = new Rect();
+        View view = findView(activity, child -> child.getId() == id && child.isEnabled()
+                && child.isShown() && child.getGlobalVisibleRect(bounds));
+        if (view == null) {
+            return false;
         }
 
-        return (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
+        final long now = SystemClock.uptimeMillis();
+        final float x = bounds.exactCenterX();
+        final float y = bounds.exactCenterY();
+        MotionEvent down = MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, x, y, 0);
+        MotionEvent up = MotionEvent.obtain(now, now + 50, MotionEvent.ACTION_UP, x, y, 0);
+        try {
+            activity.dispatchTouchEvent(down);
+            return activity.dispatchTouchEvent(up);
+        } finally {
+            down.recycle();
+            up.recycle();
+        }
     }
 }

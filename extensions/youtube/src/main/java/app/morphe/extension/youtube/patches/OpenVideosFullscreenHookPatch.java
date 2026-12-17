@@ -80,23 +80,15 @@ public class OpenVideosFullscreenHookPatch {
         screenInterface.patch_exitFullscreen();
     }
 
-    /**
-     * Puts the player into fullscreen, for a caller acting on something the viewer did rather
-     * than on a video starting.
-     *
-     * @return Whether the player was asked to change.
-     */
-    public static boolean enterFullscreenMode() {
+    public static void enterFullscreenMode() {
         FullscreenInterface screenInterface = fullscreenInterfaceRef.get();
         if (screenInterface == null) {
             Logger.printException(() -> "Cannot enter fullscreen mode (interface is null)");
-            return false;
+            return;
         }
 
         Logger.printDebug(() -> "Entering fullscreen mode");
-        Utils.verifyOnMainThread();
         screenInterface.patch_enterFullscreen();
-        return true;
     }
 
     /**

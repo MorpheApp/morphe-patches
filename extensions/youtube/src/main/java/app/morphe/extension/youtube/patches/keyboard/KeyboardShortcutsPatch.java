@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5993
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -8,396 +8,284 @@
 package app.morphe.extension.youtube.patches.keyboard;
 
 import android.app.Activity;
+import android.media.MediaMetadata;
+import android.media.session.MediaSession;
+import android.util.SparseBooleanArray;
 import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewTreeObserver;
 
-import java.util.HashSet;
-import java.util.Set;
+import androidx.annotation.Nullable;
+
+import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * Keyboard shortcuts for the player.
- *
- * <p>The app answers to five keys of its own: space plays and pauses, the arrows seek ten seconds,
- * alt and an arrow moves a chapter, C turns captions on and off, and control on its own opens the
- * app's list of shortcuts. Everything here is either a key the app ignores or one of those five
- * behaving the way a person coming from the website expects.
- *
- * <p>Reached from the activity before anything on screen sees the key, so a shortcut works wherever
- * the focus happens to be. That is also why typing is checked for first: a person writing a comment
- * is pressing K to write a K. What counts as writing is {@link TypingFocus}, which also has the
- * job of noticing when the writing is over.
- *
- * <p>Two keys are answered over a text field all the same: control on its own, which nobody writes
- * with, and escape, which says the writing is finished.
+ * Keyboard shortcuts for the player, with the same keys as the website.
+ * <p>
+ * The app itself only uses space, the left and right arrows (with alt to change the chapter), C
+ * for captions, and control to show its list of shortcuts.
  */
 @SuppressWarnings("unused")
 public final class KeyboardShortcutsPatch {
 
-    /**
-     * How much faster playback runs while space is held down.
-     */
-    private static final float HOLD_SPEED_MULTIPLIER = 2f;
+    public enum SeekLength {
+        SECONDS_5(5),
+        SECONDS_10(10),
+        SECONDS_15(15),
+        SECONDS_30(30),
+        SECONDS_60(60);
+
+        final long milliseconds;
+
+        SeekLength(int seconds) {
+            milliseconds = seconds * 1000L;
+        }
+    }
 
     /**
-     * Whether space is down, so that letting it go can tell a hold from a press.
+     * The keys that are held down, and if the press of the key was used for a shortcut.
      */
-    private static boolean spaceHeld;
+    private static final SparseBooleanArray pressedKeys = new SparseBooleanArray();
 
     /**
-     * The keys whose press was seen, so that a release can tell whether it was.
+     * The last pressed key if holding it down repeats the shortcut, otherwise an unknown key.
      */
-    private static final Set<Integer> pressedKeys = new HashSet<>();
+    private static int repeatKeyCode = KeyEvent.KEYCODE_UNKNOWN;
 
-    /**
-     * Whether the key being answered is a release whose press never arrived, in which case the
-     * release is what the shortcut is acted on.
-     *
-     * <p>A key is only a shortcut once the activity sees it, and the input method is asked first:
-     * around a change of window, such as going full screen, it still has the field it was last
-     * given and takes the press for it. The release comes through, and answering that is the
-     * difference between a shortcut that misses every time the player is opened and one that
-     * does not.
-     */
-    private static boolean pressWasTaken;
+    private static WeakReference<View> watchedWindowRef = new WeakReference<>(null);
 
     private KeyboardShortcutsPatch() {
     }
 
     /**
      * Injection point.
+     */
+    public static void onSetMetadata(MediaSession session, @Nullable MediaMetadata metadata) {
+        // Does not check the setting, otherwise turning on the setting while a video is open
+        // has no session until the next video.
+        ShortcutActions.setMediaSession(session);
+    }
+
+    /**
+     * Injection point.
+     * Called for every key of the activity, before the app and the focused view receive it.
      *
-     * <p>Called for every key the activity receives, before the view under the focus sees it.
-     *
-     * @return Whether the key was acted on, in which case the app does not see it.
+     * @return If the key was used, and the app should not receive it.
      */
     public static boolean handleKeyEvent(Activity activity, KeyEvent event) {
         try {
-            if (event == null || !Settings.KEYBOARD_SHORTCUTS.get()) {
+            if (!Settings.KEYBOARD_SHORTCUTS.get()) {
                 return false;
             }
 
-            TypingFocus.watch(activity);
+            watchWindow(activity);
 
-            final int keyCode = event.getKeyCode();
-            pressWasTaken = pressWasTaken(event, keyCode);
-            if (keyCode == KeyEvent.KEYCODE_CTRL_LEFT || keyCode == KeyEvent.KEYCODE_CTRL_RIGHT) {
-                // Answered before asking whether somebody is writing, because control on its own
-                // is never part of what they are writing, and the list of shortcuts the app opens
-                // for it is as unwanted over a search field as it is anywhere else.
-                //
-                // Swallowing the key does not stop control being part of a chord: whether control
-                // is down is read from the meta state of the other key, which the system fills in
-                // whether or not anything saw control arrive.
-                final boolean swallow = !Settings.KEYBOARD_SHORTCUTS_SHOW_LIST.get();
-                if (isFirstPress(event)) {
-                    Logger.printDebug(() -> describe(event)
-                            + (swallow ? " swallowed" : " passed on"));
-                }
-                return swallow;
+            final boolean used = switch (event.getAction()) {
+                case KeyEvent.ACTION_DOWN -> onKeyDown(activity, event);
+                case KeyEvent.ACTION_UP -> onKeyUp(activity, event);
+                default -> false;
+            };
+
+            if (used) {
+                // Activity.dispatchKeyEvent reports the user interaction, and is not called.
+                activity.onUserInteraction();
             }
-
-            if (TypingFocus.isTyping(activity)) {
-                if (keyCode == KeyEvent.KEYCODE_ESCAPE) {
-                    // The app does nothing with escape, and somebody who is done writing has no
-                    // other way of saying so without reaching for the screen.
-                    if (isFirstPress(event)) {
-                        TypingFocus.leave(activity);
-                    }
-                    return true;
-                }
-
-                // Not logged. Every keystroke of a comment would come through here.
-                return false;
-            }
-
-            final boolean handled = dispatch(event);
-            if (handled || isFirstPress(event)) {
-                Logger.printDebug(() -> describe(event) + (handled ? " handled" : " passed on"));
-            }
-            return handled;
+            return used;
         } catch (Exception ex) {
-            Logger.printException(() -> "Handling a key event failed", ex);
+            Logger.printException(() -> "handleKeyEvent failure", ex);
             return false;
-        } finally {
-            pressWasTaken = false;
         }
     }
 
-    /**
-     * Remembers which keys are down, and answers whether this is the release of one whose press
-     * was never seen.
-     */
-    private static boolean pressWasTaken(KeyEvent event, int keyCode) {
-        if (event.getAction() != KeyEvent.ACTION_UP) {
-            if (event.getRepeatCount() == 0) {
-                pressedKeys.add(keyCode);
+    private static void watchWindow(Activity activity) {
+        View window = activity.getWindow().getDecorView();
+        if (watchedWindowRef.get() == window) {
+            return;
+        }
+        watchedWindowRef = new WeakReference<>(window);
+
+        ViewTreeObserver observer = window.getViewTreeObserver();
+        // The release of a key can be lost if another window, such as a dialog, gets the focus.
+        observer.addOnWindowFocusChangeListener(hasFocus -> {
+            try {
+                if (!hasFocus) {
+                    pressedKeys.clear();
+                    ShortcutActions.stopHoldSpeed();
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "onWindowFocusChanged failure", ex);
             }
-            return false;
-        }
+        });
 
-        if (pressedKeys.remove(keyCode)) {
-            return false;
-        }
-
-        Logger.printDebug(() -> KeyEvent.keyCodeToString(keyCode)
-                + " was released without its press arriving, answering the release");
-        return true;
+        WeakReference<Activity> activityRef = new WeakReference<>(activity);
+        observer.addOnPreDrawListener(() -> {
+            try {
+                Activity watchedActivity = activityRef.get();
+                if (watchedActivity != null && Settings.KEYBOARD_SHORTCUTS.get()) {
+                    TypingFocus.releaseAbandonedTextField(watchedActivity);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "onPreDraw failure", ex);
+            }
+            return true;
+        });
     }
 
-    private static boolean dispatch(KeyEvent event) {
+    private static boolean onKeyDown(Activity activity, KeyEvent event) {
         final int keyCode = event.getKeyCode();
 
-        // Alt and an arrow is the app moving a chapter, which is worth keeping.
-        if (event.isAltPressed()) {
-            return false;
+        if (event.getRepeatCount() > 0 && pressedKeys.indexOfKey(keyCode) >= 0) {
+            final boolean used = pressedKeys.get(keyCode);
+            if (used && keyCode == repeatKeyCode) {
+                repeatShortcut(activity, keyCode);
+            }
+            return used;
         }
 
-        if (event.hasModifiers(KeyEvent.META_CTRL_ON)) {
-            return control(event, keyCode);
+        final boolean used = runShortcut(activity, event);
+        pressedKeys.put(keyCode, used);
+        repeatKeyCode = used && event.hasNoModifiers() ? keyCode : KeyEvent.KEYCODE_UNKNOWN;
+        return used;
+    }
+
+    private static boolean onKeyUp(Activity activity, KeyEvent event) {
+        final int keyCode = event.getKeyCode();
+        final boolean canceled = event.isCanceled();
+
+        final boolean used;
+        if (pressedKeys.indexOfKey(keyCode) >= 0) {
+            used = pressedKeys.get(keyCode);
+            pressedKeys.delete(keyCode);
+        } else {
+            // The input method can take the press for the text field it last had, such as when
+            // the player just opened or changed to fullscreen. Only the release arrives here,
+            // so use that instead.
+            used = !canceled && runShortcut(activity, event);
         }
 
-        if (event.hasModifiers(KeyEvent.META_SHIFT_ON)) {
-            return shifted(event, keyCode);
+        if (used && keyCode == KeyEvent.KEYCODE_SPACE
+                // Space plays or pauses when released, unless it was held.
+                && !ShortcutActions.stopHoldSpeed() && !canceled
+                && ShortcutActions.isVideoOpen()) {
+            ShortcutActions.togglePlayPause();
         }
 
+        return used;
+    }
+
+    /**
+     * @return If the key is a shortcut, and the shortcut could be used.
+     */
+    private static boolean runShortcut(Activity activity, KeyEvent event) {
+        final int keyCode = event.getKeyCode();
+
+        if (keyCode == KeyEvent.KEYCODE_CTRL_LEFT || keyCode == KeyEvent.KEYCODE_CTRL_RIGHT) {
+            // Keys pressed together with control still have the control modifier.
+            return !Settings.KEYBOARD_SHORTCUTS_SHOW_LIST.get();
+        }
+
+        if (TypingFocus.isTyping(activity)) {
+            if (keyCode != KeyEvent.KEYCODE_ESCAPE) {
+                return false;
+            }
+            TypingFocus.leaveTextField(activity);
+            return true;
+        }
+
+        // The modifiers must match exactly. Alt with an arrow changes the chapter in the app,
+        // and the meta key is for shortcuts of the system.
+        final boolean used;
         if (event.hasNoModifiers()) {
-            return unmodified(event, keyCode);
+            used = ShortcutActions.isVideoOpen() && runPlayerShortcut(activity, keyCode);
+        } else if (event.hasModifiers(KeyEvent.META_SHIFT_ON)) {
+            used = ShortcutActions.isVideoOpen() && runShiftShortcut(activity, keyCode);
+        } else if (event.hasModifiers(KeyEvent.META_CTRL_ON)) {
+            used = runControlShortcut(activity, keyCode);
+        } else {
+            used = false;
         }
 
-        // Meta chords belong to the system.
-        return false;
-    }
-
-    /**
-     * Shortcuts that work anywhere in the app rather than only over a video, which is why these do
-     * not ask whether a video is open.
-     */
-    private static boolean control(KeyEvent event, int keyCode) {
-        switch (keyCode) {
-            case KeyEvent.KEYCODE_F:
-                if (!Settings.KEYBOARD_SHORTCUT_SEARCH.get()) {
-                    return false;
-                }
-                if (isFirstPress(event)) {
-                    ShortcutActions.openSearch();
-                }
-                return true;
-
-            case KeyEvent.KEYCODE_R:
-                if (!Settings.KEYBOARD_SHORTCUT_REFRESH.get()) {
-                    return false;
-                }
-                if (isFirstPress(event)) {
-                    ShortcutActions.refreshFeed();
-                }
-                return true;
-
-            default:
-                return false;
+        if (used) {
+            Logger.printDebug(() -> "Used shortcut: " + event);
         }
+        return used;
     }
 
-    private static boolean shifted(KeyEvent event, int keyCode) {
-        switch (keyCode) {
-            case KeyEvent.KEYCODE_PERIOD:
-            case KeyEvent.KEYCODE_COMMA:
-                if (!enabled(Settings.KEYBOARD_SHORTCUT_SPEED)) {
-                    return false;
-                }
-                // Not repeated. Held down it would run through every speed there is.
-                if (isFirstPress(event)) {
-                    ShortcutActions.changeSpeed(keyCode == KeyEvent.KEYCODE_PERIOD);
-                }
-                return true;
-
-            case KeyEvent.KEYCODE_N:
-            case KeyEvent.KEYCODE_P:
-                if (!enabled(Settings.KEYBOARD_SHORTCUT_NEXT_PREVIOUS)) {
-                    return false;
-                }
-                if (isFirstPress(event)) {
-                    if (keyCode == KeyEvent.KEYCODE_N) {
-                        ShortcutActions.playNext();
-                    } else {
-                        ShortcutActions.playPrevious();
-                    }
-                }
-                return true;
-
-            default:
-                return false;
-        }
-    }
-
-    private static boolean unmodified(KeyEvent event, int keyCode) {
+    private static boolean runPlayerShortcut(Activity activity, int keyCode) {
         if (keyCode >= KeyEvent.KEYCODE_0 && keyCode <= KeyEvent.KEYCODE_9) {
-            if (!enabled(Settings.KEYBOARD_SHORTCUT_PERCENTAGE)) {
-                return false;
-            }
-            if (isFirstPress(event)) {
-                ShortcutActions.seekToFraction(keyCode - KeyEvent.KEYCODE_0);
-            }
-            return true;
+            return Settings.KEYBOARD_SHORTCUT_PERCENTAGE.get()
+                    && ShortcutActions.seekToTenth(keyCode - KeyEvent.KEYCODE_0);
+        }
+
+        return switch (keyCode) {
+            case KeyEvent.KEYCODE_SPACE -> Settings.KEYBOARD_SHORTCUT_HOLD_SPEED.get()
+                    && ShortcutActions.prepareTogglePlayPause();
+            case KeyEvent.KEYCODE_K -> Settings.KEYBOARD_SHORTCUT_PLAY_PAUSE.get()
+                    && ShortcutActions.togglePlayPause();
+            case KeyEvent.KEYCODE_MOVE_HOME -> Settings.KEYBOARD_SHORTCUT_START_END.get()
+                    && ShortcutActions.seekToTenth(0);
+            case KeyEvent.KEYCODE_MOVE_END -> Settings.KEYBOARD_SHORTCUT_START_END.get()
+                    && ShortcutActions.seekToTenth(10);
+            case KeyEvent.KEYCODE_M -> Settings.KEYBOARD_SHORTCUT_MUTE.get()
+                    && ShortcutActions.toggleMute(activity);
+            case KeyEvent.KEYCODE_F -> Settings.KEYBOARD_SHORTCUT_FULLSCREEN.get()
+                    && ShortcutActions.toggleFullscreen(activity);
+            case KeyEvent.KEYCODE_I -> Settings.KEYBOARD_SHORTCUT_MINIPLAYER.get()
+                    && ShortcutActions.toggleMiniplayer(activity);
+            case KeyEvent.KEYCODE_J, KeyEvent.KEYCODE_L -> Settings.KEYBOARD_SHORTCUT_SEEK.get()
+                    && ShortcutActions.seek(keyCode == KeyEvent.KEYCODE_L);
+            case KeyEvent.KEYCODE_COMMA, KeyEvent.KEYCODE_PERIOD -> Settings.KEYBOARD_SHORTCUT_STEP.get()
+                    && ShortcutActions.step(keyCode == KeyEvent.KEYCODE_PERIOD);
+            case KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> Settings.KEYBOARD_SHORTCUT_VOLUME.get()
+                    && ShortcutActions.changeVolume(activity, keyCode == KeyEvent.KEYCODE_DPAD_UP);
+            default -> false;
+        };
+    }
+
+    private static boolean runShiftShortcut(Activity activity, int keyCode) {
+        return switch (keyCode) {
+            case KeyEvent.KEYCODE_COMMA, KeyEvent.KEYCODE_PERIOD -> Settings.KEYBOARD_SHORTCUT_SPEED.get()
+                    && ShortcutActions.changeSpeed(keyCode == KeyEvent.KEYCODE_PERIOD);
+            case KeyEvent.KEYCODE_N -> Settings.KEYBOARD_SHORTCUT_NEXT_PREVIOUS.get()
+                    && ShortcutActions.playNext(activity);
+            case KeyEvent.KEYCODE_P -> Settings.KEYBOARD_SHORTCUT_NEXT_PREVIOUS.get()
+                    && ShortcutActions.playPrevious(activity);
+            default -> false;
+        };
+    }
+
+    /**
+     * These shortcuts do not need an open video.
+     */
+    private static boolean runControlShortcut(Activity activity, int keyCode) {
+        return switch (keyCode) {
+            case KeyEvent.KEYCODE_F -> Settings.KEYBOARD_SHORTCUT_SEARCH.get()
+                    && ShortcutActions.openSearch(activity);
+            case KeyEvent.KEYCODE_R -> Settings.KEYBOARD_SHORTCUT_REFRESH.get()
+                    && ShortcutActions.refreshFeed(activity);
+            default -> false;
+        };
+    }
+
+    /**
+     * Called while a key that was used for a shortcut without modifiers is held down.
+     */
+    private static void repeatShortcut(Activity activity, int keyCode) {
+        if (!ShortcutActions.isVideoOpen()) {
+            return;
         }
 
         switch (keyCode) {
-            case KeyEvent.KEYCODE_SPACE:
-                return space(event);
-
-            case KeyEvent.KEYCODE_K:
-                if (!enabled(Settings.KEYBOARD_SHORTCUT_PLAY_PAUSE)) {
-                    return false;
-                }
-                if (isFirstPress(event)) {
-                    ShortcutActions.togglePlayPause();
-                }
-                return true;
-
-            case KeyEvent.KEYCODE_J:
-            case KeyEvent.KEYCODE_L:
-                if (!enabled(Settings.KEYBOARD_SHORTCUT_SEEK)) {
-                    return false;
-                }
-                // Repeats, so that holding the key keeps seeking.
-                if (isPress(event)) {
+            case KeyEvent.KEYCODE_SPACE -> ShortcutActions.startHoldSpeed();
+            case KeyEvent.KEYCODE_J, KeyEvent.KEYCODE_L ->
                     ShortcutActions.seek(keyCode == KeyEvent.KEYCODE_L);
-                }
-                return true;
-
-            case KeyEvent.KEYCODE_COMMA:
-            case KeyEvent.KEYCODE_PERIOD:
-                if (!enabled(Settings.KEYBOARD_SHORTCUT_STEP)) {
-                    return false;
-                }
-                if (isPress(event)) {
+            case KeyEvent.KEYCODE_COMMA, KeyEvent.KEYCODE_PERIOD ->
                     ShortcutActions.step(keyCode == KeyEvent.KEYCODE_PERIOD);
-                }
-                return true;
-
-            case KeyEvent.KEYCODE_MOVE_HOME:
-            case KeyEvent.KEYCODE_MOVE_END:
-                if (!enabled(Settings.KEYBOARD_SHORTCUT_START_END)) {
-                    return false;
-                }
-                if (isFirstPress(event)) {
-                    if (keyCode == KeyEvent.KEYCODE_MOVE_HOME) {
-                        ShortcutActions.seekToStart();
-                    } else {
-                        ShortcutActions.seekToEnd();
-                    }
-                }
-                return true;
-
-            case KeyEvent.KEYCODE_M:
-                if (!enabled(Settings.KEYBOARD_SHORTCUT_MUTE)) {
-                    return false;
-                }
-                if (isFirstPress(event)) {
-                    ShortcutActions.toggleMute();
-                }
-                return true;
-
-            case KeyEvent.KEYCODE_F:
-                if (!enabled(Settings.KEYBOARD_SHORTCUT_FULLSCREEN)) {
-                    return false;
-                }
-                if (isFirstPress(event)) {
-                    ShortcutActions.toggleFullscreen();
-                }
-                return true;
-
-            case KeyEvent.KEYCODE_I:
-                if (!enabled(Settings.KEYBOARD_SHORTCUT_MINIPLAYER)) {
-                    return false;
-                }
-                if (isFirstPress(event)) {
-                    ShortcutActions.toggleMiniplayer();
-                }
-                return true;
-
-            case KeyEvent.KEYCODE_DPAD_UP:
-            case KeyEvent.KEYCODE_DPAD_DOWN:
-                // The arrows move the focus everywhere else in the app, so they are only taken
-                // while a video is open and only when this was asked for.
-                if (!enabled(Settings.KEYBOARD_SHORTCUT_VOLUME)) {
-                    return false;
-                }
-                if (isPress(event)) {
-                    ShortcutActions.changeVolume(keyCode == KeyEvent.KEYCODE_DPAD_UP);
-                }
-                return true;
-
-            default:
-                return false;
+            case KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN ->
+                    ShortcutActions.changeVolume(activity, keyCode == KeyEvent.KEYCODE_DPAD_UP);
         }
-    }
-
-    /**
-     * Space held down speeds playback up, and space pressed plays and pauses.
-     *
-     * <p>The app acts on every repeat the keyboard sends, which is why holding space runs through
-     * play and pause over and over. Both actions are taken over together rather than only the
-     * hold, because letting the press through would pause the video the moment a hold began.
-     */
-    private static boolean space(KeyEvent event) {
-        if (!enabled(Settings.KEYBOARD_SHORTCUT_HOLD_SPEED)) {
-            return false;
-        }
-
-        if (event.getAction() == KeyEvent.ACTION_DOWN) {
-            spaceHeld = true;
-            if (event.getRepeatCount() == 0) {
-                ShortcutActions.preparePlayPause();
-            }
-            if (event.getRepeatCount() > 0) {
-                ShortcutActions.holdSpeed(true, HOLD_SPEED_MULTIPLIER);
-            }
-            return true;
-        }
-
-        // A release whose press never arrived is acted on rather than handed back, which is what
-        // keeps the controls off the screen: the app answers a release it was given by playing or
-        // pausing, and it does that without asking whether the controls should be shown.
-        spaceHeld = false;
-
-        if (ShortcutActions.isHoldingSpeed()) {
-            ShortcutActions.holdSpeed(false, HOLD_SPEED_MULTIPLIER);
-            return true;
-        }
-
-        // Handing the key back when playback could not be reached leaves the app to play and
-        // pause it the way it always did. It never saw the press, so it acts on the release.
-        return ShortcutActions.togglePlayPause();
-    }
-
-    /**
-     * @return Whether the shortcut is turned on and there is a video for it to act on.
-     */
-    private static boolean enabled(BooleanSetting setting) {
-        return setting.get() && ShortcutActions.playerIsOpen();
-    }
-
-    private static boolean isPress(KeyEvent event) {
-        return event.getAction() == KeyEvent.ACTION_DOWN || pressWasTaken;
-    }
-
-    private static boolean isFirstPress(KeyEvent event) {
-        return pressWasTaken || (isPress(event) && event.getRepeatCount() == 0);
-    }
-
-    private static String describe(KeyEvent event) {
-        StringBuilder description = new StringBuilder();
-        description.append(event.getAction() == KeyEvent.ACTION_DOWN ? "Down " : "Up ")
-                .append(KeyEvent.keyCodeToString(event.getKeyCode()));
-
-        if (event.isCtrlPressed()) description.append(" +ctrl");
-        if (event.isShiftPressed()) description.append(" +shift");
-        if (event.isAltPressed()) description.append(" +alt");
-        if (event.getRepeatCount() > 0) description.append(" repeat ").append(event.getRepeatCount());
-
-        return description.toString();
     }
 }
