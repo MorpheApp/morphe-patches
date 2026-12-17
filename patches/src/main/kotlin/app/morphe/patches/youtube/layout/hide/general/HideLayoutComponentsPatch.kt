@@ -190,27 +190,39 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_hide_ai_generated_video_summary_section"),
                     SwitchPreference("morphe_hide_ask_section"),
                     SwitchPreference("morphe_hide_attributes_section", summary = true),
-                    SwitchPreference("morphe_hide_channel_links_section"),
                     SwitchPreference("morphe_hide_chapters_section"),
                     SwitchPreference("morphe_hide_corrections_section"),
-                    SwitchPreference("morphe_hide_course_progress_section"),
                     SwitchPreference("morphe_hide_explore_section", summary = true),
-                    SwitchPreference("morphe_hide_explore_course_section"),
                     SwitchPreference("morphe_hide_explore_podcast_section"),
-                    SwitchPreference("morphe_hide_featured_channels_section"),
-                    SwitchPreference("morphe_hide_featured_links_section"),
-                    SwitchPreference("morphe_hide_featured_playlists_section"),
-                    SwitchPreference("morphe_hide_featured_videos_section"),
                     SwitchPreference("morphe_hide_hashtag_section"),
                     SwitchPreference("morphe_hide_how_this_was_made_section"),
                     SwitchPreference("morphe_hide_hype_points"),
                     SwitchPreference("morphe_hide_info_cards_section"),
-                    SwitchPreference("morphe_hide_key_concepts_section"),
-                    SwitchPreference("morphe_hide_quizzes_section"),
                     SwitchPreference("morphe_hide_search_inside_this_video_section"),
                     SwitchPreference("morphe_hide_subscribe_button"),
                     SwitchPreference("morphe_hide_transcript_section"),
-                    SwitchPreference("morphe_hide_video_details_section")
+                    SwitchPreference("morphe_hide_video_details_section"),
+                    PreferenceCategory(
+                        key = "morphe_hide_description_featured_category",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_hide_featured_videos_section"),
+                            SwitchPreference("morphe_hide_featured_playlists_section"),
+                            SwitchPreference("morphe_hide_featured_channels_section"),
+                            SwitchPreference("morphe_hide_featured_links_section"),
+                            SwitchPreference("morphe_hide_channel_links_section")
+                        )
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_hide_description_learning_category",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_hide_course_progress_section"),
+                            SwitchPreference("morphe_hide_explore_course_section"),
+                            SwitchPreference("morphe_hide_key_concepts_section"),
+                            SwitchPreference("morphe_hide_quizzes_section")
+                        )
+                    )
                 )
             )
         )
