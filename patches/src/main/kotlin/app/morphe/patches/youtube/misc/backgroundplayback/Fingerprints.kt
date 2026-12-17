@@ -78,6 +78,9 @@ internal object BackgroundPlaybackSettingsLegacyFingerprint : Fingerprint(
 
 internal const val AUTOMATIC_FOREGROUND_PLAYBACK_RESUME_FLAG = 45770945L
 
+/**
+ * 21.50 and older. 21.51+ always does what this flag enables.
+ */
 internal object AutomaticForegroundPlaybackResumeFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
         literal(AUTOMATIC_FOREGROUND_PLAYBACK_RESUME_FLAG)
@@ -103,6 +106,74 @@ internal fun automaticForegroundPlaybackResumeFlagAccessorCallFingerprint(classT
 internal object PlayingWhenBackgroundedFingerprint : Fingerprint(
     filters = listOf(
         string("was_playing_when_backgrounded")
+    )
+)
+
+/**
+ * Restores if the video was playing when the app went to the background.
+ * 21.51+, older versions read [AutomaticForegroundPlaybackResumeFeatureFlagFingerprint] first.
+ */
+internal object RestorePlayingWhenBackgroundedFingerprint : Fingerprint(
+    name = "<init>",
+    filters = listOf(
+        string("was_playing_when_backgrounded"),
+        methodCall(
+            smali = "Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z",
+            location = MatchAfterWithin(5)
+        ),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, location = MatchAfterWithin(5))
+    )
+)
+
+/**
+ * Saves if the video was playing when the app went to the background.
+ * 21.51+, older versions read [AutomaticForegroundPlaybackResumeFeatureFlagFingerprint] first.
+ */
+internal object SavePlayingWhenBackgroundedFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(
+            reference = { RestorePlayingWhenBackgroundedFingerprint.instructionMatches.last().fieldReference },
+            opcode = Opcode.IGET_BOOLEAN
+        ),
+        string("was_playing_when_backgrounded", location = MatchAfterWithin(5))
+    )
+)
+
+/**
+ * The app goes to the background. The match is the call that keeps if the video is playing.
+ * 21.51+, older versions read [AutomaticForegroundPlaybackResumeFeatureFlagFingerprint] first.
+ */
+internal object KeepPlayingWhenBackgroundedFingerprint : Fingerprint(
+    classFingerprint = RestorePlayingWhenBackgroundedFingerprint,
+    returnType = "V",
+    parameters = listOf("Z"),
+    filters = listOf(
+        methodCall(
+            definingClass = {
+                RestorePlayingWhenBackgroundedFingerprint.instructionMatches.last().fieldReference.definingClass
+            },
+            parameters = listOf(),
+            returnType = "V"
+        )
+    )
+)
+
+/**
+ * The app returns to the foreground. The last call resumes the video if it was playing
+ * when the app went to the background, and the first one after a configuration change.
+ * 21.51+, older versions read [AutomaticForegroundPlaybackResumeFeatureFlagFingerprint] first.
+ */
+internal object ResumePlayingWhenForegroundedFingerprint : Fingerprint(
+    classFingerprint = RestorePlayingWhenBackgroundedFingerprint,
+    returnType = "V",
+    parameters = listOf("Z"),
+    filters = listOf(
+        methodCall(smali = "Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V"),
+        opcode(Opcode.GOTO, location = MatchAfterImmediately()),
+        // If a video is loaded.
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        methodCall(smali = "Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V")
     )
 )
 

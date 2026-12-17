@@ -27,7 +27,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object ToolbarLayoutFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PROTECTED, AccessFlags.CONSTRUCTOR),
+    name = "<init>",
     filters = listOf(
         resourceLiteral(ResourceType.ID, "toolbar_container"),
         checkCast("Lcom/google/android/apps/youtube/app/ui/actionbar/MainCollapsingToolbarLayout;")

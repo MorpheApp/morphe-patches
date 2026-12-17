@@ -47,6 +47,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -380,18 +381,38 @@ val hideShortsComponentsPatch = patch(
 
         // region Disable double-tap to like.
 
-        DoubleTapToLikeLogicFingerprint.let {
-            it.method.apply {
-                val index = it.instructionMatches.last().index
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
-
-                addInstructionsAtControlFlowLabel(
-                    index,
+        if (is_21_51_or_greater) {
+            // Forget the first tap, so the second tap is the first tap of another double tap.
+            DoubleTapToLikeLogicFingerprint.let {
+                it.method.addInstructions(
+                    it.instructionMatches[3].index,
                     """
-                        invoke-static { v$register }, $EXTENSION_FILTER->allowDoubleTapToLike(Z)Z
-                        move-result v$register
+                        const/4 t0, 0x1
+                        invoke-static { t0 }, $EXTENSION_FILTER->allowDoubleTapToLike(Z)Z
+                        move-result t0
+                        if-nez t0, :allow_double_tap
+                        const/4 t0, 0x0
+                        iput-object t0, p0, ${it.instructionMatches[4].fieldReference}
+                        iput-boolean t0, p0, ${it.instructionMatches[6].fieldReference}
+                        :allow_double_tap
+                        nop
                     """
                 )
+            }
+        } else {
+            DoubleTapToLikeLogicLegacyFingerprint.let {
+                it.method.apply {
+                    val index = it.instructionMatches.last().index
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                    addInstructionsAtControlFlowLabel(
+                        index,
+                        """
+                            invoke-static { v$register }, $EXTENSION_FILTER->allowDoubleTapToLike(Z)Z
+                            move-result v$register
+                        """
+                    )
+                }
             }
         }
 

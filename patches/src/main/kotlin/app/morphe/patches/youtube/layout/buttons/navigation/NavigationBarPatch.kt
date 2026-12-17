@@ -51,9 +51,8 @@ import app.morphe.patches.youtube.misc.contexthook.Endpoint
 import app.morphe.patches.youtube.misc.contexthook.addOSNameHook
 import app.morphe.patches.youtube.misc.contexthook.clientContextHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.fix.padding.SearchResultsListBottomPaddingFingerprint
+import app.morphe.patches.youtube.misc.fix.padding.searchResultsListBottomPaddingFingerprint
 import app.morphe.patches.youtube.misc.navigation.PivotBarDispatchTouchEventFingerprint
-import app.morphe.patches.youtube.misc.navigation.SearchResultsFragmentOnCreateViewFingerprint
 import app.morphe.patches.youtube.misc.navigation.SetEnumMapFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseResponseTabsHook
@@ -573,7 +572,7 @@ val navigationBarPatch = patch(
         // is refreshed in between, as when coming back from the Shorts player, it's set to clip to
         // its padding again, so the bottom padding is left as an empty band between the feed and
         // the navigation bar. The list is set to draw into its padding again with the padding.
-        SearchResultsListBottomPaddingFingerprint(SearchResultsFragmentOnCreateViewFingerprint.originalClassDef.type).apply {
+        searchResultsListBottomPaddingFingerprint().apply {
             method.apply {
                 val index = instructionMatches.last().index
                 val listRegister = getInstruction<FiveRegisterInstruction>(index).registerC
@@ -780,17 +779,19 @@ val navigationBarPatch = patch(
             }
 
             if (is_21_23_or_greater) {
-                AutoHideNavigationBarOnDismissMiniplayerFingerprint.method.addInstructions(
-                    0,
-                    """
-                        invoke-static { }, $EXTENSION_CLASS->disableAutoHidingNavigationBar()Z
-                        move-result v0
-                        if-eqz v0, :show
-                        return-void
-                        :show
-                        nop
-                    """
-                )
+                AutoHideNavigationBarOnDismissMiniplayerFingerprint.matchAll().forEach { match ->
+                    match.method.addInstructions(
+                        0,
+                        """
+                            invoke-static { }, $EXTENSION_CLASS->disableAutoHidingNavigationBar()Z
+                            move-result v0
+                            if-eqz v0, :show
+                            return-void
+                            :show
+                            nop
+                        """
+                    )
+                }
             }
         }
 

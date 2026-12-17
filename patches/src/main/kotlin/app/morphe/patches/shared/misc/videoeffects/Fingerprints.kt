@@ -92,16 +92,25 @@ internal object VideoViewTypeFingerprint : Fingerprint(
 )
 
 /**
- * Types of views a video can be drawn on.
+ * Type of view a video can be drawn on. YouTube 21.50 and older.
  */
-internal object VideoViewTypeEnumFingerprint : Fingerprint(
+internal object VideoViewTypeGlSurfaceFingerprint : Fingerprint(
     name = "<clinit>",
     filters = listOf(
         string("GL_SURFACE"),
         fieldAccess(
             opcode = Opcode.SPUT_OBJECT,
             location = MatchAfterWithin(10)
-        ),
+        )
+    )
+)
+
+/**
+ * Type of view a video can be drawn on.
+ */
+internal object VideoViewTypeDualSurfaceFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
         string("DUAL_SURFACE"),
         fieldAccess(
             opcode = Opcode.SPUT_OBJECT,

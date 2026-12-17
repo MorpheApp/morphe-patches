@@ -21,6 +21,7 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -36,6 +37,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_36_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -169,17 +171,80 @@ val backgroundPlaybackPatch = patch(
             }
 
             val override = "$EXTENSION_CLASS->isAutomaticForegroundPlaybackAllowed(Z)Z"
-            val backgroundedClasses = PlayingWhenBackgroundedFingerprint.matchAllClasses()
 
-            if (is_21_30_or_greater) {
-                backgroundedClasses.forEach { classDef ->
+            if (is_21_51_or_greater) {
+                // The flag is gone and its code always runs. The same places are overridden
+                // where the code uses if the video was playing, or if a video is loaded.
+                SavePlayingWhenBackgroundedFingerprint.let {
+                    it.method.apply {
+                        val index = it.instructionMatches.first().index
+                        val register = getInstruction<TwoRegisterInstruction>(index).registerA
+
+                        addInstructions(
+                            index + 1,
+                            """
+                                invoke-static { v$register }, $override
+                                move-result v$register
+                            """
+                        )
+                    }
+                }
+
+                KeepPlayingWhenBackgroundedFingerprint.let {
+                    it.method.apply {
+                        val index = it.instructionMatches.first().index
+
+                        addInstructions(
+                            index,
+                            """
+                                const/4 t0, 0x1
+                                invoke-static { t0 }, $override
+                                move-result t0
+                                if-eqz t0, :ignore_playing
+                            """,
+                            ExternalLabel("ignore_playing", getInstruction(index + 1))
+                        )
+                    }
+                }
+
+                ResumePlayingWhenForegroundedFingerprint.let {
+                    it.method.apply {
+                        val index = it.instructionMatches[2].index
+                        val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                        addInstructionsAtControlFlowLabel(
+                            index,
+                            """
+                                invoke-static { v$register }, $override
+                                move-result v$register
+                            """
+                        )
+                    }
+                }
+
+                RestorePlayingWhenBackgroundedFingerprint.let {
+                    it.method.apply {
+                        val index = it.instructionMatches[2].index
+                        val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                        addInstructions(
+                            index + 1,
+                            """
+                                invoke-static { v$register }, $override
+                                move-result v$register
+                            """
+                        )
+                    }
+                }
+            } else if (is_21_30_or_greater) {
+                PlayingWhenBackgroundedFingerprint.matchAllClasses().forEach { classDef ->
                     AutomaticForegroundPlaybackResumeFeatureFlagFingerprint.matchAll(classDef).forEach { match ->
                         match.method.insertLiteralOverride(match.instructionMatches.first().index, override)
                     }
                 }
             } else {
                 // 21.29 and older read the flag with a single accessor method.
-                backgroundedClasses.forEach { classDef ->
+                PlayingWhenBackgroundedFingerprint.matchAllClasses().forEach { classDef ->
                     automaticForegroundPlaybackResumeFlagAccessorCallFingerprint(classDef.type)
                         .matchAllMethodIndicesForEach { index ->
                             val register = getInstruction<OneRegisterInstruction>(index + 1).registerA

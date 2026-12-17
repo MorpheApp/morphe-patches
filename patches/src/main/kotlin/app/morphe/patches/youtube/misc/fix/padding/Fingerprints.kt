@@ -14,6 +14,8 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patches.youtube.misc.navigation.SearchResultsFragmentOnCreateViewFingerprint
+import app.morphe.patches.youtube.misc.playservice.is_21_51_or_greater
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
@@ -111,10 +113,31 @@ internal object FeedListPaddingFingerprint : Fingerprint(
 /**
  * Sets the bottom padding of the list of the search results page, laid out behind the navigation bar,
  * to the navigation bar height plus the bottom window inset, once the window insets are known.
- * The list is the RecyclerView field of the search results fragment.
- * 21.49 and older set it in a lambda, 21.50+ in a method of the fragment.
  */
-internal class SearchResultsListBottomPaddingFingerprint(searchResultsFragmentClass: String) : Fingerprint(
+private object SearchResultsListBottomPaddingFingerprint : Fingerprint(
+    classFingerprint = SearchResultsFragmentOnCreateViewFingerprint,
+    returnType = "V",
+    parameters = listOf("Landroid/support/v7/widget/RecyclerView;", "I", "Z"),
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/support/v7/widget/RecyclerView;",
+            name = "getPaddingRight"
+        ),
+        methodCall(
+            definingClass = "Landroid/support/v7/widget/RecyclerView;",
+            name = "setPadding",
+            location = MatchAfterWithin(12)
+        )
+    )
+)
+
+/**
+ * Sets the bottom padding of the list of the search results page, laid out behind the navigation bar,
+ * to the navigation bar height plus the bottom window inset, once the window insets are known.
+ * The list is the RecyclerView field of the search results fragment.
+ * 21.49 and older set it in a lambda, 21.50 in a method of the fragment.
+ */
+private class SearchResultsListBottomPaddingLegacyFingerprint(searchResultsFragmentClass: String) : Fingerprint(
     returnType = "V",
     filters = listOf(
         fieldAccess(
@@ -134,3 +157,15 @@ internal class SearchResultsListBottomPaddingFingerprint(searchResultsFragmentCl
         )
     )
 )
+
+/**
+ * More than one patch changes this method, so the fingerprint returned is never already matched.
+ */
+internal fun searchResultsListBottomPaddingFingerprint(): Fingerprint =
+    if (is_21_51_or_greater) {
+        SearchResultsListBottomPaddingFingerprint.apply { clearMatch() }
+    } else {
+        SearchResultsListBottomPaddingLegacyFingerprint(
+            SearchResultsFragmentOnCreateViewFingerprint.originalClassDef.type
+        )
+    }

@@ -167,6 +167,7 @@ internal object SetBottomUiHeightFingerprint : Fingerprint(
  * Moves the navigation bar out of the screen while the miniplayer is dragged to be dismissed.
  * Other listeners of the same drag cancel autoplay, so only the navigation bar listener is hooked.
  * Before 21.23 the method of the navigation bar for this drag is empty.
+ * 21.51+ has two of these methods, and a feature flag decides which one moves the navigation bar.
  */
 internal object AutoHideNavigationBarOnDismissMiniplayerFingerprint : Fingerprint(
     classFingerprint = Fingerprint(
