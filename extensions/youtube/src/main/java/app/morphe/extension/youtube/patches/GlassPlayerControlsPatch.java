@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6539
+ * https://github.com/MorpheApp/morphe-patches/pull/6551
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -95,6 +96,13 @@ public final class GlassPlayerControlsPatch {
             return background;
         }
         return new GlassBackground(background);
+    }
+
+    /**
+     * @return The background of the app the glass is drawn over, or the background itself if it is not glass.
+     */
+    public static Drawable withoutGlass(Drawable background) {
+        return background instanceof GlassBackground glass ? glass.getDrawable() : background;
     }
 
     /**

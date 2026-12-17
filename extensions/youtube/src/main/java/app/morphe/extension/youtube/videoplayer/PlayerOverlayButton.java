@@ -147,16 +147,19 @@ public class PlayerOverlayButton {
      */
     @Nullable
     static Drawable copyButtonBackground(@Nullable Drawable background) {
-        if (background == null) return null;
+        return background == null
+                ? null
+                : HidePlayerOverlayButtonsPatch.styleButtonBackground(copyDrawable(background));
+    }
 
+    static Drawable copyDrawable(Drawable background) {
         // Use newDrawable() instead of mutate() so each button gets a
         // fully independent Drawable instance with its own hotspot/ripple
         // state. mutate() only isolates color/alpha state but still shares
         // the ConstantState hotspot, causing the ripple to fire on every
         // button that references the same source drawable simultaneously.
         Drawable.ConstantState state = background.getConstantState();
-        Drawable copy = state != null ? state.newDrawable().mutate() : background;
-        return HidePlayerOverlayButtonsPatch.styleButtonBackground(copy);
+        return state != null ? state.newDrawable().mutate() : background;
     }
 
     /**

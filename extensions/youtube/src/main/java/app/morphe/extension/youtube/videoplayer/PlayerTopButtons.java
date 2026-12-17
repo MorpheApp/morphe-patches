@@ -47,6 +47,8 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
+import app.morphe.extension.youtube.patches.GlassPlayerControlsPatch;
+import app.morphe.extension.youtube.patches.HidePlayerOverlayButtonsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -224,7 +226,9 @@ public final class PlayerTopButtons {
         if (styled != null && state != null && styled.circle == state) return;
 
         Drawable original = styled == null ? button.getBackground() : styled.original;
-        button.setBackground(new CircleDrawable(PlayerOverlayButton.copyButtonBackground(circle)));
+        // The glass finds the button it is drawn on by its callback, so it must wrap the circle.
+        Drawable copy = PlayerOverlayButton.copyDrawable(GlassPlayerControlsPatch.withoutGlass(circle));
+        button.setBackground(HidePlayerOverlayButtonsPatch.styleButtonBackground(new CircleDrawable(copy)));
         styledButtons.put(button, new StyledButton(original, state));
     }
 
