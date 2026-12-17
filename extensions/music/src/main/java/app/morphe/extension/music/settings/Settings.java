@@ -337,6 +337,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting LYRICS_LYRICINFO_LOCKSCREEN = new BooleanSetting("morphe_music_lyrics_lyricinfo_lockscreen", FALSE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_MINIPLAYER = new BooleanSetting("morphe_music_lyrics_miniplayer", FALSE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_PLAYER_LIVE = new BooleanSetting("morphe_music_lyrics_player_live", FALSE, false, parent(LYRICS_ENABLED));
+    public static final BooleanSetting LYRICS_HIDE_ARTIST = new BooleanSetting("morphe_music_lyrics_hide_artist", FALSE, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_PLAYER_LIVE)));
     public static final BooleanSetting LYRICS_FORCE_CAPITALIZE = new BooleanSetting("morphe_music_lyrics_force_capitalize", FALSE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_STRIP_TRAILING_PUNCTUATION = new BooleanSetting("morphe_music_lyrics_strip_trailing_punctuation", FALSE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_HAN_FORM = new BooleanSetting("morphe_music_lyrics_han_form", FALSE, false, parent(LYRICS_ENABLED));
