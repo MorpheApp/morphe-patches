@@ -187,6 +187,28 @@ public final class RememberPlaybackSpeedPatch {
     }
 
     /**
+     * Called when the channel of the playing video is added to the playback speed whitelist,
+     * so the video immediately plays at 1.0x instead of keeping its current speed.
+     */
+    public static void onChannelAddedToPlaybackSpeedWhitelist() {
+        try {
+            Utils.runOnMainThreadNowOrLater(() -> {
+                if (VideoInformation.isLiveStream()) {
+                    return;
+                }
+                if (ShortsPlayerState.isOpen()) {
+                    shortsPlaybackSpeed = 1.0f;
+                    VideoInformation.setShortsPlaybackSpeed(1.0f);
+                } else {
+                    VideoInformation.changePlaybackSpeed(1.0f);
+                }
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "onChannelAddedToPlaybackSpeedWhitelist failure", ex);
+        }
+    }
+
+    /**
      * Injection point.
      */
     public static void newVideoStarted(VideoInformation.PlaybackController ignoredPlayerController) {

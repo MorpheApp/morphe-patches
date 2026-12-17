@@ -26,6 +26,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.playback.speed.RememberPlaybackSpeedPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRequest;
 import app.morphe.extension.youtube.settings.Settings;
@@ -161,6 +162,10 @@ public final class ChannelWhitelist {
             Map<String, String> channels = new LinkedHashMap<>(getWhitelistedChannels(type));
             if (!channelId.isEmpty() && channels.put(channelId, channelName == null ? "" : channelName) == null) {
                 save(type, channels);
+                if (type == WhitelistType.PLAYBACK_SPEED
+                        && VideoInformation.getChannelId().equals(channelId)) {
+                    RememberPlaybackSpeedPatch.onChannelAddedToPlaybackSpeedWhitelist();
+                }
             }
             Utils.showSnackbarShort(str("morphe_channel_whitelist_channel_added"));
         }
