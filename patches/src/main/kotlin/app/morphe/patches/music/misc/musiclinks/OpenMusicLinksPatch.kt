@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.xml.ResourceXml
 import app.morphe.patcher.xml.XmlElement
 import app.morphe.patches.music.interaction.playlisttracktap.CommandResolverFingerprint
 import app.morphe.patches.music.interaction.playlisttracktap.createQueueAddCommandSmali
@@ -74,13 +75,8 @@ val openMusicLinksPatch = patch(
         // endregion
 
         resourceXml("AndroidManifest.xml").use { manifest ->
-            manifest.elements("application").first().appendChild("activity") {
-                setAttribute("android:name", EXTENSION_ACTIVITY)
+            manifest.appendActivityWithoutLayout(EXTENSION_ACTIVITY, "@string/morphe_music_open_music_links_share_label") {
                 setAttribute("android:exported", "true")
-                setAttribute("android:label", "@string/morphe_music_open_music_links_share_label")
-                setAttribute("android:theme", "@android:style/Theme.Translucent.NoTitleBar")
-                setAttribute("android:excludeFromRecents", "true")
-                setAttribute("android:noHistory", "true")
                 // Opens on top of the app with the link instead of bringing YouTube Music forward.
                 setAttribute("android:taskAffinity", "")
 
@@ -173,6 +169,20 @@ val openMusicLinksPatch = patch(
                 )
             }
         }
+    }
+}
+
+/**
+ * Adds an activity of the extension that has no layout, and only opens a toast or a dialog.
+ */
+internal fun ResourceXml.appendActivityWithoutLayout(name: String, label: String, block: XmlElement.() -> Unit) {
+    elements("application").first().appendChild("activity") {
+        setAttribute("android:name", name)
+        setAttribute("android:label", label)
+        setAttribute("android:theme", "@android:style/Theme.Translucent.NoTitleBar")
+        setAttribute("android:excludeFromRecents", "true")
+        setAttribute("android:noHistory", "true")
+        block()
     }
 }
 
