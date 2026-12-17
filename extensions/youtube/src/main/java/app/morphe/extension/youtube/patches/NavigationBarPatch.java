@@ -2149,6 +2149,18 @@ public final class NavigationBarPatch {
     };
 
     /**
+     * Native Settings buttons of the toolbar, such as the one of the account page.
+     * The Settings button added by Morphe is added after the hidden buttons are removed.
+     */
+    private static final String[] SETTINGS_BUTTON_ENUMS = {
+            "SETTINGS",
+            "SETTINGS_CAIRO",
+            "SETTINGS_LIGHT",
+            "SETTINGS_MATERIAL",
+            "ACCOUNT_SETTINGS"
+    };
+
+    /**
      * Icon of the Settings button of Morphe, which is also its id in the toolbar buttons order.
      */
     public static final String SETTING_BUTTON_ENUM_NAME = "SETTINGS_CAIRO";
@@ -2177,6 +2189,8 @@ public final class NavigationBarPatch {
     private static final boolean HIDE_TOOLBAR_NOTIFICATION_BUTTON = Settings.HIDE_TOOLBAR_NOTIFICATION_BUTTON.get();
 
     private static final boolean HIDE_TOOLBAR_SEARCH_BUTTON = Settings.HIDE_TOOLBAR_SEARCH_BUTTON.get();
+
+    private static final boolean HIDE_TOOLBAR_SETTINGS_BUTTON = Settings.HIDE_TOOLBAR_SETTINGS_BUTTON.get();
 
     private static final boolean WIDE_SEARCHBAR_ENABLED = Settings.SEARCHBAR_TYPE.get().isEnabled();
 
@@ -2584,12 +2598,14 @@ public final class NavigationBarPatch {
                     boolean isCreate = Utils.equalsAny(iconName, CREATE_BUTTON_ENUMS);
                     boolean isNotification = Utils.equalsAny(iconName, NOTIFICATION_BUTTON_ENUMS);
                     boolean isSearch = NavigationBar.NavigationButton.SEARCH.ytEnumNames.contains(iconName);
+                    boolean isSettings = Utils.equalsAny(iconName, SETTINGS_BUTTON_ENUMS);
 
                     // The wide search bar and the search button of the navigation bar open the search
                     // with a click on this button, which is hidden by its view. Without the button
                     // the search is opened with an intent, and then the back arrow of the search does nothing.
                     if ((HIDE_TOOLBAR_CREATE_BUTTON && isCreate) ||
                             (HIDE_TOOLBAR_NOTIFICATION_BUTTON && isNotification) ||
+                            (HIDE_TOOLBAR_SETTINGS_BUTTON && isSettings) ||
                             (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch && !WIDE_SEARCHBAR_ENABLED && !SHOW_SEARCH_BUTTON)) {
                         rawButtonList.remove(i);
                     }
