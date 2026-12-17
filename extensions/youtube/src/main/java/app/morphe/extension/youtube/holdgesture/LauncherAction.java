@@ -34,7 +34,7 @@ public enum LauncherAction {
     WATCH_LATER,
     /** Copies a link that opens the video at the time of now. */
     TIMESTAMP_URL,
-    /** Opens spoken word search for the transcript of the playing video. */
+    /** Opens the search in the transcript of the video. */
     TRANSCRIPT_SEARCH;
 
     /** What an action needs from the player. */
@@ -89,7 +89,7 @@ public enum LauncherAction {
             case SCREENSHOT -> VideoFrameSaver.save(host.playerView(), host::flashShutter);
             case WATCH_LATER -> SaveToWatchLaterPatch.saveVideo(VideoInformation.getVideoId());
             case TIMESTAMP_URL -> CopyVideoLinkButton.copyLink(true);
-            case TRANSCRIPT_SEARCH -> TranscriptSearchPatch.openFromPlayer();
+            case TRANSCRIPT_SEARCH -> TranscriptSearchPatch.openSearch();
         }
     }
 }

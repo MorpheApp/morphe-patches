@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6567
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -8,9 +8,6 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
@@ -20,18 +17,13 @@ import org.junit.After;
 import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.requests.Requester;
-import app.morphe.extension.youtube.patches.captions.CaptionTrackRequest.CancelToken;
 import app.morphe.extension.youtube.patches.captions.TranscriptSearchIndex.Precision;
 import app.morphe.extension.youtube.patches.captions.TranscriptSearchIndex.SearchHit;
 import app.morphe.extension.youtube.patches.captions.TranscriptSearchIndex.SeekbarBins;
@@ -69,14 +61,12 @@ public class TranscriptSearchIndexTest {
                 ]
                 """);
 
-        TranscriptSearchIndex index = TranscriptSearchIndex.parseJson3Events(events);
-        assertTrue(index.hasWordOffsets());
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events);
 
         List<SearchHit> butterHits = index.search("unsalted butter");
         assertEquals(1, butterHits.size());
         SearchHit hit = butterHits.get(0);
         assertEquals(11_150L, hit.timeMs());
-        assertEquals(10_000L, hit.cueStartMs());
         assertEquals(Precision.WORD_TIME, hit.precision());
         assertEquals(10_750L, hit.seekTargetMs());
 
@@ -110,8 +100,7 @@ public class TranscriptSearchIndexTest {
                 ]
                 """);
 
-        TranscriptSearchIndex index = TranscriptSearchIndex.parseJson3Events(events);
-        assertFalse(index.hasWordOffsets());
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events);
 
         List<SearchHit> hits = index.search("nullpointerexception");
         assertEquals(1, hits.size());
@@ -131,7 +120,7 @@ public class TranscriptSearchIndexTest {
                 ]
                 """);
 
-        TranscriptSearchIndex index = TranscriptSearchIndex.parseJson3Events(events);
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events);
 
         // Fullwidth digits/ASCII match halfwidth query.
         assertEquals(1, index.search("250g").size());
@@ -188,7 +177,7 @@ public class TranscriptSearchIndexTest {
                 ]
                 """);
 
-        TranscriptSearchIndex index = TranscriptSearchIndex.parseJson3Events(events);
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events);
 
         // Gap between cue 0 end (12000) and cue 1 start (12400) is 400ms (<= 2500ms) -> matches!
         List<SearchHit> acrossShortGap = index.search("network adapter");
@@ -241,7 +230,7 @@ public class TranscriptSearchIndexTest {
                 ]
                 """);
 
-        TranscriptSearchIndex index = TranscriptSearchIndex.parseJson3Events(events);
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events);
         List<SearchHit> hits = index.search("ぴ");
         assertEquals(3, hits.size());
 
@@ -299,7 +288,7 @@ public class TranscriptSearchIndexTest {
                 ]
                 """);
 
-        TranscriptSearchIndex index = TranscriptSearchIndex.parseJson3Events(events);
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events);
         List<SearchHit> hits = index.search("test");
         // 5.0s + 5.9s -> 0:05 (merged x2); 6.4s -> 0:06 (x1); 7.8s -> 0:07 (x1).
         assertEquals(3, hits.size());
@@ -322,7 +311,7 @@ public class TranscriptSearchIndexTest {
                         .put("segs", new JSONArray().put(new JSONObject().put("utf8", "eta theta"))));
 
         // Cap of 24 chars keeps cue 0 (16 chars) and truncates at cue 1 (75m 15s -> 75 min).
-        TranscriptSearchIndex index = TranscriptSearchIndex.parseJson3Events(events, 24);
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events, 24);
         assertTrue(index.isTruncated());
         assertEquals(75, index.truncatedMinutes());
         assertEquals(1, index.cues().size());
@@ -340,110 +329,26 @@ public class TranscriptSearchIndexTest {
                     .put("segs", new JSONArray().put(new JSONObject().put("utf8", "keyword item " + i))));
         }
 
-        TranscriptSearchIndex index = TranscriptSearchIndex.parseJson3Events(events);
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events);
         List<SearchHit> hits = index.search("keyword");
         assertEquals(650, hits.size());
 
-        SeekbarBins bins = TranscriptSearchIndex.buildSeekbarBins(hits, 650_000L, 325);
+        SeekbarBins bins = SeekbarBins.create(hits, 650_000L);
         assertTrue(bins.count() > 0 && bins.count() <= TranscriptSearchIndex.MAX_SEEKBAR_BINS);
-        assertTrue(bins.activeBin() >= 0 && bins.activeBin() < bins.count());
-        assertEquals(bins.count(), bins.primaryHitIndices().length);
-        for (int primaryIdx : bins.primaryHitIndices()) {
-            assertTrue(primaryIdx >= 0 && primaryIdx < hits.size());
-        }
+        assertEquals(-1, bins.binOfHit(-1));
+        assertEquals(0, bins.binOfHit(0));
+        assertEquals(bins.count() - 1, bins.binOfHit(649));
+        final int activeBin = bins.binOfHit(325);
+        assertTrue(bins.firstHitIndices()[activeBin] <= 325);
+        assertTrue(bins.firstHitIndices()[activeBin + 1] > 325);
+        assertEquals(0.5f, bins.centerRatios()[activeBin], 1f / TranscriptSearchIndex.MAX_SEEKBAR_BINS);
+        assertEquals(bins.count(), bins.firstHitIndices().length);
 
         int totalCounted = 0;
         for (int c : bins.hitCounts()) {
             totalCounted += c;
         }
         assertEquals(650, totalCounted);
-    }
-
-    @Test
-    public void cancelTokenAbortsPreCancelledAndInFlightPlayerAndTimedTextRequests() throws Exception {
-        AtomicInteger openedConnections = new AtomicInteger();
-        Requester.setConnectionProvider(url -> {
-            openedConnections.incrementAndGet();
-            throw new IOException("Should not open when token is already cancelled");
-        });
-
-        CancelToken preCancelled = new CancelToken();
-        preCancelled.cancel();
-        assertTrue(preCancelled.isCancelled());
-
-        assertThrows(IOException.class, () ->
-                CaptionTrackRequest.fetchCaptionsUnchecked("UF8uR6Z6KLc", preCancelled));
-        assertThrows(IOException.class, () ->
-                CaptionTrackRequest.fetchTimedTextEventsUnchecked(
-                        "https://www.youtube.com/api/timedtext?v=UF8uR6Z6KLc", preCancelled));
-        assertEquals(0, openedConnections.get());
-
-        // Mid-stream cancellation disconnects the active HttpURLConnection and aborts readJson.
-        for (boolean testPlayerEndpoint : new boolean[]{true, false}) {
-            CancelToken liveToken = new CancelToken();
-            AtomicBoolean disconnected = new AtomicBoolean();
-            final HttpURLConnection[] createdConn = new HttpURLConnection[1];
-
-            Requester.setConnectionProvider(url -> {
-                HttpURLConnection conn = new HttpURLConnection(url) {
-                    @Override
-                    public void connect() {
-                    }
-
-                    @Override
-                    public void disconnect() {
-                        disconnected.set(true);
-                    }
-
-                    @Override
-                    public boolean usingProxy() {
-                        return false;
-                    }
-
-                    @Override
-                    public OutputStream getOutputStream() {
-                        return new ByteArrayOutputStream();
-                    }
-
-                    @Override
-                    public int getResponseCode() {
-                        return HTTP_OK;
-                    }
-
-                    @Override
-                    public InputStream getInputStream() {
-                        byte[] payload = "{\"events\":[{\"tStartMs\":0,\"segs\":[{\"utf8\":\"hello\"}]}]}"
-                                .getBytes(StandardCharsets.UTF_8);
-                        return new ByteArrayInputStream(payload) {
-                            @Override
-                            public int read(byte[] b, int off, int len) {
-                                // Simulate user dismissing search or switching video mid-download.
-                                HttpURLConnection attached = liveToken.cancel();
-                                if (attached != null) {
-                                    attached.disconnect();
-                                }
-                                return super.read(b, off, Math.min(len, 8));
-                            }
-                        };
-                    }
-                };
-                createdConn[0] = conn;
-                return conn;
-            });
-
-            if (testPlayerEndpoint) {
-                assertThrows(IOException.class, () ->
-                        CaptionTrackRequest.fetchCaptionsUnchecked("UF8uR6Z6KLc", liveToken));
-            } else {
-                assertThrows(IOException.class, () ->
-                        CaptionTrackRequest.fetchTimedTextEventsUnchecked(
-                                "https://www.youtube.com/api/timedtext?v=UF8uR6Z6KLc", liveToken));
-            }
-            assertNotNull(createdConn[0]);
-            assertTrue(disconnected.get());
-            // Subsequent cancel() returns null because the connection was already detached.
-            assertSame(null, liveToken.cancel());
-        }
     }
 
     @Test
@@ -457,7 +362,7 @@ public class TranscriptSearchIndexTest {
                 ]
                 """);
 
-        TranscriptSearchIndex index = TranscriptSearchIndex.parseJson3Events(events);
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events);
         List<SearchHit> lines = index.allLines();
         assertEquals(3, lines.size());
 
@@ -470,12 +375,56 @@ public class TranscriptSearchIndexTest {
         assertEquals(24_100L, lines.get(1).timeMs());
         assertEquals("Part A Part B", index.lineText(lines.get(1)));
 
-        assertEquals(0, TranscriptSearchIndex.activeLineIndexAtTime(lines, 0L));
-        assertEquals(0, TranscriptSearchIndex.activeLineIndexAtTime(lines, 15_000L));
-        assertEquals(1, TranscriptSearchIndex.activeLineIndexAtTime(lines, 24_000L));
-        assertEquals(1, TranscriptSearchIndex.activeLineIndexAtTime(lines, 35_000L));
-        assertEquals(2, TranscriptSearchIndex.activeLineIndexAtTime(lines, 48_000L));
-        assertEquals(2, TranscriptSearchIndex.activeLineIndexAtTime(lines, 120_000L));
+        assertEquals(-1, TranscriptSearchIndex.indexAtTime(List.of(), 0L));
+        assertEquals(0, TranscriptSearchIndex.indexAtTime(lines, 0L));
+        assertEquals(0, TranscriptSearchIndex.indexAtTime(lines, 24_000L));
+        assertEquals(1, TranscriptSearchIndex.indexAtTime(lines, 24_100L));
+        assertEquals(1, TranscriptSearchIndex.indexAtTime(lines, 35_000L));
+        assertEquals(2, TranscriptSearchIndex.indexAtTime(lines, 48_000L));
+        assertEquals(2, TranscriptSearchIndex.indexAtTime(lines, 120_000L));
+    }
+
+    @Test
+    public void newSearchSelectsTheNextHitAndChangedSearchTheClosest() throws Exception {
+        JSONArray events = new JSONArray("""
+                [
+                  {"tStartMs": 10000, "segs": [{"utf8": "word"}]},
+                  {"tStartMs": 20000, "segs": [{"utf8": "word"}]},
+                  {"tStartMs": 30000, "segs": [{"utf8": "word"}]}
+                ]
+                """);
+        List<SearchHit> hits = TranscriptSearchIndex.parse(events).search("word");
+
+        assertEquals(-1, TranscriptSearchIndex.initialHitIndex(List.of(), 0L));
+        assertEquals(0, TranscriptSearchIndex.initialHitIndex(hits, 0L));
+        assertEquals(0, TranscriptSearchIndex.initialHitIndex(hits, 11_500L));
+        assertEquals(1, TranscriptSearchIndex.initialHitIndex(hits, 11_501L));
+        assertEquals(2, TranscriptSearchIndex.initialHitIndex(hits, 99_000L));
+
+        assertEquals(-1, TranscriptSearchIndex.closestHitIndex(List.of(), 0L));
+        assertEquals(0, TranscriptSearchIndex.closestHitIndex(hits, 0L));
+        assertEquals(0, TranscriptSearchIndex.closestHitIndex(hits, 14_000L));
+        assertEquals(1, TranscriptSearchIndex.closestHitIndex(hits, 16_000L));
+        assertEquals(2, TranscriptSearchIndex.closestHitIndex(hits, 99_000L));
+    }
+
+    @Test
+    public void marksOfOtherScriptsAreNotRemoved() throws Exception {
+        JSONArray events = new JSONArray("""
+                [
+                  {"tStartMs": 1000, "segs": [{"utf8": "यह किताब है"}]},
+                  {"tStartMs": 3000, "segs": [{"utf8": "Café ❤️ crème"}]}
+                ]
+                """);
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events);
+
+        assertEquals(1, index.search("किताब").size());
+        // Another vowel is another word.
+        assertTrue(index.search("कताब").isEmpty());
+        assertTrue(index.search("कोताब").isEmpty());
+        // Composed and decomposed accents, with a symbol between the words.
+        assertEquals(1, index.search("café creme").size());
+        assertTrue(index.search("?!").isEmpty());
     }
 
     @Test
@@ -488,15 +437,14 @@ public class TranscriptSearchIndexTest {
                 ]
                 """);
 
-        TranscriptSearchIndex source = TranscriptSearchIndex.parseJson3Events(events);
-        assertTrue(source.hasWordOffsets());
+        TranscriptSearchIndex source = TranscriptSearchIndex.parse(events);
+        assertEquals(Precision.WORD_TIME, source.search("spinning").get(0).precision());
 
         TranscriptSearchIndex translated = source.withTranslatedTexts(List.of(
                 "[音楽]",
                 "回転 回転",
                 "私の計画に怪物が介入してきた。"
         ));
-        assertEquals(false, translated.hasWordOffsets());
         assertEquals(3, translated.cues().size());
 
         List<SearchHit> hits = translated.search("怪物");
@@ -544,8 +492,8 @@ public class TranscriptSearchIndexTest {
         });
 
         assertThrows(IOException.class, () ->
-                CaptionTrackRequest.fetchTimedTextEventsUnchecked(
-                        "https://www.youtube.com/api/timedtext?v=6UF_qprQiu0&lang=en&tlang=ja", null));
+                CaptionTrackRequest.fetchEvents(CaptionTrackRequest.openTimedText(
+                        "https://www.youtube.com/api/timedtext?v=6UF_qprQiu0&lang=en&tlang=ja"), null));
         assertEquals(1, calls.get());
     }
 }

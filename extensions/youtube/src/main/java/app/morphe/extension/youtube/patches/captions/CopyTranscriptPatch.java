@@ -130,7 +130,7 @@ public final class CopyTranscriptPatch {
                     updateCopyButton(headerRow, closeButton);
                 }
                 if (showSearch) {
-                    TranscriptSearchPatch.updatePanelSearchButton(headerRow, closeButton);
+                    TranscriptSearchPatch.updatePanelButton(headerRow, closeButton);
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "onPanelHeaderSetUp failure", ex);
@@ -139,7 +139,6 @@ public final class CopyTranscriptPatch {
     }
 
     private static void updateCopyButton(ViewGroup headerRow, ImageView closeButton) {
-
         int visibility = isTranscriptPanel(EngagementPanel.getLastOpenedPanelId()) ? View.VISIBLE : View.GONE;
         View copyButton = headerRow.findViewWithTag(COPY_BUTTON_TAG);
         View exportButton = headerRow.findViewWithTag(EXPORT_BUTTON_TAG);

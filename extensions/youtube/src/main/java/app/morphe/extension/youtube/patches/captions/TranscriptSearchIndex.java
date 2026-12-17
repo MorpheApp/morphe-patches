@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6567
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -15,975 +15,597 @@ import org.json.JSONObject;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
 /**
- * Parses YouTube {@code json3} timedtext events into a normalized, word-offset-aware search index.
+ * Transcript text that can be searched without regard to case, accents and punctuation,
+ * and that knows the time of each word if the caption track has it.
  */
-public final class TranscriptSearchIndex {
+final class TranscriptSearchIndex {
 
     /**
-     * Maximum extracted caption characters indexed per transcript (512 KiB of text).
+     * Characters indexed at most. Longer transcripts are cut off.
      */
-    public static final int MAX_INDEXED_CHARS = 512 * 1024;
+    static final int MAX_INDEXED_CHARS = 512 * 1024;
+
+    static final int MAX_SEEKBAR_BINS = 200;
 
     /**
-     * Maximum number of horizontal seekbar tick bins drawn for a search query.
+     * Time a seek starts before a word, so its start is not cut off.
      */
-    public static final int MAX_SEEKBAR_BINS = 200;
+    private static final long WORD_TIME_PREROLL_MS = 400;
 
     /**
-     * Pre-roll subtracted when seeking to a word-timed match so speech is not clipped.
+     * Longest silence between two cues that a phrase can match across.
      */
-    public static final long WORD_TIME_PREROLL_MS = 400L;
+    private static final long MAX_PHRASE_GAP_MS = 2_500;
 
     /**
-     * Maximum silence gap between consecutive cues across which a multi-word phrase may match.
+     * A match this long before the current video time is still the first match to select.
      */
-    static final long MAX_PHRASE_GAP_MS = 2_500L;
+    private static final long INITIAL_HIT_TOLERANCE_MS = 1_500;
 
-    private static final long DEFAULT_CUE_DURATION_MS = 2_000L;
-    private static final char PHRASE_BREAK_SENTINEL = '\0';
+    private static final long DEFAULT_CUE_DURATION_MS = 2_000;
 
-    public enum Precision {
-        /**
-         * Timestamp comes from a word/segment {@code tOffsetMs} in the timedtext stream.
-         */
+    /**
+     * Separates cues in the normalized text that a phrase cannot match across. Never part of a query.
+     */
+    private static final char PHRASE_BREAK = '\0';
+
+    /**
+     * Time of a segment that has no time of its own.
+     */
+    private static final long NO_WORD_TIME = -1;
+
+    enum Precision {
         WORD_TIME,
         /**
-         * Timestamp is only the start of the caption line ({@code tStartMs}).
+         * Only the time of the caption line is known.
          */
-        LINE_START;
-
-        public long seekTargetMs(long hitTimeMs, long cueStartMs) {
-            return this == WORD_TIME
-                    ? Math.max(0L, hitTimeMs - WORD_TIME_PREROLL_MS)
-                    : Math.max(0L, cueStartMs);
-        }
+        LINE_START
     }
 
     /**
-     * A single indexed caption cue and its segment-level timing map.
-     */
-    public record Cue(
-            long startMs,
-            long durationMs,
-            String text,
-            int[] segmentRawStarts,
-            long[] segmentTimesMs,
-            boolean[] segmentWordTimed
-    ) {
-        public long timeAtRawOffset(int rawOffset) {
-            final int idx = segmentIndexForOffset(rawOffset);
-            return idx >= 0 ? segmentTimesMs[idx] : startMs;
-        }
-
-        public Precision precisionAtRawOffset(int rawOffset) {
-            final int idx = segmentIndexForOffset(rawOffset);
-            return idx >= 0 && segmentWordTimed[idx] ? Precision.WORD_TIME : Precision.LINE_START;
-        }
-
-        private int segmentIndexForOffset(int rawOffset) {
-            if (segmentRawStarts.length == 0) return -1;
-            int low = 0;
-            int high = segmentRawStarts.length - 1;
-            int best = 0;
-            while (low <= high) {
-                final int mid = (low + high) >>> 1;
-                if (segmentRawStarts[mid] <= rawOffset) {
-                    best = mid;
-                    low = mid + 1;
-                } else {
-                    high = mid - 1;
-                }
-            }
-            return best;
-        }
-    }
-
-    /**
-     * Raw character span of one matched occurrence across one or more cues.
-     */
-    public record MatchSpan(
-            int startCueIndex,
-            int rawStart,
-            int endCueIndex,
-            int rawEnd
-    ) {
-    }
-
-    /**
-     * A timestamp-grouped transcript match (all occurrences falling within the same displayed second
-     * coalesce into one navigable hit with every matched span preserved for multi-highlighting).
+     * A caption line.
      *
-     * @param cueIndex     Index of the cue where the first occurrence in this second begins.
-     * @param endCueIndex  Index of the cue where the last occurrence in this second ends.
-     * @param timeMs       Timestamp of the first matched occurrence in this second.
-     * @param cueStartMs   Start timestamp of {@code cueIndex}.
-     * @param precision    Whether {@code timeMs} is word-level or line-start-level.
-     * @param rawStart     Inclusive start character index of the first occurrence inside {@code cueIndex}.
-     * @param rawEnd       Exclusive end character index of the last occurrence inside {@code endCueIndex}.
-     * @param spans        All individual matched spans merged into this displayed second (non-empty).
+     * @param segmentStarts Index in the text where each segment starts, usually one segment for each word.
+     * @param segmentTimes  Time of each segment, or {@link #NO_WORD_TIME}.
      */
-    public record SearchHit(
-            int cueIndex,
-            int endCueIndex,
-            long timeMs,
-            long cueStartMs,
-            Precision precision,
-            int rawStart,
-            int rawEnd,
-            List<MatchSpan> spans
-    ) {
-        public SearchHit {
-            spans = List.copyOf(spans);
+    record Cue(long startMs, long durationMs, String text, int[] segmentStarts, long[] segmentTimes) {
+        private long wordTimeAt(int textIndex) {
+            int segment = Arrays.binarySearch(segmentStarts, textIndex);
+            if (segment < 0) segment = -segment - 2;
+            return segment < 0 ? NO_WORD_TIME : segmentTimes[segment];
         }
+    }
 
-        public boolean isBrowseLine() {
+    /**
+     * One occurrence of the query, which can start and end in different cues.
+     *
+     * @param start Index in the text of the start cue.
+     * @param end   Exclusive index in the text of the end cue.
+     */
+    record MatchSpan(int startCueIndex, int start, int endCueIndex, int end) {
+    }
+
+    /**
+     * A row of the result list. Occurrences that start in the same second are one hit.
+     *
+     * @param timeMs Time of the first occurrence.
+     * @param spans  Occurrences, or empty for a transcript line that is listed without a search.
+     */
+    record SearchHit(int cueIndex, int endCueIndex, long timeMs, Precision precision, List<MatchSpan> spans) {
+        boolean isBrowseLine() {
             return spans.isEmpty();
         }
 
-        public int occurrenceCount() {
+        int occurrenceCount() {
             return spans.size();
         }
 
-        public long seekTargetMs() {
-            return precision.seekTargetMs(timeMs, cueStartMs);
+        long seekTargetMs() {
+            return precision == Precision.WORD_TIME ? Math.max(0, timeMs - WORD_TIME_PREROLL_MS) : timeMs;
         }
     }
 
     /**
-     * Snippet text centered around a {@link SearchHit}, with one or more highlight intervals inside {@link #text()}.
+     * Text around the occurrences of a hit, with the range of each occurrence that is inside the text.
      */
-    public record Snippet(String text, int[] highlightStarts, int[] highlightEnds) {
-        public int spanCount() {
-            return Math.min(highlightStarts.length, highlightEnds.length);
+    record Snippet(String text, int[] highlightStarts, int[] highlightEnds) {
+        int spanCount() {
+            return highlightStarts.length;
         }
     }
 
     /**
-     * Coalesced horizontal seekbar marker bins (at most {@link #MAX_SEEKBAR_BINS}).
+     * Hits grouped into at most {@link #MAX_SEEKBAR_BINS} positions of the seekbar, in order of time.
+     *
+     * @param centerRatios    Average position of the hits, from 0 to 1.
+     * @param firstHitIndices Index of the first hit in each bin.
      */
-    public record SeekbarBins(
-            int count,
-            float[] centerRatios,
-            int[] hitCounts,
-            int[] primaryHitIndices,
-            int activeBin
-    ) {
-        public static final SeekbarBins EMPTY = new SeekbarBins(
-                0, new float[0], new int[0], new int[0], -1);
+    record SeekbarBins(float[] centerRatios, int[] hitCounts, int[] firstHitIndices) {
+        static final SeekbarBins EMPTY = new SeekbarBins(new float[0], new int[0], new int[0]);
+
+        /**
+         * @param hits Hits in order of time.
+         */
+        static SeekbarBins create(List<SearchHit> hits, long videoLengthMs) {
+            if (hits.isEmpty() || videoLengthMs <= 0) return EMPTY;
+
+            float[] ratioSums = new float[MAX_SEEKBAR_BINS];
+            int[] hitCounts = new int[MAX_SEEKBAR_BINS];
+            int[] firstHitIndices = new int[MAX_SEEKBAR_BINS];
+            int count = 0;
+            int lastPosition = -1;
+            for (int i = 0, size = hits.size(); i < size; i++) {
+                final float ratio = positionRatio(hits.get(i), videoLengthMs);
+                final int position = Math.min((int) (ratio * MAX_SEEKBAR_BINS), MAX_SEEKBAR_BINS - 1);
+                if (position != lastPosition) {
+                    lastPosition = position;
+                    firstHitIndices[count++] = i;
+                }
+                ratioSums[count - 1] += ratio;
+                hitCounts[count - 1]++;
+            }
+
+            float[] centerRatios = new float[count];
+            for (int i = 0; i < count; i++) {
+                centerRatios[i] = ratioSums[i] / hitCounts[i];
+            }
+            return new SeekbarBins(centerRatios, Arrays.copyOf(hitCounts, count), Arrays.copyOf(firstHitIndices, count));
+        }
+
+        /**
+         * @return Position of the hit on the seekbar, from 0 to 1.
+         */
+        static float positionRatio(SearchHit hit, long videoLengthMs) {
+            return Math.min(1f, (float) hit.timeMs / videoLengthMs);
+        }
+
+        int count() {
+            return centerRatios.length;
+        }
+
+        /**
+         * @return Index of the bin with the hit, or -1 if the hit index is -1.
+         */
+        int binOfHit(int hitIndex) {
+            int bin = count() - 1;
+            while (bin >= 0 && firstHitIndices[bin] > hitIndex) bin--;
+            return bin;
+        }
     }
 
     private final List<Cue> cues;
-    private final boolean truncated;
+    private final NormalizedText normalizedText = new NormalizedText();
+    private final List<SearchHit> allLines = new ArrayList<>();
+
+    /**
+     * Start of the first cue that was cut off, or -1 if the transcript is complete.
+     */
     private final long truncatedAtMs;
-    private final boolean hasWordOffsets;
 
-    private final String normalizedStream;
-    private final int[] normToCueIndex;
-    private final int[] normToRawStart;
-    private final int[] normToRawEnd;
-    @Nullable
-    private volatile List<SearchHit> cachedAllLines;
-
-    private TranscriptSearchIndex(
-            List<Cue> cues,
-            boolean truncated,
-            long truncatedAtMs,
-            boolean hasWordOffsets,
-            String normalizedStream,
-            int[] normToCueIndex,
-            int[] normToRawStart,
-            int[] normToRawEnd
-    ) {
-        this.cues = List.copyOf(cues);
-        this.truncated = truncated;
+    private TranscriptSearchIndex(List<Cue> cues, long truncatedAtMs) {
+        this.cues = cues;
         this.truncatedAtMs = truncatedAtMs;
-        this.hasWordOffsets = hasWordOffsets;
-        this.normalizedStream = normalizedStream;
-        this.normToCueIndex = normToCueIndex;
-        this.normToRawStart = normToRawStart;
-        this.normToRawEnd = normToRawEnd;
+
+        for (int i = 0, size = cues.size(); i < size; i++) {
+            Cue cue = cues.get(i);
+            if (i > 0) {
+                Cue previous = cues.get(i - 1);
+                if (cue.startMs - (previous.startMs + previous.durationMs) > MAX_PHRASE_GAP_MS) {
+                    normalizedText.appendPhraseBreak();
+                } else {
+                    normalizedText.append(' ', i, 0, 0);
+                }
+            }
+            normalizedText.append(cue.text, i);
+
+            // Lines that start in the same second are one row, the same as search hits.
+            SearchHit lastLine = allLines.isEmpty() ? null : allLines.get(allLines.size() - 1);
+            final boolean sameSecond = lastLine != null && lastLine.timeMs / 1000 == cue.startMs / 1000;
+            SearchHit line = new SearchHit(sameSecond ? lastLine.cueIndex : i, i,
+                    sameSecond ? lastLine.timeMs : cue.startMs, Precision.LINE_START, List.of());
+            if (sameSecond) {
+                allLines.set(allLines.size() - 1, line);
+            } else {
+                allLines.add(line);
+            }
+        }
     }
 
-    public List<Cue> cues() {
+    /**
+     * @param events Events of a {@code json3} caption track.
+     */
+    static TranscriptSearchIndex parse(@Nullable JSONArray events) {
+        return parse(events, MAX_INDEXED_CHARS);
+    }
+
+    static TranscriptSearchIndex parse(@Nullable JSONArray events, int maxIndexedChars) {
+        List<Cue> cues = new ArrayList<>();
+        int totalChars = 0;
+        for (int i = 0, length = events == null ? 0 : events.length(); i < length; i++) {
+            JSONObject event = events.optJSONObject(i);
+            Cue cue = event == null ? null : parseCue(event);
+            if (cue == null) continue;
+
+            totalChars += cue.text.length();
+            if (totalChars > maxIndexedChars) {
+                return new TranscriptSearchIndex(cues, cue.startMs);
+            }
+            cues.add(cue);
+        }
+        return new TranscriptSearchIndex(cues, -1);
+    }
+
+    /**
+     * @return The cue, or null if the event has no text.
+     */
+    @Nullable
+    private static Cue parseCue(JSONObject event) {
+        JSONArray segments = event.optJSONArray("segs");
+        final long startMs = CaptionTrackRequest.readMilliseconds(event, "tStartMs", -1);
+        if (segments == null || startMs < 0) return null;
+
+        final int segmentsLength = segments.length();
+        StringBuilder text = new StringBuilder();
+        int[] starts = new int[segmentsLength];
+        long[] times = new long[segmentsLength];
+        int count = 0;
+        boolean hasWordTimes = false;
+        boolean pendingSpace = false;
+
+        for (int i = 0; i < segmentsLength; i++) {
+            JSONObject segment = segments.optJSONObject(i);
+            if (segment == null || !(segment.opt("utf8") instanceof String value)) continue;
+
+            // Collapse whitespace and line breaks, also between the segments.
+            int start = -1;
+            for (int j = 0, valueLength = value.length(); j < valueLength; j++) {
+                final char ch = value.charAt(j);
+                if (ch <= ' ') {
+                    pendingSpace = text.length() > 0;
+                    continue;
+                }
+                if (pendingSpace) {
+                    text.append(' ');
+                    pendingSpace = false;
+                }
+                if (start < 0) start = text.length();
+                text.append(ch);
+            }
+            if (start < 0) continue;
+
+            final long offsetMs = CaptionTrackRequest.readMilliseconds(segment, "tOffsetMs", -1);
+            starts[count] = start;
+            times[count] = offsetMs < 0 ? NO_WORD_TIME : startMs + offsetMs;
+            hasWordTimes |= offsetMs >= 0;
+            count++;
+        }
+        if (count == 0) return null;
+
+        // The first word has no offset if the other words have one.
+        if (hasWordTimes && times[0] == NO_WORD_TIME) times[0] = startMs;
+
+        final long durationMs = CaptionTrackRequest.readMilliseconds(event, "dDurationMs", 0);
+        return new Cue(startMs, durationMs > 0 ? durationMs : DEFAULT_CUE_DURATION_MS, text.toString(),
+                Arrays.copyOf(starts, count), Arrays.copyOf(times, count));
+    }
+
+    /**
+     * @param translatedTexts Translation of each cue.
+     * @return Index of the translation, without word times because the word order can differ.
+     */
+    TranscriptSearchIndex withTranslatedTexts(List<String> translatedTexts) {
+        List<Cue> translatedCues = new ArrayList<>(cues.size());
+        for (int i = 0, size = cues.size(); i < size; i++) {
+            Cue cue = cues.get(i);
+            String text = translatedTexts.get(i).replaceAll("\\s+", " ").trim();
+            translatedCues.add(new Cue(cue.startMs, cue.durationMs, text.isEmpty() ? cue.text : text,
+                    new int[0], new long[0]));
+        }
+        return new TranscriptSearchIndex(translatedCues, truncatedAtMs);
+    }
+
+    List<Cue> cues() {
         return cues;
     }
 
-    public boolean isEmpty() {
+    boolean isEmpty() {
         return cues.isEmpty();
     }
 
-    public boolean isTruncated() {
-        return truncated;
+    boolean isTruncated() {
+        return truncatedAtMs >= 0;
     }
 
     /**
-     * @return Whole minutes covered before {@link #MAX_INDEXED_CHARS} was reached (at least 1 when truncated).
+     * @return Minutes of the video that are indexed, if the transcript is truncated.
      */
-    public int truncatedMinutes() {
-        if (!truncated) return 0;
-        return Math.max(1, (int) (truncatedAtMs / 60_000L));
-    }
-
-    public boolean hasWordOffsets() {
-        return hasWordOffsets;
+    int truncatedMinutes() {
+        return Math.max(1, (int) (truncatedAtMs / 60_000));
     }
 
     /**
-     * Returns all transcript lines coalesced by whole display second ({@code startMs / 1000}) for
-     * empty-query full-transcript browsing, with empty {@link SearchHit#spans()} (no match highlights).
+     * @return All transcript lines as rows without occurrences.
      */
-    public List<SearchHit> allLines() {
-        List<SearchHit> existing = cachedAllLines;
-        if (existing != null) return existing;
-        if (cues.isEmpty()) {
-            cachedAllLines = List.of();
-            return List.of();
+    List<SearchHit> allLines() {
+        return allLines;
+    }
+
+    /**
+     * @return Text of all cues of a hit.
+     */
+    String lineText(SearchHit hit) {
+        return joinCues(hit, new int[hit.endCueIndex - hit.cueIndex + 1]);
+    }
+
+    /**
+     * @param cueOffsets Set to the index in the joined text where each cue starts.
+     */
+    private String joinCues(SearchHit hit, int[] cueOffsets) {
+        StringBuilder text = new StringBuilder();
+        for (int i = 0; i < cueOffsets.length; i++) {
+            if (i > 0) text.append(' ');
+            cueOffsets[i] = text.length();
+            text.append(cues.get(hit.cueIndex + i).text);
         }
+        return text.toString();
+    }
 
-        List<SearchHit> rows = new ArrayList<>(cues.size());
-        int groupStartIdx = 0;
-        int groupEndIdx = 0;
-        Cue first = cues.get(0);
-        long groupStartMs = first.startMs;
-        long groupSecond = Math.max(0L, groupStartMs / 1000L);
+    /**
+     * @return Hits in order of time, or empty if the query has no letters or digits.
+     */
+    List<SearchHit> search(String query) {
+        NormalizedText normalizedQuery = new NormalizedText();
+        normalizedQuery.append(query, 0);
+        // A space before the query is never added, but one after it can be.
+        String text = normalizedQuery.chars.toString().trim();
+        if (text.isEmpty()) return List.of();
 
-        for (int i = 1, size = cues.size(); i < size; i++) {
-            Cue cue = cues.get(i);
-            final long sec = Math.max(0L, cue.startMs / 1000L);
-            if (sec == groupSecond) {
-                groupEndIdx = i;
+        List<SearchHit> hits = new ArrayList<>();
+        final int length = text.length();
+        for (int index = normalizedText.chars.indexOf(text); index >= 0;
+             index = normalizedText.chars.indexOf(text, index + length)) {
+            final int last = index + length - 1;
+            final int startCueIndex = normalizedText.cueIndex(index);
+            final int start = normalizedText.rawStart(index);
+            final int endCueIndex = normalizedText.cueIndex(last);
+            MatchSpan span = new MatchSpan(startCueIndex, start, endCueIndex, normalizedText.rawEnd(last));
+
+            Cue cue = cues.get(startCueIndex);
+            final long wordTimeMs = cue.wordTimeAt(start);
+            final long timeMs = wordTimeMs == NO_WORD_TIME ? cue.startMs : wordTimeMs;
+
+            SearchHit lastHit = hits.isEmpty() ? null : hits.get(hits.size() - 1);
+            if (lastHit != null && lastHit.timeMs / 1000 == timeMs / 1000) {
+                lastHit.spans.add(span);
+                hits.set(hits.size() - 1, new SearchHit(lastHit.cueIndex, endCueIndex,
+                        lastHit.timeMs, lastHit.precision, lastHit.spans));
             } else {
-                rows.add(createBrowseRow(groupStartIdx, groupEndIdx, groupStartMs));
-                groupStartIdx = i;
-                groupEndIdx = i;
-                groupStartMs = cue.startMs;
-                groupSecond = sec;
+                List<MatchSpan> spans = new ArrayList<>(1);
+                spans.add(span);
+                hits.add(new SearchHit(startCueIndex, endCueIndex, timeMs,
+                        wordTimeMs == NO_WORD_TIME ? Precision.LINE_START : Precision.WORD_TIME, spans));
             }
         }
-        rows.add(createBrowseRow(groupStartIdx, groupEndIdx, groupStartMs));
-
-        List<SearchHit> immutable = List.copyOf(rows);
-        cachedAllLines = immutable;
-        return immutable;
-    }
-
-    private SearchHit createBrowseRow(int startIdx, int endIdx, long startMs) {
-        return new SearchHit(startIdx, endIdx, startMs, startMs,
-                Precision.LINE_START, 0, cues.get(endIdx).text.length(), List.of());
+        // The words of cues that are shown at the same time can overlap.
+        hits.sort(Comparator.comparingLong(SearchHit::timeMs));
+        return hits;
     }
 
     /**
-     * Returns the full text of {@code hit}'s cue range without search-window cropping.
+     * @param hits Hits or lines in order of time.
+     * @return Index of the last hit that starts at the time or before it, or 0 if all hits are
+     *         after it, or -1 if there are no hits.
      */
-    public String lineText(SearchHit hit) {
-        if (cues.isEmpty()) return "";
-        final int firstCueIdx = Math.max(0, Math.min(hit.cueIndex, cues.size() - 1));
-        final int lastCueIdx = Math.max(firstCueIdx, Math.min(hit.endCueIndex, cues.size() - 1));
-        if (firstCueIdx == lastCueIdx) {
-            return cues.get(firstCueIdx).text;
-        }
-        StringBuilder sb = new StringBuilder();
-        for (int c = firstCueIdx; c <= lastCueIdx; c++) {
-            if (c > firstCueIdx) sb.append(' ');
-            sb.append(cues.get(c).text);
-        }
-        return sb.toString();
-    }
-
-    /**
-     * @return Index of the transcript row being spoken at {@code currentVideoTimeMs} (the last row
-     *         whose {@code cueStartMs <= currentVideoTimeMs + 250ms}), {@code 0} before the first
-     *         row, or {@code -1} if {@code lines} is empty.
-     */
-    public static int activeLineIndexAtTime(List<SearchHit> lines, long currentVideoTimeMs) {
-        if (lines.isEmpty()) return -1;
-        final long targetMs = Math.max(0L, currentVideoTimeMs) + 250L;
+    static int indexAtTime(List<SearchHit> hits, long timeMs) {
         int low = 0;
-        int high = lines.size() - 1;
-        int best = 0;
+        int high = hits.size() - 1;
+        int index = Math.min(0, high);
         while (low <= high) {
-            final int mid = (low + high) >>> 1;
-            if (lines.get(mid).cueStartMs <= targetMs) {
-                best = mid;
-                low = mid + 1;
+            final int middle = (low + high) >>> 1;
+            if (hits.get(middle).timeMs <= timeMs) {
+                index = middle;
+                low = middle + 1;
             } else {
-                high = mid - 1;
+                high = middle - 1;
             }
         }
-        return best;
+        return index;
     }
 
     /**
-     * Builds a new search index preserving each cue's start time and duration while replacing its
-     * text with machine-translated lines (using {@link Precision#LINE_START} since word order
-     * differs across languages).
+     * @return Index of the hit closest to the time, or -1 if there are no hits.
      */
-    public TranscriptSearchIndex withTranslatedTexts(List<String> translatedCueTexts) {
-        if (cues.isEmpty()) return this;
-        List<Cue> translatedCues = new ArrayList<>(cues.size());
-        final int givenSize = translatedCueTexts.size();
-        for (int i = 0, size = cues.size(); i < size; i++) {
-            Cue src = cues.get(i);
-            String candidate = i < givenSize ? translatedCueTexts.get(i) : null;
-            String cleaned = candidate == null ? "" : collapseLineBreaks(candidate).trim();
-            String finalText = cleaned.isEmpty() ? src.text : cleaned;
-            translatedCues.add(new Cue(
-                    src.startMs,
-                    src.durationMs,
-                    finalText,
-                    new int[]{0},
-                    new long[]{src.startMs},
-                    new boolean[]{false}
-            ));
-        }
-        return buildIndex(translatedCues, truncated, truncatedAtMs, false);
-    }
-
-    public static TranscriptSearchIndex parseJson3Events(@Nullable JSONArray events) {
-        return parseJson3Events(events, MAX_INDEXED_CHARS);
-    }
-
-    public static TranscriptSearchIndex parseJson3Events(@Nullable JSONArray events, int maxIndexedChars) {
-        final int charCap = Math.max(1, maxIndexedChars);
-        List<Cue> parsedCues = new ArrayList<>();
-        boolean truncated = false;
-        long truncatedAtMs = 0L;
-        boolean anyWordOffsets = false;
-        int totalChars = 0;
-
-        if (events != null) {
-            for (int i = 0, length = events.length(); i < length; i++) {
-                JSONObject event = events.optJSONObject(i);
-                if (event == null) continue;
-
-                JSONArray segments = event.optJSONArray("segs");
-                final long startMs = CaptionTrackRequest.readMilliseconds(event, "tStartMs", -1L);
-                if (segments == null || startMs < 0L) continue;
-
-                final int segCount = segments.length();
-                boolean eventHasExplicitOffset = false;
-                for (int j = 0; j < segCount; j++) {
-                    JSONObject seg = segments.optJSONObject(j);
-                    if (seg != null && seg.has("tOffsetMs") && CaptionTrackRequest.readMilliseconds(seg, "tOffsetMs", -1L) >= 0L) {
-                        eventHasExplicitOffset = true;
-                        break;
-                    }
-                }
-
-                StringBuilder rawBuilder = new StringBuilder();
-                int[] tmpStarts = new int[Math.max(1, segCount)];
-                long[] tmpTimes = new long[Math.max(1, segCount)];
-                boolean[] tmpTimed = new boolean[Math.max(1, segCount)];
-                int keptSegments = 0;
-                boolean pendingSpace = false;
-
-                for (int j = 0; j < segCount; j++) {
-                    JSONObject seg = segments.optJSONObject(j);
-                    if (seg == null || !(seg.opt("utf8") instanceof String utf8) || utf8.isEmpty()) {
-                        continue;
-                    }
-
-                    String cleaned = collapseLineBreaks(utf8);
-                    final boolean leadingWs = isAsciiWhitespace(cleaned.charAt(0));
-                    final boolean trailingWs = isAsciiWhitespace(cleaned.charAt(cleaned.length() - 1));
-                    String trimmed = cleaned.trim();
-                    if (trimmed.isEmpty()) {
-                        if (rawBuilder.length() > 0) pendingSpace = true;
-                        continue;
-                    }
-
-                    if (rawBuilder.length() > 0 && (pendingSpace || leadingWs)) {
-                        rawBuilder.append(' ');
-                    }
-                    pendingSpace = trailingWs;
-
-                    final int segStartInCue = rawBuilder.length();
-                    rawBuilder.append(trimmed);
-
-                    final long offsetMs = seg.has("tOffsetMs")
-                            ? CaptionTrackRequest.readMilliseconds(seg, "tOffsetMs", -1L)
-                            : -1L;
-                    final boolean segTimed;
-                    final long segTimeMs;
-                    if (offsetMs >= 0L && startMs <= Long.MAX_VALUE - offsetMs) {
-                        segTimeMs = startMs + offsetMs;
-                        segTimed = true;
-                        anyWordOffsets = true;
-                    } else if (keptSegments == 0 && eventHasExplicitOffset) {
-                        segTimeMs = startMs;
-                        segTimed = true;
-                        anyWordOffsets = true;
-                    } else {
-                        segTimeMs = startMs;
-                        segTimed = false;
-                    }
-
-                    tmpStarts[keptSegments] = segStartInCue;
-                    tmpTimes[keptSegments] = segTimeMs;
-                    tmpTimed[keptSegments] = segTimed;
-                    keptSegments++;
-                }
-
-                if (rawBuilder.length() == 0 || keptSegments == 0) {
-                    continue;
-                }
-
-                if (!parsedCues.isEmpty() && totalChars + rawBuilder.length() > charCap) {
-                    truncated = true;
-                    truncatedAtMs = startMs;
-                    break;
-                }
-
-                String cueText;
-                if (parsedCues.isEmpty() && rawBuilder.length() > charCap) {
-                    cueText = rawBuilder.substring(0, charCap);
-                    truncated = true;
-                    final long rawDuration = CaptionTrackRequest.readMilliseconds(event, "dDurationMs", DEFAULT_CUE_DURATION_MS);
-                    truncatedAtMs = startMs + Math.max(0L, rawDuration);
-                    int validSegs = 0;
-                    while (validSegs < keptSegments && tmpStarts[validSegs] < charCap) {
-                        validSegs++;
-                    }
-                    keptSegments = Math.max(1, validSegs);
-                } else {
-                    cueText = rawBuilder.toString();
-                }
-
-                long durationMs = CaptionTrackRequest.readMilliseconds(event, "dDurationMs", DEFAULT_CUE_DURATION_MS);
-                if (durationMs <= 0L || startMs > Long.MAX_VALUE - durationMs) {
-                    durationMs = DEFAULT_CUE_DURATION_MS;
-                }
-                if (startMs > Long.MAX_VALUE - durationMs) {
-                    continue;
-                }
-
-                parsedCues.add(new Cue(
-                        startMs,
-                        durationMs,
-                        cueText,
-                        Arrays.copyOf(tmpStarts, keptSegments),
-                        Arrays.copyOf(tmpTimes, keptSegments),
-                        Arrays.copyOf(tmpTimed, keptSegments)
-                ));
-                totalChars += cueText.length();
-
-                if (truncated) {
-                    break;
-                }
-            }
-        }
-
-        return buildIndex(parsedCues, truncated, truncatedAtMs, anyWordOffsets);
-    }
-
-    private static TranscriptSearchIndex buildIndex(
-            List<Cue> cues,
-            boolean truncated,
-            long truncatedAtMs,
-            boolean hasWordOffsets
-    ) {
-        if (cues.isEmpty()) {
-            return new TranscriptSearchIndex(
-                    cues, truncated, truncatedAtMs, hasWordOffsets,
-                    "", new int[0], new int[0], new int[0]);
-        }
-
-        int estimatedLen = 0;
-        for (Cue cue : cues) {
-            estimatedLen += cue.text.length() + 2;
-        }
-
-        StringBuilder stream = new StringBuilder(estimatedLen);
-        IntBuffer cueBuf = new IntBuffer(estimatedLen);
-        IntBuffer startBuf = new IntBuffer(estimatedLen);
-        IntBuffer endBuf = new IntBuffer(estimatedLen);
-        boolean lastWasSpaceOrBreak = true;
-
-        for (int cueIdx = 0, cueCount = cues.size(); cueIdx < cueCount; cueIdx++) {
-            Cue cue = cues.get(cueIdx);
-            if (cueIdx > 0) {
-                Cue prev = cues.get(cueIdx - 1);
-                final long prevEndMs = prev.startMs + prev.durationMs;
-                final long gapMs = cue.startMs - prevEndMs;
-                final char boundary = gapMs > MAX_PHRASE_GAP_MS ? PHRASE_BREAK_SENTINEL : ' ';
-                if (boundary == PHRASE_BREAK_SENTINEL) {
-                    if (stream.length() > 0 && stream.charAt(stream.length() - 1) == ' ') {
-                        stream.setCharAt(stream.length() - 1, PHRASE_BREAK_SENTINEL);
-                    } else {
-                        stream.append(PHRASE_BREAK_SENTINEL);
-                        cueBuf.add(cueIdx);
-                        startBuf.add(0);
-                        endBuf.add(0);
-                    }
-                    lastWasSpaceOrBreak = true;
-                } else if (!lastWasSpaceOrBreak) {
-                    stream.append(' ');
-                    cueBuf.add(cueIdx);
-                    startBuf.add(0);
-                    endBuf.add(0);
-                    lastWasSpaceOrBreak = true;
-                }
-            }
-
-            lastWasSpaceOrBreak = appendNormalizedWithMap(
-                    cue.text, cueIdx, stream, cueBuf, startBuf, endBuf, lastWasSpaceOrBreak);
-        }
-
-        // Trim trailing space or break sentinel.
-        while (stream.length() > 0) {
-            final char tail = stream.charAt(stream.length() - 1);
-            if (tail == ' ' || tail == PHRASE_BREAK_SENTINEL) {
-                stream.setLength(stream.length() - 1);
-                cueBuf.pop();
-                startBuf.pop();
-                endBuf.pop();
-            } else {
-                break;
-            }
-        }
-
-        return new TranscriptSearchIndex(
-                cues,
-                truncated,
-                truncatedAtMs,
-                hasWordOffsets,
-                stream.toString(),
-                cueBuf.toArray(),
-                startBuf.toArray(),
-                endBuf.toArray()
-        );
+    static int closestHitIndex(List<SearchHit> hits, long timeMs) {
+        final int index = indexAtTime(hits, timeMs);
+        return index >= 0 && index < hits.size() - 1
+                && hits.get(index + 1).timeMs - timeMs < Math.abs(timeMs - hits.get(index).timeMs) ? index + 1 : index;
     }
 
     /**
-     * Normalizes {@code query} using the exact same rules as indexed transcript text.
+     * @return Index of the hit to select for a new search, which is the next hit of the video,
+     *         or the last hit if all hits are before the video time, or -1 if there are no hits.
      */
-    public static String normalizeQuery(@Nullable String query) {
-        if (query == null || query.isEmpty()) return "";
-        StringBuilder out = new StringBuilder(query.length());
-        appendNormalizedWithMap(query, 0, out, null, null, null, true);
-        while (out.length() > 0 && out.charAt(out.length() - 1) == ' ') {
-            out.setLength(out.length() - 1);
-        }
-        return out.toString();
+    static int initialHitIndex(List<SearchHit> hits, long videoTimeMs) {
+        final long timeMs = videoTimeMs - INITIAL_HIT_TOLERANCE_MS;
+        final int index = indexAtTime(hits, timeMs);
+        return index >= 0 && index < hits.size() - 1 && hits.get(index).timeMs < timeMs ? index + 1 : index;
     }
 
     /**
-     * Finds all occurrences of {@code rawQuery} across the transcript and coalesces consecutive
-     * occurrences that fall within the same whole second ({@code timeMs / 1000}) into a single
-     * {@link SearchHit} with all matched spans preserved.
+     * @param contextChars Characters to keep before the first occurrence and after the last one.
      */
-    public List<SearchHit> search(@Nullable String rawQuery) {
-        String query = normalizeQuery(rawQuery);
-        if (query.isEmpty() || normalizedStream.isEmpty()) {
-            return List.of();
+    Snippet buildSnippet(SearchHit hit, int contextChars) {
+        int[] cueOffsets = new int[hit.endCueIndex - hit.cueIndex + 1];
+        String text = joinCues(hit, cueOffsets);
+
+        final int count = hit.spans.size();
+        int[] starts = new int[count];
+        int[] ends = new int[count];
+        for (int i = 0; i < count; i++) {
+            MatchSpan span = hit.spans.get(i);
+            starts[i] = cueOffsets[span.startCueIndex - hit.cueIndex] + span.start;
+            ends[i] = cueOffsets[span.endCueIndex - hit.cueIndex] + span.end;
         }
-
-        List<SearchHit> groupedHits = new ArrayList<>();
-        final int queryLen = query.length();
-        int fromIndex = 0;
-
-        int groupStartCueIdx = -1;
-        int groupEndCueIdx = -1;
-        long groupTimeMs = 0L;
-        long groupDisplaySecond = -1L;
-        long groupCueStartMs = 0L;
-        Precision groupPrecision = Precision.LINE_START;
-        int groupRawStart = 0;
-        int groupRawEnd = 0;
-        List<MatchSpan> groupSpans = null;
-
-        while (fromIndex <= normalizedStream.length() - queryLen) {
-            final int matchStart = normalizedStream.indexOf(query, fromIndex);
-            if (matchStart < 0) break;
-
-            final int matchEndInclusive = matchStart + queryLen - 1;
-            final int startCueIdx = normToCueIndex[matchStart];
-            final int endCueIdx = normToCueIndex[matchEndInclusive];
-            final int rawStart = normToRawStart[matchStart];
-            final int rawEnd = normToRawEnd[matchEndInclusive];
-
-            Cue startCue = cues.get(startCueIdx);
-            final long hitTimeMs = startCue.timeAtRawOffset(rawStart);
-            final Precision precision = startCue.precisionAtRawOffset(rawStart);
-            final long displaySecond = Math.max(0L, hitTimeMs / 1000L);
-            MatchSpan span = new MatchSpan(startCueIdx, rawStart, endCueIdx, rawEnd);
-
-            if (groupSpans != null && displaySecond == groupDisplaySecond && endCueIdx >= groupEndCueIdx) {
-                groupEndCueIdx = endCueIdx;
-                groupRawEnd = rawEnd;
-                groupSpans.add(span);
-            } else {
-                flushGroupHit(groupedHits, groupSpans, groupStartCueIdx, groupEndCueIdx,
-                        groupTimeMs, groupCueStartMs, groupPrecision, groupRawStart, groupRawEnd);
-                groupStartCueIdx = startCueIdx;
-                groupEndCueIdx = endCueIdx;
-                groupTimeMs = hitTimeMs;
-                groupDisplaySecond = displaySecond;
-                groupCueStartMs = startCue.startMs;
-                groupPrecision = precision;
-                groupRawStart = rawStart;
-                groupRawEnd = rawEnd;
-                groupSpans = new ArrayList<>(2);
-                groupSpans.add(span);
-            }
-
-            fromIndex = matchStart + queryLen;
-        }
-
-        flushGroupHit(groupedHits, groupSpans, groupStartCueIdx, groupEndCueIdx,
-                groupTimeMs, groupCueStartMs, groupPrecision, groupRawStart, groupRawEnd);
-
-        return groupedHits;
+        return cropSnippet(text, starts, ends, contextChars);
     }
 
-    private static void flushGroupHit(
-            List<SearchHit> out,
-            @Nullable List<MatchSpan> spans,
-            int startCueIdx,
-            int endCueIdx,
-            long timeMs,
-            long cueStartMs,
-            Precision precision,
-            int rawStart,
-            int rawEnd
-    ) {
-        if (spans != null) {
-            out.add(new SearchHit(startCueIdx, endCueIdx, timeMs, cueStartMs, precision, rawStart, rawEnd, spans));
-        }
-    }
-
-    /**
-     * @return Index of the hit at or immediately after {@code currentVideoTimeMs} (with a 1.5s tolerance),
-     *         or the last hit if playback is past all hits, or {@code -1} if {@code hits} is empty.
-     */
-    public static int initialHitIndex(List<SearchHit> hits, long currentVideoTimeMs) {
-        if (hits.isEmpty()) return -1;
-        final long thresholdMs = Math.max(0L, currentVideoTimeMs - 1_500L);
-        for (int i = 0, size = hits.size(); i < size; i++) {
-            if (hits.get(i).timeMs >= thresholdMs) {
-                return i;
-            }
-        }
-        return hits.size() - 1;
-    }
-
-    /**
-     * Builds a single-line snippet centered around {@code hit} with highlight bounds for every
-     * visible occurrence grouped into {@code hit}.
-     */
-    public Snippet buildSnippet(SearchHit hit, int maxContextChars) {
-        final int context = Math.max(8, maxContextChars);
-        final int firstCueIdx = Math.max(0, Math.min(hit.cueIndex, cues.size() - 1));
-        final int lastCueIdx = Math.max(firstCueIdx, Math.min(hit.endCueIndex, cues.size() - 1));
-
-        String combinedText;
-        int[] cueOffsets = new int[lastCueIdx - firstCueIdx + 1];
-        if (firstCueIdx == lastCueIdx) {
-            combinedText = cues.get(firstCueIdx).text;
-            cueOffsets[0] = 0;
-        } else {
-            StringBuilder sb = new StringBuilder();
-            for (int c = firstCueIdx; c <= lastCueIdx; c++) {
-                if (c > firstCueIdx) {
-                    sb.append(' ');
-                }
-                cueOffsets[c - firstCueIdx] = sb.length();
-                sb.append(cues.get(c).text);
-            }
-            combinedText = sb.toString();
-        }
-
-        List<MatchSpan> spans = hit.spans();
-        final int spanCount = spans.size();
-        int[] mappedStarts = new int[spanCount];
-        int[] mappedEnds = new int[spanCount];
-        int validCount = 0;
-
-        for (int i = 0; i < spanCount; i++) {
-            MatchSpan span = spans.get(i);
-            if (span.startCueIndex < firstCueIdx || span.startCueIndex > lastCueIdx
-                    || span.endCueIndex < span.startCueIndex || span.endCueIndex > lastCueIdx) {
-                continue;
-            }
-            Cue startCue = cues.get(span.startCueIndex);
-            Cue endCue = cues.get(span.endCueIndex);
-            final int s = cueOffsets[span.startCueIndex - firstCueIdx]
-                    + Math.max(0, Math.min(span.rawStart, startCue.text.length()));
-            final int e = cueOffsets[span.endCueIndex - firstCueIdx]
-                    + Math.max(0, Math.min(span.rawEnd, endCue.text.length()));
-            if (e > s) {
-                mappedStarts[validCount] = s;
-                mappedEnds[validCount] = Math.min(combinedText.length(), e);
-                validCount++;
-            }
-        }
-
-        if (validCount == 0) {
-            final int fallbackStart = Math.max(0, Math.min(hit.rawStart, combinedText.length()));
-            final int fallbackEnd = Math.max(fallbackStart, Math.min(hit.rawEnd, combinedText.length()));
-            mappedStarts = new int[]{fallbackStart};
-            mappedEnds = new int[]{fallbackEnd};
-            validCount = 1;
-        }
-
-        return cropMultiSpanSnippet(combinedText, mappedStarts, mappedEnds, validCount, context);
-    }
-
-    private static Snippet cropMultiSpanSnippet(
-            String text,
-            int[] starts,
-            int[] ends,
-            int count,
-            int contextChars
-    ) {
-        final int len = text.length();
+    private static Snippet cropSnippet(String text, int[] starts, int[] ends, int contextChars) {
+        // Largest distance to a space to crop at, so words are not cut. Some languages have no spaces.
+        final int maxSpaceDistance = 10;
+        final int minMaxLength = 140;
         final int firstStart = starts[0];
         final int firstEnd = ends[0];
-        final int lastEnd = ends[count - 1];
+        final int lastEnd = ends[ends.length - 1];
 
-        int winStart = Math.max(0, firstStart - contextChars);
-        final int maxWinSpan = Math.max(contextChars * 3, 140);
-        int desiredEnd = Math.max(firstEnd + contextChars,
-                Math.min(lastEnd + contextChars / 2, winStart + maxWinSpan));
-        int winEnd = Math.min(len, desiredEnd);
-
-        // Snap window edges toward nearby word spaces when possible so ASCII words are not sliced mid-letter.
-        if (winStart > 0) {
-            final int nextSpace = text.indexOf(' ', winStart);
-            if (nextSpace >= 0 && nextSpace < firstStart && nextSpace - winStart <= 10) {
-                winStart = nextSpace + 1;
+        int cropStart = Math.max(0, firstStart - contextChars);
+        int cropEnd = Math.min(text.length(), Math.max(firstEnd + contextChars, Math.min(
+                lastEnd + contextChars / 2, cropStart + Math.max(contextChars * 3, minMaxLength))));
+        if (cropStart > 0) {
+            final int space = text.indexOf(' ', cropStart);
+            if (space >= 0 && space < firstStart && space - cropStart <= maxSpaceDistance) {
+                cropStart = space + 1;
             }
         }
-        if (winEnd < len) {
-            final int minProtectedEnd = lastEnd <= winEnd ? lastEnd : firstEnd;
-            final int prevSpace = text.lastIndexOf(' ', winEnd - 1);
-            if (prevSpace >= minProtectedEnd && winEnd - prevSpace <= 10) {
-                winEnd = prevSpace;
+        if (cropEnd < text.length()) {
+            final int space = text.lastIndexOf(' ', cropEnd - 1);
+            if (space >= (lastEnd <= cropEnd ? lastEnd : firstEnd) && cropEnd - space <= maxSpaceDistance) {
+                cropEnd = space;
             }
         }
 
-        String prefix = winStart > 0 ? "\u2026" : "";
-        String suffix = winEnd < len ? "\u2026" : "";
-        String snippet = prefix + text.substring(winStart, winEnd) + suffix;
-        final int prefixLen = prefix.length();
-
-        int[] outStarts = new int[count];
-        int[] outEnds = new int[count];
-        int outCount = 0;
-        for (int i = 0; i < count; i++) {
-            final int clampedS = Math.max(winStart, starts[i]);
-            final int clampedE = Math.min(winEnd, ends[i]);
-            if (clampedE > clampedS) {
-                outStarts[outCount] = prefixLen + (clampedS - winStart);
-                outEnds[outCount] = prefixLen + (clampedE - winStart);
-                outCount++;
-            }
+        String prefix = cropStart > 0 ? "…" : "";
+        String suffix = cropEnd < text.length() ? "…" : "";
+        final int offset = prefix.length() - cropStart;
+        int count = 0;
+        while (count < starts.length && starts[count] < cropEnd) {
+            ends[count] = Math.min(ends[count], cropEnd) + offset;
+            starts[count] += offset;
+            count++;
         }
-
-        if (outCount != count) {
-            outStarts = Arrays.copyOf(outStarts, outCount);
-            outEnds = Arrays.copyOf(outEnds, outCount);
-        }
-        return new Snippet(snippet, outStarts, outEnds);
+        return new Snippet(prefix + text.substring(cropStart, cropEnd) + suffix,
+                Arrays.copyOf(starts, count), Arrays.copyOf(ends, count));
     }
 
     /**
-     * Coalesces {@code hits} into at most {@link #MAX_SEEKBAR_BINS} horizontal seekbar bins.
+     * Text without case, accents of Latin letters and punctuation, where each character knows the
+     * text it came from. The normalized text can be shorter or longer than its source.
      */
-    public static SeekbarBins buildSeekbarBins(List<SearchHit> hits, long videoLengthMs, int activeHitIndex) {
-        if (hits.isEmpty() || videoLengthMs <= 0L) {
-            return SeekbarBins.EMPTY;
+    private static final class NormalizedText {
+        private static final int ORIGIN_SIZE = 3;
+
+        final StringBuilder chars = new StringBuilder();
+        /**
+         * Cue index, start index and exclusive end index in the cue for each character.
+         */
+        private int[] origins = new int[64 * ORIGIN_SIZE];
+
+        int cueIndex(int index) {
+            return origins[index * ORIGIN_SIZE];
         }
 
-        int[] binCounts = new int[MAX_SEEKBAR_BINS];
-        int[] binFirstHits = new int[MAX_SEEKBAR_BINS];
-        Arrays.fill(binFirstHits, -1);
-        double[] binRatioSums = new double[MAX_SEEKBAR_BINS];
-        int activeBinIndex = -1;
-
-        for (int i = 0, size = hits.size(); i < size; i++) {
-            SearchHit hit = hits.get(i);
-            final float ratio = Math.max(0f, Math.min(1f, (float) hit.timeMs / (float) videoLengthMs));
-            final int bin = Math.min(MAX_SEEKBAR_BINS - 1, Math.max(0, (int) (ratio * MAX_SEEKBAR_BINS)));
-            if (binFirstHits[bin] < 0) {
-                binFirstHits[bin] = i;
-            }
-            binCounts[bin]++;
-            binRatioSums[bin] += ratio;
-            if (i == activeHitIndex) {
-                activeBinIndex = bin;
-            }
+        int rawStart(int index) {
+            return origins[index * ORIGIN_SIZE + 1];
         }
 
-        int nonEmptyCount = 0;
-        for (int count : binCounts) {
-            if (count > 0) nonEmptyCount++;
-        }
-        if (nonEmptyCount == 0) {
-            return SeekbarBins.EMPTY;
+        int rawEnd(int index) {
+            return origins[index * ORIGIN_SIZE + 2];
         }
 
-        float[] centers = new float[nonEmptyCount];
-        int[] counts = new int[nonEmptyCount];
-        int[] primaryHits = new int[nonEmptyCount];
-        int activeCompactIndex = -1;
-        int outIdx = 0;
-
-        for (int bin = 0; bin < MAX_SEEKBAR_BINS; bin++) {
-            if (binCounts[bin] == 0) continue;
-            centers[outIdx] = (float) (binRatioSums[bin] / binCounts[bin]);
-            counts[outIdx] = binCounts[bin];
-            primaryHits[outIdx] = binFirstHits[bin];
-            if (bin == activeBinIndex) {
-                activeCompactIndex = outIdx;
+        void append(char ch, int cueIndex, int rawStart, int rawEnd) {
+            final int length = chars.length();
+            if (ch == ' ') {
+                if (length == 0) return;
+                final char previous = chars.charAt(length - 1);
+                if (previous == ' ' || previous == PHRASE_BREAK) return;
             }
-            outIdx++;
+            final int origin = length * ORIGIN_SIZE;
+            if (origin == origins.length) origins = Arrays.copyOf(origins, 2 * origin);
+            origins[origin] = cueIndex;
+            origins[origin + 1] = rawStart;
+            origins[origin + 2] = rawEnd;
+            chars.append(ch);
         }
 
-        return new SeekbarBins(nonEmptyCount, centers, counts, primaryHits, activeCompactIndex);
-    }
-
-    /**
-     * Appends normalized characters of {@code raw} to {@code out} while recording raw character offsets.
-     * Uses NFKC first so fullwidth forms and halfwidth katakana with voiced dakuten compose cleanly
-     * without stripping Japanese dakuten, then strips Latin/Greek/Cyrillic combining accents.
-     */
-    private static boolean appendNormalizedWithMap(
-            String raw,
-            int cueIndex,
-            StringBuilder out,
-            @Nullable IntBuffer cueBuf,
-            @Nullable IntBuffer startBuf,
-            @Nullable IntBuffer endBuf,
-            boolean lastWasSpace
-    ) {
-        final int length = raw.length();
-        int i = 0;
-        while (i < length) {
-            final int rawStart = i;
-            final int cp = raw.codePointAt(i);
-            i += Character.charCount(cp);
-
-            // Combine halfwidth katakana + voiced/semi-voiced sound mark (FF9E / FF9F) and
-            // stacked combining marks before NFKC so e.g. 'ｶ' + 'ﾞ' normalizes into single 'ガ'.
-            while (i < length) {
-                final int nextCp = raw.codePointAt(i);
-                if (nextCp == 0xFF9E || nextCp == 0xFF9F
-                        || Character.getType(nextCp) == Character.NON_SPACING_MARK) {
-                    i += Character.charCount(nextCp);
-                } else {
-                    break;
-                }
-            }
-            final int rawEnd = i;
-
-            String token = normalizeCluster(raw.substring(rawStart, rawEnd));
-            for (int t = 0, tLen = token.length(); t < tLen; t++) {
-                final char ch = token.charAt(t);
-                if (ch == ' ') {
-                    if (!lastWasSpace) {
-                        out.append(' ');
-                        if (cueBuf != null) {
-                            cueBuf.add(cueIndex);
-                            startBuf.add(rawStart);
-                            endBuf.add(rawEnd);
-                        }
-                        lastWasSpace = true;
-                    }
-                } else {
-                    out.append(ch);
-                    if (cueBuf != null) {
-                        cueBuf.add(cueIndex);
-                        startBuf.add(rawStart);
-                        endBuf.add(rawEnd);
-                    }
-                    lastWasSpace = false;
-                }
-            }
-        }
-        return lastWasSpace;
-    }
-
-    private static String normalizeCluster(String cluster) {
-        String nfkc = Normalizer.normalize(cluster, Normalizer.Form.NFKC)
-                .toLowerCase(Locale.ROOT)
-                .replace("\u0307", "") // Combining dot above from Turkish capital I.
-                .replace('\u0131', 'i') // Turkish dotless i.
-                .replace("\u00DF", "ss"); // German sharp s.
-
-        StringBuilder res = new StringBuilder(nfkc.length());
-        int idx = 0;
-        while (idx < nfkc.length()) {
-            final int cp = nfkc.codePointAt(idx);
-            idx += Character.charCount(cp);
-
-            if (cp == '\'' || cp == '\u2019' || cp == '\u2018') {
-                res.append('\'');
-                continue;
-            }
-            if (cp == '+' || cp == '#') {
-                res.append((char) cp);
-                continue;
-            }
-
-            if (isAccentFoldableLatin(cp)) {
-                String nfd = Normalizer.normalize(new String(Character.toChars(cp)), Normalizer.Form.NFD);
-                for (int k = 0; k < nfd.length(); ) {
-                    final int dcp = nfd.codePointAt(k);
-                    k += Character.charCount(dcp);
-                    if (Character.getType(dcp) != Character.NON_SPACING_MARK) {
-                        res.appendCodePoint(dcp);
-                    }
-                }
-                continue;
-            }
-
-            if (Character.isLetterOrDigit(cp)) {
-                res.appendCodePoint(cp);
+        void appendPhraseBreak() {
+            final int length = chars.length();
+            if (length > 0 && chars.charAt(length - 1) == ' ') {
+                chars.setCharAt(length - 1, PHRASE_BREAK);
             } else {
-                res.append(' ');
+                append(PHRASE_BREAK, 0, 0, 0);
             }
         }
-        return res.toString();
-    }
 
-    private static boolean isAccentFoldableLatin(int cp) {
-        return (cp >= 0x00C0 && cp <= 0x024F) || (cp >= 0x1E00 && cp <= 0x1EFF);
-    }
+        void append(String raw, int cueIndex) {
+            for (int i = 0, length = raw.length(); i < length; ) {
+                final int start = i;
+                i += Character.charCount(raw.codePointAt(i));
+                // Keep marks with their letter, so they are composed the same in all sources.
+                while (i < length) {
+                    final int codePoint = raw.codePointAt(i);
+                    if (!isCombiningMark(codePoint) && codePoint != 'ﾞ' && codePoint != 'ﾟ') break;
+                    i += Character.charCount(codePoint);
+                }
 
-    private static String collapseLineBreaks(String s) {
-        return s.replace("\r\n", " ").replace('\r', ' ').replace('\n', ' ');
-    }
-
-    private static boolean isAsciiWhitespace(char c) {
-        return c <= ' ';
-    }
-
-    private static final class IntBuffer {
-        private int[] data;
-        private int size;
-
-        IntBuffer(int initialCapacity) {
-            data = new int[Math.max(16, initialCapacity)];
-        }
-
-        void add(int value) {
-            if (size == data.length) {
-                data = Arrays.copyOf(data, data.length * 2);
+                final char first = raw.charAt(start);
+                if (first < 0x80 && i - start == 1) {
+                    append(isSearchable(first) ? Character.toLowerCase(first) : ' ', cueIndex, start, i);
+                } else {
+                    String normalized = normalizeLetter(raw.substring(start, i));
+                    for (int j = 0, size = normalized.length(); j < size; j++) {
+                        append(normalized.charAt(j), cueIndex, start, i);
+                    }
+                }
             }
-            data[size++] = value;
         }
 
-        void pop() {
-            if (size > 0) size--;
+        /**
+         * @param letter Letter with its combining marks.
+         */
+        private static String normalizeLetter(String letter) {
+            String text = Normalizer.normalize(letter, Normalizer.Form.NFKC)
+                    .toLowerCase(Locale.ROOT)
+                    .replace('’', '\'')
+                    .replace('‘', '\'')
+                    .replace('ı', 'i')
+                    .replace("ß", "ss");
+            // The marks of other scripts are kept, because they change the letter,
+            // such as the voiced marks of Japanese or the vowels of Hindi.
+            final boolean removeMarks = Character.UnicodeScript.of(text.codePointAt(0)) == Character.UnicodeScript.LATIN;
+            if (removeMarks) text = Normalizer.normalize(text, Normalizer.Form.NFD);
+
+            StringBuilder result = new StringBuilder(text.length());
+            for (int i = 0, textLength = text.length(); i < textLength; ) {
+                final int codePoint = text.codePointAt(i);
+                i += Character.charCount(codePoint);
+                if (isCombiningMark(codePoint)) {
+                    // Not after a symbol, such as the variation selector of an emoji.
+                    final int length = result.length();
+                    if (!removeMarks && length > 0 && result.charAt(length - 1) != ' ') {
+                        result.appendCodePoint(codePoint);
+                    }
+                } else if (isSearchable(codePoint)) {
+                    result.appendCodePoint(codePoint);
+                } else {
+                    result.append(' ');
+                }
+            }
+            return result.toString();
         }
 
-        int[] toArray() {
-            return Arrays.copyOf(data, size);
+        private static boolean isSearchable(int codePoint) {
+            // Plus and hash tell C++ and C# from C.
+            return Character.isLetterOrDigit(codePoint)
+                    || codePoint == '\'' || codePoint == '+' || codePoint == '#';
+        }
+
+        private static boolean isCombiningMark(int codePoint) {
+            final int type = Character.getType(codePoint);
+            return type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK;
         }
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6567
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -17,7 +17,6 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.layout.sponsorblock.RectangleFieldInvalidatorFingerprint
-import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.chapters.chaptersHookPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -48,20 +47,8 @@ internal val transcriptSearchPatch = patch(
         playerControlsOverlayVisibilityPatch,
         chaptersHookPatch,
         flyoutPatch,
-        authHookPatch,
-        patch {
-            execute {
-                copyResources(
-                    "transcriptsearch",
-                    ResourceGroup(
-                        "drawable",
-                        "morphe_transcript_search_button.xml",
-                        "morphe_transcript_search_button_active.xml",
-                        "morphe_transcript_search_button_idle.xml",
-                    ),
-                )
-            }
-        },
+        // Hooks the header of the transcript panel.
+        copyTranscriptPatch,
     )
 
     execute {
@@ -72,10 +59,20 @@ internal val transcriptSearchPatch = patch(
             )
         )
 
+        copyResources(
+            "transcriptsearch",
+            ResourceGroup(
+                "drawable",
+                "morphe_transcript_search_button.xml",
+                "morphe_transcript_search_button_active.xml",
+                "morphe_transcript_search_button_idle.xml",
+            ),
+        )
+
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
 
         ControlsOverlayFingerprint.let {
-            it.clearMatch()
+            it.clearMatch() // Parent fingerprint is shared and may have changed.
             it.method.apply {
                 val checkCastIndex = it.instructionMatches.last().index
                 val frameLayoutRegister = getInstruction<OneRegisterInstruction>(checkCastIndex).registerA
@@ -86,34 +83,25 @@ internal val transcriptSearchPatch = patch(
             }
         }
 
-        val rectangleField = RectangleFieldInvalidatorFingerprint.let {
-            it.clearMatch()
-            it.instructionMatches.last().fieldReference
-        }
+        val rectangleField = RectangleFieldInvalidatorFingerprint.instructionMatches.last().fieldReference
 
-        // Capture seekbar bounds on layout rather than inside onDraw so inactive playback adds zero per-frame work.
-        SeekbarOnLayoutFingerprint.let {
-            it.clearMatch()
-            it.method.cloneParameters().apply {
-                findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
-                    addInstructionsAtControlFlowLabel(
-                        index,
-                        """
-                            move-object/from16 t0, p0
-                            iget-object t1, t0, $rectangleField
-                            invoke-static { t0, t1 }, $EXTENSION_CLASS->onSeekbarLayout(Landroid/view/View;Landroid/graphics/Rect;)V
-                        """,
-                    )
-                }
+        // Not hooked while drawing, so a seekbar without matches has no extra work for each frame.
+        SeekbarOnLayoutFingerprint.method.cloneParameters().apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    """
+                        move-object/from16 t0, p0
+                        iget-object t1, t0, $rectangleField
+                        invoke-static { t0, t1 }, $EXTENSION_CLASS->onSeekbarLayout(Landroid/view/View;Landroid/graphics/Rect;)V
+                    """,
+                )
             }
         }
 
-        SeekbarOnTouchEventFingerprint.let {
-            it.clearMatch()
-            it.method.addInstruction(
-                0,
-                "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->onSeekbarTouchEvent(Landroid/view/View;Landroid/view/MotionEvent;)V",
-            )
-        }
+        SeekbarOnTouchEventFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->onSeekbarTouchEvent(Landroid/view/View;Landroid/view/MotionEvent;)V",
+        )
     }
 }
