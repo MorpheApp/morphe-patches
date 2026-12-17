@@ -10,31 +10,27 @@ package app.morphe.patches.reddit.layout.swipeposts
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
-import app.morphe.patches.reddit.layout.feedcards.GraphicsLayerBlockFingerprint
 import app.morphe.patches.reddit.layout.feedcards.GraphicsLayerScopeResetFingerprint
 import app.morphe.patches.reddit.layout.feedcards.RequiredHeightFingerprint
 import app.morphe.patches.reddit.layout.feedcards.graphicsLayerScopeType
-import app.morphe.patches.reddit.layout.hidepost.PostMenuHideCheckFingerprint
-import app.morphe.patches.reddit.layout.hidepost.PostMenuHideCheckLegacyFingerprint
+import app.morphe.patches.reddit.layout.hidepost.hookHideReplacedCheck
 import app.morphe.patches.reddit.layout.quickbuttons.feedPostMenuPatch
 import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.compose.modifierType
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
-import app.morphe.patches.reddit.misc.version.is_2026_42_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
 
 private const val SWIPE_MODIFIER_INTERFACE =
@@ -67,7 +63,7 @@ val swipePostsPatch = patch(
         hookFeedCardClicks()
         hookHiddenPostRow()
         hookPostHidden()
-        hookHideCheck()
+        hookHideReplacedCheck(EXTENSION_CLASS)
         hookSwipeModifier()
         hookSwipeLayerScope()
         hookDragState()
@@ -88,7 +84,7 @@ private fun hookFeedCardClicks() = FeedCardClickFingerprint.matchAll().forEach {
         """
             move-object/from16 t0, v$modifierRegister
             move-object/from16 t1, v$longClickRegister
-            invoke-static/range { t0 .. t1 }, $EXTENSION_CLASS->swipeModifier(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            invoke-static/range { t0 .. t1 }, $EXTENSION_CLASS->swipeModifier(Ljava/lang/Object;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
             move-result-object v$modifierRegister
             check-cast v$modifierRegister, $modifierType
         """
@@ -97,9 +93,12 @@ private fun hookFeedCardClicks() = FeedCardClickFingerprint.matchAll().forEach {
 
 private fun hookHiddenPostRow() = HiddenPostRowFingerprint.let {
     val addMatch = it.instructionMatches[2]
-    if (it.method.getInstruction(addMatch.index + 1).opcode == Opcode.MOVE_RESULT) {
-        throw PatchException("Unexpected move-result after ArrayList.add in ${it.method}")
+    if (validate) {
+        check(it.method.getInstruction(addMatch.index + 1).opcode != Opcode.MOVE_RESULT) {
+            "Result of ArrayList.add is used in ${it.method}"
+        }
     }
+
     val registers = addMatch.instruction.registersUsed
     it.method.replaceInstruction(
         addMatch.index,
@@ -108,36 +107,17 @@ private fun hookHiddenPostRow() = HiddenPostRowFingerprint.let {
     )
 }
 
-private fun hookPostHidden() = PostHiddenConstructorFingerprint.method.addInstructions(
-    0,
-    """
-        invoke-static { p1, p9 }, $EXTENSION_CLASS->getPostHiddenMask(Ljava/lang/String;I)I
-        move-result p9
-    """
-)
+private fun hookPostHidden() = PostHiddenConstructorFingerprint.method.apply {
+    // No parameter is wide, so the register of the last parameter is the number of parameters.
+    val maskRegister = "p${parameterTypes.size}"
 
-private fun hookHideCheck() {
-    val (fingerprint, moveResultMatchIndexes) = if (is_2026_42_0_or_greater) {
-        PostMenuHideCheckFingerprint to listOf(2)
-    } else {
-        PostMenuHideCheckLegacyFingerprint to listOf(4, 2)
-    }
-
-    fingerprint.clearMatch()
-    fingerprint.method.apply {
-        moveResultMatchIndexes.forEach { matchIndex ->
-            val index = fingerprint.instructionMatches[matchIndex].index
-            val register = getInstruction<OneRegisterInstruction>(index).registerA
-
-            addInstructions(
-                index + 1,
-                """
-                    invoke-static { v$register }, $EXTENSION_CLASS->isHideReplaced(Z)Z
-                    move-result v$register
-                """
-            )
-        }
-    }
+    addInstructions(
+        0,
+        """
+            invoke-static { p1, $maskRegister }, $EXTENSION_CLASS->getPostHiddenMask(Ljava/lang/String;I)I
+            move-result $maskRegister
+        """
+    )
 }
 
 private fun hookSwipeModifier() {
@@ -149,26 +129,17 @@ private fun hookSwipeModifier() {
     mutableClassDefBy(modifierType).apply {
         addPatchInterface(
             SWIPE_MODIFIER_INTERFACE,
-            "patch_swipeGraphicsLayer",
-            """
-                invoke-static { p0, p1 }, ${GraphicsLayerBlockFingerprint.originalMethod}
-                move-result-object v0
-                return-object v0
-            """
-        )
-        addPatchInterface(
-            SWIPE_MODIFIER_INTERFACE,
-            "patch_swipeRequiredHeight",
+            "patch_requiredHeight",
             """
                 invoke-static { p0, p1 }, ${RequiredHeightFingerprint.originalMethod}
                 move-result-object v0
                 return-object v0
             """
         )
-        // Defaults mask 0x9c keeps enabled, interactionSource, startDragImmediately and reverseDirection default/explicit.
+        // 0x9c mask uses the default enabled, interactionSource, startDragImmediately and reverseDirection.
         addPatchInterface(
             SWIPE_MODIFIER_INTERFACE,
-            "patch_swipeDraggable",
+            "patch_draggable",
             """
                 check-cast p1, $dragStateType
                 check-cast p2, $onDragStartedType
@@ -195,13 +166,13 @@ private fun hookSwipeLayerScope() {
     mutableClassDefBy(graphicsLayerScopeType).apply {
         addPatchInterface(
             SWIPE_LAYER_SCOPE_INTERFACE,
-            "patch_setSwipeTranslationX",
+            "patch_setTranslationX",
             GraphicsLayerScopeResetFingerprint.instructionMatches[4].methodReference
         )
         addPatchInterface(
             SWIPE_LAYER_SCOPE_INTERFACE,
-            "patch_setSwipeRotationZ",
-            GraphicsLayerRotationZFingerprint.instructionMatches.last().methodReference
+            "patch_setRotationZ",
+            GraphicsLayerScopeResetFingerprint.instructionMatches[9].methodReference
         )
     }
 

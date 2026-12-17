@@ -256,7 +256,7 @@ internal object GraphicsLayerFingerprint : Fingerprint(
 )
 
 /**
- * mutableStateOf(value), 2026.47.0+
+ * mutableStateOf(value), 2026.40.0+
  */
 internal object MutableStateOfFingerprint : Fingerprint(
     definingClass = "Landroidx/compose/runtime/",

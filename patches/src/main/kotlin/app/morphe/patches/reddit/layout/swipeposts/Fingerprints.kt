@@ -10,13 +10,11 @@ package app.morphe.patches.reddit.layout.swipeposts
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
-import app.morphe.patches.reddit.layout.feedcards.graphicsLayerScopeType
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val EXTENSION_CLASS =
@@ -51,6 +49,7 @@ internal object FeedCardClickFingerprint : Fingerprint(
  * Modifier.draggable(...)
  */
 internal object DraggableModifierFingerprint : Fingerprint(
+    definingClass = "Landroidx/compose/foundation/gestures/",
     isStatic = true,
     returnType = "L",
     parameters = listOf(
@@ -64,10 +63,7 @@ internal object DraggableModifierFingerprint : Fingerprint(
         "L",
         "Z",
         "I"
-    ),
-    custom = { _, classDef ->
-        classDef.type.startsWith("Landroidx/compose/foundation/gestures/")
-    }
+    )
 )
 
 /**
@@ -95,94 +91,17 @@ internal object DraggableStateDragFingerprint : Fingerprint(
 )
 
 /**
- * ReusableGraphicsLayerScope.reset, where the 9th float setter is rotationZ.
+ * Calls onDragStarted with a boxed Compose Offset.
  */
-internal object GraphicsLayerRotationZFingerprint : Fingerprint(
-    definingClass = { graphicsLayerScopeType },
-    isStatic = false,
-    returnType = "V",
-    parameters = listOf(),
+private object DraggableOnDragStartedFingerprint : Fingerprint(
+    definingClass = $$"Landroidx/compose/foundation/gestures/DraggableNode$onDragStarted$1;",
+    name = "invokeSuspend",
     filters = listOf(
-        literal(1.0f),
-        // scaleX
         methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("F"),
-            returnType = "V",
-            location = MatchAfterWithin(4)
-        ),
-        // scaleY
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("F"),
-            returnType = "V",
-            location = MatchAfterWithin(4)
-        ),
-        // alpha
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("F"),
-            returnType = "V",
-            location = MatchAfterWithin(4)
-        ),
-        // translationX
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("F"),
-            returnType = "V",
-            location = MatchAfterWithin(6)
-        ),
-        // translationY
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("F"),
-            returnType = "V",
-            location = MatchAfterWithin(4)
-        ),
-        // shadowElevation
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("F"),
-            returnType = "V",
-            location = MatchAfterWithin(4)
-        ),
-        // rotationX
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("F"),
-            returnType = "V",
-            location = MatchAfterWithin(4)
-        ),
-        // rotationY
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("F"),
-            returnType = "V",
-            location = MatchAfterWithin(4)
-        ),
-        // rotationZ
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("F"),
-            returnType = "V",
-            location = MatchAfterWithin(4)
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf("J")
         )
-    )
-)
-
-private object OffsetUnspecifiedFingerprint : Fingerprint(
-    returnType = "Ljava/lang/String;",
-    filters = listOf(
-        string("Offset.Unspecified")
     )
 )
 
@@ -190,7 +109,9 @@ private object OffsetUnspecifiedFingerprint : Fingerprint(
  * Boxed Compose Offset constructor, which sets its packed long field.
  */
 internal object OffsetPackedFieldFingerprint : Fingerprint(
-    classFingerprint = OffsetUnspecifiedFingerprint,
+    definingClass = {
+        DraggableOnDragStartedFingerprint.instructionMatches.first().methodReference.definingClass
+    },
     name = "<init>",
     parameters = listOf("J"),
     filters = listOf(
@@ -199,6 +120,15 @@ internal object OffsetPackedFieldFingerprint : Fingerprint(
             definingClass = "this",
             type = "J"
         )
+    )
+)
+
+private object HiddenPostElementToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("HiddenPostElement(linkId=")
     )
 )
 
@@ -212,20 +142,8 @@ internal object HiddenPostRowFingerprint : Fingerprint(
             type = "Lcom/reddit/feeds/ui/events/PostHiddenSource;"
         ),
         methodCall(
-            opcode = Opcode.INVOKE_DIRECT_RANGE,
-            name = "<init>",
-            parameters = listOf(
-                "Ljava/lang/String;",
-                "Ljava/lang/String;",
-                "Z",
-                "L",
-                "Z",
-                "L",
-                "Lcom/reddit/feeds/ui/events/PostHiddenSource;",
-                "L",
-                "L",
-                "Z"
-            )
+            definingClass = { HiddenPostElementToStringFingerprint.originalClassDef.type },
+            name = "<init>"
         ),
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
@@ -233,28 +151,18 @@ internal object HiddenPostRowFingerprint : Fingerprint(
             name = "add",
             parameters = listOf("Ljava/lang/Object;"),
             returnType = "Z",
-            location = MatchAfterWithin(12)
+            location = MatchAfterWithin(5)
         )
     )
 )
 
 /**
- * PostHidden constructor whose bitmask parameter includes bit 0x8 (hiddenFromFeed).
+ * PostHidden constructor. The last parameter is the default arguments mask,
+ * and the number of parameters before it depends on the app version.
  */
 internal object PostHiddenConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/feeds/ui/events/PostHidden;",
     name = "<init>",
-    parameters = listOf(
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        "Z",
-        "Z",
-        "Lcom/reddit/ads/analytics/HideAdCaller;",
-        "Lcom/reddit/feeds/ui/events/PostHiddenSource;",
-        "L",
-        "L",
-        "I"
-    ),
     filters = listOf(
         opcode(Opcode.AND_INT_LIT8)
     )

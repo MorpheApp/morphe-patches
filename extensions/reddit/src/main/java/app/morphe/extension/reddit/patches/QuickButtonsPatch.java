@@ -29,6 +29,7 @@ import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import kotlin.jvm.functions.Function0;
 
 /**
@@ -199,10 +200,33 @@ public final class QuickButtonsPatch {
     }
 
     public interface FeedMenuCallback {
+        /**
+         * @param done   If the menu item was run.
+         * @param linkId Post of the menu, if the item was run.
+         */
         void onResult(boolean done, @Nullable String linkId);
     }
 
-    private record FeedMenuRequest(String[] menuLabelNames, @Nullable FeedMenuCallback callback) {
+    private static final class FeedMenuRequest {
+        final String[] menuLabelNames;
+        @Nullable
+        private FeedMenuCallback callback;
+
+        FeedMenuRequest(String[] menuLabelNames, @Nullable FeedMenuCallback callback) {
+            this.menuLabelNames = menuLabelNames;
+            this.callback = callback;
+        }
+
+        /**
+         * Calls the callback, only the first time this is called.
+         */
+        void finish(boolean done, @Nullable String linkId) {
+            FeedMenuCallback finished = callback;
+            callback = null;
+            if (finished != null) {
+                finished.onResult(done, linkId);
+            }
+        }
     }
 
     /**
@@ -593,22 +617,21 @@ public final class QuickButtonsPatch {
     }
 
     /**
-     * Opens the post menu with {@code openMenu} and runs the item with one of the labels instead of showing it.
+     * Opens the post menu and runs the item with one of the labels instead of showing the menu.
+     * The menu is shown if it has no such item.
      *
-     * @return If the menu was asked to open.
+     * @param callback Always called once, also if the menu fails to open.
      */
-    public static boolean runFeedPostMenuItem(
-            Function0<?> openMenu,
-            String[] menuLabelNames,
-            @Nullable FeedMenuCallback callback) {
-        pendingFeedMenuAction.set(new FeedMenuRequest(menuLabelNames, callback));
+    static void runFeedPostMenuItem(Function0<?> openMenu, String[] menuLabelNames, FeedMenuCallback callback) {
+        FeedMenuRequest request = new FeedMenuRequest(menuLabelNames, callback);
+        pendingFeedMenuAction.set(request);
         try {
             openMenu.invoke();
-            return true;
+            Utils.runOnMainThreadDelayed(() -> request.finish(false, null), PendingAction.TIMEOUT_MILLISECONDS);
         } catch (Exception ex) {
-            pendingFeedMenuAction.take();
             Logger.printException(() -> "runFeedPostMenuItem failure", ex);
-            return false;
+            pendingFeedMenuAction.take();
+            request.finish(false, null);
         }
     }
 
@@ -624,13 +647,9 @@ public final class QuickButtonsPatch {
         }
 
         boolean done = false;
-        String linkId = null;
         try {
-            Link link = menu.patch_getLink();
-            linkId = link != null ? link.getKindWithId() : null;
-
-            List<String> labels = new ArrayList<>(request.menuLabelNames().length);
-            for (String name : request.menuLabelNames()) {
+            List<String> labels = new ArrayList<>(request.menuLabelNames.length);
+            for (String name : request.menuLabelNames) {
                 labels.add(ResourceUtils.getString(name));
             }
 
@@ -650,27 +669,19 @@ public final class QuickButtonsPatch {
             }
 
             if (!done) {
-                Logger.printDebug(() -> "Post menu has no item for: " + Arrays.toString(request.menuLabelNames()));
+                Logger.printDebug(() -> "Post menu has no item for: " + Arrays.toString(request.menuLabelNames));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "runFeedMenuAction failure", ex);
         }
 
-        notifyFeedMenuCallback(request.callback(), done, linkId);
-        return done;
-    }
-
-    private static void notifyFeedMenuCallback(@Nullable FeedMenuCallback callback,
-                                               boolean done,
-                                               @Nullable String linkId) {
-        if (callback == null) {
-            return;
-        }
         try {
-            callback.onResult(done, linkId);
+            Link link = done ? menu.patch_getLink() : null;
+            request.finish(done, link != null ? link.getKindWithId() : null);
         } catch (Exception ex) {
-            Logger.printException(() -> "FeedMenuCallback failure", ex);
+            Logger.printException(() -> "runFeedMenuAction callback failure", ex);
         }
+        return done;
     }
 
     private static boolean containsIgnoreCase(List<String> labels, @Nullable String text) {

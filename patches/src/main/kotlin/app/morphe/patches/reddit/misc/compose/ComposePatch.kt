@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.reddit.layout.feedcards.GraphicsLayerBlockFingerprint
 import app.morphe.patches.reddit.layout.glassnav.BottomNavBarFingerprint
 import app.morphe.patches.reddit.misc.extension.sharedExtensionPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
@@ -115,6 +116,16 @@ internal val composePatch = patch {
 
             val graphicsLayerMethod = GraphicsLayerFingerprint.method
             val shapeType = graphicsLayerMethod.parameterTypes[6]
+
+            mutableClassDefBy(modifierType).addPatchInterface(
+                MODIFIER_INTERFACE,
+                "patch_graphicsLayer",
+                """
+                    invoke-static { p0, p1 }, ${GraphicsLayerBlockFingerprint.originalMethod}
+                    move-result-object v0
+                    return-object v0
+                """
+            )
 
             // 0x7e7ff marks every parameter as default except the shape and clip.
             mutableClassDefBy(modifierType).addPatchInterface(
