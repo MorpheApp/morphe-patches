@@ -270,6 +270,7 @@ val hideLayoutComponentsPatch = patch(
                 )
             ),
             SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
+            SwitchPreference("morphe_default_comment_sort_newest", summary = true),
             SwitchPreference("morphe_sanitize_comments_highlighted_search_links", summary = true),
             PreferenceScreenPreference(
                 "morphe_live_chat_screen",
