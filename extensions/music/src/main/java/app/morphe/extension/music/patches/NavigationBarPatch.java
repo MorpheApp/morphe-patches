@@ -33,7 +33,6 @@ import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -54,17 +53,6 @@ import app.morphe.extension.shared.patches.ButtonsOrder;
 @SuppressWarnings("unused")
 public class NavigationBarPatch {
     private static String lastYTNavigationEnumName = "";
-
-    /**
-     * The navigation bar Settings button view. The glass navigation bar shows it even if the other
-     * buttons do not all fit, when the Library button is hidden.
-     */
-    private static volatile WeakReference<View> settingsButtonRef = new WeakReference<>(null);
-
-    @Nullable
-    static View getSettingsButtonView() {
-        return settingsButtonRef.get();
-    }
 
     public static void setLastAppNavigationEnum(@Nullable Enum<?> ytNavigationEnumName) {
         if (ytNavigationEnumName != null) {
@@ -233,7 +221,7 @@ public class NavigationBarPatch {
             return;
         }
 
-        settingsButtonRef = new WeakReference<>(view);
+        MusicGlassNavigationBar.settingsButtonCreated(view);
 
         try {
             GestureDetector detector = new GestureDetector(view.getContext(), new GestureDetector.SimpleOnGestureListener() {

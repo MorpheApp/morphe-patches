@@ -213,6 +213,13 @@ public final class MusicGlassNavigationBar {
     private static WeakReference<View> selectedButton = new WeakReference<>(null);
 
     /**
+     * Without the Library button, the Settings button is not hidden if the buttons do not fit.
+     */
+    private static final boolean KEEP_SETTINGS_BUTTON = Settings.HIDE_NAVIGATION_BAR_LIBRARY_BUTTON.get();
+
+    private static WeakReference<View> settingsButton = new WeakReference<>(null);
+
+    /**
      * The backgrounds the app gave the buttons, put back if the glass is not drawn.
      */
     private static final Map<View, Drawable> appButtonBackgrounds = new WeakHashMap<>();
@@ -388,6 +395,15 @@ public final class MusicGlassNavigationBar {
     public static int getAlbumColor() {
         Integer color = ChangeMiniplayerColorPatch.getLastMiniplayerColor();
         return color == null ? 0 : color;
+    }
+
+    /**
+     * Called from {@link NavigationBarPatch} when the Settings button is added to the navigation bar.
+     */
+    static void settingsButtonCreated(View tabView) {
+        if (!ENABLED) return;
+
+        settingsButton = new WeakReference<>(tabView);
     }
 
     /**
@@ -913,33 +929,28 @@ public final class MusicGlassNavigationBar {
 
                     if (buttons.isValid() && laidOutButton != null) {
                         // The width of the buttons comes from their content, and the buttons that do not fit
-                        // in the width of the bar are hidden from the end, but never the selected one.
+                        // in the width of the bar are hidden.
                         // The merged card is as wide as the miniplayer.
                         // The capsule is at most as wide as the miniplayer, which is narrower in landscape.
                         final int cardWidth = getMiniplayerCardWidth(pivotBar);
                         final int layoutWidth = cardWidth > 0
                                 ? Math.min(pivotBar.getWidth(), cardWidth + 2 * MARGIN_HORIZONTAL)
                                 : pivotBar.getWidth();
-                        // The Settings button is the only way to the Morphe settings when the Library button is
-                        // hidden, so it stays visible even if the other buttons do not all fit, without the
-                        // shown buttons becoming wider than the capsule.
-                        final View settingsButton = Settings.HIDE_NAVIGATION_BAR_LIBRARY_BUTTON.get()
-                                ? NavigationBarPatch.getSettingsButtonView() : null;
-                        final int settingsIndex = settingsButton == null
-                                ? -1 : buttons.views.indexOf(settingsButton);
-                        final GlassNavigationBarLayout.FittedButtons fitted =
-                                GlassNavigationBarLayout.fitButtonsProtecting(buttons.views, layoutWidth,
-                                        buttons.contentWidth, buttons.minWidth,
-                                        mergedEnabled ? 100 : widthPercent, buttonSpacing, MARGIN_HORIZONTAL,
-                                        fullWidth, selected, settingsButton,
-                                        settingsIndex >= 0 ? buttons.contentWidths[settingsIndex] : 0,
-                                        hiddenButtons);
-                        if (fitted.changed) {
+                        final int selectedIndex = buttons.views.indexOf(selected);
+                        final int keptIndex = KEEP_SETTINGS_BUTTON
+                                ? buttons.views.indexOf(settingsButton.get()) : -1;
+                        final int[] layout = GlassNavigationBarLayout.getButtonsLayout(layoutWidth,
+                                buttons.views.size(), selectedIndex, keptIndex, buttons.contentWidth, buttons.minWidth,
+                                mergedEnabled ? 100 : widthPercent, buttonSpacing, MARGIN_HORIZONTAL,
+                                fullWidth);
+                        final int shown = layout[0];
+                        if (GlassNavigationBarLayout.fitButtons(buttons.views, shown, selectedIndex, keptIndex,
+                                hiddenButtons)) {
                             layoutChanged = true;
                         }
-                        if (buttons.views.size() > fitted.visibleCount && !logged[1]) {
+                        if (buttons.views.size() > shown && !logged[1]) {
                             logged[1] = true;
-                            Logger.printDebug(() -> "Glass navigation bar buttons shown: " + fitted.visibleCount
+                            Logger.printDebug(() -> "Glass navigation bar buttons shown: " + shown
                                     + " of " + buttons.views.size());
                         }
 
@@ -950,7 +961,7 @@ public final class MusicGlassNavigationBar {
                                 ? (pivotBar.getWidth() - layoutWidth) / 2 + MARGIN_HORIZONTAL
                                 : MARGIN_HORIZONTAL;
                         final int horizontalPadding = Math.max(minHorizontalPadding,
-                                (pivotBar.getWidth() - fitted.visibleCount * fitted.buttonWidth) / 2);
+                                (pivotBar.getWidth() - shown * layout[1]) / 2);
                         if (tabs.getPaddingLeft() != horizontalPadding || tabs.getPaddingRight() != horizontalPadding) {
                             if (appTabsPadding[0] < 0 || tabs.getPaddingLeft() != horizontalPadding) {
                                 appTabsPadding[0] = tabs.getPaddingLeft();
@@ -1004,7 +1015,7 @@ public final class MusicGlassNavigationBar {
                         GlassNavigationBarLayout.lastMinButtonWidth = buttons.minWidth;
                         GlassNavigationBarLayout.lastContentHeight = contentHeight;
                         GlassNavigationBarLayout.lastBaseHeight = buttonsHeight;
-                        GlassNavigationBarLayout.setLastButtons(buttons.views);
+                        GlassNavigationBarLayout.setLastButtons(buttons.views, keptIndex);
                         setButtonRipples(pivotBar, buttons.views);
                     }
 
