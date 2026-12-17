@@ -714,8 +714,10 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         private boolean isSourceRect(RectF badge) {
+            // Only as wide as the badge, as a badge with a long text can be wider than half of a small
+            // thumbnail, such as of the rows of a playlist. The images of a badge are only as tall as it.
             return candidateRect.contains(Math.round(badge.centerX()), Math.round(badge.centerY()))
-                    && candidateRect.width() >= badge.width() * MIN_IMAGE_SIZE_OF_BADGE
+                    && candidateRect.width() >= badge.width()
                     && candidateRect.height() >= badge.height() * MIN_IMAGE_SIZE_OF_BADGE;
         }
     }
