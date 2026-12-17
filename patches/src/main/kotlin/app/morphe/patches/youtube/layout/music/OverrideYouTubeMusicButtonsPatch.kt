@@ -15,8 +15,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.xml.XmlElement
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -68,7 +68,12 @@ val overrideYouTubeMusicButtonsPatch = patch(
         PreferenceScreen.GENERAL.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference(key = "morphe_override_youtube_music_buttons", summary = true),
-                TextPreference(key = "morphe_custom_music_package_name")
+                NonInteractivePreference(
+                    "morphe_custom_music_package_name",
+                    summaryKey = null,
+                    tag = "app.morphe.extension.youtube.settings.preference.MusicAppPreference",
+                    selectable = true,
+                )
             )
         )
 
