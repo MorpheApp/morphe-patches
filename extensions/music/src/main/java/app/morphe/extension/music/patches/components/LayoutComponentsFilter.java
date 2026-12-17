@@ -182,7 +182,8 @@ public final class LayoutComponentsFilter extends Filter {
 
     public static boolean isLibraryFilterEnabled() {
         return Settings.HIDE_LIBRARY_LIKED_MUSIC.get()
-                || Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get();
+                || Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
+                || Settings.HIDE_LIBRARY_ARTISTS.get();
     }
 
     /**
@@ -194,8 +195,16 @@ public final class LayoutComponentsFilter extends Filter {
                 && isBrowseId(item, LIKED_MUSIC_BROWSE_ID)) {
             return true;
         }
-        return Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
-                && isBrowseId(item, EPISODES_FOR_LATER_BROWSE_ID);
+        if (Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
+                && isBrowseId(item, EPISODES_FOR_LATER_BROWSE_ID)) {
+            return true;
+        }
+        if (Settings.HIDE_LIBRARY_ARTISTS.get() && item == null) {
+            String browseId = PlaylistTagsProto.readGridItemBrowseId(bytes);
+            // Artist pages are channels.
+            return browseId != null && browseId.startsWith("UC");
+        }
+        return false;
     }
 
     private static boolean isBrowseId(@Nullable PlaylistTagsProto.GridItem item, String browseId) {
