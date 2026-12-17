@@ -22,6 +22,7 @@ import java.util.function.Function;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -122,10 +123,10 @@ public class PreferredCaptionLanguagePatch {
         SubtitleManagerInterface patch_getSelectionManager();
     }
 
-    private record Selection(CaptionTracks.PlaybackCatalog catalog, boolean explicit, boolean manualOn,
+    private record Selection(CaptionTracks.PlaybackCatalog catalog, boolean explicit, ManualVisibility visibility,
                              @Nullable String video) {
         boolean resumed(@Nullable CaptionTracks.PlaybackCatalog next) {
-            return manualOn && video != null && next != null && next.resumes(catalog)
+            return visibility != ManualVisibility.UNSET && video != null && next != null && next.resumes(catalog)
                     && VideoInformation.isForegroundCaptionPlayer(next.player().get())
                     && video.equals(VideoInformation.getVideoId());
         }
@@ -148,19 +149,25 @@ public class PreferredCaptionLanguagePatch {
         // A clear can precede the new catalog. matches() already denies the old one.
         if (owner == null || owner.identity() == null) return;
         if (owner.awaitingPlayer()) {
-            if (current == null || !current.manualOn) selections.put(key, new Selection(owner, false, false, null));
+            if (current == null || current.visibility == ManualVisibility.UNSET) {
+                selections.put(key, new Selection(owner, false, ManualVisibility.UNSET, null));
+            }
             return;
         }
         if (!owner.matches(manager)) return;
-        final boolean resumed = current != null && current.resumed(owner);
-        final boolean manualOn = resumed || current != null && current.manualOn && current.catalog.samePlayback(manager);
-        selections.put(key, new Selection(owner, resumed && current.explicit, manualOn, manualOn ? current.video : null));
+        boolean resumed = current != null && current.resumed(owner);
+        if (current != null && (current.catalog.matchesViewerChoice(manager) || resumed)) {
+            selections.put(key, new Selection(owner, resumed && current.explicit, current.visibility, current.video));
+        } else {
+            selections.put(key, new Selection(owner, false, ManualVisibility.UNSET, null));
+        }
     }
 
-    static synchronized boolean hasManualOn(SubtitleManagerInterface manager) {
+    static synchronized ManualVisibility manualVisibility(SubtitleManagerInterface manager) {
         Selection current = selections.get(scope(manager));
-        return current != null && current.manualOn
-                && (current.catalog.samePlayback(manager) || current.resumed(CaptionTracks.PlaybackCatalog.from(manager)));
+        if (current == null || current.visibility == ManualVisibility.UNSET) return ManualVisibility.UNSET;
+        return current.catalog.matchesViewerChoice(manager) || current.resumed(CaptionTracks.PlaybackCatalog.from(manager))
+                ? current.visibility : ManualVisibility.UNSET;
     }
 
     /** Injection points at the native CC button and preferred-track command, before native dispatch. */
@@ -187,9 +194,8 @@ public class PreferredCaptionLanguagePatch {
                     && !video.equals(trackVideo(enabled ? track : manager.patch_getSelectedCaptionTrack()))) return;
             synchronized (PreferredCaptionLanguagePatch.class) {
                 selections.put(scope(manager), new Selection(owner, enabled && (preferred || hasUserSelectedTrack(manager)),
-                        enabled, enabled && isVideoId(video) ? video : null));
+                        enabled ? ManualVisibility.ON : ManualVisibility.OFF, isVideoId(video) ? video : null));
             }
-            AutoCaptionsPatch.rememberManualChoice(enabled, preferred ? "track-menu" : "player-button", manager);
             if (!enabled) {
                 CaptionTracks.onSelectionCleared(manager);
                 NekoCapPlayback.onNativeOff();
@@ -537,7 +543,7 @@ public class PreferredCaptionLanguagePatch {
                 var manager = observed.manager().get();
                 var owner = observed.published(manager);
                 if (owner == null || manager == null || entry.getValue().catalog != observed) continue;
-                if (owner != observed) entry.setValue(new Selection(owner, false, false, null));
+                if (owner != observed) entry.setValue(new Selection(owner, false, ManualVisibility.UNSET, null));
                 if (manager instanceof KnownCaptionLanguages.Dispatcher && (owner.player() == null
                         || !VideoInformation.isForegroundCaptionPlayer(owner.player().get()) || !supportedScope(manager))) continue;
                 var track = manager.patch_getSelectedCaptionTrack();

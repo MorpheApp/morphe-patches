@@ -85,8 +85,7 @@ val captionsPatch = patch(
             preferences = entries,
         )
 
-        val visibility = take("morphe_auto_captions_style", "morphe_caption_known_audio_languages") +
-                custom("morphe_caption_reset_cc", "CaptionVisibilityResetPreference", summary = true)
+        val visibility = take("morphe_auto_captions_style", "morphe_caption_known_audio_languages")
         val languages = setOf(custom("morphe_caption_language_order", "CaptionLanguageOrderPreference")) +
                 take("morphe_secondary_caption_language") +
                 custom("morphe_caption_translation_menu", "CaptionLanguageOrderPreference", summary = true) +
@@ -122,6 +121,8 @@ val captionsPatch = patch(
                     NonInteractivePreference(
                         "morphe_captions_about_$section",
                         titleKey = if (section == "community_ass") null else "morphe_captions_about_${section}_title",
+                        summaryKey = if (section == "visibility") "morphe_captions_about_automatic_visibility_summary"
+                            else "morphe_captions_about_${section}_summary",
                     )
                 },
             ),

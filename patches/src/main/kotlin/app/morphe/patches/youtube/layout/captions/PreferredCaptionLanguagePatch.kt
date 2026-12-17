@@ -38,7 +38,7 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch;"
 private const val AUTO_CAPTIONS_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch;"
-private const val EXTENSION_SUBTITLE_MANAGER_INTERFACE =
+internal const val EXTENSION_SUBTITLE_MANAGER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$SubtitleManagerInterface;"
 private const val EXTENSION_CAPTION_TRACK_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$CaptionTrackInterface;"
@@ -383,7 +383,7 @@ internal val preferredCaptionLanguagePatch = patch(
             )
         }
 
-        // Restore the remembered caption visibility when a video loads.
+        // Apply the player mode and any current playback override when tracks load.
         // Both gates are in the same method. Miniplayer can have hooked them already,
         // so they are matched again in the method with cloned parameters.
         // Native code reuses the original parameter registers, and the cloned ones keep the arguments.
