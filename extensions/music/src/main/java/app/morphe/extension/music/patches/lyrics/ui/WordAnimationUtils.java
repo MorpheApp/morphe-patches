@@ -233,32 +233,6 @@ public final class WordAnimationUtils {
                     List.of(new RomanTimingSegment(0, romanText.length(), wordStartMs, wordEndMs))
             );
         }
-
-        public RomanizedWordCluster(
-                int wordIndex,
-                int startIndex,
-                int endIndex,
-                String romanText,
-                int lineIdx,
-                long wordStartMs,
-                long wordEndMs,
-                float originalCanvasX,
-                Layout subLayout,
-                float romanWidth) {
-            this(
-                    wordIndex,
-                    startIndex,
-                    endIndex,
-                    romanText,
-                    lineIdx,
-                    wordStartMs,
-                    wordEndMs,
-                    originalCanvasX,
-                    subLayout,
-                    romanWidth,
-                    List.of(new RomanTimingSegment(0, romanText.length(), wordStartMs, wordEndMs))
-            );
-        }
     }
 
     public record ReconstructedWord(int startIndex, int endIndex, long wordStartTimeMs,

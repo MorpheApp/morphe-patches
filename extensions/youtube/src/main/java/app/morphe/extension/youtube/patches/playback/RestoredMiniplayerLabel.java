@@ -95,10 +95,6 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
         refresh();
     }
 
-    public static boolean isSplashScreenShowing() {
-        return splashScreenShowing;
-    }
-
     static void refresh() {
         if (currentRef.get() == null && !PlaybackSessionPatch.showRestoredMiniplayer(PlayerType.getCurrent())) return;
         Utils.runOnMainThreadNowOrLater(() -> {

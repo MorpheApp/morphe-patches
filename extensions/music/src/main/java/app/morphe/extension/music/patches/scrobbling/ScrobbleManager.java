@@ -54,9 +54,6 @@ public class ScrobbleManager {
     private String currentSongId;
     private int currentDurationSeconds;
 
-    public String getCurrentTitle() { return currentTitle; }
-    public String getCurrentArtist() { return currentArtist; }
-
     private long songStartedAtSeconds;
     private boolean songStarted;
     private boolean isPlayerPlaying;

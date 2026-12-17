@@ -49,11 +49,6 @@ public final class WordCloudBuilder {
 
     /** Prefers the local CJK dictionary, then locale-aware ICU/JDK word breaks. */
     @Nullable
-    public static List<String> tokenize(String line) {
-        return tokenize(line, Locale.ROOT);
-    }
-
-    @Nullable
     public static List<String> tokenize(String line, Locale locale) {
         if (line == null || line.trim().isEmpty()) {
             return null;

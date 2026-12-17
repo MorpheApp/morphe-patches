@@ -261,14 +261,14 @@ public class ReturnYouTubeDislike {
             if (!SharedYouTubeSettings.RYD_ESTIMATED_LIKE.get()) {
                 // Change the "Likes" string to show that likes and dislikes are hidden.
                 String hiddenMessageString = str("morphe_ryd_video_likes_hidden_by_video_owner");
-                return newSpanUsingStylingOfAnotherSpan(oldSpannable, hiddenMessageString);
+                return TextComponentPatch.newSpanUsingStylingOfAnotherSpan(oldSpannable, hiddenMessageString);
             }
 
             Logger.printDebug(() -> "Using estimated likes");
             oldLikes = formatDislikeCount(voteData.getLikeCount());
         }
 
-        return newSpanUsingStylingOfAnotherSpan(oldSpannable, oldLikes);
+        return TextComponentPatch.newSpanUsingStylingOfAnotherSpan(oldSpannable, oldLikes);
     }
 
     private static boolean spansHaveEqualTextAndColor(Spanned one, Spanned two) {
@@ -287,23 +287,6 @@ public class ReturnYouTubeDislike {
             }
         }
         return true;
-    }
-
-    protected static SpannableString newSpanUsingStylingOfAnotherSpan(Spanned sourceStyle, CharSequence newSpanText) {
-        if (sourceStyle == newSpanText && sourceStyle instanceof SpannableString spannable) {
-            return TextComponentPatch.setSpanForegroundColor(spannable);
-        }
-
-        SpannableString destination = new SpannableString(newSpanText);
-        Object[] spans = sourceStyle.getSpans(0, sourceStyle.length(), Object.class);
-        for (Object span : spans) {
-            destination.setSpan(span, 0, destination.length(), sourceStyle.getSpanFlags(span));
-        }
-
-        // Apply theme color.
-        TextComponentPatch.setSpanForegroundColor(destination);
-
-        return destination;
     }
 
     private static void useEnglishDigits(NumberFormat formatter, Locale locale) {

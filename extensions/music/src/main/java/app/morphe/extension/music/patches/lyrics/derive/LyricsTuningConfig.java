@@ -86,11 +86,6 @@ public record LyricsTuningConfig(
         return Math.max(lo, Math.min(hi, v));
     }
 
-    private static double clamp(double v, double lo, double hi) {
-        if (Double.isNaN(v) || Double.isInfinite(v)) return lo;
-        return Math.max(lo, Math.min(hi, v));
-    }
-
     private static int clamp(int v, int lo, int hi) {
         return Math.max(lo, Math.min(hi, v));
     }
