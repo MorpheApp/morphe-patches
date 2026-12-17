@@ -579,10 +579,17 @@ public final class GlassMenusPatch {
         private final ViewTreeObserver.OnGlobalLayoutListener layoutListener = () -> laidOut = true;
         /**
          * A menu can stay attached while the app is in the background, and its blur drawable loses
-         * the blur when the window is shown again. The blur is created again when the window regains focus.
+         * the blur when the window is shown again. The blur is created again when the window regains focus,
+         * but not when the window of a new menu gets focus the first time.
          */
+        private boolean windowFocusLost;
         private final ViewTreeObserver.OnWindowFocusChangeListener windowFocusListener = hasFocus -> {
-            if (!hasFocus) return;
+            if (!hasFocus) {
+                windowFocusLost = true;
+                return;
+            }
+            if (!windowFocusLost) return;
+            windowFocusLost = false;
             try {
                 recreateBlur();
             } catch (Throwable ex) {
@@ -847,29 +854,26 @@ public final class GlassMenusPatch {
 
                 // Only the part of the fill that is drawn is the panel. A list clips the fills that scroll out of it,
                 // such as the fill of the list of the qualities, which is taller than the sheet in landscape.
-                boolean drawn = true;
-                ViewParent parent = host.getParent();
-                while (drawn && parent instanceof ViewGroup group && group != view) {
-                    if (group.getClipChildren()) {
-                        group.getLocationInWindow(hostLocation);
-                        final int groupLeft = hostLocation[0] - viewLocation[0];
-                        final int groupTop = hostLocation[1] - viewLocation[1];
-                        drawn = fillBounds.intersect(groupLeft, groupTop,
-                                groupLeft + group.getWidth(), groupTop + group.getHeight());
-                    }
-                    parent = group.getParent();
-                }
-                if (!drawn || !fillBounds.intersect(0, 0, width, height)) continue;
+                if (!clipToMenu(host, fillBounds)) continue;
 
                 panel.union(fillBounds);
                 // Menu items injected above the list of the app are outside the fills of the list.
                 // They are inside the same scroll view as the list, so the glass panel reaches the
                 // top and bottom of that scroll view while keeping the horizontal panel insets.
-                View scroll = findScrollViewAncestor(host);
-                if (scroll != null && scroll.isShown() && boundsInView(scroll, scrollBounds)
-                        && scrollBounds.left < panel.right && scrollBounds.right > panel.left) {
-                    panel.top = Math.min(panel.top, scrollBounds.top);
-                    panel.bottom = Math.max(panel.bottom, scrollBounds.bottom);
+                View scroll = host;
+                while (scroll != null && scroll != view && !(scroll instanceof ScrollView)) {
+                    scroll = scroll.getParent() instanceof View parent ? parent : null;
+                }
+                if (scroll instanceof ScrollView && scroll != view && scroll.isShown()
+                        && scroll.getWidth() > 0 && scroll.getHeight() > 0) {
+                    scroll.getLocationInWindow(hostLocation);
+                    scrollBounds.set(0, 0, scroll.getWidth(), scroll.getHeight());
+                    scrollBounds.offset(hostLocation[0] - viewLocation[0], hostLocation[1] - viewLocation[1]);
+                    if (clipToMenu(scroll, scrollBounds)
+                            && scrollBounds.left < panel.right && scrollBounds.right > panel.left) {
+                        panel.top = Math.min(panel.top, scrollBounds.top);
+                        panel.bottom = Math.max(panel.bottom, scrollBounds.bottom);
+                    }
                 }
                 final long area = (long) fillBounds.width() * fillBounds.height();
                 if (area > largestArea) {
@@ -915,40 +919,25 @@ public final class GlassMenusPatch {
             }
         }
 
-        @Nullable
-        private View findScrollViewAncestor(View host) {
-            for (View current = host; current != null && current != view;
-                 current = current.getParent() instanceof View parent ? parent : null) {
-                if (current instanceof ScrollView) {
-                    return current;
-                }
-            }
-            return null;
-        }
-
         /**
-         * @return If the visible bounds of the view, clipped by its ancestors inside the menu, are not empty.
+         * Clips the bounds of a view of the menu, in the coordinates of the menu, by the ancestors that clip it.
+         *
+         * @return If the part of the view that is drawn is not empty.
          */
-        private boolean boundsInView(View target, Rect out) {
-            final int width = target.getWidth();
-            final int height = target.getHeight();
-            if (width <= 0 || height <= 0) return false;
-            target.getLocationInWindow(hostLocation);
-            out.set(hostLocation[0] - viewLocation[0], hostLocation[1] - viewLocation[1],
-                    hostLocation[0] - viewLocation[0] + width, hostLocation[1] - viewLocation[1] + height);
+        private boolean clipToMenu(View target, Rect bounds) {
             ViewParent parent = target.getParent();
             while (parent instanceof ViewGroup group && group != view) {
                 if (group.getClipChildren()) {
                     group.getLocationInWindow(hostLocation);
                     final int left = hostLocation[0] - viewLocation[0];
                     final int top = hostLocation[1] - viewLocation[1];
-                    if (!out.intersect(left, top, left + group.getWidth(), top + group.getHeight())) {
+                    if (!bounds.intersect(left, top, left + group.getWidth(), top + group.getHeight())) {
                         return false;
                     }
                 }
                 parent = group.getParent();
             }
-            return out.intersect(0, 0, view.getWidth(), view.getHeight());
+            return bounds.intersect(0, 0, view.getWidth(), view.getHeight());
         }
 
         private void onSystemBlurEnabledChanged(boolean enabled) {
