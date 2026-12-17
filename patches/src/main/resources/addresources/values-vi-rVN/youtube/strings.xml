@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Đảo chức năng giữa bấm và bấm giữ của nút “Sao chép liên kết video”</string>
   <string name="morphe_share_copy_link_button_success">Đã sao chép liên kết vào bảng nhớ tạm</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Đã sao chép liên kết với dấu thời gian vào bảng nhớ tạm</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Sao chép đường liên kết</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Hiển thị Sao chép đường liên kết trong menu Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Thêm mục Sao chép đường liên kết vào menu của trình phát Shorts. Đường liên kết sẽ có dấu thời gian nếu tùy chọn \'Sao chép dấu thời gian theo mặc định\' được bật</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Hiển thị video bạn đang xem trên trạng thái hồ sơ người dùng Discord của bạn</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence hiển thị video đang phát trên hồ sơ Discord của bạn
@@ -725,6 +728,25 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_hide_settings_button_title">Ẩn nút Cài đặt</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Độ mờ nền của các nút điều khiển</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Điều chỉnh độ mờ của nền phía sau các nút điều khiển trình phát và thanh thời gian (0 là vô hình, 100 là đặc)</string>
+  <string name="morphe_player_top_buttons_background_title">Nền nút trên cùng</string>
+  <string name="morphe_player_top_buttons_background_summary">Hiển thị nền của các nút điều khiển phía sau các nút ở trên cùng của trình phát, giúp chúng dễ đọc hơn trên video có độ sáng cao</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Nền điều khiển trình phát dạng kính</string>
+  <string name="morphe_glass_player_control_buttons_summary">Vẽ nền của các nút điều khiển trình phát, thời gian video và các tác vụ nhanh toàn màn hình dưới dạng kính mờ. Yêu cầu Android 12 hoặc mới hơn</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Màu tint điều khiển trình phát dạng kính</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Không có màu tint</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Lam</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Lục</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Tím</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Hồng</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Cam</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Xanh lơ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Tùy chỉnh</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Môi trường (màu của video)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Màu tint của trình điều khiển trình phát dạng kính</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Màu tùy chỉnh của lớp kính của trình điều khiển trình phát</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Cường độ tint của trình điều khiển trình phát dạng kính</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Độ đậm nhạt của màu kính của trình điều khiển trình phát</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Phụ đề tự động</string>
   <string name="morphe_auto_captions_style_entry_default">Mặc định</string>
@@ -1941,6 +1963,8 @@ Hạn chế:
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Xóa màn hình</string>
   <string name="morphe_shorts_download_action_button_title">Hiện nút Tải xuống</string>
+  <string name="morphe_shorts_view_count_title">Hiện số lượt xem</string>
+  <string name="morphe_shorts_view_count_summary">Số lượt xem của Short được hiển thị phía trên nút thích</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Tự động phát Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Tự động lướt xuống Short tiếp theo thay vì lặp lại Short hiện tại</string>

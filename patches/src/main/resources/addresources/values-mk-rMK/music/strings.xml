@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">Ги прикажува копчињата за акции на плеерот, како што се „свиѓа“ и „сподели“, со стаклен стил, за да останат видливи над анимираните слики</string>
   <string name="morphe_music_fullscreen_animated_player_title">Часовен плеер во целосен екран</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Прикажува ги сите анимирани уметнички дела како позадина на плеерот и ги крие контролите на плеерот по 5 секунди или кога уметничкото дело е допрено</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Исклучи го уметничкиот приказ од Apple Music во plays-от во цел екран</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Прикажува квадратен уметнички приказ од Apple Music над уметничкиот приказ на плеерот, или во стилот на Apple Music плеерот, наместо како позадина на плеерот каде што најголемиот дел е отсечен</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Крие ја лентата за статус во плеерот во целосен екран</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Ја крие лентата за статус додека контролите на плеерот се скриени</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Го прикажува запетното Canvas видео како позадина на плеерот. Го користи вашиот Spotify токен, истиот како за Spotify текстовите.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music уметничко дело&lt;/b&gt;&lt;br&gt;Го прикажува анимираното уметничко дело од албумот над уметничкото дело на плеерот.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music видео снимки&lt;/b&gt;&lt;br&gt;Го прикажува запетното видео како позадина на плеерот. Не е потребна сметка, но Yandex Music не е достапно во сите земји.&lt;br&gt;&lt;br&gt;&lt;b&gt;Препочитано уметничко дело&lt;/b&gt;&lt;br&gt;Ако повеќе од едно е овозможено, се користи препочитаното уметничко дело кога песната го поседува. Анимираното уметничко дело не се прикажува додека плеерот прикажува видео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Плеер во цел екран&lt;/b&gt;&lt;br&gt;Го прикажува анимираното уметничко дело од сите извори како позадина на плеерот. Контролите на плеерот се кријат по 5 секунди или кога ќе се допре уметничкото дело, а лентата ја прикажува песната, текстовите во живо и напредокот. Допрете за повторно да ги прикажете контролите или допрете ги текстовите за да ги отворите.&lt;br&gt;&lt;br&gt;&lt;b&gt;Стаклени копчиња за акции&lt;/b&gt;&lt;br&gt;Ги црта копчињата за акции на плеерот, како што се „подобри“ и „сподели“, како стаклени капсули. Работи со или без анимирано уметничко дело.&lt;br&gt;&lt;br&gt;&lt;b&gt;Одрекување на одговорност&lt;/b&gt;&lt;br&gt;Spotify Canvas користи неофицијален Spotify API со вашата Spotify сметка. Користете го со претпазливост</string>
@@ -1245,6 +1247,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">Плејлистата е вчитана: пронајдени %1$s од %2$s песни</string>
   <string name="morphe_music_open_music_links_not_found">Не е пронајдено на YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Не е пронајдена врска до Spotify, Apple Music, Deezer или TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Надворешен плеер</string>
+  <string name="morphe_music_share_music_service_link_title">Копирај ја врската од</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Врската на %s е копирана</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Не е пронајдена %s врска за оваа песна</string>
   <string name="morphe_music_background_audio_video_search_title">Пребарувај во позадина</string>
   <string name="morphe_music_background_audio_video_search_summary">Бара другата верзија на секоја трака додека ја пушта, за префрлањето да биде побрзо, а точката на прекинувачот покажува дека е најдено музичко видео. Троши повеќе податоци и батерија</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Пребарувај само преку Wi-Fi</string>

@@ -643,6 +643,8 @@ La base de dades està llicenciada sota la llicència ODC Open Database License 
   <string name="morphe_music_glass_action_buttons_summary">Mostra els botons d\'acció del reproductor, com ara \"m\'agrada\" i compartir, amb un estil de vidre, perquè siguin llegibles sobre l\'art animat</string>
   <string name="morphe_music_fullscreen_animated_player_title">Reproductor a pantalla completa</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Mostra totes les portades animades com a fons del reproductor, i amaga els controls del reproductor després de 5 segons o quan es toca la portada</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Exclou l\'art de Apple Music del reproductor de pantalla completa</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Mostra l\'art quadrat de Apple Music sobre l\'art del reproductor, o amb l\'estil del reproductor de Apple Music, en lloc de com a fons del reproductor on la major part queda tallada</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Amagar la barra d\'estat al reproductor a pantalla completa</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Amaga la barra d\'estat mentre els controls del reproductor estan ocults</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Mostra el vídeo Canvas en bucle com a fons del reproductor. Utilitza el teu token de Spotify, el mateix que per a les lletres de Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Portada d\'Apple Music&lt;/b&gt;&lt;br&gt;Mostra la portada animada de l\'àlbum sobre la portada del reproductor.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vídeos curts de Yandex Music&lt;/b&gt;&lt;br&gt;Mostra el vídeo curt en bucle com a fons del reproductor. No cal tenir compte, però Yandex Music no està disponible a tots els països.&lt;br&gt;&lt;br&gt;&lt;b&gt;Portada preferida&lt;/b&gt;&lt;br&gt;Si n\'hi ha més d\'una activada, s\'utilitza la portada preferida quan la cançó en tingui. La portada animada no es mostra mentre el reproductor mostra un vídeo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Reproductor a pantalla sencera&lt;/b&gt;&lt;br&gt;Mostra la portada animada de totes les fonts com a fons del reproductor. Els controls del reproductor s\'oculten després de 5 segons, o quan es toca la portada, i una barra mostra la cançó, les lletres en directe i el progrés. Toca per mostrar els controls novament, o toca les lletres per obrir-les.&lt;br&gt;&lt;br&gt;&lt;b&gt;Botons d\'acció de vidre&lt;/b&gt;&lt;br&gt;Dibuixa els botons d\'acció del reproductor, com ara \"m\'agrada\" i compartir, com a càpsules de vidre. Funciona amb o sense portada animada.&lt;br&gt;&lt;br&gt;&lt;b&gt;Exempció de responsabilitat&lt;/b&gt;&lt;br&gt;Spotify Canvas utilitza una API de Spotify no oficial amb el teu compte de Spotify. Utilitza\'t-lo amb precaució</string>
@@ -1245,6 +1247,14 @@ Activar el crossfade canvia aquests ajusts per a tu. L'aplicació es reiniciarà
   <string name="morphe_music_open_music_links_playlist_loaded">Llista de reproducció carregada: %1$s de %2$s cançons trobades</string>
   <string name="morphe_music_open_music_links_not_found">No s\'ha trobat a YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">No s\'ha trobat cap enllaç de Spotify, Apple Music, Deezer o TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Reproductor extern</string>
+  <string name="morphe_music_share_music_service_link_title">Copia l\'enllaç de</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Enllaç de %s copiat</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">No s\'ha trobat cap enllaç de %s per a aquesta cançó</string>
   <string name="morphe_music_background_audio_video_search_title">Cerca en segon pla</string>
   <string name="morphe_music_background_audio_video_search_summary">Busca l\'altra versió de cada pista mentre es reprodueix, de manera que el canvi sigui més ràpid i un punt a l\'interruptor indiqui que s\'ha trobat un vídeo musical. Consumix més dades i bateria</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Cerca només amb Wi-Fi</string>

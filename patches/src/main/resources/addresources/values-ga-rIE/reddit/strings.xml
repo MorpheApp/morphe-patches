@@ -265,6 +265,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Caolaíonn sé na cluaisíní Baile i dtreo an láir</string>
   <string name="morphe_glass_navigation_bar_width_title">Leithead</string>
   <string name="morphe_glass_navigation_bar_width_summary">Leithead an bharra nascleanúna agus a chuid cnaipí ar ghutháin</string>
+  <string name="morphe_navigation_bar_preview">Réamhéaniú den bhbarra nascleanúna</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Taispeáin i gcónaí | Folaigh</string>
   <string name="morphe_always_show_hide_summary">Roghanna \'Folaigh\' i roghchlár na bpostálacha sa bhfotha, chomh maith le nuair a thaispeánann Reddit moltaí ar nós \'Taispeáin níos lú postálacha mar seo\'</string>
@@ -590,23 +591,23 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Folaigh an tseilf \'Físeáin duit\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
-  <string name="morphe_hide_viewed_posts_title">Folaigh postanna atá féachtha</string>
-  <string name="morphe_hide_viewed_posts_summary">Fágfar postanna a bhféach tú orthu agus an rogha seo uphraithe amach an chéad uair a luchtálann an próiféid Baile, Leanúint nó Mórán. Coinníonn le leathanaigh gan phost nua post amháin, ionas go leanann an próiféid ag luchtáil. Fanann an liosta postanna atá féachtha ar do ghlacaire, agus glanann rogha \"Dhíchoimríonn\" é</string>
+  <string name="morphe_hide_viewed_posts_title">Folaigh poist a breathnaíodh</string>
+  <string name="morphe_hide_viewed_posts_summary">Fágtar ar lár na postálacha a d’fhéach tú orthu fad is a bhíonn an ghné seo ar siúl an chéad uair eile a luchtófar an fotha ‘Baile’, ‘Á Leanúint’ nó ‘Coitianta’. Coinnítear postáil amháin ar leathanaigh nach bhfuil aon phostáil nua orthu, ionas go leanfaidh an fotha ag luchtú. Fanann an liosta de na postálacha a d’fhéach tú orthu ar do ghléas, agus má roghnaíonn tú ‘As’, scriosfar an liosta sin.</string>
   <string name="morphe_hide_viewed_posts_entry_off">As</string>
-  <string name="morphe_hide_viewed_posts_entry_opened">Postálacha a d\'oscail mé</string>
-  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Postálacha a d\'oscail mé nó a chonaic mé i bifoth</string>
-  <string name="morphe_viewed_posts_title">Postálacha feicthe</string>
-  <string name="morphe_viewed_posts_summary">Cuardaigh agus oscail arís na postálacha a sábháil \'Cuir postálacha feicthe i bhfolach\'</string>
-  <string name="morphe_viewed_posts_empty">Níl aon phostálacha feicthe go fóill. Cuir an rogha \'Cuir postálacha feicthe i bhfolach\' ar siúl agus brabhsáil an bifotha</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Postálacha a d’oscail mé</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Postálacha a d’oscail mé nó a chonaic mé i bhfotha</string>
+  <string name="morphe_viewed_posts_title">Postálacha a breathnaíodh</string>
+  <string name="morphe_viewed_posts_summary">Cuardaigh agus athoscail na postálacha a sábháladh tríd an rogha \'Folaigh postálacha a chonacthas cheana\'</string>
+  <string name="morphe_viewed_posts_empty">Níl aon phostáil feicthe go fóill. Cumasaigh an rogha chun postálacha feicthe a cheilt agus brabhsáil an fotha</string>
   <string name="morphe_viewed_posts_search_hint">Cuardaigh teideal nó pobal</string>
-  <string name="morphe_viewed_posts_no_match">Níor aimsíodh aon phost</string>
-  <string name="morphe_viewed_posts_filter_all">Gach</string>
+  <string name="morphe_viewed_posts_no_match">Níor aimsíodh aon phostáil</string>
+  <string name="morphe_viewed_posts_filter_all">Uile</string>
   <string name="morphe_viewed_posts_filter_opened">Oscailte</string>
-  <string name="morphe_viewed_posts_filter_seen">Feiceáilte</string>
+  <string name="morphe_viewed_posts_filter_seen">Feicthe</string>
   <string name="morphe_viewed_posts_just_now">Díreach anois</string>
   <string name="morphe_viewed_posts_remove">Bain</string>
   <string name="morphe_viewed_posts_clear">Glan gach rud</string>
-  <string name="morphe_viewed_posts_clear_confirm">Bain gach post as an liosta seo? Is féidir leo féachaint ar do aithrisí arís</string>
+  <string name="morphe_viewed_posts_clear_confirm">Bain gach postáil den liosta seo? D’fhéadfaidís teacht ar ais i do chuid fothaí</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Nascleanúint trí eochracha toirte</string>
   <string name="morphe_volume_key_navigation_summary">I bhfothaí, téann an cnaipe chun an toirt a laghdú chuig an bpostáil eile, agus téann an cnaipe chun an toirt a mhéadú chuig an bpostáil roimhe sin. Ar leathanach postála, léimeann na cnaipí idir tuairimí ag an leibhéal uachtarach, agus athraíonn siad an toirt fad is atá fuaim nó físeán á sheinm.</string>

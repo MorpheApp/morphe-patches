@@ -643,6 +643,8 @@ Baza podatkov je licencirana pod licenco ODC Open Database License (ODbL). Vnosi
   <string name="morphe_music_glass_action_buttons_summary">Prikaže gombe za ukrepe predvajalnika, kot sta všeč in deli, v steklenem slogu, tako da ostanejo berljivi čez animirane slogove</string>
   <string name="morphe_music_fullscreen_animated_player_title">Predvajalnik v celozaslonu</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Prikaže vse animirane umetnine kot ozadje predvajalnika in skrije kontrole predvajalnika po 5 sekundah ali ob dotiku umetnine</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Izključi umetniške slike Apple Music iz polnozaslongega predvajalnika</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Prikaže kvadratno umetniško sliko Apple Music nad umetniško sliko predvajalnika ali v slogu predvajalnika Apple Music, namesto kot ozadje predvajalnika, kjer je večina slike odrezana</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Skrij vrstico stanja v predvajalniku v celozaslonu</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Skrije vrstico stanja, ko so kontrole predvajalnika skrite</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Prikaže ponavljajoči se video Canvas kot ozadje predvornika. Uporabi vaš Spotify žeton, enako kot Spotify besedilo pesmi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music umetnina&lt;/b&gt;&lt;br&gt;Prikaže animirano umetnino albuma čez umetnino predvornika.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videoposnetki&lt;/b&gt;&lt;br&gt;Prikaže ponavljajoči se videoposnetek kot ozadje predvornika. Račun ni potreben, vendar Yandex Music ni na voljo v vseh državah.&lt;br&gt;&lt;br&gt;&lt;b&gt;Prednostna umetnina&lt;/b&gt;&lt;br&gt;Če je omogočenih več umetnin, se prednostna uporabi takrat, ko jo pesem ima. Animirana umetnina se ne prikazuje, medtem ko predvornik prikazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Polnoz zaslonski predvornik&lt;/b&gt;&lt;br&gt;Prikaže animirano umetnino iz vseh virov kot ozadje predvornika. Kontrolniki predvornika so skriti po 5 sekundah ali ko zaplete umetnino, vrstica pa prikaže pesem, besedilo v živo in napredek. Zapletite za ponovni prikaz kontrolnikov ali zapletite besedilo za njegovo odprtje.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stekleni gumbi za ukrepe&lt;/b&gt;&lt;br&gt;Gombe za ukrepe predvornika, kot sta všeč in deli, nariše kot steklene kapsule. Deluje z animirano umetnino ali brez nje.&lt;br&gt;&lt;br&gt;&lt;b&gt;Izjava o omejitvi odgovornosti&lt;/b&gt;&lt;br&gt;Spotify Canvas uporablja neuradni Spotify API z vašim Spotify računom. Uporabljajte previdno</string>
@@ -1240,6 +1242,14 @@ Vklopitev preteČnega prelivanja te nastavitve spremeni namesto vas. Aplikacija 
   <string name="morphe_music_open_music_links_playlist_loaded">Seznami naložen: najdeno %1$s od %2$s pesmi</string>
   <string name="morphe_music_open_music_links_not_found">Na YouTube Music ni najdeno</string>
   <string name="morphe_music_open_music_links_no_link">Ni najdenih povezav do Spotify, Apple Music, Deezer ali TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Zunanji predvajalnik</string>
+  <string name="morphe_music_share_music_service_link_title">Kopiraj povezavo do</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Povezava do %s kopirana</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Za to pesem ni bilo najdene povezave do %s</string>
   <string name="morphe_music_background_audio_video_search_title">Iskanje v ozadju</string>
   <string name="morphe_music_background_audio_video_search_summary">Med predvajanjem išče drugo različico vsake skladbe, tako da je preklop hitrejši, pisanka na stikalu pa kaže, da je bil najden glasbeni video. Porabi več podatkov in baterije</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Iskanje samo prek Wi-Fi</string>

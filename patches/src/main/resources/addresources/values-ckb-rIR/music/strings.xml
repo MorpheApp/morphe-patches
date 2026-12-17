@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">دووگمەکانی کرداری پلەیەرەکە پیشان دەدات، وەک لایک و بڵاوکردنەوە، بە شێوازێکی شووشەیی، بۆ ئەوەی لەسەر وێنە ئەنیمەیشنەکان بە ڕوونی بخوێندرێن</string>
   <string name="morphe_music_fullscreen_animated_player_title">پەیەری تەواوی شاشە</string>
   <string name="morphe_music_fullscreen_animated_player_summary">هەموو هونەری جوڵاوەکانی وەک پاشبنەمای پەیەر نیشان دەدات، و کۆنترۆڵەکانی پەیەر دوای ٥ چرکە یان کاتێک کلیک لەسەر هونەرییەکە دەکرێت دەشارێتەوە</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">وێنەی Apple Music لە پلەیەری تەواوی شاشە جیا بکەرەوە</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">وێنەی چوارگۆشەی Apple Music لەسەر وێنەی پلەیەرەکە نیشان دەدات، یان بە شێوازی پلەیەری Apple Music، لەجیاتی ئەوەی وەک پاشبنەمای پلەیەرەکە بێت کە زۆربەی بەشی لابرێت</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">شاردنەوەی شریتی پێوەر لە پەیەری تەواوی شاشە</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">شریتی پێوەر دەشارێتەوە لە کاتێکدا کۆنترۆڵەکانی پەیەر شاراوەن</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ڤیدیۆی Canvasی دووبارەبووەوە وەک پاشبنەمای پلەیەر پیشان دەدات. تۆکنی Spotifyـەکەت بەکاردێنێت، هەمان ئەو تۆکنەی بۆ تێکستی گۆرانییەکانی Spotify بەکاردێت.&lt;br&gt;&lt;br&gt;&lt;b&gt;وێنەی Apple Music&lt;/b&gt;&lt;br&gt;وێنەی ئەلبومی جوڵاو لەسەر وێنەی پلەیەر پیشان دەدات.&lt;br&gt;&lt;br&gt;&lt;b&gt;ڤیدیۆی کورتەی Yandex Music&lt;/b&gt;&lt;br&gt;ڤیدیۆی کورتەی دووبارەبووەوە وەک پاشبنەمای پلەیەر پیشان دەدات. پێویستی بە هەژمار نییە، بەڵام Yandex Music لە هەموو وڵاتاندا بەردەست نییە.&lt;br&gt;&lt;br&gt;&lt;b&gt;وێنەی پێشنیارکراو&lt;/b&gt;&lt;br&gt;ئەگەر زیاتر لە یەک چالاک بێت، وێنەی پێشنیارکراو بەکاردێت کاتێک گۆرانییەکە هەبێت. وێنەی جوڵاو پیشان نادرێت کاتێک پلەیەر ڤیدیۆ پیشان دەدات.&lt;br&gt;&lt;br&gt;&lt;b&gt;پلەیەری تەواوی شاشە&lt;/b&gt;&lt;br&gt;وێنەی جوڵاوی هەموو سەرچاوەکان وەک پاشبنەمای پلەیەر پیشان دەدات. کۆنترۆڵەکانی پلەیەر دوای ٥ چرکە دەشاردرێنەوە، یان کاتێک دەست لادەدرێت لەسەر وێنەکە، و شریتیەک گۆرانییەکە، تێکستی ڕاستەقینە و پێشکەوتن پیشان دەدات. بۆ پیشاندانی کۆنترۆڵەکان دووبارە کلیک بکە، یان کلیک لە تێکستەکان بکە بۆ کردنەوەیان.&lt;br&gt;&lt;br&gt;&lt;b&gt;دوگمەکانی کردار شیشەیی&lt;/b&gt;&lt;br&gt;دوگمەکانی کرداری پلەیەر، وەک لایک و بەشکردن، وەک کپسولی شیشەیی دەکێشێت. لەگەڵ وێنەی جوڵاو یان بەبێی 그것 کار دەکات.&lt;br&gt;&lt;br&gt;&lt;b&gt;تێبینی&lt;/b&gt;&lt;br&gt;Spotify Canvas APIیەکی نائەنکامی Spotify بەکاردێنێت لەگەڵ هەژماری Spotifyـەکەت. بە وریایی بەکاری بهێنە</string>
@@ -1245,6 +1247,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">پلیلیستەکە بارکرا: %1$s لە %2$s گۆرانی دۆزرایەوە</string>
   <string name="morphe_music_open_music_links_not_found">نەدۆزرایەوە لە YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">هیچ لینکێکی Spotify، Apple Music، Deezer یان TIDAL نەدۆزرایەوە</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">پەیەرێکی دەرەکی</string>
+  <string name="morphe_music_share_music_service_link_title">کۆپی کردنی لینکی</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">لینکی %s کۆپی کرا</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">هیچ لینکێکی %s بۆ ئەم گۆرانییە نەدۆزرایەوە</string>
   <string name="morphe_music_background_audio_video_search_title">گەڕان لە پاشخان</string>
   <string name="morphe_music_background_audio_video_search_summary">گەڕان بەدوای وەشانی تری هەر تراکێکدا دەکات لە کاتی لێدانی، بۆ ئەوەی گۆڕینی خێراتر بێت و خاڵێکی سەر گۆڕەرەکە نیشانی دەدات کە ڤیدیۆیەکی موزیک دۆزراوەتەوە. داتای زیاتر و باتری زیاتر بەکاردەهێنێت</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">گەڕان تەنها لەسەر Wi-Fi</string>

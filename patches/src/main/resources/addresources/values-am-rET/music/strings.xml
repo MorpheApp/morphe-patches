@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">የተጫዋቹን የድርጊት ቁልፎች፣ ለምሳሌ ‘ወደሚወዱት ዝርዝር ማከል’ እና ‘ማጋራት’ን በመስታወት ስታይል ያሳያል፤ በዚህም በተንቀሳቃሽ የጥበብ ስራዎች ላይ ተነብቦ እንዲቆዩ ያደርጋቸዋል</string>
   <string name="morphe_music_fullscreen_animated_player_title">ሙሉ ስክሪን ማጫወቻ</string>
   <string name="morphe_music_fullscreen_animated_player_summary">ሁሉንም ተንቀሳቃሽ የሥነ-ጥበብ ስራዎች እንደ ማጫወቻው ዳራ ያሳያል፣ እና ከ5 ሰከንዶች በኋላ ወይም የሥነ-ጥበብ ስራው ሲነካ የማጫወቻውን መቆጣጠሪያዎች ይደብቃል</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">የApple Music የሥነ-ጥበብ ሥራዎችን ከሙሉ ስክሪን ተጫዋች ውጭ አድርግ</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">አብዛኛው ተቆርጦ በሚታይበት የተጫዋቹ የጀርባ ምስል ፋንታ፣ አራት ማዕዘን የሆነ የApple Music የሥነ-ጥበብ ሥራን በተጫዋቹ የሥነ-ጥበብ ሥራ ላይ ወይም በApple Music ተጫዋች ስታይል ያሳያል</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">በሙሉ ስክሪን ማጫወቻ ውስጥ የሁኔታ አጥባቂውን ደብቅ</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">የማጫወቻ መቆጣጠሪያዎቹ ተደብቀው ሳሉ የሁኔታ አጥባቂውን ይደብቃል</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;የሚደጋገመውን የCanvas ቪዲዮ እንደ ተጫዋች ዳራ ያሳያል። ልክ እንደ Spotify ግጥሞች ሁሉ የእርስዎን የSpotify ቶከን ይጠቀማል።&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;በተጫዋቹ የጥበብ ስራ ላይ የሚንቀሳቀስ የአልበም ጥበብ ስራ ያሳያል።&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;የሚደጋገመውን የቪዲዮ ቀረጻ እንደ ተጫዋች ዳራ ያሳያል። ምንም አካውንት አያስፈልግም፣ ነገር ግን Yandex Music በሁሉም አገሮች አይገኝም።&lt;br&gt;&lt;br&gt;&lt;b&gt;የተመረጠ የጥበብ ስራ&lt;/b&gt;&lt;br&gt;ከአንድ በላይ ከተفعيل፣ ዘፈኑ ካለው የተመረጠው የጥበብ ስራ ጥቅም ላይ ይውላል። ተጫዋቹ ቪዲዮን በሚያሳይበት ጊዜ የሚንቀሳቀስ የጥበብ ስራ አይታይም።&lt;br&gt;&lt;br&gt;&lt;b&gt;ሙሉ ስክሪን ተጫዋች&lt;/b&gt;&lt;br&gt;የሁሉም ምንጮችን የሚንቀሳቀስ የጥበብ ስራ እንደ ተጫዋች ዳራ ያሳያል። የተጫዋቹ መቆጣጠሪያዎች ከ5 ሰከንዶች በኋላ ወይም የጥበብ ስራው ሲነካ ይጠፋሉ፣ እና አንድ ባር ዘፈኑን፣ የቀጥታ ግጥሞችን እና እድገቱን ያሳያል። መቆጣጠሪያዎቹን እንደገና ለማሳየት ይጫኑ፣ ወይም ግጥሞቹን ለመክፈት ግጥሞቹን ይጫኑ።&lt;br&gt;&lt;br&gt;&lt;b&gt;የመስታወት ተግባር ቁልፎች&lt;/b&gt;&lt;br&gt;እንደ ማ liking እና ማጋራት ያሉ የተጫዋቹን ተግባር ቁልፎች እንደ መስታወት ካፕሱሎች ይስላል። ከሚንቀሳቀስ የጥበብ ስራ ጋር ወይም ያለ እሱ ይሰራል ስራ።&lt;br&gt;&lt;br&gt;&lt;b&gt;ማስጠንቀቂያ&lt;/b&gt;&lt;br&gt;Spotify Canvas የእርስዎን የSpotify አካውንት በመጠቀም ይፋዊ ያልሆነ የSpotify API ይጠቀማል። በጥንቃቄ ይጠቀሙበት።</string>
@@ -1245,6 +1247,14 @@ crossfade ማብራት እነዚህን ቅንብሮች ለእርስዎ ይቀይ
   <string name="morphe_music_open_music_links_playlist_loaded">የዘፈን ዝርዝር ተጭኗል፦ ከ %2$s ዘፈኖች ውስጥ %1$s ተገኝተዋል</string>
   <string name="morphe_music_open_music_links_not_found">በYouTube Music ላይ አልተገኘም</string>
   <string name="morphe_music_open_music_links_no_link">ምንም ዓይነት የSpotify፣ የApple Music፣ የDeezer ወይም የTIDAL ሊንክ አልተገኘም</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">የውጭ ማጫወቻ</string>
+  <string name="morphe_music_share_music_service_link_title">የሊንኩን ኮፒ ያድርጉ</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">የ%s ሊንክ ተቀድቷል</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">ለዚህ ዘፈን ምንም የ%s ሊንክ አልተገኘም</string>
   <string name="morphe_music_background_audio_video_search_title">በጀርባ መፈለግ</string>
   <string name="morphe_music_background_audio_video_search_summary">እያንዳንዱ ትራክ በሚጫወትበት ጊዜ ሌላውን ስሪት ይፈልጋል፣ በዚህም መቀያየር ፈጣን ይሆናል እንዲሁም በመቀያየሪያው ላይ ያለ ነጥብ የሙዚቃ ቪዲዮ መገኘቱን ያሳያል። ተጨማሪ ዳታ እና ባትሪ ይጠቀማል</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">በWi-Fi ብቻ ፈልግ</string>

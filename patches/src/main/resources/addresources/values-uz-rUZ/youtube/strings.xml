@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">\'Video havolasini nuqul qilish\' tugmasining harakatlarini teskari tartibda o\'zgartiradi</string>
   <string name="morphe_share_copy_link_button_success">Havola buferga nusxalandi</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Vaqt belgisi bilan havola buferga nusxalandi</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Havolani nusxalash</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts menyusida Havolani nusxalashni ko\'rsatish</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts pleyeri menyusiga Havolani nusxalash elementini qo\'shadi. Agar \"Standart ravishda vaqt belgisini nusxalash\" yoqilgan bo\'lsa, havola vaqt belgisiga ega bo\'ladi</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Discord foydalanuvchi profili holatida siz tomosha qilayotgan videoni ko\'rsatadi</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence Discord profilingizda ijro etilayotgan videoni ko'rsatadi
@@ -725,6 +728,25 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <string name="morphe_hide_settings_button_title">Sozlamalar tugmasini yashirish</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Boshqaruv tugmalari fonining shaffofligi</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Pleer boshqaruv tugmalari va vaqt paneli orqasidagi fon shaffofligini sozlang (0 - ko\'rinmas, 100 - to\'liq)</string>
+  <string name="morphe_player_top_buttons_background_title">Yuqori tugmalar foni</string>
+  <string name="morphe_player_top_buttons_background_summary">Pleyerning yuqori qismidagi tugmalarning orqa fonini ham ko\'rsatadi, shunda ular yorug\' videoda ham o\'qilishi oson bo\'ladi</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Glass pleyer boshqaruvi foni</string>
+  <string name="morphe_glass_player_control_buttons_summary">Pleyer boshqaruvi tugmalari, video vaqti va to\'liq ekran tezkor harakatlari fonini xira shisha ko\'rinishida chizadi. Android 12 yoki undan yuqoriroq versiya talab qilinadi</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Glass pleyer boshqaruvi rangi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Rangsiz</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Ko\'k</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Yashil</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Binafsha</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Pushti</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">To\'q sariq</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Siyohrang</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Maxsus</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (video ranglari)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Shishasimon pleyer boshqaruvlari rang ohangi</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Pleyer boshqaruvlari shishasining maxsus rangi</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Shishasimon pleyer boshqaruvlari rang ohangi intensivligi</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Pleer boshqaruvi oynasining rangi qanchalik kuchli bo\"lishi</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Avtomatik subtitrlar</string>
   <string name="morphe_auto_captions_style_entry_default">Standart</string>
@@ -1941,6 +1963,8 @@ Cheklovlar:
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Ekranni tozalash</string>
   <string name="morphe_shorts_download_action_button_title">Yuklab olish tugmasini ko\'rsatish</string>
+  <string name="morphe_shorts_view_count_title">Ko\'rishlar sonini ko\'rsatish</string>
+  <string name="morphe_shorts_view_count_summary">Short ko\'rishlar soni \"like\" tugmasining tepasida ko\'rsatiladi</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Avtomatik ijro etish</string>
   <string name="morphe_shorts_autoplay_summary">Hozirgi Short takrorlanish o\'rniga keyingi Shortga avtomatik ravishda o\'tiladi</string>

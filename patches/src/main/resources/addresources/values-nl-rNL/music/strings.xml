@@ -643,6 +643,8 @@ De database is gelicentieerd onder de ODC Open Database License (ODbL). Vermeldi
   <string name="morphe_music_glass_action_buttons_summary">Toont de actieknoppen van de speler, zoals vind-ik-leuk en delen, in een glazen stijl, zodat ze leesbaar blijven over geanimeerde artwork</string>
   <string name="morphe_music_fullscreen_animated_player_title">Volledig scherm speler</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Toont alle geanimeerde artwork als achtergrond van de speler en verbergt de bedieningselementen na 5 seconden of wanneer er op de artwork wordt getikt</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Sluit Apple Music artwork uit van de volledig schermspeler</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Toont vierkant Apple Music artwork over het artwork van de speler, of in de stijl van de Apple Music-speler, in plaats van als achtergrond van de speler waar het grootste gedeelte wordt afgesneden</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Statusbalk verbergen in volledig scherm speler</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Verbergt de statusbalk terwijl de bedieningselementen van de speler verborgen zijn</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Toont de herhalende Canvas-video als achtergrond van de speler. Gebruikt je Spotify-token, net als de Spotify-songteksten.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Toont de geanimeerde albumhoes over de artwork van de speler.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Toont het herhalende videoshot als achtergrond van de speler. Er is geen account nodig, maar Yandex Music is niet in alle landen beschikbaar.&lt;br&gt;&lt;br&gt;&lt;b&gt;Voorkeursartwork&lt;/b&gt;&lt;br&gt;Als er meer dan één is ingeschakeld, wordt de voorkeursartwork gebruikt wanneer het nummer deze heeft. Geanimeerde artwork wordt niet getoond terwijl de speler een video toont.&lt;br&gt;&lt;br&gt;&lt;b&gt;Volledig scherm speler&lt;/b&gt;&lt;br&gt;Toont de geanimeerde artwork van alle bronnen als achtergrond van de speler. De bedieningselementen van de speler worden na 5 seconden verborgen, of wanneer er op de artwork wordt getikt, en een balk toont het nummer, de live songteksten en de voortgang. Tik om de bedieningselementen opnieuw te tonen, of tik op de songteksten om deze te openen.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glazen actieknoppen&lt;/b&gt;&lt;br&gt;Tekent de actieknoppen van de speler, zoals vind-ik-leuk en delen, als glazen capsules. Werkt met of zonder geanimeerde artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas maakt gebruik van een onofficiële Spotify API met je Spotify-account. Gebruik dit met voorzichtigheid</string>
@@ -1245,6 +1247,14 @@ Het inschakelen van crossfade wijzigt deze instellingen voor je. De app start op
   <string name="morphe_music_open_music_links_playlist_loaded">Afspeellijst geladen: %1$s van de %2$s nummers gevonden</string>
   <string name="morphe_music_open_music_links_not_found">Niet gevonden op YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Geen Spotify-, Apple Music-, Deezer- of TIDAL-link gevonden</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Externe speler</string>
+  <string name="morphe_music_share_music_service_link_title">Kopieer de link van</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s-link gekopieerd</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Geen %s-link gevonden voor dit nummer</string>
   <string name="morphe_music_background_audio_video_search_title">Zoeken op de achtergrond</string>
   <string name="morphe_music_background_audio_video_search_summary">Zoekt naar de andere versie van elk nummer terwijl het wordt afgespeeld, zodat het schakelen sneller gaat en een stip op de schakelaar aangeeft dat er een muziekvideo is gevonden. Gebruikt meer data en batterij</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Alleen zoeken via wifi</string>

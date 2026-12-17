@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Obrne delovanje tapnite in tapnite-in-pridržite gumba \'Kopiraj povezavo do videoposnetka\'</string>
   <string name="morphe_share_copy_link_button_success">Povezava kopirana v odložišče</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Povezava s časovnim žigom kopirana v odložišče</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopiraj povezavo</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Prikaži Kopiraj povezavo v meniju Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">V meni predvajalnika Shorts doda možnost Kopiraj povezavo. Povezava vsebuje časovni žig, če je vklopljena možnost »Kopiraj časovni žig po privzaceti«</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Prikaže video, ki ga gledate, v statusu vašega uporabniškega profila Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikaže predvajani video na vašem profilu Discord
@@ -725,6 +728,25 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_hide_settings_button_title">Skrij gumb za nastavitve</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Prosojnost kontrolnih gumbov</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Prilagodi motnost ozadja za gumbe za upravljanje predvajalnika in časovno vrstico (0 je nevidno, 100 je neprozorno)</string>
+  <string name="morphe_player_top_buttons_background_title">Ozadje zgornjih gumbov</string>
+  <string name="morphe_player_top_buttons_background_summary">Prikaže ozadje kontrolnih gumbov tudi za gumbe na vrhu predvajalnika, tako da ostanejo čitljivi nad svetlim videom</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Ozadje steklenih kontrolnikov predvajalnika</string>
+  <string name="morphe_glass_player_control_buttons_summary">Nariše ozadje kontrolnih gumbov predvajalnika, čas videa in hitre akcije za polni zaslon kot matirano steklo. Zahteva Android 12 ali novejši</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Odtenek steklenih kontrolnikov predvajalnika</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Brez odtenka</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Modra</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Zelena</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Vijolična</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rožnata</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oranžna</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cijana</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Po meri</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambientna (barve videa)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Barva odtenka steklenih kontrolnikov predvajalnika</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Prilagojena barva stekla kontrolnikov predvajalnika</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intenziteta odtenka steklenih kontrolnikov predvajalnika</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Koliko močna je barva stekla uporabniških kontrolnikov predvajalnika</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Samodejni podnapisi</string>
   <string name="morphe_auto_captions_style_entry_default">Privzeto</string>
@@ -1941,6 +1963,8 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Počisti zaslon</string>
   <string name="morphe_shorts_download_action_button_title">Prikaži gumb za prenos</string>
+  <string name="morphe_shorts_view_count_title">Prikaži število ogledov</string>
+  <string name="morphe_shorts_view_count_summary">Število ogledov Short se prikazuje nad gumbom za všeč</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Samodejno predvajanje Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Samodejno napreduje k naslednjemu Shortu namesto, da bi ponavljal trenutnega</string>

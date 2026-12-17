@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Inverse les actions d\'appui et d\'appui long du bouton \'Copier le lien de la vidéo\'</string>
   <string name="morphe_share_copy_link_button_success">Lien copié dans le presse-papiers</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Lien avec horodatage copié dans le presse-papiers</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Copier le lien</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Afficher \'Copier le lien\' dans le menu Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Ajoute un élément \'Copier le lien\' au menu du lecteur Shorts. Le lien comporte un horodatage si \'Copier l\'horodatage par défaut\' est activée</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Affiche la vidéo que vous regardez dans le statut de votre profil utilisateur Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence affiche la vidéo en cours de lecture sur votre profil Discord
@@ -405,8 +408,8 @@ Info : Peut ne pas fonctionner sur les diffusions en direct"</string>
   <string name="morphe_playlist_search_hint">Rechercher dans la playlist</string>
   <string name="morphe_playlist_search_no_results">Aucun résultat trouvé dans cette playlist</string>
   <string name="morphe_playlist_search_results">Résultats de recherche dans la playlist</string>
-  <string name="morphe_save_to_playlist_search_title">Recherche dans le menu Enregistrer dans une playlist</string>
-  <string name="morphe_save_to_playlist_search_summary">Ajoute un champ de recherche au menu Enregistrer dans une playlist pour trouver une playlist par son nom</string>
+  <string name="morphe_save_to_playlist_search_title">Rechercher dans le menu \'Enregistrer dans une playlist\'</string>
+  <string name="morphe_save_to_playlist_search_summary">Ajoute un champ de recherche au menu \'Enregistrer dans une playlist\' pour trouver une playlist par son nom</string>
   <string name="morphe_save_to_playlist_search_hint">Rechercher des playlists</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">Ouvrir les images des posts en plein écran</string>
@@ -725,6 +728,25 @@ Pour accéder aux Paramètres, activez le bouton 'Paramètres' via 'Navigation' 
   <string name="morphe_hide_settings_button_title">Masquer le bouton \'Paramètres\'</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Opacité de l\'arrière-plan des boutons de contrôle</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Ajustez l\'opacité de l\'arrière-plan derrière les boutons de contrôle du lecteur et la barre de temps (0 est invisible, 100 est opaque)</string>
+  <string name="morphe_player_top_buttons_background_title">Arrière-plan des boutons supérieurs</string>
+  <string name="morphe_player_top_buttons_background_summary">Affiche également l\'arrière-plan des boutons de commande derrière les boutons en haut du lecteur, afin qu\'ils restent lisibles sur une vidéo lumineuse</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Arrière-plan des contrôles du lecteur en verre</string>
+  <string name="morphe_glass_player_control_buttons_summary">Affiche l\'arrière-plan des boutons de contrôle du lecteur, la durée de la vidéo et les actions rapides en plein écran sont affichées avec effet verre dépoli. Nécessite Android 12 ou version ultérieure</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Teinte des contrôles du lecteur en verre</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Aucune teinte</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Bleu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Vert</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Violet</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rose</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Orange</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cyan</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Personnalisée</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambiante (couleurs de la vidéo)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Couleur de teinte des contrôles du lecteur en verre</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">La couleur personnalisée du verre des contrôles du lecteur</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intensité de la teinte des contrôles du lecteur en verre</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Intensité de la couleur du verre des contrôles du lecteur</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Sous-titres automatiques</string>
   <string name="morphe_auto_captions_style_entry_default">Par défaut</string>
@@ -750,7 +772,7 @@ Pour accéder aux Paramètres, activez le bouton 'Paramètres' via 'Navigation' 
   <string name="morphe_caption_reset_shorts_done">Les Shorts utilisent le mode de visibilité des sous-titres actuel</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Langues supplémentaires pour la traduction automatique</string>
-  <string name="morphe_auto_translate_additional_languages_summary">Ajoute des cibles de traduction étiquetées au menu. La disponibilité dépend de la source sélectionnée</string>
+  <string name="morphe_auto_translate_additional_languages_summary">Ajoute des cibles de traduction libellées au menu. La disponibilité dépend de la source sélectionnée</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Cookies des sous-titres</string>
   <string name="morphe_caption_cookies_summary">Cookies à définir dans les requêtes de l\'API Timed Text (API des données de sous-titres)</string>
@@ -786,7 +808,7 @@ Les 'Cookies des sous-titres' doivent être fournis"</string>
   <string name="morphe_community_captions_no_tracks">Aucune piste NekoCap n\'est disponible pour le moment. Attendez la fin de la recherche puis réessayez</string>
   <string name="morphe_community_captions_confirmed_empty">Aucune piste NekoCap publique pour cette vidéo</string>
   <string name="morphe_community_captions_checking">Recherche de sous-titres sur NekoCap…</string>
-  <string name="morphe_community_captions_short_end">Les sous-titres communautaires ont été chargés avec un marqueur de fin raccourci. Le fichier original peut être incomplet</string>
+  <string name="morphe_community_captions_short_end">Les sous-titres de la communauté ont été chargés avec un marqueur de fin raccourci. Le fichier d\'origine peut être incomplet</string>
   <string name="morphe_community_captions_retry">Impossible de vérifier NekoCap. Réessayer la recherche</string>
   <string name="morphe_community_captions_unsupported">Les sous-titres NekoCap nécessitent un format indisponible</string>
   <string name="morphe_community_captions_off">Désactiver NekoCap</string>
@@ -805,28 +827,28 @@ Les langues connues masquent les sous-titres activés automatiquement lorsque la
 
 Utilisez le menu 'Traduction automatique' pour organiser vos langues favorites et choisir si les langues récentes ou supplémentaires doivent apparaissent. Enregistrez vos modifications linguistiques avant de quitter."</string>
   <string name="morphe_captions_about_bilingual_title">Sous-titres bilingues</string>
-  <string name="morphe_captions_about_bilingual_summary">"Choisissez une langue secondaire. Si les sous-titres bilingues sont déjà activés dans le menu du lecteur, cela peut activer la traduction après redémarrage.
+  <string name="morphe_captions_about_bilingual_summary">"Choisissez une langue secondaire. Si les sous-titres bilingues sont déjà activés dans le menu du lecteur, cela peut activer la traduction après le redémarrage.
 
-Les pistes téléchargées conservent leur synchronisation et leurs styles. Si une piste est indisponible ou lente à charger, l'une ou l'autre langue peut être traduite par Google ou Microsoft. Cela envoie le texte des sous-titres au service.
+Les pistes importées conservent leur minutages et leurs styles. Si une piste est indisponible ou met du temps à se charger, l'une ou l'autre des langues peut être traduite par Google ou Microsoft. Cela envoie le texte des sous-titres au service.
 
-Les messages d'état vous informent lorsque la seconde langue est en cours de préparation ou est indisponible"</string>
+Des messages d'état vous indiquent quand la deuxième langue est en cours de préparation ou indisponible"</string>
   <string name="morphe_captions_about_stable_title">Blocs de sous-titres stables</string>
   <string name="morphe_captions_about_stable_summary">"Activez les blocs de sous-titres stables pour lire les sous-titres automatiques pris en charge sous forme de blocs complets plutôt que de fragments qui changent fréquemment. Les blocs suivent le minutage des sous-titres d'origine, y compris après un déplacement dans la vidéo.
 
 Lorsque le minutage le permet, les blocs tiennent sur deux lignes sans supprimer de texte ni réduire la taille de police choisie. Les sous-titres importés conservent leur mise en page d'origine."</string>
   <string name="morphe_captions_about_appearance_title">Apparence et mise en page</string>
-  <string name="morphe_captions_about_appearance_summary">"Ouvrez Personnaliser les sous-titres, ou Taille et style dans le menu du lecteur. Les modifications sont enregistrées automatiquement. Les profils Simple et Bilingue sont indépendants. En mode Bilingue, utilisez un style partagé ou personnalisez le Primaire et le Secondaire séparément ; l'espacement et l'ordre d'affichage restent partagés.
+  <string name="morphe_captions_about_appearance_summary">"Ouvrez 'Personnaliser les sous-titres' ou 'Taille et style' dans le menu du lecteur. Les modifications sont enregistrées automatiquement. Les profils 'Simple' et 'Bilingue' sont indépendants. En mode 'Bilingue', utilisez un style commun ou personnalisez séparément les langues 'Principale' et 'Secondaire' ; l'espacement et l'ordre d'affichage restent communs.
 
-Ajustez la taille, la police, les couleurs, l'opacité, les contours du texte et les arrière-plans. La largeur automatique choisit une largeur lisible pour les blocs stables pris en charge ; la largeur manuelle définit un maximum. La position automatique conserve le placement du lecteur. La position manuelle déplace les sous-titres ordinaires dans la zone sécurisée du lecteur, y compris les bandes noires du plein écran. La désactivation d'un contrôle automatique rétablit sa dernière valeur manuelle.
+Ajustez la taille, la police, les couleurs, l'opacité, les contours du texte et les arrière-plans. La largeur automatique choisit une largeur lisible pour les blocs stables pris en charge ; la largeur manuelle définit une largeur maximale. La position automatique conserve l'emplacement du lecteur. La position manuelle déplace les sous-titres classiques dans la zone sécurisée du lecteur, y compris dans les bandes noires en plein écran. La désactivation d'un contrôle automatique restaure sa dernière valeur manuelle.
 
-Ces profils sont indépendants des préférences de sous-titres d'Android. Le placement de l'éditeur peut être prioritaire. Réinitialiser vous permet de choisir la portée appropriée pour votre profil"</string>
+Ces profils sont indépendants des préférences de sous-titres d'Android. Le placement défini par l'éditeur peut être prioritaire. 'Réinitialiser' vous permet de choisir la portée appropriée pour votre profil"</string>
   <string name="morphe_captions_about_publisher_title">Mise en forme de l\'éditeur</string>
   <string name="morphe_captions_about_publisher_summary">"Les sous-titres importés pris en charge conservent leurs polices, leurs tailles de texte relatives, leurs couleurs, leur transparence, leurs arrière-plans, leurs contours et leur placement, y compris les différences au sein d'une même ligne. Les lectures en Ruby, le texte vertical, les caractères pivotés et le texte compact sont préservés pour les combinaisons prises en charge.
 
 Les effets karaoké et les animations suivent le minutage fourni avec les sous-titres.
 Les combinaisons non prises en charge utilisent le rendu d'origine du lecteur ou un affichage de secours lisible."</string>
   <string name="morphe_captions_about_playback_title">Modes de lecture</string>
-  <string name="morphe_captions_about_playback_summary">"Les sous-titres suivent le lecteur lorsque vous effectuez une navigation ou passez en plein écran. Utilisez \"Sous-titres en mode image dans l'image\" et \"Sous-titres dans le mini-lecteur\" pour garder les sous-titres visibles dans chaque lecteur compact. Les barres minimalistes masquent les sous-titres jusqu'à ce que vous agrandissiez le lecteur
+  <string name="morphe_captions_about_playback_summary">"Les sous-titres suivent le lecteur lorsque vous naviguez dans la vidéo ou passez en plein écran. Utilisez 'Sous-titres en mode image dans l'image' et 'Sous-titres dans le mini-lecteur' pour garder les sous-titres visibles dans chaque lecteur compact. Les barres minimales masquent les sous-titres jusqu'à ce que vous agrandissiez le lecteur
 
 Un lecteur compact peut n'afficher que la langue principale si les deux langues ne tiennent pas"</string>
   <string name="morphe_captions_about_limitations_title">Limitations</string>
@@ -879,7 +901,7 @@ La recherche envoie l'ID de la vidéo, et non les cookies YouTube ou les identif
   <string name="morphe_caption_appearance_bottom">Bas</string>
   <string name="morphe_caption_appearance_top">Haut</string>
   <string name="morphe_caption_appearance_auto_save">Les modifications sont enregistrées automatiquement</string>
-  <string name="morphe_caption_appearance_preview_primary_only">Seul le primaire convient</string>
+  <string name="morphe_caption_appearance_preview_primary_only">Seule la langue principale tient</string>
   <string name="morphe_caption_appearance_reset_primary">Réinitialiser le style principal</string>
   <string name="morphe_caption_appearance_reset_secondary">Réinitialiser le style secondaire</string>
   <string name="morphe_caption_appearance_reset_bilingual">Réinitialiser l\'ensemble du profil bilingue</string>
@@ -997,27 +1019,27 @@ Une transcription doit être disponible. Les formats SRT et WebVTT utilisent les
   <string name="morphe_caption_blocks_too_large">Les deux langues de sous-titrage ne tiennent pas dans ce lecteur. Affichage de la langue principale</string>
   <string name="morphe_dual_captions_enabled_title">Sous-titres bilingues</string>
   <string name="morphe_secondary_caption_language_title">Langue secondaire</string>
-  <string name="morphe_secondary_caption_language_summary">Le choix d\'une langue peut activer la traduction si les sous-titres bilingues sont activés. Les pistes téléchargées conservent leur synchronisation et leurs styles. Pour la traduction par un fournisseur, le texte des sous-titres est envoyé à Google ou Microsoft</string>
+  <string name="morphe_secondary_caption_language_summary">Le choix d\'une langue peut activer la traduction si les sous-titres bilingues sont activés. Les pistes importées conservent leur minutage et leurs styles. Pour la traduction via un fournisseur, le texte des sous-titres est envoyé à Google ou Microsoft</string>
   <string name="morphe_stable_caption_blocks_title">Blocs de sous-titres stables</string>
-  <string name="morphe_stable_caption_blocks_ai_hint">Grouper les sous-titres générés automatiquement en blocs pour réduire les changements mot à mot</string>
-  <string name="morphe_stable_caption_blocks_summary">Afficher les sous-titres automatiques par blocs lorsque le timing et l\'espace le permettent</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Regrouper les sous-titres générés automatiquement en blocs afin de réduire les changements mot à mot</string>
+  <string name="morphe_stable_caption_blocks_summary">Afficher les sous-titres automatiques par blocs lorsque le minutage et l\'espace le permettent</string>
   <string name="morphe_caption_primary_rendition">Principale · %s</string>
-  <string name="morphe_caption_showing_original">Affichage des sous-titres originaux car la traduction n\'est pas disponible</string>
-  <string name="morphe_caption_resume_for_translation">Reprendre la lecture pour charger la seconde langue</string>
+  <string name="morphe_caption_showing_original">Affichage des sous-titres d\'origine, car la traduction est indisponible</string>
+  <string name="morphe_caption_resume_for_translation">Reprendre la lecture pour charger la deuxième langue</string>
   <string name="morphe_caption_companion_held">La traduction est arrivée trop tard pour ce sous-titre</string>
   <string name="morphe_caption_companion_hidden_for_space">Agrandissez le lecteur pour voir les deux langues</string>
   <string name="morphe_caption_companion_rendition">Complémentaire · %s</string>
-  <string name="morphe_caption_provider_disclosure">Google ou Microsoft peuvent recevoir le texte des sous-titres pour traduire l\'une ou l\'autre langue</string>
+  <string name="morphe_caption_provider_disclosure">Google ou Microsoft peuvent recevoir le texte des sous-titres afin de traduire l\'une ou l\'autre des langues</string>
   <string name="morphe_caption_additional_target">Traduction supplémentaire</string>
   <string name="morphe_caption_read_paused">Lire les sous-titres en pause</string>
   <string name="morphe_caption_retry_ready">Traduction des sous-titres prête</string>
   <string name="morphe_caption_retry_failed">La traduction des sous-titres est toujours indisponible</string>
-  <string name="morphe_caption_upload_retry">Réessayer le téléchargement des sous-titres</string>
+  <string name="morphe_caption_upload_retry">Réessayer de charger les sous-titres importés</string>
   <string name="morphe_caption_retry_action">Réessayer la traduction des sous-titres</string>
-  <string name="morphe_caption_retry_not_ready">On ne peut pas encore réessayer pour ces sous-titres</string>
+  <string name="morphe_caption_retry_not_ready">Ces sous-titres ne peuvent pas encore faire l\'objet d\'une nouvelle tentative</string>
   <string name="morphe_caption_secondary_status_preparing">Préparation de la deuxième langue…</string>
-  <string name="morphe_caption_same_language">Les deux langues sont identiques. Choisissez une deuxième langue différente dans les paramètres</string>
-  <string name="morphe_caption_secondary_status_unavailable">La seconde langue est indisponible</string>
+  <string name="morphe_caption_same_language">Les deux langues sont identiques. Choisissez une autre langue secondaire dans les paramètres</string>
+  <string name="morphe_caption_secondary_status_unavailable">La deuxième langue est indisponible</string>
   <string name="morphe_caption_secondary_status_retry">La traduction est temporairement indisponible</string>
   <string name="morphe_caption_secondary_choose">Choisissez une langue pour les sous-titres bilingues</string>
   <string name="morphe_caption_secondary_menu_on">Les sous-titres bilingues sont activés. Les modifications s\'appliqueront après le redémarrage</string>
@@ -1609,15 +1631,15 @@ Limitations :
   <string name="morphe_hide_info_cards_ai_hint">Supprimer les bannières pop-up de l\'icône \'i\' et les liens suggérés dans le coin de la vidéo</string>
   <!-- layout.hide.musicplaylists.hideMusicPlaylistsPatch -->
   <string name="morphe_hide_music_playlists_title">Masquer les playlists musicales</string>
-  <string name="morphe_hide_music_playlists_summary">Masque les playlists musicales du menu Enregistrer dans une playlist. Les playlists musicales sont les playlists que vous sélectionnez ci-dessous ou marquez avec le menu d\'une page de playlist, ainsi que les playlists dont le nom contient l\'un des mots ci-dessous</string>
+  <string name="morphe_hide_music_playlists_summary">Masque les playlists musicales du menu \'Enregistrer dans une playlist\'. Les playlists musicales sont celles que vous sélectionnez ci-dessous ou que vous marquez via le menu de la page d\'une playlist, ainsi que celles dont le nom contient l\'un des mots ci-dessous</string>
   <string name="morphe_music_playlist_words_title">Mots des playlists musicales</string>
-  <string name="morphe_music_playlist_words_summary">Les playlists dont le nom contient l\'un de ces mots ou expressions sont des playlists musicales. Saisissez-les en les séparant par des retours à la ligne</string>
+  <string name="morphe_music_playlist_words_summary">Les playlists dont le nom contient l\'un de ces mots ou expressions sont considérées comme des playlists musicales. Entrez-les en les séparant par des sauts de ligne</string>
   <string name="morphe_music_playlists_select_title">Sélectionner les playlists musicales</string>
-  <string name="morphe_music_playlists_select_summary">Sélectionnez lesquelles de vos playlists sont des playlists musicales</string>
+  <string name="morphe_music_playlists_select_summary">Sélectionnez les playlists que vous souhaitez considérer comme des playlists musicales</string>
   <string name="morphe_music_playlists_select_count">Playlists sélectionnées : %s</string>
   <string name="morphe_music_playlists_failed">Impossible de charger vos playlists</string>
   <string name="morphe_music_playlist_mark">Marquer comme playlist musicale</string>
-  <string name="morphe_music_playlist_unmark">Démarquer comme playlist musicale</string>
+  <string name="morphe_music_playlist_unmark">Ne plus marquer comme playlist musicale</string>
   <string name="morphe_music_playlist_marked">Marquée comme playlist musicale</string>
   <string name="morphe_music_playlist_unmarked">Plus marquée comme playlist musicale</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
@@ -1943,6 +1965,8 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Écran épuré</string>
   <string name="morphe_shorts_download_action_button_title">Afficher un bouton \'Télécharger\'</string>
+  <string name="morphe_shorts_view_count_title">Afficher le nombre de vues</string>
+  <string name="morphe_shorts_view_count_summary">Le nombre de vues du Short est affiché au-dessus du bouton \'J\'aime\'</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Lecture automatique des Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Passe automatiquement au Short suivant au lieu de répéter le Short actuel</string>
@@ -2693,8 +2717,8 @@ Appuyez ici pour ouvrir OpenRouter.ai"</string>
   <string name="morphe_export_transcript_source">Choisissez une source de transcription</string>
   <string name="morphe_export_transcript_loading">Chargement des sources de transcription</string>
   <string name="morphe_export_transcript_format">Enregistrer la transcription · %s</string>
-  <string name="morphe_export_transcript_translation">%1$s (traduit de %2$s)</string>
-  <string name="morphe_export_transcript_incomplete">Certaines légendes ont des horaires manquants ou invalides. Enregistrer tout le texte au format TXT à la place ?</string>
+  <string name="morphe_export_transcript_translation">%1$s (traduit depuis %2$s)</string>
+  <string name="morphe_export_transcript_incomplete">Certains sous-titres ont des horodatages manquants ou invalides. Enregistrer tout le texte au format TXT à la place ?</string>
   <string name="morphe_export_transcript_saved">Transcription enregistrée</string>
   <string name="morphe_export_transcript_retry">Réessayer</string>
   <string name="morphe_export_transcript_source_error">Impossible de lire la transcription. Recharger les sources disponibles ?</string>

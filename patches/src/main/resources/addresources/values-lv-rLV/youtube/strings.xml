@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Maina pogas \'Kopēt video saiti\' pieskaršanās un ilgās turēšanas darbības</string>
   <string name="morphe_share_copy_link_button_success">Saite nokopēta starpliktuvē</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Saite ar laika zīmogu nokopēta starpliktuvē</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopēt saiti</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Rādīt \"Kopēt saiti\" Shorts izvēlnē</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Pievieno \"Kopēt saiti\" vienumu Shorts s başlamas izvēlnē. Saite satur laika zīmītu, ja ir iespauts \"Kopēt laika zīmītu pēc noklusējuma\"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Rāda video, kuru skatāt, jūsu Discord lietotāja profila statusā</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence rāda atskaņoto video jūsu Discord profilā
@@ -725,6 +728,25 @@ Lai piekļūtu iestatījumiem, iespējojiet iestatījumu pogu sadaļā Navigāci
   <string name="morphe_hide_settings_button_title">Slēpt iestatījumu pogu</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Pārvaldības pogu fona caurspīdums</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Pielāgojiet vadības pogu un laika joslas fona caurspīdīgumu (0 ir neredzams, 100 ir pilnībā necaurspīdīgs)</string>
+  <string name="morphe_player_top_buttons_background_title">Augšējās pogu fona krāsa</string>
+  <string name="morphe_player_top_buttons_background_summary">Rāda arī vadības pogu fonu aiz pogām spēlētāja augšdaļā, lai tās paliktu lasāmas uz gaiša video</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Stikla atskaītes vadības fona krāsa</string>
+  <string name="morphe_glass_player_control_buttons_summary">Attēla atskaītes vadības pogu fona, video laika un pilnās ekrāna ātrās darbības kā matēta stikla. Nepieciešams Android 12 vai jaunāka versija</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Stikla atskaītes vadības tonis</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Bez tona</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Zils</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Zaļš</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Violetš</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rozā</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oranžs</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cijāns</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Pielāgots</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient"> Apkārtējais (video krāsas)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Stikla atskaidītāja vadības pogu tona krāsa</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Atskaidītāja vadības pogu stikla pielagota krāsa</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Stikla atskaidītāja vadības pogu tona intensitāte</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Cik intensīva būs spēlētāja vadības pogu stikla krāsa</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automātiskie titri</string>
   <string name="morphe_auto_captions_style_entry_default">Noklusējuma</string>
@@ -1941,6 +1963,8 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Notīrīt ekrānu</string>
   <string name="morphe_shorts_download_action_button_title">Rādīt pogu \"Lejupielādēt\"</string>
+  <string name="morphe_shorts_view_count_title">Rādīt skatījumu skaitu</string>
+  <string name="morphe_shorts_view_count_summary">Short skatījumu skaits tiek rādīts virs patīšanas pogas</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Automātiski atskaņot īsos video</string>
   <string name="morphe_shorts_autoplay_summary">Automātiski pāriet uz nākamo Short vietā atkārtot pašreizējo</string>

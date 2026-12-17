@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">دکمه‌های عملیاتی پخش‌کننده، مانند لایک و اشتراک‌گذاری را با استایل شیشه‌ای نمایش می‌دهد تا روی آثار هنری متحرک خوانا باقی بمانند</string>
   <string name="morphe_music_fullscreen_animated_player_title">پخش‌کننده تمام‌صفحه</string>
   <string name="morphe_music_fullscreen_animated_player_summary">تمام آثار هنری متحرک را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد و کنترل‌های پخش‌کننده را پس از ۵ ثانیه یا با ضربه زدن روی اثر هنری مخفی می‌کند</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">استثنا کردن اثر هنری Apple Music از پخش‌کننده تمام‌صفحه</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">نمایش اثر هنری مربعی Apple Music روی اثر هنری پخش‌کننده، یا به سبک پخش‌کننده Apple Music، به جای نمایش به عنوان پس‌زمینه پخش‌کننده که در آن بیشتر بخش‌ها قطع می‌شوند</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">مخفی کردن نوار وضعیت در پخش‌کننده تمام‌صفحه</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">هنگامی که کنترل‌های پخش‌کننده مخفی هستند، نوار وضعیت را مخفی می‌کند</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ویدیوی تکرارشونده Canvas را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد. از توکن Spotify شما، مشابه متن ترانه‌های Spotify، استفاده می‌کند.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;کاور متحرک آلبوم را روی کاور پخش‌کننده نمایش می‌دهد.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;ویدیوی کوتاه تکرارشونده را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد. نیازی به حساب کاربری نیست، اما Yandex Music در همه کشورها در دسترس نیست.&lt;br&gt;&lt;br&gt;&lt;b&gt;کاور ترجیحی&lt;/b&gt;&lt;br&gt;اگر بیش از یک مورد فعال باشد، در صورت وجود، از کاور ترجیحی استفاده می‌شود. هنگامی که پخش‌کننده در حال نمایش ویدیو است، کاور متحرک نمایش داده نمی‌شود.&lt;br&gt;&lt;br&gt;&lt;b&gt;پخش‌کننده تمام‌صفحه&lt;/b&gt;&lt;br&gt;کاور متحرک تمامی منابع را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد. کنترل‌های پخش‌کننده پس از ۵ ثانیه یا با ضربه روی کاور مخفی می‌شوند و نوار نمایش آهنگ، متن ترانه‌های زنده و پیشرفت آهنگ ظاهر می‌شود. برای نمایش مجدد کنترل‌ها ضربه بزنید یا برای باز کردن ترانه‌ها روی آن‌ها ضربه بزنید.&lt;br&gt;&lt;br&gt;&lt;b&gt;دکمه‌های عملیاتی شیشه‌ای&lt;/b&gt;&lt;br&gt;دکمه‌های عملیاتی پخش‌کننده، مانند لایک و اشتراک‌گذاری را به صورت کپسول‌های شیشه‌ای رسم می‌کند. با کاور متحرک یا بدون آن کار می‌کند.&lt;br&gt;&lt;br&gt;&lt;b&gt;سلب مسئولیت&lt;/b&gt;&lt;br&gt;Spotify Canvas از یک API غیررسمی Spotify با حساب کاربری شما استفاده می‌کند. با احتیاط از آن استفاده کنید.</string>
@@ -1245,6 +1247,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">لیست پخش بارگذاری شد: %1$s از %2$s آهنگ یافت شد</string>
   <string name="morphe_music_open_music_links_not_found">در YouTube Music یافت نشد</string>
   <string name="morphe_music_open_music_links_no_link">هیچ لینکی از Spotify، Apple Music، Deezer یا TIDAL یافت نشد</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">پخش‌کننده خارجی</string>
+  <string name="morphe_music_share_music_service_link_title">کپی لینک</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">لینک %s کپی شد</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">هیچ لینکی از %s برای این آهنگ یافت نشد</string>
   <string name="morphe_music_background_audio_video_search_title">جست‌وجو در پس‌زمینه</string>
   <string name="morphe_music_background_audio_video_search_summary">در حین پخش، به‌دنبال نسخهٔ دیگر هر قطعه می‌گردد تا جابه‌جایی سریع‌تر شود و یک نقطه روی دکمه جابه‌جایی نشان می‌دهد که موزیک‌ویدئویی پیدا شده است. این کار باعث مصرف بیشتر داده و باتری می‌شود</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">جست‌وجو فقط در Wi-Fi</string>

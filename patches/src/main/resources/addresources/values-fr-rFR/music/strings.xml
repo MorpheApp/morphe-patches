@@ -643,6 +643,8 @@ La base de données est sous licence ODC Open Database License (ODbL). Les entr�
   <string name="morphe_music_glass_action_buttons_summary">Affiche les boutons d\'action du lecteur, tels que \'J\'aime\' et \'Partager\', avec un effet de verre, afin qu\'ils restent lisibles sur les pochettes animées</string>
   <string name="morphe_music_fullscreen_animated_player_title">Lecteur en plein écran</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Affiche toutes les pochettes animées en arrière-plan du lecteur et masque les contrôles du lecteur après 5 secondes ou lorsque l\'on appuie sur la pochette</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Exclure les pochettes d\'Apple Music du lecteur en plein écran</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Affiche la pochette carrée d\'Apple Music par-dessus la pochette du lecteur, ou dans le style du lecteur Apple Music, plutôt qu\'en arrière-plan du lecteur où la majeure partie est coupée</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Masquer la barre d\'état dans le lecteur en plein écran</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Masque la barre d\'état lorsque les contrôles du lecteur sont masquées</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Affiche la vidéo Canvas en boucle en arrière-plan du lecteur. Utilise votre jeton Spotify, le même que pour les paroles Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pochette animée Apple Music&lt;/b&gt;&lt;br&gt;Affiche la pochette d\'album animée par-dessus la pochette du lecteur.&lt;br&gt;&lt;br&gt;&lt;b&gt;Extraits vidéo Yandex Music&lt;/b&gt;&lt;br&gt;Affiche l\'extrait vidéo en boucle en arrière-plan du lecteur. Aucun compte n\'est nécessaire, mais Yandex Music n\'est pas disponible dans tous les pays.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pochette préférée&lt;/b&gt;&lt;br&gt;Si plusieurs options sont activées, la pochette préférée est utilisée lorsque la chanson en possède une. Les pochettes animées ne sont pas affichées lorsque le lecteur diffuse une vidéo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lecteur en plein écran&lt;/b&gt;&lt;br&gt;Affiche les pochettes animées de toutes les sources en arrière-plan du lecteur. Les contrôles du lecteur sont masquées après 5 secondes ou lorsque l\'on appuie sur la pochette, et une barre affiche la chanson, les paroles en temps réel et la progression. Appuyez sur l\'écran pour afficher à nouveau les contrôles ou appuyez sur les paroles pour les ouvrir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Boutons d\'action en verre&lt;/b&gt;&lt;br&gt;Affiche les boutons d\'action du lecteur, tels que \'J\'aime\' et \'Partager\', sous forme de capsules en verre. Fonctionne avec ou sans pochette animée.&lt;br&gt;&lt;br&gt;&lt;b&gt;Avertissement&lt;/b&gt;&lt;br&gt;Spotify Canvas utilise une API non officielle de Spotify avec votre compte Spotify. Utilisez cette fonctionnalité avec prudence</string>
@@ -1245,6 +1247,14 @@ L'activation du fondu enchaîné modifie ces paramètres pour vous. L'applicatio
   <string name="morphe_music_open_music_links_playlist_loaded">Playlist chargée : %1$s chansons sur %2$s trouvées</string>
   <string name="morphe_music_open_music_links_not_found">Introuvable sur YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Aucun lien Spotify, Apple Music, Deezer ou TIDAL trouvé</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Lecteur externe</string>
+  <string name="morphe_music_share_music_service_link_title">Copier le lien de</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Lien %s copié</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Aucun lien %s trouvé pour cette chanson</string>
   <string name="morphe_music_background_audio_video_search_title">Recherche en arrière-plan</string>
   <string name="morphe_music_background_audio_video_search_summary">Recherche l\'autre version de chaque morceau pendant sa lecture afin d\'accélérer le basculement et qu\'un point sur le bouton de bascule indique qu\'un clip vidéo a été trouvé. Consomme davantage de données mobiles et de batterie</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Rechercher uniquement en Wi-Fi</string>

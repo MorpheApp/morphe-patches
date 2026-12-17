@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">동영상 링크 복사 버튼의 \'탭하기\'와 \'길게 탭하기\' 작업을 서로 변경합니다</string>
   <string name="morphe_share_copy_link_button_success">링크를 클립보드에 복사하였습니다</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">타임스탬프가 표기된 링크를 클립보드에 복사하였습니다</string>
+  <string name="morphe_shorts_copy_link_flyout_title">링크 복사</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts 메뉴에 링크 복사 메뉴 표시하기</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts 플레이어 메뉴에 링크 복사 항목을 추가합니다. \'기본적으로 타임스탬프 복사\' 설정이 켜져 있으면 링크에 타임스탬프가 포함됩니다</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Discord 사용자 프로필 상태에 현재 시청 중인 동영상을 표시합니다</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence는 Discord 프로필에 재생 중인 동영상을 표시합니다
@@ -727,6 +730,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">설정 버튼 숨기기</string>
   <string name="morphe_player_control_buttons_background_opacity_title">컨트롤 버튼 배경 투명도</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">플레이어 컨트롤 버튼과 시간 표시 버튼 뒤 배경의 투명도를 설정할 수 있습니다 (0: 투명, 100: 불투명)</string>
+  <string name="morphe_player_top_buttons_background_title">상단 버튼 배경</string>
+  <string name="morphe_player_top_buttons_background_summary">플레이어 상단 버튼 뒤에도 제어 버튼의 배경을 표시하여, 밝은 영상 위에서도 버튼이 잘 보이게 합니다</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">글래스 플레이어 컨트롤 배경</string>
+  <string name="morphe_glass_player_control_buttons_summary">플레이어 컨트롤 버튼, 비디오 시간 및 전체 화면 빠른 작업의 배경을 프로스티드 글래스로 그립니다. Android 12 이상 필요</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">글래스 플레이어 컨트롤 틴트</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">틴트 없음</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">파랑</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">초록</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">보라색</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">분홍색</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">주황색</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">청록색</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">사용자 정의</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">앰비언트 (동영상의 색상)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">글래스 플레이어 컨트롤 틴트 색상</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">플레이어 컨트롤 글래스의 사용자 지정 색상</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">글래스 플레이어 컨트롤 틴트 강도</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">플레이어 컨트롤 글래스의 색상 강도</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">자동 자막</string>
   <string name="morphe_auto_captions_style_entry_default">기본값</string>
@@ -1942,6 +1964,8 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">메뉴 숨기기</string>
   <string name="morphe_shorts_download_action_button_title">오프라인 저장 버튼 표시하기</string>
+  <string name="morphe_shorts_view_count_title">조회수 표시하기</string>
+  <string name="morphe_shorts_view_count_summary">Short의 조회수가 좋아요 버튼 위에 표시됩니다</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts 자동재생</string>
   <string name="morphe_shorts_autoplay_summary">현재 Shorts를 반복 재생하는 대신 다음 Shorts로 자동으로 넘어갑니다</string>

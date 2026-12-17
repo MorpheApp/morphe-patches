@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">הופך את פעולות ההקשה וההקשה וההחזקה של כפתור \'העתקת קישור הסרטון\'</string>
   <string name="morphe_share_copy_link_button_success">קישור הועתק ללוח הגזירים</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">קישור עם חותמת זמן הועתק ללוח הגזירים</string>
+  <string name="morphe_shorts_copy_link_flyout_title">העתקת קישור</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">הצג \"העתק קישור\" בתפריט ה-Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">מוסיף פריט \"העתק קישור\" לתפריט של נגן ה-Shorts. הקישור כולל חותמת זמן אם האפשרות \"העתק חותמת זמן כברירת מחדל\" מופעלת</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">מציג את הסרטון שאתה צופה בו בסטטוס פרופיל המשתמש שלך ב-Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence מציג את הסרטון שמתנגן בפרופיל ה-Discord שלך
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">הסתר לחצן הגדרות</string>
   <string name="morphe_player_control_buttons_background_opacity_title">אטימות הרקע של כפתורי השליטה</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">כוונן את אטימות הרקע מאחורי כפתורי בקרת הנגן ופס הזמן (0 בלתי נראה, 100 אטום)</string>
+  <string name="morphe_player_top_buttons_background_title">רקע לכפתורים עליונים</string>
+  <string name="morphe_player_top_buttons_background_summary">מציג גם את הרקע של כפתורי הבקרה מאחורי הכפתורים בחלק העליון של הנגן, כך שיישארו קריאים על גבי וידאו בהיר</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">רקע זכוכית לפקדי הנגן</string>
+  <string name="morphe_glass_player_control_buttons_summary">מציג את הרקע של כפתורי הבקרה של הנגן, זמן הווידאו והפעולות המהירות של מסך מלא כזכוכית חלבית. דורש Android 12 ומעלה</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">גוון רקע זכוכית לפקדי הנגן</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">ללא גוון</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">כחול</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">ירוק</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">סגול</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">ורוד</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">כתום</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">ציאן</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">מותאם אישית</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">סביבתי (צבעי הווידאו)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">צבע גוון של בקרת נגן זכוכית</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">הצבע המותאם אישית של הזכוכית של בקרי הנגן</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">עוצמת גוון של בקרת נגן זכוכית</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">עד כמה חזק צבע הזכוכית של בקר השליטה של השחקן</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">כתוביות אוטומטיות</string>
   <string name="morphe_auto_captions_style_entry_default">ברירת מחדל</string>
@@ -1941,6 +1963,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">נקה מסך</string>
   <string name="morphe_shorts_download_action_button_title">הצג לחצן הורדה</string>
+  <string name="morphe_shorts_view_count_title">הצג ספירת צפיות</string>
+  <string name="morphe_shorts_view_count_summary">מספר הצפיות של ה-Short מוצג מעל כפתור הלייק</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">הפעלה אוטומטית של Shorts</string>
   <string name="morphe_shorts_autoplay_summary">מתקדם ל-Short הבא באופן אוטומטי במקום לחזור על הנוכחי</string>

@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">የ\'ቪዲዮ ሊንክ ቅዳ\' ቁልፍ የአንድ ጊዜ እና ተጭኖ የመያዝ ተግባራትን ይቀያይራል</string>
   <string name="morphe_share_copy_link_button_success">ሊንኩ ወደ ክሊፕቦርድ ተቀድቷል</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">የጊዜ ምልክት ያለው ሊንክ ወደ ክሊፕቦርድ ተቀድቷል</string>
+  <string name="morphe_shorts_copy_link_flyout_title">ሊንኩን ኮፒ አድርግ</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">በ Shorts ሜኑ ውስጥ ሊንክን ቅዳን አሳይ</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">ለ Shorts ማጫወቻ ሜኑ \"ሊንክን ቅዳ\" የሚል ንጥል ይጨምራል። \'በነባሪ የጊዜ ምልክትን ቅዳ\' የሚለው ተግባር በርቶ ከሆነ ሊንኩ የጊዜ ምልክት ይኖረዋል</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">እያዩት ያለውን ቪዲዮ በDiscord ተጠቃሚ ፕሮፋይል ሁኔታዎ ላይ ያሳያል</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence የሚጫወተውን ቪዲዮ በDiscord ፕሮፋይልዎ ላይ ያሳያል
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">የቅንብሮች ቁልፍን ደብቅ</string>
   <string name="morphe_player_control_buttons_background_opacity_title">የቁጥጥር ቁልፎች የጀርባ ግልጽነት</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">ከተጫዋች መቆጣጠሪያ ቁልፎች እና ከጊዜ ባር በስተጀርባ ያለውን የጀርባ ቀለም ግልጽነት ያስተካክሉ (0 የማይታይ ነው፣ 100 ሙሉ ነው)</string>
+  <string name="morphe_player_top_buttons_background_title">የላይኛው አዝራሮች ዳራ</string>
+  <string name="morphe_player_top_buttons_background_summary">በተጫዋቹ የላይኛው ክፍል ላይ ያሉትን የአካ controllo አዝራሮች ዳራ ያሳያል፣ በዚህም ብሩህ በሆነ ቪዲዮ ላይ በግልጽ እንዲታዩ ያደርጋቸዋል</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">የ verre ተጫዋች መቆጣጠሪያዎች ዳራ</string>
+  <string name="morphe_glass_player_control_buttons_summary">የተጫዋች መቆጣጠሪያ ቁልፎችን ዳራ፣ የቪዲዮ ጊዜን እና የሙሉ ስክሪን ፈጣን እርምጃዎችን እንደ በረዶ ብርጭቆ አድርጎ ይስላል። Android 12 ወይም ከዚያ በላይ ያስፈልጋል</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">የ verre ተጫዋች መቆጣጠሪያዎች ቀለም</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">ቀለም የሌለው</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">ሰማያዊ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">አረንጓዴ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">ሐምራዊ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">ሮዝ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">ብርቱካናማ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">ሲያን</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">ብጁ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">አምቢየንት (የቪዲዮው ቀለሞች)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">የብርጭቆው የልេង መቆጣጠሪያዎች ቀለም</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">የልេង መቆጣጠሪያዎቹ የብርጭቆ ብጁ ቀለም</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">የብርጭቆው የልេង መቆጣጠሪያዎች የቀለም ጥንካሬ</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">የተጫዋች ቁጥጥሮች መስታወት ቀለም ምን ያህል ጠንካራ እንደሚሆን</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">ራስ-ሰር የግርጌ ጽሁፎች</string>
   <string name="morphe_auto_captions_style_entry_default">ነባሪ</string>
@@ -1941,6 +1963,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">ስክሪኑን አጽዳ</string>
   <string name="morphe_shorts_download_action_button_title">የማውረጃ ቁልፍን አሳይ</string>
+  <string name="morphe_shorts_view_count_title">የዕይታ ብዛትን አሳይ</string>
+  <string name="morphe_shorts_view_count_summary">የ Short እይታ ብዛት ከላይ የላይክ ቁልፍ ላይ ይታያል</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts በራሱ እንዲጫወት አድርግ</string>
   <string name="morphe_shorts_autoplay_summary">አሁኑን ከመደጋገም ይልቅ በራሱ ወደሚቀጥለው Short ይሸጋገራል</string>

@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Membalikkan tindakan ketik serta ketik dan tahan bagi butang \'Salin pautan video\'</string>
   <string name="morphe_share_copy_link_button_success">Pautan disalin ke papan keratan</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Pautan dengan cap masa disalin ke papan keratan</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Salin pautan</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Tunjukkan Salin pautan dalam menu Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Menambah item Salin pautan ke menu pemain Shorts. Pautan mempunyai penanda masa jika \'Salin penanda masa secara lalai\' dihidupkan</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Menunjukkan video yang anda tonton pada status profil pengguna Discord anda</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence menunjukkan video yang dimainkan pada profil Discord anda
@@ -725,6 +728,25 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui Navigasi â†’ Bar alat â†
   <string name="morphe_hide_settings_button_title">Sorokkan butang Tetapan</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Kelegapan latar belakang butang kawalan</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Laraskan kelegapan latar belakang di belakang butang kawalan pemain dan bar masa (0 tidak kelihatan, 100 legap)</string>
+  <string name="morphe_player_top_buttons_background_title">Latar belakang butang atas</string>
+  <string name="morphe_player_top_buttons_background_summary">Menunjukkan latar belakang butang kawalan di belakang butang pada bahagian atas pemain juga, supaya ia kekal mudah dibaca pada video yang terang</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Latar belakang kawalan pemain kaca</string>
+  <string name="morphe_glass_player_control_buttons_summary">Melukis latar belakang butang kawalan pemain, masa video dan tindakan pantas skrin penuh sebagai kaca fros. Memerlukan Android 12 atau versi kemudian</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Tint kawalan pemain kaca</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Tiada tint</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Biru</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Hijau</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Ungu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Merah Jambu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oren</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Sian</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Tersuai</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambien (warna video)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Warna tint kawalan pemain kaca</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Warna tersuai kaca kawalan pemain</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Keamatan tint kawalan pemain kaca</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Tahap kepekatan warna kaca bagi kawalan pemain</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Sari kata automatik</string>
   <string name="morphe_auto_captions_style_entry_default">Lalai</string>
@@ -1941,6 +1963,8 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Kosongkan Skrin</string>
   <string name="morphe_shorts_download_action_button_title">Tunjukkan butang Muat turun</string>
+  <string name="morphe_shorts_view_count_title">Tunjukkan jumlah tontonan</string>
+  <string name="morphe_shorts_view_count_summary">Jumlah tontonan Short dipaparkan di atas butang suka</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Main automatik Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Berpindah ke Short seterusnya secara automatik dan bukannya mengulang Short semasa</string>

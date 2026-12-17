@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">\'कॉपी व्हिडिओ लिंक\' बटणाच्या टॅप आणि टॅप-अँड-होल्ड क्रिया उलटवते</string>
   <string name="morphe_share_copy_link_button_success">लिंक क्लिपबोर्डवर कॉपी केली</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">टाइमस्टॅम्पसह लिंक क्लिपबोर्डवर कॉपी केली</string>
+  <string name="morphe_shorts_copy_link_flyout_title">लिंक कॉपी करा</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts मेनूमध्ये \'लिंक कॉपी करा\' दाखवा</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts प्लेयरच्या मेनूमध्ये \'लिंक कॉपी करा\' हा पर्याय जोडते. जर \'बाय डिफॉल्ट टाइमस्टॅम्प कॉपी करा\' चालू असेल, तर लिंकमध्ये टाइमस्टॅम्प असतो</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">तुम्ही पाहत असलेला व्हिडिओ तुमच्या Discord युझर प्रोफाइल स्टेटसवर दाखवतो</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence तुमच्या Discord प्रोफाइलवर सुरू असलेला व्हिडिओ दाखवतो
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">सेटिंग्ज बटण लपवा</string>
   <string name="morphe_player_control_buttons_background_opacity_title">कंट्रोल बटणांच्या बॅकग्राउंडची ओपॅसिटी</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">प्लेअर कंट्रोल बटणे आणि टाइम बारच्या मागचा बॅकग्राउंड ओपॅसिटी समायोजित करा (0 म्हणजे अदृश्य, 100 म्हणजे घन)</string>
+  <string name="morphe_player_top_buttons_background_title">वरच्या बटणांचा बॅकग्राउंड</string>
+  <string name="morphe_player_top_buttons_background_summary">प्लेयरच्या वरच्या भागातील कंट्रोल बटणांच्या मागे बॅकग्राउंड दाखवते, जेणेकरून ते तेजस्वी व्हिडिओवर देखील स्पष्ट दिसतील</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">ग्लास प्लेअर कंट्रोल्स बॅकग्राउंड</string>
+  <string name="morphe_glass_player_control_buttons_summary">प्लेअर कंट्रोल बटणे, व्हिडिओची वेळ आणि फुलस्क्रीन क्विक ॲक्शन्सची पार्श्वभूमी फ्रॉस्टेड ग्लासप्रमाणे काढते. यासाठी अँड्रॉइड १२ किंवा त्यानंतरची आवृत्ती आवश्यक आहे</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">ग्लास प्लेअर कंट्रोल्स टिंट</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">टिंट नाही</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">निळा</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">हिरवा</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">जांभळा</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">गुलाबी</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">नारंगी</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">सायान</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">सानुकूल</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">अँबियंट (व्हिडिओचे रंग)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">ग्लास प्लेयर कंट्रोल बटणांचा टिंट रंग</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">प्लेयर कंट्रोलच्या ग्लासचा सानुकूल रंग</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">ग्लास प्लेयर कंट्रोल्स टिंट इंटेन्सिटी</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">प्लेयर कंट्रोल्सच्या ग्लासचा रंग किती गडद असावा</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">स्वयंचलित कॅप्शन्स</string>
   <string name="morphe_auto_captions_style_entry_default">डिफॉल्ट</string>
@@ -1941,6 +1963,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">स्क्रीन क्लियर करा</string>
   <string name="morphe_shorts_download_action_button_title">डाउनलोड बटण दाखवा</string>
+  <string name="morphe_shorts_view_count_title">व्ह्यू काउंट दाखवा</string>
+  <string name="morphe_shorts_view_count_summary">Short चा व्ह्यू काउंट लाईक बटणच्या वर दाखवला जातो</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts ऑटोप्ले करा</string>
   <string name="morphe_shorts_autoplay_summary">वर्तमान शॉर्ट (Short) पुन्हा न बजावता पुढील शॉर्ट (Short) वर स्वयंचलितपणे जाते</string>

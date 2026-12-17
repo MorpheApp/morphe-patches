@@ -643,6 +643,8 @@ Cơ sở dữ liệu được cấp phép theo Giấy phép Cơ sở Dữ liệu
   <string name="morphe_music_glass_action_buttons_summary">Hiển thị các nút hành động của trình phát, chẳng hạn như thích và chia sẻ, với phong cách kính để chúng luôn dễ đọc trên ảnh bìa động</string>
   <string name="morphe_music_fullscreen_animated_player_title">Trình phát toàn màn hình</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Hiển thị tất cả tác phẩm nghệ thuật động làm nền trình phát, và ẩn các điều khiển trình phát sau 5 giây hoặc khi chạm vào tác phẩm nghệ thuật</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Loại trừ ảnh bìa Apple Music khỏi trình phát toàn màn hình</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Hiển thị ảnh bìa Apple Music hình vuông trên ảnh bìa trình phát, hoặc theo phong cách trình phát Apple Music, thay vì làm nền trình phát nơi mà hầu hết ảnh bị cắt mất</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Ẩn thanh trạng thái trong trình phát toàn màn hình</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Ẩn thanh trạng thái khi các điều khiển trình phát bị ẩn</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Hiển thị video Canvas lặp lại làm nền cho trình phát. Sử dụng mã thông báo Spotify của bạn, tương tự như lời bài hát Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ảnh bìa Apple Music&lt;/b&gt;&lt;br&gt;Hiển thị ảnh bìa album động đè lên ảnh bìa của trình phát.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video ngắn Yandex Music&lt;/b&gt;&lt;br&gt;Hiển thị đoạn video lặp lại làm nền cho trình phát. Không cần tài khoản, nhưng Yandex Music không khả dụng ở tất cả các quốc gia.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ảnh bìa ưu tiên&lt;/b&gt;&lt;br&gt;Nếu có nhiều hơn một tùy chọn được bật, ảnh bìa ưu tiên sẽ được sử dụng khi bài hát có ảnh bìa đó. Ảnh bìa động sẽ không hiển thị khi trình phát đang phát video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Trình phát toàn màn hình&lt;/b&gt;&lt;br&gt;Hiển thị ảnh bìa động từ tất cả các nguồn làm nền cho trình phát. Các điều khiển trình phát sẽ ẩn sau 5 giây hoặc khi nhấn vào ảnh bìa, và một thanh sẽ hiển thị tên bài hát, lời bài hát trực tiếp và tiến trình. Nhấn để hiển thị lại các điều khiển, hoặc nhấn vào lời bài hát để mở chúng.&lt;br&gt;&lt;br&gt;&lt;b&gt;Nút hành động dạng kính&lt;/b&gt;&lt;br&gt;Vẽ các nút hành động của trình phát, chẳng hạn như thích và chia sẻ, dưới dạng các viên thuốc bằng kính. Hoạt động có hoặc không có ảnh bìa động.&lt;br&gt;&lt;br&gt;&lt;b&gt;Miễn trừ trách nhiệm&lt;/b&gt;&lt;br&gt;Spotify Canvas sử dụng API Spotify không chính thức với tài khoản Spotify của bạn. Hãy thận trọng khi sử dụng.</string>
@@ -1245,6 +1247,14 @@ Bật hiệu ứng chuyển bài sẽ thay đổi các cài đặt này cho bạ
   <string name="morphe_music_open_music_links_playlist_loaded">Đã tải danh sách phát: tìm thấy %1$s trên %2$s bài hát</string>
   <string name="morphe_music_open_music_links_not_found">Không tìm thấy trên YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Không tìm thấy liên kết Spotify, Apple Music, Deezer hoặc TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Trình phát ngoài</string>
+  <string name="morphe_music_share_music_service_link_title">Sao chép liên kết của</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Đã sao chép liên kết %s</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Không tìm thấy liên kết %s cho bài hát này</string>
   <string name="morphe_music_background_audio_video_search_title">Tìm kiếm trong nền</string>
   <string name="morphe_music_background_audio_video_search_summary">Tìm kiếm phiên bản khác của mỗi bản nhạc trong khi đang phát để chuyển đổi nhanh hơn và một dấu chấm trên nút chuyển cho biết đã tìm thấy video âm nhạc. Sử dụng nhiều dữ liệu và pin hơn</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Chỉ tìm kiếm qua Wi-Fi</string>

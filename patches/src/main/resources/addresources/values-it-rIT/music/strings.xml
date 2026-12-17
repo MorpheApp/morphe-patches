@@ -643,6 +643,8 @@ Il database è rilasciato sotto la licenza ODC Open Database License (ODbL). Le 
   <string name="morphe_music_glass_action_buttons_summary">Mostra i pulsanti azione del player, come \"mi piace\" e condividi, con uno stile a vetro, così rimangono leggibili sopra le copertine animate</string>
   <string name="morphe_music_fullscreen_animated_player_title">Player a schermo intero</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Mostra tutte le copertine animate come sfondo del player e nasconde i controlli del player dopo 5 secondi o quando si tocca la copertina</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Escludi l\'artwork di Apple Music dal player a schermo intero</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Mostra l\'artwork quadrato di Apple Music sopra l\'artwork del player, o nello stile del player di Apple Music, invece che come sfondo del player dove gran parte di esso verrebbe tagliata</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Nascondi barra di stato nel player a schermo intero</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Nasconde la barra di stato mentre i controlli del player sono nascosti</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Mostra il video Canvas in loop come sfondo del lettore. Utilizza il tuo token Spotify, lo stesso dei testi di Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Copertina di Apple Music&lt;/b&gt;&lt;br&gt;Mostra la copertina animata dell\'album sopra la copertina del lettore.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video shot di Yandex Music&lt;/b&gt;&lt;br&gt;Mostra il video shot in loop come sfondo del lettore. Non è necessario un account, ma Yandex Music non è disponibile in tutti i paesi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Copertina preferita&lt;/b&gt;&lt;br&gt;Se ne è abilitata più di una, viene utilizzata la copertina preferita quando la canzone ne dispone. La copertina animata non viene mostrata mentre il lettore riproduce un video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lettore a schermo intero&lt;/b&gt;&lt;br&gt;Mostra la copertina animata di tutte le sorgenti come sfondo del lettore. I controlli del lettore vengono nascosti dopo 5 secondi, oppure quando si tocca la copertina, e una barra mostra la canzone, i testi in tempo reale e i progressi. Tocca per mostrare nuovamente i controlli, oppure tocca i testi per aprirli.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pulsanti azione in vetro&lt;/b&gt;&lt;br&gt;Disegna i pulsanti di azione del lettore, come Mi piace e condividi, come capsule di vetro. Funziona con o senza copertina animata.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas utilizza un\'API di Spotify non ufficiale con il tuo account Spotify. Usalo con cautela</string>
@@ -1240,6 +1242,14 @@ L'attivazione della dissolvenza incrociata modificherà queste impostazioni per 
   <string name="morphe_music_open_music_links_playlist_loaded">Playlist caricata: %1$s su %2$s brani trovati</string>
   <string name="morphe_music_open_music_links_not_found">Non trovato su YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nessun link di Spotify, Apple Music, Deezer o TIDAL trovato</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Player esterno</string>
+  <string name="morphe_music_share_music_service_link_title">Copia il link di</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Link %s copiato</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Nessun link %s trovato per questo brano</string>
   <string name="morphe_music_background_audio_video_search_title">Cerca in background</string>
   <string name="morphe_music_background_audio_video_search_summary">Cerca l\'altra versione di ogni brano durante la riproduzione, in modo che il passaggio sia più rapido e un punto sull\'interruttore indichi che è stato trovato un video musicale. Consuma più dati e batteria</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Cerca solo su Wi-Fi</string>

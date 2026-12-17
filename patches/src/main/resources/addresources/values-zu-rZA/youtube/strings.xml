@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Kushintsha izenzo zokuthinta nokuthinta-ubambe zenkinobho ye-\'Copy video link\'</string>
   <string name="morphe_share_copy_link_button_success">I-link ikopishwe ku-clipboard</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">I-link enesikhathi ikopishwe ku-clipboard</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopisha i-link</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Khombisa ukukopisha isixhumanisi kumenyu ye-Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Yenge item yokukopisha isixhumanisi kumenyu ye-player ye-Shorts. Isixhumanisi siba nesikhathi sokuphela uma \'Kopisha isikhathi ngokuzenzakalela\' ivuliwe</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Ikhombisa ividiyo obukela yona esimweni sephrofayili yakho yomsebenzisi weDiscord</string>
   <string name="morphe_discord_rpc_about_summary">"I-Discord Rich Presence ikhombisa ividiyo edlalayo kuphrofayili yakho yeDiscord
@@ -725,6 +728,25 @@ Ukuze ufike ku-Settings, vula inkinobho ye-Settings nge-Navigation â†’ Toolbar â
   <string name="morphe_hide_settings_button_title">Fihla inkinobho ye-Settings</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Ukucaca kwengemuva kwezinkinobho zokulawula</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Lungisa ukucaca kwengemuva ngemuva kwezinkinobho zokulawula umdlali nebha yesikhathi (0 akubonakali, 100 lugcwele)</string>
+  <string name="morphe_player_top_buttons_background_title">Isizinda sezinkinobho zesezingeni</string>
+  <string name="morphe_player_top_buttons_background_summary">Ikhombisa isizinda sezinkinobho zokulawula ngemuva kwezinobho zesezingeni lomdlali nayo, ukuze zihlale zifundeka phezu kwevidiyo ekhanyayo</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Isizindalo sezilawuli zomdlali we-Glass</string>
+  <string name="morphe_glass_player_control_buttons_summary">Idweba isizindalo sezinkinobho zokulawula umdlali, isikhathi sevidiyo kanye nezenzo ezisheshayo zesikrinini esigcwele njenge-glass efrostiwe. Kudingeka i-Android 12 noma ephambilini</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Umbala wezilawuli zomdlali we-Glass</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Alukho ukushintsha kombala</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Oluluhlaza</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Okuhlaza</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Okunansi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Okupink</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Okuluhlaza okunene</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Okuluhlaza okukhanyayo</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Okukhethiwe</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Imibala yendawo (imibala yevidiyo)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Umbala we-tint wezikontrola ze-glass player</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Umbala okhethiwe we-glass yezikontrola ze-player</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Ukuqina kombala wezinqubo zokudlala zengilazi</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Ukuthi umbala wengilazi yezinqubo zokudlala uqinile kangakanani</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Izincazelo ezizenzayo</string>
   <string name="morphe_auto_captions_style_entry_default">Okujwayelekile</string>
@@ -1941,6 +1963,8 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Sula Isikrini</string>
   <string name="morphe_shorts_download_action_button_title">Khombisa inkinobho yokulanda</string>
+  <string name="morphe_shorts_view_count_title">Khombisa isibalo sokubukwa</string>
+  <string name="morphe_shorts_view_count_summary">Isibalo sokubukwa kwe-Short sibonakala ngaphezu kwenkinobho yokuthanda</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Dlala Shorts ngokuzenzakalelayo</string>
   <string name="morphe_shorts_autoplay_summary">Iya ku-Short elilandelayo ngokuzenzakalelayo esikhundleni sokuphinda lelo lamanje</string>

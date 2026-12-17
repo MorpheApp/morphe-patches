@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Kääntää \'Kopioi videolinkki\'-painikkeen napautus- ja pitkäpainallustoiminnot</string>
   <string name="morphe_share_copy_link_button_success">Linkki kopioitu leikepöydälle</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Linkki aikaleimalla kopioitu leikepöydälle</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopioi linkki</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Näytä Kopioi linkki Shorts-valikossa</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Lisää Kopioi linkki -kohta Shorts-soittimen valikkoon. Linkki sisältää aikaleiman, jos asetus \"Kopioi aikaleima oletuksena\" on päällä</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Näyttää Discord-profiilisi tilassa videon, jota katsot</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence näyttää toistettavan videon Discord-profiilissasi
@@ -725,6 +728,25 @@ Päästäksesi asetuksiin, ota Asetukset-painike käyttöön kohdassa Navigointi
   <string name="morphe_hide_settings_button_title">Piilota Asetukset-painike</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Säätöpainikkeiden taustan läpinäkyvyys</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Säädä soittimen ohjauspainikkeiden ja aikapalkin takana olevan taustan peittävyyttä (0 on näkymätön, 100 on peittävä)</string>
+  <string name="morphe_player_top_buttons_background_title">Yläpainikkeiden tausta</string>
+  <string name="morphe_player_top_buttons_background_summary">Näyttää myös soittimen yläreunassa olevien ohjauspainikkeiden taustan, jotta ne pysyvät luettavina kirkkaan videon päällä</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Lasimainen tausta soittimen ohjaimille</string>
+  <string name="morphe_glass_player_control_buttons_summary">Piirtää soittimen ohjauspainikkeiden, videon keston ja koko näytön pikaohjaimien taustan huurretun lasin näköisenä. Vaatii Androidin version 12 tai uudemman</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Lasimaisten soittimen ohjainten sävy</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Ei sävyä</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Sininen</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Vihreä</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Purppura</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Vaaleanpunainen</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oranssi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Syaani</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Mukautettu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ympäristö (videon värit)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Lasisoittimen ohjauspainikkeiden sävyväri</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Soittimen ohjausten lasin mukautettu väri</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Lasisten soitinohjausten sävyn voimakkuus</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Kuinka voimakas soittimen ohjausten lasin väri on</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automaattiset tekstitykset</string>
   <string name="morphe_auto_captions_style_entry_default">Oletus</string>
@@ -1941,6 +1963,8 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Tyhjennä näyttö</string>
   <string name="morphe_shorts_download_action_button_title">Näytä Lataa-painike</string>
+  <string name="morphe_shorts_view_count_title">Näytä katselukerrat</string>
+  <string name="morphe_shorts_view_count_summary">Shortin näyttökertojen määrä näkyy tykkäyspainikkeen yläpuolella</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Toista Shortsit automaattisesti</string>
   <string name="morphe_shorts_autoplay_summary">Siirtyy automaattisesti seuraavaan Shortsiin sen sijaan, että toistaisi nykyistä Shortsia</string>

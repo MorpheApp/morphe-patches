@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">عملیات ضربه‌زدن و لمس طولانی دکمهٔ «کپی پیوند ویدئو» را معکوس می‌کند</string>
   <string name="morphe_share_copy_link_button_success">پیوند در کلیپ‌بورد کپی شد</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">پیوند همراه با زمان‌نما در کلیپ‌بورد کپی شد</string>
+  <string name="morphe_shorts_copy_link_flyout_title">کپی لینک</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">نمایش کپی لینک در منوی Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">یک مورد کپی لینک به منوی پخش‌کننده Shorts اضافه می‌کند. اگر گزینه \"کپی برچسب زمانی به صورت پیش‌فرض\" فعال باشد، لینک دارای برچسب زمانی خواهد بود</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">ویدیویی را که تماشا می‌کنید در وضعیت پروفایل کاربری دیسکورد شما نمایش می‌دهد</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence ویدیوی در حال پخش را در پروفایل دیسکورد شما نمایش می‌دهد
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">پنهان‌کردن دکمهٔ تنظیمات</string>
   <string name="morphe_player_control_buttons_background_opacity_title">شفافیت پس‌زمینهٔ دکمه‌های کنترل</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">شفافیت پس‌زمینهٔ پشت دکمه‌های کنترل پخش‌کننده و نوار زمان را تنظیم کنید (۰ نامرئی و ۱۰۰ یک‌دست است)</string>
+  <string name="morphe_player_top_buttons_background_title">پس‌زمینه دکمه‌های بالا</string>
+  <string name="morphe_player_top_buttons_background_summary">پس‌زمینه دکمه‌های کنترل را در پشت دکمه‌های بالای پخش‌کننده نیز نمایش می‌دهد تا در ویدیوهای روشن، خوانایی آن‌ها حفظ شود</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">پس‌زمینه شیشه‌ای کنترل‌های پخش‌کننده</string>
+  <string name="morphe_glass_player_control_buttons_summary">پس‌زمینه دکمه‌های کنترل پخش‌کننده، زمان ویدیو و اقدامات سریع تمام‌صفحه را به صورت شیشه مات نمایش می‌دهد. نیازمند اندروید ۱۲ یا بالاتر است</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">رنگ کنترل‌های شیشه‌ای پخش‌کننده</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">بدون رنگ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">آبی</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">سبز</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">بنفش</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">صورتی</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">نارنجی</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">فیروزه‌ای</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">سفارشی</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">محیطی (رنگ‌های ویدیو)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">رنگ تینت کنترل‌های شیشه‌ای پلیر</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">رنگ سفارشی شیشه کنترل‌های پلیر</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">شدت تینت کنترل‌های شیشه‌ای پلیر</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">میزان شدت رنگ شیشه کنترل‌های بازیکن</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">زیرنویس‌های خودکار</string>
   <string name="morphe_auto_captions_style_entry_default">پیش‌فرض</string>
@@ -1940,6 +1962,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">پاک‌سازی صفحه</string>
   <string name="morphe_shorts_download_action_button_title">نمایش دکمهٔ دانلود</string>
+  <string name="morphe_shorts_view_count_title">نمایش تعداد بازدید</string>
+  <string name="morphe_shorts_view_count_summary">تعداد بازدید Short در بالای دکمه لایک نمایش داده می‌شود</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">پخش خودکار Shorts</string>
   <string name="morphe_shorts_autoplay_summary">به‌جای تکرار مورد فعلی، به‌صورت خودکار به Short بعدی می‌رود</string>

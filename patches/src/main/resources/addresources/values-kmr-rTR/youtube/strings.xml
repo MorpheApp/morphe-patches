@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Tevgerên bitikîne û bitikîne-û-bigire yên bişkoja \'Copy video link\' berevajî dike</string>
   <string name="morphe_share_copy_link_button_success">Lînkê hat kopîkirin ser klîpbordê</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Lînkê bi demê hat kopîkirin ser klîpbordê</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopîkirina lênkêrê</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Lînkê kopîbike di menuya Shorts de nîşan bide</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Bendeleka \"Lînkê kopîbike\" li menuya lêyerdana Shorts zêde dike. Ger \'Bi default timestamp kopîbike\' vekirî be, lînk timestampekê hildigire</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Vîdyoya ku hûn temaşe dikin di statusa profîla bikarhêner a Discordê de nîşan dide</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence vîdyoya lêdanê li ser profîla we ya Discord nîşan dide
@@ -725,6 +728,25 @@ Ji bo gihîştina Mîhengên, bi rêya Navîgasyon → Toolbar → Buttona Mîhe
   <string name="morphe_hide_settings_button_title">Bişkoja Settings veşêre</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Şeffafiya paşxana bişkojên kontrolê</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Şeffafiya paşxana li pişt bişkojên kontrolên lîstikvanê û barê demê saz bike (0 nedîyar e, 100 tije ye)</string>
+  <string name="morphe_player_top_buttons_background_title">Paşperê bişkokên jor</string>
+  <string name="morphe_player_top_buttons_background_summary">Paşpera bişkokên kontrolê li pişt bişkokên jor ên dravê nîşan dide, da ku li ser vîdyoyek ronî bi hêsanî bêne xwendin</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Paşxana kontrolên lîstikvanê yên camê</string>
+  <string name="morphe_glass_player_control_buttons_summary">Paşxana bişkokên kontrola lîstikvanê, wextê vîdyoyê ûleleya xebatên xira li ser ekrana tam wek camê ya şilî dikişîne. Android 12 an nûกว่า pêwîst e</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Rengê kontrolên lîstikvanê yên camê</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Bê reng</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Şîn</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Kesk</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Mor</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Pembe</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Porteqalî</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Siyan</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Xwerêz</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (rengên vîdyoyê)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Renga tîna kontrolên player a şûşeyî</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Renga xisusa şûşeya kontrolên player</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Stîra tîna kontrolên player a şûşeyî</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Rengê şûşeyê ya kontrolên lîstkerî çi qas xurt be</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Kaptiyonên otomatîk</string>
   <string name="morphe_auto_captions_style_entry_default">Bixweber</string>
@@ -1941,6 +1963,8 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Ekranê Paqij Bike</string>
   <string name="morphe_shorts_download_action_button_title">Bişkoja Download nîşan bide</string>
+  <string name="morphe_shorts_view_count_title">Hejmara dîtinan nîşan bide</string>
+  <string name="morphe_shorts_view_count_summary">Hejmara dîtina Short li ser buttona qebûlkirinê tê nîşandan</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Şortan bixweber bilîze</string>
   <string name="morphe_shorts_autoplay_summary">Dema Shorts xelas dibe bi xweber yê din dilîze, li şûna dubarekirina ya niha</string>

@@ -643,6 +643,8 @@ O banco de dados é licenciado sob a Licença de Banco de Dados Aberto ODC (ODbL
   <string name="morphe_music_glass_action_buttons_summary">Mostra os botões de ação do player, como curtir e compartilhar, com um estilo de vidro, para que permaneçam legíveis sobre a arte animada</string>
   <string name="morphe_music_fullscreen_animated_player_title">Player em tela cheia</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Exibe todas as artes animadas como fundo do player e oculta os controles do player após 5 segundos ou quando a arte for tocada</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Excluir arte do Apple Music do player em tela cheia</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Exibe a arte quadrada do Apple Music sobre a arte do player, ou no estilo do player do Apple Music, em vez de como plano de fundo do player onde a maior parte é cortada</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Ocultar barra de status no player em tela cheia</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Oculta a barra de status enquanto os controles do player estiverem ocultos</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt; Spotify Canvas&lt;/b&gt;&lt;br&gt;Mostra o vídeo Canvas em sequência como plano de fundo do player. Utiliza seu token do Spotify, o mesmo utilizado pelas letras do Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Capa do Apple Music&lt;/b&gt;&lt;br&gt;Mostra a capa do álbum animada sobre a capa do player.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music curtas de vídeo&lt;/b&gt;&lt;br&gt;Mostra um curta do video em sequência como plano de fundo do player. Não é necessária uma conta, mas o Yandex Music não está disponível em todos os países.&lt;br&gt;&lt;br&gt;&lt;b&gt;Capa Preferida&lt;/b&gt;&lt;br&gt;Se mais de uma está habilitada, a capa preferida é usada quando a música a contém. Capa animada não é moatrada enquanto o player mostra um vídeo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Player tela cheia&lt;/b&gt;&lt;br&gt;Mostra a capa animada de todas as fontes como plano de fundo do player. Os controles do player somem após 5 segundos, ou quando a capa é tocada, e a barra mostra a música, as letras em tempo real e o progresso. Toque para mostrar os controles novamente, ou toque as letras para abrí-las.&lt;br&gt;&lt;br&gt;&lt;b&gt; Botões de ação de vidro&lt;/b&gt;&lt;br&gt;Desenha os botões de ação do player, como cutir e compartilhar, como cápsulas de vidro. Funciona com ou sem a capa animada.&lt;br&gt;&lt;br&gt;&lt;b&gt;Observação&lt;/b&gt;&lt;br&gt;O Spotify Canvas usa uma API não oficial do Spotify com sua conta do Spotiy. Use com precaução</string>
@@ -1240,6 +1242,14 @@ Ativar o crossfade altera essas configurações para você. O aplicativo reinici
   <string name="morphe_music_open_music_links_playlist_loaded">Playlist carregada: %1$s de %2$s músicas encontradas</string>
   <string name="morphe_music_open_music_links_not_found">Não encontrado no YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nenhum link do Spotify, Apple Music, Deezer ou TIDAL encontrado</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Player externo</string>
+  <string name="morphe_music_share_music_service_link_title">Copiar o link de</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Link do %s copiado</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Nenhum link do %s encontrado para esta música</string>
   <string name="morphe_music_background_audio_video_search_title">Pesquisar em segundo plano</string>
   <string name="morphe_music_background_audio_video_search_summary">Procura a outra versão de cada faixa enquanto ela é reproduzida, para que a troca seja mais rápida e um ponto no interruptor indique que um vídeo musical foi encontrado. Consome mais dados e bateria</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Pesquisar apenas no Wi-Fi</string>

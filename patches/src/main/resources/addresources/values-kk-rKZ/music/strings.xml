@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">Плеердің «ұнатылды» және «бөлісу» сияқты әрекет батырмаларын шиша стилінде көрсетеді, сонда олар анимацияланған суреттердің үстінде оқыла береді</string>
   <string name="morphe_music_fullscreen_animated_player_title">Толық экранды плеер</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Барлық анимациялық суреттерді плеер фоны ретінде көрсетеді және плеер басқару элементтерін 5 секундтан кейін немесе суретті басқанда жасырады</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Толық экранды плеерден Apple Music мұқабаларын алып тастау</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Плеердің көбісі кесіп тасталатын фоны ретінде емес, плеер мұқабасының үстіне шаршы тәрізді Apple Music мұқабасын немесе Apple Music плеері стилінде көрсетеді</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Толық экранды плеерде мәзір жолағын жасыру</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Плеер басқару элементтері жасырылғанда мәзір жолағын жасырады</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Плеер фоны ретінде қайталанатын Canvas видеосын көрсетеді. Spotify мәтіндері сияқты, сіздің Spotify токеніңізді қолданады.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Плеердің artwork-ының үстінде анимацияланған альбом artwork-ын көрсетеді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Плеер фоны ретінде қайталанатын видео түсірілімді көрсетеді. Аккаунт қажет емес, бірақ Yandex Music барлық елдерде қолжетімді емес.&lt;br&gt;&lt;br&gt;&lt;b&gt;Басым artwork&lt;/b&gt;&lt;br&gt;Біреуден көп нұсқа қосылған болса, әнде ол болған жағдайда басым artwork қолданылады. Плеер видеоны көрсетіп тұрғанда анимацияланған artwork көрсетілмейді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Толық экранды плеер&lt;/b&gt;&lt;br&gt;Плеер фоны ретінде барлық дереккөздердің анимацияланған artwork-ын көрсетеді. Плеер басқару элементтері 5 секундтан кейін немесе artwork басылғанда жасырылады, ал жолақта ән, тікелей эфирдегі мәтіндер және прогресс көрсетіледі. Басқару элементтерін қайта көрсету үшін түртіңіз немесе мәтіндерді ашу үшін мәтіндерді түртіңіз.&lt;br&gt;&lt;br&gt;&lt;b&gt;Шыны әрекет түймелері&lt;/b&gt;&lt;br&gt;Плеердің «ұнатылған» және «бөлісу» сияқты әрекет түймелерін шыны капсулалары ретінде салады. Анимацияланған artwork-пен және онсыз жұмыс істейді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Жауапкершіліктен бас тарту&lt;/b&gt;&lt;br&gt;Spotify Canvas сіздің Spotify аккаунтыңызбен ресми емес Spotify API-ін қолданады. Оны абайлап қолданыңыз</string>
@@ -1245,6 +1247,14 @@ Crossfade-ті қосу бұл параметрлерді сіз үшін өзг
   <string name="morphe_music_open_music_links_playlist_loaded">Плейлист жүктелді: %2$s әннің %1$s табылды</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music-тен табылмады</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music, Deezer немесе TIDAL сілтемесі табылмады</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Сыртқы плеер</string>
+  <string name="morphe_music_share_music_service_link_title">Сілтемесін көшіру</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s сілтемесі көшірілді</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Бұл ән үшін %s сілтемесі табылмады</string>
   <string name="morphe_music_background_audio_video_search_title">Фондада іздеу</string>
   <string name="morphe_music_background_audio_video_search_summary">Трек ойнатылып тұрғанда оның басқа нұсқасын іздейді, сондықтан ауыстыру жылдамырақ болады және ауыстырып-қосқыштағы нүкте музыкалық бейнеролик табылғанын көрсетеді. Көбірек деректер мен батарея қуатын жұмсайды</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Тек Wi-Fi желісінде іздеу</string>

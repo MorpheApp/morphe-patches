@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">Показва бутоните за действие на плейъра, като например „харесване“ и „споделяне“, в стъклен стил, за да останат четими върху анимираното изображение</string>
   <string name="morphe_music_fullscreen_animated_player_title">Плеър на цял екран</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Показва всички анимирани обложки като фон на плеъра и скрива контролите на плеъра след 5 секунди или при докосване на обложката</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Изключване на обложките на Apple Music от пълния екран на плейъра</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Показва квадратните обложки на Apple Music върху обложката на плейъра или в стила на плейъра на Apple Music, вместо като фон на плейъра, където по-голямата част от тях се отрязва</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Скриване на лентата със статус в плеъра на цял екран</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Скрива лентата със статус, докато контролите на плеъра са скрити</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Показва зацикленото видео Canvas като фон на плейъра. Използва вашия Spotify токен, същият като за текстовете на Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork на Apple Music&lt;/b&gt;&lt;br&gt;Показва анимираното обложка на албума върху обложката на плейъра.&lt;br&gt;&lt;br&gt;&lt;b&gt;Видео кадри на Yandex Music&lt;/b&gt;&lt;br&gt;Показва зациклен видео кадър като фон на плейъра. Не е необходим акаунт, но Yandex Music не е налична във всички страни.&lt;br&gt;&lt;br&gt;&lt;b&gt;Предпочитана обложка&lt;/b&gt;&lt;br&gt;Ако са активирани повече от една, се използва предпочитаната обложка, когато песента разполага с такава. Анимираната обложка не се показва, докато плейърът възпроизвежда видео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Пълноекранен плейър&lt;/b&gt;&lt;br&gt;Показва анимираната обложка от всички източници като фон на плейъра. Контролите на плейъра се скриват след 5 секунди или при докосване на обложката, а лента показва песента, текстовете на живо и прогреса. Докоснете, за да покажете контролите отново, или докоснете текстовете, за да ги отворите.&lt;br&gt;&lt;br&gt;&lt;b&gt;Стъклени бутони за действие&lt;/b&gt;&lt;br&gt;Изчертава бутоните за действие на плейъра, като например „харесване“ и „споделяне“, като стъклени капсули. Работи с или без анимирана обложка.&lt;br&gt;&lt;br&gt;&lt;b&gt;Отказ от отговорност&lt;/b&gt;&lt;br&gt;Spotify Canvas използва неофициален Spotify API с вашия Spotify акаунт. Използвайте го с внимание</string>
@@ -1245,6 +1247,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">Плейлистът е зареден: намерени %1$s от %2$s песни</string>
   <string name="morphe_music_open_music_links_not_found">Не е намерено в YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Не е намерена връзка към Spotify, Apple Music, Deezer или TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Външен плейър</string>
+  <string name="morphe_music_share_music_service_link_title">Копиране на връзката към</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Връзката към %s беше копирана</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Не е намерена връзка към %s за тази песен</string>
   <string name="morphe_music_background_audio_video_search_title">Търсене във фонов режим</string>
   <string name="morphe_music_background_audio_video_search_summary">Търси другата версия на всяка песен, докато тя се възпроизвежда, така че превключването да е по-бързо, а точката на превключвателя показва, че е намерено музикално видео. Използва повече данни и батерия</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Търсене само през Wi-Fi</string>

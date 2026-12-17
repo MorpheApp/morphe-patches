@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">«Видео шилтемесин көчүрүү» баскычынын басуу жана басып туруу аракеттерин тескери кылат</string>
   <string name="morphe_share_copy_link_button_success">Шилтеме буферге көчүрүлдү</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Убакыт белгиси бар шилтеме буферге көчүрүлдү</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Шилтемени көчүрүү</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts менюсүнөн «Шилтемени көчүрүү» баскычын көрсөтүү</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts плееринин менюсуна «Шилтемени көчүрүү» пунктун кошот. Эгерде «Убакыт белгисин автоматтык түрдө көчүрүү» күйгүзүлгөн болсо, шилтеме убакыт белгиси менен кошо көчүрүлөт</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Сиз көрүп жаткан видеону Discord колдонуучу профилиңиздин статусунда көрсөтөт</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence ойноп жаткан видеону сиздин Discord профилиңизде көрсөтөт
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">Оңдоолор баскычын жашыруу</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Башкаруу баскычтарынын фонунун тунуктугу</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Плеердин башкаруу баскычтары жана убакыт панелинин артындагы фондун тунуктугун жөнгө салыңыз (0 - көрүнбөйт, 100 - толук түстө)</string>
+  <string name="morphe_player_top_buttons_background_title">Жогорку баскычтардын фону</string>
+  <string name="morphe_player_top_buttons_background_summary">Плеердин жогору жагындагы башкаруу баскычтарынын артына фонду көрсөтөт, ошентип алар жарык видеодо да окулат болот</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Плеердин башкаруу кнопкаларынын айнек фону</string>
+  <string name="morphe_glass_player_control_buttons_summary">Плеердин башкаруу кнопкаларынын фонун, видео убактысын жана толук экрандагы тез аракеттерди матирленген айнек катары сүрөткө салат. Android 12 же андан кийинки версиялары талап кылынат</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Плеердин башкаруу кнопкаларынын айнек түсү</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Түсү жок</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Көк</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Жашыл</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Күлгүл</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Кызгылт</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Кызгылт сары</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Голубой</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Ыңгайлаштырылган</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Айлана (видеонун түстөрү)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Плеердин айнек башкаруу кнопкаларынын түсү</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Плеердин башкаруу айнегинин жеке түсү</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Плеердин айнек башкаруу кнопкаларынын түсүнүн интенсивдүүлүгү</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Ойночунун башкаруу кнопкаларынын айнегинин түсүнүн канчалык күчтүү болору</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Автоматтык субтитрлер</string>
   <string name="morphe_auto_captions_style_entry_default">Стандарттуу</string>
@@ -1937,6 +1959,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Экранды тазалоо</string>
   <string name="morphe_shorts_download_action_button_title">Жүктөө баскычын көрсөтүү</string>
+  <string name="morphe_shorts_view_count_title">Көрүүлгөн жолунун санын көрсөтүү</string>
+  <string name="morphe_shorts_view_count_summary">Short видеосунун көрүүлүү саны «Жактырам» баскычынын үстүндө көрсөтүлгөн</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts автоплей</string>
   <string name="morphe_shorts_autoplay_summary">Учурдагы видеону кайталоонун ордуна автоматтык түрдө кийинки Short видеосуна өтөт</string>

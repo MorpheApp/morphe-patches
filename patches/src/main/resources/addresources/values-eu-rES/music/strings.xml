@@ -643,6 +643,8 @@ Datu-basea ODC Open Database License (ODbL) lizentziapean dago. xoundbyte-ren So
   <string name="morphe_music_glass_action_buttons_summary">Atzalariaren ekintza-botoiak erakusten ditu, gustuko eta partekatzeko botoiak adibidez, beirame estilizean, animaziozko irudiak egon arren irakurgarriak izan dazen own</string>
   <string name="morphe_music_fullscreen_animated_player_title">Pantaila osokoatzailea</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Lan artesanatu animatu guztiak erakusten dituatzailearen fondo gisa, eta kontrolak ezkutzen ditu 5 segundo setelah edo artegildutzean</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Kanpo utzi Apple Music-eko irudiak pantaila osoko sehailutik</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Apple Music-eko irudi karratuak sehailuko irudien gainean, edo Apple Music-eko sehailu estilizean erakusten ditu, sehailuaren atzealdean erakusteko ordez, non gehienbat moztuta egon litekeen</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Ezkutu egoera-barra pantaila osokoatzailean</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Egoera-barra ezkutzen du atzailearen kontrolak ezkutu daudenean</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Canvas bideoen bultzada playback-aren atzeplan erakusten du. Spotify tokena erabiltzen du, Spotify letraekin bezala.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-en artelaia&lt;/b&gt;&lt;br&gt;Album artelaia animatua erakusten du playback-aren artelaiaren gainean.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-en bideo-zatziak&lt;/b&gt;&lt;br&gt;Bideo-zatzi bultzada playback-aren atzeplan erakusten du. Konturik ez da behar, baina Yandex Music ez dago guzten herrialdeetan eskuragarri.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lehenetsitako artelaia&lt;/b&gt;&lt;br&gt;Baten baino gehiago aktibatuta badira, abestuak badu, lehenetsitako artelaia erabiltzen da. Artelaia animatua ez da erakusten playback-ak bideo bat erakusten denean.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pantailak betetzen duen playback-a&lt;/b&gt;&lt;br&gt;Iturri guztien artelaia animatua playback-aren atzeplan erakusten du. Playback-aren kontrolak 5 segunduen ondoren, edo artelaian sakatzen denean ezikusi egiten dira, eta barra batek abestua, letra zuzenak eta progresua erakusten ditu. Kontrolak berriro erakusteko sakatu, edo letra irekitzeko letraetan sakatu.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ekintza-botoi beirumeak&lt;/b&gt;&lt;br&gt;Playback-aren ekintza-botoiak, gustuko eta partekatzeko bezalakoak, beirume kapsulak dira. Artelaia animatuarekin edo gabe funtzionatzen du.&lt;br&gt;&lt;br&gt;&lt;b&gt;Oharra&lt;/b&gt;&lt;br&gt;Spotify Canvas-ek Spotify API ez-ofizial bat erabiltzen du zure Spotify kontuarekin. Kontuz erabili</string>
@@ -1245,6 +1247,14 @@ Crossfade gaituசெய்தும் aukera hauek zurebeharra moldatzen ditu.
   <string name="morphe_music_open_music_links_playlist_loaded">Playlista kargatuta: %2$s abestuetatik %1$s aurkituta</string>
   <string name="morphe_music_open_music_links_not_found">Ez da YouTube Music-en aurkitu</string>
   <string name="morphe_music_open_music_links_no_link">Ez da Spotify, Apple Music, Deezer edo TIDAL loturik aurkitu</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Atzaratzaile kanpokoa</string>
+  <string name="morphe_music_share_music_service_link_title">Kopia tu</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s esteka kopiatuta</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Ez da %s estekarik aurkitu abestu honentzat</string>
   <string name="morphe_music_background_audio_video_search_title">Bilatu atzeko planoan</string>
   <string name="morphe_music_background_audio_video_search_summary">Bilatzen du pista bakoitzaren best besta bertsioa playbackean dagoen bitartean, aldatzea azkarragoa izan dadin eta errore-puntu batek musika bideo bat aurkitu dela adierazten duen</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Wi-Fi bidez soilik bilatu</string>

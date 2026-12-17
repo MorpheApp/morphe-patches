@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Snýr við aðgerðum ýtt og ýtt-og-haldið á hnappinum \'Afrita hlekk á myndskeið\'</string>
   <string name="morphe_share_copy_link_button_success">Hlekkur afritaður á klippiborðið</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Hlekkur með tímamerki afritaður á klippiborðið</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Afrita tengil</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Sýna \"Afrita tengil\" í Shorts-valmyndinni</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Bætir valmuni fyrir afritun tengils í valmynd Shorts-spilarans. Tengillinn inniheldur tíðstempel ef \"Afrita tíðstempel að eigi\" er virkt</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Sýnir myndskeiðið sem þú ert að horfa á í stöðu notandaprófíls þíns á Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence sýnir myndskeiðið sem spilast er á Discord-prófílnum þínum
@@ -725,6 +728,25 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_hide_settings_button_title">Fela Stillingar-hnappinn</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Ógagnsæi bakgrunns stjórnhnappa</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Stilltu ógagnsæi bakgrunnsins á bak við stjórnhnappa spilarans og tímastikuna (0 er ósýnilegt, 100 er ógegnsætt)</string>
+  <string name="morphe_player_top_buttons_background_title">Bakgrunn fyrir efstu hnappa</string>
+  <string name="morphe_player_top_buttons_background_summary">Sýnir bakgrunn stýringahnappa einnig fyrir hnappa efst í spilaranum, svo þeir séu lesanlegir yfir björtum myndum</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Bakgrunn glerstýringa spilara</string>
+  <string name="morphe_glass_player_control_buttons_summary">Teiknar bakgrunn stýringahnappa spilarans, tíma myndbandsins og flýtistýringar fullskálarásins sem frostað gler. Krefst Android 12 eða nýrra</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Litur glerstýringa spilara</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Enginn litur</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blár</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Grænn</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Purpur</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rósafötur</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Appelsínugulur</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Sýan</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Sérsniðið</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Umhverfis (litir myndbandsins)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Litur glerstýringar spilarans</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Sérsniðinn litur á gleri stýringar spilarans</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intensity litnings á glerstýringu spilarans</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Hversu sterkur liturinn á glerinu í stýringum spilarans er</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Sjálfvirk textatextar</string>
   <string name="morphe_auto_captions_style_entry_default">Sjálfgefið</string>
@@ -1941,6 +1963,8 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Tæma skjá</string>
   <string name="morphe_shorts_download_action_button_title">Sýna Niðurhal-hnappinn</string>
+  <string name="morphe_shorts_view_count_title">Sýna fjölda skoðana</string>
+  <string name="morphe_shorts_view_count_summary">Fjöldi skoðana á Short sýnst yfir líka-hnappnum</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Sjálfvirk spilun Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Spilar næsta Short sjálfkrafa í stað þess að endurtaka núverandi</string>

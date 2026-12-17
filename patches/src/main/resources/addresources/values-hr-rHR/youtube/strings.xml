@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Invertira radnje dodirivanja i pridržavanja \'Kopiraj vezu videa\' gumba</string>
   <string name="morphe_share_copy_link_button_success">Poveznica kopirana u međuspremnik</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Poveznica s vremenskim žigom kopirana u međuspremnik</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopiraj poveznicu</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Prikaži Kopiraj poveznicu u izborniku za Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Dodaje stavku Kopiraj poveznicu u izbornik Shorts playera. Poveznica sadrži vremensku oznaku ako je uključena opcija \"Kopiraj vremensku oznaku po zadanim postavkama\"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Prikazuje video koji gledate u statusu vašeg Discord korisničkog profila</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikazuje video koji se reproducira na vašem Discord profilu
@@ -724,6 +727,25 @@ Za pristup Postavkama, omogućite gumb Postavke putem Navigacija $\rightarrow$ T
   <string name="morphe_hide_settings_button_title">Sakrij gumb Postavke</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Neprozirnost pozadine kontrolnih gumba</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Podesite neprozirnost pozadine iza kontrolnih gumba reproduktora i iza vremenske trake (0 je nevidljiva, 100 je neprozirna)</string>
+  <string name="morphe_player_top_buttons_background_title">Pozadina gornjih gumba</string>
+  <string name="morphe_player_top_buttons_background_summary">Prikazuje pozadinu kontrolnih gumba i iza gumba na vrhu playera, kako bi ostali čitljivi preko svijetlog videa</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Pozadina staklenih kontrola playera</string>
+  <string name="morphe_glass_player_control_buttons_summary">Crtaj pozadinu gumba za kontrolu playera, vrijeme videa i brze radnje u punom zaslonu kao matirano staklo. Zahtijeva Android 12 ili noviji</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Nijansa staklenih kontrola playera</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Bez nijanse</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Plava</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">ZelenaPainted</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Ljubičasta</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Ružičasta</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Narančasta</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cijanstvo</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Prilagođeno</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambijentalna (boje videozapisa)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Boja nijanse staklenih upravljača playerom</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Prilagođena boja stakla upravljača playerom</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intenzitet nijanse staklenih upravljača playerom</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Koliko je intenzivna boja stakla kontrola igrača</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automatski titlovi</string>
   <string name="morphe_auto_captions_style_entry_default">Zadano</string>
@@ -1940,6 +1962,8 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Očisti zaslon</string>
   <string name="morphe_shorts_download_action_button_title">Prikaži tipku za preuzimanje</string>
+  <string name="morphe_shorts_view_count_title">Pokaži broj pregleda</string>
+  <string name="morphe_shorts_view_count_summary">Broj pregleda Shorta prikazan je iznad gumba za sviđanje</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Automatsko reproduciranje Shortsa</string>
   <string name="morphe_shorts_autoplay_summary">Automatski prelazi na sljedeći Short umjesto ponavljanja trenutnog</string>

@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Hubadilisha vitendo vya kugusa na kugusa-na-kushikilia vya kitufe cha \'Nakili kiungo cha video\'</string>
   <string name="morphe_share_copy_link_button_success">Kiungo kimenakiliwa kwenye ubao wa kunakili</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Kiungo chenye alama ya muda kimenakiliwa kwenye ubao wa kunakili</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Nakili kiunganishi</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Onyesha Nakili kiungo kwenye menyu ya Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Huongeza kipengele cha Nakili kiungo kwenye menyu ya kidirisha cha Shorts. Kiungo kina alama ya muda ikiwa \'Nakili alama ya muda kama chaguo-msingi\' imewashwa</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Inaonyesha video unayotazama kwenye hali ya wasifu wako wa mtumiaji wa Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence inaonyesha video inayocheza kwenye wasifu wako wa Discord
@@ -725,6 +728,25 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_hide_settings_button_title">Ficha kitufe cha Mipangilio</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Uwazi wa mandhari ya vitufe vya udhibiti</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Rekebisha uwazi wa mandharinyuma ya vitufe vya udhibiti wa kicheza na baa ya muda (0 haionekani, 100 ni nzito)</string>
+  <string name="morphe_player_top_buttons_background_title">Mandhario ya vitufe vya juu</string>
+  <string name="morphe_player_top_buttons_background_summary">Inaonyesha mandhario ya vitufe vya udhibiti nyuma ya vitufe vya juu vya kivinjari, ili viendelee kusomeka kwenye video yenye mwanga mkali</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Mandhario ya vidhibiti vya kioo vya kinawiri</string>
+  <string name="morphe_glass_player_control_buttons_summary">Huchora mandhario ya vidhibiti vya kinawiri, muda wa video na vitendo vya haraka vya skrini nzima kama kioo kilichopigwa ukungu. Inahitaji Android 12 au baadaye</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Rangi ya vidhibiti vya kioo vya kinawiri</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Haina rangi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Bluu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Kijani</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Zambarau</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Pinki</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Chungwa</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Siani</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Maalum</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Mazingira (rangi za video)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Rangi ya tint ya vidhibiti vya kioo vya kivinjari</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Rangi ya kioo ya vidhibiti vya kivinjari</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Kiwango cha tint ya vidhibiti vya kioo vya kivinjari</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Kiasi cha ukali wa rangi ya kioo cha vidhibiti vya mchezaji</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Maelezo ya automatic</string>
   <string name="morphe_auto_captions_style_entry_default">Kawaida</string>
@@ -1941,6 +1963,8 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Safisha Skrini</string>
   <string name="morphe_shorts_download_action_button_title">Onyesha kitufe cha Pakua</string>
+  <string name="morphe_shorts_view_count_title">Onyesha idadi ya utazamaji</string>
+  <string name="morphe_shorts_view_count_summary">Idadi ya utazamaji wa Short inaonyeshwa juu ya kitufe cha kupenda</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Cheza Shorts kiotomatiki</string>
   <string name="morphe_shorts_autoplay_summary">Huwendelea kwenye Short inayofuata kiotomatiki badala ya kurudia ya sasa</string>

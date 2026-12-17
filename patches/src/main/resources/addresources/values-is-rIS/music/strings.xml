@@ -643,6 +643,8 @@ Gagnagrunnurinn er gefinn út undir ODC Open Database License (ODbL). Færslur f
   <string name="morphe_music_glass_action_buttons_summary">Sýnir aðgerðahnappa spilarans, eins og „líka“ og „deila“, í glerstíl svo þeir séu læsilegir yfir hreyfðum myndum</string>
   <string name="morphe_music_fullscreen_animated_player_title">Spilari í fullskjá</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Sýnir öll hreyfimynduverk sem bakgrunn spilarans og felur stjórnumerki spilarans eftir 5 sekúndur eða þegar smellt er á verkið</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Loka Apple Music myndlist út úr fullskálastil spilara</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Sýnir ferninglega Apple Music myndlist yfir myndlist spilarans, eða í stíl Apple Music spilara, í stað þess að nota hana sem bakgrunn þar sem stór hluti hennar er sniðinn af</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Fela stöðustöng í fullskjáspilara</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Felur stöðustöngina á meðan stjórnumerki spilarans eru falin</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Sýnir Canvas-myndbandið í hringrás sem bakgrunn spilara. Notað er Spotify-tóken þitt, sama og fyrir Spotify-texta.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Sýnir hreyfdu albúmsmyndina yfir mynd spilarans.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Sýnir myndband í hringrás sem bakgrunn spilara. Enginn aðgangur er nauðsynlegur, en Yandex Music er ekki í boði í öllum löndum.&lt;br&gt;&lt;br&gt;&lt;b&gt;Foreset artwork&lt;/b&gt;&lt;br&gt;Ef meira en einn kostur er virkur er foreset artwork notað þegar lagið býr yfir því. Hreyfð artwork er ekki sýnd á meðan spilarinn sýnir myndband.&lt;br&gt;&lt;br&gt;&lt;b&gt;Fullskjárspilari&lt;/b&gt;&lt;br&gt;Sýnir hreyfð artwork frá öllum uppsprettum sem bakgrunn spilara. Stýringar spilarans hverfa eftir 5 sekúndur, eða þegar smellt er á artwork, og slasa sýnir lagið, beina texta og frammigang. Smelltu til að sýna stýringarnar aftur, eða smelltu á textann til að opna hann.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glerhnappar fyrir aðgerðir&lt;/b&gt;&lt;br&gt;Teiknar aðgerðahnappa spilarans, eins og líka og deila, sem glerhylkjum. Virkar með eða án hreyfðra artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Fyrirvari&lt;/b&gt;&lt;br&gt;Spotify Canvas notar óformlega Spotify API með Spotify-aðgang þínum. Notaðu það með varúð</string>
@@ -1245,6 +1247,14 @@ Með því að virkja crossfade breytast þessar stillingar fyrir þig. Appið e
   <string name="morphe_music_open_music_links_playlist_loaded">Spilunulisti hlaðinn: %1$s af %2$s lögum fundin</string>
   <string name="morphe_music_open_music_links_not_found">Fannst ekki á YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Enginn hlekkur fannst hjá Spotify, Apple Music, Deezer eða TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Ytri spilari</string>
+  <string name="morphe_music_share_music_service_link_title">Afrita hlekk fyrir</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Hlekkur á %s afritaður</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Enginn %s hlekkur fannst fyrir þessari lagu</string>
   <string name="morphe_music_background_audio_video_search_title">Leita í bakgrunni</string>
   <string name="morphe_music_background_audio_video_search_summary">Leitar að öðru útgáfu af hverju lagi á meðan það spilar, svo skipti gangi hraðar og punktur á rofan sýnir að tónlistmyndvarð var fundin. Notað er meira gögn og rafmagn</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Leita eingöngu með Wi-Fi</string>

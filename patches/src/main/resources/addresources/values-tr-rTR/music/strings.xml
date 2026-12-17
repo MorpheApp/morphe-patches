@@ -87,7 +87,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_cancelled">Katılım iptal edildi</string>
   <string name="morphe_music_jam_reconnecting_host">Sunucunuzla yeniden bağlantı kuruluyor...</string>
   <string name="morphe_music_jam_share_prompt">Bir sırayı paylaşın. Herkesin şarkı eklemesine izin verin</string>
-  <string name="morphe_music_jam_invite_people">Kullacıları davet et</string>
+  <string name="morphe_music_jam_invite_people">İnsanları davet et</string>
   <string name="morphe_music_jam_guest_edits">Konuklar kuyruğu düzenleyebilir</string>
   <string name="morphe_music_jam_end_jam">Jam\'i sonlandır</string>
   <string name="morphe_music_jam_participant_help">Müzikleri sunucu çalar. Şarkıları doğrudan YouTube Music kuyruğuna ekleyebilir, taşıyabilir veya kaldırabilirsiniz</string>
@@ -643,6 +643,8 @@ Veritabanı ODC Açık Veritabanı Lisansı (ODbL) kapsamında lisanslanmıştı
   <string name="morphe_music_glass_action_buttons_summary">Beğen ve paylaş gibi oynatıcı işlem düğmelerini, animasyonlu kapak görselleri üzerinde okunabilir kalmaları için cam stilinde gösterir</string>
   <string name="morphe_music_fullscreen_animated_player_title">Tam ekran oynatıcı</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Tüm hareketli kapak görsellerini oynatıcı arka planı olarak gösterir ve oynatıcı kontrollerini 5 saniye sonra veya kapak görseline dokunulduğunda gizler</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Tam ekran oynatıcıdan Apple Music albüm kapaklarını hariç tut</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Apple Music albüm kapağının büyük bir kısmının kesildiği oynatıcı arka planı yerine, kare Apple Music albüm kapağını oynatıcı kapağının üzerinde veya Apple Music oynatıcı stilinde gösterir</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Tam ekran oynatıcıda durum çubuğunu gizle</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Oynatıcı kontrolleri gizliyken durum çubuğunu gizler</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Döngü halindeki Canvas videosunu oynatıcı arka planı olarak gösterir. Spotify şarkı sözlerinde olduğu gibi Spotify belirtecinizi kullanır.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music kapak resmi&lt;/b&gt;&lt;br&gt;Animasyonlu albüm kapağını oynatıcı kapak resminin üzerinde gösterir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video klipler&lt;/b&gt;&lt;br&gt;Döngü halindeki video klibi oynatıcı arka planı olarak gösterir. Hesaba gerek yoktur ancak Yandex Music tüm ülkelerde mevcut değildir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Tercih edilen kapak resmi&lt;/b&gt;&lt;br&gt;Birden fazlası etkinleştirilmişse, şarkıda mevcut olduğunda tercih edilen kapak resmi kullanılır. Oynatıcı bir video gösterirken animasyonlu kapak resmi gösterilmez.&lt;br&gt;&lt;br&gt;&lt;b&gt;Tam ekran oynatıcı&lt;/b&gt;&lt;br&gt;Tüm kaynakların animasyonlu kapak resmini oynatıcı arka planı olarak gösterir. Oynatıcı kontrolleri 5 saniye sonra veya kapak resmine dokunulduğunda gizlenir; bir çubuk şarkıyı, canlı şarkı sözlerini ve ilerlemeyi gösterir. Kontrolleri tekrar göstermek için dokunun veya şarkı sözlerini açmak için onlara dokunun.&lt;br&gt;&lt;br&gt;&lt;b&gt;Cam işlem butonları&lt;/b&gt;&lt;br&gt;Beğen ve paylaş gibi oynatıcının işlem butonlarını cam kapsüller şeklinde çizer. Animasyonlu kapak resmi ile veya onsuz çalışır.&lt;br&gt;&lt;br&gt;&lt;b&gt;Feragatname&lt;/b&gt;&lt;br&gt;Spotify Canvas, Spotify hesabınızla resmi olmayan bir Spotify API\'si kullanır. Dikkatli kullanın.</string>
@@ -1245,6 +1247,14 @@ Crossfade'i açmak, bu ayarları sizin için değiştirir. Ayarlardan çıktığ
   <string name="morphe_music_open_music_links_playlist_loaded">Çalma listesi yüklendi: %2$s şarkıdan %1$s tanesi bulundu</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music\'te bulunamadı</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music, Deezer veya TIDAL bağlantısı bulunamadı</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Harici oynatıcı</string>
+  <string name="morphe_music_share_music_service_link_title">Şunun bağlantısını kopyala</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s bağlantısı kopyalandı</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Bu şarkı için %s bağlantısı bulunamadı</string>
   <string name="morphe_music_background_audio_video_search_title">Arka planda ara</string>
   <string name="morphe_music_background_audio_video_search_summary">Parça çalarken diğer versiyonunu arar, böylece geçiş daha hızlı olur ve geçiş anahtarındaki bir nokta müzik videosu bulunduğunu gösterir. Daha fazla veri ve pil tüketir</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Yalnızca Wi-Fi üzerinden ara</string>

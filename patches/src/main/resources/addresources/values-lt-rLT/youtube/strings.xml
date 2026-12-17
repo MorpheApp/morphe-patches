@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Sukeičia „Kopijuoti vaizdo įrašo nuorodą“ mygtuko bakstelėjimo ir ilgojo paspaudimo veiksmus</string>
   <string name="morphe_share_copy_link_button_success">Nuoroda nukopijuota į mainų sritį</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Nuoroda su laiko žyme nukopijuota į mainų sritį</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopijuoti nuorodą</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Rodyti „Kopijuoti nuorodą“ Shorts meniu</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Prideda elementą „Kopijuoti nuorodą“ į Shorts grotuvo meniu. Nuoroda turi laiko žymės, jei įjungta parinktis „Kopijuoti laiko žymę pagal nutirstą nustatymą“</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Rodo vaizdo įrašą, kurį žiūrite, jūsų „Discord“ vartotojo profilio būsenoje</string>
   <string name="morphe_discord_rpc_about_summary">"„Discord Rich Presence“ rodo peržiūrimą vaizdo įrašą jūsų „Discord“ profilyje
@@ -725,6 +728,25 @@ Norėdami pasiekti Nustatymus, įjunkite Nustatymų mygtuką per Navigacija → 
   <string name="morphe_hide_settings_button_title">Slėpti nustatymų mygtuką</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Valdymo mygtukų fono nepermatomumas</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Sureguliuokite fono, esančio už grotuvo valdymo mygtukų ir laiko juostos, nepermatomumą (0 – nematomas, 100 – vientisas)</string>
+  <string name="morphe_player_top_buttons_background_title">Viršutinių mygtukų fonas</string>
+  <string name="morphe_player_top_buttons_background_summary">Taip pat rodo valdymo mygtukų foną už plejelio viršuje esančių mygtukų, kad jie išliktų įskaitomi paleidus šviesų vaizdo įrašą</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Stiklo grotuvo valdymo fono</string>
+  <string name="morphe_glass_player_control_buttons_summary">Grotuvo valdymo mygtukų foną, vaizdo įrašo laiką ir visos ekrano greitąsias funkcijas piešia kaip matminį stiklą. Reikalinga „Android“ 12 arba naujesnė versija</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Stiklo grotuvo valdymo atspalvis</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Be atspalvio</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Mėlyna</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Žalia</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Violetinė</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rožinė</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oranžinė</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Ciano</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Pasirinktinis</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Aplinkos (vaizdo spalvos)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Stiklinio grotuvo valdymo elementų atspalvis</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Sąmato grotuvo valdymo elementų stiklo spalva</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Stiklinio grotuvo valdymo elementų atspalvio intensyvumas</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Koks stiprus yra žaidimo valdymo stiklo spalvos intensyvumas</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automatiniai subtitrai</string>
   <string name="morphe_auto_captions_style_entry_default">Numatytasis</string>
@@ -1941,6 +1963,8 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Išvalyti ekraną</string>
   <string name="morphe_shorts_download_action_button_title">Rodyti atsisiuntimo mygtuką</string>
+  <string name="morphe_shorts_view_count_title">Rodyti peržiūrų skaičių</string>
+  <string name="morphe_shorts_view_count_summary">Short peržiūrų skaičius rodomas virš mygtuko „Patinka“</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Automatiškai leisti „Shorts“</string>
   <string name="morphe_shorts_autoplay_summary">Automatiškai pereina prie kito „Short“ įrašo, o ne kartojamas dabartinis</string>

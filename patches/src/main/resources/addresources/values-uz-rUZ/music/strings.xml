@@ -643,6 +643,8 @@ Ma'lumotlar bazasi ODC Open Database License (ODbL) litsenziyasi ostida taqdim e
   <string name="morphe_music_glass_action_buttons_summary">Pleerning yoqtirish va ulash kabi amallar tugmalarini shishasimon uslubda ko\'rsatadi, shunda ular animatsiyali tasvirlar ustida o\'qiladigan bo\'ladi</string>
   <string name="morphe_music_fullscreen_animated_player_title">To\'liq ekranli pleyer</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Barcha animatsion muqovalarni pleyer foni sifatida ko\'rsatadi va 5 soniyadan keyin yoki muqova bosilganda pleyer boshqaruvini yashiradi</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">To\'liq ekranli pleyerdan Apple Music muqovalarini istisno qilish</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Katta qismi qirqilib ketadigan pleyer foni o\'rniga, pleyer muqovasi ustida kvadrat shaklidagi Apple Music muqovasini yoki Apple Music pleyeri uslubini ko\'rsatadi</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">To\'liq ekranli pleyerda holat panelini yashirish</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Pleyer boshqaruvlari yashirilgan vaqtda holat panelini yashiradi</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Pleer fonida takrorlanuvchi Canvas videosini ko\'rsatadi. Spotify matnlari kabi, sizning Spotify tokeningizdan foydalanadi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music san\'at asari&lt;/b&gt;&lt;br&gt;Pleer san\'at asari ustida animatsiyali albom san\'at asarini ko\'rsatadi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video lavhalari&lt;/b&gt;&lt;br&gt;Pleer fonida takrorlanuvchi video lavhani ko\'rsatadi. Hisob raqami talab qilinmaydi, ammo Yandex Music barcha mamlakatlarda mavjud emas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Afzal ko\'rilgan san\'at asari&lt;/b&gt;&lt;br&gt;Agar birdan ortiq variant yoqilgan bo\'lsa, qo\'shiqda mavjud bo\'lganda afzal ko\'rilgan san\'at asaridan foydalaniladi. Pleer videoni ko\'rsatayotgan vaqtda animatsiyali san\'at asari ko\'rsatilmaydi.&lt;br&gt;&lt;br&gt;&lt;b&gt;To\'liq ekranli pleer&lt;/b&gt;&lt;br&gt;Barcha manbalarning animatsiyali san\'at asarlarini pleer foni sifatida ko\'rsatadi. Pleer boshqaruvlari 5 soniyadan keyin yoki san\'at asari bosilganda yashiriladi va panelda qo\'shiq, jonli matnlar va progress ko\'rsatiladi. Boshqaruvlarni qayta ko\'rsatish uchun bosing yoki matnlarni ochish uchun ularni bosing.&lt;br&gt;&lt;br&gt;&lt;b&gt;Shishasimon amal tugmalari&lt;/b&gt;&lt;br&gt;Pleerning yoqtirish va ulash kabi amal tugmalarini shishasimon kapsulalar ko\'rinishida chizadi. Animatsiyali san\'at asari bilan yoki usiz ishlaydi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Rad etish&lt;/b&gt;&lt;br&gt;Spotify Canvas sizning Spotify hisobingiz bilan norasmiy Spotify API dan foydalanadi. Undan ehtiyotkorlik bilan foydalaning</string>
@@ -1245,6 +1247,14 @@ Silliq ulashni yoqish ushbu sozlamalarni siz uchun o'zgartiradi. Sozlamalardan c
   <string name="morphe_music_open_music_links_playlist_loaded">Pleylist yuklandi: %2$s ta qo\'shiqdan %1$s tasi topildi</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Musicдан топшилманинг топшилманди</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music, Deezer yoki TIDAL havolasi topilmadi</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Tashqi pleer</string>
+  <string name="morphe_music_share_music_service_link_title">Havolasini nusxalash</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s havolasi nusxalandi</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Ushbu qo\"shiq uchun %s havolasi topilmadi</string>
   <string name="morphe_music_background_audio_video_search_title">Fon rejimida qidirish</string>
   <string name="morphe_music_background_audio_video_search_summary">Trek ijro etilayotgan vaqtda uning boshqa versiyasini qidiradi, shuning uchun almashish tezroq amalga oshiriladi va tugmadagi nuqta musiqa videosi topilganini bildiradi. Ko\'proq ma\'lumot va batareya sarflaydi</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Faqat Wi-Fi orqali qidirish</string>

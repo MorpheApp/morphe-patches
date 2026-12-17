@@ -81,6 +81,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_select_text_dialog_title">உரையைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_copy_select_text_success">உரை கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
+  <string name="morphe_shorts_copy_link_flyout_title">இணைப்பை நகலெடு</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts மெனுவில் இணைப்பை நகலெடு என்பதைக் காட்டு</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts பிளேயரின் மெனுவில் இணைப்பை நகலெடு என்ற அம்சத்தைச் சேர்க்கிறது. \'இயல்பாக நேர முத்திரையை நகலெடு\' ஆன் செய்யப்பட்டிருந்தால், அந்த இணைப்பில் நேர முத்திரை இருக்கும்</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">உங்கள் Discord பயனர் சுயவிவர நிலைக்கு நீங்கள் பார்த்துக் கொண்டிருக்கும் வீடியோவைக் காட்டுகிறது</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence உங்கள் Discord சுயவிவரத்தில் இயக்கப்படும் வீடியோவைக் காட்டுகிறது
@@ -430,6 +433,25 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_player_buttons_layout_move_left">இடதுபுறம் நகர்த்தவும்</string>
   <string name="morphe_player_buttons_layout_move_right">வலதுபுறம் நகர்த்தவும்</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
+  <string name="morphe_player_top_buttons_background_title">மேல் பொத்தான்களின் பின்னணி</string>
+  <string name="morphe_player_top_buttons_background_summary">பிளேயரின் மேற்பகுதியிலுள்ள பொத்தான்களுக்குப் பின்னாலும் கட்டுப்பாட்டுப் பொத்தான்களின் பின்னணியைக் காட்டுகிறது, இதனால் பிரகாசமான வீடியோக்களின் மீதும் அவை தெளிவாகத் தெரியும்</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">கண்ணாடி பிளேயர் கட்டுப்பாடுகளின் பின்னணி</string>
+  <string name="morphe_glass_player_control_buttons_summary">பிளேயர் கட்டுப்பாட்டு பொத்தான்கள், வீடியோ நேரம் மற்றும் முழுத்திரை விரைவான செயல்பாடுகளின் பின்னணியை உறைந்த கண்ணாடி போல வரையும். இதற்கு ஆண்ட்ராய்டு 12 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">கண்ணாடி பிளேயர் கட்டுப்பாடுகளின் நிறம்</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">நிறம் இல்லை</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">நீலம்</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">பச்சை</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">ஊதா</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">பிங்க்</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">ஆரஞ்சு</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">சியான்</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">தனிப்பயனாக்கப்பட்டன</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">ஆம்பியன்ட் (வீடியோவின் நிறங்கள்)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">கிளாஸ் பிளேயர் கட்டுப்பாட்டு பொத்தான்களின் நிறம்</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">பிளேயர் கட்டுப்பாட்டு கிளாஸின் தனிப்பயனாக்கப்பட்ட நிறம்</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">கண்ணாடி பிளேயர் கட்டுப்பாடுகளின் நிறச்செறிவு</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">பிளேயர் கட்டுப்பாடுகளின் கண்ணாடி நிறம் எவ்வளவு அடர்த்தியாக இருக்க வேண்டும் என்பது</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">தானியங்கி தலைப்புகள்</string>
   <string name="morphe_auto_captions_style_entry_default">இயல்பானது</string>
@@ -1160,6 +1182,8 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">திரையை காட்டவும்</string>
   <string name="morphe_shorts_download_action_button_title">பதிவிறக்கு பொத்தானைக் காண்பிக்கவும்</string>
+  <string name="morphe_shorts_view_count_title">பார்வைகளின் எண்ணிக்கையைக் காட்டு</string>
+  <string name="morphe_shorts_view_count_summary">Short-இன் просмотра எண்ணிக்கை விருப்ப பொத்தானுக்கு மேலே காட்டப்படுகிறது</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts தானியங்கி இயக்கம் இயக்கப்பட்டது</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts தானியங்கி இயக்கம் நிறுத்தப்பட்டது</string>

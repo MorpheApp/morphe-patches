@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Kehrt die Tipp- und Tippen-und-Halten-Aktionen der Schaltfläche „Videolink kopieren“ um.</string>
   <string name="morphe_share_copy_link_button_success">Link in Zwischenablage kopiert</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Link mit Zeitstempel in Zwischenablage kopiert</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Link kopieren</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Link kopieren im Shorts-Menü anzeigen</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Fügt dem Menü des Shorts-Players einen Punkt \"Link kopieren\" hinzu. Der Link enthält einen Zeitstempel, wenn \"Zeitstempel standardmäßig kopieren\" aktiviert ist</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Zeigt das Video, das du gerade ansiehst, in deinem Discord-Benutzerprofilstatus an</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence zeigt das abgespielte Video in deinem Discord-Profil an
@@ -725,6 +728,25 @@ Um auf die Einstellungen zuzugreifen, aktiviere den Einstellungen-Button über N
   <string name="morphe_hide_settings_button_title">Schaltfläche „Einstellungen“ ausblenden</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Hintergrundtransparenz der Steuertasten</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Deckkraft des Hintergrunds hinter den Player-Steuertasten und der Zeitleiste anpassen (0 = unsichtbar, 100 = deckend)</string>
+  <string name="morphe_player_top_buttons_background_title">Hintergrund der oberen Schaltflächen</string>
+  <string name="morphe_player_top_buttons_background_summary">Zeigt auch den Hintergrund der Steuerungsschaltflächen hinter den Schaltflächen am oberen Rand des Players an, damit diese über einem hellen Video lesbar bleiben</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Glas-Hintergrund der Player-Steuerelemente</string>
+  <string name="morphe_glass_player_control_buttons_summary">Zeichnet den Hintergrund der Player-Steuerelemente, die Videozeit und die Vollbild-Schnellaktionen als Milchglas. Erfordert Android 12 oder neuer</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Farbtönung der Glas-Player-Steuerelemente</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Keine Tönung</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blau</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Grün</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Lila</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rosa</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Orange</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cyan</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Benutzerdefiniert</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (Farben des Videos)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Tönungsfarbe der Glass-Player-Steuerelemente</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Die benutzerdefinierte Farbe des Glases der Player-Steuerelemente</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Tönungsintensität der Glass-Player-Steuerelemente</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Wie stark die Farbe des Glases der Player-Steuerungen ist</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automatische Untertitel</string>
   <string name="morphe_auto_captions_style_entry_default">Standard</string>
@@ -1941,6 +1963,8 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Bildschirm leeren</string>
   <string name="morphe_shorts_download_action_button_title">Schaltfläche „Herunterladen“ anzeigen</string>
+  <string name="morphe_shorts_view_count_title">Anzahl der Aufrufe anzeigen</string>
+  <string name="morphe_shorts_view_count_summary">Die Aufrufzahl des Shorts wird über der Like-Schaltfläche angezeigt</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts automatisch abspielen</string>
   <string name="morphe_shorts_autoplay_summary">Geht automatisch zum nächsten Short, anstatt das aktuelle zu wiederholen</string>

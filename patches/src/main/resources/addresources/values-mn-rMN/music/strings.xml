@@ -643,6 +643,8 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_glass_action_buttons_summary">Тоглуулагчийн \"таалагдах\" болон \"хуваалцах\" гэх мэт үйлдлийн товчнуудыг шилэн загвараар харуулж, хөдөлгөөнт зургийн дээр уншигдах байдлыг хангана</string>
   <string name="morphe_music_fullscreen_animated_player_title">Бүрэн дэлгэцийн тоглуулагч</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Бүх хөдөлгөөнт урлагийн бүтээлийг тоглуулагчийн дэвсгэр болгож харуулна бөгөөд удирдлагын хэсгийг 5 секундын дараа эсвэл бүтээл дээр товших үед нуух болно</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Бүрэн дэлгэцийн тоглуулагчаас Apple Music-ийн зургийг хасах</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Тоглуулагчийн зургийн ихэнх хэсэг нь таслагддаг арын дэвсгэр зураг болгохын оронд Apple Music-ийн дөрвөлжин зургийг тоглуулагчийн зураг дээр эсвэл Apple Music тоглуулагчийн загвараар харуулна</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Бүрэн дэлгэцийн тоглуулагчид төлөвийн мөрийг нуух</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Тоглуулагчийн удирдлагын хэсэг нуугдсан үед төлөвийн мөрийг нуух болно</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Тоглуулагчийн арын дэвсгэр дээр давтагдах Canvas видеог харуулна. Spotify-ийн дууны үгтэй адил таны Spotify токенг ашиглана.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-ийн зураг&lt;/b&gt;&lt;br&gt;Тоглуулагчийн зургийн дээр хөдөлгөөнт цомгийн зургийг харуулна.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-ийн видео хэсгүүд&lt;/b&gt;&lt;br&gt;Тоглуулагчийн арын дэвсгэр дээр давтагдах видео хэсгийг харуулна. Бүртгэл шаардлагагүй боловч Yandex Music бүх оронд боломжгүй.&lt;br&gt;&lt;br&gt;&lt;b&gt;Гол зург&lt;/b&gt;&lt;br&gt;Нэгээс олон сонголт идэвхжсэн бол дууны зохицолтой гол зургийг ашиглана. Тоглуулагч видео харуулах үед хөдөлгөөнт зураг харагдахгүй.&lt;br&gt;&lt;br&gt;&lt;b&gt;Бүрэн дэлгэцийн тоглуулагч&lt;/b&gt;&lt;br&gt;Бүх эх сурвалж бүхээх хөдөлгөөнт зургийг тоглуулагчийн арын дэвсгэр болгож харуулна. Тоглуулагчийн удирдлага 5 секундын дараа эсвэл зургийг товшсоноор нуугдах бөгөөд дууны нэр, шууд дууны үг болон явцыг харуулах зурвас гарна. Удирдлагыг дахин харуулахын тулд товшолтой, эсвэл дууны үгийг нээхийн тулд тэдгээрийг товшно.&lt;br&gt;&lt;br&gt;&lt;b&gt;Шилэн үйлдлийн товчнууд&lt;/b&gt;&lt;br&gt;Тоглуулагчийн \'таалагдсан\' болон \'хуваалцах\' гэх мэт үйлдлийн товчнуудыг шилэн капсул хэлбэрээр зурна. Хөдөлгөөнт зурагтай эсвэл зураггүйгээр ажиллана.&lt;br&gt;&lt;br&gt;&lt;b&gt;Мэдэгдэл&lt;/b&gt;&lt;br&gt;Spotify Canvas нь таны Spotify бүртгэлийг ашиглан албан бус Spotify API-г ашигладаг. Болгоомжтой ашиглана уу</string>
@@ -1245,6 +1247,14 @@ Crossfade-ийг идэвхжүүлснээр эдгээр тохиргоог а
   <string name="morphe_music_open_music_links_playlist_loaded">Түүнээлгийн жагсаалт ачаалагдлаа: %2$s дууны %1$s нь олдлоо</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music-ээс олдсонгүй</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music, Deezer эсвэл TIDAL холбоос олдсонгүй</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Гадна тоглуулагч</string>
+  <string name="morphe_music_share_music_service_link_title">Холбоосыг хуулах</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s холбоос хуулагдлаа</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Энэ дууны %s холбоос олдсонгүй</string>
   <string name="morphe_music_background_audio_video_search_title">Ард фон дээр хайх</string>
   <string name="morphe_music_background_audio_video_search_summary">Дуу тоглогдож байх хооронд тухайн трекийн нөгөө хувилбарыг хайх бөгөөд ингэснээр шилжих хугацааг хурдасгаж, шилжүүлэгч дээрх цэг нь хөгжмийн видео олдсоныг илтгэнэ. Илүү их дата болон батерей зарцуулна</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Зөвхөн Wi-Fi дээр хайх</string>

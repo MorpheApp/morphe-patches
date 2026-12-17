@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Inversează acțiunile de atingere și atingere-menținere ale butonului \"Copiere link video\"</string>
   <string name="morphe_share_copy_link_button_success">Link copiat în clipboard</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Link cu marcaj temporal copiat în clipboard</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Copiați linkul</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Afișează Copiază link în meniul Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Adaugă un element Copiază link în meniul playerului Shorts. Linkul are o marcă de timp dacă opțiunea \"Copiază marca de timp implicit\" este activată</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Afișează videoclipul pe care îl vizionați în statusul profilului dvs. de utilizator Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence afișează videoclipul redat în profilul dvs. de Discord
@@ -725,6 +728,25 @@ Pentru a accesa Setările, activați butonul de Setări prin Navigare → Bara d
   <string name="morphe_hide_settings_button_title">Ascunde butonul Setări</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Opacitatea fundalului butoanelor de control</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Reglați opacitatea fundalului din spatele butoanelor de control ale playerului și al barei de timp (0 este invizibil, 100 este opac)</string>
+  <string name="morphe_player_top_buttons_background_title">Fundal butoane superioare</string>
+  <string name="morphe_player_top_buttons_background_summary">Afișează fundalul butoanelor de control și în spatele butoanelor de sus ale playerului, astfel încât acestea să rămână lizibile peste un video luminos</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Fundal de sticlă pentru controalele playerului</string>
+  <string name="morphe_glass_player_control_buttons_summary">Desenează fundalul butoanelor de control ale playerului, timpul videoclipului și acțiunile rapide de ecran complet ca sticlă mată. Necesită Android 12 sau o versiune ulterioară</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Nuanță fundal sticlă controale player</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Fără nuanță</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Albastru</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Verde</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Purpuriu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Roz</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Portocaliu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cyan</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Personalizat</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (culorile videoclipului)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Culoarea nuanței controlelor playerului glass</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Culoarea personalizată a sticlei controlelor playerului</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intensitatea nuanței controalelor de redare din sticlă</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Cât de intensă este culoarea sticlei controalelor de redare</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Subtitrări automate</string>
   <string name="morphe_auto_captions_style_entry_default">Implicit</string>
@@ -1943,6 +1965,8 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Șterge ecranul</string>
   <string name="morphe_shorts_download_action_button_title">Afișează butonul Descărcare</string>
+  <string name="morphe_shorts_view_count_title">Afișează numărul de vizualizări</string>
+  <string name="morphe_shorts_view_count_summary">Numărul de vizualizări ale Short este afișat deasupra butonului de like</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Redare automată Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Avansază la următorul Shorts automat în loc să repete pe cel curent</string>

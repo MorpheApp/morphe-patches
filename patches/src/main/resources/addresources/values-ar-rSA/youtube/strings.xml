@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">يعكس إجراءات النقر والضغط المطول لزر \'نسخ رابط الفيديو\'</string>
   <string name="morphe_share_copy_link_button_success">تم نسخ الرابط إلى الحافظة</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">تم نسخ الرابط مع الطابع الزمني إلى الحافظة</string>
+  <string name="morphe_shorts_copy_link_flyout_title">نسخ الرابط</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">عرض \"نسخ الرابط\" في قائمة Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">يضيف عنصر \"نسخ الرابط\" إلى قائمة مشغل Shorts. يتضمن الرابط طابعاً زمنياً إذا كان خيار \"نسخ الطابع الزمني افتراضياً\" مفعلاً</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">يعرض الفيديو الذي تشاهده في حالة ملف تعريف المستخدم الخاص بك على Discord</string>
   <string name="morphe_discord_rpc_about_summary">"تُظهر ميزة Discord Rich Presence الفيديو الذي يتم تشغيله في ملف تعريف Discord الخاص بك
@@ -726,6 +729,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">إخفاء زر الإعدادات</string>
   <string name="morphe_player_control_buttons_background_opacity_title">شفافية خلفية أزرار التحكم</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">ضبط شفافية الخلفية خلف أزرار تحكم المشغل وشريط الوقت (0 غير مرئية، 100 معتمة)</string>
+  <string name="morphe_player_top_buttons_background_title">خلفية الأزرار العلوية</string>
+  <string name="morphe_player_top_buttons_background_summary">يعرض خلفية أزرار التحكم خلف الأزرار الموجودة في الجزء العلوي من المشغل أيضاً، بحيث تظل مقروءة فوق الفيديو الساطع</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">خلفية زجاجية لعناصر التحكم بالمشغل</string>
+  <string name="morphe_glass_player_control_buttons_summary">رسم خلفية أزرار التحكم بالمشغل، ووقت الفيديو، وإجراءات الشاشة الكاملة السريعة كزجاج متجمد. يتطلب Android 12 أو إصداراً أحدث</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">تلوين عناصر التحكم الزجاجية بالمشغل</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">بلا تلوين</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">أزرق</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">أخضر</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">أرجواني</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">وردي</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">برتقالي</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">سماوي</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">مخصّص</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">محيطي (ألوان الفيديو)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">لون تظليل عناصر تحكم مشغل الزجاج</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">اللون المخصص لزجاج عناصر تحكم المشغل</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">كثافة تظليل عناصر تحكم مشغل الزجاج</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">مدى قوة لون زجاج عناصر تحكم المشغل</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">الترجمات التلقائية</string>
   <string name="morphe_auto_captions_style_entry_default">الوضع الافتراضي</string>
@@ -751,7 +773,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_reset_shorts_done">يستخدم Shorts وضع ظهور الترجمة الحالي</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">لغات إضافية للترجمة التلقائية</string>
-  <string name="morphe_auto_translate_additional_languages_summary">يضيف أهداف ترجمة مُصنفة إلى القائمة. تعتمد الإتاحة على المصدر المحدد</string>
+  <string name="morphe_auto_translate_additional_languages_summary">يُضيف أهداف ترجمة مُصنّفة إلى القائمة. التوفر يعتمد على المصدر المحدد</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">ملفات تعريف ارتباط الترجمة</string>
   <string name="morphe_caption_cookies_summary">ملفات تعريف الارتباط المطلوب تعيينها في طلبات واجهة برمجة النصوص الموقوتة (Caption Data API)</string>
@@ -1942,6 +1964,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">الشاشة النظيفة</string>
   <string name="morphe_shorts_download_action_button_title">عرض زر التنزيل</string>
+  <string name="morphe_shorts_view_count_title">إظهار عدد المشاهدات</string>
+  <string name="morphe_shorts_view_count_summary">يظهر عدد مشاهدات Short فوق زر الإعجاب</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">التشغيل التلقائي لفيديوهات Shorts</string>
   <string name="morphe_shorts_autoplay_summary">ينتقل إلى Short التالي تلقائيًا بدلًا من تكرار Short الحالي</string>

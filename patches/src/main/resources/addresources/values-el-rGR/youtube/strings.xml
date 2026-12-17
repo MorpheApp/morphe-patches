@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Αντιστρέφει τις ενέργειες πατήματος και πατήματος-κρατήματος του κουμπιού \'Αντιγραφή συνδέσμου βίντεο\'</string>
   <string name="morphe_share_copy_link_button_success">Η διεύθυνση URL αντιγράφηκε στο πρόχειρο</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Η διεύθυνση URL με χρονοσήμανση αντιγράφηκε στο πρόχειρο</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Αντιγραφή συνδέσμου</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Εμφάνιση της επιλογής Αντιγραφή συνδέσμου στο μενού των Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Προσθέτει μια επιλογή Αντιγραφή συνδέσμου στο μενού του προγράμματος αναπαραγωγής Shorts. Ο σύνδεσμος περιλαμβάνει χρονική σήμανση εάν είναι ενεργοποιημένη η επιλογή \"Αντιγραφή χρονικής σήμανσης εξ ορισμού\"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Εμφανίζει το βίντεο που παρακολουθείτε στην κατάσταση του προφίλ χρήστη σας στο Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Το Discord Rich Presence εμφανίζει το βίντεο που αναπαράγεται στο προφίλ σας στο Discord
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">Κρύψτε το κουμπί \'Ρυθμίσεις\'</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Αδιαφάνεια φόντου κουμπιών ελέγχου</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Προσαρμόστε την αδιαφάνεια του φόντου πίσω από τα κουμπιά ελέγχου του προγράμματος αναπαραγωγής και τη γραμμή χρόνου (0 είναι αόρατο, 100 είναι αδιαφανές)</string>
+  <string name="morphe_player_top_buttons_background_title">Φόντο πάνω των κουμπιών</string>
+  <string name="morphe_player_top_buttons_background_summary">Εμφανίζει το φόντο των κουμπιών ελέγχου και πίσω από τα κουμπιά στο πάνω μέρος του παίκτη, ώστε να παραμένουν αναγνώσιμα πάνω σε ένα φωτεινό βίντεο</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Γυάλινο φόντο κουμπιών ελέγχου αναπαραγωγής</string>
+  <string name="morphe_glass_player_control_buttons_summary">Σχεδιάζει το φόντο των κουμπιών ελέγχου αναπαραγωγής, τον χρόνο του βίντεο και τις γρήγορες ενέργειες πλήρους οθόνης ως ματ γυαλί. Απαιτείται Android 12 ή μεταγενέστερο</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Απόχρωση γυάλινων κουμπιών ελέγχου αναπαραγωγής</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Χωρίς απόχρωση</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Μπλε</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Πράσινο</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Μοβ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Ροζ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Πορτοκαλί</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Κυανό</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Προσαρμοσμένο</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Περιβάλλον (χρώματα του βίντεο)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Χρώμα απόχρωσης ελέγχων παίκτη γυαλιού</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Το προτιμώμενο χρώμα του γυαλιού των ελέγχων του παίκτη</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Ένταση απόχρωσης ελέγχων παίκτη γυαλιού</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Πόσο έντονο είναι το χρώμα του γυαλιού των χειριστηρίων του παίκτη</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Αυτόματοι υπότιτλοι</string>
   <string name="morphe_auto_captions_style_entry_default">Προεπιλεγμένη</string>
@@ -1941,6 +1963,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Καθαρισμός οθόνης</string>
   <string name="morphe_shorts_download_action_button_title">Εμφάνιση κουμπιού λήψης</string>
+  <string name="morphe_shorts_view_count_title">Εμφάνιση αριθμού προβολών</string>
+  <string name="morphe_shorts_view_count_summary">Ο αριθμός προβολών του Short εμφανίζεται πάνω από το κουμπί like</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Αυτόματη αναπαραγωγή Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Προχωρά αυτόματα στο επόμενο Short αντί να επαναλαμβάνει το τρέχον</string>

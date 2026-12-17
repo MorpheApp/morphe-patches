@@ -641,6 +641,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">গ্লাছ একচন বুটামবোৰ</string>
   <string name="morphe_music_glass_action_buttons_summary">প্লেয়াৰৰ একচন বুটামবোৰ, যেনে লাইক আৰু শেয়াৰ, গ্লাছ ষ্টাইলত দেখুৱায়, যাতে সেইবোৰ এনিমেটেড আৰ্টৱৰ্কৰ ওপৰত পঢ়িব পৰা যায়</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">ফুল-স্ক্ৰীন প্লেয়াৰৰ পৰা Apple Music artwork বাদ দিয়ক</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">প্লেয়াৰৰ বেকগ্ৰাউণ্ডৰ পৰিৱৰ্তে, য\'ত ইয়াৰ বেছিভাগ অংশ কাটি যায়, প্লেয়াৰ artwork-ৰ ওপৰত বা Apple Music প্লেয়াৰ শৈলীত এটা বৰ্গাকৃতিৰ Apple Music artwork প্ৰদৰ্শন কৰে</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;প্লেয়াৰৰ বেকগ্ৰাউণ্ড হিচাপে লুপিং Canvas ভিডিঅ\' দেখুৱায়। আপোনাৰ Spotify টোকেন ব্যৱহাৰ কৰে, যিটো Spotify লিপিৰ (lyrics) সৈতে একেই।&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;প্লেয়াৰৰ artwork ৰ ওপৰত এনিমেটেড এলবাম artwork দেখুৱায়।&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;প্লেয়াৰৰ বেকগ্ৰাউণ্ড হিচাপে লুপিং ভিডিঅ\' শ্বট দেখুৱায়। কোনো একাউণ্টৰ প্ৰয়োজন নাই, কিন্তু Yandex Music সকলো দেশত উপলব্ধ নহয়।&lt;br&gt;&lt;br&gt;&lt;b&gt;পছন্দৰ artwork&lt;/b&gt;&lt;br&gt;যদি একাধিক সক্ৰিয় কৰা হয়, তেন্তে গানটোত থাকিলে পছন্দৰ artwork ব্যৱহাৰ কৰা হয়। প্লেয়াৰত ভিডিঅ\' চলি থকাৰ সময়ত এনিমেটেড artwork দেখুওৱা নহয়।&lt;br&gt;&lt;br&gt;&lt;b&gt;ফুল-স্ক্ৰীন প্লেয়াৰ&lt;/b&gt;&lt;br&gt;প্লেয়াৰৰ বেকগ্ৰাউণ্ড হিচাপে সকলো উৎসৰ এনিমেটেড artwork দেখুৱায়। ৫ চেকেণ্ডৰ পিছত বা artwork টোত টেপ কৰিলে প্লেয়াৰ কণ্ট্ৰলবোৰ লুকাই থাকে, আৰু এটা বাৰত গানটো, লাইভ লিপি আৰু প্ৰগতি দেখুৱায়। কণ্ট্ৰলবোৰ পুনৰ দেখুৱাবলৈ টেপ কৰক, অথবা লিপিটো খুলিবলৈ লিপিৰ ওপৰত টেপ কৰক।&lt;br&gt;&lt;br&gt;&lt;b&gt;গ্লাছ একচন বাটন&lt;/b&gt;&lt;br&gt;প্লেয়াৰৰ একচন বাটনবোৰ, যেনে লাইক আৰু শ্বেয়াৰ, গ্লাছ কেপচুলৰ দৰে অংকন কৰে। এনিমেটেড artwork সৈতে বা তাৰ অবিহনেও কাম কৰে।&lt;br&gt;&lt;br&gt;&lt;b&gt;অস্বীকৃতি&lt;/b&gt;&lt;br&gt;Spotify Canvas এ আপোনাৰ Spotify একাউণ্টৰ সৈতে এটা অন অফিচিয়েল Spotify API ব্যৱহাৰ কৰে। ইয়াক সাৱধানে ব্যৱহাৰ কৰক।</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music প্লেয়াৰ</string>
@@ -1241,6 +1243,14 @@ Crossfade অন কৰিলে এই ছেটিঙবোৰ আপোনা
   <string name="morphe_music_open_music_links_playlist_loaded">প্লেলিষ্ট লোড হৈছে: %2$s গানৰ ভিতৰত %1$s গান পোৱা গৈছে</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music-ত বিচাৰি পোৱা নাগিল</string>
   <string name="morphe_music_open_music_links_no_link">কোনো Spotify, Apple Music, Deezer বা TIDAL লিংক পোৱা নগ\'ল</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">বাহ্যিক প্লেয়াৰ</string>
+  <string name="morphe_music_share_music_service_link_title">ৰ লিংক কপি কৰক</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s লিংক কপি কৰা হ\'ল</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">এই গানটোৰ বাবে কোনো %s লিংক পোৱা নগ\'ল</string>
   <string name="morphe_music_background_audio_video_search_title">পৃষ্ঠভূমিৰ পৰা সন্ধান কৰক</string>
   <string name="morphe_music_background_audio_video_search_summary">ট্ৰেকটো চলাৰ সময়ত ইয়াৰ আন সংস্কৰণটো বিচাৰে, যাতে পৰিৱৰ্তন কৰাটো অধিক দ্ৰুত হয় আৰু এটা ডটৰ দ্বাৰা সংগীত ভিডিঅ\' পোৱা গৈছে বুলি দেখুৱায়। ই অধিক ডাটা আৰু বেটাৰী ব্যৱহাৰ কৰে</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">কেৱল Wi-Fi ত সন্ধান কৰক</string>

@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">\'Видео холбоос хуулах\' товчны товших болон удаан дарах үйлдлүүдийг сольно</string>
   <string name="morphe_share_copy_link_button_success">Холбоосыг санах ой руу хууллаа</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Цаг хугацаатай холбоосыг санах ой руу хууллаа</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Холбоосыг хуулах</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts цэсэнд холбоосыг хуулах товчийг харуулах</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts тоглуулагчийн цэсэнд холбоосыг хуулах хэсгийг нэмнэ. Хэрэв \"Цаг хугацааг автоматаар хуулах\" тохиргоо асаалттай бол холбоосонд цаг хугацааны тэмдэглэгээ багтана</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Таны үзэж буй видеог Discord-ын хэрэглэгчийн профайл дээрх төлөвөөс харуулна</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence нь таны Discord профайл дээр тоглогдож буй видеог харуулна
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">Тохиргооны товчлуурыг нуух</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Удирдлагын товчнуудын арын дэвсгэрийн тунгалаг байдал</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Тоглуулах удирдлагын товчлуур болон хугацааны зурхын ард байгаа дэвсгэрийн тунгалаг байдлыг тохируулах (0 нь үл үзэгдэх, 100 нь бүрэн харагдах)</string>
+  <string name="morphe_player_top_buttons_background_title">Дээд товчнуудын арын дэвсгэр</string>
+  <string name="morphe_player_top_buttons_background_summary">Тоглуулагчийн дээд хэсэгт байрлах удирдлагын товчнуудын арын дэвсгэрийг харуулснаар гэрэлтэй видео дээр товчнууд уншигдахуйц хэвээр байна</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Тоглуулах хяналтын шилэн дэвсгэр</string>
+  <string name="morphe_glass_player_control_buttons_summary">Тоглуулах хяналтын товчлуур, видеоны хугацаа болон бүрэн дэлгэцийн хурдан үйлдлүүдийн дэвсгэрийг бүрсийгээр харуулна. Android 12 эсвэл түүнээс дээш хувилбар шаардлагатай</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Тоглуулах хяналтын шилэн өнгө</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Өнгөгүй</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Цэнхэр</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Ногоон</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Нил ягаан</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Ягаан</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Улбар</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Цэнхэр</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Захиалгат</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Орчин (видеоны өнгө)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Шилэн тоглуулагчийн удирдлагын товчлуурын өнгө</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Тоглуулагчийн удирдлагын шилэн хэсгийн өөрчилсөн өнгө</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Шилэн тоглуулагчийн удирдлагын товчлуурын өнгөний эрчим</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Тоглогчийн удирдлагын шилний өнгөний эрчим</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Автомат хадмалга</string>
   <string name="morphe_auto_captions_style_entry_default">Үндсэн</string>
@@ -1941,6 +1963,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Дэлгэцийг цэвэрлэх</string>
   <string name="morphe_shorts_download_action_button_title">Татаж авах товчийг харуулах</string>
+  <string name="morphe_shorts_view_count_title">Харах тоог харуулах</string>
+  <string name="morphe_shorts_view_count_summary">Short-ын үзэлтийн тоог лайк товчлуурын дээр харуулна</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts-ыг автоматаар тоглуулах</string>
   <string name="morphe_shorts_autoplay_summary">Одоогийн Short-ыг давтахын оронд дараагийн Short руу автоматаар шилжинэ</string>

@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">کردارەکانی کلیک و کلیک-و-ڕایگرتنی دوگمەی \'کۆپیکردنی لینکی ڤیدیۆ\' پێچەوانە دەکاتەوە</string>
   <string name="morphe_share_copy_link_button_success">لینکی کۆپی کرا بۆ ڕوونووسگە</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">لینکی لەگەڵ کاتی دیاریکراو کۆپی کرا بۆ ڕوونووسگە</string>
+  <string name="morphe_shorts_copy_link_flyout_title">لینکەکە کۆپی بکە</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">نیشاندانی کۆپی لینک لە مێنیوی Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">بەنemەیەکی کۆپی لینک زیاد دەکات بۆ مێنیوی پلەیەری Shorts. لینکەکە کاتێکی دیاریکراوی تێدایە ئەگەر \'کۆپی کردنی کات بە شێوەی پێشنیارکراو\' چالاک بێت</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">ئەو ڤیدیۆیەی سەیر دەکەیت لە ستاتوسی پرۆفایلی بەکارهێنەری Discord نیشان دەدات</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence ئەو ڤیدیۆیەی لێی دەردەچێت لە پرۆفایلی Discord نیشان دەدات
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">شاردنەوەی دوگمەی ڕێکخستنەکان</string>
   <string name="morphe_player_control_buttons_background_opacity_title">ڕوونی پشتی دوگمەکانی کۆنترۆڵ</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">ڕێکخستنی ڕوونی پاشبنەماکەی پشت دوگمەکانی کۆنترۆڵی پلەیەر و شریتی کات (٠ نادیارە، ١٠٠ ڕەنگێکی تۆخە)</string>
+  <string name="morphe_player_top_buttons_background_title">پاشبنەمەی دوگمەکانی سەرەوە</string>
+  <string name="morphe_player_top_buttons_background_summary">پاشبنەمەی دوگمەکانی کۆنتڕۆڵ لە پشت دوگمەکانی سەرەوەی پەیەرەکەش پیشان دەدات، بۆ ئەوەی لەسەر ڤیدیۆیەکی ڕوون بە ڕوونی بخوێنرێنەوە</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">پاشخانی شیشەی کۆنتڕۆڵەکانی پەخش</string>
+  <string name="morphe_glass_player_control_buttons_summary">پاشخانی دوگمەکانی کۆنتڕۆڵی پەخش، کاتی ڤیدیۆ و کردارە خێراکانی شاشەی تەواو وەک شیشێکی لێڵ دەکێشێت. پێویستی بە Android 12 یان نوێترە</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">ڕەنگی شیشەی کۆنتڕۆڵەکانی پەخش</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">بێ ڕەنگ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">شین</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">سەوز</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">مۆر</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">پەمبە</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">نارنجی</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">سیان</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">تایبەت</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">دەوروبەر (ڕەنگەکانی ڤیدیۆکە)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">ڕەنگی گڵاسی کۆنترۆڵەکانی پلەیەر</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">ڕەنگی تایبەتی گڵاسی کۆنترۆڵەکانی پلەیەر</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">تیژی ڕەنگی گڵاسی کۆنترۆڵەکانی پلەیەر</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">ڕەنگی شووشەی کۆنترۆڵەکانی یاریزان چەند بەهێز بێت</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">کاپشنەکانی خۆکار</string>
   <string name="morphe_auto_captions_style_entry_default">بنەڕەتی</string>
@@ -1895,6 +1917,8 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">پاککردنەوەی شاشە</string>
   <string name="morphe_shorts_download_action_button_title">دوگمەی داگرتن پیشان بدە</string>
+  <string name="morphe_shorts_view_count_title">پیشاندانی ژمارەی بینین</string>
+  <string name="morphe_shorts_view_count_summary">ژمارەی بینەرانی Short لەسەر دوگمەی لایک نیشان دەدرێت</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">لێدانی خۆکاری Shorts</string>
   <string name="morphe_shorts_autoplay_summary">بە شێوەیەکی ئۆتۆماتیکی دەچێت بۆ Short ی داهاتوو لە جیاتی دووبارەکردنەوەی ئێستاکە</string>

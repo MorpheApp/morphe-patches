@@ -643,6 +643,8 @@ Baza podataka je licencirana pod ODC Open Database License (ODbL). Unosi iz Soul
   <string name="morphe_music_glass_action_buttons_summary">Prikazuje dugmad za akcije plejera, kao što su „svidi mi se“ i „podeli“, u staklenom stilu, kako bi ostala čitljiva preko animiranih omota</string>
   <string name="morphe_music_fullscreen_animated_player_title">Plejer u punom ekranu</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Prikazuje sve animirane omote kao pozadinu plejera i sakriva kontrole plejera nakon 5 sekundi ili kada se dodirne omot</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Isključi Apple Music omote iz plejera u punom ekranu</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Prikazuje kvadratne Apple Music omote preko omota plejera, ili u stilu Apple Music plejera, umesto kao pozadinu plejera gde je većina slike odsečena</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Sakrij traku statusa u plejeru u punom ekranu</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Sakriva traku statusa dok su kontrole plejera skrivene</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Prikazuje Canvas video u petlji kao pozadinu plejera. Koristi vaš Spotify token, isto kao i Spotify tekstovi pesama.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music omot&lt;/b&gt;&lt;br&gt;Prikazuje animirani omot albuma preko omota plejera.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video snimci&lt;/b&gt;&lt;br&gt;Prikazuje video snimak u petlji kao pozadinu plejera. Nije potreban nalog, ali Yandex Music nije dostupan u svim zemljama.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferirani omot&lt;/b&gt;&lt;br&gt;Ako je omogućeno više opcija, preferirani omot se koristi kada pesma poseduje isti. Animirani omot se ne prikazuje dok plejer prikazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen plejer&lt;/b&gt;&lt;br&gt;Prikazuje animirani omot iz svih izvora kao pozadinu plejera. Kontrole plejera se sakrivaju nakon 5 sekundi, ili kada se dodirne omot, a traka prikazuje pesmu, tekst uživo i napredak. Dodirnite da ponovo prikažete kontrole, ili dodirnite tekst da ga otvorite.&lt;br&gt;&lt;br&gt;&lt;b&gt;Staklena akciona dugmad&lt;/b&gt;&lt;br&gt;Iscrtava akciona dugmad plejera, kao što su „svidi mi se“ i „podeli“, u obliku staklenih kapsula. Radi sa ili bez animiranog omota.&lt;br&gt;&lt;br&gt;&lt;b&gt;Odricanje od odgovornosti&lt;/b&gt;&lt;br&gt;Spotify Canvas koristi nezvanični Spotify API sa vašim Spotify nalogom. Koristite ga oprezno</string>
@@ -1245,6 +1247,14 @@ Uključivanje preklapanja će promeniti ova podešavanja za vas. Aplikacija će 
   <string name="morphe_music_open_music_links_playlist_loaded">Playlista učitana: pronađeno %1$s od %2$s pesama</string>
   <string name="morphe_music_open_music_links_not_found">Nije pronađeno na YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nije pronađen link za Spotify, Apple Music, Deezer ili TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Eksterni plejer</string>
+  <string name="morphe_music_share_music_service_link_title">Kopiraj link za</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Link za %s je kopiran</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Nije pronađen %s link za ovu pesmu</string>
   <string name="morphe_music_background_audio_video_search_title">Pretražuj u pozadini</string>
   <string name="morphe_music_background_audio_video_search_summary">Traži drugu verziju svakog zapisa dok se on reprodukuje, kako bi prebacivanje bilo brže, a tačka na prekidaču pokazuje da je pronađen muzički video. Troši više podataka i baterije</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Pretražuj samo preko Wi-Fi mreže</string>

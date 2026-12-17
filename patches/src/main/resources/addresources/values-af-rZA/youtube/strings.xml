@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Keer die tik- en tik-en-hou-aksies van die \'Kopieer video skakel\'-knoppie om</string>
   <string name="morphe_share_copy_link_button_success">Skakel na knipbord gekopieer</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Skakel met tydstempel na knipbord gekopieer</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopieer skakel</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Wys Kopieer skakel in die Shorts-kieslys</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Voeg \'n Kopieer skakel-item by die kieslys van die Shorts-speler. Die skakel het \'n tydstempel as \'Kopieer tydstempel by verstek\' aan is</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Wys die video wat jy kyk op jou Discord-gebruikersprofielstatus</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence wys die video wat speel op jou Discord-profiel
@@ -725,6 +728,25 @@ Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightar
   <string name="morphe_hide_settings_button_title">Verberg Instellings-knoppie</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Agtergronddeursigtigheid van kontroleknoppies</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Pas die opasiteit van die agtergrond agter die speler se beheerknoppies en die tydbalk aan (0 is onsigbaar, 100 is ondeursigtig)</string>
+  <string name="morphe_player_top_buttons_background_title">Agtergrond van boonste knoppies</string>
+  <string name="morphe_player_top_buttons_background_summary">Wys ook die agtergrond van die beheerknoppies agter die knoppies bo-aan die speler, sodat hulle leesbaar bly oor \'n helder video</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Glas-spelerbeheer agtergrond</string>
+  <string name="morphe_glass_player_control_buttons_summary">Teken die agtergrond van die spelerbeheerknoppies, die videotyd en die volle-skerm velsnelaksies as matglas. Vereis Android 12 of later</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Glas-spelerbeheer tint</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Geen tint</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blou</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Groen</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Pers</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Pienk</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oranje</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Siaan</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Pasgemaak</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Omgewing (kleure van die video)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Glas-spelerbeheer-tintkleur</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Die pasgemaakte kleur van die glas van die spelerbeheerings</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Glas-spelerbeheer-tintintensiteit</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Hoe sterk die kleur van die glas van die spelerbeheer is</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Outomatiese onderskrifte</string>
   <string name="morphe_auto_captions_style_entry_default">Verstek</string>
@@ -1941,6 +1963,8 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Maak skerm skoon</string>
   <string name="morphe_shorts_download_action_button_title">Wys Aflaai-knoppie</string>
+  <string name="morphe_shorts_view_count_title">Wys vertoon telling</string>
+  <string name="morphe_shorts_view_count_summary">Die kykgetal van die Short word bo die hou-knoppie gewys</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Outospeel Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Gaan outomaties voort na die volgende Short in plaas daarvan om die huidige te herhaal</string>

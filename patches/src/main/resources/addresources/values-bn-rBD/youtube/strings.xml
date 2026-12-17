@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">\'কপি ভিডিও লিঙ্ক\' বাটনের ট্যাপ এবং ট্যাপ-অ্যান্ড-হোল্ড অ্যাকশনগুলি বিপরীত করে।</string>
   <string name="morphe_share_copy_link_button_success">লিঙ্ক ক্লিপবোর্ডে কপি করা হয়েছে</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">টাইমস্ট্যাম্পসহ লিঙ্কটি ক্লিপবোর্ডে অনুলিপি করা হয়েছে</string>
+  <string name="morphe_shorts_copy_link_flyout_title">লিঙ্ক কপি করুন</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts মেনুতে Copy link দেখান</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts প্লেয়ারের মেনুতে একটি Copy link আইটেম যোগ করে। যদি \'Copy timestamp by default\' চালু থাকে, তবে লিঙ্কে একটি টাইমস্ট্যাম্প থাকে</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">আপনার ডিসকর্ড ইউজার প্রোফাইল স্ট্যাটাসে আপনি যে ভিডিওটি দেখছেন তা প্রদর্শন করে</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence আপনার ডিসকর্ড প্রোফাইলে বর্তমানে চালিত ভিডিওটি দেখায়
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">সেটিংস বোতামটি লুকান</string>
   <string name="morphe_player_control_buttons_background_opacity_title">কন্ট্রোল বাটনের পটভূমির অস্বচ্ছতা</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">প্লেয়ার কন্ট্রোল বাটন এবং টাইম বারের পিছনের ব্যাকগ্রাউন্ডের অস্বচ্ছতা সামঞ্জস্য করুন (0 অদৃশ্য, 100 অস্বচ্ছ)</string>
+  <string name="morphe_player_top_buttons_background_title">উপরের বোতামের ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_player_top_buttons_background_summary">প্লেয়ারের উপরের বোতামগুলোর পিছনে কন্ট্রোল বোতামের ব্যাকগ্রাউন্ড প্রদর্শন করে, যাতে উজ্জ্বল ভিডিওর উপরেও সেগুলো স্পষ্টভাবে দেখা যায়</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">গ্লাস প্লেয়ার কন্ট্রোল ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_glass_player_control_buttons_summary">প্লেয়ার কন্ট্রোল বোতাম, ভিডিওর সময় এবং ফুলস্ক্রিন কুইক অ্যাকশনগুলোর ব্যাকগ্রাউন্ডকে ফ্রস্টেড গ্লাসের মতো করে দেখায়। এর জন্য অ্যান্ড্রয়েড ১২ বা তার পরবর্তী সংস্করণ প্রয়োজন</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">গ্লাস প্লেয়ার কন্ট্রোল টিন্ট</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">কোনো টিন্ট নেই</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">নীল</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">সবুজ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">বেগুনি</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">গোলাপি</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">কমলা</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">সায়ান</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">কাস্টম</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">অ্যাম্বিয়েন্ট (ভিডিওর রঙ)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">গ্লাস প্লেয়ার কন্ট্রোলস টিন্ট কালার</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">প্লেয়ার কন্ট্রোলসের গ্লাসের কাস্টম রঙ</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">গ্লাস প্লেয়ার কন্ট্রোলস টিন্ট ইনটেনসিটি</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">প্লেয়ার কন্ট্রোল বোতামের গ্লাসের রঙ কতটা গাঢ় হবে</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">স্বয়ংক্রিয় ক্যাপশন</string>
   <string name="morphe_auto_captions_style_entry_default">ডিফল্ট</string>
@@ -1941,6 +1963,8 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">স্ক্রিন পরিষ্কার করুন</string>
   <string name="morphe_shorts_download_action_button_title">ডাউনলোড বোতাম দেখান</string>
+  <string name="morphe_shorts_view_count_title">দেখার সংখ্যা দেখান</string>
+  <string name="morphe_shorts_view_count_summary">Short-এর ভিউ কাউন্ট লাইক বাটনের উপরে দেখানো হয়েছে</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">অটোপ্লে Shorts</string>
   <string name="morphe_shorts_autoplay_summary">বর্তমান Short পুনরাবৃত্তি করার পরিবর্তে স্বয়ংক্রিয়ভাবে পরবর্তী Short-এ চলে যায়</string>

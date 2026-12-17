@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">แสดงปุ่มดำเนินการของผู้เล่น เช่น ถูกใจและแชร์ ในสไตล์กระจก เพื่อให้สามารถอ่านได้ชัดเจนเมื่ออยู่บนภาพอาร์ตเวิร์กที่มีการเคลื่อนไหว</string>
   <string name="morphe_music_fullscreen_animated_player_title">เครื่องเล่นแบบเต็มหน้าจอ</string>
   <string name="morphe_music_fullscreen_animated_player_summary">แสดงผลงานศิลปะแบบเคลื่อนไหวทั้งหมดเป็นพื้นหลังของเครื่องเล่น และซ่อนการควบคุมเครื่องเล่นหลังจาก 5 วินาทีหรือเมื่อแตะที่ผลงานศิลปะ</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">ยกเว้นภาพอาร์ตเวิร์กของ Apple Music จากเครื่องเล่นแบบเต็มหน้าจอ</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">แสดงภาพอาร์ตเวิร์กทรงจัตุรัสของ Apple Music ทับบนอาร์ตเวิร์กของเครื่องเล่น หรือแสดงในรูปแบบเครื่องเล่นของ Apple Music แทนที่จะเป็นพื้นหลังของเครื่องเล่นซึ่งจะทำให้ภาพส่วนใหญ่ถูกตัดออก</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">ซ่อนแถบสถานะในเครื่องเล่นแบบเต็มหน้าจอ</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">ซ่อนแถบสถานะในขณะที่การควบคุมเครื่องเล่นถูกซ่อนอยู่</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;แสดงวิดีโอ Canvas แบบวนลูปเป็นพื้นหลังของเครื่องเล่น ใช้โทเค็น Spotify ของคุณ เช่นเดียวกับเนื้อเพลงของ Spotify&lt;br&gt;&lt;br&gt;&lt;b&gt;ภาพอาร์ตเวิร์กของ Apple Music&lt;/b&gt;&lt;br&gt;แสดงภาพอาร์ตเวิร์กของอัลบั้มแบบเคลื่อนไหวทับบนอาร์ตเวิร์กของเครื่องเล่น&lt;br&gt;&lt;br&gt;&lt;b&gt;วิดีโอช็อตของ Yandex Music&lt;/b&gt;&lt;br&gt;แสดงวิดีโอช็อตแบบวนลูปเป็นพื้นหลังของเครื่องเล่น ไม่จำเป็นต้องมีบัญชี แต่ Yandex Music ไม่พร้อมให้บริการในทุกประเทศ&lt;br&gt;&lt;br&gt;&lt;b&gt;อาร์ตเวิร์กที่ต้องการ&lt;/b&gt;&lt;br&gt;หากเปิดใช้งานมากกว่าหนึ่งรายการ จะใช้อาร์ตเวิร์กที่ต้องการเมื่อเพลงนั้นมีอาร์ตเวิร์กดังกล่าว จะไม่แสดงอาร์ตเวิร์กแบบเคลื่อนไหวในขณะที่เครื่องเล่นแสดงวิดีโอ&lt;br&gt;&lt;br&gt;&lt;b&gt;เครื่องเล่นแบบเต็มจอ&lt;/b&gt;&lt;br&gt;แสดงอาร์ตเวิร์กแบบเคลื่อนไหวจากทุกแหล่งข้อมูลเป็นพื้นหลังของเครื่องเล่น ตัวควบคุมเครื่องเล่นจะถูกซ่อนหลังจากผ่านไป 5 วินาที หรือเมื่อแตะที่อาร์ตเวิร์ก และจะแสดงแถบระบุเพลง เนื้อเพลงแบบสด และความคืบหน้า แตะเพื่อแสดงตัวควบคุมอีกครั้ง หรือแตะที่เนื้อเพลงเพื่อเปิดเนื้อเพลง&lt;br&gt;&lt;br&gt;&lt;b&gt;ปุ่มดำเนินการแบบกระจก&lt;/b&gt;&lt;br&gt;วาดปุ่มดำเนินการของเครื่องเล่น เช่น ถูกใจและแชร์ ให้เป็นรูปแคปซูลแบบกระจก ใช้งานได้ทั้งแบบที่มีและไม่มีอาร์ตเวิร์กแบบเคลื่อนไหว&lt;br&gt;&lt;br&gt;&lt;b&gt;ข้อสงวนสิทธิ์&lt;/b&gt;&lt;br&gt;Spotify Canvas ใช้ API ของ Spotify ที่ไม่เป็นทางการด้วยบัญชี Spotify ของคุณ โปรดใช้งานด้วยความระมัดระวัง</string>
@@ -1245,6 +1247,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">โหลดเพลย์ลิสต์แล้ว: พบเพลง %1$s จาก %2$s เพลง</string>
   <string name="morphe_music_open_music_links_not_found">ไม่พบใน YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">ไม่พบลิงก์ Spotify, Apple Music, Deezer หรือ TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">เครื่องเล่นภายนอก</string>
+  <string name="morphe_music_share_music_service_link_title">คัดลอกลิงก์ของ</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">คัดลอกลิงก์ %s แล้ว</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">ไม่พบลิงก์ %s สำหรับเพลงนี้</string>
   <string name="morphe_music_background_audio_video_search_title">ค้นหาในพื้นหลัง</string>
   <string name="morphe_music_background_audio_video_search_summary">ค้นหาเวอร์ชันอื่นของแต่ละแทร็กในขณะที่เล่น เพื่อให้สลับได้เร็วขึ้น และจุดบนสวิตช์จะแสดงว่าพบมิวสิกวิดีโอ ใช้ข้อมูลและแบตเตอรี่มากขึ้น</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">ค้นหาผ่าน Wi-Fi เท่านั้น</string>

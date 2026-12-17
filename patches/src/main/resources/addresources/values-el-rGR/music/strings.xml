@@ -639,6 +639,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Εξαίρεση εξωφύλλων Apple Music από τον πρόγραμμα αναπαραγωγής πλήρους οθόνης</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Εμφανίζει τα τετράγωνα εξώφυλλα του Apple Music πάνω από το εξώφυλλο του παίκτη, ή στο στυλ του παίκτη Apple Music, αντί για το φόντο του παίκτη όπου το μεγαλύτερο μέρος τους κόβεται</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Εμφανίζει το επαναλαμβανόμενο βίντεο Canvas ως φόντο του παίκτη. Χρησιμοποιεί το διασταυρωτικό κλειδί (token) του Spotify, όπως και οι στίχοι του Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork Apple Music&lt;/b&gt;&lt;br&gt;Εμφανίζει το κινουμένο εξώφυλλο του άλμπουμ πάνω από το εξώφυλλο του παίκτη.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video shots Yandex Music&lt;/b&gt;&lt;br&gt;Εμφανίζει το επαναλαμβανόμενο βίντεο ως φόντο του παίκτη. Δεν απαιτείται λογαριασμός, αλλά το Yandex Music δεν είναι διαθέσιμο σε όλες τις χώρες.&lt;br&gt;&lt;br&gt;&lt;b&gt;Προτιμώμενο εξώφυλλο&lt;/b&gt;&lt;br&gt;Εάν είναι ενεργοποιημένα περισσότερα από ένα, χρησιμοποιείται το προτιμώμενο εξώφυλλο όταν το τραγούδι το διαθέτει. Το κινουμένο εξώφυλλο δεν εμφανίζεται ενώ ο παίκτης δείχνει βίντεο.&lt;br&gt;&lt;br&gt;&lt;b&gt;Πλήρης οθόνη παίκτη&lt;/b&gt;&lt;br&gt;Εμφανίζει το κινουμένο εξώφυλλο όλων των πηγών ως φόντο του παίκτη. Οι χειριστήρια του παίκτη κρύβονται μετά από 5 δευτερόλεπτα ή όταν πατήσετε το εξώφυλλο, και μια γραμμή δείχνει το τραγούδι, τους ζωντανούς στίχους και την πρόοδο. Πατήστε για να εμφανίσετε ξανά τα χειριστήρια ή πατήστε τους στίχους για να τους ανοίξετε.&lt;br&gt;&lt;br&gt;&lt;b&gt;Γυάλινα κουμπιά ενεργειών&lt;/b&gt;&lt;br&gt;Σχεδιάζει τα κουμπιά ενεργειών του παίκτη, όπως το \"μου αρέσει\" και η κοινή χρήση, ως γυάλινες κάψουλες. Λειτουργεί με ή χωρίς κινουμένο εξώφυλλο.&lt;br&gt;&lt;br&gt;&lt;b&gt;Αποποίηση ευθύνης&lt;/b&gt;&lt;br&gt;Το Spotify Canvas χρησιμοποιεί ένα ανεπίσημο API του Spotify με τον λογαριασμό σας στο Spotify. Χρησιμοποιήστε το με προσοχή</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Πρόσθετο αναπαραγωγής Apple Music</string>
@@ -1239,6 +1241,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">Η λίστα αναπαραγωγής φορτώθηκε: Βρέθηκαν %1$s από τα %2$s τραγούδια</string>
   <string name="morphe_music_open_music_links_not_found">Δεν βρέθηκε στο YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Δεν βρέθηκε σύνδεσμος Spotify, Apple Music, Deezer ή TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Εξωτερικός παίκτης</string>
+  <string name="morphe_music_share_music_service_link_title">Αντιγραφή συνδέσμου για</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Ο σύνδεσμος του %s αντιγράφηκε</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Δεν βρέθηκε σύνδεσμος %s για αυτό το τραγούδι</string>
   <string name="morphe_music_background_audio_video_search_title">Αναζήτηση στο παρασκήνιο</string>
   <string name="morphe_music_background_audio_video_search_summary">Αναζητά την άλλη έκδοση κάθε κομματιού κατά την αναπαραγωγή, ώστε η εναλλαγή να είναι ταχύτερη και μια τελεία στον διακόπτη να δείχνει ότι βρέθηκε ένα μουσικό βίντεο. Χρησιμοποιεί περισσότερα δεδομένα και μπαταρία</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Αναζήτηση μόνο μέσω Wi-Fi</string>

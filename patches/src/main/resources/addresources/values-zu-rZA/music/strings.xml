@@ -643,6 +643,8 @@ Idatha ibhaliswe ngaphansi kwe-ODC Open Database License (ODbL). Okubhalwe ku-So
   <string name="morphe_music_glass_action_buttons_summary">Ikhombisa izinkinobho zezenzo zomdlali, njengokuthanda nokwabelana, ngendlela yengilazi, ukuze zihlale zifundeka phezu kwemidwebo ehambayo</string>
   <string name="morphe_music_fullscreen_animated_player_title">Umdlali osipha isikrini sonke</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Ikhombisa wonke ama-artwork anamathisela njengengxamu yomdlali, futhi ifihle izilawuli zomdlali emva kwemizuzwana eyi-5 noma lapho ama-artwork echaphazelwe</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Khipha imifanekiso ye-Apple Music kumdlali we-full-screen</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Ikhombisa imifanekiso yezikwele ze-Apple Music phezu kwemifanekiso yomdlali, noma ngendlela yomdlali we-Apple Music, esikhundleni sokuba kube yisizinda somdlali lapho ingxenye enkulu yayo isikhiyiwe</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Fihla ibha yesimo kumdlali osipha isikrini sonke</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Ifihla ibha yesimo ngenkathi izilawuli zomdlali zifihlele</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ikhombisa ividiyo ye-Canvas ephindaphindayo njengengemuva lomdlali. Isebenzisa itokeni lakho le-Spotify, elifana namagama engoma e-Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Ikhombisa isithombe se-album esinyakayo phezu kwesithombe somdlali.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Ikhombisa isithombe sevidiyo esiphindaphindayo njengengemuva lomdlali. Akudingeki i-akhawunti, kodwa i-Yandex Music ayitholakali kuzo zonke izwe.&lt;br&gt;&lt;br&gt;&lt;b&gt;Isithombe esikhethiwe&lt;/b&gt;&lt;br&gt;Uma kungezinhlobo eziningi ezivulwe, isithombe esikhethiwe sisebenzisa lapho iculo linaso. Isithombe esinyakayo asikhonjiswa ngenkathi umdlali ekhombisa ividiyo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Umdlali weskrini siphelele&lt;/b&gt;&lt;br&gt;Ikhombisa isithombe esinyakayo sazo zonke izimina njengengemuva lomdlali. Izilawuli zomdlali zifihliwe ngemva kwezizakithi ezingu-5, noma lapho isithombe sithinthelwe, kanti ibha ikhombisa iculo, amazwi aqondile kanye nenqubo. Thinta ukuze ukhombise izilawuli futhi, noma uthinte amazwi ukuze uvule.&lt;br&gt;&lt;br&gt;&lt;b&gt;Izinkinobho zezenzo zengilazi&lt;/b&gt;&lt;br&gt;Idweba izinkinobho zezenzo zomdlali, njengokuthanda nokwabelana, njengezikhonkwane zengilazi. Isebenza nangesithombe esinyakayo noma ngaphandle kwaso.&lt;br&gt;&lt;br&gt;&lt;b&gt;Isixwayiso&lt;/b&gt;&lt;br&gt;I-Spotify Canvas isebenzisa i-API ye-Spotify engasebenzi ngokusemthethweni ne-akhawunti yakho ye-Spotify. Isebenzise ngokucophelela</string>
@@ -1245,6 +1247,14 @@ Ukuvula i-crossfade kushintsha lezi zilungiselelo kuwe. I-app iqala kabusha laph
   <string name="morphe_music_open_music_links_playlist_loaded">Uhlu lwezingoma lulayidiwe: %1$s kwezingoma %2$s zitholwe</string>
   <string name="morphe_music_open_music_links_not_found">Akutholakali ku-YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Akukho link ye-Spotify, Apple Music, Deezer noma i-TIDAL etholakala</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Umdlali wangaphandle</string>
+  <string name="morphe_music_share_music_service_link_title">Kopisha i-link ka</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">i-link ye-%s ikopishwe</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Ayitholakali i-link ye-%s yale ngoma</string>
   <string name="morphe_music_background_audio_video_search_title">Sesha ngemuva</string>
   <string name="morphe_music_background_audio_video_search_summary">Ifuna enye inguqulo yomculo ngesikhathi udlala, ukuze ukushintsha kube ngokushesha futhi ichashaza ukuthi kuvunyelwe i-music video. Isebenzisa idatha nebhethri eliningi</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Sesha ku-Wi-Fi kuphela</string>

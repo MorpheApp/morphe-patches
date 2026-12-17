@@ -643,6 +643,8 @@ Pangkalan data ini dilesenkan di bawah Lesen Pangkalan Data Terbuka ODC (ODbL). 
   <string name="morphe_music_glass_action_buttons_summary">Menunjukkan butang tindakan pemain, seperti suka dan kongsi, dengan gaya kaca, supaya ia kekal boleh dibaca di atas karya seni animasi</string>
   <string name="morphe_music_fullscreen_animated_player_title">Pemain skrin penuh</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Memaparkan semua karya seni animasi sebagai latar belakang pemain, dan menyembunyikan kawalan pemain selepas 5 saat atau apabila karya seni diketik</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Kecualikan karya seni Apple Music daripada pemain skrin penuh</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Menunjukkan karya seni Apple Music berbentuk segi empat di atas karya seni pemain, atau dalam gaya pemain Apple Music, dan bukannya sebagai latar belakang pemain di mana sebahagian besarnya terpotong</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Sembunyikan bar status dalam pemain skrin penuh</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Menyembunyikan bar status semasa kawalan pemain disembunyikan</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Menunjukkan video Canvas berulang sebagai latar belakang pemain. Menggunakan token Spotify anda, sama seperti lirik Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Karya seni Apple Music&lt;/b&gt;&lt;br&gt;Menunjukkan karya seni album beranimasi di atas karya seni pemain.&lt;br&gt;&lt;br&gt;&lt;b&gt;Tangkapan video Yandex Music&lt;/b&gt;&lt;br&gt;Menunjukkan tangkapan video berulang sebagai latar belakang pemain. Tiada akaun diperlukan, tetapi Yandex Music tidak tersedia di semua negara.&lt;br&gt;&lt;br&gt;&lt;b&gt;Karya seni pilihan&lt;/b&gt;&lt;br&gt;Jika lebih daripada satu didayakan, karya seni pilihan digunakan apabila lagu memilikinya. Karya seni beranimasi tidak dipaparkan semasa pemain menunjukkan video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pemain skrin penuh&lt;/b&gt;&lt;br&gt;Menunjukkan karya seni beranimasi daripada semua sumber sebagai latar belakang pemain. Kawalan pemain disembunyikan selepas 5 saat, atau apabila karya seni diketik, dan bar menunjukkan lagu, lirik langsung dan kemajuan. Ketik untuk menunjukkan kawalan semula, atau ketik lirik untuk membukanya.&lt;br&gt;&lt;br&gt;&lt;b&gt;Butang tindakan kaca&lt;/b&gt;&lt;br&gt;Melukis butang tindakan pemain, seperti suka dan kongsi, sebagai kapsul kaca. Berfungsi dengan atau tanpa karya seni beranimasi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Penafian&lt;/b&gt;&lt;br&gt;Spotify Canvas menggunakan API Spotify tidak rasmi dengan akaun Spotify anda. Gunakannya dengan berhati-hati</string>
@@ -1245,6 +1247,14 @@ Mengaktifkan pudar silang akan mengubah tetapan ini untuk anda. Aplikasi akan di
   <string name="morphe_music_open_music_links_playlist_loaded">Senarai main dimuatkan: %1$s daripada %2$s lagu ditemui</string>
   <string name="morphe_music_open_music_links_not_found">Tidak dijumpai di YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Tiada pautan Spotify, Apple Music, Deezer atau TIDAL ditemui</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Pemain luaran</string>
+  <string name="morphe_music_share_music_service_link_title">Salin pautan</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Pautan %s disalin</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Tiada pautan %s ditemui untuk lagu ini</string>
   <string name="morphe_music_background_audio_video_search_title">Cari di latar belakang</string>
   <string name="morphe_music_background_audio_video_search_summary">Mencari versi lain bagi setiap trek semasa ia dimainkan, supaya pertukaran menjadi lebih pantas dan titik pada suis menunjukkan video muzik telah ditemui. Menggunakan lebih banyak data dan bateri</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Cari menggunakan Wi-Fi sahaja</string>

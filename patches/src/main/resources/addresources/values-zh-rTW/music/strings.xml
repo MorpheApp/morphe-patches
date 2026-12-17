@@ -641,6 +641,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">玻璃質感操作按鈕</string>
   <string name="morphe_music_glass_action_buttons_summary">以玻璃質感顯示播放器的操作按鈕，例如喜歡和分享，使其在動畫封面圖上仍清晰可見</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">從全螢幕播放器中排除 Apple Music 專輯封面</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">在播放器封面之上以正方形顯示 Apple Music 專輯封面，或以 Apple Music 播放器風格顯示，而非作為大部分會被裁切掉的播放器背景</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;將循環的 Canvas 影片顯示為播放器背景。使用您的 Spotify 權杖，與 Spotify 歌詞相同。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 封面藝術&lt;/b&gt;&lt;br&gt;在播放器封面之上顯示動畫專輯封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 影片片段&lt;/b&gt;&lt;br&gt;將循環的影片片段顯示為播放器背景。不需要帳戶，但 Yandex Music 並非在所有國家/地區都可用。&lt;br&gt;&lt;br&gt;&lt;b&gt;優先封面藝術&lt;/b&gt;&lt;br&gt;如果啟用了多個選項，當歌曲具有封面藝術時，將使用優先封面藝術。當播放器顯示影片時，不會顯示動畫封面藝術。&lt;br&gt;&lt;br&gt;&lt;b&gt;全螢幕播放器&lt;/b&gt;&lt;br&gt;將所有來源的動畫封面藝術顯示為播放器背景。播放控制項會在 5 秒後或點擊封面藝術時隱藏，並顯示一條包含歌曲、即時歌詞和進度的進度條。點擊以再次顯示控制項，或點擊歌詞以開啟歌詞。&lt;br&gt;&lt;br&gt;&lt;b&gt;玻璃效果操作按鈕&lt;/b&gt;&lt;br&gt;將播放器的操作按鈕（如喜歡和分享）繪製為玻璃膠囊狀。無論是否使用動畫封面藝術均可運作。&lt;br&gt;&lt;br&gt;&lt;b&gt;免責聲明&lt;/b&gt;&lt;br&gt;Spotify Canvas 使用非官方的 Spotify API 並連接您的 Spotify 帳戶。請謹慎使用。</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music 播放器</string>
@@ -1241,6 +1243,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">播放清單已載入：已找到 %1$s / %2$s 首歌曲</string>
   <string name="morphe_music_open_music_links_not_found">在 YouTube Music 上找不到</string>
   <string name="morphe_music_open_music_links_no_link">找不到 Spotify、Apple Music、Deezer 或 TIDAL 連結</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">外部播放器</string>
+  <string name="morphe_music_share_music_service_link_title">複製</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s 連結已複製</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">找不到此歌曲的 %s 連結</string>
   <string name="morphe_music_background_audio_video_search_title">背景搜尋</string>
   <string name="morphe_music_background_audio_video_search_summary">在播放每首曲目時搜尋其另一個版本，使切換速度更快，且切換開關上的小點會顯示已找到音樂影片。會消耗更多數據和電量</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">僅在 Wi-Fi 時搜尋</string>

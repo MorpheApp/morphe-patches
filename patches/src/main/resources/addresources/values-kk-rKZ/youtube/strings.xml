@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">«Бейне сілтемесін көшіру» батырмасының бір рет басу және басып тұру әрекеттерін ауыстырады</string>
   <string name="morphe_share_copy_link_button_success">Сілтеме алмасу буферіне көшірілді</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Уақыт белгісі бар сілтеме алмасу буферіне көшірілді</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Сілтемені көшіру</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts мәзірінде \"Сілтемені көшіру\" батырмасын көрсету</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts плеерінің мәзіріне \"Сілтемені көшіру\" тармағын қосады. Егер \"Әдепкі бойынша уақыт белгісін көшіру\" қосулы болса, сілтемеде уақыт белгісі болады</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Discord пайдаланушы профилінің мәртебесінде сіз қарап отырған бейнені көрсетеді</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence профиліңізде ойнатылып жатқан бейнені көрсетеді
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">Баптаулар түймесін жасыру</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Басқару батырмалары фонының мөлдірлігі</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Плеер басқару түймелері мен уақыт жолағының артындағы фонның мөлдірлігін реттеңіз (0 — көрінбейді, 100 — толық түсті)</string>
+  <string name="morphe_player_top_buttons_background_title">Жоғарғы батырмалардың фоны</string>
+  <string name="morphe_player_top_buttons_background_summary">Плеердің жоғарғы жағындағы басқару батырмаларының артына да фонды көрсетеді, сонда олар ашық түсті бейнелерде де анық көрінеді</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Плеер басқару элементтерінің шыны фоны</string>
+  <string name="morphe_glass_player_control_buttons_summary">Плеерді басқару батырмаларының фонын, бейне уақытын және толық экранды жылдам әрекеттерді күңгірт шыны ретінде салады. Android 12 немесе одан кейінгі нұсқаларды талап етеді</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Плеер басқару элементтерінің шыны түсі</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Түс жоқ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Көк</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Жасыл</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Күлгін</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Қызғылт</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Қызғылт сары</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Циан</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Жеке</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Айнала (бейне түстері)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Шыны плеер басқару элементтерінің реңкі</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Плеер басқару элементтері шынысының жеке түсі</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Шыны плеер басқару элементтері реңкінің қарқындылығы</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Ойнатушы басқару элементтері шынысының түсі қаншалықты қарлы болатыны</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Автоматты субтитрлер</string>
   <string name="morphe_auto_captions_style_entry_default">Әдепкі</string>
@@ -1941,6 +1963,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Экранды тазалау</string>
   <string name="morphe_shorts_download_action_button_title">Жүктеу батырмасын көрсету</string>
+  <string name="morphe_shorts_view_count_title">Көру санын көрсету</string>
+  <string name="morphe_shorts_view_count_summary">Short қаралым саны лайк батырмасының жоғарысында көрсетіледі</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts видеоларын автоматты түрде ойнату</string>
   <string name="morphe_shorts_autoplay_summary">Ағымдағыны қайталаудың орнына келесі Short-қа автоматты түрде ауысады</string>

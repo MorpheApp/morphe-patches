@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">ცვლის \"ვიდეო ბმულის კოპირების\" ღილაკის დაჭერისა და გრძელად დაჭერის მოქმედებებს</string>
   <string name="morphe_share_copy_link_button_success">ბმული დაკოპირდა ბუფერში</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">ბმული დროის აღნიშვნით დაკოპირდა ბუფერში</string>
+  <string name="morphe_shorts_copy_link_flyout_title">ბმულის კოპირება</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">აჩვენოს ბმულის კოპირება Shorts-ის მენიუში</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">ამატებს ბმულის კოპირების პუნქტს Shorts-ის ప్ლეერის მენიუში. ბმულს აქვს დროის აღნიშვნა, თუ ჩართულია \"კოპირება დროის აღნიშვნით ნაგულისხმევად\"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">აჩვენებს ვიდეოს, რომელსაც უყურებთ, თქვენი Discord-ის მომხმარებლის პროფილის სტატუსში</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence აჩვენებს გამთამაშებელ ვიდეოს თქვენს Discord-ის პროფილზე
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">პარამეტრების ღილაკის დამალვა</string>
   <string name="morphe_player_control_buttons_background_opacity_title">მართვის ღილაკების ფონის გამჭვირვალობა</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">დაარეგულირეთ ფონის გამჭვირვალობა პლეერის მართვის ღილაკებისა და დროის ზოლის უკან (0 არის უხილავი, 100 არის სრულად გაუმჭვირვალე)</string>
+  <string name="morphe_player_top_buttons_background_title">ზედა ღილაკების ფონი</string>
+  <string name="morphe_player_top_buttons_background_summary">აჩვენებს საკონტროლო ღილაკების ფონს მოთამაშებლის ზედა ნაწილში მდებარე ღილაკების უკანაც, რათა ისინი კვლავ წაკითხვადი იყოს ღია ფერების ვიდეოზე</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">მოთამაშის მართვის ღილაკების შუშისფერი ფონი</string>
+  <string name="morphe_glass_player_control_buttons_summary">ხატავს მოთამაშის მართვის ღილაკების, ვიდეოს დროის და სრული ეკრანის სწრაფი მოქმედებების ფონს, როგორც დატენილ შუშას. საჭიროებს Android 12-ს ან უფრო ახალს</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">მოთამაშის მართვის ღილაკების შუშისფერი ტონალობა</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">ტონალობის გარეშე</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">ლურჯი</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">მწვანე</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">იასამნისფერი</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">ვარდისფერი</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">ნარინჯისფერი</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">ციანისფერი</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">საკუთარი</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (ვიდეოს ფერები)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Glass პლეერის მართვის ღილაკების ფერი</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">პლეერის მართვის ღილაკების შუშის საკუთარი ფერი</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">შგამსმობელის მართვის ღილაკების მინის ფერის ინტენსივობა</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">რამდენად მკვეთრია გამსმობელის მართვის ღილაკების მინის ფერი</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">ავტომატური სუბტიტრები</string>
   <string name="morphe_auto_captions_style_entry_default">ნაგულისხმები</string>
@@ -1941,6 +1963,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">ეკრანის გასუფთავება</string>
   <string name="morphe_shorts_download_action_button_title">აჩვენეთ ჩამოტვირთვის ღილაკი</string>
+  <string name="morphe_shorts_view_count_title">ნახვების რაოდენობის ჩვენება</string>
+  <string name="morphe_shorts_view_count_summary">Short-ის ნახვების რაოდენობა ჩანს მოწონების ღილაკის ზემოთ</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts-ის ავტომატური დაკვრა</string>
   <string name="morphe_shorts_autoplay_summary">ავტომატურად გადადის შემდეგ Short-ზე მიმდინარესის განმეორების ნაცვლად</string>

@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">प्लेयर के एक्शन बटन, जैसे कि लाइक और शेयर, को ग्लास स्टाइल में दिखाता है, ताकि वे एनिमेटेड आर्टवर्क पर भी पढ़े जा सकें</string>
   <string name="morphe_music_fullscreen_animated_player_title">फुल-स्क्रीन प्लेयर</string>
   <string name="morphe_music_fullscreen_animated_player_summary">सभी एनिमेटेड आर्टवर्क को प्लेयर बैकग्राउंड के रूप में दिखाता है, और 5 सेकंड बाद या आर्टवर्क पर टैप करने पर प्लेयर कंट्रोल्स को छिपा देता है</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">फुल-स्क्रीन प्लेयर से Apple Music आर्टवर्क को बाहर करें</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">प्लेयर आर्टवर्क के ऊपर वर्गाकार Apple Music आर्टवर्क, या Apple Music प्लेयर स्टाइल में दिखाता है, बजाय प्लेयर बैकग्राउंड के जहाँ इसका अधिकांश हिस्सा कट जाता है</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">फुल-स्क्रीन प्लेयर में स्टेटस बार छिपाएं</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">जब प्लेयर कंट्रोल्स छिपे होते हैं तब स्टेटस बार को छिपा देता है</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;प्लेयर बैकग्राउंड के रूप में लूपिंग Canvas वीडियो दिखाता है। यह आपके Spotify टोकन का उपयोग करता है, जैसा कि Spotify लिरिक्स के लिए होता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;प्लेयर आर्टवर्क के ऊपर एनिमेटेड एल्बम आर्टवर्क दिखाता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;प्लेयर बैकग्राउंड के रूप में लूपिंग वीडियो शॉट दिखाता है। किसी खाते की आवश्यकता नहीं है, लेकिन Yandex Music सभी देशों में उपलब्ध नहीं है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;यदि एक से अधिक सक्षम हैं, तो जब गाने में यह उपलब्ध हो, तो पसंदीदा आर्टवर्क का उपयोग किया जाता है। जब प्लेयर वीडियो दिखाता है तब एनिमेटेड आर्टवर्क नहीं दिखाया जाता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;सभी स्रोतों के एनिमेटेड आर्टवर्क को प्लेयर बैकग्राउंड के रूप में दिखाता है। प्लेयर कंट्रोल 5 सेकंड के बाद, या आर्टवर्क पर टैप करने पर छिप जाते हैं, और एक बार गाना, लाइव लिरिक्स और प्रोग्रेस दिखाता है। कंट्रोल को फिर से दिखाने के लिए टैप करें, या लिरिक्स खोलने के लिए उन पर टैप करें।&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;प्लेयर के एक्शन बटन, जैसे लाइक और शेयर, को ग्लास कैप्सूल के रूप में बनाता है। यह एनिमेटेड आर्टवर्क के साथ या उसके बिना काम करता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;अस्वीकरण&lt;/b&gt;&lt;br&gt;Spotify Canvas आपके Spotify खाते के साथ एक अनौपचारिक Spotify API का उपयोग करता है। इसका उपयोग सावधानी से करें।</string>
@@ -1240,6 +1242,14 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_open_music_links_playlist_loaded">प्लेलिस्ट लोड हुई: %2$s में से %1$s गाने मिले</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music पर नहीं मिला</string>
   <string name="morphe_music_open_music_links_no_link">कोई Spotify, Apple Music, Deezer या TIDAL लिंक नहीं मिला</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">एक्सटर्नल प्लेयर</string>
+  <string name="morphe_music_share_music_service_link_title">का लिंक कॉपी करें</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s लिंक कॉपी हो गया</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">इस गाने के लिए कोई %s लिंक नहीं मिला</string>
   <string name="morphe_music_background_audio_video_search_title">बैकग्राउंड में खोजें</string>
   <string name="morphe_music_background_audio_video_search_summary">जब ट्रैक बजता है तो यह उसके दूसरे वर्ज़न की खोज करता है, ताकि स्विच करना तेज़ हो और स्विच पर एक बिंदु यह दर्शाता है कि म्यूज़िक वीडियो मिल गया है। इसमें ज़्यादा डेटा और बैटरी का उपयोग होता है</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">केवल वाई-फाई पर खोजें</string>

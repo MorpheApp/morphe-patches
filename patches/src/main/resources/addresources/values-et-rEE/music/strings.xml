@@ -643,6 +643,8 @@ Andmebaas on litsentseeritud ODC Open Database License (ODbL) järgi. xoundbyte'
   <string name="morphe_music_glass_action_buttons_summary">Kuvab pleieri toimingunuppe, näiteks meeldimist ja jagamist, klaasistiilis, et need püsiksid animeeritud kujunduse peal loetavad</string>
   <string name="morphe_music_fullscreen_animated_player_title">Täisekrani pleier</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Kuvatab kogu animeeritud albumikunsti pleieri taustana ning peidab pleieri juhtimispaneeli 5 sekundi pärast või albumikunsti puudutamisel</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">leavesel Apple Musici albumikunsti täisekraani mängijast</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Kuvab kandilise Apple Musici albumikunsti mängija albumikunsti kohal või Apple Musici mängija stiilis, selle asemel et see oleks mängija taustaks, kus on suurem osa pildist lõigatud</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Peida olekuriba täisekranis</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Peidab olekuriba, kui pleieri juhtimispaneel on peidetud</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Kuvaab korduv Canvasi videot pleieri taustaks. Kasutab teie Spotify tokent, samamoodi kui Spotify laulutekstid.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Musici albumikunst&lt;/b&gt;&lt;br&gt;Kuvaab animeeritud albumikunsti üle pleieri albumikunsti.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Musici videolõigud&lt;/b&gt;&lt;br&gt;Kuvaab korduvat videolõiku pleieri taustaks. Kontot ei ole vaja, kuid Yandex Music ei ole kõigis riikides saadaval.&lt;br&gt;&lt;br&gt;&lt;b&gt;Eelistatud albumikunst&lt;/b&gt;&lt;br&gt;Kui on aktiveeritud rohkem kui üks, kasutatakse eelistatud albumikunsti siis, kui laulul see on. Animeeritud albumikunsti ei kuvata, kui pleier näitab videot.&lt;br&gt;&lt;br&gt;&lt;b&gt;Täisekraani pleier&lt;/b&gt;&lt;br&gt;Kuvaab kõigi allikate animeeritud albumikunsti pleieri taustaks. Pleieri juhtimispaneel peidetakse 5 sekundi pärast või albumikunsti puudutamisel ning riba kuvab laulu, reaalajas laulutekste ja edenemise. Puudutage, et juhtimispaneel uuesti kuvada, või puudutage laulutekste, et need avada.&lt;br&gt;&lt;br&gt;&lt;b&gt;Klaasjasid tegevusnupud&lt;/b&gt;&lt;br&gt;Joonistab pleieri tegevusnupud, näiteks \"meeldiv\" ja \"jaga\", kui klaaskapsleid. Toimib nii animeeritud albumikunstiga kui ka ilma selleta.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastutuse välistamine&lt;/b&gt;&lt;br&gt;Spotify Canvas kasutab teie Spotify kontoga mitteofitsiaalset Spotify API-t. Kasutage seda ettevaatlikult</string>
@@ -1246,6 +1248,14 @@ Ristuvate üleminekute sisselülitamine muudab need seaded automaatselt. Rakendu
   <string name="morphe_music_open_music_links_playlist_loaded">Playlista laaditud: leiti %1$s %2$s laulust</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Musicist ei leitud</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music, Deezer või TIDAL linki ei leitud</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Välise mängija</string>
+  <string name="morphe_music_share_music_service_link_title">Kopeeri link</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s link on kopeeritud</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Selle laulu jaoks ei leitud %s linki</string>
   <string name="morphe_music_background_audio_video_search_title">Otsi taustal</string>
   <string name="morphe_music_background_audio_video_search_summary">Otsib iga loo teist versiooni esituse ajal, et lülitus oleks kiirem; lüliti punkt näitab, et on leitud muusikavideo. Kasutab rohkem andmeid ja akut</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Otsi ainult Wi-Fi võrgus</string>

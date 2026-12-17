@@ -643,6 +643,8 @@ Aby zapewnić ciągłość synchronizacji podczas odtwarzania w tle, upewnij si�
   <string name="morphe_music_glass_action_buttons_summary">Wyświetla przyciski akcji odtwarzacza, takie jak polubienie i udostępnienie, w szklanym stylu, aby pozostały czytelne na tle animowanej okładki</string>
   <string name="morphe_music_fullscreen_animated_player_title">Odtwarzacz pełnoekranowy</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Wyświetla wszystkie animowane okładki jako tło odtwarzacza i ukrywa przyciski sterowania po 5 sekundach lub po dotknięciu okładki</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Wyklucz okładki Apple Music z odtwarzacza pełnoekranowego</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Wyświetla kwadratową okładkę Apple Music nad okładką odtwarzacza lub w stylu odtwarzacza Apple Music, zamiast jako tło odtwarzacza, gdzie większość obrazu jest ucięta</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Ukryj pasek stanu w odtwarzaczu pełnoekranowym</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Ukrywa pasek stanu, gdy przyciski sterowania odtwarzacza są ukryte</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Wyświetla zapętlony film Canvas jako tło odtwarzacza. Używa Twojego tokenu Spotify, tego samego co teksty utworów ze Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Okładki Apple Music&lt;/b&gt;&lt;br&gt;Wyświetla animowaną okładkę albumu zamiast standardowej okładki w odtwarzaczu.&lt;br&gt;&lt;br&gt;&lt;b&gt;Klipy filmowe Yandex Music&lt;/b&gt;&lt;br&gt;Wyświetla zapętlony klip filmowy jako tło odtwarzacza. Konto nie jest wymagane, ale usługa Yandex Music nie jest dostępna we wszystkich krajach.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferowana okładka&lt;/b&gt;&lt;br&gt;Jeśli włączono więcej niż jedną opcję, używana jest preferowana okładka, gdy utwór ją posiada. Animowana okładka nie jest wyświetlana, gdy odtwarzacz odtwarza film.&lt;br&gt;&lt;br&gt;&lt;b&gt;Odtwarzacz pełnoekranowy&lt;/b&gt;&lt;br&gt;Wyświetla animowane okładki ze wszystkich źródeł jako tło odtwarzacza. Przyciski sterowania są ukrywane po 5 sekundach lub po dotknięciu okładki, a pasek pokazuje utwór, zsynchronizowany tekst i postęp. Dotknij, aby ponownie pokazać sterowanie, lub dotknij tekstu utworu, aby go otworzyć.&lt;br&gt;&lt;br&gt;&lt;b&gt;Szklane przyciski akcji&lt;/b&gt;&lt;br&gt;Wyświetla przyciski akcji odtwarzacza, takie jak polubienie i udostępnienie, jako szklane kapsułki. Działa z animowaną okładką lub bez niej.&lt;br&gt;&lt;br&gt;&lt;b&gt;Zastrzeżenie&lt;/b&gt;&lt;br&gt;Spotify Canvas korzysta z nieoficjalnego API Spotify z Twoim kontem Spotify. Używaj ostrożnie</string>
@@ -1245,6 +1247,14 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
   <string name="morphe_music_open_music_links_playlist_loaded">Wczytano playlistę: znaleziono %1$s z %2$s utworów</string>
   <string name="morphe_music_open_music_links_not_found">Nie znaleziono w YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nie znaleziono linku Spotify, Apple Music, Deezer ani TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Zewnętrzny odtwarzacz</string>
+  <string name="morphe_music_share_music_service_link_title">Kopiuj link do</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">skopiowano link %s</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Nie znaleziono linku %s dla tego utworu</string>
   <string name="morphe_music_background_audio_video_search_title">Szukaj w tle</string>
   <string name="morphe_music_background_audio_video_search_summary">Szuka drugiej wersji każdego utworu podczas jego odtwarzania, dzięki czemu przełączanie jest szybsze, a kropka na przełączniku wskazuje znalezienie teledysku. Zużywa więcej danych i baterii</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Szukaj tylko przez Wi-Fi</string>

@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">좋아요 및 공유와 같은 플레이어의 액션 버튼을 글래스 스타일로 표시하여 애니메이션 아트워크 위에서도 읽기 쉽게 유지합니다</string>
   <string name="morphe_music_fullscreen_animated_player_title">전체 화면 플레이어</string>
   <string name="morphe_music_fullscreen_animated_player_summary">모든 애니메이션 아트워크를 플레이어 배경으로 표시하며, 5초 후 또는 아트워크를 탭했을 때 플레이어 컨트롤을 숨깁니다</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">전체 화면 플레이어에서 Apple Music 아트워크 제외</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">대부분이 잘려 나가는 플레이어 배경 대신, 플레이어 아트워크 위에 정사각형 Apple Music 아트워크를 표시하거나 Apple Music 플레이어 스타일로 표시합니다</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">전체 화면 플레이어에서 상태 표시줄 숨기기</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">플레이어 컨트롤이 숨겨진 동안 상태 표시줄을 숨깁니다</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;루핑 Canvas 비디오를 플레이어 배경으로 표시합니다. Spotify 가사와 동일하게 Spotify 토큰을 사용합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 아트워크&lt;/b&gt;&lt;br&gt;플레이어 아트워크 위에 애니메이션 앨범 아트워크를 표시합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 비디오 샷&lt;/b&gt;&lt;br&gt;루핑 비디오 샷을 플레이어 배경으로 표시합니다. 계정은 필요하지 않지만, Yandex Music은 모든 국가에서 사용할 수 없습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;기본 아트워크&lt;/b&gt;&lt;br&gt;두 가지 이상의 옵션이 활성화된 경우, 곡에 해당 아트워크가 있으면 기본 아트워크가 사용됩니다. 플레이어에 비디오가 표시되는 동안에는 애니메이션 아트워크가 표시되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;전체 화면 플레이어&lt;/b&gt;&lt;br&gt;모든 소스의 애니메이션 아트워크를 플레이어 배경으로 표시합니다. 플레이어 컨트롤은 5초 후 또는 아트워크를 탭하면 숨겨지며, 곡 정보, 라이브 가사 및 진행률을 표시하는 바가 나타납니다. 다시 탭하면 컨트롤이 표시되고, 가사를 탭하면 가사 창이 열립니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;글래스 액션 버튼&lt;/b&gt;&lt;br&gt;좋아요 및 공유와 같은 플레이어의 액션 버튼을 글래스 캡슐 형태로 그립니다. 애니메이션 아트워크 유무와 관계없이 작동합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;면책 조항&lt;/b&gt;&lt;br&gt;Spotify Canvas는 Spotify 계정으로 비공식 Spotify API를 사용합니다. 주의해서 사용하십시오.</string>
@@ -1247,6 +1249,14 @@ LOGIN_INFO"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">재생목록 로드됨: %2$s곡 중 %1$s곡 찾음</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music에서 찾을 수 없음</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music, Deezer 또는 TIDAL 링크를 찾을 수 없습니다</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">외부 플레이어</string>
+  <string name="morphe_music_share_music_service_link_title">의 링크 복사</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s 링크가 복사되었습니다</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">이 곡에 대한 %s 링크를 찾을 수 없습니다</string>
   <string name="morphe_music_background_audio_video_search_title">백그라운드에서 검색</string>
   <string name="morphe_music_background_audio_video_search_summary">트랙 재생 중에 다른 버전을 검색하여 더 빠르게 전환할 수 있게 하며, 전환 스위치의 점 표시를 통해 뮤직 비디오가 검색되었음을 알립니다. 데이터 및 배터리 사용량이 증가합니다</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Wi-Fi에서만 검색</string>

@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Змінює місцями одноразове та тривале натискання для кнопки \"Копіювати посилання на відео\"</string>
   <string name="morphe_share_copy_link_button_success">Посилання скопійовано в буфер обміну</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Посилання з позначкою часу скопійовано в буфер обміну</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Копіювати посилання</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Показувати \"Копіювати посилання\" в меню Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Додає пункт \"Копіювати посилання\" до меню плеєра Shorts. Посилання містить часову мітку, якщо увімкнено параметр \"Копіювати часову мітку за замовчуванням\"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Показує відео, яке ви дивитеся, у статусі профілю користувача Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence показує відео, яке ви переглядаєте, у вашому профілі Discord
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">Приховати кнопку \"Налаштування\"</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Прозорість фону кнопок керування</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Налаштуйте прозорість фону за кнопками керування плеєром та панеллю часу (0 - невидиме, 100 - суцільне)</string>
+  <string name="morphe_player_top_buttons_background_title">Фон верхніх кнопок</string>
+  <string name="morphe_player_top_buttons_background_summary">Також відображає фон кнопок керування за кнопками у верхній частині плеєра, щоб вони залишалися розбірливими на світлому відео</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Скляний фон елементів керування плеєром</string>
+  <string name="morphe_glass_player_control_buttons_summary">Відображає фон кнопок керування плеєром, час відео та швидкі дії повного екрана у вигляді матового скла. Потрібен Android 12 або новіша версія</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Відтінок скляних елементів керування плеєром</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Без відтінку</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Синій</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Зелений</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Фіолетовий</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Рожевий</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Помаранчевий</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Блакитний</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Власна</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ембієнт (кольори відео)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Колір відтінку скляних елементів керування плеєром</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Власний колір скла елементів керування плеєром</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Інтенсивність відтінку скляних елементів керування плеєром</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Наскільки насиченим є колір скла елементів керування плеєром</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Автоматичні субтитри</string>
   <string name="morphe_auto_captions_style_entry_default">Типово</string>
@@ -1941,6 +1963,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Очистити екран</string>
   <string name="morphe_shorts_download_action_button_title">Показувати кнопку \"Завантажити\"</string>
+  <string name="morphe_shorts_view_count_title">Показати кількість переглядів</string>
+  <string name="morphe_shorts_view_count_summary">Кількість переглядів Short відображається над кнопкою \"Подобається\"</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Автовідтворення Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Автоматично переходить до наступного Short замість повторення поточного</string>

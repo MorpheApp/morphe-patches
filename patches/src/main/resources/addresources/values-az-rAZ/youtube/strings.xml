@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">​\"Video linkini köçür\" düyməsinin toxunma və basıb saxlama fəaliyyətlərini əksinə dəyiş</string>
   <string name="morphe_share_copy_link_button_success">Link buferə köçürüldü</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Vaxt möhürü olan link buferə köçürüldü</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Linki köçür</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts menyusunda Linki kopyala seçimini göstər</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts pleyerinin menyusuna Linki kopyala elementini əlavə edir. Əgər \"Kopyalanan linkə standart olaraq vaxt ştampi əlavə et\" aktivdirsə, link vaxt ştampı ilə birlikdə olur</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">İzlədiyiniz videonu Discord istifadəçi profil statusunuzda göstərir</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence oynadılan videonu Discord profilinizdə göstərir
@@ -725,6 +728,25 @@ Tənzimləmələrə daxil olmaq üçün Naviqasiya → Alət Cərgəsi → Tənz
   <string name="morphe_hide_settings_button_title">Ayarlar düyməsini gizlət</string>
   <string name="morphe_player_control_buttons_background_opacity_title">İdarəetmə düymələrinin fon şəffaflığı</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Oynadıcının idarəetmə düymələrinin və vaxt cizgisinin arxasındakı fonun çevrəsinin şəffaflığını tənzimlə (0 görünməzdir, 100 şəffaf olmayandır)</string>
+  <string name="morphe_player_top_buttons_background_title">Yuxarı düymələrin fonu</string>
+  <string name="morphe_player_top_buttons_background_summary">Pleyerin yuxarı hissəsindəki idarəetmə düymələrinin arxa fonunu da göstərir, beləliklə, onlar parlaq videolar üzərində oxunaqlı qalır</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Şüşə oynadıcı idarəetmələri fonu</string>
+  <string name="morphe_glass_player_control_buttons_summary">Oynadıcı idarəetmə düymələrinin fonunu, video vaxtını və tam ekran sürətli hərəkətlərini dumanlı şüşə kimi çəkir. Android 12 və ya daha yeni versiya tələb olunur</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Şüşə oynadıcı idarəetmələri rəngi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Rəngsiz</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Göy</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Yaşıl</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Bənövşəyi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Çəhrayı</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Narıncı</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Sian</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Fərdi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (videonun rəngləri)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Şüşə pleyer idarəetmə düymələrinin rəng tonu</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Pleyer idarəetmə düymələrinin şüşəsinin xüsusi rəngi</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Şüşə pleyer idarəetmə düymələrinin rəng tonunun intensivliyi</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Pleyer idarəetmə düymələrinin şüşə rənginin intensivliyi</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Avtomatik altyazılar</string>
   <string name="morphe_auto_captions_style_entry_default">İlkin</string>
@@ -1941,6 +1963,8 @@ Alətlər panelindəki keçid səhifəni yeniləyir. Buradakı filtri dəyişdik
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Aydın Ekran</string>
   <string name="morphe_shorts_download_action_button_title">Yüklə Düyməsini Göstər</string>
+  <string name="morphe_shorts_view_count_title">Baxış sayını göstər</string>
+  <string name="morphe_shorts_view_count_summary">Short-un videonun baxış sayı bəyənmə düyməsinin üzərində göstərilir</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts-ları avtomatik oynatma</string>
   <string name="morphe_shorts_autoplay_summary">Hazırkın təkrarlamaq əvəzinə, avtomatik olaraq növbəti Shorts-a keçir</string>

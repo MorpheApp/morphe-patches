@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Inverteix les accions de tocar i mantenir premut del botó \'Copiar l\'enllaç del vídeo\'</string>
   <string name="morphe_share_copy_link_button_success">Enllaç copiat al porta-retals</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Enllaç amb marca de temps copiat al porta-retals</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Copia l\'enllaç</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Mostra Copia l\'enllaç al menú de Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Afegeix un element de Copia l\'enllaç al menú del reproductor de Shorts. L\'enllaç inclou una marca de temps si l\'opció \"Copia la marca de temps per defecte\" està activada</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Mostra el vídeo que estàs mirant al teu estat del perfil d\'usuari de Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence mostra el vídeo que s'està reproduint al teu perfil de Discord
@@ -725,6 +728,25 @@ Per accedir a la Configuració, activa el botó de Configuració a través de Na
   <string name="morphe_hide_settings_button_title">Amaga el botó de Configuració</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Opacitat del fons dels botons de control</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Ajusta l\'opacitat del fons darrere dels botons de control del reproductor i de la barra de temps (0 és invisible, 100 és sòlid)</string>
+  <string name="morphe_player_top_buttons_background_title">Fons dels botons superiors</string>
+  <string name="morphe_player_top_buttons_background_summary">Mostra també el fons dels botons de control darrere dels botons a la part superior del reproductor, de manera que siguin llegibles sobre un vídeo lluminós</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Fons dels controls del reproductor de vidre</string>
+  <string name="morphe_glass_player_control_buttons_summary">Dibuixa el fons dels botons de control del reproductor, el temps del vídeo i les accions ràpides de pantalla completa com a vidre esmerilad. Requereix Android 12 o posterior</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Tonalitat dels controls del reproductor de vidre</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Sense tonalitat</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blau</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Verd</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Lila</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rosa</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Taronja</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cian</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Personalitzat</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (colors del vídeo)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Color de tint de controls del reproductor de vidre</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">El color personalitzat del vidre dels controls del reproductor</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intensitat del tint dels controls del reproductor de vidre</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Quina intensitat té el color del vidre dels controls del reproductor</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Subtítols automàtics</string>
   <string name="morphe_auto_captions_style_entry_default">Per defecte</string>
@@ -1941,6 +1963,8 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Netejar la pantalla</string>
   <string name="morphe_shorts_download_action_button_title">Mostrar el botó de Descàrrega</string>
+  <string name="morphe_shorts_view_count_title">Mostrar el nombre de visualitzacions</string>
+  <string name="morphe_shorts_view_count_summary">El nombre de visions del Short s\'està mostrant per sobre del botó de \"M\'agrada\"</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Reproducció automàtica de Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Avança al següent Short automàticament en lloc de repetir l\'actual</string>

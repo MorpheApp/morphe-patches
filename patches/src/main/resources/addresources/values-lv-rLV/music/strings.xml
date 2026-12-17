@@ -643,6 +643,8 @@ Datubāze ir licencēta saskaņā ar ODC Open Database License (ODbL). Soul Over
   <string name="morphe_music_glass_action_buttons_summary">Rāda atskaites pogas, piemēram, \"patīkt\" un \"kopīgot\", stikla stilā, lai tās paliktu lasījamas uz animēta mākslas darba</string>
   <string name="morphe_music_fullscreen_animated_player_title">Piln ekrāna s Skaņas playeris</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Rāda visu animēto mākslas darbu kā spelēkļa fonu un slēpj spelēkļa vadības elementus pēc 5 sekundēm vai, kad tiek pieskarts mākslas darbam</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Izslēgt Apple Music albumu vārslījumus no piln ekrāna atskaņātāja</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Rāda kvadrātiskus Apple Music albumu vārslījumus virs atskaņātāja vārslījumiem vai Apple Music atskaņātāja stilā, nevis kā atskaņātāja fonu, kur lielākā daļa no tiem tiek nogriezta</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Slēpt statusa joslu piln ekrāna spelēklī</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Slēpj statusa joslu, kamēr spelēkļa vadības elementi ir slēpti</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rāda atkārtojamā Canvas video kā atskaņotāja fonu. Izmanto jūsu Spotify tokenu, tāpat kā Spotify dziesmu teksti.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music vārtslapas&lt;/b&gt;&lt;br&gt;Rāda animēto albuma vārtslapu virs atskaņotāja vārtslapas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video fragmenti&lt;/b&gt;&lt;br&gt;Rāda atkārtojamā video fragmenta kā atskaņotāja fonu. Konts nav nepieciešams, taču Yandex Music nav pieejams visās valstīs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferētā vārtslapa&lt;/b&gt;&lt;br&gt;Ja iespējotas vairākas, tiek izmantota preferētā vārtslapa, ja dziesmai tā ir. Animētā vārtslapa netiek rādīta, kamēr atskaņotājs rāda video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pilna ekrāna atskaņotājs&lt;/b&gt;&lt;br&gt;Rāda visu avotu animēto vārtslapu kā atskaņotāja fonu. Atskaņotāja vadības elementi tiek slēpti pēc 5 sekundēm vai, kad vārtslapai pieskaras, un josla rāda dziesmu, tiešo tekstu un progresu. Pieskarieties, lai atkal rādītu vadības elementus, vai pieskarieties tekstam, lai to atvērtu.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stikla darbības pogas&lt;/b&gt;&lt;br&gt;Zīmē atskaņotāja darbības pogas, piemēram, \"patīkt\" un \"kopīgot\", kā stikla kapsulas. Darbojas ar animētām vārtslapām vai bez tām.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atbildības atteikšanās&lt;/b&gt;&lt;br&gt;Spotify Canvas izmanto neoficiālu Spotify API ar jūsu Spotify kontu. Izmantojiet to uzmanīgi</string>
@@ -1245,6 +1247,14 @@ Iespējojot crossfade, šie iestatījumi tiks mainīti jūsu vietā. Iejot no ie
   <string name="morphe_music_open_music_links_playlist_loaded">At 재생lists ielādēts: atrasts %1$s no %2$s dziesmām</string>
   <string name="morphe_music_open_music_links_not_found">Netika atrasts YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nav atrasta Spotify, Apple Music, Deezer vai TIDAL saite</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Ārējais atskaņotājs</string>
+  <string name="morphe_music_share_music_service_link_title">Kopēt saiti uz</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s saite kopēta</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Šai dziesmai %s saite netika atrasta</string>
   <string name="morphe_music_background_audio_video_search_title">Meklēt fonā</string>
   <string name="morphe_music_background_audio_video_search_summary">Atskaņošanas laikā tiek meklēta cita katra trekā versija, lai pārslēgšana būtu ātrāka, un punkts uz pārslēgēja rāda, ka ir atrasts mūzikas klips. Patērē vairāk datu un akumulatora</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Meklēt tikai Wi-Fi tīklā</string>

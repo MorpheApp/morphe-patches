@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">สลับการทำงานของการแตะและการแตะค้างไว้สำหรับปุ่ม \'คัดลอกลิงก์วิดีโอ\'</string>
   <string name="morphe_share_copy_link_button_success">คัดลอกลิงก์ไปยังคลิปบอร์ด</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">คัดลอกลิงก์ที่มีช่วงเวลาไปยังคลิปบอร์ด</string>
+  <string name="morphe_shorts_copy_link_flyout_title">คัดลอกลิงก์</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">แสดง \"คัดลอกลิงก์\" ในเมนู Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">เพิ่มรายการ \"คัดลอกลิงก์\" ในเมนูของเครื่องเล่น Shorts โดยลิงก์จะมีประทับเวลาหากเปิด \"คัดลอกประทับเวลาโดยค่าเริ่มต้น\" ไว้</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">แสดงวิดีโอที่คุณกำลังรับชมบนสถานะโปรไฟล์ผู้ใช้ Discord ของคุณ</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence จะแสดงวิดีโอที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">ซ่อนปุ่มการตั้งค่า</string>
   <string name="morphe_player_control_buttons_background_opacity_title">ความทึบแสงของพื้นหลังปุ่มควบคุม</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">ปรับความทึบแสงของพื้นหลังด้านหลังปุ่มควบคุมเครื่องเล่นและแถบเวลา (0 คือโปร่งใส, 100 คือทึบแสง)</string>
+  <string name="morphe_player_top_buttons_background_title">พื้นหลังปุ่มด้านบน</string>
+  <string name="morphe_player_top_buttons_background_summary">แสดงพื้นหลังของปุ่มควบคุมที่อยู่ด้านหลังปุ่มที่ด้านบนของเครื่องเล่นด้วย เพื่อให้ปุ่มเหล่านั้นยังคงอ่านออกได้เมื่ออยู่บนวิดีโอที่มีความสว่าง</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">พื้นหลังส่วนควบคุมเครื่องเล่นแบบกระจก</string>
+  <string name="morphe_glass_player_control_buttons_summary">วาดพื้นหลังของปุ่มควบคุมเครื่องเล่น เวลาของวิดีโอ และการดำเนินการด่วนแบบเต็มหน้าจอให้เป็นกระจกฝ้า ต้องใช้ Android 12 หรือเวอร์ชันที่ใหม่กว่า</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">สีแต้มส่วนควบคุมเครื่องเล่นแบบกระจก</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">ไม่มีสีแต้ม</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">สีน้ำเงิน</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">สีเขียว</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">สีม่วง</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">สีชมพู</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">สีส้ม</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">สีฟ้าอมเขียว</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">กำหนดเอง</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (สีของวิดีโอ)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">สีทินท์ของปุ่มควบคุมเครื่องเล่นแบบ Glass</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">สีที่กำหนดเองของกระจกในส่วนปุ่มควบคุมเครื่องเล่น</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">ความเข้มของสีทินท์ปุ่มควบคุมเครื่องเล่นแบบ Glass</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">ความเข้มของสีของกระจกสำหรับปุ่มควบคุมผู้เล่น</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">คำบรรยายอัตโนมัติ</string>
   <string name="morphe_auto_captions_style_entry_default">ค่าเริ่มต้น</string>
@@ -1941,6 +1963,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">ล้างหน้าจอ</string>
   <string name="morphe_shorts_download_action_button_title">แสดงปุ่มดาวน์โหลด</string>
+  <string name="morphe_shorts_view_count_title">แสดงจำนวนการดู</string>
+  <string name="morphe_shorts_view_count_summary">จำนวนการเข้าชมของ Short จะแสดงอยู่เหนือปุ่มถูกใจ</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">เล่น Shorts อัตโนมัติ</string>
   <string name="morphe_shorts_autoplay_summary">เล่น Shorts ถัดไปโดยอัตโนมัติแทนที่จะเล่นซ้ำ Shorts ปัจจุบัน</string>

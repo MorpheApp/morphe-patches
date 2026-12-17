@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Փոխում է «Պատճենել տեսանյութի հղումը» կոճակի հպման և հպել-և-սեղմել գործողությունները</string>
   <string name="morphe_share_copy_link_button_success">Հղումը պատճենվեց սեղմատախտակին</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Ժամանակային նշումով հղումը պատճենվեց սեղմատախտակին</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Պատճենել հղումը</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Ցուցադրել «Պատճենել հղումը» կոճակը Shorts-ի մենյուում</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Ավելացնում է «Պատճենել հղումը» կայցուկը Shorts-ի նվագարկիչի մենյուին: Հղումը ներառում է ժամանակային նշում, եթե միացված է «Պատճենել ժամանակային նշումը լռելյայն» տարբերակը</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Ցուցադրում է դիտած տեսանյութը ձեր Discord-ի օգտատիրոջ պրոֆիլի կարգավիճակում</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence-ը ցուցադրում է նվագարկվող տեսանյութը ձեր Discord պրոֆիլում
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">Թաքցնել «Կարգավորումներ» կոճակը</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Կառավարման կոճակների ֆոնի թափանցիկությունը</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Կարգավորել նվագարկիչի կառավարման կոճակների և ժամանակի սլայդերի հետևի ֆոնի թափանցիկությունը (0-ն անտեսանելի է, 100-ը՝ լիարժեք)</string>
+  <string name="morphe_player_top_buttons_background_title">Վերևի կոճակների հետնապատկերը</string>
+  <string name="morphe_player_top_buttons_background_summary">Ցույց է տալիս նաև կառավարման կոճակների հետնապատկերը նվագարկի վերևի կոճակների հետևում, որպեսզի դրանք ընթեռնելի մնան լուսավոր տեսանյութի ֆոնին</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Ապակյա նվագարկիչի կառավարման կոճակների ֆոն</string>
+  <string name="morphe_glass_player_control_buttons_summary">Նվագարկիչի կառավարման կոճակների ֆոնը, տեսանյութի ժամանակը և լրամասն էկրանի արագ գործողությունները պատկերում է որպես մգեցված ապակի: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Ապակյա նվագարկիչի կառավարման գույնը</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Առանց գույնի</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Կապույտ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Կանաչ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Մանուշակագույն</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Վարդագույն</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Նարնջագույն</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Ցիան</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Անհատական</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Շրջապակա միջավայր (տեսանյութի գույները)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Ապակե նվագարկիչի կառավարման կոճակների երանգի գույնը</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Նվագարկիչի կառավարման կոճակների ապակու սեփական գույնը</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Ապակե նվագարկիչի կառավարման կոճակների երանգի ինտենսիվությունը</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Որքանով է ուժեղ լինելու նվագարկիչի կառավարման կոճակների ապակու գույնը</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Ավտոմատ ենթագրեր</string>
   <string name="morphe_auto_captions_style_entry_default">Լռելյայն</string>
@@ -1941,6 +1963,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Մաքրել էկրանը</string>
   <string name="morphe_shorts_download_action_button_title">Ցուցադրել ներբեռնման կոճակը</string>
+  <string name="morphe_shorts_view_count_title">Ցույց տալ դիտումների քանակը</string>
+  <string name="morphe_shorts_view_count_summary">Short-ի դիտումների քանակը ցուցադրվում է «Հավանել» կոճակի վերևում</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts-երի ավտոմատ միացում</string>
   <string name="morphe_shorts_autoplay_summary">Ավտոմատ կերպով անցնում է հաջորդ Short-ին՝ ընթացիկը կրկնելու փոխարեն</string>

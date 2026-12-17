@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">Приказује дугмади за акције плејера, као што су „свиђа ми се“ и „дели“, у стакленом стилу, како би остала читљива преко анимиране уметности</string>
   <string name="morphe_music_fullscreen_animated_player_title">Плејер у пуном екрану</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Приказује све анимиране умотне слике као позадину плејера и скрива контроле плејера након 5 секунди или када се додирне умотна слика</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Искључи Apple Music омоте из пуноекранског плејера</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Приказује квадратне Apple Music омоте преко омота плејера, или у стилу Apple Music плејера, уместо као позадину плејера где је већи део одсечен</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Сакриј статусну траку у плејеру у пуном екрану</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Сакрива статусну траку док су контроле плејера сакривене</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Приказује запетљани Canvas видео као позадину плејера. Користи ваш Spotify токен, исто као и Spotify текстови песама.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music омот&lt;/b&gt;&lt;br&gt;Приказује анимирани омот албума преко омота плејера.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music видео снимци&lt;/b&gt;&lt;br&gt;Приказује запетљани видео снимак као позадину плејера. Налог није потребан, али Yandex Music није доступан у svim земљама.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferirani омот&lt;/b&gt;&lt;br&gt;Ако је омогућено више од једног, preferirani омот се користи када песма поседује исти.&lt;br&gt;Анимирани омот се не приказује док плејер приказује видео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Плејер у пуном екрану&lt;/b&gt;&lt;br&gt;Приказује анимирани омот из свих извора као позадину плејера. Контроле плејера се скривају након 5 секунда или када се додирне омот, а трака приказује песму, текстове песама уживо и напредак. Додирните да поново прикажете контроле или додирните текст да га отворите.&lt;br&gt;&lt;br&gt;&lt;b&gt;Стаклене акционе дугмад&lt;/b&gt;&lt;br&gt;Црта акционе дугмад плејера, као што су „свиђа ми се“ и „дели“, у облику стаклених капсула. Ради са анимираним омотом или без њега.&lt;br&gt;&lt;br&gt;&lt;b&gt;Одрицање од одговорности&lt;/b&gt;&lt;br&gt;Spotify Canvas користи неофицијални Spotify API са вашим Spotify налогом. Користите га с опрезом</string>
@@ -1245,6 +1247,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">Плејлиста учитана: пронађено је %1$s од %2$s песама</string>
   <string name="morphe_music_open_music_links_not_found">Није пронађено на YouTube Music-u</string>
   <string name="morphe_music_open_music_links_no_link">Није пронађен линк за Spotify, Apple Music, Deezer или TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Екстерни плејер</string>
+  <string name="morphe_music_share_music_service_link_title">Копирај линк за</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Линк за %s је копиран</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Није пронађен %s линк за ову песму</string>
   <string name="morphe_music_background_audio_video_search_title">Претрага у позадини</string>
   <string name="morphe_music_background_audio_video_search_summary">Тражи другу верзију сваке траке док се она пушта, тако да је пребацивање брже, а тачка на прекидачу показује да је музички видео пронађен. Троши више података и батерије</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Претрага само преко Wi-Fi-ја</string>

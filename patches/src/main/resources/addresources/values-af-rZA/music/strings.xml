@@ -643,6 +643,8 @@ Die databasis is gelisensieer onder die ODC Open Database License (ODbL). Inskry
   <string name="morphe_music_glass_action_buttons_summary">Wys die aksieknoppies van die speler, soos hou van en deel, met \'n glasstyl, sodat hulle leesbaar bly oor geanimeerde kunswerk</string>
   <string name="morphe_music_fullscreen_animated_player_title">Volskermspeler</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Wys alle geanimeerde kunswerk as die speleragtergrond, en steek die spelerkontroles weg na 5 sekondes of wanneer die kunswerk getik word</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Sluit Apple Music-kunswerk uit van volle-skermspeler</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Wys vierkantige Apple Music-kunswerk oor die speler-kunswerk, of in die Apple Music-spelerstyl, in plaas van as die speleragtergrond waar die meeste daarvan afgesny word</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Steek statusbalk in volskermspeler weg</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Steek die statusbalk weg terwyl die spelerkontroles versteek is</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Wys die herhalende Canvas-video as die speleragtergrond. Gebruik jou Spotify-token, dieselfde as Spotify-lirieke.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-kunswerk&lt;/b&gt;&lt;br&gt;Wys die geanimeerde albumkunswerk oor die spelerkunswerk.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-video-skote&lt;/b&gt;&lt;br&gt;Wys die herhalende videoskot as die speleragtergrond. Geen rekening is nodig nie, maar Yandex Music is nie in alle lande beskikbaar nie.&lt;br&gt;&lt;br&gt;&lt;b&gt;Voorkeurkunswerk&lt;/b&gt;&lt;br&gt;As meer as een geaktiveer is, word die voorkeurkunswerk gebruik wanneer die liedjie dit het. Geanimeerde kunswerk word nie gewys terwyl die speler \'n video wys nie.&lt;br&gt;&lt;br&gt;&lt;b&gt;Volskerm-speler&lt;/b&gt;&lt;br&gt;Wys die geanimeerde kunswerk van alle bronne as die speleragtergrond. Die spelerbeheerings word na 5 sekondes versteek, of wanneer die kunswerk getik word, en \'n balk wys die liedjie, die regstreekse lirieke en die vordering. Tik om die beheerings weer te wys, of tik die lirieke om hulle oop te maak.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glas-aksieknoppies&lt;/b&gt;&lt;br&gt;Teken die aksieknoppies van die speler, soos hou van en deel, as glaskapsules. Werk met of sonder geanimeerde kunswerk.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vrywaring&lt;/b&gt;&lt;br&gt;Spotify Canvas gebruik \'n nie-amptelike Spotify-API met jou Spotify-rekening. Gebruik dit met versigtigheid</string>
@@ -1245,6 +1247,14 @@ Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die t
   <string name="morphe_music_open_music_links_playlist_loaded">Katalog gelaai: %1$s van %2$s liedjies gevind</string>
   <string name="morphe_music_open_music_links_not_found">Nie gevind op YouTube Music nie</string>
   <string name="morphe_music_open_music_links_no_link">Geen Spotify-, Apple Music-, Deezer- of TIDAL-skakel gevind nie</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Eksterne speler</string>
+  <string name="morphe_music_share_music_service_link_title">Kopieer die skakel van</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s-skakel gekopieer</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Geen %s-skakel gevind vir hierdie liedjie nie</string>
   <string name="morphe_music_background_audio_video_search_title">Soek in die agtergrond</string>
   <string name="morphe_music_background_audio_video_search_summary">Soek na die ander weergawe van elke snit terwyl dit speel, sodat skakeling vinniger is en \'n kolletjie op die skakelaar wys dat \'n musiekvideo gevind is. Gebruik meer data en battery</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Soek slegs op Wi-Fi</string>

@@ -643,6 +643,8 @@ Baza de date este licențiată sub Licența de Bază de Date Deschisă ODC (ODbL
   <string name="morphe_music_glass_action_buttons_summary">Afișează butoanele de acțiune ale playerului, cum ar fi „place” și „distribuie”, cu un stil de sticlă, astfel încât să rămână lizibile peste coperta animată</string>
   <string name="morphe_music_fullscreen_animated_player_title">Player pe tot ecranul</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Afișează toate copertile animate ca fundal al playerului și ascunde controalele playerului după 5 secunde sau când se atinge coperta</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Exclude coperta Apple Music din player-ul full-screen</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Afișează coperta pătrată Apple Music peste coperta player-ului, sau în stilul player-ului Apple Music, în loc de fundalul player-ului unde cea mai mare parte este tăiată</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Ascunde bara de stare în playerul pe tot ecranul</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Ascunde bara de stare în timp ce controalele playerului sunt ascunse</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Afișează videoclipul Canvas în buclă ca fundal al playerului. Utilizează token-ul tău Spotify, la fel ca versurile Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Coperta Apple Music&lt;/b&gt;&lt;br&gt;Afișează coperta albumului animată peste coperta playerului.&lt;br&gt;&lt;br&gt;&lt;b&gt;Cadre video Yandex Music&lt;/b&gt;&lt;br&gt;Afișează cadrul video în buclă ca fundal al playerului. Nu este nevoie de cont, însă Yandex Music nu este disponibil în toate țările.&lt;br&gt;&lt;br&gt;&lt;b&gt;Coperta preferată&lt;/b&gt;&lt;br&gt;Dacă mai multe sunt activate, coperta preferată este utilizată atunci când piesa o are. Coperta animată nu este afișată în timp ce playerul redă un videoclip.&lt;br&gt;&lt;br&gt;&lt;b&gt;Player în ecran complet&lt;/b&gt;&lt;br&gt;Afișează coperta animată de la toate sursele ca fundal al playerului. Controlul playerului este ascuns după 5 secunde sau când se atinge coperta, iar o bară afișează piesa, versurile în timp real și progresul. Atinge pentru a afișa din nou controalele sau atinge versurile pentru a le deschide.&lt;br&gt;&lt;br&gt;&lt;b&gt;Butoane de acțiune din sticlă&lt;/b&gt;&lt;br&gt;Desenează butoanele de acțiune ale playerului, cum ar fi „îmi place” și „distribuie”, ca capsule de sticlă. Funcționează cu sau fără copertă animată.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas utilizează un API Spotify neoficial cu contul tău Spotify. Folosește-l cu precauție</string>
@@ -1240,6 +1242,14 @@ Activarea crossfade modifică aceste setări pentru tine. Aplicația va reporni 
   <string name="morphe_music_open_music_links_playlist_loaded">Playlist încărcată: %1$s din %2$s melodii găsite</string>
   <string name="morphe_music_open_music_links_not_found">Nu a fost găsit pe YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nu a fost găsit niciun link Spotify, Apple Music, Deezer sau TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Player extern</string>
+  <string name="morphe_music_share_music_service_link_title">Copiază linkul pentru</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Link %s copiat</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Nu a fost găsit niciun link %s pentru această piesă</string>
   <string name="morphe_music_background_audio_video_search_title">Căutare în fundal</string>
   <string name="morphe_music_background_audio_video_search_summary">Caută cealaltă versiune a fiecărei piese în timp ce aceasta este redată, astfel încât comutarea să fie mai rapidă, iar un punct de pe comutator să indice că a fost găsit un videoclip muzical. Consumă mai multe date și baterie</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Căutare doar prin Wi-Fi</string>

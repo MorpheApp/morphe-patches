@@ -643,6 +643,8 @@ Məlumat bazası ODC Open Database License (ODbL) lisenziyası altındadır. xou
   <string name="morphe_music_glass_action_buttons_summary">Pleyerin bəyənmə və paylaşma kimi fəaliyyət düymələrini şüşə üslubunda göstərir, beləliklə, onlar animasiyalı albom üzərində oxunaqlı qalır</string>
   <string name="morphe_music_fullscreen_animated_player_title">Tam ekran pleyer</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Bütün animasiyalı üz qablarını pleyer fonu kimi göstərir və 5 saniyədən sonra və ya üz qabına toxunduqda pleyer idarəetmələrinə gizlədir</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Apple Music üz qabıqlarını tam ekran pleyerdən istisna et</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Apple Music üz qabıqlarının çox hissəsi kəsilən pleyer fonu əvəzinə, pleyer üz qabığının üzərində kvadrat şəkildə və ya Apple Music pleyer stilində göstərilməsini təmin edir</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Tam ekran pleyerdə status panelini gizlət</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Pleyer idarəetmələri gizli olduğu müddətdə status panelini gizlədir</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Dövrə olan Canvas videosunu pleyerin fonu kimi göstərir. Spotify sözləri ilə eyni şəkildə sizin Spotify tokeninizdən istifadə edir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Animasiyalı albom şəklinə pleyerin şəkli üzərində göstərir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video kadrları&lt;/b&gt;&lt;br&gt;Dövrə olan video kadrını pleyerin fonu kimi göstərir. Hesab tələb olunmur, lakin Yandex Music bütün ölkələrdə əlçatan deyil.&lt;br&gt;&lt;br&gt;&lt;b&gt;Üstünlük verilən artwork&lt;/b&gt;&lt;br&gt;Birdən çoxu aktiv edildikdə, mahnının artwork-u olduqda üstünlük verilən artwork istifadə olunur. Pleyer video göstərdiyi zaman animasiyalı artwork göstərilmir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Tam ekran pleyer&lt;/b&gt;&lt;br&gt;Bütün mənbələrin animasiyalı artwork-larını pleyerin fonu kimi göstərir. Pleyer idarəetmə elementləri 5 saniyə sonra və ya artwork-a toxunulduqda gizlənir və mahnını, canlı sözləri və gedişatı göstərən bir panel görünür. İdarəetmə elementlərini yenidən göstərmək üçün toxunun və ya sözləri açmaq üçün onlara toxunun.&lt;br&gt;&lt;br&gt;&lt;b&gt;Şüşə effektli əməliyyat düymələri&lt;/b&gt;&lt;br&gt;Pleyerin bəyənmə və paylaşma kimi əməliyyat düymələrini şüşə kapsullar şəklində çəkir. Animasiyalı artwork ilə və ya onsuz işləyir.&lt;br&gt;&lt;br&gt;&lt;b&gt;İmtina&lt;/b&gt;&lt;br&gt;Spotify Canvas, Spotify hesabınızla rəsmi olmayan Spotify API-dan istifadə edir. Ehtiyatla istifadə edin</string>
@@ -1244,6 +1246,14 @@ Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan ü�
   <string name="morphe_music_open_music_links_playlist_loaded">Pleylist yükləndi: %2$s mahnıdan %1$s-i tapıldı</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music-də tapılmadı</string>
   <string name="morphe_music_open_music_links_no_link">Heç bir Spotify, Apple Music, Deezer və ya TIDAL linki tapılmadı</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Xarici pleyer</string>
+  <string name="morphe_music_share_music_service_link_title">Linkini köçür</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s linki köçürüldü</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Bu mahnı üçün %s linki tapılmadı</string>
   <string name="morphe_music_background_audio_video_search_title">Fonda axtarış</string>
   <string name="morphe_music_background_audio_video_search_summary">Hər bir trek oynadılan zaman onun digər versiyasını axtarır, beləliklə keçid daha sürətli olur və keçid düyməsindəki nöqtə musiqi videosunun tapıldığını göstərir. Daha çox data və batareya istifadə edir</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Yalnız Wi-Fi üzərindən axtar</string>

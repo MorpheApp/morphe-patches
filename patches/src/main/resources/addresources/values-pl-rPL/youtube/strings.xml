@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Odwraca działanie dotknięcia i przytrzymania dla przycisku \"Kopiuj link do filmu\"</string>
   <string name="morphe_share_copy_link_button_success">Skopiowano link do schowka</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Skopiowano link z czasem do schowka</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Skopiuj link</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Pokaż Kopiuj link w menu Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Dodaje element Kopiuj link do menu odtwarzacza Shorts. Link zawiera znacznik czasu, jeśli opcja \"Kopiuj znacznik czasu domyślnie\" jest włączona</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Wyświetla oglądany film w statusie Twojego profilu użytkownika na Discordzie</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence wyświetla odtwarzany film na Twoim profilu Discord
@@ -725,6 +728,25 @@ Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzęd
   <string name="morphe_hide_settings_button_title">Ukryj przycisk Ustawienia</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Krycie tła przycisków sterowania</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Dostosuj krycie tła za przyciskami sterowania odtwarzacza i paskiem czasu (0 to brak krycia, 100 to pełne krycie)</string>
+  <string name="morphe_player_top_buttons_background_title">Tło górnych przycisków</string>
+  <string name="morphe_player_top_buttons_background_summary">Wyświetla tło przycisków sterowania również za przyciskami na górze odtwarzacza, aby pozostały czytelne na jasnym wideo</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Szklane tło elementów sterowania odtwarzaczem</string>
+  <string name="morphe_glass_player_control_buttons_summary">Wyświetla tło przycisków sterowania odtwarzaczem, czas trwania filmu oraz szybkie akcje pełnoekranowe w formie mrożonego szkła. Wymaga systemu Android 12 lub nowszego</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Odcień szklanych elementów sterowania odtwarzaczem</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Bez odcienia</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Niebieski</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Zielony</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Fioletowy</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Różowy</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Pomarańczowy</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cyjan</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Własny</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Otoczenie (kolory wideo)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Kolor odcienia szklanych elementów sterowania odtwarzaczem</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Własny kolor szkła elementów sterowania odtwarzaczem</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intensywność odcienia szklanych elementów sterowania odtwarzaczem</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Jak silny jest kolor szkła elementów sterowania odtwarzaczem</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automatyczne napisy</string>
   <string name="morphe_auto_captions_style_entry_default">Domyślna</string>
@@ -1940,6 +1962,8 @@ Ograniczenia:
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Wyczyść ekran</string>
   <string name="morphe_shorts_download_action_button_title">Pokaż przycisk Pobierz</string>
+  <string name="morphe_shorts_view_count_title">Pokaż liczbę wyświetleń</string>
+  <string name="morphe_shorts_view_count_summary">Liczba wyświetleń Short jest wyświetlana nad przyciskiem polubienia</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Włącz autoodtwarzanie filmów Short</string>
   <string name="morphe_shorts_autoplay_summary">Automatycznie przechodzi do następnego filmu Short, zamiast powtarzać bieżący</string>

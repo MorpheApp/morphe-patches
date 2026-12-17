@@ -641,6 +641,8 @@ Az adatbázis az ODC Open Database License (ODbL) licenc alatt áll. Az xoundbyt
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Üveges műveletgombok</string>
   <string name="morphe_music_glass_action_buttons_summary">Üveges stílusban jeleníti meg a lejátszó műveletgombjait, például a kedvelést és a megosztást, hogy azok olvashatóak maradjanak az animált borítók felett</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Apple Music borítókék 제외ása a teljes képernyős lejátszóból</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Négyzet alakú Apple Music borítóképet jelenít meg a lejátszó borítóképén, vagy az Apple Music lejátszó stílusában, بدلاً того hogy lejátszó háttérként szerepelne, ahol nagy része levágódna</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;A lejátszó háttérében megjeleníti az ismétlődő Canvas videót. A Spotify tokent használja, ugyanúgy, mint a Spotify dalszövegek.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music borítóképek&lt;/b&gt;&lt;br&gt;A lejátszó borítóképe felett megjeleníti az animált albumborítót.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videófelvételek&lt;/b&gt;&lt;br&gt;A lejátszó háttérében megjeleníti az ismétlődő videófelvételt. Fiók nem szükséges, de a Yandex Music nem minden országban érhető el.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferált borítókép&lt;/b&gt;&lt;br&gt;Ha több is engedélyezve van, a preferált borítóképet használja, ha a dal rendelkezik vele. Az animált borítóképek nem jelennek meg, amíg a lejátszó videót mutat.&lt;br&gt;&lt;br&gt;&lt;b&gt;Teljes képernyős lejátszó&lt;/b&gt;&lt;br&gt;Minden forrás animált borítóképét megjeleníti a lejátszó háttérében. A lejátszó vezérlései 5 másodperc után, vagy a borítókép érintése után eltűnnek, és egy sáv mutatja a dalt, az élő dalszövegeket és a haladást. Koppints a vezérlések újra megjelenítéséhez, vagy koppints a dalszövegekre a megnyitásukhoz.&lt;br&gt;&lt;br&gt;&lt;b&gt;Üveges műveletgombok&lt;/b&gt;&lt;br&gt;A lejátszó műveletgombjait, például a kedvelést és a megosztást, üvegkapszulákként rajzolja. Animált borítóképpel vagy annak nélkül is működik.&lt;br&gt;&lt;br&gt;&lt;b&gt;Jogi nyilatkozat&lt;/b&gt;&lt;br&gt;A Spotify Canvas egy nem hivatalos Spotify API-t használ a Spotify fiókjával. Használja óvatosan!</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music lejátszó</string>
@@ -1241,6 +1243,14 @@ Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az 
   <string name="morphe_music_open_music_links_playlist_loaded">Lejátszási lista betöltve: %1$s / %2$s dal megtalálva</string>
   <string name="morphe_music_open_music_links_not_found">Nem található a YouTube Musicben</string>
   <string name="morphe_music_open_music_links_no_link">Nem található Spotify, Apple Music, Deezer vagy TIDAL link</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Külső lejátszó</string>
+  <string name="morphe_music_share_music_service_link_title">Másold el a következő linkjét</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s linkjük másolva</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Nem található %s link ehhez a dalhoz</string>
   <string name="morphe_music_background_audio_video_search_title">Keresés a háttérben</string>
   <string name="morphe_music_background_audio_video_search_summary">Keresi minden szám egyéb verzióját a lejátszás alatt, így a váltás gyorsabb, és egy pont jelzi a kapcsolón, ha videó készült. Több adatot és akkumulátort fogyaszt</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Keresés csak Wi-Fi hálózaton</string>

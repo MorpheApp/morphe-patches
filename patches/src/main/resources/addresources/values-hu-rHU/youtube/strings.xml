@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Megfordítja a \"Videolink másolása\" gomb megérintésének és hosszan nyomva tartásának funkcióit</string>
   <string name="morphe_share_copy_link_button_success">Link másolva a vágólapra</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">A videó időbélyeggel ellátott linkje másolva a vágólapra</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Link másolása</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Mutassa a Link másolása lehetőséget a Shorts menüben</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Link másolása lehetőséget ad a Shorts lejátszó menüjéhez. A link időbélyeggel rendelkezik, ha az \"Időbélyeg másolása alapértelmezetten\" be van kapcsolva</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Megmutatja a nézett videót a Discord felhasználói profilod állapotában</string>
   <string name="morphe_discord_rpc_about_summary">"A Discord Rich Presence megjeleníti a lejátszási videót a Discord profilodon
@@ -725,6 +728,25 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció 
   <string name="morphe_hide_settings_button_title">Elrejteni a \'Beállítások\' gombot</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Vezérlőgombok hátterének átlátszatlansága</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">A lejátszó vezérlőgombjai és az idővonal mögötti háttér átlátszatlanságának beállítása (0 láthatatlan, 100 átlátszatlan)</string>
+  <string name="morphe_player_top_buttons_background_title">Felső gombok háttérje</string>
+  <string name="morphe_player_top_buttons_background_summary">A lejátszó tetején lévő gombok mögött is megjeleníti a vezérlőgombok háttérjét, így világos videónál is olvashatóak maradnak</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Üveg efektusú lejátszóvezérlők háttér</string>
+  <string name="morphe_glass_player_control_buttons_summary">A lejátszóvezérlő gombok, a videó időtartama és a teljes képernyős gyors műveletek hátterét matt üvegként rajzolja. Android 12 vagy újabb verziót igényel</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Üveg efektusú lejátszóvezérlők árnyalata</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Nincs árnyalat</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Kék</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Zöld</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Lila</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rózsaszín</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Narancssárga</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Kékzöld</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Egyéni</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Környezeti (a videó színei)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Üveg lejátszóvezérlők árnyalatszíne</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">A lejátszóvezérlők üvegének egyedi színe</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Üveg lejátszóvezérlők árnyalatintézitsége</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">A lejátszóvezérlők üvegének színének erőssége</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automatikus feliratok</string>
   <string name="morphe_auto_captions_style_entry_default">Alapértelmezett</string>
@@ -1941,6 +1963,8 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Képernyő törlése</string>
   <string name="morphe_shorts_download_action_button_title">Letöltés gomb megjelenítése</string>
+  <string name="morphe_shorts_view_count_title">Megtekintések számának megjelenítése</string>
+  <string name="morphe_shorts_view_count_summary">A Short megtekintetéseinek száma a lájkolás gomb felett látható</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts automatikus lejátszása</string>
   <string name="morphe_shorts_autoplay_summary">Automatikus továbblépés a következő Shortsra ahelyett, hogy az aktuális Shortsot ismételné</string>

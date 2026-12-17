@@ -265,6 +265,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Resserre les onglets \'Accueil\' vers le centre</string>
   <string name="morphe_glass_navigation_bar_width_title">Largeur</string>
   <string name="morphe_glass_navigation_bar_width_summary">Largeur de la barre de navigation et de ses boutons sur les téléphones</string>
+  <string name="morphe_navigation_bar_preview">Aperçu de la barre de navigation</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Toujours afficher \'Masquer\'</string>
   <string name="morphe_always_show_hide_summary">Affiche \'Masquer\' dans le menu des publications du flux, même lorsque Reddit affiche des options de recommandation telles que \'Afficher moins de publications comme celle-ci\'</string>
@@ -591,22 +592,22 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_hide_videos_for_you_shelf_title">Masquer l\'étagère \'Vidéos pour toi\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Masquer les publications vues</string>
-  <string name="morphe_hide_viewed_posts_summary">Les publications que vous avez consultées lorsque cette option est activée sont exclues la prochaine fois que le flux Accueil, Abonnements ou Populaire se charge. Les pages sans nouvelle publication en conservent une seule, afin que le flux continue de se charger. La liste des publications vues reste sur votre appareil, et le choix \"Désactivé\" l\'efface</string>
+  <string name="morphe_hide_viewed_posts_summary">Les publications que vous avez vues lorsque cette option est activée sont exclues lors du prochain chargement des flux \'Accueil\', \'Suivies\' ou \'Populaires\'. Les pages ne contenant aucune nouvelle publication en conservent une, afin que le flux continue de se charger. La liste des publications vues reste sur votre appareil. et choisir \'Désactivée\' l\'efface</string>
   <string name="morphe_hide_viewed_posts_entry_off">Désactivée</string>
   <string name="morphe_hide_viewed_posts_entry_opened">Publications que j\'ai ouvertes</string>
   <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Publications que j\'ai ouvertes ou vues dans un flux</string>
   <string name="morphe_viewed_posts_title">Publications vues</string>
-  <string name="morphe_viewed_posts_summary">Recherchez et rouvrez les publications enregistrées par Masquer les publications vues</string>
-  <string name="morphe_viewed_posts_empty">Aucune publication vue pour le moment. Activez Masquer les publications vues et parcourez le flux</string>
+  <string name="morphe_viewed_posts_summary">Recherchez et rouvrez les publications enregistrées par \'Masquer les publications vues\'</string>
+  <string name="morphe_viewed_posts_empty">Aucune publication vue pour le moment. Activez \'Masquer les publications vues\' et parcourez le flux</string>
   <string name="morphe_viewed_posts_search_hint">Rechercher un titre ou une communauté</string>
-  <string name="morphe_viewed_posts_no_match">Aucun message trouvé</string>
-  <string name="morphe_viewed_posts_filter_all">Tout</string>
-  <string name="morphe_viewed_posts_filter_opened">Ouverts</string>
-  <string name="morphe_viewed_posts_filter_seen">Vus</string>
-  <string name="morphe_viewed_posts_just_now">Actuellement</string>
-  <string name="morphe_viewed_posts_remove">Retirer</string>
+  <string name="morphe_viewed_posts_no_match">Aucune publication trouvé</string>
+  <string name="morphe_viewed_posts_filter_all">Toutes</string>
+  <string name="morphe_viewed_posts_filter_opened">Ouvertes</string>
+  <string name="morphe_viewed_posts_filter_seen">Vues</string>
+  <string name="morphe_viewed_posts_just_now">À l\'instant</string>
+  <string name="morphe_viewed_posts_remove">Supprimer</string>
   <string name="morphe_viewed_posts_clear">Tout effacer</string>
-  <string name="morphe_viewed_posts_clear_confirm">Supprimer tous les messages de cette liste ? Ils peuvent apparaître à nouveau dans vos flux</string>
+  <string name="morphe_viewed_posts_clear_confirm">Supprimer toutes les publications de cette liste ? Elles peuvent à nouveau apparaître dans vos flux</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigation avec les touches de volume</string>
   <string name="morphe_volume_key_navigation_summary">Sur les flux, baisser le volume passe à la publication suivante et monter le volume à la précédente. Sur la page d\'une publication, les touches permettent de passer d\'un commentaire de premier niveau à l\'autre, et règlent le volume pendant la lecture d\'un son ou d\'une vidéo</string>

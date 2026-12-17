@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Prehodí akcie klepnutia a klepnutia a podržania tlačidla \'Kopírovať odkaz na video\'</string>
   <string name="morphe_share_copy_link_button_success">Odkaz skopírovaný do schránky</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Odkaz s časovou pečiatkou skopírovaný do schránky</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopírovať odkaz</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Zobraziť Kopírovať odkaz v menu Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Pridá položku Kopírovať odkaz do menu prehrávača Shorts. Odkaz obsahuje časové razítko, ak je zapnutá možnosť \"Kopírovať časové razítko predvolene\"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Zobrazuje video, ktoré sledujete, vo vašom stave používateľského profilu na Discorde</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence zobrazuje prehrávané video vo vašom profile na Discorde
@@ -725,6 +728,25 @@ Ak chcete pristúpiť k Nastaveniam, povollte tlačidlo Nastavenia cez Navigáci
   <string name="morphe_hide_settings_button_title">Skryť tlačidlo Nastavenia</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Priehľadnosť pozadia ovládacích tlačidiel</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Upravte nepriehľadnosť pozadia za tlačidlami ovládania prehrávača a za časovou lištou (0 je neviditeľné, 100 je plné)</string>
+  <string name="morphe_player_top_buttons_background_title">Pozadie horných tlačidiel</string>
+  <string name="morphe_player_top_buttons_background_summary">Zobrazuje pozadie ovládacích tlačidiel aj za tlačidlami v hornej časti prehrávača, aby zostali čitateľné aj pri jasnom videu</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Pozadie ovládacích prvkov prehrávača z vrstvového skla</string>
+  <string name="morphe_glass_player_control_buttons_summary">Vykreslí pozadie ovládacích tlačidiel prehrávača, čas videa a rýchle akcie celoobrazovky ako mrazené sklo. Vyžaduje Android 12 alebo novší</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Odtieň ovládacích prvkov prehrávača z vrstvového skla</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Žiadny odtieň</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Modrá</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Zelená</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Fialová</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Ružová</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oranžová</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Kýchnutá modrá</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Vlastné</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambientná (farby videa)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Farba odtieňa sklenených ovládacích prvkov prehrávača</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Vlastná farba skla ovládacích prvkov prehrávača</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intenzita odtieňa sklenených ovládacích prvkov prehrávača</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Aká je intenzita farby skla ovládacích tlačidiel prehrávača</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automatické titulky</string>
   <string name="morphe_auto_captions_style_entry_default">Predvolená</string>
@@ -1941,6 +1963,8 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Vymazať obrazovku</string>
   <string name="morphe_shorts_download_action_button_title">Zobraziť tlačidlo Stiahnuť</string>
+  <string name="morphe_shorts_view_count_title">Zobrazovať počet zhliadnutí</string>
+  <string name="morphe_shorts_view_count_summary">Počet zobrazení Short sa zobrazuje nad tlačidlom Like</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Automaticky prehrávať Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Automaticky prechádza na ďalší Shorts namiesto opakovania aktuálneho</string>

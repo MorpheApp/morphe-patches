@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">反转“复制视频链接”按钮的点击和长按操作</string>
   <string name="morphe_share_copy_link_button_success">链接已复制到剪贴板</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">带有时间戳的链接已复制到剪贴板</string>
+  <string name="morphe_shorts_copy_link_flyout_title">复制链接</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">在 Shorts 菜单中显示“复制链接”</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">在 Shorts 播放器的菜单中添加“复制链接”项。如果开启了“默认复制时间戳”，则链接将包含时间戳</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">在您的 Discord 用户个人资料状态中显示您正在观看的视频</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence 在您的 Discord 个人资料中显示正在播放的视频
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">隐藏设置按钮</string>
   <string name="morphe_player_control_buttons_background_opacity_title">控制按钮背景不透明度</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">调整播放器控制按钮和时间栏后面背景的不透明度（0为不可见，100为完全不透明）</string>
+  <string name="morphe_player_top_buttons_background_title">顶部按钮背景</string>
+  <string name="morphe_player_top_buttons_background_summary">同时显示播放器顶部按钮背后的控制按钮背景，使其在明亮的视频上依然清晰可见</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">玻璃质感播放器控件背景</string>
+  <string name="morphe_glass_player_control_buttons_summary">将播放器控件按钮、视频时间以及全屏快速操作的背景绘制为磨砂玻璃效果。需要 Android 12 或更高版本</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">玻璃质感播放器控件色调</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">无色调</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">蓝色</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">绿色</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">紫色</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">粉红色</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">橙色</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">青色</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">自定义</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">环境光（视频颜色）</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">玻璃播放控件色调</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">播放控件玻璃的自定义颜色</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">玻璃播放控件色调强度</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">播放控件玻璃颜色的强度</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">自动字幕</string>
   <string name="morphe_auto_captions_style_entry_default">默认</string>
@@ -1941,6 +1963,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">清除屏幕</string>
   <string name="morphe_shorts_download_action_button_title">显示下载按钮</string>
+  <string name="morphe_shorts_view_count_title">显示观看次数</string>
+  <string name="morphe_shorts_view_count_summary">Short 的观看次数显示在点赞按钮上方</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">自动播放 Shorts</string>
   <string name="morphe_shorts_autoplay_summary">自动前进到下一个 Shorts，而不是重复当前的 Shorts</string>

@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Inverte as ações de toque e toque-e-segure do botão \'Copiar link do vídeo\'</string>
   <string name="morphe_share_copy_link_button_success">Link copiado para a área de transferência</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Link com timestamp copiado para a área de transferência</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Copiar link</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Mostrar Copiar link no menu do Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Adiciona um item Copiar link ao menu do player do Shorts. O link possui um carimbo de data/hora se \"Copiar carimbo de data/hora por padrão\" estiver ativado</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Mostra o vídeo que você está assistindo no status do seu perfil de usuário do Discord</string>
   <string name="morphe_discord_rpc_about_summary">"O Discord Rich Presence mostra o vídeo em reprodução no seu perfil do Discord
@@ -725,6 +728,25 @@ Para acessar as Configurações, ative o botão Configurações via Navegação 
   <string name="morphe_hide_settings_button_title">Ocultar botão Configurações</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Opacidade do fundo dos botões de controle</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Ajuste a opacidade do fundo atrás dos botões de controle do player e da barra de tempo (0 é invisível, 100 é sólido)</string>
+  <string name="morphe_player_top_buttons_background_title">Plano de fundo dos botões superiores</string>
+  <string name="morphe_player_top_buttons_background_summary">Mostra o plano de fundo dos botões de controle atrás dos botões no topo do player também, para que permaneçam legíveis sobre um vídeo claro</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Plano de fundo de vidro dos controles do reprodutor</string>
+  <string name="morphe_glass_player_control_buttons_summary">Desenha o plano de fundo dos botões de controle do reprodutor, o tempo do vídeo e as ações rápidas de tela cheia como vidro fosco. Requer Android 12 ou posterior</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Matiz dos controles de vidro do reprodutor</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Sem matiz</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Azul</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Verde</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Roxo</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rosa</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Laranja</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Ciano</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Personalizado</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambiente (cores do vídeo)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Cor de matiz dos controles do player de vidro</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">A cor personalizada do vidro dos controles do player</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intensidade da matiz dos controles do player de vidro</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Quão forte é a cor do vidro dos controles do player</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Legendas automáticas</string>
   <string name="morphe_auto_captions_style_entry_default">Padrão</string>
@@ -1941,6 +1963,8 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Limpar tela</string>
   <string name="morphe_shorts_download_action_button_title">Mostrar botão de Download</string>
+  <string name="morphe_shorts_view_count_title">Mostrar contagem de visualizações</string>
+  <string name="morphe_shorts_view_count_summary">A contagem de visualizações do Short é exibida acima do botão de curtir</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Reprodução automática nos Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Avança para o próximo Short automaticamente em vez de repetir o atual</string>

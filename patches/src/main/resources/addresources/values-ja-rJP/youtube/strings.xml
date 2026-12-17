@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">「動画のリンクをコピー」ボタンのタップと長押しの動作を入れ替えます</string>
   <string name="morphe_share_copy_link_button_success">リンクをコピーしました</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">タイムスタンプ付きリンクをコピーしました</string>
+  <string name="morphe_shorts_copy_link_flyout_title">リンクをコピー</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">ショートのメニューに「リンクをコピー」を表示</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">ショートプレイヤーのメニューに「リンクをコピー」項目を追加します。「デフォルトでタイムスタンプをコピー」がオンの場合、リンクにタイムスタンプが含まれます</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">視聴中の動画をDiscordのユーザープロフィールステータスに表示します</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presenceは、再生中の動画をDiscordのプロフィールに表示します
@@ -725,6 +728,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">設定ボタンを非表示</string>
   <string name="morphe_player_control_buttons_background_opacity_title">プレーヤーのコントロールの背景の透明度</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">プレーヤーのコントロール ボタンとタイムバーの背景の不透明度を調整します（0 は透明、100 は不透明）</string>
+  <string name="morphe_player_top_buttons_background_title">上部ボタンの背景</string>
+  <string name="morphe_player_top_buttons_background_summary">プレイヤー上部のボタン背後にもコントロールボタンの背景を表示し、明るいビデオ上でも視認性を維持します</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">プレーヤーコントロールのグラス背景</string>
+  <string name="morphe_glass_player_control_buttons_summary">プレーヤーコントロールボタンの背景、ビデオ再生時間、およびフルスクリーンのクイックアクションをすりガラス状に描画します。Android 12以降が必要です</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">プレーヤーコントロールのグラス色合い</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">色合いなし</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">ブルー</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">グリーン</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">パープル</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">ピンク</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">オレンジ</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">シアン</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">カスタム</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">アンビエント (ビデオの色)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">グラスプレーヤーコントロールのティントカラー</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">プレーヤーコントロールのグラスのカスタムカラー</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">グラスプレーヤーコントロールのティント強度</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">プレイヤーコントロールのガラスの色がどれだけ濃いか</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">自動キャプション</string>
   <string name="morphe_auto_captions_style_entry_default">デフォルト</string>
@@ -1941,6 +1963,8 @@ Automotive レイアウト
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">画面をクリア</string>
   <string name="morphe_shorts_download_action_button_title">ダウンロードボタンを表示</string>
+  <string name="morphe_shorts_view_count_title">視聴回数を表示</string>
+  <string name="morphe_shorts_view_count_summary">ショートの視聴回数は、高評価ボタンの上に表示されます</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">ショートの自動再生</string>
   <string name="morphe_shorts_autoplay_summary">ショート動画の再生方法を、一つの動画をくりかえし再生する「ループ再生」から、次々と動画を移動しながら再生する「自動再生」に変更します</string>

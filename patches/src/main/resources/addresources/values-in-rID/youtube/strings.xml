@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Membalikkan tindakan ketuk dan ketuk-dan-tahan untuk tombol \'Salin tautan video\'</string>
   <string name="morphe_share_copy_link_button_success">Tautan disalin ke papan klip</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Tautan dengan tanda waktu disalin ke papan klip</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Salin tautan</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Tampilkan Salin tautan di menu Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Menambahkan item Salin tautan ke menu pemutar Shorts. Tautan memiliki stempel waktu jika \'Salin stempel waktu secara default\' aktif</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Menampilkan video yang Anda tonton pada status profil pengguna Discord Anda</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence menampilkan video yang sedang diputar pada profil Discord Anda
@@ -725,6 +728,25 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Navigasi → Bilah Alat
   <string name="morphe_hide_settings_button_title">Sembunyikan tombol Setelan</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Opasitas latar belakang tombol kontrol</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Sesuaikan opasitas latar belakang di belakang tombol kontrol pemutar dan bilah waktu (0 tidak terlihat, 100 solid)</string>
+  <string name="morphe_player_top_buttons_background_title">Latar belakang tombol atas</string>
+  <string name="morphe_player_top_buttons_background_summary">Menampilkan latar belakang tombol kontrol di belakang tombol di bagian atas pemutar juga, sehingga tetap terbaca di atas video yang terang</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Latar belakang kontrol pemutar kaca</string>
+  <string name="morphe_glass_player_control_buttons_summary">Menggambar latar belakang tombol kontrol pemutar, waktu video, dan tindakan cepat layar penuh sebagai kaca buram. Memerlukan Android 12 atau yang lebih baru</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Warna kontrol pemutar kaca</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Tanpa warna</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Biru</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Hijau</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Ungu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Merah Muda</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oranye</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Sian</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Kustom</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (warna dari video)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Warna semburan kontrol pemutar kaca</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Warna kustom kaca pada kontrol pemutar</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intensitas semburan kontrol pemutar kaca</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Seberapa kuat warna kaca kontrol pemutar</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Keterangan otomatis</string>
   <string name="morphe_auto_captions_style_entry_default">Bawaan</string>
@@ -825,13 +847,13 @@ Profil ini independen dari preferensi takarir Android. Penempatan penerbit mungk
 
 Perubahan karaoke dan animasi mengikuti waktu yang disediakan bersama teks terjemahan. Kombinasi yang tidak didukung menggunakan rendering asli pemutar atau fallback yang mudah dibaca."</string>
   <string name="morphe_captions_about_playback_title">Mode pemutaran</string>
-  <string name="morphe_captions_about_playback_summary">"Keterangan mengikuti pemutar saat Anda menggeser atau beralih ke layar penuh. Gunakan Keterangan dalam gambar-dalam-gambar dan Keterangan dalam miniplayer agar keterangan tetap terlihat di setiap pemutar ringkas. Bilah minimal menyembunyikan keterangan sampai Anda memperluas pemutar.
+  <string name="morphe_captions_about_playback_summary">"Takarir mengikuti pemutar saat Anda menggeser atau beralih ke layar penuh. Gunakan Teks dalam picture-in-picture dan Teks di miniplayer agar takarir tetap terlihat di setiap pemutar ringkas. Bilah minimal menyembunyikan takarir sampai Anda memperluas pemutar.
 
 Pemutar ringkas mungkin hanya menampilkan bahasa utama jika kedua bahasa tidak muat"</string>
   <string name="morphe_captions_about_limitations_title">Batasan</string>
-  <string name="morphe_captions_about_limitations_summary">"Ketersediaan keterangan dan terjemahan bergantung pada video dan layanan yang dipilih. Bahasa kedua mungkin memerlukan waktu untuk muncul atau mungkin tidak tersedia.
+  <string name="morphe_captions_about_limitations_summary">"Ketersediaan takarir dan terjemahan bergantung pada video dan layanan yang dipilih. Bahasa kedua mungkin memerlukan waktu untuk muncul atau mungkin tidak tersedia.
 
-Blok stabil mungkin melebihi dua baris atau kembali ke keterangan asli pemutar jika waktu, ruang, atau kapasitas trek mencegah pengelompokan yang aman.
+Blok stabil mungkin melebihi dua baris atau kembali ke takarir asli pemutar jika waktu, ruang, atau kapasitas trek mencegah pengelompokan yang aman.
 
 Beberapa lapisan yang tumpang tindih, efek tepi, batas jendela, dan tipografi tingkat lanjut hanya didukung sebagian. Fitur yang tersedia juga bergantung pada versi YouTube dan mode pemutaran."</string>
   <string name="morphe_captions_about_community_title">Keterangan komunitas</string>
@@ -934,7 +956,7 @@ Penemuan mengirimkan ID video, bukan cookie atau kredensial akun YouTube. Konten
   <string name="morphe_caption_vertical_offset_summary">Nilai positif menaikkan teks di pemutar biasa. Reset mengembalikan ke posisi semula</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Teks dalam picture-in-picture</string>
-  <string name="morphe_captions_in_miniplayer_title">Keterangan di miniplayer</string>
+  <string name="morphe_captions_in_miniplayer_title">Teks di miniplayer</string>
   <string name="morphe_captions_about_export_title">Ekspor transkrip</string>
   <string name="morphe_captions_about_export_summary">"Aktifkan Salin transkrip di bawah Lanjutan, lalu buka panel transkrip video. Salin menempatkan teks di papan klip; Ekspor menyimpan TXT, SRT atau WebVTT menggunakan pemilih dokumen Android.
 
@@ -996,7 +1018,7 @@ Transkrip harus tersedia. SRT dan WebVTT menggunakan stempel waktu yang tersedia
   <string name="morphe_caption_blocks_too_large">Kedua bahasa teks tidak dapat ditampilkan pada pemutar ini. Menampilkan bahasa utama</string>
   <string name="morphe_dual_captions_enabled_title">Teks Dwibahasa</string>
   <string name="morphe_secondary_caption_language_title">Bahasa teks sekunder</string>
-  <string name="morphe_secondary_caption_language_summary">Memilih bahasa dapat mengaktifkan terjemahan jika Keterangan Bilingual aktif. Trek yang diunggah tetap mempertahankan waktu dan gayanya. Untuk terjemahan penyedia, teks keterangan dikirim ke Google atau Microsoft</string>
+  <string name="morphe_secondary_caption_language_summary">Memilih bahasa dapat mengaktifkan terjemahan jika Takarir Bilingual aktif. Trek yang diunggah tetap mempertahankan waktu dan gayanya. Untuk terjemahan penyedia, teks takarir dikirim ke Google atau Microsoft</string>
   <string name="morphe_stable_caption_blocks_title">Blok teks tetap</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Kelompokkan subtitle buatan otomatis menjadi blok untuk mengurangi perubahan kata demi kata</string>
   <string name="morphe_stable_caption_blocks_summary">Tampilkan keterangan otomatis dalam blok jika waktu dan ruang memungkinkan</string>
@@ -1941,6 +1963,8 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Bersihkan Layar</string>
   <string name="morphe_shorts_download_action_button_title">Tampilkan tombol Download</string>
+  <string name="morphe_shorts_view_count_title">Tampilkan jumlah penayangan</string>
+  <string name="morphe_shorts_view_count_summary">Jumlah tayangan Short ditampilkan di atas tombol suka</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Putar otomatis Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Maju ke Short berikutnya secara otomatis daripada mengulang yang saat ini</string>

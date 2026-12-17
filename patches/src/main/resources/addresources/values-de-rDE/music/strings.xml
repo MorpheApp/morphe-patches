@@ -643,6 +643,8 @@ Die Datenbank ist unter der ODC Open Database License (ODbL) lizenziert. Einträ
   <string name="morphe_music_glass_action_buttons_summary">Zeigt die Aktionstasten des Players, wie z. B. Liken und Teilen, in einem Glas-Stil an, damit sie über animierten Cover-Bildern lesbar bleiben</string>
   <string name="morphe_music_fullscreen_animated_player_title">Vollbild-Player</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Zeigt alle animierten Cover als Player-Hintergrund an und blendet die Player-Steuerung nach 5 Sekunden oder beim Tippen auf das Cover aus</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Apple Music Artwork aus Vollbild-Player ausschließen</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Zeigt quadratisches Apple Music Artwork über dem Player-Artwork oder im Apple Music Player-Stil an, anstatt als Player-Hintergrund, wo ein Großteil abgeschnitten wird</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Statusleiste im Vollbild-Player ausblenden</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Blendet die Statusleiste aus, während die Player-Steuerung ausgeblendet ist</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Zeigt das Loop-Canvas-Video als Hintergrund des Players an. Verwendet Ihren Spotify-Token, genau wie die Spotify-Songtexte.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music Artwork&lt;/b&gt;&lt;br&gt;Zeigt das animierte Album-Artwork über dem Player-Artwork an.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music Video Shots&lt;/b&gt;&lt;br&gt;Zeigt den Loop-Video-Shot als Hintergrund des Players an. Ein Konto ist nicht erforderlich, aber Yandex Music ist nicht in allen Ländern verfügbar.&lt;br&gt;&lt;br&gt;&lt;b&gt;Bevorzugtes Artwork&lt;/b&gt;&lt;br&gt;Wenn mehr als eines aktiviert ist, wird das bevorzugte Artwork verwendet, sofern der Song es besitzt. Animiertes Artwork wird nicht angezeigt, während der Player ein Video zeigt.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vollbild-Player&lt;/b&gt;&lt;br&gt;Zeigt das animierte Artwork aller Quellen als Hintergrund des Players an. Die Player-Steuerungen werden nach 5 Sekunden oder beim Tippen auf das Artwork ausgeblendet, und eine Leiste zeigt den Song, die Live-Songtexte und den Fortschritt an. Tippen Sie, um die Steuerungen erneut anzuzeigen, oder tippen Sie auf die Songtexte, um diese zu öffnen.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass-Aktionsschaltflächen&lt;/b&gt;&lt;br&gt;Zeigt die Aktionsschaltflächen des Players, wie Like und Teilen, als Glaskapseln an. Funktioniert mit oder ohne animiertes Artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Haftungsausschluss&lt;/b&gt;&lt;br&gt;Spotify Canvas verwendet eine inoffizielle Spotify-API mit Ihrem Spotify-Konto. Verwenden Sie diese mit Vorsicht</string>
@@ -1245,6 +1247,14 @@ Das Aktivieren von Crossfade ändert diese Einstellungen für Sie. Die App start
   <string name="morphe_music_open_music_links_playlist_loaded">Playlist geladen: %1$s von %2$s Songs gefunden</string>
   <string name="morphe_music_open_music_links_not_found">Auf YouTube Music nicht gefunden</string>
   <string name="morphe_music_open_music_links_no_link">Kein Spotify-, Apple Music-, Deezer- oder TIDAL-Link gefunden</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Externer Player</string>
+  <string name="morphe_music_share_music_service_link_title">Link kopieren von</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s-Link kopiert</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Kein %s-Link für diesen Titel gefunden</string>
   <string name="morphe_music_background_audio_video_search_title">Im Hintergrund suchen</string>
   <string name="morphe_music_background_audio_video_search_summary">Sucht während der Wiedergabe nach der anderen Version jedes Titels, sodass der Wechsel schneller erfolgt und ein Punkt am Schalter anzeigt, dass ein Musikvideo gefunden wurde. Verbraucht mehr Daten und Akku</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Nur über WLAN suchen</string>

@@ -371,6 +371,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">கண்ணாடி வடிவ செயல் பொத்தான்கள்</string>
   <string name="morphe_music_glass_action_buttons_summary">பிடித்தவை மற்றும் பகிர்வு போன்ற பிளேயரின் செயல் பொத்தான்களை கண்ணாடி வடிவத்தில் காண்பிக்கும், இதனால் அவை அனிமேட்டட் கலைப்படைப்புகளின் மீதும் தெளிவாகத் தெரியும்</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">முழுத்திரை பிளேயரிலிருந்து Apple Music கலைப்படைப்புகளைத் தவிர்க்கவும்</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">பிளேயர் பின்னணியில் பெரும்பகுதி வெட்டப்படுவதற்குப் பதிலாக, பிளேயர் கலைப்படைப்பின் மேல் சதுர வடிவ Apple Music கலைப்படைப்பையோ அல்லது Apple Music பிளேயர் பாணியையோ காட்டுகிறது</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;லூப்பிங் (looping) Canvas வீடியோவை பிளேயர் பின்னணியாகக் காண்பிக்கும். இது Spotify பாடல் வரிகளைப் போலவே உங்கள் Spotify டோக்கனைப் பயன்படுத்துகிறது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;பிளேயர் ஆர்ட்வொர்க்கிற்கு மேல் அனிமேட்டட் ஆல்பம் ஆர்ட்வொர்க்கைக் காண்பிக்கும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;லூப்பிங் வீடியோ ஷாட்டை பிளேயர் பின்னணியாகக் காண்பிக்கும். கணக்கு எதுவும் தேவையில்லை, ஆனால் Yandex Music அனைத்து நாடுகளிலும் கிடைப்பதில்லை.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;ஒன்றிற்கும் மேற்பட்டவை செயல்படுத்தப்பட்டிருந்தால், பாடலில் அது இருக்கும்போது விரும்பிய ஆர்ட்வொர்க் பயன்படுத்தப்படும். பிளேயர் வீடியோவைக் காண்பிக்கும்போது அனிமேட்டட் ஆர்ட்வொர்க் காட்டப்படாது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;அனைத்து ஆதாரங்களின் அனிமேட்டட் ஆர்ட்வொர்க்கை பிளேயர் பின்னணியாகக் காண்பிக்கும். 5 விநாடிகளுக்குப் பிறகு அல்லது ஆர்ட்வொர்க்கைத் தொடும்போது பிளேயர் கட்டுப்பாடுகள் மறைக்கப்படும், மேலும் ஒரு பார் பாடல், நேரடி வரிகள் மற்றும் முன்னேற்றத்தைக் காண்பிக்கும். கட்டுப்பாடுகளை மீண்டும் காட்டத் தட்டவும், அல்லது வரிகளைத் திறக்க வரிகளைத் தட்டவும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;பிளேயரின் like மற்றும் share போன்ற ஆக்ஷன் பட்டன்களை கண்ணாடி கேப்சூல்களாக வரையும். இது அனிமேட்டட் ஆர்ட்வொர்க் இருந்தாலும் இல்லாவிட்டாலும் வேலை செய்யும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas உங்கள் Spotify கணக்கைப் பயன்படுத்தி அதிகாரப்பூர்வமற்ற Spotify API-ஐப் பயன்படுத்துகிறது. எச்சரிக்கையுடன் பயன்படுத்தவும்</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music பிளேயர்</string>
@@ -811,6 +813,14 @@ Crossfade-ஐ ஆன் செய்வது இந்த அமைப்பு
   <string name="morphe_music_open_music_links_playlist_loaded">ப்ளேலிஸ்ட் ஏற்றப்பட்டது: %2$s பாடல்களில் %1$s பாடல்கள் கண்டறியப்பட்டன</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music-இல் கண்டறியப்படவில்லை</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music, Deezer அல்லது TIDAL இணைப்புகள் எதுவும் காணப்படவில்லை</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">வெளிப்புற பிளேயர்</string>
+  <string name="morphe_music_share_music_service_link_title">இணைப்பை நகலெடுக்கவும்</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s இணைப்பு நகலெடுக்கப்பட்டது</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">இந்தப் பாடலுக்கு %s இணைப்புகள் எதுவும் கிடைக்கவில்லை</string>
   <string name="morphe_music_background_audio_video_search_title">பின்னணியில் தேடு</string>
   <string name="morphe_music_background_audio_video_search_summary">ஒவ்வொரு ட்ராக் இயங்கும்போது அதன் மற்ற பதிப்பை இது தேடும், இதனால் மாற்றுவது வேகமாகவும், ஒரு மியூசிக் வீடியோ கண்டறியப்பட்டது என்பதை ஸ்விட்சில் உள்ள புள்ளி காட்டும். இது அதிக டேட்டாவையும் பேட்டரியையும் பயன்படுத்தும்</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Wi-Fi-யில் மட்டும் தேடு</string>

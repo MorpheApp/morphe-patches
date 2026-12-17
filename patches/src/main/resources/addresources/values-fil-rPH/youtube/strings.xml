@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Binabaligtad ang tap at tap-and-hold na pagkilos ng \'Kopyahin ang link ng video\' button</string>
   <string name="morphe_share_copy_link_button_success">Nakopya ang link sa clipboard</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Nakopya ang link na may timestamp sa clipboard</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopyahin ang link</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Ipakita ang Copy link sa menu ng Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Nagdaragdag ng item na Copy link sa menu ng Shorts player. Ang link ay may timestamp kung naka-on ang \'Copy timestamp by default\'</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Ipinapakita ang video na pinapanood mo sa status ng iyong Discord user profile</string>
   <string name="morphe_discord_rpc_about_summary">"Ipinapakita ng Discord Rich Presence ang pinapatugtog na video sa iyong Discord profile
@@ -725,6 +728,25 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Navi
   <string name="morphe_hide_settings_button_title">Itago ang Settings button</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Opacity ng background ng mga control button</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Ayusin ang opacity ng background sa likod ng mga pindutan ng kontrol ng player at ng time bar (0 ay hindi nakikita, 100 ay solid)</string>
+  <string name="morphe_player_top_buttons_background_title">Background ng mga top button</string>
+  <string name="morphe_player_top_buttons_background_summary">Ipinapakita rin ang background ng mga control button sa likod ng mga button sa itaas ng player, para manatili itong nababasa sa ibabaw ng maliwanag na video</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Background ng glass player controls</string>
+  <string name="morphe_glass_player_control_buttons_summary">Igu-guhit ang background ng mga player control button, oras ng video at ang mga fullscreen quick action bilang frosted glass. Kinakailangan ang Android 12 o mas bago</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Tint ng glass player controls</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Walang tint</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Asul</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Berde</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Lila</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rosas</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Kahel</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Siyano</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Pasadya</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (mga kulay ng video)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Kulay ng tint ng glass player controls</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Ang custom na kulay ng glass ng player controls</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intensity ng tint ng glass player controls</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Gaano katindi ang kulay ng glass ng mga player control</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Awtomatikong mga caption</string>
   <string name="morphe_auto_captions_style_entry_default">Default</string>
@@ -1941,6 +1963,8 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Linisin ang Screen</string>
   <string name="morphe_shorts_download_action_button_title">Ipakita ang button ng Download</string>
+  <string name="morphe_shorts_view_count_title">Ipakita ang bilang ng panonood</string>
+  <string name="morphe_shorts_view_count_summary">Ang view count ng Short ay ipinapakita sa itaas ng like button</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Autoplay Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Awtomatikong umuusad sa susunod na Short sa halip na ulitin ang kasalukuyang isa</string>

@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Omvänder tryck- och tryck-och-håll-åtgärderna för knappen \'Kopiera videolänk\'</string>
   <string name="morphe_share_copy_link_button_success">Länk kopierad till urklipp</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Länk med tidsstämpel kopierad till urklipp</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopiera länk</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Visa Kopiera länk i Shorts-menyn</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Lägger till ett alternativ för Kopiera länk i menyn för Shorts-spelaren. Länken innehåller en tidsstämpel om \"Kopiera tidsstämpel som standard\" är aktiverat</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Visar videon du tittar på i din Discord-användarprofilsstatus</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence visar den spelade videon på din Discord-profil
@@ -725,6 +728,25 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Navigerin
   <string name="morphe_hide_settings_button_title">Dölj knappen Inställningar</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Bakgrundsopacitet för kontrollknappar</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Justera opaciteten för bakgrunden bakom spelarkontrollknapparna och tidsfältet (0 är osynlig, 100 är ogenomskinlig)</string>
+  <string name="morphe_player_top_buttons_background_title">Bakgrund för övre knappar</string>
+  <string name="morphe_player_top_buttons_background_summary">Visar även bakgrunden för kontrollknapparna bakom knapparna längst upp i spelaren, så att de förblir läsbara över en ljus video</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Bakgrund för uppspelningens glaskontroller</string>
+  <string name="morphe_glass_player_control_buttons_summary">Ritar bakgrunden för uppspelningsknapparna, videotiden och snabbåtgärderna för helskärm som frostat glas. Kräver Android 12 eller senare</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Färgton för uppspelningens glaskontroller</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Ingen färgton</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blå</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Grön</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Lila</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rosa</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Orange</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cyan</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Anpassat</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Omgivning (videons färger)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Nyansfärg för glasreglage i spelaren</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Anpassad färg för glaset i spelarens reglage</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Nyansintensitet för glasreglage i spelaren</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Hur stark färgen på glaset för spelarkontrollerna är</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automatiska undertexter</string>
   <string name="morphe_auto_captions_style_entry_default">Standard</string>
@@ -1941,6 +1963,8 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Rensa skärm</string>
   <string name="morphe_shorts_download_action_button_title">Visa knappen Ladda ned</string>
+  <string name="morphe_shorts_view_count_title">Visa antal visningar</string>
+  <string name="morphe_shorts_view_count_summary">Antalet visningar av Short visas ovanför gilla-knappen</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Spela upp Shorts-videor automatiskt</string>
   <string name="morphe_shorts_autoplay_summary">Fortsätter till nästa Shorts-video automatiskt istället för att upprepa den aktuella</string>

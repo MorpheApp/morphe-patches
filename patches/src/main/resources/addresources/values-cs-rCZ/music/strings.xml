@@ -643,6 +643,8 @@ Databáze je licencována podle licence ODC Open Database License (ODbL). Zázna
   <string name="morphe_music_glass_action_buttons_summary">Zobrazuje akční tlačítka přehrávače, jako je oblíbené a sdílet, ve skleněném stylu, aby zůstala čitelná přes animovaný obal</string>
   <string name="morphe_music_fullscreen_animated_player_title">Celoobrazovkový přehrávač</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Zobrazí všechna animovaná grafická díla jako pozadí přehrávače a po 5 sekundách nebo po klepnutí na grafické dílo skryje ovládací prvky přehrávače</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">V plnoobrazovém přehrávači vynechat obaly Apple Music</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Zobrazuje čtvercové obaly Apple Music přes obal přehrávače nebo ve stylu přehrávače Apple Music, namísto toho, aby sloužily jako pozadí přehrávače, kde je většina obrazu oříznuta</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Skrýt stavový řádek v celoobrazovkovém přehrávači</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Skryje stavový řádek, když jsou skryty ovládací prvky přehrávače</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Zobrazuje smyčkované video Canvas jako pozadí přehrávače. Používá váš token Spotify, stejně jako texty písní Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Zobrazuje animovaný obal alba přes obal přehrávače.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Zobrazuje smyčkovaný videoklip jako pozadí přehrávače. Účet není vyžadován, ale Yandex Music není dostupný ve všech zemích.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferovaný obal&lt;/b&gt;&lt;br&gt;Pokud je povoleno více zdrojů, použije se preferovaný obal, pokud jej skladba obsahuje. Animovaný obal se nezobrazuje, pokud přehrávač zobrazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Celoobrazový přehrávač&lt;/b&gt;&lt;br&gt;Zobrazuje animovaný obal ze všech zdrojů jako pozadí přehrávače. Ovládací prvky přehrávače se po 5 sekundách nebo po klepnutí na obal skryjí a lišta zobrazí skladbu, živé texty a průběh. Klepnutím znovu zobrazíte ovládací prvky, nebo klepnutím na texty je otevřete.&lt;br&gt;&lt;br&gt;&lt;b&gt;Krystalické akční tlačítka&lt;/b&gt;&lt;br&gt;Vykreslí akční tlačítka přehrávače, jako je „To se mi líbí“ a „Sdílet“, jako skleněné kapsle. Funguje s animovaným obalem i bez něj.&lt;br&gt;&lt;br&gt;&lt;b&gt;Zodpovědnost&lt;/b&gt;&lt;br&gt;Spotify Canvas používá neoficiální API Spotify s vaším účtem Spotify. Používejte jej s rozvahou</string>
@@ -1245,6 +1247,14 @@ Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění na
   <string name="morphe_music_open_music_links_playlist_loaded">Seznam skladeb načten: nalezeno %1$s z %2$s skladeb</string>
   <string name="morphe_music_open_music_links_not_found">Na YouTube Music nenalezeno</string>
   <string name="morphe_music_open_music_links_no_link">Nebyl nalezen žádný odkaz na Spotify, Apple Music, Deezer nebo TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Externí přehrávač</string>
+  <string name="morphe_music_share_music_service_link_title">Kopírovat odkaz na</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Odkaz %s byl zkopírován</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Pro tuto skladbu nebyl nalezen žádný odkaz %s</string>
   <string name="morphe_music_background_audio_video_search_title">Hledat na pozadí</string>
   <string name="morphe_music_background_audio_video_search_summary">Během přehrávání skladby hledá její jinou verzi, aby bylo přepínání rychlejší; tečka u přepínače signalizuje, že byl nalezen hudební videoklip. Spotřebuje více dat a energie baterie</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Hledat pouze přes Wi-Fi</string>

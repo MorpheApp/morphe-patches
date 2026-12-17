@@ -643,6 +643,8 @@ Tietokanta on lisensoitu ODC Open Database License (ODbL) -lisenssillä. xoundby
   <string name="morphe_music_glass_action_buttons_summary">Näyttää soittimen toimintopainikkeet, kuten tykkää ja jaa, lasimaisella tyylillä, jotta ne pysyvät luettavina animoidun kansikuvan päällä</string>
   <string name="morphe_music_fullscreen_animated_player_title">Koko ruudun soitin</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Näyttää kaiken animoidun kansitaiteen soittimen taustana ja piilottaa soittimen ohjaimet 5 sekunnin kuluttua tai kun kansitaidetta napautetaan</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Poista Apple Musicin kansikuvat kokoruutusoittimesta</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Näyttää neliönmuotoiset Apple Musicin kansikuvat soittimen kansikuvan päällä tai Apple Musicin soittimen tyylillä sen sijaan, että ne olisivat soittimen taustana, jolloin suurin osa kuvasta leikkautuu pois</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Piilota tilapalkki koko ruudun soittimessa</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Piilottaa tilapalkin, kun soittimen ohjaimet on piilotettu</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Näyttää toistuvan Canvas-videon soittimen taustana. Käyttää Spotify-tokeniasi, samoin kuin Spotify-lyriikat.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music -kansikuva&lt;/b&gt;&lt;br&gt;Näyttää animoidun albumikuvan soittimen kansikuvan päällä.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music -videoklipit&lt;/b&gt;&lt;br&gt;Näyttää toistuvan videoklipin soittimen taustana. Tiliä ei tarvita, mutta Yandex Music ei ole saatavilla kaikissa maissa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ensisijainen kansikuva&lt;/b&gt;&lt;br&gt;Jos useampi on käytössä, ensisijainen kansikuva käytetään, kun kappaleella on sellainen. Animoitua kansikuvaa ei näytetä, kun soitin näyttää videota.&lt;br&gt;&lt;br&gt;&lt;b&gt;Koko näytön soitin&lt;/b&gt;&lt;br&gt;Näyttää kaikkien lähteiden animoidun kansikuvan soittimen taustana. Soittimen ohjaimet piilotetaan 5 sekunnin kuluttua tai kun kansikuvaa napautetaan, ja palkki näyttää kappaleen, reaaliaikaiset lyriikat ja edistymisen. Napauta näyttääksesi ohjaimet uudelleen tai napauta lyriikoita avataksesi ne.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lasimaiset toimintopainikkeet&lt;/b&gt;&lt;br&gt;Piirtää soittimen toimintopainikkeet, kuten tykkää ja jaa, lasikapseleina. Toimii animoidun kansikuvan kanssa tai ilman.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastuuvapauslauseke&lt;/b&gt;&lt;br&gt;Spotify Canvas käyttää epävirallista Spotify-rajapintaa Spotify-tilisi kanssa. Käytä sitä varovasti</string>
@@ -1245,6 +1247,14 @@ Crossfaden aktivoiminen muuttaa nämä asetukset puolestasi. Sovellus käynnisty
   <string name="morphe_music_open_music_links_playlist_loaded">Soittolista ladattu: %1$s kpl %2$s kappaleesta löytynyt</string>
   <string name="morphe_music_open_music_links_not_found">Ei löytynyt YouTube Musicista</string>
   <string name="morphe_music_open_music_links_no_link">Spotify-, Apple Music-, Deezer- tai TIDAL-linkkiä ei löytynyt</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Ulkoisen soittimen käyttö</string>
+  <string name="morphe_music_share_music_service_link_title">Kopioi linkki</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s-linkki kopioitu</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Tälle kappaleelle ei löytynyt %s-linkkiä</string>
   <string name="morphe_music_background_audio_video_search_title">Hae taustalla</string>
   <string name="morphe_music_background_audio_video_search_summary">Etsii kappaleen toista versiota sen soittaessa, jotta vaihtaminen on nopeampaa ja kytkimen piste osoittaa, että musiikkivideo löytyi. Kuluttaa enemmän dataa ja akkua</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Hae vain Wi-Fi-verkossa</string>

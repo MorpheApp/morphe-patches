@@ -643,6 +643,8 @@ Database bi lisansa ODC Open Database License (ODbL) ye. Tomarên ji Soul Over A
   <string name="morphe_music_glass_action_buttons_summary">Bi şêوازek şûşeya, bişkojên çalakiyê yên lêyêrê, wekî hez kirin û parvekirinê nîşan dide, da ku li ser hunera animate hatin xwendin</string>
   <string name="morphe_music_fullscreen_animated_player_title">Yariyêrêyê ya tam-ekran</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Hemû hunerên animate wekîle paşbingehê yariyêrêyê nîşan dide, û kontrolên yariyêrêyê piştî 5 saniyan an jî gava huner tê lîkirin veşerîne</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Hunandana artworks yên Apple Music ji dîtina tam-ekran derxe</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Artworkên çargoşên Apple Music li ser artworka dîtinê, an jî bi şêwazê dîtina Apple Music nîşan dide, li şûma wekîleya paşbingê dîtinê ku piraniya wê tê birîn</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Şirîta rewşê di yariyêrêya tam-ekran de veşêre</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Gava kontrolên yariyêrêyê veşartî ne, şirîta rewşê veşerîne</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Vîdyoya Canvas a looping wekî paşbingehê playerê nîşan dide. Tokena Spotify a we bikar dane, wekî lyricên Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Hunera Apple Music&lt;/b&gt;&lt;br&gt;Hunera albûma animekirî li ser hunera playerê nîşan dide.&lt;br&gt;&lt;br&gt;&lt;b&gt;Shotên vîdyoyên Yandex Music&lt;/b&gt;&lt;br&gt;Shotê vîdyoyê yê looping wekî paşbingehê playerê nîşan dide. Hesabek ne pêwîst e, lê Yandex Music li hemû welatan nîn e.&lt;br&gt;&lt;br&gt;&lt;b&gt;Hunera pêşîkirî&lt;/b&gt;&lt;br&gt;Heke ji yekê zêdetir hatibin çalak kirin, gava stran wê hebe, hunera pêşîkirî tê bikaranîn. Gava player vîdyoyekê nîşan dide, hunera animekirî nayê nîşandan.&lt;br&gt;&lt;br&gt;&lt;b&gt;Playerê tam-ekran&lt;/b&gt;&lt;br&gt;Hunera animekirî ya hemû çavkaniyan wekî paşbingehê playerê nîşan dide. Kontrolên playerê piştî 5 saniyan, an gava huner tê lîkirin, veşêrin, û şiritek stran, lyricên zindî û pêşkeftinê nîşan dide. Ji bo nîşandana kontrolan dîsa lî bikin, an lyrican lî bikin da ku vebikirin.&lt;br&gt;&lt;br&gt;&lt;b&gt;Butonên aksiyonê yên camê&lt;/b&gt;&lt;br&gt;Butonên aksiyonê yên playerê, wekî \'bihezînim\' û \'parvekirin\', wekî kapsûlên camê xêz dike. Bi hunera animekirî an bêyî wê dixebite.&lt;br&gt;&lt;br&gt;&lt;b&gt;Îdarname&lt;/b&gt;&lt;br&gt;Spotify Canvas APIyeke nefermî ya Spotify bi hesabê we yê Spotify re bikar tîne. Bi baldarî bikar bînin.</string>
@@ -1245,6 +1247,14 @@ Veşandina crossfade van mîhengên ji bo we diguhert. App wê vefireye gava hû
   <string name="morphe_music_open_music_links_playlist_loaded">Playlist hat barkirin: %1$s ji %2$s stran hatin dîtin</string>
   <string name="morphe_music_open_music_links_not_found">Li ser YouTube Music nehat dîtin</string>
   <string name="morphe_music_open_music_links_no_link">Tu linkên Spotify, Apple Music, Deezer an TIDAL nehatin dîtin</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Lîstera derve</string>
+  <string name="morphe_music_share_music_service_link_title">Lînkê kopî bike ji</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Lînkê %s hat kopîkirin</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Ji bo vê stranê tu lînkên %s nehatin dîtin</string>
   <string name="morphe_music_background_audio_video_search_title">Di paşperdê de bigere</string>
   <string name="morphe_music_background_audio_video_search_summary">Gava trackek lê tê kirin, li guhertoya din a wê digere, da ku guhertin zûtir be û xalek li ser guhertinê nîşan bide ku vîdyoyek muzîkê hat dîtin. Zêdetir daneyan û bataryayê bi kar tîne</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Tenê li ser Wi-Fi bigere</string>

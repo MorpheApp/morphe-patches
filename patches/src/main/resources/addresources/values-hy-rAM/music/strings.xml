@@ -643,6 +643,8 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_glass_action_buttons_summary">Ցուցադրում է նվագարկիչի գործողությունների կոճակները, ինչպիսիք են «հավանելը» և «կիսվելը», ապակե ոճով, որպեսզի դրանք մնան ընթեռնելի անիմացիոն պատկերների վրա</string>
   <string name="morphe_music_fullscreen_animated_player_title">Լիաէկրան նվագարկիչ</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Ցուցադրում է բոլոր անիմացիոն պատկերները որպես նվագարկիչի ֆոն և թաքցնում է կառավարման կոճակները 5 վայրկյան անց կամ պատկերի վրա հպումից հետո</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Բացառել Apple Music-ի շապատկերները լիքը էկրանով նվագարկիչից</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Ցուցադրում է Apple Music-ի քառակուսի շապատկերները նվագարկիչի շապատկերի վրա կամ Apple Music նվագարկիչի ոճով, փոխարեն նվագարկիչի ֆոնի, որտեղ դրանց մեծ մասը կտրված է</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Թաքցնել կարգավիճակի տողը լիաէկրան նվագարկիչում</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Թաքցնում է կարգավիճակի տողը, քանի դեռ նվագարկիչի կառավարման կոճակները թաքցված են</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ցուցադրում է կրկնվող Canvas տեսանյութը որպես նվագարկիչի ֆոն։ Օգտագործում է ձեր Spotify տոկենը, ինչպես Spotify տեքստերի դեպքում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-ի շապատկեր&lt;/b&gt;&lt;br&gt;Ցուցադրում է ալբոմի անիմացիոն շապատկերը նվագարկիչի շապատկերի վրա։&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-ի տեսանյութերի հատվածներ&lt;/b&gt;&lt;br&gt;Ցուցադրում է կրկնվող տեսանյութի հատվածը որպես նվագարկիչի ֆոն։ Հաշիվը պարտադիր չէ, սակայն Yandex Music-ը հասանելի չէ բոլոր երկրներում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Նախընտրելի շապատկեր&lt;/b&gt;&lt;br&gt;Եթե միացված է մեկից ավելի տարբերակ, ապա օգտագործվում է նախընտրելի շապատկերը, եթե երգն այն ունի։ Անիմացիոն շապատկերը չեն ցուցադրվում, երբ նվագարկիչը ցուցադրում է տեսանյութ։&lt;br&gt;&lt;br&gt;&lt;b&gt;Լրիվ էկրանով նվագարկիչ&lt;/b&gt;&lt;br&gt;Ցուցադրում է բոլոր աղբյուրների անիմացիոն շապատկերը որպես նվագարկիչի ֆոն։ Նվագարկիչի կառավարման կոճակները թաքցվում են 5 վայրկյան անց կամ շապատկերի վրա հպման դեպքում, իսկ զώνնակը ցույց է տալիս երգը, կենդանի տեքստերը և ընթացքը։ Հպեք՝ կառավարման կոճակները կրկին ցուցադրելու համար, կամ հպեք տեքստերին՝ դրանք բացելու համար։&lt;br&gt;&lt;br&gt;&lt;b&gt;Ապակյա գործողությունների կոճակներ&lt;/b&gt;&lt;br&gt;Նվագարկիչի գործողությունների կոճակները, ինչպիսիք են «հավանելը» և «կիսվելը», պատկերում է որպես ապակյա պատիճներ։ Աշխատում է թե՛ անիմացիոն շապատկերի հետ, թե՛ առանց դրանց։&lt;br&gt;&lt;br&gt;&lt;b&gt;Հրաժարում պատասխանատվությունից&lt;/b&gt;&lt;br&gt;Spotify Canvas-ն օգտագործում է ոչ պաշտոնական Spotify API ձեր Spotify հաշվի հետ։ Օգտագործեք զգուշությամբ։</string>
@@ -1245,6 +1247,14 @@ Crossfade-ի միացումը փոխում է այս կարգավորումնե�
   <string name="morphe_music_open_music_links_playlist_loaded">Պլեյլիստը բեռնված է. %2$s երգերից %1$s-ը գտնվել է</string>
   <string name="morphe_music_open_music_links_not_found">Չի գտնվել YouTube Music-ում</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music, Deezer կամ TIDAL հղումներ չեն գտնվել</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Արտաքին նվագարկիչ</string>
+  <string name="morphe_music_share_music_service_link_title">Պատճենել հետևյալի հղումը՝</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s հղումը պատճենվեց</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Այս երգի համար %s հղում չի գտնվել</string>
   <string name="morphe_music_background_audio_video_search_title">Որոնում հետին պլանում</string>
   <string name="morphe_music_background_audio_video_search_summary">Որոնում է յուրաքանչյուր թրեքի մյուս տարբերակը նրա հնչելու ընթացքում, որպեսզի անցումն ավելի արագ լինի, իսկ անցման կոճակի վրայի կետը ցույց է տալիս, որ գտնվել է երաժշտական տեսահոլովակ: Օգտագործում է ավելի շատ տվյալներ և մարտկոցի զարյացվածություն</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Որոնում միայն Wi-Fi-ով</string>

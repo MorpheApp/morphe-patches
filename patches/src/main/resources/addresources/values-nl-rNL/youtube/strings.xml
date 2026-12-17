@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Keert de tik- en ingedrukte acties van de knop \'Videolink kopiëren\' om</string>
   <string name="morphe_share_copy_link_button_success">Link naar klembord gekopieerd</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Link met tijdstempel naar klembord gekopieerd</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Link kopiëren</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Toon Kopieer link in het Shorts-menu</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Voegt een item Kopieer link toe aan het menu van de Shorts-speler. De link bevat een tijdstempel als \'Standaard tijdstempel kopiëren\' is ingeschakeld</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Toont de video die je bekijkt in je Discord-gebruikersprofielstatus</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence toont de afgespeelde video op je Discord-profiel
@@ -725,6 +728,25 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_hide_settings_button_title">Instellingenknop verbergen</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Achtergronddekking bedieningsknoppen</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Pas de dekking van de achtergrond achter de bedieningsknoppen van de speler en de tijdbalk aan (0 is onzichtbaar, 100 is volledig dekkend).</string>
+  <string name="morphe_player_top_buttons_background_title">Achtergrond bovenknoppen</string>
+  <string name="morphe_player_top_buttons_background_summary">Toont ook de achtergrond van de bedieningsknoppen achter de knoppen bovenaan de speler, zodat ze leesbaar blijven over een heldere video</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Achtergrond van glazen spelerbediening</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tekent de achtergrond van de spelerbedieningsknoppen, de videotijd en de snelkoppelingen voor volledig scherm als matglas. Vereist Android 12 of later</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Tint van glazen spelerbediening</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Geen tint</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blauw</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Groen</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Paars</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Roze</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oranje</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cyaan</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Aangepast</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Omgevingslicht (kleuren van de video)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Tintkleur van glazen spelerbediening</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">De aangepaste kleur van het glas van de spelerbediening</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Tintintensiteit van glazen spelerbediening</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Hoe sterk de kleur van het glas van de spelerbediening is</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automatische ondertiteling</string>
   <string name="morphe_auto_captions_style_entry_default">Standaard</string>
@@ -1941,6 +1963,8 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Scherm wissen</string>
   <string name="morphe_shorts_download_action_button_title">Toon Downloadknop</string>
+  <string name="morphe_shorts_view_count_title">Aantal weergaven tonen</string>
+  <string name="morphe_shorts_view_count_summary">Het aantal weergaven van de Short wordt boven de vind-ik-leuk-knop weergegeven</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts automatisch afspelen</string>
   <string name="morphe_shorts_autoplay_summary">Schakelt automatisch naar de volgende Short in plaats van de huidige te herhalen</string>

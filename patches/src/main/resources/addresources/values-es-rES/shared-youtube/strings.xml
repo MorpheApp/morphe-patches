@@ -29,7 +29,7 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_entry_1">Desactivado</string>
   <string name="morphe_splash_screen_style_entry_2">Color</string>
   <string name="morphe_splash_screen_style_entry_3">Color de Morphe</string>
-  <string name="morphe_splash_screen_style_entry_4">Monocromático</string>
+  <string name="morphe_splash_screen_style_entry_4">Monocromo</string>
   <string name="morphe_splash_screen_style_entry_5">Morphe Monocromo</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Reiniciar para finalizar la configuración</string>
@@ -50,7 +50,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_custom_title">Fondo oscuro personalizado</string>
   <string name="morphe_theme_color_dark_custom_summary">Establece el color de fondo del tema oscuro</string>
   <string name="morphe_theme_color_entry_1">Predeterminado de la aplicación</string>
-  <string name="morphe_theme_color_entry_4">Material You (Neutral)</string>
+  <string name="morphe_theme_color_entry_4">Material You (Neutro)</string>
   <string name="morphe_theme_color_entry_5">Material You (Principal)</string>
   <string name="morphe_theme_color_entry_6">Material You (Secundario)</string>
   <string name="morphe_theme_color_entry_7">Material You (Terciario)</string>
@@ -134,12 +134,12 @@ Si eres usuario de YouTube Premium, este ajuste puede no ser necesario"</string>
 
 La reproducción de video requiere Android System WebView. Actívalo y actualízalo a la versión más reciente.
 
-Toca Aceptar para abrir Android System WebView."</string>
+Pulsa Aceptar para abrir Android System WebView."</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView está desactualizado (versión %s).
 
 Es posible que la reproducción de video falle hasta que Android System WebView se actualice a la versión más reciente.
 
-Toca Aceptar para abrir Android System WebView."</string>
+Pulsa Aceptar para abrir Android System WebView."</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView no está instalado. Instálalo para solucionar la reproducción de video</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -158,32 +158,32 @@ El motor solo desofusca los flujos de vídeo de los clientes que lo requieran"</
 
 Un error puede detener los flujos de video de estos clientes"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
-  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Se ejecuta una vez en cada página, cuando la página comienza a cargar, antes del reproductor de la página
-// Se muestra un error en una notificación. Reinicie la aplicación después de un cambio
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Se ejecuta una vez en cada página, cuando la página empieza a cargar, antes del reproductor de la página
+// Un error se muestra en un aviso. Reinicia la aplicación tras un cambio
 
-// Set a value before the player of the page reads it
+// Establece un valor antes de que el reproductor de la página lo lea
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Envuelve una función de la página, como sus solicitudes de red
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Cambia los datos que lee la página
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Ejecuta código cuando la página ya está cargada. console.error se muestra en el registro de depuración
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Error en los scriptlets de la página del sitio web: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Inicio de sesión de \"Android VR\"</string>
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' requiere un inicio de sesión independiente. Toca aquí para continuar</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' requiere un inicio de sesión independiente. Pulsa aquí para continuar</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Actualmente conectado a \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Para usar esta función, cambia \"Cliente predeterminado\" a \"Android VR\"</string>
@@ -214,7 +214,7 @@ Para iniciar sesión, pulsa en continuar a continuación"</string>
 • Si esta aplicación no se utiliza durante 6 meses, Google eliminará esta autenticación
 • Tendrás que iniciar sesión de nuevo si cambias tu contraseña de Google o cancelas el registro de este dispositivo en tus ajustes de Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Inicio de sesión web</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Opcional: inicia sesión en el sitio web de YouTube para reproducir videos con tu cuenta. Toca aquí para continuar</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Opcional: inicia sesión en el sitio web de YouTube para reproducir videos con tu cuenta. Pulsa aquí para continuar</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Sesión iniciada actualmente en el sitio web de YouTube</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Para usar esta función, cambia \'Cliente predeterminado\' a un cliente web</string>
@@ -267,7 +267,7 @@ Para iniciar sesión, pulsa continuar a continuación"</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">Desactivar audio DRC</string>
   <string name="morphe_disable_drc_audio_stream_summary">Reproduce el audio original en lugar de la versión con rango dinámico comprimido</string>
-  <string name="morphe_disable_loudness_normalization_title">Desactivar normalización de sonoridad</string>
+  <string name="morphe_disable_loudness_normalization_title">Desactivar normalización de volumen</string>
   <string name="morphe_disable_loudness_normalization_summary">Reproduce el audio fuerte a su volumen original en lugar de reducirlo a un nivel estándar</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forzar idioma original del audio</string>
@@ -283,7 +283,7 @@ Para iniciar sesión, pulsa continuar a continuación"</string>
   <string name="morphe_video_effect_entry_none">Desactivado</string>
   <string name="morphe_video_effects_custom_title">Editar efectos de vídeo</string>
   <string name="morphe_video_effects_custom_summary">Cambiar, renombrar, eliminar o añadir efectos de vídeo. Los efectos son código de sombreador, por lo que un chatbot de IA puede escribir otros nuevos</string>
-  <string name="morphe_video_effects_custom_empty">No hay efectos de video. Toca Agregar efecto para crear uno</string>
+  <string name="morphe_video_effects_custom_empty">No hay efectos de video. Pulsa Agregar efecto para crear uno</string>
   <string name="morphe_video_effects_custom_add">Añadir efecto</string>
   <string name="morphe_video_effects_custom_restore">Restaurar valores predeterminados</string>
   <string name="morphe_video_effects_custom_add_title">Nuevo efecto</string>
@@ -296,7 +296,7 @@ Para iniciar sesión, pulsa continuar a continuación"</string>
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"El código termina dentro de una función o comentario, por lo que probablemente se cortó al copiarlo o pegarlo. El texto pegado puede cortarse a los %s caracteres.
 
-Pide al IA un código más corto o pega el código por partes."</string>
+Pide a la IA un código más corto o pega el código por partes."</string>
   <string name="morphe_video_effects_custom_copy_error">Copiar error</string>
   <string name="morphe_video_effects_custom_save_anyway">Guardar de todos modos</string>
   <string name="morphe_video_effects_custom_delete_title">¿Eliminar efecto?</string>
@@ -509,7 +509,7 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
   <string name="morphe_download_force_4k_title">Forzar disponibilidad de descarga 4K</string>
   <string name="morphe_glass_opacity_title">Opacidad del cristal</string>
   <string name="morphe_header_logo_title">Logo del encabezado</string>
-  <string name="morphe_header_logo_ai_hint">El logotipo en la esquina superior izquierda de la pantalla de inicio</string>
+  <string name="morphe_header_logo_ai_hint">El logo en la esquina superior izquierda de la pantalla de inicio</string>
   <string name="morphe_hide_action_bar_title">Ocultar barra de acción</string>
   <string name="morphe_hide_cast_button_title">Ocultar botón Transmitir</string>
   <string name="morphe_hide_comments_button_title">Ocultar botón Comentarios</string>
@@ -561,11 +561,11 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
   <!-- interaction.discordrpc.discordRpcPatch -->
   <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
   <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_discord_rpc_enabled_title">Habilitar Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Activar Discord Rich Presence</string>
   <string name="morphe_discord_rpc_account_title">Cuenta de Discord</string>
   <string name="morphe_discord_rpc_account_login_failed">No se pudo iniciar sesión en Discord: %s</string>
   <string name="morphe_discord_rpc_account_no_browser">No se pudo iniciar sesión en Discord, no hay ningún navegador web instalado</string>
-  <string name="morphe_discord_rpc_account_summary_discord_app">No es necesario, la aplicación de Discord en este dispositivo muestra tu actividad. Toca para iniciar sesión de todos modos</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">No es necesario, la aplicación de Discord en este dispositivo muestra tu actividad. Pulsa para iniciar sesión de todos modos</string>
   <string name="morphe_discord_rpc_account_summary_logged_in">Sesión iniciada como %s</string>
   <string name="morphe_discord_rpc_account_summary_logged_out">No has iniciado sesión. Pulsa para iniciar sesión</string>
   <string name="morphe_discord_rpc_account_log_out">Cerrar sesión</string>

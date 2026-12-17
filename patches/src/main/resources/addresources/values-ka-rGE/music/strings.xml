@@ -643,6 +643,8 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_glass_action_buttons_summary">აჩვენებს პლეერის მოქმედების ღილაკებს, როგორიცაა მოწონება და გაზიარება, შუშის სტილით, რათა ისინი წაკითხვადი დარჩეს ანიმირებულ გრაფიკაზე</string>
   <string name="morphe_music_fullscreen_animated_player_title">სრულეკრანიანი ప్ლეიერი</string>
   <string name="morphe_music_fullscreen_animated_player_summary">აჩვენებს ყველა ანიმირებულ გრაფიკას ప్ლეიერის ფონად და მალავს პლეიერის მართვის პანელს 5 წამის შემდეგ ან გრაფიკაზე დაჭერისას</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">გამორიცხეთ Apple Music-ის გრაფიკა სრული ეკრანის პლეერიდან</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">აჩვენებს Apple Music-ის კვადრატულ გრაფიკას პლეერის გრაფიკას ზემოთ, ან Apple Music-ის პლეერის სტილში, ნაცვლად პლეერის ფონისა, სადაც მისი დიდი ნაწილი მოჭრილია</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">სტატუსის პანელის დამალვა სრულეკრანიან პლეიერში</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">მალავს სტატუსის პანელს, სანამ პლეიერის მართვის პანელი დამალულია</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;აჩვენებს ციკლურ Canvas ვიდეოს პლეერის ფონად. იყენებს თქვენს Spotify ტოკენს, ისევე როგორც Spotify-ის ლირიკა.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;აჩვენებს ალბომის ანიმირებულ გრაფიკას პლეერის გრაფიკის ზემოთ.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;აჩვენებს ციკლურ ვიდეო კადრს პლეერის ფონად. ანგარიში არ არის საჭირო, თუმცა Yandex Music ხელმისაწვდომი არ არის ყველა ქვეყანაში.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferable artwork&lt;/b&gt;&lt;br&gt;თუ რამდენიმეა ჩართული, გამოიყენება სასურველი გრაფიკა, როდესაც სიმღერას ის გააჩნია. ანიმირებული გრაფიკა არ ჩანს, როდესაც პლეერი ვიდეოს აჩვენებს.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;აჩვენებს ყველა წყაროს ანიმირებულ გრაფიკას პლეერის ფონად. პლეერის მართვის ღილაკები იმალება 5 წამის შემდეგ, ან გრაფიკაზე დაჭერისას, ხოლო პანელი აჩვენებს სიმღერას, ცოცხალ ლირიკას და პროგრესს. დააჭირეთ მართვის ღილაკების ხელახლა გამოსაჩენად, ან დააჭირეთ ლირიკას მის გასახსნელად.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;პლეერის მართვის ღილაკებს, როგორიცაა მოწონება და გაზიარება, გამოსახავს შუშის კაფსულების სახით. მუშაობს ანიმირებული გრაფიკით ან მის გარეშე.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas იყენებს არაოფიციალურ Spotify API-ს თქვენი Spotify ანგარიშით. გამოიყენეთ სიფრთხილით</string>
@@ -1245,6 +1247,14 @@ Crossfade-ის ჩართვა თქვენთვის შეცვლ�
   <string name="morphe_music_open_music_links_playlist_loaded">ფლეილისტი ჩატვირთა: %2$s სულ სიმღერიდან %1$s ნაპოვნია</string>
   <string name="morphe_music_open_music_links_not_found">ვერ მოიძებნა YouTube Music-ზე</string>
   <string name="morphe_music_open_music_links_no_link">Spotify-ის, Apple Music-ის, Deezer-ის ან TIDAL-ის ბმული ვერ მოიძებნა</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">გარე ప్ლეიერი</string>
+  <string name="morphe_music_share_music_service_link_title">დააკოპირეთ ბმული</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s ბმული დაკოპირებულია</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">ამ სულისთვის %s ბმული ვერ მოიძებნა</string>
   <string name="morphe_music_background_audio_video_search_title">ძებნა ფონურ რეჟიმში</string>
   <string name="morphe_music_background_audio_video_search_summary">თრეკის უკვრით დაკვრისას ეძებს მის სხვა ვერსიას, რათა გადართვის პროცესი იყოს უფრო სწრაფი. გადამრთველზე წერტილი მიუთითებს, რომ მოიძებნა მუსიკალური ვიდეო. მოიხმარება მეტი მონაცემი და ელემენტის სისტემური რესურსი</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">ძებნა მხოლოდ Wi-Fi-ით</string>

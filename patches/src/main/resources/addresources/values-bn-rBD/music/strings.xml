@@ -641,6 +641,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">গ্লাস অ্যাকশন বোতাম</string>
   <string name="morphe_music_glass_action_buttons_summary">প্লেয়ারের অ্যাকশন বোতামগুলো যেমন লাইক এবং শেয়ার গ্লাস স্টাইলে দেখায়, যাতে অ্যানিমেটেড আর্টওয়ার্কের উপর সেগুলো পাঠযোগ্য থাকে</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">ফুল-স্ক্রিন প্লেয়ার থেকে অ্যাপল মিউজিক আর্টওয়ার্ক বাদ দিন</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">প্লেয়ার ব্যাকগ্রাউন্ড হিসেবে ব্যবহারের পরিবর্তে, যেখানে আর্টওয়ার্কের বেশিরভাগ অংশ কেটে যায়, তার বদলে প্লেয়ার আর্টওয়ার্কের উপর বর্গাকার অ্যাপল মিউজিক আর্টওয়ার্ক অথবা অ্যাপল মিউজিক প্লেয়ার স্টাইলে প্রদর্শন করে</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;প্লেয়ার ব্যাকগ্রাউন্ড হিসেবে লুপিং ক্যানভাস ভিডিও দেখায়। এটি আপনার স্পটিফাই টোকেন ব্যবহার করে, যা স্পটিফাই লিরিকসের মতোই।&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;প্লেয়ার আর্টওয়ার্কের উপর অ্যানিমেটেড অ্যালবাম আর্টওয়ার্ক দেখায়।&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;প্লেয়ার ব্যাকগ্রাউন্ড হিসেবে লুপিং ভিডিও শট দেখায়। কোনো অ্যাকাউন্টের প্রয়োজন নেই, তবে Yandex Music সব দেশে উপলব্ধ নয়।&lt;br&gt;&lt;br&gt;&lt;b&gt;পছন্দসই আর্টওয়ার্ক&lt;/b&gt;&lt;br&gt;একাধিক সক্রিয় থাকলে, গানের জন্য উপলব্ধ পছন্দসই আর্টওয়ার্কটি ব্যবহার করা হয়। প্লেয়ার যখন ভিডিও দেখায় তখন অ্যানিমেটেড আর্টওয়ার্ক দেখানো হয় না।&lt;br&gt;&lt;br&gt;&lt;b&gt;ফুল-স্ক্রিন প্লেয়ার&lt;/b&gt;&lt;br&gt;প্লেয়ার ব্যাকগ্রাউন্ড হিসেবে সব সোর্স থেকে অ্যানিমেটেড আর্টওয়ার্ক দেখায়। ৫ সেকেন্ড পর অথবা আর্টওয়ার্কের ওপর ট্যাপ করলে প্লেয়ার কন্ট্রোলগুলো হাইড হয়ে যায় এবং একটি বারে গান, লাইভ লিরিকস এবং প্রগ্রেস দেখানো হয়। কন্ট্রোলগুলো পুনরায় দেখতে ট্যাপ করুন অথবা লিরিকস খুলতে লিরিকসের ওপর ট্যাপ করুন।&lt;br&gt;&lt;br&gt;&lt;b&gt;গ্লাস অ্যাকশন বোতাম&lt;/b&gt;&lt;br&gt;প্লেয়ারের অ্যাকশন বোতামগুলোকে (যেমন লাইক এবং শেয়ার) গ্লাস ক্যাপসুল হিসেবে দেখায়। এটি অ্যানিমেটেড আর্টওয়ার্ক সহ বা無し উভয় ক্ষেত্রেই কাজ করে।&lt;br&gt;&lt;br&gt;&lt;b&gt;সতর্কীকরণ&lt;/b&gt;&lt;br&gt;Spotify Canvas আপনার স্পটিফাই অ্যাকাউন্টের সাথে একটি আন-অফিসিয়াল Spotify API ব্যবহার করে। এটি সতর্কতার সাথে ব্যবহার করুন।</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music প্লেয়ার</string>
@@ -1241,6 +1243,14 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_open_music_links_playlist_loaded">প্লেলিস্ট লোড হয়েছে: %2$s টি গানের মধ্যে %1$s টি পাওয়া গেছে</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music-এ পাওয়া যায়নি</string>
   <string name="morphe_music_open_music_links_no_link">কোনো Spotify, Apple Music, Deezer বা TIDAL লিঙ্ক পাওয়া যায়নি</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">বাহ্যিক প্লেয়ার</string>
+  <string name="morphe_music_share_music_service_link_title">এর লিঙ্ক কপি করুন</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s লিঙ্ক কপি করা হয়েছে</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">এই গানের জন্য কোনো %s লিঙ্ক পাওয়া যায়নি</string>
   <string name="morphe_music_background_audio_video_search_title">ব্যাকগ্রাউন্ডে অনুসন্ধান করুন</string>
   <string name="morphe_music_background_audio_video_search_summary">ট্র্যাকটি চলার সময় এটি প্রতিটি ট্র্যাকের অন্য সংস্করণটি খোঁজে, যাতে পরিবর্তন করা দ্রুত হয় এবং সুইচের উপর একটি ডট দেখায় যে একটি মিউজিক ভিডিও পাওয়া গেছে। এতে আরও বেশি ডেটা এবং ব্যাটারি ব্যবহৃত হয়</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">শুধুমাত্র ওয়াই-ফাইয়ে অনুসন্ধান করুন</string>

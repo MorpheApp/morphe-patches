@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Snur om på trykk- og trykk-og-hold-handlingene for \"Kopier videolenke\"-knappen</string>
   <string name="morphe_share_copy_link_button_success">Koblet til utklippstavlen</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Koblet til utklippstavlen med tidsstempel</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopier lenke</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Vis Kopier lenke i Shorts-menyen</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Legger til et element for Kopier lenke i menyen til Shorts-spilleren. Lenken har et tidsstempel hvis \"Kopier tidsstempel som standard\" er på</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Viser videoen du ser på i statusen på din Discord-brukerprofil</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence viser videoen som spilles av på Discord-profilen din
@@ -725,6 +728,25 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via Navigasj
   <string name="morphe_hide_settings_button_title">Skjul Innstillinger-knappen</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Bakgrunnsopasitet for kontrollknapper</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Juster opasiteten til bakgrunnen bak avspillerens kontrollknapper og tidslinjen (0 er usynlig, 100 er solid)</string>
+  <string name="morphe_player_top_buttons_background_title">Bakgrunn for øverste knapper</string>
+  <string name="morphe_player_top_buttons_background_summary">Viser også bakgrunnen for kontrollknappene bak knappene øverst i spilleren, slik at de forblir lesbare over en lys video</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Bakgrunn for glassavspillerkontroller</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tegner bakgrunnen for avspillerkontrollknappene, videotiden og hurtighandlinger for fullskjerm som frostet glass. Krever Android 12 eller nyere</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Fargetone for glassavspillerkontroller</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Ingen fargetone</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blå</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Grønn</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Lilla</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rosa</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oransje</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cyan</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Egendefinert</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Omgivelse (fargene i videoen)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Fargetone for glassavspillerkontroller</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Den egendefinerte fargen på glasset til avspillerkontrollene</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Fargeintensitet for glassavspillerkontroller</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Hvor sterk fargen på glasset til avspillerkontrollene skal være</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Automatiske undertekster</string>
   <string name="morphe_auto_captions_style_entry_default">Standard</string>
@@ -1941,6 +1963,8 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Tøm skjerm</string>
   <string name="morphe_shorts_download_action_button_title">Vis nedlastingsknapp</string>
+  <string name="morphe_shorts_view_count_title">Vis visningstall</string>
+  <string name="morphe_shorts_view_count_summary">Visningstallet for Short vises over liker-knappen</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Autospill Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Går automatisk til neste Short i stedet for å gjenta den gjeldende</string>

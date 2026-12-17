@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">「いいね」や「共有」などのプレイヤーのアクションボタンをグラススタイルで表示し、アニメーション付きのアートワーク上でも読みやすくします</string>
   <string name="morphe_music_fullscreen_animated_player_title">フルスクリーンプレーヤー</string>
   <string name="morphe_music_fullscreen_animated_player_summary">すべてのアニメーション付きアートワークをプレーヤーの背景として表示し、5秒後またはアートワークをタップしたときにプレーヤーのコントロールを非表示にします</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">フルスクリーンプレーヤーからApple Musicのアートワークを除外</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">多くが切り取られてしまうプレーヤーの背景としてではなく、プレーヤーのアートワークの上に正方形のApple Musicアートワークを表示するか、Apple Musicプレーヤーのスタイルで表示します</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">フルスクリーンプレーヤーでステータスバーを非表示にする</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">プレーヤーのコントロールが非表示の間、ステータスバーを非表示にします</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;プレイヤーの背景としてループするCanvasビデオを表示します。Spotify歌詞と同様に、Spotifyトークンを使用します。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music アートワーク&lt;/b&gt;&lt;br&gt;プレイヤーのアートワークの上にアニメーション付きアルバムアートワークを表示します。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music ビデオショット&lt;/b&gt;&lt;br&gt;プレイヤーの背景としてループするビデオショットを表示します。アカウントは不要ですが、Yandex Musicはすべての国で利用できるわけではありません。&lt;br&gt;&lt;br&gt;&lt;b&gt;優先アートワーク&lt;/b&gt;&lt;br&gt;複数を有効にしている場合、曲にアートワークがあるときは優先アートワークが使用されます。プレイヤーがビデオを表示している間は、アニメーション付きアートワークは表示されません。&lt;br&gt;&lt;br&gt;&lt;b&gt;フルスクリーンプレイヤー&lt;/b&gt;&lt;br&gt;すべてのソースのアニメーション付きアートワークをプレイヤーの背景として表示します。プレイヤーコントロールは5秒後、またはアートワークをタップした後に非表示になり、曲名、ライブ歌詞、進行状況を示すバーが表示されます。タップするとコントロールが再表示され、歌詞をタップすると歌詞が開きます。&lt;br&gt;&lt;br&gt;&lt;b&gt;ガラスアクションボタン&lt;/b&gt;&lt;br&gt;「いいね」や「共有」などのプレイヤーのアクションボタンをガラスのカプセルとして描画します。アニメーション付きアートワークの有無にかかわらず動作します。&lt;br&gt;&lt;br&gt;&lt;b&gt;免責事項&lt;/b&gt;&lt;br&gt;Spotify Canvasは、あなたのSpotifyアカウントを使用して非公式のSpotify APIを利用します。ご注意してご利用ください。</string>
@@ -1246,6 +1248,14 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_open_music_links_playlist_loaded">プレイリストを読み込みました：%2$s曲中 %1$s曲が見つかりました</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music で見つかりませんでした</string>
   <string name="morphe_music_open_music_links_no_link">Spotify、Apple Music、Deezer、またはTIDALのリンクが見つかりませんでした</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">外部プレイヤー</string>
+  <string name="morphe_music_share_music_service_link_title">のリンクをコピー</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s のリンクをコピーしました</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">この曲の %s リンクは見つかりませんでした</string>
   <string name="morphe_music_background_audio_video_search_title">バックグラウンドで検索</string>
   <string name="morphe_music_background_audio_video_search_summary">再生中に各トラックの別バージョンを検索します。これにより切り替えが高速になり、切り替えスイッチ上のドットでミュージックビデオが見つかったことがわかります。データ通信量とバッテリー消費量が増加します</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Wi-Fi接続時のみ検索</string>

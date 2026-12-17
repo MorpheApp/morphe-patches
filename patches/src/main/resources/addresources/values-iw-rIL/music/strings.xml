@@ -643,6 +643,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">מציג את לחצני הפעולה של הנגן, כגון \'אהב\' ושיתוף, בסגנון זכוכית, כך שהם יישארו קריאים על גבי עטיפות אנימציה</string>
   <string name="morphe_music_fullscreen_animated_player_title">נגן במסך מלא</string>
   <string name="morphe_music_fullscreen_animated_player_summary">מציג את כל עטיפות האלבום המונפשות כרקע של הנגן, ומסתיר את בקרי הנגן לאחר 5 שניות או כאשר לוחצים על העטיפה</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">החרג עטיפות של Apple Music מנגן במסך מלא</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">מציג עטיפות ריבועיות של Apple Music מעל עטיפת הנגן, או בסגנון הנגן של Apple Music, במקום כרקע לנגן שבו רוב התמונה נגזרת</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">הסתרת שורת מצב בנגן במסך מלא</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">מסתיר את שורת המצב כאשר בקרי הנגן מוסתרים</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;מציג את סרטון ה-Canvas הלולאיתי כרקע של הנגן. משתמש באסימון (token) ה-Spotify שלך, בדומה למילות השירים של Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;עטיפת Apple Music&lt;/b&gt;&lt;br&gt;מציג את עטיפת האלבום המונפשת מעל עטיפת הנגן.&lt;br&gt;&lt;br&gt;&lt;b&gt;סרטוני וידאו של Yandex Music&lt;/b&gt;&lt;br&gt;מציג את סרטון הווידאו הלולאיתי כרקע של הנגן. אין צורך בחשבון, אך Yandex Music אינו זמין בכל המדינות.&lt;br&gt;&lt;br&gt;&lt;b&gt;עטיפה מועדפת&lt;/b&gt;&lt;br&gt;אם יותר מאחד מופעלים, העטיפה המועדפת תשמש כאשר השיר כולל אותה. עטיפה מונפשת לא תוצג בזמן שהנגן מציג סרטון.&lt;br&gt;&lt;br&gt;&lt;b&gt;נגן במסך מלא&lt;/b&gt;&lt;br&gt;מציג את העטיפה המונפשת מכל המקורות כרקע של הנגן. בקרות הנגן מוסתרות לאחר 5 שניות, או כאשר לוחצים על העטיפה, וסרגל מציג את השיר, מילות השירים בזמן אמת ואת ההתקדמות. לחצו כדי להציג את הבקרות שוב, או לחצו על מילות השירים כדי לפתוח אותן.&lt;br&gt;&lt;br&gt;&lt;b&gt;כפתורי פעולה מזכוכית&lt;/b&gt;&lt;br&gt;מצייר את כפתורי הפעולה של הנגן, כגון \"אהב\" ושיתוף, כקפסולות מזכוכית. עובד עם או בלי עטיפה מונפשת.&lt;br&gt;&lt;br&gt;&lt;b&gt;הסרת אחריות&lt;/b&gt;&lt;br&gt;Spotify Canvas משתמש ב-API לא רשמי של Spotify עם חשבון ה-Spotify שלך. השתמש בו בזהירות</string>
@@ -1245,6 +1247,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">פלייליסט נטען: %1$s מתוך %2$s שירים נמצאו</string>
   <string name="morphe_music_open_music_links_not_found">לא נמצא ב-YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">לא נמצא קישור ל-Spotify, Apple Music, Deezer או TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">נגן חיצוני</string>
+  <string name="morphe_music_share_music_service_link_title">העתק את הקישור של</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">הקישור של %s הועתק</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">לא נמצא קישור של %s לשיר זה</string>
   <string name="morphe_music_background_audio_video_search_title">חיפוש ברקע</string>
   <string name="morphe_music_background_audio_video_search_summary">מחפש את הגרסה השנייה של כל רצועה בזמן שהיא מתנגנת, כדי שהמעבר יהיה מהיר יותר ונקודה על המתג תראה ש נמצא וידאו מוזיקלי. צורך יותר נתונים וסוללה</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">חיפוש ב-Wi-Fi בלבד</string>

@@ -643,6 +643,8 @@ Duomenų bazė licencijuota pagal ODC Open Database License (ODbL). Įrašai iš
   <string name="morphe_music_glass_action_buttons_summary">Rodo grotuvo veiksmų mygtukus, pavyzdžiui, „patinka“ ir „dalintis“, stiklo stiliumi, kad jie išliktų įskaitomi ant animuoto viršelio</string>
   <string name="morphe_music_fullscreen_animated_player_title">Pilno ekrano grotuvas</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Rodo visus animuotus dirbinis kaip grotuvo foną ir paslepia grotuvo valdymą po 5 sekundžių arba paliesus dirbinį</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Išimti „Apple Music“ albumų viršelius iš visą ekraną užimančio grotuvo</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Rodo kvadratinius „Apple Music“ albumų viršelius virš grotuvo viršelio arba „Apple Music“ grotuvo stiliumi, užuot juos naudojus kaip grotuvo foną, kurio didžioji dalis būtų nukirpta</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Paslepti būsenos juostą pilno ekrano grotuve</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Paslepia būsenos juostą, kol yra paslepta grotuvo valdymo skiltis</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rodo ciklišką Canvas vaizdo įrašą kaip grotuvo foną. Naudojamas jūsų \"Spotify\" žymenys, tas pats, kuris naudojamas \"Spotify\" dainų tekstams.&lt;br&gt;&lt;br&gt;&lt;b&gt;\"Apple Music\" albumo viršelis&lt;/b&gt;&lt;br&gt;Rodo animuotą albumo viršelį virš grotuvo viršelio.&lt;br&gt;&lt;br&gt;&lt;b&gt;\"Yandex Music\" vaizdo fragmentai&lt;/b&gt;&lt;br&gt;Rodo ciklišką vaizdo fragmentą kaip grotuvo foną. Sąskaitos nereikia, tačiau \"Yandex Music\" paslauga yra pasvalgyma ne visose šalyse.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kirmiausias viršelis&lt;/b&gt;&lt;br&gt;Jei įjungta daugiau nei viena parinktis, pirmenybė suteikiama pirmiausia pasirinktam viršeliui, jei daina jį turi. Animuotas viršelis nerodomas, kai grotuve rodomas vaizdo įrašas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pilno ekrano grotuvas&lt;/b&gt;&lt;br&gt;Rodo animuotą visų šaltinių viršelį kaip grotuvo foną. Grotuvo valdymo elementai paslepia po 5 sekundžių arba palievus viršelį, o juostoje rodoma daina, tiesioginiai dainos tekstai ir pažanga. Palieskite, kad vėl parodytumėte valdymo elementus, arba palieskite dainos tekstus, kad juos atidarytumėte.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stikliniai veiksmų mygtukai&lt;/b&gt;&lt;br&gt;Grotuvo veiksmų mygtukus, pavyzdžiui, \"patinka\" ir \"dalintis\", piešia kaip stiklines kapsules. Veikia su animuotu viršeliu arba be jo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atsakomybės apribojimas&lt;/b&gt;&lt;br&gt;\"Spotify Canvas\" naudoja neoficialų \"Spotify\" API su jūsų \"Spotify\" paskyros duomenimis. Naudokite atsargiai</string>
@@ -1245,6 +1247,14 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_open_music_links_playlist_loaded">Pleistelis įkeltas: rasta %1$s iš %2$s dainų</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music rasta nebuvo</string>
   <string name="morphe_music_open_music_links_no_link">Nerasta nė vienos Spotify, Apple Music, Deezer ar TIDAL nuorodos</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Išorinis grotuvas</string>
+  <string name="morphe_music_share_music_service_link_title">Kopijuoti nuorodą į</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s nuoroda nukopijuota</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Šiai dainai %s nuoroda nenrasta</string>
   <string name="morphe_music_background_audio_video_search_title">Ieškoti fone</string>
   <string name="morphe_music_background_audio_video_search_summary">Grojant takiniui ieškoma kitos jo versijos, kad perjungimas būtų greitesnis, o taškas perjungiklyje nurodo, kad rasta muzikinė videoversija. Vartojama daugiau duomenų ir akumuliatoriaus energijos</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Ieškoti tik naudojant Wi-Fi</string>

@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">\"Video bağlantısını kopyala\" düğmesinin dokunma ve basılı tutma eylemlerini tersine çevirir</string>
   <string name="morphe_share_copy_link_button_success">Bağlantı panoya kopyalandı</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Zaman damgasıyla birlikte bağlantı panoya kopyalandı</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Bağlantıyı kopyala</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts menüsünde Bağlantıyı kopyala\'yı göster</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts oynatıcısının menüsüne bir Bağlantıyı kopyala öğesi ekler. \'Varsayılan olarak zaman damgasını kopyala\' seçeneği açıksa, bağlantı bir zaman damgasına sahip olur</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">İzlediğiniz videoyu Discord kullanıcı profili durumunuzda gösterir</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence, oynatılan videoyu Discord profilinizde gösterir
@@ -725,6 +728,25 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_hide_settings_button_title">Ayarlar düğmesini gizle</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Düğme arka plan opaklığı</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Oynatıcı kontrol düğmelerinin ve zaman çubuğunun arkasındaki arka planın opaklığını ayarlayın (0 görünmez, 100 opaktır).</string>
+  <string name="morphe_player_top_buttons_background_title">Üst düğmeler arka planı</string>
+  <string name="morphe_player_top_buttons_background_summary">Kontrol düğmelerinin arka planını oynatıcının üst kısmındaki düğmelerin arkasında da gösterir, böylece parlak bir videoda okunabilir kalırlar</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Cam oynatıcı kontrolleri arka planı</string>
+  <string name="morphe_glass_player_control_buttons_summary">Oynatıcı kontrol düğmelerinin, video süresinin ve tam ekran hızlı işlemlerinin arka planını buzlu cam olarak çizer. Android 12 veya daha yeni bir sürüm gerektirir</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Cam oynatıcı kontrolleri rengi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Renk yok</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Mavi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Yeşil</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Mor</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Pembe</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Turuncu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Camgöbeği</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Özel</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ortam (videonun renkleri)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Cam oynatıcı kontrolleri ton rengi</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Oynatıcı kontrollerinin camının özel rengi</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Cam oynatıcı kontrolleri ton yoğunluğu</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Oynatıcı kontrolleri camının renginin ne kadar yoğun olacağı</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Otomatik altyazılar</string>
   <string name="morphe_auto_captions_style_entry_default">Varsayılan</string>
@@ -1941,6 +1963,8 @@ Sınırlamalar:
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Ekranı temizle</string>
   <string name="morphe_shorts_download_action_button_title">İndir düğmesini göster</string>
+  <string name="morphe_shorts_view_count_title">İzlenme sayısını göster</string>
+  <string name="morphe_shorts_view_count_summary">Short\'un izlenme sayısı beğen butonu üzerinde gösterilir</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts\'u otomatik oynat</string>
   <string name="morphe_shorts_autoplay_summary">Mevcut olanı tekrarlamak yerine otomatik olarak bir sonraki Short\'a geçer</string>

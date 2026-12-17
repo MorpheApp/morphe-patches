@@ -643,6 +643,8 @@ Databasen er licenseret under ODC Open Database License (ODbL). Indlæg fra Soul
   <string name="morphe_music_glass_action_buttons_summary">Viser afspillerens handlingsknapper, såsom synes godt om og del, med en glasstil, så de forbliver læsbare over animerede coverbilleder</string>
   <string name="morphe_music_fullscreen_animated_player_title">Fuldskærmsafspiller</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Viser alt animeret coverart som afspillerens baggrund, og skjuler afspillerens betjeningselementer efter 5 sekunder eller når der trykkes på coverarten</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Udeluk Apple Music-coverbilleder fra fuldskærmsafspiller</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Viser kvadratiske Apple Music-coverbilleder over afspillerens coverbillede, eller i Apple Music-afspillerens stil, i stedet for som afspillerens baggrund, hvor det meste bliver skåret væk</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Skjul statuslinje i fuldskærmsafspiller</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Skjuler statuslinjen, mens afspillerens betjeningselementer er skjult</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Viser den loopende Canvas-video som afspillerbaggrund. Bruger dit Spotify-token, ligesom Spotify-sangtekster.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Viser det animerede albumcover over afspillerens artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Viser det loopende videoklip som afspillerbaggrund. Ingen konto er nødvendig, men Yandex Music er ikke tilgængelig i alle lande.&lt;br&gt;&lt;br&gt;&lt;b&gt;Foretrukket artwork&lt;/b&gt;&lt;br&gt;Hvis mere end ét er aktiveret, bruges det foretrukne artwork, når sangen har det. Animeret artwork vises ikke, mens afspilleren viser en video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Fuldskærmsafspiller&lt;/b&gt;&lt;br&gt;Viser det animerede artwork fra alle kilder som afspillerbaggrund. Afspillerknapperne skjules efter 5 sekunder, eller når der trykkes på artworket, og en bjælke viser sangen, live-sangtekster og fremdrift. Tryk for at vise knapperne igen, eller tryk på sangteksterne for at åbne dem.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glas-handlingsknapper&lt;/b&gt;&lt;br&gt;Tegner afspillerens handlingsknapper, såsom synes godt om og del, som glaskapsler. Virker med eller uden animeret artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ansvarsfraskrivelse&lt;/b&gt;&lt;br&gt;Spotify Canvas bruger en uofficiel Spotify-API med din Spotify-konto. Brug det med forsigtighed</string>
@@ -1245,6 +1247,14 @@ Aktivering af crossfade ændrer disse indstillinger for dig. Appen genstarter, n
   <string name="morphe_music_open_music_links_playlist_loaded">Playliste indlæst: %1$s ud af %2$s sange fundet</string>
   <string name="morphe_music_open_music_links_not_found">Ikke fundet på YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Intet Spotify-, Apple Music-, Deezer- eller TIDAL-link fundet</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Ekstern afspiller</string>
+  <string name="morphe_music_share_music_service_link_title">Kopiér link til</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s-link kopieret</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Intet %s-link fundet til denne sang</string>
   <string name="morphe_music_background_audio_video_search_title">Søg i baggrunden</string>
   <string name="morphe_music_background_audio_video_search_summary">Leder efter den anden version af hvert nummer, mens det afspilles, så skift sker hurtigere, og en prik på kontakten viser, at der blev fundet en musikvideo. Bruger mere data og batteri</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Søg kun via Wi-Fi</string>

@@ -122,6 +122,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Alderantzikatzen ditu \'Kopiatu bideo esteka\' botoiaren sakatu eta sakatu-eta-eutsi ekintzak</string>
   <string name="morphe_share_copy_link_button_success">Esteka arbelera kopiatu da</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Denbora-zigiluarekin esteka arbelera kopiatu da</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Kopiatu esteka</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Erakutsi Kopiatu esteka Shorts menuan</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Kopiatu esteka elementua gehitzen du Shortsatzailearen menuan. Estekak denbora-zigilu bat du \'Kopiatu denbora-zigilua lehenengo\' aktibatuta badago\'</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Zure Discord profilaren egoeran ikusten ari zarenen bideoa erakutsi</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence-k bideo erreproduzitzen ari dena erakusten du zure Discord profilean
@@ -725,6 +728,25 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Nabigazioa → Tresna-barra �
   <string name="morphe_hide_settings_button_title">Ezkutatu Konfigurazio botoia</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Kontrol botoien atzeko planoaren opakutasuna</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Erreproduzigailu kontrol botoien eta denbora barraren atzeko planoaren opakutasuna doitu (0 ikusezina, 100 solidoa)</string>
+  <string name="morphe_player_top_buttons_background_title">GoiwaitFor botoien atzeondoa</string>
+  <string name="morphe_player_top_buttons_background_summary">Kontrol-botoien atzeondoa erakutsi ere seiatzailearen goiko botoien atzean, bideo argien gainean irakurgarriak jarraitzeko</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Erreprodukzio kontrolen atzeko planoa beiratsua</string>
+  <string name="morphe_glass_player_control_buttons_summary">Erreprodukzio kontrolen botoien atzeko planoa, videoko denbora eta pantaila osoko ekintza azkarrak beiratunez marratzen ditu. Android 12 edo berriagoa behar du</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Erreprodukzio kontrolen beiratsuen tintatzea</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Tintatzeik gabe</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Urdina</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Berdea</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Morea</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Ardoi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Urarrea</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Cian</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Pertsonalizatua</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Inguruneak (bideoko koloreak)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Glass-eko kontrol-botoien kolorea</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Kontrol-botoien glass-eko kolore pertsonalizatua</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Glass-eko kontrol-botoien kolorearen intentsitatea</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Zerほど intentsua den jokalari kontrolakako beilaren kolorea</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Kaptu자동ikoak</string>
   <string name="morphe_auto_captions_style_entry_default">Lehenetsia</string>
@@ -1941,6 +1963,8 @@ Mugaak:
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Pantaila garbitu</string>
   <string name="morphe_shorts_download_action_button_title">Erakutsi Deskargatu botoia</string>
+  <string name="morphe_shorts_view_count_title">Ikustaldien kopurua erakutsi</string>
+  <string name="morphe_shorts_view_count_summary">Short-en ikusimenduen kopurua gustu botoiaren gainean agertzen da</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts automatikoki erreproduzitu</string>
   <string name="morphe_shorts_autoplay_summary">Hurrengo Short-era automatikoki pasatzen da, unekoa errepikatu beharrean</string>

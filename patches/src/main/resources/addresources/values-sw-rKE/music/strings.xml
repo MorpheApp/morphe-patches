@@ -643,6 +643,8 @@ Hifadhidata hii ina leseni chini ya ODC Open Database License (ODbL). Maingizo k
   <string name="morphe_music_glass_action_buttons_summary">Huonyesha vifungo vya vitendo vya kidchezaji, kama vile kupenda na kushiriki, kwa mtindo wa kioo, ili vibaki vinasomeka juu ya sanaa inayocheza</string>
   <string name="morphe_music_fullscreen_animated_player_title">Kicheza muziki cha skrini nzima</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Inaonyesha sanaa zote zinazocheza kama mandhari ya kicheza muziki, na kuficha vidhibiti vya kicheza muziki baada ya sekunde 5 au pindi sanaa inapoguswa</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Tenga sanaa ya Apple Music kutoka kwa kivinjari cha skrini nzima</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Inaonyesha sanaa ya mraba ya Apple Music juu ya sanaa ya kivinjari, au katika mtindo wa kivinjari cha Apple Music, badala ya kuwa mandhari ya kivinjari ambapo sehemu kubwa yake hukatwa</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Ficha bar ya hali katika kicheza muziki cha skrini nzima</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Inaficha bar ya hali wakati vidhibiti vya kicheza muziki vikiwa vimefichwa</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Huonyesha video ya Canvas inayojirudia kama mandhari ya kinawiri. Hutumia tokeni yako ya Spotify, sawa na mashairi ya Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sanaa ya Apple Music&lt;/b&gt;&lt;br&gt;Huonyesha sanaa ya albamu yenye uhuishaji juu ya sanaa ya kinawiri.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vipande vya video vya Yandex Music&lt;/b&gt;&lt;br&gt;Huonyesha kipande cha video kinachojirudia kama mandhari ya kinawiri. Akaunti haihitajiki, lakini Yandex Music haipatikani katika nchi zote.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sanaa inayopendelewa&lt;/b&gt;&lt;br&gt;Ikiwa zaidi ya moja zimewashwa, sanaa inayopendelewa hutumiwa wakati wimbo unapoishia. Sanaa yenye uhuishaji haionyeshwi wakati kinawiri kinapoonyesha video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kinawiri cha skrini nzima&lt;/b&gt;&lt;br&gt;Huonyesha sanaa yenye uhuishaji ya vyanzo vyote kama mandhari ya kinawiri. Vidhibiti vya kinawiri hufichwa baada ya sekunde 5, au wakati sanaa inapoguswa, na mstari huonyesha wimbo, mashairi ya moja kwa moja na maendeleo. Gusa ili kuonyesha vidhibiti tena, au gusa mashairi ili kuyafungua.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vitufe vya utendaji vya kioo&lt;/b&gt;&lt;br&gt;Huchora vitufe vya utendaji vya kinawiri, kama vile kupenda na kushiriki, kama kapsuli za kioo. Hufanya kazi ikiwa kuna au hakuna sanaa yenye uhuishaji.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kanusho&lt;/b&gt;&lt;br&gt;Spotify Canvas hutumia API isiyo rasmi ya Spotify kwa akaunti yako ya Spotify. Itumie kwa tahadhari</string>
@@ -1245,6 +1247,14 @@ Kuwasha crossfade hubadilisha mipangilio hii kwa ajili yako. Programu inaanza up
   <string name="morphe_music_open_music_links_playlist_loaded">Orodha ya nyimbo imepakiwa: %1$s kati ya %2$s nyimbo zimepatikana</string>
   <string name="morphe_music_open_music_links_not_found">Haipatikani kwenye YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Hakuna kiungo cha Spotify, Apple Music, Deezer au TIDAL kilichopatikana</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Kicheza nje</string>
+  <string name="morphe_music_share_music_service_link_title">Nakili kiungo cha</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Kiungo cha %s kimenakiliwa</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Hakuna kiungo cha %s kilichopatikana kwa wimbo huu</string>
   <string name="morphe_music_background_audio_video_search_title">Tafuta nyuma ya programu</string>
   <string name="morphe_music_background_audio_video_search_summary">Hutafuta toleo jingine la kila wimbo wakati unapocheza, ili kubadilisha iwe haraka zaidi na nukta kwenye swichi inaonyesha kuwa video ya muziki imepatikana. Hutumia data na betri nyingi zaidi</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Tafuta kwenye Wi-Fi pekee</string>
