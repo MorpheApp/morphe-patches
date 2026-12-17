@@ -798,15 +798,58 @@ public final class HideStatusBarPatch {
             }
         }
 
-        if (insets.top != 0) {
+        if (insets.top != 0 || HIDE_STATUS_BAR || HIDE_STATUS_BAR_TABLETOP) {
+            // The insets of the window when the overlays are laid out, to compare them with
+            // the insets the overlays use, which can be read before the screen was rotated.
+            String windowInsetsLog = "none";
+            try {
+                Activity activity = mainActivity.get();
+                View decorView = activity == null ? null : activity.getWindow().getDecorView();
+                WindowInsets windowInsets = decorView == null ? null : decorView.getRootWindowInsets();
+                if (windowInsets != null) {
+                    windowInsetsLog = "display cutout top: " + getDisplayCutoutInsetTop(windowInsets)
+                            + ", stable inset top: " + windowInsets.getStableInsetTop()
+                            + ", status bar visible: " + isStatusBarVisible(decorView)
+                            + ", landscape: " + (activity.getResources().getConfiguration().orientation
+                            == Configuration.ORIENTATION_LANDSCAPE);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "getPlayerOverlaysInsets window insets failure", ex);
+            }
+
             final String insetsLog = "Player overlays insets: " + insets + " -> top " + overlaysInsets.top
-                    + ", player type: " + PlayerType.getCurrent();
+                    + ", player type: " + PlayerType.getCurrent() + ", window: " + windowInsetsLog;
             if (!insetsLog.equals(lastPlayerOverlaysInsetsLog)) {
                 lastPlayerOverlaysInsetsLog = insetsLog;
                 Logger.printDebug(() -> insetsLog);
             }
         }
         return overlaysInsets;
+    }
+
+    /**
+     * Injection point. 20.51 - 21.48.
+     * <p>
+     * Without the edge to edge top bar, the layout of the window consumes the window insets,
+     * so the views of the player are not given new insets. The player overlays keep the insets
+     * read when the player was created, such as the insets of portrait in fullscreen landscape,
+     * and the top bar of the overlays is laid out below an empty bar
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/6508">issue 6508</a>).
+     * The overlays then use the insets the layout of the window sends on every change,
+     * the same as 20.26 does without the edge to edge top bar.
+     *
+     * @param insets             The insets the views of the player are given.
+     * @param windowLayoutInsets The insets the layout of the window sends.
+     * @return The insets the player overlays use.
+     */
+    public static Object getPlayerOverlaysInsetsSource(Object insets, @Nullable Object windowLayoutInsets) {
+        final boolean useWindowLayoutInsets = EDGE_TO_EDGE_TOP_BAR_TURNED_OFF && windowLayoutInsets != null;
+        Logger.printDebug(() -> "Player overlays insets source: "
+                + (useWindowLayoutInsets ? "window layout" : "player views")
+                + " (player views: " + (insets == null ? null : insets.getClass().getName())
+                + ", window layout: " + (windowLayoutInsets == null ? null : windowLayoutInsets.getClass().getName())
+                + ", edge to edge top bar: " + isEdgeToEdgeTopBar() + ")");
+        return useWindowLayoutInsets ? windowLayoutInsets : insets;
     }
 
     /**
