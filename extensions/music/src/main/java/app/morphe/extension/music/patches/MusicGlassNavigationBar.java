@@ -939,10 +939,13 @@ public final class MusicGlassNavigationBar {
                         final int selectedIndex = buttons.views.indexOf(selected);
                         final int keptIndex = KEEP_SETTINGS_BUTTON
                                 ? buttons.views.indexOf(settingsButton.get()) : -1;
+                        // In merged mode the capsule keeps the width of the miniplayer, so the buttons
+                        // use the spacing setting instead of being stretched to the full width.
+                        final boolean stretchButtons = fullWidth && !mergedEnabled;
                         final int[] layout = GlassNavigationBarLayout.getButtonsLayout(layoutWidth,
                                 buttons.views.size(), selectedIndex, keptIndex, buttons.contentWidth, buttons.minWidth,
                                 mergedEnabled ? 100 : widthPercent, buttonSpacing, MARGIN_HORIZONTAL,
-                                fullWidth);
+                                stretchButtons);
                         final int shown = layout[0];
                         if (GlassNavigationBarLayout.fitButtons(buttons.views, shown, selectedIndex, keptIndex,
                                 hiddenButtons)) {
