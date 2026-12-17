@@ -101,7 +101,7 @@ val hidePlayerFlyoutMenuComponentsPatch = patch(
             SwitchPreference("morphe_hide_player_flyout_watch_in_vr")
         )
 
-        PreferenceScreen.SHORTS.addPreferences(
+        PreferenceScreen.SHORTS_MENU.addPreferences(
             SwitchPreference(
                 key = "morphe_hide_shorts_flyout_audio_track",
                 titleKey = "morphe_hide_player_flyout_audio_track_title",

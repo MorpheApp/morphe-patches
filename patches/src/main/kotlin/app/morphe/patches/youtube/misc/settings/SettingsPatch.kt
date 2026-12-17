@@ -645,6 +645,20 @@ object PreferenceScreen : BasePreferenceScreen(
     val PLAYER_END_SCREEN = PLAYER.Category(key = "morphe_player_end_screen_category")
     val PLAYER_COMPONENTS = PLAYER.Category(key = "morphe_player_components_category")
 
+    val SHORTS_AUTOPLAY = SHORTS.Category(key = "morphe_shorts_autoplay_category")
+    val SHORTS_MENU = SHORTS.Category(key = "morphe_shorts_menu_category")
+
+    val SHORTS_PLAYER_BUTTONS = SHORTS_PLAYER.Category(
+        key = "morphe_shorts_player_buttons_category",
+        titleKey = "morphe_ghost_play_cat_buttons_title"
+    )
+    val SHORTS_PLAYER_SUGGESTED_ACTIONS = SHORTS_PLAYER.Category(key = "morphe_shorts_player_suggested_actions_category")
+    val SHORTS_PLAYER_VIDEO_DETAILS = SHORTS_PLAYER.Category(key = "morphe_shorts_player_video_details_category")
+    val SHORTS_PLAYER_OVERLAY = SHORTS_PLAYER.Category(
+        key = "morphe_shorts_player_overlay_category",
+        titleKey = "morphe_swipe_overlay_category_title"
+    )
+
     val FEED_SHELVES = FEED.Category(key = "morphe_feed_shelves_category")
     val FEED_CHANNELS = FEED.Category(key = "morphe_feed_channels_category")
     val FEED_BANNERS = FEED.Category(key = "morphe_feed_banners_category")
