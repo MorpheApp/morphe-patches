@@ -37,6 +37,21 @@ internal object MediaSessionOwnerFeatureFlagFingerprint : Fingerprint(
 )
 
 /**
+ * 21.42+
+ *
+ * Method of the player that sets the player as the owner of the media session, and starts the session.
+ */
+internal object MediaSessionOwnerChangedFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("MediaSession owner changed: %s -> %s"),
+        // Owner of the session.
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/Object;")
+    )
+)
+
+/**
  * Starts the media session shared by all players. Does nothing if the session is active.
  */
 internal object MediaSessionStartFingerprint : Fingerprint(

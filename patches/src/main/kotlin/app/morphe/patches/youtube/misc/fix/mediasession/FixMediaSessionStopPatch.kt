@@ -111,9 +111,18 @@ internal val fixMediaSessionStopPatch = patch {
 
         hookPlayerCalls(sessionClass, startMethodName, listOf(), "setMediaSessionOwner")
 
-        // A playback that the watch player takes over from a feed video that played inline keeps the parameters
-        // of the inline playback, that disable the media session, and no player starts the session.
         MediaSessionStartFingerprint.let {
+            // 21.42+ also keeps the owner in the session. The owner can be a player that played an earlier video,
+            // and then the app ignores the session stop of the current player.
+            val clearOwner = if (is_21_42_or_greater) {
+                val ownerField = MediaSessionOwnerChangedFingerprint.instructionMatches.last().getFieldAccessed()
+                """
+                    const/4 v0, 0x0
+                    iput-object v0, p0, $ownerField
+                """
+            } else {
+                ""
+            }
             val sessionField = it.instructionMatches[0].getFieldAccessed()
             val isActiveMethod = it.instructionMatches[1].getMethodCalled()
 
@@ -121,7 +130,11 @@ internal val fixMediaSessionStopPatch = patch {
                 addPatchInterface(
                     EXTENSION_MEDIA_SESSION_INTERFACE,
                     "patch_start",
-                    it.method
+                    """
+                        $clearOwner
+                        invoke-virtual { p0 }, ${it.method}
+                        return-void
+                    """
                 )
                 addPatchInterface(
                     EXTENSION_MEDIA_SESSION_INTERFACE,
