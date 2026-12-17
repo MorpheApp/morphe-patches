@@ -213,6 +213,13 @@ public final class MusicGlassNavigationBar {
     private static WeakReference<View> selectedButton = new WeakReference<>(null);
 
     /**
+     * Without the Library button, the Settings button is not hidden if the buttons do not fit.
+     */
+    private static final boolean KEEP_SETTINGS_BUTTON = Settings.HIDE_NAVIGATION_BAR_LIBRARY_BUTTON.get();
+
+    private static WeakReference<View> settingsButton = new WeakReference<>(null);
+
+    /**
      * The backgrounds the app gave the buttons, put back if the glass is not drawn.
      */
     private static final Map<View, Drawable> appButtonBackgrounds = new WeakHashMap<>();
@@ -388,6 +395,15 @@ public final class MusicGlassNavigationBar {
     public static int getAlbumColor() {
         Integer color = ChangeMiniplayerColorPatch.getLastMiniplayerColor();
         return color == null ? 0 : color;
+    }
+
+    /**
+     * Called from {@link NavigationBarPatch} when the Settings button is added to the navigation bar.
+     */
+    static void settingsButtonCreated(View tabView) {
+        if (!ENABLED) return;
+
+        settingsButton = new WeakReference<>(tabView);
     }
 
     /**
@@ -913,19 +929,23 @@ public final class MusicGlassNavigationBar {
 
                     if (buttons.isValid() && laidOutButton != null) {
                         // The width of the buttons comes from their content, and the buttons that do not fit
-                        // in the width of the bar are hidden from the end, but never the selected one.
+                        // in the width of the bar are hidden.
                         // The merged card is as wide as the miniplayer.
                         // The capsule is at most as wide as the miniplayer, which is narrower in landscape.
                         final int cardWidth = getMiniplayerCardWidth(pivotBar);
                         final int layoutWidth = cardWidth > 0
                                 ? Math.min(pivotBar.getWidth(), cardWidth + 2 * MARGIN_HORIZONTAL)
                                 : pivotBar.getWidth();
+                        final int selectedIndex = buttons.views.indexOf(selected);
+                        final int keptIndex = KEEP_SETTINGS_BUTTON
+                                ? buttons.views.indexOf(settingsButton.get()) : -1;
                         final int[] layout = GlassNavigationBarLayout.getButtonsLayout(layoutWidth,
-                                buttons.views.size(), buttons.contentWidth, buttons.minWidth,
+                                buttons.views.size(), selectedIndex, keptIndex, buttons.contentWidth, buttons.minWidth,
                                 mergedEnabled ? 100 : widthPercent, buttonSpacing, MARGIN_HORIZONTAL,
                                 fullWidth);
                         final int shown = layout[0];
-                        if (GlassNavigationBarLayout.fitButtons(buttons.views, shown, selected, hiddenButtons)) {
+                        if (GlassNavigationBarLayout.fitButtons(buttons.views, shown, selectedIndex, keptIndex,
+                                hiddenButtons)) {
                             layoutChanged = true;
                         }
                         if (buttons.views.size() > shown && !logged[1]) {
@@ -995,7 +1015,7 @@ public final class MusicGlassNavigationBar {
                         GlassNavigationBarLayout.lastMinButtonWidth = buttons.minWidth;
                         GlassNavigationBarLayout.lastContentHeight = contentHeight;
                         GlassNavigationBarLayout.lastBaseHeight = buttonsHeight;
-                        GlassNavigationBarLayout.setLastButtons(buttons.views);
+                        GlassNavigationBarLayout.setLastButtons(buttons.views, keptIndex);
                         setButtonRipples(pivotBar, buttons.views);
                     }
 
