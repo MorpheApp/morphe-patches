@@ -193,7 +193,9 @@ public class PreferredCaptionLanguagePatch {
             if (!(manager instanceof KnownCaptionLanguages.Dispatcher)
                     && !video.equals(trackVideo(enabled ? track : manager.patch_getSelectedCaptionTrack()))) return;
             synchronized (PreferredCaptionLanguagePatch.class) {
-                selections.put(scope(manager), new Selection(owner, enabled && (preferred || hasUserSelectedTrack(manager)),
+                // CC toggles visibility. YouTube restores the actual menu track on the next press.
+                boolean explicit = (preferred && enabled) || hasUserSelectedTrack(manager);
+                selections.put(scope(manager), new Selection(owner, explicit,
                         enabled ? ManualVisibility.ON : ManualVisibility.OFF, isVideoId(video) ? video : null));
             }
             if (!enabled) {
@@ -447,6 +449,10 @@ public class PreferredCaptionLanguagePatch {
                 AutoTranslateCaptionsPatch.findFallbackSource(directTracks, defaultSource), language, locale);
     }
 
+    static boolean usePreferredLanguageOnToggle(@Nullable Enum<?> type, ManualVisibility visibility, boolean explicit) {
+        return !explicit && visibility == ManualVisibility.ON && type != null && "DEFAULT".equals(type.name());
+    }
+
     /**
      * Injection point: SubtitleManager.setSubtitleTrack(SubtitleTrack, SelectType, ...)
      * Intercepts and overrides the subtitle track with preferred language if applicable.
@@ -464,6 +470,12 @@ public class PreferredCaptionLanguagePatch {
             if (!canDisplayTrack(track)) {
                 if (track == null || isExplicitlyDisabled(track)) CaptionTracks.onSelectionCleared(manager);
                 return track;
+            }
+            // A CC press and a menu selection share the same user reason. Only the button
+            // supplies a default track, which may be in the video's language.
+            if (!replay && CaptionVisibility.isManualSelection(reason)
+                    && usePreferredLanguageOnToggle(type, manualVisibility(manager), hasUserSelectedTrack(manager))) {
+                return getPreferredCaptionTrack(manager, track);
             }
             // A replay preserves intent, but a manual Auto-translate selection still needs its
             // exact source when the viewer turns on bilingual captions.
