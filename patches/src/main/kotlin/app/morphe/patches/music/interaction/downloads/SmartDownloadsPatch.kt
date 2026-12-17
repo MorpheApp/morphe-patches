@@ -75,13 +75,7 @@ private val smartDownloadsResourcePatch = patch {
                                 tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                                 selectable = true
                             ),
-                            ListPreference("morphe_music_smart_downloads_storage_mode")
-                        )
-                    ),
-                    PreferenceCategory(
-                        key = "morphe_music_smart_downloads_cleanup_category",
-                        sorting = Sorting.UNSORTED,
-                        preferences = setOf(
+                            ListPreference("morphe_music_smart_downloads_storage_mode"),
                             ListPreference("morphe_music_smart_downloads_cleanup_mode"),
                             ListPreference("morphe_music_smart_downloads_inactivity_days"),
                             ListPreference("morphe_music_smart_downloads_reset_days"),
