@@ -63,6 +63,11 @@ public class SimpMusicProviderStaticTest {
         String out = SimpMusicProvider.sanitizeLrc(
                 "[00:00.00] <00:00.00>We're&nbsp;&nbsp;no\n", new long[1]);
         assertEquals("[00:00.00] <00:00.00>We're\u00A0\u00A0no", out);
+
+        Lyrics parsed = SimpMusicProvider.parseLrc(
+                "[00:00.00] <00:00.00>It&apos;s <00:00.50>&amp;apos;\n", "vid");
+        assertNotNull(parsed);
+        assertEquals("It's &apos;", parsed.lines().get(0).text());
     }
 
     @Test
@@ -281,10 +286,9 @@ public class SimpMusicProviderStaticTest {
     }
 
     @Test
-    public void decodeHtmlEntitiesOutOfRangeChar() {
-        // 9999999 parses as a valid int and casts to a char without throwing
+    public void decodeHtmlEntitiesOutOfRangeCodePointKeepsRaw() {
         String result = SimpMusicProvider.decodeHtmlEntities("&#9999999;");
-        assertEquals("陿", result);
+        assertEquals("&#9999999;", result);
     }
 
     @Test
@@ -302,10 +306,8 @@ public class SimpMusicProviderStaticTest {
     }
 
     @Test
-    public void decodeHtmlEntitiesUppercaseHexPrefixNotMatched() {
-        // The regex only matches lowercase 'x', so uppercase 'X' is not decoded
-        String result = SimpMusicProvider.decodeHtmlEntities("&#X42;");
-        assertEquals("&#X42;", result);
+    public void decodeHtmlEntitiesUppercaseHexPrefixDecodes() {
+        assertEquals("B", SimpMusicProvider.decodeHtmlEntities("&#X42;"));
     }
 
     @Test
