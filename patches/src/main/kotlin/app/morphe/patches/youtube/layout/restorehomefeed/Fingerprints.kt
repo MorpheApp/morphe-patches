@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5992
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -10,96 +10,71 @@ package app.morphe.patches.youtube.layout.restorehomefeed
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.InstructionLocation.MatchFirst
-import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.literal
-import app.morphe.patcher.methodCall
 import app.morphe.patches.youtube.misc.sectionlist.SectionListControllerFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 /**
- * Fills a section list with a feed that has arrived, or with a page scrolled in after one.
- * Parameters: the feed, the load mode, where a page goes, and three flags.
- *
- * The first call gets the cells of the feed and hands them to the list. The name of the page the
- * feed is for is read from the feed message and kept in a field of the list.
+ * Shows a feed in a section list, when a page is opened, returned to or refreshed.
+ * The flags are if the content is replaced in place, if the content is kept until the feed is added,
+ * and if the list already has content.
  */
-internal object SectionListLoadFingerprint : Fingerprint(
+internal object SectionListShowFeedFingerprint : Fingerprint(
     classFingerprint = SectionListControllerFingerprint,
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
     returnType = "V",
-    parameters = listOf("L", "I", "L", "Z", "Z", "Z"),
+    parameters = listOf("L", "L", "Landroid/os/Bundle;", "Z", "Z", "Z")
+)
+
+/**
+ * 20.26. Reads if the list already has content from a field, which is the second match.
+ */
+internal object SectionListShowFeedLegacyFingerprint : Fingerprint(
+    classFingerprint = SectionListControllerFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf("L", "L", "Landroid/os/Bundle;", "Z"),
     filters = listOf(
-        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "L"),
-        methodCall(
-            parameters = listOf("Ljava/util/List;"),
-            returnType = "V",
-            location = MatchAfterWithin(3)
+        fieldAccess(opcode = Opcode.IPUT_OBJECT),
+        fieldAccess(
+            opcode = Opcode.IGET_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Adds a scrolled in page to a section list. The parameters are the page, how its continuations
+ * are used, and the type of the continuation it was loaded with.
+ */
+internal object SectionListAddPageFingerprint : Fingerprint(
+    classFingerprint = SectionListControllerFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L", "I", "L")
+)
+
+/**
+ * Loads a feed or a page into a section list, and keeps the page name of its message.
+ */
+internal object SectionListPageNameFingerprint : Fingerprint(
+    classFingerprint = SectionListControllerFingerprint,
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
         ),
-        // Page name of the feed message, stored straight into a field of the list.
-        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/String;"),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
             type = "Ljava/lang/String;",
             location = MatchAfterImmediately()
-        ),
-    )
-)
-
-/**
- * The method of a feed model that gets the cells of its feed message, the first time from the
- * message itself and after that from a list it keeps.
- */
-internal fun feedModelCellsFingerprint(getter: MethodReference, feedType: String) = Fingerprint(
-    definingClass = getter.definingClass,
-    name = getter.name,
-    returnType = getter.returnType,
-    parameters = listOf(),
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = feedType),
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            definingClass = feedType,
-            location = MatchAfterWithin(3)
-        ),
-    )
-)
-
-/**
- * Shows a feed the section list already has, such as when a page is returned to.
- * Parameters: the feed, the state of the list, its saved state, and three flags.
- * The first two instructions store the state argument in a field of a field.
- */
-internal object SectionListDisplayFingerprint : Fingerprint(
-    classFingerprint = SectionListControllerFingerprint,
-    returnType = "V",
-    parameters = listOf("L", "L", "Landroid/os/Bundle;", "Z", "Z", "Z"),
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchFirst()),
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, location = MatchAfterWithin(3)),
-    )
-)
-
-/**
- * Builds the toolbar buttons from the list of button messages, the same method as
- * `TopBarRendererSecondaryFilterFingerprint`. The cast is to the class of a button message.
- */
-internal object ToolbarButtonsFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "V",
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_INTERFACE,
-            smali = "Ljava/util/List;->iterator()Ljava/util/Iterator;"
-        ),
-        methodCall(
-            smali = "Ljava/util/Iterator;->next()Ljava/lang/Object;",
-            location = MatchAfterWithin(8)
-        ),
-        checkCast("L", location = MatchAfterWithin(3)),
-        literal(120823052L),
+        )
     )
 )
