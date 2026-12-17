@@ -19,6 +19,7 @@ import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
 import app.morphe.patches.shared.layout.comments.hookCommentsInfoButton
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.InputType
@@ -59,6 +60,7 @@ val hideLayoutComponentsPatch = patch(
                 summary = true
             ),
             SwitchPreference("morphe_music_hide_explore_shelf"),
+            SwitchPreference("morphe_music_hide_floating_play_button", summary = true),
             SwitchPreference("morphe_music_hide_grid_shelves"),
             SwitchPreference("morphe_music_hide_filter_bar"),
             SwitchPreference("morphe_music_hide_horizontal_shelves", titleKey = "morphe_hide_horizontal_shelves_title"),
@@ -133,6 +135,13 @@ val hideLayoutComponentsPatch = patch(
         addLithoFilter(COMMENTS_FILTER)
         addLithoFilter(CUSTOM_FILTER)
         addLithoFilter(LAYOUT_COMPONENTS_FILTER)
+
+        // region hide floating Play button
+        MusicActivityOnCreateFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, $LAYOUT_COMPONENTS_FILTER->watchFloatingPlayButton(Landroid/app/Activity;)V"
+        )
+        // endregion
 
         // region hide audio / video toggle
         AudioVideoSwitchPillContainerFingerprint.matchAll().forEach { match ->
