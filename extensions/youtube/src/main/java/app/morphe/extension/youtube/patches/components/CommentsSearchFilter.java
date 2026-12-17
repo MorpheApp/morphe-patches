@@ -47,6 +47,7 @@ import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.innertube.ElementTexts.Element;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.SearchDialog;
@@ -96,12 +97,24 @@ public final class CommentsSearchFilter extends Filter {
     private static final String COMMENT_THREAD_PATH = "comment_thread.e";
 
     /**
+     * Separator between the id of a comment and the id of its reply in the id of a reply.
+     */
+    private static final char REPLY_ID_SEPARATOR = '.';
+
+    /**
      * Shortest text of a buffer that is taken as an id, such as the id of a comment
      * or the token that loads its replies.
      */
     private static final int MIN_ID_LENGTH = 24;
     private static final int MAX_IDS_PER_COMMENT = 40;
     private static final int MAX_IDS = 4000;
+
+    /**
+     * The decision of the last layout of each comment, by comment id. Used to hide the replies
+     * of a hidden comment, and to keep the replies of a shown comment unfiltered.
+     */
+    private static final Map<String, CommentDecision> commentDecisions = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(MAX_IDS));
 
     private static final Pattern SEARCH_TERM_PATTERN = Pattern.compile("\"([^\"]*)\"|(\\S+)");
 
@@ -276,6 +289,17 @@ public final class CommentsSearchFilter extends Filter {
             return false; // Nothing to search.
         }
 
+        final String commentId = getCommentId(buffer);
+        if (commentId != null) {
+            final int separator = commentId.indexOf(REPLY_ID_SEPARATOR);
+            if (separator >= 0) {
+                // Replies are not searched. The replies of a shown comment stay shown,
+                // and the replies of a hidden comment are hidden with it.
+                CommentDecision parent = commentDecisions.get(commentId.substring(0, separator));
+                return parent != null && parent.hidden;
+            }
+        }
+
         final int contentHash = Arrays.hashCode(buffer);
         SearchedComment searched = searchedComments.get(contentHash);
         if (searched == null || searched.terms != terms || !Arrays.equals(searched.buffer, buffer)) {
@@ -288,6 +312,9 @@ public final class CommentsSearchFilter extends Filter {
         CommentDecision decision = new CommentDecision(terms, hidden);
         lastComment.set(decision);
         searched.decision = decision;
+        if (commentId != null) {
+            commentDecisions.put(commentId, decision);
+        }
         if (repliesOutsideComments) {
             rememberIds(searched, decision);
         }
@@ -447,9 +474,27 @@ public final class CommentsSearchFilter extends Filter {
         searchText = text;
         searchTerms = Collections.unmodifiableList(terms);
         commentIds.clear();
+        commentDecisions.clear();
         searchedComments.clear();
         entities.clear();
         Logger.printDebug(() -> "Comments search: " + terms);
+    }
+
+    /**
+     * @return The id of the comment of the element, or null if the element has no comment.
+     */
+    @Nullable
+    private static String getCommentId(byte[] buffer) {
+        try {
+            var model = KeywordContentFilter.findModel(Element.parseFrom(buffer));
+            if (model != null && model.hasCommentModel()) {
+                String commentId = model.getCommentModel().getData().getProperties().getCommentId();
+                return commentId.isEmpty() ? null : commentId;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getCommentId failure", ex);
+        }
+        return null;
     }
 
     /**
@@ -510,6 +555,14 @@ public final class CommentsSearchFilter extends Filter {
                 return bytes;
             }
 
+            final String commentId = getCommentId(bytes);
+            final int replySeparator = commentId == null ? -1 : commentId.indexOf(REPLY_ID_SEPARATOR);
+            if (replySeparator >= 0) {
+                // Replies are not searched. Only the replies of a hidden comment are hidden.
+                CommentDecision parent = commentDecisions.get(commentId.substring(0, replySeparator));
+                return parent != null && parent.hidden ? EMPTY_ELEMENT : bytes;
+            }
+
             byte[] commentEntity = null;
             StringBuilder text = new StringBuilder(new String(bytes, StandardCharsets.UTF_8));
             for (String id : new LinkedHashSet<>(findIds(bytes, Integer.MAX_VALUE))) {
@@ -529,6 +582,9 @@ public final class CommentsSearchFilter extends Filter {
             // and are hidden by the ids they share with the comment.
             SearchedComment searched = new SearchedComment(commentEntity, terms, true);
             CommentDecision decision = new CommentDecision(terms, true);
+            if (commentId != null) {
+                commentDecisions.put(commentId, decision);
+            }
             searched.decision = decision;
             searchedComments.put(Arrays.hashCode(commentEntity), searched);
             if (repliesOutsideComments) {
