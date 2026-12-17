@@ -78,6 +78,10 @@ public class SwitchesDialogPreference extends PreferenceGroup {
 
     @Override
     protected void onClick() {
+        showDialog();
+    }
+
+    public void showDialog() {
         Context context = getContext();
         List<TwoStatePreference> switches = getSwitches();
         List<Switch> toggles = new ArrayList<>(switches.size());

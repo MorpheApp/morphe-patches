@@ -71,6 +71,8 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
     protected AnimatorSet currentAnimator;
 
     protected static final int BLINK_DURATION = 400;
+    /** After the row was scrolled to, so its dialog opens over the highlighted row. */
+    private static final long SWITCHES_DIALOG_DELAY_MILLISECONDS = 500;
     protected static final int PAUSE_BETWEEN_BLINKS = 100;
 
     protected static final int ID_PREFERENCE_TITLE = ResourceUtils.getIdentifierOrThrow(
@@ -368,10 +370,9 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         if (!(item instanceof BaseSearchResultItem.PreferenceSearchItem prefItem)) return;
 
         // A switch of a dialog is not in the list, so its row is the target.
-        final Preference targetPreference =
-                prefItem.preference.getParent() instanceof SwitchesDialogPreference switchesDialog
-                        ? switchesDialog
-                        : prefItem.preference;
+        final SwitchesDialogPreference switchesDialog =
+                prefItem.preference.getParent() instanceof SwitchesDialogPreference group ? group : null;
+        final Preference targetPreference = switchesDialog != null ? switchesDialog : prefItem.preference;
 
         PreferenceScreen subPage = searchViewController.getSubPage();
         if (targetScreen == fragment.getPreferenceScreenForSearch() || targetScreen == subPage) {
@@ -393,6 +394,11 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
 
             int targetPosition = findPreferencePosition(targetPreference, listView);
             if (targetPosition == -1) return;
+
+            // The switch that was found is in the dialog, so the dialog opens once its row is shown.
+            if (switchesDialog != null) {
+                listView.postDelayed(switchesDialog::showDialog, SWITCHES_DIALOG_DELAY_MILLISECONDS);
+            }
 
             if (accurateScrolling) {
                 scrollPreferenceToTop(listView, targetPosition, 8);
