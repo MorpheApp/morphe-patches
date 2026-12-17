@@ -11,12 +11,7 @@ import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.shared.ui.Dim.dp;
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -36,7 +31,6 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -167,14 +161,19 @@ public final class ShortsActionButtonsPatch {
     /** Views with an alpha this low are not visible. */
     private static final float MIN_VISIBLE_ALPHA = 0.01f;
 
-    /**
-     * Video ids whose view count was requested: false while it is fetched, true once the request ended.
-     * Used only on the main thread.
-     */
-    private static final Map<String, Boolean> viewCountRequests = Utils.createSizeRestrictedMap(100);
+    /** Icon of the view count. It is in all supported versions, like the icons of the added buttons. */
+    private static final String VIEW_COUNT_ICON = "yt_outline_experimental_play_vd_theme_24";
+    private static final String VIEW_COUNT_LOADING = "";
+    private static final String VIEW_COUNT_UNAVAILABLE = "unavailable";
 
     /**
-     * The Short that plays, and the column whose overlay was shown in full first while it played,
+     * Formatted view counts by video id, or one of the two values above.
+     * Used only on the main thread.
+     */
+    private static final Map<String, String> viewCounts = Utils.createSizeRestrictedMap(100);
+
+    /**
+     * The Short that played last, and the column whose overlay was shown in full first while it played,
      * which the view count of the Short is shown in. Used only on the main thread.
      */
     private static String playingVideoId = "";
@@ -222,29 +221,29 @@ public final class ShortsActionButtonsPatch {
     }
 
     /**
-     * @return The formatted view count of the video, "" while it is fetched,
-     *         or null if it could not be fetched.
+     * Called for each frame, so the count is fetched and formatted only once.
+     *
+     * @return The formatted view count of the video, {@link #VIEW_COUNT_LOADING} while it is fetched,
+     *         or {@link #VIEW_COUNT_UNAVAILABLE} if it could not be fetched.
      */
-    @Nullable
     private static String getViewCount(String videoId, Runnable onFetched) {
-        VideoDetailsRequest.VideoDetails details = VideoDetailsRequest.get(videoId);
-        if (details != null) {
-            return ReturnYouTubeDislike.formatLikeCount(details.viewCount);
+        String viewCount = viewCounts.get(videoId);
+        if (viewCount != null) {
+            return viewCount;
         }
-        Boolean ended = viewCountRequests.get(videoId);
-        if (ended == null) {
-            viewCountRequests.put(videoId, Boolean.FALSE);
-            VideoDetailsRequest.fetch(Collections.singletonList(videoId), () -> false, isComplete -> {
-                if (isComplete) {
-                    Utils.runOnMainThread(() -> {
-                        viewCountRequests.put(videoId, Boolean.TRUE);
-                        onFetched.run();
-                    });
-                }
-            });
-            return "";
-        }
-        return ended ? null : "";
+        viewCounts.put(videoId, VIEW_COUNT_LOADING);
+        VideoDetailsRequest.fetch(List.of(videoId), () -> false, isComplete -> {
+            if (isComplete) {
+                Utils.runOnMainThread(() -> {
+                    VideoDetailsRequest.VideoDetails details = VideoDetailsRequest.get(videoId);
+                    viewCounts.put(videoId, details == null || details.viewCount < 0
+                            ? VIEW_COUNT_UNAVAILABLE
+                            : ReturnYouTubeDislike.formatLikeCount(details.viewCount));
+                    onFetched.run();
+                });
+            }
+        });
+        return VIEW_COUNT_LOADING;
     }
 
     /**
@@ -450,75 +449,6 @@ public final class ShortsActionButtonsPatch {
         DownloadsPatch.downloadVideoWithoutAppButton(videoId);
     }
 
-    /**
-     * An outlined play icon with round corners, in the style of the icons of the action buttons.
-     */
-    private static final class PlayIconDrawable extends Drawable {
-        /** The icons of the action buttons are drawn on a grid of this size. */
-        private static final float GRID = 24;
-        private static final float STROKE = 2;
-        /** About as high as the heart of the like button and the bubble of the comments button. */
-        private static final float LEFT = 6f;
-        private static final float RIGHT = 21f;
-        private static final float TOP = 3.5f;
-        private static final float BOTTOM = 20.5f;
-
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Path path = new Path();
-
-        PlayIconDrawable() {
-            paint.setColor(Color.WHITE);
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeJoin(Paint.Join.ROUND);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-        }
-
-        @Override
-        protected void onBoundsChange(Rect bounds) {
-            final float scale = Math.min(bounds.width(), bounds.height()) / GRID;
-            final float left = bounds.exactCenterX() - GRID / 2 * scale;
-            final float top = bounds.exactCenterY() - GRID / 2 * scale;
-            paint.setStrokeWidth(STROKE * scale);
-            path.rewind();
-            path.moveTo(left + LEFT * scale, top + TOP * scale);
-            path.lineTo(left + RIGHT * scale, top + GRID / 2 * scale);
-            path.lineTo(left + LEFT * scale, top + BOTTOM * scale);
-            path.close();
-        }
-
-        @Override
-        public void draw(Canvas canvas) {
-            canvas.drawPath(path, paint);
-        }
-
-        @Override
-        public int getIntrinsicWidth() {
-            return ICON_SIZE;
-        }
-
-        @Override
-        public int getIntrinsicHeight() {
-            return ICON_SIZE;
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            paint.setAlpha(alpha);
-            invalidateSelf();
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-            paint.setColorFilter(colorFilter);
-            invalidateSelf();
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
-        }
-    }
-
     private static final class Column {
         private final WeakReference<ViewGroup> overlayRef;
         /** The added buttons, or null if no button is shown. */
@@ -548,9 +478,9 @@ public final class ShortsActionButtonsPatch {
 
         /** The view count, the bottommost cell of the layout, or null if it is not shown. */
         @Nullable
-        private ViewGroup viewCountCell;
+        private final ViewGroup viewCountCell;
         @Nullable
-        private TextView viewCountLabel;
+        private final TextView viewCountLabel;
         /**
          * The Short the overlay showed when it was last shown in full while the Short played,
          * or null if not known. The view count is of this Short.
@@ -563,16 +493,18 @@ public final class ShortsActionButtonsPatch {
 
         Column(ViewGroup overlay) {
             overlayRef = new WeakReference<>(overlay);
-            layout = createLayout(overlay.getContext());
+            Context context = overlay.getContext();
+            if (isViewCountShown()) {
+                // Not a button. The label is the count, so it is shown even if the labels are hidden.
+                // While the count is fetched it is as high as a line of text, so the buttons above do not move.
+                viewCountLabel = createLabel(context, VIEW_COUNT_LOADING);
+                viewCountCell = createCell(context, VIEW_COUNT_ICON, viewCountLabel);
+            } else {
+                viewCountLabel = null;
+                viewCountCell = null;
+            }
+            layout = createLayout(context, viewCountCell);
             if (layout != null) {
-                if (isViewCountShown()) {
-                    viewCountCell = createViewCountCell(overlay.getContext());
-                    viewCountLabel = (TextView) viewCountCell.getChildAt(1);
-                    layout.addView(viewCountCell, new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.WRAP_CONTENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT
-                    ));
-                }
                 overlay.addView(layout, new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -582,7 +514,7 @@ public final class ShortsActionButtonsPatch {
         }
 
         @Nullable
-        private static LinearLayout createLayout(Context context) {
+        private static LinearLayout createLayout(Context context, @Nullable View viewCountCell) {
             if (!isPatchIncluded()) {
                 return null;
             }
@@ -594,77 +526,55 @@ public final class ShortsActionButtonsPatch {
 
             for (ActionButton button : BUTTONS) {
                 if (button.isShown().getAsBoolean()) {
-                    layout.addView(createCell(context, button), new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.WRAP_CONTENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT
-                    ));
+                    layout.addView(createButtonCell(context, button));
                 }
             }
-            return layout.getChildCount() == 0 && !isViewCountShown() ? null : layout;
+            if (viewCountCell != null) {
+                layout.addView(viewCountCell);
+            }
+            return layout.getChildCount() == 0 ? null : layout;
         }
 
         /**
-         * @return The view count: a play icon and the count as its label, which are shown even if the labels are hidden.
-         *         It is not a button.
+         * @return The button: its icon, and its label unless the labels are hidden. It has a ripple when clicked.
          */
-        private static ViewGroup createViewCountCell(Context context) {
-            LinearLayout cell = new LinearLayout(context);
-            cell.setOrientation(LinearLayout.VERTICAL);
-            cell.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-            cell.setMinimumWidth(MIN_CELL_WIDTH);
+        private static LinearLayout createButtonCell(Context context, ActionButton button) {
+            final String label = str(button.labelKey());
+            LinearLayout cell = createCell(context, button.iconName(), HIDE_LABELS ? null : createLabel(context, label));
+            cell.setContentDescription(label);
+            cell.setOnClickListener(v -> button.onClick().run());
 
-            ImageView icon = new ImageView(context);
-            icon.setImageDrawable(new PlayIconDrawable());
-            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            cell.addView(icon, new LinearLayout.LayoutParams(ICON_SIZE, ICON_SIZE));
-
-            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-            );
-            labelParams.topMargin = LABEL_TOP_MARGIN;
-            labelParams.bottomMargin = BUTTON_GAP;
-            // Empty while the count is fetched, with the height of a line, so the buttons above do not move.
-            cell.addView(createLabel(context, ""), labelParams);
+            TypedValue background = new TypedValue();
+            if (context.getTheme().resolveAttribute(
+                    android.R.attr.selectableItemBackgroundBorderless, background, true)) {
+                cell.setBackgroundResource(background.resourceId);
+            }
             return cell;
         }
 
         /**
-         * @return The button: its icon, and its label unless the labels are hidden.
+         * @return A cell with the icon, and the label below it.
          */
-        private static LinearLayout createCell(Context context, ActionButton button) {
-            final String label = str(button.labelKey());
-            LinearLayout cell = createClickableCell(context, label, button.onClick());
-            cell.addView(createIcon(context, button.iconName()), new LinearLayout.LayoutParams(ICON_SIZE, ICON_SIZE));
+        private static LinearLayout createCell(Context context, String iconName, @Nullable TextView label) {
+            LinearLayout cell = new LinearLayout(context);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            // The icon at the top, the same as the action buttons that are the same distance apart.
+            cell.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+            cell.setMinimumWidth(MIN_CELL_WIDTH);
+            cell.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            ));
+            cell.addView(createIcon(context, iconName), new LinearLayout.LayoutParams(ICON_SIZE, ICON_SIZE));
 
-            if (!HIDE_LABELS) {
+            if (label != null) {
                 LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT
                 );
                 labelParams.topMargin = LABEL_TOP_MARGIN;
                 labelParams.bottomMargin = BUTTON_GAP;
-                cell.addView(createLabel(context, label), labelParams);
-            }
-            return cell;
-        }
-
-        /**
-         * @return An empty cell with a ripple, which runs the action when clicked.
-         */
-        private static LinearLayout createClickableCell(Context context, String label, Runnable onClick) {
-            LinearLayout cell = new LinearLayout(context);
-            cell.setOrientation(LinearLayout.VERTICAL);
-            // The icon at the top, the same as the action buttons that are the same distance apart.
-            cell.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-            cell.setMinimumWidth(MIN_CELL_WIDTH);
-            cell.setContentDescription(label);
-            cell.setOnClickListener(v -> onClick.run());
-
-            TypedValue background = new TypedValue();
-            if (context.getTheme().resolveAttribute(
-                    android.R.attr.selectableItemBackgroundBorderless, background, true)) {
-                cell.setBackgroundResource(background.resourceId);
+                cell.addView(label, labelParams);
             }
             return cell;
         }
@@ -731,8 +641,8 @@ public final class ShortsActionButtonsPatch {
             if (layout == null) {
                 return;
             }
-            if (viewCountCell != null) {
-                updateViewCount(overlay, buttons, footer);
+            if (viewCountCell != null && viewCountLabel != null) {
+                updateViewCount(viewCountCell, viewCountLabel, overlay, buttons, footer);
             }
             if (clearScreen) {
                 hideLayout();
@@ -778,16 +688,20 @@ public final class ShortsActionButtonsPatch {
          * The Short of an overlay is known while it is shown in full, as the Short that plays.
          * It stays known while the overlay shows the same action buttons.
          */
-        private void updateViewCount(ViewGroup overlay, List<View> buttons, @Nullable View footer) {
+        private void updateViewCount(View cell, TextView label, ViewGroup overlay,
+                                     List<View> buttons, @Nullable View footer) {
             final int key = getButtonsKey(buttons, footer);
             boolean known = false;
-            if (VideoInformation.isShortsPlayerInFront()) {
-                String videoId = VideoInformation.getLoadedVideoId();
+            // The id is empty until a starting video is known. The last Short is then still of its overlay.
+            String videoId = VideoInformation.isShortsPlayerInFront() ? VideoInformation.getLoadedVideoId() : "";
+            if (!videoId.isEmpty()) {
                 if (!videoId.equals(playingVideoId)) {
                     playingVideoId = videoId;
                     playingColumnRef = new WeakReference<>(null);
+                    // Try a failed request again each time the Short starts.
+                    viewCounts.remove(videoId, VIEW_COUNT_UNAVAILABLE);
                 }
-                if (!videoId.isEmpty() && isShownInFull(overlay) && isPlayingColumnFree()) {
+                if (isShownInFull(overlay) && isPlayingColumnFree()) {
                     playingColumnRef = new WeakReference<>(this);
                     viewCountVideoId = videoId;
                     viewCountButtonsKey = key;
@@ -798,14 +712,17 @@ public final class ShortsActionButtonsPatch {
                 viewCountVideoId = null;
             }
 
-            String count = viewCountVideoId == null ? "" : getViewCount(viewCountVideoId, overlay::invalidate);
-            final int visibility = count == null ? View.GONE : View.VISIBLE;
-            if (viewCountCell.getVisibility() != visibility) {
-                viewCountCell.setVisibility(visibility);
+            String count = viewCountVideoId == null
+                    ? VIEW_COUNT_LOADING
+                    : getViewCount(viewCountVideoId, overlay::invalidate);
+            if (count.equals(VIEW_COUNT_UNAVAILABLE)) {
+                cell.setVisibility(View.GONE);
+                return;
             }
-            if (count != null && !count.contentEquals(viewCountLabel.getText())) {
-                viewCountLabel.setText(count);
-                viewCountCell.setContentDescription(count);
+            cell.setVisibility(View.VISIBLE);
+            if (!count.contentEquals(label.getText())) {
+                label.setText(count);
+                cell.setContentDescription(count);
             }
         }
 
