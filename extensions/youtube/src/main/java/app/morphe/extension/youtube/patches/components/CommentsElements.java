@@ -195,6 +195,61 @@ final class CommentsElements {
     }
 
     /**
+     * Selects the second sort option, 'Newest first', instead of the first option, 'Top comments'.
+     * The filter bar is the element itself or one of its child elements.
+     *
+     * @return The element with the default sort changed, or null if it is already the default or has no such option.
+     */
+    @Nullable
+    static NewElement setDefaultCommentSortNewest(NewElement element) {
+        Model model = element.getType().getComponentType().getModel();
+        if (model.hasChipBarModel()) {
+            ChipBarModel chipBar = model.getChipBarModel();
+            final int newestIndex = findNewestOptionIndex(chipBar);
+            if (newestIndex < 0 || newestIndex == chipBar.getDefaultFilterIndex()) {
+                return null;
+            }
+
+            Logger.printDebug(() -> "Setting comments default sort to Newest");
+            return setModel(element, model.toBuilder()
+                    .setChipBarModel(chipBar.toBuilder().setDefaultFilterIndex(newestIndex)).build());
+        }
+
+        NewElement.Builder builder = null;
+        for (int i = 0, count = element.getChildElementsCount(); i < count; i++) {
+            NewElement child = setDefaultCommentSortNewest(element.getChildElements(i));
+            if (child != null) {
+                if (builder == null) {
+                    builder = element.toBuilder();
+                }
+                builder.setChildElements(i, child);
+            }
+        }
+        return builder == null ? null : builder.build();
+    }
+
+    /**
+     * @return Index of the second option that is not a topic, over all options of the filter bar, or -1.
+     */
+    private static int findNewestOptionIndex(ChipBarModel chipBar) {
+        int optionIndex = 0;
+        int nonTopicIndex = 0;
+        for (int i = 0, sortCount = chipBar.getSortOptionsCount(); i < sortCount; i++) {
+            SortOptions sortOptions = chipBar.getSortOptions(i);
+            for (int j = 0, optionCount = sortOptions.getFilterOptionsCount(); j < optionCount; j++, optionIndex++) {
+                if (isTopicsOption(sortOptions.getFilterOptions(j))) {
+                    continue;
+                }
+                if (nonTopicIndex == 1) {
+                    return optionIndex;
+                }
+                nonTopicIndex++;
+            }
+        }
+        return -1;
+    }
+
+    /**
      * Removes the 'Topic' previews from the comment previews of the carousel below the video,
      * and the carousel items whose title includes any of the hidden titles.
      *

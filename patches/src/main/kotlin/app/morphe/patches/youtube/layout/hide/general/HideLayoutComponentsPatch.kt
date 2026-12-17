@@ -227,6 +227,7 @@ val hideLayoutComponentsPatch = patch(
                 )
             ),
             SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
+            SwitchPreference("morphe_default_comment_sort_newest", summary = true),
             SwitchPreference("morphe_hide_comments_channel_guidelines"),
             SwitchPreference("morphe_hide_comments_by_members_header"),
             SwitchPreference("morphe_hide_comments_section"),

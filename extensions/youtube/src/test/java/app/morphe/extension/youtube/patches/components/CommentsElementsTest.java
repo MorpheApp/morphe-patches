@@ -173,6 +173,21 @@ public class CommentsElementsTest {
         assertNull(CommentsElements.removeTopicsFilter(chipBar(0, option(false), option(false))));
     }
 
+    @Test
+    public void setsDefaultSortToNewest() {
+        var element = chipBar(0, option(false), option(false));
+        var result = CommentsElements.setDefaultCommentSortNewest(element);
+
+        assertNotNull(result);
+        assertEquals(1, chipBarOf(result).getDefaultFilterIndex());
+        assertNull(CommentsElements.setDefaultCommentSortNewest(result));
+        // The Topics option is counted by the default index.
+        var withTopics = CommentsElements.setDefaultCommentSortNewest(
+                chipBar(0, option(false), option(true), option(false)));
+        assertNotNull(withTopics);
+        assertEquals(2, chipBarOf(withTopics).getDefaultFilterIndex());
+    }
+
     private static CommentTeasers teaser(boolean author) {
         var viewModel = CommentsEntryPointTeaserViewModel.newBuilder();
         if (author) {

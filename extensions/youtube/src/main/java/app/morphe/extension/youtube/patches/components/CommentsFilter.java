@@ -606,6 +606,7 @@ public class CommentsFilter extends Filter {
     public static byte[] onCommentsLoaded(byte[] bytes) {
         try {
             final boolean hideTopics = Settings.HIDE_COMMENTS_TOPICS.get();
+            final boolean defaultSortNewest = Settings.DEFAULT_COMMENT_SORT_NEWEST.get();
             final boolean filterCarousel = Settings.HIDE_COMMENTS_CAROUSEL.get()
                     && !commentsCarouselFilterStrings.isEmpty();
             // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar,
@@ -613,8 +614,22 @@ public class CommentsFilter extends Filter {
             // see FeedVideoCardsPatch.getElementText().
             String elementText = FeedVideoCardsPatch.getElementText(bytes);
             NewElement newElement = null;
-            if (hideTopics && elementText.contains(CHIP_BAR_PATH_PREFIX)) {
-                newElement = CommentsElements.removeTopicsFilter(NewElement.parseFrom(bytes));
+            if ((hideTopics || defaultSortNewest) && elementText.contains(CHIP_BAR_PATH_PREFIX)) {
+                NewElement parsed = NewElement.parseFrom(bytes);
+                NewElement changed = null;
+                if (defaultSortNewest) {
+                    changed = CommentsElements.setDefaultCommentSortNewest(parsed);
+                    if (changed != null) {
+                        parsed = changed;
+                    }
+                }
+                if (hideTopics) {
+                    NewElement withoutTopics = CommentsElements.removeTopicsFilter(parsed);
+                    if (withoutTopics != null) {
+                        changed = withoutTopics;
+                    }
+                }
+                newElement = changed;
             } else if ((hideTopics || filterCarousel) && elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
                 newElement = CommentsElements.filterCarousel(NewElement.parseFrom(bytes), hideTopics,
                         filterCarousel ? commentsCarouselFilterStrings : Collections.emptyList());
