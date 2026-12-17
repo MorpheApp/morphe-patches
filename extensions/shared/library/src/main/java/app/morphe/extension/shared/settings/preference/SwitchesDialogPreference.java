@@ -57,6 +57,15 @@ public class SwitchesDialogPreference extends PreferenceGroup {
         return switches;
     }
 
+    /**
+     * A switch added to the group asks this while the group has no enabled switch yet,
+     * so it is answered without them, or every switch would stay disabled.
+     */
+    @Override
+    public boolean shouldDisableDependents() {
+        return !super.isEnabled();
+    }
+
     @Override
     public boolean isEnabled() {
         if (!super.isEnabled()) return false;
