@@ -1095,7 +1095,7 @@ public final class FlyoutUtils {
         final String shortVideoId = flyoutVideoId.isEmpty() ? VideoInformation.getVideoId() : flyoutVideoId;
 
         if (CopyVideoLinkButton.isPatchIncluded()) {
-            nextButtonIndex = CopyVideoLinkButton.addFlyoutButton(flyoutPanel, nextButtonIndex);
+            nextButtonIndex = CopyVideoLinkButton.addFlyoutButton(flyoutPanel, nextButtonIndex, flyoutVideoId);
         }
 
         if (CopyTranscriptPatch.isPatchIncluded()) {

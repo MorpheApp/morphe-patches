@@ -32,7 +32,7 @@ public class CopyVideoLinkButton {
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
 
-    private static final String FLYOUT_ICON_NAME = USE_EXPERIMENTAL_ICONS
+    public static final String COPY_ICON = USE_EXPERIMENTAL_ICONS
             ? "yt_outline_experimental_copy_vd_theme_24"
             : "yt_outline_copy_black_24";
 
@@ -43,20 +43,31 @@ public class CopyVideoLinkButton {
 
     /**
      * Called by {@link FlyoutUtils} for the menu of the Shorts player, which has no copy link item.
+     *
+     * @param flyoutVideoId The video of the menu, or an empty string if the menu has no video ID.
      */
-    public static int addFlyoutButton(Object flyoutPanel, int nextButtonIndex) {
+    public static int addFlyoutButton(Object flyoutPanel, int nextButtonIndex, String flyoutVideoId) {
         try {
             if (!Settings.SHORTS_COPY_LINK_FLYOUT_BUTTON.get()) {
                 return nextButtonIndex;
             }
 
+            // Autoplay can start the next Short while the menu is open.
+            // Empty if the Short of the menu is still loading.
+            final String menuVideoId = flyoutVideoId.isEmpty()
+                    ? VideoInformation.getLoadedVideoId()
+                    : flyoutVideoId;
+
             return FlyoutUtils.addFlyoutButton(
                     flyoutPanel,
-                    ResourceUtils.getDrawable(FLYOUT_ICON_NAME),
+                    ResourceUtils.getDrawable(COPY_ICON),
                     str("morphe_shorts_copy_link_flyout_title"),
                     v -> {
                         FlyoutUtils.dismissFlyout();
-                        copyLink(COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON);
+                        String playingVideoId = VideoInformation.getVideoId();
+                        String videoId = menuVideoId.isEmpty() ? playingVideoId : menuVideoId;
+                        // The playback time is of the playing Short.
+                        copyLink(videoId, COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON && videoId.equals(playingVideoId));
                     },
                     nextButtonIndex
             );
@@ -90,11 +101,15 @@ public class CopyVideoLinkButton {
     }
 
     public static void copyLink(boolean withTimestamp) {
+        copyLink(VideoInformation.getVideoId(), withTimestamp);
+    }
+
+    private static void copyLink(String videoId, boolean withTimestamp) {
         try {
             String videoBaseUrl =
                     SharedYouTubeSettings.REPLACE_LINKS_WITH_SHORTENER.get() ? "https://youtu.be/" : "https://www.youtube.com/watch?v=";
             StringBuilder builder = new StringBuilder(videoBaseUrl);
-            builder.append(VideoInformation.getVideoId());
+            builder.append(videoId);
             final long currentVideoTimeInSeconds = appendCurrentVideoTimeInSeconds(withTimestamp, builder);
 
             Utils.setClipboard(builder.toString());
