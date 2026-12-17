@@ -73,6 +73,7 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.youtube.ambientlight.PageAmbientColors;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
+import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerLabel;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -1545,7 +1546,23 @@ public class ThemePatch extends BaseThemePatch {
      * Injection point.
      */
     public static boolean showSplashScreen(boolean original) {
-        return SharedYouTubeSettings.SPLASH_SCREEN_STYLE.get() != SplashScreenAnimationStyle.DISABLED && original;
+        final boolean show = SharedYouTubeSettings.SPLASH_SCREEN_STYLE.get()
+                != SplashScreenAnimationStyle.DISABLED && original;
+        RestoredMiniplayerLabel.setSplashScreenShowing(show);
+        return show;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when the startup animation is removed from the window.
+     */
+    public static void onSplashScreenRemoved() {
+        try {
+            RestoredMiniplayerLabel.onSplashScreenRemoved();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onSplashScreenRemoved failure", ex);
+        }
     }
 
     /**
