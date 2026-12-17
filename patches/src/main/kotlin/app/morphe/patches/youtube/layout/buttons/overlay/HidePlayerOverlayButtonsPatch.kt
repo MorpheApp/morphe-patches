@@ -70,7 +70,8 @@ val hidePlayerOverlayButtonsPatch = patch(
             NonInteractivePreference(
                 key = "morphe_player_control_buttons_background_opacity",
                 tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-            )
+            ),
+            SwitchPreference("morphe_player_top_buttons_background", summary = true),
         )
 
         // region Hide player previous/next & settings button.

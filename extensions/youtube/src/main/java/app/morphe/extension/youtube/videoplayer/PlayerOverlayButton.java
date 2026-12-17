@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6359
+ * https://github.com/MorpheApp/morphe-patches/pull/6551
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -141,10 +142,31 @@ public class PlayerOverlayButton {
     }
 
     /**
+     * @return A copy of the circle behind a button of the app, with the opacity of the settings
+     *         and drawn as glass if that is on.
+     */
+    @Nullable
+    static Drawable copyButtonBackground(@Nullable Drawable background) {
+        return background == null
+                ? null
+                : HidePlayerOverlayButtonsPatch.styleButtonBackground(copyDrawable(background));
+    }
+
+    static Drawable copyDrawable(Drawable background) {
+        // Use newDrawable() instead of mutate() so each button gets a
+        // fully independent Drawable instance with its own hotspot/ripple
+        // state. mutate() only isolates color/alpha state but still shares
+        // the ConstantState hotspot, causing the ripple to fire on every
+        // button that references the same source drawable simultaneously.
+        Drawable.ConstantState state = background.getConstantState();
+        return state != null ? state.newDrawable().mutate() : background;
+    }
+
+    /**
      * Wraps the current icon so it keeps the shadow after a button swaps its own drawable,
      * which the mute and video scale buttons do when their state changes.
      */
-    private static void applyIconShadow(View button) {
+    static void applyIconShadow(View button) {
         if (OLD_STYLE || !IconShadow.isAvailable() || !(button instanceof ImageView imageView)) return;
 
         Drawable icon = imageView.getDrawable();
@@ -386,16 +408,7 @@ public class PlayerOverlayButton {
                     ? sourceButtonBackground.getConstantState()
                     : null;
             if (sourceBackgroundSnapshot != newConstantState) {
-                // Use newDrawable() instead of mutate() so each button gets a
-                // fully independent Drawable instance with its own hotspot/ripple
-                // state. mutate() only isolates color/alpha state but still shares
-                // the ConstantState hotspot, causing the ripple to fire on every
-                // button that references the same source drawable simultaneously.
-                Drawable newBackground = newConstantState != null
-                        ? newConstantState.newDrawable().mutate()
-                        : sourceButtonBackground;
-                button.setBackground(
-                        HidePlayerOverlayButtonsPatch.styleButtonBackground(newBackground));
+                button.setBackground(copyButtonBackground(sourceButtonBackground));
                 sourceBackgroundSnapshot = newConstantState;
             }
 

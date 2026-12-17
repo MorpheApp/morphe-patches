@@ -2,6 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6339
  * https://github.com/MorpheApp/morphe-patches/pull/6359
+ * https://github.com/MorpheApp/morphe-patches/pull/6551
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -12,6 +13,9 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableWrapper;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -23,6 +27,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.android.libraries.youtube.common.ui.TouchImageView;
@@ -31,7 +36,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.shared.ResourceType;
@@ -39,6 +47,9 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
+import app.morphe.extension.youtube.patches.GlassPlayerControlsPatch;
+import app.morphe.extension.youtube.patches.HidePlayerOverlayButtonsPatch;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Row of buttons at the top of the player, between the video title and the buttons of the app.
@@ -63,6 +74,23 @@ public final class PlayerTopButtons {
             ResourceUtils.getIdentifier(ResourceType.ID, "ads_additional_view_container");
     private static final int ICON_PADDING = ResourceUtils.getDimensionPixelSize(
             "controls_overlay_action_button_padding");
+    /**
+     * Button of the app at the bottom, which has the circle the buttons at the top are given.
+     */
+    private static final int FULLSCREEN_BUTTON_ID = ResourceUtils.getIdentifier(ResourceType.ID, "fullscreen_button");
+
+    /**
+     * Controls whose buttons at the top are already styled.
+     */
+    private static final Set<View> styledControls = Collections.newSetFromMap(new WeakHashMap<>());
+
+    /**
+     * The background the app gave a button at the top, and the circle it was last given a copy of.
+     */
+    private record StyledButton(@Nullable Drawable original, @Nullable Drawable.ConstantState circle) {
+    }
+
+    private static final Map<View, StyledButton> styledButtons = new WeakHashMap<>();
 
     private PlayerTopButtons() {
     }
@@ -83,6 +111,7 @@ public final class PlayerTopButtons {
         Utils.verifyOnMainThread();
 
         PlayerControlsVisibility.setControls(controlsView);
+        addButtonStyle(controlsView);
 
         ImageView view = new TouchImageView(controlsView.getContext()) {
             @Override
@@ -139,6 +168,105 @@ public final class PlayerTopButtons {
         List<Button> buttons = new ArrayList<>(row.bottomButtons);
         row.bottomButtons.clear();
         return buttons;
+    }
+
+    /**
+     * The buttons at the top have no circle behind them like the buttons at the bottom, so a white icon
+     * cannot be seen over a bright video. They get the shadow of the icons at the bottom, and if turned on,
+     * the circle of the bottom, which follows its opacity setting. The app sets
+     * its icons and the circle again, such as when captions are turned on, so they are checked before each frame.
+     */
+    private static void addButtonStyle(View controlsView) {
+        if (!styledControls.add(controlsView)) return;
+
+        controlsView.getViewTreeObserver().addOnPreDrawListener(() -> {
+            if (controlsView.isShown() && controlsView instanceof ViewGroup controls) {
+                View fullscreenButton = Settings.PLAYER_TOP_BUTTONS_BACKGROUND.get()
+                        ? controls.findViewById(FULLSCREEN_BUTTON_ID)
+                        : null;
+                Drawable circle = fullscreenButton == null ? null : fullscreenButton.getBackground();
+                for (int i = 0, count = controls.getChildCount(); i < count; i++) {
+                    View view = controls.getChildAt(i);
+                    if (view.getTop() < PlayerOverlayButton.BUTTON_SIZE / 2) {
+                        styleButton(view, circle);
+                    }
+                }
+            }
+            return true;
+        });
+    }
+
+    /**
+     * Styles the icons, and the buttons of the row, which can also be text.
+     */
+    private static void styleButton(View view, @Nullable Drawable circle) {
+        if (view.getVisibility() != View.VISIBLE) return;
+
+        if (view instanceof ImageView || view.getParent() instanceof Row) {
+            setCircle(view, circle);
+            PlayerOverlayButton.applyIconShadow(view);
+        } else if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                styleButton(group.getChildAt(i), circle);
+            }
+        }
+    }
+
+    private static void setCircle(View button, @Nullable Drawable circle) {
+        StyledButton styled = styledButtons.get(button);
+        if (circle == null) {
+            if (styled != null) {
+                button.setBackground(styled.original);
+                styledButtons.remove(button);
+            }
+            return;
+        }
+
+        Drawable.ConstantState state = circle.getConstantState();
+        if (styled != null && state != null && styled.circle == state) return;
+
+        Drawable original = styled == null ? button.getBackground() : styled.original;
+        // The glass finds the button it is drawn on by its callback, so it must wrap the circle.
+        Drawable copy = PlayerOverlayButton.copyDrawable(GlassPlayerControlsPatch.withoutGlass(circle));
+        button.setBackground(HidePlayerOverlayButtonsPatch.styleButtonBackground(new CircleDrawable(copy)));
+        styledButtons.put(button, new StyledButton(original, state));
+    }
+
+    /**
+     * The circle of the app is an oval inset to fit the wider buttons at the bottom, so on a button
+     * at the top it would be an upright oval. It is kept to a circle in the middle of the button,
+     * as large as at the bottom if the button is wide enough.
+     */
+    private static final class CircleDrawable extends DrawableWrapper {
+        private final Rect insets = new Rect();
+        private final Rect circleBounds = new Rect();
+
+        CircleDrawable(Drawable drawable) {
+            super(drawable);
+        }
+
+        @Override
+        protected void onBoundsChange(@NonNull Rect bounds) {
+            Drawable drawable = getDrawable();
+            if (drawable == null) return;
+
+            drawable.getPadding(insets);
+            final int size = Math.min(bounds.width(), bounds.height() - insets.top - insets.bottom);
+            final int left = bounds.centerX() - size / 2;
+            final int top = bounds.centerY() - size / 2;
+            circleBounds.set(left - insets.left, top - insets.top,
+                    left + size + insets.right, top + size + insets.bottom);
+            drawable.setBounds(circleBounds);
+        }
+
+        /**
+         * The insets of the circle are not padding of the button, which would move its icon.
+         */
+        @Override
+        public boolean getPadding(@NonNull Rect padding) {
+            padding.setEmpty();
+            return false;
+        }
     }
 
     @Nullable
