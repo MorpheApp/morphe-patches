@@ -213,6 +213,9 @@ public final class PageAmbientColors {
     /** YouTube's own background behind a browse page, such as a channel's tinted background. */
     private static final int PANE_FRAGMENT_BACKGROUND_CONTAINER_ID = ResourceUtils.getIdentifier(
             ResourceType.ID, "pane_fragment_background_container");
+    /** The container of the pages, which has the page color the server sends for a page as its background. */
+    private static final int PANE_FRAGMENT_CONTAINER_ID = ResourceUtils.getIdentifier(
+            ResourceType.ID, "pane_fragment_container");
     /** The header of a playlist, which collapses when its page is scrolled. */
     private static final int COLLAPSING_HEADER_CONTAINER_ID = ResourceUtils.getIdentifier(
             ResourceType.ID, "collapsing_header_container");
@@ -780,6 +783,25 @@ public final class PageAmbientColors {
                 : AmbientLightMath.APP_LIGHT_PAGE_COLOR);
     }
 
+    /**
+     * The white feed cards stand out from the gray that the server sends as the page color of a light page,
+     * such as the home feed, which the app draws in place of its own white page.
+     *
+     * @param replacement The color from {@link #seeThroughColor(int)}.
+     * @return The color that replaces the color of a background of the view.
+     */
+    private static int seeThroughColor(View view, int color, int replacement) {
+        if (replacement != 0 || Utils.isDarkModeEnabled()) return replacement;
+        for (View current = parentOf(view); current != null; current = parentOf(current)) {
+            if (hasId(current, PANE_FRAGMENT_CONTAINER_ID)) {
+                return current.getBackground() instanceof ColorDrawable page
+                        ? AmbientLightMath.raisedOnLightPage(color, page.getColor())
+                        : 0;
+            }
+        }
+        return 0;
+    }
+
     /** Litho backgrounds of the page color that wait to be mounted in the page. Main thread. */
     private static final Map<Drawable, Boolean> lithoPending = new WeakHashMap<>();
     /** Litho backgrounds of the page color the glow shows through. Main thread. */
@@ -803,7 +825,7 @@ public final class PageAmbientColors {
         try {
             // The page color, a darker one, and a slightly raised one, which is drawn as a
             // translucent fill, as the Enhanced ambient mode does on the watch page.
-            final int replacement = seeThroughColor(color);
+            int replacement = seeThroughColor(color);
             if (Looper.myLooper() != Looper.getMainLooper()) {
                 if (replacement != color) {
                     final Drawable pending = drawable;
@@ -832,6 +854,7 @@ public final class PageAmbientColors {
                 }
             }
             View host = hostOf(drawable);
+            if (host != null) replacement = seeThroughColor(host, color, replacement);
             if (replacement == color) {
                 lithoSeeThrough.remove(drawable);
                 lithoPending.remove(drawable);
@@ -1017,7 +1040,7 @@ public final class PageAmbientColors {
                     }
                 }
             }
-            final int replacement = seeThroughColor(color);
+            int replacement = seeThroughColor(color);
             if (replacement == color) {
                 keepRenderNextColor(unit);
                 return color;
@@ -1025,6 +1048,7 @@ public final class PageAmbientColors {
             View view = ElementHostsPatch.getBackgroundView(unit);
             if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
 
+            replacement = seeThroughColor(view, color, replacement);
             PageLight light = shownLight();
             View root = light == null ? null : light.rootRef.get();
             final boolean inPage = root != null
