@@ -2454,7 +2454,8 @@ public final class MinimalMiniplayerPatch {
         // ripple smaller than the circle it belongs to.
         background.setPaddingMode(LayerDrawable.PADDING_MODE_STACK);
 
-        button.setBackground(background);
+        // On the video of the glass bar, the circle is drawn over the blurred video, as the player buttons.
+        button.setBackground(overVideo && GLASS ? GlassPlayerControlsPatch.toGlass(background) : background);
 
         ViewAnimations.applyPressEffect(button);
     }
