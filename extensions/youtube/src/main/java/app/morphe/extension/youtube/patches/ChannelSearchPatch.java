@@ -135,7 +135,7 @@ public final class ChannelSearchPatch {
                 }
                 case MOST_VIEWED, LEAST_VIEWED -> {
                     VideoDetailsRequest.VideoDetails details = VideoDetailsRequest.get(result.videoId);
-                    if (details != null) return details.viewCount;
+                    if (details != null && details.viewCount >= 0) return details.viewCount;
                     if (result.viewCount >= 0) return result.viewCount;
                     // The exact view count can be missing, such as when too many were fetched.
                     return uploads.roundedViewCounts.get(result.videoId);
