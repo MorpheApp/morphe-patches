@@ -289,7 +289,7 @@ final class DiscordRpcManager {
                 final String videoId = currentTrack.videoId;
                 // The Discord app takes the artwork URL, the gateway an asset key of it.
                 String image = (useApp ? artworkUrls : artworkAssets).get(videoId);
-                if (image == null && !videoId.equals(failedArtworkVideoId)) {
+                if (image == null && !videoId.isEmpty() && !videoId.equals(failedArtworkVideoId)) {
                     // Updates again when the artwork is found.
                     lookUpArtwork(currentTrack, token);
                     return;

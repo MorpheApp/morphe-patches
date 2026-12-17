@@ -60,10 +60,18 @@ public final class DiscordRpcPatch {
             return;
         }
 
+        final String mediaUri = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_URI);
+        final boolean isLocal = mediaUri != null
+                && (mediaUri.startsWith("file:") || mediaUri.startsWith("content:"));
+
         String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
         String artist = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
+        if (artist == null) artist = metadata.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST);
         // The app also sets metadata without an artist while a track plays. That is not a new track.
-        if (title == null || artist == null) return;
+        if (title == null || artist == null) {
+            if (isLocal) clearPresence();
+            return;
+        }
         String album = metadata.getString(MediaMetadata.METADATA_KEY_ALBUM);
         if (album == null) album = "";
 
@@ -72,17 +80,25 @@ public final class DiscordRpcPatch {
             artist = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeArtistClutter(artist));
             album = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeAlbumClutter(album));
         }
-        if (title.isBlank() || artist.isBlank()) return;
+        if (title.isBlank() || artist.isBlank()) {
+            if (isLocal) clearPresence();
+            return;
+        }
 
-        final String videoId = VideoInformation.getVideoId();
-        if (videoId.isEmpty()) return;
+        // Local files have no video id, and the video id of the previous stream may still be set.
+        final String videoId = isLocal ? "" : VideoInformation.getVideoId();
+        if (!isLocal && videoId.isEmpty()) return;
 
         long durationMs = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
-        if (durationMs <= 0) {
+        if (durationMs <= 0 && !isLocal) {
             durationMs = VideoInformation.getVideoLength();
         }
 
         app.morphe.extension.shared.discordrpc.DiscordRpcPatch.onTrackChanged(
                 new Track(title, artist, album, videoId, durationMs));
+    }
+
+    private static void clearPresence() {
+        app.morphe.extension.shared.discordrpc.DiscordRpcPatch.clearPresence();
     }
 }
