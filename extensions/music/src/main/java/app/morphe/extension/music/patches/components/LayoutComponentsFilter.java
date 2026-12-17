@@ -12,6 +12,7 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.PlaylistTagsProto;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -175,6 +176,23 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void hideNewButton(View view) {
         Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);
+    }
+
+    public static boolean isLibraryFilterEnabled() {
+        return Settings.HIDE_LIBRARY_ARTISTS.get();
+    }
+
+    /**
+     * @param item The Library playlist of the item, or null if it is not a playlist.
+     * @return If the Library item should be hidden by one of the Library hide options.
+     */
+    public static boolean shouldHideLibraryItem(byte[] bytes, @Nullable PlaylistTagsProto.GridItem item) {
+        if (Settings.HIDE_LIBRARY_ARTISTS.get() && item == null) {
+            String browseId = PlaylistTagsProto.readGridItemBrowseId(bytes);
+            // Artist pages are channels.
+            return browseId != null && browseId.startsWith("UC");
+        }
+        return false;
     }
 
     /**
