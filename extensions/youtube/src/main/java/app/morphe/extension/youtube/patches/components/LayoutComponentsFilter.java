@@ -622,6 +622,7 @@ public final class LayoutComponentsFilter extends Filter {
                 "compact_video.e",
                 "grid_video_wrapper.e",
                 "lockup.e",
+                "lockup_css.e", // Feed cards of a newer A/B test.
                 "video_lockup_with_attachment.e"
         );
 
