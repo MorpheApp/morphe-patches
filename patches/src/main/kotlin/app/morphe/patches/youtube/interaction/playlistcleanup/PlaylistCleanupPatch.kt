@@ -48,7 +48,7 @@ val playlistCleanupPatch = patch(
     )
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.GENERAL_PLAYLISTS.addPreferences(
             SwitchPreference("morphe_playlist_cleanup", summary = true),
             NonInteractivePreference(
                 key = "morphe_playlist_cleanup_open",
