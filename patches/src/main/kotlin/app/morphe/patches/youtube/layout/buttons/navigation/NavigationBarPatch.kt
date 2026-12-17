@@ -56,6 +56,7 @@ import app.morphe.patches.youtube.misc.navigation.PivotBarDispatchTouchEventFing
 import app.morphe.patches.youtube.misc.navigation.SetEnumMapFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseResponseTabsHook
+import app.morphe.patches.youtube.misc.navigation.addSearchViewHook
 import app.morphe.patches.youtube.misc.navigation.hookNavigationButtonCreated
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
@@ -261,7 +262,8 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_swap_create_with_notifications_button", summary = true),
             SwitchPreference("morphe_hide_navigation_bar"),
             SwitchPreference("morphe_narrow_navigation_buttons", summary = true),
-            SwitchPreference("morphe_hide_navigation_button_labels")
+            SwitchPreference("morphe_hide_navigation_button_labels"),
+            SwitchPreference("morphe_clear_search_on_open", summary = true)
         )
 
         if (is_21_35_or_greater) {
@@ -798,6 +800,8 @@ val navigationBarPatch = patch(
         //
         // Navigation search and settings button
         //
+        addSearchViewHook("$EXTENSION_CLASS->onSearchViewCreated(Ljava/lang/Object;Landroid/view/View;)V")
+
         ActionBarSearchResultsFingerprint.let {
             it.clearMatch()
             it.method.apply {

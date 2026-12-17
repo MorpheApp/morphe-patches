@@ -37,6 +37,7 @@ import android.view.ViewTreeObserver;
 import android.view.ViewOutlineProvider;
 import android.view.ViewStub;
 import android.view.WindowInsets;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -1753,6 +1754,36 @@ public final class NavigationBarPatch {
             context.startActivity(intent);
         }
     };
+
+    /**
+     * Injection point.
+     * <p>
+     * The search page, where the query is typed, is made again every time it is opened.
+     */
+    public static void onSearchViewCreated(Object fragment, @Nullable View view) {
+        try {
+            if (!Settings.CLEAR_SEARCH_ON_OPEN.get() || view == null) {
+                return;
+            }
+
+            final int searchEditTextId = ResourceUtils.getIdIdentifier("search_edit_text");
+            View searchView = searchEditTextId == 0 ? null : view.findViewById(searchEditTextId);
+            if (!(searchView instanceof EditText editText)) {
+                return;
+            }
+
+            Runnable clearSearch = () -> {
+                if (Settings.CLEAR_SEARCH_ON_OPEN.get() && editText.length() > 0) {
+                    editText.setText("");
+                }
+            };
+            clearSearch.run();
+            // The saved query can be restored after the view is created.
+            view.post(clearSearch);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onSearchViewCreated failure", ex);
+        }
+    }
 
     /**
      * Injection point.
