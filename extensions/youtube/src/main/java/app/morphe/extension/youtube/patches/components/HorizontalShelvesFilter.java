@@ -43,6 +43,11 @@ public final class HorizontalShelvesFilter extends Filter {
     private static final String MOVIES_PAGE_BROWSE_ID = "FEstorefront";
 
     /**
+     * Url of the Movies page, opened by the header of some shelves of movies instead of the browse id.
+     */
+    private static final String MOVIES_PAGE_URL = "youtube.com/feed/storefront";
+
+    /**
      * Channel id of YouTube Movies, the browse id of the Movies page when it is opened as a channel.
      */
     private static final String MOVIES_CHANNEL_ID = "UClgRkhTL3_hImCAmdLfDE4g";
@@ -123,7 +128,8 @@ public final class HorizontalShelvesFilter extends Filter {
                 "movie_card.e",
                 // Shelves of movies shown as videos, such as 'Primetime movies for you',
                 // which open the Movies page with the header and the 'Explore more movies' button.
-                MOVIES_PAGE_BROWSE_ID
+                MOVIES_PAGE_BROWSE_ID,
+                MOVIES_PAGE_URL
         );
     }
 

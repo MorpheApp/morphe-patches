@@ -31,6 +31,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.text.Collator;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -51,6 +52,13 @@ import app.morphe.extension.shared.ui.DragGrip;
 public final class MultiChoiceDialog {
 
     public record Choice(String value, CharSequence label) {
+        /**
+         * Sorts the choices by their labels, in the alphabet of the language.
+         */
+        public static void sortByLabel(List<Choice> choices, Locale locale) {
+            Collator collator = Collator.getInstance(locale);
+            choices.sort((first, second) -> collator.compare(first.label().toString(), second.label().toString()));
+        }
     }
 
     /**
@@ -150,6 +158,13 @@ public final class MultiChoiceDialog {
             this.availableTitle = availableTitle;
             this.emptyMessage = emptyMessage;
             return this;
+        }
+
+        /**
+         * Keeps the picked entries in a section of their own, with no limit of how many are picked.
+         */
+        public Builder setOrdered(CharSequence pickedTitle, CharSequence availableTitle, CharSequence emptyMessage) {
+            return setOrdered(Integer.MAX_VALUE, "", pickedTitle, availableTitle, emptyMessage);
         }
 
         /**

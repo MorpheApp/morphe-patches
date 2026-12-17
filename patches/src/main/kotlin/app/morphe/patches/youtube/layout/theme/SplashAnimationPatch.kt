@@ -322,6 +322,10 @@ val splashAnimationPatch = patch {
                         """
                     )
                 }
+                it.method.addInstruction(
+                    0,
+                    "invoke-static { }, $EXTENSION_CLASS->onSplashScreenRemoved()V"
+                )
             }
 
             // The Rive animation can be shown longer than the timeout of the app.

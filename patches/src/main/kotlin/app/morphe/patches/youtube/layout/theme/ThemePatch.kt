@@ -72,6 +72,7 @@ import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/theme/ThemePatch;"
 
@@ -511,19 +512,9 @@ val themePatch = baseThemePatch(
                         "morphe_theme_color_dark",
                         tag = "app.morphe.extension.shared.theme.ThemeColorListPreference"
                     ),
-                    TextPreference(
-                        "morphe_theme_color_dark_custom",
-                        tag = "app.morphe.extension.shared.settings.preference.ColorPickerPreference",
-                        inputType = InputType.TEXT_CAP_CHARACTERS
-                    ),
                     ListPreference(
                         "morphe_theme_color_light",
                         tag = "app.morphe.extension.shared.theme.ThemeColorListPreference"
-                    ),
-                    TextPreference(
-                        "morphe_theme_color_light_custom",
-                        tag = "app.morphe.extension.shared.settings.preference.ColorPickerPreference",
-                        inputType = InputType.TEXT_CAP_CHARACTERS
                     ),
                     SwitchPreference("morphe_theme_color_change_foreground", summary = true)
                 )
@@ -723,8 +714,30 @@ val themePatch = baseThemePatch(
 
             // The tabs bar of a page is left without a background while the transparent top bar is on.
             if (is_21_39_or_greater) {
+                TabsBarTransparentTopBarFeatureFlagFingerprint.clearMatch()
                 TabsBarTransparentTopBarFeatureFlagFingerprint.let {
-                    it.method.insertLiteralOverride(it.instructionMatches.last().index, transparentTopBar)
+                    val flagIndex = it.instructionMatches[1].index
+                    val maskIndex = it.instructionMatches[2].index
+                    val orIndex = it.instructionMatches[3].index
+
+                    val maskRegister = it.method.getInstruction<OneRegisterInstruction>(maskIndex).registerA
+                    val orInstruction = it.method.getInstruction<TwoRegisterInstruction>(orIndex)
+                    val colorRegister = if (orInstruction.registerA == maskRegister) {
+                        orInstruction.registerB
+                    } else {
+                        orInstruction.registerA
+                    }
+
+                    // A transparent background color (0) falls through to `color | 0xFF000000` (opaque black)
+                    // when the flags above are forced off, so replace it with the theme background color.
+                    it.method.addInstructions(
+                        orIndex,
+                        """
+                            invoke-static { v$colorRegister }, $EXTENSION_CLASS->getTabsBarColor(I)I
+                            move-result v$colorRegister
+                        """
+                    )
+                    it.method.insertLiteralOverride(flagIndex, transparentTopBar)
                 }
             }
         }

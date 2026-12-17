@@ -42,7 +42,7 @@ val copyVideoLinkButtonPatch = patch(
             )
         )
 
-        PreferenceScreen.SHORTS.addPreferences(
+        PreferenceScreen.SHORTS_MENU.addPreferences(
             SwitchPreference("morphe_shorts_copy_link_flyout_button", summary = true)
         )
 

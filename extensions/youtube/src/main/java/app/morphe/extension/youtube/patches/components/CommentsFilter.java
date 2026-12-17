@@ -48,6 +48,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
+import app.morphe.extension.youtube.settings.DiscoveredNames;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -100,6 +101,8 @@ public class CommentsFilter extends Filter {
 
     private static final List<String> commentsCarouselFilterStrings =
             Utils.getFilterStrings(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS);
+    private static final DiscoveredNames commentsCarouselNames =
+            new DiscoveredNames(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS_DISCOVERED);
     private static final CharSequence hiddenPreviewCommentCharSequence =
             str("morphe_hide_comments_preview_comment_hidden");
 
@@ -323,6 +326,10 @@ public class CommentsFilter extends Filter {
 
         if (matchedGroup == commentComposerButtons) {
             if (!VersionCheckPatch.IS_20_31_OR_GREATER) {
+                return false;
+            }
+            // A comment has no composer buttons, and its buffer is large and laid out again while the comments scroll.
+            if (Utils.contains(path, COMMENT_PATH)) {
                 return false;
             }
             return commentComposerButtonsGroupList.check(buffer).isFiltered();
@@ -606,8 +613,8 @@ public class CommentsFilter extends Filter {
     public static byte[] onCommentsLoaded(byte[] bytes) {
         try {
             final boolean hideTopics = Settings.HIDE_COMMENTS_TOPICS.get();
-            final boolean filterCarousel = Settings.HIDE_COMMENTS_CAROUSEL.get()
-                    && !commentsCarouselFilterStrings.isEmpty();
+            // The titles are also read while none is filtered, so the filter can list them.
+            final boolean filterCarousel = Settings.HIDE_COMMENTS_CAROUSEL.get();
             // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar,
             // the carousel and the replies button are also in the bytes of their element,
             // see FeedVideoCardsPatch.getElementText().
@@ -617,7 +624,8 @@ public class CommentsFilter extends Filter {
                 newElement = CommentsElements.removeTopicsFilter(NewElement.parseFrom(bytes));
             } else if ((hideTopics || filterCarousel) && elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
                 newElement = CommentsElements.filterCarousel(NewElement.parseFrom(bytes), hideTopics,
-                        filterCarousel ? commentsCarouselFilterStrings : Collections.emptyList());
+                        filterCarousel ? commentsCarouselFilterStrings : Collections.emptyList(),
+                        filterCarousel ? commentsCarouselNames : null);
             } else if (elementText.contains(VIEW_REPLIES_BUTTON_PATH)) {
                 newElement = CommentsElements.setRepliesCollapse(NewElement.parseFrom(bytes),
                         !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get());

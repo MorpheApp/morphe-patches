@@ -14,6 +14,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -66,24 +68,40 @@ val holdGesturePatch = patch(
                         tag = "app.morphe.extension.youtube.settings.preference.HoldGestureSwitchPreference"
                     ),
                     SwitchPreference("morphe_hold_gesture_haptic_feedback", titleKey = "morphe_haptic_feedback_title", summary = true),
-                    SwitchPreference("morphe_hold_gesture_speed_swipe", summary = true),
-                    ListPreference("morphe_hold_gesture_speed_step", titleKey = "morphe_speed_step_title"),
-                    ListPreference("morphe_hold_gesture_speed_sensitivity"),
-                    TextPreference("morphe_hold_gesture_speed_min", inputType = InputType.NUMBER_DECIMAL),
-                    TextPreference("morphe_hold_gesture_speed_max", inputType = InputType.NUMBER_DECIMAL),
-                    SwitchPreference("morphe_hold_gesture_lock", summary = true),
-                    SwitchPreference("morphe_hold_gesture_lock_badge_always", summary = true),
-                    SwitchPreference("morphe_hold_gesture_unlock_on_video_change", summary = true),
-                    SwitchPreference("morphe_hold_gesture_launcher", summary = true),
-                    ListPreference("morphe_hold_gesture_launcher_slot_count"),
-                    *(1..5).map { slot ->
-                        ListPreference(
-                            key = "morphe_hold_gesture_launcher_slot_$slot",
-                            tag = "app.morphe.extension.youtube.settings.preference.HoldGestureLauncherActionPreference",
-                            entriesKey = "morphe_hold_gesture_launcher_action_entries",
-                            entryValuesKey = "morphe_hold_gesture_launcher_action_entry_values"
+                    PreferenceCategory(
+                        key = "morphe_hold_gesture_speed_category",
+                        titleKey = "morphe_swipe_zone_label_speed",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_hold_gesture_speed_swipe", summary = true),
+                            ListPreference("morphe_hold_gesture_speed_step", titleKey = "morphe_speed_step_title"),
+                            ListPreference("morphe_hold_gesture_speed_sensitivity"),
+                            TextPreference("morphe_hold_gesture_speed_min", inputType = InputType.NUMBER_DECIMAL),
+                            TextPreference("morphe_hold_gesture_speed_max", inputType = InputType.NUMBER_DECIMAL)
                         )
-                    }.toTypedArray(),
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_hold_gesture_lock_category",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_hold_gesture_lock", summary = true),
+                            SwitchPreference("morphe_hold_gesture_lock_badge_always", summary = true),
+                            SwitchPreference("morphe_hold_gesture_unlock_on_video_change", summary = true)
+                        )
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_hold_gesture_launcher_category",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_hold_gesture_launcher", summary = true),
+                            NonInteractivePreference(
+                                "morphe_hold_gesture_launcher_actions",
+                                summaryKey = null,
+                                tag = "app.morphe.extension.youtube.settings.preference.HoldGestureLauncherActionsPreference",
+                                selectable = true
+                            )
+                        )
+                    )
                 )
             )
         )

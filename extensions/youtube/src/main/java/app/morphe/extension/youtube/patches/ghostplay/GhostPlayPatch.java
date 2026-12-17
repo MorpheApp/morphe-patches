@@ -197,6 +197,7 @@ public final class GhostPlayPatch {
     /**
      * Standalone Shorts templates used on older YouTube versions instead of {@link #REEL_PLAYER_OVERLAY_TEMPLATE}.
      */
+    private static final String SHORTS_ACTION_BAR_TEMPLATE = "shorts_action_bar.e";
     private static final String REEL_ACTION_BAR_TEMPLATE = "reel_action_bar.e";
     private static final String REEL_METAPANEL_TEMPLATE = "reel_metapanel.e";
 
@@ -1022,6 +1023,7 @@ public final class GhostPlayPatch {
                 || elementText.contains(COMPACT_CHANNEL_BAR_TEMPLATE)
                 || elementText.contains(QUICK_ACTIONS_TEMPLATE)
                 || elementText.contains(REEL_PLAYER_OVERLAY_TEMPLATE)
+                || elementText.contains(SHORTS_ACTION_BAR_TEMPLATE)
                 || elementText.contains(REEL_ACTION_BAR_TEMPLATE)
                 || elementText.contains(REEL_METAPANEL_TEMPLATE);
     }
@@ -1088,7 +1090,9 @@ public final class GhostPlayPatch {
         }
         // Older app versions have the buttons and the channel of a Short in separate elements.
         if (viewModel.hasReelActionBarViewModel()) {
-            ReelActionBarViewModel actionBar = withStandaloneShortsActionBarCommands(viewModel.getReelActionBarViewModel());
+            ReelActionBarViewModel source = viewModel.getReelActionBarViewModel();
+            String videoId = shortsVideoId(source);
+            ReelActionBarViewModel actionBar = videoId == null ? null : withShortsActionBarCommands(source, videoId);
             return actionBar == null ? null : viewModel.toBuilder().setReelActionBarViewModel(actionBar).build();
         }
         if (viewModel.hasReelMetapanelViewModel()) {
@@ -1274,16 +1278,18 @@ public final class GhostPlayPatch {
      * @return The overlay with the buttons that sign in changed, or null if no button changed.
      */
     @Nullable
-    private static ReelPlayerOverlayViewModel withShortsOverlayCommands(ReelPlayerOverlayViewModel overlay) {
-        // The buttons of a Short sign in without the video, which is only in the key of the overlay.
+    private static ReelPlayerOverlayViewModel withShortsOverlayCommands(ReelPlayerOverlayViewModel overlay)
+            throws InvalidProtocolBufferException {
+        ReelActionBarViewModel sourceActionBar = overlay.getActionBar().getReelActionBarViewModel();
         String key = overlay.getContentVisibilityTriggerConditionIdentifier();
-        if (!key.startsWith(REEL_VIDEO_ID_KEY_PREFIX)) {
+        String videoId = key.startsWith(REEL_VIDEO_ID_KEY_PREFIX)
+                ? key.substring(REEL_VIDEO_ID_KEY_PREFIX.length())
+                : shortsVideoId(sourceActionBar);
+        if (videoId == null) {
             return null;
         }
-        String videoId = key.substring(REEL_VIDEO_ID_KEY_PREFIX.length());
 
-        ReelActionBarViewModel actionBar = withShortsActionBarCommands(
-                overlay.getActionBar().getReelActionBarViewModel(), videoId);
+        ReelActionBarViewModel actionBar = withShortsActionBarCommands(sourceActionBar, videoId);
         ReelMetapanelViewModel metapanel = withShortsMetapanelCommands(
                 overlay.getMetapanel().getReelMetapanelViewModel());
         if (metapanel != null && !claimAnonymousShort(videoId)) {
@@ -1304,12 +1310,13 @@ public final class GhostPlayPatch {
     }
 
     /**
-     * The action bar of older app versions has the video only in the entity key of the like button.
+     * Older layouts and spoofed app versions omit the overlay visibility key, leaving the video ID
+     * only in the entity key of the like button.
      *
-     * @return The action bar with the buttons that sign in changed, or null if no button changed.
+     * @return The video ID decoded from the like button entity key of a Short's action bar, or null.
      */
     @Nullable
-    private static ReelActionBarViewModel withStandaloneShortsActionBarCommands(ReelActionBarViewModel actionBar)
+    private static String shortsVideoId(ReelActionBarViewModel actionBar)
             throws InvalidProtocolBufferException {
         for (VideoActionBarItemContent item : actionBar.getButtonsList()) {
             VideoActionBarItemContent button = item.hasReelActionBarItem()
@@ -1324,7 +1331,9 @@ public final class GhostPlayPatch {
             }
             String videoId = LikeStatusEntityKey.parseFrom(
                     Base64.getUrlDecoder().decode(entityKey.replace("%3D", "="))).getVideoId();
-            return videoId.isEmpty() ? null : withShortsActionBarCommands(actionBar, videoId);
+            if (!videoId.isEmpty()) {
+                return videoId;
+            }
         }
         return null;
     }

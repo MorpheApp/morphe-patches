@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6129
+ * https://github.com/MorpheApp/morphe-patches/pull/6591
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -16,13 +17,20 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.translation.DeepLClient;
 import app.morphe.extension.shared.translation.TextTranslator;
-import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationProvider;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Translation requests for chat messages, used by live chat translation and Niconico comments.
  * Both keep making requests while a chat plays, so the requests are paced and failures back off.
  */
 public final class ChatTranslator {
+
+    public enum TranslationProvider {
+        GOOGLE,
+        /** Needs an API key of the user. Google is used if it fails. */
+        DEEPL,
+    }
+
     /**
      * Minimum time between the requests to DeepL and to the gtx endpoint the shared translator
      * falls back to, which answers 429 above about one request per second. The endpoint of the
@@ -50,14 +58,14 @@ public final class ChatTranslator {
     }
 
     /**
-     * Translates the texts with the provider, and falls back to Google if DeepL fails.
+     * Translates the texts with the provider of the settings, and falls back to Google if DeepL fails.
      * A failure starts a backoff, see {@link #getBackoffRemaining(long)}.
      */
-    public static List<TextTranslator.Translation> translate(List<String> texts, String language,
-                                                             TranslationProvider provider, String deepLApiKey)
+    public static List<TextTranslator.Translation> translate(List<String> texts, String language)
             throws Exception {
         try {
-            List<TextTranslator.Translation> results = request(texts, language, provider, deepLApiKey);
+            List<TextTranslator.Translation> results = request(texts, language,
+                    Settings.TRANSLATE_PROVIDER.get(), Settings.TRANSLATE_DEEPL_API_KEY.get().trim());
             backoffMilliseconds = MIN_BACKOFF_MILLISECONDS;
             return results;
         } catch (InterruptedException ex) {

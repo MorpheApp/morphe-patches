@@ -141,10 +141,12 @@ public abstract class BufferPhraseFilter extends Filter {
     protected abstract boolean isActiveForFeedContext(@Nullable ContextInterface contextInterface);
 
     /**
+     * @param contextInterface Context of the Litho element that is filtered.
      * @return whether the buffer of the path is searched. Paths that are not searched do not change the
      * statistics used to detect excessively broad phrases.
      */
-    protected boolean isSearchedPath(CharSequence path, StringFilterGroup matchedGroup) {
+    protected boolean isSearchedPath(ContextInterface contextInterface, CharSequence path,
+                                     StringFilterGroup matchedGroup) {
         return true;
     }
 
@@ -181,7 +183,7 @@ public abstract class BufferPhraseFilter extends Filter {
             return false;
         }
 
-        if (!isSearchedPath(path, matchedGroup)) {
+        if (!isSearchedPath(contextInterface, path, matchedGroup)) {
             return false;
         }
 

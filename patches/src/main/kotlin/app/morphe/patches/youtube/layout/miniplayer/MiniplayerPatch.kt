@@ -27,6 +27,7 @@ import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
@@ -142,10 +143,6 @@ val miniplayerPatch = patch(
         preferences += SwitchPreference("morphe_miniplayer_docked", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_glass", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_disable_rounded_corners")
-        preferences += SwitchPreference("morphe_miniplayer_disable_drag_and_drop", summary = true)
-        preferences += SwitchPreference("morphe_miniplayer_snap_to_sides", summary = true)
-        preferences += SwitchPreference("morphe_miniplayer_disable_auto_move_on_scroll", summary = true)
-        preferences += SwitchPreference("morphe_miniplayer_disable_horizontal_drag", summary = true)
         if (!is_21_29_or_greater) {
             preferences += SwitchPreference("morphe_miniplayer_hide_overlay_buttons")
         }
@@ -159,8 +156,18 @@ val miniplayerPatch = patch(
                 tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
             )
         }
-        preferences += SwitchPreference("morphe_miniplayer_disable_horizontal_drag_playback", summary = true)
-        preferences += SwitchPreference("morphe_miniplayer_disable_horizontal_reposition", summary = true)
+        preferences += PreferenceCategory(
+            key = "morphe_miniplayer_dragging_category",
+            sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+            preferences = setOf(
+                SwitchPreference("morphe_miniplayer_disable_drag_and_drop", summary = true),
+                SwitchPreference("morphe_miniplayer_snap_to_sides", summary = true),
+                SwitchPreference("morphe_miniplayer_disable_auto_move_on_scroll", summary = true),
+                SwitchPreference("morphe_miniplayer_disable_horizontal_drag", summary = true),
+                SwitchPreference("morphe_miniplayer_disable_horizontal_drag_playback", summary = true),
+                SwitchPreference("morphe_miniplayer_disable_horizontal_reposition", summary = true)
+            )
+        )
 
         PreferenceScreen.PLAYER.addPreferences(
             PreferenceScreenPreference(

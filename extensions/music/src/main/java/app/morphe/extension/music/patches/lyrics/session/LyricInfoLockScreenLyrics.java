@@ -98,11 +98,6 @@ public final class LyricInfoLockScreenLyrics {
     public record TimedLyricTracks(String lyric, @Nullable String translationLyric) {
     }
 
-    /** @return Single line-timed LRC for the filtered lyrics; empty when nothing is singable. */
-    public static String toLineLrc(@Nullable Lyrics lyrics) {
-        return lyrics == null ? "" : toLineLrc(lyrics.lines());
-    }
-
     /** Serializes synced lines as LRC; background, empty and untimed lines are dropped. */
     static String toLineLrc(@Nullable List<LyricsLine> lines) {
         return toLineLrcWithSecondary(lines, new LyricsPresentation.RenderState(

@@ -47,9 +47,11 @@ val shortsAutoplayPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.SHORTS.addPreferences(
+        PreferenceScreen.SHORTS_AUTOPLAY.addPreferences(
             SwitchPreference("morphe_shorts_autoplay", summary = true),
-            SwitchPreference("morphe_shorts_autoplay_background", summary = true),
+            SwitchPreference("morphe_shorts_autoplay_background", summary = true)
+        )
+        PreferenceScreen.SHORTS_MENU.addPreferences(
             SwitchPreference("morphe_shorts_autoplay_flyout_button", summary = true)
         )
 

@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6551
+ * https://github.com/MorpheApp/morphe-patches/pull/6591
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -8,8 +9,8 @@
 package app.morphe.extension.shared.settings.preference;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.graphics.drawable.Drawable;
-import android.preference.Preference;
 import android.util.AttributeSet;
 import android.view.View;
 
@@ -19,6 +20,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.ui.ColorDot;
 
 /**
@@ -53,16 +55,51 @@ public abstract class ColorListPreference extends IconListPreference {
     }
 
     /**
-     * @return The color of the entry. The custom color is the color it is set to.
+     * The value of the entry for the custom color, by default.
      */
-    @ColorInt
-    protected abstract int getEntryColor(String value);
+    public static final String CUSTOM_COLOR = "custom";
 
     /**
-     * @return The key of the color picker of the custom color if the entry is the custom color, or null.
+     * @return The setting of the custom color of the {@link #CUSTOM_COLOR} entry, if the list has one.
      */
     @Nullable
-    protected abstract String getCustomColorKey(String value);
+    protected StringSetting getCustomColorSetting() {
+        return null;
+    }
+
+    /**
+     * @return The color of the entry. The custom color is the color it is set to, and an entry
+     *         that is not a hex color is transparent, an empty dot.
+     */
+    @ColorInt
+    protected int getEntryColor(String value) {
+        StringSetting customColor = getCustomColorSetting();
+        return colorOf(customColor != null && CUSTOM_COLOR.equals(value) ? customColor.get() : value);
+    }
+
+    /**
+     * @return The key of the setting of the custom color if the entry is the custom color, or null.
+     */
+    @Nullable
+    protected String getCustomColorKey(String value) {
+        StringSetting customColor = getCustomColorSetting();
+        return customColor != null && CUSTOM_COLOR.equals(value) ? customColor.key : null;
+    }
+
+    /**
+     * @return The color of a value that is a hex color, or transparent for any other value.
+     */
+    @ColorInt
+    private static int colorOf(String value) {
+        if (!value.startsWith("#")) {
+            return Color.TRANSPARENT;
+        }
+        try {
+            return Color.parseColor(value);
+        } catch (IllegalArgumentException ex) {
+            return Color.TRANSPARENT;
+        }
+    }
 
     /**
      * @return The dot of the entry, which is drawn as large as the view it is in.
@@ -100,7 +137,7 @@ public abstract class ColorListPreference extends IconListPreference {
         final String customColorKey = change ? getCustomColorKey(newValue.toString()) : null;
         if (customColorKey != null) {
             final String previous = getValue();
-            // Once the settings screen enabled the color picker, which it does as the choice is saved.
+            // Once the list dialog is closed.
             Utils.runOnMainThreadDelayed(() -> openCustomColor(customColorKey, previous), 0);
         }
         return change;
@@ -111,17 +148,24 @@ public abstract class ColorListPreference extends IconListPreference {
      */
     private void openCustomColor(String customColorKey, @Nullable String previous) {
         try {
-            AbstractPreferenceFragment fragment = AbstractPreferenceFragment.instance.get();
-            Preference color = findPreferenceInHierarchy(customColorKey);
-            if (fragment == null || !(color instanceof ColorPickerPreference picker)) {
+            if (!(Setting.getSettingFromPath(customColorKey) instanceof StringSetting colorSetting)) {
                 return;
             }
+            // The picker is not on the settings screen, so the dot of this row shows the color it saves.
+            ColorPickerPreference picker = new ColorPickerPreference(getContext(), colorSetting) {
+                @Override
+                public void setText(String colorString) {
+                    super.setText(colorString);
+                    ColorListPreference.this.notifyChanged();
+                }
+            };
+            picker.updateFromSetting();
             Setting<?> setting = Setting.getSettingFromPath(getKey());
             if (previous != null && setting != null) {
                 // The settings screen shows the setting saved again.
                 picker.setOnNextDialogCancelled(() -> setting.saveFromString(previous));
             }
-            AbstractPreferenceFragment.performClick(picker, fragment.getPreferenceScreen());
+            picker.showDialog(null);
         } catch (Exception ex) {
             Logger.printException(() -> "openCustomColor failure", ex);
         }

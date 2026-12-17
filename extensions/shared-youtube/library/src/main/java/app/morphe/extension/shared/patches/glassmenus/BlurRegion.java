@@ -126,7 +126,7 @@ public final class BlurRegion {
      * Android does not report tunneled video playback, but if all the reasons here are fine and the blur is off
      * only while a video plays, that is the cause.
      */
-    static void logBlurEnabled(Context context, boolean enabled) {
+    public static void logBlurEnabled(Context context, boolean enabled) {
         if (!Logger.isDebugEnabled()) return;
         if (lastLoggedBlurEnabled != null && lastLoggedBlurEnabled == enabled) return;
         lastLoggedBlurEnabled = enabled;
