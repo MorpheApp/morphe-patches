@@ -44,9 +44,11 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
@@ -81,6 +83,10 @@ public final class JamUI {
                         "Participant".equals(role) ||
                         JamMirror.active()
         );
+    }
+
+    static boolean connected() {
+        return companion != null;
     }
 
     static void unsupported() {
@@ -480,6 +486,17 @@ public final class JamUI {
                     });
                 }
         );
+    }
+
+    /** Runs a player command of a Binder thread on the main thread, and waits until it is sent. */
+    static void runOnMainThreadAndWait(Callable<Void> command) throws Exception {
+        FutureTask<Void> task = new FutureTask<>(command);
+        Utils.runOnMainThread(task);
+        try {
+            task.get(5, TimeUnit.SECONDS);
+        } finally {
+            task.cancel(false);
+        }
     }
 
     static void edit(Context c, JSONObject request) {

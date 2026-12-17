@@ -14,7 +14,6 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.music.patches.jam.ipc.BridgeProtocol;
 import app.morphe.extension.music.patches.jam.ipc.IJamBridge;
 import app.morphe.extension.music.patches.jam.ipc.Trust;
-import app.morphe.extension.shared.Utils;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -288,18 +287,13 @@ public final class JamBridgeService extends Service {
                     }
                 }
                 case "PLAY_COLLECTION" -> {
-                    snapshot();
                     byte[] command = QueueCommand.playPlaylist(r.getString("playlistId"));
-                    FutureTask<Void> dispatch = new FutureTask<>(() -> {
+                    snapshot(); // Validate the host's local queue before replacing it.
+
+                    JamUI.runOnMainThreadAndWait(() -> {
                         JamPlayback.dispatchLocal(command);
                         return null;
                     });
-                    Utils.runOnMainThread(dispatch);
-                    try {
-                        dispatch.get(5, TimeUnit.SECONDS);
-                    } finally {
-                        dispatch.cancel(false);
-                    }
                     result = new JSONObject().put("ok", true).put("dispatched", true);
                 }
                 case "ADD", "PLAY_NEXT", "PLAY_SONG" -> {
@@ -335,13 +329,16 @@ public final class JamBridgeService extends Service {
                                     video.equals(item.optString("videoId")) &&
                                             inserted.contains(item.getString("id"))
                             ) {
-                                if ("PLAY_SONG".equals(op)) JamClock.playHost(item.getLong("id"));
+                                if ("PLAY_SONG".equals(op)) {
+                                    JamClock.playHost(item.getLong("id"));
+                                    s = snapshot();
+                                }
                                 found = true;
                                 break;
                             }
                         }
                         if (found) {
-                            result = ("PLAY_SONG".equals(op) ? snapshot() : s).put("confirmed", true);
+                            result = s.put("confirmed", true);
                             break;
                         }
                     }

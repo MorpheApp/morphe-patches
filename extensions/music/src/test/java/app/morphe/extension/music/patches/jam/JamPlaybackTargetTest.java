@@ -7,18 +7,25 @@
 
 package app.morphe.extension.music.patches.jam;
 
-import static org.junit.Assert.*;
-import java.util.Base64;
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
+
 import org.junit.Test;
 
+import java.util.Base64;
+
 public class JamPlaybackTargetTest {
-    @Test public void playlistContextOnASongPreservesTheSelectedVideo() {
+    @Test
+    public void playlistContextOnASongPreservesTheSelectedVideo() {
         byte[] endpoint = Base64.getDecoder().decode("6qjduQEZCgthYmNkZWZnaGlqaxIKUExfZXhhbXBsZQ==");
         assertEquals("abcdefghijk", QueueCommand.watchVideo(endpoint));
         assertNull(QueueCommand.watchPlaylist(endpoint));
     }
 
-    @Test public void playlistOnlyWatchAndNativeCollectionHaveTheSameTarget() {
+    @Test
+    public void playlistOnlyWatchAndNativeCollectionHaveTheSameTarget() {
         byte[] watch = Base64.getDecoder().decode("6qjduQEMEgpQTF9leGFtcGxl");
         byte[] collection = Base64.getDecoder().decode("0vTzyAEMCgpQTF9leGFtcGxl");
         assertEquals("PL_example", QueueCommand.watchPlaylist(watch));
@@ -26,8 +33,9 @@ public class JamPlaybackTargetTest {
         assertArrayEquals(collection, QueueCommand.playPlaylist("PL_example"));
     }
 
-    @Test public void invalidPlaylistCannotBeDispatched() {
-        assertNull(QueueCommand.watchPlaylist(new byte[]{(byte) 0xff}));
+    @Test
+    public void invalidPlaylistCannotBeDispatched() {
+        assertThrows(IllegalArgumentException.class, () -> QueueCommand.watchPlaylist(new byte[]{(byte) 0xff}));
         assertThrows(IllegalArgumentException.class, () -> QueueCommand.playPlaylist("PL/invalid"));
     }
 }
