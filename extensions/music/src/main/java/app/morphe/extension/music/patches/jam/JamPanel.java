@@ -36,6 +36,7 @@ final class JamPanel {
         return s == null ? "Idle" : s.optString("role", "Idle");
     }
 
+    /** A listener who joined over the internet and plays the music of the room on this device. */
     static boolean internetGuest(String role) {
         return "Internet listener".equals(role);
     }
@@ -55,8 +56,12 @@ final class JamPanel {
         JSONObject s = view.optJSONObject("session");
         String r = role(view);
         if ("Joining".equals(r)) return str("morphe_music_jam_finding_host");
-        if (internetGuest(r)) return s.optString("membership", s.optString("message"));
         if (JamUI.pending > 0) return str("morphe_music_jam_updating");
+        if (internetGuest(r)) {
+            assert s != null;
+            // Names the joined room. Until it is joined, the message tells the progress.
+            return s.optString("membership", s.optString("message"));
+        }
         if ("Host".equals(r)) {
             assert s != null;
             int n = s.optInt("peers");
@@ -202,16 +207,19 @@ final class JamPanel {
                     () -> JamUI.edit(activity, JamUI.command("END"))
                 );
             } else if (internetGuest(role) || "Participant".equals(role) || "Joining".equals(role)) {
-                TextView help = new TextView(activity);
-                help.setText(
-                    internetGuest(role) ? status(v) : "Participant".equals(role)
-                        ? str("morphe_music_jam_participant_help")
-                        : str("morphe_music_jam_joining_help")
-                );
-                help.setTextColor(ThemeUtils.getAppForegroundColor());
-                help.setTextSize(14);
-                help.setPadding(0, Dim.dp16, 0, Dim.dp12);
-                actions.addView(help);
+                // The help is about nearby hosts and their shared queue.
+                if (!internetGuest(role)) {
+                    TextView help = new TextView(activity);
+                    help.setText(
+                        "Participant".equals(role)
+                            ? str("morphe_music_jam_participant_help")
+                            : str("morphe_music_jam_joining_help")
+                    );
+                    help.setTextColor(ThemeUtils.getAppForegroundColor());
+                    help.setTextSize(14);
+                    help.setPadding(0, Dim.dp16, 0, Dim.dp12);
+                    actions.addView(help);
+                }
                 button(
                         activity,
                     actions,

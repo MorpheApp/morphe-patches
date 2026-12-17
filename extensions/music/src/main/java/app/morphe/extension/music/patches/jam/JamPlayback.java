@@ -13,6 +13,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.res.Resources;
 import android.view.View;
+import androidx.annotation.Nullable;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import java.lang.ref.WeakReference;
@@ -21,6 +22,7 @@ import java.util.Collections;
 import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /** Native command choices and native now-playing adapter refresh. No local audio mirror. */
@@ -125,33 +127,12 @@ public final class JamPlayback {
             Object endpoint,
             Object map,
             byte[] bytes
-    ) {
-        if (!JamUI.enabled()) return false;
+    ) throws JSONException {
         capture(owner);
         String video = QueueCommand.watchVideo(bytes);
-        JSONObject session = JamUI.latest.optJSONObject("session");
-        boolean guestSelection = session != null && "Internet listener".equals(session.optString("role"))
-                && session.optBoolean("sessionPlayback");
-        boolean hostSong = video != null && session != null && "Host".equals(session.optString("role"))
-                && session.optBoolean("sessionHostPlayback");
-        if (guestSelection || hostSong) {
-            String playlist = video == null ? QueueCommand.watchPlaylist(bytes) : null;
-            if (playlist == null && video == null) return false;
-            Utils.runOnMainThread(() -> {
-                Activity activity = JamUI.activity(null);
-                if (activity == null) {
-                    JamUI.unsupported();
-                    return;
-                }
-                try {
-                    JSONObject command = video == null
-                            ? JamUI.command("PLAY_COLLECTION").put("playlistId", playlist)
-                            : JamUI.command("PLAY_SONG").put("videoId", video);
-                    JamUI.edit(activity, command);
-                } catch (Exception error) {
-                    Logger.printException(() -> "Could not send Jam playback selection", error);
-                }
-            });
+        JSONObject roomCommand = roomCommand(video, bytes);
+        if (roomCommand != null) {
+            JamUI.edit(Utils.getContext(), roomCommand);
             return true;
         }
         if (!participant()) return false;
@@ -171,6 +152,29 @@ public final class JamPlayback {
                 )
         );
         return true;
+    }
+
+    /**
+     * @return The command that plays the selection for everyone in an internet Jam,
+     *         or null if the selection plays locally.
+     */
+    @Nullable
+    private static JSONObject roomCommand(@Nullable String video, byte[] bytes) throws JSONException {
+        JSONObject session = JamUI.latest.optJSONObject("session");
+        // The last known room is kept when the companion goes away. Without the companion nothing
+        // can reach the room, and the selection must still play.
+        if (session == null || !JamUI.connected()) return null;
+        String role = session.optString("role");
+        boolean guest = JamPanel.internetGuest(role) && session.optBoolean("sessionPlayback");
+        boolean host = "Host".equals(role) && session.optBoolean("sessionHostPlayback");
+        if (video != null) {
+            return guest || host ? JamUI.command("PLAY_SONG").put("videoId", video) : null;
+        }
+        // A collection the host plays already replaces the shared queue.
+        String playlist = guest ? QueueCommand.watchPlaylist(bytes) : null;
+        return playlist == null
+                ? null
+                : JamUI.command("PLAY_COLLECTION").put("playlistId", playlist);
     }
 
     @SuppressWarnings("unused")

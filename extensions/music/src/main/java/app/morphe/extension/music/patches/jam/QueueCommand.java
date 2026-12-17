@@ -7,9 +7,12 @@
 
 package app.morphe.extension.music.patches.jam;
 
+import androidx.annotation.Nullable;
+
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.music.shared.VideoInformation;
 
@@ -37,22 +40,27 @@ public final class QueueCommand {
      * </pre>
      */
     private static final int QUEUE_EDIT_ENDPOINT_FIELD = 163_162_354;
+    /** NavigationEndpoint.watchPlaylistEndpoint extension field. */
     private static final int WATCH_PLAYLIST_ENDPOINT_FIELD = 52_666_186;
     private static final int VIDEO_ID_FIELD = 1;
+    private static final int WATCH_PLAYLIST_ID_FIELD = 2;
+    private static final int PLAYLIST_ID_FIELD = 1;
     private static final int QUEUE_EDIT_TARGET_FIELD = 1;
     private static final int QUEUE_EDIT_MODE_FIELD = 2;
     private static final int MODE_PLAY_NEXT = 1;
     private static final int MODE_ADD = 2;
+    private static final Pattern PLAYLIST_ID = Pattern.compile("[A-Za-z0-9_-]{1,128}");
 
     private QueueCommand() {}
 
+    @Nullable
     public static String watchVideo(byte[] data) {
         try {
             if (data == null || data.length > 65536) return null;
             byte[] watch = field(data, WATCH_ENDPOINT_FIELD);
             // A selected song can carry radio/playlist context (Home and Speed Dial).
             // Validate that field, but require an explicit video ID below.
-            field(watch, 2);
+            field(watch, WATCH_PLAYLIST_ID_FIELD);
             byte[] video = field(watch, VIDEO_ID_FIELD);
             String id = new String(video, StandardCharsets.US_ASCII);
             return VideoInformation.isVideoId(id) ? id : null;
@@ -61,40 +69,33 @@ public final class QueueCommand {
         }
     }
 
-    /** Album and playlist Play buttons carry a collection target. An individual song can
-     * also carry playlist context; its explicit video ID always takes precedence. */
-    public static String watchPlaylist(byte[] data) {
+    /**
+     * @return The playlist of an album or playlist Play button. Null if the command selects a song,
+     *         even if the song carries its playlist as context.
+     * @throws IllegalArgumentException if the command is malformed.
+     */
+    @Nullable
+    static String watchPlaylist(@Nullable byte[] data) {
         if (data == null || data.length > 65536) return null;
-        try {
-            byte[] watch = field(data, WATCH_ENDPOINT_FIELD);
-            byte[] playlist;
-            if (watch != null) {
-                if (field(watch, VIDEO_ID_FIELD) != null) return null;
-                playlist = field(watch, 2);
-            } else {
-                byte[] endpoint = field(data, WATCH_PLAYLIST_ENDPOINT_FIELD);
-                if (endpoint == null) return null;
-                playlist = field(endpoint, 1);
-            }
-            if (playlist == null) return null;
-            String id = new String(playlist, StandardCharsets.US_ASCII);
-            return validPlaylist(id) ? id : null;
-        } catch (RuntimeException malformed) {
-            return null;
+        byte[] watch = field(data, WATCH_ENDPOINT_FIELD);
+        byte[] playlist;
+        if (watch != null) {
+            if (field(watch, VIDEO_ID_FIELD) != null) return null;
+            playlist = field(watch, WATCH_PLAYLIST_ID_FIELD);
+        } else {
+            byte[] collection = field(data, WATCH_PLAYLIST_ENDPOINT_FIELD);
+            playlist = collection == null ? null : field(collection, PLAYLIST_ID_FIELD);
         }
-    }
-
-    private static boolean validPlaylist(String id) {
-        return id != null && id.matches("[A-Za-z0-9_-]{1,128}");
+        if (playlist == null) return null;
+        String id = new String(playlist, StandardCharsets.US_ASCII);
+        return PLAYLIST_ID.matcher(id).matches() ? id : null;
     }
 
     static byte[] playPlaylist(String id) {
-        if (!validPlaylist(id)) throw new IllegalArgumentException("Invalid playlist ID");
-        ByteArrayOutputStream body = new ByteArrayOutputStream();
-        ByteArrayOutputStream endpoint = new ByteArrayOutputStream();
-        bytes(body, 1, id.getBytes(StandardCharsets.US_ASCII));
-        bytes(endpoint, WATCH_PLAYLIST_ENDPOINT_FIELD, body.toByteArray());
-        return endpoint.toByteArray();
+        if (!PLAYLIST_ID.matcher(id).matches()) throw new IllegalArgumentException(
+            "Invalid playlist ID"
+        );
+        return endpoint(WATCH_PLAYLIST_ENDPOINT_FIELD, PLAYLIST_ID_FIELD, id);
     }
 
     public static boolean isPlayback(byte[] data) {
@@ -113,10 +114,14 @@ public final class QueueCommand {
         if (
             !VideoInformation.isVideoId(video)
         ) throw new IllegalArgumentException("Invalid video ID");
+        return endpoint(WATCH_ENDPOINT_FIELD, VIDEO_ID_FIELD, video);
+    }
+
+    private static byte[] endpoint(int endpointField, int idField, String id) {
         ByteArrayOutputStream body = new ByteArrayOutputStream(),
             endpoint = new ByteArrayOutputStream();
-        bytes(body, VIDEO_ID_FIELD, video.getBytes(StandardCharsets.US_ASCII));
-        bytes(endpoint, WATCH_ENDPOINT_FIELD, body.toByteArray());
+        bytes(body, idField, id.getBytes(StandardCharsets.US_ASCII));
+        bytes(endpoint, endpointField, body.toByteArray());
         return endpoint.toByteArray();
     }
 
