@@ -130,7 +130,15 @@ private val hideSubscriptionsAppShortcutOption = booleanOption(
 
 private val navigationBarResourcePatch = patch {
     execute {
-        copyResources("navigationbar", ResourceGroup("drawable", "morphe_watch_later_selected.xml"))
+        copyResources(
+            "navigationbar",
+            ResourceGroup(
+                "drawable",
+                "morphe_watch_later_selected.xml",
+                "morphe_outline_video_library_24.xml",
+                "morphe_fill_video_library_24.xml"
+            )
+        )
 
         val hideSearchAppShortcut by hideSearchAppShortcutOption
         val hideSubscriptionsAppShortcut by hideSubscriptionsAppShortcutOption

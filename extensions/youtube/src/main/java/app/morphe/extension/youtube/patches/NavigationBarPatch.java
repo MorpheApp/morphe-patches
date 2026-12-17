@@ -15,16 +15,17 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -32,7 +33,6 @@ import android.support.v7.widget.RecyclerView;
 import android.util.SparseArray;
 import android.view.MenuItem;
 import android.view.MotionEvent;
-import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
@@ -67,6 +67,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Accessibility;
@@ -235,31 +236,21 @@ public final class NavigationBarPatch {
         return false;
     }
 
-    private static final boolean HIDE_ACCOUNT_PICTURE = Settings.HIDE_ACCOUNT_PICTURE.get();
+    private static final boolean ACCOUNT_PICTURE_AS_LIBRARY = Settings.HIDE_ACCOUNT_PICTURE_AS_LIBRARY.get();
+
+    private static final boolean HIDE_ACCOUNT_PICTURE = ACCOUNT_PICTURE_AS_LIBRARY
+            || Settings.HIDE_ACCOUNT_PICTURE.get();
+
+    private static final int accountPictureId = HIDE_ACCOUNT_PICTURE
+            ? ResourceUtils.getIdIdentifier("pivot_bar_thumbnail")
+            : 0;
 
     /**
-     * Whether the tab that had the account picture is shown as a library rather than as a person.
+     * Layout that holds the account picture and everything drawn around it, or the icon of other tabs.
      */
-    private static final boolean ACCOUNT_PICTURE_AS_LIBRARY =
-            Settings.HIDE_ACCOUNT_PICTURE_AS_LIBRARY.get();
-
-    /**
-     * How wide the navigation icons are. The account picture is drawn smaller than the icons
-     * beside it, with room left around it for the ring that marks the tab as selected, so a
-     * replacement icon left at that size is a smaller icon than every other one in the row.
-     */
-    private static final int NAVIGATION_ICON_SIZE_DP = 24;
-
-    /**
-     * Icon YouTube itself shows in place of an account picture, or the video library icon when
-     * that is what the viewer would rather the tab were.
-     */
-    @Nullable
-    private static Drawable accountCircleOutlineDrawable;
-
-    /** Filled variant used while the tab is selected. */
-    @Nullable
-    private static Drawable accountCircleFilledDrawable;
+    private static final int accountPictureLayoutId = HIDE_ACCOUNT_PICTURE
+            ? ResourceUtils.getIdIdentifier("thumbnail_layout")
+            : 0;
 
     /**
      * Injection point.
@@ -274,10 +265,7 @@ public final class NavigationBarPatch {
     public static void navigationTabCreated(NavigationBar.NavigationButton button, View tabView) {
         YouTubeGlassNavigationBar.navigationTabCreated(button, tabView);
 
-        // Showing the tab as a library means taking the photograph off it, so it does not also
-        // need the switch that only takes the photograph off.
-        if ((HIDE_ACCOUNT_PICTURE || ACCOUNT_PICTURE_AS_LIBRARY)
-                && button == NavigationBar.NavigationButton.LIBRARY) {
+        if (HIDE_ACCOUNT_PICTURE && button == NavigationBar.NavigationButton.LIBRARY) {
             hideAccountPicture(tabView);
         }
 
@@ -333,172 +321,94 @@ public final class NavigationBarPatch {
     }
 
     /**
-     * Replaces the account picture of the 'You' tab with the generic account icon.
+     * Replaces the account picture of the 'You' tab with an icon.
      */
     private static void hideAccountPicture(View tabView) {
         try {
-            ImageView thumbnail = tabView.findViewById(ResourceUtils.getIdIdentifier("pivot_bar_thumbnail"));
-            if (thumbnail == null) {
-                Logger.printException(() -> "Could not find pivot bar thumbnail");
-                return;
-            }
-            View accountBorder = tabView.findViewById(
-                    ResourceUtils.getIdIdentifier("you_tab_border"));
+            // The tab has a regular icon if the user is logged out or is using incognito mode.
+            if (tabView.findViewById(accountPictureId) == null) return;
 
-            if (accountCircleOutlineDrawable == null || accountCircleFilledDrawable == null) {
-                // Both come from the same family, so the tab draws the outlined icon and the
-                // filled one of the same icon rather than two that were drawn to different rules.
-                // The theme-tinted vectors are the ones that follow the navigation bar colour;
-                // the plain account circle asset is a black PNG that vanishes in dark mode.
-                // The library pair is Material's own video library icon, added by the patch:
-                // YouTube's nearest equivalent is a stack of play squares that reads as a
-                // playlist rather than as a library.
-                accountCircleOutlineDrawable = ResourceUtils.getDrawable(ACCOUNT_PICTURE_AS_LIBRARY
-                        ? "morphe_outline_video_library_24"
-                        : "yt_outline_experimental_person_circle_vd_theme_24");
-                accountCircleFilledDrawable = ResourceUtils.getDrawable(ACCOUNT_PICTURE_AS_LIBRARY
-                        ? "morphe_fill_video_library_24"
-                        : "yt_fill_experimental_person_circle_vd_theme_24");
-                if (accountCircleOutlineDrawable == null || accountCircleFilledDrawable == null) {
-                    Logger.printException(() -> "Could not find the tab icon drawable");
-                    return;
-                }
+            ViewGroup pictureLayout = tabView.findViewById(accountPictureLayoutId);
 
-                // YouTube's person icons are tinted with the theme's control colour, a grey that
-                // is dimmer than every other icon in the row, which are drawn in the primary text
-                // colour as the library icons are. The tint is set on the icons themselves: the
-                // tab's image view wraps what it is given in a circle, and a tint set on the view
-                // reaches only that wrapper.
-                ColorStateList iconTint = getPrimaryTextColor(thumbnail.getContext());
-                if (iconTint != null) {
-                    accountCircleOutlineDrawable = accountCircleOutlineDrawable.mutate();
-                    accountCircleOutlineDrawable.setTintList(iconTint);
-                    accountCircleFilledDrawable = accountCircleFilledDrawable.mutate();
-                    accountCircleFilledDrawable.setTintList(iconTint);
-                }
+            // The app loads the picture later, and changes the visibility and the position of these
+            // views when the tab is selected or the account changes. It never changes their alpha.
+            for (int i = 0, count = pictureLayout.getChildCount(); i < count; i++) {
+                pictureLayout.getChildAt(i).setAlpha(0);
             }
 
-            // The app's own word for a library, so the tab is renamed in the language the app is
-            // being read in rather than in English.
-            final int libraryStringId = ACCOUNT_PICTURE_AS_LIBRARY
-                    ? ResourceUtils.getStringIdentifier("library")
-                    : 0;
-            String libraryLabel = libraryStringId == 0
-                    ? null
-                    : Utils.getContext().getString(libraryStringId);
+            TextView label = tabView.findViewById(YouTubeGlassNavigationBar.BUTTON_LABEL);
+            if (ACCOUNT_PICTURE_AS_LIBRARY && label != null) {
+                label.setText(ResourceUtils.getString("library"));
+            }
 
-            // Looked for as the tab is drawn rather than now, because the label is not always
-            // there yet when the tab is made, and the app replaces it along with the picture.
-            TextView[] label = new TextView[1];
-
-            // The account picture is loaded asynchronously and is reapplied by YouTube whenever it
-            // changes (such as when switching accounts), so the icon is restored before each draw.
-            // Setting the same drawable instance is a no-op, and this does not cause a redraw loop.
-            thumbnail.getViewTreeObserver().addOnPreDrawListener(() -> {
-                final boolean selected = NavigationBar.NavigationButton.getSelectedNavigationButton()
-                        == NavigationBar.NavigationButton.LIBRARY;
-                Drawable replacement = selected
-                        ? accountCircleFilledDrawable
-                        : accountCircleOutlineDrawable;
-
-                // YouTube dims profile pictures and draws a selection ring around them. Both
-                // treatments belong to a photograph, not to a navigation icon: the other icons
-                // use their outlined/filled variants directly and remain fully opaque.
-                thumbnail.setBackground(null);
-                thumbnail.setForeground(null);
-                thumbnail.setAlpha(1.0f);
-                thumbnail.setImageAlpha(255);
-                replacement.setAlpha(255);
-                // A photograph is dimmed and shrunk to sit inside the selection ring, and both
-                // are done by tinting and scaling the view rather than the picture in it. An icon
-                // is neither dimmed nor shrunk anywhere else in the row.
-                thumbnail.clearColorFilter();
-                thumbnail.setImageTintList(null);
-                thumbnail.setScaleX(1.0f);
-                thumbnail.setScaleY(1.0f);
-                if (thumbnail.getPaddingLeft() != 0 || thumbnail.getPaddingTop() != 0
-                        || thumbnail.getPaddingRight() != 0
-                        || thumbnail.getPaddingBottom() != 0) {
-                    thumbnail.setPadding(0, 0, 0, 0);
-                }
-                matchIconSize(thumbnail);
-                if (libraryLabel != null && !libraryLabel.isEmpty()) {
-                    if (label[0] == null) {
-                        label[0] = findLabel(tabView);
-                    }
-                    if (label[0] != null
-                            && !TextUtils.equals(libraryLabel, label[0].getText())) {
-                        label[0].setText(libraryLabel);
-                    }
-                }
-                if (accountBorder != null) {
-                    // This is a separate sibling layered over the profile photograph. YouTube
-                    // makes it visible only while You is selected, which is the second circle
-                    // around the replacement navigation icon.
-                    accountBorder.setVisibility(View.INVISIBLE);
-                    accountBorder.setAlpha(0.0f);
-                }
-                if (thumbnail.getDrawable() != replacement) {
-                    thumbnail.setImageDrawable(replacement);
-                }
-                return true;
-            });
+            pictureLayout.addView(new AccountTabIcon(tabView.getContext(), label),
+                    new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         } catch (Exception ex) {
             Logger.printException(() -> "hideAccountPicture failure", ex);
         }
     }
 
     /**
-     * @return The colour text is normally drawn in, as one colour for every state: the tab is
-     *         selected while the filled icon shows, and a state list may dim selected text.
+     * Icon shown instead of the account picture. It is filled while the tab is selected, and has the
+     * color of the label, which the app changes with the theme and for the dark bar of the Shorts player.
      */
-    @Nullable
-    private static ColorStateList getPrimaryTextColor(Context context) {
-        TypedArray attributes = context.obtainStyledAttributes(
-                new int[]{android.R.attr.textColorPrimary});
-        try {
-            ColorStateList colors = attributes.getColorStateList(0);
-            return colors == null ? null : ColorStateList.valueOf(colors.getDefaultColor());
-        } finally {
-            attributes.recycle();
-        }
-    }
+    @SuppressLint({"AppCompatCustomView", "ViewConstructor"})
+    private static final class AccountTabIcon extends ImageView implements ViewTreeObserver.OnPreDrawListener {
+        @Nullable
+        private final TextView label;
 
-    /**
-     * Gives the view holding the icon the width and height the other navigation icons have, since
-     * it was laid out to hold a picture rather than an icon.
-     */
-    private static void matchIconSize(ImageView thumbnail) {
-        final int size = Math.round(NAVIGATION_ICON_SIZE_DP
-                * thumbnail.getResources().getDisplayMetrics().density);
+        AccountTabIcon(Context context, @Nullable TextView label) {
+            super(context);
+            this.label = label;
 
-        ViewGroup.LayoutParams parameters = thumbnail.getLayoutParams();
-        if (parameters == null || (parameters.width == size && parameters.height == size)) {
-            return;
-        }
-
-        parameters.width = size;
-        parameters.height = size;
-        thumbnail.setLayoutParams(parameters);
-    }
-
-    /**
-     * @return The label under a navigation tab, or null when the labels are turned off.
-     */
-    @Nullable
-    private static TextView findLabel(View tabView) {
-        if (!(tabView instanceof ViewGroup)) {
-            return tabView instanceof TextView ? (TextView) tabView : null;
-        }
-
-        ViewGroup group = (ViewGroup) tabView;
-        for (int i = 0, children = group.getChildCount(); i < children; i++) {
-            TextView label = findLabel(group.getChildAt(i));
-            if (label != null) {
-                return label;
+            final int outlineId;
+            final int filledId;
+            if (ACCOUNT_PICTURE_AS_LIBRARY) {
+                outlineId = ResourceUtils.getDrawableIdentifier("morphe_outline_video_library_24");
+                filledId = ResourceUtils.getDrawableIdentifier("morphe_fill_video_library_24");
+            } else {
+                final int experimentalFilledId = ResourceUtils.getDrawableIdentifier(
+                        "yt_fill_experimental_person_circle_vd_theme_24");
+                // 20.26 has only the outlined icon of the newer pair.
+                final boolean useExperimental = experimentalFilledId != 0;
+                outlineId = ResourceUtils.getDrawableIdentifier(useExperimental
+                        ? "yt_outline_experimental_person_circle_vd_theme_24"
+                        : "yt_outline_person_circle_black_24");
+                filledId = useExperimental
+                        ? experimentalFilledId
+                        : ResourceUtils.getDrawableIdentifier("yt_fill_person_circle_black_24");
             }
+
+            // The app sets the selected state on the tab, which passes it on to its children.
+            StateListDrawable icon = new StateListDrawable();
+            icon.addState(new int[]{android.R.attr.state_selected}, context.getDrawable(filledId));
+            icon.addState(new int[0], context.getDrawable(outlineId));
+            setImageDrawable(icon);
+            setScaleType(ScaleType.CENTER);
+            setImageTintList(label == null
+                    ? ColorStateList.valueOf(ThemeUtils.getAppForegroundColor())
+                    : label.getTextColors());
         }
-        return null;
+
+        @Override
+        protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            if (label != null) getViewTreeObserver().addOnPreDrawListener(this);
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            getViewTreeObserver().removeOnPreDrawListener(this);
+            super.onDetachedFromWindow();
+        }
+
+        @Override
+        public boolean onPreDraw() {
+            if (label != null && getImageTintList() != label.getTextColors()) {
+                setImageTintList(label.getTextColors());
+            }
+            return true;
+        }
     }
 
     /**
