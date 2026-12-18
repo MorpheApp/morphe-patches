@@ -169,8 +169,6 @@ final class AnimatedArtworkView extends TextureView
     private ViewGroup playerPage;
     @Nullable
     private View miniplayer;
-    @Nullable
-    private ArtworkOverlayCleaner overlayCleaner;
 
     // Full-screen player only.
     /**
@@ -357,7 +355,7 @@ final class AnimatedArtworkView extends TextureView
 
     void remove() {
         resetFullscreenState();
-        restoreOverlay();
+        ArtworkOverlayCleaner.restore(this);
         playbackErrorListener = null;
         if (getParent() instanceof ViewGroup parent) {
             parent.removeView(this);
@@ -429,7 +427,7 @@ final class AnimatedArtworkView extends TextureView
     @Override
     protected void onDetachedFromWindow() {
         resetFullscreenState();
-        restoreOverlay();
+        ArtworkOverlayCleaner.restore(this);
         getViewTreeObserver().removeOnPreDrawListener(this);
         super.onDetachedFromWindow();
     }
@@ -479,14 +477,11 @@ final class AnimatedArtworkView extends TextureView
                 setParentClipping(!shown);
                 // Keep the player artwork until the first frame, then show only the video.
                 setThumbnailImageAlpha(shown && rendering ? IMAGE_ALPHA_TRANSPARENT : IMAGE_ALPHA_OPAQUE);
-                if (shown && rendering && playerPage != null) {
-                    if (overlayCleaner == null) {
-                        overlayCleaner = new ArtworkOverlayCleaner(thumbnail);
-                    }
-                    // Hide the dimming of the double tap to seek overlay at the artwork bounds.
-                    overlayCleaner.clearViewsAbove(playerPage);
+                if (shown && rendering) {
+                    // The double tap to seek overlay dims the video where the artwork was.
+                    ArtworkOverlayCleaner.clearViewsAbove(this, thumbnail, playerPage);
                 } else {
-                    restoreOverlay();
+                    ArtworkOverlayCleaner.restore(this);
                 }
                 if (fullscreenOverlay != null) {
                     if (!shown || !rendering) {
@@ -846,12 +841,6 @@ final class AnimatedArtworkView extends TextureView
             ParentClipping.restore(this);
         } else if (playerPage != null) {
             ParentClipping.disable(this, this, playerPage);
-        }
-    }
-
-    private void restoreOverlay() {
-        if (overlayCleaner != null) {
-            overlayCleaner.restore();
         }
     }
 

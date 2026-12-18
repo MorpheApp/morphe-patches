@@ -144,15 +144,8 @@ public final class AppleMusicPlayerPatch {
                 ResourceUtils.getIdentifier(ResourceType.ID, "swipeable_mini_player_thumbnail_container");
         private static final int PLAYER_VIEW_PAGER_ID =
                 ResourceUtils.getIdentifier(ResourceType.ID, "player_view_pager");
-        private static final String PATCH_VIEW_PREFIX = "app.morphe.";
-
-        /**
-         * How much the bounds of a view may differ from the artwork to count as the same.
-         */
-        private static final float BOUNDS_TOLERANCE = 0.15f;
 
         private final ImageView thumbnail;
-        private final ArtworkOverlayCleaner overlayCleaner;
 
         // Reused for each frame.
         private final int[] pageLocation = new int[2];
@@ -192,7 +185,6 @@ public final class AppleMusicPlayerPatch {
 
         Controller(ImageView thumbnail) {
             this.thumbnail = thumbnail;
-            overlayCleaner = new ArtworkOverlayCleaner(thumbnail);
         }
 
         @Override
@@ -284,8 +276,8 @@ public final class AppleMusicPlayerPatch {
 
             // The artwork is drawn outside the bounds of its parents.
             ParentClipping.disable(this, thumbnail, null);
-            overlayCleaner.hideViewsBehind(playerPage, view);
-            overlayCleaner.clearViewsAbove(playerPage);
+            ArtworkOverlayCleaner.hideViewsBehind(this, thumbnail, playerPage, view);
+            ArtworkOverlayCleaner.clearViewsAbove(this, thumbnail, playerPage);
             if (thumbnail.getImageAlpha() != 0) thumbnail.setImageAlpha(0);
             if (replacedArtwork.get() != thumbnail) replacedArtwork = new WeakReference<>(thumbnail);
             active = true;
@@ -375,8 +367,8 @@ public final class AppleMusicPlayerPatch {
             swipingArtwork = new WeakReference<>(thumbnail);
             ParentClipping.disable(view, pager, null);
             // The black box behind the artwork must not show while swiping.
-            overlayCleaner.hideViewsBehind(playerPage, view);
-            overlayCleaner.clearViewsAbove(playerPage);
+            ArtworkOverlayCleaner.hideViewsBehind(this, thumbnail, playerPage, view);
+            ArtworkOverlayCleaner.clearViewsAbove(this, thumbnail, playerPage);
 
             hidePagerImages(playerPage);
             if (thumbnail.getImageAlpha() != 0) thumbnail.setImageAlpha(0);
@@ -461,14 +453,14 @@ public final class AppleMusicPlayerPatch {
             final int height = thumbnail.getHeight();
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View child = group.getChildAt(i);
-                if (isPatchView(child) || isMiniplayerView(child)) continue;
+                if (ArtworkOverlayCleaner.isPatchView(child) || isMiniplayerView(child)) continue;
 
                 if (child instanceof ViewGroup childGroup) {
                     hidePagerImages(childGroup);
                 } else if (child instanceof ImageView image && image.getImageAlpha() != 0
                         // A page can still be hidden, so its position is not checked.
-                        && Math.abs(image.getWidth() - width) <= width * BOUNDS_TOLERANCE
-                        && Math.abs(image.getHeight() - height) <= height * BOUNDS_TOLERANCE) {
+                        && Math.abs(image.getWidth() - width) <= width * ArtworkOverlayCleaner.BOUNDS_TOLERANCE
+                        && Math.abs(image.getHeight() - height) <= height * ArtworkOverlayCleaner.BOUNDS_TOLERANCE) {
                     image.setImageAlpha(0);
                     hiddenPagerImages.add(image);
                 }
@@ -541,13 +533,6 @@ public final class AppleMusicPlayerPatch {
         }
 
         /**
-         * @return If the view was added by a patch, such as the artwork itself.
-         */
-        private static boolean isPatchView(View view) {
-            return view.getClass().getName().startsWith(PATCH_VIEW_PREFIX);
-        }
-
-        /**
          * Plays the animated album artwork of Apple Music in place of the still artwork.
          * The still artwork shows until the first video frame.
          */
@@ -610,7 +595,7 @@ public final class AppleMusicPlayerPatch {
             clearReplacedArtwork();
 
             removeVideo();
-            overlayCleaner.restore();
+            ArtworkOverlayCleaner.restore(this);
             restorePagerImages();
             thumbnail.setImageAlpha(0);
             ArtworkView view = artworkView;
@@ -644,7 +629,7 @@ public final class AppleMusicPlayerPatch {
             restorePagerImages();
             if (!active) {
                 // Left hidden by the end of a swipe.
-                overlayCleaner.restore();
+                ArtworkOverlayCleaner.restore(this);
                 if (replacedArtwork.get() == thumbnail) {
                     clearReplacedArtwork();
                     thumbnail.setImageAlpha(OPAQUE);
@@ -660,7 +645,7 @@ public final class AppleMusicPlayerPatch {
                 artworkView.setVisibility(View.INVISIBLE);
             }
             ParentClipping.restore(this);
-            overlayCleaner.restore();
+            ArtworkOverlayCleaner.restore(this);
             thumbnail.setImageAlpha(OPAQUE);
         }
 
