@@ -120,7 +120,7 @@ public final class AppleMusicPlayerPatch {
         /**
          * How far the faded edge reaches below the original artwork.
          */
-        private static final float OVERLAP_RATIO = 0.05f;
+        private static final float OVERLAP_RATIO = 0.20f;
         /**
          * How long the swiped artwork stays while the player artwork comes back.
          */
@@ -142,6 +142,8 @@ public final class AppleMusicPlayerPatch {
          * A page with at least this much alpha is seen by the user.
          */
         private static final float MOSTLY_OPAQUE_ALPHA = 0.5f;
+        private static final int MINIPLAYER_THUMBNAILS_ID =
+                ResourceUtils.getIdentifier(ResourceType.ID, "swipeable_mini_player_thumbnail_container");
         private static final int PLAYER_VIEW_PAGER_ID =
                 ResourceUtils.getIdentifier(ResourceType.ID, "player_view_pager");
         /**
@@ -466,7 +468,7 @@ public final class AppleMusicPlayerPatch {
             final int height = thumbnail.getHeight();
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View child = group.getChildAt(i);
-                if (isPatchView(child)) continue;
+                if (isPatchView(child) || isMiniplayerView(child)) continue;
 
                 if (child instanceof ViewGroup childGroup) {
                     hidePagerImages(childGroup);
@@ -478,6 +480,14 @@ public final class AppleMusicPlayerPatch {
                     hiddenPagerImages.add(image);
                 }
             }
+        }
+
+        /**
+         * The glass miniplayer scales the player artwork down to the miniplayer, but the views
+         * still report their large size, so they must not be taken for the artwork.
+         */
+        private boolean isMiniplayerView(View view) {
+            return view == miniplayer || view.getId() == MINIPLAYER_THUMBNAILS_ID;
         }
 
         private void restorePagerImages() {
@@ -923,7 +933,19 @@ public final class AppleMusicPlayerPatch {
         }
 
         private void drawPage(Canvas canvas, Bitmap bitmap, float offset) {
-            source.set(0, 0, bitmap.getWidth(), bitmap.getHeight());
+            // Center crop to fill the view, so the artwork is not stretched when the view is taller
+            // than wide, the same way the animated artwork is scaled.
+            final float viewAspect = (float) artworkWidth / artworkHeight;
+            final float bitmapAspect = (float) bitmap.getWidth() / bitmap.getHeight();
+            if (bitmapAspect > viewAspect) {
+                final float cropWidth = bitmap.getHeight() * viewAspect;
+                final int inset = Math.max(0, Math.round((bitmap.getWidth() - cropWidth) / 2));
+                source.set(inset, 0, bitmap.getWidth() - inset, bitmap.getHeight());
+            } else {
+                final float cropHeight = bitmap.getWidth() / viewAspect;
+                final int inset = Math.max(0, Math.round((bitmap.getHeight() - cropHeight) / 2));
+                source.set(0, inset, bitmap.getWidth(), bitmap.getHeight() - inset);
+            }
             pageBounds.set(offset, 0, offset + artworkWidth, artworkHeight);
             canvas.drawBitmap(bitmap, source, pageBounds, bitmapPaint);
         }

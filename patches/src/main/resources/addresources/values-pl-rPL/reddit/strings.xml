@@ -265,6 +265,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Zwęża zakładki strony głównej w stronę środka</string>
   <string name="morphe_glass_navigation_bar_width_title">Szerokość</string>
   <string name="morphe_glass_navigation_bar_width_summary">Szerokość paska nawigacji i jego przycisków na telefonach</string>
+  <string name="morphe_navigation_bar_preview">Podgląd paska nawigacji</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Zawsze pokazuj Ukryj</string>
   <string name="morphe_always_show_hide_summary">Wyświetla opcję Ukryj w menu postów w kanale, również, gdy Reddit pokazuje opcje rekomendacji, takie jak \"Pokaż mniej takich postów\"</string>
@@ -590,23 +591,46 @@ Second \"item\" text"</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Ukryj sekcję \"Filmy dla Ciebie\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
-  <string name="morphe_hide_viewed_posts_title">Ukryj przejrzane posty</string>
-  <string name="morphe_hide_viewed_posts_summary">Posty, które przejrzałeś, gdy ta opcja była włączona, zostaną pominięte przy następnym ładowaniu feedu Głównego, Obserwowanych lub Popularnych. Strony bez nowych postów zachowują jeden post, aby feed mógł nadal być ładowany. Lista przejrzanych postów pozostaje na Twoim urządzeniu, a wybranie opcji Wył. czyści ją</string>
-  <string name="morphe_hide_viewed_posts_entry_off">Wyłączono</string>
-  <string name="morphe_hide_viewed_posts_entry_opened">Posty, które otworzyłem</string>
-  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Posty, które otworzyłem lub widziałem w kanale</string>
-  <string name="morphe_viewed_posts_title">Przejrzane posty</string>
-  <string name="morphe_viewed_posts_summary">Szukaj i ponownie otwieraj posty zapisane przez funkcję Ukryj przejrzane posty</string>
-  <string name="morphe_viewed_posts_empty">Nie ma jeszcze żadnych przejrzanych postów. Włącz \"Ukryj przejrzane posty\" i poprzeglądaj kanał</string>
+  <string name="morphe_hide_viewed_posts_title">Ukryj obejrzane posty</string>
+  <string name="morphe_hide_viewed_posts_summary">Posty obejrzane przy włączonej opcji są pomijane przy kolejnym wczytaniu kanałów Główna, Obserwujesz lub Popularne. Strony bez nowych postów zachowują jeden post, aby kanał nadal się wczytywał. Lista obejrzanych postów pozostaje na Twoim urządzeniu, a wybranie opcji \"Wyłączone\" ją czyści</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Wyłączone</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Otwarte posty</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Posty otwarte lub widziane w kanale</string>
+  <string name="morphe_viewed_posts_title">Obejrzane posty</string>
+  <string name="morphe_viewed_posts_summary">Wyszukuj i ponownie otwieraj posty zapisane przez opcję \"Ukryj obejrzane posty\"</string>
+  <string name="morphe_viewed_posts_empty">Brak obejrzanych postów. Włącz opcję \"Ukryj obejrzane posty\" i przeglądaj kanał</string>
   <string name="morphe_viewed_posts_search_hint">Szukaj tytułu lub społeczności</string>
   <string name="morphe_viewed_posts_no_match">Nie znaleziono postów</string>
   <string name="morphe_viewed_posts_filter_all">Wszystkie</string>
   <string name="morphe_viewed_posts_filter_opened">Otwarte</string>
-  <string name="morphe_viewed_posts_filter_seen">Przejrzane</string>
-  <string name="morphe_viewed_posts_just_now">Teraz</string>
+  <string name="morphe_viewed_posts_filter_seen">Widziane</string>
+  <string name="morphe_viewed_posts_just_now">Przed chwilą</string>
   <string name="morphe_viewed_posts_remove">Usuń</string>
   <string name="morphe_viewed_posts_clear">Wyczyść wszystko</string>
   <string name="morphe_viewed_posts_clear_confirm">Usunąć wszystkie posty z tej listy? Mogą one ponownie pojawić się w Twoich kanałach</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Przesuwanie postów</string>
+  <string name="morphe_swipe_posts_summary">Przesuń post w feedzie w lewo lub w prawo, aby wykonać akcję. Wymaga włączonej opcji Wyłącz przesuwanie feedu głównego lub wyłączonych Zakładek feedu głównego. Przesunięte posty są traktowane jako wyświetlone dla opcji Ukryj wyświetlone posty</string>
+  <string name="morphe_swipe_posts_right_title">Przesuń w prawo</string>
+  <string name="morphe_swipe_posts_right_summary">Co dzieje się po przesunięciu posta w prawo</string>
+  <string name="morphe_swipe_posts_left_title">Przesuń w lewo</string>
+  <string name="morphe_swipe_posts_left_summary">Co się dzieje, gdy przesuniesz post w lewo</string>
+  <string name="morphe_swipe_posts_action_entry_none">Nic</string>
+  <string name="morphe_swipe_posts_action_entry_save">Zapisz lub usuń z zapisanych</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Ukryj</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Oznacz jako obejrzane</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Obserwuj post</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Pokazuj mniej podobnych postów</string>
+  <string name="morphe_swipe_posts_action_entry_report">Zgłoś</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Otwórz menu ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Zapisz</string>
+  <string name="morphe_swipe_posts_label_hide">Ukryj</string>
+  <string name="morphe_swipe_posts_label_viewed">Obejrzane</string>
+  <string name="morphe_swipe_posts_label_follow">Obserwuj</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Pokaż mniej</string>
+  <string name="morphe_swipe_posts_label_report">Zgłoś</string>
+  <string name="morphe_swipe_posts_label_menu">Więcej</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Włącz opcję Ukryj przejrzane posty, aby korzystać z funkcji Oznacz jako przejrzane</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Nawigacja przyciskami głośności</string>
   <string name="morphe_volume_key_navigation_summary">W kanałach przycisk zmniejszania głośności przechodzi do następnego posta, a zwiększania do poprzedniego. Na stronie posta przyciski przeskakują między głównymi komentarzami oraz zmieniają głośność podczas odtwarzania dźwięku lub filmu</string>

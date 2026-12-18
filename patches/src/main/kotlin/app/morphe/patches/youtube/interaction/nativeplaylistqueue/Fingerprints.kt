@@ -1218,6 +1218,7 @@ internal fun queueNavigationIntentFieldFingerprint(requestType: String, enumType
 
 /**
  * A newer watch navigator forwards queue requests to the same playback service.
+ * 21.42 - 21.50.
  * Other navigation patches can prepend guards, so match the forwarding tail.
  */
 internal fun playlistServiceDelegateFingerprint(navigate: MethodReference) = Fingerprint(

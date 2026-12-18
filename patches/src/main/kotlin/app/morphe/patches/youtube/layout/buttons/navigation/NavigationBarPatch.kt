@@ -39,8 +39,10 @@ import app.morphe.patches.shared.misc.fix.proto.immutableMethodRef
 import app.morphe.patches.shared.misc.fix.proto.mutableCopyMethodRef
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
+import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -51,9 +53,8 @@ import app.morphe.patches.youtube.misc.contexthook.Endpoint
 import app.morphe.patches.youtube.misc.contexthook.addOSNameHook
 import app.morphe.patches.youtube.misc.contexthook.clientContextHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.fix.padding.SearchResultsListBottomPaddingFingerprint
+import app.morphe.patches.youtube.misc.fix.padding.searchResultsListBottomPaddingFingerprint
 import app.morphe.patches.youtube.misc.navigation.PivotBarDispatchTouchEventFingerprint
-import app.morphe.patches.youtube.misc.navigation.SearchResultsFragmentOnCreateViewFingerprint
 import app.morphe.patches.youtube.misc.navigation.SetEnumMapFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseResponseTabsHook
@@ -131,7 +132,15 @@ private val hideSubscriptionsAppShortcutOption = booleanOption(
 
 private val navigationBarResourcePatch = patch {
     execute {
-        copyResources("navigationbar", ResourceGroup("drawable", "morphe_watch_later_selected.xml"))
+        copyResources(
+            "navigationbar",
+            ResourceGroup(
+                "drawable",
+                "morphe_watch_later_selected.xml",
+                "morphe_outline_video_library_24.xml",
+                "morphe_fill_video_library_24.xml"
+            )
+        )
 
         val hideSearchAppShortcut by hideSearchAppShortcutOption
         val hideSubscriptionsAppShortcut by hideSubscriptionsAppShortcutOption
@@ -242,13 +251,15 @@ val navigationBarPatch = patch(
     hideSubscriptionsAppShortcutOption()
 
     execute {
-        val navPreferences = mutableSetOf(
+        val buttonPreferences = setOf(
             SwitchPreference("morphe_hide_home_button"),
             SwitchPreference("morphe_hide_shorts_button"),
             SwitchPreference("morphe_hide_create_button"),
             SwitchPreference("morphe_hide_subscriptions_button"),
             SwitchPreference("morphe_hide_notifications_button"),
             SwitchPreference("morphe_hide_you_button"),
+            SwitchPreference("morphe_hide_account_picture", summary = true),
+            SwitchPreference("morphe_hide_account_picture_as_library", summary = true),
             SwitchPreference("morphe_show_search_button"),
             SwitchPreference("morphe_show_watch_later_button"),
             SwitchPreference("morphe_show_settings_button"),
@@ -259,20 +270,27 @@ val navigationBarPatch = patch(
                 tag = "app.morphe.extension.youtube.settings.preference.NavigationButtonsOrderPreference",
                 selectable = true
             ),
-            SwitchPreference("morphe_swap_create_with_notifications_button", summary = true),
+            SwitchPreference("morphe_swap_create_with_notifications_button", summary = true)
+        )
+
+        val appearancePreferences = mutableSetOf<BasePreference>(
             SwitchPreference("morphe_hide_navigation_bar"),
             SwitchPreference("morphe_narrow_navigation_buttons", summary = true),
             SwitchPreference("morphe_hide_navigation_button_labels")
         )
-
         if (is_21_35_or_greater) {
-            navPreferences += SwitchPreference("morphe_disable_toolbar_navigation_tabs", summary = true)
+            appearancePreferences += SwitchPreference("morphe_disable_toolbar_navigation_tabs", summary = true)
         }
-
-        navPreferences += listOf(
+        appearancePreferences += listOf(
             SwitchPreference("morphe_hide_navigation_new_content_dot"),
             SwitchPreference("morphe_navigation_bar_animations", summary = true),
-            ListPreference("morphe_navigation_bar_style"),
+            ListPreference("morphe_navigation_bar_style")
+        )
+        if (is_20_31_or_greater) {
+            appearancePreferences += SwitchPreference("morphe_disable_auto_hide_navigation_bar", summary = true)
+        }
+
+        val glassPreferences = setOf(
             SwitchPreference("morphe_navigation_bar_glass", summary = true),
             NonInteractivePreference(
                 key = "morphe_navigation_bar_glass_opacity",
@@ -295,15 +313,30 @@ val navigationBarPatch = patch(
             )
         )
 
-        if (is_20_31_or_greater) {
-            navPreferences += SwitchPreference("morphe_disable_auto_hide_navigation_bar", summary = true)
-        }
-
         PreferenceScreen.NAVIGATION.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_navigation_bar_screen",
                 sorting = Sorting.UNSORTED,
-                preferences = navPreferences
+                preferences = setOf(
+                    PreferenceCategory(
+                        key = "morphe_navigation_bar_buttons_category",
+                        titleKey = "morphe_buttons_category_title",
+                        sorting = Sorting.UNSORTED,
+                        preferences = buttonPreferences
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_navigation_bar_appearance_category",
+                        titleKey = "morphe_appearance_title",
+                        sorting = Sorting.UNSORTED,
+                        preferences = appearancePreferences
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_navigation_bar_glass_category",
+                        titleKey = "morphe_glass_category_title",
+                        sorting = Sorting.UNSORTED,
+                        preferences = glassPreferences
+                    )
+                )
             )
         )
 
@@ -366,6 +399,29 @@ val navigationBarPatch = patch(
         // and 13 the view behind the bar is drawn into the blur without the player surface, which
         // crashes the app while the player moves.
         NavigationBarBlurDrawFingerprint.let {
+            // Depending on the account, 21.45+ keeps the recorded blur until the size of the view behind the bar or
+            // the place of the bar in the layout changes. The extension also records it again when the bar slides
+            // on scroll, or on Android 12 and 13 when the views copied into it change.
+            if (is_21_45_or_greater) {
+                val recordedField = navigationBarBlurRecordedSetFingerprint(it.originalClassDef)
+                    .instructionMatches.last().fieldReference.name
+
+                navigationBarBlurRecordedGetFingerprint(it.originalClassDef, recordedField).let { recorded ->
+                    recorded.method.apply {
+                        val index = recorded.instructionMatches.first().index
+                        val instruction = getInstruction<TwoRegisterInstruction>(index)
+
+                        addInstructions(
+                            index + 1,
+                            """
+                                invoke-static { v${instruction.registerB}, v${instruction.registerA} }, $EXTENSION_CLASS->useRecordedNavigationBarBlur(Landroid/graphics/drawable/Drawable;Z)Z
+                                move-result v${instruction.registerA}
+                            """
+                        )
+                    }
+                }
+            }
+
             navigationBarBlurSourceDrawFingerprint(it.originalClassDef).matchAllMethodIndicesForEach { index ->
                 val instruction = getInstruction(index)
                 val (viewRegister, canvasRegister) = instruction.registersUsed
@@ -550,7 +606,7 @@ val navigationBarPatch = patch(
         // is refreshed in between, as when coming back from the Shorts player, it's set to clip to
         // its padding again, so the bottom padding is left as an empty band between the feed and
         // the navigation bar. The list is set to draw into its padding again with the padding.
-        SearchResultsListBottomPaddingFingerprint(SearchResultsFragmentOnCreateViewFingerprint.originalClassDef.type).apply {
+        searchResultsListBottomPaddingFingerprint().apply {
             method.apply {
                 val index = instructionMatches.last().index
                 val listRegister = getInstruction<FiveRegisterInstruction>(index).registerC
@@ -757,17 +813,19 @@ val navigationBarPatch = patch(
             }
 
             if (is_21_23_or_greater) {
-                AutoHideNavigationBarOnDismissMiniplayerFingerprint.method.addInstructions(
-                    0,
-                    """
-                        invoke-static { }, $EXTENSION_CLASS->disableAutoHidingNavigationBar()Z
-                        move-result v0
-                        if-eqz v0, :show
-                        return-void
-                        :show
-                        nop
-                    """
-                )
+                AutoHideNavigationBarOnDismissMiniplayerFingerprint.matchAll().forEach { match ->
+                    match.method.addInstructions(
+                        0,
+                        """
+                            invoke-static { }, $EXTENSION_CLASS->disableAutoHidingNavigationBar()Z
+                            move-result v0
+                            if-eqz v0, :show
+                            return-void
+                            :show
+                            nop
+                        """
+                    )
+                }
             }
         }
 
@@ -823,7 +881,7 @@ val navigationBarPatch = patch(
         PivotBarDispatchTouchEventFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p1 }, $EXTENSION_CLASS->navigationBarTouched(Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
+                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->navigationBarTouched(Landroid/view/View;Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
                 move-result-object p1
             """
         )

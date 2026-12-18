@@ -20,18 +20,12 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.translation.TextTranslator.Translation;
-import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationProvider;
+import app.morphe.extension.youtube.patches.ChatTranslator.TranslationProvider;
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationStyle;
 
 public class NiconicoCommentTranslatorTest {
-    private static NiconicoCommentTranslator.Config config(
-            String target,
-            String excluded,
-            TranslationStyle style
-    ) {
-        return new NiconicoCommentTranslator.Config(
-                target, excluded, TranslationProvider.GOOGLE, "", style
-        );
+    private static NiconicoCommentTranslator.Config config(String excluded, TranslationStyle style) {
+        return new NiconicoCommentTranslator.Config("en", excluded, TranslationProvider.GOOGLE, style);
     }
 
     @Test
@@ -74,7 +68,7 @@ public class NiconicoCommentTranslatorTest {
                 new NiconicoComment("4", "😂😂", false, 0, 4000)
         );
 
-        NiconicoCommentTranslator.Config cfg = config("en", "ko", TranslationStyle.TRANSLATED_ONLY);
+        NiconicoCommentTranslator.Config cfg = config("ko", TranslationStyle.TRANSLATED_ONLY);
         List<NiconicoComment> first = NiconicoCommentTranslator.translateBatch(comments, cfg, cache, backend);
         assertEquals(1, calls.get());
         assertEquals("Good morning", first.get(0).text());
@@ -85,7 +79,7 @@ public class NiconicoCommentTranslatorTest {
 
         // Second call uses cache with no extra backend calls, even when style changes.
         NiconicoCommentTranslator.Config originalAndTranslated =
-                config("en", "ko", TranslationStyle.ORIGINAL_AND_TRANSLATED);
+                config("ko", TranslationStyle.ORIGINAL_AND_TRANSLATED);
         List<NiconicoComment> second = NiconicoCommentTranslator.translateBatch(
                 comments, originalAndTranslated, cache, backend);
         assertEquals(1, calls.get());
@@ -124,7 +118,7 @@ public class NiconicoCommentTranslatorTest {
         NiconicoComment comment = new NiconicoComment("1", "おはよう", false, 0, 1000);
         List<NiconicoComment> result = NiconicoCommentTranslator.translateBatch(
                 List.of(comment),
-                config("en", "", TranslationStyle.TRANSLATED_ONLY),
+                config("", TranslationStyle.TRANSLATED_ONLY),
                 cache,
                 (texts, target) -> {
                     throw new IOException("offline");

@@ -45,7 +45,7 @@ internal val shortsActionButtonsLayoutPatch = patch {
 @Suppress("unused")
 val shortsActionButtonsPatch = patch(
     name = "Shorts action buttons",
-    description = "Adds Clear Screen and Download buttons to the Shorts player. " +
+    description = "Adds Clear Screen and Download buttons and the view count to the Shorts player. " +
         "The Clear Screen button works with YouTube 21.20 and newer.",
 ) {
     dependsOn(
@@ -65,7 +65,7 @@ val shortsActionButtonsPatch = patch(
 
         // Older versions have no clear screen.
         if (is_21_20_or_greater) {
-            PreferenceScreen.SHORTS_PLAYER.addPreferences(
+            PreferenceScreen.SHORTS_PLAYER_OVERLAY.addPreferences(
                 SwitchPreference("morphe_shorts_clear_screen_button"),
             )
 
@@ -112,8 +112,9 @@ val shortsActionButtonsPatch = patch(
 
         // endregion
 
-        PreferenceScreen.SHORTS_PLAYER.addPreferences(
+        PreferenceScreen.SHORTS_PLAYER_BUTTONS.addPreferences(
             SwitchPreference("morphe_shorts_download_action_button"),
+            SwitchPreference("morphe_shorts_view_count", summary = true),
         )
     }
 }

@@ -465,6 +465,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">إخفاء مؤشر الزر المحدد</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">يخفي التمييز المستدير خلف الزر المحدد في شريط التنقل الزجاجي</string>
   <string name="morphe_music_miniplayer_screen_summary">تغيير النمط، والأزرار، وإيماءات المشغل المصغر</string>
+  <string name="morphe_music_animated_artwork_sources_category_title">المصادر</string>
+  <string name="morphe_music_animated_artwork_fullscreen_category_title">ملء الشاشة</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">التخزين</string>
+  <string name="morphe_music_hide_flyout_menu_library_category_title">المكتبة وقوائم التشغيل</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_category_title">انتقل إلى</string>
   <string name="morphe_music_miniplayer_glass_title">تمكين تأثير الزجاج</string>
   <string name="morphe_music_miniplayer_glass_summary">يظهر المشغل المصغر العائم كبطاقة زجاجية شفافة ومستديرة الحواف</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">دمج مع شريط التنقل</string>
@@ -543,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lastfm_token_status_no_session">فشل الحصول على جلسة من Last.fm</string>
   <string name="morphe_music_lastfm_token_status_failed">فشل تسجيل الدخول: %s</string>
   <string name="morphe_music_lastfm_token_toast_saved">تم حفظ بيانات اعتماد Last.fm!</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_timing_title">متى يتم scrobble</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">تنظيف البيانات الوصفية</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">تنظيف البيانات الوصفية</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">تنظيف تلقائي للفوضى الشائعة (مثل \"فيديو رسمي\"، \"إعادة إتقان\"، \"مباشر\") من العناوين والفنانين والألبومات قبل scrobbling</string>
@@ -643,6 +650,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">يعرض أزرار الإجراءات الخاصة بالمشغل، مثل الإعجاب والمشاركة، بنمط زجاجي، بحيث تظل مقروءة فوق الأعمال الفنية المتحركة</string>
   <string name="morphe_music_fullscreen_animated_player_title">مشغل ملء الشاشة</string>
   <string name="morphe_music_fullscreen_animated_player_summary">يعرض جميع الأعمال الفنية المتحركة كخلفية للمشغل، ويخفي عناصر التحكم في المشغل بعد 5 ثوانٍ أو عند النقر على العمل الفني</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">استبعاد غلاف Apple Music من مشغل ملء الشاشة</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">يُظهر غلاف Apple Music المربع فوق غلاف المشغل، أو بنمط مشغل Apple Music، بدلاً من استخدامه كخلفية للمشغل حيث يتم قطع معظم أجزائه</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">إخفاء شريط الحالة في مشغل ملء الشاشة</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">يخفي شريط الحالة بينما تكون عناصر التحكم في المشغل مخفية</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;يعرض فيديو Canvas المتكرر كخلفية للمشغل. يستخدم رمز Spotify الخاص بك، وهو نفس الرمز المستخدم في كلمات أغاني Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;غلاف Apple Music&lt;/b&gt;&lt;br&gt;يعرض غلاف الألبوم المتحرك فوق غلاف المشغل.&lt;br&gt;&lt;br&gt;&lt;b&gt;لقطات فيديو Yandex Music&lt;/b&gt;&lt;br&gt;يعرض لقطة فيديو متكررة كخلفية للمشغل. لا يلزم وجود حساب، ولكن Yandex Music غير متوفر في جميع البلدان.&lt;br&gt;&lt;br&gt;&lt;b&gt;الغلاف المفضل&lt;/b&gt;&lt;br&gt;إذا تم تفعيل أكثر من خيار، يتم استخدام الغلاف المفضل عندما تتوفر الأغنية عليه. لا يتم عرض الغلاف المتحرك أثناء عرض المشغل لمقطع فيديو.&lt;br&gt;&lt;br&gt;&lt;b&gt;مشغل ملء الشاشة&lt;/b&gt;&lt;br&gt;يعرض الغلاف المتحرك من جميع المصادر كخلفية للمشغل. يتم إخفاء عناصر التحكم في المشغل بعد 5 ثوانٍ، أو عند النقر على الغلاف، ويظهر شريط يعرض الأغنية وكلمات الأغاني المباشرة والتقدم. انقر لإظهار عناصر التحكم مرة أخرى، أو انقر فوق كلمات الأغاني لفتحها.&lt;br&gt;&lt;br&gt;&lt;b&gt;أزرار الإجراءات الزجاجية&lt;/b&gt;&lt;br&gt;يرسم أزرار الإجراءات الخاصة بالمشغل، مثل الإعجاب والمشاركة، على شكل كبسولات زجاجية. تعمل مع أو بدون غلاف متحرك.&lt;br&gt;&lt;br&gt;&lt;b&gt;إخلاء مسؤولية&lt;/b&gt;&lt;br&gt;يستخدم Spotify Canvas واجهة برمجة تطبيقات غير رسمية لـ Spotify مع حساب Spotify الخاص بك. استخدمه بحذر</string>
@@ -1245,6 +1254,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_open_music_links_playlist_loaded">تم تحميل قائمة التشغيل: تم العثور على %1$s من أصل %2$s أغنية</string>
   <string name="morphe_music_open_music_links_not_found">لم يتم العثور عليه في YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">لم يتم العثور على رابط Spotify أو Apple Music أو Deezer أو TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">مشغل خارجي</string>
+  <string name="morphe_music_share_music_service_link_title">نسخ رابط</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">تم نسخ رابط %s</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">لم يتم العثور على رابط %s لهذه الأغنية</string>
   <string name="morphe_music_background_audio_video_search_title">البحث في الخلفية</string>
   <string name="morphe_music_background_audio_video_search_summary">يبحث عن الإصدار الآخر من كل مقطع أثناء تشغيله، بحيث يكون التبديل أسرع وتظهر نقطة على مفتاح التبديل تشير إلى العثور على فيديو موسيقي. يستهلك المزيد من البيانات والبطارية</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">البحث عبر Wi-Fi فقط</string>

@@ -16,6 +16,8 @@ import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPrefere
 import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPreferences
 import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSettingsPatch
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
+import app.morphe.patches.youtube.layout.hide.player.flyoutmenu.addPlayerFlyoutMenuPreferences
+import app.morphe.patches.youtube.layout.hide.player.flyoutmenu.playerFlyoutPreferences
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerIconStyles
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
@@ -48,7 +50,8 @@ val saveToWatchLaterButtonPatch = patch(
         authHookPatch,
         commandRouterHookPatch,
         flyoutPatch,
-        loadVideoHookPatch
+        loadVideoHookPatch,
+        playerFlyoutPreferences
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -69,8 +72,11 @@ val saveToWatchLaterButtonPatch = patch(
             )
         )
 
+        addPlayerFlyoutMenuPreferences(
+            SwitchPreference("morphe_save_to_watch_later_flyout_button", summary = true)
+        )
+
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_save_to_watch_later_flyout_button", summary = true),
             NonInteractivePreference(
                 "morphe_save_to_watch_later_redirect_playlist_id",
                 summaryKey = "morphe_watch_later",

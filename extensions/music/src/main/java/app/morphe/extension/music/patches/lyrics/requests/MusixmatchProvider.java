@@ -30,6 +30,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -493,7 +494,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
             final double lineTe = line.optDouble("te", lineTs);
             final long lineStartMs = (long) (lineTs * 1000);
             final long lineEndMs = (long) (lineTe * 1000);
-            final String x = LyricsRequests.optString(line, "x");
+            final String x = HtmlEntities.decode(LyricsRequests.optString(line, "x"));
 
             List<Word> words = null;
             final JSONArray lArr = line.optJSONArray("l");
@@ -505,7 +506,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
                     if (w == null) {
                         continue;
                     }
-                    final String rawChunk = LyricsRequests.optString(w, "c");
+                    final String rawChunk = HtmlEntities.decode(LyricsRequests.optString(w, "c"));
                     if (rawChunk == null || rawChunk.isEmpty()) {
                         continue;
                     }
@@ -614,7 +615,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
             if (!m.matches()) continue;
             final int min = Integer.parseInt(Objects.requireNonNull(m.group(1)));
             final int sec = Integer.parseInt(Objects.requireNonNull(m.group(2)));
-            final String text = m.group(3);
+            final String text = HtmlEntities.decode(m.group(3));
             if (text == null || text.isEmpty()) continue;
             final long startMs = min * 60_000L + sec * 1_000L;
             result.add(new LyricsLine(startMs, text));
@@ -639,8 +640,8 @@ public final class MusixmatchProvider extends ScoredSongProvider {
             JSONObject time = line.optJSONObject("time");
             final double total = time != null ? time.optDouble("total", 0) : 0;
             final long startMs = (long) (total * 1000);
-            String text = line.optString("text", "♪");
-            if (text.isEmpty()) {
+            String text = HtmlEntities.decode(line.optString("text", "♪"));
+            if (text == null || text.isEmpty()) {
                 text = "♪";
             }
             result.add(new LyricsLine(startMs, text));

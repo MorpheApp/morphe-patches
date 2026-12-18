@@ -50,7 +50,6 @@ internal object BuildInnerTubeProtoRequestUriFingerprint : Fingerprint(
     returnType = $$"Landroid/net/Uri$Builder;",
     parameters = listOf(),
     filters = listOf(
-        string("key"),
         string("asig"),
         checkCast("Ljava/lang/String;"),
         methodCall($$"Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;"),

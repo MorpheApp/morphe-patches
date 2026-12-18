@@ -754,46 +754,66 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     private void saveTextToUri(Uri uri) {
         if (pendingTextExportResult == null || pendingLinesToExport == null) return;
 
-        boolean success = false;
-        try (OutputStream out = getContext().getContentResolver().openOutputStream(uri, "rwt");
-             BufferedWriter writer = out != null
-                     ? new BufferedWriter(new OutputStreamWriter(out, StandardCharsets.UTF_8))
-                     : null) {
-            if (writer != null) {
-                boolean first = true;
-                for (String line : pendingLinesToExport) {
-                    if (!first) {
-                        writer.newLine();
-                    }
-                    writer.write(line);
-                    first = false;
-                }
-                writer.flush();
-                success = true;
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "saveTextToUri failure", ex);
-        }
-
-        pendingTextExportResult.accept(success);
+        Consumer<Boolean> onResult = pendingTextExportResult;
+        Collection<String> lines = pendingLinesToExport;
         pendingLinesToExport = null;
         pendingTextExportResult = null;
+
+        Context context = getContext().getApplicationContext();
+        // Written off the main thread, because the document provider can upload the file first.
+        Utils.runOnBackgroundThread(() -> {
+            boolean success = false;
+            try (OutputStream out = context.getContentResolver().openOutputStream(uri, "rwt");
+                 BufferedWriter writer = out != null
+                         ? new BufferedWriter(new OutputStreamWriter(out, StandardCharsets.UTF_8))
+                         : null) {
+                if (writer != null) {
+                    boolean first = true;
+                    for (String line : lines) {
+                        if (!first) {
+                            writer.newLine();
+                        }
+                        writer.write(line);
+                        first = false;
+                    }
+                    writer.flush();
+                    success = true;
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "saveTextToUri failure", ex);
+            }
+
+            final boolean saved = success;
+            Utils.runOnMainThread(() -> onResult.accept(saved));
+        });
     }
 
     private void readTextFromUri(Uri uri) {
         if (pendingTextImportResult == null) return;
 
-        String text = null;
-        try (InputStream in = getContext().getContentResolver().openInputStream(uri)) {
-            if (in != null) {
-                text = readImportText(in);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "readTextFromUri failure", ex);
-        }
-
-        pendingTextImportResult.accept(text);
+        Consumer<String> onResult = pendingTextImportResult;
         pendingTextImportResult = null;
+
+        Context context = getContext().getApplicationContext();
+        // Read off the main thread, because the document provider can download the file first.
+        Utils.runOnBackgroundThread(() -> {
+            String text = null;
+            try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+                if (in != null) {
+                    text = readImportText(in);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "readTextFromUri failure", ex);
+            }
+
+            final String importedText = text;
+            Utils.runOnMainThread(() -> {
+                // The text is shown in the settings, which can be closed while the file is read.
+                if (isAdded()) {
+                    onResult.accept(importedText);
+                }
+            });
+        });
     }
 
     /**

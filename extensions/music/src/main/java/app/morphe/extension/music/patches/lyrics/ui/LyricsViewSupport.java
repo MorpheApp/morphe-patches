@@ -457,10 +457,6 @@ public final class LyricsViewSupport {
         return (fullscreen && separate ? Settings.LYRICS_FULLSCREEN_TEXT_SIZE : Settings.LYRICS_TEXT_SIZE).get();
     }
 
-    static int sectionTagTextSizeSp() {
-        return sectionTagTextSizeSp(Settings.LYRICS_TEXT_SIZE.get());
-    }
-
     static int sectionTagTextSizeSp(int textSizeSp) {
         return Math.round(textSizeSp * SECTION_TAG_TEXT_SIZE_FACTOR);
     }
@@ -473,10 +469,6 @@ public final class LyricsViewSupport {
         return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
                 textSizeSp * factor,
                 context.getResources().getDisplayMetrics()));
-    }
-
-    static int sectionTagPaddingHorizontal(Context context) {
-        return scaledPixels(context, LyricsPanelView.SECTION_TAG_PADDING_HORIZONTAL_FACTOR);
     }
 
     static int sectionTagPaddingHorizontal(Context context, int textSizeSp) {

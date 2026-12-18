@@ -65,10 +65,6 @@ public final class QueueModel {
         return text(LABEL_TEXT_FIELD, value);
     }
 
-    public static byte[] encode(String video, String title, String artist) {
-        return encode(video, title, artist, "");
-    }
-
     public static String thumbnail(String url, String video) {
         if (url != null && url.length() < 2048) try {
             URI uri = URI.create(url);

@@ -176,10 +176,6 @@ public final class PlayerRoutes {
         return innerTubeBody.toString();
     }
 
-    static HttpURLConnection getPlayerResponseConnectionFromRoute(ClientType clientType) throws IOException {
-        return getPlayerResponseConnectionFromRoute(clientType, false, false);
-    }
-
     /**
      * @param webSignIn If the request is made with the cookies of a web sign in.
      */

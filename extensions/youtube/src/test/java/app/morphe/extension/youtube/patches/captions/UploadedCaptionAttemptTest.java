@@ -133,6 +133,27 @@ public class UploadedCaptionAttemptTest {
         java.lang.ref.Reference.reachabilityFence(controller);
     }
 
+    @Test public void manualCcFollowsOnlyTheCurrentPlaybackWhenTheManagerIsReused() {
+        var current = CaptionTracks.PlaybackCatalog.from(manager);
+        liveCatalog = new Object();
+        assertTrue(current.matchesViewerChoice(manager));
+        assertFalse(current.matches(manager)); // Track delivery still needs the exact catalog.
+        nonce = "next";
+        assertFalse(current.matchesViewerChoice(manager));
+        liveCatalog = catalog;
+        assertFalse(current.matchesViewerChoice(manager));
+    }
+
+    @Test public void withoutAPlaybackNonceManualCcCannotFollowAReplacementCatalog() {
+        for (String missing : new String[]{null, ""}) {
+            nonce = missing;
+            var current = CaptionTracks.PlaybackCatalog.from(manager);
+            assertTrue(current.matchesViewerChoice(manager));
+            liveCatalog = new Object();
+            assertFalse(current.matchesViewerChoice(manager));
+        }
+    }
+
     private static void invoke(CaptionTracks.UploadedCaptionCallback attempt, String name) throws Exception {
         var method = attempt.getClass().getDeclaredMethod(name);
         method.setAccessible(true);
@@ -520,10 +541,10 @@ public class UploadedCaptionAttemptTest {
             public int patch_captionSelectionReason() { return 1; }
             public String patch_captionPlaybackNonce() { return nonce; }
         };
-        PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(manager, null, event);
+        PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(manager, null, event);
         assertSame(pending, CaptionTracks.currentTranslation(state, origin));
         liveCatalog = new Object();
-        PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(manager, null, event);
+        PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(manager, null, event);
         assertFalse(pending.isActive());
         assertFalse(document.translation.isCurrent());
         assertNull(CaptionTracks.mergedOutput().request());
@@ -592,7 +613,7 @@ public class UploadedCaptionAttemptTest {
                     case "patch_getSelectedCaptionTrack" -> throw new IllegalStateException("released");
                     default -> null;
                 }));
-        PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(observed, english, () -> 1);
+        PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(observed, english, () -> 1);
         assertNull(CaptionTracks.transcriptLanguage(VIDEO));
         liveCatalog = null;
     }
@@ -614,7 +635,7 @@ public class UploadedCaptionAttemptTest {
             public int patch_captionSelectionReason() { throw new IllegalStateException("released"); }
             public String patch_captionPlaybackNonce() { return nonce; }
         };
-        assertSame(english, PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(manager, english, event));
+        assertSame(english, PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(manager, english, event));
     }
 
     @Test public void releasedManagerCannotKeepProviderAuthorizationOrEscapeIntoDispatch() throws Exception {
@@ -629,7 +650,7 @@ public class UploadedCaptionAttemptTest {
             public int patch_captionSelectionReason() { return 1; }
             public String patch_captionPlaybackNonce() { return "old"; }
         };
-        assertSame(english, PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(manager, english, event));
+        assertSame(english, PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(manager, english, event));
         assertNull(CaptionTracks.mergedOutput().request());
         assertFalse(session.isActive());
     }

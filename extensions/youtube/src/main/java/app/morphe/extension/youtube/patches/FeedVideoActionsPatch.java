@@ -1224,7 +1224,8 @@ public final class FeedVideoActionsPatch {
             // Until the menu button is learned, buttons are found only by their shape,
             // which posts with an image also have, so only videos with a badge are used.
             // The images of RenderNext have no description, so they are found only by their shape.
-            if (menuButton != null && (learned.isEmpty() || menuButton.unit() != null) && !hasVideoBadge(host)) {
+            if (menuButton != null && (learned.isEmpty() || menuButton.unit() != null) && !hasVideoBadge(host)
+                    && !FeedVideoCardsPatch.isCardPlayingInline(host)) {
                 menuButton = null;
             }
         }

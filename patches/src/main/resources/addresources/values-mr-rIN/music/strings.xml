@@ -465,6 +465,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">निवडलेले बटण इंडिकेटर लपवा</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">ग्लास नेव्हिगेशन बारच्या निवडलेल्या बटणामागील गोलाकार हायलाइट लपवते</string>
   <string name="morphe_music_miniplayer_screen_summary">मिनीप्लेअरची शैली, बटणे आणि जेस्चर्स बदला</string>
+  <string name="morphe_music_animated_artwork_sources_category_title">स्त्रोत</string>
+  <string name="morphe_music_animated_artwork_fullscreen_category_title">पूर्ण स्क्रीन</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">स्टोरेज</string>
+  <string name="morphe_music_hide_flyout_menu_library_category_title">लायब्ररी आणि प्लेलिस्ट</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_category_title">येथे जा</string>
   <string name="morphe_music_miniplayer_glass_title">ग्लास इफेक्ट सक्षम करा</string>
   <string name="morphe_music_miniplayer_glass_summary">फ्लोटिंग मिनीप्लेअरला गोलाकार, अर्धपारदर्शक ग्लास कार्ड म्हणून दाखवते</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">नेव्हिगेशन बारसह विलीन करा</string>
@@ -543,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lastfm_token_status_no_session">लास्ट.एफएम कडून सत्र मिळविण्यात अयशस्वी</string>
   <string name="morphe_music_lastfm_token_status_failed">लॉग इन करण्यात अयशस्वी: %s</string>
   <string name="morphe_music_lastfm_token_toast_saved">लास्ट.एफएम क्रेडेन्शियल्स जतन केले!</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_timing_title">scrobble कधी करायचे</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">मेटाडेटा स्वच्छता</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">मेटाडेटा स्वच्छ करा</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">स्क्रबलिंग करण्यापूर्वी शीर्षके, कलाकार आणि अल्बममधून सामान्य गोंधळ (जसे की \"अधिकृत व्हिडिओ\", \"रीमास्टर\", \"लाइव्ह\") आपोआप स्वच्छ करा</string>
@@ -641,6 +648,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_fullscreen_animated_player_title">फुल-स्क्रीन प्लेयर</string>
   <string name="morphe_music_fullscreen_animated_player_summary">प्लेयर बॅकग्राउंड म्हणून सर्व ॲनिमेटेड आर्टवर्क दाखवते, आणि ५ सेकंदांनंतर किंवा आर्टवर्कवर टॅप केल्यावर प्लेयर कंट्रोल्स लपवते</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">फुल-स्क्रीन प्लेयरमधून Apple Music आर्टवर्क वगळा</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">प्लेयर आर्टवर्कवर चौरस Apple Music आर्टवर्क, किंवा Apple Music प्लेयर शैलीमध्ये दर्शवते, ऐवजी प्लेयर बॅकग्राउंड म्हणून जिथे त्याचा बराचसा भाग कापला जातो</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">फुल-स्क्रीन प्लेयरमध्ये स्टेटस बार लपवा</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">प्लेयर कंट्रोल्स लपलेले असताना स्टेटस बार लपवते</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;प्लेयर बॅकग्राउंड म्हणून लूपिंग कॅनव्हास व्हिडिओ दाखवते. Spotify लिरिक्सप्रमाणेच तुमच्या Spotify टोकनचा वापर करते.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;प्लेयर आर्टवर्कवर अ‍ॅनिमेटेड अल्बम आर्टवर्क दाखवते.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;प्लेयर बॅकग्राउंड म्हणून लूपिंग व्हिडिओ शॉट दाखवते. कोणत्याही खात्याची आवश्यकता नाही, परंतु Yandex Music सर्व देशांमध्ये उपलब्ध नाही.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;एकापेक्षा जास्त सक्षम असल्यास, गाण्यामध्ये उपलब्ध असताना पसंतीचे (preferred) आर्टवर्क वापरले जाते. जेव्हा प्लेयर व्हिडिओ दाखवत असतो तेव्हा अ‍ॅनिमेटेड आर्टवर्क दाखवले जात नाही.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;सर्व स्रोतांचे अ‍ॅनिमेटेड आर्टवर्क प्लेयर बॅकग्राउंड म्हणून दाखवते. ५ सेकंदांनंतर किंवा आर्टवर्कवर टॅप केल्यावर प्लेयर कंट्रोल्स लपवले जातात आणि एक बार गाणे, लाइव्ह लिरिक्स आणि प्रोग्रेस दाखवतो. कंट्रोल्स पुन्हा दाखवण्यासाठी टॅप करा किंवा लिरिक्स उघडण्यासाठी त्यावर टॅप करा.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;लाइक आणि शेअर सारखे प्लेयरचे अ‍ॅक्शन बटन्स ग्लास कॅप्सूल म्हणून काढते. अ‍ॅनिमेटेड आर्टवर्कसह किंवा त्याशिवाय कार्य करते.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas तुमच्या Spotify खात्यासह अनधिकृत Spotify API वापरते. याचा वापर काळजीपूर्वक करा</string>
@@ -1243,6 +1252,14 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_open_music_links_playlist_loaded">प्लेलिस्ट लोड झाली: %2$s गाण्यांपैकी %1$s गाणी सापडली</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music वर सापडले नाही</string>
   <string name="morphe_music_open_music_links_no_link">कोणतीही Spotify, Apple Music, Deezer किंवा TIDAL लिंक आढळली नाही</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">बाह्य प्लेयर</string>
+  <string name="morphe_music_share_music_service_link_title">ची लिंक कॉपी करा</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s लिंक कॉपी केली</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">या गाण्यासाठी कोणतीही %s लिंक आढळली नाही</string>
   <string name="morphe_music_background_audio_video_search_title">बॅकग्राउंडमध्ये शोधा</string>
   <string name="morphe_music_background_audio_video_search_summary">ट्रॅक प्ले होत असताना तो दुसऱ्या आवृत्तीसाठी शोधतो, जेणेकरून स्विच करणे जलद होते आणि स्विचवरील ठिपका संगीत व्हिडिओ सापडला असल्याचे दर्शवतो. यासाठी अधिक डेटा आणि बॅटरी वापरली जाते</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">केवळ वाय-फायवर शोधा</string>

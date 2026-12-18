@@ -452,10 +452,12 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting SPOTIFY_CANVAS = new BooleanSetting("morphe_music_spotify_canvas", FALSE, true);
     public static final BooleanSetting YANDEX_MUSIC_VIDEO_SHOT = new BooleanSetting("morphe_music_yandex_music_video_shot", FALSE, true);
     public static final BooleanSetting FULLSCREEN_ANIMATED_PLAYER = new BooleanSetting("morphe_music_fullscreen_animated_player", FALSE, true, parentsAny(SPOTIFY_CANVAS, APPLE_MUSIC_ARTWORK, YANDEX_MUSIC_VIDEO_SHOT));
+    public static final BooleanSetting FULLSCREEN_EXCLUDE_APPLE_ARTWORK = new BooleanSetting("morphe_music_fullscreen_exclude_apple_artwork", FALSE, true, parentsAll(parent(FULLSCREEN_ANIMATED_PLAYER), parent(APPLE_MUSIC_ARTWORK)));
     public static final BooleanSetting FULLSCREEN_HIDE_STATUS_BAR = new BooleanSetting("morphe_music_fullscreen_hide_status_bar", FALSE, false, parent(FULLSCREEN_ANIMATED_PLAYER));
     public static final IntegerSetting ARTWORK_BACKGROUND_BRIGHTNESS = new IntegerSetting("morphe_music_artwork_background_brightness", 65, false, parentsAny(SPOTIFY_CANVAS, YANDEX_MUSIC_VIDEO_SHOT, FULLSCREEN_ANIMATED_PLAYER));
     public static final EnumSetting<ArtworkSource> ANIMATED_ARTWORK_PRIORITY = new EnumSetting<>("morphe_music_animated_artwork_priority", ArtworkSource.SPOTIFY_CANVAS, parentsAny(SPOTIFY_CANVAS, APPLE_MUSIC_ARTWORK, YANDEX_MUSIC_VIDEO_SHOT));
     public static final BooleanSetting GLASS_ACTION_BUTTONS = new BooleanSetting("morphe_music_glass_action_buttons", FALSE, true);
+    public static final BooleanSetting MANUAL_MUSIC_REPLACEMENT = new BooleanSetting("morphe_music_manual_replacement", FALSE);
     public static final BooleanSetting AUTO_SONG_VERSION = new BooleanSetting("morphe_music_auto_song_version", FALSE);
     public static final BooleanSetting DISABLE_AUDIO_DUCKING = new BooleanSetting("morphe_music_disable_audio_ducking", FALSE, true);
     public static final BooleanSetting DISABLE_AUTO_CAPTIONS = new BooleanSetting("morphe_music_disable_auto_captions", FALSE);
@@ -572,6 +574,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting MINIPLAYER_PREVIOUS_BUTTON = new BooleanSetting("morphe_music_miniplayer_previous_button", TRUE, true);
     public static final BooleanSetting MINIPLAYER_GLASS = new BooleanSetting("morphe_music_miniplayer_glass", FALSE, true);
     public static final BooleanSetting MINIPLAYER_GLASS_MERGE_NAVIGATION_BAR = new BooleanSetting("morphe_music_miniplayer_glass_merge_navigation_bar", FALSE, true, parentsAll(parent(NAVIGATION_BAR_GLASS), parent(MINIPLAYER_GLASS), parentNot(HIDE_NAVIGATION_BAR)));
+    public static final BooleanSetting MINIPLAYER_GLASS_NORMAL_IN_PANELS = new BooleanSetting("morphe_music_miniplayer_glass_normal_in_panels", FALSE, true, parent(MINIPLAYER_GLASS));
     public static final IntegerSetting MINIPLAYER_GLASS_OPACITY = new IntegerSetting("morphe_music_miniplayer_glass_opacity", 20, false, parent(MINIPLAYER_GLASS));
     public static final IntegerSetting MINIPLAYER_GLASS_BLUR = new IntegerSetting("morphe_music_miniplayer_glass_blur", 20, false, parent(MINIPLAYER_GLASS));
     public static final IntegerSetting MINIPLAYER_GLASS_RIM = new IntegerSetting("morphe_music_miniplayer_glass_rim", 30, false, parent(MINIPLAYER_GLASS));
@@ -596,18 +599,14 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting LISTENBRAINZ_SCROBBLING = new BooleanSetting("morphe_music_listenbrainz_enabled", FALSE, true);
     public static final StringSetting LISTENBRAINZ_USER_TOKEN = new StringSetting("morphe_music_listenbrainz_token", "", ImportExport.INCLUDE_SENSITIVE, parent(LISTENBRAINZ_SCROBBLING));
     public static final StringSetting LISTENBRAINZ_API_URL = new StringSetting("morphe_music_listenbrainz_api_url", "https://api.listenbrainz.org/", parent(LISTENBRAINZ_SCROBBLING));
-    public static final BooleanSetting LISTENBRAINZ_NOW_PLAYING = new BooleanSetting("morphe_music_listenbrainz_now_playing", FALSE, true, parent(LISTENBRAINZ_SCROBBLING));
-    public static final IntegerSetting LISTENBRAINZ_MIN_SONG_DURATION = new IntegerSetting("morphe_music_listenbrainz_min_song_duration", 30, true, parent(LISTENBRAINZ_SCROBBLING));
-    public static final IntegerSetting LISTENBRAINZ_DELAY_PERCENT = new IntegerSetting("morphe_music_listenbrainz_delay_percent", 50, true, parent(LISTENBRAINZ_SCROBBLING));
-    public static final IntegerSetting LISTENBRAINZ_DELAY_SECONDS = new IntegerSetting("morphe_music_listenbrainz_delay_seconds", 180, true, parent(LISTENBRAINZ_SCROBBLING));
     public static final BooleanSetting LASTFM_SCROBBLING = new BooleanSetting("morphe_music_lastfm_enabled", FALSE, true);
     public static final StringSetting LASTFM_SESSION_KEY = new StringSetting("morphe_music_lastfm_session_key", "", ImportExport.INCLUDE_SENSITIVE, parent(LASTFM_SCROBBLING));
     public static final StringSetting LASTFM_USERNAME = new StringSetting("morphe_music_lastfm_username", "", false, parent(LASTFM_SCROBBLING));
-    public static final BooleanSetting LASTFM_NOW_PLAYING = new BooleanSetting("morphe_music_lastfm_now_playing", FALSE, true, parent(LASTFM_SCROBBLING));
     public static final BooleanSetting LASTFM_LOVE_ON_LIKE = new BooleanSetting("morphe_music_lastfm_love_on_like", FALSE, true, parent(LASTFM_SCROBBLING));
-    public static final IntegerSetting LASTFM_MIN_SONG_DURATION = new IntegerSetting("morphe_music_lastfm_min_song_duration", 30, true, parent(LASTFM_SCROBBLING));
-    public static final IntegerSetting LASTFM_DELAY_PERCENT = new IntegerSetting("morphe_music_lastfm_delay_percent", 50, true, parent(LASTFM_SCROBBLING));
-    public static final IntegerSetting LASTFM_DELAY_SECONDS = new IntegerSetting("morphe_music_lastfm_delay_seconds", 180, true, parent(LASTFM_SCROBBLING));
+    public static final BooleanSetting SCROBBLING_NOW_PLAYING = new BooleanSetting("morphe_music_scrobbling_now_playing", FALSE, true, parentsAny(LISTENBRAINZ_SCROBBLING, LASTFM_SCROBBLING));
+    public static final IntegerSetting SCROBBLING_MIN_SONG_DURATION = new IntegerSetting("morphe_music_scrobbling_min_song_duration", 30, true, parentsAny(LISTENBRAINZ_SCROBBLING, LASTFM_SCROBBLING));
+    public static final IntegerSetting SCROBBLING_DELAY_PERCENT = new IntegerSetting("morphe_music_scrobbling_delay_percent", 50, true, parentsAny(LISTENBRAINZ_SCROBBLING, LASTFM_SCROBBLING));
+    public static final IntegerSetting SCROBBLING_DELAY_SECONDS = new IntegerSetting("morphe_music_scrobbling_delay_seconds", 180, true, parentsAny(LISTENBRAINZ_SCROBBLING, LASTFM_SCROBBLING));
     public static final BooleanSetting SCROBBLING_METADATA_CLEANUP = new BooleanSetting("morphe_music_scrobbling_metadata_cleanup", TRUE, true, parentsAny(LISTENBRAINZ_SCROBBLING, LASTFM_SCROBBLING));
     public static final StringSetting SCROBBLING_CUSTOM_REGEX = new StringSetting("morphe_music_scrobbling_custom_regex", "", true, parentsAll(parent(SCROBBLING_METADATA_CLEANUP), parentsAny(LISTENBRAINZ_SCROBBLING, LASTFM_SCROBBLING)));
     public static final BooleanSetting SCROBBLING_PARSE_TITLE = new BooleanSetting("morphe_music_scrobbling_parse_title", FALSE, true, parentsAny(LISTENBRAINZ_SCROBBLING, LASTFM_SCROBBLING));
@@ -667,13 +666,10 @@ public class Settings extends SharedYouTubeSettings {
     // Migration
     private static final BooleanSetting DOWNLOAD_BUTTON_OVERRIDE_MIGRATED = new BooleanSetting("morphe_download_button_override_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting DEPRECATED_EXTERNAL_DOWNLOADER_ACTION_BUTTON = new BooleanSetting("morphe_external_downloader_action_button", FALSE);
-    private static final BooleanSetting DEPRECATED_EXTERNAL_DOWNLOADER_FLYOUT_BUTTON = new BooleanSetting("morphe_external_downloader_flyout_button", FALSE);
     private static final BooleanSetting DEPRECATED_EXTERNAL_DOWNLOADER_FLYOUT_MENU = new BooleanSetting("morphe_external_downloader_flyout_menu", FALSE);
-    private static final BooleanSetting DEPRECATED_HIDE_CATEGORY_BAR = new BooleanSetting("morphe_music_hide_category_bar", FALSE, true);
     private static final BooleanSetting DEPRECATED_HIDE_LIBRARY_NEW_BUTTON = new BooleanSetting("morphe_music_hide_library_new_button", FALSE, true);
     private static final BooleanSetting DEPRECATED_HIDE_NOTIFICATION_BUTTON = new BooleanSetting("morphe_music_hide_notification_button", FALSE, true);
     private static final BooleanSetting DEPRECATED_MUSIC_IN_APP_DOWNLOADS = new BooleanSetting("morphe_music_in_app_downloads", FALSE);
-    private static final BooleanSetting DEPRECATED_PERMANENT_REPEAT = new BooleanSetting("morphe_music_permanent_repeat", FALSE, true);
     private static final BooleanSetting DEPRECATED_SONOS_CAST = new BooleanSetting("morphe_music_sonos_cast", FALSE, true);
     private static final BooleanSetting DEPRECATED_LYRICS_DISPLAY_ARTIST_FIRST = new BooleanSetting("morphe_music_lyrics_display_artist_first", FALSE, false);
     private static final BooleanSetting DEPRECATED_LYRICS_USE_AI_TRANSLATION = new BooleanSetting("morphe_music_lyrics_use_ai_translation", FALSE, false);
@@ -685,6 +681,14 @@ public class Settings extends SharedYouTubeSettings {
     private static final StringSetting DEPRECATED_LYRICS_COPY_BUTTON_MODE = new StringSetting("morphe_music_lyrics_copy_button_mode", "copy", false);
     private static final BooleanSetting DEPRECATED_LYRICS_WORD_SMOOTH_SWEEP = new BooleanSetting("morphe_music_lyrics_word_smooth_sweep", TRUE, false);
     private static final BooleanSetting DEPRECATED_LYRICS_COLOROS_LOCKSCREEN = new BooleanSetting("morphe_music_lyrics_coloros_lockscreen", TRUE, false);
+    private static final BooleanSetting DEPRECATED_LISTENBRAINZ_NOW_PLAYING = new BooleanSetting("morphe_music_listenbrainz_now_playing", FALSE);
+    private static final IntegerSetting DEPRECATED_LISTENBRAINZ_MIN_SONG_DURATION = new IntegerSetting("morphe_music_listenbrainz_min_song_duration", 30);
+    private static final IntegerSetting DEPRECATED_LISTENBRAINZ_DELAY_PERCENT = new IntegerSetting("morphe_music_listenbrainz_delay_percent", 50);
+    private static final IntegerSetting DEPRECATED_LISTENBRAINZ_DELAY_SECONDS = new IntegerSetting("morphe_music_listenbrainz_delay_seconds", 180);
+    private static final BooleanSetting DEPRECATED_LASTFM_NOW_PLAYING = new BooleanSetting("morphe_music_lastfm_now_playing", FALSE);
+    private static final IntegerSetting DEPRECATED_LASTFM_MIN_SONG_DURATION = new IntegerSetting("morphe_music_lastfm_min_song_duration", 30);
+    private static final IntegerSetting DEPRECATED_LASTFM_DELAY_PERCENT = new IntegerSetting("morphe_music_lastfm_delay_percent", 50);
+    private static final IntegerSetting DEPRECATED_LASTFM_DELAY_SECONDS = new IntegerSetting("morphe_music_lastfm_delay_seconds", 180);
 
     public static final BooleanSetting CROSSFADE_CAST_DISCLAIMER = new BooleanSetting("morphe_music_crossfade_cast_disclaimer", TRUE);
     public static final BooleanSetting CROSSFADE_ON_SEEK = new BooleanSetting("morphe_music_crossfade_on_seek", TRUE, parentsAll(CROSSFADE_AVAILABILITY, parent(CROSSFADE_ENABLED)));
@@ -697,9 +701,6 @@ public class Settings extends SharedYouTubeSettings {
     static {
         migrateOldSettingToNew(DEPRECATED_HIDE_LIBRARY_NEW_BUTTON, HIDE_NEW_BUTTON);
         migrateOldSettingToNew(DEPRECATED_HIDE_NOTIFICATION_BUTTON, HIDE_ACTIVITY_BUTTON);
-        migrateOldSettingToNew(DEPRECATED_EXTERNAL_DOWNLOADER_FLYOUT_BUTTON, DEPRECATED_EXTERNAL_DOWNLOADER_FLYOUT_MENU);
-        migrateOldSettingToNew(DEPRECATED_HIDE_CATEGORY_BAR, HIDE_FILTER_BAR);
-        migrateOldSettingToNew(DEPRECATED_PERMANENT_REPEAT, REMEMBER_REPEAT_STATE);
         migrateOldSettingToNew(DEPRECATED_SONOS_CAST, CASTING);
         migrateInAppDownloadsToDownloadMode();
         migrateDownloadButtonOverride();
@@ -712,6 +713,15 @@ public class Settings extends SharedYouTubeSettings {
         migrateWordAnimation();
         migrateOldSettingToNew(DEPRECATED_LYRICS_COLOROS_LOCKSCREEN, LYRICS_LYRICINFO_LOCKSCREEN);
         migratePlaybackSpeed();
+        // Each service had its own copy. ListenBrainz is migrated last, so its values win.
+        migrateOldSettingToNew(DEPRECATED_LASTFM_NOW_PLAYING, SCROBBLING_NOW_PLAYING);
+        migrateOldSettingToNew(DEPRECATED_LASTFM_MIN_SONG_DURATION, SCROBBLING_MIN_SONG_DURATION);
+        migrateOldSettingToNew(DEPRECATED_LASTFM_DELAY_PERCENT, SCROBBLING_DELAY_PERCENT);
+        migrateOldSettingToNew(DEPRECATED_LASTFM_DELAY_SECONDS, SCROBBLING_DELAY_SECONDS);
+        migrateOldSettingToNew(DEPRECATED_LISTENBRAINZ_NOW_PLAYING, SCROBBLING_NOW_PLAYING);
+        migrateOldSettingToNew(DEPRECATED_LISTENBRAINZ_MIN_SONG_DURATION, SCROBBLING_MIN_SONG_DURATION);
+        migrateOldSettingToNew(DEPRECATED_LISTENBRAINZ_DELAY_PERCENT, SCROBBLING_DELAY_PERCENT);
+        migrateOldSettingToNew(DEPRECATED_LISTENBRAINZ_DELAY_SECONDS, SCROBBLING_DELAY_SECONDS);
     }
 
     static {
@@ -721,17 +731,11 @@ public class Settings extends SharedYouTubeSettings {
             SPOOF_APP_VERSION_TARGET.resetToDefault();
         }
 
-        SeekBarPreference.register(new SeekBarConfig(LISTENBRAINZ_MIN_SONG_DURATION,
+        SeekBarPreference.register(new SeekBarConfig(SCROBBLING_MIN_SONG_DURATION,
                 10, 60, 5, "s"));
-        SeekBarPreference.register(new SeekBarConfig(LISTENBRAINZ_DELAY_PERCENT,
+        SeekBarPreference.register(new SeekBarConfig(SCROBBLING_DELAY_PERCENT,
                 30, 95, 5, "%"));
-        SeekBarPreference.register(new SeekBarConfig(LISTENBRAINZ_DELAY_SECONDS,
-                30, 360, 10, "s"));
-        SeekBarPreference.register(new SeekBarConfig(LASTFM_MIN_SONG_DURATION,
-                10, 60, 5, "s"));
-        SeekBarPreference.register(new SeekBarConfig(LASTFM_DELAY_PERCENT,
-                30, 95, 5, "%"));
-        SeekBarPreference.register(new SeekBarConfig(LASTFM_DELAY_SECONDS,
+        SeekBarPreference.register(new SeekBarConfig(SCROBBLING_DELAY_SECONDS,
                 30, 360, 10, "s"));
         SeekBarPreference.register(new SeekBarConfig(SMART_DOWNLOADS_MAX_SONGS,
                 SmartDownloadsManager.MIN_MAX_SONGS, 1000, 10, ""));
@@ -869,7 +873,7 @@ public class Settings extends SharedYouTubeSettings {
             return;
         }
         final String order = LYRICS_SOURCE.get();
-        if (order == null || (!order.contains("BiniLyrics") && !order.contains("RMM"))) {
+        if (!order.contains("BiniLyrics") && !order.contains("RMM")) {
             return;
         }
         final String migrated = order.replace("BiniLyrics", "LyricsPlus")

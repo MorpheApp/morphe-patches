@@ -221,11 +221,6 @@ final class AnimatedArtworkView extends TextureView
      * If the video shows its first frame. Until then the view is transparent.
      */
     private boolean rendering;
-    /**
-     * Videos with an aspect ratio this close to square count as square.
-     */
-    private static final float SQUARE_VIDEO_TOLERANCE = 0.05f;
-
     private int videoWidth;
     private int videoHeight;
 
@@ -425,6 +420,8 @@ final class AnimatedArtworkView extends TextureView
     @Override
     protected void onDetachedFromWindow() {
         resetFullscreenState();
+        playerPage = null;
+        miniplayer = null;
         getViewTreeObserver().removeOnPreDrawListener(this);
         super.onDetachedFromWindow();
     }
@@ -498,9 +495,12 @@ final class AnimatedArtworkView extends TextureView
      * @return If the full player is shown.
      */
     private boolean updatePlayerPageBounds() {
-        if (playerPage == null) {
+        if (playerPage == null || !playerPage.isAttachedToWindow()) {
             playerPage = PlayerPage.find(this);
-            if (playerPage == null) return false;
+            if (playerPage == null) {
+                miniplayer = null;
+                return false;
+            }
             miniplayer = PlayerPage.findMiniplayer(playerPage);
         }
 
@@ -941,13 +941,6 @@ final class AnimatedArtworkView extends TextureView
         final int width = getWidth();
         final int height = getHeight();
         if (videoWidth <= 0 || videoHeight <= 0 || width == 0 || height == 0) return;
-
-        // The Apple Music player stretches its artwork in height, and so does a square video.
-        // Other videos are still cropped, so they are not distorted.
-        if (embedded && Math.abs((float) videoWidth / videoHeight - 1) <= SQUARE_VIDEO_TOLERANCE) {
-            setTransform(new Matrix());
-            return;
-        }
 
         final float widthScale = (float) width / videoWidth;
         final float heightScale = (float) height / videoHeight;

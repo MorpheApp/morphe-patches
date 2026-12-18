@@ -20,7 +20,23 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+/**
+ * Sets the content of a feed, and restores its scroll position.
+ * The last match is the call that scrolls to the top if there is no position to restore.
+ */
 internal object ScrollPositionFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "L", "Landroid/os/Bundle;", "Z", "Z", "Z"),
+    filters = listOf(
+        string("scroll_position"),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "V")
+    )
+)
+
+/**
+ * 21.50 and older.
+ */
+internal object ScrollPositionLegacyFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PROTECTED, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),

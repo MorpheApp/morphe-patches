@@ -325,8 +325,14 @@ internal object PaneFragmentOnStartFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     filters = paneFragmentOnStartPageStyleFilters() + listOf(
+        // Skips the listeners of the current page when the page is the Shorts player, for example.
+        opcode(Opcode.IF_NEZ),
         // Holder of the listeners.
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
         fieldAccess(opcode = Opcode.IGET_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
         opcode(Opcode.CHECK_CAST, location = InstructionLocation.MatchAfterImmediately()),
         methodCall(
@@ -354,7 +360,13 @@ internal object PaneFragmentOnStart2149Fingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     filters = paneFragmentOnStartPageStyleFilters() + listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        // Skips the listeners of the current page when the page is the Shorts player, for example.
+        opcode(Opcode.IF_NEZ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
         methodCall(
             opcode = Opcode.INVOKE_INTERFACE,
             parameters = { listOf(paneFragmentType) },
@@ -409,11 +421,13 @@ internal object PaneFragmentOnResumeBefore2051Fingerprint : Fingerprint(
     parameters = listOf(),
     filters = listOf(
         string("reel_watch_pager_fragment"),
+        // Skips the listeners when the page is the Shorts player.
+        opcode(Opcode.IF_NEZ, location = InstructionLocation.MatchAfterWithin(5)),
         // The navigator.
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             definingClass = "this",
-            location = InstructionLocation.MatchAfterWithin(5)
+            location = InstructionLocation.MatchAfterImmediately()
         ),
         // The listeners of the current page.
         fieldAccess(opcode = Opcode.IGET_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
@@ -497,7 +511,13 @@ internal object PaneFragmentOnStartLegacyFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        // Skips the listeners of the current page when the page is the Shorts player, for example.
+        opcode(Opcode.IF_NEZ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
         methodCall(
             opcode = Opcode.INVOKE_INTERFACE,
             parameters = { listOf(paneFragmentType) },

@@ -25,6 +25,7 @@ import android.widget.TextView;
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -214,9 +215,10 @@ public final class FeedVideoCardsPatch {
      * Root host that is not shaped like a full width card -> the hosts inside it that the like count is drawn on:
      * the host of a thumbnail beside the texts (see {@link #findSideThumbnail(ViewGroup)}), or the cards
      * of a row of a grid, such as the shelves of a channel on tablets, which are shaped like full width cards.
+     * The hosts are kept weakly, as they are in the root host, which would otherwise never be removed.
      * Used only on the main thread.
      */
-    private static final Map<ViewGroup, List<ViewGroup>> innerCards = new WeakHashMap<>();
+    private static final Map<ViewGroup, List<WeakReference<ViewGroup>>> innerCards = new WeakHashMap<>();
 
     /** Shorts that are kept. */
     private static final int MAX_SHORTS = 500;
@@ -351,14 +353,15 @@ public final class FeedVideoCardsPatch {
      */
     @Nullable
     public static ViewGroup findInnerCardAt(ViewGroup root, float rootX, float rootY) {
-        List<ViewGroup> cards = innerCards.get(root);
+        List<WeakReference<ViewGroup>> cards = innerCards.get(root);
         if (cards == null || cards.size() < 2) {
             return null;
         }
         Rect bounds = new Rect();
         final int x = Math.round(rootX);
         final int y = Math.round(rootY);
-        for (ViewGroup card : cards) {
+        for (WeakReference<ViewGroup> cardRef : cards) {
+            ViewGroup card = cardRef.get();
             if (card == null || !card.isShown()) {
                 continue;
             }
@@ -1348,6 +1351,15 @@ public final class FeedVideoCardsPatch {
             return NOT_READY;
         }
         if (!hasVideoBadge(thumbnail, thumbnail, new Rect())) {
+            // The inline player hides the duration badge of the card it plays. The card is still a
+            // single video, recognized by its description or element.
+            if (PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) {
+                String playingId = findVideoIdByDescription(root, false);
+                if (playingId != null && (playingId.equals(VideoInformation.getVideoId())
+                        || playingId.equals(VideoInformation.getPlayerResponseVideoId()))) {
+                    return playingId;
+                }
+            }
             // A mix or a playlist, which shows a badge without a duration.
             return PLAYLIST;
         }
@@ -1499,6 +1511,14 @@ public final class FeedVideoCardsPatch {
      * Used only on the main thread.
      */
     private static final Set<ViewGroup> scrollChecks = Collections.newSetFromMap(new WeakHashMap<>());
+    /**
+     * Root hosts that were laid out before their content was drawn, which are checked again before each frame
+     * until it is. The content of an element can be drawn later without a new layout, such as by RenderNext
+     * after the feed is refreshed, or the title of a Short, so what is drawn on the card is shown with its
+     * content. Litho and RenderNext roots are checked the same way.
+     * Used only on the main thread.
+     */
+    private static final Set<ViewGroup> contentChecks = Collections.newSetFromMap(new WeakHashMap<>());
     /** Tree observers of the windows the listeners were added to. Used only on the main thread. */
     private static final Map<ViewTreeObserver, Boolean> treeObservers = new WeakHashMap<>();
     private static final Rect visibleRect = new Rect();
@@ -1629,6 +1649,7 @@ public final class FeedVideoCardsPatch {
                 }
                 // Added again below if the card is still checked again.
                 scrollChecks.remove(root);
+                contentChecks.remove(root);
                 if (!root.isAttachedToWindow() || ElementHostsPatch.isElementHost(root.getParent())) {
                     continue;
                 }
@@ -1785,30 +1806,67 @@ public final class FeedVideoCardsPatch {
 
                         // The badges are drawn above the title on the thumbnail, in the row of the duration
                         // on the thumbnails of videos: the view count at the start, and the like count
-                        // at the end, above the row. The title is the highest text in the bottom half.
-                        int titleTop = Integer.MAX_VALUE;
-                        Rect textRect = new Rect();
-                        ArrayDeque<View> textHosts = new ArrayDeque<>();
-                        textHosts.add(card);
+                        // at the end, above the row. The title is the highest text in the bottom half
+                        // of the thumbnail.
+                        // The card can be larger than the thumbnail, such as a RenderNext column of a grid
+                        // with its margins, so the thumbnail is the smallest image shaped like a Short:
+                        // an image view of Litho, or an image drawn by RenderNext.
+                        Rect thumbnail = null;
+                        List<Rect> textRects = new ArrayList<>();
+                        Rect rect = new Rect();
+                        ArrayDeque<View> cardHosts = new ArrayDeque<>();
+                        cardHosts.add(card);
                         View host;
-                        while ((host = textHosts.poll()) != null) {
+                        while ((host = cardHosts.poll()) != null) {
                             for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(host)) {
-                                textRect.set(text.bounds());
+                                Rect textRect = new Rect(text.bounds());
                                 if (host != card) {
                                     card.offsetDescendantRectToMyCoords(host, textRect);
                                 }
-                                if (textRect.top >= card.getHeight() / 2) {
-                                    titleTop = Math.min(titleTop, textRect.top);
-                                }
+                                textRects.add(textRect);
+                            }
+                            List<Rect> images = new ArrayList<>();
+                            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(host)) {
+                                images.add(new Rect(image.bounds()));
                             }
                             if (host instanceof ViewGroup group) {
                                 for (int i = 0, count = group.getChildCount(); i < count; i++) {
                                     View child = group.getChildAt(i);
-                                    if (ElementHostsPatch.isElementHost(child)
-                                            && child.getVisibility() == View.VISIBLE) {
-                                        textHosts.add(child);
+                                    if (child.getVisibility() != View.VISIBLE) {
+                                        continue;
+                                    }
+                                    if (ElementHostsPatch.isElementHost(child)) {
+                                        cardHosts.add(child);
+                                    } else if (child instanceof ImageView) {
+                                        images.add(new Rect(child.getLeft(), child.getTop(),
+                                                child.getRight(), child.getBottom()));
                                     }
                                 }
+                            }
+                            for (Rect image : images) {
+                                rect.set(image);
+                                if (host != card) {
+                                    card.offsetDescendantRectToMyCoords(host, rect);
+                                }
+                                final int imageWidth = rect.width();
+                                if (imageWidth >= MIN_SHORTS_WIDTH_DP * density
+                                        && rect.height() >= imageWidth * MIN_SHORTS_HEIGHT_OF_WIDTH
+                                        && rect.height() <= imageWidth * MAX_SHORTS_HEIGHT_OF_WIDTH
+                                        && (thumbnail == null || rect.height() < thumbnail.height())) {
+                                    thumbnail = new Rect(rect);
+                                }
+                            }
+                        }
+                        // The images are not drawn yet. The card is used until they are.
+                        final boolean thumbnailFound = thumbnail != null;
+                        if (!thumbnailFound) {
+                            thumbnail = new Rect(0, 0, width, card.getHeight());
+                            retry = true;
+                        }
+                        int titleTop = Integer.MAX_VALUE;
+                        for (Rect textRect : textRects) {
+                            if (textRect.top >= thumbnail.centerY() && textRect.top < thumbnail.bottom) {
+                                titleTop = Math.min(titleTop, textRect.top);
                             }
                         }
                         // The title is not drawn yet, such as while only the top of a Short that enters the list
@@ -1816,17 +1874,17 @@ public final class FeedVideoCardsPatch {
                         // which is at the top of the Short, is drawn until the title is drawn.
                         final boolean titleShown = titleTop != Integer.MAX_VALUE;
                         if (!titleShown) {
-                            titleTop = card.getHeight() / 2;
+                            titleTop = thumbnail.centerY();
                             retry = true;
                         }
                         // The row above the title, as the duration badge at the end of the row.
                         final int rowBottom = titleTop - Math.round(SHORTS_TITLE_GAP_DP * density);
                         final int rowTop = rowBottom - Math.round(SHORTS_ROW_HEIGHT_DP * density);
                         final int margin = Math.round(SHORTS_ROW_MARGIN_DP * density);
-                        final int edge = FeedViewCountPatch.isRtl(card) ? margin : width - margin;
+                        final int edge = FeedViewCountPatch.isRtl(card) ? thumbnail.left + margin
+                                : thumbnail.right - margin;
                         FeedViewCountPatch.ThumbnailFrame frame = new FeedViewCountPatch.ThumbnailFrame(
-                                new Rect(edge, rowTop, edge, rowBottom), new Rect(0, 0, width, card.getHeight()),
-                                !titleShown);
+                                new Rect(edge, rowTop, edge, rowBottom), thumbnail, !titleShown || !thumbnailFound);
                         cards.add(card);
                         cardIds.add(cardId);
                         shortsFrames.add(frame);
@@ -1836,6 +1894,19 @@ public final class FeedVideoCardsPatch {
                     scheduleRetry(root);
                 } else {
                     retries.remove(root);
+                }
+                boolean contentPending = NOT_READY.equals(videoId);
+                for (FeedViewCountPatch.ThumbnailFrame frame : shortsFrames) {
+                    // The title or the thumbnail of the Short is not drawn yet.
+                    contentPending |= frame.estimated();
+                }
+                if (contentPending) {
+                    // Checked before each frame only until the first retries are done, as a card that never
+                    // draws its texts is not checked again before each frame.
+                    Integer attempt = retries.get(root);
+                    if (attempt == null || attempt < MAX_RETRIES) {
+                        contentChecks.add(root);
+                    }
                 }
                 if (NOT_READY.equals(videoId)) {
                     if (enteringVideoId != null && cards.isEmpty()) {
@@ -1860,14 +1931,22 @@ public final class FeedVideoCardsPatch {
                 }
                 final String cardVideoId = PLAYLIST.equals(videoId) ? null : videoId;
 
-                List<ViewGroup> previousCards = cards.isEmpty()
-                        ? innerCards.remove(root)
-                        : innerCards.put(root, cards);
+                List<WeakReference<ViewGroup>> previousCards;
+                if (cards.isEmpty()) {
+                    previousCards = innerCards.remove(root);
+                } else {
+                    List<WeakReference<ViewGroup>> cardRefs = new ArrayList<>(cards.size());
+                    for (ViewGroup card : cards) {
+                        cardRefs.add(new WeakReference<>(card));
+                    }
+                    previousCards = innerCards.put(root, cardRefs);
+                }
                 if (previousCards != null) {
-                    for (ViewGroup previous : previousCards) {
+                    for (WeakReference<ViewGroup> previousRef : previousCards) {
+                        ViewGroup previous = previousRef.get();
                         // Litho reuses the hosts, so a previous card can be in another root host now,
                         // which draws on it.
-                        if (!cards.contains(previous) && findRootHost(previous) == root) {
+                        if (previous != null && !cards.contains(previous) && findRootHost(previous) == root) {
                             cardVideoIds.remove(previous);
                             FeedEngagementCountsPatch.onCardLaidOut(previous, null, null);
                             if (shortsCards.remove(previous)) {
@@ -1931,6 +2010,15 @@ public final class FeedVideoCardsPatch {
      * is shown with the card, such as on a card that enters the list.
      */
     private static final ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
+        if (!contentChecks.isEmpty()) {
+            for (ViewGroup root : contentChecks.toArray(new ViewGroup[0])) {
+                if (root != null) {
+                    rootsToUpdate.put(root, Boolean.TRUE);
+                }
+            }
+            contentChecks.clear();
+            rootsUpdateScheduled = true;
+        }
         if (rootsUpdateScheduled) {
             updateRootsRunnable.run();
         }

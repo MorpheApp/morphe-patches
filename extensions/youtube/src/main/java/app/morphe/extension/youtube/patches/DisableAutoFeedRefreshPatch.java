@@ -649,6 +649,28 @@ public class DisableAutoFeedRefreshPatch {
     /**
      * Injection point.
      * <p>
+     * When the app comes back from the background, the hidden pages start again with the page shown.
+     * A hidden page that told the app it is the current page would take the place of the page shown,
+     * and for example the back button of the search would no longer work.
+     *
+     * @param original Whether the page does not tell the app that it is the current page.
+     */
+    public static boolean skipCurrentPageListeners(boolean original, Object page) {
+        if (original) {
+            return true;
+        }
+        for (HiddenPage hidden : hiddenPages) {
+            if (hidden.pageRef.get() == page) {
+                Logger.printDebug(() -> "Hidden page is not the current page: " + getPageName(page));
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Without the refresh, the Home button only scrolls the feed to the top.
      */
     public static boolean refreshFeedWithHomeButton(boolean original) {

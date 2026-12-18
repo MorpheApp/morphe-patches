@@ -18,6 +18,7 @@ import app.morphe.patches.youtube.layout.buttons.navigation.translucentNavigatio
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
+import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -157,6 +158,35 @@ val hideStatusBarPatch = patch(
             }
         }
 
+        // Without the edge to edge top bar, the layout of the window consumes the window insets,
+        // so the views of the player are not given new insets, and the player overlays keep
+        // the insets read when the player was created. The overlays then use the insets
+        // of the layout of the window, the same as 20.26 does without the edge to edge top bar.
+        if (is_20_51_or_greater && !is_21_49_or_greater) {
+            val windowLayoutInsetsField = SystemWindowInsetsChangedFingerprint.instructionMatches[2]
+                .getInstruction<ReferenceInstruction>().reference
+
+            PlayerOverlaysInsetsConstructorFingerprint.let {
+                it.method.apply {
+                    val ownerRegister = it.instructionMatches[3].getInstruction<TwoRegisterInstruction>().registerB
+
+                    listOf(it.instructionMatches[5], it.instructionMatches[1]).forEach { match ->
+                        val insetsRegister = match.getInstruction<OneRegisterInstruction>().registerA
+                        val freeRegister = findFreeRegister(match.index + 1, insetsRegister, ownerRegister)
+
+                        addInstructions(
+                            match.index + 1,
+                            """
+                                iget-object v$freeRegister, v$ownerRegister, $windowLayoutInsetsField
+                                invoke-static { v$insetsRegister, v$freeRegister }, $EXTENSION_CLASS->getPlayerOverlaysInsetsSource(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+                                move-result-object v$insetsRegister
+                            """
+                        )
+                    }
+                }
+            }
+        }
+
         // Without the edge to edge top bar, the views laid out with the window insets are not told
         // when the system UI changes, and they are laid out again only if the window insets change.
         // The views are told the same as with the edge to edge top bar, by sending a value to the subject
@@ -192,7 +222,7 @@ val hideStatusBarPatch = patch(
             it.method.apply {
                 val insetsRegister = it.instructionMatches.first()
                     .getInstruction<FiveRegisterInstruction>().registerC
-                val viewIndex = it.instructionMatches.last().index
+                val viewIndex = it.instructionMatches[1].index
                 val viewRegister = getInstruction<TwoRegisterInstruction>(viewIndex).registerA
 
                 addInstruction(

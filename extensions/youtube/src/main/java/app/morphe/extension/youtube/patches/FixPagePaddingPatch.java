@@ -154,7 +154,10 @@ public final class FixPagePaddingPatch {
      */
     public static void setFeedListPadding(View view, int left, int top, int right, int bottom) {
         final int topPaddingGrowth = top - view.getPaddingTop();
-        final boolean scrollToTop = topPaddingGrowth > 0 && !view.canScrollVertically(-1);
+        // A list of a tab that is not on screen keeps its padding, and scrolling it moves the
+        // first row of that other feed, so only the feed on screen is scrolled.
+        final boolean scrollToTop = topPaddingGrowth > 0 && !view.canScrollVertically(-1)
+                && view.isShown() && view.getWindowVisibility() == View.VISIBLE;
 
         view.setPadding(left, top, right, bottom);
 

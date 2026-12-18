@@ -67,11 +67,6 @@ public final class AiProtocolDetector {
                                                boolean locked, Confidence confidence, String reason) {
             return new ValidationResult(error, protocol, locked, confidence, reason);
         }
-
-        /** Never claims 100% certainty. */
-        public boolean uncertain() {
-            return !locked || confidence != Confidence.HIGH || error != null;
-        }
     }
 
     /**

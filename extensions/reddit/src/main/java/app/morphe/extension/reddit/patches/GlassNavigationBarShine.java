@@ -18,26 +18,15 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Shader;
 
-import java.util.Random;
+import androidx.annotation.Nullable;
 
-import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import java.util.Random;
 
 /**
  * Shine and grain of the glass shapes: a glow inside the top, a shade inside the bottom,
  * a rim of light that is brightest at two opposite corners, and fine noise.
  */
 final class GlassNavigationBarShine {
-
-    private static final int SHINE_PERCENT = GlassNavigationBarPatch.GLASS_ENABLED
-            ? SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_SHINE)
-            : 0;
-    private static final int GRAIN_PERCENT = GlassNavigationBarPatch.GLASS_ENABLED
-            ? SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_GRAIN)
-            : 0;
-
-    static final boolean SHINE_ENABLED = SHINE_PERCENT > 0;
-    private static final boolean GRAIN_ENABLED = GRAIN_PERCENT > 0;
 
     /**
      * Size of the repeated noise tile, in pixels.
@@ -65,18 +54,39 @@ final class GlassNavigationBarShine {
     private static final int WHITE_RGB = 0xFFFFFF;
 
     /**
-     * The gradients are made for a unit square, and are scaled to each shape.
+     * Gradients of a shine. They are made for a unit square, and are scaled to each shape.
      */
-    private static final Shader TOP_GLOW_DARK = createVerticalGradient(0, 0.5f,
-            whiteWithAlpha(TOP_GLOW_ALPHA_DARK), 0x00FFFFFF);
-    private static final Shader TOP_GLOW_LIGHT = createVerticalGradient(0, 0.5f,
-            whiteWithAlpha(TOP_GLOW_ALPHA_LIGHT), 0x00FFFFFF);
-    private static final Shader BOTTOM_SHADE_DARK = createVerticalGradient(0.6f, 1,
-            0, blackWithAlpha(BOTTOM_SHADE_ALPHA_DARK));
-    private static final Shader BOTTOM_SHADE_LIGHT = createVerticalGradient(0.6f, 1,
-            0, blackWithAlpha(BOTTOM_SHADE_ALPHA_LIGHT));
-    private static final Shader RIM_DARK = createRimGradient(RIM_START_ALPHA_DARK, RIM_END_ALPHA_DARK);
-    private static final Shader RIM_LIGHT = createRimGradient(RIM_START_ALPHA_LIGHT, RIM_END_ALPHA_LIGHT);
+    private static final class ShineShaders {
+        final int shinePercent;
+        final float rimStrokeWidth;
+        final Shader topGlowDark;
+        final Shader topGlowLight;
+        final Shader bottomShadeDark;
+        final Shader bottomShadeLight;
+        final Shader rimDark;
+        final Shader rimLight;
+
+        ShineShaders(int shinePercent) {
+            this.shinePercent = shinePercent;
+            this.rimStrokeWidth = (RIM_BASE_WIDTH_DP + RIM_EXTRA_WIDTH_DP * shinePercent / 100) * getDensity();
+            this.topGlowDark = createVerticalGradient(0, 0.5f,
+                    whiteWithAlpha(TOP_GLOW_ALPHA_DARK, shinePercent), 0x00FFFFFF);
+            this.topGlowLight = createVerticalGradient(0, 0.5f,
+                    whiteWithAlpha(TOP_GLOW_ALPHA_LIGHT, shinePercent), 0x00FFFFFF);
+            this.bottomShadeDark = createVerticalGradient(0.6f, 1,
+                    0, blackWithAlpha(BOTTOM_SHADE_ALPHA_DARK, shinePercent));
+            this.bottomShadeLight = createVerticalGradient(0.6f, 1,
+                    0, blackWithAlpha(BOTTOM_SHADE_ALPHA_LIGHT, shinePercent));
+            this.rimDark = createRimGradient(RIM_START_ALPHA_DARK, RIM_END_ALPHA_DARK, shinePercent);
+            this.rimLight = createRimGradient(RIM_START_ALPHA_LIGHT, RIM_END_ALPHA_LIGHT, shinePercent);
+        }
+    }
+
+    /**
+     * Shaders of the last drawn shine. The bar always has the same shine, the settings preview any.
+     */
+    @Nullable
+    private static ShineShaders shineShaders;
 
     private static final Paint FILL_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
     private static final Paint RIM_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -87,36 +97,40 @@ final class GlassNavigationBarShine {
 
     static {
         RIM_PAINT.setStyle(Paint.Style.STROKE);
-        RIM_PAINT.setStrokeWidth((RIM_BASE_WIDTH_DP + RIM_EXTRA_WIDTH_DP * SHINE_PERCENT / 100)
-                * getDensity());
-
-        if (GRAIN_ENABLED) {
-            final int[] pixels = new int[GRAIN_SIZE * GRAIN_SIZE];
-            final Random random = new Random(GRAIN_SEED);
-            for (int i = 0; i < pixels.length; i++) {
-                pixels[i] = random.nextBoolean() ? 0xFFFFFFFF : 0xFF000000;
-            }
-            final Bitmap bitmap = Bitmap.createBitmap(pixels, GRAIN_SIZE, GRAIN_SIZE, Bitmap.Config.ARGB_8888);
-            GRAIN_PAINT.setShader(new BitmapShader(bitmap, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
-            GRAIN_PAINT.setAlpha(Math.round(GRAIN_MAX_ALPHA * GRAIN_PERCENT / 100 * 255));
-        }
     }
 
     private GlassNavigationBarShine() {
     }
 
-    /**
-     * @param alpha Alpha at a shine of 100%.
-     */
-    private static int whiteWithAlpha(float alpha) {
-        return (Math.round(alpha * SHINE_PERCENT / 100 * 255) << 24) | WHITE_RGB;
+    private static Shader createGrainShader() {
+        final int[] pixels = new int[GRAIN_SIZE * GRAIN_SIZE];
+        final Random random = new Random(GRAIN_SEED);
+        for (int i = 0; i < pixels.length; i++) {
+            pixels[i] = random.nextBoolean() ? 0xFFFFFFFF : 0xFF000000;
+        }
+        final Bitmap bitmap = Bitmap.createBitmap(pixels, GRAIN_SIZE, GRAIN_SIZE, Bitmap.Config.ARGB_8888);
+        return new BitmapShader(bitmap, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
+    }
+
+    private static ShineShaders getShaders(int shinePercent) {
+        if (shineShaders == null || shineShaders.shinePercent != shinePercent) {
+            shineShaders = new ShineShaders(shinePercent);
+        }
+        return shineShaders;
     }
 
     /**
      * @param alpha Alpha at a shine of 100%.
      */
-    private static int blackWithAlpha(float alpha) {
-        return Math.round(alpha * SHINE_PERCENT / 100 * 255) << 24;
+    private static int whiteWithAlpha(float alpha, int shinePercent) {
+        return (Math.round(alpha * shinePercent / 100 * 255) << 24) | WHITE_RGB;
+    }
+
+    /**
+     * @param alpha Alpha at a shine of 100%.
+     */
+    private static int blackWithAlpha(float alpha, int shinePercent) {
+        return Math.round(alpha * shinePercent / 100 * 255) << 24;
     }
 
     private static Shader createVerticalGradient(float startY, float endY, int startColor, int endColor) {
@@ -126,10 +140,14 @@ final class GlassNavigationBarShine {
     /**
      * Diagonal from the top left to the bottom right, with no light in the middle.
      */
-    private static Shader createRimGradient(float startAlpha, float endAlpha) {
+    private static Shader createRimGradient(float startAlpha, float endAlpha, int shinePercent) {
         return new LinearGradient(
                 0, 0, 1, 1,
-                new int[]{whiteWithAlpha(startAlpha), 0x00FFFFFF, whiteWithAlpha(endAlpha)},
+                new int[]{
+                        whiteWithAlpha(startAlpha, shinePercent),
+                        0x00FFFFFF,
+                        whiteWithAlpha(endAlpha, shinePercent)
+                },
                 RIM_POSITIONS,
                 Shader.TileMode.CLAMP
         );
@@ -139,8 +157,8 @@ final class GlassNavigationBarShine {
      * Draws the grain and the glow and shade inside a glass shape.
      */
     static void drawSurface(Canvas canvas, float left, float top, float width, float height,
-                            float radius, boolean dark) {
-        if ((!GRAIN_ENABLED && !SHINE_ENABLED) || width <= 0 || height <= 0) {
+                            float radius, boolean dark, int shinePercent, int grainPercent) {
+        if ((grainPercent <= 0 && shinePercent <= 0) || width <= 0 || height <= 0) {
             return;
         }
 
@@ -150,12 +168,17 @@ final class GlassNavigationBarShine {
 
         final int saveCount = canvas.save();
         canvas.clipPath(CLIP_PATH);
-        if (GRAIN_ENABLED) {
+        if (grainPercent > 0) {
+            if (GRAIN_PAINT.getShader() == null) {
+                GRAIN_PAINT.setShader(createGrainShader());
+            }
+            GRAIN_PAINT.setAlpha(Math.round(GRAIN_MAX_ALPHA * grainPercent / 100 * 255));
             canvas.drawRect(left, top, left + width, top + height, GRAIN_PAINT);
         }
-        if (SHINE_ENABLED) {
-            fillGradient(canvas, dark ? TOP_GLOW_DARK : TOP_GLOW_LIGHT, left, top, width, height);
-            fillGradient(canvas, dark ? BOTTOM_SHADE_DARK : BOTTOM_SHADE_LIGHT, left, top, width, height);
+        if (shinePercent > 0) {
+            ShineShaders shaders = getShaders(shinePercent);
+            fillGradient(canvas, dark ? shaders.topGlowDark : shaders.topGlowLight, left, top, width, height);
+            fillGradient(canvas, dark ? shaders.bottomShadeDark : shaders.bottomShadeLight, left, top, width, height);
         }
         canvas.restoreToCount(saveCount);
     }
@@ -164,13 +187,18 @@ final class GlassNavigationBarShine {
      * Draws the rim of light inside the edge of a glass shape.
      */
     static void drawRim(Canvas canvas, float left, float top, float width, float height,
-                        float radius, boolean dark) {
-        final float inset = RIM_PAINT.getStrokeWidth() / 2;
-        if (!SHINE_ENABLED || width <= 2 * inset || height <= 2 * inset) {
+                        float radius, boolean dark, int shinePercent) {
+        if (shinePercent <= 0) {
+            return;
+        }
+        ShineShaders shaders = getShaders(shinePercent);
+        RIM_PAINT.setStrokeWidth(shaders.rimStrokeWidth);
+        final float inset = shaders.rimStrokeWidth / 2;
+        if (width <= 2 * inset || height <= 2 * inset) {
             return;
         }
 
-        setGradient(RIM_PAINT, dark ? RIM_DARK : RIM_LIGHT, left, top, width, height);
+        setGradient(RIM_PAINT, dark ? shaders.rimDark : shaders.rimLight, left, top, width, height);
         final float rimRadius = Math.max(0, radius - inset);
         canvas.drawRoundRect(left + inset, top + inset, left + width - inset, top + height - inset,
                 rimRadius, rimRadius, RIM_PAINT);

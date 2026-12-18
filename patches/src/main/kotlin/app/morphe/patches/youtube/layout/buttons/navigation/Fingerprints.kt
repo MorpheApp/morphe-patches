@@ -167,6 +167,7 @@ internal object SetBottomUiHeightFingerprint : Fingerprint(
  * Moves the navigation bar out of the screen while the miniplayer is dragged to be dismissed.
  * Other listeners of the same drag cancel autoplay, so only the navigation bar listener is hooked.
  * Before 21.23 the method of the navigation bar for this drag is empty.
+ * 21.51+ has two of these methods, and a feature flag decides which one moves the navigation bar.
  */
 internal object AutoHideNavigationBarOnDismissMiniplayerFingerprint : Fingerprint(
     classFingerprint = Fingerprint(
@@ -338,6 +339,36 @@ internal fun navigationBarBlurSourceDrawFingerprint(blurClass: ClassDef) = Finge
     returnType = "V",
     parameters = listOf("Landroid/graphics/Canvas;"),
     filters = listOf(
+        methodCall(smali = "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V")
+    )
+)
+
+/**
+ * The draw method of [NavigationBarBlurDrawFingerprint] that keeps the recorded blur, 21.45+.
+ * The last filter sets the field that tells the blur is recorded, right after the view is drawn into it.
+ */
+internal fun navigationBarBlurRecordedSetFingerprint(blurClass: ClassDef) = Fingerprint(
+    definingClass = blurClass.type,
+    name = "draw",
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Canvas;"),
+    filters = listOf(
+        methodCall(smali = "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V"),
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, definingClass = "this", type = "Z")
+    )
+)
+
+/**
+ * The read of the field set by [navigationBarBlurRecordedSetFingerprint], which decides if the recorded blur
+ * is drawn again instead of drawing the view into it.
+ */
+internal fun navigationBarBlurRecordedGetFingerprint(blurClass: ClassDef, recordedField: String) = Fingerprint(
+    definingClass = blurClass.type,
+    name = "draw",
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Canvas;"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", name = recordedField, type = "Z"),
         methodCall(smali = "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V")
     )
 )

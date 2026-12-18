@@ -45,7 +45,7 @@ val hideMusicPlaylistsPatch = patch(
     )
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.GENERAL_PLAYLISTS.addPreferences(
             SwitchPreference("morphe_hide_music_playlists", summary = true),
             TextPreference("morphe_music_playlist_words", inputType = InputType.TEXT_MULTI_LINE),
             NonInteractivePreference(

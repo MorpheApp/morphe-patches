@@ -143,6 +143,7 @@ val ghostPlayPatch = patch(
                     ),
                     PreferenceCategory(
                         key = "morphe_ghost_play_cat_buttons",
+                        titleKey = "morphe_buttons_category_title",
                         sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_ghost_play_toolbar_button", summary = true),

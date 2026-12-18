@@ -112,7 +112,6 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_music_hide_comments_timestamp_button", titleKey = "morphe_hide_comments_timestamp_button_title")
                 )
             ),
-            SwitchPreference("morphe_music_hide_audio_video_toggle"),
             PreferenceCategory(
                 titleKey = "morphe_music_hide_lyrics_panel_category_title",
                 preferences = setOf(
@@ -123,8 +122,12 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_music_hide_lyrics_translate_button", titleKey = "morphe_hide_translate_button_title")
                 )
             ),
+        )
+
+        PreferenceScreen.PLAYER_BUTTONS.addPreferences(
+            SwitchPreference("morphe_music_hide_audio_video_toggle"),
             SwitchPreference("morphe_music_hide_repeat_button"),
-            SwitchPreference("morphe_music_hide_shuffle_button"),
+            SwitchPreference("morphe_music_hide_shuffle_button")
         )
 
         addLithoFilter(COMMENTS_FILTER)

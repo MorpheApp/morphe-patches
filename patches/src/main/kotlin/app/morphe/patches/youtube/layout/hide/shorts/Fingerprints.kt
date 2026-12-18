@@ -174,7 +174,44 @@ internal object RenderNextUIFeatureFlagFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Keeps the first tap of a double tap in one of two fields, depending on whether the taps are traced.
+ */
 internal object DoubleTapToLikeLogicFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+    filters = listOf(
+        literal(255),
+        methodCall("Landroid/view/MotionEvent;->getEventTime()J"),
+        methodCall("Ljava/lang/Math;->hypot(DD)D"),
+        // If the taps are traced.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(),
+            returnType = "Z",
+            location = MatchAfterWithin(15)
+        ),
+        // Traced first tap.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(15)
+        ),
+        opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
+        // If there is a first tap that is not traced.
+        fieldAccess(
+            opcode = Opcode.IGET_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        ),
+        opcode(Opcode.IF_NEZ, location = MatchAfterWithin(5))
+    )
+)
+
+/**
+ * 21.50 and older.
+ */
+internal object DoubleTapToLikeLogicLegacyFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("Landroid/view/MotionEvent;"),
     filters = listOf(

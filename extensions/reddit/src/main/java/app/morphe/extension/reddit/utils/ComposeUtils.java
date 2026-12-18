@@ -69,6 +69,11 @@ public final class ComposeUtils {
         Object patch_windowInsetsPadding(WindowInsets insets);
 
         /**
+         * graphicsLayer(block), where the block gets a GraphicsLayerScope. Available only with 2026.40.0+
+         */
+        Object patch_graphicsLayer(Function1<?, ?> block);
+
+        /**
          * graphicsLayer(shape = shape, clip = true). Available only with 2026.45.0+
          */
         Object patch_clip(Object shape);
@@ -146,7 +151,7 @@ public final class ComposeUtils {
     }
 
     /**
-     * @return mutableStateOf(value), as a {@link MutableState}. Available only with 2026.47.0+
+     * @return mutableStateOf(value), as a {@link MutableState}. Available only with 2026.40.0+
      */
     @SuppressWarnings("SameReturnValue")
     @Nullable

@@ -819,35 +819,6 @@ public final class FeedViewCountPatch {
                 if (viewCount == null || !NUMBER_PATTERN.matcher(viewCount).find()) {
                     return;
                 }
-                // Some cards show it below the title, such as the Shorts of the search results.
-                // They have no badge, decided now, as the texts of a card that enters the list
-                // are drawn after its thumbnail, so the badge would be shown and then removed.
-                Pattern countPattern = getViewCountTextPattern(viewCount);
-                ProtoNode shortItem = null;
-                for (ProtoNode node : textNodes) {
-                    if (node.getText().startsWith(FeedVideoCardsPatch.SHORTS_ITEM_PREFIX)) {
-                        shortItem = node.getParent();
-                        break;
-                    }
-                }
-                nodes:
-                for (ProtoNode node : textNodes) {
-                    String text = node.getText();
-                    // The texts of the Short itself are not drawn, such as its accessibility label,
-                    // which has the view count in some languages.
-                    if (text.length() > MAX_SUBTITLE_LENGTH || node.getParent() == shortItem) {
-                        continue;
-                    }
-                    for (ProtoNode parent = node.getParent(); parent != null; parent = parent.getParent()) {
-                        final int field = parent.getFieldNumber();
-                        if (field == METADATA_FIELD || field == COMMAND_FIELD) {
-                            continue nodes;
-                        }
-                    }
-                    if (countPattern.matcher(text).find()) {
-                        return;
-                    }
-                }
                 synchronized (shortsViewCounts) {
                     shortsViewCounts.put(videoId, viewCount);
                 }
@@ -1506,18 +1477,6 @@ public final class FeedViewCountPatch {
             synchronized (shortsViewCounts) {
                 viewCount = shortsViewCounts.get(videoId);
             }
-            if (viewCount != null) {
-                // The view count is shown only once, and some layouts can show it below the title.
-                CardInfo info = new CardInfo(0);
-                findCardInfo(host, host, info, new Rect());
-                String count = SPACES_PATTERN.matcher(viewCount).replaceAll("");
-                for (PlacedText placed : info.texts) {
-                    if (SPACES_PATTERN.matcher(placed.text).replaceAll("").contains(count)) {
-                        viewCount = null;
-                        break;
-                    }
-                }
-            }
             duration = shortsFrame.duration;
             thumbnail = shortsFrame.thumbnail;
         } else if (checkCard && !FeedVideoCardsPatch.isInDialog(host) && !(videoId != null
@@ -1884,6 +1843,17 @@ public final class FeedViewCountPatch {
             final int height = bottom - top;
 
             textPaint.setTextSize(Math.min(maxTextSize, height * TEXT_SIZE_OF_HEIGHT));
+            if (duration != null) {
+                // The badge can reach below the duration badge with its padding, but its content ends before it,
+                // so neither badge covers the other's text, as on the small thumbnails of the rows of a playlist.
+                final int start = rtl ? frame.right - margin : frame.left + margin;
+                final int room = (rtl ? start - duration.right : duration.left - start) - px(PADDING_DP) - px(GAP_DP);
+                // The icon and the text scale with the text size.
+                final float content = textPaint.getTextSize() * ICON_SIZE_OF_TEXT + textPaint.measureText(viewCount);
+                if (room > 0 && content > room) {
+                    textPaint.setTextSize(textPaint.getTextSize() * room / content);
+                }
+            }
             final float iconSize = textPaint.getTextSize() * ICON_SIZE_OF_TEXT;
             final int width = Math.round(px(PADDING_DP) * 2 + iconSize + px(GAP_DP)
                     + textPaint.measureText(viewCount));

@@ -126,7 +126,7 @@ public final class PlaylistTagsPatch {
      *         items, or null if the item holds no proto, such as a header.
      */
     @Nullable
-    private static byte[] serialize(@Nullable Object item) {
+    static byte[] serialize(@Nullable Object item) {
         if (item instanceof MessageWrapper wrapper) {
             item = wrapper.patch_getMessage();
         }

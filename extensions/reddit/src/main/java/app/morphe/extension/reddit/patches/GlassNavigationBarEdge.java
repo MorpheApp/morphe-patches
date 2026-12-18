@@ -7,8 +7,6 @@
 
 package app.morphe.extension.reddit.patches;
 
-import static app.morphe.extension.reddit.patches.GlassNavigationBarPatch.FROSTED_ENABLED;
-import static app.morphe.extension.reddit.patches.GlassNavigationBarPatch.STRENGTH;
 import static app.morphe.extension.reddit.utils.ComposeUtils.getDensity;
 
 import android.graphics.Canvas;
@@ -17,6 +15,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Shader;
 
+import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassLook;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStrength;
 
 /**
@@ -48,7 +47,8 @@ final class GlassNavigationBarEdge {
 
     private static final Paint EDGE_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
     private static final Paint OUTLINE_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private static final Paint SHADOW_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final Paint BALANCED_SHADOW_PAINT = createShadowPaint(false);
+    private static final Paint SOLID_SHADOW_PAINT = createShadowPaint(true);
     private static final Path SHADOW_CLIP_PATH = new Path();
 
     static {
@@ -58,14 +58,18 @@ final class GlassNavigationBarEdge {
         EDGE_PAINT.setStrokeWidth(EDGE_WIDTH_DP * density);
         OUTLINE_PAINT.setStyle(Paint.Style.STROKE);
         OUTLINE_PAINT.setStrokeWidth(EDGE_WIDTH_DP * density);
+    }
 
-        final boolean solid = STRENGTH == GlassStrength.SOLID;
-        SHADOW_PAINT.setShadowLayer(
+    private static Paint createShadowPaint(boolean solid) {
+        final float density = getDensity();
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paint.setShadowLayer(
                 (solid ? SOLID_SHADOW_BLUR_DP : BALANCED_SHADOW_BLUR_DP) * density,
                 0,
                 SHADOW_OFFSET_DP * density,
                 solid ? SOLID_SHADOW_COLOR : BALANCED_SHADOW_COLOR
         );
+        return paint;
     }
 
     private GlassNavigationBarEdge() {
@@ -75,7 +79,7 @@ final class GlassNavigationBarEdge {
      * @return Space around the search button for its shadow, in pixels.
      */
     static int getShadowMargin() {
-        return STRENGTH == GlassStrength.CLEAR
+        return GlassNavigationBarPatch.LOOK.strength() == GlassStrength.CLEAR
                 ? 0
                 : (int) Math.ceil(SHADOW_MARGIN_DP * getDensity());
     }
@@ -84,8 +88,8 @@ final class GlassNavigationBarEdge {
      * Draws a shadow outside a shape, if the glass strength has one.
      */
     static void drawShadow(Canvas canvas, float left, float top, float width, float height,
-                           float radius) {
-        if (STRENGTH == GlassStrength.CLEAR) {
+                           float radius, GlassStrength strength) {
+        if (strength == GlassStrength.CLEAR) {
             return;
         }
 
@@ -103,7 +107,7 @@ final class GlassNavigationBarEdge {
                 top + height - SHADOW_INSET_PX,
                 shadowRadius,
                 shadowRadius,
-                SHADOW_PAINT
+                strength == GlassStrength.SOLID ? SOLID_SHADOW_PAINT : BALANCED_SHADOW_PAINT
         );
         canvas.restoreToCount(saveCount);
     }
@@ -112,8 +116,8 @@ final class GlassNavigationBarEdge {
      * Draws the surface effects and edges of the capsule or the search button.
      */
     static void drawEdges(Canvas canvas, float left, float top, float width, float height,
-                          float radius, boolean dark) {
-        drawSurfaceAndEdge(canvas, left, top, width, height, radius, dark, FROSTED_ENABLED);
+                          float radius, boolean dark, GlassLook look) {
+        drawSurfaceAndEdge(canvas, left, top, width, height, radius, dark, look, look.frosted());
     }
 
     /**
@@ -121,8 +125,8 @@ final class GlassNavigationBarEdge {
      * if the glass strength or shine has them.
      */
     static void drawOutline(Canvas canvas, float left, float top, float width, float height,
-                            float radius, boolean dark) {
-        drawSurfaceAndEdge(canvas, left, top, width, height, radius, dark, false);
+                            float radius, boolean dark, GlassLook look) {
+        drawSurfaceAndEdge(canvas, left, top, width, height, radius, dark, look, false);
     }
 
     /**
@@ -130,29 +134,34 @@ final class GlassNavigationBarEdge {
      */
     private static void drawSurfaceAndEdge(Canvas canvas, float left, float top, float width,
                                            float height, float radius, boolean dark,
-                                           boolean clearEdge) {
-        GlassNavigationBarShine.drawSurface(canvas, left, top, width, height, radius, dark);
+                                           GlassLook look, boolean clearEdge) {
+        final GlassStrength strength = look.strength();
+        final int shinePercent = look.shinePercent();
+        GlassNavigationBarShine.drawSurface(canvas, left, top, width, height, radius, dark,
+                shinePercent, look.grainPercent());
 
         // The rim replaces the light edge.
-        if (GlassNavigationBarShine.SHINE_ENABLED) {
-            GlassNavigationBarShine.drawRim(canvas, left, top, width, height, radius, dark);
-            if (STRENGTH != GlassStrength.CLEAR) {
-                drawHairline(canvas, left, top, width, height, radius, dark);
+        if (shinePercent > 0) {
+            GlassNavigationBarShine.drawRim(canvas, left, top, width, height, radius, dark,
+                    shinePercent);
+            if (strength != GlassStrength.CLEAR) {
+                drawHairline(canvas, left, top, width, height, radius, dark, strength);
             }
             return;
         }
 
-        if (STRENGTH != GlassStrength.CLEAR) {
+        if (strength != GlassStrength.CLEAR) {
             drawLightEdge(canvas, left, top, width, height, radius, dark);
-            drawHairline(canvas, left, top, width, height, radius, dark);
+            drawHairline(canvas, left, top, width, height, radius, dark, strength);
         } else if (clearEdge) {
             drawLightEdge(canvas, left, top, width, height, radius, dark);
         }
     }
 
     private static void drawHairline(Canvas canvas, float left, float top, float width,
-                                     float height, float radius, boolean dark) {
-        final int color = STRENGTH == GlassStrength.SOLID
+                                     float height, float radius, boolean dark,
+                                     GlassStrength strength) {
+        final int color = strength == GlassStrength.SOLID
                 ? (dark ? SOLID_OUTLINE_DARK : SOLID_OUTLINE_LIGHT)
                 : (dark ? BALANCED_OUTLINE_DARK : BALANCED_OUTLINE_LIGHT);
         OUTLINE_PAINT.setColor(color);

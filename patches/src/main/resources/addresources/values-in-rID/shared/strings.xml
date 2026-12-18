@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Impor gagal: %s</string>
   <string name="morphe_settings_navigate_up">Navigasi ke atas</string>
   <string name="morphe_settings_search_hint">Cari setelan</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s dari %2$s menyala</string>
   <string name="morphe_settings_search_bar_hint">Telusuri %s</string>
   <string name="morphe_settings_search_idle_description">Cari setelan Morphe</string>
   <string name="morphe_settings_screen_info_title">Tentang</string>
@@ -117,7 +119,7 @@ Ekspor pengaturan ke file untuk menyimpan semuanya, atau salin tanpa pengaturan 
   <string name="morphe_auto_export_overwrite">Tulis Ulang</string>
   <string name="morphe_auto_export_write_failed">Gagal menyimpan berkas pengaturan</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Penambalan</string>
+  <string name="morphe_settings_about_component">Patch</string>
   <string name="morphe_settings_about_version">Versi</string>
   <string name="morphe_settings_about_prerelease">Pra-rilis</string>
   <string name="morphe_settings_about_update_available">Tersedia pembaruan: %s</string>
