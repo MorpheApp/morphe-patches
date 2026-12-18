@@ -333,10 +333,6 @@ public final class QQProvider implements LyricsProvider {
         return raw;
     }
 
-    private static String decodeXmlEntities(String text) {
-        return HtmlEntities.decode(text);
-    }
-
     private static List<String> parseQrcMetadata(String text, long[] offsetOut) {
         List<String> metadata = new ArrayList<>();
         if (text == null || text.isEmpty()) {
@@ -377,15 +373,7 @@ public final class QQProvider implements LyricsProvider {
             return lines;
         }
 
-        String content = text;
-        Matcher xml = QRC_XML.matcher(text);
-        final boolean hasXmlWrapper = xml.find();
-        if (hasXmlWrapper) {
-            content = decodeXmlEntities(xml.group(1));
-        }
-        final boolean decodeLines = decodeEntities && !hasXmlWrapper;
-
-        for (String rawLine : content.split("\\r?\\n")) {
+        for (String rawLine : text.split("\\r?\\n")) {
             String line = rawLine.trim();
             if (line.isEmpty()) {
                 continue;
@@ -427,7 +415,7 @@ public final class QQProvider implements LyricsProvider {
             for (int i = 0; i < offsets.size(); i++) {
                 long wordStart = offsets.get(i);
                 long wordEnd = (i < offsets.size() - 1) ? offsets.get(i + 1) : lineEnd;
-                String wordText = decodeLines ? HtmlEntities.decode(texts.get(i)) : texts.get(i);
+                String wordText = decodeEntities ? HtmlEntities.decode(texts.get(i)) : texts.get(i);
                 if (wordText.isEmpty()) {
                     continue;
                 }
@@ -438,7 +426,7 @@ public final class QQProvider implements LyricsProvider {
             }
             if (words.isEmpty() && !lineContent.isEmpty()) {
                 String stripped = QRC_WORD.matcher(lineContent).replaceAll("").trim();
-                if (decodeLines) {
+                if (decodeEntities) {
                     stripped = HtmlEntities.decode(stripped);
                 }
                 if (!stripped.isEmpty()) {
@@ -539,7 +527,7 @@ public final class QQProvider implements LyricsProvider {
     private static UnwrappedPayload unwrapQrcXml(String payload) {
         Matcher matcher = QRC_XML.matcher(payload);
         return matcher.find()
-                ? new UnwrappedPayload(decodeXmlEntities(matcher.group(1)), true)
+                ? new UnwrappedPayload(HtmlEntities.decode(matcher.group(1)), true)
                 : new UnwrappedPayload(payload, false);
     }
 

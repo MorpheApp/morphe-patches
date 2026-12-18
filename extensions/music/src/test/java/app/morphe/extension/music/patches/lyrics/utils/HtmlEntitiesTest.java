@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6593
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -41,5 +41,23 @@ public class HtmlEntitiesTest {
         assertEquals("&apos;", HtmlEntities.decode("&amp;apos;"));
         assertEquals("Tom & It's", HtmlEntities.decode("Tom & It&apos;s"));
         assertEquals("&#+39; &#-1; &#55296;", HtmlEntities.decode("&#+39; &#-1; &#55296;"));
+    }
+
+    @Test
+    public void decodeHandlesMultipleAndMixedEntities() {
+        assertEquals("AB", HtmlEntities.decode("&#65;&#66;"));
+        assertEquals("A&B", HtmlEntities.decode("&#65;&amp;&#66;"));
+        assertEquals("J", HtmlEntities.decode("&#x4a;"));
+        assertEquals("B", HtmlEntities.decode("&#X42;"));
+    }
+
+    @Test
+    public void decodeKeepsInvalidNumericEntities() {
+        assertEquals("&#xZZZ;", HtmlEntities.decode("&#xZZZ;"));
+        assertEquals("&#abc;", HtmlEntities.decode("&#abc;"));
+        assertEquals("&#9999999;", HtmlEntities.decode("&#9999999;"));
+        assertEquals("&#x;", HtmlEntities.decode("&#x;"));
+        assertEquals("&#0;", HtmlEntities.decode("&#0;"));
+        assertEquals("&#xFFFFFFFFFF;", HtmlEntities.decode("&#xFFFFFFFFFF;"));
     }
 }

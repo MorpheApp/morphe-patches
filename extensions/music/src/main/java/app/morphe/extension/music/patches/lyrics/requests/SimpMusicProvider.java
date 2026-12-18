@@ -76,15 +76,11 @@ public final class SimpMusicProvider implements LyricsProvider {
             sb.append(rawLine).append('\n');
         }
 
-        String result = decodeHtmlEntities(sb.toString());
+        String result = HtmlEntities.decode(sb.toString());
         // The whitespace next to a tag marks a word boundary, so it is left for the parser
         // to read; only runs of spaces inside the text are folded here.
         result = result.replaceAll("[ \t]{2,}", " ");
         return result.trim();
-    }
-
-    static String decodeHtmlEntities(String text) {
-        return HtmlEntities.decode(text);
     }
 
     /** A CJK word boundary is carried by the timings, so the spaces its richSync writes between words are noise in the drawn text. */

@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6593
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -103,33 +103,28 @@ public final class HtmlEntities {
         if (body.length() < 2) {
             return null;
         }
-        final int radix;
-        final String digits;
         final char second = body.charAt(1);
-        if (second == 'x' || second == 'X') {
-            if (body.length() < 3) {
-                return null;
-            }
-            radix = 16;
-            digits = body.substring(2);
-        } else {
-            radix = 10;
-            digits = body.substring(1);
-        }
-        final char firstDigit = digits.charAt(0);
-        if (firstDigit == '+' || firstDigit == '-') {
+        final boolean hex = second == 'x' || second == 'X';
+        final int radix = hex ? 16 : 10;
+        final int start = hex ? 2 : 1;
+        if (start >= body.length()) {
             return null;
         }
-        try {
-            final int codePoint = Integer.parseInt(digits, radix);
-            if (codePoint <= 0
-                    || !Character.isValidCodePoint(codePoint)
-                    || (codePoint >= Character.MIN_SURROGATE && codePoint <= Character.MAX_SURROGATE)) {
+        int codePoint = 0;
+        for (int i = start, length = body.length(); i < length; i++) {
+            final int digit = Character.digit(body.charAt(i), radix);
+            if (digit < 0) {
                 return null;
             }
-            return new String(Character.toChars(codePoint));
-        } catch (NumberFormatException ex) {
+            codePoint = codePoint * radix + digit;
+            if (codePoint > Character.MAX_CODE_POINT) {
+                return null;
+            }
+        }
+        if (codePoint == 0
+                || (codePoint >= Character.MIN_SURROGATE && codePoint <= Character.MAX_SURROGATE)) {
             return null;
         }
+        return new String(Character.toChars(codePoint));
     }
 }

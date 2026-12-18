@@ -1667,12 +1667,17 @@ public final class WordAnimationUtils {
         return result;
     }
 
+    private static final float MIN_ROMAN_CLUSTER_GAP_PX = 2.5f;
+    private static final float ROMAN_CLUSTER_GAP_FONT_RATIO = 0.14f;
+    private static final float MIN_RUBY_CLUSTER_GAP_PX = 1.5f;
+    private static final float RUBY_CLUSTER_GAP_FONT_RATIO = 0.05f;
+
     /**
      * Minimum horizontal gap preserved between adjacent romaji clusters so neighboring words
      * never touch or collapse visually when a preceding cluster lacks a trailing space.
      */
     static float minRomanClusterGap(float fontSizePx) {
-        return Math.max(2.5f, fontSizePx * 0.14f);
+        return Math.max(MIN_ROMAN_CLUSTER_GAP_PX, fontSizePx * ROMAN_CLUSTER_GAP_FONT_RATIO);
     }
 
     /**
@@ -1680,7 +1685,7 @@ public final class WordAnimationUtils {
      * ruby font size).
      */
     static float minRubyClusterGap(float fontSizePx) {
-        return Math.max(1.5f, fontSizePx * 0.05f);
+        return Math.max(MIN_RUBY_CLUSTER_GAP_PX, fontSizePx * RUBY_CLUSTER_GAP_FONT_RATIO);
     }
 
     private static boolean hasNextClusterOnLine(
