@@ -2149,18 +2149,6 @@ public final class NavigationBarPatch {
     };
 
     /**
-     * Native Settings buttons of the toolbar, such as the one of the account page.
-     * The Settings button added by Morphe is added after the hidden buttons are removed.
-     */
-    private static final String[] SETTINGS_BUTTON_ENUMS = {
-            "SETTINGS",
-            "SETTINGS_CAIRO",
-            "SETTINGS_LIGHT",
-            "SETTINGS_MATERIAL",
-            "ACCOUNT_SETTINGS"
-    };
-
-    /**
      * Icon of the Settings button of Morphe, which is also its id in the toolbar buttons order.
      */
     public static final String SETTING_BUTTON_ENUM_NAME = "SETTINGS_CAIRO";
@@ -2598,7 +2586,8 @@ public final class NavigationBarPatch {
                     boolean isCreate = Utils.equalsAny(iconName, CREATE_BUTTON_ENUMS);
                     boolean isNotification = Utils.equalsAny(iconName, NOTIFICATION_BUTTON_ENUMS);
                     boolean isSearch = NavigationBar.NavigationButton.SEARCH.ytEnumNames.contains(iconName);
-                    boolean isSettings = Utils.equalsAny(iconName, SETTINGS_BUTTON_ENUMS);
+                    // The Settings button of Morphe is added after this, so only the button of the app is removed.
+                    boolean isSettings = NavigationBar.NavigationButton.SETTINGS.ytEnumNames.contains(iconName);
 
                     // The wide search bar and the search button of the navigation bar open the search
                     // with a click on this button, which is hidden by its view. Without the button
