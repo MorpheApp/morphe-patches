@@ -422,6 +422,14 @@ public final class CommentsSearchFilter extends Filter {
         }
     }
 
+    private static void rememberShownComment(String commentId, List<String> terms) {
+        CommentDecision existing = commentDecisions.get(commentId);
+        if (existing != null && existing.terms == terms && !existing.hidden) {
+            return;
+        }
+        commentDecisions.put(commentId, new CommentDecision(terms, false));
+    }
+
     /**
      * @return Texts of the buffer that look like ids, such as the id of the comment.
      */
@@ -648,19 +656,20 @@ public final class CommentsSearchFilter extends Filter {
                     commentId = entityCommentId;
                 }
             }
-            if (containsAllTerms(foldCase(text.toString()), terms)) {
+            final boolean matchesTerms = containsAllTerms(foldCase(text.toString()), terms);
+            if (commentEntity == null) {
+                if (matchesTerms && commentId != null) {
+                    rememberShownComment(commentId, terms);
+                }
+                return bytes; // The filter searches the comment when it's laid out.
+            }
+            if (matchesTerms) {
                 // Remember that the comment is shown, so its replies and replies button are not
                 // mistaken for the replies of a hidden comment when they are laid out separately.
                 if (commentId != null) {
-                    CommentDecision existing = findDecision(commentDecisions, commentId, terms);
-                    if (existing == null || existing.hidden) {
-                        commentDecisions.put(commentId, new CommentDecision(terms, false));
-                    }
+                    rememberShownComment(commentId, terms);
                 }
                 return bytes;
-            }
-            if (commentEntity == null) {
-                return bytes; // The filter searches the comment when it's laid out.
             }
 
             // The replies of the comment can be laid out outside the comment on some app versions,
