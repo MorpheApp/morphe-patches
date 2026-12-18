@@ -17,6 +17,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.PatchException
@@ -463,11 +464,41 @@ val navigationBarHookPatch = patch(description = "Hooks the active navigation or
         }
 
         // Hook onto navigation bar touches. Needed to detect a tap on the selected
-        // navigation button closes the search, as the button is not selected again.
+        // navigation button closes the search, as the button is not selected again,
+        // and to keep the navigation bar the replaced raw coordinates below are relative to.
         PivotBarDispatchTouchEventFingerprint.method.addInstruction(
             0,
-            "invoke-static { p1 }, $EXTENSION_CLASS->navigationBarTouched(Landroid/view/MotionEvent;)V",
+            "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->navigationBarTouched(Landroid/view/View;Landroid/view/MotionEvent;)V",
         )
+
+        // The navigation bar finds the button under a touch from the raw coordinates of the touch,
+        // which are wrong in a scaled window, such as the floating window of some devices.
+        // Replace them with coordinates found from the touch relative to the navigation bar.
+        listOf(
+            PivotBarGestureSingleTapUpFingerprint,
+            PivotBarGestureShowPressFingerprint,
+            PivotBarLongPressButtonFingerprint,
+            PivotBarDispatchScrollFingerprint
+        ).forEach { fingerprint ->
+            fingerprint.method.apply {
+                findInstructionIndicesReversedOrThrow {
+                    val reference = getReference<MethodReference>()
+                    reference?.definingClass == "Landroid/view/MotionEvent;"
+                            && (reference.name == "getRawX" || reference.name == "getRawY")
+                }.forEach { index ->
+                    val instruction = getInstruction<FiveRegisterInstruction>(index)
+                    val register = instruction.registerC
+                    // X or Y.
+                    val axis = instruction.getReference<MethodReference>()!!.name.removePrefix("getRaw")
+
+                    replaceInstruction(
+                        index,
+                        "invoke-static/range { v$register .. v$register }, " +
+                                "$EXTENSION_CLASS->getTouchRaw$axis(Landroid/view/MotionEvent;)F"
+                    )
+                }
+            }
+        }
 
         // Hook onto back button pressed. Needed to fix race problem with
         // Litho filtering based on navigation tab before the tab is updated.
