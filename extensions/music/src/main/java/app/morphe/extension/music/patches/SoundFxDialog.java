@@ -33,7 +33,7 @@ public final class SoundFxDialog {
 
     private static final int ACCENT_ORANGE = Color.parseColor("#FF7A1A");
     private static final String[] PRESETS = {
-            "Flat", "Panoramic 360°", "Hi-Fi Live", "Clear Vocal", "Mega Bass",
+            "Flat", "Beat blast", "Panoramic 360°", "Hi-Fi Live", "Clear Vocal", "Mega Bass",
             "Bass boost", "DJ Club", "Vinyl", "Jazz", "Pop", "Rock", "CRL",
             "Slowed + reverb", "Nightcore", "8D"
     };
@@ -48,8 +48,8 @@ public final class SoundFxDialog {
 
     // Vivo DeepField Sound Lab Controls
     private Switch panoSwitch;
-    private SeekBar panoWidthSeek, megaBassSeek, vocalClaritySeek;
-    private TextView panoWidthVal, megaBassVal, vocalClarityVal;
+    private SeekBar panoWidthSeek, megaBassSeek, vocalClaritySeek, beatBlastSeek;
+    private TextView panoWidthVal, megaBassVal, vocalClarityVal, beatBlastVal;
 
     // 10-Band EQ & Tone
     private final VerticalEqSlider[] eqBars = new VerticalEqSlider[10];
@@ -102,7 +102,7 @@ public final class SoundFxDialog {
         TextView resetBtn = makeGlassPillBtn("Reset", Color.parseColor("#E2E8F0"));
         resetBtn.setOnClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-            SoundFxEngine.applyPreset(profile, "Flat");
+            SoundFxEngine.resetToFlat(profile);
             profile.enabled = false;
             SoundFxEngine.applyAndSave(profile);
             syncUiFromProfile();
@@ -158,11 +158,12 @@ public final class SoundFxDialog {
             if (syncingUi) return;
             profile.enabled = checked;
             saveLive();
+            refreshPresetChipStyles();
         });
         masterRow.addView(masterSwitch);
         body.addView(masterRow);
 
-        // Preset Chips (DeepField + Genre + Hydra Presets)
+        // Preset Chips (8D works concurrently with any selected preset!)
         HorizontalScrollView presetScroll = new HorizontalScrollView(context);
         presetScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout presetRow = new LinearLayout(context);
@@ -175,7 +176,18 @@ public final class SoundFxDialog {
             chip.setPadding(dp(14), dp(8), dp(14), dp(8));
             chip.setOnClickListener(v -> {
                 v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                SoundFxEngine.applyPreset(profile, name);
+                if ("8D".equals(name)) {
+                    if (profile.enabled && profile.eightDEnabled) {
+                        profile.eightDEnabled = false;
+                        if ("8D".equals(profile.preset)) {
+                            profile.preset = "Flat";
+                        }
+                    } else {
+                        SoundFxEngine.applyPreset(profile, "8D");
+                    }
+                } else {
+                    SoundFxEngine.applyPreset(profile, name);
+                }
                 SoundFxEngine.applyAndSave(profile);
                 syncUiFromProfile();
             });
@@ -219,6 +231,15 @@ public final class SoundFxDialog {
                 saveLive();
             }
         }, sb -> megaBassSeek = sb);
+
+        beatBlastVal = addSliderRow(deepFieldCard, "Beat Blast (Beat > Voice)", 0, 100, v -> {
+            beatBlastVal.setText(v + "%");
+            if (!syncingUi) {
+                enableCustomMaster();
+                profile.beatBlastPct = v;
+                saveLive();
+            }
+        }, sb -> beatBlastSeek = sb);
 
         vocalClarityVal = addSliderRow(deepFieldCard, "Clear Vocal Presence", 0, 100, v -> {
             vocalClarityVal.setText(v + "%");
@@ -310,7 +331,7 @@ public final class SoundFxDialog {
         }, sb -> tempoSeek = sb);
         body.addView(speedCard);
 
-        // 8D Audio Card with Live Orbiting Radar
+        // 8D Audio Card with Live Orbiting Radar (Independent spatial toggle!)
         LinearLayout eightDHeader = new LinearLayout(context);
         eightDHeader.setOrientation(LinearLayout.HORIZONTAL);
         eightDHeader.setGravity(Gravity.CENTER_VERTICAL);
@@ -319,7 +340,11 @@ public final class SoundFxDialog {
         eightDSwitch = makeOrangeSwitch();
         eightDSwitch.setOnCheckedChangeListener((b, checked) -> {
             if (syncingUi) return;
-            if (checked) enableCustomMaster();
+            if (checked) {
+                enableMasterKeepPreset();
+            } else if ("8D".equals(profile.preset)) {
+                profile.preset = "Flat";
+            }
             profile.eightDEnabled = checked;
             saveLive();
             syncUiFromProfile();
@@ -448,6 +473,14 @@ public final class SoundFxDialog {
         refreshPresetChipStyles();
     }
 
+    private void enableMasterKeepPreset() {
+        profile.enabled = true;
+        boolean prev = syncingUi;
+        syncingUi = true;
+        masterSwitch.setChecked(true);
+        syncingUi = prev;
+    }
+
     private void syncPanoSwitchQuietly(boolean checked) {
         boolean prev = syncingUi;
         syncingUi = true;
@@ -484,6 +517,8 @@ public final class SoundFxDialog {
         panoWidthVal.setText(profile.panoramicWidthPct + "%");
         megaBassSeek.setProgress(profile.megaBassPct);
         megaBassVal.setText(profile.megaBassPct + "%");
+        beatBlastSeek.setProgress(profile.beatBlastPct);
+        beatBlastVal.setText(profile.beatBlastPct + "%");
         vocalClaritySeek.setProgress(profile.vocalClarityPct);
         vocalClarityVal.setText(profile.vocalClarityPct + "%");
 
@@ -536,7 +571,15 @@ public final class SoundFxDialog {
 
     private void refreshPresetChipStyles() {
         for (TextView chip : presetChips) {
-            boolean sel = chip.getText().toString().equals(profile.preset) && profile.enabled;
+            String name = chip.getText().toString();
+            boolean sel;
+            if ("8D".equals(name)) {
+                sel = profile.enabled && profile.eightDEnabled;
+            } else if ("Flat".equals(name)) {
+                sel = profile.enabled && "Flat".equals(profile.preset) && !profile.eightDEnabled;
+            } else {
+                sel = profile.enabled && name.equals(profile.preset);
+            }
             chip.setTextColor(sel ? Color.WHITE : Color.parseColor("#D4D4D8"));
             chip.setBackground(pillBg(sel ? "#44FF7A1A" : "#1CFFFFFF", 18,
                     sel ? "#FF7A1A" : "#33FFFFFF"));
