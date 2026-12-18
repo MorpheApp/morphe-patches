@@ -10,6 +10,8 @@ package app.morphe.extension.youtube.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -32,6 +34,8 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.utils.LocalQueueSheet;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRoutes;
+import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
+import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch.MediaControls;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -83,6 +87,25 @@ public final class LocalQueuePatch {
     @GuardedBy("LOCK")
     private static final Set<String> metadataLoading = new HashSet<>();
     private static volatile long lastAdvanceTime;
+    @Nullable
+    private static volatile String pendingNotificationVideoId;
+    private static volatile boolean notificationPlaybackDispatched;
+    private static volatile boolean notificationPlaybackLifecycleCallbacksRegistered;
+
+    private static final Application.ActivityLifecycleCallbacks notificationPlaybackLifecycleCallbacks =
+            new Application.ActivityLifecycleCallbacks() {
+                @Override
+                public void onActivityResumed(Activity activity) {
+                    schedulePendingNotificationPlayback(activity);
+                }
+
+                @Override public void onActivityCreated(Activity activity, Bundle state) { }
+                @Override public void onActivityStarted(Activity activity) { }
+                @Override public void onActivityPaused(Activity activity) { }
+                @Override public void onActivityStopped(Activity activity) { }
+                @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) { }
+                @Override public void onActivityDestroyed(Activity activity) { }
+            };
 
     @Nullable
     private static volatile Runnable changeListener;
@@ -143,6 +166,39 @@ public final class LocalQueuePatch {
         return isEnabled() && size() > 0;
     }
 
+    /** Whether the Local Queue has an item in the requested direction from the current video. */
+    public static boolean canNavigate(boolean next) {
+        if (!isEnabled()) return false;
+
+        synchronized (LOCK) {
+            load();
+            if (next) {
+                return !items.isEmpty() && pendingNotificationVideoId == null;
+            }
+
+            return previousPlayedIndex(VideoInformation.getVideoId()) >= 0;
+        }
+    }
+
+    /**
+     * Handles the main player's Previous/Next controls while Local Queue is active.
+     * The controls stay available in the player, but a missing adjacent queue item is a no-op.
+     */
+    public static boolean onPlayerControlPressed(boolean next) {
+        if (!isEnabled()) return false;
+
+        if (!isAdvanceGuardActive() && canNavigate(next)) {
+            if (next) {
+                advance();
+            } else {
+                navigatePrevious();
+            }
+        }
+        // Consume the event even at either queue boundary so YouTube cannot fall through
+        // to a mix, history item, or suggested video.
+        return true;
+    }
+
     /**
      * Puts a video at the start of the queue so it plays next, or at the end of the queue.
      * A video already in the queue is moved. If nothing is playing and the queue is empty,
@@ -155,13 +211,6 @@ public final class LocalQueuePatch {
             }
 
             final boolean playNow = PlayerType.getCurrent().isNoneOrHidden() && size() == 0;
-            if (playNow) {
-                if (!startPlayback(videoId)) {
-                    Utils.showSnackbarShort(str("morphe_local_queue_play_failed"));
-                }
-                return;
-            }
-
             synchronized (LOCK) {
                 load();
                 Item item = take(items, videoId);
@@ -182,6 +231,14 @@ public final class LocalQueuePatch {
 
             Utils.showSnackbarShort(str("morphe_queue_added"));
             notifyChanged();
+            // Queue the item before starting it so onVideoChanged can retain it in history.
+            if (playNow) {
+                if (startPlayback(videoId)) {
+                    lastAdvanceTime = System.currentTimeMillis();
+                } else {
+                    Utils.showSnackbarShort(str("morphe_local_queue_play_failed"));
+                }
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "add failure", ex);
         }
@@ -194,6 +251,10 @@ public final class LocalQueuePatch {
         synchronized (LOCK) {
             load();
             if (take(items, videoId) == null && take(played, videoId) == null) return;
+            if (videoId.equals(pendingNotificationVideoId)) {
+                pendingNotificationVideoId = null;
+                notificationPlaybackDispatched = false;
+            }
             save();
         }
         notifyChanged();
@@ -220,6 +281,8 @@ public final class LocalQueuePatch {
             if (items.isEmpty() && played.isEmpty()) return;
             items.clear();
             played.clear();
+            pendingNotificationVideoId = null;
+            notificationPlaybackDispatched = false;
             save();
         }
         notifyChanged();
@@ -231,6 +294,11 @@ public final class LocalQueuePatch {
      * so the queue continues from it.
      */
     public static void play(String videoId) {
+        synchronized (LOCK) {
+            pendingNotificationVideoId = null;
+            notificationPlaybackDispatched = false;
+        }
+        notifyChanged();
         if (!startPlayback(videoId)) {
             Utils.showSnackbarShort(str("morphe_local_queue_play_failed"));
             return;
@@ -242,7 +310,7 @@ public final class LocalQueuePatch {
             final int index = indexOf(played, videoId);
             if (index < 0) return;
 
-            // Can exceed the maximum size, so going back never drops videos from the end of the queue.
+            // Going back keeps all later videos in order so the queue can continue from this point.
             List<Item> playedAfter = played.subList(index + 1, played.size());
             if (playedAfter.isEmpty()) return;
             items.addAll(0, playedAfter);
@@ -250,6 +318,45 @@ public final class LocalQueuePatch {
             save();
         }
         notifyChanged();
+    }
+
+    /** Replays a played item and puts it and later played items back at the queue head. */
+    public static boolean playPlayed(String videoId) {
+        final List<Item> requeued;
+        synchronized (LOCK) {
+            load();
+            int index = indexOfPlayed(videoId);
+            if (index < 0) return false;
+            pendingNotificationVideoId = null;
+            notificationPlaybackDispatched = false;
+
+            requeued = new ArrayList<>(played.subList(index, played.size()));
+            played.subList(index, played.size()).clear();
+            Set<String> requeuedIds = new HashSet<>();
+            for (Item item : requeued) requeuedIds.add(item.videoId);
+            items.removeIf(item -> requeuedIds.contains(item.videoId));
+            items.addAll(0, requeued);
+            while (items.size() > MAX_ITEMS) items.remove(items.size() - 1);
+            save();
+        }
+
+        if (!startPlayback(videoId)) {
+            synchronized (LOCK) {
+                Set<String> requeuedIds = new HashSet<>();
+                for (Item item : requeued) requeuedIds.add(item.videoId);
+                items.removeIf(item -> requeuedIds.contains(item.videoId));
+                played.addAll(requeued);
+                while (played.size() > MAX_PLAYED_ITEMS) played.remove(0);
+                save();
+            }
+            notifyChanged();
+            Utils.showSnackbarShort(str("morphe_local_queue_play_failed"));
+            return false;
+        }
+
+        lastAdvanceTime = System.currentTimeMillis();
+        notifyChanged();
+        return true;
     }
 
     /**
@@ -265,20 +372,139 @@ public final class LocalQueuePatch {
 
             final String name = navigationIntent.name();
             Logger.printDebug(() -> "Navigation intent: " + name);
-            final boolean next = "NEXT".equals(name);
-            if (!next && !"AUTOPLAY".equals(name) && !"AUTONAV".equals(name)) {
+            if ("PREVIOUS".equals(name)) {
+                navigatePrevious();
+                return true;
+            }
+            if (!"NEXT".equals(name) && !"AUTOPLAY".equals(name) && !"AUTONAV".equals(name)) {
                 return false;
             }
 
-            if (!next && isAdvanceGuardActive()) {
-                return true;
+            if (!isAdvanceGuardActive()) {
+                advance();
             }
-
-            return advance();
+            // In Local Queue mode, an empty queue must not fall through to YouTube's mix or suggestions.
+            return true;
         } catch (Exception ex) {
             Logger.printException(() -> "shouldCancelNavigation failure", ex);
-            return false;
+            return isEnabled();
         }
+    }
+
+    /**
+     * Routes notification Next to the head of the Local Queue before YouTube's native queue
+     * handler can consume the action. The queued item remains until that video actually loads.
+     */
+    public static boolean onNotificationNext(MediaControls controls) {
+        try {
+            if (!isEnabled()) {
+                return false;
+            }
+
+            final String videoId;
+            synchronized (LOCK) {
+                load();
+                if (pendingNotificationVideoId != null) {
+                    return true;
+                }
+                if (items.isEmpty()) {
+                    return true;
+                }
+                videoId = items.get(0).videoId;
+                pendingNotificationVideoId = videoId;
+                notificationPlaybackDispatched = false;
+            }
+            notifyChanged();
+
+            Activity activity = Utils.getActivity();
+            if (isActivityVisible(activity)) {
+                synchronized (LOCK) {
+                    notificationPlaybackDispatched = true;
+                }
+                if (Utils.isCurrentlyOnMainThread()) {
+                    startNotificationPlayback(videoId);
+                } else {
+                    Utils.runOnMainThread(() -> startNotificationPlayback(videoId));
+                }
+            } else {
+                registerNotificationPlaybackLifecycleCallbacks();
+            }
+            // Do not let YouTube advance its unrelated native/mix queue while the target waits.
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onNotificationNext failure", ex);
+            return pendingNotificationVideoId != null || isEnabled();
+        }
+    }
+
+    private static void registerNotificationPlaybackLifecycleCallbacks() {
+        android.content.Context context = Utils.getContext();
+        if (context == null || notificationPlaybackLifecycleCallbacksRegistered) return;
+
+        Application application = (Application) context.getApplicationContext();
+        synchronized (LOCK) {
+            if (notificationPlaybackLifecycleCallbacksRegistered) return;
+            application.registerActivityLifecycleCallbacks(notificationPlaybackLifecycleCallbacks);
+            notificationPlaybackLifecycleCallbacksRegistered = true;
+        }
+    }
+
+    private static boolean isActivityVisible(@Nullable Activity activity) {
+        return activity != null && !activity.isFinishing() && !activity.isDestroyed()
+                && activity.getWindow() != null && activity.getWindow().getDecorView().isShown();
+    }
+
+    private static void schedulePendingNotificationPlayback(Activity activity) {
+        if (!isActivityVisible(activity)) return;
+
+        final String videoId;
+        synchronized (LOCK) {
+            if (pendingNotificationVideoId == null || notificationPlaybackDispatched) return;
+            videoId = pendingNotificationVideoId;
+            notificationPlaybackDispatched = true;
+        }
+
+        Utils.runOnMainThreadDelayed(() -> {
+            boolean stillPending;
+            synchronized (LOCK) {
+                stillPending = videoId.equals(pendingNotificationVideoId);
+            }
+            if (!stillPending) {
+                return;
+            }
+            if (isActivityVisible(activity)) {
+                startNotificationPlayback(videoId);
+            } else {
+                synchronized (LOCK) {
+                    if (videoId.equals(pendingNotificationVideoId)) {
+                        notificationPlaybackDispatched = false;
+                    }
+                }
+            }
+        }, 100);
+    }
+
+    private static void startNotificationPlayback(String videoId) {
+        try {
+            if (LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false)) {
+                synchronized (LOCK) {
+                    if (videoId.equals(pendingNotificationVideoId)) {
+                        notificationPlaybackDispatched = true;
+                    }
+                }
+                return;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Local Queue notification Next failure", ex);
+        }
+
+        synchronized (LOCK) {
+            if (videoId.equals(pendingNotificationVideoId)) {
+                pendingNotificationVideoId = null;
+                notificationPlaybackDispatched = false;
+            }
+        }
+        notifyChanged();
     }
 
     /**
@@ -307,10 +533,12 @@ public final class LocalQueuePatch {
                 return true;
             }
 
-            return advance();
+            advance();
+            // Stop YouTube from starting a suggested or mix video after the Local Queue ends.
+            return true;
         } catch (Exception ex) {
             Logger.printException(() -> "shouldCancelEndOfVideo failure", ex);
-            return false;
+            return isEnabled();
         }
     }
 
@@ -372,14 +600,34 @@ public final class LocalQueuePatch {
             return false;
         }
 
-        // In the background the video may not start, and stays in the queue until onVideoChanged().
-        // Otherwise do not wait for the video to change, because an unavailable video or the video
-        // already playing does not change it, and would block the queue.
-        if (LoadVideoPatch.isAppShown()) {
+        // Keep the queued item until the actual video ID changes. If this is already the
+        // current video, the player may not emit another ID change, so move it now.
+        if (LoadVideoPatch.isAppShown() && videoId.equals(VideoInformation.getVideoId())) {
             moveToPlayed(videoId);
             notifyChanged();
         }
         return true;
+    }
+
+    private static int previousPlayedIndex(String currentVideoId) {
+        if (played.isEmpty()) return -1;
+        int currentIndex = indexOfPlayed(currentVideoId);
+        return currentIndex >= 0 ? currentIndex - 1 : played.size() - 1;
+    }
+
+    private static int indexOfPlayed(String videoId) {
+        return indexOf(played, videoId);
+    }
+
+    private static boolean navigatePrevious() {
+        final String videoId;
+        synchronized (LOCK) {
+            load();
+            int previousIndex = previousPlayedIndex(VideoInformation.getVideoId());
+            if (previousIndex < 0) return false;
+            videoId = played.get(previousIndex).videoId;
+        }
+        return playPlayed(videoId);
     }
 
     private static int indexOf(List<Item> list, String videoId) {
@@ -408,30 +656,29 @@ public final class LocalQueuePatch {
             Item item = take(items, videoId);
             if (item == null) return;
 
+            played.removeIf(playedItem -> playedItem.videoId.equals(item.videoId));
             played.add(item);
-            if (played.size() > MAX_PLAYED_ITEMS) {
+            while (played.size() > MAX_PLAYED_ITEMS) {
                 played.remove(0);
             }
             save();
         }
     }
 
-    /**
-     * Called when the video of a player changes.
-     * A queued video that starts playing is moved to the played videos.
-     */
     public static void onVideoChanged(String videoId) {
-        try {
-            if (!isEnabled()) return;
-
-            // A preview in the feed does not count as playing the video.
-            if (PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL) {
-                moveToPlayed(videoId);
+        synchronized (LOCK) {
+            if (isEnabled()) {
+                if (pendingNotificationVideoId == null || videoId.equals(pendingNotificationVideoId)) {
+                    moveToPlayed(videoId);
+                }
             }
-            notifyChanged();
-        } catch (Exception ex) {
-            Logger.printException(() -> "onVideoChanged failure", ex);
+            if (videoId != null && videoId.equals(pendingNotificationVideoId)) {
+                pendingNotificationVideoId = null;
+                notificationPlaybackDispatched = false;
+            }
         }
+        lastAdvanceTime = 0;
+        notifyChanged();
     }
 
     /**
@@ -449,6 +696,9 @@ public final class LocalQueuePatch {
         Runnable listener = changeListener;
         if (listener != null) {
             Utils.runOnMainThread(listener);
+        }
+        if (isEnabled()) {
+            NativePlaylistQueuePatch.refreshLocalQueueNavigation();
         }
     }
 

@@ -120,7 +120,7 @@ public final class AppleMusicPlayerPatch {
         /**
          * How far the faded edge reaches below the original artwork.
          */
-        private static final float OVERLAP_RATIO = 0.05f;
+        private static final float OVERLAP_RATIO = 0.20f;
         /**
          * How long the swiped artwork stays while the player artwork comes back.
          */
@@ -933,7 +933,19 @@ public final class AppleMusicPlayerPatch {
         }
 
         private void drawPage(Canvas canvas, Bitmap bitmap, float offset) {
-            source.set(0, 0, bitmap.getWidth(), bitmap.getHeight());
+            // Center crop to fill the view, so the artwork is not stretched when the view is taller
+            // than wide, the same way the animated artwork is scaled.
+            final float viewAspect = (float) artworkWidth / artworkHeight;
+            final float bitmapAspect = (float) bitmap.getWidth() / bitmap.getHeight();
+            if (bitmapAspect > viewAspect) {
+                final float cropWidth = bitmap.getHeight() * viewAspect;
+                final int inset = Math.max(0, Math.round((bitmap.getWidth() - cropWidth) / 2));
+                source.set(inset, 0, bitmap.getWidth() - inset, bitmap.getHeight());
+            } else {
+                final float cropHeight = bitmap.getWidth() / viewAspect;
+                final int inset = Math.max(0, Math.round((bitmap.getHeight() - cropHeight) / 2));
+                source.set(0, inset, bitmap.getWidth(), bitmap.getHeight() - inset);
+            }
             pageBounds.set(offset, 0, offset + artworkWidth, artworkHeight);
             canvas.drawBitmap(bitmap, source, pageBounds, bitmapPaint);
         }

@@ -24,6 +24,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
 import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.LocalMedia;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -138,7 +139,7 @@ public final class LockScreenLyrics {
                 return;
             }
 
-            Uri mediaUri = LyricsManager.parseMediaUri(original);
+            Uri mediaUri = LocalMedia.getMediaUri(original);
             LyricsManager.getInstance().onDisplayedTrackChanged(rt, ra, mediaUri);
             LyricsManager.getInstance().addListener(lyricsListener);
             lastPushedTitle = null;

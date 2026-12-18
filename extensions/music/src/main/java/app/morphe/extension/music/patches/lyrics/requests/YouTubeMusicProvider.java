@@ -22,6 +22,7 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
@@ -248,7 +249,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
             if (entry == null) {
                 continue;
             }
-            final String text = entry.optString("lyricLine", "").trim();
+            final String text = HtmlEntities.decode(entry.optString("lyricLine", "").trim());
             if (text.isEmpty()) {
                 continue;
             }

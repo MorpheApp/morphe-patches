@@ -61,12 +61,7 @@ public final class KnownCaptionLanguages {
     }
     private record Selection(WeakReference<Dispatcher> dispatcher, WeakReference<Object> catalog,
                              Event event, CaptionTrackInterface track, String video,
-                             @Nullable Boolean shorts, boolean suppressed) {
-        CaptionVisibility.ManualVisibility memory() {
-            return shorts == null ? CaptionVisibility.ManualVisibility.UNSET
-                    : AutoCaptionsPatch.rememberedVisibility(shorts);
-        }
-    }
+                             boolean shorts, boolean suppressed) {}
 
     private static final int MAX_SESSIONS = 8;
     private static final LinkedHashMap<String, Session> sessions = new LinkedHashMap<>(MAX_SESSIONS, 0.75f, true);
@@ -305,11 +300,11 @@ public final class KnownCaptionLanguages {
         Session current = nonce == null ? null : currentSession(nonce);
         Selection selection = current == null ? null : current.selection;
         return selection != null && selection.event == event && selection.dispatcher.get() == dispatcher
-                && selection.shorts != null ? selection.shorts : currentScope;
+                ? selection.shorts : currentScope;
     }
 
     static synchronized boolean filter(boolean baselineDisabled, Dispatcher dispatcher, Event event,
-            CaptionTrackInterface track, boolean forced, int reason, @Nullable Boolean shorts,
+            CaptionTrackInterface track, boolean forced, int reason, boolean shorts,
             CaptionVisibility.ManualVisibility memory) {
         String languages = Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get();
         if (languages.isEmpty()) return baselineDisabled;
@@ -326,11 +321,6 @@ public final class KnownCaptionLanguages {
             return baselineDisabled;
         }
         Session previous = currentSession(nonce);
-        if (PreferredCaptionLanguagePatch.hasManualOn((SubtitleManagerInterface) dispatcher)) {
-            if (previous != null) previous.selection = null;
-            traceDecision("manual-playback", reason, memory, baselineDisabled, baselineDisabled);
-            return baselineDisabled;
-        }
         if (!eligible(baselineDisabled, forced, reason, memory)
                 || !PreferredCaptionLanguagePatch.canDisplayTrack(track)) {
             if (previous != null) previous.selection = null;
@@ -402,7 +392,7 @@ public final class KnownCaptionLanguages {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "selection-not-suppressed");
             return null;
         }
-        if (PreferredCaptionLanguagePatch.hasManualOn(manager) || selection.dispatcher.get() != dispatcher
+        if (selection.dispatcher.get() != dispatcher
                 || selectionNonce(selection.event.patch_captionPlaybackNonce(), nonce) == null
                 || !AutoCaptionsPatch.captionScope(manager).isKnown()) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "selection-owner-mismatch");
@@ -414,7 +404,7 @@ public final class KnownCaptionLanguages {
             return null;
         }
         if (!eligible(false, false, selection.event.patch_captionSelectionReason(),
-                selection.memory())) {
+                PreferredCaptionLanguagePatch.manualVisibility(manager))) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "selection-ineligible");
             return null;
         }
@@ -454,7 +444,7 @@ public final class KnownCaptionLanguages {
     static boolean eligible(boolean baselineDisabled, boolean forced, int reason,
                             CaptionVisibility.ManualVisibility memory) {
         return !baselineDisabled && !forced && (reason == 0 || reason == 2)
-                && memory != CaptionVisibility.ManualVisibility.OFF;
+                && memory == CaptionVisibility.ManualVisibility.UNSET;
     }
 
     /** Called with the session lock held. Native dispatch always runs outside it. */
@@ -472,15 +462,15 @@ public final class KnownCaptionLanguages {
             selection = current.selection;
             audio = current.confirmed;
         }
-        if (selection == null || !eligible(false, false, selection.event.patch_captionSelectionReason(),
-                selection.memory())) return;
+        if (selection == null) return;
         Dispatcher dispatcher = selection.dispatcher.get();
         Object catalog = selection.catalog.get();
         if (!(dispatcher instanceof SubtitleManagerInterface manager) || catalog == null
                 || catalog != manager.patch_getCaptionCatalogIdentity()) return;
         String nonce = selectionNonce(selection.event.patch_captionPlaybackNonce(), dispatcher.patch_captionPlaybackNonce());
         if (nonce == null || !AutoCaptionsPatch.captionScope(manager).isKnown()
-                || PreferredCaptionLanguagePatch.hasManualOn(manager)) return;
+                || !eligible(false, false, selection.event.patch_captionSelectionReason(),
+                        PreferredCaptionLanguagePatch.manualVisibility(manager))) return;
         try {
             if (selection.suppressed == shouldHide(audio, nonce, selection.video,
                     Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get(), dispatcher)) return;

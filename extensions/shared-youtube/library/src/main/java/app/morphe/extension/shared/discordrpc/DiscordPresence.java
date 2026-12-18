@@ -51,7 +51,8 @@ final class DiscordPresence {
      */
     static JSONObject activity(Track track, boolean playing, long startTimeMs,
                                 @Nullable String image, boolean local) throws JSONException {
-        final String trackUrl = TRACK_URL + track.videoId;
+        // A track without a video, such as a local file, has no link.
+        final String trackUrl = track.videoId.isEmpty() ? null : TRACK_URL + track.videoId;
         String name = SharedYouTubeSettings.DISCORD_RPC_ACTIVITY_NAME.get().getText(track).trim();
         if (name.isEmpty()) {
             // Discord does not show an activity without a name.
@@ -59,9 +60,11 @@ final class DiscordPresence {
         }
         JSONObject activity = new JSONObject()
                 .put("name", truncate(name, MAX_TEXT_LENGTH))
-                .put("type", ACTIVITY_TYPE)
-                // Makes the first line a link to the track.
-                .put("details_url", trackUrl);
+                .put("type", ACTIVITY_TYPE);
+        if (trackUrl != null) {
+            // Makes the first line a link to the track.
+            activity.put("details_url", trackUrl);
+        }
         if (!local) {
             // The local Discord app knows the application from the connection.
             activity.put("application_id", DiscordApi.APPLICATION_ID);
@@ -88,7 +91,7 @@ final class DiscordPresence {
             activity.put("assets", assets);
         }
 
-        if (SharedYouTubeSettings.DISCORD_RPC_SHOW_BUTTONS.get() && !track.videoId.isEmpty()) {
+        if (trackUrl != null && SharedYouTubeSettings.DISCORD_RPC_SHOW_BUTTONS.get()) {
             String label = SharedYouTubeSettings.DISCORD_RPC_BUTTON_LABEL.get();
             if (label.isBlank()) {
                 label = SharedYouTubeSettings.DISCORD_RPC_BUTTON_LABEL.defaultValue;
