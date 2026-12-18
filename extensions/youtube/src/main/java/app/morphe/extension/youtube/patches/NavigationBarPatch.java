@@ -2594,7 +2594,9 @@ public final class NavigationBarPatch {
                     // the search is opened with an intent, and then the back arrow of the search does nothing.
                     if ((HIDE_TOOLBAR_CREATE_BUTTON && isCreate) ||
                             (HIDE_TOOLBAR_NOTIFICATION_BUTTON && isNotification) ||
-                            (HIDE_TOOLBAR_SETTINGS_BUTTON && isSettings) ||
+                            // Only hide the app Settings button if a Morphe Settings button remains available.
+                            (HIDE_TOOLBAR_SETTINGS_BUTTON && isSettings
+                                    && (SHOW_TOOLBAR_SETTINGS_BUTTON || (SHOW_SETTINGS_BUTTON && !HIDE_NAVIGATION_BAR))) ||
                             (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch && !WIDE_SEARCHBAR_ENABLED && !SHOW_SEARCH_BUTTON)) {
                         rawButtonList.remove(i);
                     }
