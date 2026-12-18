@@ -120,7 +120,7 @@ public final class AppleMusicPlayerPatch {
         /**
          * How far the faded edge reaches below the original artwork.
          */
-        private static final float OVERLAP_RATIO = 0.05f;
+        private static final float OVERLAP_RATIO = 0.20f;
         /**
          * How long the swiped artwork stays while the player artwork comes back.
          */
