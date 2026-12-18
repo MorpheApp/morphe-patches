@@ -50,7 +50,7 @@ public class AutoCaptionsPatchTest {
 
     @Test
     public void nativeClearEventLeavesTheTrackEmpty() {
-        assertNull(PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(null, null, () -> 0));
+        assertNull(PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(null, null, () -> 0));
     }
 
     @Test
@@ -65,8 +65,8 @@ public class AutoCaptionsPatchTest {
         };
         try {
             replay.set(true);
-            assertSame(track, PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(null, track, () -> 1));
-            assertNull(PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(null, null, () -> 1));
+            assertSame(track, PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(null, track, () -> 1));
+            assertNull(PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(null, null, () -> 1));
         } finally {
             replay.remove();
         }

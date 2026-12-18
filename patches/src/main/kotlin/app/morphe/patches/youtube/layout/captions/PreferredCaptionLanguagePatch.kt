@@ -372,7 +372,7 @@ internal val preferredCaptionLanguagePatch = patch(
                 mutableClassDefBy(reason.definingClass).addPatchInterface(event, "patch_captionSelectionReason", reason)
             }
             val restore = "invoke-static { v$manager, v$track, p1 }, " +
-                    "$EXTENSION_CLASS->restoreRememberedTrackForEvent($parameters$event)$EXTENSION_CAPTION_TRACK_INTERFACE"
+                    "$EXTENSION_CLASS->restoreCaptionTrackForEvent($parameters$event)$EXTENSION_CAPTION_TRACK_INTERFACE"
             it.method.addInstructions(
                 selected.index,
                 """
@@ -405,7 +405,7 @@ internal val preferredCaptionLanguagePatch = patch(
                     if-eqz t1, :unchanged
                     move-object/from16 t2, p1
                     if-ne t1, t2, :unchanged
-                    invoke-static { v$enabledRegister, t0 }, $AUTO_CAPTIONS_CLASS->enableRememberedCaptions(Z$EXTENSION_SUBTITLE_MANAGER_INTERFACE)Z
+                    invoke-static { v$enabledRegister, t0 }, $AUTO_CAPTIONS_CLASS->enableCaptionsOnLoad(Z$EXTENSION_SUBTITLE_MANAGER_INTERFACE)Z
                     move-result v$enabledRegister
                     :unchanged
                     nop

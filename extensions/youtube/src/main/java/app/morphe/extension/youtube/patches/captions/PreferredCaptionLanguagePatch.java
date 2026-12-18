@@ -117,6 +117,7 @@ public class PreferredCaptionLanguagePatch {
     static final String DISABLE_OPTION = "DISABLE_CAPTIONS_OPTION";
     static final String AUTO_TRANSLATE_OPTION = "AUTO_TRANSLATE_CAPTIONS_OPTION";
     private static final String PREFERRED_TRACK_SELECT_TYPE = "PREFERRED_TRACK";
+    private static final String DEFAULT_SELECT_TYPE = "DEFAULT";
 
     private static final ThreadLocal<Boolean> replayingSelection = new ThreadLocal<>();
     public interface SelectionController {
@@ -232,7 +233,7 @@ public class PreferredCaptionLanguagePatch {
      * The event still follows the native dispatch and loading path.
      */
     @Nullable
-    public static CaptionTrackInterface restoreRememberedTrackForEvent(
+    public static CaptionTrackInterface restoreCaptionTrackForEvent(
             @Nullable SubtitleManagerInterface subtitleManager, @Nullable CaptionTrackInterface track,
             KnownCaptionLanguages.Event event) {
         try {
@@ -251,14 +252,14 @@ public class PreferredCaptionLanguagePatch {
             CaptionTracks.controlsChanged();
             if (Boolean.TRUE.equals(replayingSelection.get()) || CaptionVisibility.isManualSelection(reason)) return track;
             if (canDisplayTrack(track)) return track;
-            if (!AutoCaptionsPatch.shouldRestoreRememberedTrack(reason, subtitleManager)) return track;
+            if (!AutoCaptionsPatch.shouldRestoreCaptionTrack(reason, subtitleManager)) return track;
             CaptionTrackInterface fallback = subtitleManager.patch_getCurrentAudioCaptionSource();
             if (!canDisplayTrack(fallback)) {
                 fallback = firstDisplayableTrack(subtitleManager.patch_getDirectCaptionTracks());
             }
             return fallback == null ? track : getPreferredCaptionTrack(subtitleManager, fallback);
         } catch (Exception ex) {
-            Logger.printException(() -> "restoreRememberedTrackForEvent failure", ex);
+            Logger.printException(() -> "restoreCaptionTrackForEvent failure", ex);
             return track;
         }
     }
@@ -455,7 +456,7 @@ public class PreferredCaptionLanguagePatch {
     }
 
     static boolean usePreferredLanguageOnToggle(@Nullable Enum<?> type, ManualVisibility visibility, boolean explicit) {
-        return !explicit && visibility == ManualVisibility.ON && type != null && "DEFAULT".equals(type.name());
+        return !explicit && visibility == ManualVisibility.ON && type != null && DEFAULT_SELECT_TYPE.equals(type.name());
     }
 
     /**
@@ -476,14 +477,6 @@ public class PreferredCaptionLanguagePatch {
                 if (track == null || isExplicitlyDisabled(track)) CaptionTracks.onSelectionCleared(manager);
                 return track;
             }
-            // A CC press and a menu selection share the same user reason. Only the button
-            // supplies a default track, which may be in the video's language.
-            if (!replay && CaptionVisibility.isManualSelection(reason)) {
-                Selection choice = manualChoice(manager);
-                if (choice != null && usePreferredLanguageOnToggle(type, choice.visibility, choice.explicit)) {
-                    return getPreferredCaptionTrack(manager, track);
-                }
-            }
             // A replay preserves intent, but a manual Auto-translate selection still needs its
             // exact source when the viewer turns on bilingual captions.
             if (track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input
@@ -501,7 +494,15 @@ public class PreferredCaptionLanguagePatch {
             }
             if (replay) return track;
             if (preferred) CaptionTracks.clearRequestedOutput(manager);
-            if (preferred || CaptionVisibility.isManualSelection(reason)) return track;
+            if (preferred) return track;
+            // A CC press and a menu selection share the same user reason. Only the button
+            // supplies a default track, which may be in the video's language.
+            if (CaptionVisibility.isManualSelection(reason)) {
+                Selection choice = manualChoice(manager);
+                if (choice == null || !usePreferredLanguageOnToggle(type, choice.visibility, choice.explicit)) {
+                    return track;
+                }
+            }
             return getPreferredCaptionTrack(manager, track);
         } catch (Exception ex) {
             Logger.printException(() -> "onSetSubtitleTrack failure", ex);

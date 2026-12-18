@@ -137,24 +137,27 @@ public class AutoCaptionsPatch {
      *
      * @param nativeEnabled If YouTube selects a caption track when the video loads.
      */
-    public static boolean enableRememberedCaptions(boolean nativeEnabled, SubtitleManagerInterface manager) {
+    public static boolean enableCaptionsOnLoad(boolean nativeEnabled, SubtitleManagerInterface manager) {
         try {
             CaptionScope scope = captionScope(manager);
             if (!scope.isKnown()) return nativeEnabled;
             return PreferredCaptionLanguagePatch.manualVisibility(manager)
                     .enableDefaultSelection(style(scope == CaptionScope.SHORTS), nativeEnabled);
         } catch (Exception ex) {
-            Logger.printException(() -> "enableRememberedCaptions failure", ex);
+            Logger.printException(() -> "enableCaptionsOnLoad failure", ex);
             return nativeEnabled;
         }
     }
 
-    static boolean shouldRestoreRememberedTrack(int reason, SubtitleManagerInterface manager) {
+    static boolean shouldRestoreCaptionTrack(int reason, SubtitleManagerInterface manager) {
         // Reason 0 also clears native state. Only restore at an actual track load.
-        return reason == SELECTION_REASON_TRACKS_LOADED && enableRememberedCaptions(false, manager);
+        return reason == SELECTION_REASON_TRACKS_LOADED && enableCaptionsOnLoad(false, manager);
     }
 
-    /** Legacy dispatchers expose the manager but no player view. */
+    /**
+     * Injection point for hosts before 21.30.
+     * Their dispatchers expose the manager but no player view.
+     */
     public static boolean disableAutoCaptions(SubtitleManagerInterface manager, int reason, boolean original) {
         try {
             return disableAutoCaptions(original, reason, style(shortsInFront()),
@@ -207,6 +210,7 @@ public class AutoCaptionsPatch {
      * <p>
      * If no caption track is selected, YouTube still shows the caption track that the video marks as forced.
      *
+     * @param manager        Subtitle manager that selects the track, used to find the player mode.
      * @param hasForcedTrack If the audio track of the video has a forced caption track.
      * @return If the forced caption track is shown.
      */
@@ -214,7 +218,13 @@ public class AutoCaptionsPatch {
         if (!hasForcedTrack) return false;
         try {
             CaptionScope scope = captionScope(manager);
-            return !scope.isKnown() || style(scope == CaptionScope.SHORTS).allowsForcedCaptions();
+            if (!scope.isKnown()) return true;
+            AutoCaptionsStyle style = style(scope == CaptionScope.SHORTS);
+            final boolean shown = style.allowsForcedCaptions();
+            if (CaptionPlaybackTrace.enabled()) {
+                CaptionPlaybackTrace.ccDecision("cc-forced", style.name(), true, shown);
+            }
+            return shown;
         } catch (RuntimeException ex) {
             Logger.printException(() -> "showForcedCaptions failure", ex);
             return true;

@@ -104,7 +104,7 @@ val captionsPatch = patch(
             "morphe_copy_transcript_shorts_flyout",
         )
 
-        val infoSections = linkedSetOf("visibility", "languages")
+        val infoSections = linkedSetOf("automatic_visibility", "languages")
         if (is_21_15_or_greater) infoSections += listOf("bilingual", "stable")
         if (is_21_10_or_greater) infoSections += listOf("appearance", "publisher")
         if (is_21_15_or_greater) {
@@ -121,8 +121,6 @@ val captionsPatch = patch(
                     NonInteractivePreference(
                         "morphe_captions_about_$section",
                         titleKey = if (section == "community_ass") null else "morphe_captions_about_${section}_title",
-                        summaryKey = if (section == "visibility") "morphe_captions_about_automatic_visibility_summary"
-                            else "morphe_captions_about_${section}_summary",
                     )
                 },
             ),
