@@ -205,11 +205,28 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String ICON_SUBTITLE_SEPARATOR = "  ";
 
     private static final int LOCKUP_CONTENT_TYPE_PLAYLIST = 2;
+    /**
+     * Playlist whose videos are the episodes of a podcast.
+     */
+    private static final int LOCKUP_CONTENT_TYPE_PODCAST = 9;
+    /**
+     * Playlist whose videos are the lessons of a course.
+     */
+    private static final int LOCKUP_CONTENT_TYPE_COURSE = 21;
 
     /**
      * Part of the name of the mix icon on the thumbnail of a card, such as "yt_outline_experimental_mix_black_24".
      */
     private static final String LOCKUP_MIX_ICON = "_mix_";
+
+    /**
+     * Parts of the names of the icons on the thumbnails of course, playlist and podcast cards,
+     * such as "yt_fill_experimental_graduation_cap_black_24",
+     * "yt_outline_experimental_playlist_black_24" and "yt_outline_experimental_podcast_black_24".
+     */
+    private static final String LOCKUP_COURSE_ICON = "_graduation_cap_";
+    private static final String LOCKUP_PLAYLIST_ICON = "_playlist_";
+    private static final String LOCKUP_PODCAST_ICON = "_podcast_";
 
     /**
      * Template of the cards of a newer layout, which have no url of the mix.
@@ -1546,7 +1563,7 @@ public final class LayoutComponentsFilter extends Filter {
                 return false;
             }
 
-            // The mix cards are hidden by hideMixCards() when they are loaded. The cards loaded
+            // The mix cards are hidden by hidePlaylistCards() when they are loaded. The cards loaded
             // before the setting is turned on are hidden here, until the feed is loaded again.
             if (mixPlaylistUrlBuffer.check(buffer).isFiltered() || isMixCard(buffer)) {
                 Logger.printDebug(() -> "Filtered mix playlist");
@@ -2283,21 +2300,57 @@ public final class LayoutComponentsFilter extends Filter {
      * Injection point.
      * Hides the mixes of the card layout (lockup.e), which have no url of the mix for
      * {@link #filterMixPlaylists(byte[])}, and the mixes of the classic layout (video_lockup_with_attachment.e),
-     * such as in the search results, which RenderNext draws without calling that filter. The bytes of the element
-     * are removed, so its list item is removed when it's created, without the spacing of the list that an empty
-     * list item keeps.
+     * such as in the search results, which RenderNext draws without calling that filter. Also hides the
+     * playlists, courses and podcasts of the card layout. The bytes of the element are removed, so its list
+     * item is removed when it's created, without the spacing of the list that an empty list item keeps.
      */
-    public static byte[] hideMixCards(byte[] bytes) {
+    public static byte[] hidePlaylistCards(byte[] bytes) {
         try {
-            if (Settings.HIDE_MIX_PLAYLISTS.get() && (isMixCard(bytes) || isVideoLockupMix(bytes))) {
-                Logger.printDebug(() -> "Hiding mix playlist card");
+            if ((Settings.HIDE_MIX_PLAYLISTS.get() && (isMixCard(bytes) || isVideoLockupMix(bytes)))
+                    || (Settings.HIDE_PLAYLIST_CARDS.get()
+                        && isLockupCard(bytes, LOCKUP_PLAYLIST_ICON, LOCKUP_CONTENT_TYPE_PLAYLIST))
+                    || (Settings.HIDE_COURSE_CARDS.get()
+                        && isLockupCard(bytes, LOCKUP_COURSE_ICON, LOCKUP_CONTENT_TYPE_COURSE))
+                    || (Settings.HIDE_PODCAST_CARDS.get()
+                        && isLockupCard(bytes, LOCKUP_PODCAST_ICON, LOCKUP_CONTENT_TYPE_PODCAST))) {
+                Logger.printDebug(() -> "Hiding playlist card");
                 return EMPTY_BYTE_ARRAY;
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "hideMixCards failure", ex);
+            Logger.printException(() -> "hidePlaylistCards failure", ex);
         }
 
         return bytes;
+    }
+
+    /**
+     * @return The view model of the card if the element is a card of the card layout (lockup.e)
+     *         that includes the icon, or null otherwise.
+     */
+    @Nullable
+    private static LockupViewModel getLockupCard(byte[] buffer, String icon) throws InvalidProtocolBufferException {
+        // The icon is checked first, so that only the few cards with the icon are parsed.
+        final String elementText = FeedVideoCardsPatch.getElementText(buffer);
+        if (!elementText.contains(LOCKUP_TEMPLATE) || !elementText.contains(icon)) {
+            return null;
+        }
+
+        ElementModel model = Element.parseFrom(buffer).getType().getComponentType().getModel();
+        return model.hasLockupModel()
+                ? model.getLockupModel().getViewModel().getLockupViewModel()
+                : null;
+    }
+
+    /**
+     * @return If the element is a card of the card layout (lockup.e) with the content type,
+     *         which is not a mix.
+     */
+    private static boolean isLockupCard(byte[] buffer, String icon, int contentType)
+            throws InvalidProtocolBufferException {
+        LockupViewModel lockup = getLockupCard(buffer, icon);
+        // Mixes are playlists too, and have their own setting.
+        return lockup != null && lockup.getContentType() == contentType
+                && !lockup.getContentId().startsWith(MIX_PLAYLIST_ID_PREFIX);
     }
 
     /**
@@ -2305,20 +2358,9 @@ public final class LayoutComponentsFilter extends Filter {
      *         but no url of the mix.
      */
     private static boolean isMixCard(byte[] buffer) throws InvalidProtocolBufferException {
-        // The mix icon is checked first, so that only the few cards with the icon are parsed.
-        final String elementText = FeedVideoCardsPatch.getElementText(buffer);
-        if (!elementText.contains(LOCKUP_TEMPLATE) || !elementText.contains(LOCKUP_MIX_ICON)) {
-            return false;
-        }
-
-        ElementModel model = Element.parseFrom(buffer).getType().getComponentType().getModel();
-        if (!model.hasLockupModel()) {
-            return false;
-        }
-
+        LockupViewModel lockup = getLockupCard(buffer, LOCKUP_MIX_ICON);
         // A video can have the id of a mix in its tap command, so the content type is checked too.
-        LockupViewModel lockup = model.getLockupModel().getViewModel().getLockupViewModel();
-        return lockup.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST
+        return lockup != null && lockup.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST
                 && lockup.getContentId().startsWith(MIX_PLAYLIST_ID_PREFIX);
     }
 
