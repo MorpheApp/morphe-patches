@@ -112,6 +112,7 @@ public final class LegacyCaptionPen {
     }
 
     public static CharSequence restore(CharSequence decoded) {
+        if (!Settings.CAPTIONS_ACTIVE) return decoded;
         var matcher = TAGS.matcher(decoded);
         if (!matcher.find()) return decoded;
         // The native lightweight decoder copies unknown inline tags literally.

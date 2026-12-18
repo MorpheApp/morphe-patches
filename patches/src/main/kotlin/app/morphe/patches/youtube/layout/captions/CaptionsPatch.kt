@@ -30,15 +30,6 @@ import com.android.tools.smali.dexlib2.builder.BuilderInstruction
 
 internal const val CAPTIONS_ACTIVE = "Lapp/morphe/extension/youtube/settings/Settings;->CAPTIONS_ACTIVE:Z"
 
-/** Skip an inserted block without changing the original instructions or their live registers. */
-internal fun ifCaptionsEnabled(instructions: String) = """
-    sget-boolean t0, $CAPTIONS_ACTIVE
-    if-eqz t0, :captions_disabled
-    $instructions
-    :captions_disabled
-    nop
-"""
-
 /**
  * Caption settings. Used to organize all caption related settings together.
  */
@@ -90,11 +81,14 @@ val captionsPatch = patch(
                 summaryKey = if (summary) "${key}_summary" else null,
             )
 
+        // Turning off Morphe captions disables all caption settings, without changing their saved values.
+        val enabledKey = "morphe_captions_enabled"
         fun category(key: String, entries: Set<BasePreference>, titleKey: String = "${key}_title") = PreferenceCategory(
             key = key,
             titleKey = titleKey,
             sorting = PreferenceScreenPreference.Sorting.UNSORTED,
             preferences = entries,
+            dependency = enabledKey,
         )
 
         val visibility = take("morphe_auto_captions_style", "morphe_caption_known_audio_languages")
@@ -140,7 +134,7 @@ val captionsPatch = patch(
                     )
                 },
             ),
-            SwitchPreference("morphe_captions_enabled", summary = true),
+            SwitchPreference(enabledKey, summary = true),
             category("morphe_caption_visibility_group", visibility),
             category("morphe_captions_presentation", presentation),
             category("morphe_captions_languages", languages),
@@ -150,6 +144,7 @@ val captionsPatch = patch(
                 preferences = remaining.values.toSet() +
                         category("morphe_copy_transcript_category", copyTranscript, "morphe_copy_transcript_title") +
                         category("morphe_transcript_search_category", transcriptSearch, "morphe_transcript_search_category_title"),
+                dependency = enabledKey,
             ),
         )
     }

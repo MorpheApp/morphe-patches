@@ -284,6 +284,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static boolean readPublisherPlacement(Attributes attributes, boolean inherited) {
+        if (!Settings.CAPTIONS_ACTIVE) return inherited;
         if (TranslatedCaptionPensPatch.isParsedAutomatic()) return false;
         return inherited || value(attributes, "ap", 8, null) != null
                 || value(attributes, "ah", 100, null) != null
@@ -292,6 +293,7 @@ public final class NativeCaptionFormatting {
 
     /** Matching text can be redrawn with a different authored background. */
     public static boolean canReuseCue(boolean sameText, Object view, Object nextCue) {
+        if (!Settings.CAPTIONS_ACTIVE) return sameText;
         try {
             return hasReusableStyle(sameText, view, nextCue);
         } catch (Exception ex) {
@@ -1072,6 +1074,7 @@ public final class NativeCaptionFormatting {
 
     @Nullable
     public static WindowStyle readWindowStyle(Attributes attrs, @Nullable WindowStyle inherited) {
+        if (!Settings.CAPTIONS_ACTIVE) return inherited;
         // Window attributes belong to the delivered cue and do not map source words to target words.
         int alignment = value(attrs, "ju", 2, inherited == null ? -1 : inherited.alignment);
         int printDirection = value(attrs, "pd", 3, inherited == null ? 0 : inherited.printDirection);

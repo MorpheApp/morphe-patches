@@ -298,10 +298,10 @@ internal fun installNativeCaptionFormatting() {
 
         match.method.addInstructions(
             match.instructionMatches[2].index,
-            ifCaptionsEnabled("""
+            """
                 invoke-static { v$result, v${setterCall.registerC}, v${setterCall.registerD} }, $EXTENSION_CLASS->canReuseCue(ZLjava/lang/Object;Ljava/lang/Object;)Z
                 move-result v$result
-            """)
+            """
         )
     }
 
@@ -485,7 +485,9 @@ private fun hookPublisherPen() {
 
         definition.addInstructions(
             it.instructionMatches.last().index + 1,
-            ifCaptionsEnabled("""
+            """
+                sget-boolean t0, $CAPTIONS_ACTIVE
+                if-eqz t0, :captions_disabled
                 iget-object v$value, v$pen, $segmentBackgroundField
                 invoke-static { p2, v$value }, $EXTENSION_CLASS->readSegmentBackground(Lorg/xml/sax/Attributes;$EXTENSION_SEGMENT_BACKGROUND_CLASS)$EXTENSION_SEGMENT_BACKGROUND_CLASS
                 move-result-object v$value
@@ -508,7 +510,9 @@ private fun hookPublisherPen() {
                 iput-object v$value, v$pen, $edgeColorField
                 :native_edge
                 iget v$value, v$pen, $legacyOpacityField
-            """)
+                :captions_disabled
+                nop
+            """
         )
     }
 
@@ -670,10 +674,10 @@ private fun hookLegacyHtmlDecoders() {
 
         it.method.addInstructionsAtControlFlowLabel(
             returnMatch.index,
-            ifCaptionsEnabled("""
+            """
                 invoke-static { v$register }, $EXTENSION_LEGACY_PEN_CLASS->restore(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
                 move-result-object v$register
-            """)
+            """
         )
     }
 
@@ -756,12 +760,12 @@ private fun hookPublisherWindowStyle(cueWindowStyleField: FieldReference): Field
     borderMatch.getInstruction<TwoRegisterInstruction>().let { store ->
         definition.addInstructions(
             borderMatch.index + 1,
-            ifCaptionsEnabled("""
+            """
                 iget-object v${store.registerA}, v${store.registerB}, $definitionStyleField
                 invoke-static { p2, v${store.registerA} }, $EXTENSION_CLASS->readWindowStyle(Lorg/xml/sax/Attributes;$EXTENSION_WINDOW_STYLE_CLASS)$EXTENSION_WINDOW_STYLE_CLASS
                 move-result-object v${store.registerA}
                 iput-object v${store.registerA}, v${store.registerB}, $definitionStyleField
-            """)
+            """
         )
     }
 
@@ -778,12 +782,12 @@ private fun hookPublisherWindowStyle(cueWindowStyleField: FieldReference): Field
     coordinateMatch.getInstruction<TwoRegisterInstruction>().let { store ->
         positionDefinition.addInstructions(
             coordinateMatch.index + 1,
-            ifCaptionsEnabled("""
+            """
                 iget-boolean v${store.registerA}, v${store.registerB}, $authoredField
                 invoke-static { p2, v${store.registerA} }, $EXTENSION_CLASS->readPublisherPlacement(Lorg/xml/sax/Attributes;Z)Z
                 move-result v${store.registerA}
                 iput-boolean v${store.registerA}, v${store.registerB}, $authoredField
-            """)
+            """
         )
     }
 

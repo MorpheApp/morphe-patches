@@ -375,11 +375,11 @@ internal val preferredCaptionLanguagePatch = patch(
                     "$EXTENSION_CLASS->restoreCaptionTrackForEvent($parameters$event)$EXTENSION_CAPTION_TRACK_INTERFACE"
             it.method.addInstructions(
                 selected.index,
-                ifCaptionsEnabled("""
+                """
                     $restore
                     move-result-object v$track
                     check-cast v$track, $captionTrackType
-                """)
+                """
             )
         }
 

@@ -242,7 +242,7 @@ public class AutoCaptionsPatch {
 
     /** Injection point before the native mute selection, including the unmute clear on Shorts. */
     public static boolean ignoreMuteSelection(KnownCaptionLanguages.Dispatcher dispatcher, int reason) {
-        if (reason != CaptionVisibility.SELECTION_REASON_MUTE
+        if (!Settings.CAPTIONS_ACTIVE || reason != CaptionVisibility.SELECTION_REASON_MUTE
                 || !(dispatcher instanceof SubtitleManagerInterface manager)) return false;
         try {
             CaptionScope scope = captionScope(manager);
@@ -281,6 +281,7 @@ public class AutoCaptionsPatch {
 
     /** Injection point for the native ready callback that supplies its controller (21.30+). */
     public static synchronized void videoInformationLoaded(@Nullable Object controller) {
+        if (!Settings.CAPTIONS_ACTIVE) return;
         if (controller instanceof CaptionStartup player && player.patch_getCaptionStartupDeadline() == 0) {
             player.patch_setCaptionStartupDeadline(SystemClock.uptimeMillis() + STARTUP_GRACE_MS);
         }

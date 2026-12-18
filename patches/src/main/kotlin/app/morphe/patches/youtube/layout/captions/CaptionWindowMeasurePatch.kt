@@ -8,13 +8,12 @@
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction22t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -42,29 +41,20 @@ internal val captionWindowMeasurePatch = patch(
                         && heightModeRegister != branch.registerA) { "Unexpected caption measure operands" }
             }
 
-            // Neither mode is scratch space. Preserve both for the rest of the native measure.
-            val widthMode = branch.registerA
-            val mode = it.method.getFreeRegisterProvider(branchIndex, 1,
-                listOf(widthMode, heightModeRegister, branch.registerB)).getFreeRegister4Bit()
-            it.method.replaceInstruction(
+            // Branch on the height mode, or use the original branch on the width mode if Morphe captions are off.
+            it.method.addInstructionsAtControlFlowLabel(
                 branchIndex,
-                BuilderInstruction22t(
-                    branch.opcode,
-                    mode,
-                    branch.registerB,
-                    branch.target
-                )
+                """
+                    sget-boolean t0, $CAPTIONS_ACTIVE
+                    if-eqz t0, :captions_disabled
+                    ${branch.opcode.name} v$heightModeRegister, v${branch.registerB}, :branch_target
+                    goto :after_branch
+                    :captions_disabled
+                    nop
+                """,
+                ExternalLabel("branch_target", branch.target.location.index),
+                ExternalLabel("after_branch", branchIndex + 1),
             )
-            it.method.addInstructionsAtControlFlowLabel(branchIndex, """
-                sget-boolean v$mode, $CAPTIONS_ACTIVE
-                if-eqz v$mode, :stock
-                move v$mode, v$heightModeRegister
-                goto :compare
-                :stock
-                move v$mode, v$widthMode
-                :compare
-                nop
-            """)
         }
     }
 }

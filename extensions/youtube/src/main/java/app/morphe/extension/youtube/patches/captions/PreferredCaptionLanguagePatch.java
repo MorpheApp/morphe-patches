@@ -237,6 +237,7 @@ public class PreferredCaptionLanguagePatch {
     public static CaptionTrackInterface restoreCaptionTrackForEvent(
             @Nullable SubtitleManagerInterface subtitleManager, @Nullable CaptionTrackInterface track,
             KnownCaptionLanguages.Event event) {
+        if (!Settings.CAPTIONS_ACTIVE) return track;
         try {
             if (subtitleManager == null) return track;
             // Even a stale event can reveal that the live installation has changed.

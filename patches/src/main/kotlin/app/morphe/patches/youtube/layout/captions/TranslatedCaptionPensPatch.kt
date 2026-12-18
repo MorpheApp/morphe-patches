@@ -10,6 +10,7 @@
 
 package app.morphe.patches.youtube.layout.captions
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -56,9 +57,9 @@ internal val translatedCaptionPensPatch = patch(
                 trackField
             )
 
-            it.method.addInstructions(
+            it.method.addInstruction(
                 0,
-                ifCaptionsEnabled("invoke-static { p1 }, $EXTENSION_CLASS->setParsedRequest(Ljava/lang/Object;)V")
+                "invoke-static { p1 }, $EXTENSION_CLASS->setParsedRequest(Ljava/lang/Object;)V"
             )
         }
 
@@ -67,10 +68,10 @@ internal val translatedCaptionPensPatch = patch(
 
             it.method.addInstructions(
                 0,
-                ifCaptionsEnabled("""
+                """
                     iget-object t0, p0, ${requestMatch.instruction.getReference<FieldReference>()}
                     invoke-static { t0 }, $EXTENSION_CLASS->setResponseParsedRequest(Ljava/lang/Object;)V
-                """)
+                """
             )
         }
 
@@ -78,19 +79,19 @@ internal val translatedCaptionPensPatch = patch(
         // and stable caption blocks use the source timing of automatic captions.
         CaptionFileParserFingerprint.instructionMatches.last().getMethodCalled().addInstructions(
             0,
-            ifCaptionsEnabled("""
+            """
                 invoke-static { p1 }, $EXTENSION_CLASS->repairPublisherInput(Ljava/io/InputStream;)Ljava/io/InputStream;
                 move-result-object p1
-            """)
+            """
         )
 
         // Every pen lookup of the timed text parser (<pen>, <p> and <s> elements) uses the same method.
         TimedTextSegmentElementFingerprint.instructionMatches[2].getMethodCalled().addInstructions(
             0,
-            ifCaptionsEnabled("""
+            """
                 invoke-static { p1 }, $EXTENSION_CLASS->getPenId(I)I
                 move-result p1
-            """)
+            """
         )
         // Publisher pen colors and script offsets are restored by the span builder of 21.15+.
         if (is_21_15_or_greater) {
@@ -111,17 +112,17 @@ internal val translatedCaptionPensPatch = patch(
 
             parser.method.addInstructions(
                 fields[6].index,
-                ifCaptionsEnabled("""
+                """
                     invoke-static { v$color, v$attributes }, $EXTENSION_CLASS->explicitForegroundColor(Ljava/lang/String;Lorg/xml/sax/Attributes;)Ljava/lang/String;
                     move-result-object v$color
-                """)
+                """
             )
             spans.method.addInstructionsAtControlFlowLabel(
                 spanFields[2].index,
-                ifCaptionsEnabled("""
+                """
                     iget v$scratch, v$pen, $offset
                     invoke-static { v$builder, v$scratch }, $EXTENSION_CLASS->applyScriptOffset(Landroid/text/SpannableStringBuilder;I)V
-                """)
+                """
             )
         }
     }

@@ -297,6 +297,7 @@ public final class CaptionAppearanceEditor {
                 context.getApplicationContext().startActivity(new Intent(android.provider.Settings.ACTION_CAPTIONING_SETTINGS)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             } catch (ActivityNotFoundException | SecurityException ex) {
+                Logger.printInfo(() -> "Could not open Android caption settings", ex);
                 Utils.showToastLong(str(PREFIX + "android_unavailable"));
             }
         });

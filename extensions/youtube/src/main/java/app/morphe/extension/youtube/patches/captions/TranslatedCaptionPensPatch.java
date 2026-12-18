@@ -28,6 +28,7 @@ import java.io.InputStream;
 import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.youtube.settings.Settings;
 
 
 @SuppressWarnings("unused")
@@ -79,6 +80,7 @@ public class TranslatedCaptionPensPatch {
     }
 
     private static void setParsedRequest(@Nullable Object request, String path) {
+        if (!Settings.CAPTIONS_ACTIVE) return;
         boolean translated = false;
         boolean automatic = false;
         boolean publisher = false;
@@ -119,6 +121,7 @@ public class TranslatedCaptionPensPatch {
     /** Injection point. Repair only the paths supported by the installed parser hooks. */
     @Nullable
     public static InputStream repairPublisherInput(@Nullable InputStream input) throws IOException {
+        if (!Settings.CAPTIONS_ACTIVE) return input;
         return repairInput(input, CaptionAppearanceStyle.isPatchIncluded(), DarkTextCaptionPair.isPatchIncluded());
     }
 
@@ -176,7 +179,7 @@ public class TranslatedCaptionPensPatch {
 
     /** The legacy pen treats uppercase white as an unset color. Keep explicitly authored white. */
     public static String explicitForegroundColor(String color, Attributes attributes) {
-        if (!"#FFFFFF".equals(color) || !"#FFFFFF".equals(attributes.getValue("fc"))) return color;
+        if (!Settings.CAPTIONS_ACTIVE || !"#FFFFFF".equals(color) || !"#FFFFFF".equals(attributes.getValue("fc"))) return color;
         if (!isAutoTranslated()) return "#ffffff";
         Set<Integer> pens = parsing.get().visiblePens;
         if (pens != null) {
@@ -192,7 +195,7 @@ public class TranslatedCaptionPensPatch {
 
     /** Apply the parsed script offset using the same styled text passed to the native row. */
     public static void applyScriptOffset(SpannableStringBuilder text, int offset) {
-        if (!isAutoTranslated()) applyScriptOffsetToRange(text, 0, text.length(), offset);
+        if (Settings.CAPTIONS_ACTIVE && !isAutoTranslated()) applyScriptOffsetToRange(text, 0, text.length(), offset);
     }
 
     static void applyScriptOffsetToRange(Spannable text, int start, int end, int offset) {
@@ -213,7 +216,7 @@ public class TranslatedCaptionPensPatch {
      * @return The pen id to use.
      */
     public static int getPenId(int penId) {
-        if (!isAutoTranslated()) return penId;
+        if (!Settings.CAPTIONS_ACTIVE || !isAutoTranslated()) return penId;
         Set<Integer> pens = parsing.get().visiblePens;
         return pens != null && pens.contains(penId) ? penId : DEFAULT_PEN_ID;
     }
