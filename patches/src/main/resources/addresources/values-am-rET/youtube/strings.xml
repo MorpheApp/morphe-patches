@@ -193,7 +193,6 @@ Second \"item\" text"</string>
   <string name="morphe_feed_watch_later_button_summary">በፊድ ቪዲዮዎች ታምብናይሎች ላይ \"በኋላ ይመልከቱ\" የሚል ቁልፍ ይታያል፣ ቪዲዮው ከተቀመጠ የቼክ ምልክት ይኖረዋል። እሱን በመጫን ቪዲዮውን ማስቀመጥ ወይም ማስወገድ ይቻላል፣ በመጫን እና በመያዝ ደግሞ \"ወደ መጫወቻ ዝርዝር ያስቀምጡ\" የሚለው ይከፈታል</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">ሃፕቲክ ፊድባክ</string>
-  <string name="morphe_disable_haptic_feedback_summary">የመሣሪያ ንዝረትን የሚያነቃቁትን መስተጋብሮች ይምረጡ</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">የምዕራፎችን ሃፕቲክ አጥፋ</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">ትክክለኛ ፍለጋ ሃፕቲክን አጥፋ</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">የፍለጋ መቀልበስ ሃፕቲክን አጥፋ</string>
@@ -216,12 +215,9 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">ስክሪን ብሎክ አድርግ</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">ፍሬሙን አስቀምጥ</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">ሊንኩን አሁን ባለው ሰዓት ኮፒ አድርግ</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">ተግባር 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">ተግባር 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">ተግባር 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">ተግባር 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">ተግባር 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">የተግባራት ብዛት</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">የላንቸር ተግባራት</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">ሌሎች ተግባራት</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">ያለ ተግባራት ላንቸሩ አይታይም</string>
   <string name="morphe_hold_gesture_lock_title">ፍጥነቱን ለመቆለፍ ወደ ታች ይሳቡ</string>
   <string name="morphe_hold_gesture_lock_summary">በጫኑበት ጊዜ ይያዙ እና ጣትዎን ሲያነሱ ፍጥነቱ እንዳይቀየር ወደ ታች ይሳቡ። ለመክፈት ምልክቱን ይጫኑ ወይም እንደገና ተጭነው ይያዙ</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">የመቆለፊያ ምልክቱ ሁል ጊዜ ይታይ</string>
@@ -246,6 +242,44 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">ነክሮ በመያዝ፣ በዝግታ ለማጫወት ወደ ግራ እና በፍጥነት ለማጫወት ወደ ቀኝ ይሳቡ። ጣትዎ እስኪመለስ ድረስ ፍጥነቱ ይቀጥላል</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">ቪዲዮው ሲቀየር ይክፈት</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">ሌላ ቪዲዮ ሲጀምር የተቆለፈው ፍጥነት ያበቃል</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">የኪቦርድ አቋራጮች</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">ተጫዋቹን ከሃርድዌር ኪቦርድ ያሽከዳደዱ</string>
+  <string name="morphe_keyboard_shortcuts_title">የኪቦርድ አቋራጮች</string>
+  <string name="morphe_keyboard_shortcuts_summary">ድረ-ገጹ ያላቸውን አቋራጮች ወደ መተግበሪያው ይጨምራል። በሚጽፉበት ጊዜ ቁልፎቹ ችላ ይባላሉ</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K ያጫውታል እና ያቆማል</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">ለመፍጠን ስፔስን ተጭነው ይያዙ</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">ስፔስን ተጭነው መያዝ ደጋግሞ ከማጫወት እና ከማቆም ይልቅ እስኪለቁ ድረስ በድርብ ፍጥነት ያጫውታል፤ ስፔስን መጫን አሁንም ያጫውታል እንዲሁም ያቆማል</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J እና L ወደ ኋላ እና ወደ ፊት ያሽጋሉ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">የወደ ኋላ እና የፊት አሽጋጋት ርዝመት</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 ሰከንዶች</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 ሰከንዶች</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 ሰከንዶች</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 ሰከንዶች</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 ሰከንዶች</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift ከ , እና . ጋር ፍጥነቱን ይቀይራሉ</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">እያንዳንዱ ጫንት የትጫወት ፍጥነቱን በአንድ አራተኛ ያንቀሳቅሰዋል</string>
+  <string name="morphe_keyboard_shortcut_step_title">, እና . በቪዲዮው ውስጥ በደረጃዎች እንዲያልፉ ያደርጋሉ</string>
+  <string name="morphe_keyboard_shortcut_step_summary">ያቆማል እንዲሁም ወደ አንድ ፍሬም ያንቀሳቅሳል። ፍለጋው የሚከናወነው በጊዜ እንጂ በፍሬም ስላልሆነ፣ አንድ ደረጃ በትክክል ወደሚቀጥለው ፍሬም ከመሄድ ይልቅ በአቅራቢያው ወደሚገኝ ፍሬም ያርፋል</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home እና End ወደ ጫፍያቸው ይዘልላሉ</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">ከ 0 እስከ 9 በቪዲዮው ውስጥ ለመዝለል</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">ወደዚያ የቪዲዮው አስረኛ ክፍል ይዘላል፣ ስለዚህ 5 ማለት ግማሽ መንገድ ነው</string>
+  <string name="morphe_keyboard_shortcut_volume_title">ወደ ላይ እና ወደ ታች የቀስት ምልክቶች የድምፅ መጠንን ይቀይራሉ</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">ቪዲዮ ክፍት በሚሆንበት ጊዜ ብቻ። በሌላ ቦታ ቀስቶቹ በስክሪኑ ላይ ባሉ ነገሮች መካከል ይንቀሳቀሳሉ፣ ይህ ደግሞ ከእነዚያ ያርቃቸዋል</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M ድምፅ ያጠፋል</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">የሚዲያውን ድምፅ ያጠፋል፣ ምክንያቱም መተግበሪያው ተጫዋቹን በራሱ ለማጥፋት ምንም ዓይነት መንገድ ስላያቀርብ</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F ሙሉ ስክሪን ያደርጋል/ያጠፋል</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">I ተጫዋቹን ያሳንሰዋል</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">ተጫዋቹን ወደ ጥግ ያስቀምጠዋል፣ እና መልሶ ያወጣዋል። ሙሉ ስክሪን ላይ ምንም አያደርግም፣ እዚያ ላይ ወደ ኋላ መመለስ ሙሉ ስክሪኑን ይዘጋል</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift ከ N እና P ጋር ቪዲዮ ይቀይራል</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">በተጫዋቹ ውስጥ የሚገኙትን ቀጣይ እና የቀድሞ ቁልፎችን ይጫናል፤ ስለዚህ ተጫዋቹ እነዚህን ቁልፎች ካልያዘ ምንም ነገር አይከሰትም</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control እና F ፍለጋን ይከፍታሉ</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control እና R የፊድን ይዘት እንደገና ያጭናሉ</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">ፊዱን ወደ ታች በመሳብ እንደሚደረገው እንደገና ያጭናል። ይህ የሚሰራው የሚሳብ ፊድ ባለበት ቦታ ብቻ ነው</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Control የአቋራጭ ዝርዝሩን ይከፍታል</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">Control ብቻውን ሲጫን መተግበሪያው የራሱን የአቋራጭ ዝርዝር ይከፍታል። ይህ እንዳይሆን ለማቆም ይህንን ያጥፉ። Control አሁንም እንደ አቋራጭ አካል ሆኖ ይሰራል</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">የተጫዋቹን ቁጥጥሮች ተደብቀው እንዲቆዩ አድርግ</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">ከቁልፎቹ ይልቅ ወደ ቁልፍ ሰሌዳው ስለሚሄዱ፣ አንድ አቋራጭ መንገድ ሲያቆም ወይም ሲያሻሽል የተጫዋቹ ቁጥጥሮች እንዳይታዩ ያደርጋል</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">የዙር ብዛት</string>
   <string name="morphe_loop_count_screen_summary">ቀጣዩ ቪዲዮ ከመጀመሩ በፊት አንድ ቪዲዮ ስንት ጊዜ እንዲደጋገም እንደሚፈልጉ ይምረጡ</string>
@@ -431,7 +465,6 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_failed">ጽሑፉን መተርጎም አልተቻለም</string>
   <string name="morphe_post_translate_flyout">ተርጉም</string>
   <string name="morphe_post_translate_flyout_original">ዋናውን አሳይ</string>
-  <string name="morphe_post_translate_language_title">የጽሑፍ ትርጉም ቋንቋ</string>
   <string name="morphe_post_translate_same_language">ጽሑፉ ቀድሞውኑ በትርጉም ቋንቋው ውስጥ ነው</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">የቪዲዮ መለያ አልተገኘም። እባክዎ ቪዲዮውን በእጅዎ እንደገና ይጫኑት</string>
@@ -709,6 +742,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">የአካውንት መቀያየሪያ አቋራጭ</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">የአካውንት መቀያየሪያውን ለመክፈት \"እርስዎ\" የሚለውን ቁልፍ ረዘም አድርገው ይጫኑ</string>
+  <string name="morphe_hide_account_picture_title">የመለያ ምስልን ደብቅ</string>
+  <string name="morphe_hide_account_picture_summary">በ\"እርስዎ\" ታብ ውስጥ ያለውን የፕሮፋይል ምስልዎን በጠቅላላ የመለያ ምልክት ይተካዋል</string>
+  <string name="morphe_hide_account_picture_as_library_title">ታቡን እንደ ላይብረሪ አሳይ</string>
+  <string name="morphe_hide_account_picture_as_library_summary">በ\"እርስዎ\" ታብ ውስጥ ያለውን የፕሮፋይል ምስልዎን በቪዲዮ ላይብረሪ ምልክት ይተካዋል፣ እንዲሁም ታቡን ላይብረሪ ብሎ ይጠራዋል</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">የላይኛው ሽፋን ቁልፎች</string>
   <string name="morphe_overlay_buttons_screen_summary">በቪዲዮ ማጫወቻው ላይ የትኞቹ ቁልፎች እንዲታዩ እንደሚፈልጉ ይምረጡ</string>
@@ -732,7 +769,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">በተጫዋቹ የላይኛው ክፍል ላይ ያሉትን የአካ controllo አዝራሮች ዳራ ያሳያል፣ በዚህም ብሩህ በሆነ ቪዲዮ ላይ በግልጽ እንዲታዩ ያደርጋቸዋል</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">የ verre ተጫዋች መቆጣጠሪያዎች ዳራ</string>
-  <string name="morphe_glass_player_control_buttons_summary">የተጫዋች መቆጣጠሪያ ቁልፎችን ዳራ፣ የቪዲዮ ጊዜን እና የሙሉ ስክሪን ፈጣን እርምጃዎችን እንደ በረዶ ብርጭቆ አድርጎ ይስላል። Android 12 ወይም ከዚያ በላይ ያስፈልጋል</string>
+  <string name="morphe_glass_player_control_buttons_summary">የተጫዋቹን መቆጣጠሪያ ቁልፎች፣ የቪዲዮውን ጊዜ፣ የሙሉ ስክሪን ፈጣን ተግባራትን እና የSponsorBlock ማለፊያ ቁልፎችን የጀርባ ገጽ እንደ ብርጭቆ አድርጎ ይስላል። Android 12 ወይም ከዚያ በላይ ያስፈልጋል</string>
   <string name="morphe_glass_player_control_buttons_tint_title">የ verre ተጫዋች መቆጣጠሪያዎች ቀለም</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">ቀለም የሌለው</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">ሰማያዊ</string>
@@ -744,7 +781,6 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">ብጁ</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">አምቢየንት (የቪዲዮው ቀለሞች)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">የብርጭቆው የልេង መቆጣጠሪያዎች ቀለም</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">የልេង መቆጣጠሪያዎቹ የብርጭቆ ብጁ ቀለም</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">የብርጭቆው የልេង መቆጣጠሪያዎች የቀለም ጥንካሬ</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">የተጫዋች ቁጥጥሮች መስታወት ቀለም ምን ያህል ጠንካራ እንደሚሆን</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -974,6 +1010,30 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_chapters_title">ምዕራፎችን አካትት</string>
   <string name="morphe_copy_transcript_chapters_summary">የተቀዳ ትራንስክሪፕት ከመስመሮቹ በፊት የየምዕራፉን ርዕስ ይይዛል</string>
   <string name="morphe_copy_transcript_chapter_number">ምዕራፍ %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">የትርጉም ጽሑፍ ፍለጋ</string>
+  <string name="morphe_transcript_search_title">የትርጉም ጽሑፍ ፍለጋን አግብር</string>
+  <string name="morphe_transcript_search_ai_hint">በቪዲዮው የትርጉም ጽሑፍ ውስጥ የተናገሯቸውን ቃላት ወይም ሐረጎች ይፈልጉ እና ወደ የጊዜ ምልክቶቻቸው ይዝለሉ</string>
+  <string name="morphe_transcript_search_summary">የተናገሩትን ቃላት ለመፈለግ፣ ተዛማጅ የሆኑትን በseekbar ላይ ለማጉላት እና በተዛማጅ ውጤቶች መካከል ለመዘዋወር በትርጉም ጽሑፍ ፓነሉ ላይ የፍለጋ ቁልፍን ይጨምራል</string>
+  <string name="morphe_transcript_search_flyout_title">በማጫወቻ ሜኑ ውስጥ አሳይ</string>
+  <string name="morphe_transcript_search_flyout_summary">ለቪዲዮ ማጫወቻ ሜኑ የትርጉም ጽሑፍ ፍለጋ ንጥልን ይጨምራል</string>
+  <string name="morphe_transcript_search_menu_title">ትርጉም ጽሑፍን ፈልግ</string>
+  <string name="morphe_transcript_search_hint">የተነገሩ ቃላትን ፈልግ</string>
+  <string name="morphe_transcript_search_line_one">1 መስመር</string>
+  <string name="morphe_transcript_search_line_many">%s መስመሮች</string>
+  <string name="morphe_transcript_search_no_transcript">ለዚህ ቪዲዮ ምንም ትራንስክሪፕት የለም</string>
+  <string name="morphe_transcript_search_no_matches">ምንም ዓይነት ተመሳሳይነት አልተገኘም</string>
+  <string name="morphe_transcript_search_error">ትራንስክሪፕቱን መጫን አልተቻለም</string>
+  <string name="morphe_transcript_search_match_one">1 ተመሳሳይነት</string>
+  <string name="morphe_transcript_search_match_many">%s ተመሳሳይነቶች</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">የተመሳሳይነት ዝርዝርን አሳይ</string>
+  <string name="morphe_transcript_search_previous">ቀዳሚው ተመሳሳይነት</string>
+  <string name="morphe_transcript_search_next">ቀጣይ ውጤት</string>
+  <string name="morphe_transcript_search_close">የጽሑፍ ፍለጋውን ዝጋ</string>
+  <string name="morphe_transcript_search_precision_word">የቃላት ጊዜ</string>
+  <string name="morphe_transcript_search_precision_line">የመስመር መጀመሪያ</string>
+  <string name="morphe_transcript_search_truncated">ከመጀመሪያዎቹ %s ደቂቃዎች የሚገኙ ውጤቶች እየታዩ ነው (የጽሑፍ መጠን ገደብ ላይ ተደርሷል)</string>
   <string name="morphe_copy_transcript_language_title">ቋንቋ</string>
   <string name="morphe_copy_transcript_auto_generated">%s (በራስ-ሰር የተፈጠረ)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1100,6 +1160,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_title">DeArrow ርዕሶች</string>
   <string name="morphe_dearrow_titles_ai_hint">የተሳሳቱ የቪዲዮ ርዕሶችን በትክክለኛ በሕዝብ የተሰበሰቡ ርዕሶች ይተኩ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">ርዕሶችን የት መተካት እንዳለባቸው</string>
   <string name="morphe_dearrow_titles_home_title">መነሻ ታብ</string>
   <string name="morphe_dearrow_titles_icon_title">የDeArrow አዶን አሳይ</string>
   <string name="morphe_dearrow_titles_icon_summary">በህዝብ የተሰበሰበ ርዕስ ወይም ምስል፣ ወይም የተያዘ ምስል ባላቸው የቪዲዮዎች ርዕስ ላይ የDeArrow ምልክትን ያሳያል። ዋናውን ርዕስ እና ምስል ለማየት ምልክቱን ይጫኑ</string>
@@ -1271,10 +1332,12 @@ Second \"item\" text"</string>
 ቅንብሮች → ማጫወት ወይም አውቶፕሌ → ቀጣዩን ቪዲዮ አውቶፕሌ አድርግ"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">የላይብረሪ / የእርስዎ የታችኛው ሜኑ ማጣሪያን አብራ</string>
+  <string name="morphe_hide_account_menu_items_title">የእርስዎ ሜኑ ዝርዝሮችን ደብቅ</string>
   <string name="morphe_hide_account_menu_badges_title">ባጅዎችን ደብቅ</string>
   <string name="morphe_hide_account_menu_downloads_title">ውርዶችን ደብቅ</string>
   <string name="morphe_hide_account_menu_filter_strings_title">የላይብረሪ / የእርስዎ የታችኛው ሜኑ ማጣሪያ</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">ለማጣሪያ የሚፈለጉትን የላይብረሪ / የእርስዎ የታችኛው ሜኑ ስሞች በአዲስ መስመር በመለየት ያስገቡ</string>
+  <string name="morphe_filter_names_discovered_hint">ዝርዝሮቹ በ应用程序ው ውስጥ አንዴ ከተታዩ እዚህ ይዘረዘራሉ</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">ሊደበቁ የሚገቡ የላይብረሪ / የእርስዎ የታችኛው ሜኑ ዝርዝሮች</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\'የተወደዱ ቪዲዮዎችን\' ደብቅ</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">የ\'የግላዊነት ፖሊሲ\' \'የአገልግሎት ውሎች\' Footer ደብቅ</string>
   <string name="morphe_hide_account_menu_watch_later_title">\'በኋላ ይመልከቱ\'ን ደብቅ</string>
@@ -1292,7 +1355,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">የቻናሉን የውሃ ምልክት ደብቅ</string>
   <string name="morphe_hide_chapters_button_title">የምዕራፎች ቁልፍን ደብቅ</string>
   <string name="morphe_hide_community_posts_title">የማህበረሰብ ልጥፎችን ደብቅ</string>
-  <string name="morphe_hide_community_posts_screen_summary">የማህበረሰብ ልጥፎች የት እንደሚደበቁ ይምረጡ</string>
   <string name="morphe_hide_compact_banner_title">አጫጭር ባነሮችን ደብቅ</string>
   <string name="morphe_hide_compact_banner_summary">ጥቃቅን ባነሮችን እና በአንዳንድ ክፍሎች መካከል ያለውን ክፍተት ይደብቃል</string>
   <string name="morphe_hide_crowdfunding_box_title">የገንዘብ ማሰባሰቢያ ሳጥኑን ደብቅ</string>
@@ -1305,7 +1367,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_expandable_card_entry_3">ሁሉንም ደብቅ</string>
   <string name="morphe_hide_feed_flyout_menu_title">የፊድ flyout ሜኑ ማጣሪያን አግብር</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">የፊድ flyout ሜኑ ማጣሪያ</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">በአዲስ መስመሮች ተለይተው የሚጻፉ፣ የሚጣሩ የፍላይአውት ሜኑ ስሞችን ያስገቡ</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">ሊደበቁ የሚገቡ የፍላይአውት ሜኑ ዝርዝሮች</string>
   <string name="morphe_hide_floating_microphone_button_title">ተንሳፋፊውን የማይክሮፎን ቁልፍ ደብቅ</string>
   <string name="morphe_hide_floating_microphone_button_summary">በፍለጋ ጥቆማዎች ስክሪን ታችኛው የቀኝ ጥግ ላይ ያለውን ተንሳፋፊ የማይክሮፎን ቁልፍ ይደብቃል</string>
   <string name="morphe_hide_get_premium_button_title">\'Get Premium\' ቁልፉን ደብቅ</string>
@@ -1411,7 +1473,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_screen_summary">በቻናል ገጽ ላይ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
   <string name="morphe_hide_channel_tab_title">የቻናል ታብ ማጣሪያን አግብር</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">የቻናል ታብ ማጣሪያ</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">ለመለየት የሚፈለጉትን የቻናል ታብ ስሞችን በአዲስ መስመር በመለየት ያስገቡ</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">ሊደበቁ የሚገቡ የቻናል ታቦች</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">የኮሙኒቲ ቁልፍን ደብቅ</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1430,7 +1492,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_carousel_summary">"• ቁልፍ ቃል ወይም ሙሉ ስም ያስገቡ (ለምሳሌ Ask, Community, Hype, Listen)
 • ሁሉንም ንጥሎች መደበቅ ሙሉውን የአስተያየቶች ክፍል ይደብቃል"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">የአስተያየቶች ካሩሴል ማጣሪያ</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">ለመለየት የሚፈልጓቸውን የአስተያየቶች ካሩሰል ስሞች በአዳዲስ መስመሮች በመለየት ያስገቡ</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">ሊደበቁ የሚፈልጓቸው የትያቄዎች ካሩሰል ንጥልዎች</string>
   <string name="morphe_hide_comments_channel_guidelines_title">የቻናሉን መመሪያዎች ደብቅ</string>
   <string name="morphe_hide_comments_contexts_title">የሁኔታ መልእክቶችን ደብቅ</string>
   <string name="morphe_hide_comments_create_a_short_button_title">\'አጭር ቪዲዮ ፍጠር\' የሚለውን ቁልፍ ደብቅ</string>
@@ -1506,7 +1568,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_transcript_section_title">የትራንስክሪፕት ክፍልን ደብቅ</string>
   <string name="morphe_hide_video_details_section_title">\'የቪዲዮ ዝርዝሮች\' ክፍልን ደብቅ</string>
   <string name="morphe_hide_filter_bar_screen_title">የማጣሪያ ባር</string>
-  <string name="morphe_hide_filter_bar_screen_summary">የሚንሸራተተው የፊልተር ባር የት እንደሚደበቅ ይምረጡ</string>
   <string name="morphe_hide_filter_bar_in_comments_title">በአስተያየቶች ውስጥ ደብቅ</string>
   <string name="morphe_hide_filter_bar_in_feed_title">በፊዶች ውስጥ ደብቅ</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">በመነሻ ገጽ አናት ላይ የሚገኙ እንደ ሁሉም፣ ሙዚቃ እና ጨዋታ ያሉ የርዕስ ምርጫዎች</string>
@@ -1743,14 +1804,13 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_bold_title">የተተረጎመውን ጽሑፍ በደመቀ ሁኔታ አሳይ</string>
   <string name="morphe_live_chat_translate_bold_summary">የተተረጎመውን ጽሑፍ በደመቀ ሁኔታ ያሳያል</string>
   <string name="morphe_live_chat_translate_color_title">የተተረጎመው ጽሑፍ ቀለም</string>
-  <string name="morphe_live_chat_translate_color_summary">የተተረጎመው ጽሑፍ የሄክስ ቀለም ያዘጋጁ</string>
   <string name="morphe_live_chat_translate_copied">መልዕክቱ ወደ ክሊፕቦርድ ተገለበጠ</string>
   <string name="morphe_live_chat_translate_copy_button_title">መልዕክትን የሚገለብጥ ቁልፍ አሳይ</string>
   <string name="morphe_live_chat_translate_copy_button_summary">ለእያንዳንዱ የውይይት መልዕክት ትንሽ የቅጂ ቁልፍ ይጨምራል</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">የDeepL API ቁልፍ</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">የእርስዎ የDeepL API ቁልፍ። DeepL ካልሰራ ለምሳሌ የቁልፉ የወር ገደብ ሲጠናቀቅ የጉግል ትርጉም ጥቅም ላይ ይውላል</string>
   <string name="morphe_live_chat_translate_exclude_title">የተገለሉ ቋንቋዎች</string>
-  <string name="morphe_live_chat_translate_exclude_summary">በኮማ የተለዩ የቋንቋ ኮዶች ለምሳሌ id,en። በእነዚህ ቋንቋዎች ያሉ መልዕክቶች አይተረጎሙም</string>
+  <string name="morphe_live_chat_translate_exclude_summary">በእነዚህ ቋንቋዎች የተጻፉ መልዕክቶች አይተረጎሙም</string>
   <string name="morphe_live_chat_translate_max_length_title">የመልእክቱ ከፍተኛ ርዝመት</string>
   <string name="morphe_live_chat_translate_max_length_summary">ረጅም መልእክቶች ሳይተረጎሙ ይታያሉ</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1758,8 +1818,7 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_style_title">የትርጉም ስታይል</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">ዋናው (የተተረጎመው)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(የተተረጎመው) ዋናው</string>
-  <string name="morphe_live_chat_translate_use_color_title">የተተረጎመው ጽሑፍ ብጁ ቀለም</string>
-  <string name="morphe_live_chat_translate_use_color_summary">ለተተረጎመው ጽሑፍ የተለየ ቀለም ይሰጣል</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">ከመልዕክቱ ጋር ተመሳሳይ</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">ቻናሉን የቀጥታ አቫታር ተጠቅመው ይክፈቱ</string>
   <string name="morphe_open_channel_of_live_avatar_summary">የቻናሉን አቫታር ሲነኩ የቀጥታ ስርጭቱ እንዳይከፈት ይከላከላል</string>
@@ -1807,8 +1866,10 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_width_dip_summary">የመጀመሪያውን በስክሪኑ ላይ ያለውን መጠን በፒክስል ያዘጋጁ</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">የፒክሰል መጠን በ %1$s እና %2$s መካከል መሆን አለበት</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">የሙዚቃ መተግበሪያ ፓኬጅ ስም</string>
-  <string name="morphe_custom_music_package_name_summary">የተጫነው የሙዚቃ መተግበሪያዎ ፓኬጅ ስም</string>
+  <string name="morphe_custom_music_package_name_title">የሙዚቃ መተግበሪያ</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe ሙዚቃ</string>
+  <string name="morphe_custom_music_package_name_search">መተግበሪያዎችን ፈልግ</string>
+  <string name="morphe_custom_music_package_name_no_matches">የሚመሳሰሉ መተግበሪያዎች የሉም</string>
   <string name="morphe_override_youtube_music_buttons_title">የYouTube Music ቁልፎችን ተካ</string>
   <string name="morphe_override_youtube_music_buttons_summary">ከስቶክ YouTube Music መተግበሪያ ይልቅ የሚመርጡትን የሙዚቃ መተግበሪያ ይከፍታል</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
@@ -1883,7 +1944,6 @@ Second \"item\" text"</string>
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">የአግድም ስክሪን ወደ ታች የመሳብ ምልክትን አጥፋ</string>
   <string name="morphe_disable_fullscreen_gestures_title">ሙሉ ስክሪን የእጅ ምልክቶች</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">ሙሉ ስክሪን ሁነታ ላይ ያሉ የተጫዋች ምልክቶች</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">ቁመታዊ ወደ ላይ የመሳብ ምልክትን አግድ</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">በሙሉ ስክሪን ሁኔታ ወደ ላይ ስላይድ ሲያደርጉ የሌሎች ቪዲዮዎች ዝርዝር ይከፈታል</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">ቁመታዊ ወደ ታች የመሳብ ምልክትን አግድ</string>
@@ -1938,6 +1998,13 @@ Second \"item\" text"</string>
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">የፕሌይሊስት ራስ-ሰር ማጫወትን ወደ ኋላ ቀይር</string>
   <string name="morphe_reverse_playlist_autoplay_summary">የቪዲዮ ዝርዝሮች ከኋለኛው ቪዲዮ ወደ መጀመሪያው በራሳቸው ይጫወታሉ። የተቀላቀሉ ዝርዝሮች ወደ ኋላ አይቀየሩም</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">የመነሻ ገጽ ፊድን መልስ</string>
+  <string name="morphe_restore_home_feed_summary">መነሻ ገጽ ከተحدث በኋላ፣ በቱልባሩ ላይ ያለውን \'መልስ\' ቁልፍ በመጫን የተተካውን ፊድ እስከ ተንሸራተተበት ድረስ መልሶ ማምጣት ይቻላል</string>
+  <string name="morphe_restore_home_feed_redo_title">የድጋሚ አፈጻጸም ቁልፉን አሳይ</string>
+  <string name="morphe_restore_home_feed_redo_summary">ከመቀልበስ በኋላ ቁልፉ እንዳይጠፋ በማድረግ የመጣህበትን ፊድ መልሶ ማምጣት እንዲቻል ያደርጋል። ቁልፉ ምንም ነገር ሳይሰራ መቀልበስ ብቻ እንዲያደርግ ይህንን አጥፋው</string>
+  <string name="morphe_restore_home_feed_undo_description">የመነሻ ገጽ ፊድ ማደስን አጥፋ</string>
+  <string name="morphe_restore_home_feed_redo_description">የመነሻ ገጽ ፊድ ማደስን መልስ</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">የፊድ ታምብኔል ላይክ ቦታ</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">ከዕይታ ብዛት ጎን</string>
@@ -2060,7 +2127,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_light_entry_13">ቀለል ያለ ብርቱካናማ</string>
   <string name="morphe_theme_color_light_entry_14">ቀለል ያለ ቀይ</string>
   <string name="morphe_theme_color_light_custom_title">ብጁ የብርሃን ዳራ</string>
-  <string name="morphe_theme_color_light_custom_summary">የብርሃን ጭብጥ የዳራ ቀለም ያዘጋጁ</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">የምስል የክልል ገደቦችን ዝለል</string>
   <string name="morphe_bypass_image_region_restrictions_summary">በተገደቡ አገሮች ውስጥ የሌሉ ምስሎችን ለማስተካከል የThumbnail ጥያቄዎችን ወደ አማራጭ ሰርቨር ይልካል</string>
@@ -2187,7 +2253,6 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_auto_shorts_title">Shorts በራስ-ሰር ወደ ghost ይቀይር</string>
   <string name="morphe_ghost_play_auto_shorts_summary">የቤት ገጽ feedዎን እንዳያዩ Shortsን በራስ-ሰር በGhost mode ይመለከታል</string>
   <string name="morphe_ghost_play_cat_advanced_title">የላቀ ግላዊነት</string>
-  <string name="morphe_ghost_play_cat_buttons_title">ቁልፎች</string>
   <string name="morphe_ghost_play_cat_history_title">የአካባቢ ታሪክ</string>
   <string name="morphe_ghost_play_cat_rules_title">የራስ-ሰር Ghost ደንቦች</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" ወደ auto-ghost ቻናሎች ተጨምሯል</string>
@@ -2309,12 +2374,31 @@ Second \"item\" text"</string>
   <string name="morphe_player_background_category_title">የጀርባ ማጫወት</string>
   <string name="morphe_player_end_screen_category_title">የመጨረሻ ስክሪን</string>
   <string name="morphe_player_components_category_title">የማጫወቻ ክፍሎች</string>
+  <string name="morphe_player_panels_category_title">ፓኔሎች እና ሳጥኖች</string>
+  <string name="morphe_hold_gesture_lock_category_title">ቁልፍ</string>
+  <string name="morphe_hold_gesture_launcher_category_title">ላውንቸር</string>
+  <string name="morphe_miniplayer_dragging_category_title">መጎተት</string>
+  <string name="morphe_general_popups_category_title">ፖፕአፖች</string>
+  <string name="morphe_hide_description_featured_category_title">ልዩ</string>
+  <string name="morphe_hide_description_learning_category_title">መማር</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">ርዕሶች እና Footer-ዎች</string>
+  <string name="morphe_explore_menu_sections_category_title">ክፍሎች</string>
+  <string name="morphe_explore_menu_apps_category_title">ተጨማሪ ከ YouTube</string>
+  <string name="morphe_comments_section_category_title">የአስተያየት ክፍል</string>
+  <string name="morphe_shorts_autoplay_category_title">በራሱ እንዲጫወት አድርግ</string>
+  <string name="morphe_shorts_menu_category_title">የShorts ሜኑ</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">የሚመከሩ ተግባራት</string>
+  <string name="morphe_shorts_player_video_details_category_title">የቪዲዮ ዝርዝሮች</string>
+  <string name="morphe_feed_shelves_category_title">መደርደሪያዎች እና ክፍሎች</string>
+  <string name="morphe_feed_channels_category_title">ቻናሎች</string>
+  <string name="morphe_feed_banners_category_title">ባነሮች እና ማሳሰቢያዎች</string>
   <string name="morphe_feed_thumbnails_category_title">ጥቂት ምስሎች</string>
   <string name="morphe_feed_video_menu_category_title">የቪዲዮ ዝርዝር</string>
   <string name="morphe_feed_posts_category_title">ፖስቶች</string>
   <string name="morphe_feed_playlists_category_title">የመጫወቻ ዝርዝሮች</string>
   <string name="morphe_shorts_player_screen_title">የShorts ማጫወቻ</string>
   <string name="morphe_shorts_player_screen_summary">በShorts ፕሌየር ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
+  <string name="morphe_translation_screen_summary">ቀጥታ ውይይቶችን፣ አስተያየቶችን እና ልጥፎችን ለመተርጎም ጥቅም ላይ የዋለው ቋንቋ እና አገልግሎት</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - የድሮውን የግርጌ ጽሁፍ ባህሪ መልስ</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - የድሮውን ወደ playlist ማስቀመጫ መልስ</string>
@@ -2583,7 +2667,10 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_title">የፍጥነት ደረጃዎችን ለመቀያየር የመልሶ ማጫወቻ ፍጥነት ቁልፍን ይጫኑ</string>
   <string name="morphe_playback_speed_button_cycle_summary">አንድ ጊዜ ሲጫኑ በዝርዝሩ ውስጥ ወደሚቀጥለው ፍጥነት ይሄዳል። ተጭነው ሲይዙ የፍጥነት ማውጫው ይከፈታል</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">የመልሶ ማጫወቻ ፍጥነት ቁልፍ ፍጥነቶች</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">በአንድ ንክኪ የሚቀያየሩ ፍጥነቶች፣ እያንዳንዳቸው በአንድ መስመር ላይ። ከመጨረሻው ፍጥነት በኋላ፣ ንክኪ ወደ መጀመሪያው ይመልሳል</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">የፍጥነት ደረጃዎች በንክኪ ይቀያየራሉ። ከመጨረሻው ፍጥነት በኋላ፣ ንክኪ ወደ መጀመሪያው ይመልሳል</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">የቁልፉ ፍጥነቶች</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">ሌሎች ፍጥነቶች</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">በንክኪ የሚቀያየሩትን የፍጥነት ደረጃዎች ይምረጡ</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">የፍጥነት ቅብብሎሽ ዝርዝሩ ትክክል አይደለም፣ ወደ መደበኛው ይመልስ</string>
   <string name="morphe_playback_speed_dialog_button_title">የማጫወቻ ፍጥነት ቁልፍን አሳይ</string>
   <string name="morphe_playback_speed_dialog_button_summary">ፍጥነትን ወደ መደበኛው ለመመለስ ተጭነው ይያዙ</string>
@@ -2690,6 +2777,7 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_clear_all">ሁሉንም አጽዳ</string>
   <string name="morphe_haptic_feedback_title">ሀፕቲክ ፊድባክን አግብር</string>
   <string name="morphe_hide_dislike_button_title">የአለመውደድ ቁልፍን ደብቅ</string>
+  <string name="morphe_hide_where_title">የት እንደሚደበቅ</string>
   <string name="morphe_hide_in_channel_page_title">በቻናል ገጽ ላይ ደብቅ</string>
   <string name="morphe_hide_in_search_results_title">በፍለጋ ውጤቶች ውስጥ ደብቅ</string>
   <string name="morphe_hide_in_watch_history_title">በተመለከቱት ታሪክ ውስጥ ደብቅ</string>

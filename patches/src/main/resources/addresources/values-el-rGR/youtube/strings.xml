@@ -193,7 +193,6 @@ Second \"item\" text"</string>
   <string name="morphe_feed_watch_later_button_summary">Ένα κουμπί «Παρακολούθηση αργότερα» εμφανίζεται στις μικρογραφίες των βίντεο της ροής, με ένα σημάδι ελέγχου εάν το βίντεο έχει αποθηκευτεί. Πατώντας το, το βίντεο αποθηκεύεται ή αφαιρείται, και πατώντας και κρατώντας το, ανοίγει η επιλογή Αποθήκευση σε λίστα αναπαραγωγής</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Απόκριση δόνησης</string>
-  <string name="morphe_disable_haptic_feedback_summary">Επιλέξτε ποιες αλληλεπιδράσεις πυροδοτούν τον κραδασμό της συσκευής</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Απενεργοποίηση απόκρισης δόνησης κατά την αλλαγή κεφαλαίων</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">Απενεργοποίηση απόκρισης δόνησης κατά τη λειτουργία ακριβής αναζήτησης</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">Απενεργοποίηση απόκρισης δόνησης κατά τη λειτουργία «Αφήστε για ακύρωση»</string>
@@ -216,12 +215,9 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">Κλείδωμα οθόνης</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">Αποθήκευση καρέ</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">Αντιγραφή συνδέσμου για την τρέχουσα χρονική στιγμή</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">Ενέργεια 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">Ενέργεια 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">Ενέργεια 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">Ενέργεια 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">Ενέργεια 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">Αριθμός ενεργειών</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">Ενέργειες εκκινητή</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">Άλλες ενέργειες</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">Ο εκκινητής δεν εμφανίζεται χωρίς ενέργειες</string>
   <string name="morphe_hold_gesture_lock_title">Σύρση προς τα κάτω για κλείδωμα της ταχύτητας</string>
   <string name="morphe_hold_gesture_lock_summary">Μετά από πάτημα και συγκράτηση, σύρτε προς τα κάτω για να διατηρηθεί η ταχύτητα όταν σηκώσετε το δάκτυλό σας. Πατήστε το σήμα ή πατήστε και κρατήστε ξανά για ξεκλείδωμα</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">Πάντα εμφάνιση του σήματος κλειδώματος</string>
@@ -246,6 +242,44 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">Μετά από πάτημα και συγκράτηση, σύρετε αριστερά για πιο αργή αναπαραγωγή και δεξιά για πιο γρήγορη. Όσο πιο έξω σύρετε, τόσο περισσότερο αλλάζει η ταχύτητα μέχρι το δάχτυλο να επιστρέψει</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">Ξεκλείδωμα όταν αλλάζει το βίντεο</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Μια κλειδωμένη ταχύτητα τερματίζει όταν ξεκινά ένα άλλο βίντεο</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">Συντομεύσεις πληκτρολογίου</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">Ελέγξτε τον πρόγραμμα αναπαραγωγής από ένα υλικό πληκτρολόγιο</string>
+  <string name="morphe_keyboard_shortcuts_title">Συντομεύσεις πληκτρολογίου</string>
+  <string name="morphe_keyboard_shortcuts_summary">Προσθέτει τις συντομεύσεις που διαθέτει ο ιστότοπος στην εφαρμογή. Τα πλήκτρα αγνοούνται κατά την πληκτρολόγηση</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">Το K αναπαράγει και σταματά</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">Κρατήστε το διαστήμιο για επιτάχυνση</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">Κρατώντας το διαστήμιο, η αναπαραγωγή γίνεται με διπλή ταχύτητα μέχρι να το αφήσετε, αντί να ξεκινά και να σταματά επανειλημμένα. Το πάτημα του διαστήμιου εξακολουθεί να αναπαράγει και να σταματά</string>
+  <string name="morphe_keyboard_shortcut_seek_title">Τα J και L κάνουν υπαναχώρηση και προώθηση</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">Διάρκεια υπαναχώρησης &amp; προώθησης</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 δευτερόλεπτα</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 δευτερόλεπτα</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 δευτερόλεπτα</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 δευτερόλεπτα</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 δευτερόλεπτα</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Το Shift με τα , και . αλλάζει την ταχύτητα</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">Κάθε πάτημα μετακινεί την ταχύτητα αναπαραγωγής κατά ένα τέταρτο</string>
+  <string name="morphe_keyboard_shortcut_step_title">, και . προχωρήστε βήμα-βήμα στο βίντεο</string>
+  <string name="morphe_keyboard_shortcut_step_summary">Κάνει παύση και μετακινείται περίπου ένα frame. Η αναζήτηση γίνεται βάσει χρόνου και όχι βάσει frame, επομένως ένα βήμα καταλήγει σε ένα κοντινό frame αντί για το επόμενο ακριβώς</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Τα πλήκτρα Home και End μεταπηδούν στα άκρα</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">0 έως 9 μεταπηδούν μέσα στο βίντεο</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">Μεταπηδά σε εκείνο το δέκατο του βίντεο, οπότε το 5 είναι στο μέσο</string>
+  <string name="morphe_keyboard_shortcut_volume_title">Τα βέλη πάνω και κάτω αλλάζουν την ένταση ήχου</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">Μόνο όταν είναι ανοιχτό ένα βίντεο. Τα βέλη μετακινούνται μεταξύ των στοιχείων στην οθόνη παντού αλλού, και αυτό τα απομακρύνει από αυτά</string>
+  <string name="morphe_keyboard_shortcut_mute_title">Το M απενεργοποιεί τον ήχο</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">Σιωποποιεί την ένταση ήχου των πολυμέσων, καθώς η εφαρμογή δεν προσφέρει τρόπο απενεργοποίησης του ήχου του αναπαραγωγέα από μόνο του</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">Το F ενεργοποιεί/απενεργοποιεί την πλήρη οθόνη</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">Το I συρρικνώνει τον πρόγράμμα αναπαραγωγής</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">Τοποθετεί τον πρόγραμμα αναπαραγωγής στη γωνία και τον επαναφέρει. Δεν κάνει τίποτα σε πλήρη οθόνη, όπου η επιστροφή εξέρχεται από την πλήρη οθόνη</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift με N και P αλλάζουν το βίντεο</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">Πατάει τα κουμπιά επόμενου και προηγούμενου στον πρόγραμμα αναπαραγωγής, οπότε δεν συμβαίνει τίποτα εκεί που ο πρόγραμμα αναπαραγωγής δεν τα προσφέρει</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control και F ανοίγουν την αναζήτηση</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control και R ανανεώνουν το feed</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">Ανανεώνει το feed με τον ίδιο τρόπο που γίνεται τραβώντας το προς τα κάτω. Λειτουργεί μόνο εκεί όπου υπάρχει feed για τράβηγμα</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Το πλήκτρο Control ανοίγει τη λίστα συντομεύσεων</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">Η εφαρμογή ανοίγει τη δική της λίστα συντομεύσεων όταν το Control πατιέται μόνο του. Απενεργοποιήστε το για να σταματήσει αυτό. Το Control εξακολουθεί να λειτουργεί ως μέρος μιας συντόμευσης</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">Κρατήστε κρυφούς τους ελέγχους αναπαραγωγής</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Εμποδίζει την εμφάνιση των ελέγχων αναπαραγωγής όταν μια συντόμευση δημιουργεί παύση ή αναζήτηση, καθώς χρησιμοποιήσατε το πληκτρολόγιο αντί για τα κουμπιά</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Αριθμός επαναλήψεων</string>
   <string name="morphe_loop_count_screen_summary">Επιλέξτε πόσες φορές θα επαναλαμβάνεται ένα βίντεο πριν από το επόμενο βίντεο</string>
@@ -431,7 +465,6 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_failed">Δεν ήταν δυνατή η μετάφραση της ανάρτησης</string>
   <string name="morphe_post_translate_flyout">Μετάφραση</string>
   <string name="morphe_post_translate_flyout_original">Εμφάνιση πρωτότυπου</string>
-  <string name="morphe_post_translate_language_title">Γλώσσα μετάφρασης αναρτήσεων</string>
   <string name="morphe_post_translate_same_language">Η ανάρτηση είναι ήδη στη γλώσσα μετάφρασης</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">Το ID του βίντεο δεν είναι διαθέσιμο. Παρακαλώ ανανεώστε το βίντεο χειροκίνητα</string>
@@ -709,6 +742,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">Σύντομος δρόμος για την εναλλαγή λογαριασμών</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Πατήστε παρατεταμένα το κουμπί \"Εσείς\" για να ανοίξετε την εναλλαγή λογαριασμών</string>
+  <string name="morphe_hide_account_picture_title">Απόκρυψη εικόνας λογαριασμού</string>
+  <string name="morphe_hide_account_picture_summary">Αντικαθιστά την εικόνα προφίλ σας στην καρτέλα \"Εσείς\" με ένα γενικό εικονίδιο λογαριασμού</string>
+  <string name="morphe_hide_account_picture_as_library_title">Εμφάνιση της καρτέλας ως Βιβλιοθήκη</string>
+  <string name="morphe_hide_account_picture_as_library_summary">Αντικαθιστά την εικόνα προφίλ σας στην καρτέλα \"Εσείς\" με ένα εικονίδιο βιβλιοθήκης βίντεο και ονομάζει την καρτέλα Βιβλιοθήκη</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Κουμπιά επικάλυψης</string>
   <string name="morphe_overlay_buttons_screen_summary">Επιλέξτε ποια κουμπιά εμφανίζονται πάνω από τον αναπαραγωγέα βίντεο</string>
@@ -732,7 +769,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Εμφανίζει το φόντο των κουμπιών ελέγχου και πίσω από τα κουμπιά στο πάνω μέρος του παίκτη, ώστε να παραμένουν αναγνώσιμα πάνω σε ένα φωτεινό βίντεο</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Γυάλινο φόντο κουμπιών ελέγχου αναπαραγωγής</string>
-  <string name="morphe_glass_player_control_buttons_summary">Σχεδιάζει το φόντο των κουμπιών ελέγχου αναπαραγωγής, τον χρόνο του βίντεο και τις γρήγορες ενέργειες πλήρους οθόνης ως ματ γυαλί. Απαιτείται Android 12 ή μεταγενέστερο</string>
+  <string name="morphe_glass_player_control_buttons_summary">Σχεδιάζει το φόντο των κουμπιών ελέγχου του παίκτη, τον χρόνο του βίντεο, τις γρήγορες ενέργειες πλήρους οθόνης και τα κουμπιά παράλειψης του SponsorBlock ως ματ γυαλί. Απαιτεί Android 12 ή μεταγενέστερο</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Απόχρωση γυάλινων κουμπιών ελέγχου αναπαραγωγής</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Χωρίς απόχρωση</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Μπλε</string>
@@ -744,7 +781,6 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">Προσαρμοσμένο</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Περιβάλλον (χρώματα του βίντεο)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Χρώμα απόχρωσης ελέγχων παίκτη γυαλιού</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Το προτιμώμενο χρώμα του γυαλιού των ελέγχων του παίκτη</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">Ένταση απόχρωσης ελέγχων παίκτη γυαλιού</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Πόσο έντονο είναι το χρώμα του γυαλιού των χειριστηρίων του παίκτη</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -974,6 +1010,30 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_chapters_title">Περίληψη κεφαλαίων</string>
   <string name="morphe_copy_transcript_chapters_summary">Μια αντιγραμμένη απόκριση περιλαμβάνει τον τίτλο κάθε κεφαλαίου πριν από τις γραμμές του</string>
   <string name="morphe_copy_transcript_chapter_number">Κεφάλαιο %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">Αναζήτηση στη μεταγραφή</string>
+  <string name="morphe_transcript_search_title">Ενεργοποίηση αναζήτησης στη μεταγραφή</string>
+  <string name="morphe_transcript_search_ai_hint">Εύρεση εκφρασμένων λέξεων ή φράσεων στη μεταγραφή του βίντεο και μετάβαση στις χρονικές τους σημάνσεις</string>
+  <string name="morphe_transcript_search_summary">Προσθέτει ένα κουμπί αναζήτησης στο πάνελ μεταγραφής για την εύρεση εκφρασμένων λέξεων, την επισήμανση των αντιστοιχίσεων στη μπάρα προόδου και τη μεταβήση μεταξύ των αντιστοιχίσεων</string>
+  <string name="morphe_transcript_search_flyout_title">Εμφάνιση στο μενού προγράμματος αναπαραγωγής</string>
+  <string name="morphe_transcript_search_flyout_summary">Προσθέτει ένα στοιχείο «Αναζήτηση στη μεταγραφή» στο μενού του προγράμματος αναπαραγωγής βίντεο</string>
+  <string name="morphe_transcript_search_menu_title">Αναζήτηση στη μεταγραφή</string>
+  <string name="morphe_transcript_search_hint">Αναζήτηση εκφρασμένων λέξεων</string>
+  <string name="morphe_transcript_search_line_one">1 γραμμή</string>
+  <string name="morphe_transcript_search_line_many">%s γραμμές</string>
+  <string name="morphe_transcript_search_no_transcript">Δεν διατίθεται από renders για αυτό το βίντεο</string>
+  <string name="morphe_transcript_search_no_matches">Δεν βρέθηκαν αντιστοιχίες</string>
+  <string name="morphe_transcript_search_error">Δεν ήταν δυνατή η φόρτωση της από renders</string>
+  <string name="morphe_transcript_search_match_one">1 αντιστοιχία</string>
+  <string name="morphe_transcript_search_match_many">%s αντιστοιχίες</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">Εμφάνιση λίστας αντιστοιχίσεων</string>
+  <string name="morphe_transcript_search_previous">Προηγούμενη αντιστοίχιση</string>
+  <string name="morphe_transcript_search_next">Επόμενη αντιστοίχιση</string>
+  <string name="morphe_transcript_search_close">Κλείσιμο αναζήτησης απόγραμματος</string>
+  <string name="morphe_transcript_search_precision_word">Χρόνος λέξης</string>
+  <string name="morphe_transcript_search_precision_line">Έναρξη γραμμής</string>
+  <string name="morphe_transcript_search_truncated">Εμφάνιση αντιστοιχίσεων από τα πρώτα %s λεπτά (φτάσε το όριο μεγέθους απόγραμματος)</string>
   <string name="morphe_copy_transcript_language_title">Γλώσσα</string>
   <string name="morphe_copy_transcript_auto_generated">%s (αυτόματη δημιουργία)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1100,6 +1160,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_title">Τίτλοι DeArrow</string>
   <string name="morphe_dearrow_titles_ai_hint">Αντικατάσταση τίτλων βίντεο clickbait με ακριβείς τίτλους από την κοινότητα</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">Πού να αντικατασταθούν οι τίτλοι</string>
   <string name="morphe_dearrow_titles_home_title">Καρτέλα «Αρχική»</string>
   <string name="morphe_dearrow_titles_icon_title">Εμφάνιση εικονιδίου DeArrow</string>
   <string name="morphe_dearrow_titles_icon_summary">Εμφανίζει το εικονίδιο DeArrow στους τίτλους βίντεο με τίτλο ή μικρογραφία από την κοινότητα, ή μια μικρογραφία από στιγμιότυπο. Πατήστε το εικονίδιο για να εμφανίσετε τον αρχικό τίτλο και τη μικρογραφία</string>
@@ -1271,10 +1332,12 @@ Second \"item\" text"</string>
 Ρυθμίσεις → Αναπαραγωγή (ή Αυτόματη αναπαραγωγή) → Αναπαραγωγή επόμενου βίντεο"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">Ενεργοποίηση Βιβλιοθήκης / Φίλτρο στο κάτω μενού σας</string>
+  <string name="morphe_hide_account_menu_items_title">Απόκρυψη στοιχείων μενού Εσείς</string>
   <string name="morphe_hide_account_menu_badges_title">Απόκρυψη ενδείξεων</string>
   <string name="morphe_hide_account_menu_downloads_title">Απόκρυψη λήψεων</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Φίλτρο κάτω μενού Βιβλιοθήκη / Εσείς</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">Εισαγάγετε τα ονόματα των βιβλιοθηκών / Φίλτρο στο κάτω μενού για φιλτράρισμα, χωρισμένα με νέες γραμμές</string>
+  <string name="morphe_filter_names_discovered_hint">Τα στοιχεία εμφανίζονται εδώ μόλις εμφανιστούν στην εφαρμογή</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">Στοιχεία κάτω μενού Βιβλιοθήκη / Εσείς προς απόκρυψη</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Απόκρυψη της ενότητας \"Βίντεο που σας άρεσαν\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Απόκρυψη υποσέλιδου \"Πολιτική απορρήτου\" \"Όροι χρήσης\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">Απόκρυψη της ενότητας \"Παρακολούθηση αργότερα\"</string>
@@ -1292,7 +1355,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">Υδατογράφημα καναλιού</string>
   <string name="morphe_hide_chapters_button_title">Απόκρυψη κουμπιού \"Κεφάλαια\"</string>
   <string name="morphe_hide_community_posts_title">Απόκρυψη \"Δημοσιεύσεων Κοινότητας\"</string>
-  <string name="morphe_hide_community_posts_screen_summary">Επιλέξτε πού να κρυφτούν οι αναρτήσεις της κοινότητας</string>
   <string name="morphe_hide_compact_banner_title">Απόκρυψη \"Συμπαγών Μπάνερ\"</string>
   <string name="morphe_hide_compact_banner_summary">Απόκρυψη συμπυκτωμένων διαφημιστικών banners και διαστήματος μεταξύ ορισμένων στοιχείων</string>
   <string name="morphe_hide_crowdfunding_box_title">Πλαίσιο δωρεών</string>
@@ -1305,7 +1367,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_expandable_card_entry_3">Απόκρυψη όλων</string>
   <string name="morphe_hide_feed_flyout_menu_title">Ενεργοποιήστε το φίλτρο του μενού του feed</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">Φίλτρο του μενού του feed</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Εισαγάγετε τα ονόματα του αναδυόμενου μενού για να φιλτράρετε, χωρισμένα με νέες γραμμές</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Στοιχεία αναδυόμενου μενού προς απόκρυψη</string>
   <string name="morphe_hide_floating_microphone_button_title">Απόκρυψη \"Αιωρούμενο Κουμπί Μικροφώνου\" στην αναζήτηση</string>
   <string name="morphe_hide_floating_microphone_button_summary">Απόκρυψη του πλωτού κουμπιού μικροφώνου στην κάτω δεξιά γωνία της οθόνης προτάσεων αναζήτησης</string>
   <string name="morphe_hide_get_premium_button_title">Απόκρυψη κουμπιού \"Απόκτηση Premium\"</string>
@@ -1411,7 +1473,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_screen_summary">Επιλέξτε ποια στοιχεία εμφανίζονται στην οθόνη καναλιού</string>
   <string name="morphe_hide_channel_tab_title">Ενεργοποίηση φίλτρου καρτελών καναλιού</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">Φίλτρο καρτέλας καναλιού</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">Εισαγάγετε τα ονόματα των καρτελών καναλιού για φιλτράρισμα, χωρισμένα με νέες γραμμές</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">Tabs καναλιών για απόκρυψη</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">Απόκρυψη κουμπιού Κοινότητας</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1430,7 +1492,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_carousel_summary">"• Εισαγάγετε μια λέξη-κλειδί ή το πλήρες όνομα (π.χ., Ask, Community, Hype, Listen)
 • Η απόκρυψη όλων των στοιχείων κρύβει ολόκληρη την ενότητα σχολίων"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Φίλτρο καρουζέλ σχολίων</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">Εισαγάγετε τα ονόματα του καρουζέλ σχολίων για φιλτράρισμα, χωρισμένα με νέες γραμμές</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">Στοιχεία της διαφάνειας σχολίων για απόκρυψη</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Οδηγίες καναλιού</string>
   <string name="morphe_hide_comments_contexts_title">Απόκρυψη μηνυμάτων περιβάλλοντος</string>
   <string name="morphe_hide_comments_create_a_short_button_title">Κουμπί «Δημιουργία Short»</string>
@@ -1506,7 +1568,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_transcript_section_title">Απόκρυψη τμήματος Μεταγραφής</string>
   <string name="morphe_hide_video_details_section_title">Απόκρυψη τμήματος \"Λεπτομέρειες βίντεο\"</string>
   <string name="morphe_hide_filter_bar_screen_title">Γραμμή φίλτρων</string>
-  <string name="morphe_hide_filter_bar_screen_summary">Επιλέξτε πού να αποκρύψετε την μπάρα φιλτραρίσματος κύλισης</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Απόκρυψη στα σχόλια</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Κρύψτε στις ροές</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">Η σειρά από chips θεμάτων στο πάνω μέρος της Αρχικής, όπως Όλα, Μουσική και Gaming</string>
@@ -1743,14 +1804,13 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_bold_title">Έντονο μεταφρασμένο κείμενο</string>
   <string name="morphe_live_chat_translate_bold_summary">Εμφανίζει το μεταφρασμένο κείμενο με έντονα γράμματα</string>
   <string name="morphe_live_chat_translate_color_title">Χρώμα μεταφρασμένου κειμένου</string>
-  <string name="morphe_live_chat_translate_color_summary">Ορίστε το χρώμα hex του μεταφρασμένου κειμένου</string>
   <string name="morphe_live_chat_translate_copied">Το μήνυμα αντιγράφηκε στο πρόχειρο</string>
   <string name="morphe_live_chat_translate_copy_button_title">Εμφάνιση κουμπιού αντιγραφής μηνύματος</string>
   <string name="morphe_live_chat_translate_copy_button_summary">Προσθέτει ένα μικρό κουμπί αντιγραφής σε κάθε μήνυμα συνομιλίας</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">Κλειδί API DeepL</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">Το κλειδί API DeepL σας. Το Google Translate χρησιμοποιείται εάν το DeepL αποτύχει, όπως όταν φτάσει το μηνιαίο όριο του κλειδιού</string>
   <string name="morphe_live_chat_translate_exclude_title">Εξαιρούμενες γλώσσες</string>
-  <string name="morphe_live_chat_translate_exclude_summary">Κώδικες γλωσσών χωρισμένοι με κόμμα, όπως id,en. Τα μηνύματα σε αυτές τις γλώσσες δεν μεταφράζονται</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Τα μηνύματα σε αυτές τις γλώσσες δεν μεταφράζονται</string>
   <string name="morphe_live_chat_translate_max_length_title">Μέγιστο μήκος μηνύματος</string>
   <string name="morphe_live_chat_translate_max_length_summary">Τα μακρύτερα μηνύματα εμφανίζονται χωρίς μετάφραση</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1758,8 +1818,7 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_style_title">Στυλ μετάφρασης</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">Πρωτότυπο (μεταφρασμένο)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(Μεταφρασμένο) πρωτότυπο</string>
-  <string name="morphe_live_chat_translate_use_color_title">Προσαρμοσμένο χρώμα μεταφρασμένου κειμένου</string>
-  <string name="morphe_live_chat_translate_use_color_summary">Εφαρμόζει ένα προσαρμοσμένο χρώμα στο μεταφρασμένο κείμενο</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">Το ίδιο με το μήνυμα</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">Άνοιγμα καναλιού από ζωντανό avatar</string>
   <string name="morphe_open_channel_of_live_avatar_summary">Αποτρέπει το άνοιγμα της ζωντανής ροής όταν πατάτε το avatar του καναλιού</string>
@@ -1807,8 +1866,10 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_width_dip_summary">Ορίστε το αρχικό μέγεθος στην οθόνη, σε pixel</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">Τα pixel πρέπει να είναι μεταξύ %1$s και %2$s</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">Όνομα πακέτου εφαρμογής μουσικής</string>
-  <string name="morphe_custom_music_package_name_summary">Όνομα πακέτου της εγκατεστημένης εφαρμογής μουσικής σας</string>
+  <string name="morphe_custom_music_package_name_title">Εφαρμογή μουσικής</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
+  <string name="morphe_custom_music_package_name_search">Αναζήτηση εφαρμογών</string>
+  <string name="morphe_custom_music_package_name_no_matches">Δεν βρέθηκαν αντίστοιχες εφαρμογές</string>
   <string name="morphe_override_youtube_music_buttons_title">Υπέρβαση των κουμπιών YouTube Music</string>
   <string name="morphe_override_youtube_music_buttons_summary">Ανοίγει την προτιμώμενη εφαρμογή μουσικής αντί για την προεπιλεγμένη εφαρμογή YouTube Music</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
@@ -1883,7 +1944,6 @@ Second \"item\" text"</string>
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Απενεργοποίηση χειρονομίας σάρωσης προς τα κάτω σε οριζόντια προβολή</string>
   <string name="morphe_disable_fullscreen_gestures_title">Χειρονομίες πλήρους οθόνης</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">Χειρονομίες προγράμματος αναπαραγωγής σε πλήρη οθόνη</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Απενεργοποίηση χειρονομίας σάρωσης προς τα πάνω σε κατακόρυφο προσανατολισμό</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Το σύρσιμο προς τα πάνω σε πλήρη οθόνη ανοίγει μια λίστα με άλλα βίντεο</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Απενεργοποίηση χειρονομίας σάρωσης προς τα κάτω σε κατακόρυφη προβολή</string>
@@ -1938,6 +1998,13 @@ Second \"item\" text"</string>
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">Αντίστροφη αυτόματη αναπαραγωγή λίστας αναπαραγωγής</string>
   <string name="morphe_reverse_playlist_autoplay_summary">Οι λίστες αναπαραγωγής αναπαράγονται αυτόματα από το τελευταίο βίντεο στο πρώτο. Τα Mix δεν αναστρέφονται</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">Επαναφορά ροής Αρχική</string>
+  <string name="morphe_restore_home_feed_summary">Αφού ανανεωθεί η Αρχική, ένα κουμπί αναίρεσης στη γραμμή εργαλείων επαναφέρει τη ροή που αντικατέστησε, μέχρι το σημείο που είχε φτάσει η κύλιση</string>
+  <string name="morphe_restore_home_feed_redo_title">Εμφάνιση κουμπιού επαναφοράς</string>
+  <string name="morphe_restore_home_feed_redo_summary">Διατηρεί το κουμπί μετά από μια αναίρεση, ώστε να μπορεί να επαναφερθεί η ροή από την οποία προερχόσασταν. Απενεργοποιήστε το για να μην κάνει το κουμπί τίποτα άλλο εκτός από αναίρεση</string>
+  <string name="morphe_restore_home_feed_undo_description">Ακύρωση ανανέωσης της αρχικής ροής</string>
+  <string name="morphe_restore_home_feed_redo_description">Επαναφορά ανανέωσης της αρχικής ροής</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">Θέση «Μου αρέσει» στη μικρογραφία της ροής</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">Δίπλα στον αριθμό προβολών</string>
@@ -2060,7 +2127,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_light_entry_13">Ανοικτό πορτοκαλί</string>
   <string name="morphe_theme_color_light_entry_14">Ανοικτό κόκκινο</string>
   <string name="morphe_theme_color_light_custom_title">Προσαρμοσμένο ανοιχτόχρωμο φόντο</string>
-  <string name="morphe_theme_color_light_custom_summary">Ορίστε το χρώμα φόντου του ανοιχτού θέματος</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Παράκαμψη μπλοκαρίσματος φόρτωσης εικόνων</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Ανακατευθύνει τα αιτήματα μικρογραφιών σε έναν εναλλακτικό διακομιστή για να διορθώσει τις χαμένες εικόνες σε περιορισμένες χώρες</string>
@@ -2187,7 +2253,6 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_auto_shorts_title">Αυτόματο ghost στα Shorts</string>
   <string name="morphe_ghost_play_auto_shorts_summary">Παρακολουθεί αυτόματα τα Shorts σε λειτουργία Ghost ώστε να μην επηρεάζουν το feed της αρχικής σελίδας σας</string>
   <string name="morphe_ghost_play_cat_advanced_title">Προ nângωγμένη ιδιωτικότητα</string>
-  <string name="morphe_ghost_play_cat_buttons_title">Κουμπιά</string>
   <string name="morphe_ghost_play_cat_history_title">Τοπικό ιστορικό</string>
   <string name="morphe_ghost_play_cat_rules_title">Κανόνες αυτόματου Ghost</string>
   <string name="morphe_ghost_play_channel_added_toast">Προστέθηκε το \"%s\" στα κανάλια auto-ghost</string>
@@ -2309,12 +2374,31 @@ Second \"item\" text"</string>
   <string name="morphe_player_background_category_title">Αναπαραγωγή στο υπόβαθρο</string>
   <string name="morphe_player_end_screen_category_title">Τελική οθόνη</string>
   <string name="morphe_player_components_category_title">Συστατικά προγράμματος αναπαραγωγής</string>
+  <string name="morphe_player_panels_category_title">Πίνακες και πλαίσια</string>
+  <string name="morphe_hold_gesture_lock_category_title">Κλείδωμα</string>
+  <string name="morphe_hold_gesture_launcher_category_title">Εκκινητής</string>
+  <string name="morphe_miniplayer_dragging_category_title">Σύρσιμο</string>
+  <string name="morphe_general_popups_category_title">Αναδυόμενα παράθυρα</string>
+  <string name="morphe_hide_description_featured_category_title">Προτεινόμενα</string>
+  <string name="morphe_hide_description_learning_category_title">Μάθηση</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">Κεφαλίδες και υποσέλιδα</string>
+  <string name="morphe_explore_menu_sections_category_title">Ενότητες</string>
+  <string name="morphe_explore_menu_apps_category_title">Περισσότερα από το YouTube</string>
+  <string name="morphe_comments_section_category_title">Ενότητα σχολίων</string>
+  <string name="morphe_shorts_autoplay_category_title">Αυτόματη αναπαραγωγή</string>
+  <string name="morphe_shorts_menu_category_title">Μενού Shorts</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">Προτεινόμενες ενέργειες</string>
+  <string name="morphe_shorts_player_video_details_category_title">Λεπτομέρειες βίντεο</string>
+  <string name="morphe_feed_shelves_category_title">Ράφια και ενότητες</string>
+  <string name="morphe_feed_channels_category_title">Κανάλια</string>
+  <string name="morphe_feed_banners_category_title">Πάνελα και προτροπές</string>
   <string name="morphe_feed_thumbnails_category_title">Μικρογραφίες</string>
   <string name="morphe_feed_video_menu_category_title">Μενού βίντεο</string>
   <string name="morphe_feed_posts_category_title">Αναρτήσεις</string>
   <string name="morphe_feed_playlists_category_title">Λίστες αναπαραγωγής</string>
   <string name="morphe_shorts_player_screen_title">Οθόνη αναπαραγωγής Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Επιλέξτε ποια στοιχεία εμφανίζονται στον προβολέα Shorts</string>
+  <string name="morphe_translation_screen_summary">Γλώσσα και υπηρεσία που χρησιμοποιούνται για τη μετάφραση ζωντανής συνομιλίας, σχολίων και αναρτήσεων</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Επαναφορά παλιάς συμπεριφοράς λεζάντων</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Επαναφορά παλιάς αποθήκευσης σε λίστα αναπαραγωγής</string>
@@ -2583,7 +2667,10 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_title">Πατήστε το κουμπί Ταχύτητα αναπαραγωγής για εναλλαγή ταχυτήτων</string>
   <string name="morphe_playback_speed_button_cycle_summary">Με ένα πάτημα μεταβαίνετε στην επόμενη ταχύτητα της λίστας. Με πάτημα και κράτημα ανοίγει το μενού ταχύτητας</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Ταχύτητες κουμπιού Ταχύτητα αναπαραγωγής</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">Ταχύτητες μεταξύ των οποίων γίνεται εναλλαγή με ένα πάτημα, μία ανά γραμμή. Μετά την τελευταία ταχύτητα, ένα πάτημα επιστρέφει στην πρώτη</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">Ταχύτητες στις οποίες εναλλάσσεται ένα πάτημα. Μετά την τελευταία ταχύτητα, ένα πάτημα επιστρέφει στην πρώτη</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">Ταχύτητες του κουμπιού</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">Άλλες ταχύτητες</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">Επιλέξτε τις ταχύτητες στις οποίες εναλλάσσεται ένα πάτημα</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Μη έγκυρη λίστα εναλλαγής ταχύτητας, επαναφορά στις προεπιλογές</string>
   <string name="morphe_playback_speed_dialog_button_title">Εμφάνιση κουμπιού ταχύτητας αναπαραγωγής</string>
   <string name="morphe_playback_speed_dialog_button_summary">Πατήστε και κρατήστε για επαναφορά στην προεπιλεγμένη ταχύτητα</string>
@@ -2690,6 +2777,7 @@ AVC (H.264)
   <string name="morphe_clear_all">Διαγραφή όλων</string>
   <string name="morphe_haptic_feedback_title">Απόκριση δόνησης</string>
   <string name="morphe_hide_dislike_button_title">Κουμπί «Δεν μου αρέσει»</string>
+  <string name="morphe_hide_where_title">Πού να κρυφτεί</string>
   <string name="morphe_hide_in_channel_page_title">Απόκρυψη στη σελίδα καναλιού</string>
   <string name="morphe_hide_in_search_results_title">Απόκρυψη στα αποτελέσματα αναζήτησης</string>
   <string name="morphe_hide_in_watch_history_title">Απόκρυψη στο ιστορικό παρακολούθησης</string>

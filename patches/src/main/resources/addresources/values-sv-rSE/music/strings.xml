@@ -465,6 +465,11 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Dölj indikator för vald knapp</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Döljer den rundade markeringen bakom den valda knappen i glasnavigeringsfältet</string>
   <string name="morphe_music_miniplayer_screen_summary">Ändra stil, knappar och gester för minispelaren</string>
+  <string name="morphe_music_animated_artwork_sources_category_title">Källor</string>
+  <string name="morphe_music_animated_artwork_fullscreen_category_title">Helskärm</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">Lagringsutrymme</string>
+  <string name="morphe_music_hide_flyout_menu_library_category_title">Bibliotek och spellistor</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_category_title">Gå till</string>
   <string name="morphe_music_miniplayer_glass_title">Aktivera glaseffekt</string>
   <string name="morphe_music_miniplayer_glass_summary">Visar den flytande minispelaren som ett rundat, genomskinligt glaskort</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Slå ihop med navigeringsfältet</string>
@@ -543,6 +548,8 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_lastfm_token_status_no_session">Kunde inte hämta session från Last.fm</string>
   <string name="morphe_music_lastfm_token_status_failed">Inloggning misslyckades: %s</string>
   <string name="morphe_music_lastfm_token_toast_saved">Last.fm-uppgifter sparade!</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_timing_title">När man ska scrobble</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">Metadatarening</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">Rensa metadata</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">Rensa automatiskt vanligt skräp (som \"Official Video\", \"Remaster\", \"Live\") från titlar, artister och album innan scrobbling</string>

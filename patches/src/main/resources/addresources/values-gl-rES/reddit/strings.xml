@@ -608,6 +608,29 @@ Isto non se pode desactivar na aplicación. Só borrar os datos da aplicación o
   <string name="morphe_viewed_posts_remove">Eliminar</string>
   <string name="morphe_viewed_posts_clear">Limpar todo</string>
   <string name="morphe_viewed_posts_clear_confirm">Eliminar todas as publicacións desta lista? Poderían aparecer nos teus feeds de novo</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Esvarar publicacións</string>
+  <string name="morphe_swipe_posts_summary">Esvara unha publicación do feed cara á esquerda ou dereita para executar unha acción. Require que ¡Desactivar o esvarado do feed de inicio¡ estea activado ou ¡Pestanas do feed de inicio¡ desactivado. As publicacións que esvaras cúntanse como vistas para ¡Ocultar publicacións vistas¡</string>
+  <string name="morphe_swipe_posts_right_title">Esvarar cara á dereita</string>
+  <string name="morphe_swipe_posts_right_summary">Que ocorre cando esvaras unha publicación cara á dereita</string>
+  <string name="morphe_swipe_posts_left_title">Desliza á esquerda</string>
+  <string name="morphe_swipe_posts_left_summary">Que pasa cando deslizas unha publicación á esquerda</string>
+  <string name="morphe_swipe_posts_action_entry_none">Nada</string>
+  <string name="morphe_swipe_posts_action_entry_save">Gardar ou desgardar</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Ocultar</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Marcar como vista</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Seguir publicación</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Amosar menos publicacións como esta</string>
+  <string name="morphe_swipe_posts_action_entry_report">Denunciar</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Abrir menú ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Gardar</string>
+  <string name="morphe_swipe_posts_label_hide">Ocultar</string>
+  <string name="morphe_swipe_posts_label_viewed">Visto</string>
+  <string name="morphe_swipe_posts_label_follow">Seguir</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Amosar menos</string>
+  <string name="morphe_swipe_posts_label_report">Denunciar</string>
+  <string name="morphe_swipe_posts_label_menu">Máis</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Activa a opción Ocultar publicacións vistas para usar Marcar como visto</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navegación co tecla de volume</string>
   <string name="morphe_volume_key_navigation_summary">Nos feeds, o volume abaixo vai á seguinte publicación e o volume arriba á anterior. Na páxina dunha publicación, as teclas saltan entre comentarios de nivel superior e cambian o volume mentres se reproduce audio ou vídeo</string>

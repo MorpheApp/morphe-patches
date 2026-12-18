@@ -608,6 +608,29 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije mož
   <string name="morphe_viewed_posts_remove">Ukloni</string>
   <string name="morphe_viewed_posts_clear">Obriši sve</string>
   <string name="morphe_viewed_posts_clear_confirm">Ukloni sve objave sa ove liste? Mogu se ponovo pojaviti u tvojim feed-ovima</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Prevlačenje objava</string>
+  <string name="morphe_swipe_posts_summary">Prevucite objavu u feed-u levo ili desno da biste izvršili radnju. Potrebno je da opcija Disable home feed swipe bude uključena ili Home feed tabs isključena. Objave koje prevučete računaju se kao viđene za opciju Hide viewed posts</string>
+  <string name="morphe_swipe_posts_right_title">Prevucite desno</string>
+  <string name="morphe_swipe_posts_right_summary">Šta se dešava kada objavu prevučete udesno</string>
+  <string name="morphe_swipe_posts_left_title">Prevucite ulevo</string>
+  <string name="morphe_swipe_posts_left_summary">Šta se dešava kada objavu prevučete ulevo</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ništa</string>
+  <string name="morphe_swipe_posts_action_entry_save">Sačuvaj ili ukloni iz sačuvanih</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Sakrij</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Označi kao viđeno</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Prati objavu</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Prikaži manje ovakvih objava</string>
+  <string name="morphe_swipe_posts_action_entry_report">Prijavi</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Otvori meni ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Sačuvaj</string>
+  <string name="morphe_swipe_posts_label_hide">Sakrij</string>
+  <string name="morphe_swipe_posts_label_viewed">Pregledano</string>
+  <string name="morphe_swipe_posts_label_follow">Prati</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Pokaži manje</string>
+  <string name="morphe_swipe_posts_label_report">Prijavi</string>
+  <string name="morphe_swipe_posts_label_menu">Više</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Uključite opciju Sakrij pregledane objave da biste koristili Označi kao pregledano</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigacija tasterima za zvuk</string>
   <string name="morphe_volume_key_navigation_summary">Na feed-ovima, taster za smanjenje zvuka vodi do sledeće objave, a taster za povećanje do prethodne. Na stranici objave, tasteri skaču između komentara na prvom nivou i menjaju jačinu zvuka dok se audio ili video reprodukuju</string>

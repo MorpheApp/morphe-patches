@@ -193,7 +193,6 @@ Second \"item\" text"</string>
   <string name="morphe_feed_watch_later_button_summary">ফিড ভিডিওর থাম্বনেইলে একটি \'পরে দেখুন\' বোতাম দেখানো হয়, এবং ভিডিওটি সংরক্ষিত থাকলে একটি চেক মার্ক থাকে। এতে ট্যাপ করলে ভিডিওটি সংরক্ষণ বা সরিয়ে ফেলা হয়, এবং ট্যাপ করে ধরে রাখলে \'প্লেলিস্টে সংরক্ষণ করুন\' অপশনটি খোলে</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">কম্পন প্রতিক্রিয়া</string>
-  <string name="morphe_disable_haptic_feedback_summary">কোন ইন্টারঅ্যাকশনে ডিভাইস ভাইব্রেট করবে তা নির্বাচন করুন</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">অধ্যায়গুলোর কম্পন নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">নির্দিষ্ট স্থানে খোঁজার কম্পন নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">খোঁজা পূর্বাবস্থায় ফেরানোর কম্পন নিষ্ক্রিয় করুন</string>
@@ -216,12 +215,9 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">লক স্ক্রীন</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">ফ্রেম সংরক্ষণ করুন</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">বর্তমান সময়ের লিঙ্ক কপি করুন</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">অ্যাকশন ১</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">অ্যাকশন ২</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">অ্যাকশন ৩</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">অ্যাকশন ৪</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">অ্যাকশন ৫</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">অ্যাকশনের সংখ্যা</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">লঞ্চার অ্যাকশনসমূহ</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">অন্যান্য অ্যাকশনসমূহ</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">অ্যাকশন ছাড়া লঞ্চার দেখানো হয় না</string>
   <string name="morphe_hold_gesture_lock_title">গতি লক করতে নিচে ড্র্যাগ করুন</string>
   <string name="morphe_hold_gesture_lock_summary">ট্যাপ করে ধরে রাখার পর, আঙুল সরিয়ে নিলেও গতি বজায় রাখতে নিচে ড্র্যাগ করুন। আনলক করতে ব্যাজে ট্যাপ করুন অথবা পুনরায় ট্যাপ করে ধরে রাখুন</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">সবসময় লক ব্যাজটি দেখান</string>
@@ -246,6 +242,44 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">ট্যাপ করে ধরে রাখার পর, ধীরগতিতে চালানোর জন্য বাম দিকে এবং দ্রুত চালানোর জন্য ডান দিকে ড্র্যাগ করুন। আঙুল ফিরে না আসা পর্যন্ত ড্র্যাগ যত দূরে যাবে, গতি তত পরিবর্তিত হতে থাকবে</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">ভিডিও পরিবর্তন হলে আনলক করুন</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">অন্য একটি ভিডিও শুরু হলে লক করা গতি শেষ হয়ে যায়</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">কীবোর্ড শর্টকাট</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">একটি হার্ডওয়্যার কীবোর্ড থেকে প্লেয়ার নিয়ন্ত্রণ করুন</string>
+  <string name="morphe_keyboard_shortcuts_title">কীবোর্ড শর্টকাট</string>
+  <string name="morphe_keyboard_shortcuts_summary">ওয়েবসাইটের শর্টকাটগুলো অ্যাপে যোগ করে। টাইপ করার সময় কি-বোর্ড কি-গুলো উপেক্ষা করা হয়</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K দিয়ে প্লে এবং পজ করা হয়</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">গতি বাড়াতে স্পেস হোল্ড করুন</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">বারবার প্লে এবং পজ করার পরিবর্তে, স্পেস হোল্ড করলে আপনি ছেড়ে দেওয়া পর্যন্ত দ্বিগুণ গতিতে প্লে হবে। স্পেস প্রেস করলে এখনও প্লে এবং পজ হয়</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J এবং L দিয়ে রিওয়াইন্ড এবং ফাস্ট-ফরোয়ার্ড করা হয়</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">রিওয়াইন্ড &amp; ফাস্ট-ফরোয়ার্ডের দৈর্ঘ্য</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">৫ সেকেন্ড</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">১০ সেকেন্ড</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">১৫ সেকেন্ড</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">৩০ সেকেন্ড</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">৬০ সেকেন্ড</string>
+  <string name="morphe_keyboard_shortcut_speed_title">, এবং . এর সাথে Shift ব্যবহার করে গতি পরিবর্তন করুন</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">প্রতিটি প্রেস প্লেব্যাক গতিকে এক চতুর্থাংশ পরিবর্তন করে</string>
+  <string name="morphe_keyboard_shortcut_step_title">, এবং . ভিডিওর মধ্য দিয়ে ধাপে ধাপে এগিয়ে যান</string>
+  <string name="morphe_keyboard_shortcut_step_summary">এটি পজ করে এবং প্রায় এক ফ্রেম সামনে এগিয়ে যায়। সীকিং ফ্রেমের পরিবর্তে সময়ের ভিত্তিতে হয়, তাই একটি ধাপ ঠিক পরবর্তী ফ্রেমের পরিবর্তে কাছাকাছি কোনো ফ্রেমে পৌঁছায়</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home এবং End প্রান্তের দিকে লাফিয়ে যায়</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">০ থেকে ৯ ভিডিওর বিভিন্ন অংশে লাফিয়ে যায়</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">ভিডিওর ওই দশমাংশে লাফিয়ে যায়, তাই ৫ মানে হলো অর্ধেক</string>
+  <string name="morphe_keyboard_shortcut_volume_title">উপর এবং নিচের অ্যারো ভলিউম পরিবর্তন করে</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">শুধুমাত্র ভিডিও খোলা থাকাকালীন। অন্যান্য সব জায়গায় অ্যারোগুলো স্ক্রিনের বিভিন্ন জিনিসের মধ্যে মুভ করে, এবং এটি তাদের সেই কাজ থেকে সরিয়ে দেয়</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M মিউট করে</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">মিডিয়া ভলিউম সাইলেন্ট করে, যেহেতু অ্যাপটি প্লেয়ারটি মিউট করার কোনো নিজস্ব উপায় প্রদান করে না</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F ফুলস্ক্রিন টগল করে</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">I প্লেয়ারটিকে ছোট করে</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">প্লেয়ারটিকে কোণায় সরিয়ে দেয় এবং পুনরায় ফিরিয়ে আনে। ফুলস্ক্রিনে এটি কোনো কাজ করে না, সেখানে ফিরে গেলে ফুলস্ক্রিন থেকে বেরিয়ে আসা হয়</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift এর সাথে N এবং P ভিডিও পরিবর্তন করে</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">প্লেয়ারের নেক্সট এবং প্রিভিয়াস বাটন প্রেস করে, তাই যেখানে প্লেয়ারটি এই সুবিধা দেয় না সেখানে কিছুই ঘটে না</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control এবং F সার্চ ওপেন করে</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control এবং R ফিড রিলোড করে</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">নিচে টেনে আনার মতোই ফিডটি রিলোড করে। এটি শুধুমাত্র সেখানেই কাজ করে যেখানে টানার মতো ফিড থাকে</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Control শর্টকাট লিস্ট ওপেন করে</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">যখন শুধুমাত্র control চাপা হয়, তখন অ্যাপটি তার নিজস্ব শর্টকাট লিস্ট ওপেন করে। এটি বন্ধ করতে এটি অফ করুন। Control তবুও শর্টকাটের অংশ হিসেবে কাজ করবে</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">প্লেয়ার কন্ট্রোলগুলো লুকানো রাখুন</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">যখন কোনো শর্টকাট পজ বা সীক করে, তখন প্লেয়ার কন্ট্রোলগুলো আসা বন্ধ করে, কারণ আপনি বাটনের পরিবর্তে কিবোর্ড ব্যবহার করেছেন</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">লুপ সংখ্যা</string>
   <string name="morphe_loop_count_screen_summary">পরবর্তী ভিডিও শুরু হওয়ার আগে একটি ভিডিও কতবার লুপ হবে তা বেছে নিন</string>
@@ -431,7 +465,6 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_failed">পোস্টটি অনুবাদ করা সম্ভব হয়নি</string>
   <string name="morphe_post_translate_flyout">অনুবাদ করুন</string>
   <string name="morphe_post_translate_flyout_original">মূলটি দেখুন</string>
-  <string name="morphe_post_translate_language_title">পোস্ট অনুবাদের ভাষা</string>
   <string name="morphe_post_translate_same_language">পোস্টটি ইতিমধ্যেই অনুবাদের ভাষায় রয়েছে</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">ভিডিও আইডি পাওয়া যাচ্ছে না। অনুগ্রহ করে ম্যানুয়ালি ভিডিওটি রিলোড করুন</string>
@@ -709,6 +742,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">অ্যাকাউন্ট পরিবর্তনকারী শর্টকাট</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">অ্যাকাউন্ট পরিবর্তনকারী খুলতে \'আপনি\' বোতামটি দীর্ঘক্ষণ চেপে ধরুন</string>
+  <string name="morphe_hide_account_picture_title">অ্যাকাউন্টের ছবি হাইড করুন</string>
+  <string name="morphe_hide_account_picture_summary">\'You\' ট্যাবে আপনার প্রোফাইল ছবির পরিবর্তে একটি সাধারণ অ্যাকাউন্ট আইকন বসাবে</string>
+  <string name="morphe_hide_account_picture_as_library_title">ট্যাবটিকে Library হিসেবে দেখান</string>
+  <string name="morphe_hide_account_picture_as_library_summary">\'You\' ট্যাবে আপনার প্রোফাইল ছবির পরিবর্তে একটি ভিডিও লাইব্রেরি আইকন বসাবে এবং ট্যাবটির নাম Library রাখবে</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">ওভারলে বোতাম</string>
   <string name="morphe_overlay_buttons_screen_summary">ভিডিও প্লেয়ারের উপরে কোন বোতামগুলি প্রদর্শিত হবে তা নির্বাচন করুন</string>
@@ -732,7 +769,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">প্লেয়ারের উপরের বোতামগুলোর পিছনে কন্ট্রোল বোতামের ব্যাকগ্রাউন্ড প্রদর্শন করে, যাতে উজ্জ্বল ভিডিওর উপরেও সেগুলো স্পষ্টভাবে দেখা যায়</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">গ্লাস প্লেয়ার কন্ট্রোল ব্যাকগ্রাউন্ড</string>
-  <string name="morphe_glass_player_control_buttons_summary">প্লেয়ার কন্ট্রোল বোতাম, ভিডিওর সময় এবং ফুলস্ক্রিন কুইক অ্যাকশনগুলোর ব্যাকগ্রাউন্ডকে ফ্রস্টেড গ্লাসের মতো করে দেখায়। এর জন্য অ্যান্ড্রয়েড ১২ বা তার পরবর্তী সংস্করণ প্রয়োজন</string>
+  <string name="morphe_glass_player_control_buttons_summary">প্লেয়ার কন্ট্রোল বোতাম, ভিডিওর সময়, ফুলস্ক্রিন কুইক অ্যাকশন এবং SponsorBlock স্কিপ বোতামগুলোর ব্যাকগ্রাউন্ডকে ফ্রস্টেড গ্লাস হিসেবে ড্র করে। এর জন্য অ্যান্ড্রয়েড ১২ বা তার পরবর্তী সংস্করণ প্রয়োজন</string>
   <string name="morphe_glass_player_control_buttons_tint_title">গ্লাস প্লেয়ার কন্ট্রোল টিন্ট</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">কোনো টিন্ট নেই</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">নীল</string>
@@ -744,7 +781,6 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">কাস্টম</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">অ্যাম্বিয়েন্ট (ভিডিওর রঙ)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">গ্লাস প্লেয়ার কন্ট্রোলস টিন্ট কালার</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">প্লেয়ার কন্ট্রোলসের গ্লাসের কাস্টম রঙ</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">গ্লাস প্লেয়ার কন্ট্রোলস টিন্ট ইনটেনসিটি</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">প্লেয়ার কন্ট্রোল বোতামের গ্লাসের রঙ কতটা গাঢ় হবে</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -974,6 +1010,30 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_copy_transcript_chapters_title">অধ্যায়গুলো অন্তর্ভুক্ত করুন</string>
   <string name="morphe_copy_transcript_chapters_summary">কপি করা ট্রান্সক্রিপ্টের প্রতিটি লাইনের আগে সংশ্লিষ্ট অধ্যায়ের শিরোনাম থাকে</string>
   <string name="morphe_copy_transcript_chapter_number">অধ্যায় %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">ট্রান্সক্রিপ্ট অনুসন্ধান</string>
+  <string name="morphe_transcript_search_title">ট্রান্সক্রিপ্ট অনুসন্ধান সক্ষম করুন</string>
+  <string name="morphe_transcript_search_ai_hint">ভিডিও ট্রান্সক্রিপ্টে বলা শব্দ বা শব্দগুচ্ছ খুঁজুন এবং তাদের টাইমস্ট্যাম্পে চলে যান</string>
+  <string name="morphe_transcript_search_summary">বলা শব্দ খোঁজার জন্য ট্রান্সক্রিপ্ট প্যানেলে একটি অনুসন্ধান বোতাম যোগ করে, সিকবারে মিলগুলো হাইলাইট করে এবং মিলগুলোর মধ্যে জাম্প করার সুবিধা দেয়</string>
+  <string name="morphe_transcript_search_flyout_title">প্লেয়ার মেনুতে দেখান</string>
+  <string name="morphe_transcript_search_flyout_summary">ভিডিও প্লেয়ার মেনুতে একটি \'ট্রান্সক্রিপ্ট অনুসন্ধান\' আইটেম যোগ করে</string>
+  <string name="morphe_transcript_search_menu_title">ট্রান্সক্রিপ্ট অনুসন্ধান করুন</string>
+  <string name="morphe_transcript_search_hint">বলা শব্দ অনুসন্ধান করুন</string>
+  <string name="morphe_transcript_search_line_one">১টি লাইন</string>
+  <string name="morphe_transcript_search_line_many">%s টি লাইন</string>
+  <string name="morphe_transcript_search_no_transcript">এই ভিডিওর জন্য কোনো ট্রান্সক্রিপ্ট উপলব্ধ নেই</string>
+  <string name="morphe_transcript_search_no_matches">কোনো মিল পাওয়া যায়নি</string>
+  <string name="morphe_transcript_search_error">ট্রান্সক্রিপ্ট লোড করা যায়নি</string>
+  <string name="morphe_transcript_search_match_one">১টি মিল</string>
+  <string name="morphe_transcript_search_match_many">%s টি মিল</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">ম্যাচ লিস্ট দেখান</string>
+  <string name="morphe_transcript_search_previous">আগের ম্যাচ</string>
+  <string name="morphe_transcript_search_next">পরের ম্যাচ</string>
+  <string name="morphe_transcript_search_close">ট্রান্সক্রিপ্ট সার্চ বন্ধ করুন</string>
+  <string name="morphe_transcript_search_precision_word">শব্দের সময়</string>
+  <string name="morphe_transcript_search_precision_line">লাইনের শুরু</string>
+  <string name="morphe_transcript_search_truncated">প্রথম %s মিনিট থেকে ম্যাচগুলো দেখানো হচ্ছে (ট্রান্সক্রিপ্ট সাইজ লিমিট পৌঁছেছে)</string>
   <string name="morphe_copy_transcript_language_title">ভাষা</string>
   <string name="morphe_copy_transcript_auto_generated">%s (স্বয়ংক্রিয়ভাবে তৈরি)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1100,6 +1160,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_dearrow_titles_title">DeArrow শিরোনাম</string>
   <string name="morphe_dearrow_titles_ai_hint">ক্লিকবেট ভিডিও শিরোনামগুলোকে সঠিক ক্রাউডসোর্সড শিরোনাম দিয়ে প্রতিস্থাপন করুন</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">টাইটেলগুলো কোথায় পরিবর্তন করতে হবে</string>
   <string name="morphe_dearrow_titles_home_title">হোম ট্যাব</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow আইকন দেখান</string>
   <string name="morphe_dearrow_titles_icon_summary">ক্রাউডসোর্সড শিরোনাম বা থাম্বনেইল, অথবা স্টিল ক্যাপচার থাম্বনেইল যুক্ত ভিডিওর শিরোনামে DeArrow আইকন দেখায়। আসল শিরোনাম এবং থাম্বনেইল দেখতে আইকনটিতে ট্যাপ করুন</string>
@@ -1271,10 +1332,12 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
 সেটিংস → প্লেব্যাক (অথবা অটোপ্লে) → পরবর্তী ভিডিও স্বয়ংক্রিয়ভাবে প্লে করুন"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">লাইব্রেরি / আপনি নিচের মেনু ফিল্টার সক্রিয় করুন</string>
+  <string name="morphe_hide_account_menu_items_title">\"আপনি\" মেনু আইটেমগুলো হাইড করুন</string>
   <string name="morphe_hide_account_menu_badges_title">ব্যাজগুলি লুকান</string>
   <string name="morphe_hide_account_menu_downloads_title">ডাউনলোডগুলো হাইড করুন</string>
   <string name="morphe_hide_account_menu_filter_strings_title">লাইব্রেরি / আপনি নিচের মেনু ফিল্টার</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">ফিল্টার করতে লাইব্রেরি / আপনি নিচের মেনুর নামগুলো লিখুন, প্রতি লাইনে একটি করে</string>
+  <string name="morphe_filter_names_discovered_hint">অ্যাপে একবার প্রদর্শিত হওয়ার পর আইটেমগুলো এখানে তালিকাভুক্ত হয়</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">লাইব্রেরি / আপনি নিচের মেনু আইটেমগুলো হাইড করুন</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\'পছন্দের ভিডিও\' লুকান</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">\'গোপনীয়তা নীতি\' \'পরিষেবার শর্তাবলী\' ফুটার হাইড করুন</string>
   <string name="morphe_hide_account_menu_watch_later_title">\'পরে দেখুন\' লুকান</string>
@@ -1292,7 +1355,6 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_hide_channel_watermark_title">চ্যানেল জলছাপ লুকান</string>
   <string name="morphe_hide_chapters_button_title">চ্যাপ্টার বাটন লুকিয়ে রাখুন</string>
   <string name="morphe_hide_community_posts_title">কমিউনিটি পোস্ট লুকান</string>
-  <string name="morphe_hide_community_posts_screen_summary">কমিউনিটি পোস্টগুলো কোথায় হাইড করবেন তা বেছে নিন</string>
   <string name="morphe_hide_compact_banner_title">সংক্ষিপ্ত ব্যানার লুকান</string>
   <string name="morphe_hide_compact_banner_summary">কম্প্যাক্ট ব্যানার এবং কিছু উপাদানের মধ্যে স্থান লুকিয়ে রাখে</string>
   <string name="morphe_hide_crowdfunding_box_title">গণ-অর্থায়ন বাক্স লুকান</string>
@@ -1305,7 +1367,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_hide_expandable_card_entry_3">সব লুকান</string>
   <string name="morphe_hide_feed_flyout_menu_title">ফিড ফ্লাইআউট মেনু ফিল্টার চালু করুন</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">ফিড ফ্লাইআউট মেনু ফিল্টার</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">ফিল্টার করতে ফ্লাইআউট মেনুর নামগুলো লিখুন, প্রতি লাইনে একটি করে</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">লুকানোর জন্য ফ্লাইআউট মেনু আইটেমগুলি</string>
   <string name="morphe_hide_floating_microphone_button_title">ভাসমান মাইক্রোফোন বোতাম লুকান</string>
   <string name="morphe_hide_floating_microphone_button_summary">অনুসন্ধান প্রস্তাবনার স্ক্রিনের নীচের-ডান কোণে ভাসমান মাইক্রোফোন বোতামটি লুকিয়ে রাখে</string>
   <string name="morphe_hide_get_premium_button_title">\'Get Premium\' বোতামটি লুকান</string>
@@ -1411,7 +1473,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_channel_screen_summary">চ্যানেল পৃষ্ঠায় কোন উপাদানগুলি প্রদর্শিত হবে তা নির্বাচন করুন</string>
   <string name="morphe_hide_channel_tab_title">চ্যানেল ট্যাব ফিল্টার সক্রিয় করুন</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">চ্যানেল ট্যাব ফিল্টার</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">ফিল্টার করতে চ্যানেল ট্যাবের নামগুলি লিখুন, প্রতি লাইনে একটি করে</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">লুকানোর জন্য চ্যানেল ট্যাবগুলি</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">\'কমিউনিটি\' বোতামটি লুকান</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1430,7 +1492,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_hide_comments_carousel_summary">"• একটি কিওয়ার্ড বা পুরো নাম লিখুন (যেমন, Ask, Community, Hype, Listen)
 • সব আইটেম লুকিয়ে রাখলে পুরো কমেন্ট সেকশনটি লুকিয়ে যাবে"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">মন্তব্য ক্যারাসেল ফিল্টার</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">ফিল্টার করতে মন্তব্য ক্যারাসেলের নামগুলি লিখুন, প্রতি লাইনে একটি করে</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">লুকানোর জন্য মন্তব্য ক্যারাসেল আইটেমগুলি</string>
   <string name="morphe_hide_comments_channel_guidelines_title">চ্যানেল নির্দেশিকা লুকান</string>
   <string name="morphe_hide_comments_contexts_title">প্রসঙ্গ বার্তা লুকান</string>
   <string name="morphe_hide_comments_create_a_short_button_title">\'Short তৈরি করুন\' বোতাম লুকান</string>
@@ -1506,7 +1568,6 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_hide_transcript_section_title">Transcript বিভাগটি লুকান</string>
   <string name="morphe_hide_video_details_section_title">\'Video details\' বিভাগটি লুকান</string>
   <string name="morphe_hide_filter_bar_screen_title">ফিল্টার বার</string>
-  <string name="morphe_hide_filter_bar_screen_summary">স্ক্রলিং ফিল্টার বার লুকানোর স্থান নির্বাচন করুন</string>
   <string name="morphe_hide_filter_bar_in_comments_title">মন্তব্যে লুকান</string>
   <string name="morphe_hide_filter_bar_in_feed_title">ফিডে লুকান</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">হোম-এর উপরের দিকে থাকা টপিক চিপস-এর সারি, যেমন All, Music এবং Gaming</string>
@@ -1743,14 +1804,13 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_live_chat_translate_bold_title">অনুবাদিত টেক্সট বোল্ড করুন</string>
   <string name="morphe_live_chat_translate_bold_summary">অনুবাদিত টেক্সটটি বোল্ড করে দেখায়</string>
   <string name="morphe_live_chat_translate_color_title">অনুবাদিত টেক্সট কালার</string>
-  <string name="morphe_live_chat_translate_color_summary">অনুবাদিত টেক্সটের হেক্স কালার সেট করুন</string>
   <string name="morphe_live_chat_translate_copied">মেসেজ ক্লিপবোর্ডে কপি করা হয়েছে</string>
   <string name="morphe_live_chat_translate_copy_button_title">মেসেজ কপি বোতাম দেখান</string>
   <string name="morphe_live_chat_translate_copy_button_summary">প্রতিটি চ্যাট মেসেজে একটি ছোট কপি বোতাম যোগ করে</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API কী</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">আপনার DeepL API কী। DeepL ব্যর্থ হলে, যেমন যখন কী-এর মাসিক সীমা শেষ হয়ে যায়, তখন Google Translate ব্যবহৃত হয়</string>
   <string name="morphe_live_chat_translate_exclude_title">বাদ দেওয়া ভাষা</string>
-  <string name="morphe_live_chat_translate_exclude_summary">কমা দিয়ে আলাদা করা ল্যাঙ্গুয়েজ কোড যেমন id,en। এই ভাষাগুলোর মেসেজ অনুবাদ করা হবে না</string>
+  <string name="morphe_live_chat_translate_exclude_summary">এই ভাষাগুলোর মেসেজ অনুবাদ করা হয় না</string>
   <string name="morphe_live_chat_translate_max_length_title">মেসেজের সর্বোচ্চ দৈর্ঘ্য</string>
   <string name="morphe_live_chat_translate_max_length_summary">বেশি লম্বা মেসেজগুলো অনুবাদহীন অবস্থায় দেখানো হয়</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1758,8 +1818,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_live_chat_translate_style_title">অনুবাদ শৈলী</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">মূল (অনুবাদিত)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(অনুবাদিত) মূল</string>
-  <string name="morphe_live_chat_translate_use_color_title">কাস্টম অনুবাদের টেক্সট কালার</string>
-  <string name="morphe_live_chat_translate_use_color_summary">অনুবাদিত টেক্সটে একটি কাস্টম কালার প্রয়োগ করে</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">মেসেজের মতোই</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">লাইভ অবতার থেকে চ্যানেল খুলুন</string>
   <string name="morphe_open_channel_of_live_avatar_summary">চ্যানেলের অবতার ট্যাপ করার সময় লাইভ স্ট্রিম খুলতে বাধা দেয়।</string>
@@ -1807,8 +1866,10 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_miniplayer_width_dip_summary">শুরুতে স্ক্রিনে প্লেয়ারের আকার সেট করুন, পিক্সেলে</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">পিক্সেল আকার %1$s এবং %2$s এর মধ্যে হতে হবে</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">মিউজিক অ্যাপের প্যাকেজ নাম</string>
-  <string name="morphe_custom_music_package_name_summary">আপনার ইনস্টল করা মিউজিক অ্যাপের প্যাকেজ নাম</string>
+  <string name="morphe_custom_music_package_name_title">মিউজিক অ্যাপ</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe মিউজিক</string>
+  <string name="morphe_custom_music_package_name_search">অ্যাপ অনুসন্ধান করুন</string>
+  <string name="morphe_custom_music_package_name_no_matches">কোন মিল থাকা অ্যাপ পাওয়া যায়নি</string>
   <string name="morphe_override_youtube_music_buttons_title">ইউটিউব মিউজিক বোতামগুলি প্রতিস্থাপন করুন</string>
   <string name="morphe_override_youtube_music_buttons_summary">স্টক ইউটিউব মিউজিক অ্যাপের পরিবর্তে আপনার পছন্দের মিউজিক অ্যাপ খোলে</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
@@ -1883,7 +1944,6 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">ল্যান্ডস্কেপ মোডে নিচের দিকে সোয়াইপ জেসচার বন্ধ করুন</string>
   <string name="morphe_disable_fullscreen_gestures_title">পুরো স্ক্রিন জুড়ে জেসচার ব্যবহার করুন</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">ফুলস্ক্রিন মোডে প্লেয়ার অঙ্গভঙ্গি</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">পোর্ট্রেট মোডে ওপরের দিকে সোয়াইপ জেসচার বন্ধ করুন</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">ফুলস্ক্রিনে উপরের দিকে সোয়াইপ করলে অন্যান্য ভিডিওর একটি তালিকা খোলে</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">পোর্ট্রেট মোডে নিচের দিকে সোয়াইপ জেসচার বন্ধ করুন</string>
@@ -1938,6 +1998,13 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">প্লেলিস্ট অটোप्ले বিপরীত করুন</string>
   <string name="morphe_reverse_playlist_autoplay_summary">প্লেলিস্টগুলো শেষ ভিডিও থেকে প্রথম ভিডিও পর্যন্ত স্বয়ংক্রিয়ভাবে চলে হবে। মিক্সগুলোর ক্ষেত্রে এটি প্রযোজ্য হবে না</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">হোম ফিড পুনরুদ্ধার করুন</string>
+  <string name="morphe_restore_home_feed_summary">হোম রিফ্রেশ হওয়ার পর, টুলবারের একটি আনডু বোতামটি যে ফিডটিকে প্রতিস্থাপন করা হয়েছিল তা পুনরায় ফিরিয়ে আনে, যেখানে পর্যন্ত স্ক্রোল করা হয়েছিল</string>
+  <string name="morphe_restore_home_feed_redo_title">রিডু বোতাম দেখান</string>
+  <string name="morphe_restore_home_feed_redo_summary">আনডু করার পরেও বোতামটি রাখা হয়, যাতে আপনি যে ফিড থেকে এসেছেন সেটি পুনরায় ফিরিয়ে আনা যায়। বোতামটি যাতে শুধুমাত্র আনডু কাজ করে, তার জন্য এটি বন্ধ করুন</string>
+  <string name="morphe_restore_home_feed_undo_description">Home feed রিফ্রেশ পূর্বাবস্থায় ফিরিয়ে আনুন</string>
+  <string name="morphe_restore_home_feed_redo_description">Home feed রিফ্রেশ পুনরায় করুন</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">ফিড থাম্বনেইল লাইক পজিশন</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">ভিউ কাউন্টের পাশে</string>
@@ -2060,7 +2127,6 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_theme_color_light_entry_13">হালকা কমলা</string>
   <string name="morphe_theme_color_light_entry_14">হালকা লাল</string>
   <string name="morphe_theme_color_light_custom_title">কাস্টম হালকা পটভূমি</string>
-  <string name="morphe_theme_color_light_custom_summary">হালকা থিমের পটভূমির রঙ সেট করুন</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">ছবি অঞ্চল সীমাবদ্ধতা বাইপাস করুন</string>
   <string name="morphe_bypass_image_region_restrictions_summary">সীমাবদ্ধ দেশে অনুপস্থিত ছবিগুলি ঠিক করার জন্য একটি বিকল্প সার্ভারে থাম্বনেইল অনুরোধগুলি পুনরায় ডিরেক্ট করে</string>
@@ -2187,7 +2253,6 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_ghost_play_auto_shorts_title">অটো-ঘোস্ট Shorts</string>
   <string name="morphe_ghost_play_auto_shorts_summary">স্বয়ংক্রিয়ভাবে ঘোস্ট মোডে Shorts দেখে যাতে সেগুলো আপনার হোম ফিডের ওপর প্রভাব না ফেলে</string>
   <string name="morphe_ghost_play_cat_advanced_title">অ্যাডভান্সড প্রাইভেসী</string>
-  <string name="morphe_ghost_play_cat_buttons_title">বাটনসমূহ</string>
   <string name="morphe_ghost_play_cat_history_title">লোকাল হিস্ট্রি</string>
   <string name="morphe_ghost_play_cat_rules_title">অটো-ঘোস্ট রুলস</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" অটো-ঘোস্ট চ্যানেলে যুক্ত করা হয়েছে</string>
@@ -2309,12 +2374,31 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_player_background_category_title">ব্যাকগ্রাউন্ড প্লেব্যাক</string>
   <string name="morphe_player_end_screen_category_title">এন্ড স্ক্রিন</string>
   <string name="morphe_player_components_category_title">প্লেয়ার উপাদান</string>
+  <string name="morphe_player_panels_category_title">প্যানেল এবং বক্স</string>
+  <string name="morphe_hold_gesture_lock_category_title">লক</string>
+  <string name="morphe_hold_gesture_launcher_category_title">লঞ্চার</string>
+  <string name="morphe_miniplayer_dragging_category_title">ড্র্যাগিং</string>
+  <string name="morphe_general_popups_category_title">পপআপ</string>
+  <string name="morphe_hide_description_featured_category_title">ফিচারড</string>
+  <string name="morphe_hide_description_learning_category_title">লার্নিং</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">হেডার এবং ফুটার</string>
+  <string name="morphe_explore_menu_sections_category_title">সেকশনগুলি</string>
+  <string name="morphe_explore_menu_apps_category_title">YouTube থেকে আরও</string>
+  <string name="morphe_comments_section_category_title">মন্তব্য বিভাগ</string>
+  <string name="morphe_shorts_autoplay_category_title">অটোপ্লে</string>
+  <string name="morphe_shorts_menu_category_title">Shorts মেনু</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">পরামর্শিত অ্যাকশন</string>
+  <string name="morphe_shorts_player_video_details_category_title">ভিডিওর বিবরণ</string>
+  <string name="morphe_feed_shelves_category_title">শেল্ফ এবং সেকশনসমূহ</string>
+  <string name="morphe_feed_channels_category_title">চ্যানেলসমূহ</string>
+  <string name="morphe_feed_banners_category_title">ব্যানার এবং প্রম্পটসমূহ</string>
   <string name="morphe_feed_thumbnails_category_title">থাম্বনেইল</string>
   <string name="morphe_feed_video_menu_category_title">ভিডিও মেনু</string>
   <string name="morphe_feed_posts_category_title">পোস্ট</string>
   <string name="morphe_feed_playlists_category_title">প্লেলিস্ট</string>
   <string name="morphe_shorts_player_screen_title">Shorts প্লেয়ার</string>
   <string name="morphe_shorts_player_screen_summary">Shorts প্লেয়ারের কোন উপাদানগুলো প্রদর্শিত হবে তা নির্বাচন করুন</string>
+  <string name="morphe_translation_screen_summary">লাইভ চ্যাট, কমেন্ট এবং পোস্ট অনুবাদ করতে ব্যবহৃত ভাষা এবং পরিষেবা</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - পুরনো ক্যাপশন আচরণ পুনরুদ্ধার করুন</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - প্লেলিস্টে পুরোনো সেভ করার অপশন ফিরিয়ে আনুন</string>
@@ -2583,7 +2667,10 @@ Incognito মোডে, অ্যাকাউন্ট পরিচয় উপ
   <string name="morphe_playback_speed_button_cycle_title">স্পিড পরিবর্তন করতে প্লেব্যাক স্পিড বোতামটি ট্যাপ করুন</string>
   <string name="morphe_playback_speed_button_cycle_summary">ট্যাপ করলে তালিকার পরবর্তী স্পিডে চলে যাবে। ট্যাপ করে ধরে রাখলে স্পিড মেনু খুলবে</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">প্লেব্যাক স্পিড বোতামের স্পিডসমূহ</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">ট্যাপের মাধ্যমে যে স্পিডগুলো পরিবর্তিত হবে, প্রতি লাইনে একটি করে। শেষ স্পিডের পর, ট্যাপ করলে পুনরায় প্রথমটিতে ফিরে যাবে</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">একটি ট্যাপের মাধ্যমে যে গতিগুলোর চক্র চলে। শেষ গতির পর, একটি ট্যাপ পুনরায় প্রথম গতিতে ফিরিয়ে নিয়ে যায়</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">বাটনের গতিসমূহ</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">অন্যান্য গতিসমূহ</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">একটি ট্যাপের মাধ্যমে যে গতিগুলোর চক্র চলবে তা বেছে নিন</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">অবৈধ স্পিড সাইকেল তালিকা, ডিফল্টে রিসেট করা হয়েছে</string>
   <string name="morphe_playback_speed_dialog_button_title">প্লেব্যাক স্পিড বোতাম দেখান</string>
   <string name="morphe_playback_speed_dialog_button_summary">স্পিড রিসেট করতে ট্যাপ করুন এবং ধরে রাখুন</string>
@@ -2690,6 +2777,7 @@ OpenRouter.ai ওপেন করতে এখানে ট্যাপ কর�
   <string name="morphe_clear_all">সব মুছুন</string>
   <string name="morphe_haptic_feedback_title">কম্পন প্রতিক্রিয়া সক্রিয় করুন</string>
   <string name="morphe_hide_dislike_button_title">ডিসলাইক বোতামটি লুকান</string>
+  <string name="morphe_hide_where_title">কোথায় লুকাতে হবে</string>
   <string name="morphe_hide_in_channel_page_title">চ্যানেল পেজে লুকান</string>
   <string name="morphe_hide_in_search_results_title">অনুসন্ধান ফলাফলে লুকান</string>
   <string name="morphe_hide_in_watch_history_title">দেখার ইতিহাসে লুকান</string>

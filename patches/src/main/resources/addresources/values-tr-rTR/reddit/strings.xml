@@ -608,6 +608,29 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_viewed_posts_remove">Kaldır</string>
   <string name="morphe_viewed_posts_clear">Tümünü temizle</string>
   <string name="morphe_viewed_posts_clear_confirm">Tüm gönderiler bu listeden kaldırılsın mı? Akışlarınızda tekrar görünebilirler</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Gönderileri kaydır</string>
+  <string name="morphe_swipe_posts_summary">Bir eylemi çalıştırmak için akıştaki bir gönderiyi sola veya sağa kaydırın. Ana akış kaydırmayı devre dışı bırak seçeneğinin açık veya Ana akış sekmelerinin kapalı olması gerekir. Kaydırdığınız gönderiler, Görüntülenen gönderileri gizle için görüntülenmiş sayılır</string>
+  <string name="morphe_swipe_posts_right_title">Sağa kaydır</string>
+  <string name="morphe_swipe_posts_right_summary">Bir gönderiyi sağa kaydırdığınızda ne olur</string>
+  <string name="morphe_swipe_posts_left_title">Sola kaydır</string>
+  <string name="morphe_swipe_posts_left_summary">Bir gönderiyi sola kaydırdığınızda ne olur</string>
+  <string name="morphe_swipe_posts_action_entry_none">Hiçbir şey</string>
+  <string name="morphe_swipe_posts_action_entry_save">Kaydet veya kaydı kaldır</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Gizle</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Görüldü olarak işaretle</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Gönderiyi takip et</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Buna benzer daha az gönderi göster</string>
+  <string name="morphe_swipe_posts_action_entry_report">Bildir</string>
+  <string name="morphe_swipe_posts_action_entry_menu">⋮ menüsünü aç</string>
+  <string name="morphe_swipe_posts_label_save">Kaydet</string>
+  <string name="morphe_swipe_posts_label_hide">Gizle</string>
+  <string name="morphe_swipe_posts_label_viewed">Görüntülendi</string>
+  <string name="morphe_swipe_posts_label_follow">Takip Et</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Daha az göster</string>
+  <string name="morphe_swipe_posts_label_report">Bildir</string>
+  <string name="morphe_swipe_posts_label_menu">Daha fazla</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">\"Görüntülendi olarak işaretle\" özelliğini kullanmak için \"Görüntülenen gönderileri gizle\" seçeneğini açın</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Ses tuşu navigasyonu</string>
   <string name="morphe_volume_key_navigation_summary">Feed\'lerde ses kısma tuşu bir sonraki gönderiye, ses açma tuşu ise bir önceki gönderiye geçer. Bir gönderi sayfasında tuşlar, üst düzey yorumlar arasında geçiş yapar ve ses veya video oynatılırken sesi değiştirir</string>

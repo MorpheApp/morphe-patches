@@ -193,7 +193,6 @@ Second \"item\" text"</string>
   <string name="morphe_feed_watch_later_button_summary">Кнопка \"Глядзець пазней\" паказваецца на мініятурах відэа ў стужцы, з адзнакай праверкі, калі відэа захавана. Націскане на яе захоўвае або выдаляе відэа, а націсканне і ўтрыманне адкрывае \"Захаваць у плэйліст\"</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Тактыльны водгук</string>
-  <string name="morphe_disable_haptic_feedback_summary">Выбірайце, якія ўзаемадзеянні выклікаюць вібрацыю прылады</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Выключаць тактыльны водгук раздзелаў</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">Выключаць тактыльны водгук дакладнага пераматывання</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">Адключаць тактыльны водгук пры скасоўванні перамоткі</string>
@@ -216,12 +215,9 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">Блакіроўка экрана</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">Захаваць кадр</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">Капіяваць спасылку на бягучы час</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">Дзеянне 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">Дзеянне 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">Дзеянне 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">Дзеянне 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">Дзеянне 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">Колькасць дзеянняў</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">Дзеянні ланчара</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">Іншыя дзеянні</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">Ланчар не паказваецца без дзеянняў</string>
   <string name="morphe_hold_gesture_lock_title">Перацягніце ўніз, каб заблакаваць хуткасць</string>
   <string name="morphe_hold_gesture_lock_summary">Пасля націскання і ўтрымання перацягніце ўніз, каб захаваць хуткасць пры адпусканні пальца. Націсніце на значок або зноў націсніце і ўтрымайце, каб разблакаваць</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">Заўсёды паказваць значок блакіроўкі</string>
@@ -246,6 +242,44 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">Пасля націскання і ўтрымання працягніце ўлева, каб праграваць павольней, і ўправа, каб праграваць хутчэй. Чым далей, тым больш змяняецца хуткасць, пакуль палец не вернецца</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">Разблаকাваць пры змене відэа</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Заблакаваная хуткасць скідаецца пры пачатку іншага відэа</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">Гарачыя клавишы</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">Кіруйце праграмай праз апаратную клавіятуру</string>
+  <string name="morphe_keyboard_shortcuts_title">Гарачыя клавишы</string>
+  <string name="morphe_keyboard_shortcuts_summary">Дадае гарачыя клавишы з сайта ў праграму. Клавішы ігнаруюцца падчас набору тэксту</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K — прайграванне і паўза</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">Зацісніце прабел, каб паскорыць</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">Пака калі вы трымаеце прабел, відтварванне ідзе з падвойнай хуткасцю, замест таго, каб пастаянна запускацца і спыняцца. Націск на прабел па-старому запускае і спыняе відтварванне</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J і L для пераматывання назад і ўперёд</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">Даўжыня пераматывання назад &amp; уперёд</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 секунд</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 секунд</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 секунд</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 секунд</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 секунд</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift з , і . змяняюць хуткасць playback</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">Кожнае націсканне змяняе хуткасць прайгравання на чвэрць</string>
+  <string name="morphe_keyboard_shortcut_step_title">, і . пераматываюць відэа па кроку</string>
+  <string name="morphe_keyboard_shortcut_step_summary">Ставіць на паўзу і перамяшчае прыкладна на адзін кадр. Пошук выконіваецца па часе, а не па кадрах, таму крок прыводзіць да найбліжэйшага кадра, а не да наступнага дакладна</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home і End скачуць у пачатку і ў канцы</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">Ад 0 да 9 дазваляюць скакаць па відэа</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">Скачок да адпаведнай дзясятай часткі відэа, так што 5 — гэта палова</string>
+  <string name="morphe_keyboard_shortcut_volume_title">Стрелкі ўверх і ўніз змяняюць гучнасць</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">Толькі калі відэа адкрыта. У ўсіх іншых выпадках стрэлкі перамяшчаюць па элементах на экране, і гэтая функцыя адключае іх ад гэтага</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M выключае гук</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">Выключае гучнасць медыя, паколькі праграма не прапануе спосабу выключыць гук плеера самастойна</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F пераключае паўнаэкранны рэжым</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">I здымае плеер</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">Перамяшчае плеер у кут і вяртае яго назад. Нічога не робіць у паўнаэкранным рэжыме, дзе вяртанне прыводзіць да выхаду з паўнаэкраннага рэжыма</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift з N і P змяняюць відэа</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">Націскае кнопкі наступнага і папярэдняга відэа ў плееры, таму нічога не адбываецца там, дзе плеер іх не прапануе</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control і F адкрываюць пошук</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control і R перазагружаюць стужку</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">Перазагружае стужку таксама, як пры працягванні яе ўніз. Працуе толькі там, дзе ёсць стужка для працягвання</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Control адкрывае спіс гарачых клавиш</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">Пры націсканні Control сам па сабе праграма адкрывае ўласны спіс гарачых клавиш. Выключайце гэтую функцыю, каб спыніць гэта. Control усё яшчэ працуе як частка гарачай клавишы</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">Схаваць элементы кіравання прагравачом</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Забірае з\'яўленне элементаў кіравання прагравачом пры паўзе або перамотцы праз гарачыя клавишы, паколькі вы карыстаецеся клавіятурай, а не кнопкамі</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Колькасць паўтораў</string>
   <string name="morphe_loop_count_screen_summary">Выберыце, колькі разоў відэа павінна паўтарыцца перад наступным відэа</string>
@@ -431,7 +465,6 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_failed">Не ўдалося перакласці паст</string>
   <string name="morphe_post_translate_flyout">Перакласці</string>
   <string name="morphe_post_translate_flyout_original">Паказаць арыгінал</string>
-  <string name="morphe_post_translate_language_title">Мова перакладу пастоў</string>
   <string name="morphe_post_translate_same_language">Паст ужо на мове перакладу</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">ID відэа недаступны. Калі ласка, перазагрузіце відэа ўручную</string>
@@ -709,6 +742,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">Гарылька для пераключэння ўлікаў</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Зацісніце кнопку \"Вы\", каб адкрыць пераключальнік улікаў</string>
+  <string name="morphe_hide_account_picture_title">Схаваць выяву ўліковага запісу</string>
+  <string name="morphe_hide_account_picture_summary">Замяняе вашу выяву профілю ў ўкладцы \"Вы\" агульнай іконкай уліковага запісу</string>
+  <string name="morphe_hide_account_picture_as_library_title">Паказваць ўкладку як \"Бібліятэка\"</string>
+  <string name="morphe_hide_account_picture_as_library_summary">Замяняе вашу выяву профілю ў ўкладцы \"Вы\" іконкай відэабібліятэкі і называе ўкладку \"Бібліятэка\"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Кнопкі накладання</string>
   <string name="morphe_overlay_buttons_screen_summary">Выберыце, якія кнопкі будуць адлюстроўвацца поверх відэапрайгравальніка</string>
@@ -732,7 +769,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Паказвае фон кнопак кіравання таксама і за кнопкамі ў верхняй частцы плеера, каб яны заставаліся чытальнымі на фоне светлага відэа</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Шкляны фон элементаў кіравання прайгравальнікам</string>
-  <string name="morphe_glass_player_control_buttons_summary">Малюе фон кнопкаў кіравання прайгравальнікам, час відэа і хуткія дзеянні паўнаэкраннага рэжыму ў выглядзе матавага шкла. Патрабуецца Android 12 або ноўшае</string>
+  <string name="morphe_glass_player_control_buttons_summary">Малюе фон кнопак кіравання плеярам, час від regarded відтворення, хуткі дзеянні паўнаэкраннага рэжыму і кнопкі прапуску SponsorBlock у выглядзе матавага шкла. Патрабуецца Android 12 або больш новая версія</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Адцені выводзіў шкляных элементаў кіравання прайгравальнікам</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Без адцені</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Сіні</string>
@@ -744,7 +781,6 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">Карыстальніцкае</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Атмасферны (колеры відэа)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Колер адцені празрыстых элементаў кіравання плеерам</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Уласны колер празрыстага шкла элементаў кіравання плеерам</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">Інтэнсіўнасць адцені празрыстых элементаў кіравання плеерам</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Насколько насычаным з\'яўляецца колер шкла элементаў кіравання прайгравачом</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -974,6 +1010,30 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_chapters_title">Уключаць раздзелы</string>
   <string name="morphe_copy_transcript_chapters_summary">У скапіяванай транскрыпцыі перад радкамі кожнага раздзела пазначаны яго загаловак</string>
   <string name="morphe_copy_transcript_chapter_number">Раздзел %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">Пошук па транскрыпцыі</string>
+  <string name="morphe_transcript_search_title">Уключыць пошук па транскрыпцыі</string>
+  <string name="morphe_transcript_search_ai_hint">Знайдзіце вымаўленыя словы або фразы ў транскрыпцыі відэа і перайдзіце да іх часовых меток</string>
+  <string name="morphe_transcript_search_summary">Дадае кнопку пошуку на панэль транскрыпцыі, каб знайсці вымаўленыя словы, пазначыць згоднасці на палосе пракруткі і пераключацца паміж імі</string>
+  <string name="morphe_transcript_search_flyout_title">Паказваць у меню прагравальніка</string>
+  <string name="morphe_transcript_search_flyout_summary">Дадае пункт \"Пошук па транскрыпцыі\" ў меню прагравальніка відэа</string>
+  <string name="morphe_transcript_search_menu_title">Пошук па транскрыпцыі</string>
+  <string name="morphe_transcript_search_hint">Пошук вымаўленых слоў</string>
+  <string name="morphe_transcript_search_line_one">1 радок</string>
+  <string name="morphe_transcript_search_line_many">%s радкоў</string>
+  <string name="morphe_transcript_search_no_transcript">Для гэтага відэа транскрыпт недаступны</string>
+  <string name="morphe_transcript_search_no_matches">Супадзенняў не знойдзена</string>
+  <string name="morphe_transcript_search_error">Не ўдалося загрузіць транскрыпт</string>
+  <string name="morphe_transcript_search_match_one">1 супадзенне</string>
+  <string name="morphe_transcript_search_match_many">%s супадзенняў</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">Паказаць спіс супадзенняў</string>
+  <string name="morphe_transcript_search_previous">Папярэдняе супадзенне</string>
+  <string name="morphe_transcript_search_next">Наступны згоднасць</string>
+  <string name="morphe_transcript_search_close">Закрыць пошук па транскрыпцыі</string>
+  <string name="morphe_transcript_search_precision_word">Час слова</string>
+  <string name="morphe_transcript_search_precision_line">Пачатак радка</string>
+  <string name="morphe_transcript_search_truncated">Паказваю згоднасці з першых %s хвілін (дасягнута абмежаванне па памерах транскрыпцыі)</string>
   <string name="morphe_copy_transcript_language_title">Мова</string>
   <string name="morphe_copy_transcript_auto_generated">%s (аўтагенераваны)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1100,6 +1160,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_title">Загалоўкі DeArrow</string>
   <string name="morphe_dearrow_titles_ai_hint">Замяніце клікбейтныя загалоўкі відэа на дакладныя, створаныя супольнасцю</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">Дзе замяніць загалоўкі</string>
   <string name="morphe_dearrow_titles_home_title">Галоўная ўкладка</string>
   <string name="morphe_dearrow_titles_icon_title">Паказваць іконку DeArrow</string>
   <string name="morphe_dearrow_titles_icon_summary">Паказвае значок DeArrow у загалоўках відэа з імямі або мініятурамі, створанымі супольнасцю, альбо з мініятурамі-скрыншотамі. Націсніце на значок, каб паказаць арыгінальны загаловак і мініятуру</string>
@@ -1271,10 +1332,12 @@ Second \"item\" text"</string>
 Налады → Прайграванне (або Аўтазапуск) → Аўтазапуск наступнага відэа"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">Уключаць фільтр ніжняга меню \"Бібліятэка / Вы\"</string>
+  <string name="morphe_hide_account_menu_items_title">Схаваць элементы меню \"Вы\"</string>
   <string name="morphe_hide_account_menu_badges_title">Схаваць значкі</string>
   <string name="morphe_hide_account_menu_downloads_title">Схаваць загрузкі</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Фільтр ніжняга меню \"Бібліятэка / Вы\"</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">Увядзіце назвы меню Бібліятэкі / ніжняга меню для фільтрацыі, аддзеленыя новымі радкамі</string>
+  <string name="morphe_filter_names_discovered_hint">Элементы з\'яўляюцца тут пасля таго, як яны былі паказаны ў праграме</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">Элементы ніжняга меню \"Бібліятэка / Вы\", якія трэба схаваць</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Схаваць \"Відэа, якія спадабаліся\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Схаваць футэр \"Палітыка прыватнасці\" \"Умовы выкарыстання\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">Схаваць \"Глядзець пазней\"</string>
@@ -1292,7 +1355,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">Схаваць вадзяны знак канала</string>
   <string name="morphe_hide_chapters_button_title">Схаваць кнопку \"Раздзялы\"</string>
   <string name="morphe_hide_community_posts_title">Схаваць пасты супольнасці</string>
-  <string name="morphe_hide_community_posts_screen_summary">Выберыце, дзе схаваць пасты супольнасці</string>
   <string name="morphe_hide_compact_banner_title">Схаваць кампактныя банары</string>
   <string name="morphe_hide_compact_banner_summary">Схаваць кампактныя банеры і адступы паміж некаторымі кампанентамі</string>
   <string name="morphe_hide_crowdfunding_box_title">Схаваць блок краўдфандынгу</string>
@@ -1305,7 +1367,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_expandable_card_entry_3">Схаваць усё</string>
   <string name="morphe_hide_feed_flyout_menu_title">Уключыць фільтр выпадаючага меню стужкі</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">Фільтр выпадаючага меню стужкі</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Увядзіце назвы выпадаючага меню для фільтрацыі, аддзеленыя новымі радкамі</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Элементы выпадаючага меню, якія трэба схаваць</string>
   <string name="morphe_hide_floating_microphone_button_title">Схаваць плаваючую кнопку мікрафона</string>
   <string name="morphe_hide_floating_microphone_button_summary">Схаваць плаваючую кнопку мікрафона ў ніжнім правым куце экрана з прапановамі пошуку</string>
   <string name="morphe_hide_get_premium_button_title">Схаваць кнопку \"Атрымаць Premium\"</string>
@@ -1411,7 +1473,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_screen_summary">Выбірайце, якія кампаненты будуць паказвацца на старонцы канала</string>
   <string name="morphe_hide_channel_tab_title">Уключыць фільтр укладкі канала</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">Фільтр укладкі канала</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">Увядзіце назвы ўкладак канала для фільтрацыі, аддзеленыя новымі радкамі</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">Укладкі каналаў, якія трэба схаваць</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">Схаваць кнопку «Супольнасць»</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1430,7 +1492,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_carousel_summary">"• Увядзіце ключавое слова або поўнае імя (напрыклад, Ask, Community, Hype, Listen)
 • Схаванне ўсіх элементаў схавае ўвесь раздзел каментарыяў"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Фільтр каруселі каментарыяў</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">Увядзіце назвы каруселяў каментарыяў для фільтрацыі, аддзеленыя новымі радкамі</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">Элементы каруселі каментарыяў, якія трэба схаваць</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Схаваць правілы канала</string>
   <string name="morphe_hide_comments_contexts_title">Схаваць кантэкстныя паведамленні</string>
   <string name="morphe_hide_comments_create_a_short_button_title">Схаваць кнопку \"Стварыць Short\"</string>
@@ -1506,7 +1568,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_transcript_section_title">Схаваць раздзел транскрыпцыі</string>
   <string name="morphe_hide_video_details_section_title">Схаваць раздзел \"Падрабязнасці відэа\"</string>
   <string name="morphe_hide_filter_bar_screen_title">Панэль фільтраў</string>
-  <string name="morphe_hide_filter_bar_screen_summary">Выберыце, дзе схаваць пракручвальную панэль фільтраў</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Схаваць у каментарах</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Схаваць у стужках</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">Ряд тэгаў з тэмамі ў верхняй частцы галоўнай старонкі, такі як \"Усе\", \"Музыка\" і \"Гульні\"</string>
@@ -1743,14 +1804,13 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_bold_title">Тлусты шрыфт для перакладзенага тэксту</string>
   <string name="morphe_live_chat_translate_bold_summary">Паказвае перакладзены тэкст тлустым шрыфтам</string>
   <string name="morphe_live_chat_translate_color_title">Колер перакладзенага тэксту</string>
-  <string name="morphe_live_chat_translate_color_summary">Усталюйце hex-колер перакладзенага тэксту</string>
   <string name="morphe_live_chat_translate_copied">Паведамленне скапіравана ў буфер абмену</string>
   <string name="morphe_live_chat_translate_copy_button_title">Паказваць кнопку капіявання паведамлення</string>
   <string name="morphe_live_chat_translate_copy_button_summary">Дадае маленькую кнопку капіявання да кожнага паведамлення чата</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">API-ключ DeepL</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">Ваш API-ключ DeepL. Google Translate выкарыстоўваецца, калі DeepL не спрацоўвае, напрыклад, пры дасягненні штомесячнага ліміту ключа</string>
   <string name="morphe_live_chat_translate_exclude_title">Выключаныя мовы</string>
-  <string name="morphe_live_chat_translate_exclude_summary">Коды моў, аддзеленыя коскамі, напрыклад, id,en. Паведамленні гэтымі мовамі не перакладаюцца</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Паведамленні на гэтых мовах не перакладацца</string>
   <string name="morphe_live_chat_translate_max_length_title">Максімальная даўжыня паведамлення</string>
   <string name="morphe_live_chat_translate_max_length_summary">Больш доўгія паведамленні паказваюцца без перакладу</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1758,8 +1818,7 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_style_title">Стыль перакладу</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">Арыгінал (пераклад)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(Пераклад) арыгінал</string>
-  <string name="morphe_live_chat_translate_use_color_title">Уласны колер для перакладзенага тэксту</string>
-  <string name="morphe_live_chat_translate_use_color_summary">Прымяняе карыстальніцкі колер да перакладзенага тэксту</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">Таксама, як у паведамленні</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">Адкрыць канал праз аватар прамой трансляцыі</string>
   <string name="morphe_open_channel_of_live_avatar_summary">Забараняе адкрыццё прамой трансляцыі пры націсканні на аватар канала</string>
@@ -1807,8 +1866,10 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_width_dip_summary">Усталюйце пачатковы памер на экране ў пікселях</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">Памер у пікселях павінен быць ад %1$s да %2$s</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">Назва пакета музычнай праграмы</string>
-  <string name="morphe_custom_music_package_name_summary">Назва пакета вашай усталяванай музычнай праграмы</string>
+  <string name="morphe_custom_music_package_name_title">Музікальная праграма</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
+  <string name="morphe_custom_music_package_name_search">Пошук праграм</string>
+  <string name="morphe_custom_music_package_name_no_matches">Падходячых праграм не знойдзена</string>
   <string name="morphe_override_youtube_music_buttons_title">Перакрыць кнопкі YouTube Music</string>
   <string name="morphe_override_youtube_music_buttons_summary">Адкрывае вашу любімую музычную праграму замест стандартнай праграмы YouTube Music</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
@@ -1883,7 +1944,6 @@ Second \"item\" text"</string>
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Адключаць жэст прагортвання ўніз у альбомным рэжыме</string>
   <string name="morphe_disable_fullscreen_gestures_title">Жэсты паўнаэкраннага рэжыма</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">Жэсты прайгравальніка ў паўнаэкранным рэжыме</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Адключаць жэст прагортвання ўверх у кніжным рэжыме</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Свайп уверх у паўнаэкранным рэжыме адкрывае спіс іншых відэа</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Адключаць жэст прагортвання ўніз у кніжным рэжыме</string>
@@ -1938,6 +1998,13 @@ Second \"item\" text"</string>
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">Адваротнае аўтапрайрэнаванне плейліста</string>
   <string name="morphe_reverse_playlist_autoplay_summary">Плейлісты адпрацоўваюць аўтаматычна ад апошняга відэа да першага. Міксаў гэта не тычыецца</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">Аднавіць галоўную стужку</string>
+  <string name="morphe_restore_home_feed_summary">Пасля абнаўлення галоўнай старонкі кнопка \"Скасаваць\" на панэлі інструментаў вяртае стужку, якую яна замяніла, з захаваннем пазіцыі пракруткі</string>
+  <string name="morphe_restore_home_feed_redo_title">Паказваць кнопку \"Паўторыць\"</string>
+  <string name="morphe_restore_home_feed_redo_summary">Захоўвае кнопку пасля адмены дзеяння, каб можна было вярнуць стужку, з якой вы прыйшли. Вымкніце гэтую функцыю, каб кнопка толькі скасоўвала дзеянне</string>
+  <string name="morphe_restore_home_feed_undo_description">Скасаваць абнаўленне галоўнай стужкі</string>
+  <string name="morphe_restore_home_feed_redo_description">Паўторыць абнаўленне галоўнай стужкі</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">Пазіцыя лайка на мініятуры стрычкі</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">Побач з колькасцю праглядаў</string>
@@ -2060,7 +2127,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_light_entry_13">Святла-аранжавы</string>
   <string name="morphe_theme_color_light_entry_14">Святло-чырвоны</string>
   <string name="morphe_theme_color_light_custom_title">Свой святлы фон</string>
-  <string name="morphe_theme_color_light_custom_summary">Усталяваць колер фона для светлай тэмы</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Абіходзіць рэгіянальныя абмежаванні для выяваў</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Перанакіроўвае запыты на мініятуры ў альтэрнатыўны сервер, каб выправіць праблему з адсутнасцю выяваў у абмежаваных краінах</string>
@@ -2187,7 +2253,6 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_auto_shorts_title">Аўта-ghost для Shorts</string>
   <string name="morphe_ghost_play_auto_shorts_summary">Аўтаматычна праглядае Shorts у рэжыме Ghost, каб яны не ўплывалі на вашу галоўную стужку</string>
   <string name="morphe_ghost_play_cat_advanced_title">Пашырэная прыватнасць</string>
-  <string name="morphe_ghost_play_cat_buttons_title">Кнопкі</string>
   <string name="morphe_ghost_play_cat_history_title">Локальная гісторыя</string>
   <string name="morphe_ghost_play_cat_rules_title">Правілы аўта-прывіда</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" дададзена ў каналы аўта-прывіда</string>
@@ -2309,12 +2374,31 @@ Second \"item\" text"</string>
   <string name="morphe_player_background_category_title">Фонавае прайграванне</string>
   <string name="morphe_player_end_screen_category_title">Экран завяршэння</string>
   <string name="morphe_player_components_category_title">Кампаненты плеера</string>
+  <string name="morphe_player_panels_category_title">Панэлі і поля</string>
+  <string name="morphe_hold_gesture_lock_category_title">Блакіроўка</string>
+  <string name="morphe_hold_gesture_launcher_category_title">Лаунчар</string>
+  <string name="morphe_miniplayer_dragging_category_title">Перацягванне</string>
+  <string name="morphe_general_popups_category_title">Усплывальныя вокны</string>
+  <string name="morphe_hide_description_featured_category_title">Рэкамендаванае</string>
+  <string name="morphe_hide_description_learning_category_title">Навучанне</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">Загалоўкі і падпісы</string>
+  <string name="morphe_explore_menu_sections_category_title">Раздзялы</string>
+  <string name="morphe_explore_menu_apps_category_title"> Большее з YouTube</string>
+  <string name="morphe_comments_section_category_title">Раздзел каментараў</string>
+  <string name="morphe_shorts_autoplay_category_title">Аўтазапуск playback</string>
+  <string name="morphe_shorts_menu_category_title">Меню Shorts</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">Рэкамендаваныя дзеянні</string>
+  <string name="morphe_shorts_player_video_details_category_title">Падрабязнасці відэа</string>
+  <string name="morphe_feed_shelves_category_title">Паліцы і раздзелы</string>
+  <string name="morphe_feed_channels_category_title">Каналы</string>
+  <string name="morphe_feed_banners_category_title">Банеры і паведамленні</string>
   <string name="morphe_feed_thumbnails_category_title">Мініатюры</string>
   <string name="morphe_feed_video_menu_category_title">Відэаменю</string>
   <string name="morphe_feed_posts_category_title">Посты</string>
   <string name="morphe_feed_playlists_category_title">Плейлісты</string>
   <string name="morphe_shorts_player_screen_title">Прайгравальнік Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Выбірайце, якія кампаненты будуць адлюстроўвацца ў плееры Shorts</string>
+  <string name="morphe_translation_screen_summary">Мова і сэрвіс, якія выкарыстоўваюцца для перакладу жывога чата, каментарыяў і пастоў</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Вярнуць старую паводзіну субтытраў</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Аднаўленне старога захавання ў плейліст</string>
@@ -2583,7 +2667,10 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_title">Націсніце кнопку хуткасці прайгравання, каб пераключаць хуткасці</string>
   <string name="morphe_playback_speed_button_cycle_summary">Націскане пераключае на наступную хуткасць у спісе. Націсніце і ўтрымлівайце, каб адкрыць меню хуткасцяў</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Хуткасці кнопкі прайгравання</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">Хуткасці, паміж якімі адбываецца пераключение, па адной у радок. Пасля апошняй хуткасці націскане вяртае да першай</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">Шляху хуткасцяў, па якіх праходзіць націсканне. Пасля апошняй хуткасці націсканне вяртае да першай</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">Шлягасы кнопкі</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">Іншыя шлягасы</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">Выберыце шлягасы, па якіх будзе праходзіць цыкл пры націсканні</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Няправільны спіс цыкла хуткасці, скінута да пачатковых значэнняў</string>
   <string name="morphe_playback_speed_dialog_button_title">Паказваць кнопку хуткасці прайгравання</string>
   <string name="morphe_playback_speed_dialog_button_summary">Націсніце і ўтрымайце, каб скінуць хуткасць да пачатковай</string>
@@ -2690,6 +2777,7 @@ AVC (H.264)
   <string name="morphe_clear_all">Ачысціць усё</string>
   <string name="morphe_haptic_feedback_title">Уключаць тактыльную адгук</string>
   <string name="morphe_hide_dislike_button_title">Схаваць кнопку \"Не падабаіцца\"</string>
+  <string name="morphe_hide_where_title">Дзе схаваць</string>
   <string name="morphe_hide_in_channel_page_title">Схаваць на старонцы канала</string>
   <string name="morphe_hide_in_search_results_title">Схаваць у выніках пошуку</string>
   <string name="morphe_hide_in_watch_history_title">Схаваць у гісторыі праглядаў</string>

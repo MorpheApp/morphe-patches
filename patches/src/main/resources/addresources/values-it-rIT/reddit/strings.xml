@@ -608,6 +608,29 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <string name="morphe_viewed_posts_remove">Rimuovi</string>
   <string name="morphe_viewed_posts_clear">Cancella tutto</string>
   <string name="morphe_viewed_posts_clear_confirm">Rimuovere tutti i post da questo elenco? Potrebbero riapparire nei tuoi feed</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Swipe dei post</string>
+  <string name="morphe_swipe_posts_summary">Fai scorrere un post nel feed a sinistra o a destra per eseguire un\'azione. Richiede l\'attivazione di Disabilita swipe feed home o la disattivazione di Schede feed home. I post che fai scorrere vengono considerati visualizzati per Nascondi post visualizzati</string>
+  <string name="morphe_swipe_posts_right_title">Scorri a destra</string>
+  <string name="morphe_swipe_posts_right_summary">Cosa succede quando fai scorrere un post verso destra</string>
+  <string name="morphe_swipe_posts_left_title">Scorri a sinistra</string>
+  <string name="morphe_swipe_posts_left_summary">Cosa succede quando scorri un post a sinistra</string>
+  <string name="morphe_swipe_posts_action_entry_none">Nulla</string>
+  <string name="morphe_swipe_posts_action_entry_save">Salva o rimuovi dai salvati</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Nascondi</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Segna come visto</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Segui post</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Mostra meno post di questo tipo</string>
+  <string name="morphe_swipe_posts_action_entry_report">Segnala</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Apri menu ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Salva</string>
+  <string name="morphe_swipe_posts_label_hide">Nascondi</string>
+  <string name="morphe_swipe_posts_label_viewed">Visualizzati</string>
+  <string name="morphe_swipe_posts_label_follow">Segui</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Mostrane meno</string>
+  <string name="morphe_swipe_posts_label_report">Segnala</string>
+  <string name="morphe_swipe_posts_label_menu">Altro</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Attiva Nascondi post visualizzati per usare Segna come visualizzato</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigazione tramite tasti volume</string>
   <string name="morphe_volume_key_navigation_summary">Nei feed, il tasto volume giù passa al post successivo e il tasto volume su a quello precedente. Nella pagina di un post, i tasti saltano tra i commenti di primo livello e modificano il volume durante la riproduzione di audio o video</string>

@@ -193,7 +193,6 @@ Second \"item\" text"</string>
   <string name="morphe_feed_watch_later_button_summary">یک دکمهٔ «تماشای بعدی» روی تصاویر بندانگشتی ویدئوهای فید نمایش داده می‌شود و اگر ویدئو ذخیره شده باشد، یک علامت تیک دارد. ضربه زدن روی آن باعث ذخیره یا حذف ویدئو می‌شود و ضربه طولانی روی آن، گزینهٔ «ذخیره در فهرست پخش» را باز می‌کند</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">بازخورد لمسی</string>
-  <string name="morphe_disable_haptic_feedback_summary">انتخاب کنید کدام تعامل‌ها لرزش دستگاه را فعال کنند</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">غیرفعال‌کردن بازخورد لمسی فصل‌ها</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">غیرفعال‌کردن بازخورد لمسی جست‌وجوی دقیق</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">غیرفعال‌کردن بازخورد لمسی لغو جست‌وجو</string>
@@ -216,12 +215,9 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">قفل صفحه</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">ذخیره فریم</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">کپی لینک در زمان فعلی</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">عملیات ۱</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">عملیات ۲</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">عملیات ۳</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">عملیات ۴</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">عملیات ۵</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">تعداد عملیات‌ها</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">اکشن‌های لانچر</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">سایر اکشن‌ها</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">لانچر بدون وجود اکشن‌ها نمایش داده نمی‌شود</string>
   <string name="morphe_hold_gesture_lock_title">برای قفل کردن سرعت، به پایین بکشید</string>
   <string name="morphe_hold_gesture_lock_summary">بعد از ضربه زدن و نگه داشتن، به پایین بکشید تا سرعت هنگام بلند کردن انگشت حفظ شود. برای باز کردن قفل، روی نشان ضربه بزنید یا دوباره ضربه بزنید و نگه دارید</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">همیشه نشان قفل را نمایش بده</string>
@@ -246,6 +242,44 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">پس از لمس و نگه داشتن، برای پخش کندتر به چپ و برای پخش سریع‌تر به راست بکشید. هرچه بیشتر بکشید، سرعت تا زمانی که انگشت برگردد تغییر می‌کند</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">هنگام تغییر ویدیو، قفل را باز کن</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">با شروع یک ویدیوی دیگر، سرعت قفل شده پایان می‌یابد</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">میان‌برهای صفحه‌کلید</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">کنترل پخش‌کننده با کیبورد سخت‌افزاری</string>
+  <string name="morphe_keyboard_shortcuts_title">میان‌برهای کیبورد</string>
+  <string name="morphe_keyboard_shortcuts_summary">میان‌برهای وب‌سایت را به برنامه اضافه می‌کند. هنگام تایپ کردن، کلیدها نادیده گرفته می‌شوند</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">کلید K برای پخش و توقف</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">نگه داشتن کلید Space برای افزایش سرعت</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">نگه داشتن کلید Space باعث پخش با سرعت دو برابر تا زمان رها کردن کلید می‌شود، به جای اینکه مدام پخش و توقف شود. فشار دادن کوتاه Space همچنان برای پخش و توقف است</string>
+  <string name="morphe_keyboard_shortcut_seek_title">کلیدهای J و L برای عقب‌گرد و جلو-پیچ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">مدت زمان عقب‌گرد و جلو-پیچ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">۵ ثانیه</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">۱۰ ثانیه</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">۱۵ ثانیه</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">۳۰ ثانیه</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">۶۰ ثانیه</string>
+  <string name="morphe_keyboard_shortcut_speed_title">کلید Shift به همراه , و . سرعت را تغییر می‌دهد</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">هر بار فشردن کلید، سرعت پخش را یک چهارم تغییر می‌دهد</string>
+  <string name="morphe_keyboard_shortcut_step_title">کلیدهای , و . برای پیمایش گام‌به‌گام در ویدیو هستند</string>
+  <string name="morphe_keyboard_shortcut_step_summary">پخش را متوقف کرده و حدود یک فریم جابجا می‌شود. جستجو بر اساس زمان است و نه فریم، بنابراین هر گام به جای فریم دقیق بعدی، روی فریم نزدیک به آن قرار می‌گیرد</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">کلیدهای Home و End به ابتدا و انتهای ویدیو می‌پرند</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">اعداد ۰ تا ۹ برای پرش در نقاط مختلف ویدیو هستند</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">به آن دهم از ویدیو می‌پرد، بنابراین ۵ یعنی نیمه راه</string>
+  <string name="morphe_keyboard_shortcut_volume_title">پیکان بالا و پایین صدای ویدیو را تغییر می‌دهد</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">تنها زمانی که یک ویدیو باز است. در سایر قسمت‌ها، پیکان‌ها بین موارد روی صفحه جابجا می‌شوند و این قابلیت آن‌ها را از آن حالت خارج می‌کند</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M صدا را قطع می‌کند</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">صدای رسانه را ساکت می‌کند، زیرا اپلیکیشن هیچ راهی برای قطع صدای پخش‌کننده به تنهایی ارائه نمی‌دهد</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F حالت تمام‌صفحه را تغییر می‌دهد</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">I پخش‌کننده را کوچک می‌کند</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">پخش‌کننده را به گوشه منتقل کرده و دوباره آن را بازمی‌گرداند. در حالت تمام‌صفحه هیچ کاری انجام نمی‌دهد و در آن حالت، بازگشت باعث خروج از تمام‌صفحه می‌شود</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift به همراه N و P ویدیو را تغییر می‌دهد</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">دکمه‌های بعدی و قبلی را در پخش‌کننده فشار می‌دهد، بنابراین در جاهایی که پخش‌کننده این دکمه‌ها را ندارد، اتفاقی نمی‌افتد</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control و F جستجو را باز می‌کنند</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control و R فید را دوباره بارگذاری می‌کنند</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">فید را همان‌طور که با کشیدن به پایین انجام می‌شود، دوباره بارگذاری می‌کند. فقط در جاهایی که فیدی برای کشیدن وجود داشته باشد کار می‌کند</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Control لیست میانبرها را باز می‌کند</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">وقتی کلید Control به تنهایی فشار داده شود، برنامه لیست میانبرهای خود را باز می‌کند. برای متوقف کردن این اتفاق، این گزینه را خاموش کنید. Control همچنان به عنوان بخشی از یک میانبر کار می‌کند</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">کنترل‌های پخش‌کننده را مخفی نگه دارید</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">جلوگیری از نمایش کنترل‌های پخش‌کننده هنگام توقف یا جستجوی سریع با میانبرها، زیرا شما به جای دکمه‌ها از صفحه‌کلید استفاده کرده‌اید</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">تعداد دفعات تکرار</string>
   <string name="morphe_loop_count_screen_summary">انتخاب کنید که یک ویدئو پیش از ویدئوی بعدی چند بار تکرار شود</string>
@@ -431,7 +465,6 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_failed">ترجمهٔ پست ممکن نشد</string>
   <string name="morphe_post_translate_flyout">ترجمه</string>
   <string name="morphe_post_translate_flyout_original">نمایش متن اصلی</string>
-  <string name="morphe_post_translate_language_title">زبان ترجمهٔ پست</string>
   <string name="morphe_post_translate_same_language">پست در حال حاضر به زبان ترجمه است</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">شناسهٔ ویدئو در دسترس نیست. لطفاً ویدئو را دستی دوباره بارگذاری کنید</string>
@@ -709,6 +742,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">میانبر تعویض حساب</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">برای باز کردن تعویض‌کننده حساب، دکمه \"شما\" را فشار دهید و نگه دارید</string>
+  <string name="morphe_hide_account_picture_title">پنهان کردن تصویر حساب</string>
+  <string name="morphe_hide_account_picture_summary">تصویر پروفایل شما در زبانه \"شما\" را با یک آیکون کلی حساب جایگزین می‌کند</string>
+  <string name="morphe_hide_account_picture_as_library_title">نمایش زبانه به عنوان کتابخانه</string>
+  <string name="morphe_hide_account_picture_as_library_summary">تصویر پروفایل شما در زبانه \"شما\" را با یک آیکون کتابخانه ویدیو جایگزین کرده و نام زبانه را کتابخانه می‌گذارد</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">دکمه‌های روی‌هم‌افتاده</string>
   <string name="morphe_overlay_buttons_screen_summary">انتخاب کنید کدام دکمه‌ها روی پخش‌کنندهٔ ویدئو نمایش داده شوند</string>
@@ -732,7 +769,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">پس‌زمینه دکمه‌های کنترل را در پشت دکمه‌های بالای پخش‌کننده نیز نمایش می‌دهد تا در ویدیوهای روشن، خوانایی آن‌ها حفظ شود</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">پس‌زمینه شیشه‌ای کنترل‌های پخش‌کننده</string>
-  <string name="morphe_glass_player_control_buttons_summary">پس‌زمینه دکمه‌های کنترل پخش‌کننده، زمان ویدیو و اقدامات سریع تمام‌صفحه را به صورت شیشه مات نمایش می‌دهد. نیازمند اندروید ۱۲ یا بالاتر است</string>
+  <string name="morphe_glass_player_control_buttons_summary">پس‌زمینه دکمه‌های کنترل پخش‌کننده، زمان ویدیو، اقدامات سریع تمام‌صفحه و دکمه‌های رد کردن SponsorBlock را به صورت شیشه مات رسم می‌کند. نیازمند اندروید ۱۲ یا بالاتر است</string>
   <string name="morphe_glass_player_control_buttons_tint_title">رنگ کنترل‌های شیشه‌ای پخش‌کننده</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">بدون رنگ</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">آبی</string>
@@ -744,7 +781,6 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">سفارشی</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">محیطی (رنگ‌های ویدیو)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">رنگ تینت کنترل‌های شیشه‌ای پلیر</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">رنگ سفارشی شیشه کنترل‌های پلیر</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">شدت تینت کنترل‌های شیشه‌ای پلیر</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">میزان شدت رنگ شیشه کنترل‌های بازیکن</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -974,6 +1010,30 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_copy_transcript_chapters_title">شامل فصل‌ها شود</string>
   <string name="morphe_copy_transcript_chapters_summary">در متن کپی‌شده، عنوان هر فصل پیش از خطوط مربوط به آن قرار می‌گیرد</string>
   <string name="morphe_copy_transcript_chapter_number">فصل %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">جستجوی متن پیاده‌شده</string>
+  <string name="morphe_transcript_search_title">فعال کردن جستجوی متن پیاده‌شده</string>
+  <string name="morphe_transcript_search_ai_hint">کلمات یا عبارت‌های گفته شده در متن پیاده‌شده ویدیو را پیدا کنید و به زمان آن‌ها بروید</string>
+  <string name="morphe_transcript_search_summary">یک دکمه جستجو به پنل متن پیاده‌شده اضافه می‌کند تا کلمات گفته شده را پیدا کرده، موارد مطابقت یافته را در نوار پیشرفت هایلایت کند و بین آن‌ها جابجا شوید</string>
+  <string name="morphe_transcript_search_flyout_title">نمایش در منوی پخش‌کننده</string>
+  <string name="morphe_transcript_search_flyout_summary">یک مورد \"جستجوی متن پیاده‌شده\" به منوی پخش‌کننده ویدیو اضافه می‌کند</string>
+  <string name="morphe_transcript_search_menu_title">جستجوی متن پیاده‌شده</string>
+  <string name="morphe_transcript_search_hint">جستجوی کلمات گفته شده</string>
+  <string name="morphe_transcript_search_line_one">۱ خط</string>
+  <string name="morphe_transcript_search_line_many">%s خط</string>
+  <string name="morphe_transcript_search_no_transcript">هیچ ترنسکریپتی برای این ویدیو موجود نیست</string>
+  <string name="morphe_transcript_search_no_matches">هیچ نتیجه‌ای یافت نشد</string>
+  <string name="morphe_transcript_search_error">ترنسکریپت بارگذاری نشد</string>
+  <string name="morphe_transcript_search_match_one">۱ نتیجه</string>
+  <string name="morphe_transcript_search_match_many">%s نتیجه</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">نمایش فهرست موارد یافت شده</string>
+  <string name="morphe_transcript_search_previous">مورد قبلی</string>
+  <string name="morphe_transcript_search_next">مورد بعدی</string>
+  <string name="morphe_transcript_search_close">بستن جستجوی متن</string>
+  <string name="morphe_transcript_search_precision_word">زمان کلمه</string>
+  <string name="morphe_transcript_search_precision_line">شروع خط</string>
+  <string name="morphe_transcript_search_truncated">نمایش موارد یافت شده از %s دقیقه اول (محدودیت اندازه متن به پایان رسید)</string>
   <string name="morphe_copy_transcript_language_title">زبان</string>
   <string name="morphe_copy_transcript_auto_generated">%s (تولید شده به‌صورت خودکار)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1100,6 +1160,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_dearrow_titles_title">عنوان‌های DeArrow</string>
   <string name="morphe_dearrow_titles_ai_hint">جایگزینی عناوین کلیک‌بیت ویدیوها با عناوین دقیق crowdsourced</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">عناوین کجا جایگزین شوند</string>
   <string name="morphe_dearrow_titles_home_title">برگه خانه</string>
   <string name="morphe_dearrow_titles_icon_title">نمایش آیکون DeArrow</string>
   <string name="morphe_dearrow_titles_icon_summary">آیکون DeArrow را روی عنوان ویدیوهایی که دارای عنوان یا تصویر بندانگشتی جمع‌سپاری شده، یا تصویر بندانگشتی ثبت‌شده از ویدیو هستند، نمایش می‌دهد. برای مشاهده عنوان و تصویر بندانگشتی اصلی روی آیکون ضربه بزنید</string>
@@ -1270,10 +1331,12 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
 تنظیمات → پخش (یا پخش خودکار) → ویدئوی بعدی را خودکار پخش کن"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">فعال‌کردن فیلتر منوی پایین کتابخانه / شما</string>
+  <string name="morphe_hide_account_menu_items_title">پنهان کردن آیتم‌های منوی شما</string>
   <string name="morphe_hide_account_menu_badges_title">پنهان کردن نشان‌ها</string>
   <string name="morphe_hide_account_menu_downloads_title">پنهان‌کردن دانلودها</string>
   <string name="morphe_hide_account_menu_filter_strings_title">فیلتر منوی پایین کتابخانه / شما</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">نام‌های منوی پایین کتابخانه / شما را که باید بر اساس آن‌ها فیلتر شود، هرکدام در یک خط وارد کنید</string>
+  <string name="morphe_filter_names_discovered_hint">آیتم‌ها پس از نمایش در اپلیکیشن، در اینجا لیست می‌شوند</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">آیتم‌های منوی پایین کتابخانه / شما برای پنهان کردن</string>
   <string name="morphe_hide_account_menu_liked_videos_title">پنهان کردن \"ویدئوهای پسندیده\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">پنهان کردن فوتر \"سیاست حریم خصوصی\" و \"شرایط خدمات\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">پنهان کردن \"مته بعداً تماشا کنید\"</string>
@@ -1291,7 +1354,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_channel_watermark_title">پنهان‌کردن واترمارک کانال</string>
   <string name="morphe_hide_chapters_button_title">پنهان‌کردن دکمهٔ فصل‌ها</string>
   <string name="morphe_hide_community_posts_title">پنهان‌کردن پست‌های جامعه</string>
-  <string name="morphe_hide_community_posts_screen_summary">انتخاب کنید که پست‌های جامعه در کجا پنهان شوند</string>
   <string name="morphe_hide_compact_banner_title">پنهان‌کردن بنرهای فشرده</string>
   <string name="morphe_hide_compact_banner_summary">بنرهای فشرده و فاصلهٔ بین بعضی مؤلفه‌ها را پنهان می‌کند</string>
   <string name="morphe_hide_crowdfunding_box_title">پنهان‌کردن کادر تأمین مالی جمعی</string>
@@ -1304,7 +1366,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_expandable_card_entry_3">پنهان‌کردن همه</string>
   <string name="morphe_hide_feed_flyout_menu_title">فعال‌کردن فیلتر منوی بازشوی خوراک</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">فیلتر منوی بازشوی خوراک</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">نام‌های منوی بازشویی را که باید بر اساس آن‌ها فیلتر شود، هرکدام در یک خط وارد کنید</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">آیتم‌های منوی Flyout برای پنهان کردن</string>
   <string name="morphe_hide_floating_microphone_button_title">پنهان‌کردن دکمهٔ میکروفون شناور</string>
   <string name="morphe_hide_floating_microphone_button_summary">دکمهٔ میکروفون شناور در گوشهٔ پایین سمت راست صفحهٔ پیشنهادهای جست‌وجو را پنهان می‌کند</string>
   <string name="morphe_hide_get_premium_button_title">پنهان‌کردن دکمهٔ «دریافت Premium»</string>
@@ -1410,7 +1472,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_channel_screen_summary">انتخاب کنید کدام مؤلفه‌ها در صفحهٔ کانال نمایش داده شوند</string>
   <string name="morphe_hide_channel_tab_title">فعال‌کردن فیلتر برگهٔ کانال</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">فیلتر برگهٔ کانال</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">نام‌های برگهٔ کانال را که باید بر اساس آن‌ها فیلتر شود، هرکدام در خطی جدا وارد کنید</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">برگه‌های کانالی که باید پنهان شوند</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">پنهان‌کردن دکمهٔ جامعه</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1429,7 +1491,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_comments_carousel_summary">"• یک کلمه کلیدی یا نام کامل را وارد کنید (مثلاً Ask، Community، Hype، Listen)
 • پنهان کردن همه موارد، کل بخش نظرات را پنهان می‌کند"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">فیلتر گردونهٔ دیدگاه‌ها</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">نام‌های گردونهٔ دیدگاه‌ها را که باید بر اساس آن‌ها فیلتر شود، هرکدام در خطی جدا وارد کنید</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">آیتم‌های گردونهٔ دیدگاه‌ها که باید پنهان شوند</string>
   <string name="morphe_hide_comments_channel_guidelines_title">پنهان‌کردن دستورالعمل‌های کانال</string>
   <string name="morphe_hide_comments_contexts_title">پنهان‌کردن پیام‌های زمینه</string>
   <string name="morphe_hide_comments_create_a_short_button_title">پنهان‌کردن دکمهٔ «ساخت Short»</string>
@@ -1505,7 +1567,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_transcript_section_title">پنهان‌کردن بخش متن پیاده‌شده</string>
   <string name="morphe_hide_video_details_section_title">پنهان‌کردن بخش «جزئیات ویدئو»</string>
   <string name="morphe_hide_filter_bar_screen_title">نوار فیلتر</string>
-  <string name="morphe_hide_filter_bar_screen_summary">انتخاب کنید نوار فیلتر پیمایشی کجا پنهان شود</string>
   <string name="morphe_hide_filter_bar_in_comments_title">پنهان‌کردن در دیدگاه‌ها</string>
   <string name="morphe_hide_filter_bar_in_feed_title">پنهان‌کردن در خوراک‌ها</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">ردیف چیپ‌های موضوعی در بالای صفحه اصلی، مانند همه، موسیقی و گیمینگ</string>
@@ -1742,14 +1803,13 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_live_chat_translate_bold_title">ضخیم کردن متن ترجمه‌شده</string>
   <string name="morphe_live_chat_translate_bold_summary">متن ترجمه‌شده را به صورت ضخیم نمایش می‌دهد</string>
   <string name="morphe_live_chat_translate_color_title">رنگ متن ترجمه‌شده</string>
-  <string name="morphe_live_chat_translate_color_summary">کد رنگ هگزادسیمال متن ترجمه‌شده را تنظیم کنید</string>
   <string name="morphe_live_chat_translate_copied">پیام در کلیپ‌بورد کپی شد</string>
   <string name="morphe_live_chat_translate_copy_button_title">نمایش دکمهٔ کپی پیام</string>
   <string name="morphe_live_chat_translate_copy_button_summary">یک دکمهٔ کپی کوچک به هر پیام چت اضافه می‌کند</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">کلید API DeepL</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">کلید API DeepL شما. در صورتی که DeepL با خطا مواجه شود، مثلاً زمانی که سقف ماهانه کلید تمام شود، از ترجمه گوگل استفاده می‌شود</string>
   <string name="morphe_live_chat_translate_exclude_title">زبان‌های مستثنی‌شده</string>
-  <string name="morphe_live_chat_translate_exclude_summary">کدهای زبان با جداکنندهٔ ویرگول، مانند id,en. پیام‌هایی با این زبان‌ها ترجمه نمی‌شوند</string>
+  <string name="morphe_live_chat_translate_exclude_summary">پیام‌های این زبان‌ها ترجمه نمی‌شوند</string>
   <string name="morphe_live_chat_translate_max_length_title">حداکثر طول پیام</string>
   <string name="morphe_live_chat_translate_max_length_summary">پیام‌های طولانی‌تر بدون ترجمه نمایش داده می‌شوند</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1757,8 +1817,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_live_chat_translate_style_title">سبک ترجمه</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">اصلی (ترجمه‌شده)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(ترجمه‌شده) اصلی</string>
-  <string name="morphe_live_chat_translate_use_color_title">رنگ سفارشی متن ترجمه‌شده</string>
-  <string name="morphe_live_chat_translate_use_color_summary">یک رنگ سفارشی به متن ترجمه‌شده اعمال می‌کند</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">مشابه پیام</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">بازکردن کانال از آواتار زنده</string>
   <string name="morphe_open_channel_of_live_avatar_summary">هنگام ضربه‌زدن روی آواتار کانال، از بازشدن پخش زنده جلوگیری می‌کند</string>
@@ -1806,8 +1865,10 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_miniplayer_width_dip_summary">اندازهٔ آغازین روی صفحه را بر حسب پیکسل تنظیم کنید</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">اندازهٔ پیکسل باید بین %1$s و %2$s باشد</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">نام بستهٔ برنامهٔ موسیقی</string>
-  <string name="morphe_custom_music_package_name_summary">نام بستهٔ برنامهٔ موسیقی نصب‌شدهٔ شما</string>
+  <string name="morphe_custom_music_package_name_title">اپلیکیشن موسیقی</string>
+  <string name="morphe_custom_music_package_name_entry_default">موسیقی Morphe</string>
+  <string name="morphe_custom_music_package_name_search">جستجوی برنامه‌ها</string>
+  <string name="morphe_custom_music_package_name_no_matches">هیچ برنامه مطابقی یافت نشد</string>
   <string name="morphe_override_youtube_music_buttons_title">جایگزین‌کردن دکمه‌های YouTube Music</string>
   <string name="morphe_override_youtube_music_buttons_summary">به‌جای برنامهٔ اصلی YouTube Music، برنامهٔ موسیقی دلخواه شما را باز می‌کند</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
@@ -1882,7 +1943,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">غیرفعال‌کردن حرکت کشیدن به پایین در حالت افقی</string>
   <string name="morphe_disable_fullscreen_gestures_title">حرکات حالت تمام‌صفحه</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">حرکات پخش‌کننده در حالت تمام‌صفحه</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">غیرفعال‌کردن حرکت کشیدن به بالا در حالت عمودی</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">سوییپ به بالا در حالت تمام‌صفحه، فهرستی از ویدیوهای دیگر را باز می‌کند</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">غیرفعال‌کردن حرکت کشیدن به پایین در حالت عمودی</string>
@@ -1937,6 +1997,13 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">پخش خودکار معکوس فهرست پخش</string>
   <string name="morphe_reverse_playlist_autoplay_summary">فهرست‌های پخش از آخرین ویدیو به اولین پخش می‌شوند. میکس‌ها معکوس نمی‌شوند</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">بازیابی فید خانه</string>
+  <string name="morphe_restore_home_feed_summary">پس از به‌روزرسانی صفحهٔ خانه، یک دکمهٔ لغو در نوار ابزار، فیدی را که جایگزین شده است تا جایی که اسکرول شده بود، باز می‌گرداند</string>
+  <string name="morphe_restore_home_feed_redo_title">نمایش دکمهٔ اجرای مجدد</string>
+  <string name="morphe_restore_home_feed_redo_summary">دکمه را پس از یک لغو نگه می‌دارد تا فیدی که از آن آمده بودید بتواند بازگردد. برای اینکه دکمه کاری جز لغو انجام ندهد، این گزینه را خاموش کنید</string>
+  <string name="morphe_restore_home_feed_undo_description">لغو بازسازی فید صفحه اصلی</string>
+  <string name="morphe_restore_home_feed_redo_description">تکرار بازسازی فید صفحه اصلی</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">موقعیت لایک در پیش‌نمایش فید</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">کنار تعداد بازدید</string>
@@ -2059,7 +2126,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_theme_color_light_entry_13">نارنجی روشن</string>
   <string name="morphe_theme_color_light_entry_14">قرمز روشن</string>
   <string name="morphe_theme_color_light_custom_title">پس‌زمینهٔ روشن سفارشی</string>
-  <string name="morphe_theme_color_light_custom_summary">رنگ پس‌زمینهٔ طرح روشن را تنظیم کنید</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">دورزدن محدودیت‌های منطقه‌ای تصویر</string>
   <string name="morphe_bypass_image_region_restrictions_summary">درخواست‌های تصاویر بندانگشتی را به سرور جایگزین هدایت می‌کند تا تصاویر گمشده در کشورهای دارای محدودیت را اصلاح کند</string>
@@ -2186,7 +2252,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_ghost_play_auto_shorts_title">Ghost خودکار Shorts</string>
   <string name="morphe_ghost_play_auto_shorts_summary">Shorts را به‌طور خودکار در حالت Ghost تماشا می‌کند تا بر فید خانه شما تأثیر نگذارند</string>
   <string name="morphe_ghost_play_cat_advanced_title">حریم خصوصی پیشرفته</string>
-  <string name="morphe_ghost_play_cat_buttons_title">دکمه‌ها</string>
   <string name="morphe_ghost_play_cat_history_title">تاریخچه محلی</string>
   <string name="morphe_ghost_play_cat_rules_title">قوانین Ghost خودکار</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" به کانال‌های auto-ghost اضافه شد</string>
@@ -2308,12 +2373,31 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_player_background_category_title">پخش در پس‌زمینه</string>
   <string name="morphe_player_end_screen_category_title">صفحه پایانی</string>
   <string name="morphe_player_components_category_title">اجزای پخش‌کننده</string>
+  <string name="morphe_player_panels_category_title">پنل‌ها و باکس‌ها</string>
+  <string name="morphe_hold_gesture_lock_category_title">قفل</string>
+  <string name="morphe_hold_gesture_launcher_category_title">لانچر</string>
+  <string name="morphe_miniplayer_dragging_category_title">کشیدن</string>
+  <string name="morphe_general_popups_category_title">پاپ‌آپ‌ها</string>
+  <string name="morphe_hide_description_featured_category_title">ویژه</string>
+  <string name="morphe_hide_description_learning_category_title">آموزشی</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">سربرگ‌ها و پانویس‌ها</string>
+  <string name="morphe_explore_menu_sections_category_title">بخش‌ها</string>
+  <string name="morphe_explore_menu_apps_category_title">بیشتر از YouTube</string>
+  <string name="morphe_comments_section_category_title">بخش دیدگاه‌ها</string>
+  <string name="morphe_shorts_autoplay_category_title">پخش خودکار</string>
+  <string name="morphe_shorts_menu_category_title">منوی Shorts</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">اقدامات پیشنهادی</string>
+  <string name="morphe_shorts_player_video_details_category_title">جزئیات ویدیو</string>
+  <string name="morphe_feed_shelves_category_title">قفسه‌ها و بخش‌ها</string>
+  <string name="morphe_feed_channels_category_title">کانال‌ها</string>
+  <string name="morphe_feed_banners_category_title">بنرها و اعلان‌ها</string>
   <string name="morphe_feed_thumbnails_category_title">بندانگشتی‌ها</string>
   <string name="morphe_feed_video_menu_category_title">منوی ویدیو</string>
   <string name="morphe_feed_posts_category_title">پست‌ها</string>
   <string name="morphe_feed_playlists_category_title">فهرست‌های پخش</string>
   <string name="morphe_shorts_player_screen_title">پخش‌کنندهٔ Shorts</string>
   <string name="morphe_shorts_player_screen_summary">انتخاب کنید کدام مؤلفه‌ها در پخش‌کنندهٔ Shorts نمایش داده شوند</string>
+  <string name="morphe_translation_screen_summary">زبان و سرویس مورد استفاده برای ترجمه چت زنده، نظرات و پست‌ها</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 — بازگردانی رفتار قبلی کپشن‌ها</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - بازیابی ذخیره در فهرست پخش</string>
@@ -2582,7 +2666,10 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_title">برای چرخش بین سرعت‌ها روی دکمه سرعت پخش ضربه بزنید</string>
   <string name="morphe_playback_speed_button_cycle_summary">با ضربه زدن به سرعت بعدی در لیست می‌رود. ضربه زدن و نگه داشتن، منوی سرعت را باز می‌کند</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">سرعت‌های دکمه سرعت پخش</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">سرعت‌هایی که با ضربه زدن بین آن‌ها جابه‌جا می‌شوید، هر کدام در یک خط. پس از آخرین سرعت، ضربه زدن دوباره به اولین سرعت بازمی‌گردد</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">سرعت‌هایی که با هر ضربه تغییر می‌کنند. پس از آخرین سرعت، ضربه بعدی به اولین سرعت بازمی‌گردد</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">سرعت‌های دکمه</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">سایر سرعت‌ها</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">سرعت‌هایی که با هر ضربه تغییر کنند را انتخاب کنید</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">لیست چرخش سرعت نامعتبر است، به حالت پیش‌فرض بازگردانده شد</string>
   <string name="morphe_playback_speed_dialog_button_title">نمایش دکمهٔ سرعت پخش</string>
   <string name="morphe_playback_speed_dialog_button_summary">برای بازنشانی سرعت به مقدار پیش‌فرض، ضربه بزنید و نگه دارید</string>
@@ -2689,6 +2776,7 @@ AVC (H.264)
   <string name="morphe_clear_all">پاک کردن همه</string>
   <string name="morphe_haptic_feedback_title">فعال‌کردن بازخورد لمسی</string>
   <string name="morphe_hide_dislike_button_title">پنهان‌کردن دکمهٔ نپسندیدن</string>
+  <string name="morphe_hide_where_title">کجا مخفی شود</string>
   <string name="morphe_hide_in_channel_page_title">پنهان‌کردن در صفحهٔ کانال</string>
   <string name="morphe_hide_in_search_results_title">پنهان‌کردن در نتایج جست‌وجو</string>
   <string name="morphe_hide_in_watch_history_title">پنهان‌کردن در سابقهٔ تماشا</string>

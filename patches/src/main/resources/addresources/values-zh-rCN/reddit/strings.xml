@@ -608,6 +608,29 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_remove">移除</string>
   <string name="morphe_viewed_posts_clear">全部清除</string>
   <string name="morphe_viewed_posts_clear_confirm">从该列表中移除所有帖子？它们可能会再次出现在您的 feed 中</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">滑动帖子</string>
+  <string name="morphe_swipe_posts_summary">在 Feed 中向左或向右滑动帖子以执行操作。需要开启“禁用首页 Feed 滑动”或关闭“首页 Feed 标签”。您滑动的帖子将被视为已阅读，适用于“隐藏已阅读帖子”</string>
+  <string name="morphe_swipe_posts_right_title">向右滑动</string>
+  <string name="morphe_swipe_posts_right_summary">向右滑动帖子时会发生什么</string>
+  <string name="morphe_swipe_posts_left_title">向左滑动</string>
+  <string name="morphe_swipe_posts_left_summary">向左滑动帖子时会发生什么</string>
+  <string name="morphe_swipe_posts_action_entry_none">无</string>
+  <string name="morphe_swipe_posts_action_entry_save">保存或取消保存</string>
+  <string name="morphe_swipe_posts_action_entry_hide">隐藏</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">标记为已读</string>
+  <string name="morphe_swipe_posts_action_entry_follow">关注帖子</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">减少显示此类帖子</string>
+  <string name="morphe_swipe_posts_action_entry_report">举报</string>
+  <string name="morphe_swipe_posts_action_entry_menu">打开 ⋮ 菜单</string>
+  <string name="morphe_swipe_posts_label_save">保存</string>
+  <string name="morphe_swipe_posts_label_hide">隐藏</string>
+  <string name="morphe_swipe_posts_label_viewed">已读</string>
+  <string name="morphe_swipe_posts_label_follow">关注</string>
+  <string name="morphe_swipe_posts_label_show_fewer">减少显示</string>
+  <string name="morphe_swipe_posts_label_report">举报</string>
+  <string name="morphe_swipe_posts_label_menu">更多</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">请开启“隐藏已读帖子”以使用“标记为已读”</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">音量键导航</string>
   <string name="morphe_volume_key_navigation_summary">在 feed 中，音量减键跳转到下一条帖子，音量加键跳转到上一条。在帖子页面中，这些按键可在顶级评论之间跳转，并在音频或视频播放时调节音量</string>

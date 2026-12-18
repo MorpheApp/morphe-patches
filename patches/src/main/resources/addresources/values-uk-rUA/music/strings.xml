@@ -465,6 +465,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Приховати індикатор вибраної кнопки</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Приховує закруглене підсвічування за вибраною кнопкою скляної панелі навігації</string>
   <string name="morphe_music_miniplayer_screen_summary">Змініть стиль, кнопки та жести міні плеєра</string>
+  <string name="morphe_music_animated_artwork_sources_category_title">Джерела</string>
+  <string name="morphe_music_animated_artwork_fullscreen_category_title">Повноекранний режим</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">Пам\'ять пристрою</string>
+  <string name="morphe_music_hide_flyout_menu_library_category_title">Бібліотека та плейлисти</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_category_title">Перейти до</string>
   <string name="morphe_music_miniplayer_glass_title">Увімкнути ефект скла</string>
   <string name="morphe_music_miniplayer_glass_summary">Показує плаваючий міні плеєр як закруглену напівпрозору скляну картку</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Об\'єднати з панеллю навігації</string>
@@ -543,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lastfm_token_status_no_session">Не вдалося отримати сесію від Last.fm</string>
   <string name="morphe_music_lastfm_token_status_failed">Вхід не вдався: %s</string>
   <string name="morphe_music_lastfm_token_toast_saved">Облікові дані Last.fm збережено!</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_timing_title">Коли скробблити</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">Очищення метаданих</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">Очистити метадані</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">Автоматично прибирати типове сміття (наприклад, \"Official Video\", \"Remaster\", \"Live\") з назв треків, виконавців та альбомів перед scrobbling</string>
@@ -643,8 +650,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">Показує кнопки дій плеєра, такі як \"Подобається\" та \"Поділитися\", у скляному стилі, щоб вони залишалися читабельними на фоні анімованих обкладинок</string>
   <string name="morphe_music_fullscreen_animated_player_title">Повноекранний плеєр</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Показує всі анімовані обкладинки як фон плеєра та приховує елементи керування через 5 секунд або після натискання обкладинки</string>
-  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Виключити обкладинки Apple Music із полноэкранного плеєра</string>
-  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Відображає квадратну обкладинку Apple Music поверх обкладинки плеєра або в стилі плеєра Apple Music замість використання її як фону плеєра, де більша частина зображення обрізається</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Виключити обкладинки Apple Music із повноекранного плеєра</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Показує квадратну обкладинку Apple Music поверх обкладинки плеєра або в стилі плеєра Apple Music замість використання її як фону плеєра, де більша частина зображення обрізається</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Приховати рядок стану в повноекранному плеєрі</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Приховує рядок стану, поки елементи керування плеєром приховані</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Показує зациклене відео Canvas як фон плеєра. Використовує ваш токен Spotify, так само як і тексти пісень Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Обкладинка Apple Music&lt;/b&gt;&lt;br&gt;Показує анімовану обкладинку альбому поверх обкладинки плеєра.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відеокадри Яндекс Музики&lt;/b&gt;&lt;br&gt;Показує зациклений відеокадр як фон плеєра. Обліковий запис не потрібен, але Яндекс Музика доступна не в усіх країнах.&lt;br&gt;&lt;br&gt;&lt;b&gt;Пріоритетна обкладинка&lt;/b&gt;&lt;br&gt;Якщо увімкнено кілька варіантів, пріоритетна обкладинка використовується, коли вона є у пісні. Анімована обкладинка не показується, поки плеєр показує відео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Повноекранний плеєр&lt;/b&gt;&lt;br&gt;Показує анімовану обкладинку з усіх джерел як фон плеєра. Елементи керування плеєром приховуються через 5 секунд або після натискання обкладинки, а панель показує пісню, текст у реальному часі та прогрес. Натисніть, щоб знову показати елементи керування, або натисніть текст пісні, щоб відкрити його.&lt;br&gt;&lt;br&gt;&lt;b&gt;Скляні кнопки дій&lt;/b&gt;&lt;br&gt;Малює кнопки дій плеєра, такі як \"подобається\" та \"поділитися\", у вигляді скляних капсул. Працює з анімованою обкладинкою або без неї.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відмова від відповідальності&lt;/b&gt;&lt;br&gt;Spotify Canvas використовує неофіційний API Spotify з вашим обліковим записом Spotify. Використовуйте його з обережністю</string>

@@ -608,6 +608,29 @@ Detta kan inte stängas av i appen. Endast rensning av appdata ångrar detta."</
   <string name="morphe_viewed_posts_remove">Ta bort</string>
   <string name="morphe_viewed_posts_clear">Rensa alla</string>
   <string name="morphe_viewed_posts_clear_confirm">Ta bort alla inlägg från den här listan? De kan visas i dina flöden igen</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Svep inlägg</string>
+  <string name="morphe_swipe_posts_summary">Svep ett inlägg i flödet åt vänster eller höger för att utföra en åtgärd. Kräver att \"Inaktivera svepning i hemflödet\" är på eller \"Flikar i hemflödet\" är av. Inlägg som du sveper räknas som visade för \"Dölj visade inlägg\"</string>
+  <string name="morphe_swipe_posts_right_title">Svep åt höger</string>
+  <string name="morphe_swipe_posts_right_summary">Vad som händer när du sveper ett inlägg åt höger</string>
+  <string name="morphe_swipe_posts_left_title">Svep åt vänster</string>
+  <string name="morphe_swipe_posts_left_summary">Vad händer när du sveper ett inlägg åt vänster</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ingenting</string>
+  <string name="morphe_swipe_posts_action_entry_save">Spara eller ta bort från sparade</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Dölj</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Markera som sedd</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Följ inlägg</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Visa färre inlägg som detta</string>
+  <string name="morphe_swipe_posts_action_entry_report">Rapportera</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Öppna ⋮-menyn</string>
+  <string name="morphe_swipe_posts_label_save">Spara</string>
+  <string name="morphe_swipe_posts_label_hide">Dölj</string>
+  <string name="morphe_swipe_posts_label_viewed">Sedd</string>
+  <string name="morphe_swipe_posts_label_follow">Följ</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Visa färre</string>
+  <string name="morphe_swipe_posts_label_report">Rapportera</string>
+  <string name="morphe_swipe_posts_label_menu">Mer</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Aktivera Dölj visade inlägg för att använda Markera som visad</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigering med volymknappar</string>
   <string name="morphe_volume_key_navigation_summary">I flöden går volym ner till nästa inlägg och volym upp till det föregående. På ett inläggs sida hoppar knapparna mellan kommentarer på översta nivån och ändrar volymen medan ljud eller video spelas upp</string>

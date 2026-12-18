@@ -193,7 +193,6 @@ Second \"item\" text"</string>
   <string name="morphe_feed_watch_later_button_summary">ປຸ່ມ \"ເບິ່ງພາຍຫຼັງ\" ຈະຖືກສະແດງຢູ່ໃນຮູບຕົວຢ່າງຂອງວິດີໂອໃນ feed, ພ້ອມດ້ວຍເຄື່ອງໝາຍຖືກຖ້າວິດີໂອຖືກບັນທຶກໄວ້. ການແຕະປຸ່ມນີ້ຈະເປັນການບັນທຶກ ຫຼື ລຶບວິດີໂອ, ແລະ ການແຕະຄ້າງໄວ້ຈະເປີດ \"ບັນທຶກໄວ້ໃນລາຍການຫຼິ້ນ\"</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">ການຕອບສະໜອງແບບສຳຜັດ</string>
-  <string name="morphe_disable_haptic_feedback_summary">ເລືອກການໂຕ້ຕອບທີ່ຈະເຮັດໃຫ້ອຸປະກອນສັ່ນ</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">ປິດການຕອບສະໜອງແບບສຳຜັດຂອງບົດ</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">ປິດການຕອບສະໜອງແບບສຳຜັດຂອງການຄົ້ນຫາແບບລະອຽດ</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">ປິດການຕອບສະໜອງແບບສຳຜັດຂອງການຍົກເລີກການຄົ້ນຫາ</string>
@@ -216,12 +215,9 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">ລັອກໜ້າຈໍ</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">ບັນທຶກເຟຣມ</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">ຄັດລອກລິງ𝕜໌ໃນເວລາປັດຈຸບັນ</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">ການດຳເນີນການ 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">ການດຳເນີນການ 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">ການດຳເນີນການ 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">ການດຳເນີນການ 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">ການດຳເນີນການ 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">ຈຳນວນການດຳເນີນການ</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">ການດຳເນີນການຂອງຕົວເປີດ</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">ການດຳເນີນການອື່ນໆ</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">ຕົວເປີດຈະບໍ່ສະແດງຫາກບໍ່ມີການດຳເນີນການ</string>
   <string name="morphe_hold_gesture_lock_title">ລາກລົງເພື່ອລັອກຄວາມໄວ</string>
   <string name="morphe_hold_gesture_lock_summary">ຫຼັງຈາກແຕະຄ້າງໄວ້, ໃຫ້ລາກລົງເພື່ອຮັກສາຄວາມໄວເມື່ອຍົກນິ້ວມືອອກ. ແຕະທີ່ປ້າຍ ຫຼື ແຕະຄ້າງໄວ້ອີກຄັ້ງເພື່ອປົດລັອກ</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">ສະແດງປ້າຍລັອກສະເໝີ</string>
@@ -246,6 +242,44 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">ຫຼັງຈາກແຕະຄ້າງໄວ້, ໃຫ້ລາກໄປທາງຊ້າຍເພື່ອຫຼິ້ນຊ້າລົງ ແລະ ໄປທາງຂວາເພື່ອຫຼິ້ນໄວຂຶ້ນ. ຍິ່ງລາກອອກໄປໄກ, ຄວາມໄວຈະປ່ຽນແປງໄປເລື້ອຍໆ ຈົນກວ່າຈະນຳນິ້ວມືກັບຄືນມາ</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">ປົດລັອກເມື່ອວິດີໂອປ່ຽນ</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">ຄວາມໄວທີ່ຖືກລັອກຈະສິ້ນສຸດລົງເມື່ອວິດີໂອອື່ນເລີ່ມຫຼິ້ນ</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">ປຸ່ມລັດຄີບອດ</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">ຄວບຄຸມເຄື່ອງຫຼິ້ນຜ່ານຄີບອດຮາດແວ</string>
+  <string name="morphe_keyboard_shortcuts_title">ປຸ່ມລັດຄີບອດ</string>
+  <string name="morphe_keyboard_shortcuts_summary">ເພີ່ມປຸ່ມລັດທີ່ເວັບໄຊມີເຂົ້າໃນແອັບ. ປຸ່ມຕ່າງໆຈະຖືກລະເວັ້ນໃນຂະນະທີ່ທ່ານກຳລັງພິມ</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K ຫຼິ້ນ ແລະ ຢຸດຊົ່ວຄາວ</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">ກົດ space ຄ້າງໄວ້ເພື່ອເພີ່ມຄວາມໄວ</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">ການກົດປຸ່ມ space ຄ້າງໄວ້ ຈະຫຼິ້ນດ້ວຍຄວາມໄວສອງເທົ່າ ຈົນກວ່າທ່ານຈະປ່ອຍ, ແທນທີ່ຈະຫຼິ້ນ ແລະ ຢຸດຊ້ຳໄປຊ້ຳມາ. ການກົດປຸ່ມ space ຍັງຄົງໃຊ້ເພື່ອຫຼິ້ນ ແລະ ຢຸດໄດ້ຕາມປົກກະຕິ</string>
+  <string name="morphe_keyboard_shortcut_seek_title">ປຸ່ມ J ແລະ L ໃຊ້ເພື່ອຍ້ອນກັບ ແລະ ກ້າວໄປຂ້າງໜ້າ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">ຄວາມຍາວຂອງການຍ້ອນກັບ &amp; ກ້າວໄປຂ້າງໜ້າ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 ວິນາທີ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 ວິນາທີ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 ວິນາທີ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 ວິນາທີ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 ວິນາທີ</string>
+  <string name="morphe_keyboard_shortcut_speed_title">ກົດ Shift ພ້ອມກັບ , ແລະ . ເພື່ອປ່ຽນຄວາມໄວ</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">ການກົດແຕ່ລະຄັ້ງຈະປ່ຽນຄວາມໄວໃນການຫຼິ້ນໄປໜຶ່ງສ່ວນສີ່</string>
+  <string name="morphe_keyboard_shortcut_step_title">, ແລະ . ເຄື່ອນທີ່ຂ້າມວິດີໂອເທື່ອລະບາດ</string>
+  <string name="morphe_keyboard_shortcut_step_summary">ຢຸດຊົ່ວຄາວ ແລະ ເຄື່ອນທີ່ປະມານໜຶ່ງເຟຣມ. ການຊອກຫາແມ່ນອີງຕາມເວລາຫຼາຍກວ່າເຟຣມ, ດັ່ງນັ້ນການກ້າວຂ້າມຈະໄປຕົກຢູ່ເຟຣມທີ່ໃກ້ຄຽງ ແທນທີ່ຈະເປັນເຟຣມຖັດໄປຢ່າງຊັດເຈນ</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home ແລະ End ໂດດໄປທີ່ຈຸດເລີ່ມຕົ້ນ ແລະ ຈຸດສິ້ນສຸດ</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">0 ຫາ 9 ໂດດຂ້າມຜ່ານວິດີໂອ</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">ໂດດໄປທີ່ສ່ວນໜຶ່ງໃນສິບຂອງວິດີໂອ, ດັ່ງນັ້ນ 5 ແມ່ນເຄິ່ງທາງ</string>
+  <string name="morphe_keyboard_shortcut_volume_title">ລູກສອນຂຶ້ນ ແລະ ລົງ ປ່ຽນລະດັບສຽງ</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">ສະເພາະໃນຂະນະທີ່ເປີດວິດີໂອເທົ່ານັ້ນ. ລູກສອນຈະເຄື່ອນທີ່ລະຫວ່າງສິ່ງຕ່າງໆໃນໜ້າຈໍໃນບ່ອນອື່ນ, ແລະ ສິ່ງນີ້ຈະເຮັດໃຫ້ພວກມັນອອກຈາກຈຸດນັ້ນ</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M ປິດສຽງ</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">ປິດສຽງຂອງມີເດຍ, ເນື່ອງຈາກວ່າແອັບບໍ່ມີວິທີປິດສຽງຂອງເຄື່ອງຫຼິ້ນດ້ວຍຕົວມັນເອງ</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F ເພື່ອປ່ຽນໂໝດເຕັມຈໍ</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">I ເພື່ອຫຍໍ້ເຄື່ອງຫຼິ້ນ</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">ຍ້າຍເຄື່ອງຫຼິ້ນໄປໄວ້ທີ່ມຸມ ແລະ ນຳມັນກັບມາອີກຄັ້ງ. ຈະບໍ່ມີຜົນຫຍັງໃນໂໝດເຕັມຈໍ, ເຊິ່ງການກັບຄືນຈະເປັນການອອກຈາກໂໝດເຕັມຈໍແທນ</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift ຮ່ວມກັບ N ແລະ P ເພື່ອປ່ຽນວິດີໂອ</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">ກົດປຸ່ມຖັດໄປ ແລະ ກ່ອນໜ້ານີ້ໃນເຄື່ອງຫຼິ້ນ, ດັ່ງນັ້ນຈະບໍ່ມີຫຍັງເກີດຂຶ້ນໃນບ່ອນທີ່ເຄື່ອງຫຼິ້ນບໍ່ມີປຸ່ມເຫຼົ່ານີ້</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control ແລະ F ເພື່ອເປີດການຄົ້ນຫາ</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control ແລະ R ເພື່ອໂຫຼດ feed ຄືນໃໝ່</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">ໂຫຼດຟີດຄືນໃໝ່ໃນແບບດຽວກັບການດຶງລົງ. ໃຊ້ໄດ້ສະເພາະບ່ອນທີ່ມີຟີດໃຫ້ດຶງເທົ່ານັ້ນ</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">ປຸ່ມ Control ເປີດລາຍການທາງລັດ</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">ແອັບຈະເປີດລາຍການທາງລັດຂອງມັນເອງເມື່ອມີການກົດປຸ່ມ control ພຽງປຸ່ມດຽວ. ປິດສິ່ງນີ້ເພື່ອຢຸດການເຮັດວຽກດັ່ງກ່າວ. ປຸ່ມ Control ຍັງຄົງໃຊ້ງານໄດ້ໃນຖານະເປັນສ່ວນໜຶ່ງຂອງທາງລັດ</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">ຊ່ອນປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນໄວ້</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">ຢຸດການສະແດງປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນເມື່ອທາງລັດເຮັດການຢຸດຊົ່ວຄາວ ຫຼື ຊອກຫາ, ເນື່ອງຈາກທ່ານໃຊ້ແປ້ນພິມແທນທີ່ຈະໃຊ້ປຸ່ມກົດ</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">ຈຳນວນຮອບການວົນຊ້ຳ</string>
   <string name="morphe_loop_count_screen_summary">ເລືອກຈຳນວນຄັ້ງທີ່ວິດີໂອຈະວົນຊ້ຳກ່ອນຈະໄປຫາວິດີໂອຖັດໄປ</string>
@@ -430,7 +464,6 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_failed">ບໍ່ສາມາດແປໂພສໄດ້</string>
   <string name="morphe_post_translate_flyout">ແປ</string>
   <string name="morphe_post_translate_flyout_original">ສະແດງຕົ້ນສະບັບ</string>
-  <string name="morphe_post_translate_language_title">ພາສານຳໃຊ້ໃນການແປໂພສ</string>
   <string name="morphe_post_translate_same_language">ໂພສນີ້ຢູ່ໃນພາສາທີ່ຕ້ອງການແປຢູ່ແລ້ວ</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">ບໍ່ພົບ ID ຂອງວິດີໂອ. ກະລຸນາໂຫຼດວິດີໂອຄືນໃໝ່ດ້ວຍຕົນເອງ</string>
@@ -708,6 +741,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">ທາງລັດໃນການປ່ຽນບັນຊີ</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">ກົດປຸ່ມ \'ທ່ານ\' ຄ້າງໄວ້ເພື່ອເປີດຕົວປ່ຽນບັນຊີ</string>
+  <string name="morphe_hide_account_picture_title">ເຊື່ອງຮູບໂປຣໄຟລ໌ບັນຊີ</string>
+  <string name="morphe_hide_account_picture_summary">ປ່ຽນຮູບໂປຣໄຟລ໌ຂອງທ່ານໃນແທັບ \'ທ່ານ\' ໃຫ້ເປັນໄອຄອນບັນຊີທົ່ວໄປ</string>
+  <string name="morphe_hide_account_picture_as_library_title">ສະແດງແທັບເປັນ ຄັງວິດີໂອ</string>
+  <string name="morphe_hide_account_picture_as_library_summary">ປ່ຽນຮູບໂປຣໄຟລ໌ຂອງທ່ານໃນແທັບ \'ທ່ານ\' ໃຫ້ເປັນໄອຄອນຄັງວິດີໂອ, ແລະ ເອີ້ນແທັບນີ້ວ່າ ຄັງວິດີໂອ</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">ປຸ່ມຊ້ອນທັບ</string>
   <string name="morphe_overlay_buttons_screen_summary">ເລືອກປຸ່ມທີ່ຈະໃຫ້ປາກົດເທິງເຄື່ອງຫຼິ້ນວິດີໂອ</string>
@@ -731,7 +768,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">ສະແດງພື້ນຫຼັງຂອງປຸ່ມຄວບຄຸມທີ່ຢູ່ທາງຫຼັງປຸ່ມດ້ານເທິງຂອງເຄື່ອງຫຼິ້ນນຳ ເພື່ອໃຫ້ສາມາດອ່ານໄດ້ຊັດເຈນໃນເວລາທີ່ວິດີໂອມີແສງສະຫວ່າງ</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">ພື້ນຫຼັງຂອງຕົວຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
-  <string name="morphe_glass_player_control_buttons_summary">ສະແດງພື້ນຫຼັງຂອງປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນ, ເວລາຂອງວິດີໂອ ແລະ ການດຳເນີນການດ່ວນແບບເຕັມຈໍ ເປັນແບບແກ້ວຝ້າ. ຕ້ອງໃຊ້ Android 12 ຫຼື ໃໝ່ກວ່າ</string>
+  <string name="morphe_glass_player_control_buttons_summary">ແຕ້ມພື້ນຫຼັງຂອງປຸ່ມຄວບຄຸມຜູ້ຫຼິ້ນ, ເວລາຂອງວິດີໂອ, ການດຳເນີນການດ່ວນແບບເຕັມຈໍ ແລະ ປຸ່ມຂ້າມຂອງ SponsorBlock ໃຫ້ເປັນແບບແກ້ວຝ້າ. ຮຽກຮ້ອງ Android 12 ຫຼື ຫຼັງຈາກນັ້ນ</string>
   <string name="morphe_glass_player_control_buttons_tint_title">ສີພື້ນຂອງຕົວຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">ບໍ່ມີສີພື້ນ</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">ສີນ້ຳເງິນ</string>
@@ -743,7 +780,6 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">ກຳນົດເອງ</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambient (ສີຂອງວິດີໂອ)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">ສີຂອງປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">ສີທີ່ກຳນົດເອງຂອງແກ້ວຂອງປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນ</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">ຄວາມເຂັ້ມຂອງສີປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">ຄວາມເຂັ້ມຂອງສີຂອງແກ້ວຂອງປຸ່ມຄວບຄຸມຜູ້ຫຼິ້ນ</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -973,6 +1009,30 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_chapters_title">ລວມເອົາບົດ</string>
   <string name="morphe_copy_transcript_chapters_summary">ບົດບັນທຶກທີ່ຄັດລອກມາຈະມີຫົວຂໍ້ຂອງແຕ່ລະບົດຢູ່ກ່ອນແຖວຂອງມັນ</string>
   <string name="morphe_copy_transcript_chapter_number">ບົດທີ %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">ຄົ້ນຫາບົດບັນທຶກ</string>
+  <string name="morphe_transcript_search_title">ເປີດໃຊ້ການຄົ້ນຫາບົດບັນທຶກ</string>
+  <string name="morphe_transcript_search_ai_hint">ຊອກຫາຄຳເວົ້າ ຫຼື ວະລີໃນບົດບັນທຶກຂອງວິດີໂອ ແລະ ໂດດໄປຫາເວລາທີ່ກຳນົດ</string>
+  <string name="morphe_transcript_search_summary">ເພີ່ມປຸ່ມຄົ້ນຫາໃນແຜງບົດບັນທຶກ ເພື່ອຊອກຫາຄຳເວົ້າ, ເນັ້ນຈຸດທີ່ກົງກັນໃນແຖບເລື່ອນເວລາ, ແລະ ໂດດລະຫວ່າງຈຸດທີ່ກົງກັນ</string>
+  <string name="morphe_transcript_search_flyout_title">ສະແດງໃນເມນູເຄື່ອງຫຼິ້ນ</string>
+  <string name="morphe_transcript_search_flyout_summary">ເພີ່ມລາຍການ ຄົ້ນຫາບົດບັນທຶກ ໄປยังເມນູເຄື່ອງຫຼິ້ນວິດີໂອ</string>
+  <string name="morphe_transcript_search_menu_title">ຄົ້ນຫາບົດບັນທຶກ</string>
+  <string name="morphe_transcript_search_hint">ຄົ້ນຫາຄຳເວົ້າ</string>
+  <string name="morphe_transcript_search_line_one">1 ແຖວ</string>
+  <string name="morphe_transcript_search_line_many">%s ແຖວ</string>
+  <string name="morphe_transcript_search_no_transcript">ບໍ່ມີບົດບັນທຶກສຳລັບວິດີໂອນີ້</string>
+  <string name="morphe_transcript_search_no_matches">ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ</string>
+  <string name="morphe_transcript_search_error">ບໍ່ສາມາດໂຫຼດບົດບັນທຶກໄດ້</string>
+  <string name="morphe_transcript_search_match_one">ພົບ 1 ລາຍການ</string>
+  <string name="morphe_transcript_search_match_many">ພົບ %s ລາຍການ</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">ສະແດງລາຍຊື່ທີ່ກົງກັນ</string>
+  <string name="morphe_transcript_search_previous">ລາຍການກ່ອນໜ້ານີ້</string>
+  <string name="morphe_transcript_search_next">ລາຍການຖັດໄປ</string>
+  <string name="morphe_transcript_search_close">ປິດການຄົ້ນຫາບົດບັນທຶກ</string>
+  <string name="morphe_transcript_search_precision_word">ເວລາຂອງຄຳສັບ</string>
+  <string name="morphe_transcript_search_precision_line">ເລີ່ມຕົ້ນແຖວ</string>
+  <string name="morphe_transcript_search_truncated">ສະແດງຜົນການຄົ້ນຫາຈາກ %s ນາທີທຳອິດ (ຂີດຈຳກັດຂະໜາດບົດບັນທຶກເຕັມແລ້ວ)</string>
   <string name="morphe_copy_transcript_language_title">ພາສາ</string>
   <string name="morphe_copy_transcript_auto_generated">%s (ສ້າງຂຶ້ນໂດຍອັດຕະໂນມັດ)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1099,6 +1159,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_title">ຫົວຂໍ້ DeArrow</string>
   <string name="morphe_dearrow_titles_ai_hint">ປ່ຽນຫົວຂໍ້ວິດີໂອທີ່ດຶງດູດຄວາມສົນໃຈເກີນຈິງ ດ້ວຍຫົວຂໍ້ທີ່ຖືກຕ້ອງຈາກການລວບລວມຂອງຝູງຊົນ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">ຈະປ່ຽນຫົວຂໍ້ຢູ່ໃສ</string>
   <string name="morphe_dearrow_titles_home_title">ແທັບໜ້າຫຼັກ</string>
   <string name="morphe_dearrow_titles_icon_title">ສະແດງໄອຄອນ DeArrow</string>
   <string name="morphe_dearrow_titles_icon_summary">ສະແດງໄອຄອນ DeArrow ຢູ່ຫົວຂໍ້ຂອງວິດີໂອທີ່ມີຫົວຂໍ້ ຫຼື ຮູບຕົວຢ່າງທີ່ໄດ້ມາຈາກຊຸມຊົນ, ຫຼື ຮູບຕົວຢ່າງທີ່ຈັບພາບນິ່ງ. ແຕະທີ່ໄອຄອນເພື່ອສະແດງຫົວຂໍ້ ແລະ ຮູບຕົວຢ່າງດັ້ງເດີມ</string>
@@ -1270,10 +1331,12 @@ Second \"item\" text"</string>
 ການຕັ້ງຄ່າ → ການຫຼິ້ນ (ຫຼື ການຫຼິ້ນອັດຕະໂນມັດ) → ຫຼິ້ນວິດີໂອຕໍ່ໄປອັດຕະໂນມັດ"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">ເປີດໃຊ້ການກັ່ນກອງເມນູລຸ່ມ ຫ້ອງສະໝຸດ / ທ່ານ</string>
+  <string name="morphe_hide_account_menu_items_title">ເຊື່ອງລາຍການເມນູ ທ່ານ</string>
   <string name="morphe_hide_account_menu_badges_title">ເຊື່ອງແທັກ</string>
   <string name="morphe_hide_account_menu_downloads_title">ເຊື່ອງລາຍການດາວໂຫຼດ</string>
   <string name="morphe_hide_account_menu_filter_strings_title">ການກັ່ນກອງເມນູລຸ່ມ ຫ້ອງສະໝຸດ / ທ່ານ</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">ປ້ອນຊື່ເມນູລຸ່ມ ຫ້ອງສະໝຸດ / ທ່ານ ທີ່ຕ້ອງການກັ່ນກອງ, ໂດຍແຍກດ້ວຍການຂຶ້ນແຖວໃໝ່</string>
+  <string name="morphe_filter_names_discovered_hint">ລາຍການຈະຖືກລະບຸໄວ້ທີ່ນີ້ ເມື່ອພວກມັນຖືກສະແດງໃນແອັບ</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">ລາຍການເມນູລຸ່ມ ຫ້ອງສະໝຸດ / ທ່ານ ທີ່ຈະເຊື່ອງ</string>
   <string name="morphe_hide_account_menu_liked_videos_title">ເຊື່ອງ \'ວິດີໂອທີ່ມັກ\'</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">ເຊື່ອງສ່ວນທ້າຍ \'ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ\' \'ເງື່ອນໄຂການບໍລິການ\'</string>
   <string name="morphe_hide_account_menu_watch_later_title">ເຊື່ອງ \'ເບິ່ງພາຍຫຼັງ\'</string>
@@ -1291,7 +1354,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">ເຊື່ອງລາຍນ້ຳຂອງຊ່ອງ</string>
   <string name="morphe_hide_chapters_button_title">ເຊື່ອງປຸ່ມບົດ</string>
   <string name="morphe_hide_community_posts_title">ເຊື່ອງໂພສຊຸມຊົນ</string>
-  <string name="morphe_hide_community_posts_screen_summary">ເລືອກບ່ອນທີ່ຈະເຊື່ອງໂພສຂອງຊຸມຊົນ</string>
   <string name="morphe_hide_compact_banner_title">ເຊື່ອງແບນເນີແບບກະທັດຮັດ</string>
   <string name="morphe_hide_compact_banner_summary">ເຊື່ອງແບນເນີແບບກະທັດຮັດ ແລະ ໄລຍະຫ່າງລະຫວ່າງບາງອົງປະກອບ</string>
   <string name="morphe_hide_crowdfunding_box_title">ເຊື່ອງກ່ອງລະດົມທຶນ</string>
@@ -1304,7 +1366,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_expandable_card_entry_3">ເຊື່ອງທັງໝົດ</string>
   <string name="morphe_hide_feed_flyout_menu_title">ເປີດໃຊ້ຕົວຕອງເມນູ flyout ຂອງ feed</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">ຕົວຕອງເມນູ flyout ຂອງ feed</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">ປ້ອນຊື່ເມນູ flyout ທີ່ຕ້ອງການກັ່ນຕອງ, ໂດຍແຍກດ້ວຍການຂຶ້ນແຖວໃໝ່</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">ລາຍການເມນູ Flyout ທີ່ຈະເຊື່ອງ</string>
   <string name="morphe_hide_floating_microphone_button_title">ເຊື່ອງປຸ່ມໄມໂຄຣໂຟນແບບລອຍ</string>
   <string name="morphe_hide_floating_microphone_button_summary">ເຊື່ອງປຸ່ມໄມໂຄຣໂຟນແບບລອຍ ຢູ່ມຸມຂວາລຸ່ມຂອງໜ້າຈໍຄໍາແນະນໍາການຄົ້ນຫາ</string>
   <string name="morphe_hide_get_premium_button_title">ເຊື່ອງປຸ່ມ \'ຊື້ Premium\'</string>
@@ -1410,7 +1472,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ປາກົດໃນໜ້າຊ່ອງ</string>
   <string name="morphe_hide_channel_tab_title">ເປີດໃຊ້ຕົວຕອງແຖບຊ່ອງ</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">ຕົວຕອງແຖບຊ່ອງ</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">ປ້ອນຊື່ແທັບຂອງຊ່ອງເພື່ອຕອງ, ໂດຍແຍກດ້ວຍການຂຶ້ນແຖວໃໝ່</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">ແທັບຊ່ອງທີ່ຈະເຊື່ອງ</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">ເຊື່ອງປຸ່ມຊຸມຊົນ</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1429,7 +1491,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_carousel_summary">"• ປ້ອນຄຳຄົ້ນຫາ ຫຼື ຊື່ເຕັມ (ຕົວຢ່າງ: Ask, Community, Hype, Listen)
 • ການເຊື່ອງລາຍການທັງໝົດຈະເຊື່ອງພາກສ່ວນຄຳຄິດເຫັນທັງໝົດ"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">ຕົວຕອງ carousel ຂອງຄຳຄິດເຫັນ</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">ປ້ອນຊື່ carousel ຂອງຄໍາຄິດເຫັນເພື່ອຕອງ, ໂດຍແຍກດ້ວຍການຂຶ້ນແຖວໃໝ່</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">ລາຍການຄາຣູເຊວຂອງຄຳຄິດເຫັນທີ່ຈະເຊື່ອງ</string>
   <string name="morphe_hide_comments_channel_guidelines_title">ເຊື່ອງຄຳແນະນຳຂອງຊ່ອງ</string>
   <string name="morphe_hide_comments_contexts_title">ເຊື່ອງຂໍ້ຄວາມບໍລິບົດ</string>
   <string name="morphe_hide_comments_create_a_short_button_title">ເຊື່ອງປຸ່ມ \'ສ້າງ Short\'</string>
@@ -1505,7 +1567,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_transcript_section_title">ເຊື່ອງພາກບົດຖອດຄວາມ</string>
   <string name="morphe_hide_video_details_section_title">ເຊື່ອງພາກ \'ລາຍລະອຽດວິດີໂອ\'</string>
   <string name="morphe_hide_filter_bar_screen_title">ແຖບກັ່ນຕອງ</string>
-  <string name="morphe_hide_filter_bar_screen_summary">ເລືອກບ່ອນທີ່ຈະເຊື່ອງແຖບຕົວຕອງແບບເລື່ອນ</string>
   <string name="morphe_hide_filter_bar_in_comments_title">ເຊື່ອງໃນຄຳຄິດເຫັນ</string>
   <string name="morphe_hide_filter_bar_in_feed_title">ເຊື່ອງໃນຟີດ</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">ແຖວຂອງຊິບຫົວຂໍ້ຢູ່ທາງເທິງຂອງໜ້າຫຼັກ ເຊັ່ນ: ທັງໝົດ, ດົນຕີ ແລະ ການຫຼິ້ນເກມ</string>
@@ -1742,14 +1803,13 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_bold_title">ຂໍ້ຄວາມທີ່ແປເປັນຕົວໜາ</string>
   <string name="morphe_live_chat_translate_bold_summary">ສະແດງຂໍ້ຄວາມທີ່ແປເປັນຕົວໜາ</string>
   <string name="morphe_live_chat_translate_color_title">ສີຂອງຂໍ້ຄວາມທີ່ແປ</string>
-  <string name="morphe_live_chat_translate_color_summary">ກຳນົດສີ hex ຂອງຂໍ້ຄວາມທີ່ແປ</string>
   <string name="morphe_live_chat_translate_copied">ຄັດລອກຂໍ້ຄວາມໄປຍັງຄລິບບອດແລ້ວ</string>
   <string name="morphe_live_chat_translate_copy_button_title">ສະແດງປຸ່ມຄັດລອກຂໍ້ຄວາມ</string>
   <string name="morphe_live_chat_translate_copy_button_summary">ເພີ່ມປຸ່ມຄັດລອກຂະໜາດນ້ອຍໃສ່ທຸກຂໍ້ຄວາມການແຊັດ</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">ຄີ DeepL API</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">ຄີ DeepL API ຂອງທ່ານ. Google Translate ຈະຖືກນຳໃຊ້ຖ້າ DeepL ຜິດພາດ, ເຊັ່ນ: ເມື່ອຮອດຂີດຈຳກັດປະຈຳເດືອນຂອງຄີ</string>
   <string name="morphe_live_chat_translate_exclude_title">ພາສາທີ່ຍົກເວັ້ນ</string>
-  <string name="morphe_live_chat_translate_exclude_summary">ລະຫັດພາສາທີ່ແຍກດ້ວຍເຄື່ອງໝາຍຈຸລະພາກ ເຊັ່ນ id,en. ຂໍ້ຄວາມໃນພາສາເຫຼົ່ານີ້ຈະບໍ່ຖືກແປ</string>
+  <string name="morphe_live_chat_translate_exclude_summary">ຂໍ້ຄວາມໃນພາສາດເຫຼົ່ານີ້ຈະບໍ່ຖືກແປ</string>
   <string name="morphe_live_chat_translate_max_length_title">ຄວາມຍາວສູງສຸດຂອງຂໍ້ຄວາມ</string>
   <string name="morphe_live_chat_translate_max_length_summary">ຂໍ້ຄວາມທີ່ຍາວເກີນກຳນົດຈະບໍ່ຖືກແປ</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1757,8 +1817,7 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_style_title">ຮູບແບບການແປ</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">ຕົ້ນສະບັບ (ແປ)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(ແປແລ້ວ) ຕົ້ນສະບັບ</string>
-  <string name="morphe_live_chat_translate_use_color_title">ກຳນົດສີຂໍ້ຄວາມທີ່ແປເອງ</string>
-  <string name="morphe_live_chat_translate_use_color_summary">ນຳໃຊ້ສີທີ່ກຳນົດເອງໃຫ້ກັບຂໍ້ຄວາມທີ່ແປ</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">ຄືກັນກັບຂໍ້ຄວາມ</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">ເປີດຊ່ອງຈາກຮູບໂປຣໄຟລ໌ການຖ່າຍທອດສົດ</string>
   <string name="morphe_open_channel_of_live_avatar_summary">ປ້ອງກັນບໍ່ໃຫ້ການຖ່າຍທອດສົດເປີດຂຶ້ນເມື່ອແຕະຮູບໂປຣໄຟລ໌ຂອງຊ່ອງ</string>
@@ -1806,8 +1865,10 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_width_dip_summary">ກຳນົດຂະໜາດເລີ່ມຕົ້ນໃນໜ້າຈໍ, ເປັນພິກເຊລ</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">ຂະໜາດພິກເຊລຕ້ອງຢູ່ລະຫວ່າງ %1$s ແລະ %2$s</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">ຊື່ແພັກເກດຂອງແອັບເພງ</string>
-  <string name="morphe_custom_music_package_name_summary">ຊື່ແພັກເກດຂອງແອັບເພງທີ່ທ່ານຕິດຕັ້ງໄວ້</string>
+  <string name="morphe_custom_music_package_name_title">ແອັບເພງ</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
+  <string name="morphe_custom_music_package_name_search">ຄົ້ນຫາແອັບ</string>
+  <string name="morphe_custom_music_package_name_no_matches">ບໍ່ມີແອັບທີ່ກົງກັນ</string>
   <string name="morphe_override_youtube_music_buttons_title">ປັບປ່ຽນປຸ່ມ YouTube Music</string>
   <string name="morphe_override_youtube_music_buttons_summary">ເປີດແອັບເພງທີ່ທ່ານມັກ ແທນທີ່ແອັບ YouTube Music ທີ່ຕິດຕັ້ງມາພ້ອມກັບເຄື່ອງ</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
@@ -1882,7 +1943,6 @@ Second \"item\" text"</string>
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">ປິດການໃຊ້ທ່າທາງປັດລົງໃນແນວນອນ</string>
   <string name="morphe_disable_fullscreen_gestures_title">ທ່າທາງໜ້າຈໍເຕັມ</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">ທ່າທາງຂອງເຄື່ອງຫຼິ້ນໃນໂໝດເຕັມຈໍ</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">ປິດການໃຊ້ທ່າທາງປັດຂຶ້ນໃນແນວຕັ້ງ</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">ການປັດຂຶ້ນໃນໂໝດເຕັມຈໍ ຈະເປີດລາຍການວິດີໂອອື່ນໆ</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">ປິດການໃຊ້ທ່າທາງປັດລົງໃນແນວຕັ້ງ</string>
@@ -1937,6 +1997,13 @@ Second \"item\" text"</string>
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">ຫຼິ້ນລາຍການວິດີໂອອັດຕະໂນມັດແບບຍ້ອນກັບ</string>
   <string name="morphe_reverse_playlist_autoplay_summary">ລາຍການວິດີໂອຈະຫຼິ້ນອັດຕະໂນມັດຈາກວິດີໂອສຸດທ້າຍໄປຫາວິດີໂອທຳອິດ. ສ່ວນ Mixes ຈະບໍ່ຖືກປ່ຽນເປັນແບບຍ້ອນກັບ</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">ກູ້ຄືນຟີດໜ້າຫຼັກ</string>
+  <string name="morphe_restore_home_feed_summary">ຫຼັງຈາກທີ່ໜ້າຫຼັກຖືກຣີເຟຣຊແລ້ວ, ປຸ່ມຍົກເລີກໃນແຖບເຄື່ອງມືຈະນຳເອົາຟີດທີ່ຖືກປ່ຽນແທນກັບຄືນມາ, ຕາມໄລຍະທີ່ໄດ້ເລື່ອນໄປ</string>
+  <string name="morphe_restore_home_feed_redo_title">ສະແດງປຸ່ມເຮັດຊ້ຳ</string>
+  <string name="morphe_restore_home_feed_redo_summary">ຮັກສາປຸ່ມໄວ້ຫຼັງຈາກການຍົກເລີກ, ເພື່ອໃຫ້ສາມາດນຳເອົາຟີດທີ່ທ່ານເຄີຍຢູ່ກັບຄືນມາໄດ້. ປິດສິ່ງນີ້ເພື່ອໃຫ້ປຸ່ມເຮັດວຽກພຽງແຕ່ຍົກເລີກເທົ່ານັ້ນ</string>
+  <string name="morphe_restore_home_feed_undo_description">ຍົກເລີກການຣີເຟຣຊຟີດໜ້າຫຼັກ</string>
+  <string name="morphe_restore_home_feed_redo_description">ເຮັດການຣີເຟຣຊ feed ໜ້າຫຼັກຄືນໃໝ່</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">ຕຳແໜ່ງໄລຄ໌ຂອງຮູບຕົວຢ່າງໃນຟີດ</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">ຖັດຈາກຈຳນວນການເບິ່ງ</string>
@@ -2059,7 +2126,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_light_entry_13">ສີສົ້ມອ່ອນ</string>
   <string name="morphe_theme_color_light_entry_14">ສີແດງອ່ອນ</string>
   <string name="morphe_theme_color_light_custom_title">ພື້ນຫຼັງສີອ່ອນແບບກຳນົດເອງ</string>
-  <string name="morphe_theme_color_light_custom_summary">ຕັ້ງຄ່າສີພື້ນຫຼັງຂອງຮູບແບບສີອ່ອນ</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">ຂ້າມການຈຳກັດພື້ນທີ່ຂອງຮູບພາບ</string>
   <string name="morphe_bypass_image_region_restrictions_summary">ປ່ຽນເສັ້ນທາງການຮ້ອງຂໍຮູບຕົວຢ່າງໄປຍັງເຊີບເວີທາງເລືອກ ເພື່ອແກ້ໄຂບັນຫາຮູບພາບທີ່ຫາຍໄປໃນປະເທດທີ່ຖືກຈຳກັດ</string>
@@ -2186,7 +2252,6 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_auto_shorts_title">Auto-ghost Shorts</string>
   <string name="morphe_ghost_play_auto_shorts_summary">ເບິ່ງ Shorts ໃນໂໝດ Ghost ໂດຍອັດຕະໂນມັດ ເພື່ອບໍ່ໃຫ້ມັນສົ່ງຜົນກະທົບຕໍ່ feed ໜ້າຫຼັກຂອງທ່ານ</string>
   <string name="morphe_ghost_play_cat_advanced_title">ຄວາມເປັນສ່ວນຕົວຂັ້ນສູງ</string>
-  <string name="morphe_ghost_play_cat_buttons_title">ປຸ່ມ</string>
   <string name="morphe_ghost_play_cat_history_title">ປະຫວັດທ້ອງຖິ່ນ</string>
   <string name="morphe_ghost_play_cat_rules_title">ກົດລະບຽບ Auto-ghost</string>
   <string name="morphe_ghost_play_channel_added_toast">ເພີ່ມ \"%s\" ເຂົ້າໃນຊ່ອງ auto-ghost ແລ້ວ</string>
@@ -2308,12 +2373,31 @@ Second \"item\" text"</string>
   <string name="morphe_player_background_category_title">ການຫຼິ້ນໃນພື້ນຫຼັງ</string>
   <string name="morphe_player_end_screen_category_title">ໜ້າຈໍສິ້ນສຸດ</string>
   <string name="morphe_player_components_category_title">ສ່ວນປະກອບຂອງເຄື່ອງຫຼິ້ນ</string>
+  <string name="morphe_player_panels_category_title">ແຜງ ແລະ ກ່ອງ</string>
+  <string name="morphe_hold_gesture_lock_category_title">ລັອກ</string>
+  <string name="morphe_hold_gesture_launcher_category_title">Launcher</string>
+  <string name="morphe_miniplayer_dragging_category_title">ການລາກ</string>
+  <string name="morphe_general_popups_category_title">ປັອບອັບ</string>
+  <string name="morphe_hide_description_featured_category_title">ທີ່ໂດດເດັ່ນ</string>
+  <string name="morphe_hide_description_learning_category_title">ການຮຽນຮູ້</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">ສ່ວນຫົວ ແລະ ສ່ວນທ້າຍ</string>
+  <string name="morphe_explore_menu_sections_category_title">ໝວດໝູ່</string>
+  <string name="morphe_explore_menu_apps_category_title">ເພີ່ມເຕີມຈາກ YouTube</string>
+  <string name="morphe_comments_section_category_title">ສ່ວນຄອມເມັ້ນ</string>
+  <string name="morphe_shorts_autoplay_category_title">ຫຼິ້ນອັດຕະໂນມັດ</string>
+  <string name="morphe_shorts_menu_category_title">ເມນູ Shorts</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">ການດຳເນີນການທີ່ແນະນຳ</string>
+  <string name="morphe_shorts_player_video_details_category_title">ລາຍລະອຽດຂອງວິດີໂອ</string>
+  <string name="morphe_feed_shelves_category_title">ຊັ້ນ ແລະ ພາກ</string>
+  <string name="morphe_feed_channels_category_title">ຊ່ອງ</string>
+  <string name="morphe_feed_banners_category_title">ແບນເນີ ແລະ ຄຳແນະນຳ</string>
   <string name="morphe_feed_thumbnails_category_title">ຮູບຕົວຢ່າງ</string>
   <string name="morphe_feed_video_menu_category_title">ເມນູວິດີໂອ</string>
   <string name="morphe_feed_posts_category_title">ໂພສ</string>
   <string name="morphe_feed_playlists_category_title">ລາຍການຫຼິ້ນ</string>
   <string name="morphe_shorts_player_screen_title">ເຄື່ອງຫຼິ້ນ Shorts</string>
   <string name="morphe_shorts_player_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນເຄື່ອງຫຼິ້ນ Shorts</string>
+  <string name="morphe_translation_screen_summary">ພາສາ ແລະ ບໍລິການທີ່ໃຊ້ເພື່ອແປການແຊັດສົດ, ຄຳຄິດເຫັນ ແລະ ໂພສ</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - ກູ້ຄືນພຶດຕິກຳຂອງຄຳບັນຍາກິດແບບເກົ່າ</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - ກູ້ຄືນການບັນທຶກເກົ່າໄປຍັງລາຍການຫຼິ້ນ</string>
@@ -2582,7 +2666,10 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_title">ແຕະປຸ່ມຄວາມໄວໃນການຫຼິ້ນເພື່ອປ່ຽນຄວາມໄວ</string>
   <string name="morphe_playback_speed_button_cycle_summary">ການແຕະຈະໄປຫາຄວາມໄວຖັດໄປໃນລາຍການ. ແຕະຄ້າງໄວ້ເພື່ອເປີດເມນູຄວາມໄວ</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">ຄວາມໄວຂອງປຸ່ມຄວາມໄວໃນການຫຼິ້ນ</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">ຄວາມໄວທີ່ການແຕະຈະປ່ຽນໄປ, ຫນຶ່ງຄວາມໄວຕໍ່ໜຶ່ງແຖວ. ຫຼັງຈາກຄວາມໄວສຸດທ້າຍ, ການແຕະຈະກັບໄປທີ່ຄວາມໄວທຳອິດ</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">ຄວາມໄວທີ່ການແຕະຈະໝູນວຽນຜ່ານ. ຫຼັງຈາກຄວາມໄວສຸດທ້າຍ, ການແຕະຈະກັບໄປຫາຄວາມໄວທຳອິດ</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">ຄວາມໄວຂອງປຸ່ມ</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">ຄວາມໄວອື່ນໆ</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">ເລືອກຄວາມໄວທີ່ຈະປ່ຽນເມື່ອແຕະ</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">ລາຍການວົງຈອນຄວາມໄວບໍ່ຖືກຕ້ອງ, ຣີເຊັດເປັນຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_playback_speed_dialog_button_title">ສະແດງປຸ່ມຄວາມໄວໃນການຫຼິ້ນ</string>
   <string name="morphe_playback_speed_dialog_button_summary">ແຕະຄ້າງໄວ້ເພື່ອຣີເຊັດຄວາມໄວເປັນຄ່າເລີ່ມຕົ້ນ</string>
@@ -2689,6 +2776,7 @@ AVC (H.264)
   <string name="morphe_clear_all">ລຶບທັງໝົດ</string>
   <string name="morphe_haptic_feedback_title">ເປີດໃຊ້ການຕອບສະໜອງດ້ວຍການສັ່ນ</string>
   <string name="morphe_hide_dislike_button_title">ເຊື່ອງປຸ່ມ ບໍ່ມັກ</string>
+  <string name="morphe_hide_where_title">ບ່ອນທີ່ຈະເຊື່ອງ</string>
   <string name="morphe_hide_in_channel_page_title">ເຊື່ອງໃນໜ້າຊ່ອງ</string>
   <string name="morphe_hide_in_search_results_title">ເຊື່ອງໃນຜົນການຄົ້ນຫາ</string>
   <string name="morphe_hide_in_watch_history_title">ເຊື່ອງໃນປະຫວັດການເບິ່ງ</string>
