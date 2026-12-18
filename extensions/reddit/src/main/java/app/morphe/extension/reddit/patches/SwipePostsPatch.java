@@ -321,6 +321,37 @@ public final class SwipePostsPatch {
     }
 
     /**
+     * Injection point. Keeps Hide in the post menu of recommended posts if a swipe needs it.
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    @Nullable
+    public static Enum<?> getPostMenuType(@Nullable Enum<?> original) {
+        SwipeAction action = pendingAction;
+        if (original == null || (action != SwipeAction.HIDE && action != SwipeAction.VIEWED)) {
+            return original;
+        }
+
+        try {
+            if ("POST_RECOMMENDED".equals(original.name())) {
+                return Enum.valueOf((Class) original.getDeclaringClass(), "POST_DEFAULT");
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getPostMenuType failure", ex);
+        }
+        return original;
+    }
+
+    /**
+     * Injection point. Keeps Hide in the post menu of own posts if a swipe needs it.
+     *
+     * @param original If Reddit skips Hide because the post is the user's own.
+     */
+    public static boolean isOwnPostHideBlocked(boolean original) {
+        SwipeAction action = pendingAction;
+        return original && action != SwipeAction.HIDE && action != SwipeAction.VIEWED;
+    }
+
+    /**
      * Injection point. Drops the "Post hidden" row of posts marked as viewed.
      */
     public static void addFeedElement(ArrayList<Object> elements, Object element) {
@@ -678,6 +709,7 @@ public final class SwipePostsPatch {
                 pendingAction = null;
                 if (!done) {
                     onFailed.run();
+                    Utils.showToastShort(str("morphe_swipe_posts_action_unavailable"));
                     return;
                 }
                 if (isHideViewedPostsEnabled()) {
