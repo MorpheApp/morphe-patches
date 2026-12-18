@@ -197,7 +197,7 @@ final class TranscriptSearchIndex {
                 Cue previous = cues.get(i - 1);
                 if (cue.startMs - (previous.startMs + previous.durationMs) > MAX_PHRASE_GAP_MS) {
                     normalizedText.appendPhraseBreak();
-                } else {
+                } else if (needsSpaceBetween(previous.text, cue.text)) {
                     normalizedText.append(' ', i, 0, 0);
                 }
             }
@@ -347,12 +347,41 @@ final class TranscriptSearchIndex {
      */
     private String joinCues(SearchHit hit, int[] cueOffsets) {
         StringBuilder text = new StringBuilder();
+        Cue previous = null;
         for (int i = 0; i < cueOffsets.length; i++) {
-            if (i > 0) text.append(' ');
+            Cue cue = cues.get(hit.cueIndex + i);
+            if (previous != null && needsSpaceBetween(previous.text, cue.text)) {
+                text.append(' ');
+            }
             cueOffsets[i] = text.length();
-            text.append(cues.get(hit.cueIndex + i).text);
+            text.append(cue.text);
+            previous = cue;
         }
         return text.toString();
+    }
+
+    private static boolean needsSpaceBetween(String previous, String next) {
+        final int last = previous.codePointBefore(previous.length());
+        final int first = next.codePointAt(0);
+        final boolean lastNoSpace = isNoSpaceScript(last);
+        final boolean firstNoSpace = isNoSpaceScript(first);
+        if (lastNoSpace && firstNoSpace) return false;
+        return !(lastNoSpace && isNoSpaceNeighbor(first) || firstNoSpace && isNoSpaceNeighbor(last));
+    }
+
+    private static boolean isNoSpaceScript(int codePoint) {
+        if (codePoint == '\u30FC') return true;
+        return switch (Character.UnicodeScript.of(codePoint)) {
+            case HAN, HIRAGANA, KATAKANA, THAI, LAO, MYANMAR, KHMER -> true;
+            default -> false;
+        };
+    }
+
+    private static boolean isNoSpaceNeighbor(int codePoint) {
+        if (Character.isDigit(codePoint)) return true;
+        Character.UnicodeBlock block = Character.UnicodeBlock.of(codePoint);
+        return block == Character.UnicodeBlock.CJK_SYMBOLS_AND_PUNCTUATION
+                || block == Character.UnicodeBlock.HALFWIDTH_AND_FULLWIDTH_FORMS;
     }
 
     /**

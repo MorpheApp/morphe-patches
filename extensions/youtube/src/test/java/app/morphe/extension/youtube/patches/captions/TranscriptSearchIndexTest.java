@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
@@ -495,5 +496,54 @@ public class TranscriptSearchIndexTest {
                 CaptionTrackRequest.fetchEvents(CaptionTrackRequest.openTimedText(
                         "https://www.youtube.com/api/timedtext?v=6UF_qprQiu0&lang=en&tlang=ja"), null));
         assertEquals(1, calls.get());
+    }
+
+    @Test
+    public void cjkCrossCuePhraseMatchesWithoutInsertedSpace() throws Exception {
+        JSONArray events = new JSONArray("""
+                [
+                  {"tStartMs": 10000, "dDurationMs": 1500, "segs": [{"utf8": "設定の方"}]},
+                  {"tStartMs": 11600, "dDurationMs": 1500, "segs": [{"utf8": "法を説明します"}]},
+                  {"tStartMs": 13200, "dDurationMs": 400, "segs": [{"utf8": "コーヒー"}]},
+                  {"tStartMs": 13650, "dDurationMs": 1000, "segs": [{"utf8": "カップを用意"}]},
+                  {"tStartMs": 14800, "dDurationMs": 400, "segs": [{"utf8": "今年は2026"}]},
+                  {"tStartMs": 15250, "dDurationMs": 400, "segs": [{"utf8": "年、"}]},
+                  {"tStartMs": 15700, "dDurationMs": 800, "segs": [{"utf8": "第2回"}]},
+                  {"tStartMs": 16600, "dDurationMs": 800, "segs": [{"utf8": "check"}]},
+                  {"tStartMs": 17500, "dDurationMs": 800, "segs": [{"utf8": "項目"}]},
+                  {"tStartMs": 18400, "dDurationMs": 800, "segs": [{"utf8": "next"}]},
+                  {"tStartMs": 22000, "dDurationMs": 1500, "segs": [{"utf8": "してください"}]}
+                ]
+                """);
+
+        TranscriptSearchIndex index = TranscriptSearchIndex.parse(events);
+        assertFalse(index.isTruncated());
+
+        List<SearchHit> methodHits = index.search("設定の方法");
+        assertEquals(1, methodHits.size());
+        assertEquals(10_000L, methodHits.get(0).timeMs());
+        Snippet methodSnippet = index.buildSnippet(methodHits.get(0), 20);
+        assertEquals("設定の方法", methodSnippet.text().substring(
+                methodSnippet.highlightStarts()[0], methodSnippet.highlightEnds()[0]));
+
+        List<SearchHit> cupHits = index.search("コーヒーカップ");
+        assertEquals(1, cupHits.size());
+        Snippet cupSnippet = index.buildSnippet(cupHits.get(0), 20);
+        assertEquals("コーヒーカップ", cupSnippet.text().substring(
+                cupSnippet.highlightStarts()[0], cupSnippet.highlightEnds()[0]));
+        assertEquals("コーヒーカップを用意", index.lineText(index.allLines().get(2)));
+
+        List<SearchHit> yearHits = index.search("2026年");
+        assertEquals(1, yearHits.size());
+        Snippet yearSnippet = index.buildSnippet(yearHits.get(0), 20);
+        assertEquals("2026年", yearSnippet.text().substring(
+                yearSnippet.highlightStarts()[0], yearSnippet.highlightEnds()[0]));
+        assertEquals("年、第2回", index.lineText(index.allLines().get(4)));
+
+        assertEquals(1, index.search("check 項目").size());
+        assertTrue(index.search("check項目").isEmpty());
+        assertEquals(1, index.search("項目 next").size());
+        assertTrue(index.search("項目next").isEmpty());
+        assertTrue(index.search("nextして").isEmpty());
     }
 }

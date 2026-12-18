@@ -79,6 +79,7 @@ final class TranscriptSearchBarView extends LinearLayout {
                             Runnable onOpenList, Runnable onClose) {
         super(context);
         setOrientation(HORIZONTAL);
+        setLayoutDirection(LAYOUT_DIRECTION_LTR);
         setGravity(Gravity.CENTER_VERTICAL);
         // Keeps a touch between the buttons from the player below.
         setClickable(true);

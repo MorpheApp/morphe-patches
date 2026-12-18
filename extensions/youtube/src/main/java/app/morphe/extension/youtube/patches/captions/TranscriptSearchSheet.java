@@ -85,7 +85,7 @@ final class TranscriptSearchSheet {
     private final TextView messageView;
     private final ListView listView;
     private final HitAdapter adapter = new HitAdapter();
-    private final Runnable searchRunnable = () -> search(false);
+    private final Runnable searchRunnable = this::search;
 
     /**
      * Query of the shown matches.
@@ -131,7 +131,7 @@ final class TranscriptSearchSheet {
             }
             if (event == null || event.getAction() == KeyEvent.ACTION_DOWN) {
                 view.removeCallbacks(searchRunnable);
-                search(true);
+                if (!searchBar.getText().toString().equals(query)) search();
                 hideKeyboard();
                 if (TranscriptSearchPatch.seekToActiveHit()) dismiss();
             }
@@ -245,15 +245,15 @@ final class TranscriptSearchSheet {
         searchBar.removeCallbacks(searchRunnable);
         if (text.equals(query)) return;
         if (text.isEmpty()) {
-            search(false);
+            search();
         } else {
             searchBar.postDelayed(searchRunnable, QUERY_DELAY_MILLISECONDS);
         }
     }
 
-    private void search(boolean keepActiveHit) {
+    private void search() {
         query = searchBar.getText().toString();
-        TranscriptSearchPatch.search(query, keepActiveHit);
+        TranscriptSearchPatch.search(query, false);
     }
 
     void showLoading() {
@@ -408,7 +408,7 @@ final class TranscriptSearchSheet {
             final int selectedBackground = Utils.withAlpha(COLOR_SELECTED, SELECTED_BACKGROUND_ALPHA);
             views.background.setColor(selected ? selectedBackground : Color.TRANSPARENT);
             views.background.setStroke(selected ? Dim.dp1 : 0, Utils.withAlpha(COLOR_SELECTED, SELECTED_BORDER_ALPHA));
-            views.time.setText((selected ? "▶ " : "") + MediaTime.format(hit.timeMs()));
+            views.time.setText((selected ? "\u25B6\uFE0E " : "") + MediaTime.format(hit.timeMs()));
             views.time.setTextColor(selected ? COLOR_SELECTED : textColor);
             views.timeBackground.setColor(selected
                     ? selectedBackground
