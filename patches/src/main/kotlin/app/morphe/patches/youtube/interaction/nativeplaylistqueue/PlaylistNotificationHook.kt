@@ -20,7 +20,10 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
-/** Notification skips must load through the service, not a deferred watch-screen endpoint. */
+private const val LOCAL_QUEUE_EXTENSION_CLASS =
+    "Lapp/morphe/extension/youtube/patches/LocalQueuePatch;"
+
+/** Native Queue skips load through the service; Local Queue handles its own items before this fallback. */
 internal fun installPlaylistNotification(
     wrapperType: String,
     enumType: String
@@ -246,12 +249,24 @@ internal fun installPlaylistNotification(
     for ((match, hook) in listOf(notification to "onNotificationNext", previous to "onNotificationPrevious")) {
         val method = match.method
         val index = match.instructionMatches.first().index
+        val localQueueHook = if (hook == "onNotificationNext") {
+            """
+                invoke-static { p0 }, $LOCAL_QUEUE_EXTENSION_CLASS->onNotificationNext($MEDIA_CONTROLS_INTERFACE)Z
+                move-result t0
+                if-nez t0, :handled
+            """
+        } else {
+            ""
+        }
         method.addInstructionsAtControlFlowLabel(
             index,
             """
+                $localQueueHook
                 invoke-static { p0 }, $EXTENSION_CLASS->$hook($MEDIA_CONTROLS_INTERFACE)Z
                 move-result t0
                 if-eqz t0, :native_skip
+
+                :handled
                 return-void
 
                 :native_skip
