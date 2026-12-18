@@ -85,6 +85,8 @@ public final class PlayerLiveLyricsView extends View
     private static final Set<PlayerLiveLyricsView> ACTIVE_VIEWS =
             Collections.newSetFromMap(new WeakHashMap<>());
 
+    private static final int ARTIST_ID = ResourceUtils.getIdentifier(ResourceType.ID, "artist");
+
     private static final Interpolator ELEV_EASE = new PathInterpolator(0.4f, 0f, 0.2f, 1f);
     private static final Interpolator REVEAL_EASE = new PathInterpolator(0.22f, 1.0f, 0.36f, 1.0f);
 
@@ -264,11 +266,9 @@ public final class PlayerLiveLyricsView extends View
     private int lastMeasuredHeight = -1;
 
     private int lastFrameKind = KIND_NONE;
-    private static int artistViewId;
-    private static int titleViewId;
+    /** Row with the artist and its badges, while hidden by the hide artist setting. */
     @Nullable
-    private View hiddenArtistView;
-    private int hiddenArtistVisibility = View.VISIBLE;
+    private View hiddenArtistRow;
     private long lastCapturedNow;
     private long lastPositionMs;
     private float lastSweepX;
@@ -961,50 +961,33 @@ public final class PlayerLiveLyricsView extends View
     }
 
     /**
-     * Hides the artist row while the live lyrics strip is active and the setting is enabled.
+     * Hides the artist row below the title while the strip is shown or about to be shown.
      */
     private void updateArtistVisibility() {
-        final boolean hide = isLiveLyricsEnabled()
-                && Settings.LYRICS_HIDE_ARTIST.get()
+        final boolean hide = Settings.LYRICS_PLAYER_LIVE_HIDE_ARTIST.get()
+                && isLiveLyricsEnabled()
                 && (shouldShow() || pendingTrackTransition
                         || currentState == LyricsManager.State.LOADING);
         if (!hide) {
             restoreArtist();
             return;
         }
-        if (hiddenArtistView != null) {
-            if (hiddenArtistView.getVisibility() != View.GONE) {
-                hiddenArtistView.setVisibility(View.GONE);
-            }
+        if (hiddenArtistRow != null || !(getParent() instanceof View container)) {
             return;
         }
-        if (!(getParent() instanceof ViewGroup container)) return;
-        if (artistViewId == 0) {
-            artistViewId = ResourceUtils.getIdentifier(ResourceType.ID, "artist");
+        View artist = container.findViewById(ARTIST_ID);
+        if (artist == null) {
+            return;
         }
-        if (artistViewId == 0) return;
-        View artist = container.findViewById(artistViewId);
-        if (artist == null) return;
-
-        View target = artist;
-        if (artist.getParent() instanceof ViewGroup row && row != container) {
-            if (titleViewId == 0) {
-                titleViewId = ResourceUtils.getIdentifier(ResourceType.ID, "title");
-            }
-            // Hide the row that holds the artist and its badges, unless it also holds the title.
-            if (titleViewId == 0 || row.findViewById(titleViewId) == null) {
-                target = row;
-            }
-        }
-        hiddenArtistView = target;
-        hiddenArtistVisibility = target.getVisibility();
-        target.setVisibility(View.GONE);
+        // The artist shares an unnamed row with the subtitle badges. Hide the whole row.
+        hiddenArtistRow = (View) artist.getParent();
+        hiddenArtistRow.setVisibility(View.GONE);
     }
 
     private void restoreArtist() {
-        if (hiddenArtistView != null) {
-            hiddenArtistView.setVisibility(hiddenArtistVisibility);
-            hiddenArtistView = null;
+        if (hiddenArtistRow != null) {
+            hiddenArtistRow.setVisibility(View.VISIBLE);
+            hiddenArtistRow = null;
         }
     }
 
