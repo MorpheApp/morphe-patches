@@ -277,8 +277,7 @@ val navigationBarPatch = patch(
         val appearancePreferences = mutableSetOf<BasePreference>(
             SwitchPreference("morphe_hide_navigation_bar"),
             SwitchPreference("morphe_narrow_navigation_buttons", summary = true),
-            SwitchPreference("morphe_hide_navigation_button_labels"),
-            SwitchPreference("morphe_clear_search_on_open", summary = true)
+            SwitchPreference("morphe_hide_navigation_button_labels")
         )
         if (is_21_35_or_greater) {
             appearancePreferences += SwitchPreference("morphe_disable_toolbar_navigation_tabs", summary = true)
@@ -832,10 +831,20 @@ val navigationBarPatch = patch(
         }
 
         //
+        // Clear search when opened
+        //
+
+        // Applies to the search page opened from any button, not only the navigation bar,
+        // so it is not in the navigation bar screen.
+        PreferenceScreen.NAVIGATION.addPreferences(
+            SwitchPreference("morphe_clear_search_on_open", summary = true)
+        )
+
+        addSearchViewHook("$EXTENSION_CLASS->clearSearchOnOpen(Ljava/lang/Object;Landroid/view/View;)V")
+
+        //
         // Navigation search and settings button
         //
-        addSearchViewHook("$EXTENSION_CLASS->onSearchViewCreated(Ljava/lang/Object;Landroid/view/View;)V")
-
         ActionBarSearchResultsFingerprint.let {
             it.clearMatch()
             it.method.apply {

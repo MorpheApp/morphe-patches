@@ -1888,33 +1888,35 @@ public final class NavigationBarPatch {
         }
     };
 
+    private static final int searchEditTextId = ResourceUtils.getIdIdentifier("search_edit_text");
+
     /**
      * Injection point.
      * <p>
-     * The search page, where the query is typed, is made again every time it is opened.
+     * The search page, where the query is typed, is made again every time it is opened,
+     * and it shows the last query in its text field.
      */
-    public static void onSearchViewCreated(Object fragment, @Nullable View view) {
+    public static void clearSearchOnOpen(Object fragment, @Nullable View view) {
         try {
             if (!Settings.CLEAR_SEARCH_ON_OPEN.get() || view == null) {
                 return;
             }
 
-            final int searchEditTextId = ResourceUtils.getIdIdentifier("search_edit_text");
-            View searchView = searchEditTextId == 0 ? null : view.findViewById(searchEditTextId);
-            if (!(searchView instanceof EditText editText)) {
+            if (!(view.findViewById(searchEditTextId) instanceof EditText editText)) {
                 return;
             }
 
+            // The text listener of the page updates the query and its suggestions.
             Runnable clearSearch = () -> {
-                if (Settings.CLEAR_SEARCH_ON_OPEN.get() && editText.length() > 0) {
+                if (editText.length() > 0) {
                     editText.setText("");
                 }
             };
             clearSearch.run();
-            // The saved query can be restored after the view is created.
+            // The saved text of the field can be restored after the view is created.
             view.post(clearSearch);
         } catch (Exception ex) {
-            Logger.printException(() -> "onSearchViewCreated failure", ex);
+            Logger.printException(() -> "clearSearchOnOpen failure", ex);
         }
     }
 
