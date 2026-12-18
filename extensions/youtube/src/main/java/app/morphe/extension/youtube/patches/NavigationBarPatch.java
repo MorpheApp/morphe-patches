@@ -101,6 +101,7 @@ import app.morphe.extension.shared.patches.ButtonsOrder;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
+import app.morphe.extension.youtube.shared.ActionBarMenu;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -1771,14 +1772,14 @@ public final class NavigationBarPatch {
     }
 
     @Nullable
-    private static View getLongPressTab(MotionEvent event) {
+    private static View getLongPressTab(View navigationBar, MotionEvent event) {
         if (SHOW_SETTINGS_BUTTON) {
             View tab = settingsTabRef.get();
-            if (tab != null && isTouchInView(event, tab)) return tab;
+            if (tab != null && NavigationBar.isTouchInView(navigationBar, event, tab)) return tab;
         }
         if (YOU_BUTTON_ACCOUNT_SWITCHER) {
             View tab = youTabRef.get();
-            if (tab != null && isTouchInView(event, tab)) return tab;
+            if (tab != null && NavigationBar.isTouchInView(navigationBar, event, tab)) return tab;
         }
         return null;
     }
@@ -1793,7 +1794,7 @@ public final class NavigationBarPatch {
      *
      * @return The touch the navigation bar handles.
      */
-    public static MotionEvent navigationBarTouched(MotionEvent event) {
+    public static MotionEvent navigationBarTouched(View navigationBar, MotionEvent event) {
         if (!SHOW_SETTINGS_BUTTON && !YOU_BUTTON_ACCOUNT_SWITCHER) return event;
 
         try {
@@ -1801,7 +1802,7 @@ public final class NavigationBarPatch {
                 case MotionEvent.ACTION_DOWN -> {
                     cancelTabLongPress();
                     tabLongPressed = false;
-                    View tab = getLongPressTab(event);
+                    View tab = getLongPressTab(navigationBar, event);
                     touchedTabRef = new WeakReference<>(tab);
                     if (tab != null) {
                         tabTouchX = event.getRawX();
@@ -1851,16 +1852,6 @@ public final class NavigationBarPatch {
         if (tabLongPressHandler != null) {
             tabLongPressHandler.removeCallbacks(tabLongPress);
         }
-    }
-
-    private static boolean isTouchInView(MotionEvent event, View view) {
-        if (!view.isShown()) return false;
-        int[] location = new int[2];
-        view.getLocationOnScreen(location);
-        final float x = event.getRawX();
-        final float y = event.getRawY();
-        return x >= location[0] && x < location[0] + view.getWidth()
-                && y >= location[1] && y < location[1] + view.getHeight();
     }
 
     private static final boolean SHOW_WATCH_LATER_BUTTON = Settings.SHOW_WATCH_LATER_BUTTON.get();
@@ -2715,6 +2706,11 @@ public final class NavigationBarPatch {
      */
     public static void setToolbarSettingsOnClickListener(String enumName, View parentView, ImageView imageView) {
         if (SHOW_TOOLBAR_SETTINGS_BUTTON && SETTING_BUTTON_ENUM_NAME.equals(enumName)) {
+            if (imageView != null) {
+                // YouTube tints the toolbar icons white in the Shorts player and may keep that color
+                // on the settings button after leaving it, so track it to reset its color.
+                Utils.runOnMainThread(() -> ActionBarMenu.addToolbarIcon(imageView));
+            }
             Utils.runOnMainThreadDelayed(() -> {
                 if (imageView != null) {
                     imageView.setClickable(true);
