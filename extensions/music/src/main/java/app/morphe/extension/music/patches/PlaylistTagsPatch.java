@@ -195,13 +195,11 @@ public final class PlaylistTagsPatch {
      * Injection point.
      *
      * @param items Items a grid presenter built from a renderer.
-     * @return The items without the playlists hidden by the tag filter.
+     * @return The items filtered by {@link #filterLibraryItems(List)}.
      */
     public static List<Object> filterGridItems(List<Object> items) {
-        if (!isEnabled() && !LayoutComponentsFilter.isLibraryFilterEnabled()) return items;
-
-        try {
-            if (isEnabled()) {
+        if (isEnabled()) {
+            try {
                 Object presenter = buildingGridPresenter.get();
                 if (presenter != null) {
                     synchronized (gridItems) {
@@ -213,9 +211,9 @@ public final class PlaylistTagsPatch {
                         kept.items.addAll(items);
                     }
                 }
+            } catch (Exception ex) {
+                Logger.printException(() -> "filterGridItems failure", ex);
             }
-        } catch (Exception ex) {
-            Logger.printException(() -> "filterGridItems failure", ex);
         }
         return filterLibraryItems(items);
     }
@@ -224,47 +222,53 @@ public final class PlaylistTagsPatch {
      * Injection point.
      *
      * @param items Library grid items, such as playlists, artists and podcasts.
-     * @return The items without the playlists hidden by the tag filter or the Library hide options.
-     *         While only one tag is shown, items that are not playlists, such as mixes and artists,
-     *         are removed too.
+     * @return The items without the playlists hidden by the tag filter, and without the items
+     *         hidden by the Library options of Hide layout components. While only one tag is shown,
+     *         items that are not playlists, such as mixes and artists, are removed too.
      */
     @Nullable
     public static List<Object> filterLibraryItems(@Nullable List<Object> items) {
         // The items restored from a saved state can be null.
         if (items == null) return null;
-
-        final boolean tagsEnabled = isEnabled();
-        final boolean layoutEnabled = LayoutComponentsFilter.isLibraryFilterEnabled();
-        if (!tagsEnabled && !layoutEnabled) return items;
+        final boolean filterTags = isEnabled();
+        final boolean hideItems = LayoutComponentsFilter.isHideLibraryItemsEnabled();
+        if (!filterTags && !hideItems) return items;
 
         try {
             List<Object> filtered = new ArrayList<>(items.size());
             Map<String, String> seenPlaylists = new LinkedHashMap<>();
-            boolean showOnlyTag = tagsEnabled && !PlaylistTagsStore.getOnlyTag().isEmpty();
+            boolean showOnlyTag = filterTags && !PlaylistTagsStore.getOnlyTag().isEmpty();
             for (Object item : items) {
                 byte[] bytes = serialize(item);
-                PlaylistTagsProto.GridItem playlist = bytes == null ? null : PlaylistTagsProto.readGridItem(bytes);
+                if (bytes == null) {
+                    // Items that are not a proto, such as headers.
+                    filtered.add(item);
+                    continue;
+                }
 
-                if (tagsEnabled && playlist != null) {
-                    seenPlaylists.put(playlist.playlistId(), playlist.title());
-                    if (PlaylistTagsStore.isPlaylistHidden(playlist.playlistId())) {
-                        Logger.printDebug(() -> "Hiding playlist: " + playlist.title()
-                                + " (" + playlist.playlistId() + ")");
+                if (hideItems && LayoutComponentsFilter.hideLibraryItem(
+                        PlaylistTagsProto.readGridItemBrowseId(bytes))) {
+                    continue;
+                }
+
+                if (filterTags) {
+                    PlaylistTagsProto.GridItem playlist = PlaylistTagsProto.readGridItem(bytes);
+                    if (playlist != null) {
+                        seenPlaylists.put(playlist.playlistId(), playlist.title());
+                        if (PlaylistTagsStore.isPlaylistHidden(playlist.playlistId())) {
+                            Logger.printDebug(() -> "Hiding playlist: " + playlist.title()
+                                    + " (" + playlist.playlistId() + ")");
+                            continue;
+                        }
+                    } else if (showOnlyTag) {
+                        // Mixes, albums, artists and profiles can't be tagged.
                         continue;
                     }
-                } else if (showOnlyTag && bytes != null) {
-                    // Mixes, albums, artists and profiles can't be tagged. Items that are not
-                    // a proto, such as headers, are kept.
-                    continue;
                 }
 
-                if (layoutEnabled && bytes != null
-                        && LayoutComponentsFilter.shouldHideLibraryItem(bytes, playlist)) {
-                    continue;
-                }
                 filtered.add(item);
             }
-            if (tagsEnabled) {
+            if (filterTags) {
                 PlaylistTagsStore.rememberPlaylists(seenPlaylists);
             }
             return filtered;

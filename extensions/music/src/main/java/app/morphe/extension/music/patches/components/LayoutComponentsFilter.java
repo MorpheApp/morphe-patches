@@ -12,7 +12,6 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.music.patches.PlaylistTagsProto;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -29,6 +28,10 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String LIST_ITEM_EXTRA_DETAILS_PATH = "music_list_item_extra_details.e";
     private static final String TIMED_LYRICS_IDENTIFIER = "timed_lyrics";
     private static final String TOGGLE_BUTTON_PATH = "toggle_button.e";
+    /**
+     * Browse id prefix of a channel. Artist pages are channels.
+     */
+    private static final String ARTIST_BROWSE_ID_PREFIX = "UC";
 
     /**
      * Resource id of the search box, resolved on first use.
@@ -178,21 +181,28 @@ public final class LayoutComponentsFilter extends Filter {
         Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);
     }
 
-    public static boolean isLibraryFilterEnabled() {
+    /**
+     * @return If any of the options that hide Library items is on.
+     */
+    public static boolean isHideLibraryItemsEnabled() {
         return Settings.HIDE_LIBRARY_ARTISTS.get();
     }
 
     /**
-     * @param item The Library playlist of the item, or null if it is not a playlist.
-     * @return If the Library item should be hidden by one of the Library hide options.
+     * Called by the Library item filter of {@link app.morphe.extension.music.patches.PlaylistTagsPatch}.
+     *
+     * @param browseId The browse id of a Library list or grid item, or null if it has none.
+     * @return If the item should be hidden.
      */
-    public static boolean shouldHideLibraryItem(byte[] bytes, @Nullable PlaylistTagsProto.GridItem item) {
-        if (Settings.HIDE_LIBRARY_ARTISTS.get() && item == null) {
-            String browseId = PlaylistTagsProto.readGridItemBrowseId(bytes);
-            // Artist pages are channels.
-            return browseId != null && browseId.startsWith("UC");
+    public static boolean hideLibraryItem(@Nullable String browseId) {
+        if (browseId == null) return false;
+
+        final boolean hide = browseId.startsWith(ARTIST_BROWSE_ID_PREFIX)
+                && Settings.HIDE_LIBRARY_ARTISTS.get();
+        if (hide) {
+            Logger.printDebug(() -> "Hiding Library item: " + browseId);
         }
-        return false;
+        return hide;
     }
 
     /**
