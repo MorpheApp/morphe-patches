@@ -113,14 +113,15 @@ final class AskMusicClient {
             the lyrics, and showMeaningFirst is true if the user asked for the meaning.
             memory is one short new fact about the tastes of the user worth remembering, or empty.
             soundFx: include action="apply" ONLY when the user asks to tune sound/EQ/bass/reverb/drive/DJ vibe/\
-            DeepField/360/panoramic/vocal clarity/jazz/pop/rock/CRL/vinyl/slowed+reverb/nightcore/speed/8D audio, \
+            DeepField/360/panoramic/vocal clarity/jazz/pop/rock/CRL/vinyl/slowed+reverb/nightcore/speed/8D audio/beat blast, \
             or action="reset" to turn off effects. Fields when applying: \
-            preset ("Flat"|"Panoramic 360°"|"Hi-Fi Live"|"Clear Vocal"|"Mega Bass"|"Bass boost"|"DJ Club"|\
+            preset ("Flat"|"Beat blast"|"Panoramic 360°"|"Hi-Fi Live"|"Clear Vocal"|"Mega Bass"|"Bass boost"|"DJ Club"|\
             "Vinyl"|"Jazz"|"Pop"|"Rock"|"CRL"|"Slowed + reverb"|"Nightcore"|"8D"|"Custom"), \
             eq (10 dB values -12..12 for 31,62,125,250,500,1k,2k,4k,8k,16k Hz), bass (0..12), \
-            megaBass (0..100), vocalClarity (0..100), pano360 (bool), panoWidth (0..100), \
+            megaBass (0..100), beatBlast (0..100, use 70..100 when beat/kick should hit louder than vocals; avoid deep cuts below -4dB at 125Hz), \
+            vocalClarity (0..100), pano360 (bool), panoWidth (0..100), \
             reverb (0..100), drive (0..100), room (0..100), speed (0.5..1.6), pitchFollows (bool), \
-            8d (bool), 8dMode (0=round,1=ear2ear), 8dAmt (0..100), 8dTpm (1..20), 8dBassCenter (bool).
+            8d (bool, combinable with any preset), 8dMode (0=round,1=ear2ear), 8dAmt (0..100), 8dTpm (1..20), 8dBassCenter (bool).
             """;
 
     private static final String SUMMARY_PROMPT = """
@@ -226,7 +227,7 @@ final class AskMusicClient {
 
         if ("reset".equals(action)) {
             SoundFxEngine.Profile p = SoundFxEngine.getProfile();
-            SoundFxEngine.applyPreset(p, "Flat");
+            SoundFxEngine.resetToFlat(p);
             p.enabled = false;
             Utils.runOnMainThread(() -> SoundFxEngine.applyAndSave(p));
             settingsList.add(new SoundSetting("Sound Effects", "Reset to Flat"));
@@ -268,6 +269,13 @@ final class AskMusicClient {
                         p.megaBassPct > 0 ? p.megaBassPct + "% Mega" : String.format(Locale.US, "+%.0f dB", p.bassDb)));
             }
 
+            if (fx.has("beatBlast")) {
+                p.beatBlastPct = Math.max(0, Math.min(100, fx.optInt("beatBlast", p.beatBlastPct)));
+                if (p.beatBlastPct > 0) {
+                    settingsList.add(new SoundSetting("Beat Blast", p.beatBlastPct + "%"));
+                }
+            }
+
             if (fx.has("vocalClarity")) {
                 p.vocalClarityPct = Math.max(0, Math.min(100, fx.optInt("vocalClarity", p.vocalClarityPct)));
                 if (p.vocalClarityPct > 0) {
@@ -287,13 +295,18 @@ final class AskMusicClient {
                 settingsList.add(new SoundSetting("Speed & Pitch", String.format(Locale.US, "%.2fx", p.speed)));
             }
 
-            if (fx.has("8d") && fx.optBoolean("8d", false)) {
-                p.eightDEnabled = true;
+            if (fx.has("8d")) {
+                p.eightDEnabled = fx.optBoolean("8d", p.eightDEnabled);
+                if (!p.eightDEnabled && "8D".equals(p.preset)) p.preset = "Flat";
+            }
+            if (p.eightDEnabled && (fx.has("8d") || fx.has("8dMode") || fx.has("8dAmt") || fx.has("8dTpm") || fx.has("8dBassCenter"))) {
                 if (fx.has("8dMode")) p.eightDMode = Math.max(0, Math.min(1, fx.optInt("8dMode", p.eightDMode)));
                 if (fx.has("8dAmt")) p.eightDAmountPct = Math.max(0, Math.min(100, fx.optInt("8dAmt", p.eightDAmountPct)));
                 if (fx.has("8dTpm")) p.eightDTurnsPerMin = Math.max(1f, Math.min(20f, (float) fx.optDouble("8dTpm", p.eightDTurnsPerMin)));
                 if (fx.has("8dBassCenter")) p.eightDBassCenter = fx.optBoolean("8dBassCenter", p.eightDBassCenter);
                 settingsList.add(new SoundSetting("8D Spatial", p.eightDMode == 0 ? "Round the head" : "Ear to ear"));
+            } else if (fx.has("8d")) {
+                settingsList.add(new SoundSetting("8D Spatial", "Off"));
             }
 
             Utils.runOnMainThread(() -> SoundFxEngine.applyAndSave(p));
