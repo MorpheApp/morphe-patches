@@ -86,8 +86,7 @@ val captionsPatch = patch(
             preferences = entries,
         )
 
-        val visibility = take("morphe_auto_captions_style", "morphe_caption_known_audio_languages") +
-                custom("morphe_caption_reset_cc", "CaptionVisibilityResetPreference", summary = true)
+        val visibility = take("morphe_auto_captions_style", "morphe_caption_known_audio_languages")
         val languages = setOf(custom("morphe_caption_language_order", "CaptionLanguageOrderPreference")) +
                 take("morphe_secondary_caption_language") +
                 custom("morphe_caption_translation_menu", "CaptionLanguageOrderPreference", summary = true) +
@@ -110,7 +109,7 @@ val captionsPatch = patch(
             "morphe_transcript_search_flyout",
         )
 
-        val infoSections = linkedSetOf("visibility", "languages")
+        val infoSections = linkedSetOf("automatic_visibility", "languages")
         if (is_21_15_or_greater) infoSections += listOf("bilingual", "stable")
         if (is_21_10_or_greater) infoSections += listOf("appearance", "publisher")
         if (is_21_15_or_greater) {

@@ -113,7 +113,6 @@ import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvail
 import app.morphe.extension.youtube.patches.captions.CaptionLanguageChoices;
 import app.morphe.extension.youtube.patches.captions.CaptionSettingsMigration;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
-import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.ExpandableCardStyle;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.PostButtonsLayout;
@@ -667,10 +666,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<AutoCaptionsStyle> AUTO_CAPTIONS_STYLE = new EnumSetting<>("morphe_auto_captions_style", AutoCaptionsStyle.DEFAULT, false);
     public static final EnumSetting<AutoCaptionsStyle> SHORTS_AUTO_CAPTIONS_STYLE =
             new EnumSetting<>("morphe_shorts_auto_captions_style", AutoCaptionsStyle.INHERIT, false);
-    public static final EnumSetting<ManualVisibility> VIDEO_CAPTION_VISIBILITY =
-            new EnumSetting<>("morphe_video_caption_visibility", ManualVisibility.UNSET, false);
-    public static final EnumSetting<ManualVisibility> SHORTS_CAPTION_VISIBILITY =
-            new EnumSetting<>("morphe_shorts_caption_visibility", ManualVisibility.LEGACY, false);
     public static final StringSetting CAPTION_KNOWN_AUDIO_LANGUAGES =
             new StringSetting("morphe_caption_known_audio_languages", "", false);
     public static final StringSetting PREFERRED_CAPTION_LANGUAGE = new StringSetting("morphe_preferred_caption_language", "off", true);

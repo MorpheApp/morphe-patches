@@ -38,7 +38,7 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch;"
 private const val AUTO_CAPTIONS_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch;"
-private const val EXTENSION_SUBTITLE_MANAGER_INTERFACE =
+internal const val EXTENSION_SUBTITLE_MANAGER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$SubtitleManagerInterface;"
 private const val EXTENSION_CAPTION_TRACK_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$CaptionTrackInterface;"
@@ -372,7 +372,7 @@ internal val preferredCaptionLanguagePatch = patch(
                 mutableClassDefBy(reason.definingClass).addPatchInterface(event, "patch_captionSelectionReason", reason)
             }
             val restore = "invoke-static { v$manager, v$track, p1 }, " +
-                    "$EXTENSION_CLASS->restoreRememberedTrackForEvent($parameters$event)$EXTENSION_CAPTION_TRACK_INTERFACE"
+                    "$EXTENSION_CLASS->restoreCaptionTrackForEvent($parameters$event)$EXTENSION_CAPTION_TRACK_INTERFACE"
             it.method.addInstructions(
                 selected.index,
                 """
@@ -383,7 +383,7 @@ internal val preferredCaptionLanguagePatch = patch(
             )
         }
 
-        // Restore the remembered caption visibility when a video loads.
+        // Apply the player mode and any current playback override when tracks load.
         // Both gates are in the same method. Miniplayer can have hooked them already,
         // so they are matched again in the method with cloned parameters.
         // Native code reuses the original parameter registers, and the cloned ones keep the arguments.
@@ -405,7 +405,7 @@ internal val preferredCaptionLanguagePatch = patch(
                     if-eqz t1, :unchanged
                     move-object/from16 t2, p1
                     if-ne t1, t2, :unchanged
-                    invoke-static { v$enabledRegister, t0 }, $AUTO_CAPTIONS_CLASS->enableRememberedCaptions(Z$EXTENSION_SUBTITLE_MANAGER_INTERFACE)Z
+                    invoke-static { v$enabledRegister, t0 }, $AUTO_CAPTIONS_CLASS->enableCaptionsOnLoad(Z$EXTENSION_SUBTITLE_MANAGER_INTERFACE)Z
                     move-result v$enabledRegister
                     :unchanged
                     nop
