@@ -256,6 +256,11 @@ public final class FeedVideoCardsPatch {
     /** Cards of Shorts, which show the badges above their title. Used only on the main thread. */
     private static final Set<ViewGroup> shortsCards = Collections.newSetFromMap(new WeakHashMap<>());
 
+    /** The container of the inline player of the feed, which is drawn below the page. */
+    private static final int INLINE_PLAYER_CONTAINER_ID =
+            ResourceUtils.getIdIdentifier("inline_player_container");
+    private static WeakReference<View> inlinePlayerContainerRef = new WeakReference<>(null);
+
     /**
      * Thumbnail of a compact video, which is not drawn by Litho, such as a video of the watch history,
      * -> its video. Used only on the main thread.
@@ -283,7 +288,49 @@ public final class FeedVideoCardsPatch {
             return false;
         }
         return videoId.equals(VideoInformation.getVideoId())
-                || videoId.equals(VideoInformation.getPlayerResponseVideoId());
+                || videoId.equals(VideoInformation.getPlayerResponseVideoId())
+                || isOverInlinePlayer(host);
+    }
+
+    /**
+     * @return If the card covers the inline player. The player can be of another video than
+     *         {@link VideoInformation} reports after the Shorts player closes.
+     */
+    private static boolean isOverInlinePlayer(View host) {
+        if (PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL
+                || INLINE_PLAYER_CONTAINER_ID == 0) {
+            return false;
+        }
+        View root = host.getRootView();
+        View container = inlinePlayerContainerRef.get();
+        if (container == null || !container.isAttachedToWindow() || container.getRootView() != root) {
+            container = root.findViewById(INLINE_PLAYER_CONTAINER_ID);
+            if (container == null) {
+                return false;
+            }
+            inlinePlayerContainerRef = new WeakReference<>(container);
+        }
+        if (!(container instanceof ViewGroup group) || !group.isShown()) {
+            return false;
+        }
+        final int[] hostLocation = new int[2];
+        host.getLocationInWindow(hostLocation);
+        final int hostRight = hostLocation[0] + host.getWidth();
+        final int hostBottom = hostLocation[1] + host.getHeight();
+        final int[] location = new int[2];
+        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+            View player = group.getChildAt(i);
+            if (player.getVisibility() != View.VISIBLE || player.getWidth() == 0 || player.getHeight() == 0) {
+                continue;
+            }
+            player.getLocationInWindow(location);
+            final int x = location[0] + Math.round(player.getWidth() * player.getScaleX() / 2);
+            final int y = location[1] + Math.round(player.getHeight() * player.getScaleY() / 2);
+            if (x >= hostLocation[0] && x < hostRight && y >= hostLocation[1] && y < hostBottom) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -1352,11 +1399,12 @@ public final class FeedVideoCardsPatch {
         }
         if (!hasVideoBadge(thumbnail, thumbnail, new Rect())) {
             // The inline player hides the duration badge of the card it plays. The card is still a
-            // single video, recognized by its description or element.
+            // single video, recognized by its description or element, or by the inline player over it.
             if (PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) {
                 String playingId = findVideoIdByDescription(root, false);
                 if (playingId != null && (playingId.equals(VideoInformation.getVideoId())
-                        || playingId.equals(VideoInformation.getPlayerResponseVideoId()))) {
+                        || playingId.equals(VideoInformation.getPlayerResponseVideoId())
+                        || isOverInlinePlayer(root))) {
                     return playingId;
                 }
             }
