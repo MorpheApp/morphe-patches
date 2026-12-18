@@ -38,8 +38,6 @@ import java.util.Map;
 
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceType;
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
@@ -1124,21 +1122,18 @@ public final class ShortsFilter extends Filter {
     /**
      * Injection point.
      * <p>
-     * The header with the Shorts title, back, search and menu buttons is a native view group.
+     * The header with the back button, title, search and menu buttons is hidden in the layout
+     * until the app shows it. Without the header view the app does not set it up or show it.
+     *
+     * @return The header, or null if it's hidden.
      */
-    public static void hideShortsHeader(View view) {
-        try {
-            if (!Settings.HIDE_SHORTS_HEADER.get() || view == null) {
-                return;
-            }
-            final int headerId = ResourceUtils.getIdentifier(ResourceType.ID, "reel_static_header_group");
-            View header = headerId == 0 ? null : view.findViewById(headerId);
-            if (header != null) {
-                header.setVisibility(View.GONE);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "hideShortsHeader failure", ex);
+    @Nullable
+    public static View hideShortsHeader(@Nullable View header) {
+        if (header != null && Settings.HIDE_SHORTS_HEADER.get()) {
+            header.setVisibility(View.GONE);
+            return null;
         }
+        return header;
     }
 
     /**

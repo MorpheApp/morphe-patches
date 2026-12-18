@@ -221,11 +221,21 @@ val hideShortsComponentsPatch = patch(
 
         // region Hide the Shorts header.
 
-        // The header with the back, search and menu buttons is a native view group.
-        ShortsPlayerViewCreatedFingerprint.method.addInstruction(
-            0,
-            "invoke-static { p1 }, $EXTENSION_FILTER->hideShortsHeader(Landroid/view/View;)V"
-        )
+        // The header is hidden in the layout, and the app shows it after looking it up.
+        ShortsStaticHeaderFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches[2].index
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                addInstructions(
+                    index + 1,
+                    """
+                        invoke-static/range { v$register .. v$register }, $EXTENSION_FILTER->hideShortsHeader(Landroid/view/View;)Landroid/view/View;
+                        move-result-object v$register
+                    """
+                )
+            }
+        }
 
         // endregion
 
