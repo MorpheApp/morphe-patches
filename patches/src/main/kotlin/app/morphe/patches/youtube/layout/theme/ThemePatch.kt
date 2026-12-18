@@ -39,10 +39,9 @@ import app.morphe.patches.shared.layout.theme.baseThemeResourcePatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.layout.theme.patchedThemeColorDark
 import app.morphe.patches.shared.layout.theme.patchedThemeColorLight
+import app.morphe.patches.shared.layout.theme.themeColorsPreference
 import app.morphe.patches.shared.layout.theme.usePatchedThemeColor
-import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.InputType
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
@@ -502,27 +501,8 @@ val themePatch = baseThemePatch(
             highPriority = true
         )
 
-        // A patched theme color cannot be changed, so there is nothing to select.
-        val colorPreferences = if (usePatchedThemeColor) {
-            emptyArray<BasePreference>()
-        } else {
-            arrayOf<BasePreference>(
-                noTitleUnsortedPreferenceCategory(
-                    ListPreference(
-                        "morphe_theme_color_dark",
-                        tag = "app.morphe.extension.shared.theme.ThemeColorListPreference"
-                    ),
-                    ListPreference(
-                        "morphe_theme_color_light",
-                        tag = "app.morphe.extension.shared.theme.ThemeColorListPreference"
-                    ),
-                    SwitchPreference("morphe_theme_color_change_foreground", summary = true)
-                )
-            )
-        }
-
         PreferenceScreen.APPEARANCE.addPreferences(
-            *colorPreferences,
+            themeColorsPreference(),
             SwitchPreference("morphe_gradient_loading_screen", summary = true)
         )
 
@@ -599,7 +579,7 @@ val themePatch = baseThemePatch(
                 addInstructions(
                     index,
                     """
-                        invoke-static { v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getForegroundColor(I)I
+                        invoke-static { v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getThemedColor(I)I
                         move-result v$colorRegister
                     """
                 )
@@ -633,7 +613,7 @@ val themePatch = baseThemePatch(
             addInstruction(
                 index,
                 "invoke-static { v$colorsRegister }, " +
-                        "$THEME_COLOR_EXTENSION_CLASS->replaceForegroundColors([I)V"
+                        "$THEME_COLOR_EXTENSION_CLASS->replaceThemedColors([I)V"
             )
         }
 
@@ -644,7 +624,7 @@ val themePatch = baseThemePatch(
         LithoImageColorFilterFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p1 }, $THEME_COLOR_EXTENSION_CLASS->getForegroundColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
+                invoke-static { p1 }, $THEME_COLOR_EXTENSION_CLASS->getThemedColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
                 move-result-object p1
             """
         )
@@ -658,7 +638,7 @@ val themePatch = baseThemePatch(
             addInstructions(
                 index,
                 """
-                    invoke-static { v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getForegroundLottieColor(I)I
+                    invoke-static { v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getThemedLottieColor(I)I
                     move-result v$colorRegister
                 """
             )

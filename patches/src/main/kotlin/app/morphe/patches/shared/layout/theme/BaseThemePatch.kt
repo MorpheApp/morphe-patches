@@ -26,6 +26,8 @@ import app.morphe.patcher.xml.ResourceXml
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.settings.overrideThemeColors
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.util.inputStreamFromBundledResource
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -36,6 +38,22 @@ import kotlin.math.pow
 import kotlin.math.sin
 
 internal const val THEME_COLOR_EXTENSION_CLASS = "Lapp/morphe/extension/shared/theme/ThemeColorPatch;"
+
+private const val THEME_COLOR_PREFERENCE_CLASS = "app.morphe.extension.shared.theme.ThemeColorPreference"
+
+/**
+ * The setting that opens the dialog of the theme colors.
+ */
+internal fun themeColorsPreference(
+    summaryKey: String = "morphe_theme_colors_summary"
+) = noTitleUnsortedPreferenceCategory(
+    NonInteractivePreference(
+        "morphe_theme_colors",
+        summaryKey = summaryKey,
+        tag = THEME_COLOR_PREFERENCE_CLASS,
+        selectable = true
+    )
+)
 
 /**
  * A mobile country code and a mobile network code are three digits, so a device never reports one
@@ -311,6 +329,16 @@ private var appThemeColorLight: String? = null
  * The alias colors of each theme that this app version has.
  */
 private var darkAliasNames = emptyList<String>()
+
+/**
+ * The reds of the app, which the accent of the theme replaces. The extension matches the same values.
+ */
+private val ACCENT_RED_VALUES = setOf("#ff0000", "#ff0033", "#e1002d", "#cc0000")
+
+/**
+ * The color resources of the app that are one of its reds, which an overlay gives the accent.
+ */
+private var accentColorNames = emptyList<String>()
 private var lightAliasNames = emptyList<String>()
 
 internal val THEME_DEFAULT_COLOR_NAMES_DARK = setOf(
@@ -432,6 +460,7 @@ internal fun baseThemePatch(
             // A custom theme color has no resource variant to select,
             // so the extension replaces the same colors with an overlay of the app.
             DarkColorResourceNamesFingerprint.method.returnEarly(darkAliasNames.joinToString(","))
+            AccentColorResourceNamesFingerprint.method.returnEarly(accentColorNames.joinToString(","))
             if (includeLightColor) {
                 LightColorResourceNamesFingerprint.method
                     .returnEarly(lightAliasNames.joinToString(","))
@@ -535,6 +564,19 @@ private fun styleFiles(): List<String> =
     listDecodableFiles("res/values*/styles.xml")
 
 /**
+ * @return The color as #rrggbb if it is opaque, or null.
+ */
+private fun opaqueRgb(color: String): String? {
+    val hex = color.removePrefix("#").lowercase(Locale.US)
+    return when {
+        !color.startsWith("#") -> null
+        hex.length == 6 -> "#$hex"
+        hex.length == 8 && hex.startsWith("ff") -> "#" + hex.substring(2)
+        else -> null
+    }
+}
+
+/**
  * @param colorValues All colors the app declares.
  */
 private fun resolveColorValue(color: String, colorValues: Map<String, String>): String {
@@ -557,6 +599,7 @@ internal fun baseThemeResourcePatch(
     styleColorNamesDark: (() -> Map<String, Set<String>>) = { STYLE_DEFAULT_COLOR_NAMES_DARK },
     styleColorNamesLight: (() -> Map<String, Set<String>>) = { STYLE_DEFAULT_COLOR_NAMES_LIGHT },
     includeLightColor: Boolean = false,
+    includeAccent: Boolean = true,
     splashScreenThemeParent: String? = null
 ) = patch {
     execute {
@@ -634,12 +677,21 @@ internal fun baseThemeResourcePatch(
             )
         }
 
+        // A red is a value of the app, which keeps its color in every resource variant of the theme.
+        accentColorNames = if (includeAccent) {
+            declaredColors.keys.filter { name ->
+                opaqueRgb(resolveColorValue(declaredColors.getValue(name), declaredColors)) in ACCENT_RED_VALUES
+            }
+        } else {
+            emptyList()
+        }
+
         declareOverlayableColors(
-            if (includeLightColor) {
+            (if (includeLightColor) {
                 listOf(THEME_COLOR_DARK, THEME_COLOR_LIGHT)
             } else {
                 listOf(THEME_COLOR_DARK)
-            }
+            }) + accentColorNames
         )
 
         // An app without a launcher theme keeps the splash screen it draws itself.

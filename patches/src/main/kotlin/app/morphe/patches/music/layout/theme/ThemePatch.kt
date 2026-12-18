@@ -25,9 +25,9 @@ import app.morphe.patches.shared.layout.theme.THEME_COLOR_EXTENSION_CLASS
 import app.morphe.patches.shared.layout.theme.THEME_DEFAULT_COLOR_NAMES_DARK
 import app.morphe.patches.shared.layout.theme.baseThemePatch
 import app.morphe.patches.shared.layout.theme.baseThemeResourcePatch
+import app.morphe.patches.shared.layout.theme.hookThemeFilter
+import app.morphe.patches.shared.layout.theme.themeColorsPreference
 import app.morphe.patches.shared.layout.theme.usePatchedThemeColor
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/theme/ThemePatch;"
@@ -81,16 +81,22 @@ val themePatch = baseThemePatch(
             versionCheckPatch,
             baseThemeResourcePatch(
                 colorNamesDark = musicColorNamesDark,
+                // The text and the accent keep the colors of the app.
+                includeAccent = false,
                 // The theme of the launcher activity, which the system draws the splash with.
                 splashScreenThemeParent = "@style/Theme.YouTubeMusic.Home"
             ),
-            headerFadeResourcePatch
+            headerFadeResourcePatch,
+            lightThemePatch
         )
 
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
     },
 
     executeBlock = {
+        // The app has no light theme of its own, so its colors are inverted for one.
+        hookThemeFilter(MusicActivityOnCreateFingerprint.method)
+
         // The splash screen is drawn by the system with the theme of the launcher activity, so
         // the activity is handed over as soon as it exists. A patched background color is
         // already a part of that theme, and no theme is generated to hand over.
@@ -133,16 +139,8 @@ val themePatch = baseThemePatch(
             }
         }
 
-        // A patched background color cannot be changed, so there is nothing to select.
-        if (!usePatchedThemeColor) {
-            PreferenceScreen.APPEARANCE.addPreferences(
-                noTitleUnsortedPreferenceCategory(
-                    ListPreference(
-                        "morphe_theme_color_dark",
-                        tag = "app.morphe.extension.shared.theme.ThemeColorListPreference"
-                    )
-                )
-            )
-        }
+        PreferenceScreen.APPEARANCE.addPreferences(
+            themeColorsPreference(summaryKey = "morphe_music_theme_colors_summary")
+        )
     }
 )

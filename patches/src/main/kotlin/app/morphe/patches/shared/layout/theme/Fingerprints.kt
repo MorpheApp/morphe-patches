@@ -18,6 +18,13 @@ import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+internal object ThemeFilterInvertAvailableFingerprint : Fingerprint(
+    definingClass = THEME_FILTER_EXTENSION_CLASS,
+    name = "isInvertAvailable",
+    returnType = "Z",
+    parameters = listOf()
+)
+
 internal object LithoOnBoundsChangeFingerprint : Fingerprint(
     classFingerprint = Fingerprint(
         accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -74,6 +81,14 @@ internal object LithoOnBoundsChangeLegacyFingerprint : Fingerprint(
             location = MatchAfterImmediately()
         )
     )
+)
+
+internal object AccentColorResourceNamesFingerprint : Fingerprint(
+    definingClass = THEME_COLOR_EXTENSION_CLASS,
+    name = "accentColorResourceNames",
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+    returnType = "Ljava/lang/String;",
+    parameters = listOf()
 )
 
 internal object DarkColorResourceNamesFingerprint : Fingerprint(

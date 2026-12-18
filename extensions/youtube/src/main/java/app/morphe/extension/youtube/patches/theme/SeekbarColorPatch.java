@@ -14,10 +14,13 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.graphics.Color;
 
+import androidx.annotation.Nullable;
+
 import java.util.Arrays;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -26,6 +29,17 @@ public final class SeekbarColorPatch {
     private static final boolean SEEKBAR_CUSTOM_COLOR_ENABLED = Settings.SEEKBAR_CUSTOM_COLOR.get();
 
     private static final boolean HIDE_SEEKBAR_THUMBNAIL_ENABLED = Settings.HIDE_SEEKBAR_THUMBNAIL.get();
+
+    /**
+     * The accent of the theme, which the seekbar takes unless it has a color of its own.
+     */
+    @Nullable
+    private static final Integer THEME_ACCENT = ThemeColorPatch.isPatchIncluded() ? ThemeColorPatch.getAccentColor() : null;
+
+    /**
+     * If the seekbar has a color of its own or the accent of the theme, and not the red of the app.
+     */
+    private static final boolean SEEKBAR_COLOR_CHANGED = SEEKBAR_CUSTOM_COLOR_ENABLED || THEME_ACCENT != null;
 
     /**
      * Default color of the litho seekbar.
@@ -75,9 +89,16 @@ public final class SeekbarColorPatch {
         Color.colorToHSV(ORIGINAL_SEEKBAR_COLOR, hsv);
         ORIGINAL_SEEKBAR_COLOR_BRIGHTNESS = hsv[2];
 
-        customSeekbarColor = SEEKBAR_CUSTOM_COLOR_ENABLED
-                ? loadCustomSeekbarColor()
-                : ORIGINAL_SEEKBAR_COLOR;
+        if (SEEKBAR_CUSTOM_COLOR_ENABLED) {
+            customSeekbarColor = loadCustomSeekbarColor();
+        } else if (THEME_ACCENT != null) {
+            customSeekbarColor = THEME_ACCENT;
+            Color.colorToHSV(THEME_ACCENT, customSeekbarColorHSV);
+            customSeekbarColorGradient[0] = THEME_ACCENT;
+            customSeekbarColorGradient[1] = THEME_ACCENT;
+        } else {
+            customSeekbarColor = ORIGINAL_SEEKBAR_COLOR;
+        }
     }
 
     private static int loadCustomSeekbarColor() {
@@ -105,8 +126,11 @@ public final class SeekbarColorPatch {
         return customSeekbarColorGradient[1];
     }
 
+    /**
+     * @return If the seekbar has a color of its own or the accent of the theme.
+     */
     public static boolean isCustomSeekbarColorEnabled() {
-        return SEEKBAR_CUSTOM_COLOR_ENABLED;
+        return SEEKBAR_COLOR_CHANGED;
     }
 
     @SuppressWarnings("SameReturnValue")
@@ -168,7 +192,7 @@ public final class SeekbarColorPatch {
         if (HIDE_SEEKBAR_THUMBNAIL_ENABLED && x0 == 0 && y1 == 0) {
             return HIDDEN_SEEKBAR_GRADIENT_COLORS;
         }
-        return SEEKBAR_CUSTOM_COLOR_ENABLED
+        return SEEKBAR_COLOR_CHANGED
                 ? customSeekbarColorGradient
                 : original;
     }
@@ -177,7 +201,7 @@ public final class SeekbarColorPatch {
      * Injection point.
      */
     public static int[] getLithoLinearGradient(int[] colors, float[] positions) {
-        if (SEEKBAR_CUSTOM_COLOR_ENABLED || HIDE_SEEKBAR_THUMBNAIL_ENABLED) {
+        if (SEEKBAR_COLOR_CHANGED || HIDE_SEEKBAR_THUMBNAIL_ENABLED) {
             // Most litho usage of linear gradients is hooked here,
             // so must only change if the values are those for the seekbar.
             if ((Arrays.equals(FEED_ORIGINAL_SEEKBAR_GRADIENT_COLORS, colors)
@@ -200,7 +224,7 @@ public final class SeekbarColorPatch {
      * Overrides color when video player seekbar is clicked.
      */
     public static int getVideoPlayerSeekbarClickedColor(int colorValue) {
-        if (!SEEKBAR_CUSTOM_COLOR_ENABLED) {
+        if (!SEEKBAR_COLOR_CHANGED) {
             return colorValue;
         }
 
@@ -215,7 +239,7 @@ public final class SeekbarColorPatch {
      * Overrides color used for the video player seekbar.
      */
     public static int getVideoPlayerSeekbarColor(int originalColor) {
-        return SEEKBAR_CUSTOM_COLOR_ENABLED
+        return SEEKBAR_COLOR_CHANGED
                 ? getSeekbarColorValue(originalColor)
                 : originalColor;
     }

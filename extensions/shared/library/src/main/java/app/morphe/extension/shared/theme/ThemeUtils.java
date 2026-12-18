@@ -65,8 +65,6 @@ public class ThemeUtils {
     private static boolean lightColorResolved;
     private static boolean darkColorResolved;
 
-    private static boolean changeForegroundColor;
-
     /**
      * Injection point.
      */
@@ -219,16 +217,9 @@ public class ThemeUtils {
 
     /**
      * The color of the text and the icons Morphe draws on the background of the app.
-     * <p>
-     * The background of the other theme is only used if the app is set to do the same, because a
-     * dark theme with a red background would otherwise give the light theme red text.
      */
     @ColorInt
     public static int getAppForegroundColor() {
-        if (changeForegroundColor) {
-            return Utils.isDarkModeEnabled() ? getThemeLightColor() : getThemeDarkColor();
-        }
-
         // Dark text is the readable one on a bright background.
         // Rec. 601 luma, which weights a channel the way the eye responds to it.
         final int background = getAppBackgroundColor();
@@ -236,14 +227,6 @@ public class ThemeUtils {
                 + 587 * Color.green(background)
                 + 114 * Color.blue(background)) / 1000;
         return luma >= 128 ? Color.BLACK : Color.WHITE;
-    }
-
-    /**
-     * Sets whether the app draws its text and icons with the background color of the other theme,
-     * which Morphe follows so that its own settings match the rest of the app.
-     */
-    public static void setChangeForegroundColor(boolean enabled) {
-        changeForegroundColor = enabled;
     }
 
     @ColorInt
