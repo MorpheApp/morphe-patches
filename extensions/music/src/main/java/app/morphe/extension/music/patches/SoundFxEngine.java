@@ -181,9 +181,35 @@ public final class SoundFxEngine {
         }
     }
 
+    public static void resetToFlat(Profile p) {
+        if (p == null) return;
+        p.eightDEnabled = false;
+        p.eightDMode = 0;
+        p.eightDAmountPct = 100;
+        p.eightDTurnsPerMin = 6.0f;
+        p.eightDHeightPct = 30;
+        p.eightDBassCenter = true;
+        p.eightDReverse = false;
+        applyPreset(p, "Flat");
+        p.roomPct = 50;
+    }
+
     public static void applyPreset(Profile p, String presetName) {
         if (p == null) return;
         if (presetName == null) presetName = "Flat";
+
+        // 8D works as an independent spatial layer on top of any active preset/EQ
+        if ("8D".equals(presetName)) {
+            p.enabled = true;
+            p.eightDEnabled = true;
+            if (p.preset == null || p.preset.isEmpty() || "Flat".equals(p.preset)) {
+                p.preset = "8D";
+            }
+            return;
+        }
+
+        boolean keep8D = p.eightDEnabled;
+        int prevRoomPct = p.roomPct;
 
         p.preset = presetName;
         for (int i = 0; i < 10; i++) p.eqDb[i] = 0f;
@@ -198,13 +224,6 @@ public final class SoundFxEngine {
         p.megaBassPct = 0;
         p.vocalClarityPct = 0;
         p.beatBlastPct = 0;
-        p.eightDEnabled = false;
-        p.eightDMode = 0;
-        p.eightDAmountPct = 100;
-        p.eightDTurnsPerMin = 6.0f;
-        p.eightDHeightPct = 30;
-        p.eightDBassCenter = true;
-        p.eightDReverse = false;
 
         switch (presetName) {
             case "Beat blast":
@@ -329,23 +348,13 @@ public final class SoundFxEngine {
                 p.pitchFollows = true;
                 p.vocalClarityPct = 40;
                 break;
-            case "8D":
-                p.enabled = true;
-                p.eightDEnabled = true;
-                p.eightDMode = 0;
-                p.eightDAmountPct = 100;
-                p.eightDTurnsPerMin = 6.0f;
-                p.eightDHeightPct = 30;
-                p.eightDBassCenter = true;
-                p.eightDReverse = false;
-                p.panoramic360 = true;
-                p.panoramicWidthPct = 75;
-                p.vocalClarityPct = 35;
-                p.reverbPct = 20;
-                p.roomPct = 58;
-                break;
             default: // Flat
                 break;
+        }
+
+        p.eightDEnabled = keep8D;
+        if (keep8D && p.reverbPct == 0) {
+            p.roomPct = prevRoomPct;
         }
     }
 
@@ -1211,7 +1220,7 @@ public final class SoundFxEngine {
             final float targetPunchFactor = bassBoostActive
                     ? Math.min(2.8f, subIntensity * 1.65f + eqBassIntensity * 0.75f + blastAmt * 0.85f)
                     : 0f;
-            final float maxPunchBoost = 0.58f + blastAmt * 0.14f; // up to +4.7dB kick transient in Beat Blast
+            final float maxPunchBoost = 0.58f + blastAmt * 0.14f;
             final float bassThresh = 0.68f + blastAmt * 0.08f;
             final float bassCap = 0.88f + blastAmt * 0.06f;
 
@@ -1389,7 +1398,6 @@ public final class SoundFxEngine {
                         bassL *= punchGain;
                         bassR *= punchGain;
 
-                        // Heavy Club Sidechain Ducking (pushes Beat above Vocals with zero noise!)
                         if (hasBeatBlast) {
                             scEnv = (rawBassPeak > scEnv)
                                     ? (scEnv * scAttackCoeff + rawBassPeak * (1f - scAttackCoeff))
