@@ -45,6 +45,8 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
 
     private static volatile WeakReference<RestoredMiniplayerLabel> currentRef = new WeakReference<>(null);
     private static volatile boolean splashScreenShowing;
+    private static volatile WeakReference<View> splashAnimationView = new WeakReference<>(null);
+    private static volatile boolean splashAnimationViewShown;
 
     private final ViewGroup decor;
     private final ViewTreeObserver observer;
@@ -81,10 +83,20 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
      */
     public static void resetSplashScreenShowing() {
         splashScreenShowing = false;
+        splashAnimationView = new WeakReference<>(null);
+        splashAnimationViewShown = false;
     }
 
     public static void setSplashScreenShowing(boolean showing) {
         splashScreenShowing = showing;
+    }
+
+    /**
+     * Called when the app creates the startup animation view.
+     */
+    public static void setSplashAnimationView(View view) {
+        splashAnimationView = new WeakReference<>(view);
+        splashAnimationViewShown = false;
     }
 
     /**
@@ -93,6 +105,31 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
     public static void onSplashScreenRemoved() {
         splashScreenShowing = false;
         refresh();
+    }
+
+    /**
+     * The flag of the app callbacks can be out of sync with the startup animation, such as when the app is launched
+     * while another app plays audio, so the view of the animation is checked once it is drawn.
+     *
+     * @return If the startup animation is still drawn.
+     */
+    private boolean isSplashScreenShowing() {
+        View animation = splashAnimationView.get();
+        if (animation != null && animation.getRootView() == decor && animation.isShown()) {
+            boolean drawn = true;
+            for (View view = animation; view != null; view = view.getParent() instanceof View parent ? parent : null) {
+                if (view.getAlpha() <= 0) {
+                    drawn = false;
+                    break;
+                }
+            }
+            if (drawn) {
+                splashAnimationViewShown = true;
+                return true;
+            }
+        }
+        // Once the animation was drawn and is no longer, it ended.
+        return !splashAnimationViewShown && splashScreenShowing;
     }
 
     static void refresh() {
@@ -145,7 +182,7 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
         }
 
         // The label is drawn in the window overlay, which the app's startup animation covers.
-        if (splashScreenShowing) {
+        if (isSplashScreenShowing()) {
             removeLabel();
             return true;
         }
