@@ -2095,7 +2095,9 @@ public final class NativePlaylistQueuePatch {
     public static boolean playerControlAvailability(PlayerControls controls, boolean next, boolean original) {
         try {
             if (LocalQueuePatch.isEnabled()) {
-                return LocalQueuePatch.canNavigate(next);
+                // Keep both controls in the player even when the Local Queue has no
+                // adjacent video. Presses are consumed by onPlayerControlPressed().
+                return true;
             }
 
             if (controls.patch_getNavigator() instanceof ServiceNavigator service && ownsNativePlayback(service)) {
@@ -2114,6 +2116,9 @@ public final class NativePlaylistQueuePatch {
      */
     public static boolean onNextPressed(PlayerControls controls) {
         try {
+            if (LocalQueuePatch.isEnabled()) {
+                return LocalQueuePatch.onPlayerControlPressed(true);
+            }
             return controls.patch_getNavigator() instanceof ServiceNavigator service && navigateNative(service, true);
         } catch (Exception ex) {
             Logger.printException(() -> "onNextPressed failure", ex);
@@ -2126,6 +2131,9 @@ public final class NativePlaylistQueuePatch {
      */
     public static boolean onPreviousPressed(PlayerControls controls) {
         try {
+            if (LocalQueuePatch.isEnabled()) {
+                return LocalQueuePatch.onPlayerControlPressed(false);
+            }
             return controls.patch_getNavigator() instanceof ServiceNavigator service && navigateNative(service, false);
         } catch (Exception ex) {
             Logger.printException(() -> "onPreviousPressed failure", ex);

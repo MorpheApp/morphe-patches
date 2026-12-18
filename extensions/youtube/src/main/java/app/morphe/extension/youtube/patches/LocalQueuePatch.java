@@ -181,6 +181,25 @@ public final class LocalQueuePatch {
     }
 
     /**
+     * Handles the main player's Previous/Next controls while Local Queue is active.
+     * The controls stay available in the player, but a missing adjacent queue item is a no-op.
+     */
+    public static boolean onPlayerControlPressed(boolean next) {
+        if (!isEnabled()) return false;
+
+        if (!isAdvanceGuardActive() && canNavigate(next)) {
+            if (next) {
+                advance();
+            } else {
+                navigatePrevious();
+            }
+        }
+        // Consume the event even at either queue boundary so YouTube cannot fall through
+        // to a mix, history item, or suggested video.
+        return true;
+    }
+
+    /**
      * Puts a video at the start of the queue so it plays next, or at the end of the queue.
      * A video already in the queue is moved. If nothing is playing and the queue is empty,
      * the video starts playing.
@@ -192,23 +211,6 @@ public final class LocalQueuePatch {
             }
 
             final boolean playNow = PlayerType.getCurrent().isNoneOrHidden() && size() == 0;
-            if (playNow) {
-                final Item item;
-                synchronized (LOCK) {
-                    load();
-                    Item previous = take(played, videoId);
-                    item = previous != null ? previous : new Item(videoId, null, null);
-                    items.add(item);
-                    save();
-                    fetchMetadataIfNeeded(item);
-                }
-                notifyChanged();
-                if (!startPlayback(videoId)) {
-                    Utils.showSnackbarShort(str("morphe_local_queue_play_failed"));
-                }
-                return;
-            }
-
             synchronized (LOCK) {
                 load();
                 Item item = take(items, videoId);
@@ -229,6 +231,14 @@ public final class LocalQueuePatch {
 
             Utils.showSnackbarShort(str("morphe_queue_added"));
             notifyChanged();
+            // Queue the item before starting it so onVideoChanged can retain it in history.
+            if (playNow) {
+                if (startPlayback(videoId)) {
+                    lastAdvanceTime = System.currentTimeMillis();
+                } else {
+                    Utils.showSnackbarShort(str("morphe_local_queue_play_failed"));
+                }
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "add failure", ex);
         }
@@ -590,10 +600,9 @@ public final class LocalQueuePatch {
             return false;
         }
 
-        // In the background the video may not start, and stays in the queue until onVideoChanged().
-        // Otherwise do not wait for the video to change, because an unavailable video or the video
-        // already playing does not change it, and would block the queue.
-        if (LoadVideoPatch.isAppShown()) {
+        // Keep the queued item until the actual video ID changes. If this is already the
+        // current video, the player may not emit another ID change, so move it now.
+        if (LoadVideoPatch.isAppShown() && videoId.equals(VideoInformation.getVideoId())) {
             moveToPlayed(videoId);
             notifyChanged();
         }
@@ -668,6 +677,7 @@ public final class LocalQueuePatch {
                 notificationPlaybackDispatched = false;
             }
         }
+        lastAdvanceTime = 0;
         notifyChanged();
     }
 
