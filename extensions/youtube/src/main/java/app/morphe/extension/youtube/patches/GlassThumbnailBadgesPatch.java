@@ -680,7 +680,12 @@ public final class GlassThumbnailBadgesPatch {
             return;
         }
         try {
-            setDurationBadge(root, findDurationBadge(root, root, 0));
+            DurationBadge badge = findDurationBadge(root, root, 0);
+            if (badge != null) {
+                badge = new DurationBadge(badge.host, badge.rect, badge.drawables, badge.icons, badge.units,
+                        findBadgeBackgrounds(root, badge));
+            }
+            setDurationBadge(root, badge);
         } catch (Exception ex) {
             Logger.printException(() -> "onRootLaidOut failure", ex);
         }
@@ -743,9 +748,17 @@ public final class GlassThumbnailBadgesPatch {
      * @param icons     The icons of the badge, such as the music note of a music video.
      * @param units     The paint units of the badge that RenderNext draws on the host, such as its background,
      *                  its icons and its text, or null if the host is not a RenderNext view.
+     * @param backgrounds The background of the badge, if other views of the card draw it,
+     *                    see {@link #findBadgeBackgrounds(ViewGroup, DurationBadge)}.
      */
     private record DurationBadge(View host, Rect rect, @Nullable List<Drawable> drawables,
-                                 List<View> icons, @Nullable List<Object> units) {
+                                 List<View> icons, @Nullable List<Object> units,
+                                 List<BadgeBackground> backgrounds) {
+
+        DurationBadge(View host, Rect rect, @Nullable List<Drawable> drawables,
+                      List<View> icons, @Nullable List<Object> units) {
+            this(host, rect, drawables, icons, units, Collections.emptyList());
+        }
 
         /**
          * Sets the rect to where the badge is now, relative to the host.
@@ -771,6 +784,96 @@ public final class GlassThumbnailBadgesPatch {
                 out.union(iconRect);
             }
         }
+    }
+
+    /**
+     * A part of the background of a duration badge that another view of the card draws, below the view of the text.
+     *
+     * @param view The view that draws the part.
+     * @param part A Litho drawable mounted on the view, or a RenderNext paint unit of the view.
+     */
+    private record BadgeBackground(View view, Object part) {
+
+        /**
+         * @return Where the part is drawn, relative to its view.
+         */
+        Rect getBounds() {
+            return part instanceof Drawable drawable
+                    ? drawable.getBounds()
+                    : ElementHostsPatch.getBounds(view, part);
+        }
+
+        /**
+         * @return If the view still draws the part.
+         */
+        boolean isDrawn() {
+            return part instanceof Drawable drawable
+                    ? drawable.getCallback() == view
+                    : ElementHostsPatch.isDrawnBy(view, part);
+        }
+    }
+
+    /**
+     * Some layouts draw the text of the duration in a view of its own, and its dark background in another view,
+     * such as a view of the card that holds it. The glass also covers that background, which shows around
+     * the glass otherwise.
+     *
+     * @return The parts that other views of the card draw around the badge, at most a few times as large.
+     */
+    private static List<BadgeBackground> findBadgeBackgrounds(ViewGroup root, DurationBadge badge) {
+        Rect badgeRect = new Rect();
+        Rect rect = new Rect();
+        badge.getBadgeRect(badgeRect, rect);
+        if (badgeRect.isEmpty()) {
+            return Collections.emptyList();
+        }
+        getRectIn(root, badge.host, rect);
+        badgeRect.offset(rect.left, rect.top);
+        final int maxWidth = badgeRect.width() * MAX_BADGE_PART_OF_ESTIMATE;
+        final int maxHeight = badgeRect.height() * MAX_BADGE_PART_OF_ESTIMATE;
+        // The fields of Litho to its drawables are found on a host that draws some, as the host of the text.
+        final boolean findDrawables = ElementHostsPatch.isLithoHost(badge.host)
+                && !LithoMountedDrawables.find((ViewGroup) badge.host).isEmpty();
+
+        List<BadgeBackground> backgrounds = new ArrayList<>();
+        Rect viewRect = new Rect();
+        ArrayDeque<View> views = new ArrayDeque<>();
+        views.add(root);
+        View view;
+        // The queue holds no nulls, so poll() is null only once it is empty.
+        while ((view = views.poll()) != null) {
+            getRectIn(root, view, viewRect);
+            // A view that draws the background holds the whole badge, as all views it is inside.
+            if (!viewRect.contains(badgeRect)) {
+                continue;
+            }
+            if (view != badge.host) {
+                List<?> parts = ElementHostsPatch.isLithoHost(view)
+                        ? findDrawables ? LithoMountedDrawables.find((ViewGroup) view) : Collections.emptyList()
+                        : ElementHostsPatch.getDrawnUnits(view);
+                for (Object part : parts) {
+                    if (part instanceof ElementHostsPatch.TextPaintUnitInterface
+                            || ElementHostsPatch.isEmptyBackground(part)) {
+                        continue;
+                    }
+                    BadgeBackground background = new BadgeBackground(view, part);
+                    rect.set(background.getBounds());
+                    rect.offset(viewRect.left, viewRect.top);
+                    if (rect.contains(badgeRect) && rect.width() <= maxWidth && rect.height() <= maxHeight) {
+                        backgrounds.add(background);
+                    }
+                }
+            }
+            if (view instanceof ViewGroup group) {
+                for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                    View child = group.getChildAt(i);
+                    if (child.getVisibility() == View.VISIBLE && !FeedVideoCardsPatch.isHorizontalList(child)) {
+                        views.add(child);
+                    }
+                }
+            }
+        }
+        return backgrounds;
     }
 
     @Nullable
@@ -1086,6 +1189,10 @@ public final class GlassThumbnailBadgesPatch {
             getRectIn(root, newBadge.host, hostRect);
             Rect bounds = new Rect(newBadge.rect);
             bounds.offset(hostRect.left, hostRect.top);
+            for (BadgeBackground background : newBadge.backgrounds) {
+                watch(background.view, root);
+                unionBackground(root, background, bounds);
+            }
             setBounds(bounds);
             invalidateSelf();
         }
@@ -1117,7 +1224,22 @@ public final class GlassThumbnailBadgesPatch {
                     return false;
                 }
             }
+            for (BadgeBackground background : shown.backgrounds) {
+                if (!isShownIn(background.view, root) || !background.isDrawn()) {
+                    return false;
+                }
+            }
             return true;
+        }
+
+        /**
+         * Adds a background of the badge to the rect, relative to the root host.
+         */
+        private void unionBackground(View root, BadgeBackground background, Rect rect) {
+            getRectIn(root, background.view, iconRect);
+            Rect bounds = background.getBounds();
+            rect.union(bounds.left + iconRect.left, bounds.top + iconRect.top,
+                    bounds.right + iconRect.left, bounds.bottom + iconRect.top);
         }
 
         @Override
@@ -1147,8 +1269,11 @@ public final class GlassThumbnailBadgesPatch {
             if (badgeRect.isEmpty()) {
                 return;
             }
+            badgeRect.offset(hostRect.left, hostRect.top);
+            for (BadgeBackground background : shown.backgrounds) {
+                unionBackground(root, background, badgeRect);
+            }
             rectF.set(badgeRect);
-            rectF.offset(hostRect.left, hostRect.top);
             final float radius = getCornerRadius(rectF.height());
             Arrays.fill(radii, radius);
             if (!glass.draw(canvas, root, rectF, radii, 0, 0, 255, true)) {
