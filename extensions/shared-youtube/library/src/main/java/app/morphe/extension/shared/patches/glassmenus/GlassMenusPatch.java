@@ -801,9 +801,10 @@ public final class GlassMenusPatch {
                     public void draw(@NonNull Canvas canvas) {
                         if (!canvas.isHardwareAccelerated()) return;
                         super.draw(canvas);
-                        if (getDrawable() == blur && oldBlur != null && !blurDrawn) {
+                        if (getDrawable() == blur && !blurDrawn) {
                             blurDrawn = true;
-                            // The old blur stops blurring on the next frame, also if the menu does not change.
+                            // A new blur blurs only from the frame after it is drawn on One UI, and the old blur
+                            // stops blurring on the next frame, also if the menu does not change.
                             view.postInvalidateOnAnimation();
                         }
                     }
