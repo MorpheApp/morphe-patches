@@ -54,13 +54,13 @@ final class CaptionTextRow extends View {
     }
 
     boolean configure(String text, TextPaint source,
-            CaptionAppearanceStyle appearance, int backgroundColor, boolean reset) {
+            CaptionAppearanceStyle appearance, int foreground, int backgroundColor, boolean reset) {
         final boolean textChanged = !this.text.equals(text);
         // Before Android 9 the paints cannot be compared, so the text is measured again.
         final boolean metricsChanged = Build.VERSION.SDK_INT < Build.VERSION_CODES.P
                 || !CaptionTextLayout.sameMetrics(paint, source);
         final boolean appearanceChanged = !this.appearance.equals(appearance);
-        final boolean foregroundChanged = paint.getColor() != CaptionBaseStyle.foregroundColor();
+        final boolean foregroundChanged = paint.getColor() != foreground;
         final boolean lineBackgroundChanged = background.getColor() != backgroundColor;
         final boolean visualChanged = CaptionViewportPolicy.dualPartNeedsInvalidate(textChanged, metricsChanged,
                 appearanceChanged, foregroundChanged, lineBackgroundChanged);
@@ -80,7 +80,7 @@ final class CaptionTextRow extends View {
         this.text = text;
         this.appearance = appearance;
         paint.set(source);
-        paint.setColor(CaptionBaseStyle.foregroundColor());
+        paint.setColor(foreground);
         background.setColor(backgroundColor);
         if (layoutChanged) forceLayout();
         if (visualChanged) invalidate();

@@ -9,6 +9,7 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.os.Build;
@@ -17,6 +18,7 @@ import android.os.Looper;
 import android.text.TextPaint;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.CaptioningManager;
 
 import androidx.annotation.Nullable;
 
@@ -271,9 +273,13 @@ final class NekoCapPlayback {
         Context context = player.getContext();
         var appearance = CaptionProfiles.communitySingle();
         var paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-        paint.setTypeface(CaptionBaseStyle.typeface());
-        paint.setTextSize(CaptionBaseStyle.fontPixels(context.getResources().getDisplayMetrics(),
-                video.width(), video.height(), SeekBarPreference.clampToRange(Settings.CAPTION_SCALE)));
+        var manager = Settings.MORPHE_CAPTION_STYLE_ACTIVE ? null : context.getSystemService(CaptioningManager.class);
+        var style = manager == null ? null : manager.getUserStyle();
+        var metrics = context.getResources().getDisplayMetrics();
+        paint.setTypeface(style == null ? CaptionBaseStyle.typeface() : style.getTypeface());
+        paint.setTextSize(manager == null
+                ? CaptionBaseStyle.fontPixels(metrics, video.width(), video.height(), SeekBarPreference.clampToRange(Settings.CAPTION_SCALE))
+                : CaptionBaseStyle.androidFontPixels(metrics, manager.getFontScale()));
         boolean automatic = Settings.automaticCaptionWidth(false, Settings.CAPTION_WIDTH_MODE.get());
         int percentage = automatic ? 100 : SeekBarPreference.clampToRange(Settings.CAPTION_WIDTH);
         int cap = Math.max(1, video.pixelWidth() * percentage / 100);
@@ -284,10 +290,10 @@ final class NekoCapPlayback {
             CaptionVideoGeometry.requestCaptionLayout();
             NekoCap.trace("overlay-drawing");
         }
-        row.configure(text, paint, appearance, appearance.lineColor(CaptionBaseStyle.backgroundColor()),
-                true);
+        row.configure(text, paint, appearance, style == null ? Color.WHITE : style.foregroundColor,
+                appearance.lineColor(style == null ? CaptionBaseStyle.backgroundColor() : style.backgroundColor), true);
         row.setBackgroundColor(appearance.windowColor(
-                CaptionBaseStyle.windowColor()));
+                style == null ? CaptionBaseStyle.windowColor() : style.windowColor));
         row.setAutomaticWidth(automatic);
         int width = automatic ? row.automaticBoxWidth(cap) : cap;
         row.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),

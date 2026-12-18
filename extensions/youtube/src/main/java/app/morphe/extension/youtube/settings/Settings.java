@@ -666,6 +666,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting CAPTIONS_ENABLED = new BooleanSetting("morphe_captions_enabled", TRUE, true);
     // Keep every player and its pending callbacks on the same policy until the settings restart.
     public static final boolean CAPTIONS_ACTIVE = CAPTIONS_ENABLED.get();
+    public static final BooleanSetting USE_ANDROID_CAPTION_STYLE = new BooleanSetting("morphe_use_android_caption_style", FALSE, true);
+    public static final boolean MORPHE_CAPTION_STYLE_ACTIVE = CAPTIONS_ACTIVE && !USE_ANDROID_CAPTION_STYLE.get();
     public static final EnumSetting<AutoCaptionsStyle> AUTO_CAPTIONS_STYLE = new EnumSetting<>("morphe_auto_captions_style", AutoCaptionsStyle.DEFAULT, false);
     public static final EnumSetting<AutoCaptionsStyle> SHORTS_AUTO_CAPTIONS_STYLE =
             new EnumSetting<>("morphe_shorts_auto_captions_style", AutoCaptionsStyle.INHERIT, false);

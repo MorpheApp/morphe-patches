@@ -29,46 +29,57 @@ public final class CaptionBaseStyle {
 
     private CaptionBaseStyle() {}
 
-    static int foregroundColor() { return Color.WHITE; }
+    // The native measurement paint lacks the text color. Share the last system
+    // foreground with the two overlay rows without polling Android on each frame.
+    private static volatile int overlayForeground = Color.WHITE;
+
+    static int overlayForeground() { return overlayForeground; }
     static int backgroundColor() { return LINE_BACKGROUND; }
     static int windowColor() { return TRANSPARENT_WINDOW; }
     @Nullable static Typeface typeface() { return null; }
 
     public static int foregroundColor(CaptionStyle style) {
-        return Settings.CAPTIONS_ACTIVE ? foregroundColor() : style.foregroundColor;
+        if (Settings.MORPHE_CAPTION_STYLE_ACTIVE) return Color.WHITE;
+        if (Settings.CAPTIONS_ACTIVE) overlayForeground = style.foregroundColor;
+        return style.foregroundColor;
     }
 
     public static int backgroundColor(CaptionStyle style) {
-        return Settings.CAPTIONS_ACTIVE ? backgroundColor() : style.backgroundColor;
+        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? backgroundColor() : style.backgroundColor;
     }
 
     public static int windowColor(CaptionStyle style) {
-        return Settings.CAPTIONS_ACTIVE ? windowColor() : style.windowColor;
+        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? windowColor() : style.windowColor;
     }
 
     public static int edgeColor(CaptionStyle style) {
-        return Settings.CAPTIONS_ACTIVE ? Color.BLACK : style.edgeColor;
+        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? Color.BLACK : style.edgeColor;
     }
 
     public static int edgeType(CaptionStyle style) {
-        return Settings.CAPTIONS_ACTIVE ? CaptionStyle.EDGE_TYPE_NONE : style.edgeType;
+        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? CaptionStyle.EDGE_TYPE_NONE : style.edgeType;
     }
 
     public static boolean hasBackgroundColor(CaptionStyle style) {
-        return Settings.CAPTIONS_ACTIVE || style.hasBackgroundColor();
+        return Settings.MORPHE_CAPTION_STYLE_ACTIVE || style.hasBackgroundColor();
     }
 
     @Nullable
     public static Typeface typeface(CaptionStyle style) {
-        return Settings.CAPTIONS_ACTIVE ? typeface() : style.getTypeface();
+        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? typeface() : style.getTypeface();
     }
 
     public static float fontScale(CaptioningManager manager) {
-        return Settings.CAPTIONS_ACTIVE ? 1f : manager.getFontScale();
+        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? 1f : manager.getFontScale();
     }
 
     public static float fontScale(float scale) {
-        return Settings.CAPTIONS_ACTIVE ? 1f : scale;
+        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? 1f : scale;
+    }
+
+    // Community cues have no native caption window to supply a scaled font.
+    static float androidFontPixels(DisplayMetrics metrics, float scale) {
+        return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, FONT_REFERENCE_SP, metrics) * scale;
     }
 
     static float fontPixels(DisplayMetrics metrics, float width, float height, int percentage) {

@@ -320,7 +320,8 @@ public final class CaptionViewportPatch {
     }
 
     public static float scaleFontSize(View view, float size) {
-        if (!Settings.CAPTIONS_ACTIVE) return size;
+        // In system style mode YouTube already applied the Android caption scale.
+        if (!Settings.MORPHE_CAPTION_STYLE_ACTIVE) return size;
         float applied = resolvedFontSize(view, size);
         if (view instanceof NativeCaptionFormatting.Window) {
             FontSize previous = fontSizes.get(view);
