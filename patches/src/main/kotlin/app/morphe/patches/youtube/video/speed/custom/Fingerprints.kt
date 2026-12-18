@@ -59,6 +59,39 @@ internal object ShowOldPlaybackSpeedMenuFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Looks up the playback speed in the speeds of the old playback speed menu,
+ * and updates the playback speed item of the player settings menu with its index.
+ */
+internal object PlaybackSpeedItemSpeedFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("[L", "F"),
+    filters = listOf(
+        methodCall(
+            definingClass = "Ljava/lang/Float;",
+            name = "compare"
+        ),
+        methodCall(reference = { InitializePlaybackSpeedValuesFingerprint.originalMethod })
+    )
+)
+
+/**
+ * Sets the text of the playback speed item of the player settings menu.
+ */
+internal object PlaybackSpeedItemTextFingerprint : Fingerprint(
+    classFingerprint = InitializePlaybackSpeedValuesFingerprint,
+    parameters = listOf("[L", "I"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;"
+        ),
+        string("menu_item_playback_speed")
+    )
+)
+
 internal object ServerSideMaxSpeedFeatureFlagFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
