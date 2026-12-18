@@ -19,7 +19,6 @@ import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
-import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
 import app.morphe.patches.shared.layout.comments.hookCommentsInfoButton
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.InputType
@@ -135,13 +134,6 @@ val hideLayoutComponentsPatch = patch(
         addLithoFilter(COMMENTS_FILTER)
         addLithoFilter(CUSTOM_FILTER)
         addLithoFilter(LAYOUT_COMPONENTS_FILTER)
-
-        // region hide floating Play button
-        MusicActivityOnCreateFingerprint.method.addInstruction(
-            0,
-            "invoke-static { p0 }, $LAYOUT_COMPONENTS_FILTER->watchFloatingPlayButton(Landroid/app/Activity;)V"
-        )
-        // endregion
 
         // region hide audio / video toggle
         AudioVideoSwitchPillContainerFingerprint.matchAll().forEach { match ->
@@ -337,6 +329,18 @@ val hideLayoutComponentsPatch = patch(
                     "invoke-static { p0, v$sectionListRegister }, $hideSectionMethod"
                 )
             }
+        }
+        // endregion
+
+        // region hide the floating Play button in playlists
+        FloatingPlayButtonFingerprint.let {
+            val moveResult = it.instructionMatches.last()
+            val register = moveResult.getInstruction<OneRegisterInstruction>().registerA
+
+            it.method.addInstruction(
+                moveResult.index + 1,
+                "invoke-static { v$register }, $LAYOUT_COMPONENTS_FILTER->hideFloatingPlayButton(Landroid/view/View;)V"
+            )
         }
         // endregion
 
