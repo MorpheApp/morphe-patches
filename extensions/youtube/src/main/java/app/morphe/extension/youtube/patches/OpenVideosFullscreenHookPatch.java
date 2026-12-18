@@ -80,6 +80,17 @@ public class OpenVideosFullscreenHookPatch {
         screenInterface.patch_exitFullscreen();
     }
 
+    public static void enterFullscreenMode() {
+        FullscreenInterface screenInterface = fullscreenInterfaceRef.get();
+        if (screenInterface == null) {
+            Logger.printException(() -> "Cannot enter fullscreen mode (interface is null)");
+            return;
+        }
+
+        Logger.printDebug(() -> "Entering fullscreen mode");
+        screenInterface.patch_enterFullscreen();
+    }
+
     /**
      * Changed during patching since this class is also
      * used by {@link OpenVideosFullscreenHookPatch}.
