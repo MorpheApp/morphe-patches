@@ -101,6 +101,7 @@ import app.morphe.extension.shared.patches.ButtonsOrder;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
+import app.morphe.extension.youtube.shared.ActionBarMenu;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -2705,6 +2706,11 @@ public final class NavigationBarPatch {
      */
     public static void setToolbarSettingsOnClickListener(String enumName, View parentView, ImageView imageView) {
         if (SHOW_TOOLBAR_SETTINGS_BUTTON && SETTING_BUTTON_ENUM_NAME.equals(enumName)) {
+            if (imageView != null) {
+                // YouTube tints the toolbar icons white in the Shorts player and may keep that color
+                // on the settings button after leaving it, so track it to reset its color.
+                Utils.runOnMainThread(() -> ActionBarMenu.addToolbarIcon(imageView));
+            }
             Utils.runOnMainThreadDelayed(() -> {
                 if (imageView != null) {
                     imageView.setClickable(true);
