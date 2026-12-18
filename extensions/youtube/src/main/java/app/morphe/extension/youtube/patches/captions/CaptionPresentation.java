@@ -19,6 +19,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
+import app.morphe.extension.youtube.settings.Settings;
 
 /** Final viewport layout in presenter-local pixels. Source timelines and user choices remain with their owners. */
 public final class CaptionPresentation {
@@ -203,6 +204,7 @@ public final class CaptionPresentation {
 
     /** Injected after the host has positioned its children, including during paused surface changes. */
     public static void afterViewportLayout(View view) {
+        if (!Settings.CAPTIONS_ACTIVE) return;
         if (!(view instanceof ViewGroup parent)) return;
         try {
             for (int i = 0; !adjustments.isEmpty() && i < parent.getChildCount(); i++) {

@@ -248,7 +248,7 @@ public final class PlaybackSessionPatch {
 
     public static boolean restoreCaptionPreference(boolean original, CaptionSource source) {
         return restoreCaptionPreference(original, source, () -> Settings.HIDE_CAPTIONS_BUTTON.get()
-                || Settings.AUTO_CAPTIONS_STYLE.get() == AutoCaptionsStyle.BOTH_DISABLED);
+                || (Settings.CAPTIONS_ACTIVE && Settings.AUTO_CAPTIONS_STYLE.get() == AutoCaptionsStyle.BOTH_DISABLED));
     }
 
     static boolean restoreCaptionPreference(boolean original, CaptionSource source, BooleanSupplier captionsHidden) {

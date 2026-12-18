@@ -59,7 +59,7 @@ final class NekoCapPlayback {
     }
 
     static boolean isEnabled() {
-        return isSupported() && Settings.COMMUNITY_CAPTIONS.get();
+        return Settings.CAPTIONS_ACTIVE && isSupported() && Settings.COMMUNITY_CAPTIONS.get();
     }
 
     private static boolean isPatchIncluded() { return false; }

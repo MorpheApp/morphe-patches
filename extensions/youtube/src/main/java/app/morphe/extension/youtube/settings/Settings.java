@@ -663,6 +663,9 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DISABLE_FULLSCREEN_AMBIENT_MODE = new BooleanSetting("morphe_disable_fullscreen_ambient_mode", FALSE, true, new DisableFullscreenAmbientModeAvailability());
 
     // Captions (Player)
+    public static final BooleanSetting CAPTIONS_ENABLED = new BooleanSetting("morphe_captions_enabled", TRUE, true);
+    // Keep every player and its pending callbacks on the same policy until the settings restart.
+    public static final boolean CAPTIONS_ACTIVE = CAPTIONS_ENABLED.get();
     public static final EnumSetting<AutoCaptionsStyle> AUTO_CAPTIONS_STYLE = new EnumSetting<>("morphe_auto_captions_style", AutoCaptionsStyle.DEFAULT, false);
     public static final EnumSetting<AutoCaptionsStyle> SHORTS_AUTO_CAPTIONS_STYLE =
             new EnumSetting<>("morphe_shorts_auto_captions_style", AutoCaptionsStyle.INHERIT, false);

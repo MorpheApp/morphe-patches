@@ -109,7 +109,7 @@ internal val nativeCaptionFormattingPatch = patch {
 
 /** Strict installation: unresolved native contracts propagate as patch failures. */
 internal fun installNativeCaptionFormatting() {
-    hookIndependentCaptionDefaults()
+    hookCaptionStyle()
     val settingsField = CaptionCueToStringFingerprint.instructionMatches[4].fieldReference
     val cueType = settingsField.definingClass
 
@@ -298,10 +298,10 @@ internal fun installNativeCaptionFormatting() {
 
         match.method.addInstructions(
             match.instructionMatches[2].index,
-            """
+            ifCaptionsEnabled("""
                 invoke-static { v$result, v${setterCall.registerC}, v${setterCall.registerD} }, $EXTENSION_CLASS->canReuseCue(ZLjava/lang/Object;Ljava/lang/Object;)Z
                 move-result v$result
-            """
+            """)
         )
     }
 
@@ -313,46 +313,47 @@ internal fun installNativeCaptionFormatting() {
 private const val CAPTION_BASE_STYLE_CLASS = "Lapp/morphe/extension/youtube/patches/captions/CaptionBaseStyle;"
 
 /**
- * Keep Android appearance out of the caption style adapter, its scale source and its listener.
+ * Pass the actual style and scale to the extension for both initial reads and live changes.
  * Leave independent users of CaptioningManager (including system CC enablement) alone.
  */
-private fun hookIndependentCaptionDefaults() {
+private fun hookCaptionStyle() {
     val styleFields = setOf("foregroundColor", "backgroundColor", "windowColor", "edgeType", "edgeColor")
     CaptionStyleAdapterFingerprint.method.apply {
         styleFields.forEach { field ->
             findInstructionIndicesReversedOrThrow(
                 fieldAccess(definingClass = PLATFORM_CAPTION_STYLE, name = field, opcode = Opcode.IGET)
             ).forEach { index ->
-                val register = getInstruction<TwoRegisterInstruction>(index).registerA
-                replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->$field()I")
-                addInstruction(index + 1, "move-result v$register")
+                val read = getInstruction<TwoRegisterInstruction>(index)
+                replaceInstruction(index, "invoke-static { v${read.registerB} }, $CAPTION_BASE_STYLE_CLASS->$field($PLATFORM_CAPTION_STYLE)I")
+                addInstruction(index + 1, "move-result v${read.registerA}")
             }
         }
         replaceCalls(
             "$PLATFORM_CAPTION_STYLE->hasBackgroundColor()Z",
-            "hasBackgroundColor()Z",
+            "hasBackgroundColor($PLATFORM_CAPTION_STYLE)Z",
         )
     }
     CaptionTypefaceResolverFingerprint.method.replaceCalls(
         PLATFORM_CAPTION_TYPEFACE_METHOD,
-        "typeface()Landroid/graphics/Typeface;"
+        "typeface($PLATFORM_CAPTION_STYLE)Landroid/graphics/Typeface;"
     )
 
-    CaptionFontScaleFingerprint.method.replaceCalls(PLATFORM_CAPTION_FONT_SCALE_METHOD, "fontScale()F")
+    CaptionFontScaleFingerprint.method.replaceCalls(
+        PLATFORM_CAPTION_FONT_SCALE_METHOD,
+        "fontScale(Landroid/view/accessibility/CaptioningManager;)F"
+    )
 
     CaptionFontScaleChangedFingerprint.method.addInstructions(0, """
-        invoke-static {}, $CAPTION_BASE_STYLE_CLASS->fontScale()F
+        invoke-static/range { p1 .. p1 }, $CAPTION_BASE_STYLE_CLASS->fontScale(F)F
         move-result p1
     """)
 }
 
-/**
- * Replaces every call to [platformCall] in this method, since a method can read the same preference
- * more than once. The default takes no arguments and returns the same type as the platform call.
- */
+/** Forward the receiver of each platform getter, including repeated reads in the same method. */
 private fun MutableMethod.replaceCalls(platformCall: String, baseMethod: String) {
     findInstructionIndicesReversed(methodCall(smali = platformCall)).forEach { index ->
-        replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->$baseMethod")
+        val receiver = getInstruction(index).registersUsed.single()
+        replaceInstruction(index, "invoke-static/range { v$receiver .. v$receiver }, $CAPTION_BASE_STYLE_CLASS->$baseMethod")
     }
 }
 
@@ -484,7 +485,7 @@ private fun hookPublisherPen() {
 
         definition.addInstructions(
             it.instructionMatches.last().index + 1,
-            """
+            ifCaptionsEnabled("""
                 iget-object v$value, v$pen, $segmentBackgroundField
                 invoke-static { p2, v$value }, $EXTENSION_CLASS->readSegmentBackground(Lorg/xml/sax/Attributes;$EXTENSION_SEGMENT_BACKGROUND_CLASS)$EXTENSION_SEGMENT_BACKGROUND_CLASS
                 move-result-object v$value
@@ -507,7 +508,7 @@ private fun hookPublisherPen() {
                 iput-object v$value, v$pen, $edgeColorField
                 :native_edge
                 iget v$value, v$pen, $legacyOpacityField
-            """
+            """)
         )
     }
 
@@ -632,7 +633,7 @@ private fun useLazyCaptionText() {
     if (is_21_46_or_greater) shareStyledCaptionPrefixes()
     fingerprint.let {
         // Overrides every read of the flag. 21.49 reads the lazy text flag twice.
-        it.method.insertLiteralOverride(it.instructionMatches.first().index, true)
+        it.method.insertLiteralOverride(it.instructionMatches.first().index, "$EXTENSION_CLASS->useLazyCaptionText(Z)Z")
     }
 }
 
@@ -669,10 +670,10 @@ private fun hookLegacyHtmlDecoders() {
 
         it.method.addInstructionsAtControlFlowLabel(
             returnMatch.index,
-            """
+            ifCaptionsEnabled("""
                 invoke-static { v$register }, $EXTENSION_LEGACY_PEN_CLASS->restore(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
                 move-result-object v$register
-            """
+            """)
         )
     }
 
@@ -755,12 +756,12 @@ private fun hookPublisherWindowStyle(cueWindowStyleField: FieldReference): Field
     borderMatch.getInstruction<TwoRegisterInstruction>().let { store ->
         definition.addInstructions(
             borderMatch.index + 1,
-            """
+            ifCaptionsEnabled("""
                 iget-object v${store.registerA}, v${store.registerB}, $definitionStyleField
                 invoke-static { p2, v${store.registerA} }, $EXTENSION_CLASS->readWindowStyle(Lorg/xml/sax/Attributes;$EXTENSION_WINDOW_STYLE_CLASS)$EXTENSION_WINDOW_STYLE_CLASS
                 move-result-object v${store.registerA}
                 iput-object v${store.registerA}, v${store.registerB}, $definitionStyleField
-            """
+            """)
         )
     }
 
@@ -777,12 +778,12 @@ private fun hookPublisherWindowStyle(cueWindowStyleField: FieldReference): Field
     coordinateMatch.getInstruction<TwoRegisterInstruction>().let { store ->
         positionDefinition.addInstructions(
             coordinateMatch.index + 1,
-            """
+            ifCaptionsEnabled("""
                 iget-boolean v${store.registerA}, v${store.registerB}, $authoredField
                 invoke-static { p2, v${store.registerA} }, $EXTENSION_CLASS->readPublisherPlacement(Lorg/xml/sax/Attributes;Z)Z
                 move-result v${store.registerA}
                 iput-boolean v${store.registerA}, v${store.registerB}, $authoredField
-            """
+            """)
         )
     }
 
@@ -847,8 +848,14 @@ private fun hookPublisherWindowStyle(cueWindowStyleField: FieldReference): Field
             """
                 iget-object t0, p1, $windowStyleSourceField
                 iget-object t0, t0, $definitionStyleField
+                sget-boolean t1, $CAPTIONS_ACTIVE
+                if-eqz t1, :stock
                 invoke-static { t0 }, $EXTENSION_CLASS->rowAlignment($EXTENSION_WINDOW_STYLE_CLASS)I
                 move-result t1
+                goto :create
+                :stock
+                move/from16 t1, v${style.registerD}
+                :create
                 invoke-direct { v${style.registerC}, t1, v${style.registerE}, v${style.registerF} }, ${styleConstructor.methodReference}
                 iput-object t0, v${style.registerC}, $cueWindowStyleField
             """

@@ -8,7 +8,7 @@
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
@@ -54,10 +54,10 @@ internal fun installCaptionPlayerScope(nonceGetter: MethodReference) {
         ready.parameterTypes.take(owner.index),
         MethodUtil.isStatic(ready)
     )
-    ready.addInstruction(
+    ready.addInstructions(
         0,
-        "invoke-static/range { p$register .. p$register }, " +
-                "$AUTO_CAPTIONS_CLASS->videoInformationLoaded(Ljava/lang/Object;)V"
+        ifCaptionsEnabled("invoke-static/range { p$register .. p$register }, " +
+                "$AUTO_CAPTIONS_CLASS->videoInformationLoaded(Ljava/lang/Object;)V")
     )
 
     val deadline = ImmutableField(

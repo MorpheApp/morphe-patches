@@ -15,6 +15,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.youtube.layout.player.fullscreen.YouTubePlayerViewOnLayoutFingerprint
 import app.morphe.patches.youtube.layout.player.fullscreen.fullscreenVideoScalePatch
 import app.morphe.patches.youtube.misc.playservice.is_21_10_or_greater
@@ -58,13 +59,18 @@ class CaptionViewportPatchTest {
                     val reads = code.indices.drop(literal + 1).takeWhile {
                         code[it].opcode != Opcode.CONST_WIDE_32 && code[it].opcode != Opcode.INVOKE_DIRECT &&
                             code[it].opcode != Opcode.INVOKE_DIRECT_RANGE
-                    }.filter { code[it].opcode == Opcode.MOVE_RESULT }
+                    }.filter {
+                        code[it].opcode == Opcode.MOVE_RESULT &&
+                            ((code[it - 1] as? ReferenceInstruction)?.reference as? MethodReference)?.name != "useLazyCaptionText"
+                    }
                     assertTrue(reads.isNotEmpty(), "Missing caption storage read")
                     for (read in reads) {
-                        val forced = code[read + 1]
-                        assertEquals(1L, (forced as? WideLiteralInstruction)?.wideLiteral)
-                        assertEquals((code[read] as OneRegisterInstruction).registerA,
-                            (forced as OneRegisterInstruction).registerA)
+                        val hook = code[read + 1] as ReferenceInstruction
+                        assertEquals("useLazyCaptionText", (hook.reference as MethodReference).name)
+                        val original = (code[read] as OneRegisterInstruction).registerA
+                        assertEquals(listOf(original), hook.registersUsed.toList())
+                        assertEquals(Opcode.MOVE_RESULT, code[read + 2].opcode)
+                        assertEquals(original, (code[read + 2] as OneRegisterInstruction).registerA)
                     }
                 }
                 if (is_21_15_or_greater) {
@@ -72,11 +78,20 @@ class CaptionViewportPatchTest {
                         name = "restoreAfterLayoutMismatch", definingClass = "${extension}StableCaptionBlocks;",
                     ))).method
                     assertEquals("onMeasure", retry.name)
-                    val nativeMeasurements = retry.implementation!!.instructions.mapNotNull {
+                    // Disabled: the stock body runs exactly once and returns before any Morphe layout work.
+                    fun checkBypass(method: com.android.tools.smali.dexlib2.iface.Method, nativeBody: String) {
+                        val code = method.implementation!!.instructions.take(4)
+                        assertEquals(CAPTIONS_ACTIVE, (code[0] as ReferenceInstruction).reference.toString())
+                        assertEquals(Opcode.IF_NEZ, code[1].opcode)
+                        assertEquals(nativeBody, ((code[2] as ReferenceInstruction).reference as MethodReference).name)
+                        assertEquals(Opcode.RETURN_VOID, code[3].opcode)
+                    }
+                    checkBypass(retry, "patch_measureNativeCaption")
+                    val nativeMeasurements = retry.implementation!!.instructions.drop(4).mapNotNull {
                         (it as? ReferenceInstruction)?.reference as? MethodReference
                     }.filter { it.name == "patch_measureNativeCaption" }
                     assertEquals(4, nativeMeasurements.size)
-                    val measureCalls = retry.implementation!!.instructions.mapNotNull {
+                    val measureCalls = retry.implementation!!.instructions.drop(4).mapNotNull {
                         ((it as? ReferenceInstruction)?.reference as? MethodReference)?.name
                     }
                     assertTrue(measureCalls.indexOf("prepare") in 0 until measureCalls.indexOf("patch_measureNativeCaption"))
@@ -92,7 +107,8 @@ class CaptionViewportPatchTest {
                         name = "restoreMultiRowAfterMismatch", definingClass = "${extension}NativeCaptionDirection;",
                     ))).matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }.single().method
                     assertEquals("onMeasure", alternate.name)
-                    val alternateCalls = alternate.implementation!!.instructions.mapNotNull {
+                    checkBypass(alternate, "patch_measureNativeDirection")
+                    val alternateCalls = alternate.implementation!!.instructions.drop(4).mapNotNull {
                         (it as? ReferenceInstruction)?.reference as? MethodReference
                     }
                     val alternateBodies = alternateCalls.filter { it.name == "patch_measureNativeDirection" }
@@ -111,20 +127,32 @@ class CaptionViewportPatchTest {
                         val references = adapter.method.implementation!!.instructions.mapNotNull {
                             (it as? ReferenceInstruction)?.reference
                         }
-                        val defaults = references.filterIsInstance<MethodReference>()
-                            .filter { it.definingClass == baseStyle }.map { it.name }.toSet()
+                        val inputs = references.filterIsInstance<MethodReference>()
+                            .filter { it.definingClass == baseStyle }
+                        assertTrue(inputs.all { it.parameterTypes.singleOrNull()?.toString() == PLATFORM_CAPTION_STYLE },
+                            "The adapter must pass the original Android caption style to the extension")
+                        val defaults = inputs.map { it.name }.toSet()
                         assertTrue(defaults.containsAll(setOf("foregroundColor", "backgroundColor", "windowColor",
                             "edgeColor", "edgeType")))
                         assertTrue(references.none {
                             it.toString().startsWith("Landroid/view/accessibility/CaptioningManager\$CaptionStyle;->")
-                        }, "The native style adapter must not read Android appearance fields")
+                        }, "All caption style fields must follow the same preference")
                     }
                     for (name in listOf("typeface", "fontScale")) {
                         val readers = Fingerprint(filters = listOf(methodCall(name = name, definingClass = baseStyle)))
                             .matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }
                         assertTrue(readers.isNotEmpty(), "Missing independent caption default: $name")
-                        if (name == "fontScale") assertTrue(readers.any { it.method.name == "onFontScaleChanged" },
-                            "System font-scale changes must not restore Android appearance")
+                        val inputs = readers.flatMap { reader ->
+                            reader.method.implementation!!.instructions.mapNotNull {
+                                val method = (it as? ReferenceInstruction)?.reference as? MethodReference
+                                if (method?.definingClass == baseStyle && method.name == name)
+                                    method.parameterTypes.single().toString() else null
+                            }
+                        }.toSet()
+                        if (name == "fontScale") {
+                            assertTrue(readers.any { it.method.name == "onFontScaleChanged" })
+                            assertEquals(setOf("Landroid/view/accessibility/CaptioningManager;", "F"), inputs)
+                        } else assertEquals(setOf(PLATFORM_CAPTION_STYLE), inputs)
                     }
                     val widthHooks = Fingerprint(filters = listOf(methodCall(
                         name = "desiredWidth", definingClass = "${extension}NativeCaptionDirection;",

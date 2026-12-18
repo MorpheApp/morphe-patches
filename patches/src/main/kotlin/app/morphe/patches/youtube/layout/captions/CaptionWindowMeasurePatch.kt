@@ -11,6 +11,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.validate
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction22t
@@ -40,15 +42,29 @@ internal val captionWindowMeasurePatch = patch(
                         && heightModeRegister != branch.registerA) { "Unexpected caption measure operands" }
             }
 
+            // Neither mode is scratch space. Preserve both for the rest of the native measure.
+            val widthMode = branch.registerA
+            val mode = it.method.getFreeRegisterProvider(branchIndex, 1,
+                listOf(widthMode, heightModeRegister, branch.registerB)).getFreeRegister4Bit()
             it.method.replaceInstruction(
                 branchIndex,
                 BuilderInstruction22t(
                     branch.opcode,
-                    heightModeRegister,
+                    mode,
                     branch.registerB,
                     branch.target
                 )
             )
+            it.method.addInstructionsAtControlFlowLabel(branchIndex, """
+                sget-boolean v$mode, $CAPTIONS_ACTIVE
+                if-eqz v$mode, :stock
+                move v$mode, v$heightModeRegister
+                goto :compare
+                :stock
+                move v$mode, v$widthMode
+                :compare
+                nop
+            """)
         }
     }
 }

@@ -28,6 +28,17 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import com.android.tools.smali.dexlib2.builder.BuilderInstruction
 
+internal const val CAPTIONS_ACTIVE = "Lapp/morphe/extension/youtube/settings/Settings;->CAPTIONS_ACTIVE:Z"
+
+/** Skip an inserted block without changing the original instructions or their live registers. */
+internal fun ifCaptionsEnabled(instructions: String) = """
+    sget-boolean t0, $CAPTIONS_ACTIVE
+    if-eqz t0, :captions_disabled
+    $instructions
+    :captions_disabled
+    nop
+"""
+
 /**
  * Caption settings. Used to organize all caption related settings together.
  */
@@ -129,6 +140,7 @@ val captionsPatch = patch(
                     )
                 },
             ),
+            SwitchPreference("morphe_captions_enabled", summary = true),
             category("morphe_caption_visibility_group", visibility),
             category("morphe_captions_presentation", presentation),
             category("morphe_captions_languages", languages),

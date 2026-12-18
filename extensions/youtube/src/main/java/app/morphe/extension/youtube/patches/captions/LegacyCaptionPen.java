@@ -20,6 +20,7 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.captions.NativeCaptionFormatting.SegmentBackground;
+import app.morphe.extension.youtube.settings.Settings;
 
 /** Carries pen styles through the legacy HTML decoders and cumulative text assembly. */
 @SuppressWarnings("unused")
@@ -97,6 +98,7 @@ public final class LegacyCaptionPen {
     }
 
     public static Spanned fromHtml(String source) {
+        if (!Settings.CAPTIONS_ACTIVE) return Html.fromHtml(source, Html.FROM_HTML_MODE_LEGACY);
         if (!source.contains("<" + PREFIX)) return Html.fromHtml(source, Html.FROM_HTML_MODE_LEGACY);
         Ranges ranges = new Ranges();
         // With an unknown first tag, Android's HTML parser may treat the pen as the

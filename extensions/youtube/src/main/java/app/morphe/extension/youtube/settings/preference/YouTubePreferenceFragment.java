@@ -13,6 +13,7 @@ package app.morphe.extension.youtube.settings.preference;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 import android.widget.Toolbar;
 
@@ -51,6 +52,15 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         try {
             preferenceScreen = getPreferenceScreen();
             initializeMainScreen(preferenceScreen);
+
+            // Disable the whole group, including custom editors, without changing its saved values.
+            if (findPreference("morphe_captions_screen") instanceof PreferenceScreen captions) {
+                for (int i = 0; i < captions.getPreferenceCount(); i++) {
+                    if (captions.getPreference(i) instanceof PreferenceGroup group) {
+                        group.setDependency(Settings.CAPTIONS_ENABLED.key);
+                    }
+                }
+            }
 
             Activity activity = getActivity();
             Intent intent = activity.getIntent();
