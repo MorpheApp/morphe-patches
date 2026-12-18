@@ -236,11 +236,14 @@ public final class GlassThumbnailBadgesPatch {
      * Draws the card again when a view inside it is drawn again, such as the thumbnail when its image is loaded,
      * so the glass drawn on the card shows the view as it is now. The card itself does not draw the views inside it
      * again, so the card is drawn again only once.
+     *
+     * @return The watcher of the view, or null if the view is the owner.
      */
-    private static void watch(View view, View owner) {
+    @Nullable
+    private static RedrawWatcher watch(View view, View owner) {
         if (view == owner) {
             // The glass is on the overlay of the view, which is drawn with it.
-            return;
+            return null;
         }
         RedrawWatcher watcher = watchers.get(view);
         if (watcher == null) {
@@ -249,6 +252,7 @@ public final class GlassThumbnailBadgesPatch {
             view.getOverlay().add(watcher);
         }
         watcher.owners.add(owner);
+        return watcher;
     }
 
     /**
@@ -258,6 +262,8 @@ public final class GlassThumbnailBadgesPatch {
         private final WeakReference<View> viewRef;
         /** The views drawn again with the view. */
         final Set<View> owners = Collections.newSetFromMap(new WeakHashMap<>());
+        /** How many times the view was drawn, not counting the copies drawn for the glass. */
+        int redraws;
 
         RedrawWatcher(View view) {
             viewRef = new WeakReference<>(view);
@@ -268,6 +274,7 @@ public final class GlassThumbnailBadgesPatch {
             if (isDrawingCopy()) {
                 return;
             }
+            redraws++;
             View view = viewRef.get();
             if (view == null) {
                 return;
@@ -370,6 +377,19 @@ public final class GlassThumbnailBadgesPatch {
         private View pendingSource;
         @Nullable
         private RenderNode node;
+        /** The watcher of the source the node was recorded from, or null to record the node again. */
+        @Nullable
+        private RedrawWatcher recordedWatcher;
+        /** The redraws of the source when the node was recorded, see {@link RedrawWatcher#redraws}. */
+        private int recordedRedraws;
+        /** The image of RenderNext the node was recorded from, or null if it was an image view. */
+        @Nullable
+        private WeakReference<Object> recordedUnitRef;
+        /** Where the view of the source started in the node, and the size of the node, when it was recorded. */
+        private int recordedOffsetX;
+        private int recordedOffsetY;
+        private int recordedWidth;
+        private int recordedHeight;
         /** If the last glass was drawn over the video of the inline player. */
         boolean drewOverVideo;
         /** The window blur behind the badge, while the card plays its video. Null until needed. */
@@ -440,7 +460,7 @@ public final class GlassThumbnailBadgesPatch {
                     return false;
                 }
 
-                RenderNode blurred = record(source, sourceUnit, blurRadius);
+                RenderNode blurred = record(source, sourceUnit, watch(source, owner), blurRadius);
 
                 final int saveCount = canvas.save();
                 if (cover) {
@@ -458,8 +478,6 @@ public final class GlassThumbnailBadgesPatch {
                 canvas.translate(originX - area.left, originY - area.top);
                 drawFinish(canvas, bounds, alpha, density);
                 canvas.restoreToCount(saveCount);
-
-                watch(source, owner);
                 return true;
             } catch (Exception ex) {
                 Logger.printException(() -> "draw failure", ex);
@@ -529,20 +547,40 @@ public final class GlassThumbnailBadgesPatch {
             }
         }
 
+        /**
+         * @param watcher The watcher of the source, or null if the source is the owner.
+         * @return The node with the thumbnail behind the badge, which blurs it.
+         */
         @RequiresApi(Build.VERSION_CODES.S)
-        private RenderNode record(View source, @Nullable Object unit, float blurRadius) {
+        private RenderNode record(View source, @Nullable Object unit, @Nullable RedrawWatcher watcher,
+                                  float blurRadius) {
+            final int width = area.width();
+            final int height = area.height();
+            final int offsetX = sourceViewRect.left - area.left;
+            final int offsetY = sourceViewRect.top - area.top;
             RenderNode blurred = node;
+            // The thumbnail is blurred again whenever the node is recorded again, so the node is kept
+            // while the source was not drawn again, such as when the card is drawn again for a badge.
+            // A source is drawn again whenever what it shows changes. Its watcher is drawn with it,
+            // unless it was removed from the overlay. Without a watcher the source is the owner,
+            // which can show another thumbnail whenever it draws the glass.
+            if (blurred != null && blurred.hasDisplayList() && watcher != null && watcher == recordedWatcher
+                    && watcher.getCallback() != null && watcher.redraws == recordedRedraws
+                    && (unit == null ? recordedUnitRef == null
+                    : recordedUnitRef != null && recordedUnitRef.get() == unit)
+                    && offsetX == recordedOffsetX && offsetY == recordedOffsetY
+                    && width == recordedWidth && height == recordedHeight) {
+                return blurred;
+            }
             if (blurred == null) {
                 blurred = new RenderNode("GlassThumbnailBadge");
                 node = blurred;
                 setRenderEffect(blurred, blurRadius);
             }
-            final int width = area.width();
-            final int height = area.height();
             blurred.setPosition(0, 0, width, height);
             RecordingCanvas recording = blurred.beginRecording(width, height);
             try {
-                recording.translate(sourceViewRect.left - area.left, sourceViewRect.top - area.top);
+                recording.translate(offsetX, offsetY);
                 drawSource(recording, source, unit);
             } finally {
                 blurred.endRecording();
@@ -550,6 +588,13 @@ public final class GlassThumbnailBadgesPatch {
             if (RENEW_BLUR_AFTER_RECORDING) {
                 setRenderEffect(blurred, blurRadius);
             }
+            recordedWatcher = watcher;
+            recordedRedraws = watcher != null ? watcher.redraws : 0;
+            recordedUnitRef = unit != null ? new WeakReference<>(unit) : null;
+            recordedOffsetX = offsetX;
+            recordedOffsetY = offsetY;
+            recordedWidth = width;
+            recordedHeight = height;
             return blurred;
         }
 
