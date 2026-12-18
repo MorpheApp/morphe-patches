@@ -43,6 +43,8 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
     private static final int LABEL_TEXT_SIZE_SP = 10;
     private static final int LABEL_BACKGROUND_COLOR = 0xE6212121;
 
+    private static final int RIVE_ANIMATION_ID = ResourceUtils.getIdIdentifier("rive_animation");
+
     private static volatile WeakReference<RestoredMiniplayerLabel> currentRef = new WeakReference<>(null);
     private static volatile boolean splashScreenShowing;
     private static volatile WeakReference<View> splashAnimationView = new WeakReference<>(null);
@@ -94,7 +96,8 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
     /**
      * Called when the app creates the startup animation view.
      */
-    public static void setSplashAnimationView(View view) {
+    public static void setSplashAnimationView(@Nullable View view) {
+        if (view == null) return;
         splashAnimationView = new WeakReference<>(view);
         splashAnimationViewShown = false;
     }
@@ -108,28 +111,51 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
     }
 
     /**
-     * The flag of the app callbacks can be out of sync with the startup animation, such as when the app is launched
-     * while another app plays audio, so the view of the animation is checked once it is drawn.
-     *
-     * @return If the startup animation is still drawn.
+     * Returns if the startup animation is still drawn. The lifetime of the animation view can
+     * differ from the app callbacks that show and remove it, especially when the app is launched
+     * while another app plays audio, so the view itself is checked whenever it is known.
      */
     private boolean isSplashScreenShowing() {
-        View animation = splashAnimationView.get();
-        if (animation != null && animation.getRootView() == decor && animation.isShown()) {
-            boolean drawn = true;
-            for (View view = animation; view != null; view = view.getParent() instanceof View parent ? parent : null) {
-                if (view.getAlpha() <= 0) {
-                    drawn = false;
-                    break;
-                }
+        View animationView = splashAnimationView.get();
+        if (animationView != null) {
+            if (animationView.getRootView() == decor) {
+                boolean visible = isEffectivelyVisible(animationView);
+                if (visible) splashAnimationViewShown = true;
+                return visible;
             }
-            if (drawn) {
-                splashAnimationViewShown = true;
-                return true;
+            if (splashAnimationViewShown) return false;
+        }
+
+        if (RIVE_ANIMATION_ID != 0) {
+            View riveAnimation = decor.findViewById(RIVE_ANIMATION_ID);
+            if (riveAnimation != null) {
+                boolean visible = isEffectivelyVisible(riveAnimation);
+                if (visible) {
+                    splashAnimationView = new WeakReference<>(riveAnimation);
+                    splashAnimationViewShown = true;
+                    return true;
+                }
+                if (splashAnimationViewShown) return false;
+            } else if (splashAnimationViewShown) {
+                return false;
             }
         }
-        // Once the animation was drawn and is no longer, it ended.
-        return !splashAnimationViewShown && splashScreenShowing;
+
+        return splashScreenShowing;
+    }
+
+    private boolean isEffectivelyVisible(View view) {
+        if (view.getRootView() != decor) return false;
+        View current = view;
+        while (current != null) {
+            if (!current.isShown() || current.getVisibility() != View.VISIBLE || current.getAlpha() <= 0f) {
+                return false;
+            }
+            if (current == decor) return true;
+            if (!(current.getParent() instanceof View parent)) return false;
+            current = parent;
+        }
+        return false;
     }
 
     static void refresh() {
