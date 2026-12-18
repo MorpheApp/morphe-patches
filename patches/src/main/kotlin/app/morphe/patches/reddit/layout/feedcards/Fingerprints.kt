@@ -343,6 +343,30 @@ internal object GraphicsLayerScopeResetFingerprint : Fingerprint(
             returnType = "V",
             location = MatchAfterWithin(4)
         ),
+        // rotationX
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "this",
+            parameters = listOf("F"),
+            returnType = "V",
+            location = MatchAfterWithin(6)
+        ),
+        // rotationY
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "this",
+            parameters = listOf("F"),
+            returnType = "V",
+            location = MatchAfterWithin(4)
+        ),
+        // rotationZ
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "this",
+            parameters = listOf("F"),
+            returnType = "V",
+            location = MatchAfterWithin(4)
+        ),
         // shape
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,

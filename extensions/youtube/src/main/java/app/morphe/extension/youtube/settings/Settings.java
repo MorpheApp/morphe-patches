@@ -133,6 +133,7 @@ import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.ThumbnailOption
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.ThumbnailStillTime;
 import app.morphe.extension.youtube.patches.ghostplay.GhostExternalLinks;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
+import app.morphe.extension.youtube.patches.keyboard.KeyboardShortcutsPatch.SeekLength;
 import app.morphe.extension.youtube.patches.returnyoutubeusername.ReturnYouTubeUsernamePatch;
 import app.morphe.extension.youtube.patches.spoof.SpoofVideoStreamsPatch.SpoofClientAv1Availability;
 import app.morphe.extension.youtube.patches.theme.ThemePatch.RiveSplashScreenDurationAvailability;
@@ -285,8 +286,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_AISLIST_BLOCKLIST_SEARCH = new BooleanSetting("morphe_hide_aislist_blocklist_search", FALSE);
     public static final BooleanSetting HIDE_AISLIST_WARNLIST_HOME = new BooleanSetting("morphe_hide_aislist_warnlist_home", FALSE);
     public static final BooleanSetting HIDE_AISLIST_WARNLIST_SEARCH = new BooleanSetting("morphe_hide_aislist_warnlist_search", FALSE);
-    public static final StringSetting AISLIST_BLOCKLIST_CACHE = new StringSetting("morphe_aislist_blocklist_cache", "", false, ImportExport.EXCLUDE);
-    public static final StringSetting AISLIST_WARNLIST_CACHE = new StringSetting("morphe_aislist_warnlist_cache", "", false, ImportExport.EXCLUDE);
     public static final LongSetting AISLIST_LAST_FETCH_MS = new LongSetting("morphe_aislist_last_fetch_ms", 0L, false, ImportExport.EXCLUDE);
     public static final LongSetting AISLIST_HIDE_COUNT_HOME = new LongSetting("morphe_aislist_hide_count_home", 0L);
     public static final LongSetting AISLIST_HIDE_COUNT_SEARCH = new LongSetting("morphe_aislist_hide_count_search", 0L);
@@ -699,6 +698,9 @@ public class Settings extends SharedYouTubeSettings {
             new BooleanSetting("morphe_copy_transcript_chapters", FALSE, false, parent(COPY_TRANSCRIPT));
     public static final BooleanSetting COPY_TRANSCRIPT_SHORTS_FLYOUT =
             new BooleanSetting("morphe_copy_transcript_shorts_flyout", FALSE, false, parent(COPY_TRANSCRIPT));
+    public static final BooleanSetting TRANSCRIPT_SEARCH = new BooleanSetting("morphe_transcript_search", FALSE, true);
+    public static final BooleanSetting TRANSCRIPT_SEARCH_FLYOUT =
+            new BooleanSetting("morphe_transcript_search_flyout", TRUE, false, parent(TRANSCRIPT_SEARCH));
     public static final BooleanSetting COMMUNITY_CAPTIONS = new BooleanSetting(
             "morphe_community_captions", FALSE, () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final BooleanSetting CAPTIONS_IN_PIP = new BooleanSetting("morphe_captions_in_pip", FALSE);
@@ -754,6 +756,7 @@ public class Settings extends SharedYouTubeSettings {
 
     // Casting (Player)
     public static final BooleanSetting RESTORE_OLD_CAST_BEHAVIOR = new BooleanSetting("morphe_restore_old_cast_behavior", FALSE, true);
+    public static final BooleanSetting DISABLE_TV_AUTOCONNECT = new BooleanSetting("morphe_disable_tv_autoconnect", FALSE);
     public static final BooleanSetting CAST_AD_FREE_CAST_MENU = new BooleanSetting("morphe_cast_ad_free_cast_menu", TRUE, true);
     public static final EnumSetting<CastCodecs> CAST_AD_FREE_CODECS = new EnumSetting<>("morphe_cast_ad_free_codecs", CastCodecs.VP9, parent(CAST_AD_FREE_CAST_MENU));
     public static final EnumSetting<CastQuality> CAST_AD_FREE_QUALITY = new EnumSetting<>("morphe_cast_ad_free_quality", CastQuality.P1080, parent(CAST_AD_FREE_CAST_MENU));
@@ -1218,6 +1221,26 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting REMEMBER_SHORTS_QUALITY_LAST_SELECTED = new BooleanSetting("morphe_remember_shorts_quality_last_selected", FALSE);
     public static final BooleanSetting REMEMBER_VIDEO_QUALITY_LAST_SELECTED_TOAST = new BooleanSetting("morphe_remember_video_quality_last_selected_toast", TRUE, false, parentsAny(REMEMBER_VIDEO_QUALITY_LAST_SELECTED, REMEMBER_SHORTS_QUALITY_LAST_SELECTED));
 
+    // Keyboard shortcuts.
+    public static final BooleanSetting KEYBOARD_SHORTCUTS = new BooleanSetting("morphe_keyboard_shortcuts", FALSE);
+    public static final BooleanSetting KEYBOARD_SHORTCUT_PLAY_PAUSE = new BooleanSetting("morphe_keyboard_shortcut_play_pause", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_HOLD_SPEED = new BooleanSetting("morphe_keyboard_shortcut_hold_speed", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_SEEK = new BooleanSetting("morphe_keyboard_shortcut_seek", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final EnumSetting<SeekLength> KEYBOARD_SHORTCUT_SEEK_LENGTH = new EnumSetting<>("morphe_keyboard_shortcut_seek_length", SeekLength.SECONDS_10, parent(KEYBOARD_SHORTCUT_SEEK));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_SPEED = new BooleanSetting("morphe_keyboard_shortcut_speed", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_STEP = new BooleanSetting("morphe_keyboard_shortcut_step", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_START_END = new BooleanSetting("morphe_keyboard_shortcut_start_end", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_PERCENTAGE = new BooleanSetting("morphe_keyboard_shortcut_percentage", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_VOLUME = new BooleanSetting("morphe_keyboard_shortcut_volume", FALSE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_MUTE = new BooleanSetting("morphe_keyboard_shortcut_mute", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_FULLSCREEN = new BooleanSetting("morphe_keyboard_shortcut_fullscreen", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_MINIPLAYER = new BooleanSetting("morphe_keyboard_shortcut_miniplayer", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_NEXT_PREVIOUS = new BooleanSetting("morphe_keyboard_shortcut_next_previous", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_SEARCH = new BooleanSetting("morphe_keyboard_shortcut_search", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_REFRESH = new BooleanSetting("morphe_keyboard_shortcut_refresh", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUTS_SHOW_LIST = new BooleanSetting("morphe_keyboard_shortcuts_show_list", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUTS_HIDE_CONTROLS = new BooleanSetting("morphe_keyboard_shortcuts_hide_controls", FALSE, parent(KEYBOARD_SHORTCUTS));
+
     // Voice over translation (Video)
     public static final BooleanSetting VOT_ENABLED = new BooleanSetting("morphe_vot_enabled", FALSE, true);
     public static final BooleanSetting VOT_SESSION_ENABLED = new BooleanSetting("morphe_vot_session_enabled", FALSE);
@@ -1307,6 +1330,8 @@ public class Settings extends SharedYouTubeSettings {
     private static final StringSetting DEPRECATED_NICONICO_COMMENTS_TRANSLATE_EXCLUDE = new StringSetting("morphe_niconico_comments_translate_exclude", "");
     private static final EnumSetting<TranslationProvider> DEPRECATED_NICONICO_COMMENTS_TRANSLATE_PROVIDER = new EnumSetting<>("morphe_niconico_comments_translate_provider", TranslationProvider.GOOGLE);
     private static final StringSetting DEPRECATED_NICONICO_COMMENTS_TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_niconico_comments_translate_deepl_api_key", "");
+    private static final StringSetting DEPRECATED_AISLIST_BLOCKLIST_CACHE = new StringSetting("morphe_aislist_blocklist_cache", "", false, ImportExport.EXCLUDE);
+    private static final StringSetting DEPRECATED_AISLIST_WARNLIST_CACHE = new StringSetting("morphe_aislist_warnlist_cache", "", false, ImportExport.EXCLUDE);
 
     static {
         if (!DEPRECATED_RESTORE_OLD_VIDEO_ACTION_BAR.isSetToDefault()) {
@@ -1359,6 +1384,9 @@ public class Settings extends SharedYouTubeSettings {
         migrateOldSettingToNew(DEPRECATED_WATCH_LATER_HIDE_REMOVAL_SNACKBAR, PLAYLIST_HIDE_REMOVAL_SNACKBAR);
         migrateOldSettingToNew(DEPRECATED_VOT_HIDE_EXPORT_WARNING, SharedSettings.HIDE_EXPORT_WARNING);
         migrateHoldGestureLauncherSlots();
+        // The lists are now kept in files, and their megabyte made every save of a setting slow.
+        DEPRECATED_AISLIST_BLOCKLIST_CACHE.resetToDefault();
+        DEPRECATED_AISLIST_WARNLIST_CACHE.resetToDefault();
         if (!DEPRECATED_LIVE_CHAT_TRANSLATE_USE_COLOR.get()) {
             LIVE_CHAT_TRANSLATE_TEXT_COLOR.save(LiveChatTranslatePatch.TEXT_COLOR_MESSAGE);
             DEPRECATED_LIVE_CHAT_TRANSLATE_USE_COLOR.resetToDefault();

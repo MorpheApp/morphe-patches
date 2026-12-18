@@ -608,6 +608,29 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
   <string name="morphe_viewed_posts_remove">Eltávolítás</string>
   <string name="morphe_viewed_posts_clear">Összes törlése</string>
   <string name="morphe_viewed_posts_clear_confirm">Eltörölje az összes bejegyzést ebből a listából? Ezek újra megjelenhetnek a hírfolyamokban</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Bejegyzések csúsztatása</string>
+  <string name="morphe_swipe_posts_summary">Csúsztass egy bejegyzést a feedben balra vagy jobbra egy művelet végrehajtásához. Ehhez a „Disable home feed swipe” opciójának be kell lennie, vagy a „Home feed tabs” opciójának ki. A csúsztatott bejegyzések tekintettnek számítanak a „Hide viewed posts” funkció számára</string>
+  <string name="morphe_swipe_posts_right_title">Jobbra csúsztatás</string>
+  <string name="morphe_swipe_posts_right_summary">Mi történik, ha egy bejegyzést jobbra csúsztatsz</string>
+  <string name="morphe_swipe_posts_left_title">Húzd balra</string>
+  <string name="morphe_swipe_posts_left_summary">Mi történik, ha egy bejegyzést balra húzol</string>
+  <string name="morphe_swipe_posts_action_entry_none">Semmi</string>
+  <string name="morphe_swipe_posts_action_entry_save">Mentés vagy törlés a mentések közül</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Elrejtés</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Jelöld meg megtekintettként</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Bejegyzés követése</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Kevesebb ilyen bejegyzés megjelenítése</string>
+  <string name="morphe_swipe_posts_action_entry_report">Jelentés</string>
+  <string name="morphe_swipe_posts_action_entry_menu">⋮ menü megnyitása</string>
+  <string name="morphe_swipe_posts_label_save">Mentés</string>
+  <string name="morphe_swipe_posts_label_hide">Elrejtés</string>
+  <string name="morphe_swipe_posts_label_viewed">Megtekintve</string>
+  <string name="morphe_swipe_posts_label_follow">Követés</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Mutass kevesebbet</string>
+  <string name="morphe_swipe_posts_label_report">Jelentés</string>
+  <string name="morphe_swipe_posts_label_menu">Több</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Kapcsolja be a Megtekintett bejegyzések elrejtését a Megtekintettként jelölés használatához</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Hangológák navigációja</string>
   <string name="morphe_volume_key_navigation_summary">A hírfolyamokon a hangeredcsökkentés a következő bejegyzésre, a hangeredcsapás pedig az előzőre lép. Egy bejegyzés oldalán a billentyűk a főszintahú kommentek között váltanak, illetve módosítják a hangerőt audio vagy videó lejátszása közben</string>

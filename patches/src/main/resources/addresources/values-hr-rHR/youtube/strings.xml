@@ -193,7 +193,6 @@ Mapa za izvoz: %s"</string>
   <string name="morphe_feed_watch_later_button_summary">Gumb Gledaj kasnije prikazuje se na sličicama videozapisa u feedu, s kvačicom ako je videozapis spremljen. Dodirivanje sprema ili uklanja videozapis, a dodirivanje i držanje otvara Spremi u playlistu</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptičke povratne reakcije</string>
-  <string name="morphe_disable_haptic_feedback_summary">Odaberite koje interakcije pokreću vibraciju uređaja</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Onemogući haptiku za poglavlja</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">Onemogući haptiku za precizno pomicanje</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">Onemogući haptiku za poništavanje pomicanja</string>
@@ -216,12 +215,9 @@ Mapa za izvoz: %s"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">Zaključaj zaslon</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">Spremi kadar</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">Kopiraj poveznicu na trenutnom vremenu</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">Radnja 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">Radnja 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">Radnja 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">Radnja 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">Radnja 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">Broj radnji</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">Radnje pokretača</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">Ostale radnje</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">Pokretač se ne prikazuje bez radnji</string>
   <string name="morphe_hold_gesture_lock_title">Povucite prema dolje za zaključavanje brzine</string>
   <string name="morphe_hold_gesture_lock_summary">Nakon dodira i držanja, povucite prema dolje kako biste zadržali brzinu kada podignete prst. Dodirnite oznaku ili ponovno dodirnite i držite za otključavanje</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">Uvijek prikaži oznaku zaključavanja</string>
@@ -246,6 +242,44 @@ Mapa za izvoz: %s"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">Nakon dodira i držanja, povucite lijevo za sporije i desno za brže reproduciranje. Što više povučete, brzina se nastavlja mijenjati dok prst ne bude vraćen</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">Otključaj kada se video promijeni</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Zaključana brzina završava kada započne drugi video</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">Prečaci tipkovnice</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">Upravljajte playerom putem hardverske tipkovnice</string>
+  <string name="morphe_keyboard_shortcuts_title">Prečaci tipkovnice</string>
+  <string name="morphe_keyboard_shortcuts_summary">Dodaje prečace web stranice u aplikaciju. Tipke se ignoriraju dok tipkate</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K reproducira i pauzira</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">Držite razmaknicu za ubrzanje</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">Držanje razmaknice reproducira sadržaj dvostrukom brzinom dok ne pustite, umjesto ponovljenog reproduciranja i pauziranja. Pritiskanje razmaknice i dalje reproducira i pauzira</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J i L premotavaju unatrag i ubrzavaju</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">Duljina premotavanja unatrag &amp; ubrzavanja</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 sekunde</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 sekundi</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 sekundi</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 sekundi</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 sekundi</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift s tipkama , i . mijenja brzinu</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">Svaki pritisak pomiče brzinu reprodukcije za četvrtinu</string>
+  <string name="morphe_keyboard_shortcut_step_title">, i . korak po korak prolaze kroz video</string>
+  <string name="morphe_keyboard_shortcut_step_summary">Zauzima i pomiče se otprilike jedan okvir. Pretraživanje se vrši prema vremenu, a ne prema okviru, stoga korak dolazi na obližni okvir umjesto točno na sljedeći</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home i End skaču na krajeve</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">0 do 9 skaču kroz video</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">Skače na tu desetinku videa, tako da je 5 polovina</string>
+  <string name="morphe_keyboard_shortcut_volume_title">Strelice gore i dolje mijenjaju glasnoću</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">Samo dok je video otvoren. Strelice se pomiču između elemenata na zaslonu svuda ostalo, a ovo ih udaljava od toga</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M utišava</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">Utišava glasnoću medija, budući da aplikacija ne nudi način za samostalno utišavanje playera</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F mijenja način prikaza na cijeli zaslon</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">Smanjuje player</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">Pomiče player u kut, a zatim ga ponovno vraća. Ne radi ništa u punom zaslonu, gdje povratak umjesto toga izlazi iz punog zaslona</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift s N i P mijenja video</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">Pritisne gumbe za sljedeći i prethodni video u playeru, stoga se ništa ne događa tamo gdje player ne nudi te opcije</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control i F otvaraju pretraživanje</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control i R ponovno učitavaju feed</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">Ponovno učitava feed na način sličan povlačenju prema dolje. Radi samo tamo gdje postoji feed koji se može povući</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Tipka Control otvara popis prečaca</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">Aplikacija otvara vlastiti popis prečaca kada se pritisne tipka Control. Isključite ovo kako biste to onemogućili. Tipka Control i dalje radi kao dio prečaca</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">Sakrij kontrole playera</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Sprječava pojavljivanje kontrola playera kada prečac pauzira ili pomiče sadržaj, budući da ste koristili tipkovnicu umjesto gumbova</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Broj ponavljanja</string>
   <string name="morphe_loop_count_screen_summary">Odaberite koliko puta se video ponavlja prije sljedećeg videa</string>
@@ -430,7 +464,6 @@ Info: Možda neće raditi na prijenosima uživo"</string>
   <string name="morphe_post_translate_failed">Objava se nije mogla prevesti</string>
   <string name="morphe_post_translate_flyout">Prevedi</string>
   <string name="morphe_post_translate_flyout_original">Prikaži original</string>
-  <string name="morphe_post_translate_language_title">Jezik za prijevod objava</string>
   <string name="morphe_post_translate_same_language">Objava je već na jeziku za prijevod</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">ID videozapisa nije dostupan. Ručno ponovno otvorite videozapis</string>
@@ -708,6 +741,10 @@ Za pristup Postavkama, omogućite gumb Postavke putem Navigacija $\rightarrow$ T
   <string name="morphe_you_button_account_switcher_title">Prečac za izbornik računa</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Dugim pritiskom na gumb \"Vi\" otvorite izbornik računa</string>
+  <string name="morphe_hide_account_picture_title">Sakrij sliku računa</string>
+  <string name="morphe_hide_account_picture_summary">Zamjenjuje vašu profilnu sliku u kartici \"Vi\" generičkom ikonom računa</string>
+  <string name="morphe_hide_account_picture_as_library_title">Prikaži karticu kao Knjiznicu</string>
+  <string name="morphe_hide_account_picture_as_library_summary">Zamjenjuje vašu profilnu sliku u kartici \"Vi\" ikonom video knjižnice i naziva karticu Knjiznica</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Gumbi preko playera</string>
   <string name="morphe_overlay_buttons_screen_summary">Odaberite koji se gumbi pojavljuju preko video playera</string>
@@ -731,7 +768,7 @@ Za pristup Postavkama, omogućite gumb Postavke putem Navigacija $\rightarrow$ T
   <string name="morphe_player_top_buttons_background_summary">Prikazuje pozadinu kontrolnih gumba i iza gumba na vrhu playera, kako bi ostali čitljivi preko svijetlog videa</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Pozadina staklenih kontrola playera</string>
-  <string name="morphe_glass_player_control_buttons_summary">Crtaj pozadinu gumba za kontrolu playera, vrijeme videa i brze radnje u punom zaslonu kao matirano staklo. Zahtijeva Android 12 ili noviji</string>
+  <string name="morphe_glass_player_control_buttons_summary">Crtaj pozadinu gumba za upravljanje playerom, vrijeme videa, brze radnje za cijeli zaslon i gumbove SponsorBlock za preskakanje kao matirano staklo. Zahtijeva Android 12 ili noviji</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Nijansa staklenih kontrola playera</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Bez nijanse</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Plava</string>
@@ -743,7 +780,6 @@ Za pristup Postavkama, omogućite gumb Postavke putem Navigacija $\rightarrow$ T
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">Prilagođeno</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambijentalna (boje videozapisa)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Boja nijanse staklenih upravljača playerom</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Prilagođena boja stakla upravljača playerom</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intenzitet nijanse staklenih upravljača playerom</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Koliko je intenzivna boja stakla kontrola igrača</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -973,6 +1009,28 @@ Transkript mora biti dostupan. SRT i WebVTT koriste dostupne vremenske oznake; i
   <string name="morphe_copy_transcript_chapters_title">Uključi poglavlja</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopirani transkript ima naslov svakog poglavlja prije njegovih redaka</string>
   <string name="morphe_copy_transcript_chapter_number">Poglavlje %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">Pretraživanje transkripta</string>
+  <string name="morphe_transcript_search_title">Omogući pretraživanje transkripta</string>
+  <string name="morphe_transcript_search_ai_hint">Pronađite izgovorene riječi ili fraze u transkriptu videozapisa i skočite na njihove vremenske oznake</string>
+  <string name="morphe_transcript_search_summary">Dodaje gumb za pretraživanje u ploču transkripta kako biste pronašli izgovorene riječi, istaknuli podudaranja na traci za pomicanje i skakali između podudaranja</string>
+  <string name="morphe_transcript_search_flyout_title">Prikaži u izborniku player-a</string>
+  <string name="morphe_transcript_search_flyout_summary">Dodaje stavku Pretraži transkript u izbornik video player-a</string>
+  <string name="morphe_transcript_search_menu_title">Pretraži transkript</string>
+  <string name="morphe_transcript_search_hint">Pretraži izgovorene riječi</string>
+  <string name="morphe_transcript_search_line_one">1 redak</string>
+  <string name="morphe_transcript_search_no_transcript">Za ovaj video nije dostupan transkript</string>
+  <string name="morphe_transcript_search_no_matches">Nema pronađenih podudaranja</string>
+  <string name="morphe_transcript_search_error">Transkript nije moguće učitati</string>
+  <string name="morphe_transcript_search_match_one">1 podudaranje</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">Prikaži popis poklapanja</string>
+  <string name="morphe_transcript_search_previous">Prethodno poklapanje</string>
+  <string name="morphe_transcript_search_next">Sljedeće poklapanje</string>
+  <string name="morphe_transcript_search_close">Zatvori pretraživanje transkripta</string>
+  <string name="morphe_transcript_search_precision_word">Vrijeme riječi</string>
+  <string name="morphe_transcript_search_precision_line">Početak retka</string>
+  <string name="morphe_transcript_search_truncated">Prikazuju se poklapanja od prvih %s min (dosegnut je ograničenje veličine transkripta)</string>
   <string name="morphe_copy_transcript_language_title">Jezik</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatski generirano)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1099,6 +1157,7 @@ Svaki odgovor tada sadrži više podataka, pa se naslovi i sličice mogu učitav
   <string name="morphe_dearrow_titles_title">DeArrow naslovi</string>
   <string name="morphe_dearrow_titles_ai_hint">Zamijenite clickbait naslove videa točnima iz crowdsourcinga</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">Gdje zamijeniti naslove</string>
   <string name="morphe_dearrow_titles_home_title">Kartica Početna</string>
   <string name="morphe_dearrow_titles_icon_title">Prikaži ikonu DeArrow</string>
   <string name="morphe_dearrow_titles_icon_summary">Prikazuje DeArrow ikonu na naslovima videozapisa s crowdsourced naslovom ili sličicom, ili sličicom iz snimke ekrana. Dodirnite ikonu za prikaz originalnog naslova i sličice</string>
@@ -1270,10 +1329,12 @@ Ova postavka radi samo ako je automatsko reproduciranje isključeno. Možete je 
 Postavke → Reprodukcija (ili Automatsko reproduciranje) → Automatski reproduciraj sljedeći videozapis"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">Uključi Knjižnicu / Filter donjeg izbornika</string>
+  <string name="morphe_hide_account_menu_items_title">Sakrij stavke izbornika Vi</string>
   <string name="morphe_hide_account_menu_badges_title">Sakrij oznake</string>
   <string name="morphe_hide_account_menu_downloads_title">Sakrij preuzimanja</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Knjiga / Filter donjeg izbornika</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">Unesite nazive izbornika Knjižnice / Donjeg izbornika za filtriranje, odvojene novim redcima</string>
+  <string name="morphe_filter_names_discovered_hint">Stavke se ovdje navode nakon što su prikazane u aplikaciji</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">Stavke donjeg izbornika Knjiznica / Vi koje treba sakriti</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Sakrij \"Sviđaju mi se videozapisi\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Sakrij podnožje \"Pravila privatnosti\" i \"Uvjeti pružanja usluge\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">Sakrij \"Gledaj kasnije\"</string>
@@ -1291,7 +1352,6 @@ Postavke → Reprodukcija (ili Automatsko reproduciranje) → Automatski reprodu
   <string name="morphe_hide_channel_watermark_title">Sakrij vodeni žig kanala</string>
   <string name="morphe_hide_chapters_button_title">Gumb Sakrij poglavlja</string>
   <string name="morphe_hide_community_posts_title">Sakrij postove zajednice</string>
-  <string name="morphe_hide_community_posts_screen_summary">Odaberite gdje sakriti objave zajednice</string>
   <string name="morphe_hide_compact_banner_title">Sakrij kompaktne banere</string>
   <string name="morphe_hide_compact_banner_summary">Skriva kompaktne natpise i razmake između nekih komponenti</string>
   <string name="morphe_hide_crowdfunding_box_title">Sakrij okvir za grupno financiranje</string>
@@ -1304,7 +1364,7 @@ Postavke → Reprodukcija (ili Automatsko reproduciranje) → Automatski reprodu
   <string name="morphe_hide_expandable_card_entry_3">Sakrij sve</string>
   <string name="morphe_hide_feed_flyout_menu_title">Omogući filtar izbornika za feed</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">Filtar izbornika za feed</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Unesite nazive padajućeg izbornika prema kojima želite filtrirati, odvojene novim redcima</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Stavke iskačućeg izbornika koje treba sakriti</string>
   <string name="morphe_hide_floating_microphone_button_title">Sakrij tipku plivajući mikrofon</string>
   <string name="morphe_hide_floating_microphone_button_summary">Skriva plutajuću tipku mikrofona u donjem desnom kutu zaslona s prijedlozima za pretraživanje</string>
   <string name="morphe_hide_get_premium_button_title">Sakrij gumb \'Nabavi Premium\'</string>
@@ -1410,7 +1470,7 @@ Postavke → Reprodukcija (ili Automatsko reproduciranje) → Automatski reprodu
   <string name="morphe_channel_screen_summary">Odaberite koje komponente trebaju se pojaviti na stranici kanala</string>
   <string name="morphe_hide_channel_tab_title">Omogući filtar kartica kanala</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">Filtar kartica kanala</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">Unesite nazive kartica kanala prema kojima želite filtrirati, odvojene novim redcima</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">Kartice kanala za skrivanje</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">Sakrij tipku \'Zajednica\'</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1429,7 +1489,7 @@ Postavke → Reprodukcija (ili Automatsko reproduciranje) → Automatski reprodu
   <string name="morphe_hide_comments_carousel_summary">"• Unesite ključnu riječ ili puno ime (npr. Ask, Community, Hype, Listen)
 • Skrivanje svih stavki skriva cijeli odjeljak s komentarima"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Filter za carousel komentara</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">Unesite nazive carousel kanala prema kojima želite filtrirati, odvojene novim redcima</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">Stavke carousela komentara za skrivanje</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Sakrij smjernice kanala</string>
   <string name="morphe_hide_comments_contexts_title">Sakrij kontekstualne poruke</string>
   <string name="morphe_hide_comments_create_a_short_button_title">Sakrij gumb Stvori Short</string>
@@ -1505,7 +1565,6 @@ Postavke → Reprodukcija (ili Automatsko reproduciranje) → Automatski reprodu
   <string name="morphe_hide_transcript_section_title">Sakrij odjeljak transkripta</string>
   <string name="morphe_hide_video_details_section_title">Sakrij odjeljak \'Video detalji\'</string>
   <string name="morphe_hide_filter_bar_screen_title">Traka s filtrima</string>
-  <string name="morphe_hide_filter_bar_screen_summary">Odaberite gdje sakriti kliznu traku filtra</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Sakrij u komentarima</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Sakrij u feedovima</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">Red čipova s temama na vrhu Početne stranice, kao što su Svi, Glazba i Igre</string>
@@ -1742,14 +1801,13 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <string name="morphe_live_chat_translate_bold_title">Podebljani prevedeni tekst</string>
   <string name="morphe_live_chat_translate_bold_summary">Prikazuje prevedeni tekst podebljano</string>
   <string name="morphe_live_chat_translate_color_title">Boja prevedenog teksta</string>
-  <string name="morphe_live_chat_translate_color_summary">Postavite hex boju prevedenog teksta</string>
   <string name="morphe_live_chat_translate_copied">Poruka kopirana u međuspremnik</string>
   <string name="morphe_live_chat_translate_copy_button_title">Prikaži tipku Kopiraj poruku</string>
   <string name="morphe_live_chat_translate_copy_button_summary">Dodaje malu tipku za kopiranje svakoj poruci u chatu</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API ključ</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">Vaš DeepL API ključ. Google Translate se koristi ako DeepL ne uspije, primjerice kada se dosegne mjesečni limit ključa</string>
   <string name="morphe_live_chat_translate_exclude_title">Izuzeti jezici</string>
-  <string name="morphe_live_chat_translate_exclude_summary">Kodovi jezika odvojeni zarezom, npr. id,en. Poruke na ovim jezicima se ne prevode</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Poruke na ovim jezicima nisu prevedene</string>
   <string name="morphe_live_chat_translate_max_length_title">Maksimalna duljina poruke</string>
   <string name="morphe_live_chat_translate_max_length_summary">Duže poruke prikazuju se neprevedene</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1757,8 +1815,7 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <string name="morphe_live_chat_translate_style_title">Stil prijevoda</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">Originalno (prevedeno)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(Prevedeno) originalno</string>
-  <string name="morphe_live_chat_translate_use_color_title">Prilagođena boja prevedenog teksta</string>
-  <string name="morphe_live_chat_translate_use_color_summary">Primjenjuje prilagođenu boju na prevedeni tekst</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">Isto kao i poruka</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">Otvori kanal iz live avatara</string>
   <string name="morphe_open_channel_of_live_avatar_summary">Sprječava otvaranje live streama pri dodiru avatara kanala</string>
@@ -1806,8 +1863,10 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <string name="morphe_miniplayer_width_dip_summary">Postavite početnu veličinu na zaslonu, u pikselima</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">Veličina piksela mora biti između %1$s i %2$s</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">Naziv paketa glazbene aplikacije</string>
-  <string name="morphe_custom_music_package_name_summary">Naziv paketa vaše instalirane glazbene aplikacije</string>
+  <string name="morphe_custom_music_package_name_title">Glazbena aplikacija</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
+  <string name="morphe_custom_music_package_name_search">Pretraživanje aplikacija</string>
+  <string name="morphe_custom_music_package_name_no_matches">Nema podudarnih aplikacija</string>
   <string name="morphe_override_youtube_music_buttons_title">Zamijeni gumbe YouTube Musica</string>
   <string name="morphe_override_youtube_music_buttons_summary">Otvara vašu omiljenu glazbenu aplikaciju umjesto standardne aplikacije YouTube Music</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
@@ -1882,7 +1941,6 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Onemogući gestu povlačenja prema dolje u pejzažnom načinu</string>
   <string name="morphe_disable_fullscreen_gestures_title">Geste u punom zaslonu</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">Geste igrača u načinu rada preko cijelog zaslona</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Onemogući gestu povlačenja prema gore u portratnom načinu</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Povlačenje prema gore u cijelom zaslonu otvara popis ostalih videa</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Onemogući gestu povlačenja prema dolje u portratnom načinu</string>
@@ -1937,6 +1995,13 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">Obrni automatsku reprodukciju popisa za reprodukciju</string>
   <string name="morphe_reverse_playlist_autoplay_summary">Popisi za reprodukciju automatski se reproduciraju od posljednjeg do prvog videozapisa. Miksevi nisu obrnuti</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">Vrati početni feed</string>
+  <string name="morphe_restore_home_feed_summary">Nakon osvježavanja Početnog zaslona, gumb za poništavanje u alatnoj traci vraća feed koji je zamijenjen, do razine do koje je bio pomaknut</string>
+  <string name="morphe_restore_home_feed_redo_title">Prikaži tipku za ponovno izvođenje</string>
+  <string name="morphe_restore_home_feed_redo_summary">Zadržava tipku nakon poništavanja, tako da se feed s kojeg ste došli može ponovno vratiti. Isključite ovo kako bi tipka samo poništavala</string>
+  <string name="morphe_restore_home_feed_undo_description">Poništi osvježavanje početnog feeda</string>
+  <string name="morphe_restore_home_feed_redo_description">Ponovi osvježavanje početnog feeda</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">Pozicija oznake \"sviđa mi se\" na sličici feeda</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">Pokraj broja pregleda</string>
@@ -2059,7 +2124,6 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <string name="morphe_theme_color_light_entry_13">Svijetlo narančasta</string>
   <string name="morphe_theme_color_light_entry_14">Svijetlo crvena</string>
   <string name="morphe_theme_color_light_custom_title">Prilagođena svijetla pozadina</string>
-  <string name="morphe_theme_color_light_custom_summary">Postavite boju pozadine svijetle teme</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Zaobiđi ograničenja regije za slike</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Preusmjerava zahtjeve za sličice na alternativni poslužitelj kako bi se popravile nedostajuće slike u ograničenim zemljama</string>
@@ -2186,7 +2250,6 @@ Popis se preuzima s GitHuba, a videozapisi se filtriraju na vašem uređaju"</st
   <string name="morphe_ghost_play_auto_shorts_title">Auto-ghost Shorts</string>
   <string name="morphe_ghost_play_auto_shorts_summary">Automatski gleda Shorts u Ghost načinu rada kako oni ne bi utjecali na vaš početni feed</string>
   <string name="morphe_ghost_play_cat_advanced_title">Napredna privatnost</string>
-  <string name="morphe_ghost_play_cat_buttons_title">Gumbi</string>
   <string name="morphe_ghost_play_cat_history_title">Lokalna povijest</string>
   <string name="morphe_ghost_play_cat_rules_title">Pravila auto-duha</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" je dodan u kanale za automatski Ghost način rada</string>
@@ -2307,12 +2370,31 @@ Popis se preuzima s GitHuba, a videozapisi se filtriraju na vašem uređaju"</st
   <string name="morphe_player_background_category_title">Reprodukcija u pozadini</string>
   <string name="morphe_player_end_screen_category_title">Završni zaslon</string>
   <string name="morphe_player_components_category_title">Komponente playera</string>
+  <string name="morphe_player_panels_category_title">Paneli i okviri</string>
+  <string name="morphe_hold_gesture_lock_category_title">Zaključaj</string>
+  <string name="morphe_hold_gesture_launcher_category_title">Pokretač</string>
+  <string name="morphe_miniplayer_dragging_category_title">Povlačenje</string>
+  <string name="morphe_general_popups_category_title">Pop-up prozori</string>
+  <string name="morphe_hide_description_featured_category_title">Istaknuto</string>
+  <string name="morphe_hide_description_learning_category_title">Učenje</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">Zaglavlja i podnožja</string>
+  <string name="morphe_explore_menu_sections_category_title">Odjeljci</string>
+  <string name="morphe_explore_menu_apps_category_title">Još s YouTubea</string>
+  <string name="morphe_comments_section_category_title">Odjeljak komentara</string>
+  <string name="morphe_shorts_autoplay_category_title">Automatsko reproduciranje</string>
+  <string name="morphe_shorts_menu_category_title">Izbornik Shorts</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">Predložene radnje</string>
+  <string name="morphe_shorts_player_video_details_category_title">Pojasnaci o videu</string>
+  <string name="morphe_feed_shelves_category_title">Police i odjeljci</string>
+  <string name="morphe_feed_channels_category_title">Kanali</string>
+  <string name="morphe_feed_banners_category_title">Baneri i podsjetnici</string>
   <string name="morphe_feed_thumbnails_category_title">Miniature</string>
   <string name="morphe_feed_video_menu_category_title">Video izbornik</string>
   <string name="morphe_feed_posts_category_title">Objave</string>
   <string name="morphe_feed_playlists_category_title">Popisi za reprodukciju</string>
   <string name="morphe_shorts_player_screen_title">Player za Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Odaberite koje komponente se pojavljuju u Shorts playeru</string>
+  <string name="morphe_translation_screen_summary">Jezik i usluga koji se koriste za prijevod chata uživo, komentara i objava</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Vrati staro ponašanje titlova</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Vrati stari način spremanja na playlistu</string>
@@ -2581,7 +2663,10 @@ Automatsko snimanje se zaustavlja u incognito načinu rada, kada identitet raču
   <string name="morphe_playback_speed_button_cycle_title">Dodirnite gumb Brzina reprodukcije za kružnu izmjenu brzina</string>
   <string name="morphe_playback_speed_button_cycle_summary">Dodirivanje vodi do sljedeće brzine na popisu. Dodirivanje i držanje otvara izbornik brzina</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Brzine gumba za brzinu reprodukcije</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">Brzine kroz koje se kruži dodirivanjem, jedna po retku. Nakon zadnje brzine, dodirivanjem se vraćate na prvu</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">Brzine kroz koje se cikla dodirkom. Nakon zadnje brzine, dodir vraća na prvu</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">Brzine gumba</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">Ostale brzine</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">Odaberite brzine kroz koje se cikla dodirkom</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Nepravajan popis kružnih brzina, vraćanje na zadane postavke</string>
   <string name="morphe_playback_speed_dialog_button_title">Prikaži gumb Brzina reprodukcije</string>
   <string name="morphe_playback_speed_dialog_button_summary">Dodirnite i držite za resetiranje brzine na zadanu</string>
@@ -2688,6 +2773,7 @@ Dodirnite ovdje za otvaranje OpenRouter.ai"</string>
   <string name="morphe_clear_all">Obriši sve</string>
   <string name="morphe_haptic_feedback_title">Omogući haptičke povratne informacije</string>
   <string name="morphe_hide_dislike_button_title">Sakrij gumb Dislike</string>
+  <string name="morphe_hide_where_title">Gdje sakriti</string>
   <string name="morphe_hide_in_channel_page_title">Sakrij na stranici kanala</string>
   <string name="morphe_hide_in_search_results_title">Sakrij u rezultatima pretrage</string>
   <string name="morphe_hide_in_watch_history_title">Sakrij u povijesti gledanja</string>

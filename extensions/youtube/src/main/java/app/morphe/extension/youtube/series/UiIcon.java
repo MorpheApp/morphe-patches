@@ -23,12 +23,28 @@ final class UiIcon extends TranslucentDrawable {
             CHECK = 5,
             SEARCH = 6,
             CLOSE = 7;
-    private final int kind, color, size;
+    /** The triangle of the play icon, in the 24 by 24 grid of the icons. */
+    private static final Path PLAY_TRIANGLE = new Path();
+
+    static {
+        PLAY_TRIANGLE.moveTo(8, 5);
+        PLAY_TRIANGLE.lineTo(19, 12);
+        PLAY_TRIANGLE.lineTo(8, 19);
+        PLAY_TRIANGLE.close();
+    }
+
+    private final int kind, size;
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     UiIcon(int kind, int color, int size) {
         this.kind = kind;
-        this.color = color;
         this.size = size;
+        paint.setColor(color);
+        paint.setStrokeWidth(1.8f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        if (kind == SEARCH) {
+            paint.setStyle(Paint.Style.STROKE);
+        }
         setBounds(0, 0, size, size);
     }
 
@@ -37,39 +53,31 @@ final class UiIcon extends TranslucentDrawable {
         canvas.save();
         canvas.translate(getBounds().left, getBounds().top);
         canvas.scale(getBounds().width() / 24f, getBounds().height() / 24f);
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(color);
-        p.setStrokeWidth(1.8f);
-        p.setStrokeCap(Paint.Cap.ROUND);
         if (kind == MORE) {
-            for (int y : new int[] {5, 12, 19}) canvas.drawCircle(12, y, 1.7f, p);
+            canvas.drawCircle(12, 5, 1.7f, paint);
+            canvas.drawCircle(12, 12, 1.7f, paint);
+            canvas.drawCircle(12, 19, 1.7f, paint);
         } else if (kind == ADD) {
-            canvas.drawLine(5, 12, 19, 12, p);
-            canvas.drawLine(12, 5, 12, 19, p);
+            canvas.drawLine(5, 12, 19, 12, paint);
+            canvas.drawLine(12, 5, 12, 19, paint);
         } else if (kind == EXPAND) {
-            canvas.drawLine(7, 10, 12, 15, p);
-            canvas.drawLine(12, 15, 17, 10, p);
+            canvas.drawLine(7, 10, 12, 15, paint);
+            canvas.drawLine(12, 15, 17, 10, paint);
         } else if (kind == CHECK) {
-            canvas.drawLine(5, 12, 10, 17, p);
-            canvas.drawLine(10, 17, 20, 7, p);
+            canvas.drawLine(5, 12, 10, 17, paint);
+            canvas.drawLine(10, 17, 20, 7, paint);
         } else if (kind == CLOSE) {
-            canvas.drawLine(6, 6, 18, 18, p);
-            canvas.drawLine(6, 18, 18, 6, p);
+            canvas.drawLine(6, 6, 18, 18, paint);
+            canvas.drawLine(6, 18, 18, 6, paint);
         } else if (kind == SEARCH) {
-            p.setStyle(Paint.Style.STROKE);
-            canvas.drawCircle(10.5f, 10.5f, 7.5f, p);
-            canvas.drawLine(16, 16, 21, 21, p);
+            canvas.drawCircle(10.5f, 10.5f, 7.5f, paint);
+            canvas.drawLine(16, 16, 21, 21, paint);
         } else if (kind == PLAY) {
-            Path triangle = new Path();
-            triangle.moveTo(8, 5);
-            triangle.lineTo(19, 12);
-            triangle.lineTo(8, 19);
-            triangle.close();
-            canvas.drawPath(triangle, p);
+            canvas.drawPath(PLAY_TRIANGLE, paint);
         } else {
-            canvas.drawLine(5, 12, 20, 12, p);
-            canvas.drawLine(5, 12, 12, 5, p);
-            canvas.drawLine(5, 12, 12, 19, p);
+            canvas.drawLine(5, 12, 20, 12, paint);
+            canvas.drawLine(5, 12, 12, 5, paint);
+            canvas.drawLine(5, 12, 12, 19, paint);
         }
         canvas.restore();
     }

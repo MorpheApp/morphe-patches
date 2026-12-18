@@ -65,16 +65,14 @@ internal fun baseChangeHeaderPatch(
     block()
 
     execute {
+        val entries = if (custom == null) "morphe_header_logo" else "morphe_header_logo_custom"
         preferenceScreen.addPreferences(
-            if (custom == null) {
-                ListPreference("morphe_header_logo")
-            } else {
-                ListPreference(
-                    key = "morphe_header_logo",
-                    entriesKey = "morphe_header_logo_custom_entries",
-                    entryValuesKey = "morphe_header_logo_custom_entry_values"
-                )
-            }
+            ListPreference(
+                key = "morphe_header_logo",
+                tag = "app.morphe.extension.shared.settings.preference.HeaderLogoListPreference",
+                entriesKey = "${entries}_entries",
+                entryValuesKey = "${entries}_entry_values"
+            )
         )
 
         logoResourceNames.forEach { logo ->

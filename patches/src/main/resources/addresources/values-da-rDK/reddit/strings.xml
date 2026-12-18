@@ -608,6 +608,29 @@ Dette kan ikke slås fra i appen. Kun sletning af app-data fortryder det."</stri
   <string name="morphe_viewed_posts_remove">Fjern</string>
   <string name="morphe_viewed_posts_clear">Ryd alle</string>
   <string name="morphe_viewed_posts_clear_confirm">Fjern alle indlæg fra denne liste? De kan dukke op i dine feeds igen</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Stryg opslag</string>
+  <string name="morphe_swipe_posts_summary">Stryg et opslag i feedet til venstre eller højre for at udføre en handling. Kræver at \"Deaktiver stryg i hjemmefeed\" er slået til, eller \"Hjemmefeed-faner\" er slået fra. Opslag, du stryger, tæller som viste for \"Skjul viste opslag\"</string>
+  <string name="morphe_swipe_posts_right_title">Stryg til højre</string>
+  <string name="morphe_swipe_posts_right_summary">Hvad der sker, når du stryger et opslag til højre</string>
+  <string name="morphe_swipe_posts_left_title">Stryg til venstre</string>
+  <string name="morphe_swipe_posts_left_summary">Hvad sker der, når du stryger et opslag til venstre</string>
+  <string name="morphe_swipe_posts_action_entry_none">Intet</string>
+  <string name="morphe_swipe_posts_action_entry_save">Gem eller fjern fra gemte</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Skjul</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Marker som set</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Følg opslag</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Vis færre opslag som dette</string>
+  <string name="morphe_swipe_posts_action_entry_report">Anmeld</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Åbn ⋮ menu</string>
+  <string name="morphe_swipe_posts_label_save">Gem</string>
+  <string name="morphe_swipe_posts_label_hide">Skjul</string>
+  <string name="morphe_swipe_posts_label_viewed">Set</string>
+  <string name="morphe_swipe_posts_label_follow">Følg</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Vis færre</string>
+  <string name="morphe_swipe_posts_label_report">Anmeld</string>
+  <string name="morphe_swipe_posts_label_menu">Mere</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Slå \"Skjul sete indlæg\" til for at bruge \"Marker som set\"</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigation med lydstyrketaster</string>
   <string name="morphe_volume_key_navigation_summary">I feeds går lydstyrke ned til det næste opslag og lydstyrke op til det forrige. På et opslags side hopper tasterne mellem kommentarer på øverste niveau og ændrer lydstyrken, mens lyd eller video afspilles</string>

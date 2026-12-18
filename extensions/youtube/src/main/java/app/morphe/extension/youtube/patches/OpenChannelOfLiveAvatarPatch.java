@@ -27,7 +27,6 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AccessibilityContext;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.BrowseEndpoint;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ChannelAvatar;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ChannelBarHeaderViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarViewModel;
@@ -148,30 +147,13 @@ public final class OpenChannelOfLiveAvatarPatch {
             VideoWithContextModel classic = model.getVideoWithContextModel();
             VideoWithContextData classicData = classic.getData();
             VideoData videoData = classicData.getVideoData();
-            VideoData.Builder markedVideoData = null;
+            // The cards changed to the classic layout by the feed card layout patch
+            // have the avatar of the live channels in the same field.
             LockupImage classicAvatar = markLiveAvatar(videoData.getDecoratedAvatar());
             if (classicAvatar != null) {
-                markedVideoData = videoData.toBuilder().setDecoratedAvatar(classicAvatar);
-            } else if (videoData.hasAvatar()) {
-                // The cards changed to the classic layout by the feed card layout patch have the avatar
-                // of the live channels without the live ring, and the avatar still opens the live video
-                // or the live tab of the channel. The other avatars open the home of the channel.
-                ChannelAvatar avatar = videoData.getAvatar();
-                InnertubeCommandHolder onTap = InnertubeCommandHolder.parseFrom(avatar.getEndpoint());
-                InnertubeCommand command = onTap.getInnertubeCommand();
-                if (!command.getBrowseEndpoint().getParams().isEmpty()) {
-                    markedVideoData = videoData.toBuilder().setAvatar(avatar.toBuilder()
-                            .setEndpoint(openChannelHome(onTap)));
-                } else if (command.hasWatchEndpoint() || command.hasReelWatchEndpoint()) {
-                    fetchChannelId(command);
-                    markedVideoData = videoData.toBuilder().setAvatar(avatar.toBuilder()
-                            .setEndpoint(markLiveAvatarCommand(onTap))
-                            .setAccessibilityText(avatar.getAccessibilityText() + LIVE_AVATAR_LABEL_MARKER));
-                }
-            }
-            if (markedVideoData != null) {
                 markedModel = model.toBuilder().setVideoWithContextModel(classic.toBuilder()
-                        .setData(classicData.toBuilder().setVideoData(markedVideoData)));
+                        .setData(classicData.toBuilder().setVideoData(videoData.toBuilder()
+                                .setDecoratedAvatar(classicAvatar))));
             }
 
             if (markedModel != null) {

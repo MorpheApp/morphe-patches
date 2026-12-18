@@ -709,7 +709,7 @@ public final class GlassMenusPatch {
                 if (blur != null) {
                     setBackgroundLayers();
                     if (BlurRegion.isSamsungWindowBlurSupported()) {
-                        onBlurEnabledChanged(true);
+                        onSystemBlurEnabledChanged(BlurRegion.isWindowBlurEnabled(view));
                     } else if (manager != null) {
                         // The listener gets the current state only after the first frame of the menu is drawn.
                         onSystemBlurEnabledChanged(manager.isCrossWindowBlurEnabled());
@@ -801,9 +801,10 @@ public final class GlassMenusPatch {
                     public void draw(@NonNull Canvas canvas) {
                         if (!canvas.isHardwareAccelerated()) return;
                         super.draw(canvas);
-                        if (getDrawable() == blur && oldBlur != null && !blurDrawn) {
+                        if (getDrawable() == blur && !blurDrawn) {
                             blurDrawn = true;
-                            // The old blur stops blurring on the next frame, also if the menu does not change.
+                            // A new blur blurs only from the frame after it is drawn on One UI, and the old blur
+                            // stops blurring on the next frame, also if the menu does not change.
                             view.postInvalidateOnAnimation();
                         }
                     }

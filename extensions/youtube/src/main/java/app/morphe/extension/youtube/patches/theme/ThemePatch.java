@@ -1060,7 +1060,11 @@ public class ThemePatch extends BaseThemePatch {
      */
     public static void setRiveSplashScreenBackground(View animationView) {
         try {
-            if (!isRiveSplashScreenEnabled() || !(animationView.getParent() instanceof View parent)) {
+            if (!isRiveSplashScreenEnabled()) {
+                return;
+            }
+            RestoredMiniplayerLabel.setSplashAnimationView(animationView);
+            if (!(animationView.getParent() instanceof View parent)) {
                 return;
             }
 
@@ -1520,6 +1524,7 @@ public class ThemePatch extends BaseThemePatch {
      */
     public static void setSplashAnimationLottie(LottieAnimationView view, int resourceId) {
         try {
+            RestoredMiniplayerLabel.setSplashAnimationView(view);
             // The Morphe styles replace the YouTube logo animation with the Morphe one.
             if (SplashAnimationPatch.setBrandedSplashAnimation(view)) {
                 return;

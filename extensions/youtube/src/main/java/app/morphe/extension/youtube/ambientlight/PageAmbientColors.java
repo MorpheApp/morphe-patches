@@ -2456,20 +2456,30 @@ public final class PageAmbientColors {
                 canvas.restore();
 
                 final int sampledIgnoredForeground = ignoredForeground;
+                final Rect copiedRect = new Rect(rect);
                 sampling = true;
-                PixelCopy.request(window, new Rect(rect), bitmap, result -> {
-                    sampling = false;
+                // Before Android 14 the request blocks until the copy is finished.
+                Utils.runOnBackgroundThread(() -> {
                     try {
-                        if (!isLit()) {
-                            releaseSampleBitmaps();
-                            return;
-                        }
-                        if (result != PixelCopy.SUCCESS || page != sampledPage || !isCurrent()) return;
-                        analyze(bitmap, expected, sampledIgnoredForeground, sampleRegions);
+                        PixelCopy.request(window, copiedRect, bitmap, result -> {
+                            sampling = false;
+                            try {
+                                if (!isLit()) {
+                                    releaseSampleBitmaps();
+                                    return;
+                                }
+                                if (result != PixelCopy.SUCCESS || page != sampledPage || !isCurrent()) return;
+                                analyze(bitmap, expected, sampledIgnoredForeground, sampleRegions);
+                            } catch (Exception ex) {
+                                Logger.printException(() -> "analyze failure", ex);
+                            }
+                        }, handler);
                     } catch (Exception ex) {
-                        Logger.printException(() -> "analyze failure", ex);
+                        // Such as when the window went away.
+                        handler.post(() -> sampling = false);
+                        Logger.printException(() -> "sample copy failure", ex);
                     }
-                }, handler);
+                });
             } catch (Exception ex) {
                 sampling = false;
                 Logger.printException(() -> "sample failure", ex);

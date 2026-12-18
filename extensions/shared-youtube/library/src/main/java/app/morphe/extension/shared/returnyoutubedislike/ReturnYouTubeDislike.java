@@ -207,8 +207,9 @@ public class ReturnYouTubeDislike {
     /**
      * @return the replacement span containing dislikes, or the original span if RYD is not available.
      */
-    public synchronized Spanned getDislikesSpanForRegularVideo(Spanned original) {
+    public Spanned getDislikesSpanForRegularVideo(Spanned original) {
         try {
+            // Waits without the lock, because the main thread takes it to draw the buttons and to vote.
             RYDVoteData votingData = getFetchData(MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH);
             if (votingData == null) {
                 // Method automatically prevents showing multiple toasts if the connection failed.
@@ -220,29 +221,31 @@ public class ReturnYouTubeDislike {
                 return original;
             }
 
-            if (originalDislikeSpan != null && replacementLikeDislikeSpan != null) {
-                // Check if colors match to fix changing light/dark mode while player is opened
-                // and avoid recreating the span. But if theme foreground color is replaced
-                // then always use replacement span as-is.
-                if ((ThemeColorPatch.isPatchIncluded() && SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get())
-                        || spansHaveEqualTextAndColor(original, originalDislikeSpan)) {
-                    Logger.printDebug(() -> "Replacing span: " + original + " with " +
-                            "previously created dislike span of data: " + videoId);
-                    return replacementLikeDislikeSpan;
+            synchronized (this) {
+                if (originalDislikeSpan != null && replacementLikeDislikeSpan != null) {
+                    // Check if colors match to fix changing light/dark mode while player is opened
+                    // and avoid recreating the span. But if theme foreground color is replaced
+                    // then always use replacement span as-is.
+                    if ((ThemeColorPatch.isPatchIncluded() && SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get())
+                            || spansHaveEqualTextAndColor(original, originalDislikeSpan)) {
+                        Logger.printDebug(() -> "Replacing span: " + original + " with " +
+                                "previously created dislike span of data: " + videoId);
+                        return replacementLikeDislikeSpan;
+                    }
                 }
+
+                // No replacement span exist, create it now.
+
+                if (userVote != null) {
+                    votingData.updateUsingVote(userVote);
+                }
+                originalDislikeSpan = original;
+                replacementLikeDislikeSpan = createDislikeSpan(original, votingData);
+                Logger.printDebug(() -> "Replaced: '" + originalDislikeSpan + "' with: '"
+                        + replacementLikeDislikeSpan + "'" + " using video: " + videoId);
+
+                return replacementLikeDislikeSpan;
             }
-
-            // No replacement span exist, create it now.
-
-            if (userVote != null) {
-                votingData.updateUsingVote(userVote);
-            }
-            originalDislikeSpan = original;
-            replacementLikeDislikeSpan = createDislikeSpan(original, votingData);
-            Logger.printDebug(() -> "Replaced: '" + originalDislikeSpan + "' with: '"
-                    + replacementLikeDislikeSpan + "'" + " using video: " + videoId);
-
-            return replacementLikeDislikeSpan;
         } catch (Exception ex) {
             Logger.printException(() -> "waitForFetchAndUpdateReplacementSpan failure", ex);
         }

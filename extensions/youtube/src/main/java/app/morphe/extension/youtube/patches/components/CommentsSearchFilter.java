@@ -47,6 +47,7 @@ import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.innertube.ElementTexts.CommentData;
 import app.morphe.extension.youtube.innertube.ElementTexts.Element;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -363,8 +364,8 @@ public final class CommentsSearchFilter extends Filter {
     }
 
     /**
-     * @return The comment that shares an id with the replies, preferring a shown comment
-     *         so the replies of a shown comment are never hidden, or null if none is found.
+     * @return The comment whose comment id is in the replies, else the comment that shares an id with the replies,
+     *         preferring a shown comment so the replies of a shown comment are never hidden, or null if none is found.
      */
     @Nullable
     private static CommentDecision findCommentOfReplies(byte[] buffer, List<String> terms) {
@@ -627,7 +628,7 @@ public final class CommentsSearchFilter extends Filter {
                 return bytes;
             }
 
-            final String commentId = getCommentId(bytes);
+            String commentId = getCommentId(bytes);
             final int replySeparator = commentId == null ? -1 : commentId.indexOf(REPLY_ID_SEPARATOR);
             if (replySeparator >= 0) {
                 // Replies are not searched. Only the replies of a hidden comment are hidden.
@@ -645,6 +646,14 @@ public final class CommentsSearchFilter extends Filter {
                         commentEntity = entity.payload;
                     }
                     text.append('\n').append(new String(entity.payload, StandardCharsets.UTF_8));
+                }
+            }
+            if (commentId == null && commentEntity != null) {
+                // The element has no comment model, but the entity of the comment has its id,
+                // which the replies button of the comment holds.
+                String entityCommentId = CommentData.parseFrom(commentEntity).getProperties().getCommentId();
+                if (!entityCommentId.isEmpty()) {
+                    commentId = entityCommentId;
                 }
             }
             final boolean matchesTerms = containsAllTerms(foldCase(text.toString()), terms);

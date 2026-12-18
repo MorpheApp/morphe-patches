@@ -2,6 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5441
  * https://github.com/MorpheApp/morphe-patches/pull/5484
+ * https://github.com/MorpheApp/morphe-patches/pull/6619
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -43,10 +44,10 @@ private const val LOCAL_NETWORK_PERMISSION = "android.permission.ACCESS_LOCAL_NE
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/CastingPatch;"
 private const val EXTENSION_LOUNGE_CLASS = "Lapp/morphe/extension/youtube/cast/CastMenuLounge;"
-private const val EXTENSION_SCREEN_MANAGER_INTERFACE = "Lapp/morphe/extension/youtube/cast/CastMenuLounge\$ScreenManagerInterface;"
-private const val EXTENSION_SCREEN_INTERFACE = "Lapp/morphe/extension/youtube/cast/CastMenuLounge\$ScreenInterface;"
-private const val EXTENSION_SCREEN_INFO_INTERFACE = "Lapp/morphe/extension/youtube/cast/CastMenuLounge\$ScreenInfoInterface;"
-private const val EXTENSION_CLOUD_CHANNEL_INTERFACE = "Lapp/morphe/extension/youtube/cast/CastMenuLounge\$CloudChannelInterface;"
+private const val EXTENSION_SCREEN_MANAGER_INTERFACE = $$"Lapp/morphe/extension/youtube/cast/CastMenuLounge$ScreenManagerInterface;"
+private const val EXTENSION_SCREEN_INTERFACE = $$"Lapp/morphe/extension/youtube/cast/CastMenuLounge$ScreenInterface;"
+private const val EXTENSION_SCREEN_INFO_INTERFACE = $$"Lapp/morphe/extension/youtube/cast/CastMenuLounge$ScreenInfoInterface;"
+private const val EXTENSION_CLOUD_CHANNEL_INTERFACE = $$"Lapp/morphe/extension/youtube/cast/CastMenuLounge$CloudChannelInterface;"
 
 /**
  * Defaults mask of the synthetic constructor of the screen information, for its parameters
@@ -99,6 +100,7 @@ val castingPatch = patch(
                 sorting = Sorting.UNSORTED,
                 preferences = buildSet {
                     add(SwitchPreference("morphe_restore_old_cast_behavior", summary = true))
+                    add(SwitchPreference("morphe_disable_tv_autoconnect", summary = true))
                     if (castWithoutAds) {
                         add(SwitchPreference("morphe_cast_ad_free_cast_menu", summary = true))
                         add(ListPreference("morphe_cast_ad_free_quality", tag = EXPLAINED_LIST_PREFERENCE))
@@ -135,6 +137,16 @@ val castingPatch = patch(
         }
 
         // endregion
+
+        // Every kind of connection to a TV of the same account is built with this, whether a server
+        // config or a flag turns it on.
+        TvAutoConnectConstructorFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p1 }, $EXTENSION_CLASS->autoConnectToTv(Z)Z
+                move-result p1
+            """
+        )
 
         if (!castWithoutAds) {
             Logger.getLogger(this::class.java.name).warning(

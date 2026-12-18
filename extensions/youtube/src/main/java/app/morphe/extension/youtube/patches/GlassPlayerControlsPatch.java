@@ -240,11 +240,19 @@ public final class GlassPlayerControlsPatch {
                 sample = bitmap;
             }
             sampling = true;
-            try {
-                PixelCopy.request(video, bitmap, VideoTint::onSampled, handler);
-            } catch (IllegalArgumentException ex) {
-                sampling = false;
-            }
+            final Bitmap target = bitmap;
+            // Before Android 14 the request blocks until the copy is finished.
+            VideoCopy.worker().post(() -> {
+                try {
+                    if (video.getHolder().getSurface().isValid()) {
+                        PixelCopy.request(video, target, VideoTint::onSampled, handler);
+                        return;
+                    }
+                } catch (IllegalArgumentException ex) {
+                    // The surface went away during the copy.
+                }
+                handler.post(() -> onSampled(PixelCopy.ERROR_SOURCE_INVALID));
+            });
         }
 
         private static void onSampled(int result) {

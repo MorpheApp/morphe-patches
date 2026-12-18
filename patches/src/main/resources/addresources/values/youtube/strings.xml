@@ -76,6 +76,8 @@ Second \"item\" text"</string>
     <string name="morphe_cast_ad_free_quality_title">Video quality</string>
     <string name="morphe_cast_ad_free_quality_summary">Highest quality sent to the Cast device. It plays lower qualities when the network is slow</string>
     <string name="morphe_cast_ad_free_stop">Stop casting</string>
+    <string name="morphe_disable_tv_autoconnect_title">Disable automatic TV connection</string>
+    <string name="morphe_disable_tv_autoconnect_summary">The app does not connect by itself to a TV that plays a video with the same account, and does not open the remote of the TV</string>
     <string name="morphe_restore_old_cast_behavior_title">Restore old Cast behavior</string>
     <string name="morphe_restore_old_cast_behavior_summary">The Cast session stays connected when selecting a different video or closing the player, so videos keep playing on the TV</string>
 
@@ -266,6 +268,45 @@ Export folder: %s"</string>
     <string name="morphe_hold_gesture_speed_swipe_summary">After tapping and holding, drag left to play slower and right to play faster. Farther out, the speed keeps changing until the finger comes back</string>
     <string name="morphe_hold_gesture_unlock_on_video_change_title">Unlock when the video changes</string>
     <string name="morphe_hold_gesture_unlock_on_video_change_summary">A locked speed ends when another video starts</string>
+
+    <!-- interaction.keyboard.keyboardShortcutsPatch -->
+    <string name="morphe_keyboard_shortcuts_screen_title">Keyboard shortcuts</string>
+    <string name="morphe_keyboard_shortcuts_screen_summary">Control the player from a hardware keyboard</string>
+    <string name="morphe_keyboard_shortcuts_title">Keyboard shortcuts</string>
+    <string name="morphe_keyboard_shortcuts_summary">Adds the shortcuts the website has to the app. Keys are ignored while you are typing</string>
+    <string name="morphe_keyboard_shortcut_play_pause_title">K plays and pauses</string>
+    <string name="morphe_keyboard_shortcut_hold_speed_title">Hold space to speed up</string>
+    <string name="morphe_keyboard_shortcut_hold_speed_summary">Holding space plays at double speed until you let go, instead of playing and pausing over and over. Pressing space still plays and pauses</string>
+    <string name="morphe_keyboard_shortcut_seek_title">J and L rewind and fast-forward</string>
+    <string name="morphe_keyboard_shortcut_seek_length_title">Rewind &amp; fast-forward length</string>
+    <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 seconds</string>
+    <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 seconds</string>
+    <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 seconds</string>
+    <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 seconds</string>
+    <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 seconds</string>
+    <string name="morphe_keyboard_shortcut_speed_title">Shift with , and . change the speed</string>
+    <string name="morphe_keyboard_shortcut_speed_summary">Each press moves the playback speed by a quarter</string>
+    <string name="morphe_keyboard_shortcut_step_title">, and . step through the video</string>
+    <string name="morphe_keyboard_shortcut_step_summary">Pauses and moves about one frame. Seeking is by time rather than by frame, so a step lands on a nearby frame instead of the next one exactly</string>
+    <string name="morphe_keyboard_shortcut_start_end_title">Home and End jump to the ends</string>
+    <string name="morphe_keyboard_shortcut_percentage_title">0 to 9 jump through the video</string>
+    <string name="morphe_keyboard_shortcut_percentage_summary">Jumps to that tenth of the video, so 5 is halfway</string>
+    <string name="morphe_keyboard_shortcut_volume_title">Arrow up and down change the volume</string>
+    <string name="morphe_keyboard_shortcut_volume_summary">Only while a video is open. The arrows move between things on screen everywhere else, and this takes them away from that</string>
+    <string name="morphe_keyboard_shortcut_mute_title">M mutes</string>
+    <string name="morphe_keyboard_shortcut_mute_summary">Silences the media volume, since the app offers no way to mute the player on its own</string>
+    <string name="morphe_keyboard_shortcut_fullscreen_title">F toggles fullscreen</string>
+    <string name="morphe_keyboard_shortcut_miniplayer_title">I shrinks the player</string>
+    <string name="morphe_keyboard_shortcut_miniplayer_summary">Puts the player away into the corner, and brings it back out again. Does nothing in fullscreen, where going back leaves fullscreen instead</string>
+    <string name="morphe_keyboard_shortcut_next_previous_title">Shift with N and P change video</string>
+    <string name="morphe_keyboard_shortcut_next_previous_summary">Presses the next and previous buttons in the player, so nothing happens where the player does not offer them</string>
+    <string name="morphe_keyboard_shortcut_search_title">Control and F open search</string>
+    <string name="morphe_keyboard_shortcut_refresh_title">Control and R reload the feed</string>
+    <string name="morphe_keyboard_shortcut_refresh_summary">Reloads the feed the way pulling it down does. Only works where there is a feed to pull</string>
+    <string name="morphe_keyboard_shortcuts_show_list_title">Control opens the shortcut list</string>
+    <string name="morphe_keyboard_shortcuts_show_list_summary">The app opens its own list of shortcuts when control is pressed on its own. Turn this off to stop that. Control still works as part of a shortcut</string>
+    <string name="morphe_keyboard_shortcuts_hide_controls_title">Keep the player controls hidden</string>
+    <string name="morphe_keyboard_shortcuts_hide_controls_summary">Stops the player controls appearing when a shortcut pauses or seeks, since you reached for the keyboard rather than the buttons</string>
 
     <!-- interaction.loop.loopCountPatch -->
     <string name="morphe_loop_count_screen_title">Loop count</string>
@@ -1048,6 +1089,31 @@ A transcript must be available. SRT and WebVTT use its available timestamps; exp
     <string name="morphe_copy_transcript_chapters_title">Include chapters</string>
     <string name="morphe_copy_transcript_chapters_summary">A copied transcript has the title of each chapter before its lines</string>
     <string name="morphe_copy_transcript_chapter_number">Chapter %s</string>
+
+    <!-- layout.captions.transcriptSearchPatch -->
+    <string name="morphe_transcript_search_category_title">Transcript search</string>
+    <string name="morphe_transcript_search_title">Enable transcript search</string>
+    <string name="morphe_transcript_search_ai_hint">Find spoken words or phrases in the video transcript and jump to their timestamps</string>
+    <string name="morphe_transcript_search_summary">Adds a search button to the transcript panel to find spoken words, highlight matches on the seekbar, and jump between matches</string>
+    <string name="morphe_transcript_search_flyout_title">Show in player menu</string>
+    <string name="morphe_transcript_search_flyout_summary">Adds a Search transcript item to the video player menu</string>
+    <string name="morphe_transcript_search_menu_title">Search transcript</string>
+    <string name="morphe_transcript_search_hint">Search spoken words</string>
+    <string name="morphe_transcript_search_line_one">1 line</string>
+    <string name="morphe_transcript_search_line_many">%s lines</string>
+    <string name="morphe_transcript_search_no_transcript">No transcript available for this video</string>
+    <string name="morphe_transcript_search_no_matches">No matches found</string>
+    <string name="morphe_transcript_search_error">Could not load transcript</string>
+    <string name="morphe_transcript_search_match_one">1 match</string>
+    <string name="morphe_transcript_search_match_many">%s matches</string>
+    <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+    <string name="morphe_transcript_search_open_list">Show match list</string>
+    <string name="morphe_transcript_search_previous">Previous match</string>
+    <string name="morphe_transcript_search_next">Next match</string>
+    <string name="morphe_transcript_search_close">Close transcript search</string>
+    <string name="morphe_transcript_search_precision_word">Word time</string>
+    <string name="morphe_transcript_search_precision_line">Line start</string>
+    <string name="morphe_transcript_search_truncated">Showing matches from first %s min (transcript size limit reached)</string>
     <string name="morphe_copy_transcript_language_title">Language</string>
     <string name="morphe_copy_transcript_auto_generated">%s (auto-generated)</string>
 

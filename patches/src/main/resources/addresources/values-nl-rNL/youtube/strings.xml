@@ -193,7 +193,6 @@ Exportmap: %s"</string>
   <string name="morphe_feed_watch_later_button_summary">Er wordt een knop \"Kijk later\" getoond op de miniaturen van feed-video\'s, met een vinkje als de video is opgeslagen. Tikken op de knop slaat de video op of verwijdert deze, en lang drukken opent \"Opslaan in afspeellijst\"</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptische feedback</string>
-  <string name="morphe_disable_haptic_feedback_summary">Kies welke interacties apparaat trillingen activeren</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Hoofdstuk-haptiek uitschakelen</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">Precisie-zoekhaptiek uitschakelen</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">Haptiek voor ongedaan maken van zoeken uitschakelen</string>
@@ -216,12 +215,9 @@ Exportmap: %s"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">Vergrendelscherm</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">Frame opslaan</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">Link kopiëren op huidig tijdstip</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">Actie 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">Actie 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">Actie 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">Actie 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">Actie 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">Aantal acties</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">Launcher-acties</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">Andere acties</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">De launcher wordt niet getoond zonder acties</string>
   <string name="morphe_hold_gesture_lock_title">Sleept naar beneden om de snelheid te vergrendelen</string>
   <string name="morphe_hold_gesture_lock_summary">Tik en houd vast, sleep vervolgens naar beneden om de snelheid te behouden wanneer de vinger wordt opgetild. Tik op het badge of tik en houd opnieuw vast om te ontgrendelen</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">Altijd de vergrendelbadge tonen</string>
@@ -246,6 +242,44 @@ Exportmap: %s"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">Sleep na het tikken en vasthouden naar links om langzamer af te spelen en naar rechts om sneller af te spelen. Hoe verder naar buiten, hoe meer de snelheid verandert totdat de vinger terugkeert</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">Ontgrendelen wanneer de video verandert</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Een vergrendelde snelheid eindigt wanneer een andere video start</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">Sneltoetsen</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">Bedien de speler via een hardwaretoetsenbord</string>
+  <string name="morphe_keyboard_shortcuts_title">Sneltoetsen</string>
+  <string name="morphe_keyboard_shortcuts_summary">Voegt de sneltoetsen van de website toe aan de app. Toetsen worden genegeerd terwijl u typt</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K speelt af en pauzeert</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">Houd spatie ingedrukt om te versnellen</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">Door spatie ingedrukt te houden wordt er met dubbele snelheid afgespeeld tot u loslaat, in plaats van herhaaldelijk af te spelen en te pauzeren. Het indrukken van spatie speelt nog steeds af en pauzeert</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J en L spoelen terug en vooruit</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">Lengte terugspoelen &amp; vooruitspoelen</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 seconden</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 seconden</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 seconden</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 seconden</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 seconden</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift met , en . verandert de snelheid</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">Elke druk verplaatst de afspeelsnelheid met een kwart</string>
+  <string name="morphe_keyboard_shortcut_step_title">, en . stappen door de video</string>
+  <string name="morphe_keyboard_shortcut_step_summary">Pauzeert en verplaatst ongeveer één frame. Zoeken gebeurt op basis van tijd in plaats van frame, dus een stap landt op een nabijgelegen frame in plaats van precies op de volgende</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home en End springen naar de uiteinden</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">0 tot 9 springen door de video</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">Springt naar dat tiende deel van de video, dus 5 is het midden</string>
+  <string name="morphe_keyboard_shortcut_volume_title">Pijl omhoog en omlaag wijzigen het volume</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">Alleen wanneer er een video is geopend. De pijlen bewegen elders op het scherm tussen items, en dit haalt ze daar weg</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M zet het geluid dempt</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">Zet het mediageluidsvolume op stil, aangezien de app geen manier biedt om de speler afzonderlijk te dempen</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F schakelt volledig scherm in of uit</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">Verkleint de speler</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">Plaatst de speler in de hoek en haalt hem weer terug. Doet niets in volledig scherm, waar teruggaan in plaats daarvan het volledig scherm verlaat</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift met N en P verandert video</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">Drukt op de volgende en vorige knoppen in de speler, dus er gebeurt niets als de speler deze niet aanbiedt</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control en F openen zoeken</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control en R laden de feed opnieuw</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">Laadt de feed opnieuw op dezelfde manier als bij het naar beneden trekken. Werkt alleen waar er een feed is om te trekken</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Control opent de lijst met sneltoetsen</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">De app opent zijn eigen lijst met sneltoetsen wanneer Control alleen wordt ingedrukt. Schakel dit uit om dat te stoppen. Control werkt nog steeds als onderdeel van een sneltoets</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">Houd de bedieningselementen van de speler verborgen</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Voorkomt dat de bedieningselementen van de speler verschijnen wanneer een sneltoets pauzeert of zoekt, aangezien u naar het toetsenbord greep in plaats van naar de knoppen</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Aantal loops</string>
   <string name="morphe_loop_count_screen_summary">Kies hoe vaak een video wordt herhaald voordat de volgende video begint</string>
@@ -431,7 +465,6 @@ Info: Werkt mogelijk niet op livestreams"</string>
   <string name="morphe_post_translate_failed">Het bericht kon niet worden vertaald</string>
   <string name="morphe_post_translate_flyout">Vertalen</string>
   <string name="morphe_post_translate_flyout_original">Origineel tonen</string>
-  <string name="morphe_post_translate_language_title">Vertalingstaal voor berichten</string>
   <string name="morphe_post_translate_same_language">Het bericht is al in de vertalingstaal</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">Video-ID is niet beschikbaar. Laad de video handmatig opnieuw</string>
@@ -709,6 +742,10 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_you_button_account_switcher_title">Snelkoppeling voor accountwisselaar</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Houd de knop \'Jij\' lang ingedrukt om de accountwisselaar te openen</string>
+  <string name="morphe_hide_account_picture_title">Accountfoto verbergen</string>
+  <string name="morphe_hide_account_picture_summary">Vervangt je profielfoto in het tabblad \'Jij\' door een algemeen accounticoon</string>
+  <string name="morphe_hide_account_picture_as_library_title">Tabblad weergeven als Bibliotheek</string>
+  <string name="morphe_hide_account_picture_as_library_summary">Vervangt je profielfoto in het tabblad \'Jij\' door een video-bibliotheekicoon en noemt het tabblad Bibliotheek</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Overlayknoppen</string>
   <string name="morphe_overlay_buttons_screen_summary">Kies welke knoppen boven de videospeler verschijnen</string>
@@ -732,7 +769,7 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_player_top_buttons_background_summary">Toont ook de achtergrond van de bedieningsknoppen achter de knoppen bovenaan de speler, zodat ze leesbaar blijven over een heldere video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Achtergrond van glazen spelerbediening</string>
-  <string name="morphe_glass_player_control_buttons_summary">Tekent de achtergrond van de spelerbedieningsknoppen, de videotijd en de snelkoppelingen voor volledig scherm als matglas. Vereist Android 12 of later</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tekent de achtergrond van de bedieningsknoppen van de speler, de videotijd, de snelacties voor volledig scherm en de SponsorBlock-overslaapknoppen als matglas. Vereist Android 12 of hoger</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint van glazen spelerbediening</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Geen tint</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blauw</string>
@@ -744,7 +781,6 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">Aangepast</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Omgevingslicht (kleuren van de video)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Tintkleur van glazen spelerbediening</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">De aangepaste kleur van het glas van de spelerbediening</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">Tintintensiteit van glazen spelerbediening</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Hoe sterk de kleur van het glas van de spelerbediening is</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -974,6 +1010,30 @@ Er moet een transcript beschikbaar zijn. SRT en WebVTT maken gebruik van de besc
   <string name="morphe_copy_transcript_chapters_title">Hoofdstukken opnemen</string>
   <string name="morphe_copy_transcript_chapters_summary">Een gekopieerd transcript bevat de titel van elk hoofdstuk voor de bijbehorende regels</string>
   <string name="morphe_copy_transcript_chapter_number">Hoofdstuk %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">Transcript zoeken</string>
+  <string name="morphe_transcript_search_title">Transcript zoeken inschakelen</string>
+  <string name="morphe_transcript_search_ai_hint">Zoek gesproken woorden of zinnen in het transcript van de video en spring naar de tijdstempel</string>
+  <string name="morphe_transcript_search_summary">Voegt een zoekknop toe aan het transcriptpaneel om gesproken woorden te vinden, overeenkomsten op de zoekbalk te markeren en tussen overeenkomsten te springen</string>
+  <string name="morphe_transcript_search_flyout_title">Tonen in spelermenu</string>
+  <string name="morphe_transcript_search_flyout_summary">Voegt een item \'Transcript zoeken\' toe aan het menu van de videospeler</string>
+  <string name="morphe_transcript_search_menu_title">Transcript zoeken</string>
+  <string name="morphe_transcript_search_hint">Zoek gesproken woorden</string>
+  <string name="morphe_transcript_search_line_one">1 regel</string>
+  <string name="morphe_transcript_search_line_many">%s regels</string>
+  <string name="morphe_transcript_search_no_transcript">Geen transcript beschikbaar voor deze video</string>
+  <string name="morphe_transcript_search_no_matches">Geen overeenkomsten gevonden</string>
+  <string name="morphe_transcript_search_error">Transcript kon niet worden geladen</string>
+  <string name="morphe_transcript_search_match_one">1 overeenkomst</string>
+  <string name="morphe_transcript_search_match_many">%s overeenkomsten</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">Toon overeenkomstlijst</string>
+  <string name="morphe_transcript_search_previous">Vorige overeenkomst</string>
+  <string name="morphe_transcript_search_next">Volgende overeenkomst</string>
+  <string name="morphe_transcript_search_close">Transcriptzoekopdracht sluiten</string>
+  <string name="morphe_transcript_search_precision_word">Woordtijd</string>
+  <string name="morphe_transcript_search_precision_line">Regelbegin</string>
+  <string name="morphe_transcript_search_truncated">Overeenkomsten worden getoond vanaf de eerste %s min (limiet transcriptgrootte bereikt)</string>
   <string name="morphe_copy_transcript_language_title">Taal</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatisch gegenereerd)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1100,6 +1160,7 @@ Elk antwoord bevat dan meer gegevens, waardoor titels en miniaturen langzamer ku
   <string name="morphe_dearrow_titles_title">DeArrow-titels</string>
   <string name="morphe_dearrow_titles_ai_hint">Vervang clickbait-videotitels door nauwkeurige, crowdsourced titels</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">Waar titels vervangen moeten worden</string>
   <string name="morphe_dearrow_titles_home_title">\"Home\"-tabblad</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow-pictogram weergeven</string>
   <string name="morphe_dearrow_titles_icon_summary">Toont het DeArrow-pictogram bij de titels van video\'s met een door de community gemaakte titel of thumbnail, of een stilstaand beeld. Tik op het pictogram om de originele titel en thumbnail te tonen</string>
@@ -1271,10 +1332,12 @@ Deze instelling werkt alleen als automatisch afspelen is uitgeschakeld. Je kunt 
 Instellingen → Weergave (of automatisch afspelen) → Volgende video automatisch afspelen"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">Bibliotheek / U onderste menufilter</string>
+  <string name="morphe_hide_account_menu_items_title">Menu-items van \'Jij\' verbergen</string>
   <string name="morphe_hide_account_menu_badges_title">Badges verbergen</string>
   <string name="morphe_hide_account_menu_downloads_title">Downloaden verbergen</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Bibliotheek / U onderste menufilter</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">Voer de bibliotheek-/U onderste menunamen in om op te filteren, gescheiden door nieuwe regels</string>
+  <string name="morphe_filter_names_discovered_hint">Items worden hier vermeld zodra ze in de app zijn getoond</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">Menu-items onderaan Bibliotheek / Jij om te verbergen</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\' leuk gevonden video\'s\' verbergen</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Verberg voettekst \'Privacybeleid\' \'Servicevoorwaarden\'</string>
   <string name="morphe_hide_account_menu_watch_later_title">\'Later bekijken\' verbergen</string>
@@ -1292,7 +1355,6 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_channel_watermark_title">Verberg kanaal watermerk</string>
   <string name="morphe_hide_chapters_button_title">Verberg Hoofdstukken-knop</string>
   <string name="morphe_hide_community_posts_title">Community berichten verbergen</string>
-  <string name="morphe_hide_community_posts_screen_summary">Kies waar communityberichten moeten worden verborgen</string>
   <string name="morphe_hide_compact_banner_title">Verberg compacte banners</string>
   <string name="morphe_hide_compact_banner_summary">Verbergt compacte banners en spaties tussen sommige componenten</string>
   <string name="morphe_hide_crowdfunding_box_title">Crowdfunding box verbergen</string>
@@ -1305,7 +1367,7 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_expandable_card_entry_3">Alles verbergen</string>
   <string name="morphe_hide_feed_flyout_menu_title">Schakel filter voor het uitvouwmenu van de feed in</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">Filter voor het uitvouwmenu van de feed</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Voer de namen van de flyoutmenu\'s in om op te filteren, gescheiden door nieuwe regels</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Fly-out menu-items om te verbergen</string>
   <string name="morphe_hide_floating_microphone_button_title">Verberg zwevende microfoonknop</string>
   <string name="morphe_hide_floating_microphone_button_summary">Verbergt de zwevende microfoonknop in de rechteronderhoek van het scherm met zoeksuggesties</string>
   <string name="morphe_hide_get_premium_button_title">\'Get Premium\' knop verbergen</string>
@@ -1411,7 +1473,7 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_channel_screen_summary">Kies welke componenten verschijnen op de kanaalpagina</string>
   <string name="morphe_hide_channel_tab_title">Kanaal tab filter inschakelen</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">Kanal tabfilter</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">Voer de namen van de kanaaltabbladen in om op te filteren, gescheiden door nieuwe regels</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">Kanalen-tabbladen om te verbergen</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">Verberg \'Community\' knop</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1430,7 +1492,7 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_comments_carousel_summary">"• Voer een trefwoord of volledige naam in (bijv. Ask, Community, Hype, Listen)
 • Het verbergen van alle items verbergt de gehele sectie met reacties"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Commenten carrousel filter</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">Voer de namen van de commentaarcarrusel in om op te filteren, gescheiden door nieuwe regels</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">Items in de commenten carrousel om te verbergen</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Kanaalrichtlijnen verbergen</string>
   <string name="morphe_hide_comments_contexts_title">Verberg contextberichten</string>
   <string name="morphe_hide_comments_create_a_short_button_title">Verberg \'Create a Short\' knop</string>
@@ -1506,7 +1568,6 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_transcript_section_title">Verberg Transcript sectie</string>
   <string name="morphe_hide_video_details_section_title">Verberg \'Videodetails\' sectie</string>
   <string name="morphe_hide_filter_bar_screen_title">Filterbalk</string>
-  <string name="morphe_hide_filter_bar_screen_summary">Kies waar je de scrollende filterbalk wilt verbergen</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Verbergen in reacties</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Verbergen in feeds</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">De rij met onderwerpchips bovenaan Home, zoals Alles, Muziek en Gaming</string>
@@ -1743,14 +1804,13 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_live_chat_translate_bold_title">Vertaalde tekst vetdrukken</string>
   <string name="morphe_live_chat_translate_bold_summary">Toont de vertaalde tekst in vetdruk</string>
   <string name="morphe_live_chat_translate_color_title">Kleur vertaalde tekst</string>
-  <string name="morphe_live_chat_translate_color_summary">Stel de hex-kleur van de vertaalde tekst in</string>
   <string name="morphe_live_chat_translate_copied">Bericht naar klembord gekopieerd</string>
   <string name="morphe_live_chat_translate_copy_button_title">Knop \"Bericht kopiëren\" weergeven</string>
   <string name="morphe_live_chat_translate_copy_button_summary">Voegt een kleine kopieerknop toe aan elk chatbericht</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API-sleutel</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">Je DeepL API-sleutel. Google Translate wordt gebruikt als DeepL faalt, bijvoorbeeld wanneer de maandelijkse limiet van de sleutel is bereikt</string>
   <string name="morphe_live_chat_translate_exclude_title">Uitgesloten talen</string>
-  <string name="morphe_live_chat_translate_exclude_summary">Met komma\'s gescheiden taalcodes zoals id,en. Berichten in deze talen worden niet vertaald</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Berichten in deze talen worden niet vertaald</string>
   <string name="morphe_live_chat_translate_max_length_title">Maximale berichtlengte</string>
   <string name="morphe_live_chat_translate_max_length_summary">Langere berichten worden onvertaald getoond</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1758,8 +1818,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_live_chat_translate_style_title">Vertaalstijl</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">Origineel (vertaald)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(Vertaald) origineel</string>
-  <string name="morphe_live_chat_translate_use_color_title">Aangepaste kleur voor vertaalde tekst</string>
-  <string name="morphe_live_chat_translate_use_color_summary">Past een aangepaste kleur toe op de vertaalde tekst</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">Zelfde als het bericht</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">Open kanaal vanaf live avatar</string>
   <string name="morphe_open_channel_of_live_avatar_summary">Voorkomt dat de livestream wordt geopend wanneer je op de avatar van het kanaal tikt</string>
@@ -1807,8 +1866,10 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_miniplayer_width_dip_summary">Stel de begin afmeting op het scherm in, in pixels</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">Pixelgrootte moet tussen %1$s en %2$s zijn</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">Muziekapp-pakketnaam</string>
-  <string name="morphe_custom_music_package_name_summary">Pakketnaam van je geïnstalleerde muziekapp</string>
+  <string name="morphe_custom_music_package_name_title">Muziek-app</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
+  <string name="morphe_custom_music_package_name_search">Apps zoeken</string>
+  <string name="morphe_custom_music_package_name_no_matches">Geen overeenkomende apps</string>
   <string name="morphe_override_youtube_music_buttons_title">YouTube-muziekknopen overschrijven</string>
   <string name="morphe_override_youtube_music_buttons_summary">Opent je voorkeursmuziekapp in plaats van de standaard YouTube Music-app</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
@@ -1883,7 +1944,6 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Schakel gebaar vegen omlaag in landschapmodus uit</string>
   <string name="morphe_disable_fullscreen_gestures_title">Volledig scherm gebaren</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">Spelergebaren in volledig scherm</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Schakel swipe-up gebaar in portretmodus uit</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Omhoog swipen in volledig scherm opent een lijst met andere video\'s</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Schakel gebaar vegen omlaag in portretmodus uit</string>
@@ -1938,6 +1998,13 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">Automatisch afspelen van afspeellijst omkeren</string>
   <string name="morphe_reverse_playlist_autoplay_summary">Afspeellijsten worden automatisch afgespeeld van de laatste naar de eerste video. Mixen worden niet omgekeerd</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">Herstel Home-feed</string>
+  <string name="morphe_restore_home_feed_summary">Nadat Home is vernieuwd, brengt een ongedaan maken-knop in de werkbalk de feed die het verving terug, tot aan het punt waar er was gescrold</string>
+  <string name="morphe_restore_home_feed_redo_title">Toon de opnieuw uitvoeren-knop</string>
+  <string name="morphe_restore_home_feed_redo_summary">Behoudt de knop na een ongedaan maken, zodat de feed waar je vandaan kwam kan worden teruggebracht. Schakel dit uit om de knop alleen ongedaan te maken</string>
+  <string name="morphe_restore_home_feed_undo_description">Vernieuwing van Home-feed ongedaan maken</string>
+  <string name="morphe_restore_home_feed_redo_description">Vernieuwing van Home-feed opnieuw uitvoeren</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">Positie likes van feed-miniatuur</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">Naast aantal weergaven</string>
@@ -2060,7 +2127,6 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_theme_color_light_entry_13">Lichtoranje</string>
   <string name="morphe_theme_color_light_entry_14">Lichtrood</string>
   <string name="morphe_theme_color_light_custom_title">Aangepaste lichte achtergrond</string>
-  <string name="morphe_theme_color_light_custom_summary">Stel de achtergrondkleur van het lichte thema in</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Omzeil beperkingen voor het weergeven van afbeeldingen in bepaalde regio\'s</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Leid om naar een alternatieve server om ontbrekende afbeeldingen in beperkte landen te verhelpen</string>
@@ -2187,7 +2253,6 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_auto_shorts_title">Auto-ghost Shorts</string>
   <string name="morphe_ghost_play_auto_shorts_summary">Bekijkt Shorts automatisch in Ghost-modus, zodat ze je homefeed niet beïnvloeden</string>
   <string name="morphe_ghost_play_cat_advanced_title">Geavanceerde privacy</string>
-  <string name="morphe_ghost_play_cat_buttons_title">Knoppen</string>
   <string name="morphe_ghost_play_cat_history_title">Lokale geschiedenis</string>
   <string name="morphe_ghost_play_cat_rules_title">Auto-ghost regels</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" toegevoegd aan auto-ghost kanalen</string>
@@ -2309,12 +2374,31 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_player_background_category_title">Afspelen op achtergrond</string>
   <string name="morphe_player_end_screen_category_title">Eindscherm</string>
   <string name="morphe_player_components_category_title">Spelercomponenten</string>
+  <string name="morphe_player_panels_category_title">Panelen en kaders</string>
+  <string name="morphe_hold_gesture_lock_category_title">Vergrendelen</string>
+  <string name="morphe_hold_gesture_launcher_category_title">Launcher</string>
+  <string name="morphe_miniplayer_dragging_category_title">Slepen</string>
+  <string name="morphe_general_popups_category_title">Pop-ups</string>
+  <string name="morphe_hide_description_featured_category_title">Uitgelicht</string>
+  <string name="morphe_hide_description_learning_category_title">Leren</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">Koppen en voetteksten</string>
+  <string name="morphe_explore_menu_sections_category_title">Secties</string>
+  <string name="morphe_explore_menu_apps_category_title">Meer van YouTube</string>
+  <string name="morphe_comments_section_category_title">Reacties sectie</string>
+  <string name="morphe_shorts_autoplay_category_title">Automatisch afspelen</string>
+  <string name="morphe_shorts_menu_category_title">Shorts-menu</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">Voorgestelde acties</string>
+  <string name="morphe_shorts_player_video_details_category_title">Videogegevens</string>
+  <string name="morphe_feed_shelves_category_title">Planken en secties</string>
+  <string name="morphe_feed_channels_category_title">Kanalen</string>
+  <string name="morphe_feed_banners_category_title">Banners en prompts</string>
   <string name="morphe_feed_thumbnails_category_title">Miniaturen</string>
   <string name="morphe_feed_video_menu_category_title">Videomenu</string>
   <string name="morphe_feed_posts_category_title">Berichten</string>
   <string name="morphe_feed_playlists_category_title">Afspeellijsten</string>
   <string name="morphe_shorts_player_screen_title">Shorts-speler</string>
   <string name="morphe_shorts_player_screen_summary">Kies welke componenten verschijnen in de Shorts-speler</string>
+  <string name="morphe_translation_screen_summary">Taal en service die worden gebruikt om livechat, reacties en berichten te vertalen</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Herstel het oude gedrag van ondertitels</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Herstel oude opslaan in afspeellijst</string>
@@ -2583,7 +2667,10 @@ Automatische registratie stopt in incognito-modus wanneer de accountidentiteit n
   <string name="morphe_playback_speed_button_cycle_title">Tik op de knop Afspeelsnelheid om door snelheden te wisselen</string>
   <string name="morphe_playback_speed_button_cycle_summary">Tikken gaat naar de volgende snelheid in de lijst. Tikken en vasthouden opent het snelheidsmenu</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Snelheden knop Afspeelsnelheid</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">Snelheden waar doorheen wordt gewisseld door te tikken, één per regel. Na de laatste snelheid gaat een tik terug naar de eerste</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">Snelheden waar een tik doorheen cyclust. Na de laatste snelheid gaat een tik terug naar de eerste</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">Snelheden van de knop</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">Andere snelheden</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">Kies de snelheden waar een tik doorheen schakelt</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Ongeldige lijst met snelheids cycli, teruggezet naar standaard</string>
   <string name="morphe_playback_speed_dialog_button_title">Toon de \'Afspeelsnelheid\'-knop</string>
   <string name="morphe_playback_speed_dialog_button_summary">Tik en houd vast om de snelheid naar de standaard terug te zetten</string>
@@ -2690,6 +2777,7 @@ Tik hier om OpenRouter.ai te openen"</string>
   <string name="morphe_clear_all">Alles wissen</string>
   <string name="morphe_haptic_feedback_title">Haptische feedback inschakelen</string>
   <string name="morphe_hide_dislike_button_title">Verberg de knop \"Niet leuk\"</string>
+  <string name="morphe_hide_where_title">Waar verbergen</string>
   <string name="morphe_hide_in_channel_page_title">Verbergen op kanaalpagina</string>
   <string name="morphe_hide_in_search_results_title">Verbergen in zoekresultaten</string>
   <string name="morphe_hide_in_watch_history_title">Verbergen in kijkgeschiedenis</string>

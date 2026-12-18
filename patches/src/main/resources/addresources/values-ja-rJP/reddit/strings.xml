@@ -608,6 +608,29 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_remove">削除</string>
   <string name="morphe_viewed_posts_clear">すべて消去</string>
   <string name="morphe_viewed_posts_clear_confirm">このリストからすべての投稿を削除しますか？削除すると、フィードに再び表示される可能性があります</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">投稿をスワイプ</string>
+  <string name="morphe_swipe_posts_summary">フィードの投稿を左右にスワイプしてアクションを実行します。「ホームフィードのスワイプを無効にする」をオンにするか、「ホームフィードのタブ」をオフにする必要があります。スワイプした投稿は、「閲覧済み投稿を非表示」の設定において閲覧済みとしてカウントされます</string>
+  <string name="morphe_swipe_posts_right_title">右にスワイプ</string>
+  <string name="morphe_swipe_posts_right_summary">投稿を右にスワイプしたときに起こること</string>
+  <string name="morphe_swipe_posts_left_title">左にスワイプ</string>
+  <string name="morphe_swipe_posts_left_summary">投稿を左にスワイプするとどうなるか</string>
+  <string name="morphe_swipe_posts_action_entry_none">なし</string>
+  <string name="morphe_swipe_posts_action_entry_save">保存または保存解除</string>
+  <string name="morphe_swipe_posts_action_entry_hide">非表示</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">閲覧済みとしてマーク</string>
+  <string name="morphe_swipe_posts_action_entry_follow">投稿をフォロー</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">この種の投稿を減らす</string>
+  <string name="morphe_swipe_posts_action_entry_report">報告</string>
+  <string name="morphe_swipe_posts_action_entry_menu">⋮ メニューを開く</string>
+  <string name="morphe_swipe_posts_label_save">保存</string>
+  <string name="morphe_swipe_posts_label_hide">非表示</string>
+  <string name="morphe_swipe_posts_label_viewed">閲覧済み</string>
+  <string name="morphe_swipe_posts_label_follow">フォロー</string>
+  <string name="morphe_swipe_posts_label_show_fewer">表示を減らす</string>
+  <string name="morphe_swipe_posts_label_report">報告</string>
+  <string name="morphe_swipe_posts_label_menu">もっと見る</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">「閲覧済みとしてマーク」を使用するには、「閲覧済み投稿を非表示」をオンにしてください</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">音量キーによるナビゲーション</string>
   <string name="morphe_volume_key_navigation_summary">フィードでは、音量を下げると次の投稿へ、音量を上げると前の投稿へ移動します。投稿ページでは、キーでトップレベルのコメント間を移動でき、オーディオやビデオの再生中は音量を変更します</string>

@@ -193,7 +193,6 @@ Second \"item\" text"</string>
   <string name="morphe_feed_watch_later_button_summary">Лентадағы бейнелердің мұқабаларында «Кейінірек көру» батырмасы көрсетіледі, ал бейне сақталған болса, құсбелгі пайда болады. Оны басу бейнені сақтайды немесе жояды, ал басып тұру «Плейлистке сақтау» бөлімін ашады</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Тактильді кері байланыс</string>
-  <string name="morphe_disable_haptic_feedback_summary">Құрылғы дірілін қай әрекеттер тудыратынын таңдаңыз</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Бөлімдердің тактильді кері байланысын өшіру</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">Дәл іздеу тактильді кері байланысын өшіру</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">Іздеуді артқа қайтару тактильді кері байланысын өшіру</string>
@@ -216,12 +215,9 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">Экранды бұғаттау</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">Кадрды сақтау</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">Ағымдағы уақыттағы сілтемені көшіру</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">1-әрекет</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">2-әрекет</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">3-әрекет</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">4-әрекет</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">5-әрекет</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">Әрекеттер саны</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">Launcher әрекеттері</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">Басқа әрекеттер</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">Әрекеттер болмаса, launcher көрсетілмейді</string>
   <string name="morphe_hold_gesture_lock_title">Жылдамдықты бекіту үшін төмен сырғытыңыз</string>
   <string name="morphe_hold_gesture_lock_summary">Басып тұрғаннан кейін, саусақты көтергенде жылдамдықты сақтау үшін төмен сырғытыңыз. Бекітуді алып тастау үшін белгішені басыңыз немесе қайтадан басып тұрыңыз</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">Бекіту белгішесін әрқашан көрсету</string>
@@ -246,6 +242,44 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">Басып ұстағаннан кейін, баяу ойнату үшін солға, ал жылдам ойнату үшін оңға сүйреңіз. Саусақ қайтып келгенше, сүйрету қашықтығына қарай жылдамдық өзгере береді</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">Бейнебаян өзгергенде бекітуді алып тастау</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Басқа бейнебаян басталғанда бекітілген жылдамдық тоқтайды</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">Пернетақта ықшамалары</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">Плеерді аппараттық пернетақта арқылы басқарыңыз</string>
+  <string name="morphe_keyboard_shortcuts_title">Пернетақта ықшамалары</string>
+  <string name="morphe_keyboard_shortcuts_summary">Веб-сайттағы ықшамаларды қолданбаға қосады. Теру кезінде пернелер ескерілмейді</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K пернесі ойнатады және тоқтатады</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">Жылдамдыру үшін бос орынды басып тұрыңыз</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">Бос орынды басып тұрғанда, бекітілген жерді жібергенше, видео қайта-қайта қосылып-тоқтағаннан гөрі екі есе жылдамдықпен ойнатылады. Бос орынды бір рет басу әлі де ойнату мен тоқтату функциясын атқарады</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J және L пернелері кері және алға жылжытады</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">Кері &amp; алға жылжыту ұзындығы</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 секунд</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 секунд</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 секунд</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 секунд</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 секунд</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift пернесін , және . пернелерімен бірге басу жылдамдықты өзгертеді</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">Әр басу ойнату жылдамдығын ширек бөлікке өзгертеді</string>
+  <string name="morphe_keyboard_shortcut_step_title">, және . пернелері видео бойынша қадамдауға мүмкіндік береді</string>
+  <string name="morphe_keyboard_shortcut_step_summary">Тоқтатады және шамамен бір кадрға жылжытады. Іздеу кадр бойынша емес, уақыт бойынша жүзеге асырылады, сондықтан қадам келесі кадрға дәл емес, жақын маңдағы кадрға түседі</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home және End пернелері шеттеріне секіреді</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">0-ден 9-ға дейінгі сандар видео бойынша секіруге мүмкіндік береді</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">Бейнедің ондық бөлігіне ауысады, мысалы, 5 — жартысы</string>
+  <string name="morphe_keyboard_shortcut_volume_title">Жоғары және төмен бағыттағы көрсеткіштер дыбыс деңгейін өзгертеді</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">Тек бейне ашық болғанда ғана. Басқа жерлерде көрсеткіштер экрандағы элементтер арасында қозғалады, ал бұл функция оларды сол мүмкіндіктен айырады</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M — дыбысты өшіру</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">Медиа дыбысын өшіреді, өйткені қолданбада плеерді өздігінен өшіру мүмкіндігі жоқ</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F — толық экран режимін қосу/өшіру</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">I — плеерді кішірейту</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">Плеерді бұрышқа жинайды және қайта шығарады. Толық экран режимінде ештеңе істемейді, онда кері қайту толық экран режимінен шығаруды білдіреді</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift басылып тұрып N және P пернелері бейнені өзгертеді</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">Плеердегі келесі және алдыңғы батырмаларын басады, сондықтан плеерде олар болмаса, ештеңе болмайды</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control және F іздеуді ашады</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control және R лентаны қайта жүктейді</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">Лентаны төмен тартқандағыдай қайта жүктейді. Тек тартатын лентасы бар жерде ғана жұмыс істейді</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Control пернесі қысқа жолдар тізімін ашады</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">Control пернесі жеке басылғанда, қолданба қысқа жолдардың өз тізімін ашады. Бұны тоқтату үшін осы функцияны өшіріңіз. Control пернесі қысқа жолдың бөлігі ретінде әлі де жұмыс істейді</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">Плеер басқару элементтерін жасыруды сақтау</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Пырмақілттер арқылы тоқтату немесе іздеу жасағанда, пернетақтаны қолданғандықтан, плеер басқару элементтерінің пайда болуын тоқтатады</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Қайталау саны</string>
   <string name="morphe_loop_count_screen_summary">Келесі бейнехат алдында бейнехаттың неше рет қайталанатынын таңдаңыз</string>
@@ -431,7 +465,6 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_failed">Жазбаны аудару мүмкін болмады</string>
   <string name="morphe_post_translate_flyout">Аудару</string>
   <string name="morphe_post_translate_flyout_original">Түпнұсқаны көрсету</string>
-  <string name="morphe_post_translate_language_title">Жазбаны аудару тілі</string>
   <string name="morphe_post_translate_same_language">Жазба аударма тілінде жазылған</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">Бейне ID қолжетімсіз. Бейнені қолмен қайта жүктеңіз</string>
@@ -709,6 +742,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">Аккаунт ауыстырып қосудың қысқа жолы</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Аккаунт ауыстырғышты ашу үшін \"Сіз\" түймесін ұзақ басыңыз</string>
+  <string name="morphe_hide_account_picture_title">Аккаунт суретін жасыру</string>
+  <string name="morphe_hide_account_picture_summary">\"Сіз\" қойындысындағы профиль суретіңізді жалпы аккаунт белгішесімен алмастырады</string>
+  <string name="morphe_hide_account_picture_as_library_title">Қойындыны Кітапхана ретінде көрсету</string>
+  <string name="morphe_hide_account_picture_as_library_summary">\"Сіз\" қойындысындағы профиль суретіңізді бейнекітапхана белгішесімен алмастырады және қойындыны Кітапхана деп атайды</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Үстінді батырмалар</string>
   <string name="morphe_overlay_buttons_screen_summary">Бейнеплеердің үстінде қай түймелер пайда болатынын таңдаңыз</string>
@@ -732,7 +769,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Плеердің жоғарғы жағындағы басқару батырмаларының артына да фонды көрсетеді, сонда олар ашық түсті бейнелерде де анық көрінеді</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Плеер басқару элементтерінің шыны фоны</string>
-  <string name="morphe_glass_player_control_buttons_summary">Плеерді басқару батырмаларының фонын, бейне уақытын және толық экранды жылдам әрекеттерді күңгірт шыны ретінде салады. Android 12 немесе одан кейінгі нұсқаларды талап етеді</string>
+  <string name="morphe_glass_player_control_buttons_summary">Ойнатуды басқару батырмаларының, бейне уақытының, толық экранды жылдам әрекеттердің және SponsorBlock өткізу батырмаларының фонын күңгірт шыны ретінде салады. Android 12 немесе одан кейінгі нұсқалар қажет</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Плеер басқару элементтерінің шыны түсі</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Түс жоқ</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Көк</string>
@@ -744,7 +781,6 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">Жеке</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Айнала (бейне түстері)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Шыны плеер басқару элементтерінің реңкі</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">Плеер басқару элементтері шынысының жеке түсі</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">Шыны плеер басқару элементтері реңкінің қарқындылығы</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Ойнатушы басқару элементтері шынысының түсі қаншалықты қарлы болатыны</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -974,6 +1010,30 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_chapters_title">Тарауларды қосу</string>
   <string name="morphe_copy_transcript_chapters_summary">Көшірілген транскриптте әрбір тараудың жолдарынан бұрын оның тақырыбы болады</string>
   <string name="morphe_copy_transcript_chapter_number">%s тарау</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">Транскрипт бойынша іздеу</string>
+  <string name="morphe_transcript_search_title">Транскрипт бойынша іздеуді қосу</string>
+  <string name="morphe_transcript_search_ai_hint">Бейнетранскриптінен айтылған сөздерді немесе тіркестерді тауып, олардың уақыт белгілеріне бірден өту</string>
+  <string name="morphe_transcript_search_summary">Транскрипт панеліне айтылған сөздерді іздеу, сәйкестіктерді іздеу жолағында белгілеу және олардың арасында ауысу үшін іздеу түймесін қосады</string>
+  <string name="morphe_transcript_search_flyout_title">Плеер мәзірінде көрсету</string>
+  <string name="morphe_transcript_search_flyout_summary">Бейнеплеер мәзіріне \"Транскрипт бойынша іздеу\" тармағын қосады</string>
+  <string name="morphe_transcript_search_menu_title">Транскрипт бойынша іздеу</string>
+  <string name="morphe_transcript_search_hint">Айтылған сөздерді іздеу</string>
+  <string name="morphe_transcript_search_line_one">1 жол</string>
+  <string name="morphe_transcript_search_line_many">%s жол</string>
+  <string name="morphe_transcript_search_no_transcript">Бұл бейне үшін транскрипция қолжетімді емес</string>
+  <string name="morphe_transcript_search_no_matches">Сәйкестіктер табылмады</string>
+  <string name="morphe_transcript_search_error">Транскрипцияны жүктеу мүмкін болмады</string>
+  <string name="morphe_transcript_search_match_one">1 сәйкестік</string>
+  <string name="morphe_transcript_search_match_many">%s сәйкестік</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">Сәйкестіктер тізімін көрсету</string>
+  <string name="morphe_transcript_search_previous">Алдыңғы сәйкестік</string>
+  <string name="morphe_transcript_search_next">Келесі сәйкестік</string>
+  <string name="morphe_transcript_search_close">Транскрипция іздеуді жабу</string>
+  <string name="morphe_transcript_search_precision_word">Сөз уақыты</string>
+  <string name="morphe_transcript_search_precision_line">Жол басы</string>
+  <string name="morphe_transcript_search_truncated">Алғашқы %s мин қоректік сәйкестіктер көрсетілуде (транскрипция көлемінің шегіне жетті)</string>
   <string name="morphe_copy_transcript_language_title">Тіл</string>
   <string name="morphe_copy_transcript_auto_generated">%s (автоматты түрде жасалған)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1100,6 +1160,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_title">DeArrow тақырыптары</string>
   <string name="morphe_dearrow_titles_ai_hint">Кликбейттік бейнебаян тақырыптарын нақты көпшілікке негізделген тақырыптармен алмастыру</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">Тақырыптарды қай жерден ауыстыру керек</string>
   <string name="morphe_dearrow_titles_home_title">Басты бет қойындысы</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow белгішесін көрсету</string>
   <string name="morphe_dearrow_titles_icon_summary">Көпшіліктің көмегімен жасалған атауы немесе мұқабасы, немесе кадрдан алынған мұқабасы бар бейнебаяндардың тақырыптарында DeArrow белгісін көрсетеді. Түпнұсқа атауы мен мұқабасын көру үшін белгіні басыңыз</string>
@@ -1271,10 +1332,12 @@ Second \"item\" text"</string>
 Баптаулар → Ойнату (немесе Автоойнату) → Келесі бейнені автоойнату"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">Кітапхана / Сіз төменгі мәзір фильтрін қосу</string>
+  <string name="morphe_hide_account_menu_items_title">«Сіз» мәзірі элементтерін жасыру</string>
   <string name="morphe_hide_account_menu_badges_title">Белгілерді жасыру</string>
   <string name="morphe_hide_account_menu_downloads_title">Жүктемелерді жасыру</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Кітапхана / Сіз төменгі мәзір фильтрі</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">Сүзгілеу үшін Кітапхана / Сіз төменгі мәзірінің атауларын жаңа жолдармен бөліп енгізіңіз</string>
+  <string name="morphe_filter_names_discovered_hint">Элементтер қолданбада көрсетілгеннен кейін осында тізіледі</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">Жасырылатын Кітапхана / Сіз төменгі мәзірі элементтері</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\"Лайк басқан видеоларды\" жасыру</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">\'Құпиялылық саясаты\' және \'Қолдану шарттары\' төбелгісін жасыру</string>
   <string name="morphe_hide_account_menu_watch_later_title">\"Кейінірек көру\" бөлімін жасыру</string>
@@ -1292,7 +1355,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">Арна су белгісін жасыру</string>
   <string name="morphe_hide_chapters_button_title">Тараулар түймесін жасыру</string>
   <string name="morphe_hide_community_posts_title">Қоғамдастық жазбаларын жасыру</string>
-  <string name="morphe_hide_community_posts_screen_summary">Қоғамдастық жазбаларын қай жерде жасыруды таңдаңыз</string>
   <string name="morphe_hide_compact_banner_title">Ықшамдалған баннерлерді жасыру</string>
   <string name="morphe_hide_compact_banner_summary">Ықшам баннерлерді және кейбір компоненттер арасындағы бос орындарды жасырады</string>
   <string name="morphe_hide_crowdfunding_box_title">Краудфандинг блогын жасыру</string>
@@ -1305,7 +1367,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_expandable_card_entry_3">Барлығын жасыру</string>
   <string name="morphe_hide_feed_flyout_menu_title">Лентаның жылжымалы мәзірі сүзгісін қосу</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">Лентаның жылжымалы мәзірі сүзгісі</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Сүзгіден өткізу үшін жаңа жолдармен бөлінген flyout мәзірінің атауларын енгізіңіз</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Жасырылатын жылжымалы мәзір элементтері</string>
   <string name="morphe_hide_floating_microphone_button_title">Жүзіп жүрген микрофон батырмасын жасыру</string>
   <string name="morphe_hide_floating_microphone_button_summary">Іздеу ұсыныстары экранының төменгі оң жақ бұрышындағы қалқымалы микрофон батырмасын жасырады</string>
   <string name="morphe_hide_get_premium_button_title">\"Premium алу\" түймесін жасыру</string>
@@ -1411,7 +1473,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_screen_summary">Арна бетінде қай компоненттер пайда болатынын таңдаңыз</string>
   <string name="morphe_hide_channel_tab_title">Арна қосымша бетінің сүзгісін қосу</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">Арна қосымша бетінің сүзгісі</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">Сүзгіден өткізу үшін арна қойындыларының атауларын жаңа жолдармен бөліп енгізіңіз</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">Жасырылатын арна беттері</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">Қоғамдастық түймесін жасыру</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1430,7 +1492,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_carousel_summary">"• Кілт сөзді немесе толық атауды енгізіңіз (мысалы, Ask, Community, Hype, Listen)
 • Барлық элементтерді жасыру пікірлер бөлімінің барлығын жасырады"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Пікірлер каруселінің сүзгісі</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">Сүзгіден өткізу үшін пікірлер каруселінің атауларын жаңа жолдармен бөліп енгізіңіз</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">Жасырылатын пікірлер каруселінің элементтері</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Арна нұсқаулықтарын жасыру</string>
   <string name="morphe_hide_comments_contexts_title">Контекст хабарламаларын жасыру</string>
   <string name="morphe_hide_comments_create_a_short_button_title">\"Short жасау\" батырмасын жасыру</string>
@@ -1506,7 +1568,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_transcript_section_title">Транскрипция бөлімін жасыру</string>
   <string name="morphe_hide_video_details_section_title">\"Бейне деректері\" бөлімін жасыру</string>
   <string name="morphe_hide_filter_bar_screen_title">Сүзу жолағы</string>
-  <string name="morphe_hide_filter_bar_screen_summary">Жылжымалы фильтр жолағын қай жерде жасыруды таңдаңыз</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Пікірлерде жасыру</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Ленталарда жасыру</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">Басты беттің жоғарғы жағындағы «Барлығы», «Музыка» және «Ойындар» сияқты тақырыптық чиптер жолы</string>
@@ -1743,14 +1804,13 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_bold_title">Аударылған мәтінді жуан қаріппен</string>
   <string name="morphe_live_chat_translate_bold_summary">Аударылған мәтінді жуан қаріппен көрсетеді</string>
   <string name="morphe_live_chat_translate_color_title">Аударылған мәтіннің түсі</string>
-  <string name="morphe_live_chat_translate_color_summary">Аударылған мәтіннің hex түсін орнатыңыз</string>
   <string name="morphe_live_chat_translate_copied">Хабарлама алмасу буферіне көшірілді</string>
   <string name="morphe_live_chat_translate_copy_button_title">Хабарламаны көшіру батырмасын көрсету</string>
   <string name="morphe_live_chat_translate_copy_button_summary">Әрбір чат хабарламасына кішігірім көшіру батырмасын қосады</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API кілті</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">Сіздің DeepL API кілтіңіз. Егер DeepL жұмыс істемесе, мысалы, кілттің айлық лимитіне жеткенде, Google Translate қолданылады</string>
   <string name="morphe_live_chat_translate_exclude_title">Шығарылған тілдер</string>
-  <string name="morphe_live_chat_translate_exclude_summary">id,en сияқты үтірмен бөлінген тіл кодтары. Бұл тілдердегі хабарламалар аударылмайды</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Бұл тілдердегі хабарламалар аударылмайды</string>
   <string name="morphe_live_chat_translate_max_length_title">Хабарламаның максималды ұзындығы</string>
   <string name="morphe_live_chat_translate_max_length_summary">Ұзын хабарламалар аударылмаған күйінде көрсетіледі</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1758,8 +1818,7 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_style_title">Аударма стилі</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">Түпнұсқа (аударылған)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(Аударылған) түпнұсқа</string>
-  <string name="morphe_live_chat_translate_use_color_title">Аударылған мәтіннің жеке түсі</string>
-  <string name="morphe_live_chat_translate_use_color_summary">Аударылған мәтінге жеке түсті қолданады</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">Хабарламамен бірдей</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">Тікелей эфир аватарынан арнаны ашу</string>
   <string name="morphe_open_channel_of_live_avatar_summary">Арнаның аватарын түктіңіз кезінде тікелей эфирдің ашылуын болдырмайды</string>
@@ -1807,8 +1866,10 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_width_dip_summary">Экрандағы бастапқы өлшемді пиксельдермен орнатыңыз</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">Пиксель өлшемі %1$s пен %2$s арасында болуы керек</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">Музыка қолданбасының пакеттік атауы</string>
-  <string name="morphe_custom_music_package_name_summary">Орнатылған музыка қолданбасыңыздың пакеттік атауы</string>
+  <string name="morphe_custom_music_package_name_title">Музыка қолданбасы</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
+  <string name="morphe_custom_music_package_name_search">Қолданбаларды іздеу</string>
+  <string name="morphe_custom_music_package_name_no_matches">Сәйкес қолданбалар табылмады</string>
   <string name="morphe_override_youtube_music_buttons_title">YouTube Music батырмаларын алмастыру</string>
   <string name="morphe_override_youtube_music_buttons_summary">Стандартты YouTube Music қолданбасының орнына сіз таңдаған музыка қолданбасын ашады</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
@@ -1883,7 +1944,6 @@ Second \"item\" text"</string>
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Көлденең бағытта төмен қарай сырғыту қимылын өшіру</string>
   <string name="morphe_disable_fullscreen_gestures_title">Толық экранды жестер</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">Толық экран режиміндегі плеер қимылдары</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Портреттік жоғары сырғыту жестін өшіру</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Толық экранда жоғары қарай сырғыту басқа бейнебаяндар тізімін ашады</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Портреттік төмен сырғыту жестін өшіру</string>
@@ -1938,6 +1998,13 @@ Second \"item\" text"</string>
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">Плейлистті автоматты түрде кері ойнату</string>
   <string name="morphe_reverse_playlist_autoplay_summary">Плейлисттер соңғы бейнеден біріншісіне дейін автоматты түрде ойнатылады. Микстер кері ойнатылмайды</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">Басты бет лентасын қалпына келтіру</string>
+  <string name="morphe_restore_home_feed_summary">Басты бет жаңартылғаннан кейін, құрал панеліндегі «Кері алу» түймесі ауыстырылған лентаны ол тоқтаған жеріне дейін қайтарады</string>
+  <string name="morphe_restore_home_feed_redo_title">Қайталау түймесін көрсету</string>
+  <string name="morphe_restore_home_feed_redo_summary">Кері алғаннан кейін түйме сақталады, сонда сіз келген лентаны қайтаруға болады. Түймені тек кері алу үшін ғана пайдалану үшін бұл функцияны өшіріңіз</string>
+  <string name="morphe_restore_home_feed_undo_description">Басты бет лентасының жаңартылуын кері алу</string>
+  <string name="morphe_restore_home_feed_redo_description">Басты лентаны жаңартуды қайталау</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">Лентадағы превью лайк позициясы</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">Көру санының жанында</string>
@@ -2060,7 +2127,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_light_entry_13">Ашық қызғылт сары</string>
   <string name="morphe_theme_color_light_entry_14">Ашық қызыл</string>
   <string name="morphe_theme_color_light_custom_title">Теңшелетін ашық фон</string>
-  <string name="morphe_theme_color_light_custom_summary">Ашық тақырыптың фон түсін орнатыңыз</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Кескіндердің аймақтық шектеулерін айналып өту</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Шектеу қойылған елдердегі жоқ кескіндерді түзету үшін превью сұраныстарын баламалы серверге бағыттайды</string>
@@ -2187,7 +2253,6 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_auto_shorts_title">Shorts-қа авто-ghost қосу</string>
   <string name="morphe_ghost_play_auto_shorts_summary">Басты таغذіңізге әсер етпеуі үшін Shorts-ты автоматты түрде Ghost режимінде көреді</string>
   <string name="morphe_ghost_play_cat_advanced_title">Кеңейтілген құпиялылық</string>
-  <string name="morphe_ghost_play_cat_buttons_title">Түймелер</string>
   <string name="morphe_ghost_play_cat_history_title">Жергілікті тарих</string>
   <string name="morphe_ghost_play_cat_rules_title">Авто-елес ережелері</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" авто-ghost арналарына қосылды</string>
@@ -2309,12 +2374,31 @@ Second \"item\" text"</string>
   <string name="morphe_player_background_category_title">Фондық ойнату</string>
   <string name="morphe_player_end_screen_category_title">Соңғы экран</string>
   <string name="morphe_player_components_category_title">Плеер компоненттері</string>
+  <string name="morphe_player_panels_category_title">Панельдер мен қораптар</string>
+  <string name="morphe_hold_gesture_lock_category_title">Бұғаттау</string>
+  <string name="morphe_hold_gesture_launcher_category_title">Launcher</string>
+  <string name="morphe_miniplayer_dragging_category_title">Сырғыту</string>
+  <string name="morphe_general_popups_category_title">Тербеліс терезелері</string>
+  <string name="morphe_hide_description_featured_category_title">Таңдаулы</string>
+  <string name="morphe_hide_description_learning_category_title">Оқу</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">Тақырыптар мен төбеліктер</string>
+  <string name="morphe_explore_menu_sections_category_title">Бөлімдер</string>
+  <string name="morphe_explore_menu_apps_category_title">YouTube-тен басқалары</string>
+  <string name="morphe_comments_section_category_title">Пікірлер бөлімі</string>
+  <string name="morphe_shorts_autoplay_category_title">Автоойнату</string>
+  <string name="morphe_shorts_menu_category_title">Shorts мәзірі</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">Ұсынылған әрекеттер</string>
+  <string name="morphe_shorts_player_video_details_category_title">Бейне мәліметтері</string>
+  <string name="morphe_feed_shelves_category_title">Сөрелер мен бөлімдер</string>
+  <string name="morphe_feed_channels_category_title">Арналар</string>
+  <string name="morphe_feed_banners_category_title">Баннерлер мен ұсыныстар</string>
   <string name="morphe_feed_thumbnails_category_title">Шағын суреттер</string>
   <string name="morphe_feed_video_menu_category_title">Бейне мәзірі</string>
   <string name="morphe_feed_posts_category_title">Жазбалар</string>
   <string name="morphe_feed_playlists_category_title">Плейлисттер</string>
   <string name="morphe_shorts_player_screen_title">Shorts плееры</string>
   <string name="morphe_shorts_player_screen_summary">Shorts плеерінде қай компоненттер пайда болатынын таңдаңыз</string>
+  <string name="morphe_translation_screen_summary">Тікелей чатты, пікірлерді және жазбаларды аудару үшін қолданылатын тіл мен сервис</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Субтитрлердің ескі жұмыс істеу принципін қалпына келтіру</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Ескі сақталымды плейлистке қалпына келтіру</string>
@@ -2583,7 +2667,10 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_title">Жылдамдықтарды ауыстыру үшін Ойнату жылдамдығы түймесін басыңыз</string>
   <string name="morphe_playback_speed_button_cycle_summary">Басу тізімдегі келесі жылдамдыққа ауысады. Басып тұру жылдамдық мәзірін ашады</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Ойнату жылдамдығы түймесінің жылдамдықтары</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">Бір жолға біреуден, басу арқылы ауысатын жылдамдықтар. Соңғы жылдамдықтан кейін басу біріншісіне қайтарады</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">Тіктегенде ауысатын жылдамдықтар. Соңғы жылдамдықтан кейін тіктегенде біріншісіне қайта оралады</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">Түйменің жылдамдықтары</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">Басқа жылдамдықтар</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">Кетіп-келу кезінде ауысатын жылдамдықтарды таңдаңыз</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Жылдамдық ауыстыру тізімі дұрыс емес, әдепкі мәнге қайта орнатылды</string>
   <string name="morphe_playback_speed_dialog_button_title">Ойнату жылдамдығы батырмасын көрсету</string>
   <string name="morphe_playback_speed_dialog_button_summary">Жылдамдықты әдепкі мәнге қайтару үшін басып тұрыңыз</string>
@@ -2690,6 +2777,7 @@ OpenRouter.ai сайтына өту үшін осы жерді басыңыз"</
   <string name="morphe_clear_all">Барлығын тазалау</string>
   <string name="morphe_haptic_feedback_title">Тактильді кері байланысты қосу</string>
   <string name="morphe_hide_dislike_button_title">«Күнәсіз» түймесін жасыру</string>
+  <string name="morphe_hide_where_title">Қайда жасыру керек</string>
   <string name="morphe_hide_in_channel_page_title">Арна бетінде жасыру</string>
   <string name="morphe_hide_in_search_results_title">Іздеу нәтижелерінде жасыру</string>
   <string name="morphe_hide_in_watch_history_title">Көру тарихында жасыру</string>

@@ -193,7 +193,6 @@ Second \"item\" text"</string>
   <string name="morphe_feed_watch_later_button_summary">フィード動画のサムネイルに「後で見る」ボタンが表示され、保存済みの場合はチェックマークが表示されます。タップすると動画を保存または削除し、長押しすると「プレイリストに保存」が開きます</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">触覚フィードバック</string>
-  <string name="morphe_disable_haptic_feedback_summary">デバイスが反応して振動するユーザー操作を設定します</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">チャプターの触覚フィードバックを無効化</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">精密シークの触覚フィードバックを無効化</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">シーク取り消しの触覚フィードバックを無効化</string>
@@ -216,12 +215,9 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">画面ロック</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">フレームを保存</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">現在の時間のリンクをコピー</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">アクション 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">アクション 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">アクション 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">アクション 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">アクション 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">アクション数</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">ランチャーアクション</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">その他のアクション</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">アクションがない場合、ランチャーは表示されません</string>
   <string name="morphe_hold_gesture_lock_title">下にドラッグして速度を固定</string>
   <string name="morphe_hold_gesture_lock_summary">タップして長押しした後、下にドラッグすると、指を離した後も速度が維持されます。バッジをタップするか、もう一度長押しすると固定が解除されます</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">常に固定バッジを表示</string>
@@ -246,6 +242,44 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">タップして長押しした後、左にドラッグすると低速で、右にドラッグすると高速で再生されます。指を戻すまで、外側に行くほど速度が変わり続けます</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">動画が変わったときに固定を解除</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">別の動画が開始されると、速度の固定が終了します</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">キーボードショートカット</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">ハードウェアキーボードからプレイヤーを操作します</string>
+  <string name="morphe_keyboard_shortcuts_title">キーボードショートカット</string>
+  <string name="morphe_keyboard_shortcuts_summary">ウェブサイトにあるショートカットをアプリに追加します。入力中はキーが無視されます</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">Kで再生と一時停止</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">スペースキーを長押しして早送り</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">スペースキーを長押しすると、繰り返し再生と一時停止を行う代わりに、離すまで2倍速で再生されます。スペースキーを単に押すと、通常通り再生と一時停止が行われます</string>
+  <string name="morphe_keyboard_shortcut_seek_title">JとLで巻き戻しと早送り</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">巻き戻し &amp; 早送りの長さ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 秒</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 秒</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 秒</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 秒</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 秒</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift + , および . で速度を変更します</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">押すごとに再生速度が4分の1ずつ変動します</string>
+  <string name="morphe_keyboard_shortcut_step_title">, および . でビデオをステップ移動します</string>
+  <string name="morphe_keyboard_shortcut_step_summary">一時停止し、約1フレーム移動します。シークはフレーム単位ではなく時間単位で行われるため、ステップ移動は正確に次のフレームではなく、近接するフレームに移動します</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home および End で最初と最後にジャンプします</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">0から9でビデオ内の各地点にジャンプします</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">ビデオの10分の1ごとの地点にジャンプします。したがって、5は半分になります</string>
+  <string name="morphe_keyboard_shortcut_volume_title">↑ および ↓ キーで音量を変更します</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">ビデオが開いている間のみ有効です。それ以外の場所では矢印キーは画面上の項目の移動に使用されるため、この機能が優先されると項目の移動ができなくなります</string>
+  <string name="morphe_keyboard_shortcut_mute_title">Mでミュート</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">アプリ自体にプレイヤーをミュートする方法がないため、メディア音量を消音します</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">Fでフルスクリーンを切り替え</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">Iでプレイヤーを縮小</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">プレイヤーを隅に格納し、再度表示させます。フルスクリーン時は機能せず、代わりにフルスクリーンを解除します</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift + N および P でビデオを変更</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">プレイヤーの「次へ」および「前へ」ボタンを押します。プレイヤーがこれらの機能を提供していない場合は何も起こりません</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control + F で検索を開く</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control + Rでフィードを再読み込みします</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">下にスワイプしたときと同じようにフィードを再読み込みします。プルダウン可能なフィードがある場合のみ機能します</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Controlでショートカットリストを開きます</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">Controlキーを単独で押したときに、アプリ独自のショートカットリストが開きます。これを無効にすると表示されなくなります。なお、ショートカットの一部としてのControlキーの動作には影響しません</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">プレイヤーコントロールを非表示にする</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">ボタンではなくキーボードを操作しているため、ショートカットで一時停止やシークを行った際にプレイヤーコントロールが表示されないようにします</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">ループ回数</string>
   <string name="morphe_loop_count_screen_summary">次の動画に移動するまでに、動画を何回ループさせるかを選択してください</string>
@@ -431,7 +465,6 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_failed">投稿を翻訳できませんでした</string>
   <string name="morphe_post_translate_flyout">翻訳</string>
   <string name="morphe_post_translate_flyout_original">原文を表示</string>
-  <string name="morphe_post_translate_language_title">投稿を翻訳する先の言語</string>
   <string name="morphe_post_translate_same_language">投稿はすでに翻訳先の言語で記述されています</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">動画 ID が利用できません。手動で動画を再度開いてください</string>
@@ -709,6 +742,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">アカウント切り替えショートカット</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">「自分」ボタンを長押しして、アカウント切り替えを開きます</string>
+  <string name="morphe_hide_account_picture_title">アカウント写真を非表示にする</string>
+  <string name="morphe_hide_account_picture_summary">「あなた」タブのプロフィール写真を汎用的なアカウントアイコンに置き換えます</string>
+  <string name="morphe_hide_account_picture_as_library_title">タブを「ライブラリ」として表示</string>
+  <string name="morphe_hide_account_picture_as_library_summary">「あなた」タブのプロフィール写真をビデオライブラリアイコンに置き換え、タブの名前を「ライブラリ」に変更します</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">オーバーレイ ボタン</string>
   <string name="morphe_overlay_buttons_screen_summary">動画プレーヤーの画面を覆うプレーヤー オーバーレイに表示するボタンを設定します</string>
@@ -732,7 +769,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">プレイヤー上部のボタン背後にもコントロールボタンの背景を表示し、明るいビデオ上でも視認性を維持します</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">プレーヤーコントロールのグラス背景</string>
-  <string name="morphe_glass_player_control_buttons_summary">プレーヤーコントロールボタンの背景、ビデオ再生時間、およびフルスクリーンのクイックアクションをすりガラス状に描画します。Android 12以降が必要です</string>
+  <string name="morphe_glass_player_control_buttons_summary">プレイヤーコントロールボタン、ビデオ時間、フルスクリーンクイックアクション、およびSponsorBlockスキップボタンの背景をフロストガラスとして描画します。Android 12以降が必要です</string>
   <string name="morphe_glass_player_control_buttons_tint_title">プレーヤーコントロールのグラス色合い</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">色合いなし</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">ブルー</string>
@@ -744,7 +781,6 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">カスタム</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">アンビエント (ビデオの色)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">グラスプレーヤーコントロールのティントカラー</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">プレーヤーコントロールのグラスのカスタムカラー</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">グラスプレーヤーコントロールのティント強度</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">プレイヤーコントロールのガラスの色がどれだけ濃いか</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -974,6 +1010,30 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_chapters_title">チャプターを含める</string>
   <string name="morphe_copy_transcript_chapters_summary">コピーされた文字起こしには、各行の前にチャプターのタイトルが表示されます</string>
   <string name="morphe_copy_transcript_chapter_number">チャプター %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">文字起こしの検索</string>
+  <string name="morphe_transcript_search_title">文字起こしの検索を有効にする</string>
+  <string name="morphe_transcript_search_ai_hint">動画の文字起こしから話された単語やフレーズを検索し、そのタイムスタンプまでジャンプします</string>
+  <string name="morphe_transcript_search_summary">文字起こしパネルに検索ボタンを追加して、話された単語を検索し、シークバー上の該当箇所をハイライトして、一致する箇所の間をジャンプできるようにします</string>
+  <string name="morphe_transcript_search_flyout_title">プレーヤーメニューに表示</string>
+  <string name="morphe_transcript_search_flyout_summary">動画プレーヤーメニューに「文字起こしを検索」アイテムを追加します</string>
+  <string name="morphe_transcript_search_menu_title">文字起こしを検索</string>
+  <string name="morphe_transcript_search_hint">話された言葉を検索</string>
+  <string name="morphe_transcript_search_line_one">1行</string>
+  <string name="morphe_transcript_search_line_many">%s行</string>
+  <string name="morphe_transcript_search_no_transcript">このビデオの文字起こしはありません</string>
+  <string name="morphe_transcript_search_no_matches">一致する項目が見つかりませんでした</string>
+  <string name="morphe_transcript_search_error">文字起こしを読み込めませんでした</string>
+  <string name="morphe_transcript_search_match_one">1件一致</string>
+  <string name="morphe_transcript_search_match_many">%s 個の一致</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">一致リストを表示</string>
+  <string name="morphe_transcript_search_previous">前の一致</string>
+  <string name="morphe_transcript_search_next">次の一致</string>
+  <string name="morphe_transcript_search_close">文字起こし検索を閉じる</string>
+  <string name="morphe_transcript_search_precision_word">単語の時間</string>
+  <string name="morphe_transcript_search_precision_line">行の開始</string>
+  <string name="morphe_transcript_search_truncated">最初の %s 分の一致を表示しています（文字起こしのサイズ制限に達しました）</string>
   <string name="morphe_copy_transcript_language_title">言語</string>
   <string name="morphe_copy_transcript_auto_generated">%s (自動生成)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1100,6 +1160,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_title">DeArrow タイトル</string>
   <string name="morphe_dearrow_titles_ai_hint">クリックベイトな動画タイトルを、クラウドソースによる正確なものに置き換えます</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">タイトルの置換先</string>
   <string name="morphe_dearrow_titles_home_title">ホームタブ</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow アイコンを表示</string>
   <string name="morphe_dearrow_titles_icon_summary">クラウドソーシングによるタイトルやサムネイル、または静止画キャプチャのサムネイルを持つ動画のタイトルに DeArrow アイコンを表示します。アイコンをタップすると、元のタイトルとサムネイルが表示されます</string>
@@ -1271,10 +1332,12 @@ Automotive レイアウト
 [設定] &gt; [再生] (または [自動再生] ) &gt; [次の動画を自動再生]"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">ライブラリ / マイページの最下部メニューのフィルタを有効化</string>
+  <string name="morphe_hide_account_menu_items_title">「マイページ」メニュー項目の非表示</string>
   <string name="morphe_hide_account_menu_badges_title">バッジを非表示</string>
   <string name="morphe_hide_account_menu_downloads_title">ダウンロードを非表示</string>
   <string name="morphe_hide_account_menu_filter_strings_title">ライブラリ / マイページの最下部メニューのフィルタ</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">非表示にする、ライブラリ / マイページの最下部メニューのメニュー名を改行区切りで入力してください</string>
+  <string name="morphe_filter_names_discovered_hint">アプリに表示された項目がここにリストされます</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">非表示にするライブラリ / マイページの下部メニュー項目</string>
   <string name="morphe_hide_account_menu_liked_videos_title">「高く評価した動画」を非表示</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">「プライバシー ポリシー」「利用規約」のフッターを非表示</string>
   <string name="morphe_hide_account_menu_watch_later_title">「後で見る」を非表示</string>
@@ -1292,7 +1355,6 @@ Automotive レイアウト
   <string name="morphe_hide_channel_watermark_title">チャンネルの透かしを非表示</string>
   <string name="morphe_hide_chapters_button_title">チャプターボタンを非表示</string>
   <string name="morphe_hide_community_posts_title">コミュニティ投稿を非表示</string>
-  <string name="morphe_hide_community_posts_screen_summary">コミュニティ投稿を非表示にする場所を選択してください</string>
   <string name="morphe_hide_compact_banner_title">コンパクトなバナーを非表示</string>
   <string name="morphe_hide_compact_banner_summary">コンパクトなバナーおよび一部のコンポーネント間のスペースを非表示にします</string>
   <string name="morphe_hide_crowdfunding_box_title">クラウドファンディング欄を非表示</string>
@@ -1305,7 +1367,7 @@ Automotive レイアウト
   <string name="morphe_hide_expandable_card_entry_3">すべて非表示</string>
   <string name="morphe_hide_feed_flyout_menu_title">フィードのフライアウト メニューのフィルタを有効化</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">フィードのフライアウト メニューのフィルタ</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">非表示にするフライアウト メニューのメニュー名を改行区切りで入力してください</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">非表示にするフライアウトメニュー項目</string>
   <string name="morphe_hide_floating_microphone_button_title">音声入力のフローティング ボタンを非表示</string>
   <string name="morphe_hide_floating_microphone_button_summary">検索候補画面の右下に表示されるマイクボタンを非表示にします</string>
   <string name="morphe_hide_get_premium_button_title">「Premium を購入」ボタンを非表示</string>
@@ -1411,7 +1473,7 @@ Automotive レイアウト
   <string name="morphe_channel_screen_summary">チャンネル ページに表示するコンポーネントを設定します</string>
   <string name="morphe_hide_channel_tab_title">チャンネル ページのタブのフィルタを有効化</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">チャンネル ページのタブのフィルタ</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">非表示にするチャンネル ページのタブのタブ名を改行区切りで入力してください</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">非表示にするチャンネルページのタブ</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">コミュニティ ボタンを非表示</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1430,7 +1492,7 @@ Automotive レイアウト
   <string name="morphe_hide_comments_carousel_summary">"• キーワードまたはフルネームを入力してください（例：Ask、Community、Hype、Listen）
 • すべてのアイテムを非表示にすると、コメントセクション全体が非表示になります"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">横スワイプ欄のフィルタ</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">非表示にする、コメント セクションの横スワイプ欄のタイトルを改行区切りで入力してください</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">非表示にするコメントセクションの横スワイプ欄項目</string>
   <string name="morphe_hide_comments_channel_guidelines_title">チャンネルのガイドラインを非表示</string>
   <string name="morphe_hide_comments_contexts_title">コメントの表示方法のヒントを非表示</string>
   <string name="morphe_hide_comments_create_a_short_button_title">「ショート動画を作成」ボタンを非表示</string>
@@ -1441,9 +1503,9 @@ Automotive レイアウト
   <string name="morphe_hide_comments_none_yet_title">「まだコメントはありません」のプレビューを非表示</string>
   <string name="morphe_hide_comments_preview_comment_title">コメントのプレビューを非表示</string>
   <string name="morphe_hide_comments_preview_comment_summary">コメント欄を開く前に動画の下に表示される、コメントのプレビューを非表示にします</string>
-  <string name="morphe_hide_comments_preview_comment_cards_title">コメントのプレビューカードを非表示</string>
-  <string name="morphe_hide_comments_preview_comment_cards_summary">コメントボタンに表示されるスライディングカードとページインジケーターを非表示にします</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe によってコメントが非表示になりました…</string>
+  <string name="morphe_hide_comments_preview_comment_cards_title">コメントのプレビュー表示と切り替え機能を無効化</string>
+  <string name="morphe_hide_comments_preview_comment_cards_summary">コメント セクションの、コメントのプレビューなどの表示機能と切り替え機能 (横スワイプ欄) を無効にし、セクションの縦幅を縮小して表示します</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Morphe によってコメントが非表示になりました</string>
   <string name="morphe_hide_comments_section_title">コメント セクションを非表示</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">ホームフィードでのコメント欄を非表示</string>
   <string name="morphe_hide_comments_topics_title">「トピック」を非表示</string>
@@ -1506,7 +1568,6 @@ Automotive レイアウト
   <string name="morphe_hide_transcript_section_title">文字起こしセクションを非表示</string>
   <string name="morphe_hide_video_details_section_title">「動画の詳細」セクションを非表示</string>
   <string name="morphe_hide_filter_bar_screen_title">フィルタバー</string>
-  <string name="morphe_hide_filter_bar_screen_summary">横スクロールする横一列の、フィルタボタンまたはカテゴリボタンのリストを非表示にする場所を設定します</string>
   <string name="morphe_hide_filter_bar_in_comments_title">コメント欄で非表示</string>
   <string name="morphe_hide_filter_bar_in_feed_title">フィードで非表示</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">ホーム上部にある「すべて」、「音楽」、「ゲーム」などのトピックチップの行です</string>
@@ -1743,14 +1804,13 @@ Automotive レイアウト
   <string name="morphe_live_chat_translate_bold_title">翻訳テキストを太字にする</string>
   <string name="morphe_live_chat_translate_bold_summary">翻訳後のテキストを太字で表示します</string>
   <string name="morphe_live_chat_translate_color_title">翻訳テキストの色</string>
-  <string name="morphe_live_chat_translate_color_summary">翻訳後のテキストの 16 進数カラーを設定します</string>
   <string name="morphe_live_chat_translate_copied">メッセージをクリップボードにコピーしました</string>
   <string name="morphe_live_chat_translate_copy_button_title">メッセージのコピーボタンを表示</string>
   <string name="morphe_live_chat_translate_copy_button_summary">すべてのチャットメッセージに小さなコピーボタンを追加します</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API キー</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">DeepL API キーを入力してください。キーの月間利用制限に達した場合など、DeepL 翻訳が利用できないときは Google 翻訳が使用されます</string>
   <string name="morphe_live_chat_translate_exclude_title">除外する言語</string>
-  <string name="morphe_live_chat_translate_exclude_summary">id、en のようにカンマで区切った言語コードを入力してください。これらの言語のメッセージは翻訳されません</string>
+  <string name="morphe_live_chat_translate_exclude_summary">これらの言語のメッセージは翻訳されません</string>
   <string name="morphe_live_chat_translate_max_length_title">最大メッセージ長</string>
   <string name="morphe_live_chat_translate_max_length_summary">長いメッセージは翻訳されずに表示されます</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL 翻訳</string>
@@ -1758,8 +1818,7 @@ Automotive レイアウト
   <string name="morphe_live_chat_translate_style_title">翻訳スタイル</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">原文 (翻訳後)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(翻訳後) 原文</string>
-  <string name="morphe_live_chat_translate_use_color_title">翻訳テキストのカスタムカラー</string>
-  <string name="morphe_live_chat_translate_use_color_summary">翻訳後のテキストにカスタムカラーを適用します</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">メッセージと同じ</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">ライブ配信中のチャンネル アイコンからチャンネルを開く</string>
   <string name="morphe_open_channel_of_live_avatar_summary">ライブ配信中のチャンネル アイコンをタップしたときにライブ配信ではなくチャンネル ページを開きます</string>
@@ -1807,8 +1866,10 @@ Automotive レイアウト
   <string name="morphe_miniplayer_width_dip_summary">呼び出される際のミニプレーヤーの横幅を設定します (ピクセル)</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">ピクセルサイズの範囲は %1$s-%2$s です</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">音楽アプリのパッケージ名</string>
-  <string name="morphe_custom_music_package_name_summary">YouTube Music の代わりに呼び出すインストール済みの音楽アプリのパッケージ名</string>
+  <string name="morphe_custom_music_package_name_title">音楽アプリ</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
+  <string name="morphe_custom_music_package_name_search">アプリを検索</string>
+  <string name="morphe_custom_music_package_name_no_matches">一致するアプリがありません</string>
   <string name="morphe_override_youtube_music_buttons_title">YouTube Music ボタンの動作を上書き</string>
   <string name="morphe_override_youtube_music_buttons_summary">YouTube Music ボタンの呼び出し先を、「純正 YouTube Music アプリ」から「設定した音楽アプリ」に変更します</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
@@ -1883,7 +1944,6 @@ Automotive レイアウト
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">横画面での下へのスワイプ ジェスチャーを無効化</string>
   <string name="morphe_disable_fullscreen_gestures_title">全画面表示ジェスチャー</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">全画面表示モードに関連するジェスチャー</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">縦画面での上へのスワイプ ジェスチャーを無効化</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">全画面表示で上にスワイプすると、他の動画のリストが開きます</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">縦画面での下へのスワイプ ジェスチャーを無効化</string>
@@ -1938,6 +1998,13 @@ Automotive レイアウト
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">プレイリストの自動再生を逆順にする</string>
   <string name="morphe_reverse_playlist_autoplay_summary">プレイリストが最後のビデオから最初のビデオまで自動再生されます。ミックスは逆順になりません</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">ホームフィードを復元する</string>
+  <string name="morphe_restore_home_feed_summary">ホームを更新した後、ツールバーにある元に戻すボタンで、置き換えられる前のフィードをスクロール位置まで戻せます</string>
+  <string name="morphe_restore_home_feed_redo_title">やり直しボタンを表示</string>
+  <string name="morphe_restore_home_feed_redo_summary">元に戻した後にボタンを保持し、元いたフィードに戻れるようにします。これをオフにすると、ボタンは元に戻す操作のみを行います</string>
+  <string name="morphe_restore_home_feed_undo_description">ホームフィードの更新を取り消す</string>
+  <string name="morphe_restore_home_feed_redo_description">ホームフィードの更新をやり直す</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">フィード サムネイルのいいねの位置</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">視聴回数の隣</string>
@@ -2060,7 +2127,6 @@ Automotive レイアウト
   <string name="morphe_theme_color_light_entry_13">ライトオレンジ</string>
   <string name="morphe_theme_color_light_entry_14">ライトレッド</string>
   <string name="morphe_theme_color_light_custom_title">ライトモードのカスタムテーマ</string>
-  <string name="morphe_theme_color_light_custom_summary">ライトモードのカスタムテーマの色の値を設定します</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">画像表示の地域制限を回避</string>
   <string name="morphe_bypass_image_region_restrictions_summary">制限されている地域で画像を表示するために、デフォルトとは別のサーバーから画像を取得します</string>
@@ -2178,25 +2244,24 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_disable_post_history_summary">開いた、またはスクロールして通過したコミュニティ投稿はYouTubeの履歴に追加されなくなります</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">ゴーストモード</string>
-  <string name="morphe_ghost_play_screen_ai_hint">視聴履歴やフィードの提案に残らない、プライベートなシークレット再生です</string>
+  <string name="morphe_ghost_play_screen_ai_hint">アカウントにログインしたまま、履歴やフィードのおすすめに影響を与えずに動画を再生するシークレット モードです</string>
   <string name="morphe_ghost_play_screen_summary">再生履歴やおすすめに影響を与えずに動画を再生します</string>
-  <string name="morphe_ghost_play_already_saved_to_history_toast">YouTubeの再生履歴に保存済みです</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">すでに YouTube の再生履歴に保存されています</string>
   <string name="morphe_ghost_play_anonymize_requests_title">再生リクエストを匿名化</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">ゴーストモードでの再生リクエストやイベント リクエストからアカウント情報を含むヘッダーを削除し、より強力にアカウントから分離します。この機能を有効にすると、年齢制限付きのコンテンツ、メンバー限定コンテンツ、Premium 機能は利用できなくなります</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">ゴーストモードでの再生リクエストやイベント リクエストからアカウント情報を含むヘッダーを削除し、より強力にアカウントを保護します。この機能を有効にすると、年齢制限付きのコンテンツ、メンバー限定コンテンツ、Premium 機能が利用できなくなります</string>
   <string name="morphe_ghost_play_auto_search_title">検索結果の動画を自動ゴースト再生</string>
   <string name="morphe_ghost_play_auto_search_summary">検索結果から開いた動画を自動的にゴーストモードで再生します</string>
   <string name="morphe_ghost_play_auto_shorts_title">ショートを自動ゴースト再生</string>
   <string name="morphe_ghost_play_auto_shorts_summary">ショート動画を自動的にゴーストモードで再生し、ホームフィードに反映されないようにします</string>
   <string name="morphe_ghost_play_cat_advanced_title">高度なプライバシー</string>
-  <string name="morphe_ghost_play_cat_buttons_title">ボタン</string>
-  <string name="morphe_ghost_play_cat_history_title">ローカル再生履歴</string>
+  <string name="morphe_ghost_play_cat_history_title">ローカル履歴</string>
   <string name="morphe_ghost_play_cat_rules_title">自動ゴースト再生のルール</string>
   <string name="morphe_ghost_play_channel_added_toast">「%s」を自動ゴースト再生のチャンネル リストに追加しました</string>
   <string name="morphe_ghost_play_channel_removed_toast">「%s」を自動ゴースト再生のチャンネル リストから削除しました</string>
   <string name="morphe_ghost_play_channels_add_current">再生中: %s</string>
   <string name="morphe_ghost_play_channels_added_badge">追加済み</string>
-  <string name="morphe_ghost_play_channels_empty">まだチャンネルが追加されていません。「Search &amp; Add」に切り替えて、チャンネル名、@ハンドル、URLでチャンネルを検索してください</string>
-  <string name="morphe_ghost_play_channels_filter_hint">追加済みチャンネルをチャンネル名、@ハンドル、トピックで絞り込む…</string>
+  <string name="morphe_ghost_play_channels_empty">まだチャンネルが追加されていません。[検索 &amp; 追加] に切り替えて、チャンネル名、@ハンドル、URL でチャンネルを検索してください</string>
+  <string name="morphe_ghost_play_channels_filter_hint">追加済みチャンネルをチャンネル名、@ハンドル、トピックで絞り込む</string>
   <string name="morphe_ghost_play_channels_filter_no_match">絞り込み条件に一致する追加済みチャンネルはありません</string>
   <string name="morphe_ghost_play_channels_loading_details">最近の動画を読み込み中…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">最近の動画は見つかりませんでした (タップして再試行)</string>
@@ -2310,12 +2375,31 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_player_background_category_title">バックグラウンド再生</string>
   <string name="morphe_player_end_screen_category_title">終了画面</string>
   <string name="morphe_player_components_category_title">プレイヤーコンポーネント</string>
+  <string name="morphe_player_panels_category_title">パネルとボックス</string>
+  <string name="morphe_hold_gesture_lock_category_title">ロック</string>
+  <string name="morphe_hold_gesture_launcher_category_title">ランチャー</string>
+  <string name="morphe_miniplayer_dragging_category_title">ドラッグ中</string>
+  <string name="morphe_general_popups_category_title">ポップアップ</string>
+  <string name="morphe_hide_description_featured_category_title">注目</string>
+  <string name="morphe_hide_description_learning_category_title">学習</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">ヘッダーとフッター</string>
+  <string name="morphe_explore_menu_sections_category_title">セクション</string>
+  <string name="morphe_explore_menu_apps_category_title">YouTube のその他のコンテンツ</string>
+  <string name="morphe_comments_section_category_title">コメント セクション</string>
+  <string name="morphe_shorts_autoplay_category_title">自動再生</string>
+  <string name="morphe_shorts_menu_category_title">ショートメニュー</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">推奨されるアクション</string>
+  <string name="morphe_shorts_player_video_details_category_title">動画の詳細</string>
+  <string name="morphe_feed_shelves_category_title">棚とセクション</string>
+  <string name="morphe_feed_channels_category_title">チャンネル</string>
+  <string name="morphe_feed_banners_category_title">バナーとプロンプト</string>
   <string name="morphe_feed_thumbnails_category_title">サムネイル</string>
   <string name="morphe_feed_video_menu_category_title">ビデオメニュー</string>
   <string name="morphe_feed_posts_category_title">投稿</string>
   <string name="morphe_feed_playlists_category_title">再生リスト</string>
   <string name="morphe_shorts_player_screen_title">ショート プレーヤー</string>
   <string name="morphe_shorts_player_screen_summary">ショート プレーヤーに表示するコンポーネントを設定します</string>
+  <string name="morphe_translation_screen_summary">ライブチャット、コメント、投稿の翻訳に使用される言語とサービス</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - 字幕の動作を旧仕様に戻す</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 -「再生リストに保存」を旧仕様に戻す</string>
@@ -2584,7 +2668,10 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_title">再生速度ボタンをタップして速度を切り替える</string>
   <string name="morphe_playback_speed_button_cycle_summary">タップするとリストの次の速度に切り替わります。長押しすると速度メニューが開きます</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">再生速度ボタンの速度設定</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">タップ 1 回ごとに速度が切り替わり、1 行につき 1 つの速度が表示されます。最後の速度に到達した状態でタップすると最初の速度に戻ります</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">タップすると速度が切り替わります。最後の速度に到達した状態でタップすると、最初の速度に戻ります</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">ボタンの速度</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">その他の速度</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">タップで切り替える速度を選択してください</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">速度切り替えリストが無効です。デフォルトにリセットします</string>
   <string name="morphe_playback_speed_dialog_button_title">再生速度ボタンを表示</string>
   <string name="morphe_playback_speed_dialog_button_summary">長押しすると、再生速度をデフォルトの値にリセットします</string>
@@ -2691,6 +2778,7 @@ OpenRouter.aiを開くには、ここをタップしてください"</string>
   <string name="morphe_clear_all">すべて消去</string>
   <string name="morphe_haptic_feedback_title">触覚フィードバックを有効化</string>
   <string name="morphe_hide_dislike_button_title">低評価ボタンを非表示</string>
+  <string name="morphe_hide_where_title">非表示にする場所</string>
   <string name="morphe_hide_in_channel_page_title">チャンネル ページで非表示</string>
   <string name="morphe_hide_in_search_results_title">検索結果で非表示</string>
   <string name="morphe_hide_in_watch_history_title">再生履歴で非表示</string>

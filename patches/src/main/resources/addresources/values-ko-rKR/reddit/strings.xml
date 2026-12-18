@@ -608,6 +608,29 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_remove">제거</string>
   <string name="morphe_viewed_posts_clear">모두 지우기</string>
   <string name="morphe_viewed_posts_clear_confirm">이 목록에서 모든 게시물을 삭제하시겠습니까? 피드에 다시 나타날 수 있습니다</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">포스트 스와이프</string>
+  <string name="morphe_swipe_posts_summary">피드의 포스트를 왼쪽이나 오른쪽으로 스와이프하여 동작을 실행합니다. \'홈 피드 스와이프 비활성화\'가 켜져 있거나 \'홈 피드 탭\'이 꺼져 있어야 합니다. 스와이프한 포스트는 \'본 포스트 숨기기\' 설정 시 본 것으로 간주됩니다</string>
+  <string name="morphe_swipe_posts_right_title">오른쪽으로 스와이프</string>
+  <string name="morphe_swipe_posts_right_summary">포스트를 오른쪽으로 스와이프할 때 발생하는 동작</string>
+  <string name="morphe_swipe_posts_left_title">왼쪽으로 스와이프</string>
+  <string name="morphe_swipe_posts_left_summary">게시물을 왼쪽으로 스와이프하면 어떻게 되는지</string>
+  <string name="morphe_swipe_posts_action_entry_none">없음</string>
+  <string name="morphe_swipe_posts_action_entry_save">저장 또는 저장 취소</string>
+  <string name="morphe_swipe_posts_action_entry_hide">숨기기</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">읽음으로 표시</string>
+  <string name="morphe_swipe_posts_action_entry_follow">게시물 팔로우</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">이와 유사한 게시물 적게 보기</string>
+  <string name="morphe_swipe_posts_action_entry_report">신고</string>
+  <string name="morphe_swipe_posts_action_entry_menu">⋮ 메뉴 열기</string>
+  <string name="morphe_swipe_posts_label_save">저장하기</string>
+  <string name="morphe_swipe_posts_label_hide">숨기기</string>
+  <string name="morphe_swipe_posts_label_viewed">읽음</string>
+  <string name="morphe_swipe_posts_label_follow">팔로우</string>
+  <string name="morphe_swipe_posts_label_show_fewer">간단히 보기</string>
+  <string name="morphe_swipe_posts_label_report">신고</string>
+  <string name="morphe_swipe_posts_label_menu">더보기</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">\'본 게시물 숨기기\'를 켜야 \'본 게시물로 표시\' 기능을 사용할 수 있습니다</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">볼륨 키 탐색</string>
   <string name="morphe_volume_key_navigation_summary">피드에서는 볼륨 낮추기 키로 다음 게시물로 이동하고, 볼륨 높이기 키로 이전 게시물로 이동합니다. 게시물 페이지에서는 키를 사용하여 최상위 댓글 간에 이동하며, 오디오나 비디오 재생 중에는 볼륨을 조절합니다</string>

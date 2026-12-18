@@ -8,9 +8,15 @@
 
 package app.morphe.extension.youtube.patches.utils.requests;
 
+import android.util.AtomicFile;
+
 import androidx.annotation.Nullable;
 
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -24,8 +30,11 @@ import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Fetches the AiSList blocklist and warnlist raw text files from GitHub and stores them
- * in non-exported StringSettings. Failure is silent (logged only) - the filter continues
+ * in files of the app. Failure is silent (logged only) - the filter continues
  * to use the previous cache.
+ *
+ * <p>The lists are not settings, because the blocklist is over a megabyte and every save of
+ * any setting writes the whole settings file again.
  */
 public final class AiSListRequester {
 
@@ -41,7 +50,96 @@ public final class AiSListRequester {
     private static final int READ_TIMEOUT_MS = 30_000;
     private static final int MAX_RESPONSE_BYTES = 5 * 1024 * 1024; // 5 MB safety cap.
 
+    private static final String BLOCKLIST_FILE_NAME = "morphe_aislist_blocklist.txt";
+    private static final String WARNLIST_FILE_NAME = "morphe_aislist_warnlist.txt";
+
+    /**
+     * The text of both lists, and the number of channel handles of each.
+     */
+    public static final class Lists {
+        public final String blocklist;
+        public final String warnlist;
+        public final int blocklistHandles;
+        public final int warnlistHandles;
+
+        private Lists(String blocklist, String warnlist) {
+            this.blocklist = blocklist;
+            this.warnlist = warnlist;
+            blocklistHandles = countHandles(blocklist);
+            warnlistHandles = countHandles(warnlist);
+        }
+
+        private static int countHandles(String list) {
+            int count = 0;
+            int lineStart = 0;
+            while (lineStart < list.length()) {
+                if (list.charAt(lineStart) == '@') count++;
+                final int lineEnd = list.indexOf('\n', lineStart);
+                if (lineEnd < 0) break;
+                lineStart = lineEnd + 1;
+            }
+            return count;
+        }
+    }
+
+    /**
+     * The stored lists, or null until they are read from their files.
+     */
+    @Nullable
+    private static volatile Lists lists;
+
     private AiSListRequester() {}
+
+    /**
+     * @return The stored lists, or null if their files are not read yet.
+     */
+    @Nullable
+    public static Lists getLoadedLists() {
+        return lists;
+    }
+
+    /**
+     * @return The stored lists, read from their files on the first call.
+     */
+    public static Lists getLists() {
+        Lists current = lists;
+        if (current != null) return current;
+
+        synchronized (AiSListRequester.class) {
+            if (lists == null) {
+                lists = new Lists(readList(BLOCKLIST_FILE_NAME), readList(WARNLIST_FILE_NAME));
+            }
+            return lists;
+        }
+    }
+
+    private static AtomicFile listFile(String fileName) {
+        return new AtomicFile(new File(Utils.getContext().getNoBackupFilesDir(), fileName));
+    }
+
+    private static String readList(String fileName) {
+        try {
+            return new String(listFile(fileName).readFully(), StandardCharsets.UTF_8);
+        } catch (FileNotFoundException ex) {
+            return ""; // Not fetched yet.
+        } catch (IOException ex) {
+            Logger.printException(() -> "Could not read " + fileName, ex);
+            return "";
+        }
+    }
+
+    private static void writeList(String fileName, String list) {
+        AtomicFile file = listFile(fileName);
+        FileOutputStream out = null;
+        try {
+            out = file.startWrite();
+            out.write(list.getBytes(StandardCharsets.UTF_8));
+            file.finishWrite(out);
+        } catch (IOException ex) {
+            if (out != null) file.failWrite(out);
+            Logger.printException(() -> "Could not write " + fileName, ex);
+        }
+    }
 
     /**
      * Makes the lists available to a caller that does not run the filters, which are what
@@ -53,8 +151,8 @@ public final class AiSListRequester {
     public static void fetchIfStale() {
         Utils.verifyOffMainThread();
 
-        if (Settings.AISLIST_BLOCKLIST_CACHE.get().isEmpty()
-                && Settings.AISLIST_WARNLIST_CACHE.get().isEmpty()) {
+        Lists current = getLists();
+        if (current.blocklist.isEmpty() && current.warnlist.isEmpty()) {
             fetchAndStore();
         } else if (System.currentTimeMillis() - Settings.AISLIST_LAST_FETCH_MS.get()
                 > REFRESH_CHECK_INTERVAL_MS) {
@@ -73,16 +171,20 @@ public final class AiSListRequester {
         String block = fetch(BLOCKLIST_URL, false);
         String warn = fetch(WARNLIST_URL, true);
 
-        boolean any = false;
-        if (block != null) {
-            Settings.AISLIST_BLOCKLIST_CACHE.save(block);
-            any = true;
-        }
-        if (warn != null) {
-            Settings.AISLIST_WARNLIST_CACHE.save(warn);
-            any = true;
-        }
-        if (any) {
+        if (block != null || warn != null) {
+            synchronized (AiSListRequester.class) {
+                Lists current = getLists();
+                // An unchanged list keeps its text, so the filter does not parse it again.
+                final boolean blocklistChanged = block != null && !block.equals(current.blocklist);
+                final boolean warnlistChanged = warn != null && !warn.equals(current.warnlist);
+                if (blocklistChanged) writeList(BLOCKLIST_FILE_NAME, block);
+                if (warnlistChanged) writeList(WARNLIST_FILE_NAME, warn);
+                if (blocklistChanged || warnlistChanged) {
+                    lists = new Lists(blocklistChanged ? block : current.blocklist,
+                            warnlistChanged ? warn : current.warnlist);
+                }
+            }
+            // Also refreshes the stats of the settings, which show the number of channels.
             Settings.AISLIST_LAST_FETCH_MS.save(System.currentTimeMillis());
             Logger.printDebug(() -> "AiSList fetch stored" +
                     (block != null ? " blocklist=" + block.length() + "B" : "") +

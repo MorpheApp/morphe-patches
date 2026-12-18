@@ -372,12 +372,14 @@ public final class RememberPlaybackSpeedPatch {
                 } else if (DISABLE_PLAYBACK_SPEED_MUSIC) {
                     String videoId = VideoInformation.getVideoId();
                     GetMixPlaylistRequest request = GetMixPlaylistRequest.getRequestForVideoId(videoId);
-                    if (request == null && !VideoInformation.lastPlayerResponseIsShort()) {
-                        // A downloaded video plays without a player request, so it was not prefetched.
-                        setMusicVideoSpeedOnceFetched(videoId, defaultSpeed);
-                    } else if (request != null && Boolean.TRUE.equals(request.getResult())) {
+                    // Null if the prefetch is not done, because the main thread does not wait for it.
+                    Boolean isMusic = request != null ? request.getResult() : null;
+                    if (Boolean.TRUE.equals(isMusic)) {
                         Logger.printDebug(() -> "Overriding music video speed to 1.0x: " + videoId);
                         defaultSpeed = 1.0f;
+                    } else if (isMusic == null && (request != null || !VideoInformation.lastPlayerResponseIsShort())) {
+                        // A downloaded video plays without a player request, so it was not prefetched.
+                        setMusicVideoSpeedOnceFetched(videoId, defaultSpeed);
                     }
                 }
             }
@@ -393,7 +395,7 @@ public final class RememberPlaybackSpeedPatch {
      * if the video still plays at the default speed.
      */
     private static void setMusicVideoSpeedOnceFetched(String videoId, float defaultSpeed) {
-        Logger.printDebug(() -> "Fetching music video status of a video without a prefetch: " + videoId);
+        Logger.printDebug(() -> "Setting the music video speed once its status is fetched: " + videoId);
         GetMixPlaylistRequest request = GetMixPlaylistRequest.fetchRequestIfNeeded(
                 videoId, Collections.emptyMap());
         Utils.runOnBackgroundThread(() -> {
