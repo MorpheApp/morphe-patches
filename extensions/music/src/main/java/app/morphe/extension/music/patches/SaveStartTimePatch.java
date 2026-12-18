@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6642
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.innertube.IconOuterClass.YTIconType.BOOKMARK_VALUE;
 
 import android.app.Activity;
 import android.content.Context;
@@ -26,6 +27,7 @@ import com.google.protobuf.MessageLite;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
@@ -40,19 +42,21 @@ import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
  * Adds Set start time to the player menu, saves the start time of each song,
- * and seeks to it when the song starts playing again.
+ * and seeks to it when the song starts playing.
  */
 @SuppressWarnings("unused")
 public final class SaveStartTimePatch {
 
-    /**
-     * Icon of a gear.
-     */
-    private static final int ICON_TYPE_SETTINGS_MATERIAL = 189;
-
     private static final String PREFERENCES_NAME = "morphe_music_start_times";
 
-    private static volatile String pendingVideoId = "";
+    /**
+     * Seconds, m:ss or h:mm:ss. Only the first part can be 60 or more.
+     */
+    private static final Pattern TIMESTAMP = Pattern.compile("[0-9]{1,6}(?::[0-5]?[0-9]){0,2}");
+
+    /**
+     * Start time that is not applied yet to the current song, or 0 if none.
+     */
     private static volatile long pendingStartTimeMs;
 
     private SaveStartTimePatch() {
@@ -82,7 +86,7 @@ public final class SaveStartTimePatch {
                     .setMenuNavigationItemRenderer(MenuNavigationItemRenderer.newBuilder()
                             .setText(MenuText.newBuilder()
                                     .addRuns(MenuTextRun.newBuilder().setText(str("morphe_music_set_start_time_title"))))
-                            .setIcon(MenuIcon.newBuilder().setIconType(ICON_TYPE_SETTINGS_MATERIAL))
+                            .setIcon(MenuIcon.newBuilder().setIconType(BOOKMARK_VALUE))
                             .setMorpheStartTime(true))
                     .build()
                     .toByteArray();
@@ -129,12 +133,11 @@ public final class SaveStartTimePatch {
             String videoId = VideoInformation.getVideoId();
             if (videoId.isEmpty()) return;
 
-            long savedStartTimeMs = getSavedStartTime(videoId);
-
             EditText input = CustomDialog.createEditText(activity);
             input.setSingleLine(true);
             input.setKeyListener(DigitsKeyListener.getInstance("0123456789:"));
             input.setHint(str("morphe_music_start_time_dialog_hint"));
+            long savedStartTimeMs = preferences().getLong(videoId, 0);
             if (savedStartTimeMs > 0) {
                 String formatted = formatTimestamp(savedStartTimeMs);
                 input.setText(formatted);
@@ -145,42 +148,31 @@ public final class SaveStartTimePatch {
                     .setTitle(str("morphe_music_set_start_time_title"))
                     .setMessage(str("morphe_music_start_time_dialog_message"))
                     .setEditText(input)
-                    .setNeutralButton(str("morphe_music_start_time_clear"), () -> {
-                        saveStartTime(videoId, 0);
-                        Utils.showToastShort(str("morphe_music_start_time_cleared"));
-                    })
+                    .setNeutralButton(str("morphe_music_start_time_clear"),
+                            () -> saveStartTime(videoId, 0))
                     .setCancelButton()
                     .setOkButton(str("morphe_music_start_time_save"), () -> {
-                        Long startTimeMs = parseTimestamp(input.getText().toString());
-                        if (startTimeMs == null) return;
-                        saveStartTime(videoId, startTimeMs);
-                        if (startTimeMs > 0) {
-                            Utils.showToastShort(str("morphe_music_start_time_saved",
-                                    formatTimestamp(startTimeMs)));
-                        } else {
-                            Utils.showToastShort(str("morphe_music_start_time_cleared"));
-                        }
+                        Long startTimeMs = parseTimestamp(input.getText());
+                        if (startTimeMs != null) saveStartTime(videoId, startTimeMs);
                     })
                     .build();
 
             Button okButton = dialog.getOkButton();
-            if (okButton != null) {
-                okButton.setEnabled(parseTimestamp(input.getText().toString()) != null);
-                input.addTextChangedListener(new TextWatcher() {
-                    @Override
-                    public void beforeTextChanged(CharSequence text, int start, int count, int after) {
-                    }
+            CustomDialog.setEnabled(okButton, parseTimestamp(input.getText()) != null);
+            input.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence text, int start, int count, int after) {
+                }
 
-                    @Override
-                    public void onTextChanged(CharSequence text, int start, int before, int count) {
-                        okButton.setEnabled(parseTimestamp(text.toString()) != null);
-                    }
+                @Override
+                public void onTextChanged(CharSequence text, int start, int before, int count) {
+                }
 
-                    @Override
-                    public void afterTextChanged(Editable text) {
-                    }
-                });
-            }
+                @Override
+                public void afterTextChanged(Editable text) {
+                    CustomDialog.setEnabled(okButton, parseTimestamp(text) != null);
+                }
+            });
             dialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showDialog failure", ex);
@@ -189,16 +181,13 @@ public final class SaveStartTimePatch {
 
     /**
      * Injection point.
-     * Called when the video ID of the player changes.
+     * Called when the player loads a song, also when the same song plays again.
      */
     public static void onVideoIdChanged(@Nullable String videoId) {
         try {
-            if (!Settings.SAVE_START_TIME.get() || videoId == null || videoId.isEmpty()) {
-                clearPendingStartTime();
-                return;
-            }
-            pendingVideoId = videoId;
-            pendingStartTimeMs = getSavedStartTime(videoId);
+            if (!Settings.SAVE_START_TIME.get()) return;
+
+            pendingStartTimeMs = videoId == null ? 0 : preferences().getLong(videoId, 0);
             if (pendingStartTimeMs > 0) {
                 Logger.printDebug(() -> "Start time of " + videoId + ": " + pendingStartTimeMs + "ms");
             }
@@ -208,113 +197,67 @@ public final class SaveStartTimePatch {
     }
 
     /**
-     * Injection point. Called about once a second with the playback position.
+     * Injection point.
+     * Called on the main thread about once a second with the playback position.
      */
     public static void onVideoTimeChanged(long timeMs) {
         try {
-            if (!Settings.SAVE_START_TIME.get()) {
-                clearPendingStartTime();
-                return;
-            }
+            if (!Settings.SAVE_START_TIME.get()) return;
+
             final long startTimeMs = pendingStartTimeMs;
-            if (startTimeMs <= 0) return;
+            if (startTimeMs <= 0 || timeMs < 0) return;
 
-            final String videoId = pendingVideoId;
-            if (videoId.isEmpty() || !videoId.equals(VideoInformation.getVideoId())) {
-                clearPendingStartTime();
-                return;
-            }
-            if (timeMs < 0) return;
+            final long videoLengthMs = VideoInformation.getVideoLength();
+            if (videoLengthMs <= 0) return;
 
-            // The start time is reached or already passed, so it does not need to be applied.
-            if (timeMs >= startTimeMs) {
-                clearPendingStartTime();
-                return;
+            // Seek only if playback starts before the start time, such as not when the
+            // song is resumed after it, and not if the start time is past the end of the song.
+            if (timeMs < startTimeMs && startTimeMs < videoLengthMs) {
+                if (!VideoInformation.seekTo(startTimeMs)) return;
+                Logger.printDebug(() -> "Seeked to start time: " + startTimeMs + "ms");
             }
-
-            final long videoLength = VideoInformation.getVideoLength();
-            if (videoLength > 0 && startTimeMs >= videoLength) {
-                clearPendingStartTime();
-                return;
-            }
-
-            if (VideoInformation.seekTo(startTimeMs)) {
-                clearPendingStartTime();
-                Logger.printDebug(() -> "Applied start time: " + startTimeMs + "ms");
-            }
+            pendingStartTimeMs = 0;
         } catch (Exception ex) {
             Logger.printException(() -> "onVideoTimeChanged failure", ex);
         }
     }
 
-    private static void clearPendingStartTime() {
-        pendingVideoId = "";
-        pendingStartTimeMs = 0;
-    }
-
-    private static long getSavedStartTime(String videoId) {
-        try {
-            Context context = Utils.getContext();
-            if (context == null) return 0;
-            SharedPreferences preferences = context.getSharedPreferences(
-                    PREFERENCES_NAME, Context.MODE_PRIVATE);
-            return preferences.getLong(videoId, 0);
-        } catch (Exception ex) {
-            Logger.printException(() -> "getSavedStartTime failure", ex);
-            return 0;
-        }
+    private static SharedPreferences preferences() {
+        return Utils.getContext().getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
     private static void saveStartTime(String videoId, long timeMs) {
-        try {
-            Context context = Utils.getContext();
-            if (context == null) return;
-            SharedPreferences.Editor editor = context.getSharedPreferences(
-                    PREFERENCES_NAME, Context.MODE_PRIVATE).edit();
-            if (timeMs <= 0) {
-                editor.remove(videoId);
-            } else {
-                editor.putLong(videoId, timeMs);
-            }
-            editor.apply();
-        } catch (Exception ex) {
-            Logger.printException(() -> "saveStartTime failure", ex);
+        SharedPreferences.Editor editor = preferences().edit();
+        if (timeMs > 0) {
+            editor.putLong(videoId, timeMs);
+            Utils.showToastShort(str("morphe_music_start_time_saved", formatTimestamp(timeMs)));
+        } else {
+            editor.remove(videoId);
+            Utils.showToastShort(str("morphe_music_start_time_cleared"));
         }
+        editor.apply();
     }
 
+    /**
+     * @return The time in milliseconds, or null if the text is not a valid timestamp.
+     */
     @Nullable
-    private static Long parseTimestamp(@Nullable String text) {
-        if (text == null) return null;
-        String trimmed = text.trim();
-        if (trimmed.isEmpty()) return null;
+    private static Long parseTimestamp(CharSequence text) {
+        String timestamp = text.toString().trim();
+        if (!TIMESTAMP.matcher(timestamp).matches()) return null;
 
-        String[] parts = trimmed.split(":", -1);
-        if (parts.length > 3) return null;
-
-        long totalSeconds = 0;
-        for (int i = 0; i < parts.length; i++) {
-            String part = parts[i].trim();
-            if (part.isEmpty()) return null;
-            for (int j = 0; j < part.length(); j++) {
-                if (!Character.isDigit(part.charAt(j))) return null;
-            }
-            long value;
-            try {
-                value = Long.parseLong(part);
-            } catch (NumberFormatException ex) {
-                return null;
-            }
-            if (i > 0 && value >= 60) return null;
-            totalSeconds = totalSeconds * 60 + value;
+        long seconds = 0;
+        for (String part : timestamp.split(":")) {
+            seconds = seconds * 60 + Long.parseLong(part);
         }
-        return totalSeconds * 1000L;
+        return seconds * 1000;
     }
 
     private static String formatTimestamp(long timeMs) {
-        long totalSeconds = timeMs / 1000;
-        long hours = totalSeconds / 3600;
-        long minutes = (totalSeconds % 3600) / 60;
-        long seconds = totalSeconds % 60;
+        final long totalSeconds = timeMs / 1000;
+        final long hours = totalSeconds / 3600;
+        final long minutes = (totalSeconds % 3600) / 60;
+        final long seconds = totalSeconds % 60;
         if (hours > 0) {
             return String.format(Locale.US, "%d:%02d:%02d", hours, minutes, seconds);
         }
