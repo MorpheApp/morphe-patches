@@ -25,12 +25,13 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.HeaderLogoListPreference;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
 public class ChangeHeaderPatch {
 
-    public enum HeaderLogo {
+    public enum HeaderLogo implements HeaderLogoListPreference.Logo {
         DEFAULT(null, null),
         REGULAR("ytWordmarkHeader", "yt_ringo2_wordmark_header"),
         PREMIUM("ytPremiumWordmarkHeader", "yt_ringo2_premium_wordmark_header"),
@@ -72,22 +73,32 @@ public class ChangeHeaderPatch {
         }
 
         @Nullable
-        public Drawable getDrawable() {
-            if (drawableName == null) {
+        private String getDrawableFullName() {
+            return drawableName == null
+                    ? null
+                    : drawableName + (Utils.isDarkModeEnabled() ? "_dark" : "_light");
+        }
+
+        @Nullable
+        @Override
+        public Drawable getPreview() {
+            String drawableFullName = getDrawableFullName();
+            if (drawableFullName == null) {
                 return null;
             }
-
-            String drawableFullName = drawableName + (Utils.isDarkModeEnabled()
-                    ? "_dark"
-                    : "_light");
-
             final int identifier = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, drawableFullName);
-            if (identifier != 0) {
-                return Utils.getContext().getDrawable(identifier);
+            return identifier != 0 ? Utils.getContext().getDrawable(identifier) : null;
+        }
+
+        @Nullable
+        public Drawable getDrawable() {
+            Drawable drawable = getPreview();
+            if (drawable != null || drawableName == null) {
+                return drawable;
             }
 
             // Should never happen.
-            Logger.printException(() -> "Could not find drawable: " + drawableFullName);
+            Logger.printException(() -> "Could not find drawable: " + getDrawableFullName());
             Settings.HEADER_LOGO.resetToDefault();
             return null;
         }
@@ -168,17 +179,12 @@ public class ChangeHeaderPatch {
 
     /**
      * Replaces the drawer logo before it is drawn.
-     * It listens to the frames only while the image is in a window, as the drawer
-     * renders its header again with new images, and the window would otherwise keep
-     * the listeners of the removed images that never showed the logo, and call them on every frame.
+     * It listens to the frames only while the image is in a window. The drawer renders its
+     * header again with new images, so the window would otherwise keep calling the listeners
+     * of removed images that never showed the logo on every frame.
      */
-    private static final class DrawerLogoListener implements ViewTreeObserver.OnPreDrawListener,
+    private record DrawerLogoListener(ImageView logoView) implements ViewTreeObserver.OnPreDrawListener,
             View.OnAttachStateChangeListener {
-        private final ImageView logoView;
-
-        DrawerLogoListener(ImageView logoView) {
-            this.logoView = logoView;
-        }
 
         @Override
         public boolean onPreDraw() {
@@ -209,7 +215,7 @@ public class ChangeHeaderPatch {
 
         @Override
         public void onViewDetachedFromWindow(View view) {
-            // The view still has the observer of its window until the listeners of the detach are called.
+            // The view keeps the observer of its window until the detach listeners are called.
             view.getViewTreeObserver().removeOnPreDrawListener(this);
         }
     }
