@@ -168,6 +168,12 @@ public final class AnimatedArtworkPatch {
     @Nullable
     private static volatile Song currentSong;
 
+    /**
+     * If no music is loaded, such as after the player is closed. The artwork keeps playing
+     * while the music is paused.
+     */
+    private static volatile boolean musicStopped;
+
     // Full-screen player only.
 
     /**
@@ -355,9 +361,33 @@ public final class AnimatedArtworkPatch {
             if (FULLSCREEN_PLAYER) {
                 currentPlaybackState = state;
             }
+
+            final int playbackState = state.getState();
+            final boolean stopped = playbackState == PlaybackState.STATE_NONE
+                    || playbackState == PlaybackState.STATE_STOPPED;
+            if (musicStopped == stopped) return;
+            musicStopped = stopped;
+
+            Utils.runOnMainThreadNowOrLater(() -> {
+                AnimatedArtworkView artworkView = artworkViewRef.get();
+                if (artworkView != null) {
+                    artworkView.updatePlayback();
+                }
+                for (WeakReference<AnimatedArtworkView> ref : extraArtworkViews) {
+                    AnimatedArtworkView extra = ref.get();
+                    if (extra != null) {
+                        extra.updatePlayback();
+                    }
+                }
+                extraArtworkViews.removeIf(ref -> ref.get() == null);
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "onSetPlaybackState failure", ex);
         }
+    }
+
+    static boolean isMusicStopped() {
+        return musicStopped;
     }
 
     @Nullable
