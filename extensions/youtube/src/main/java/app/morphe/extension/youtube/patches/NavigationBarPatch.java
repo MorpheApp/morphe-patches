@@ -71,6 +71,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Accessibility;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.AccessibilityData;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.BrowseEndpoint;
@@ -1753,7 +1754,9 @@ public final class NavigationBarPatch {
     private static void openAccountSwitcher(View view) {
         try {
             SignInEndpoint.Builder signInEndpoint = SignInEndpoint.newBuilder();
-            if (USE_LITE_ACCOUNT_SWITCHER) {
+            // Some versions open the lite account switcher in incognito too, with the rows of a
+            // signed in account, instead of the incognito sheet. Newer versions check it themselves.
+            if (USE_LITE_ACCOUNT_SWITCHER && !AuthUtils.isIncognito()) {
                 signInEndpoint.setUseAccountSwitcher(true);
             }
             byte[] command = NavigationEndpoint.newBuilder()
