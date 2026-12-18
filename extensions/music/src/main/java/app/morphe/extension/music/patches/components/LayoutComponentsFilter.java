@@ -12,7 +12,6 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.music.patches.PlaylistTagsProto;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -180,28 +179,32 @@ public final class LayoutComponentsFilter extends Filter {
         Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);
     }
 
-    public static boolean isLibraryFilterEnabled() {
-        return Settings.HIDE_LIBRARY_LIKED_MUSIC.get()
-                || Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get();
+    /**
+     * @return If any of the options that hide Library items is on.
+     */
+    public static boolean isHideLibraryItemsEnabled() {
+        return Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
+                || Settings.HIDE_LIBRARY_LIKED_MUSIC.get();
     }
 
     /**
-     * @param item The Library playlist of the item, or null if it is not a playlist.
-     * @return If the Library item should be hidden by one of the Library hide options.
+     * Called by the Library item filter of {@link app.morphe.extension.music.patches.PlaylistTagsPatch}.
+     *
+     * @param browseId The browse id of a Library list or grid item, or null if it has none.
+     * @return If the item should be hidden.
      */
-    public static boolean shouldHideLibraryItem(byte[] bytes, @Nullable PlaylistTagsProto.GridItem item) {
-        if (Settings.HIDE_LIBRARY_LIKED_MUSIC.get()
-                && isBrowseId(item, LIKED_MUSIC_BROWSE_ID)) {
-            return true;
-        }
-        return Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
-                && isBrowseId(item, EPISODES_FOR_LATER_BROWSE_ID);
-    }
+    public static boolean hideLibraryItem(@Nullable String browseId) {
+        if (browseId == null) return false;
 
-    private static boolean isBrowseId(@Nullable PlaylistTagsProto.GridItem item, String browseId) {
-        if (item == null) return false;
-        if (browseId.equals(item.browseId())) return true;
-        return browseId.startsWith("VL") && browseId.substring(2).equals(item.playlistId());
+        final boolean hide = switch (browseId) {
+            case EPISODES_FOR_LATER_BROWSE_ID -> Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get();
+            case LIKED_MUSIC_BROWSE_ID -> Settings.HIDE_LIBRARY_LIKED_MUSIC.get();
+            default -> false;
+        };
+        if (hide) {
+            Logger.printDebug(() -> "Hiding Library item: " + browseId);
+        }
+        return hide;
     }
 
     /**

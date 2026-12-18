@@ -21,10 +21,10 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * Reads playlist ids and titles from the serialized protos of Library grid items and flyout menus.
+ * Reads playlist ids, titles and browse ids from the serialized protos of Library grid items and flyout menus.
  */
 @SuppressWarnings("unused")
-public final class PlaylistTagsProto {
+final class PlaylistTagsProto {
 
     // Fields of the Library grid item (MusicTwoRowItemRenderer).
     private static final int GRID_ITEM_TITLE = 3;
@@ -65,7 +65,7 @@ public final class PlaylistTagsProto {
      */
     private static final int MAX_ID_LENGTH = 64;
 
-    public record GridItem(String playlistId, String title, @Nullable String browseId) {
+    record GridItem(String playlistId, String title) {
     }
 
     private PlaylistTagsProto() {
@@ -76,19 +76,15 @@ public final class PlaylistTagsProto {
      *         such as an artist or a podcast.
      */
     @Nullable
-    public static GridItem readGridItem(byte[] item) {
+    static GridItem readGridItem(byte[] item) {
         String playlistId = null;
-        String browseId = null;
         String title = "";
         try {
             ProtoMessage message = new ProtoMessage(item);
             for (int field : new int[]{GRID_ITEM_NAVIGATION, GRID_ITEM_SECONDARY_NAVIGATION}) {
-                String candidate = message.messagePath(field, BROWSE_ENDPOINT).stringField(BROWSE_ID);
-                if (!candidate.isEmpty()) {
-                    if (browseId == null) browseId = candidate;
-                    playlistId = playlistIdFromBrowseId(candidate);
-                    if (playlistId != null) break;
-                }
+                playlistId = playlistIdFromBrowseId(
+                        message.messagePath(field, BROWSE_ENDPOINT).stringField(BROWSE_ID));
+                if (playlistId != null) break;
             }
 
             StringBuilder text = new StringBuilder();
@@ -101,21 +97,20 @@ public final class PlaylistTagsProto {
             Logger.printDebug(() -> "Could not read the grid item fields: " + ex.getMessage());
         }
 
-        if (playlistId == null || browseId == null) {
+        if (playlistId == null) {
             ScanResult scan = new ScanResult();
             scan(item, 0, item.length, 0, scan);
-            if (playlistId == null) playlistId = scan.firstBrowsePlaylistId;
-            if (browseId == null) browseId = scan.firstBrowseId;
+            playlistId = scan.firstBrowsePlaylistId;
         }
 
-        return playlistId == null ? null : new GridItem(playlistId, title, browseId);
+        return playlistId == null ? null : new GridItem(playlistId, title);
     }
 
     /**
-     * @return The browse id of a Library grid item, or null if the item has none or does not parse.
+     * @return The first browse id of a Library item, or null if the item has none.
      */
     @Nullable
-    public static String readGridItemBrowseId(byte[] item) {
+    static String readGridItemBrowseId(byte[] item) {
         try {
             ProtoMessage message = new ProtoMessage(item);
             for (int field : new int[]{GRID_ITEM_NAVIGATION, GRID_ITEM_SECONDARY_NAVIGATION}) {
@@ -123,6 +118,7 @@ public final class PlaylistTagsProto {
                 if (!browseId.isEmpty()) return browseId;
             }
         } catch (IllegalArgumentException ex) {
+            // Items that are not a grid item, such as elements. The whole item is scanned instead.
             Logger.printDebug(() -> "Could not read the grid item browse id: " + ex.getMessage());
         }
 
@@ -218,13 +214,11 @@ public final class PlaylistTagsProto {
             int fieldNumber = WireFormat.getTagFieldNumber(tag);
             if (fieldNumber == BROWSE_ENDPOINT) {
                 String browseId = readStringField(data, valueStart, valueEnd, BROWSE_ID);
-                if (browseId != null) {
-                    if (result.firstBrowseId == null) result.firstBrowseId = browseId;
-                    String id = playlistIdFromBrowseId(browseId);
-                    if (id != null) {
-                        if (result.firstBrowsePlaylistId == null) result.firstBrowsePlaylistId = id;
-                        result.add(id, 2);
-                    }
+                if (result.firstBrowseId == null) result.firstBrowseId = browseId;
+                String id = playlistIdFromBrowseId(browseId);
+                if (id != null) {
+                    if (result.firstBrowsePlaylistId == null) result.firstBrowsePlaylistId = id;
+                    result.add(id, 2);
                 }
             } else if (fieldNumber == WATCH_PLAYLIST_ENDPOINT) {
                 String id = readStringField(data, valueStart, valueEnd, WATCH_PLAYLIST_ID);
