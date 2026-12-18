@@ -420,6 +420,8 @@ final class AnimatedArtworkView extends TextureView
     @Override
     protected void onDetachedFromWindow() {
         resetFullscreenState();
+        playerPage = null;
+        miniplayer = null;
         getViewTreeObserver().removeOnPreDrawListener(this);
         super.onDetachedFromWindow();
     }
@@ -493,9 +495,12 @@ final class AnimatedArtworkView extends TextureView
      * @return If the full player is shown.
      */
     private boolean updatePlayerPageBounds() {
-        if (playerPage == null) {
+        if (playerPage == null || !playerPage.isAttachedToWindow()) {
             playerPage = PlayerPage.find(this);
-            if (playerPage == null) return false;
+            if (playerPage == null) {
+                miniplayer = null;
+                return false;
+            }
             miniplayer = PlayerPage.findMiniplayer(playerPage);
         }
 
