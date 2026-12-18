@@ -7,6 +7,7 @@
 
 package app.morphe.patches.music.layout.branding.header
 
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
@@ -33,8 +34,15 @@ private const val EXTENSION_CLASS =
 
 private val changeHeaderBytecodePatch = patch {
     execute {
-        resourceLiteral(
-            ResourceType.DRAWABLE, "action_bar_logo_ringo2"
+        // A server flag switches the header to ringo3, the logo without the "Music" text.
+        // Older app versions have no ringo3.
+        anyInstruction(
+            resourceLiteral(ResourceType.DRAWABLE, "action_bar_logo_ringo2"),
+            resourceLiteral(
+                ResourceType.DRAWABLE,
+                "action_bar_logo_ringo3",
+                exceptionIfResourceNotFound = false
+            )
         ).matchAllMethodIndicesForEach { index ->
             val register = getInstruction<OneRegisterInstruction>(index).registerA
 
