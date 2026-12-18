@@ -1583,8 +1583,6 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <!-- 'Store' should be translated using the same localized wording YouTube displays for the button. -->
     <string name="morphe_hide_store_button_title">Hide Store button</string>
 
-    <string name="morphe_default_comment_sort_newest_title">Open comments sorted by newest</string>
-    <string name="morphe_default_comment_sort_newest_summary">Uses the \'Newest first\' order by default when the comments panel is opened. The sort order can still be changed manually</string>
     <string name="morphe_disable_comment_replies_collapse_title">Disable collapsing of replies</string>
     <string name="morphe_disable_comment_replies_collapse_summary">Tapping a comment does not collapse its replies or open them on their own page, and tapping a reply does not shorten it</string>
     <string name="morphe_hide_comments_by_members_header_title">Hide \'Comments by members\' header</string>
@@ -1613,6 +1611,8 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_comments_visit_the_community_section_title">Hide \'Visit the Community\' section</string>
     <string name="morphe_sanitize_comments_highlighted_search_links_title">Sanitize highlighted search links</string>
     <string name="morphe_sanitize_comments_highlighted_search_links_summary">Sanitizes highlighted search links, leaving only the original plain text</string>
+    <string name="morphe_sort_comments_by_newest_title">Sort comments by newest</string>
+    <string name="morphe_sort_comments_by_newest_summary">Comments are sorted by \'Newest\' instead of \'Top\' when opened. The sort can still be changed with the filter bar</string>
 
     <string name="morphe_explore_menu_screen_title">Explore menu</string>
     <string name="morphe_explore_menu_screen_summary">Choose which components appear in the explore menu</string>

@@ -210,8 +210,14 @@ message FilterFormData {
 }
 
 message CommentsFilterFormData {
+    // Set for the sort chips, such as 'Top' and 'Newest'.
+    CommentsFilter commentsFilter = 1;
     // Set for the 'Topics' chip, instead of the sort of the other chips.
     CommentsTopicParams commentsTopicParams = 4;
+}
+
+message CommentsFilter {
+    int32 sortBy = 7; // 1 for 'Top', 2 for 'Newest'.
 }
 
 message CommentsTopicParams {

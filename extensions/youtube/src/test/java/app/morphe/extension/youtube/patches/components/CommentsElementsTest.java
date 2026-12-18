@@ -30,6 +30,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentThre
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentTeaserCarouselItemViewModel;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentTeasers;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentsEntryPointTeaserViewModel;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentsFilter;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentsFilterFormData;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentsTopicParams;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ComponentType;
@@ -49,11 +50,28 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.YoutubeMode
 
 public class CommentsElementsTest {
 
+    private static final int SORT_BY_TOP = 1;
+    private static final int SORT_BY_NEWEST = 2;
+    /**
+     * Sort of an option that is neither 'Top' nor 'Newest', such as 'Timed'.
+     */
+    private static final int SORT_BY_OTHER = 3;
+
     private static FilterOptions option(boolean topics) {
         var formData = CommentsFilterFormData.newBuilder();
         if (topics) {
             formData.setCommentsTopicParams(CommentsTopicParams.getDefaultInstance());
+        } else {
+            formData.setCommentsFilter(CommentsFilter.newBuilder().setSortBy(SORT_BY_TOP));
         }
+        return option(formData);
+    }
+
+    private static FilterOptions sortOption(int sortBy) {
+        return option(CommentsFilterFormData.newBuilder().setCommentsFilter(CommentsFilter.newBuilder().setSortBy(sortBy)));
+    }
+
+    private static FilterOptions option(CommentsFilterFormData.Builder formData) {
         return FilterOptions.newBuilder().setOnSelected(FilterOnSelected.newBuilder()
                 .setApplyFilterCommand(ApplyFilterCommand.newBuilder().setFilterFormData(
                         FilterFormData.newBuilder().setCommentsFilterFormData(formData)))).build();
@@ -137,7 +155,7 @@ public class CommentsElementsTest {
     public void removesTopicsOptionBeforeDefault() throws Exception {
         var element = chipBar(2, option(false), option(true), option(false));
 
-        var result = CommentsElements.removeTopicsFilter(NewElement.parseFrom(element.toByteArray()));
+        var result = CommentsElements.changeFilterBar(NewElement.parseFrom(element.toByteArray()), true, false);
 
         assertNotNull(result);
         var chipBar = chipBarOf(result);
@@ -147,7 +165,7 @@ public class CommentsElementsTest {
 
     @Test
     public void defaultTopicsOptionFallsBackToFirst() {
-        var result = CommentsElements.removeTopicsFilter(chipBar(1, option(false), option(true)));
+        var result = CommentsElements.changeFilterBar(chipBar(1, option(false), option(true)), true, false);
 
         assertNotNull(result);
         assertEquals(1, chipBarOf(result).getSortOptions(0).getFilterOptionsCount());
@@ -161,7 +179,7 @@ public class CommentsElementsTest {
                 .addChildElements(NewElement.newBuilder().addChildElements(chipBar(0, option(false), option(true))))
                 .build();
 
-        var result = CommentsElements.removeTopicsFilter(header);
+        var result = CommentsElements.changeFilterBar(header, true, false);
 
         assertNotNull(result);
         assertEquals(1, chipBarOf(result.getChildElements(1).getChildElements(0))
@@ -170,22 +188,39 @@ public class CommentsElementsTest {
 
     @Test
     public void keepsChipBarWithoutTopics() {
-        assertNull(CommentsElements.removeTopicsFilter(chipBar(0, option(false), option(false))));
+        assertNull(CommentsElements.changeFilterBar(chipBar(0, option(false), option(false)), true, false));
     }
 
     @Test
     public void setsDefaultSortToNewest() {
-        var element = chipBar(0, option(false), option(false));
-        var result = CommentsElements.setDefaultCommentSortNewest(element);
+        var element = chipBar(0, sortOption(SORT_BY_TOP), sortOption(SORT_BY_OTHER), sortOption(SORT_BY_NEWEST));
+
+        var result = CommentsElements.changeFilterBar(element, false, true);
 
         assertNotNull(result);
-        assertEquals(1, chipBarOf(result).getDefaultFilterIndex());
-        assertNull(CommentsElements.setDefaultCommentSortNewest(result));
-        // The Topics option is counted by the default index.
-        var withTopics = CommentsElements.setDefaultCommentSortNewest(
-                chipBar(0, option(false), option(true), option(false)));
-        assertNotNull(withTopics);
-        assertEquals(2, chipBarOf(withTopics).getDefaultFilterIndex());
+        assertEquals(2, chipBarOf(result).getDefaultFilterIndex());
+        assertNull(CommentsElements.changeFilterBar(result, false, true));
+    }
+
+    @Test
+    public void setsDefaultSortToNewestWithoutTopics() {
+        var element = chipBar(1, sortOption(SORT_BY_TOP), option(true), sortOption(SORT_BY_NEWEST));
+
+        var result = CommentsElements.changeFilterBar(element, true, true);
+
+        assertNotNull(result);
+        var chipBar = chipBarOf(result);
+        assertEquals(2, chipBar.getSortOptions(0).getFilterOptionsCount());
+        assertEquals(1, chipBar.getDefaultFilterIndex());
+    }
+
+    @Test
+    public void keepsFilterBarWithoutCommentsSort() {
+        // Filter bars of other screens, such as the channel videos sort.
+        var element = chipBar(0, option(CommentsFilterFormData.newBuilder()),
+                option(CommentsFilterFormData.newBuilder()));
+
+        assertNull(CommentsElements.changeFilterBar(element, true, true));
     }
 
     private static CommentTeasers teaser(boolean author) {
