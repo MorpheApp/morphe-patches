@@ -36,6 +36,7 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.romanizers.JapaneseMoraSplitter;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.patches.lyrics.utils.LyricsCrypto;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -53,7 +54,6 @@ public final class QQProvider implements LyricsProvider {
     private static final String QRC_KEY = "!@#)(*$%123ZXC!@!@#)(NHL";
     private static final Pattern QRC_XML = Pattern.compile(
             "<Lyric_1 LyricType=\"1\" LyricContent=\"([\\s\\S]*?)\"/>");
-    private static final Pattern NUMERIC_ENTITY = Pattern.compile("&#(\\d+);");
     private static final Pattern QRC_LINE = Pattern.compile("^\\[(\\d+),(\\d+)](.*)");
     private static final Pattern QRC_WORD = Pattern.compile("\\((\\d+),(\\d+)\\)");
     private static final Pattern QRC_WHOLE_LINE_COMMENT = Pattern.compile("//");
@@ -333,29 +333,6 @@ public final class QQProvider implements LyricsProvider {
         return raw;
     }
 
-    private static String decodeXmlEntities(String text) {
-        Matcher matcher = NUMERIC_ENTITY.matcher(text);
-        StringBuilder builder = new StringBuilder();
-        int last = 0;
-        while (matcher.find()) {
-            builder.append(text, last, matcher.start());
-            try {
-                builder.append((char) Integer.parseInt(Objects.requireNonNull(matcher.group(1))));
-            } catch (NumberFormatException ex) {
-                Logger.printDebug(() -> "Decode XML entity numeric value failed", ex);
-                builder.append(matcher.group(0));
-            }
-            last = matcher.end();
-        }
-        builder.append(text, last, text.length());
-        return builder.toString()
-                .replace("&quot;", "\"")
-                .replace("&apos;", "'")
-                .replace("&lt;", "<")
-                .replace("&gt;", ">")
-                .replace("&amp;", "&");
-    }
-
     private static List<String> parseQrcMetadata(String text, long[] offsetOut) {
         List<String> metadata = new ArrayList<>();
         if (text == null || text.isEmpty()) {
@@ -390,19 +367,13 @@ public final class QQProvider implements LyricsProvider {
         return metadata;
     }
 
-    private static List<LyricsLine> parseQrcFormat(String text) {
+    private static List<LyricsLine> parseQrcFormat(String text, boolean decodeEntities) {
         List<LyricsLine> lines = new ArrayList<>();
         if (text == null || text.isEmpty()) {
             return lines;
         }
 
-        String content = text;
-        Matcher xml = QRC_XML.matcher(text);
-        if (xml.find()) {
-            content = decodeXmlEntities(xml.group(1));
-        }
-
-        for (String rawLine : content.split("\\r?\\n")) {
+        for (String rawLine : text.split("\\r?\\n")) {
             String line = rawLine.trim();
             if (line.isEmpty()) {
                 continue;
@@ -444,7 +415,7 @@ public final class QQProvider implements LyricsProvider {
             for (int i = 0; i < offsets.size(); i++) {
                 long wordStart = offsets.get(i);
                 long wordEnd = (i < offsets.size() - 1) ? offsets.get(i + 1) : lineEnd;
-                String wordText = texts.get(i);
+                String wordText = decodeEntities ? HtmlEntities.decode(texts.get(i)) : texts.get(i);
                 if (wordText.isEmpty()) {
                     continue;
                 }
@@ -455,6 +426,9 @@ public final class QQProvider implements LyricsProvider {
             }
             if (words.isEmpty() && !lineContent.isEmpty()) {
                 String stripped = QRC_WORD.matcher(lineContent).replaceAll("").trim();
+                if (decodeEntities) {
+                    stripped = HtmlEntities.decode(stripped);
+                }
                 if (!stripped.isEmpty()) {
                     full.append(stripped);
                 }
@@ -548,9 +522,22 @@ public final class QQProvider implements LyricsProvider {
                 LyricsRequests.isSimplifiedChinese());
     }
 
-    private static String unwrapQrcXml(String payload) {
+    private record UnwrappedPayload(String text, boolean wasXml) {}
+
+    private static UnwrappedPayload unwrapQrcXml(String payload) {
         Matcher matcher = QRC_XML.matcher(payload);
-        return matcher.find() ? decodeXmlEntities(matcher.group(1)) : payload;
+        return matcher.find()
+                ? new UnwrappedPayload(HtmlEntities.decode(matcher.group(1)), true)
+                : new UnwrappedPayload(payload, false);
+    }
+
+    private static List<LyricsLine> parsePayloadLines(UnwrappedPayload payload,
+                                                      boolean allowLrcFallback) {
+        List<LyricsLine> parsed = parseQrcFormat(payload.text(), !payload.wasXml());
+        if (parsed.isEmpty() && allowLrcFallback) {
+            parsed = LRCParser.parseSynced(payload.text(), !payload.wasXml());
+        }
+        return parsed;
     }
 
     @Nullable
@@ -562,16 +549,13 @@ public final class QQProvider implements LyricsProvider {
         if (originalPayload == null || originalPayload.isEmpty()) {
             return null;
         }
-        String original = unwrapQrcXml(originalPayload);
+        UnwrappedPayload original = unwrapQrcXml(originalPayload);
 
         long[] offsetHolder = new long[1];
-        List<String> qrcMetadata = parseQrcMetadata(original, offsetHolder);
+        List<String> qrcMetadata = parseQrcMetadata(original.text(), offsetHolder);
         long qrcOffsetMs = offsetHolder[0];
 
-        List<LyricsLine> lines = parseQrcFormat(original);
-        if (lines.isEmpty()) {
-            lines = LRCParser.parseSynced(original);
-        }
+        List<LyricsLine> lines = parsePayloadLines(original, true);
         if (lines.isEmpty()) {
             return null;
         }
@@ -586,10 +570,10 @@ public final class QQProvider implements LyricsProvider {
 
         List<LyricsLine> romaLines = null;
         if (romaPayload != null && !romaPayload.isEmpty()) {
-            String unwrappedRoma = unwrapQrcXml(romaPayload);
-            romaLines = parseQrcFormat(unwrappedRoma);
+            UnwrappedPayload roma = unwrapQrcXml(romaPayload);
+            romaLines = parsePayloadLines(roma, false);
             long[] romaOffsetHolder = new long[1];
-            parseQrcMetadata(unwrappedRoma, romaOffsetHolder);
+            parseQrcMetadata(roma.text(), romaOffsetHolder);
             long effectiveRomaOffset = romaOffsetHolder[0] != 0 ? romaOffsetHolder[0] : qrcOffsetMs;
             if (effectiveRomaOffset != 0 && !romaLines.isEmpty()) {
                 romaLines = LyricsRequests.applyOffset(romaLines, effectiveRomaOffset);
@@ -601,10 +585,8 @@ public final class QQProvider implements LyricsProvider {
         // QQ writes this translation itself, in the Chinese the mainland uses.
         Map<String, List<LyricsLine>> translations = null;
         if (includeSimplifiedChineseTrans && transPayload != null && !transPayload.isEmpty()) {
-            List<LyricsLine> transLines = parseQrcFormat(transPayload);
-            if (transLines.isEmpty()) {
-                transLines = LRCParser.parseSynced(transPayload);
-            }
+            UnwrappedPayload trans = unwrapQrcXml(transPayload);
+            List<LyricsLine> transLines = parsePayloadLines(trans, true);
             transLines.removeIf(line -> "//".equals(line.text().trim()));
             List<LyricsLine> translation = LyricsMerge.mergeRomanization(lines, transLines);
             translations = LyricsMerge.singleLanguageTranslations(
@@ -612,7 +594,7 @@ public final class QQProvider implements LyricsProvider {
         }
 
         return new Lyrics(lines, "QQ", true, romanization, translations, null,
-                null, qrcMetadata.isEmpty() ? null : qrcMetadata, original, "qrc", sourceUrl,
+                null, qrcMetadata.isEmpty() ? null : qrcMetadata, original.text(), "qrc", sourceUrl,
                 null, null);
     }
 }

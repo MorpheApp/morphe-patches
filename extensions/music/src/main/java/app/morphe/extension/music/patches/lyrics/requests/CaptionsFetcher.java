@@ -33,6 +33,7 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
@@ -987,7 +988,7 @@ public final class CaptionsFetcher {
                 }
             }
 
-            String trimmed = textBuilder.toString().trim();
+            String trimmed = HtmlEntities.decode(textBuilder.toString().trim());
             if (trimmed.isEmpty()
                     || BRACKETS_PATTERN.matcher(trimmed).matches()
                     || PARENTHESES_PATTERN.matcher(trimmed).matches()) {
@@ -1013,7 +1014,7 @@ public final class CaptionsFetcher {
         boolean offsetByWord = false;
         for (int j = 0; j < count; j++) {
             JSONObject seg = segments.getJSONObject(j);
-            String raw = seg.optString("utf8", "");
+            String raw = HtmlEntities.decode(seg.optString("utf8", ""));
             String word = raw.trim();
             if (word.isEmpty()) {
                 continue;
