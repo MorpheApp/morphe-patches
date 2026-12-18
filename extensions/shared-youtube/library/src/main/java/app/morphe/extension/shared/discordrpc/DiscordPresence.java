@@ -52,8 +52,13 @@ final class DiscordPresence {
     static JSONObject activity(Track track, boolean playing, long startTimeMs,
                                 @Nullable String image, boolean local) throws JSONException {
         final String trackUrl = TRACK_URL + track.videoId;
+        String name = SharedYouTubeSettings.DISCORD_RPC_ACTIVITY_NAME.get().getText(track).trim();
+        if (name.isEmpty()) {
+            // Discord does not show an activity without a name.
+            name = SharedYouTubeSettings.DISCORD_RPC_ACTIVITY_NAME.defaultValue.getText(track);
+        }
         JSONObject activity = new JSONObject()
-                .put("name", truncate(SharedYouTubeSettings.DISCORD_RPC_ACTIVITY_NAME.get().getText(track), MAX_TEXT_LENGTH))
+                .put("name", truncate(name, MAX_TEXT_LENGTH))
                 .put("type", ACTIVITY_TYPE)
                 // Makes the first line a link to the track.
                 .put("details_url", trackUrl);
