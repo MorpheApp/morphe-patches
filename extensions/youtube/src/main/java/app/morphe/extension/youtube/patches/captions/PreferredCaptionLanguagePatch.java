@@ -155,19 +155,31 @@ public class PreferredCaptionLanguagePatch {
             return;
         }
         if (!owner.matches(manager)) return;
-        boolean resumed = current != null && current.resumed(owner);
-        if (current != null && (current.catalog.matchesViewerChoice(manager) || resumed)) {
-            selections.put(key, new Selection(owner, resumed && current.explicit, current.visibility, current.video));
+        if (current != null && (current.catalog.matchesViewerChoice(manager) || current.resumed(owner))) {
+            // The menu choice and CC visibility belong to the playback. Only the track objects change.
+            selections.put(key, new Selection(owner, current.explicit, current.visibility, current.video));
         } else {
             selections.put(key, new Selection(owner, false, ManualVisibility.UNSET, null));
         }
     }
 
-    static synchronized ManualVisibility manualVisibility(SubtitleManagerInterface manager) {
+    @Nullable
+    private static synchronized Selection manualChoice(@Nullable SubtitleManagerInterface manager) {
+        if (manager == null) return null;
         Selection current = selections.get(scope(manager));
-        if (current == null || current.visibility == ManualVisibility.UNSET) return ManualVisibility.UNSET;
+        if (current == null || current.visibility == ManualVisibility.UNSET) return null;
         return current.catalog.matchesViewerChoice(manager) || current.resumed(CaptionTracks.PlaybackCatalog.from(manager))
-                ? current.visibility : ManualVisibility.UNSET;
+                ? current : null;
+    }
+
+    static ManualVisibility manualVisibility(SubtitleManagerInterface manager) {
+        Selection choice = manualChoice(manager);
+        return choice == null ? ManualVisibility.UNSET : choice.visibility;
+    }
+
+    static boolean hasUserSelectedTrack(@Nullable SubtitleManagerInterface manager) {
+        Selection choice = manualChoice(manager);
+        return choice != null && choice.explicit;
     }
 
     /** Injection points at the native CC button and preferred-track command, before native dispatch. */
@@ -194,7 +206,7 @@ public class PreferredCaptionLanguagePatch {
                     && !video.equals(trackVideo(enabled ? track : manager.patch_getSelectedCaptionTrack()))) return;
             synchronized (PreferredCaptionLanguagePatch.class) {
                 // CC toggles visibility. YouTube restores the actual menu track on the next press.
-                boolean explicit = (preferred && enabled) || hasUserSelectedTrack(manager);
+                final boolean explicit = (preferred && enabled) || hasUserSelectedTrack(manager);
                 selections.put(scope(manager), new Selection(owner, explicit,
                         enabled ? ManualVisibility.ON : ManualVisibility.OFF, isVideoId(video) ? video : null));
             }
@@ -209,13 +221,6 @@ public class PreferredCaptionLanguagePatch {
         } catch (RuntimeException ex) {
             Logger.printException(() -> "Could not record caption selection", ex);
         }
-    }
-
-    static synchronized boolean hasUserSelectedTrack(@Nullable SubtitleManagerInterface manager) {
-        if (manager == null) return false;
-        Selection current = selections.get(scope(manager));
-        return current != null && current.explicit
-                && (current.catalog.matches(manager) || current.resumed(CaptionTracks.PlaybackCatalog.from(manager)));
     }
 
     private static boolean supportedScope(SubtitleManagerInterface manager) {
@@ -473,9 +478,11 @@ public class PreferredCaptionLanguagePatch {
             }
             // A CC press and a menu selection share the same user reason. Only the button
             // supplies a default track, which may be in the video's language.
-            if (!replay && CaptionVisibility.isManualSelection(reason)
-                    && usePreferredLanguageOnToggle(type, manualVisibility(manager), hasUserSelectedTrack(manager))) {
-                return getPreferredCaptionTrack(manager, track);
+            if (!replay && CaptionVisibility.isManualSelection(reason)) {
+                Selection choice = manualChoice(manager);
+                if (choice != null && usePreferredLanguageOnToggle(type, choice.visibility, choice.explicit)) {
+                    return getPreferredCaptionTrack(manager, track);
+                }
             }
             // A replay preserves intent, but a manual Auto-translate selection still needs its
             // exact source when the viewer turns on bilingual captions.

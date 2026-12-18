@@ -221,9 +221,9 @@ public class AutoCaptionsPatch {
         }
     }
 
-    /** Listeners are created before their player is known. Gate actual events on the owner below. */
+    /** This flag controls the Watch mute listener. Shorts has its own subscription. */
     public static boolean enableMuteListener(boolean original) {
-        return style(false).disableMuteAutoCaptions(original) || style(true).disableMuteAutoCaptions(original);
+        return style(false).disableMuteAutoCaptions(original);
     }
 
     /** Injection point before the native mute selection, including the unmute clear on Shorts. */
