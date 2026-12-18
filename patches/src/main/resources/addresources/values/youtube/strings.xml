@@ -864,20 +864,11 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_auto_captions_style_entry_4">Show when muted</string>
     <string name="morphe_caption_known_audio_languages_title">Known languages</string>
     <string name="morphe_caption_known_audio_languages_summary">Hide automatic captions for languages you understand</string>
-    <string name="morphe_auto_captions_style_summary">Choosing a mode applies it to videos and Shorts. Each remembers later CC changes separately</string>
-    <string name="morphe_caption_shorts_mode_migrated">Shorts now use this mode until you make a CC choice</string>
-    <string name="morphe_shorts_auto_captions_style_title">Shorts auto captions visibility</string>
+    <string name="morphe_caption_regular_videos">Regular videos</string>
     <string name="morphe_shorts_auto_captions_style_entry_inherit">Same as regular videos</string>
+    <string name="morphe_caption_link_shorts">Use the same setting for Shorts</string>
     <string name="morphe_caption_known_languages_empty">No known languages selected</string>
-    <string name="morphe_caption_reset_cc_title">Reset manual caption choices</string>
-    <string name="morphe_caption_reset_cc_summary">Forget the saved on or off choice and return to the current visibility mode</string>
-    <string name="morphe_caption_reset_watch_cc">Forget choice for videos</string>
-    <string name="morphe_caption_reset_shorts_cc">Forget choice for Shorts</string>
-    <string name="morphe_caption_visibility_reset_hint">Changing the mode clears remembered manual CC choices for videos and Shorts</string>
     <string name="morphe_caption_known_picker_hint">Hide automatic captions when the audio is in a language you select here</string>
-    <string name="morphe_caption_reset_cc_empty">No manual caption choices saved</string>
-    <string name="morphe_caption_reset_watch_done">Videos use the current caption visibility mode</string>
-    <string name="morphe_caption_reset_shorts_done">Shorts use the current caption visibility mode</string>
 
     <!-- layout.captions.autoTranslateCaptionsPatch -->
     <string name="morphe_auto_translate_additional_languages_title">Additional auto-translate languages</string>
@@ -904,7 +895,6 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_captions_presentation_title">Appearance and behavior</string>
     <string name="morphe_caption_visibility_group_title">Visibility</string>
     <string name="morphe_caption_languages_group_title">Languages</string>
-    <string name="morphe_caption_visibility_explanation">Applies to videos and Shorts. Manual CC choices are remembered separately and take priority until you change this mode</string>
     <string name="morphe_community_captions_title">Enable community captions</string>
     <string name="morphe_community_captions_summary">Send the current YouTube video ID to NekoCap to find public subtitles. Subtitle content is fetched only when you choose a track</string>
     <string name="morphe_community_captions_provider">NekoCap</string>
@@ -927,10 +917,10 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_community_captions_raw_format">This NekoCap track uses an unsupported subtitle file format. The current subtitles will be kept</string>
     <string name="morphe_community_captions_error">Could not load community subtitles. The current subtitles will be kept</string>
     <string name="morphe_community_captions_ready">Community subtitles set for this video</string>
-    <string name="morphe_captions_about_visibility_title">Automatic visibility</string>
-    <string name="morphe_captions_about_visibility_summary">"Choose whether captions follow YouTube, always appear, stay off, or appear only when audio is muted or unmuted.
+    <string name="morphe_captions_about_automatic_visibility_title">Automatic visibility</string>
+    <string name="morphe_captions_about_automatic_visibility_summary">"Default follows YouTube. To choose a different mode for Shorts, open Automatic captions and turn off \"Use the same setting for Shorts\". Choose a mode on each tab, then tap Save.
 
-Your manual CC choices take priority and are remembered separately for Watch and Shorts. Use Reset manual caption choices to clear either saved choice without changing the automatic mode. Choosing a different mode clears both saved choices."</string>
+The CC button changes visibility for the current video. The next video uses its automatic setting."</string>
     <string name="morphe_captions_about_languages_title">Language preferences</string>
     <string name="morphe_captions_about_languages_summary">"Arrange Preferred languages in priority order. The first available choice is used. App language follows your current app language; Original video language follows the video rather than a fixed language.
 
@@ -1496,7 +1486,10 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
     <string name="morphe_hide_members_only_videos_title">Hide \'Members only\' videos</string>
     <string name="morphe_hide_members_only_videos_summary">Hides videos with the \'Members only\' badge of channel memberships in the feeds, channel pages and related videos, and the \'Members only\' chip of the channel filter bar</string>
+    <string name="morphe_hide_course_cards_title">Hide course cards</string>
     <string name="morphe_hide_mix_playlists_title">Hide mix playlists</string>
+    <string name="morphe_hide_playlist_cards_title">Hide playlist cards</string>
+    <string name="morphe_hide_podcast_cards_title">Hide podcast cards</string>
     <string name="morphe_hide_movies_section_title">Hide movies section</string>
     <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
     <string name="morphe_hide_notifications_menu_header_title">Hide Notifications menu header</string>

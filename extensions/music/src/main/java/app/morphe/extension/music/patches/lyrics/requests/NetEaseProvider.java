@@ -37,6 +37,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.patches.lyrics.utils.LyricsCrypto;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -98,7 +99,7 @@ public final class NetEaseProvider implements LyricsProvider {
                 for (int i = 0; i < parts.length(); i++) {
                     JSONObject part = parts.optJSONObject(i);
                     if (part != null) {
-                        String tx = part.optString("tx", "");
+                        String tx = HtmlEntities.decode(part.optString("tx", ""));
                         if (!tx.isEmpty()) {
                             sb.append(tx);
                         }
@@ -537,14 +538,14 @@ public final class NetEaseProvider implements LyricsProvider {
             List<Word> words = new ArrayList<>();
             StringBuilder full = new StringBuilder();
             if (!marks.isEmpty() && marks.get(0)[0] > 0) {
-                full.append(content, 0, marks.get(0)[0]);
+                full.append(HtmlEntities.decode(content.substring(0, marks.get(0)[0])));
             }
             for (int i = 0; i < starts.size(); i++) {
                 long wordStart = starts.get(i);
                 long wordEnd = wordStart + durations.get(i);
                 int segmentStart = marks.get(i)[1];
                 int segmentEnd = i + 1 < marks.size() ? marks.get(i + 1)[0] : content.length();
-                String wordText = content.substring(segmentStart, segmentEnd);
+                String wordText = HtmlEntities.decode(content.substring(segmentStart, segmentEnd));
                 full.append(wordText);
                 String trimmed = wordText.trim();
                 if (trimmed.isEmpty()) {
@@ -556,7 +557,7 @@ public final class NetEaseProvider implements LyricsProvider {
                 words.add(new Word(wordStart, wordEnd, trimmed, null, endsWithSpace));
             }
             if (words.isEmpty() && Utils.isEmpty(full) && !content.isEmpty()) {
-                full.append(content);
+                full.append(HtmlEntities.decode(content));
             }
 
             String fullText = full.toString().trim();
@@ -610,7 +611,7 @@ public final class NetEaseProvider implements LyricsProvider {
                     for (int i = 0; i < parts.length(); i++) {
                         JSONObject part = parts.optJSONObject(i);
                         if (part != null) {
-                            String tx = part.optString("tx", "");
+                            String tx = HtmlEntities.decode(part.optString("tx", ""));
                             if (!tx.isEmpty()) {
                                 builder.append(tx);
                             }
@@ -646,7 +647,7 @@ public final class NetEaseProvider implements LyricsProvider {
         if (starts.isEmpty()) {
             return;
         }
-        String content = line.substring(lastEnd).trim();
+        String content = HtmlEntities.decode(line.substring(lastEnd).trim());
         if (content.isEmpty()) {
             return;
         }

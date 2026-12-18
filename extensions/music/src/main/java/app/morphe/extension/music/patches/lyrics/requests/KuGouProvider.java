@@ -37,6 +37,7 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.KRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
@@ -158,7 +159,7 @@ public final class KuGouProvider implements LyricsProvider {
                 } else if (name.equals("language")) {
                     languageTag = value;
                 } else if (LRCParser.CREDIT_META_KEYS.contains(name)) {
-                    String trimmed = value.trim();
+                    String trimmed = HtmlEntities.decode(value.trim());
                     if (!trimmed.isEmpty()) {
                         creditLines.add(key + ":" + trimmed);
                     }
@@ -241,7 +242,7 @@ public final class KuGouProvider implements LyricsProvider {
                     }
                     int contentIndex = li - skippedEmpty;
                     if (contentIndex >= 0 && contentIndex < romaContent.length()) {
-                        String text = joinKrcRomaEntry(romaContent.optJSONArray(contentIndex));
+                        String text = HtmlEntities.decode(joinKrcRomaEntry(romaContent.optJSONArray(contentIndex)));
                         if (!text.isEmpty()) {
                             romaLines.add(new LyricsLine(line.startTimeMs(), text));
                         }
@@ -259,7 +260,9 @@ public final class KuGouProvider implements LyricsProvider {
                     LyricsLine line = original.get(li);
                     if (li < transContent.length()) {
                         JSONArray entry = transContent.optJSONArray(li);
-                        String text = (entry != null && entry.length() > 0) ? entry.optString(0, "") : "";
+                        String text = (entry != null && entry.length() > 0)
+                                ? HtmlEntities.decode(entry.optString(0, ""))
+                                : "";
                         if (text != null && !text.isEmpty()) {
                             transLines.add(new LyricsLine(line.startTimeMs(), text));
                         }

@@ -508,12 +508,16 @@ public final class NavigationBar {
      * Tapping a navigation tab while the search is on screen closes the search,
      * but does not select the tab again if it is already selected.
      */
-    public static void navigationBarTouched(MotionEvent event) {
+    public static void navigationBarTouched(View navigationBar, MotionEvent event) {
         try {
+            if (touchedNavigationBarRef.get() != navigationBar) {
+                touchedNavigationBarRef = new WeakReference<>(navigationBar);
+            }
+
             switch (event.getActionMasked()) {
-                case MotionEvent.ACTION_DOWN -> touchedNavigationButton = getNavigationButtonAt(event);
+                case MotionEvent.ACTION_DOWN -> touchedNavigationButton = getNavigationButtonAt(navigationBar, event);
                 case MotionEvent.ACTION_UP -> {
-                    NavigationButton button = getNavigationButtonAt(event);
+                    NavigationButton button = getNavigationButtonAt(navigationBar, event);
                     if (button != null && button == touchedNavigationButton) {
                         tappedNavigationButton = button;
                         tappedNavigationButtonTime = SystemClock.uptimeMillis();
@@ -531,23 +535,71 @@ public final class NavigationBar {
     }
 
     @Nullable
-    private static NavigationButton getNavigationButtonAt(MotionEvent event) {
-        final float x = event.getRawX();
-        final float y = event.getRawY();
-        int[] location = new int[2];
-
+    private static NavigationButton getNavigationButtonAt(View navigationBar, MotionEvent event) {
         for (Map.Entry<View, NavigationButton> entry : viewToButtonMap.entrySet()) {
-            View view = entry.getKey();
-            if (!view.isShown()) {
-                continue;
-            }
-            view.getLocationOnScreen(location);
-            if (x >= location[0] && x < location[0] + view.getWidth()
-                    && y >= location[1] && y < location[1] + view.getHeight()) {
+            if (isTouchInView(navigationBar, event, entry.getKey())) {
                 return entry.getValue();
             }
         }
         return null;
+    }
+
+    /**
+     * Navigation bar that got the last touch.
+     * Accessed only on the main thread.
+     */
+    private static WeakReference<View> touchedNavigationBarRef = new WeakReference<>(null);
+
+    /**
+     * Accessed only on the main thread.
+     */
+    private static final int[] touchedNavigationBarLocation = new int[2];
+
+    /**
+     * Injection point.
+     * <p>
+     * Replaces {@link MotionEvent#getRawX()} of a touch on the navigation bar.
+     * The navigation bar finds the button under a touch by subtracting {@link View#getLocationOnScreen(int[])}
+     * from the raw coordinates of the touch. In a scaled window, such as the floating window of some devices,
+     * the raw coordinates are not in the space of {@link View#getLocationOnScreen(int[])}, so a touch misses
+     * the buttons and they do not respond. The touch is relative to the navigation bar, so its coordinates
+     * plus the location on screen of the navigation bar are always in that space.
+     */
+    public static float getTouchRawX(MotionEvent event) {
+        View navigationBar = touchedNavigationBarRef.get();
+        if (navigationBar == null) return event.getRawX();
+        navigationBar.getLocationOnScreen(touchedNavigationBarLocation);
+        return event.getX() + touchedNavigationBarLocation[0];
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Replaces {@link MotionEvent#getRawY()} of a touch on the navigation bar.
+     *
+     * @see #getTouchRawX(MotionEvent)
+     */
+    public static float getTouchRawY(MotionEvent event) {
+        View navigationBar = touchedNavigationBarRef.get();
+        if (navigationBar == null) return event.getRawY();
+        navigationBar.getLocationOnScreen(touchedNavigationBarLocation);
+        return event.getY() + touchedNavigationBarLocation[1];
+    }
+
+    /**
+     * @param navigationBar The navigation bar, which the coordinates of the touch are relative to.
+     * @return If a touch on the navigation bar is inside a shown view.
+     * @see #getTouchRawX(MotionEvent)
+     */
+    public static boolean isTouchInView(View navigationBar, MotionEvent event, View view) {
+        if (!view.isShown()) return false;
+        int[] location = new int[2];
+        navigationBar.getLocationOnScreen(location);
+        final float x = event.getX() + location[0];
+        final float y = event.getY() + location[1];
+        view.getLocationOnScreen(location);
+        return x >= location[0] && x < location[0] + view.getWidth()
+                && y >= location[1] && y < location[1] + view.getHeight();
     }
 
     /**

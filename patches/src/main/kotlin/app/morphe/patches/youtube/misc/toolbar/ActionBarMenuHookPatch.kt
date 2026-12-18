@@ -22,10 +22,16 @@ internal val actionBarMenuHookPatch = patch(
     execute {
         // The third parameter tints the icons with the fifth, and is null if the icons keep their own color.
         // The action bar creates its menu again whenever the color changes, such as while a playlist page scrolls.
-        ActionBarCreateMenuFingerprint.method.addInstruction(
-            0,
-            "invoke-static { p2, p4 }, $ACTION_BAR_MENU_CLASS->setIconColor(Ljava/lang/Object;I)V"
-        )
+        ActionBarCreateMenuFingerprint.let {
+            it.method.addInstruction(
+                0,
+                "invoke-static { p2, p4 }, $ACTION_BAR_MENU_CLASS->setIconColor(Ljava/lang/Object;I)V"
+            )
+            it.method.addInstructionsAtControlFlowLabel(
+                it.instructionMatches.last().index,
+                "invoke-static { p0 }, $ACTION_BAR_MENU_CLASS->setMenu(Landroid/view/Menu;)V"
+            )
+        }
     }
 }
 

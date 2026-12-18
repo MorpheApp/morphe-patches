@@ -209,11 +209,13 @@ public final class QuickButtonsPatch {
 
     private static final class FeedMenuRequest {
         final String[] menuLabelNames;
+        final boolean hideMenu;
         @Nullable
         private FeedMenuCallback callback;
 
         FeedMenuRequest(String[] menuLabelNames, @Nullable FeedMenuCallback callback) {
             this.menuLabelNames = menuLabelNames;
+            this.hideMenu = callback != null;
             this.callback = callback;
         }
 
@@ -618,7 +620,7 @@ public final class QuickButtonsPatch {
 
     /**
      * Opens the post menu and runs the item with one of the labels instead of showing the menu.
-     * The menu is shown if it has no such item.
+     * Never shows the menu, even if it has no such item.
      *
      * @param callback Always called once, also if the menu fails to open.
      */
@@ -638,7 +640,7 @@ public final class QuickButtonsPatch {
     /**
      * Injection point. Called before the post menu of the feeds is shown.
      *
-     * @return If the chosen action was run, and the menu is not to be shown.
+     * @return If the menu is not to be shown.
      */
     public static boolean runFeedMenuAction(FeedPostMenu menu) {
         FeedMenuRequest request = pendingFeedMenuAction.take();
@@ -681,7 +683,7 @@ public final class QuickButtonsPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "runFeedMenuAction callback failure", ex);
         }
-        return done;
+        return done || request.hideMenu;
     }
 
     private static boolean containsIgnoreCase(List<String> labels, @Nullable String text) {

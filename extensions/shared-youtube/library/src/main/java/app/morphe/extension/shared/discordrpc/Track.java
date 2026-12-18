@@ -22,6 +22,9 @@ public final class Track {
      * Album of the song, or empty.
      */
     final String album;
+    /**
+     * Video id of the track, or empty if it has none, such as a local file.
+     */
     final String videoId;
     final long durationMs;
 

@@ -576,6 +576,10 @@ message TextStyle {
 
 message LockupImage {
     DecoratedAvatarViewModel decoratedAvatarViewModel = 1105;
+    AvatarStackViewModel avatarStackViewModel = 513888437; // Avatars of the channels of a collaboration.
+}
+
+message AvatarStackViewModel {
 }
 
 message DecoratedAvatarViewModel {
