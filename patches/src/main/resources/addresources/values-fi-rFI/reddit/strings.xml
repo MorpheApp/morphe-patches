@@ -608,6 +608,29 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_viewed_posts_remove">Poista</string>
   <string name="morphe_viewed_posts_clear">Tyhjennä kaikki</string>
   <string name="morphe_viewed_posts_clear_confirm">Poistetaanko kaikki julkaisut tästä luettelosta? Ne voivat ilmestyä syötteisiisi uudelleen</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Pyyhkäise julkaisuja</string>
+  <string name="morphe_swipe_posts_summary">Pyyhkäise syötteen julkaisua vasemmalle tai oikealle suorittaaksesi toiminnon. Vaatii asetuksen \"Disable home feed swipe\" päälle tai \"Home feed tabs\" pois. Pyyhkäistyt julkaisut lasketaan katsotuiksi kohdassa \"Hide viewed posts\"</string>
+  <string name="morphe_swipe_posts_right_title">Pyyhkäise oikealle</string>
+  <string name="morphe_swipe_posts_right_summary">Mitä tapahtuu, kun pyyhkäiset julkaisua oikealle</string>
+  <string name="morphe_swipe_posts_left_title">Pyyhkäise vasemmalle</string>
+  <string name="morphe_swipe_posts_left_summary">Mitä tapahtuu, kun pyyhkäiset julkaisun vasemmalle</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ei mitään</string>
+  <string name="morphe_swipe_posts_action_entry_save">Tallenna tai poista tallennus</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Piilota</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Merkitse luetuksi</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Seuraa julkaisua</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Näytä vähemmän tämän kaltaisia julkaisuja</string>
+  <string name="morphe_swipe_posts_action_entry_report">Ilmoita</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Avaa ⋮ -valikko</string>
+  <string name="morphe_swipe_posts_label_save">Tallenna</string>
+  <string name="morphe_swipe_posts_label_hide">Piilota</string>
+  <string name="morphe_swipe_posts_label_viewed">Katsottu</string>
+  <string name="morphe_swipe_posts_label_follow">Seuraa</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Näytä vähemmän</string>
+  <string name="morphe_swipe_posts_label_report">Ilmoita</string>
+  <string name="morphe_swipe_posts_label_menu">Lisää</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Ota käyttöön \"Piilota katsotut julkaisut\" voidaksesi käyttää \"Merkitse katsotuksi\" -toimintoa</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Äänenvoimakkuuspainikkeiden navigointi</string>
   <string name="morphe_volume_key_navigation_summary">Syötteissä äänenvoimakkuuden pienentäminen siirtyy seuraavaan julkaisuun ja kasvattaminen edelliseen. Julkaisun sivulla painikkeet hyppäävät pääkommenttien välillä ja muuttavat äänenvoimakkuutta audion tai videon toiston aikana</string>

@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.7.0-dev.5](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;320 patches total
+> **[v2.7.0-dev.6](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;323 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;75 patches</summary>
 <br>
@@ -126,12 +126,12 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;143 patches</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;145 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;21.50.522 | 🧪&nbsp;21.49.128 | 🧪&nbsp;21.47.485 | 21.35.448 | 21.28.208 | 21.23.492 | 20.26.46 |
+| 🧪&nbsp;21.50.523 | 🧪&nbsp;21.49.128 | 🧪&nbsp;21.47.485 | 21.35.448 | 21.28.208 | 21.23.492 | 20.26.46 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
@@ -145,7 +145,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Autoplay control](#autoplay-control) | Adds a player button and a rule for the next video: playlists and queues go on, a Mix stops after a number of videos, a suggested video never plays. |  |
 | [Bypass image region restrictions](#bypass-image-region-restrictions) | Adds an option to use a different host for user avatar and channel images and can fix missing images that are blocked in some countries. |  |
 | [Bypass link redirects](#bypass-link-redirects) | Adds an option to bypass redirects and open the original link directly. |  |
-| [Captions](#captions) | Adds options to disable captions from being automatically enabled, select a preferred and a secondary caption language, add more auto-translate languages, show captions in stable blocks and in picture-in-picture, and copy the transcript. Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer. |  |
+| [Captions](#captions) | Adds options to disable captions from being automatically enabled, select a preferred and a secondary caption language, add more auto-translate languages, show captions in stable blocks and in picture-in-picture, and copy or search the transcript. Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer. |  |
 | [Casting](#casting) | Adds options to keep the Cast session connected when selecting a different video or closing the player, and to cast without ads. Casting without ads requires YouTube 21.23 or newer. |  |
 | [Change form factor](#change-form-factor) | Adds options to change the UI appearance to a phone, tablet, or automotive device, and to use the automotive layout and auto-hide the navigation bar on a car display. |  |
 | [Change header](#change-header) | Adds an option to change the header logo in the top left corner of the app. | • Custom header logo |
@@ -195,7 +195,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Fullscreen video scale](#fullscreen-video-scale) | Adds options to stretch or zoom videos to fill the screen in fullscreen mode, or to align videos to the top or bottom of the screen. |  |
 | [Ghost mode](#ghost-mode) | Adds a ghost mode to watch videos without affecting YouTube watch history or recommendations. |  |
 | [Glass menus](#glass-menus) | Adds an option to show the menus as frosted glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
-| [Glass player control buttons](#glass-player-control-buttons) | Adds an option to draw the background of the player control buttons, of the video time and of the fullscreen quick actions as frosted glass. |  |
+| [Glass player control buttons](#glass-player-control-buttons) | Adds an option to draw the background of the player control buttons, of the video time, of the fullscreen quick actions and of the SponsorBlock skip buttons as frosted glass. |  |
 | [Glass thumbnail badges](#glass-thumbnail-badges) | Adds an option to draw the badges on the thumbnails of feed videos as frosted glass. |  |
 | [GmsCore support](#gmscore-support) | Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services. |  |
 | [Hide Shorts components](#hide-shorts-components) | Adds options to hide components related to Shorts. | • Hide Shorts app shortcut<br>• Hide Shorts widget |
@@ -214,6 +214,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide timestamp](#hide-timestamp) | Adds an option to hide the timestamp in the bottom left of the video player. |  |
 | [Hide video action buttons](#hide-video-action-buttons) | Adds options to hide video action buttons in fullscreen and portrait modes. |  |
 | [Hold gesture](#hold-gesture) | Adds options to change the playback speed, to keep it and to run actions by dragging after tapping and holding the video player. |  |
+| [Keyboard shortcuts](#keyboard-shortcuts) | Adds options to control the player from a hardware keyboard, using the same keys the website does. |  |
 | [Loop count](#loop-count) | Adds a player settings menu item to choose how many times the app loops a video, before it plays the next video. In a playlist, the loop count is remembered for each video. |  |
 | [Loop video](#loop-video) | Adds an option to loop videos and display loop video button in the video player. |  |
 | [Mark as watched](#mark-as-watched) | Adds an item to the menus of videos in the feeds that adds the video to your watch history without playing it. |  |
@@ -248,6 +249,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Remove background playback restrictions](#remove-background-playback-restrictions) | Removes restrictions on background playback, including playing kids videos in the background. |  |
 | [Remove viewer discretion dialog](#remove-viewer-discretion-dialog) | Adds an option to remove the dialog that appears when opening a video that has been age-restricted by accepting it automatically. This does not bypass the age restriction. |  |
 | [Replay slower button](#replay-slower-button) | Adds options to rewind and play part of the video at a slower speed, with a player button or by swiping left on the video. |  |
+| [Restore home feed](#restore-home-feed) | Adds an option to show an undo button after the Home feed is refreshed, which brings back the feed the refresh replaced. |  |
 | [Restore original titles](#restore-original-titles) | Adds an option to show the original video titles, video descriptions and channel descriptions instead of the auto-translated ones. |  |
 | [Return YouTube Dislike](#return-youtube-dislike) | Adds an option to show the dislike count of videos with Return YouTube Dislike, and the like count and like ratio on the thumbnails of feed videos. |  |
 | [Return YouTube Username](#return-youtube-username) | Adds an option to show channel names instead of handles in comments, below the video title and in Shorts. |  |
@@ -283,7 +285,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;97 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;98 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -384,6 +386,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Spoof signature](#spoof-signature) | Spoofs the signature of the app to fix notification issues. |  |
 | [Start as guest](#start-as-guest) | Skips the forced startup login screen using Reddit's native guest browsing mode. |  |
 | [Subreddit filters](#subreddit-filters) | Adds an option to hide feed posts from subreddits with a name that matches a regular expression. Posts are not hidden inside the subreddit itself. |  |
+| [Swipe posts](#swipe-posts) | Adds an option to swipe posts in the feed left or right to save, hide, mark as viewed or run another action. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Swipe up for comments](#swipe-up-for-comments) | Adds an option to open the comments by swiping up in the media viewer, and to swipe sideways for the next post. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Tablet grid feed](#tablet-grid-feed) | Adds an option to show feeds as a grid with 2 or 3 columns on tablets. |  |
 | [Theme](#theme) | Adds options to change the background, secondary background and accent colors of the light and dark themes, to use the wallpaper colors, and to color the Reddit logo. This patch works with Reddit 2026.37.0 and newer. |  |

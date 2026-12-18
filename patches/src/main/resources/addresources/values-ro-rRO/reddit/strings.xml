@@ -608,6 +608,29 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_viewed_posts_remove">Elimină</string>
   <string name="morphe_viewed_posts_clear">Șterge tot</string>
   <string name="morphe_viewed_posts_clear_confirm">Elimină toate postările din această listă? Acestea pot apărea din nou în feed-urile tale</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Glisare postări</string>
+  <string name="morphe_swipe_posts_summary">Glisează o postare din feed stânga sau dreapta pentru a executa o acțiune. Necesită setarea „Dezactivează glisarea în feed-ul principal” pe on sau „Kliuri feed-ul principal” pe off. Postările pe care le glisezi sunt considerate vizualizate pentru „Ascunde postările vizualizate”</string>
+  <string name="morphe_swipe_posts_right_title">Glisează spre dreapta</string>
+  <string name="morphe_swipe_posts_right_summary">Ce se întâmplă când glisezi o postare spre dreapta</string>
+  <string name="morphe_swipe_posts_left_title">Glisează spre stânga</string>
+  <string name="morphe_swipe_posts_left_summary">Ce se întâmplă când glisezi o postare spre stânga</string>
+  <string name="morphe_swipe_posts_action_entry_none">Nimic</string>
+  <string name="morphe_swipe_posts_action_entry_save">Salvează sau elimină din salvate</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Ascunde</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Marchează ca vizualizată</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Urmărește postarea</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Arată mai puține postări de acest gen</string>
+  <string name="morphe_swipe_posts_action_entry_report">Raportează</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Deschide meniul ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Salvează</string>
+  <string name="morphe_swipe_posts_label_hide">Ascunde</string>
+  <string name="morphe_swipe_posts_label_viewed">Vizualizat</string>
+  <string name="morphe_swipe_posts_label_follow">Urmărește</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Arată mai puține</string>
+  <string name="morphe_swipe_posts_label_report">Raportează</string>
+  <string name="morphe_swipe_posts_label_menu">Mai multe</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Activează opțiunea Ascunde postările vizualizate pentru a utiliza Marcați ca vizualizat</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigare cu tastele de volum</string>
   <string name="morphe_volume_key_navigation_summary">În feed-uri, volumul scăzut trece la următoarea postare, iar volumul crescut la cea anterioară. Pe pagina unei postări, tastele saltă între comentariile de nivel superior și modifică volumul în timp ce se redau fișiere audio sau video</string>

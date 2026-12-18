@@ -151,12 +151,9 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">திரையை பூட்டு</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">பிரேமை சேமிக்கவும்</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">தற்போதைய நேரத்திலான இணைப்பை நகலெடுக்கவும்</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">செயல் 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">செயல் 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">செயல் 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">செயல் 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">செயல் 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">செயல்களின் எண்ணிக்கை</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">லாஞ்சர் செயல்கள்</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">இதர செயல்கள்</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">செயல்கள் இல்லாமல் லாஞ்சர் காட்டப்படாது</string>
   <string name="morphe_hold_gesture_lock_title">வேகத்தைப் பூட்டக் கீழே இழுக்கவும்</string>
   <string name="morphe_hold_gesture_lock_summary">தட்டிப் பிடித்துள்ள பிறகு, விரலை உயர்த்தும் போதும் வேகத்தைத் தக்கவைக்கக் கீழே இழுக்கவும். பூட்டை நீக்க பேட்ஜைத் தட்டவும் அல்லது மீண்டும் தட்டிப் பிடிக்கவும்</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">பூட்டு பேட்ஜை எப்போதும் காட்டவும்</string>
@@ -181,6 +178,44 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">தட்டிப் பிடிப்பதன் பிறகு, மெதுவாக இயக்க இடதுபுறமாகவும், வேகமாக இயக்க வலதுபுறமாகவும் இழுக்கவும். விரல் மீண்டும் வரும் வரை, வெளிப்பக்கத்திற்கு இழுக்க இழுக்க வேகம் மாறிக்கொண்டே இருக்கும்</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">வீடியோ மாறும்போது பூட்டை நீக்கவும்</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">மற்றொரு வீடியோ தொடங்கும் போது பூட்டப்பட்ட வேகம் முடிவடையும்</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">கீபோர்டு குறுக்குவழிகள்</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">ஹார்டுவேர் கீபோர்டு மூலம் பிளேயரை கட்டுப்படுத்துங்கள்</string>
+  <string name="morphe_keyboard_shortcuts_title">கீபோர்டு குறுக்குவழிகள்</string>
+  <string name="morphe_keyboard_shortcuts_summary">இணையதளத்தில் உள்ள குறுக்குவழிகளை ஆப்பில் சேர்க்கிறது. நீங்கள் தட்டச்சு செய்யும் போது விசைகள் புறக்கணிக்கப்படும்</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K இயக்குகிறது மற்றும் நிறுத்துகிறது</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">வேகத்தை அதிகரிக்க ஸ்பேஸை அழுத்திப் பிடிக்கவும்</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">மீண்டும் மீண்டும் இயக்குவதற்கும் நிறுத்துவதற்குப் பதிலாக, ஸ்பேஸை அழுத்திப் பிடிப்பதன் மூலம் நீங்கள் விடுவிக்கும் வரை இரட்டை வேகத்தில் இயங்கும். ஸ்பேஸை அழுத்துவது இன்னும் இயக்குவதற்கும் நிறுத்துவதற்கும் பயன்படும்</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J மற்றும் L பின்னோக்கி மற்றும் முன்னோக்கி நகர்த்தும்</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">பின்னோக்கி &amp; முன்னோக்கி நகர்த்தும் நீளம்</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 வினாடிகள்</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 வினாடிகள்</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 வினாடிகள்</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 வினாடிகள்</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 வினாடிகள்</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift உடன் , மற்றும் . வேகத்தை மாற்றும்</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">ஒவ்வொரு அழுத்தமும் இயக்க வேகத்தை கால் பங்கால் மாற்றும்</string>
+  <string name="morphe_keyboard_shortcut_step_title">, மற்றும் . வீடியோவை படிப்படியாக நகர்த்தும்</string>
+  <string name="morphe_keyboard_shortcut_step_summary">நிறுத்தி சுமார் ஒரு பிரேம் நகர்த்துகிறது. தேடுதல் என்பது பிரேமிற்கு பதிலாக நேரத்தின் அடிப்படையில் இருப்பதால், ஒரு படி அடுத்த பிரேமிற்கு பதிலாக அருகில் உள்ள பிரேமில் அமையும்</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home மற்றும் End முனைகளுக்குத் தாவுகின்றன</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">0 முதல் 9 வரை வீடியோவின் வழியே தாவுகின்றன</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">வீடியோவின் அந்தப் பத்தாவது பகுதிக்குத் தாவுகிறது, எனவே 5 என்பது பாதி வழியாகும்</string>
+  <string name="morphe_keyboard_shortcut_volume_title">மேலே மற்றும் கீழே உள்ள அம்புக்குறிகள் ஒலியளவை மாற்றுகின்றன</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">வீடியோ திறந்திருக்கும் போது மட்டுமே. மற்ற இடங்களில் அம்புக்குறிகள் திரையில் உள்ள விஷயங்களுக்கு இடையில் நகரும், இது அவற்றை அதிலிருந்து விலக்கிவிடும்</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M ஒலியை மியூட் செய்கிறது</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">மீடியா ஒலியைக் குறைக்கிறது, ஏனெனில் ஆப் பிளேயரை மியூட் செய்யத் தனியாக எந்த வழியையும் வழங்கவில்லை</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F முழுத் திரையை மாற்றுகிறது</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">பிளேயரைச் சுருக்குகிறது</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">பிளேயரை மூலையில் ஒதுக்கி வைக்கிறது, பின்னர் மீண்டும் கொண்டு வருகிறது. முழுத் திரையில் இருக்கும்போது இது எதுவும் செய்யாது, அதற்குப் பதிலாக முழுத் திரையிலிருந்து வெளியேறும்</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">N மற்றும் P உடன் Shift அழுத்தினால் வீடியோ மாறும்</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">பிளேயரில் உள்ள அடுத்த மற்றும் முந்தைய பொத்தான்களை அழுத்துகிறது, எனவே பிளேயரில் அந்த வசதிகள் இல்லாத இடங்களில் எதுவும் நடக்காது</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control மற்றும் F தேடலைத் திறக்கும்</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control மற்றும் R ஃபீடை மீண்டும் ஏற்றும்</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">கீழே இழுப்பதன் மூலம் ஃபீடை மீண்டும் ஏற்றுவது போலவே இது செயல்படும். இழுக்கக்கூடிய ஃபீட் இருக்கும் இடங்களில் மட்டுமே இது வேலை செய்யும்</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">கட்டுப்பாடு குறுக்குவழிப் பட்டியலைத் திறக்கிறது</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">கட்டுப்பாடு அழுத்தப்படும்போது ஆப் அதன் சொந்த குறுக்குவழிப் பட்டியலைத் திறக்கும். அதை நிறுத்த இதை அணைக்கவும். கட்டுப்பாடு இன்னும் ஒரு குறுக்குவழியின் பகுதியாகச் செயல்படும்</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">பிளேயர் கட்டுப்பாடுகளை மறைத்து வைத்திருங்கள்</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">குறுக்குவழி இடைநிறுத்தும்போது அல்லது தேடும்போது பிளேயர் கட்டுப்பாடுகள் தோன்றுவதை இது நிறுத்துகிறது, ஏனெனில் நீங்கள் பொத்தான்களுக்குப் பதிலாக விசைப்பலகையை அணுகினீர்கள்</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">லூப் எண்ணிக்கை</string>
   <string name="morphe_loop_count_screen_summary">அடுத்த வீடியோவிற்கு முன்னே ஒரு வீடியோ எத்தனை முறை லூப் ஆக வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
@@ -315,7 +350,6 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_failed">பதிவை மொழிபெயர்க்க முடியவில்லை</string>
   <string name="morphe_post_translate_flyout">மொழிபெயர்க்கவும்</string>
   <string name="morphe_post_translate_flyout_original">அசல் பதிவைக் காட்டு</string>
-  <string name="morphe_post_translate_language_title">பதிவு மொழிபெயர்ப்பு மொழி</string>
   <string name="morphe_post_translate_same_language">பதிவு ஏற்கனவே மொழிபெயர்ப்பு மொழியிலேயே உள்ளது</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <!-- interaction.savetowatchlater.saveToWatchLaterButtonPatch -->
@@ -425,6 +459,10 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_you_button_account_switcher_title">கணக்கு மாற்றும் குறுக்குவழி</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">கணக்கு மாற்றியைத் திறக்க \'நீங்கள்\' பொத்தானை நீண்ட நேரம் அழுத்தவும்</string>
+  <string name="morphe_hide_account_picture_title">கணக்கு படத்தை மறைக்கவும்</string>
+  <string name="morphe_hide_account_picture_summary">\'நீங்கள்\' தாவலில் உள்ள உங்கள் சுயவிவரப் படத்தை பொதுவான கணக்கு ஐகானால் மாற்றுகிறது</string>
+  <string name="morphe_hide_account_picture_as_library_title">தாவலை நூலகமாக காட்டவும்</string>
+  <string name="morphe_hide_account_picture_as_library_summary">\'நீங்கள்\' தாவலில் உள்ள உங்கள் சுயவிவரப் படத்தை வீடியோ நூலக ஐகானால் மாற்றுகிறது, மேலும் தாவலை நூலகம் என்று அழைக்கிறது</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_player_buttons_layout_title">பொத்தானங்களின் நிலைகள்</string>
   <string name="morphe_player_buttons_layout_summary">பொத்தான்களை பிளேயரின் மேல் அல்லது கீழ் பகுதிக்கு நகர்த்த அவற்றை இழுக்கவும்</string>
@@ -437,7 +475,7 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_player_top_buttons_background_summary">பிளேயரின் மேற்பகுதியிலுள்ள பொத்தான்களுக்குப் பின்னாலும் கட்டுப்பாட்டுப் பொத்தான்களின் பின்னணியைக் காட்டுகிறது, இதனால் பிரகாசமான வீடியோக்களின் மீதும் அவை தெளிவாகத் தெரியும்</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">கண்ணாடி பிளேயர் கட்டுப்பாடுகளின் பின்னணி</string>
-  <string name="morphe_glass_player_control_buttons_summary">பிளேயர் கட்டுப்பாட்டு பொத்தான்கள், வீடியோ நேரம் மற்றும் முழுத்திரை விரைவான செயல்பாடுகளின் பின்னணியை உறைந்த கண்ணாடி போல வரையும். இதற்கு ஆண்ட்ராய்டு 12 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை</string>
+  <string name="morphe_glass_player_control_buttons_summary">பிளேயர் கட்டுப்பாட்டு பொத்தான்கள், வீடியோ நேரம், முழுத்திரை விரைவுச் செயல்கள் மற்றும் SponsorBlock 건너뛰기 பொத்தான்களின் பின்னணியை உறைந்த கண்ணாடி போல வரையும். இதற்கு ஆண்ட்ராய்டு 12 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை</string>
   <string name="morphe_glass_player_control_buttons_tint_title">கண்ணாடி பிளேயர் கட்டுப்பாடுகளின் நிறம்</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">நிறம் இல்லை</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">நீலம்</string>
@@ -449,7 +487,6 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">தனிப்பயனாக்கப்பட்டன</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">ஆம்பியன்ட் (வீடியோவின் நிறங்கள்)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">கிளாஸ் பிளேயர் கட்டுப்பாட்டு பொத்தான்களின் நிறம்</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_summary">பிளேயர் கட்டுப்பாட்டு கிளாஸின் தனிப்பயனாக்கப்பட்ட நிறம்</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">கண்ணாடி பிளேயர் கட்டுப்பாடுகளின் நிறச்செறிவு</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">பிளேயர் கட்டுப்பாடுகளின் கண்ணாடி நிறம் எவ்வளவு அடர்த்தியாக இருக்க வேண்டும் என்பது</string>
   <!-- layout.captions.autoCaptionsPatch -->
@@ -642,6 +679,30 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_copy_transcript_chapters_title">அத்தியாயங்களைச் சேர்க்கவும்</string>
   <string name="morphe_copy_transcript_chapters_summary">நகலெடுக்கப்பட்ட டிரான்ஸ்கிரிப்ட்டில், அதன் வரிகளுக்கு முன்னால் ஒவ்வொரு அத்தியாயத்தின் தலைப்பு இருக்கும்</string>
   <string name="morphe_copy_transcript_chapter_number">அத்தியாயம் %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">டிரான்ஸ்கிரிப்ட் தேடல்</string>
+  <string name="morphe_transcript_search_title">டிரான்ஸ்கிரிப்ட் தேடலை இயக்கு</string>
+  <string name="morphe_transcript_search_ai_hint">வீடியோ டிரான்ஸ்கிரிப்ட்டில் பேசப்பட்ட வார்த்தைகள் அல்லது சொற்றொடர்களைக் கண்டறிந்து அவற்றின் நேர முத்திரைகளுக்குச் செல்லுங்கள்</string>
+  <string name="morphe_transcript_search_summary">பேசப்பட்ட வார்த்தைகளைக் கண்டறிய, சீக் பாரில் பொருந்தக்கூடியவற்றை முன்னிலைப்படுத்த மற்றும் அவற்றுக்கிடையே தாவ டிரான்ஸ்கிரிப்ட் பேனலில் ஒரு தேடல் பொத்தானைச் சேர்க்கிறது</string>
+  <string name="morphe_transcript_search_flyout_title">பிளேயர் மெனுவில் காட்டு</string>
+  <string name="morphe_transcript_search_flyout_summary">வீடியோ பிளேயர் மெனுவில் டிரான்ஸ்கிரிப்ட்டைத் தேடு என்ற உருப்படியைச் சேர்க்கிறது</string>
+  <string name="morphe_transcript_search_menu_title">டிரான்ஸ்கிரிப்ட்டைத் தேடு</string>
+  <string name="morphe_transcript_search_hint">பேசப்பட்ட வார்த்தைகளைத் தேடு</string>
+  <string name="morphe_transcript_search_line_one">1 வரி</string>
+  <string name="morphe_transcript_search_line_many">%s வரிகள்</string>
+  <string name="morphe_transcript_search_no_transcript">இந்த வீடியோவிற்கு டிரான்ஸ்கிரிப்ட் இல்லை</string>
+  <string name="morphe_transcript_search_no_matches">பொருத்தங்கள் எதுவும் கிடைக்கவில்லை</string>
+  <string name="morphe_transcript_search_error">டிரான்ஸ்கிரிப்டை ஏற்ற முடியவில்லை</string>
+  <string name="morphe_transcript_search_match_one">1 பொருத்தம்</string>
+  <string name="morphe_transcript_search_match_many">%s பொருத்தங்கள்</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">பொருத்தப் பட்டியலைக் காட்டு</string>
+  <string name="morphe_transcript_search_previous">முந்தைய பொருத்தம்</string>
+  <string name="morphe_transcript_search_next">அடுத்த பொருத்தம்</string>
+  <string name="morphe_transcript_search_close">டிரான்ஸ்கிரிப்ட் தேடலை மூடு</string>
+  <string name="morphe_transcript_search_precision_word">சொல் நேரம்</string>
+  <string name="morphe_transcript_search_precision_line">வரி தொடக்கம்</string>
+  <string name="morphe_transcript_search_truncated">முதல் %s நிமிடங்களிலிருந்து பொருத்தங்கள் காட்டப்படுகின்றன (டிரான்ஸ்கிரிப்ட் அளவு வரம்பை எட்டியது)</string>
   <string name="morphe_copy_transcript_language_title">மொழி</string>
   <string name="morphe_copy_transcript_auto_generated">%s (தானாக உருவாக்கப்பட்டது)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -719,6 +780,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_ai_hint">கிளிக்பைட் வீடியோ தலைப்புகளை துல்லியமான க்ரவுட்சோர்ஸ் தலைப்புகளால் மாற்றவும்</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">தலைப்புகளை எங்கு மாற்ற வேண்டும்</string>
   <string name="morphe_dearrow_titles_icon_summary">கூட்டsourced தலைப்பு அல்லது தம்ப்னைல், அல்லது ஸ்டில் கேப்சர் தம்ப்னைல் கொண்ட வீடியோக்களின் தலைப்புகளில் DeArrow ஐகானைக் காட்டுகிறது. அசல் தலைப்பு மற்றும் தம்ப்னைலைக் காண ஐகானைத் தட்டவும்</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -826,17 +888,20 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- layout.hide.endscreencards.hideEndScreenCardsPatch -->
   <!-- layout.hide.endscreensuggestedvideo.hideEndScreenSuggestedVideoPatch -->
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
+  <string name="morphe_hide_account_menu_items_title">நீங்கள் மெனு உருப்படிகளை மறைக்கவும்</string>
   <string name="morphe_hide_account_menu_badges_title">பேட்ஜ்களை மறைக்கவும்</string>
   <string name="morphe_hide_account_menu_downloads_title">பதிவிறக்கங்களை மறைக்கவும்</string>
+  <string name="morphe_filter_names_discovered_hint">உருப்படிகள் ஆப்பில் காட்டப்பட்டவுடன் இங்கே பட்டியலிடப்படும்</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">மறைக்க வேண்டிய நூலகம் / நீங்கள் கீழ் மெனு உருப்படிகள்</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\'பிடித்த வீடியோக்களை\' மறைக்கவும்</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">\'தனியுரிமைக் கொள்கை\' \'சேவை விதிமுறைகள்\' அடிக்குறிப்பை மறைக்கவும்</string>
   <string name="morphe_hide_account_menu_watch_later_title">\'பின்னாள்களில் பார்க்க\' என்பதை மறைக்கவும்</string>
   <string name="morphe_hide_auto_generated_chapters_title">தானாக உருவாக்கப்பட்ட அத்தியாயங்களை மறைக்கவும்</string>
   <string name="morphe_hide_channel_bar_ai_hint">வீடியோ பிளேயருக்குக் கீழே உள்ள கிரியேட்டர் அவதார், பெயர் மற்றும் சப்ஸ்கிரைப் வரிசையை நீக்கவும்</string>
   <string name="morphe_hide_chapters_button_title">அத்தியாயங்கள் பொத்தானை மறைக்கவும்</string>
-  <string name="morphe_hide_community_posts_screen_summary">சமூகப் பதிவுகளை எங்கே மறைக்க வேண்டும் என்பதைத் தேர்வு செய்யவும்</string>
   <string name="morphe_hide_emergency_box_ai_hint">தேடல் அல்லது வீடியோக்களுக்கு மேலே உள்ள நெருக்கடி உதவி எண் மற்றும் அவசர வள பேனர்களை நீக்கவும்</string>
   <string name="morphe_hide_expandable_card_ai_hint">பிளேயருக்குக் கீழே உள்ள தலைப்பு, தயாரிப்பு மற்றும் தகவல் கார்டுகளை நீக்கவும் அல்லது சுருக்கவும்</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">மறைக்க வேண்டிய ஃபிளைஅவுட் மெனு உருப்படிகள்</string>
   <string name="morphe_hide_in_this_video_button_title">\'இந்த வீடியோவில்\' பொத்தானை மறைக்கவும்</string>
   <string name="morphe_hide_info_panels_ai_hint">வீடியோக்களின் கீழ் காட்டப்படும் உண்மை சரிபார்ப்பு, விக்கிப்பீடியா மற்றும் சூழல் பெட்டிகளை நீக்கவும்</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
@@ -878,6 +943,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
           This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
   <string name="morphe_hide_visit_community_button_title">\'சமூகத்தைப் பார்க்கவும்\' பொத்தானை மறைக்கவும்</string>
   <!-- https://logos.fandom.com/wiki/YouTube/Yoodles -->
+  <string name="morphe_hide_channel_tab_filter_strings_summary">மறைக்க வேண்டிய சேனல் டேப்கள்</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- 'Store' should be translated using the same localized wording YouTube displays for the button. -->
@@ -885,6 +951,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_disable_comment_replies_collapse_summary">ஒரு கமெண்ட்டைத் தட்டும்போது அதன் பதில்கள் சுருக்கப்படாது அல்லது அவை தனிப் பக்கத்தில் திறக்கப்படாது, மேலும் ஒரு பதிலைத் தட்டும்போது அது சுருக்கப்படாது</string>
   <string name="morphe_hide_comments_carousel_summary">"• ஒரு முக்கிய வார்த்தையை அல்லது முழுப் பெயரை உள்ளிடவும் (உதாரணமாக, Ask, Community, Hype, Listen)
 • அனைத்து உருப்படிகளையும் மறைப்பது முழு கருத்துப் பிரிவையும் மறைக்கும்"</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">மறைக்க வேண்டிய கருத்துக்களின் கேருசல் உருப்படிகள்</string>
   <string name="morphe_hide_comments_none_yet_title">\'இன்னும் கருத்துகள் இல்லை\' முன்னோட்டத்தை மறைக்கவும்</string>
   <string name="morphe_hide_comments_preview_comment_summary">கருத்துக்கள் பகுதியைத் திறப்பதற்கு முன், வீடியோவிற்கு கீழே உள்ள கருத்து முன்னோட்டத்தை மறைக்கிறது</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">முன்னோட்ட கருத்து அட்டைகளை மறைக்கவும்</string>
@@ -1051,14 +1118,13 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_live_chat_translate_bold_title">தடிமனான மொழிபெயர்க்கப்பட்ட உரை</string>
   <string name="morphe_live_chat_translate_bold_summary">மொழிபெயர்க்கப்பட்ட உரையை தடிமனாகக் காட்டுகிறது</string>
   <string name="morphe_live_chat_translate_color_title">மொழிபெயர்க்கப்பட்ட உரை நிறம்</string>
-  <string name="morphe_live_chat_translate_color_summary">மொழிபெயர்க்கப்பட்ட உரையின் ஹெக்ஸ் நிறத்தை அமைக்கவும்</string>
   <string name="morphe_live_chat_translate_copied">செய்தி கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</string>
   <string name="morphe_live_chat_translate_copy_button_title">செய்தியை நகலெடுக்கும் பொத்தானைக் காட்டு</string>
   <string name="morphe_live_chat_translate_copy_button_summary">ஒவ்வொரு அரட்டை செய்திக்கும் ஒரு சிறிய நகலெடுக்கும் பொத்தானைச் சேர்க்கிறது</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API விசை</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">உங்கள் DeepL API விசை. விசைக்கான மாத வரம்பு எட்டப்பட்ட போது போன்ற காரணங்களால் DeepL தோல்வியடைந்தால், Google Translate பயன்படுத்தப்படும்</string>
   <string name="morphe_live_chat_translate_exclude_title">விலக்கப்பட்ட மொழிகள்</string>
-  <string name="morphe_live_chat_translate_exclude_summary">id,en போன்ற கமா மூலம் பிரிக்கப்பட்ட மொழி குறியீடுகள். இந்த மொழிகளில் உள்ள செய்திகள் மொழிபெயர்க்கப்படாது</string>
+  <string name="morphe_live_chat_translate_exclude_summary">இந்த மொழிகளில் உள்ள செய்திகள் மொழிபெயர்க்கப்படவில்லை</string>
   <string name="morphe_live_chat_translate_max_length_title">அதிகபட்ச செய்தி நீளம்</string>
   <string name="morphe_live_chat_translate_max_length_summary">நீளமான செய்திகள் மொழிபெயர்க்கப்படாமல் காட்டப்படும்</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1066,8 +1132,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_live_chat_translate_style_title">மொழிபெயர்ப்பு நடை</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">அசல் (மொழிபெயர்க்கப்பட்டது)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(மொழிபெயர்க்கப்பட்டது) அசல்</string>
-  <string name="morphe_live_chat_translate_use_color_title">தனிப்பயனாக்கப்பட்ட மொழிபெயர்க்கப்பட்ட உரை நிறம்</string>
-  <string name="morphe_live_chat_translate_use_color_summary">மொழிபெயர்க்கப்பட்ட உரைக்கு தனிப்பயனாக்கப்பட்ட நிறத்தைப் பயன்படுத்துகிறது</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">செய்தியைப் போலவே</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <!-- layout.miniplayer.miniplayerPatch -->
   <string name="morphe_miniplayer_disable_auto_move_on_scroll_title">ஸ்க்ரோல் செய்யும்போது மினிபிளேயர் நகர்வதை முடக்கு</string>
@@ -1086,6 +1151,10 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_miniplayer_swipe_up_expand_summary">மினி பிளேயரை மேலே ஸ்வைப் செய்வது, அதைத் திரையின் மேலே நகர்த்துவதற்குப் பதிலாக, பிளேயரை விரிவுபடுத்துகிறது</string>
   <string name="morphe_miniplayer_type_ai_hint">நீங்கள் ஒரு வீடியோவை விட்டு வெளியேறும்போது அல்லது ஸ்க்ரோல் செய்யும்போது தோன்றும் சிறிய மிதக்கும் வீடியோ பிளேயர்</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
+  <string name="morphe_custom_music_package_name_title">இசை செயலி</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe இசை</string>
+  <string name="morphe_custom_music_package_name_search">செயலிகளைத் தேடுங்கள்</string>
+  <string name="morphe_custom_music_package_name_no_matches">பொருத்தமான செயலிகள் எதுவுமில்லை</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_ai_hint">வீடியோவில் பறந்து செல்லும் டானமகு அல்லது புல்லட்-ஸ்டைல் ஸ்க்ரோலிங் சாட் செய்திகளைக் காண்பிக்கவும்</string>
   <string name="morphe_niconico_comments_display_area_title">காட்சிப் பகுதி</string>
@@ -1160,6 +1229,13 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">பிளேலிஸ்ட் ஆட்டோபிளேவை தலைகீழாக மாற்றவும்</string>
   <string name="morphe_reverse_playlist_autoplay_summary">பிளேலிஸ்ட்கள் கடைசி வீடியோவில் இருந்து முதல் வீடியோ வரை தானாக இயங்கும். மிக்ஸ்கள் தலைகீழாக மாற்றப்படாது</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">முகப்பு ஃபீடை மீட்டமைக்கவும்</string>
+  <string name="morphe_restore_home_feed_summary">முகப்பு புதுப்பிக்கப்பட்ட பிறகு, கருவிப்பட்டையில் உள்ள \'செயல்தவிர்\' பொத்தான், அது மாற்றிய ஃபீடை, ஸ்க்ரோல் செய்யப்பட்ட இடத்திலிருந்தே மீண்டும் கொண்டு வரும்</string>
+  <string name="morphe_restore_home_feed_redo_title">மீண்டும் செய் பொத்தானைக் காட்டு</string>
+  <string name="morphe_restore_home_feed_redo_summary">செயல்தவிர் செய்த பிறகும் பொத்தானைத் தக்கவைக்கும், இதனால் நீங்கள் வந்த ஃபீடை மீண்டும் கொண்டு வர முடியும். பொத்தான் செயல்தவிர் செய்ய மட்டுமே பயன்பட வேண்டும் எனில் இதை ஆஃப் செய்யவும்</string>
+  <string name="morphe_restore_home_feed_undo_description">முகப்பு ஃபீட் புதுப்பித்தலைச் செயல்தவிர் செய்</string>
+  <string name="morphe_restore_home_feed_redo_description">முகப்பு ஃபீட் புதுப்பிப்பை மீண்டும் செய்யவும்</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">ஃபீட் தம்ப்நைல் லைக் பொசிஷன்</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">வியூ கவுண்டிற்கு அருகில்</string>
@@ -1290,7 +1366,6 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_ghost_play_auto_shorts_title">Shorts-களை தானாக ghost செய்யவும்</string>
   <string name="morphe_ghost_play_auto_shorts_summary">Shorts-களை தானாக Ghost பயன்முறையில் பார்க்கும், இதனால் அவை உங்கள் முகப்பு feed-ஐ பாதிக்காது</string>
   <string name="morphe_ghost_play_cat_advanced_title">மேம்பட்ட தனியுரிமை</string>
-  <string name="morphe_ghost_play_cat_buttons_title">பொத்தான்கள்</string>
   <string name="morphe_ghost_play_cat_history_title">உள்ளூர் வரலாறு</string>
   <string name="morphe_ghost_play_cat_rules_title">ஆட்டோ-கோஸ்ட் விதிகள்</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" auto-ghost சேனல்களில் சேர்க்கப்பட்டது</string>
@@ -1409,10 +1484,29 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_player_background_category_title">பின்னணி இயக்கம்</string>
   <string name="morphe_player_end_screen_category_title">முடிவுத் திரை</string>
   <string name="morphe_player_components_category_title">பிளேயர் கூறுகள்</string>
+  <string name="morphe_player_panels_category_title">பேனல்கள் மற்றும் பெட்டிகள்</string>
+  <string name="morphe_hold_gesture_lock_category_title">பூட்டு</string>
+  <string name="morphe_hold_gesture_launcher_category_title">லாஞ்சர்</string>
+  <string name="morphe_miniplayer_dragging_category_title">இழுத்தல்</string>
+  <string name="morphe_general_popups_category_title">பாப்-அப்கள்</string>
+  <string name="morphe_hide_description_featured_category_title">சிறப்பம்சங்கள்</string>
+  <string name="morphe_hide_description_learning_category_title">கற்றல்</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">தலைப்புகள் மற்றும் அடிக்குறிப்புகள்</string>
+  <string name="morphe_explore_menu_sections_category_title">பிரிவுகள்</string>
+  <string name="morphe_explore_menu_apps_category_title">YouTube-லிருந்து மேலும்</string>
+  <string name="morphe_comments_section_category_title">கருத்துப்பிரிவு</string>
+  <string name="morphe_shorts_autoplay_category_title">தானியங்கி இயக்கம்</string>
+  <string name="morphe_shorts_menu_category_title">Shorts மெனு</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">பரிந்துரைக்கப்பட்ட कार्रவைகள்</string>
+  <string name="morphe_shorts_player_video_details_category_title">வீடியோ விவரங்கள்</string>
+  <string name="morphe_feed_shelves_category_title">அலமாரிகள் மற்றும் பிரிவுகள்</string>
+  <string name="morphe_feed_channels_category_title">சேனல்கள்</string>
+  <string name="morphe_feed_banners_category_title">பேனர்கள் மற்றும் தூண்டுதல்கள்</string>
   <string name="morphe_feed_thumbnails_category_title">தம்பினைல்கள்</string>
   <string name="morphe_feed_video_menu_category_title">வீடியோ மெனு</string>
   <string name="morphe_feed_posts_category_title">பதிவுகள்</string>
   <string name="morphe_feed_playlists_category_title">பிளேலிஸ்ட்கள்</string>
+  <string name="morphe_translation_screen_summary">நேரடி அரட்டை, கருத்துகள் மற்றும் பதிவுகளை மொழிபெயர்க்கப் பயன்படுத்தப்படும் மொழி மற்றும் சேவை</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_ai_hint">YouTube 1440p அல்லது 4K பிளேபேக் விருப்பங்களை வழங்குவதற்காகப் பெரிய திரைத் தீர்மானத்தை போலக் காட்டவும்</string>
@@ -1456,7 +1550,10 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_playback_speed_button_cycle_title">வேகங்களை மாற்ற பிளேபேக் வேக பொத்தானை தட்டுங்கள்</string>
   <string name="morphe_playback_speed_button_cycle_summary">தட்டுவது பட்டியலில் உள்ள அடுத்த வேகத்திற்குச் செல்லும். அழுத்திப் பிடிப்பது வேக மெனுவைத் திறக்கும்</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">பிளேபேக் வேக பொத்தானின் வேகங்கள்</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">தட்டுவதன் மூலம் சுழலும் வேகங்கள், ஒரு வரிக்கு ஒன்று. கடைசி வேகத்திற்குப் பிறகு, தட்டுவது மீண்டும் முதலாவதிற்குச் செல்லும்</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">ஒரு தட்டுதல் மூலம் மாறும் வேகங்கள். கடைசி வேகத்திற்குப் பிறகு, தட்டினால் மீண்டும் முதல் வேகத்திற்குச் செல்லும்</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">பொத்தானின் வேகங்கள்</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">மற்ற வேகங்கள்</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">ஒரு தொடுதலில் சுழலும் வேகங்களைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">தவறான வேக சுழற்சிப் பட்டியல், இயல்புநிலைக்கு மீட்டமைக்கப்பட்டது</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">வேகத்தை அதிகரிக்கும் போது குரல்கள் அதிக சுருதி கொண்டதாகவோ அல்லது சிப்மங்க்ஸ் போலவோ ஒலிக்கின்றன</string>
@@ -1486,6 +1583,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_clear_all">அனைத்தையும் அழிக்கவும்</string>
   <string name="morphe_haptic_feedback_title">ஹேப்டிக் பின்னூட்டத்தை இயக்கவும்</string>
   <string name="morphe_hide_dislike_button_title">பிடிக்கவில்லை பொத்தானை மறைக்கவும்</string>
+  <string name="morphe_hide_where_title">எங்கே மறைக்க வேண்டும்</string>
   <string name="morphe_hide_in_channel_page_title">சேனல் பக்கத்தில் மறைக்கவும்</string>
   <string name="morphe_hide_in_search_results_title">தேடல் முடிவுகளில் மறைக்கவும்</string>
   <string name="morphe_hide_in_watch_history_title">கதாவிக் காட்சிக் வரலாற்றில் மறைக்கவும்</string>

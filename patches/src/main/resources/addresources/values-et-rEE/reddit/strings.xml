@@ -608,6 +608,29 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_viewed_posts_remove">Eemalda</string>
   <string name="morphe_viewed_posts_clear">Tühjenda kõik</string>
   <string name="morphe_viewed_posts_clear_confirm">Eemaldada kõik postitused sellest loendist? Need võivad uuesti teie voogudes ilmuda</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Postituste viipamine</string>
+  <string name="morphe_swipe_posts_summary">Viiba postitus voos vasakule või paremale, et täita tegevus. Selleks peab olema aktiveeritud \"Disable home feed swipe\" või väljatud \"Home feed tabs\". Postitused, mida viibad, loetakse funktsiooni \"Hide viewed posts\" puhul vaadatuks</string>
+  <string name="morphe_swipe_posts_right_title">Viipa paremale</string>
+  <string name="morphe_swipe_posts_right_summary">Mis juhtub, kui viibad postitust paremale</string>
+  <string name="morphe_swipe_posts_left_title">Puhka vasakule</string>
+  <string name="morphe_swipe_posts_left_summary">Mis juhtub, kui pühid postituse vasakule</string>
+  <string name="morphe_swipe_posts_action_entry_none">Midagi ei juhtu</string>
+  <string name="morphe_swipe_posts_action_entry_save">Salvesta või eemalda salvestatudest</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Peida</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Märgi kui vaadatud</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Jälgi postitust</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Näita vähem sarnaseid postitusi</string>
+  <string name="morphe_swipe_posts_action_entry_report">Teata</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Ava menüü ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Salvesta</string>
+  <string name="morphe_swipe_posts_label_hide">Peida</string>
+  <string name="morphe_swipe_posts_label_viewed">Vaadatud</string>
+  <string name="morphe_swipe_posts_label_follow">Jälgi</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Näita vähem</string>
+  <string name="morphe_swipe_posts_label_report">Teata</string>
+  <string name="morphe_swipe_posts_label_menu">Rohkem</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">„Märgi vaadatuduks“ funktsiooni kasutamiseks lülita sisse „Peida vaadatud postitused“</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Helitugeklahvitega navigeerimine</string>
   <string name="morphe_volume_key_navigation_summary">Voogudes liigutab helituge vähendamine järgmisele postitusele ja helituge tõstamine eelmisele. Postituse lehel liiguvad klahvid peamiste kommentaaride vahel ning muudavad helituge audio- või videoesitamise ajal</string>

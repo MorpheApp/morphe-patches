@@ -465,6 +465,11 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Skjul indikator for valgt knap</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Skjuler den afrundede markering bag den valgte knap på glass-navigationslinjen</string>
   <string name="morphe_music_miniplayer_screen_summary">Skift stil, knapper og gestikulationer for miniafspilleren</string>
+  <string name="morphe_music_animated_artwork_sources_category_title">Kilder</string>
+  <string name="morphe_music_animated_artwork_fullscreen_category_title">Fuld skærm</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">Lager</string>
+  <string name="morphe_music_hide_flyout_menu_library_category_title">Bibliotek og playlister</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_category_title">Gå til</string>
   <string name="morphe_music_miniplayer_glass_title">Aktivér glaseffekt</string>
   <string name="morphe_music_miniplayer_glass_summary">Viser den flydende miniafspiller som et afrundet, gennemsigtigt glass-kort</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Flet med navigationsbjælken</string>
@@ -543,6 +548,8 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_lastfm_token_status_no_session">Kunne ikke hente session fra Last.fm</string>
   <string name="morphe_music_lastfm_token_status_failed">Login mislykkedes: %s</string>
   <string name="morphe_music_lastfm_token_toast_saved">Last.fm-oplysninger gemt!</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_timing_title">Hvornår der skal scrobble</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">Metadataoprydning</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">Ryd op i metadata</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">Ryd automatisk almindeligt rod (såsom \"Officiel video\", \"Remaster\", \"Live\") fra titler, kunstnere og albummer, før der scrobbles</string>

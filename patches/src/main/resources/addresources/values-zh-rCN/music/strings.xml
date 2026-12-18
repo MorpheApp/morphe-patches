@@ -465,6 +465,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">隐藏选中按钮指示器</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">隐藏玻璃导航栏选中按钮背后的圆角高亮</string>
   <string name="morphe_music_miniplayer_screen_summary">更改迷你播放器的样式、按钮和手势</string>
+  <string name="morphe_music_animated_artwork_sources_category_title">来源</string>
+  <string name="morphe_music_animated_artwork_fullscreen_category_title">全屏</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">存储</string>
+  <string name="morphe_music_hide_flyout_menu_library_category_title">音乐库和播放列表</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_category_title">前往</string>
   <string name="morphe_music_miniplayer_glass_title">启用玻璃效果</string>
   <string name="morphe_music_miniplayer_glass_summary">将浮动迷你播放器显示为圆角半透明玻璃卡片</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">与导航栏合并</string>
@@ -543,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lastfm_token_status_no_session">未能从 Last.fm 获取会话</string>
   <string name="morphe_music_lastfm_token_status_failed">登录失败：%s</string>
   <string name="morphe_music_lastfm_token_toast_saved">Last.fm 凭据已保存！</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_timing_title">何时 scrobble</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">元数据清理</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">清理元数据</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">自动清理标题、艺术家和专辑中的常见杂乱信息（如“官方视频”、“混音”、“现场”），然后再记录播放</string>

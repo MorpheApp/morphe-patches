@@ -608,6 +608,29 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <string name="morphe_viewed_posts_remove">Verwijderen</string>
   <string name="morphe_viewed_posts_clear">Alles wissen</string>
   <string name="morphe_viewed_posts_clear_confirm">Alle berichten uit deze lijst verwijderen? Ze kunnen opnieuw in je feeds verschijnen</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Berichten vegen</string>
+  <string name="morphe_swipe_posts_summary">Veeg een bericht in de feed naar links of rechts om een actie uit te voeren. Hiervoor moet \'Home feed swipe uitschakelen\' aan staan of \'Home feed tabs\' uitstaan. Berichten die je veegt, worden geteld als bekeken voor \'Bekeken berichten verbergen\'</string>
+  <string name="morphe_swipe_posts_right_title">Naar rechts vegen</string>
+  <string name="morphe_swipe_posts_right_summary">Wat er gebeurt als je een bericht naar rechts veegt</string>
+  <string name="morphe_swipe_posts_left_title">Swipe naar links</string>
+  <string name="morphe_swipe_posts_left_summary">Wat gebeurt er als je een bericht naar links swipet</string>
+  <string name="morphe_swipe_posts_action_entry_none">Niets</string>
+  <string name="morphe_swipe_posts_action_entry_save">Opslaan of opgeslagen verwijderen</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Verbergen</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Markeren als bekeken</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Bericht volgen</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Minder berichten zoals deze tonen</string>
+  <string name="morphe_swipe_posts_action_entry_report">Rapporteren</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Open ⋮ menu</string>
+  <string name="morphe_swipe_posts_label_save">Opslaan</string>
+  <string name="morphe_swipe_posts_label_hide">Verbergen</string>
+  <string name="morphe_swipe_posts_label_viewed">Bekeken</string>
+  <string name="morphe_swipe_posts_label_follow">Volgen</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Toon minder</string>
+  <string name="morphe_swipe_posts_label_report">Rapporteren</string>
+  <string name="morphe_swipe_posts_label_menu">Meer</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Zet \'Bekeken berichten verbergen\' aan om \'Markeer als bekeken\' te gebruiken</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigatie via volumetoetsen</string>
   <string name="morphe_volume_key_navigation_summary">In feeds gaat volume omlaag naar het volgende bericht en volume omhoog naar het vorige bericht. Op de pagina van een bericht springen de toetsen tussen reacties op het hoogste niveau, en passen ze het volume aan terwijl audio of video wordt afgespeeld</string>
