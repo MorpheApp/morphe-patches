@@ -41,6 +41,8 @@ import app.morphe.extension.reddit.patches.QuickButtonsPatch.QuickButton;
 import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.CustomShareLinkDomainAvailability;
 import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.ShareLinkDomain;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch.ViewCount;
+import app.morphe.extension.reddit.patches.SwipePostsPatch.SwipeAction;
+import app.morphe.extension.reddit.patches.SwipePostsPatch.SwipePostsAvailability;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch.GridColumns;
 import app.morphe.extension.reddit.patches.ThemePatch.CustomColorAvailability;
 import app.morphe.extension.reddit.patches.ThemePatch.MaterialYouStrengthAvailability;
@@ -73,6 +75,9 @@ public class Settings extends BaseSettings {
     public static final StringSetting FLAIR_FILTERS = new StringSetting("morphe_flair_filters", "");
     public static final BooleanSetting FLAIR_FILTERS_REMEMBER_SEEN = new BooleanSetting("morphe_flair_filters_remember_seen", FALSE);
     public static final EnumSetting<ViewedPosts> HIDE_VIEWED_POSTS = new EnumSetting<>("morphe_hide_viewed_posts", ViewedPosts.OFF);
+    public static final BooleanSetting SWIPE_POSTS = new BooleanSetting("morphe_swipe_posts", FALSE, new SwipePostsAvailability());
+    public static final EnumSetting<SwipeAction> SWIPE_POSTS_RIGHT = new EnumSetting<>("morphe_swipe_posts_right", SwipeAction.SAVE, parent(SWIPE_POSTS));
+    public static final EnumSetting<SwipeAction> SWIPE_POSTS_LEFT = new EnumSetting<>("morphe_swipe_posts_left", SwipeAction.HIDE, parent(SWIPE_POSTS));
     /**
      * Regular expressions, one per line.
      */

@@ -280,4 +280,46 @@
         <item>OPENED</item>
         <item>OPENED_OR_SEEN</item>
     </string-array>
+
+    <!-- layout.swipeposts.swipePostsPatch -->
+    <string-array name="morphe_swipe_posts_right_entries">
+        <item>@string/morphe_swipe_posts_action_entry_none</item>
+        <item>@string/morphe_swipe_posts_action_entry_save</item>
+        <item>@string/morphe_swipe_posts_action_entry_hide</item>
+        <item>@string/morphe_swipe_posts_action_entry_viewed</item>
+        <item>@string/morphe_swipe_posts_action_entry_follow</item>
+        <item>@string/morphe_swipe_posts_action_entry_show_fewer</item>
+        <item>@string/morphe_swipe_posts_action_entry_report</item>
+        <item>@string/morphe_swipe_posts_action_entry_menu</item>
+    </string-array>
+    <string-array name="morphe_swipe_posts_right_entry_values" translatable="false">
+        <item>NONE</item>
+        <item>SAVE</item>
+        <item>HIDE</item>
+        <item>VIEWED</item>
+        <item>FOLLOW</item>
+        <item>SHOW_FEWER</item>
+        <item>REPORT</item>
+        <item>MENU</item>
+    </string-array>
+    <string-array name="morphe_swipe_posts_left_entries">
+        <item>@string/morphe_swipe_posts_action_entry_none</item>
+        <item>@string/morphe_swipe_posts_action_entry_save</item>
+        <item>@string/morphe_swipe_posts_action_entry_hide</item>
+        <item>@string/morphe_swipe_posts_action_entry_viewed</item>
+        <item>@string/morphe_swipe_posts_action_entry_follow</item>
+        <item>@string/morphe_swipe_posts_action_entry_show_fewer</item>
+        <item>@string/morphe_swipe_posts_action_entry_report</item>
+        <item>@string/morphe_swipe_posts_action_entry_menu</item>
+    </string-array>
+    <string-array name="morphe_swipe_posts_left_entry_values" translatable="false">
+        <item>NONE</item>
+        <item>SAVE</item>
+        <item>HIDE</item>
+        <item>VIEWED</item>
+        <item>FOLLOW</item>
+        <item>SHOW_FEWER</item>
+        <item>REPORT</item>
+        <item>MENU</item>
+    </string-array>
 </resources>
