@@ -217,17 +217,45 @@ public final class CaptionTrackRequest {
 
     static List<Line> fetchLines(HttpURLConnection connection, boolean preserveSource)
             throws IOException, JSONException {
-        String response;
+        return preserveSource
+                ? parseExport(readTimedText(connection, null, true))
+                : parseLines(fetchEvents(connection, null));
+    }
+
+    /**
+     * Must be called off the main thread.
+     *
+     * @param trackUrl Url of a {@link Track}, optionally with a {@code tlang} parameter.
+     * @param cookies  Cookies of {@link CaptionCookiesPatch} to send, or null.
+     * @return Caption events with the time of each word, or null if there are none.
+     */
+    @Nullable
+    static JSONArray fetchEvents(String trackUrl, @Nullable String cookies) throws IOException, JSONException {
+        Utils.verifyOffMainThread();
+        return fetchEvents(openTimedText(trackUrl), cookies);
+    }
+
+    @Nullable
+    static JSONArray fetchEvents(HttpURLConnection connection, @Nullable String cookies)
+            throws IOException, JSONException {
+        return new JSONObject(readTimedText(connection, cookies, false)).optJSONArray("events");
+    }
+
+    private static String readTimedText(HttpURLConnection connection, @Nullable String cookies, boolean export)
+            throws IOException, JSONException {
         try {
-            // The signed URL comes from an independent, unauthenticated player request.
-            // Headers captured from the native player cannot establish its account context.
-            connection.setRequestProperty("User-Agent", USER_AGENT);
-            response = readJson(connection, preserveSource);
+            if (cookies == null) {
+                // The signed URL comes from an independent, unauthenticated player request.
+                // Headers captured from the native player cannot establish its account context.
+                connection.setRequestProperty("User-Agent", USER_AGENT);
+            } else {
+                connection.setRequestProperty("User-Agent", CaptionCookiesPatch.getUserAgent());
+                connection.setRequestProperty("Cookie", cookies);
+            }
+            return readJson(connection, export);
         } finally {
             connection.disconnect();
         }
-
-        return preserveSource ? parseExport(response) : parseLines(new JSONObject(response).optJSONArray("events"));
     }
 
     /** Release each JSON3 event after extracting its text. A full event tree can exceed the player heap. */
@@ -316,7 +344,7 @@ public final class CaptionTrackRequest {
         return true;
     }
 
-    private static long readMilliseconds(JSONObject event, String key, long fallback) {
+    static long readMilliseconds(JSONObject event, String key, long fallback) {
         Object value = event.opt(key);
         if (value instanceof Integer number) return number;
         if (value instanceof Long number) return number;
