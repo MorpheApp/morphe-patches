@@ -18,7 +18,9 @@ import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.litho.node.hookTreeNodeResult
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.litho.node.treeNodeElementHookPatch
@@ -80,28 +82,34 @@ val hidePlayerFlyoutMenuComponentsPatch = patch(
                 key = "morphe_hide_player_flyout_audio_track",
                 tag = "app.morphe.extension.youtube.settings.preference.HideAudioFlyoutMenuPreference"
             ),
-            SwitchPreference(
-                key = "morphe_hide_player_flyout_audio_track_footer",
-                tag = "app.morphe.extension.youtube.settings.preference.HideAudioFlyoutMenuPreference"
-            ),
             SwitchPreference("morphe_hide_player_flyout_captions"),
-            SwitchPreference("morphe_hide_player_flyout_captions_footer"),
-            SwitchPreference("morphe_hide_player_flyout_captions_header"),
             SwitchPreference("morphe_hide_player_flyout_help"),
             SwitchPreference("morphe_hide_player_flyout_listen_with_youtube_music"),
             SwitchPreference("morphe_hide_player_flyout_lock_screen"),
             SwitchPreference("morphe_hide_player_flyout_loop_video"),
             SwitchPreference("morphe_hide_player_flyout_on_the_go"),
             SwitchPreference("morphe_hide_player_flyout_quality"),
-            SwitchPreference("morphe_hide_player_flyout_quality_footer"),
-            SwitchPreference("morphe_hide_player_flyout_quality_header"),
             SwitchPreference("morphe_hide_player_flyout_sleep_timer"),
             SwitchPreference("morphe_hide_player_flyout_speed"),
             SwitchPreference("morphe_hide_player_flyout_stable_volume"),
-            SwitchPreference("morphe_hide_player_flyout_watch_in_vr")
+            SwitchPreference("morphe_hide_player_flyout_watch_in_vr"),
+            PreferenceCategory(
+                key = "morphe_hide_player_flyout_headers_footers_category",
+                sorting = Sorting.UNSORTED,
+                preferences = setOf(
+                    SwitchPreference("morphe_hide_player_flyout_quality_header"),
+                    SwitchPreference("morphe_hide_player_flyout_quality_footer"),
+                    SwitchPreference("morphe_hide_player_flyout_captions_header"),
+                    SwitchPreference("morphe_hide_player_flyout_captions_footer"),
+                    SwitchPreference(
+                        key = "morphe_hide_player_flyout_audio_track_footer",
+                        tag = "app.morphe.extension.youtube.settings.preference.HideAudioFlyoutMenuPreference"
+                    )
+                )
+            )
         )
 
-        PreferenceScreen.SHORTS.addPreferences(
+        PreferenceScreen.SHORTS_MENU.addPreferences(
             SwitchPreference(
                 key = "morphe_hide_shorts_flyout_audio_track",
                 titleKey = "morphe_hide_player_flyout_audio_track_title",

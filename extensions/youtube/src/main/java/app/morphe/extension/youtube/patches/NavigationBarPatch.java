@@ -15,14 +15,17 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -41,6 +44,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -64,6 +68,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Accessibility;
@@ -232,6 +237,22 @@ public final class NavigationBarPatch {
         return false;
     }
 
+    private static final boolean ACCOUNT_PICTURE_AS_LIBRARY = Settings.HIDE_ACCOUNT_PICTURE_AS_LIBRARY.get();
+
+    private static final boolean HIDE_ACCOUNT_PICTURE = ACCOUNT_PICTURE_AS_LIBRARY
+            || Settings.HIDE_ACCOUNT_PICTURE.get();
+
+    private static final int accountPictureId = HIDE_ACCOUNT_PICTURE
+            ? ResourceUtils.getIdIdentifier("pivot_bar_thumbnail")
+            : 0;
+
+    /**
+     * Layout that holds the account picture and everything drawn around it, or the icon of other tabs.
+     */
+    private static final int accountPictureLayoutId = HIDE_ACCOUNT_PICTURE
+            ? ResourceUtils.getIdIdentifier("thumbnail_layout")
+            : 0;
+
     /**
      * Injection point.
      */
@@ -244,6 +265,10 @@ public final class NavigationBarPatch {
      */
     public static void navigationTabCreated(NavigationBar.NavigationButton button, View tabView) {
         YouTubeGlassNavigationBar.navigationTabCreated(button, tabView);
+
+        if (HIDE_ACCOUNT_PICTURE && button == NavigationBar.NavigationButton.LIBRARY) {
+            hideAccountPicture(tabView);
+        }
 
         if (button == NavigationBar.NavigationButton.NOTIFICATIONS) {
             notificationsTabCreated = true;
@@ -279,12 +304,29 @@ public final class NavigationBarPatch {
         // theme patch keeps the color of the dot the same way.
         if (HIDE_NAVIGATION_NEW_CONTENT_DOT && newContentDotId != 0) {
             try {
-                tabView.getViewTreeObserver().addOnPreDrawListener(() -> {
+                ViewTreeObserver.OnPreDrawListener hideDot = () -> {
                     View dot = tabView.findViewById(newContentDotId);
                     if (dot != null && !(dot instanceof ViewStub) && dot.getVisibility() == View.VISIBLE) {
                         dot.setVisibility(View.INVISIBLE);
                     }
                     return true;
+                };
+
+                // Only while attached, the observer of the window outlives the tab.
+                // The app creates the tabs again whenever the navigation bar changes.
+                if (tabView.isAttachedToWindow()) {
+                    tabView.getViewTreeObserver().addOnPreDrawListener(hideDot);
+                }
+                tabView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                    @Override
+                    public void onViewAttachedToWindow(@NonNull View view) {
+                        view.getViewTreeObserver().addOnPreDrawListener(hideDot);
+                    }
+
+                    @Override
+                    public void onViewDetachedFromWindow(@NonNull View view) {
+                        view.getViewTreeObserver().removeOnPreDrawListener(hideDot);
+                    }
                 });
             } catch (Exception ex) {
                 Logger.printException(() -> "navigationTabCreated new content dot failure", ex);
@@ -293,6 +335,97 @@ public final class NavigationBarPatch {
 
         if (Boolean.TRUE.equals(shouldHideMap.get(button))) {
             tabView.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * Replaces the account picture of the 'You' tab with an icon.
+     */
+    private static void hideAccountPicture(View tabView) {
+        try {
+            // The tab has a regular icon if the user is logged out or is using incognito mode.
+            if (tabView.findViewById(accountPictureId) == null) return;
+
+            ViewGroup pictureLayout = tabView.findViewById(accountPictureLayoutId);
+
+            // The app loads the picture later, and changes the visibility and the position of these
+            // views when the tab is selected or the account changes. It never changes their alpha.
+            for (int i = 0, count = pictureLayout.getChildCount(); i < count; i++) {
+                pictureLayout.getChildAt(i).setAlpha(0);
+            }
+
+            TextView label = tabView.findViewById(YouTubeGlassNavigationBar.BUTTON_LABEL);
+            if (ACCOUNT_PICTURE_AS_LIBRARY && label != null) {
+                label.setText(ResourceUtils.getString("library"));
+            }
+
+            pictureLayout.addView(new AccountTabIcon(tabView.getContext(), label),
+                    new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideAccountPicture failure", ex);
+        }
+    }
+
+    /**
+     * Icon shown instead of the account picture. It is filled while the tab is selected, and has the
+     * color of the label, which the app changes with the theme and for the dark bar of the Shorts player.
+     */
+    @SuppressLint({"AppCompatCustomView", "ViewConstructor"})
+    private static final class AccountTabIcon extends ImageView implements ViewTreeObserver.OnPreDrawListener {
+        @Nullable
+        private final TextView label;
+
+        AccountTabIcon(Context context, @Nullable TextView label) {
+            super(context);
+            this.label = label;
+
+            final int outlineId;
+            final int filledId;
+            if (ACCOUNT_PICTURE_AS_LIBRARY) {
+                outlineId = ResourceUtils.getDrawableIdentifier("morphe_outline_video_library_24");
+                filledId = ResourceUtils.getDrawableIdentifier("morphe_fill_video_library_24");
+            } else {
+                final int experimentalFilledId = ResourceUtils.getDrawableIdentifier(
+                        "yt_fill_experimental_person_circle_vd_theme_24");
+                // 20.26 has only the outlined icon of the newer pair.
+                final boolean useExperimental = experimentalFilledId != 0;
+                outlineId = ResourceUtils.getDrawableIdentifier(useExperimental
+                        ? "yt_outline_experimental_person_circle_vd_theme_24"
+                        : "yt_outline_person_circle_black_24");
+                filledId = useExperimental
+                        ? experimentalFilledId
+                        : ResourceUtils.getDrawableIdentifier("yt_fill_person_circle_black_24");
+            }
+
+            // The app sets the selected state on the tab, which passes it on to its children.
+            StateListDrawable icon = new StateListDrawable();
+            icon.addState(new int[]{android.R.attr.state_selected}, context.getDrawable(filledId));
+            icon.addState(new int[0], context.getDrawable(outlineId));
+            setImageDrawable(icon);
+            setScaleType(ScaleType.CENTER);
+            setImageTintList(label == null
+                    ? ColorStateList.valueOf(ThemeUtils.getAppForegroundColor())
+                    : label.getTextColors());
+        }
+
+        @Override
+        protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            if (label != null) getViewTreeObserver().addOnPreDrawListener(this);
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            getViewTreeObserver().removeOnPreDrawListener(this);
+            super.onDetachedFromWindow();
+        }
+
+        @Override
+        public boolean onPreDraw() {
+            if (label != null && getImageTintList() != label.getTextColors()) {
+                setImageTintList(label.getTextColors());
+            }
+            return true;
         }
     }
 
@@ -2452,12 +2585,12 @@ public final class NavigationBarPatch {
                     boolean isNotification = Utils.equalsAny(iconName, NOTIFICATION_BUTTON_ENUMS);
                     boolean isSearch = NavigationBar.NavigationButton.SEARCH.ytEnumNames.contains(iconName);
 
-                    // The wide search bar opens the search with a click on this button, which is hidden
-                    // by its view. Without the button the search is opened with an intent, and then
-                    // the back arrow of the search does nothing.
+                    // The wide search bar and the search button of the navigation bar open the search
+                    // with a click on this button, which is hidden by its view. Without the button
+                    // the search is opened with an intent, and then the back arrow of the search does nothing.
                     if ((HIDE_TOOLBAR_CREATE_BUTTON && isCreate) ||
                             (HIDE_TOOLBAR_NOTIFICATION_BUTTON && isNotification) ||
-                            (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch && !WIDE_SEARCHBAR_ENABLED)) {
+                            (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch && !WIDE_SEARCHBAR_ENABLED && !SHOW_SEARCH_BUTTON)) {
                         rawButtonList.remove(i);
                     }
                 }

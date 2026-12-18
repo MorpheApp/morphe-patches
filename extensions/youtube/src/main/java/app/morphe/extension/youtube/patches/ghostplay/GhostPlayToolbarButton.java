@@ -83,9 +83,19 @@ public final class GhostPlayToolbarButton {
         try {
             NavigationBar.addOnNavigationButtonChangedListener(activeButton -> {
                 isOnShortsTab = (activeButton == NavigationBar.NavigationButton.SHORTS);
+                // The Shorts player colors the action bar icons white. The toolbar of the page shown after it
+                // can keep its menu, which is not created again, so the color of the Shorts player stays.
+                if (!isOnShortsTab) {
+                    Utils.runOnMainThread(ActionBarMenu::resetIconColor);
+                }
                 refreshAll();
             });
-            ShortsPlayerState.getOnChange().addObserver((Boolean open) -> refreshAll());
+            ShortsPlayerState.getOnChange().addObserver((Boolean open) -> {
+                if (!open) {
+                    Utils.runOnMainThread(ActionBarMenu::resetIconColor);
+                }
+                refreshAll();
+            });
             ActionBarMenu.getOnIconColorChange().addObserver(color -> {
                 for (LinearLayout pill : attachedButtons.keySet()) {
                     updateButtonVisual(pill, false);

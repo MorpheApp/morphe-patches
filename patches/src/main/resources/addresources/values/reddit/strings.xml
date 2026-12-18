@@ -683,6 +683,30 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_viewed_posts_clear">Clear all</string>
     <string name="morphe_viewed_posts_clear_confirm">Remove all posts from this list? They can appear in your feeds again</string>
 
+    <!-- layout.swipeposts.swipePostsPatch -->
+    <string name="morphe_swipe_posts_title">Swipe posts</string>
+    <string name="morphe_swipe_posts_summary">Swipe a post in the feed left or right to run an action. Needs Disable home feed swipe on or Home feed tabs off. Posts you swipe count as viewed for Hide viewed posts</string>
+    <string name="morphe_swipe_posts_right_title">Swipe right</string>
+    <string name="morphe_swipe_posts_right_summary">What happens when you swipe a post to the right</string>
+    <string name="morphe_swipe_posts_left_title">Swipe left</string>
+    <string name="morphe_swipe_posts_left_summary">What happens when you swipe a post to the left</string>
+    <string name="morphe_swipe_posts_action_entry_none">Nothing</string>
+    <string name="morphe_swipe_posts_action_entry_save">Save or unsave</string>
+    <string name="morphe_swipe_posts_action_entry_hide">Hide</string>
+    <string name="morphe_swipe_posts_action_entry_viewed">Mark as viewed</string>
+    <string name="morphe_swipe_posts_action_entry_follow">Follow post</string>
+    <string name="morphe_swipe_posts_action_entry_show_fewer">Show fewer posts like this</string>
+    <string name="morphe_swipe_posts_action_entry_report">Report</string>
+    <string name="morphe_swipe_posts_action_entry_menu">Open ⋮ menu</string>
+    <string name="morphe_swipe_posts_label_save">Save</string>
+    <string name="morphe_swipe_posts_label_hide">Hide</string>
+    <string name="morphe_swipe_posts_label_viewed">Viewed</string>
+    <string name="morphe_swipe_posts_label_follow">Follow</string>
+    <string name="morphe_swipe_posts_label_show_fewer">Show fewer</string>
+    <string name="morphe_swipe_posts_label_report">Report</string>
+    <string name="morphe_swipe_posts_label_menu">More</string>
+    <string name="morphe_swipe_posts_viewed_needs_hide">Turn on Hide viewed posts to use Mark as viewed</string>
+
     <!-- layout.volumekeys.volumeKeyNavigationPatch -->
     <string name="morphe_volume_key_navigation_title">Volume key navigation</string>
     <string name="morphe_volume_key_navigation_summary">On feeds, volume down goes to the next post and volume up to the previous one. On a post\'s page, the keys jump between top-level comments, and change the volume while audio or video plays</string>

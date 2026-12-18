@@ -44,6 +44,7 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
     private static final int LABEL_BACKGROUND_COLOR = 0xE6212121;
 
     private static volatile WeakReference<RestoredMiniplayerLabel> currentRef = new WeakReference<>(null);
+    private static volatile boolean splashScreenShowing;
 
     private final ViewGroup decor;
     private final ViewTreeObserver observer;
@@ -75,13 +76,35 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
         label.setCompoundDrawablePadding(visible ? Dim.dp4 : 0);
     }
 
+    /**
+     * Called when a new activity is created, before the app sets up its startup animation.
+     */
+    public static void resetSplashScreenShowing() {
+        splashScreenShowing = false;
+    }
+
+    public static void setSplashScreenShowing(boolean showing) {
+        splashScreenShowing = showing;
+    }
+
+    /**
+     * Called when the startup animation is removed from the window.
+     */
+    public static void onSplashScreenRemoved() {
+        splashScreenShowing = false;
+        refresh();
+    }
+
     static void refresh() {
         if (currentRef.get() == null && !PlaybackSessionPatch.showRestoredMiniplayer(PlayerType.getCurrent())) return;
         Utils.runOnMainThreadNowOrLater(() -> {
             View decor = PlaybackSessionPatch.restoredMiniplayerDecor();
             RestoredMiniplayerLabel active = currentRef.get();
             if (active != null) {
-                if (active.decor == decor) return;
+                if (active.decor == decor) {
+                    decor.invalidate();
+                    return;
+                }
                 active.stop();
             }
             if (!(decor instanceof ViewGroup root) || !root.isAttachedToWindow()) return;
@@ -118,6 +141,12 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
     @Override public boolean onPreDraw() {
         if (PlaybackSessionPatch.restoredMiniplayerDecor() != decor) {
             stop();
+            return true;
+        }
+
+        // The label is drawn in the window overlay, which the app's startup animation covers.
+        if (splashScreenShowing) {
+            removeLabel();
             return true;
         }
 

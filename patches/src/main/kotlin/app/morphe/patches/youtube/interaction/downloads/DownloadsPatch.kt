@@ -27,6 +27,7 @@ import app.morphe.patcher.util.cloneMutable
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.downloads.EXTENSION_FORMAT_STREAM_INTERFACE
 import app.morphe.patches.shared.misc.downloads.EXTENSION_STREAMING_DATA_INTERFACE
@@ -40,6 +41,8 @@ import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
@@ -75,8 +78,6 @@ private val downloadsResourcePatch = patch {
     execute {
         PreferenceScreen.DOWNLOADS.addPreferences(
             ListPreference("morphe_download_mode"),
-            SwitchPreference("morphe_shorts_download_flyout_button", summary = true),
-            SwitchPreference("morphe_feed_download_flyout_button", summary = true),
             SwitchPreference("morphe_download_force_4k", summary = true),
             ListPreference(
                 "morphe_download_audio_language",
@@ -89,13 +90,22 @@ private val downloadsResourcePatch = patch {
                 tag = "app.morphe.extension.youtube.settings.preference.DownloadQualityAboutPreference"
             ),
             exportDownloadFolderPreference(),
-            SwitchPreference("morphe_external_downloader_overlay_button", summary = true),
             TextPreference(
                 "morphe_external_downloader_name",
                 tag = "app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference",
             ),
             SwitchPreference("morphe_external_downloader_quick_menu", summary = true),
-            SwitchPreference("morphe_external_downloader_mark_watched", summary = true)
+            SwitchPreference("morphe_external_downloader_mark_watched", summary = true),
+            PreferenceCategory(
+                key = "morphe_external_downloader_buttons_category",
+                titleKey = "morphe_buttons_category_title",
+                sorting = Sorting.UNSORTED,
+                preferences = setOf(
+                    SwitchPreference("morphe_external_downloader_overlay_button", summary = true),
+                    SwitchPreference("morphe_feed_download_flyout_button", summary = true),
+                    SwitchPreference("morphe_shorts_download_flyout_button", summary = true)
+                )
+            )
         )
 
         // The thin and bold icons are in the app.
@@ -186,6 +196,9 @@ val downloadsPatch = patch(
             """
         )
 
+        // Unlock the qualities of the playlist, so the quality picker offers the same qualities as a video download.
+        SaveOfflinePlaylistCallFingerprint.instructionMatches.first().getMethodCalled().unlockOfflineabilityParameter()
+
         // Add the Download button to the playlist page headers, which only Premium accounts get.
         hookElement("$EXTENSION_IN_APP_DOWNLOADS_CLASS->addPlaylistDownloadButton")
 
@@ -213,24 +226,7 @@ val downloadsPatch = patch(
         }
 
         // Unlock the qualities of the video, and save the video instead of showing the Premium upsell.
-        SaveOfflineVideoCallFingerprint.instructionMatches.first().getMethodCalled().apply {
-            val offlineabilityType = parameterTypes[1].toString()
-
-            addInstructions(
-                0,
-                """
-                    invoke-static { p2 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->unlockOfflineability(Ljava/lang/Object;)[B
-                    move-result-object v0
-                    if-eqz v0, :keep_offlineability
-
-                    ${parseProtoWithRegistry(offlineabilityType, "v0", "v1", "v2")}
-                    check-cast v0, $offlineabilityType
-                    move-object/from16 p2, v0
-                    :keep_offlineability
-                    nop
-                """
-            )
-        }
+        SaveOfflineVideoCallFingerprint.instructionMatches.first().getMethodCalled().unlockOfflineabilityParameter()
 
         // Save the video instead of showing the Premium upsell of the offline upsell endpoint.
         OfflineUpsellResponseFingerprint.let {
@@ -466,6 +462,29 @@ val downloadsPatch = patch(
 
         // endregion
     }
+}
+
+/**
+ * Unlocks the qualities of the offlineability renderer of this method, which saves a video or a playlist
+ * and shows its quality picker. The renderer is the second parameter, after the video or playlist ID.
+ */
+private fun MutableMethod.unlockOfflineabilityParameter() {
+    val offlineabilityType = parameterTypes[1].toString()
+
+    addInstructions(
+        0,
+        """
+            invoke-static { p2 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->unlockOfflineability(Ljava/lang/Object;)[B
+            move-result-object v0
+            if-eqz v0, :keep_offlineability
+
+            ${parseProtoWithRegistry(offlineabilityType, "v0", "v1", "v2")}
+            check-cast v0, $offlineabilityType
+            move-object/from16 p2, v0
+            :keep_offlineability
+            nop
+        """
+    )
 }
 
 /**

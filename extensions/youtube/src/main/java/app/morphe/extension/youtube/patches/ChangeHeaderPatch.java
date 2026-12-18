@@ -152,28 +152,11 @@ public class ChangeHeaderPatch {
                         if (logoView.getTag() == null) {
                             logoView.setTag(true);
 
-                            logoView.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
-                                @Override
-                                public boolean onPreDraw() {
-                                    Drawable currentDrawable = logoView.getDrawable();
-
-                                    if (currentDrawable != null) {
-                                        int viewWidth = logoView.getWidth();
-                                        int viewHeight = logoView.getHeight();
-
-                                        if (viewWidth > 0 && viewHeight > 0 && viewWidth > viewHeight * 2) {
-                                            Drawable customLogo = getDrawable(currentDrawable);
-
-                                            if (customLogo != null && currentDrawable != customLogo) {
-                                                logoView.setImageDrawable(customLogo);
-                                            }
-
-                                            logoView.getViewTreeObserver().removeOnPreDrawListener(this);
-                                        }
-                                    }
-                                    return true;
-                                }
-                            });
+                            DrawerLogoListener listener = new DrawerLogoListener(logoView);
+                            logoView.addOnAttachStateChangeListener(listener);
+                            if (logoView.isAttachedToWindow()) {
+                                logoView.getViewTreeObserver().addOnPreDrawListener(listener);
+                            }
                         }
                     } else if (child instanceof ViewGroup) {
                         queue.add((ViewGroup) child);
@@ -181,5 +164,53 @@ public class ChangeHeaderPatch {
                 }
             }
         });
+    }
+
+    /**
+     * Replaces the drawer logo before it is drawn.
+     * It listens to the frames only while the image is in a window, as the drawer
+     * renders its header again with new images, and the window would otherwise keep
+     * the listeners of the removed images that never showed the logo, and call them on every frame.
+     */
+    private static final class DrawerLogoListener implements ViewTreeObserver.OnPreDrawListener,
+            View.OnAttachStateChangeListener {
+        private final ImageView logoView;
+
+        DrawerLogoListener(ImageView logoView) {
+            this.logoView = logoView;
+        }
+
+        @Override
+        public boolean onPreDraw() {
+            Drawable currentDrawable = logoView.getDrawable();
+
+            if (currentDrawable != null) {
+                int viewWidth = logoView.getWidth();
+                int viewHeight = logoView.getHeight();
+
+                if (viewWidth > 0 && viewHeight > 0 && viewWidth > viewHeight * 2) {
+                    Drawable customLogo = getDrawable(currentDrawable);
+
+                    if (customLogo != null && currentDrawable != customLogo) {
+                        logoView.setImageDrawable(customLogo);
+                    }
+
+                    logoView.getViewTreeObserver().removeOnPreDrawListener(this);
+                    logoView.removeOnAttachStateChangeListener(this);
+                }
+            }
+            return true;
+        }
+
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            view.getViewTreeObserver().addOnPreDrawListener(this);
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            // The view still has the observer of its window until the listeners of the detach are called.
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
+        }
     }
 }

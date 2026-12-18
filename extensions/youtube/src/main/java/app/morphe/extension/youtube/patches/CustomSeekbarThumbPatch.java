@@ -392,11 +392,12 @@ public final class CustomSeekbarThumbPatch {
     }
 
     /**
-     * Copies a picked image to the thumb file.
+     * Copies a picked image to the thumb file. Called off the main thread, one file at a time,
+     * because every file is copied to the same temporary file.
      *
      * @return If the file is a usable image and it was saved.
      */
-    public static boolean importThumbFile(Context context, Uri uri) {
+    public static synchronized boolean importThumbFile(Context context, Uri uri) {
         File tempFile = new File(context.getFilesDir(), TEMP_THUMB_FILE_NAME);
         try {
             try (InputStream in = context.getContentResolver().openInputStream(uri)) {

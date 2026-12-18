@@ -118,6 +118,11 @@ final class AmbientLightMath {
     /** Colors of the hue of the page this far from the page color are not a raised surface. */
     private static final int MAX_RAISED_LUMA_DIFFERENCE = 56;
     private static final int MAX_RAISED_ALPHA = 96;
+    /**
+     * Opacity of a surface lighter than a light page. The light of a light page is bright, and a
+     * veil as faint as on a dark page would not stand out from it.
+     */
+    private static final int LIGHT_PAGE_RAISED_ALPHA = 0xCC;
     /** White text stays readable if the light is at most this bright. */
     private static final float DARK_PAGE_MAX_BRIGHTNESS = 0.5f;
     /** Black text stays readable if the light is at least this bright. */
@@ -1010,6 +1015,23 @@ final class AmbientLightMath {
     static int seeThroughColor(int color, int pageColor, int appPageColor) {
         final int onAppPage = seeThroughColorOn(color, appPageColor);
         return onAppPage != color || pageColor == appPageColor ? onAppPage : seeThroughColorOn(color, pageColor);
+    }
+
+    /**
+     * A light page can have a color darker than the page color of the app, such as the gray the
+     * server sends for the home feed, and its white feed cards stand out from it. On the light such
+     * a surface is mostly opaque, so it stands out from the light as from the page, and the light
+     * shows through it faintly.
+     *
+     * @param pageColor The color of the page the app draws below the surface.
+     * @return The color of a surface lighter than a light page, or 0 if it is not one.
+     */
+    static int raisedOnLightPage(int color, int pageColor) {
+        if ((color >>> 24) < MIN_OPAQUE_ALPHA || (pageColor >>> 24) < MIN_OPAQUE_ALPHA || luma(pageColor) < 128
+                || luma(color) - luma(pageColor) <= PAGE_LUMA_TOLERANCE) {
+            return 0;
+        }
+        return LIGHT_PAGE_RAISED_ALPHA << 24 | (color & 0xFFFFFF);
     }
 
     private static int seeThroughColorOn(int color, int pageColor) {

@@ -10,11 +10,9 @@ package app.morphe.patches.youtube.layout.buttons.overlay
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
-import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.layout.buttons.action.addQuickActionsContainerHook
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -27,8 +25,8 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val glassPlayerControlButtonsPatch = patch(
     name = "Glass player control buttons",
-    description = "Adds an option to draw the background of the player control buttons, of the video time " +
-            "and of the fullscreen quick actions as frosted glass.",
+    description = "Adds an option to draw the background of the player control buttons, of the video time, " +
+            "of the fullscreen quick actions and of the SponsorBlock skip buttons as frosted glass.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -49,11 +47,6 @@ val glassPlayerControlButtonsPatch = patch(
             ListPreference(
                 key = "morphe_glass_player_control_buttons_tint",
                 tag = "app.morphe.extension.youtube.settings.preference.GlassTintPreference",
-            ),
-            TextPreference(
-                "morphe_glass_player_control_buttons_tint_custom_color",
-                tag = "app.morphe.extension.shared.settings.preference.ColorPickerPreference",
-                inputType = InputType.TEXT_CAP_CHARACTERS,
             ),
             NonInteractivePreference(
                 key = "morphe_glass_player_control_buttons_tint_intensity",

@@ -207,7 +207,7 @@ public final class HideViewedPostsPatch {
         return database;
     }
 
-    private static String getFullId(String linkId) {
+    static String getFullId(String linkId) {
         return linkId.startsWith(POST_ID_PREFIX) ? linkId : POST_ID_PREFIX + linkId;
     }
 
@@ -393,7 +393,7 @@ public final class HideViewedPostsPatch {
     }
 
     @Nullable
-    private static String getPostId(Object element) {
+    static String getPostId(@Nullable Object element) {
         if (!(element instanceof FeedElement feedElement)) return null;
 
         String linkId = feedElement.getLinkId();

@@ -694,14 +694,6 @@ public class VoiceOverTranslationPatch {
     }
 
     /**
-     * Estimates natural speech duration from character count and delegates to
-     * {@link #calculateSpeechRate(long, long)}. Used when exact duration is not yet known.
-     */
-    private static float calculateSpeechRate(String text, long availableMs) {
-        return calculateSpeechRate((long) text.length() * TTSEngine.ESTIMATED_MS_PER_CHAR, availableMs);
-    }
-
-    /**
      * Called when the video position is programmatically seeked (e.g. SponsorBlock).
      * Stops any in-progress TTS immediately, regardless of how short the jump was,
      * so stale audio never plays over the new video position.

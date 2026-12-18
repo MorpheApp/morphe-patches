@@ -148,15 +148,6 @@ val roundedPostCardsPatch = patch(
         mutableClassDefBy(modifierType).apply {
             addPatchInterface(
                 CARD_MODIFIER_INTERFACE,
-                "patch_graphicsLayer",
-                """
-                    invoke-static { p0, p1 }, ${GraphicsLayerBlockFingerprint.originalMethod}
-                    move-result-object v0
-                    return-object v0
-                """
-            )
-            addPatchInterface(
-                CARD_MODIFIER_INTERFACE,
                 "patch_onGloballyPositioned",
                 """
                     invoke-static { p0, p1 }, $onGloballyPositionedMethod
@@ -238,9 +229,9 @@ val roundedPostCardsPatch = patch(
                     "patch_setAlpha" to 3,
                     "patch_setTranslationY" to 5,
                     "patch_setShadowElevation" to 6,
-                    "patch_setShape" to 7,
-                    "patch_setClip" to 8,
-                    "patch_setRenderEffect" to 9
+                    "patch_setShape" to 10,
+                    "patch_setClip" to 11,
+                    "patch_setRenderEffect" to 12
                 ).forEach { (methodName, matchIndex) ->
                     addPatchInterface(
                         GRAPHICS_LAYER_SCOPE_INTERFACE,

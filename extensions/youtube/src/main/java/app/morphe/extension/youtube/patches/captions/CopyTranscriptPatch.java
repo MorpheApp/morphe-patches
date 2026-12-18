@@ -108,30 +108,37 @@ public final class CopyTranscriptPatch {
      *              Panels reuse their header, so this is called for every panel.
      */
     public static void onPanelHeaderSetUp(@Nullable View panel) {
-        if (panel == null || !Settings.COPY_TRANSCRIPT.get()) return;
+        if (panel == null) return;
+
+        final boolean showCopy = Settings.COPY_TRANSCRIPT.get();
+        final boolean showSearch = Settings.TRANSCRIPT_SEARCH.get();
+        if (!showCopy && !showSearch) return;
 
         // The panel is opened after its header is set up.
         panel.post(() -> {
             try {
-                updateCopyButton(panel);
+                ImageView closeButton = panel.findViewById(ID_CLOSE_BUTTON);
+                if (closeButton == null) {
+                    Logger.printDebug(() -> "Panel has no close button");
+                    return;
+                }
+                if (!(closeButton.getParent() instanceof ViewGroup headerRow)) {
+                    Logger.printDebug(() -> "Close button has no parent layout");
+                    return;
+                }
+                if (showCopy) {
+                    updateCopyButton(headerRow, closeButton);
+                }
+                if (showSearch) {
+                    TranscriptSearchPatch.updatePanelButton(headerRow, closeButton);
+                }
             } catch (Exception ex) {
-                Logger.printException(() -> "updateCopyButton failure", ex);
+                Logger.printException(() -> "onPanelHeaderSetUp failure", ex);
             }
         });
     }
 
-    private static void updateCopyButton(View panel) {
-        ImageView closeButton = panel.findViewById(ID_CLOSE_BUTTON);
-        if (closeButton == null) {
-            Logger.printDebug(() -> "Panel has no close button");
-            return;
-        }
-
-        if (!(closeButton.getParent() instanceof ViewGroup headerRow)) {
-            Logger.printDebug(() -> "Close button has no parent layout");
-            return;
-        }
-
+    private static void updateCopyButton(ViewGroup headerRow, ImageView closeButton) {
         int visibility = isTranscriptPanel(EngagementPanel.getLastOpenedPanelId()) ? View.VISIBLE : View.GONE;
         View copyButton = headerRow.findViewWithTag(COPY_BUTTON_TAG);
         View exportButton = headerRow.findViewWithTag(EXPORT_BUTTON_TAG);
@@ -147,7 +154,7 @@ public final class CopyTranscriptPatch {
         if (exportButton != null) exportButton.setVisibility(visibility);
     }
 
-    private static boolean isTranscriptPanel(@Nullable String panelId) {
+    static boolean isTranscriptPanel(@Nullable String panelId) {
         // Such as PAmodern_transcript_view.
         return panelId != null && (panelId.contains("transcript") || panelId.equals(TIMELINE_PANEL_ID));
     }
@@ -163,8 +170,8 @@ public final class CopyTranscriptPatch {
                 view -> copyTranscript(), view -> { showOptionsSheet(view); return true; });
     }
 
-    private static View createHeaderButton(ViewGroup headerRow, ImageView closeButton, String tag,
-            Drawable icon, String title, View.OnClickListener click, View.OnLongClickListener longClick) {
+    static ImageView createHeaderButton(ViewGroup headerRow, ImageView closeButton, String tag,
+            Drawable icon, String title, View.OnClickListener click, @Nullable View.OnLongClickListener longClick) {
         View anchor = headerRow.findViewById(ID_ACTION_BUTTON);
         if (anchor == null) {
             anchor = closeButton;
@@ -243,7 +250,7 @@ public final class CopyTranscriptPatch {
         TranscriptExportFragment.start(context, videoId, preferredLanguage(videoId));
     }
 
-    @Nullable private static String preferredLanguage(String videoId) {
+    @Nullable static String preferredLanguage(String videoId) {
         String language = CaptionTracks.transcriptLanguage(videoId);
         if (language == null) {
             String primary = CaptionLanguageChoices.primaryPreference();

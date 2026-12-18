@@ -70,7 +70,8 @@ import app.morphe.extension.youtube.shared.PlayerType;
  * Feed pages (home, subscriptions) take the color of the thumbnails near the top of the screen,
  * and follow them when the page is scrolled. Channel pages take it from the banner and avatar.
  * The search pages, the 'You' tab and its pages, such as the history, the playlists and the downloads,
- * the notifications and the comments a notification opens glow with the colors of the feed.
+ * the notifications, the comments a notification opens and the list of all the subscribed channels
+ * glow with the colors of the feed.
  * YouTube's own glow of a page, such as the one of the 'You' tab with the color of the avatar,
  * is hidden, so all pages glow alike.
  * The glow is the background of the whole page with all its tabs, and the page colored
@@ -84,8 +85,9 @@ public final class PageAmbientColors {
     private enum Page {
         NONE, FEED, CHANNEL,
         /**
-         * The search pages, the 'You' tab and its pages, the notifications and the comments
-         * a notification opens, which glow with the colors of the feed.
+         * The search pages, the 'You' tab and its pages, the notifications, the comments a
+         * notification opens and the list of all the subscribed channels, which glow with the
+         * colors of the feed.
          */
         FEED_COLORED
     }
@@ -97,11 +99,11 @@ public final class PageAmbientColors {
             "FEwhat_to_watch", "FEsubscriptions", "FEtrending", "FEexplore"
     };
     /**
-     * The 'You' tab, the history, the notifications tab, the notifications opened from the top bar
-     * and the comments a notification opens.
+     * The 'You' tab, the history, the notifications tab, the notifications opened from the top bar,
+     * the comments a notification opens and the list of all the subscribed channels.
      */
     private static final String[] FEED_COLORED_BROWSE_IDS = {
-            "FElibrary", "FEhistory", "FEactivity", "FEnotifications_inbox", "FEcomment_stream"
+            "FElibrary", "FEhistory", "FEactivity", "FEnotifications_inbox", "FEcomment_stream", "FEchannels"
     };
     /** Playlists, also Watch later and Liked videos, are their id after this prefix. */
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
@@ -213,6 +215,9 @@ public final class PageAmbientColors {
     /** YouTube's own background behind a browse page, such as a channel's tinted background. */
     private static final int PANE_FRAGMENT_BACKGROUND_CONTAINER_ID = ResourceUtils.getIdentifier(
             ResourceType.ID, "pane_fragment_background_container");
+    /** The container of the pages, which has the page color the server sends for a page as its background. */
+    private static final int PANE_FRAGMENT_CONTAINER_ID = ResourceUtils.getIdentifier(
+            ResourceType.ID, "pane_fragment_container");
     /** The header of a playlist, which collapses when its page is scrolled. */
     private static final int COLLAPSING_HEADER_CONTAINER_ID = ResourceUtils.getIdentifier(
             ResourceType.ID, "collapsing_header_container");
@@ -780,6 +785,25 @@ public final class PageAmbientColors {
                 : AmbientLightMath.APP_LIGHT_PAGE_COLOR);
     }
 
+    /**
+     * The white feed cards stand out from the gray that the server sends as the page color of a light page,
+     * such as the home feed, which the app draws in place of its own white page.
+     *
+     * @param replacement The color from {@link #seeThroughColor(int)}.
+     * @return The color that replaces the color of a background of the view.
+     */
+    private static int seeThroughColor(View view, int color, int replacement) {
+        if (replacement != 0 || Utils.isDarkModeEnabled()) return replacement;
+        for (View current = parentOf(view); current != null; current = parentOf(current)) {
+            if (hasId(current, PANE_FRAGMENT_CONTAINER_ID)) {
+                return current.getBackground() instanceof ColorDrawable page
+                        ? AmbientLightMath.raisedOnLightPage(color, page.getColor())
+                        : 0;
+            }
+        }
+        return 0;
+    }
+
     /** Litho backgrounds of the page color that wait to be mounted in the page. Main thread. */
     private static final Map<Drawable, Boolean> lithoPending = new WeakHashMap<>();
     /** Litho backgrounds of the page color the glow shows through. Main thread. */
@@ -803,7 +827,7 @@ public final class PageAmbientColors {
         try {
             // The page color, a darker one, and a slightly raised one, which is drawn as a
             // translucent fill, as the Enhanced ambient mode does on the watch page.
-            final int replacement = seeThroughColor(color);
+            int replacement = seeThroughColor(color);
             if (Looper.myLooper() != Looper.getMainLooper()) {
                 if (replacement != color) {
                     final Drawable pending = drawable;
@@ -832,6 +856,7 @@ public final class PageAmbientColors {
                 }
             }
             View host = hostOf(drawable);
+            if (host != null) replacement = seeThroughColor(host, color, replacement);
             if (replacement == color) {
                 lithoSeeThrough.remove(drawable);
                 lithoPending.remove(drawable);
@@ -1017,7 +1042,7 @@ public final class PageAmbientColors {
                     }
                 }
             }
-            final int replacement = seeThroughColor(color);
+            int replacement = seeThroughColor(color);
             if (replacement == color) {
                 keepRenderNextColor(unit);
                 return color;
@@ -1025,6 +1050,7 @@ public final class PageAmbientColors {
             View view = ElementHostsPatch.getBackgroundView(unit);
             if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
 
+            replacement = seeThroughColor(view, color, replacement);
             PageLight light = shownLight();
             View root = light == null ? null : light.rootRef.get();
             final boolean inPage = root != null
@@ -1894,6 +1920,12 @@ public final class PageAmbientColors {
                     // Still a ColorDrawable, which the app may expect its background to be.
                     return new ColorLight(view, color, false);
                 }
+                // Some bars of a channel without a banner have the plain black background of the app,
+                // which is darker than a dark theme color. Fill them as the page with the glow.
+                if (Color.alpha(value) == 255 && AmbientLightMath.luma(pageColor) <= 64
+                        && AmbientLightMath.luma(value) <= 24) {
+                    return new ColorLight(view, color, true);
+                }
                 return null;
             }
             if (always) return new ToolbarLight(view, background);
@@ -2424,20 +2456,30 @@ public final class PageAmbientColors {
                 canvas.restore();
 
                 final int sampledIgnoredForeground = ignoredForeground;
+                final Rect copiedRect = new Rect(rect);
                 sampling = true;
-                PixelCopy.request(window, new Rect(rect), bitmap, result -> {
-                    sampling = false;
+                // Before Android 14 the request blocks until the copy is finished.
+                Utils.runOnBackgroundThread(() -> {
                     try {
-                        if (!isLit()) {
-                            releaseSampleBitmaps();
-                            return;
-                        }
-                        if (result != PixelCopy.SUCCESS || page != sampledPage || !isCurrent()) return;
-                        analyze(bitmap, expected, sampledIgnoredForeground, sampleRegions);
+                        PixelCopy.request(window, copiedRect, bitmap, result -> {
+                            sampling = false;
+                            try {
+                                if (!isLit()) {
+                                    releaseSampleBitmaps();
+                                    return;
+                                }
+                                if (result != PixelCopy.SUCCESS || page != sampledPage || !isCurrent()) return;
+                                analyze(bitmap, expected, sampledIgnoredForeground, sampleRegions);
+                            } catch (Exception ex) {
+                                Logger.printException(() -> "analyze failure", ex);
+                            }
+                        }, handler);
                     } catch (Exception ex) {
-                        Logger.printException(() -> "analyze failure", ex);
+                        // Such as when the window went away.
+                        handler.post(() -> sampling = false);
+                        Logger.printException(() -> "sample copy failure", ex);
                     }
-                }, handler);
+                });
             } catch (Exception ex) {
                 sampling = false;
                 Logger.printException(() -> "sample failure", ex);

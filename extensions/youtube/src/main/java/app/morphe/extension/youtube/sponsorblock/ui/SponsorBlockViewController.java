@@ -356,6 +356,11 @@ public class SponsorBlockViewController {
             }
             bottomRowRef = new WeakReference<>(row);
         }
+        // The hidden player controls keep the bounds of their last layout, which can be of
+        // another player height, as the player of a 4:3 video is taller.
+        if (!row.isShown()) {
+            return layout.getPaddingBottom();
+        }
         return Math.max(0, getBottomInWindow(layout) - getBottomInWindow(row));
     }
 

@@ -76,6 +76,7 @@ import app.morphe.extension.youtube.patches.ShortsAutoplayPatch;
 import app.morphe.extension.youtube.patches.VideoDelayPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CopyTranscriptPatch;
+import app.morphe.extension.youtube.patches.captions.TranscriptSearchPatch;
 import app.morphe.extension.youtube.patches.components.PlayerFlyoutMenuComponentsFilter;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowTitleIcon;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
@@ -1256,6 +1257,15 @@ public final class FlyoutUtils {
                     nextButtonIndex,
                     flyoutVideoId,
                     PlayerFlyoutMenuComponentsFilter.getTopFlyoutMenuVisible()
+            );
+        }
+
+        if (TranscriptSearchPatch.isPatchIncluded()) {
+            nextButtonIndex = TranscriptSearchPatch.addFlyoutButton(
+                    flyoutPanel,
+                    nextButtonIndex,
+                    PlayerFlyoutMenuComponentsFilter.getTopFlyoutMenuVisible(),
+                    isShortFlyout
             );
         }
 

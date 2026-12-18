@@ -58,6 +58,7 @@ import app.morphe.extension.youtube.patches.FeedViewCountPatch;
 import app.morphe.extension.youtube.patches.UnwatchedVideosButton;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
+import app.morphe.extension.youtube.settings.DiscoveredNames;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.NavigationBar.NavigationButton;
@@ -305,6 +306,7 @@ public final class LayoutComponentsFilter extends Filter {
     private static final int WIDE_POST_SHOW_SHARE_BUTTON_FIELD = 10;
 
     private static final List<String> accountMenuFilterStrings = Utils.getFilterStrings(Settings.HIDE_ACCOUNT_MENU_FILTER_STRINGS);
+    private static final DiscoveredNames accountMenuNames = new DiscoveredNames(Settings.HIDE_ACCOUNT_MENU_FILTER_STRINGS_DISCOVERED);
     private static final int[] accountTopItemDepths = new int[]{3, 2}; // Start from the highest depth to avoid hiding the wrong parent first
     private static final int[] accountBottomItemModernDepths = new int[]{4, 3}; // Start from the highest depth to avoid hiding the wrong parent first
     private static final int[] accountBottomItemLegacyDepths = new int[]{3, 2}; // Start from the highest depth to avoid hiding the wrong parent first
@@ -332,11 +334,13 @@ public final class LayoutComponentsFilter extends Filter {
     );
 
     private static final List<String> channelTabFilterStrings = Utils.getFilterStrings(Settings.HIDE_CHANNEL_TAB_FILTER_STRINGS);
+    private static final DiscoveredNames channelTabNames = new DiscoveredNames(Settings.HIDE_CHANNEL_TAB_FILTER_STRINGS_DISCOVERED);
 
     @Nullable
     private static List<?> channelTabs;
 
     private static final List<String> flyoutMenuFilterStrings = Utils.getFilterStrings(Settings.HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS);
+    private static final DiscoveredNames flyoutMenuNames = new DiscoveredNames(Settings.HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS_DISCOVERED);
 
     /**
      * If the spacers between the channel page header buttons are hidden with the subscribe button.
@@ -622,6 +626,7 @@ public final class LayoutComponentsFilter extends Filter {
                 "compact_video.e",
                 "grid_video_wrapper.e",
                 "lockup.e",
+                "lockup_css.e", // Feed cards of a newer A/B test.
                 "video_lockup_with_attachment.e"
         );
 
@@ -1609,6 +1614,7 @@ public final class LayoutComponentsFilter extends Filter {
     private static void hideAccountItem(View textView, CharSequence menuTitleCharSequence, int[] depths) {
         try {
             if (!Settings.HIDE_ACCOUNT_MENU.get() || menuTitleCharSequence == null) return;
+            accountMenuNames.add(menuTitleCharSequence);
             if (accountMenuFilterStrings.isEmpty()) return;
 
             String menuTitleString = menuTitleCharSequence.toString();
@@ -1802,8 +1808,11 @@ public final class LayoutComponentsFilter extends Filter {
      * @return Whether to remove the channel tab from the list.
      */
     public static boolean hideChannelTab(@Nullable String channelTabText) {
-        if (!Utils.isNotEmpty(channelTabText) || !Settings.HIDE_CHANNEL_TAB.get()
-                || channelTabFilterStrings.isEmpty()) {
+        if (!Utils.isNotEmpty(channelTabText) || !Settings.HIDE_CHANNEL_TAB.get()) {
+            return false;
+        }
+        channelTabNames.add(channelTabText);
+        if (channelTabFilterStrings.isEmpty()) {
             return false;
         }
 
@@ -1884,8 +1893,11 @@ public final class LayoutComponentsFilter extends Filter {
      */
     @Nullable
     public static CharSequence hideFlyoutMenu(@Nullable CharSequence menuTitleCharSequence) {
-        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
-                || flyoutMenuFilterStrings.isEmpty()) {
+        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            return menuTitleCharSequence;
+        }
+        flyoutMenuNames.add(menuTitleCharSequence);
+        if (flyoutMenuFilterStrings.isEmpty()) {
             return menuTitleCharSequence;
         }
 
@@ -1908,9 +1920,11 @@ public final class LayoutComponentsFilter extends Filter {
      * @param menuTitleCharSequence raw text
      */
     public static void hideFlyoutMenu(TextView menuTextView, CharSequence menuTitleCharSequence) {
-        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
-                || flyoutMenuFilterStrings.isEmpty()
-                || !(menuTextView.getParent() instanceof View parentView)) {
+        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            return;
+        }
+        flyoutMenuNames.add(menuTitleCharSequence);
+        if (flyoutMenuFilterStrings.isEmpty() || !(menuTextView.getParent() instanceof View parentView)) {
             return;
         }
 
@@ -1932,8 +1946,11 @@ public final class LayoutComponentsFilter extends Filter {
      * @param menuTitleCharSequence title of the item
      */
     public static void hideFlyoutMenu(Menu menu, int menuItemId, @Nullable CharSequence menuTitleCharSequence) {
-        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
-                || flyoutMenuFilterStrings.isEmpty()) {
+        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            return;
+        }
+        flyoutMenuNames.add(menuTitleCharSequence);
+        if (flyoutMenuFilterStrings.isEmpty()) {
             return;
         }
 
@@ -1956,7 +1973,15 @@ public final class LayoutComponentsFilter extends Filter {
      * @param menuItems resolved items of one item of the menu
      */
     public static Iterable<?> hideFlyoutMenuItems(Iterable<?> menuItems) {
-        if (!Settings.HIDE_FEED_FLYOUT_MENU.get() || flyoutMenuFilterStrings.isEmpty()) {
+        if (!Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            return menuItems;
+        }
+        if (flyoutMenuFilterStrings.isEmpty()) {
+            for (Object menuItem : menuItems) {
+                if (menuItem instanceof FlyoutMenuItem flyoutMenuItem) {
+                    flyoutMenuNames.add(flyoutMenuItem.patch_getFlyoutMenuItemTitle());
+                }
+            }
             return menuItems;
         }
 
@@ -1964,6 +1989,7 @@ public final class LayoutComponentsFilter extends Filter {
         for (Object menuItem : menuItems) {
             if (menuItem instanceof FlyoutMenuItem flyoutMenuItem) {
                 CharSequence menuTitleCharSequence = flyoutMenuItem.patch_getFlyoutMenuItemTitle();
+                flyoutMenuNames.add(menuTitleCharSequence);
                 if (menuTitleCharSequence != null) {
                     String menuTitleString = menuTitleCharSequence.toString();
                     if (isFlyoutMenuFiltered(menuTitleString)) {

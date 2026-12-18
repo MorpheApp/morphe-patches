@@ -43,6 +43,7 @@ import app.morphe.extension.reddit.patches.ShowPostTextInFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.SnapFeedScrollPatch;
 import app.morphe.extension.reddit.patches.SubredditFiltersPatch;
+import app.morphe.extension.reddit.patches.SwipePostsPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
@@ -92,6 +93,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 ContentTypeFilterPatch.isPatchIncluded() ||
                 FlairFiltersPatch.isPatchIncluded() ||
                 HideViewedPostsPatch.isPatchIncluded() ||
+                SwipePostsPatch.isPatchIncluded() ||
                 KeywordFiltersPatch.isPatchIncluded() ||
                 SubredditFiltersPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
@@ -384,6 +386,21 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
         if (HideViewedPostsPatch.isPatchIncluded()) {
             group.addPreference(new HideViewedPostsPreference(context));
             group.addPreference(new ViewedPostsPreference(context));
+        }
+
+        if (SwipePostsPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.SWIPE_POSTS
+            ));
+            addIndentedPreference(group, new CustomDialogListPreference(
+                    context,
+                    Settings.SWIPE_POSTS_RIGHT
+            ));
+            addIndentedPreference(group, new CustomDialogListPreference(
+                    context,
+                    Settings.SWIPE_POSTS_LEFT
+            ));
         }
 
         if (KeywordFiltersPatch.isPatchIncluded()) {

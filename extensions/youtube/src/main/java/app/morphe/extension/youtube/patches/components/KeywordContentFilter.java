@@ -43,6 +43,7 @@ import java.util.Map;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferHideStatsTracker;
 import app.morphe.extension.shared.patches.components.BufferPhraseFilter;
 import app.morphe.extension.shared.patches.components.ContextInterface;
@@ -433,16 +434,21 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     }
 
     @Override
-    protected boolean isSearchedPath(CharSequence path, StringFilterGroup matchedGroup) {
+    protected boolean isSearchedPath(ContextInterface contextInterface, CharSequence path,
+                                     StringFilterGroup matchedGroup) {
+        // RenderNext only has the root, whose buffer is the whole element. The element is then
+        // drawn with Litho, and hidden there.
+        final boolean renderNext = ElementHostsPatch.isRenderNextContext(contextInterface);
+
         if (matchedGroup == postsFilter) {
-            return Utils.endsWith(path, ROOT_ELEMENT_PATH_END) && !isPostsPage();
+            return (renderNext || Utils.endsWith(path, ROOT_ELEMENT_PATH_END)) && !isPostsPage();
         }
 
         if (matchedGroup == shelvesFilter) {
             // Elements inside the root element have the same start of the path.
-            return Utils.endsWith(path, ROOT_ELEMENT_PATH_END)
+            return (renderNext || (Utils.endsWith(path, ROOT_ELEMENT_PATH_END)
                     && TextUtils.indexOf(path, ROOT_ELEMENT_PATH_END)
-                    == path.length() - ROOT_ELEMENT_PATH_END.length()
+                    == path.length() - ROOT_ELEMENT_PATH_END.length()))
                     && NavigationBar.isSearchBarActive();
         }
 

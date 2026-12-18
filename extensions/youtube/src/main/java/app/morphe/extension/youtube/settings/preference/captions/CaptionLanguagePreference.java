@@ -18,7 +18,6 @@ import android.os.Bundle;
 import android.util.AttributeSet;
 
 
-import java.text.Collator;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -65,8 +64,7 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         for (String code : CaptionLanguage.pickerValues(selected)) {
             languages.add(new Choice(code, languageLabel(code, locale)));
         }
-        Collator collator = Collator.getInstance(locale);
-        languages.sort((first, second) -> collator.compare(first.label().toString(), second.label().toString()));
+        Choice.sortByLabel(languages, locale);
         choices.addAll(languages);
         return choices;
     }

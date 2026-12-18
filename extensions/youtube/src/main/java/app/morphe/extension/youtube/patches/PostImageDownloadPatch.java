@@ -48,6 +48,7 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -1235,8 +1236,11 @@ public final class PostImageDownloadPatch {
         String key;
         final DownloadButton button = new DownloadButton();
         boolean buttonAdded;
-        /** Buttons moved left to make room for the download button. */
-        final List<View> shiftedButtons = new ArrayList<>();
+        /**
+         * Buttons moved left to make room for the download button. Kept weakly, as they are in the root host,
+         * which is the key of the post cards and would otherwise never be removed.
+         */
+        final List<WeakReference<View>> shiftedButtons = new ArrayList<>();
 
         /**
          * Places the button in the row of the anchor button.
@@ -1352,7 +1356,7 @@ public final class PostImageDownloadPatch {
                 }
                 view.setTranslationX(-size);
                 view.addOnAttachStateChangeListener(SHIFTED_BUTTON_RESET);
-                shiftedButtons.add(view);
+                shiftedButtons.add(new WeakReference<>(view));
             }
             return right;
         }
@@ -1368,7 +1372,11 @@ public final class PostImageDownloadPatch {
         }
 
         private void resetShiftedButtons(ViewGroup root) {
-            for (View view : shiftedButtons) {
+            for (WeakReference<View> ref : shiftedButtons) {
+                View view = ref.get();
+                if (view == null) {
+                    continue;
+                }
                 view.removeOnAttachStateChangeListener(SHIFTED_BUTTON_RESET);
                 // The view can be used again for another component.
                 if (isDescendant(view, root)) {

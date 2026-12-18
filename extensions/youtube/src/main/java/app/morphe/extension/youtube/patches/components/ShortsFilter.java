@@ -108,6 +108,11 @@ public final class ShortsFilter extends Filter {
      */
     private static final String MODERN_FEED_LOCKUP_PATH = "lockup.e";
     /**
+     * Shorts of a channel, on its Home and Shorts tabs, whose Shorts lockup is also a match of
+     * {@link #MODERN_FEED_LOCKUP_PATH}. The Shorts of the search results can use it too.
+     */
+    private static final String CHANNEL_SHORTS_IDENTIFIER = "shorts_pivot_item";
+    /**
      * Path from the ReelWatchEndpoint to the command that only promotions of YouTube itself have,
      * such as the 'Get Premium' page of the YouTube channel. The Shorts player runs the command
      * when it shows the page, and the command marks the promotion as seen.
@@ -212,7 +217,7 @@ public final class ShortsFilter extends Filter {
 
         channelProfile = new StringFilterGroup(
                 Settings.HIDE_SHORTS_CHANNEL,
-                "shorts_pivot_item"
+                CHANNEL_SHORTS_IDENTIFIER
         );
 
         channelProfileShelfHeader = new ByteArrayFilterGroup(
@@ -644,6 +649,12 @@ public final class ShortsFilter extends Filter {
                 }
                 // Same check as the Shorts shelf header, to not hide the Shorts tab of a channel.
                 if (Utils.contains(path, MODERN_FEED_LOCKUP_PATH) && !contextInterface.isHomeFeedOrRelatedVideo()) {
+                    return false;
+                }
+                // The Shorts of a channel have their own setting, as checked by the identifier. The Shorts of
+                // the Home tab of a channel are not in a horizontal collection, so the check above takes them
+                // for the Home feed.
+                if (Utils.startsWith(path, CHANNEL_SHORTS_IDENTIFIER) && !NavigationBar.isSearchBarActive()) {
                     return false;
                 }
                 // When a video is autoplaying in the feed, no new components are drawn on the screen.

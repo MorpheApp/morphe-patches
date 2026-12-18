@@ -40,28 +40,38 @@ val alwaysShowHidePatch = patch(
             )
         }
 
-        // Match indexes of the move-result of each check, last first so earlier indexes stay valid.
-        val (fingerprint, moveResultMatchIndexes) = if (is_2026_42_0_or_greater) {
-            PostMenuHideCheckFingerprint to listOf(2)
-        } else {
-            PostMenuHideCheckLegacyFingerprint to listOf(4, 2)
-        }
-
-        fingerprint.method.apply {
-            moveResultMatchIndexes.forEach { matchIndex ->
-                val index = fingerprint.instructionMatches[matchIndex].index
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
-
-                addInstructions(
-                    index + 1,
-                    """
-                        invoke-static { v$register }, $EXTENSION_CLASS->isHideReplaced(Z)Z
-                        move-result v$register
-                    """
-                )
-            }
-        }
+        hookHideReplacedCheck(EXTENSION_CLASS)
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
+    }
+}
+
+/**
+ * Overrides if recommendation options replace Hide in the feed post menu,
+ * using the isHideReplaced(Z)Z method of the extension class. Requires 2026.40.0+
+ */
+internal fun hookHideReplacedCheck(extensionClass: String) {
+    // Match indexes of the move-result of each check, last first so earlier indexes stay valid.
+    val (fingerprint, moveResultMatchIndexes) = if (is_2026_42_0_or_greater) {
+        PostMenuHideCheckFingerprint to listOf(2)
+    } else {
+        PostMenuHideCheckLegacyFingerprint to listOf(4, 2)
+    }
+
+    // Another patch may have already hooked the method.
+    fingerprint.clearMatch()
+    fingerprint.method.apply {
+        moveResultMatchIndexes.forEach { matchIndex ->
+            val index = fingerprint.instructionMatches[matchIndex].index
+            val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+            addInstructions(
+                index + 1,
+                """
+                    invoke-static { v$register }, $extensionClass->isHideReplaced(Z)Z
+                    move-result v$register
+                """
+            )
+        }
     }
 }
