@@ -7,9 +7,11 @@
 
 package app.morphe.extension.youtube.shared;
 
+import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.ImageView;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
@@ -35,6 +37,9 @@ public final class ActionBarMenu {
 
     /** Menus of the action bar, which YouTube may keep after leaving the page that colored them. */
     private static final Map<Menu, Boolean> menus = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /** Toolbar icons added by Morphe, which YouTube tints with its toolbar color but does not reset. */
+    private static final Map<ImageView, Boolean> toolbarIcons = Collections.synchronizedMap(new WeakHashMap<>());
 
     private static final Event<Integer> onIconColorChange = new Event<>();
 
@@ -74,7 +79,21 @@ public final class ActionBarMenu {
             // YouTube may keep a menu it tinted for the page that was left.
             tintMenus(currentColor);
         }
+        tintToolbarIcons(currentColor);
         onIconColorChange.invoke(currentColor);
+    }
+
+    /**
+     * Registers a toolbar icon added by Morphe, which YouTube tints with its toolbar color.
+     * <p>
+     * Must be called from the main thread.
+     */
+    public static void addToolbarIcon(@Nullable ImageView imageView) {
+        if (imageView == null) {
+            return;
+        }
+        toolbarIcons.put(imageView, Boolean.TRUE);
+        tintToolbarIcons(getIconColor());
     }
 
     /**
@@ -104,6 +123,7 @@ public final class ActionBarMenu {
         iconColor = null;
         final int color = getIconColor();
         tintMenus(color);
+        tintToolbarIcons(color);
         if (changed) {
             onIconColorChange.invoke(color);
         }
@@ -129,6 +149,23 @@ public final class ActionBarMenu {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "tintMenus failure", ex);
+        }
+    }
+
+    /**
+     * Tints the toolbar icons added by Morphe, which YouTube does not tint again when the page changes.
+     * Must be called from the main thread.
+     */
+    private static void tintToolbarIcons(@ColorInt int color) {
+        try {
+            final ColorStateList tint = ColorStateList.valueOf(color);
+            for (ImageView imageView : toolbarIcons.keySet()) {
+                if (imageView != null) {
+                    imageView.setImageTintList(tint);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "tintToolbarIcons failure", ex);
         }
     }
 
