@@ -48,8 +48,21 @@ public class FilterNamesPreference extends Preference {
                 Setting.getSettingFromPath(getKey() + "_discovered")));
     }
 
+    /**
+     * Newer layouts of some menus have no items the filter can see, so the list would stay empty.
+     */
+    private boolean hasNames() {
+        return !Utils.getFilterStrings(getFilterSetting()).isEmpty() || !getDiscovered().get().isEmpty();
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return super.isEnabled() && hasNames();
+    }
+
     @Override
     public CharSequence getSummary() {
+        if (!hasNames()) return str("morphe_filter_names_discovered_hint");
         List<String> filters = Utils.getFilterStrings(getFilterSetting());
         return filters.isEmpty()
                 ? str(getKey() + "_summary")
