@@ -25,6 +25,7 @@ import android.widget.TextView;
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -214,9 +215,10 @@ public final class FeedVideoCardsPatch {
      * Root host that is not shaped like a full width card -> the hosts inside it that the like count is drawn on:
      * the host of a thumbnail beside the texts (see {@link #findSideThumbnail(ViewGroup)}), or the cards
      * of a row of a grid, such as the shelves of a channel on tablets, which are shaped like full width cards.
+     * The hosts are kept weakly, as they are in the root host, which would otherwise never be removed.
      * Used only on the main thread.
      */
-    private static final Map<ViewGroup, List<ViewGroup>> innerCards = new WeakHashMap<>();
+    private static final Map<ViewGroup, List<WeakReference<ViewGroup>>> innerCards = new WeakHashMap<>();
 
     /** Shorts that are kept. */
     private static final int MAX_SHORTS = 500;
@@ -351,14 +353,15 @@ public final class FeedVideoCardsPatch {
      */
     @Nullable
     public static ViewGroup findInnerCardAt(ViewGroup root, float rootX, float rootY) {
-        List<ViewGroup> cards = innerCards.get(root);
+        List<WeakReference<ViewGroup>> cards = innerCards.get(root);
         if (cards == null || cards.size() < 2) {
             return null;
         }
         Rect bounds = new Rect();
         final int x = Math.round(rootX);
         final int y = Math.round(rootY);
-        for (ViewGroup card : cards) {
+        for (WeakReference<ViewGroup> cardRef : cards) {
+            ViewGroup card = cardRef.get();
             if (card == null || !card.isShown()) {
                 continue;
             }
@@ -1860,14 +1863,22 @@ public final class FeedVideoCardsPatch {
                 }
                 final String cardVideoId = PLAYLIST.equals(videoId) ? null : videoId;
 
-                List<ViewGroup> previousCards = cards.isEmpty()
-                        ? innerCards.remove(root)
-                        : innerCards.put(root, cards);
+                List<WeakReference<ViewGroup>> previousCards;
+                if (cards.isEmpty()) {
+                    previousCards = innerCards.remove(root);
+                } else {
+                    List<WeakReference<ViewGroup>> cardRefs = new ArrayList<>(cards.size());
+                    for (ViewGroup card : cards) {
+                        cardRefs.add(new WeakReference<>(card));
+                    }
+                    previousCards = innerCards.put(root, cardRefs);
+                }
                 if (previousCards != null) {
-                    for (ViewGroup previous : previousCards) {
+                    for (WeakReference<ViewGroup> previousRef : previousCards) {
+                        ViewGroup previous = previousRef.get();
                         // Litho reuses the hosts, so a previous card can be in another root host now,
                         // which draws on it.
-                        if (!cards.contains(previous) && findRootHost(previous) == root) {
+                        if (previous != null && !cards.contains(previous) && findRootHost(previous) == root) {
                             cardVideoIds.remove(previous);
                             FeedEngagementCountsPatch.onCardLaidOut(previous, null, null);
                             if (shortsCards.remove(previous)) {

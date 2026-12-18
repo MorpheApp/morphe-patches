@@ -44,6 +44,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -303,12 +304,29 @@ public final class NavigationBarPatch {
         // theme patch keeps the color of the dot the same way.
         if (HIDE_NAVIGATION_NEW_CONTENT_DOT && newContentDotId != 0) {
             try {
-                tabView.getViewTreeObserver().addOnPreDrawListener(() -> {
+                ViewTreeObserver.OnPreDrawListener hideDot = () -> {
                     View dot = tabView.findViewById(newContentDotId);
                     if (dot != null && !(dot instanceof ViewStub) && dot.getVisibility() == View.VISIBLE) {
                         dot.setVisibility(View.INVISIBLE);
                     }
                     return true;
+                };
+
+                // Only while attached, the observer of the window outlives the tab.
+                // The app creates the tabs again whenever the navigation bar changes.
+                if (tabView.isAttachedToWindow()) {
+                    tabView.getViewTreeObserver().addOnPreDrawListener(hideDot);
+                }
+                tabView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                    @Override
+                    public void onViewAttachedToWindow(@NonNull View view) {
+                        view.getViewTreeObserver().addOnPreDrawListener(hideDot);
+                    }
+
+                    @Override
+                    public void onViewDetachedFromWindow(@NonNull View view) {
+                        view.getViewTreeObserver().removeOnPreDrawListener(hideDot);
+                    }
                 });
             } catch (Exception ex) {
                 Logger.printException(() -> "navigationTabCreated new content dot failure", ex);
