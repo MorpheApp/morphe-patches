@@ -81,6 +81,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -288,6 +289,11 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
      * Settings text longer than this is not fully copied by some keyboards, such as Gboard.
      */
     private static final int SETTINGS_CLIPBOARD_MAX_LENGTH = 20_000;
+
+    /**
+     * Characters not allowed in file names by FAT and some document providers.
+     */
+    private static final Pattern INVALID_FILE_NAME_CHARACTERS = Pattern.compile("[\\\\/:*?\"<>|]");
 
     private Collection<String> pendingLinesToExport = null;
     private Consumer<Boolean> pendingTextExportResult = null;
@@ -543,18 +549,23 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
      * @return App name, kind and date, suggested as the name of an exported file.
      */
     public static String exportFileName(String kind) {
-        return exportFileName(kind, null);
+        return exportFileName(kind, false);
     }
 
-    private static String exportFileName(String kind, @Nullable String versionInfo) {
+    /**
+     * @param includeVersions If the app version and the patches version are added after the date,
+     *                        so exports of different versions can be told apart.
+     */
+    private static String exportFileName(String kind, boolean includeVersions) {
         String appName = Utils.getApplicationName().replaceAll("\\s+", "_");
         String date = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
 
         String fileName = appName + "_" + kind + "_" + date;
-        if (versionInfo != null) {
-            fileName += versionInfo;
+        if (includeVersions) {
+            fileName += " (" + Utils.getAppVersionName() + " - " + Utils.getPatchesReleaseVersion() + ")";
         }
-        return fileName + ".txt";
+
+        return INVALID_FILE_NAME_CHARACTERS.matcher(fileName).replaceAll("_") + ".txt";
     }
 
     public void exportActivity() {
@@ -564,8 +575,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     }
 
     private void exportSettingsText(String textToExport) {
-        String versionInfo = "(" + Utils.getAppVersionName() + " - " + Utils.getPatchesReleaseVersion() + ")";
-        exportTextActivity(exportFileName("Settings", versionInfo), textToExport, success -> showLocalizedToast(
+        exportTextActivity(exportFileName("Settings", true), textToExport, success -> showLocalizedToast(
                 success ? "morphe_settings_export_file_success" : "morphe_settings_export_file_failed",
                 success ? "Settings exported successfully" : "Failed to export settings"));
     }
