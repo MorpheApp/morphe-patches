@@ -295,7 +295,8 @@ public final class CommentsSearchFilter extends Filter {
             if (separator >= 0) {
                 // Replies are not searched. The replies of a shown comment stay shown,
                 // and the replies of a hidden comment are hidden with it.
-                CommentDecision parent = commentDecisions.get(commentId.substring(0, separator));
+                CommentDecision parent = findDecision(commentDecisions,
+                        commentId.substring(0, separator), terms);
                 return parent != null && parent.hidden;
             }
         }
@@ -330,7 +331,21 @@ public final class CommentsSearchFilter extends Filter {
 
     private static boolean isRepliesHidden(CharSequence path, byte[] buffer,
                                            List<String> terms, @Nullable CommentDecision last) {
-        CommentDecision comment = findCommentOfReplies(buffer, terms);
+        // The model of a reply button or of a reply holds the id of the comment whose replies they are.
+        // Looking it up directly avoids matching unrelated shared ids, and works even when the search
+        // reloaded the comments without laying out their components again.
+        final String repliedCommentId = getRepliedCommentId(buffer);
+        CommentDecision comment;
+        if (repliedCommentId != null) {
+            comment = findDecision(commentDecisions, repliedCommentId, terms);
+            if (comment == null) {
+                // The decision of the comment is not known. Showing the replies of a shown comment
+                // is better than hiding them with a stale decision or an unrelated shared id.
+                return false;
+            }
+        } else {
+            comment = findCommentOfReplies(buffer, terms);
+        }
         if (comment == null) {
             // No id is shared with a comment, so the replies are of the comment laid out before them.
             if (last == null || last.terms != terms || !last.hideReplies) {
@@ -355,8 +370,12 @@ public final class CommentsSearchFilter extends Filter {
     private static CommentDecision findCommentOfReplies(byte[] buffer, List<String> terms) {
         CommentDecision hiddenComment = null;
         for (String id : findIds(buffer, MAX_IDS_PER_COMMENT)) {
-            CommentDecision decision = commentIds.get(id);
-            if (decision == null || decision == AMBIGUOUS_ID || decision.terms != terms) {
+            CommentDecision decision = findDecision(commentDecisions, id, terms);
+            if (decision != null) {
+                return decision;
+            }
+            decision = findDecision(commentIds, id, terms);
+            if (decision == null || decision == AMBIGUOUS_ID) {
                 continue;
             }
             if (!decision.hidden) {
@@ -365,6 +384,18 @@ public final class CommentsSearchFilter extends Filter {
             hiddenComment = decision;
         }
         return hiddenComment;
+    }
+
+    /**
+     * @return The decision of the id for the current search, or null if none.
+     *         The terms are compared by identity, as each search has its own list,
+     *         so a decision of a previous search is never used.
+     */
+    @Nullable
+    private static CommentDecision findDecision(Map<String, CommentDecision> decisions,
+                                                String id, List<String> terms) {
+        CommentDecision decision = decisions.get(id);
+        return decision == null || decision.terms != terms ? null : decision;
     }
 
     private static void rememberIds(SearchedComment searched, CommentDecision decision) {
@@ -388,6 +419,14 @@ public final class CommentsSearchFilter extends Filter {
                 }
             }
         }
+    }
+
+    private static void rememberShownComment(String commentId, List<String> terms) {
+        CommentDecision existing = commentDecisions.get(commentId);
+        if (existing != null && existing.terms == terms && !existing.hidden) {
+            return;
+        }
+        commentDecisions.put(commentId, new CommentDecision(terms, false));
     }
 
     /**
@@ -498,6 +537,39 @@ public final class CommentsSearchFilter extends Filter {
     }
 
     /**
+     * @return The id of the comment whose replies are the element, or are shown by its button,
+     *         or null if the element is not a reply and does not show replies.
+     */
+    @Nullable
+    private static String getRepliedCommentId(byte[] buffer) {
+        try {
+            var model = KeywordContentFilter.findModel(Element.parseFrom(buffer));
+            if (model == null) {
+                return null;
+            }
+            if (model.hasCommentModel()) {
+                String commentId = model.getCommentModel().getData().getProperties().getCommentId();
+                final int separator = commentId.indexOf(REPLY_ID_SEPARATOR);
+                if (separator >= 0) {
+                    return commentId.substring(0, separator);
+                }
+            }
+            var viewModel = model.getYoutubeModel().getViewModel();
+            if (viewModel.hasViewRepliesButtonViewModel()) {
+                String commentId = viewModel.getViewRepliesButtonViewModel().getCommentId();
+                if (!commentId.isEmpty()) {
+                    // The button of a reply can hold the id of the reply.
+                    final int separator = commentId.indexOf(REPLY_ID_SEPARATOR);
+                    return separator < 0 ? commentId : commentId.substring(0, separator);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getRepliedCommentId failure", ex);
+        }
+        return null;
+    }
+
+    /**
      * Injection point.
      * Called for each entity sent by the server, before the elements that refer to it.
      *
@@ -559,7 +631,8 @@ public final class CommentsSearchFilter extends Filter {
             final int replySeparator = commentId == null ? -1 : commentId.indexOf(REPLY_ID_SEPARATOR);
             if (replySeparator >= 0) {
                 // Replies are not searched. Only the replies of a hidden comment are hidden.
-                CommentDecision parent = commentDecisions.get(commentId.substring(0, replySeparator));
+                CommentDecision parent = findDecision(commentDecisions,
+                        commentId.substring(0, replySeparator), terms);
                 return parent != null && parent.hidden ? EMPTY_ELEMENT : bytes;
             }
 
@@ -574,8 +647,20 @@ public final class CommentsSearchFilter extends Filter {
                     text.append('\n').append(new String(entity.payload, StandardCharsets.UTF_8));
                 }
             }
-            if (commentEntity == null || containsAllTerms(foldCase(text.toString()), terms)) {
+            final boolean matchesTerms = containsAllTerms(foldCase(text.toString()), terms);
+            if (commentEntity == null) {
+                if (matchesTerms && commentId != null) {
+                    rememberShownComment(commentId, terms);
+                }
                 return bytes; // The filter searches the comment when it's laid out.
+            }
+            if (matchesTerms) {
+                // Remember that the comment is shown, so its replies and replies button are not
+                // mistaken for the replies of a hidden comment when they are laid out separately.
+                if (commentId != null) {
+                    rememberShownComment(commentId, terms);
+                }
+                return bytes;
             }
 
             // The replies of the comment can be laid out outside the comment on some app versions,
