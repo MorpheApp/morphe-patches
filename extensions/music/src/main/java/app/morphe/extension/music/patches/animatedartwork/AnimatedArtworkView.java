@@ -65,7 +65,7 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 
 /**
  * Plays an artwork video in a loop over the player artwork, or as the background of the full
- * player, while the player artwork is shown and the music plays.
+ * player, while the player artwork is shown.
  */
 @SuppressLint("ViewConstructor")
 final class AnimatedArtworkView extends TextureView
@@ -382,14 +382,15 @@ final class AnimatedArtworkView extends TextureView
     }
 
     /**
-     * Plays the video while the music plays and the view is shown, and pauses it otherwise.
+     * Plays the video while the view is shown, including while the music is paused,
+     * and pauses it otherwise.
      */
     void updatePlayback() {
         MediaPlayer player = this.player;
         if (player == null || !prepared) return;
 
         try {
-            final boolean play = AnimatedArtworkPatch.isMusicPlaying() && isShown();
+            final boolean play = isShown() && getWindowVisibility() == VISIBLE;
             if (play != player.isPlaying()) {
                 if (play) {
                     player.start();
