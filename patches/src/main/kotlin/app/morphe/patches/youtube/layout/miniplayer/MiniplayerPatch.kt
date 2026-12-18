@@ -109,7 +109,7 @@ val miniplayerPatch = patch(
             if (!is_21_29_or_greater) {
                 preferences += ListPreference("morphe_miniplayer_type")
             } else {
-                // Only modern 4 is left, plus the minimal bar rebuilt on top of it.
+                // Only modern 4 is left, plus the minimal bar and modern 3 rebuilt on top of it.
                 preferences += ListPreference(
                     key = "morphe_miniplayer_type",
                     entriesKey = "morphe_miniplayer_type_21_29_entries",
@@ -143,9 +143,7 @@ val miniplayerPatch = patch(
         preferences += SwitchPreference("morphe_miniplayer_docked", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_glass", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_disable_rounded_corners")
-        if (!is_21_29_or_greater) {
-            preferences += SwitchPreference("morphe_miniplayer_hide_overlay_buttons")
-        }
+        preferences += SwitchPreference("morphe_miniplayer_hide_overlay_buttons")
         if (!is_21_32_or_greater) {
             preferences += TextPreference("morphe_miniplayer_width_dip", inputType = InputType.NUMBER)
         }
