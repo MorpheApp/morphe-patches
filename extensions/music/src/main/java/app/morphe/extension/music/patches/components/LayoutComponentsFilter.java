@@ -172,6 +172,32 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
+     * Hides the persistent bottom "No connection" bar inflated when offline.
+     */
+    public static void hideNoConnectionBar(View view) {
+        if (Settings.HIDE_NO_CONNECTION_BAR.get()) {
+            view.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * Injection point.
+     * Keeps the bottom status bar hidden if the app changes its visibility.
+     */
+    public static int getNoConnectionBarVisibility(int visibility) {
+        return Settings.HIDE_NO_CONNECTION_BAR.get() ? View.GONE : visibility;
+    }
+
+    /**
+     * Injection point.
+     * Returns if the offline "No connection" mealbar should be hidden.
+     */
+    public static boolean hideOfflineMealbar() {
+        return Settings.HIDE_NO_CONNECTION_BAR.get();
+    }
+
+    /**
+     * Injection point.
      */
     public static void hideNewButton(View view) {
         Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);
