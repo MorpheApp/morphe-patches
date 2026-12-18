@@ -17,7 +17,11 @@ import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.text.style.ForegroundColorSpan;
 import android.text.style.ImageSpan;
+import android.text.style.MetricAffectingSpan;
 import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
@@ -285,6 +289,8 @@ public final class LayoutComponentsFilter extends Filter {
      * Path of the metadata of a video of a channel page, such as "1M · 2d ago".
      */
     private static final String VIDEO_METADATA_CONTENT_PATH = "|metadata_content.e";
+
+    private static final String VIDEO_METADATA_TEMPLATE = "video_metadata.e";
 
     /**
      * Field of the model of the videos of the classic layout (video_lockup_with_attachment.e), and its fields
@@ -2791,10 +2797,19 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
         try {
+            final boolean sanitizeVideoSubtitle = Settings.SANITIZE_VIDEO_SUBTITLE.get();
             final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get();
             final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
-            if ((!hideViewCount && !hideUploadTime) || text == null
+            if ((!sanitizeVideoSubtitle && !hideViewCount && !hideUploadTime) || text == null
                     || !ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                return text;
+            }
+
+            if (sanitizeVideoSubtitle
+                    && Utils.startsWithAny(contextInterface.patch_getIdentifier(), VIDEO_METADATA_TEMPLATE)) {
+                text = sanitizeVideoSubtitle(text);
+            }
+            if (!hideViewCount && !hideUploadTime) {
                 return text;
             }
 
@@ -2814,6 +2829,31 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         return text;
+    }
+
+    private static CharSequence sanitizeVideoSubtitle(CharSequence text) {
+        if (!(text instanceof Spanned)) {
+            return text;
+        }
+
+        SpannableStringBuilder builder = new SpannableStringBuilder(text);
+        for (CharacterStyle span : builder.getSpans(0, builder.length(), CharacterStyle.class)) {
+            final int start = builder.getSpanStart(span);
+            final int end = builder.getSpanEnd(span);
+            if (start < 0 || (start == 0 && end == builder.length())) {
+                continue;
+            }
+            if (span instanceof ImageSpan || (span instanceof CharacterStyle && !(span instanceof ClickableSpan)
+                    && !(span instanceof ForegroundColorSpan) && !(span instanceof MetricAffectingSpan))) {
+                builder.delete(start, end);
+            }
+        }
+
+        if (builder.length() == text.length()) {
+            return text;
+        }
+        Logger.printDebug(() -> "Sanitized RenderNext video subtitle: " + text + " to: " + builder);
+        return new SpannableString(builder);
     }
 
     /**
