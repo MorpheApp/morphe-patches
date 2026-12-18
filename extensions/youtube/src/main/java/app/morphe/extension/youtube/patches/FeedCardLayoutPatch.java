@@ -42,6 +42,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementCo
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementsExperiments;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommandHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupImage;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupMetadata;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupMetadataViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupModel;
@@ -297,8 +298,15 @@ public class FeedCardLayoutPatch {
                     ? "https://www.youtube.com/watch?v=" + mixVideoId.group(1) + "&list=" + playlistId
                     : "https://www.youtube.com/playlist?list=" + playlistId);
         }
-        if (metadata.getImage().hasDecoratedAvatarViewModel()) {
-            DecoratedAvatarViewModel avatar = metadata.getImage().getDecoratedAvatarViewModel();
+        LockupImage image = metadata.getImage();
+        if (image.hasAvatarStackViewModel()) {
+            // The classic layout has the avatars of the channels of a collaboration in their own field.
+            videoData.setAvatarStack(image);
+        } else if (image.getDecoratedAvatarViewModel().hasLiveData()) {
+            // The classic layout draws the live ring only around the avatar in its own field.
+            videoData.setDecoratedAvatar(image);
+        } else if (image.hasDecoratedAvatarViewModel()) {
+            DecoratedAvatarViewModel avatar = image.getDecoratedAvatarViewModel();
             AvatarViewModel avatarViewModel = avatar.getAvatar().getAvatarViewModel();
             videoData.setAvatar(ChannelAvatar.newBuilder()
                     .setImage(avatarViewModel.getImage())
