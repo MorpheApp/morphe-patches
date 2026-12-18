@@ -193,6 +193,10 @@ final class AssistantLocalModel {
      * New vectors are saved after this many, so indexing that is cut short does not start over.
      */
     private static final int INDEX_SAVE_INTERVAL = 100;
+    /**
+     * CPU threads of the engine that indexes settings in the background.
+     */
+    private static final int BACKGROUND_THREAD_COUNT = 1;
     private static final String PARTIAL_SUFFIX = ".part";
     /**
      * Room for the unpacked native library and for the phone to keep working.
@@ -900,9 +904,15 @@ final class AssistantLocalModel {
                 }
                 if (!getMissing(getKnownVectors(indexFile), current).isEmpty()) {
                     loadRuntime(directory);
-                    boolean startedEngine = engine == null;
+                    EmbeddingEngine indexEngine = engine;
+                    // An engine of its own on one thread, so indexing all settings after an
+                    // update does not take every core while the app is in use.
+                    boolean startedEngine = indexEngine == null;
+                    if (startedEngine) {
+                        indexEngine = createEngine(modelPath, cacheDir, BACKGROUND_THREAD_COUNT);
+                    }
                     try {
-                        addMissingVectors(getEngine(modelPath, cacheDir), indexFile, current,
+                        addMissingVectors(indexEngine, indexFile, current,
                                 percent -> Utils.runOnMainThread(() -> {
                                     if (backgroundIndexing) {
                                         searchPreparePercent = percent;
@@ -911,7 +921,11 @@ final class AssistantLocalModel {
                                 }));
                     } finally {
                         if (startedEngine) {
-                            closeEngineOnEngineThread();
+                            try {
+                                indexEngine.close();
+                            } catch (Exception ex) {
+                                Logger.printException(() -> "closeEngine failure", ex);
+                            }
                         }
                     }
                 }
@@ -1126,11 +1140,22 @@ final class AssistantLocalModel {
         if (current != null) {
             return current;
         }
+        EmbeddingEngine created = createEngine(modelPath, cacheDir, null);
+        engine = created;
+        return created;
+    }
+
+    /**
+     * @param threadCount CPU threads the engine computes with, or null for the default of the
+     *                    runtime, which uses most of the cores.
+     */
+    private static EmbeddingEngine createEngine(String modelPath, String cacheDir,
+                                                @Nullable Integer threadCount) {
         final long start = System.currentTimeMillis();
         // The CPU is fast enough for embeddings, and the GPU delegate of some phones gives
         // broken output for models that work on the CPU.
         EmbeddingEngine created = new EmbeddingEngine(new EmbeddingEngineConfig(
-                modelPath, new Backend.CPU(), null, null, cacheDir));
+                modelPath, new Backend.CPU(threadCount, null), null, null, cacheDir));
         try {
             created.initialize();
         } catch (Throwable ex) {
@@ -1142,7 +1167,6 @@ final class AssistantLocalModel {
         }
         Logger.printDebug(() -> "Created embedding engine in "
                 + (System.currentTimeMillis() - start) + "ms");
-        engine = created;
         return created;
     }
 
