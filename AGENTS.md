@@ -20,7 +20,7 @@ Repository guidance for AI coding agents working in `MorpheApp/morphe-patches`.
 
 - **Patches (Kotlin, JVM 17, AnimalSniffer Android API 26)**: `patches/src/main/kotlin/app/morphe/patches/{all,shared,youtube,music,reddit,util}/`
   - Android stubs: `patches/stub/` | Unit tests: `patches/src/test/kotlin/app/morphe/patches/`
-- **Extensions (Java, minSdk 26)**:
+- **Extensions (Java, minSdk 26; Reddit 28)**:
   - Library subprojects (`*/library/src/main/java/app/morphe/extension/`): `extensions/shared/library`, `extensions/shared-youtube/library`, `extensions/assistant/library`
   - App modules (`*/src/main/java/app/morphe/extension/`): `extensions/youtube`, `extensions/music`, `extensions/reddit`
   - Feature-specific all-app extension: `extensions/all/change-version-code/src/main/java`

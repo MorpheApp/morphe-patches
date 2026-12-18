@@ -31,7 +31,8 @@ Reference for creating and maintaining YouTube patches (`com.google.android.yout
 | Video ID hooks | `videoIdPatch` (`youtube/video/videoid/VideoIdPatch.kt`) | `hookVideoId`, `hookBackgroundPlayVideoId`, `hookPlayerResponseVideoId` |
 | Player response protobuf hooks | `playerResponseMethodHookPatch` (`youtube/video/playerresponse/PlayerResponseMethodHookPatch.kt`) | Modify player requests/responses via `addPlayerResponseMethodHook(...)` |
 | Flyout / player menu hooks | `flyoutPatch` (`youtube/layout/flyout/FlyoutPatch.kt`) | Add/modify items in player flyout menus |
-| Lifecycle `onCreate` | `sharedExtensionPatch` / `YouTubeActivityOnCreateFingerprint` | Register activity/broadcast setup with `onCreateHook(EXTENSION_CLASS, "initialize")` |
+| Player controller init | `videoInformationPatch` (`app.morphe.patches.youtube.video.information.onCreateHook`) | Register player-init hook via `onCreateHook(EXTENSION_CLASS, "initialize")` (passes `PlaybackController`) |
+| Activity `onCreate` | `YouTubeActivityOnCreateFingerprint` (`app.morphe.patches.youtube.shared.YouTubeActivityOnCreateFingerprint`) | Register Activity/broadcast setup with `YouTubeActivityOnCreateFingerprint.method.addInstruction(0, ...)` (see `SettingsAssistantPatch.kt` / `HideStatusBarPatch.kt`) |
 
 ---
 
