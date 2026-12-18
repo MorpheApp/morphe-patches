@@ -87,6 +87,28 @@ public class AutoCaptionsPatchTest {
         assertFalse(UNSET.useMuteAutoCaptions(WITH_VOLUME_ONLY.resolve(WITHOUT_VOLUME_ONLY), true));
     }
 
+    private enum SelectType { DEFAULT, PREFERRED_TRACK }
+
+    @Test
+    public void captionButtonUsesLanguageOrderUntilTheViewerChoosesATrack() {
+        assertTrue(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                SelectType.DEFAULT, ON, false));
+        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                SelectType.DEFAULT, ON, true));
+        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                SelectType.PREFERRED_TRACK, ON, false));
+    }
+
+    @Test
+    public void unconfirmedOrDisabledButtonsLeaveTheNativeTrackAlone() {
+        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                SelectType.DEFAULT, UNSET, false));
+        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                SelectType.DEFAULT, OFF, false));
+        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                null, ON, false));
+    }
+
     @Test
     public void onlyThisPlaybackOverridesTheNativeDefaultTrackGate() {
         assertTrue(ON.enableDefaultSelection(BOTH_DISABLED, false));

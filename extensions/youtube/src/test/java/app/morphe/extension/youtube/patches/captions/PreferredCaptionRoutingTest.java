@@ -8,17 +8,13 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
-import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
 import java.util.List;
 import java.util.Locale;
-
-import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 
 /** Preferred caption track selection and translation fallback. */
 public class PreferredCaptionRoutingTest {
@@ -48,26 +44,6 @@ public class PreferredCaptionRoutingTest {
         assertSame(english, PreferredCaptionLanguagePatch.firstDisplayableTrack(List.of(off, translate, english)));
         assertNull(PreferredCaptionLanguagePatch.firstDisplayableTrack(List.of(off, translate)));
         assertNull(PreferredCaptionLanguagePatch.firstDisplayableTrack(null));
-    }
-
-    private enum SelectType { DEFAULT, PREFERRED_TRACK }
-
-    @Test public void captionButtonUsesLanguageOrderUntilTheViewerChoosesATrack() {
-        assertTrue(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
-                SelectType.DEFAULT, ManualVisibility.ON, false));
-        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
-                SelectType.DEFAULT, ManualVisibility.ON, true));
-        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
-                SelectType.PREFERRED_TRACK, ManualVisibility.ON, false));
-    }
-
-    @Test public void unconfirmedOrDisabledButtonsLeaveTheNativeTrackAlone() {
-        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
-                SelectType.DEFAULT, ManualVisibility.UNSET, false));
-        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
-                SelectType.DEFAULT, ManualVisibility.OFF, false));
-        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
-                null, ManualVisibility.ON, false));
     }
 
     @Test public void selectsAnExistingTranslation() {

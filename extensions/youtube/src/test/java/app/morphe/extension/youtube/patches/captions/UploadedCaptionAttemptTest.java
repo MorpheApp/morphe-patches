@@ -87,27 +87,6 @@ public class UploadedCaptionAttemptTest {
         for (var entry : saved.entrySet()) entry.getKey().set(null, entry.getValue());
     }
 
-    @Test public void manualCcFollowsOnlyTheCurrentPlaybackWhenTheManagerIsReused() {
-        var current = CaptionTracks.PlaybackCatalog.from(manager);
-        liveCatalog = new Object();
-        assertTrue(current.matchesViewerChoice(manager));
-        assertFalse(current.matches(manager)); // Track delivery still needs the exact catalog.
-        nonce = "next";
-        assertFalse(current.matchesViewerChoice(manager));
-        liveCatalog = catalog;
-        assertFalse(current.matchesViewerChoice(manager));
-    }
-
-    @Test public void withoutAPlaybackNonceManualCcCannotFollowAReplacementCatalog() {
-        for (String missing : new String[]{null, ""}) {
-            nonce = missing;
-            var current = CaptionTracks.PlaybackCatalog.from(manager);
-            assertTrue(current.matchesViewerChoice(manager));
-            liveCatalog = new Object();
-            assertFalse(current.matchesViewerChoice(manager));
-        }
-    }
-
     @Test public void aMenuHintNeedsTheSameLiveInstallationEvenForMatchingLanguageAndVideo() {
         var current = CaptionTracks.PlaybackCatalog.from(manager);
         assertTrue(current.sameInstallation(CaptionTracks.PlaybackCatalog.from(manager)));
@@ -152,6 +131,27 @@ public class UploadedCaptionAttemptTest {
         content.clear();
         assertFalse(new CaptionTracks.PlaybackCatalog(owner, next, content, player, resumed, account, nonce).resumes(original));
         java.lang.ref.Reference.reachabilityFence(controller);
+    }
+
+    @Test public void manualCcFollowsOnlyTheCurrentPlaybackWhenTheManagerIsReused() {
+        var current = CaptionTracks.PlaybackCatalog.from(manager);
+        liveCatalog = new Object();
+        assertTrue(current.matchesViewerChoice(manager));
+        assertFalse(current.matches(manager)); // Track delivery still needs the exact catalog.
+        nonce = "next";
+        assertFalse(current.matchesViewerChoice(manager));
+        liveCatalog = catalog;
+        assertFalse(current.matchesViewerChoice(manager));
+    }
+
+    @Test public void withoutAPlaybackNonceManualCcCannotFollowAReplacementCatalog() {
+        for (String missing : new String[]{null, ""}) {
+            nonce = missing;
+            var current = CaptionTracks.PlaybackCatalog.from(manager);
+            assertTrue(current.matchesViewerChoice(manager));
+            liveCatalog = new Object();
+            assertFalse(current.matchesViewerChoice(manager));
+        }
     }
 
     private static void invoke(CaptionTracks.UploadedCaptionCallback attempt, String name) throws Exception {
