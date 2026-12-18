@@ -9,7 +9,7 @@ description: >-
 
 # Morphe Core-Apps Patches (`MorpheApp/morphe-patches`)
 
-This skill covers **Morphe-maintained core apps** in this repository only (**YouTube**, **YouTube Music**, **Reddit**, and **Shared/All**). External community-maintained app repositories are out of scope.
+Follow [CONTRIBUTING.md](../../../CONTRIBUTING.md) and [AGENTS.md](../../../AGENTS.md) as the baseline guidelines. This skill covers **Morphe-maintained core apps** in this repository only (**YouTube**, **YouTube Music**, **Reddit**, and **Shared/All**); external community-maintained app repositories are out of scope.
 
 ## Core-App Router (Load Relevant Reference Before Coding)
 
