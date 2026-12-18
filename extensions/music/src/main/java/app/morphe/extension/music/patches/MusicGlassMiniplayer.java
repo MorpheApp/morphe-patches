@@ -121,6 +121,7 @@ public final class MusicGlassMiniplayer {
     private static int cornerRadius;
     private static int artworkPadding;
     private static boolean mergeNavigationBar;
+    private static boolean normalInPanels;
 
     static {
         readSettings();
@@ -128,6 +129,7 @@ public final class MusicGlassMiniplayer {
 
     private static WeakReference<View> currentMiniplayer = new WeakReference<>(null);
     private static WeakReference<GlassCapsuleDrawable> currentGlass = new WeakReference<>(null);
+    private static Drawable miniplayerBackground;
     private static boolean lookupPosted;
 
     /**
@@ -201,6 +203,7 @@ public final class MusicGlassMiniplayer {
         cornerRadius = Dim.dp(SeekBarPreference.clampToRange(Settings.MINIPLAYER_GLASS_CORNER_RADIUS));
         artworkPadding = Dim.dp(SeekBarPreference.clampToRange(Settings.MINIPLAYER_GLASS_ARTWORK_PADDING));
         mergeNavigationBar = Settings.MINIPLAYER_GLASS_MERGE_NAVIGATION_BAR.get();
+        normalInPanels = Settings.MINIPLAYER_GLASS_NORMAL_IN_PANELS.get();
     }
 
     /**
@@ -340,6 +343,7 @@ public final class MusicGlassMiniplayer {
         if (miniplayer == currentMiniplayer.get()) return;
         restore();
         currentMiniplayer = new WeakReference<>(miniplayer);
+        miniplayerBackground = miniplayer.getBackground();
 
         CardHost host = new CardHost(miniplayer);
         GlassCapsuleDrawable glass = new GlassCapsuleDrawable(miniplayer, host, opacityScale, lightTint, rimScale);
@@ -374,14 +378,24 @@ public final class MusicGlassMiniplayer {
             if (currentMiniplayer.get() != miniplayer) return true;
             try {
                 View playerPage = getPlayerPage(miniplayer);
-                if (isCollapsed(miniplayer)) {
+                final boolean useNormalInPanel = normalInPanels && !isAtBottom(miniplayer);
+                if (isCollapsed(miniplayer) && !useNormalInPanel) {
                     style(miniplayer, playerPage);
                 } else {
                     restore();
                 }
 
-                // The merged card is drawn by the navigation bar, and follows the miniplayer.
-                if (isMergedDockEnabled()) {
+                if (useNormalInPanel) {
+                    lastMergedBounds.setEmpty();
+                    Drawable background = miniplayer.getBackground();
+                    if (background == glass) {
+                        miniplayer.setBackground(miniplayerBackground);
+                    } else if (background != miniplayerBackground) {
+                        miniplayerBackground = background;
+                    }
+                    MusicGlassNavigationBar.invalidateMergedDock();
+                } else if (isMergedDockEnabled()) {
+                    // The merged card is drawn by the navigation bar, and follows the miniplayer.
                     if (miniplayer.getBackground() != null) {
                         miniplayer.setBackground(null);
                     }
