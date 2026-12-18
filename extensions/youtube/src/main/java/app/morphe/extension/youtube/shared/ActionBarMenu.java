@@ -7,11 +7,20 @@
 
 package app.morphe.extension.youtube.shared;
 
+import android.graphics.drawable.Drawable;
+import android.view.Menu;
+import android.view.MenuItem;
+
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
+import java.util.Collections;
+import java.util.Map;
 import java.util.Objects;
+import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
@@ -24,7 +33,29 @@ public final class ActionBarMenu {
     @Nullable
     private static Integer iconColor;
 
+    /** Menus of the action bar, which YouTube may keep after leaving the page that colored them. */
+    private static final Map<Menu, Boolean> menus = Collections.synchronizedMap(new WeakHashMap<>());
+
     private static final Event<Integer> onIconColorChange = new Event<>();
+
+    static {
+        try {
+            // The Shorts player colors the action bar icons white. Leaving it can keep the menu
+            // of the page that was shown before, so its color is not set again by YouTube.
+            ShortsPlayerState.getOnChange().addObserver((Boolean open) -> {
+                if (!open) {
+                    Utils.runOnMainThread(ActionBarMenu::resetIconColor);
+                }
+            });
+            NavigationBar.addOnNavigationButtonChangedListener(activeButton -> {
+                if (activeButton != NavigationBar.NavigationButton.SHORTS) {
+                    Utils.runOnMainThread(ActionBarMenu::resetIconColor);
+                }
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "ActionBarMenu listener setup failure", ex);
+        }
+    }
 
     /**
      * Injection point.
@@ -38,7 +69,22 @@ public final class ActionBarMenu {
             return;
         }
         iconColor = newColor;
-        onIconColorChange.invoke(getIconColor());
+        final int currentColor = getIconColor();
+        if (newColor == null) {
+            // YouTube may keep a menu it tinted for the page that was left.
+            tintMenus(currentColor);
+        }
+        onIconColorChange.invoke(currentColor);
+    }
+
+    /**
+     * Injection point.
+     * Called on the main thread when the menu of the action bar of a page is created.
+     */
+    public static void setMenu(@Nullable Menu menu) {
+        if (menu != null) {
+            menus.put(menu, Boolean.TRUE);
+        }
     }
 
     @ColorInt
@@ -54,11 +100,36 @@ public final class ActionBarMenu {
      * Must be called from the main thread.
      */
     public static void resetIconColor() {
-        if (iconColor == null) {
-            return;
-        }
+        final boolean changed = iconColor != null;
         iconColor = null;
-        onIconColorChange.invoke(getIconColor());
+        final int color = getIconColor();
+        tintMenus(color);
+        if (changed) {
+            onIconColorChange.invoke(color);
+        }
+    }
+
+    /**
+     * Tints the icons of the menus YouTube created, which it does not recreate when the page changes.
+     * Must be called from the main thread.
+     */
+    private static void tintMenus(@ColorInt int color) {
+        try {
+            for (Menu menu : menus.keySet()) {
+                if (menu == null) {
+                    continue;
+                }
+                for (int i = 0, count = menu.size(); i < count; i++) {
+                    MenuItem item = menu.getItem(i);
+                    Drawable icon = item.getIcon();
+                    if (icon != null) {
+                        icon.mutate().setTint(color);
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "tintMenus failure", ex);
+        }
     }
 
     /**
