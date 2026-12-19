@@ -45,6 +45,7 @@ import androidx.annotation.RequiresApi;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
@@ -99,11 +100,27 @@ public class ThemeColorPreference extends Preference {
     /**
      * A preset: a listed background, or a background of its own that needs an overlay of the app,
      * with the text and the accent that go with it. A listed one also carries its color, for the
-     * inverted light theme, whose background has no resources.
+     * inverted light theme, whose background has no resources. A Material You one follows the system
+     * palette with its text and accent too, so they keep matching its background after the wallpaper changes.
      */
     private record Preset(@Nullable ThemeColor listed, @ColorInt int background,
-                          @ColorInt int foreground, @ColorInt int accent) {
+                          @ColorInt int foreground, @ColorInt int accent,
+                          @Nullable String systemForeground, @Nullable String systemAccent) {
+        Preset(@Nullable ThemeColor listed, @ColorInt int background,
+               @ColorInt int foreground, @ColorInt int accent) {
+            this(listed, background, foreground, accent, null, null);
+        }
     }
+
+    /**
+     * The system color of each role and theme that the switch gives it. The background follows the system
+     * palette with its listed colors of Material You instead.
+     */
+    private static final String[][] SYSTEM_COLORS = {
+            {null, null},
+            {"@android:color/system_neutral1_50", "@android:color/system_neutral1_900"},
+            {"@android:color/system_accent1_200", "@android:color/system_accent1_600"}
+    };
 
     private static final int RED = ThemeColorPatch.APP_ACCENT;
 
@@ -194,9 +211,11 @@ public class ThemeColorPreference extends Preference {
                 SharedYouTubeSettings.THEME_COLOR_DARK.get(),
                 SharedYouTubeSettings.THEME_COLOR_LIGHT.get()
         };
-        private final int[] customs = savedColors(CUSTOM_SETTINGS);
-        private final int[] foregrounds = savedColors(FOREGROUND_SETTINGS);
-        private final int[] accents = savedColors(ACCENT_SETTINGS);
+        private final int[] customs;
+        private final int[] foregrounds;
+        private final int[] accents;
+        // The system color each role of each theme follows, or null where it has a color of its own.
+        private final String[][] systemColors;
 
         private int editedTheme;
         private int selectedRole = BACKGROUND;
@@ -219,11 +238,21 @@ public class ThemeColorPreference extends Preference {
         private final View[] roleItems = new View[3];
         private final View[] roleDots = new View[3];
         private final TextView[] roleTitles = new TextView[3];
+        @Nullable
+        private final Switch systemSwitch;
         private final ColorPickerView picker;
         private final EditText hexField;
 
         ThemeDialog(Context context) {
             this.context = context;
+            customs = savedColors(CUSTOM_SETTINGS);
+            foregrounds = savedColors(FOREGROUND_SETTINGS);
+            accents = savedColors(ACCENT_SETTINGS);
+            systemColors = new String[][]{
+                    {null, null},
+                    savedSystemColors(FOREGROUND_SETTINGS),
+                    savedSystemColors(ACCENT_SETTINGS)
+            };
             editedTheme = (invertedLight ? !invert : ThemeColorPatch.isDarkTheme()) ? DARK : LIGHT;
 
             content = new LinearLayout(context);
@@ -280,6 +309,18 @@ public class ThemeColorPreference extends Preference {
                 roleRow.addView(item, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
             }
             content.addView(roleRow);
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                systemSwitch = CustomDialog.createSwitch(context, str("morphe_theme_colors_system"), false);
+                systemSwitch.setOnCheckedChangeListener((button, checked) -> {
+                    if (updatingFields) return;
+                    setSystemColor(checked ? SYSTEM_COLORS[selectedRole][editedTheme] : null);
+                    showSelected();
+                });
+                content.addView(systemSwitch);
+            } else {
+                systemSwitch = null;
+            }
 
             picker = new ColorPickerView(context);
             LinearLayout.LayoutParams pickerParams = new LinearLayout.LayoutParams(
@@ -339,9 +380,34 @@ public class ThemeColorPreference extends Preference {
 
         private int[] savedColors(StringSetting[] settings) {
             return new int[]{
-                    parseColor(settings[DARK]),
-                    parseColor(settings[LIGHT])
+                    parseColor(context, settings[DARK]),
+                    parseColor(context, settings[LIGHT])
             };
+        }
+
+        private String[] savedSystemColors(StringSetting[] settings) {
+            return new String[]{
+                    systemColorOf(settings[DARK]),
+                    systemColorOf(settings[LIGHT])
+            };
+        }
+
+        @Nullable
+        private String systemColorOf(StringSetting setting) {
+            final String value = setting.get();
+            return ThemeColorPatch.isSystemColor(value) && ThemeColorPatch.getSystemColor(context, value) != null
+                    ? value
+                    : null;
+        }
+
+        /**
+         * Makes the selected role follow a system color, or keep the color it shows now if null.
+         */
+        private void setSystemColor(@Nullable String systemColor) {
+            if (systemColor != null) {
+                pickColor(systemColor(systemColor));
+            }
+            systemColors[selectedRole][editedTheme] = systemColor;
         }
 
         void show() {
@@ -431,6 +497,7 @@ public class ThemeColorPreference extends Preference {
                 case FOREGROUND -> foregrounds[editedTheme] = color;
                 default -> accents[editedTheme] = color;
             }
+            systemColors[selectedRole][editedTheme] = null;
         }
 
         private void pickBackground(@ColorInt int color) {
@@ -446,8 +513,10 @@ public class ThemeColorPreference extends Preference {
             }
             if (hasRole(FOREGROUND)) {
                 foregrounds[editedTheme] = preset.foreground();
+                systemColors[FOREGROUND][editedTheme] = preset.systemForeground();
             }
             accents[editedTheme] = preset.accent();
+            systemColors[ACCENT][editedTheme] = preset.systemAccent();
         }
 
         /**
@@ -467,7 +536,8 @@ public class ThemeColorPreference extends Preference {
             for (Preset preset : presets) {
                 if (isInvertedLight(editedTheme) && preset.listed() != ThemeColorLight.WHITE) {
                     if (preset.listed() == ThemeColorLight.APP_DEFAULT) continue;
-                    preset = new Preset(null, preset.background(), preset.foreground(), preset.accent());
+                    preset = new Preset(null, preset.background(), preset.foreground(), preset.accent(),
+                            preset.systemForeground(), preset.systemAccent());
                 }
                 // A background of its own needs an overlay of the app.
                 if (preset.listed() != null || customSupported) {
@@ -482,49 +552,52 @@ public class ThemeColorPreference extends Preference {
          */
         @RequiresApi(api = Build.VERSION_CODES.S)
         private List<Preset> materialYouDarkPresets() {
-            final int text = context.getColor(android.R.color.system_neutral1_50);
+            final String text = SYSTEM_COLORS[FOREGROUND][DARK];
+            final String accent = SYSTEM_COLORS[ACCENT][DARK];
             return List.of(
-                    materialYouPreset(ThemeColorDark.MATERIAL_YOU_PURE_BLACK, Color.BLACK, text,
-                            android.R.color.system_accent1_200),
+                    materialYouPreset(ThemeColorDark.MATERIAL_YOU_PURE_BLACK, Color.BLACK, text, accent),
                     materialYouPreset(ThemeColorDark.MATERIAL_YOU_NEUTRAL,
-                            context.getColor(android.R.color.system_neutral1_900), text,
-                            android.R.color.system_accent1_200),
+                            context.getColor(android.R.color.system_neutral1_900), text, accent),
                     materialYouPreset(ThemeColorDark.MATERIAL_YOU_PRIMARY,
-                            context.getColor(android.R.color.system_accent1_800), text,
-                            android.R.color.system_accent1_200),
+                            context.getColor(android.R.color.system_accent1_800), text, accent),
                     materialYouPreset(ThemeColorDark.MATERIAL_YOU_SECONDARY,
                             context.getColor(android.R.color.system_accent2_800), text,
-                            android.R.color.system_accent2_200),
+                            "@android:color/system_accent2_200"),
                     materialYouPreset(ThemeColorDark.MATERIAL_YOU_TERTIARY,
                             context.getColor(android.R.color.system_accent3_800), text,
-                            android.R.color.system_accent3_200)
+                            "@android:color/system_accent3_200")
             );
         }
 
         @RequiresApi(api = Build.VERSION_CODES.S)
         private List<Preset> materialYouLightPresets() {
-            final int text = context.getColor(android.R.color.system_neutral1_900);
+            final String text = SYSTEM_COLORS[FOREGROUND][LIGHT];
+            final String accent = SYSTEM_COLORS[ACCENT][LIGHT];
             return List.of(
-                    materialYouPreset(ThemeColorLight.MATERIAL_YOU_WHITE, Color.WHITE, text,
-                            android.R.color.system_accent1_600),
+                    materialYouPreset(ThemeColorLight.MATERIAL_YOU_WHITE, Color.WHITE, text, accent),
                     materialYouPreset(ThemeColorLight.MATERIAL_YOU_NEUTRAL,
-                            context.getColor(android.R.color.system_neutral1_100), text,
-                            android.R.color.system_accent1_600),
+                            context.getColor(android.R.color.system_neutral1_100), text, accent),
                     materialYouPreset(ThemeColorLight.MATERIAL_YOU_PRIMARY,
-                            context.getColor(android.R.color.system_accent1_200), text,
-                            android.R.color.system_accent1_600),
+                            context.getColor(android.R.color.system_accent1_200), text, accent),
                     materialYouPreset(ThemeColorLight.MATERIAL_YOU_SECONDARY,
                             context.getColor(android.R.color.system_accent2_200), text,
-                            android.R.color.system_accent2_600),
+                            "@android:color/system_accent2_600"),
                     materialYouPreset(ThemeColorLight.MATERIAL_YOU_TERTIARY,
                             context.getColor(android.R.color.system_accent3_200), text,
-                            android.R.color.system_accent3_600)
+                            "@android:color/system_accent3_600")
             );
         }
 
-        private Preset materialYouPreset(ThemeColor listed, @ColorInt int background, @ColorInt int text,
-                                         int accentId) {
-            return new Preset(listed, background, text, context.getColor(accentId));
+        private Preset materialYouPreset(ThemeColor listed, @ColorInt int background, String systemText,
+                                         String systemAccent) {
+            return new Preset(listed, background, systemColor(systemText), systemColor(systemAccent),
+                    systemText, systemAccent);
+        }
+
+        @ColorInt
+        private int systemColor(String systemColor) {
+            Integer color = ThemeColorPatch.getSystemColor(context, systemColor);
+            return color == null ? Color.BLACK : color;
         }
 
         /**
@@ -549,8 +622,17 @@ public class ThemeColorPreference extends Preference {
                 selectedRole = ACCENT;
             }
 
+            final String systemColor = systemColors[selectedRole][editedTheme];
+            if (systemSwitch != null) {
+                systemSwitch.setVisibility(selectedRole == BACKGROUND ? View.GONE : View.VISIBLE);
+                updatingFields = true;
+                systemSwitch.setChecked(systemColor != null);
+                updatingFields = false;
+            }
+
             // Without an overlay of the app the picker cannot give the background a color of its own.
-            final boolean pickable = selectedRole != BACKGROUND || customSupported;
+            // A system color comes from the wallpaper, so there is nothing to pick.
+            final boolean pickable = (selectedRole != BACKGROUND || customSupported) && systemColor == null;
             picker.setVisibility(pickable ? View.VISIBLE : View.GONE);
             hexField.setVisibility(pickable ? View.VISIBLE : View.GONE);
 
@@ -571,7 +653,10 @@ public class ThemeColorPreference extends Preference {
                 final int foreground = hasRole(FOREGROUND) ? preset.foreground() : foreground(editedTheme);
                 final boolean selected = background == background(editedTheme)
                         && foreground == foreground(editedTheme)
-                        && preset.accent() == accents[editedTheme];
+                        && preset.accent() == accents[editedTheme]
+                        && (!hasRole(FOREGROUND)
+                        || Objects.equals(preset.systemForeground(), systemColors[FOREGROUND][editedTheme]))
+                        && Objects.equals(preset.systemAccent(), systemColors[ACCENT][editedTheme]);
                 dot.setBackground(new PresetDrawable(background, foreground, preset.accent(), selected));
                 dot.setOnClickListener(v -> {
                     applyPreset(preset);
@@ -637,6 +722,8 @@ public class ThemeColorPreference extends Preference {
                 customs[theme] = Color.parseColor(CUSTOM_SETTINGS[theme].defaultValue);
                 foregrounds[theme] = Color.parseColor(FOREGROUND_SETTINGS[theme].defaultValue);
                 accents[theme] = Color.parseColor(ACCENT_SETTINGS[theme].defaultValue);
+                systemColors[FOREGROUND][theme] = null;
+                systemColors[ACCENT][theme] = null;
             }
             if (invertSwitch != null) {
                 invertSwitch.setChecked(false);
@@ -659,9 +746,9 @@ public class ThemeColorPreference extends Preference {
             SharedYouTubeSettings.THEME_COLOR_LIGHT.save(light);
 
             for (int theme = DARK; theme <= LIGHT; theme++) {
-                changed |= saveColor(CUSTOM_SETTINGS[theme], customs[theme]);
-                changed |= saveColor(FOREGROUND_SETTINGS[theme], foregrounds[theme]);
-                changed |= saveColor(ACCENT_SETTINGS[theme], accents[theme]);
+                changed |= saveColor(CUSTOM_SETTINGS[theme], customs[theme], null);
+                changed |= saveColor(FOREGROUND_SETTINGS[theme], foregrounds[theme], systemColors[FOREGROUND][theme]);
+                changed |= saveColor(ACCENT_SETTINGS[theme], accents[theme], systemColors[ACCENT][theme]);
             }
 
             if (changed) {
@@ -684,9 +771,15 @@ public class ThemeColorPreference extends Preference {
     }
 
     @ColorInt
-    private static int parseColor(StringSetting setting) {
+    private static int parseColor(Context context, StringSetting setting) {
         try {
-            return Color.parseColor(setting.get());
+            final String value = setting.get();
+            if (ThemeColorPatch.isSystemColor(value)) {
+                Integer color = ThemeColorPatch.getSystemColor(context, value);
+                if (color != null) return color;
+                return Color.parseColor(setting.defaultValue);
+            }
+            return Color.parseColor(value);
         } catch (Exception ex) {
             Logger.printException(() -> "Invalid theme color: " + setting.get(), ex);
             return Color.parseColor(setting.defaultValue);
@@ -694,10 +787,11 @@ public class ThemeColorPreference extends Preference {
     }
 
     /**
+     * @param systemColor The system color the setting follows, or null to save the color itself.
      * @return If the color changed.
      */
-    private static boolean saveColor(StringSetting setting, @ColorInt int color) {
-        final String value = ColorPickerPreference.getColorString(color, false);
+    private static boolean saveColor(StringSetting setting, @ColorInt int color, @Nullable String systemColor) {
+        final String value = systemColor != null ? systemColor : ColorPickerPreference.getColorString(color, false);
         final boolean changed = !value.equalsIgnoreCase(setting.get());
         setting.save(value);
         return changed;

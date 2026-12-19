@@ -409,6 +409,7 @@ public class ThemeColorPatch {
         }
 
         migrateChangeForeground(context);
+        resolveSystemColors(context);
 
         ThemeColor dark = shownThemeColor(true);
         ThemeColor light = shownThemeColor(false);
@@ -701,11 +702,65 @@ public class ThemeColorPatch {
     private static Integer textColor(StringSetting setting) {
         if (setting.isSetToDefault()) return null;
         try {
-            return Color.parseColor(setting.get());
+            final String value = setting.get();
+            if (isSystemColor(value)) {
+                return SYSTEM_COLORS.get(value);
+            }
+            return Color.parseColor(value);
         } catch (Exception ex) {
             Logger.printException(() -> "Invalid theme color: " + setting.get(), ex);
             return null;
         }
+    }
+
+    /**
+     * The system colors the text and the accent settings follow, read once at the start. The settings are read
+     * before the context of the app is set, and the palette of the wallpaper is only in the resources of a context.
+     */
+    private static final Map<String, Integer> SYSTEM_COLORS = new LinkedHashMap<>();
+
+    private static void resolveSystemColors(Context context) {
+        for (StringSetting setting : new StringSetting[]{
+                SharedYouTubeSettings.THEME_COLOR_DARK_FOREGROUND,
+                SharedYouTubeSettings.THEME_COLOR_LIGHT_FOREGROUND,
+                SharedYouTubeSettings.THEME_COLOR_DARK_ACCENT,
+                SharedYouTubeSettings.THEME_COLOR_LIGHT_ACCENT}) {
+            final String value = setting.get();
+            if (!isSystemColor(value)) continue;
+            Integer color = getSystemColor(context, value);
+            if (color != null) SYSTEM_COLORS.put(value, color);
+        }
+    }
+
+    /**
+     * @return If a color setting follows a color of the system palette, which changes with the wallpaper,
+     *         instead of holding a color.
+     */
+    public static boolean isSystemColor(@Nullable String value) {
+        return value != null && value.startsWith(MATERIAL_YOU_COLOR_PREFIX);
+    }
+
+    /**
+     * @return The color a system color setting stands for now, or null without Material You or for a color
+     *         no preset uses.
+     */
+    @Nullable
+    @ColorInt
+    public static Integer getSystemColor(Context context, String value) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null;
+
+        final int id = switch (value.substring(MATERIAL_YOU_COLOR_PREFIX.length())) {
+            case "neutral1_50" -> android.R.color.system_neutral1_50;
+            case "neutral1_900" -> android.R.color.system_neutral1_900;
+            case "accent1_200" -> android.R.color.system_accent1_200;
+            case "accent1_600" -> android.R.color.system_accent1_600;
+            case "accent2_200" -> android.R.color.system_accent2_200;
+            case "accent2_600" -> android.R.color.system_accent2_600;
+            case "accent3_200" -> android.R.color.system_accent3_200;
+            case "accent3_600" -> android.R.color.system_accent3_600;
+            default -> 0;
+        };
+        return id == 0 ? null : context.getColor(id);
     }
 
     /**
