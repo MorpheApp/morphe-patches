@@ -418,100 +418,27 @@ public enum ClientType {
     ),
     /**
      * Video not playable: Kids, Paid, Movie, Private, Age-restricted.
-     * AV1 codec available.
-     * May stop working at any time.
-     */
-    VISIONOS_1_03(
-            101,
-            "VISIONOS",
-            "Apple",
-            "RealityDevice17,1",
-            "visionOS",
-            "26.6.1",
-            "1.03",
-            null,
-            "com.google.visionosyoutube/1.03 (RealityDevice17,1; U; CPU visionOS 26_6_1 like Mac OS X; en_US) gzip",
-            false,
-            false,
-            true,
-            true,
-            false,
-            false,
-            false,
-            "visionOS 1.03"
-    ),
-    /**
-     * Video not playable: Kids, Paid, Movie, Private, Age-restricted.
      * AV1 codec not available.
      * May stop working at any time.
      */
     VISIONOS_1_02(
-            VISIONOS_1_03.id,
-            VISIONOS_1_03.clientName,
-            VISIONOS_1_03.deviceMake,
+            101,
+            "VISIONOS",
+            "Apple",
             "RealityDevice14,1",
-            VISIONOS_1_03.osName,
-            VISIONOS_1_03.osVersion,
+            "visionOS",
+            "26.6.1",
             "1.02",
-            VISIONOS_1_03.clientPlatform,
+            null,
             "com.google.visionosyoutube/1.02 (RealityDevice14,1; U; CPU visionOS 26_6_1 like Mac OS X; en_US) gzip",
-            VISIONOS_1_03.canLogin,
-            VISIONOS_1_03.requireLogin,
-            VISIONOS_1_03.supportsMultiAudioTracks,
-            VISIONOS_1_03.supportsVRImmersiveMode,
-            VISIONOS_1_03.requireJS,
-            VISIONOS_1_03.requirePoToken,
-            VISIONOS_1_03.requireSABR,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
             "visionOS 1.02"
-    ),
-    /**
-     * Same as {@code VISIONOS_1_02} but with app version 1.06 and visionOS 27.2.
-     * The server can send other streams to a newer app version,
-     * so the version of {@code VISIONOS_1_02} is not updated.
-     * AV1 codec not available.
-     */
-    VISIONOS_1_06(
-            VISIONOS_1_02.id,
-            VISIONOS_1_02.clientName,
-            VISIONOS_1_02.deviceMake,
-            VISIONOS_1_02.deviceModel,
-            VISIONOS_1_02.osName,
-            "27.2",
-            "1.06",
-            VISIONOS_1_02.clientPlatform,
-            "com.google.visionosyoutube/1.06 (RealityDevice14,1; U; CPU visionOS 27_2 like Mac OS X; en_US) gzip",
-            VISIONOS_1_02.canLogin,
-            VISIONOS_1_02.requireLogin,
-            VISIONOS_1_02.supportsMultiAudioTracks,
-            VISIONOS_1_02.supportsVRImmersiveMode,
-            VISIONOS_1_02.requireJS,
-            VISIONOS_1_02.requirePoToken,
-            VISIONOS_1_02.requireSABR,
-            "visionOS 1.06"
-    ),
-    /**
-     * Same as {@code VISIONOS_1_06} but with the device model of {@code VISIONOS_1_03}.
-     * The server sends AV1 streams only to this device model, whatever the app version.
-     * AV1 codec available.
-     */
-    VISIONOS_1_06_AV1(
-            VISIONOS_1_06.id,
-            VISIONOS_1_06.clientName,
-            VISIONOS_1_06.deviceMake,
-            VISIONOS_1_03.deviceModel,
-            VISIONOS_1_06.osName,
-            VISIONOS_1_06.osVersion,
-            VISIONOS_1_06.clientVersion,
-            VISIONOS_1_06.clientPlatform,
-            "com.google.visionosyoutube/1.06 (RealityDevice17,1; U; CPU visionOS 27_2 like Mac OS X; en_US) gzip",
-            VISIONOS_1_06.canLogin,
-            VISIONOS_1_06.requireLogin,
-            VISIONOS_1_06.supportsMultiAudioTracks,
-            VISIONOS_1_06.supportsVRImmersiveMode,
-            VISIONOS_1_06.requireJS,
-            VISIONOS_1_06.requirePoToken,
-            VISIONOS_1_06.requireSABR,
-            "visionOS 1.06 AV1"
     );
 
     /**

@@ -112,8 +112,8 @@ import app.morphe.extension.youtube.patches.WideSearchBarPatch.SearchbarType;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvailability;
 import app.morphe.extension.youtube.patches.captions.CaptionLanguageChoices;
 import app.morphe.extension.youtube.patches.captions.CaptionSettingsMigration;
-import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.ExpandableCardStyle;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.PostButtonsLayout;
 import app.morphe.extension.youtube.patches.components.PlayerFlyoutMenuComponentsFilter.HideAmbientModeFlyoutMenuAvailability;
@@ -1571,11 +1571,10 @@ public class Settings extends SharedYouTubeSettings {
             SharedYouTubeSettings.SPLASH_SCREEN_STYLE.resetToDefault();
         }
 
-        // The Android XR and visionOS AV1 clients are not selectable in the settings and are selected by spoof stream patch if needed.
+        // The Android XR AV1 clients are not selectable in the settings and are selected by spoof stream patch if needed.
         ClientType client = SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
         if (client == ClientType.ANDROID_XR_SABR || client == ClientType.ANDROID_XR_DASH
-                || client == ClientType.ANDROID_XR_EXPERIMENTAL
-                || client == ClientType.VISIONOS_1_03 || client == ClientType.VISIONOS_1_06_AV1) {
+                || client == ClientType.ANDROID_XR_EXPERIMENTAL) {
             SPOOF_VIDEO_STREAMS_CLIENT_TYPE.resetToDefault();
         }
 
