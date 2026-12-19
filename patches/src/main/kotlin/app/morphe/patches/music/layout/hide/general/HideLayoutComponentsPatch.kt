@@ -65,6 +65,8 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_music_hide_grid_shelves"),
             SwitchPreference("morphe_music_hide_filter_bar"),
             SwitchPreference("morphe_music_hide_horizontal_shelves", titleKey = "morphe_hide_horizontal_shelves_title"),
+            SwitchPreference("morphe_music_hide_library_episodes_for_later", summary = true),
+            SwitchPreference("morphe_music_hide_library_liked_music", summary = true),
             SwitchPreference("morphe_music_hide_library_artists", summary = true),
             SwitchPreference("morphe_music_hide_list_shelves"),
             SwitchPreference("morphe_music_hide_new_button", summary = true),
