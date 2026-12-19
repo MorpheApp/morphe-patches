@@ -22,6 +22,7 @@ import android.widget.TextView;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory;
 import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
 import app.morphe.extension.youtube.settings.Settings;
@@ -121,11 +122,13 @@ public final class CaptionVisibilityPreference extends CustomDialogListPreferenc
 
         private void save() {
             String value = regular.name();
-            if (!value.equals(getValue())) {
+            boolean regularChanged = !value.equals(getValue());
+            if (regularChanged) {
                 if (!callChangeListener(value)) return;
                 setValue(value);
             }
             Settings.SHORTS_AUTO_CAPTIONS_STYLE.save(linked.isChecked() ? AutoCaptionsStyle.INHERIT : shorts);
+            if (regularChanged) CaptionChannelMemory.clearVisibility();
             notifyChanged();
         }
     }

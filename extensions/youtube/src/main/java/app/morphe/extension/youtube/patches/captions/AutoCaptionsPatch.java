@@ -117,6 +117,29 @@ public class AutoCaptionsPatch {
         return captionScope(captionPlayer(manager));
     }
 
+    static boolean isRegularForeground(SubtitleManagerInterface manager) {
+        if (!hasCaptionScope(manager)) return !shortsInFront();
+        VideoInformation.PlaybackController controller = captionPlayer(manager);
+        return controller != null && VideoInformation.isForegroundCaptionPlayer(controller)
+                && captionScope(controller) == CaptionScope.REGULAR;
+    }
+
+    static ManualVisibility channelVisibility(SubtitleManagerInterface manager) {
+        if (!CaptionChannelMemory.isVisibilityMemoryEnabled() || !isRegularForeground(manager)) {
+            return ManualVisibility.UNSET;
+        }
+        return chooseVisibility(true, CaptionChannelMemory.getVisibility(VideoInformation.getChannelId()),
+                ManualVisibility.UNSET);
+    }
+
+    static ManualVisibility chooseVisibility(boolean memoryEnabled, @Nullable Boolean channelChoice,
+                                             ManualVisibility fallback) {
+        if (memoryEnabled && channelChoice != null) {
+            return channelChoice ? ManualVisibility.ON : ManualVisibility.OFF;
+        }
+        return fallback;
+    }
+
     private static CaptionScope captionScope(@Nullable VideoInformation.PlaybackController controller) {
         if (controller == null) return CaptionScope.NOT_OWNED;
         CaptionScope scope = CaptionScope.UNKNOWN;

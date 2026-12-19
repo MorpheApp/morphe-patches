@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.validate
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -47,6 +48,7 @@ internal val autoCaptionsPatch = patch(
             "morphe_auto_captions_style",
             tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionVisibilityPreference",
         ))
+        settingsMenuCaptionGroup.add(SwitchPreference("morphe_caption_channel_memory", summary = true))
 
         // Known languages use the audio accepted for playback, which is hooked in 21.30+.
         if (is_21_30_or_greater) {
