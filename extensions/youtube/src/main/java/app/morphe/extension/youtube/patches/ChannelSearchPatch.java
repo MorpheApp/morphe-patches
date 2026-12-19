@@ -667,6 +667,7 @@ public final class ChannelSearchPatch {
                     completeResults();
                 }
                 sheet.scrollToTop();
+                sheet.resetPagination();
                 refreshResults();
                 updateSortButtonText();
                 return true;

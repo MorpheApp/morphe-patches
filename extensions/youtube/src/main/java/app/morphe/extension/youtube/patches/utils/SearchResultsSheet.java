@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.patches.utils;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
@@ -21,6 +23,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -44,6 +47,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.patches.LoadVideoPatch;
@@ -56,6 +60,13 @@ import app.morphe.extension.youtube.patches.utils.requests.ChannelSearchRequest.
  * It is shown right away, with a loading animation until the search finds any results.
  */
 public final class SearchResultsSheet {
+
+    /**
+     * Number of video rows shown at first and appended each time "Show more" is tapped.
+     * Every row creates views and loads a thumbnail, so very large result lists are paginated
+     * instead of adding thousands of rows to the non-virtualized list at once.
+     */
+    private static final int VIDEO_BATCH_SIZE = 50;
 
     private static final int THUMBNAIL_CORNER_RADIUS = Dim.dp(8);
 
@@ -81,6 +92,12 @@ public final class SearchResultsSheet {
     private final LinearLayout listContainer;
     private final ScrollView scrollView;
     private boolean isScopeNameSet;
+
+    private int visibleVideoCount = VIDEO_BATCH_SIZE;
+    private List<ChannelSearchResult> lastVideoResults = Collections.emptyList();
+    @Nullable
+    private String lastPlaylistId;
+    private boolean lastIsLoadingMore;
 
     /**
      * Shows the sheet.
@@ -180,6 +197,14 @@ public final class SearchResultsSheet {
     public void clear() {
         scrollView.scrollTo(0, 0);
         listContainer.removeAllViews();
+        resetPagination();
+    }
+
+    /**
+     * Shows only the first batch of videos again, such as when the results are sorted differently.
+     */
+    public void resetPagination() {
+        visibleVideoCount = VIDEO_BATCH_SIZE;
     }
 
     /**
@@ -224,11 +249,16 @@ public final class SearchResultsSheet {
      *                      animation after the results.
      */
     public void showVideos(List<ChannelSearchResult> results, @Nullable String playlistId, boolean isLoadingMore) {
+        lastVideoResults = results;
+        lastPlaylistId = playlistId;
+        lastIsLoadingMore = isLoadingMore;
         final String listParameter = playlistId == null ? "" : "&list=" + playlistId;
+        final int visibleCount = Math.min(visibleVideoCount, results.size());
         Map<String, View> existingRows = getRows();
-        List<View> rows = new ArrayList<>(results.size() + 1);
+        List<View> rows = new ArrayList<>(visibleCount + 2);
 
-        for (ChannelSearchResult result : results) {
+        for (int i = 0; i < visibleCount; i++) {
+            ChannelSearchResult result = results.get(i);
             View row = existingRows.remove(result.videoId);
             if (row == null) {
                 row = createVideoRow(result);
@@ -237,6 +267,20 @@ public final class SearchResultsSheet {
                 row.setOnClickListener(view -> open(url));
             }
             rows.add(row);
+        }
+
+        if (visibleCount < results.size()) {
+            LinearLayout footer = new LinearLayout(activity);
+            footer.setGravity(Gravity.CENTER);
+            footer.setPadding(0, Dim.dp8, 0, Dim.dp8);
+            Button showMore = CustomDialog.createButton(activity,
+                    str("morphe_channel_search_show_more"), () -> {
+                        visibleVideoCount = Math.min(lastVideoResults.size(),
+                                visibleVideoCount + VIDEO_BATCH_SIZE);
+                        showVideos(lastVideoResults, lastPlaylistId, lastIsLoadingMore);
+                    });
+            footer.addView(showMore);
+            rows.add(footer);
         }
 
         if (isLoadingMore) {

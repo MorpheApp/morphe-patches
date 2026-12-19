@@ -83,6 +83,12 @@ public final class ChannelUploadsRequest {
      */
     private static final int MAX_PAGES = 200;
 
+    /**
+     * Minimum time between progressive UI refreshes, so listing many pages does not rebuild
+     * the results sheet on the main thread after every page. The final result is always sent.
+     */
+    private static final long PROGRESS_REFRESH_INTERVAL_MILLIS = 750;
+
     private static final Map<String, Uploads> cache = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(10));
 
@@ -132,6 +138,7 @@ public final class ChannelUploadsRequest {
         Map<String, String> englishTitles = new ConcurrentHashMap<>();
         Map<String, Long> roundedViewCounts = new ConcurrentHashMap<>();
         final boolean isEnglish = "en".equals(locale.getLanguage());
+        final long[] lastProgressRefresh = {0};
         Future<Boolean> englishFuture = isEnglish ? null
                 : Utils.submitOnBackgroundThread(() -> listUploads(channelId, Locale.US, roundedViewCounts,
                         isCancelled, page -> {
@@ -155,8 +162,12 @@ public final class ChannelUploadsRequest {
                     }
                 }
                 if (foundMatches) {
-                    callback.onUploads(new Uploads(new ArrayList<>(matches), new HashMap<>(positions),
-                            new HashMap<>(roundedViewCounts)), false);
+                    final long now = System.currentTimeMillis();
+                    if (now - lastProgressRefresh[0] >= PROGRESS_REFRESH_INTERVAL_MILLIS) {
+                        lastProgressRefresh[0] = now;
+                        callback.onUploads(new Uploads(new ArrayList<>(matches), new HashMap<>(positions),
+                                new HashMap<>(roundedViewCounts)), false);
+                    }
                 }
             });
             if (!isListed || isCancelled.getAsBoolean()) {
