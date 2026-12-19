@@ -76,7 +76,7 @@ public final class SoundFxDialog {
 
     /** Resource keys of the names of {@link SoundFxProfile#PRESETS}, in the same order. */
     private static final String[] PRESET_NAME_KEYS = {
-            "flat", "beat_blast", "panoramic_360", "hi_fi_live", "clear_vocal", "mega_bass",
+            "custom", "flat", "beat_blast", "panoramic_360", "hi_fi_live", "clear_vocal", "mega_bass",
             "bass_boost", "dj_club", "vinyl", "jazz", "pop", "rock", "crl",
             "slowed_reverb", "nightcore", "8d"
     };
@@ -378,6 +378,7 @@ public final class SoundFxDialog {
     }
 
     private void applyChange() {
+        profile.sanitize();
         SoundFxEngine.applyAndSave(profile);
         refreshViews();
     }
