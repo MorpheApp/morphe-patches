@@ -13,6 +13,7 @@ import static app.morphe.extension.shared.ui.Dim.dp;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
@@ -41,6 +42,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.DownloadMode;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.youtube.patches.components.ShortsFilter;
@@ -394,8 +396,9 @@ public final class ShortsActionButtonsPatch {
     }
 
     /**
-     * @return The first image view in the view, or the view itself if it has none.
+     * @return The first view in the view that shows an image, or the view itself if it has none.
      *         If the image view extends past its parent, then its parent.
+     *         See {@link #getIconBounds(View)} for where the icon is in it.
      */
     private static View findIcon(View view) {
         View image = findImage(view);
@@ -408,21 +411,49 @@ public final class ShortsActionButtonsPatch {
     }
 
     /**
-     * @return The first image view in the view, or the view itself if it has none.
+     * @return The first view in the view that shows an image, or the view itself if it has none.
+     *         An image view, or a RenderNext view that draws an image itself, as RenderNext has no image views.
      */
     private static View findImage(View view) {
-        if (view instanceof ImageView) {
+        if (isImage(view)) {
             return view;
         }
         if (view instanceof ViewGroup group) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View image = findImage(group.getChildAt(i));
-                if (image instanceof ImageView) {
+                if (isImage(image)) {
                     return image;
                 }
             }
         }
         return view;
+    }
+
+    private static boolean isImage(View view) {
+        return view instanceof ImageView || getDrawnImageBounds(view) != null;
+    }
+
+    /**
+     * @return Where the first image a RenderNext view draws itself is drawn, relative to the view,
+     *         or null if it draws none or the image has no bounds in this app version.
+     */
+    @Nullable
+    private static Rect getDrawnImageBounds(View view) {
+        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            if (ElementHostsPatch.hasBounds(image.unit()) && !image.bounds().isEmpty()) {
+                return image.bounds();
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @return Where the icon is drawn in its view, see {@link #findIcon(View)}. The whole view,
+     *         unless it is a RenderNext view, which draws the icon in a part of it, such as above the label.
+     */
+    private static Rect getIconBounds(View icon) {
+        Rect bounds = getDrawnImageBounds(icon);
+        return bounds != null ? bounds : new Rect(0, 0, icon.getWidth(), icon.getHeight());
     }
 
     private static boolean extendsPastParent(View view, View parent) {
@@ -668,16 +699,16 @@ public final class ShortsActionButtonsPatch {
                 hideLayout();
                 return;
             }
+            RectF iconBounds = getIconInOverlay(overlay, topIcon);
 
             // Cells as wide as the action buttons, so the labels end the same distance from the side,
             // and at least as high as the distance between them while still growing for wrapped labels.
             setCellSizes(layout, Math.max(MIN_CELL_WIDTH, topButton.getWidth()), Math.max(0, pitch),
-                    topIcon.getHeight() > 0 ? topIcon.getHeight() : ICON_SIZE);
+                    iconBounds.height() > 0 ? Math.round(iconBounds.height()) : ICON_SIZE);
 
             // Above the icon of the topmost action button, where it is drawn now.
-            float[] iconPosition = getPositionInOverlay(overlay, topIcon);
-            final float x = Math.round(iconPosition[0] + (topIcon.getWidth() - layout.getWidth()) / 2f);
-            final float y = Math.round(iconPosition[1] - (pitch > 0 || !HIDE_LABELS ? 0 : BUTTON_GAP) - layout.getHeight());
+            final float x = Math.round(iconBounds.centerX() - layout.getWidth() / 2f);
+            final float y = Math.round(iconBounds.top - (pitch > 0 || !HIDE_LABELS ? 0 : BUTTON_GAP) - layout.getHeight());
             show(layout, x, y, getVisibleAlpha(overlay, topButton));
         }
 
@@ -846,9 +877,8 @@ public final class ShortsActionButtonsPatch {
             pitch = 0;
             float previousCenter = 0;
             for (int i = 0, count = buttons.size(); i < count; i++) {
-                View icon = findIcon(buttons.get(i));
                 final int move = i < cellMoves.length ? cellMoves[i] : 0;
-                final float center = getPositionInOverlay(overlay, icon)[1] + icon.getHeight() / 2f + move;
+                final float center = getIconInOverlay(overlay, findIcon(buttons.get(i))).centerY() + move;
                 final int distance = Math.round(center - previousCenter);
                 if (i > 0 && distance >= ICON_SIZE && (pitch == 0 || distance < pitch)) {
                     pitch = distance;
@@ -914,8 +944,9 @@ public final class ShortsActionButtonsPatch {
             for (int i = count - 2; i >= 0; i--) {
                 View button = buttons.get(i);
                 final int buttonTop = Math.round(getPositionInOverlay(overlay, button)[1]);
-                final int top = getContentTop(overlay, button);
-                final int bottom = Math.max(top + findIcon(button).getHeight(),
+                RectF icon = getIconInOverlay(overlay, findIcon(button));
+                final int top = Math.round(icon.top);
+                final int bottom = Math.max(Math.round(icon.bottom),
                         buttonTop + button.getHeight() - (top - buttonTop));
                 moves[i] = Math.max(0, nextTop - BUTTON_GAP - bottom);
                 nextTop = top + moves[i];
@@ -933,7 +964,17 @@ public final class ShortsActionButtonsPatch {
          * @return The top of the icon of the button in the overlay.
          */
         private static int getContentTop(ViewGroup overlay, View button) {
-            return Math.round(getPositionInOverlay(overlay, findIcon(button))[1]);
+            return Math.round(getIconInOverlay(overlay, findIcon(button)).top);
+        }
+
+        /**
+         * @return Where the icon is drawn in the overlay now, see {@link #findIcon(View)}.
+         */
+        private static RectF getIconInOverlay(ViewGroup overlay, View icon) {
+            float[] position = getPositionInOverlay(overlay, icon);
+            RectF bounds = new RectF(getIconBounds(icon));
+            bounds.offset(position[0], position[1]);
+            return bounds;
         }
 
         private void shift(View cell, float move) {
