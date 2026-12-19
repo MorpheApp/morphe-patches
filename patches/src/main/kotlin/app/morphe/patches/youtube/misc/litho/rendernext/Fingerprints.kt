@@ -13,8 +13,11 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patches.shared.misc.proto.RenderNextEnablementCheckFingerprint
+import app.morphe.patches.youtube.layout.hide.shorts.RenderNextUIFeatureFlagFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -404,5 +407,66 @@ internal object NodeTreeProcessorNativeCallFingerprint : Fingerprint(
             opcode = Opcode.INVOKE_STATIC,
             definingClass = "this"
         )
+    )
+)
+
+/**
+ * Converts an element of a list, such as the feed, and checks if RenderNext draws it.
+ * The check reads an input stream of the bytes of the element. Matches every converter, in 20.51 and later.
+ */
+internal object RenderNextEnablementCheckResultFingerprint : Fingerprint(
+    filters = listOf(
+        // The input stream of the bytes of the element.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("[B", "I", "I", "Z")
+        ),
+        methodCall(
+            reference = { RenderNextEnablementCheckFingerprint.method },
+            location = MatchAfterWithin(2)
+        ),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Draws an element outside of a list, such as the overlay of the Shorts player, with RenderNext or Litho.
+ * RenderNext needs the width the element is drawn in.
+ */
+internal object RenderNextUiPresenterFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf("Presenting RenderNext UI with unknown width"),
+    filters = listOf(
+        methodCall(reference = { RenderNextUIFeatureFlagFingerprint.method }),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        methodCall(smali = $$"Landroid/view/View$MeasureSpec;->getMode(I)I")
+    )
+)
+
+/**
+ * The presenter that draws a RenderNext element in a view of its own.
+ * Matches the check that the presentation gives it the services of RenderNext.
+ */
+internal object RenderNextElementsViewPresenterFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "Ljava/lang/Object;"),
+    strings = listOf(
+        "RenderNextPresenter.ELEMENTS_SERVICES_KEY",
+        "ElementsServices not provided in PresentContext so ElementsView cannot be initialized. Either provide it inside the PresentContext or call present with ElementsServices."
+    ),
+    filters = listOf(
+        checkCast("Lcom/google/android/libraries/multiplatform/elements/ElementsServices;"),
+        opcode(Opcode.IF_NEZ, location = MatchAfterWithin(3))
+    )
+)
+
+/**
+ * Builds the configuration of RenderNext from the feature flags of the app.
+ * Matches the read of the first flag. 21.33+
+ */
+internal object RenderNextConfigFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    filters = listOf(
+        literal(45822394L)
     )
 )

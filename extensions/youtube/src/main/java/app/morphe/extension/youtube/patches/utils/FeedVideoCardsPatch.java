@@ -1160,8 +1160,12 @@ public final class FeedVideoCardsPatch {
                     <= child.getHeight() * SIDE_THUMBNAIL_RATIO_TOLERANCE) {
                 return child;
             }
-            if (depth > 1) {
-                ViewGroup thumbnail = findSideThumbnail(root, child, childLeft, childTop, inset, rtl, depth - 1);
+            // A host as large as the host around it only wraps the card, such as the RenderNext view that swipes
+            // the rows of a playlist, so it does not count as a level of the card.
+            final boolean wrapper = child.getWidth() == host.getWidth() && child.getHeight() == host.getHeight();
+            if (depth > 1 || wrapper) {
+                ViewGroup thumbnail = findSideThumbnail(root, child, childLeft, childTop, inset, rtl,
+                        wrapper ? depth : depth - 1);
                 if (thumbnail != null) {
                     return thumbnail;
                 }
@@ -1661,6 +1665,12 @@ public final class FeedVideoCardsPatch {
                     continue;
                 }
                 String videoId = findVideoId(root);
+                // RenderNext can add the views of an element after its layout, without a new layout,
+                // such as the rows of a playlist, so the root draws nothing yet.
+                if (videoId == null && ElementHostsPatch.isRenderNextView(root) && root.getChildCount() == 0
+                        && ElementHostsPatch.getDrawnUnits(root).isEmpty()) {
+                    videoId = NOT_READY;
+                }
                 final boolean fullWidthCard = isVideoShaped(root);
                 boolean retry = NOT_READY.equals(videoId)
                         || (videoId == null && fullWidthCard && !hasHorizontalList(root))
