@@ -265,6 +265,8 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_hide_account_picture_as_library", summary = true),
             SwitchPreference("morphe_show_search_button"),
             SwitchPreference("morphe_show_watch_later_button"),
+            SwitchPreference("morphe_show_downloads_button"),
+            SwitchPreference("morphe_show_history_button"),
             SwitchPreference("morphe_show_settings_button"),
             SwitchPreference("morphe_show_settings_button_type", summary = true),
             SwitchPreference("morphe_you_button_account_switcher", summary = true),

@@ -51,6 +51,7 @@ import androidx.annotation.RequiresApi;
 
 import com.google.android.apps.youtube.app.application.Shell_SettingsActivity;
 import com.google.protobuf.ExtensionRegistryLite;
+import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
@@ -1865,6 +1866,67 @@ public final class NavigationBarPatch {
     @Nullable
     private static Object pivotBarWatchLaterRenderer = null;
 
+    private static final boolean SHOW_DOWNLOADS_BUTTON = Settings.SHOW_DOWNLOADS_BUTTON.get();
+    public static final String DOWNLOADS_PIVOT_IDENTIFIER = "morphe_downloads";
+
+    @Nullable
+    private static Object pivotBarDownloadsRenderer = null;
+
+    private static final boolean SHOW_HISTORY_BUTTON = Settings.SHOW_HISTORY_BUTTON.get();
+    public static final String HISTORY_PIVOT_IDENTIFIER = "morphe_history";
+
+    @Nullable
+    private static Object pivotBarHistoryRenderer = null;
+
+    @Nullable
+    private static Object createBrowseButton(PivotBarItemRenderer renderer, String id,
+                                             String browseId, String label, YTIconType icon)
+            throws InvalidProtocolBufferException {
+        byte[] item = renderer.toBuilder()
+                .setPivotIdentifier(id)
+                .setNavigationEndpoint(NavigationEndpoint.newBuilder()
+                        .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(browseId)))
+                .setAccessibility(Accessibility.newBuilder()
+                        .setAccessibilityData(AccessibilityData.newBuilder().setLabel(label)))
+                .setTitle(Title.newBuilder().setRuns(Runs.newBuilder().setText(label)))
+                .setIcon(Icon.newBuilder().setYtIconType(icon))
+                .clearTargetId()
+                .build().toByteArray();
+
+        // The tracking params and thumbnail belong to the home button.
+        var itemBytes = PivotBarItemRendererBytes.parseFrom(item).toBuilder()
+                .clearTrackingParams()
+                .clearThumbnail()
+                .setNavigationType(NavigationType.PIVOT_BAR_NAVIGATION_TYPE_SELECT_TAB_VALUE)
+                .build().toByteString();
+
+        return buildPivotBarItem(PivotBarItemBytes.newBuilder()
+                .setPivotBarItemRenderer(itemBytes)
+                .build().toByteArray());
+    }
+
+    @Nullable
+    private static Object createBrowseButton(PivotBarIconOnlyItemRendererBytes renderer, String id,
+                                             String browseId, String label, YTIconType icon) {
+        // The tracking params and thumbnail belong to the home button.
+        return buildPivotBarItem(PivotBarItemBytes.newBuilder()
+                .setPivotBarIconOnlyItemRenderer(renderer.toBuilder()
+                        .setPivotIdentifier(id)
+                        .setNavigationEndpoint(NavigationEndpoint.newBuilder()
+                                .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(browseId))
+                                .build().toByteString())
+                        .setAccessibility(Title.newBuilder()
+                                .setRuns(Runs.newBuilder().setText(label)))
+                        .setIcon(Icon.newBuilder().setYtIconType(icon)
+                                .build().toByteString())
+                        .clearTargetId()
+                        .clearTrackingParams()
+                        .clearThumbnail()
+                        .setNavigationType(NavigationType.PIVOT_BAR_NAVIGATION_TYPE_SELECT_TAB_VALUE)
+                        .build().toByteString())
+                .build().toByteArray());
+    }
+
     private static final View.OnClickListener openSearchBarOnClickListener = v -> {
         if (NavigationBar.isSearchBarActive() && searchQueryRef.get() != null) {
             // If the search bar is active, simply click on the search query view.
@@ -1982,6 +2044,12 @@ public final class NavigationBarPatch {
         if (SHOW_WATCH_LATER_BUTTON && pivotBarWatchLaterRenderer != null) {
             newList.add(index++, pivotBarWatchLaterRenderer);
         }
+        if (SHOW_DOWNLOADS_BUTTON && pivotBarDownloadsRenderer != null) {
+            newList.add(index++, pivotBarDownloadsRenderer);
+        }
+        if (SHOW_HISTORY_BUTTON && pivotBarHistoryRenderer != null) {
+            newList.add(index++, pivotBarHistoryRenderer);
+        }
         if (SHOW_SEARCH_BUTTON && pivotBarRenderer != null) {
             newList.add(index++, pivotBarRenderer);
         }
@@ -2005,13 +2073,14 @@ public final class NavigationBarPatch {
 
     /**
      * Injection point.
-     * Creates the Search, Settings and Watch later buttons from the home button.
+     * Creates the additional navigation buttons from the home button.
      * The buttons are created with the factory of the app, so the app reads their own pivot identifier.
      *
      * @param messageLite MessageLite class of PivotBarItemRenderer.
      */
     public static void createPivotBarItems(MessageLite messageLite) {
-        if (!SHOW_SEARCH_BUTTON && !SHOW_SETTINGS_BUTTON && !SHOW_WATCH_LATER_BUTTON) return;
+        if (!SHOW_SEARCH_BUTTON && !SHOW_SETTINGS_BUTTON && !SHOW_WATCH_LATER_BUTTON
+                && !SHOW_DOWNLOADS_BUTTON && !SHOW_HISTORY_BUTTON) return;
 
         try {
             var renderer = PivotBarItemRenderer.parseFrom(messageLite.toByteArray());
@@ -2045,29 +2114,17 @@ public final class NavigationBarPatch {
             }
 
             if (SHOW_WATCH_LATER_BUTTON) {
-                String label = str("morphe_watch_later");
-                byte[] watchLaterRenderer = renderer.toBuilder()
-                        .setPivotIdentifier(WATCH_LATER_PIVOT_IDENTIFIER)
-                        .setNavigationEndpoint(NavigationEndpoint.newBuilder()
-                                .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(WATCH_LATER_BROWSE_ID)))
-                        .setAccessibility(Accessibility.newBuilder()
-                                .setAccessibilityData(AccessibilityData.newBuilder().setLabel(label)))
-                        .setTitle(Title.newBuilder().setRuns(Runs.newBuilder().setText(label)))
-                        // The Cairo icon has no drawable in some app versions.
-                        .setIcon(Icon.newBuilder().setYtIconType(YTIconType.WATCH_LATER))
-                        .clearTargetId()
-                        .build().toByteArray();
-
-                // The tracking params and thumbnail belong to the home button.
-                var watchLaterRendererBytes = PivotBarItemRendererBytes.parseFrom(watchLaterRenderer).toBuilder()
-                        .clearTrackingParams()
-                        .clearThumbnail()
-                        .setNavigationType(NavigationType.PIVOT_BAR_NAVIGATION_TYPE_SELECT_TAB_VALUE)
-                        .build().toByteString();
-
-                pivotBarWatchLaterRenderer = buildPivotBarItem(PivotBarItemBytes.newBuilder()
-                        .setPivotBarItemRenderer(watchLaterRendererBytes)
-                        .build().toByteArray());
+                // The Cairo icon has no drawable in some app versions.
+                pivotBarWatchLaterRenderer = createBrowseButton(renderer, WATCH_LATER_PIVOT_IDENTIFIER,
+                        WATCH_LATER_BROWSE_ID, str("morphe_watch_later"), YTIconType.WATCH_LATER);
+            }
+            if (SHOW_DOWNLOADS_BUTTON) {
+                pivotBarDownloadsRenderer = createBrowseButton(renderer, DOWNLOADS_PIVOT_IDENTIFIER,
+                        "FEdownloads", str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
+            }
+            if (SHOW_HISTORY_BUTTON) {
+                pivotBarHistoryRenderer = createBrowseButton(renderer, HISTORY_PIVOT_IDENTIFIER,
+                        "FEhistory", str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "createPivotBarItems failure", ex);
@@ -2076,13 +2133,14 @@ public final class NavigationBarPatch {
 
     /**
      * Injection point.
-     * Creates the Search, Settings and Watch later buttons from the home button of the A/B layout without labels,
+     * Creates the additional navigation buttons from the home button of the A/B layout without labels,
      * if its buttons are not converted to buttons with labels, so the buttons have no label either.
      *
      * @param messageLite MessageLite class of PivotBarIconOnlyItemRenderer.
      */
     public static void createIconOnlyPivotBarItems(MessageLite messageLite) {
-        if (!SHOW_SEARCH_BUTTON && !SHOW_SETTINGS_BUTTON && !SHOW_WATCH_LATER_BUTTON) return;
+        if (!SHOW_SEARCH_BUTTON && !SHOW_SETTINGS_BUTTON && !SHOW_WATCH_LATER_BUTTON
+                && !SHOW_DOWNLOADS_BUTTON && !SHOW_HISTORY_BUTTON) return;
 
         try {
             var renderer = PivotBarIconOnlyItemRendererBytes.parseFrom(messageLite.toByteArray());
@@ -2115,24 +2173,17 @@ public final class NavigationBarPatch {
             }
 
             if (SHOW_WATCH_LATER_BUTTON) {
-                // The tracking params and thumbnail belong to the home button.
-                pivotBarWatchLaterRenderer = buildPivotBarItem(PivotBarItemBytes.newBuilder()
-                        .setPivotBarIconOnlyItemRenderer(renderer.toBuilder()
-                                .setPivotIdentifier(WATCH_LATER_PIVOT_IDENTIFIER)
-                                .setNavigationEndpoint(NavigationEndpoint.newBuilder()
-                                        .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(WATCH_LATER_BROWSE_ID))
-                                        .build().toByteString())
-                                .setAccessibility(Title.newBuilder()
-                                        .setRuns(Runs.newBuilder().setText(str("morphe_watch_later"))))
-                                // The Cairo icon has no drawable in some app versions.
-                                .setIcon(Icon.newBuilder().setYtIconType(YTIconType.WATCH_LATER)
-                                        .build().toByteString())
-                                .clearTargetId()
-                                .clearTrackingParams()
-                                .clearThumbnail()
-                                .setNavigationType(NavigationType.PIVOT_BAR_NAVIGATION_TYPE_SELECT_TAB_VALUE)
-                                .build().toByteString())
-                        .build().toByteArray());
+                // The Cairo icon has no drawable in some app versions.
+                pivotBarWatchLaterRenderer = createBrowseButton(renderer, WATCH_LATER_PIVOT_IDENTIFIER,
+                        WATCH_LATER_BROWSE_ID, str("morphe_watch_later"), YTIconType.WATCH_LATER);
+            }
+            if (SHOW_DOWNLOADS_BUTTON) {
+                pivotBarDownloadsRenderer = createBrowseButton(renderer, DOWNLOADS_PIVOT_IDENTIFIER,
+                        "FEdownloads", str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
+            }
+            if (SHOW_HISTORY_BUTTON) {
+                pivotBarHistoryRenderer = createBrowseButton(renderer, HISTORY_PIVOT_IDENTIFIER,
+                        "FEhistory", str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "createIconOnlyPivotBarItems failure", ex);
