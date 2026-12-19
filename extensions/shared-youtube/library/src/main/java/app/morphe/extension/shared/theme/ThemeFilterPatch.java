@@ -216,14 +216,15 @@ public final class ThemeFilterPatch {
     }
 
     /**
-     * @return The background of the dark theme that the inversion to the light theme shows as the given one.
+     * @return The color of the dark theme that the inversion to the light theme shows as the given one.
      */
     @ColorInt
-    public static int darkBackgroundOf(@ColorInt int lightBackground) {
+    public static int darkThemeColorOf(@ColorInt int lightColor) {
         if (lightThemeInverse == null) {
-            lightThemeInverse = invertMatrix(createWindowMatrix(true, false));
+            float[] inversion = createWindowMatrix(true, false);
+            lightThemeInverse = inversion == null ? null : invertMatrix(inversion);
         }
-        return lightThemeInverse == null ? lightBackground : applyMatrix(lightBackground, lightThemeInverse);
+        return lightThemeInverse == null ? lightColor : applyMatrix(lightColor, lightThemeInverse);
     }
 
     /**

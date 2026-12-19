@@ -66,6 +66,16 @@ public class ThemeUtils {
     private static boolean darkColorResolved;
 
     /**
+     * The text colors the app was given for each theme, or null where it keeps its own.
+     */
+    @ColorInt
+    @Nullable
+    private static Integer themeDarkForegroundColor;
+    @ColorInt
+    @Nullable
+    private static Integer themeLightForegroundColor;
+
+    /**
      * Injection point.
      */
     @SuppressWarnings("SameReturnValue")
@@ -220,6 +230,11 @@ public class ThemeUtils {
      */
     @ColorInt
     public static int getAppForegroundColor() {
+        Integer themeColor = Utils.isDarkModeEnabled() ? themeDarkForegroundColor : themeLightForegroundColor;
+        if (themeColor != null) {
+            return themeColor | 0xFF000000;
+        }
+
         // Dark text is the readable one on a bright background.
         // Rec. 601 luma, which weights a channel the way the eye responds to it.
         final int background = getAppBackgroundColor();
@@ -227,6 +242,19 @@ public class ThemeUtils {
                 + 587 * Color.green(background)
                 + 114 * Color.blue(background)) / 1000;
         return luma >= 128 ? Color.BLACK : Color.WHITE;
+    }
+
+    /**
+     * Sets the text colors the app was given for each theme, which Morphe draws its own text and icons with,
+     * so its settings match the rest of the app.
+     *
+     * @param dark  The text color of the dark theme, or null if the app keeps its own.
+     * @param light The text color of the light theme, or null if the app keeps its own.
+     */
+    public static void setThemeForegroundColors(@ColorInt @Nullable Integer dark,
+                                                @ColorInt @Nullable Integer light) {
+        themeDarkForegroundColor = dark;
+        themeLightForegroundColor = light;
     }
 
     @ColorInt

@@ -176,11 +176,11 @@ public class ThemeColorPreference extends Preference {
      */
     private final class ThemeDialog {
         private final Context context;
-        private final boolean appDark = ThemeColorPatch.isDarkTheme();
         private final boolean customSupported = ThemeColorPatch.isCustomColorSupported();
         private final boolean backgroundSelectable = ThemeColorPatch.isThemeColorSelectable();
-        // An app without a light theme of its own is inverted for one, and keeps its own text and accent.
+        // An app without a light theme of its own is inverted for one.
         private final boolean invertedLight = ThemeFilterPatch.isInvertAvailable();
+        private final boolean textSelectable = ThemeColorPatch.isTextColorSelectable();
         private boolean invert = invertedLight && SharedYouTubeSettings.MUSIC_LIGHT_THEME.get();
 
         private final ThemeColor[] listed = {
@@ -217,7 +217,7 @@ public class ThemeColorPreference extends Preference {
 
         ThemeDialog(Context context) {
             this.context = context;
-            editedTheme = (invertedLight ? !invert : appDark) ? DARK : LIGHT;
+            editedTheme = (invertedLight ? !invert : ThemeColorPatch.isDarkTheme()) ? DARK : LIGHT;
 
             content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
@@ -369,10 +369,14 @@ public class ThemeColorPreference extends Preference {
 
         /**
          * If a role has a color in the edited theme: the background is a resource, which a patch option can set
-         * for good, and an inverted light theme keeps the text and the accent of the app.
+         * for good.
          */
         private boolean hasRole(int role) {
-            return role == BACKGROUND ? backgroundSelectable : !invertedLight;
+            return switch (role) {
+                case BACKGROUND -> backgroundSelectable;
+                case FOREGROUND -> textSelectable;
+                default -> true;
+            };
         }
 
         /**
@@ -396,13 +400,8 @@ public class ThemeColorPreference extends Preference {
 
         @ColorInt
         private int foreground(int theme) {
-            if (!invertedLight) return foregrounds[theme];
+            if (textSelectable) return foregrounds[theme];
             return theme == DARK ? Color.WHITE : Color.BLACK;
-        }
-
-        @ColorInt
-        private int accent(int theme) {
-            return invertedLight ? RED : accents[theme];
         }
 
         @ColorInt
@@ -410,7 +409,7 @@ public class ThemeColorPreference extends Preference {
             return switch (role) {
                 case BACKGROUND -> background(editedTheme);
                 case FOREGROUND -> foreground(editedTheme);
-                default -> accent(editedTheme);
+                default -> accents[editedTheme];
             };
         }
 
@@ -438,10 +437,10 @@ public class ThemeColorPreference extends Preference {
             } else {
                 pickBackground(preset.background());
             }
-            if (!invertedLight) {
+            if (hasRole(FOREGROUND)) {
                 foregrounds[editedTheme] = preset.foreground();
-                accents[editedTheme] = preset.accent();
             }
+            accents[editedTheme] = preset.accent();
         }
 
         /**
@@ -494,7 +493,7 @@ public class ThemeColorPreference extends Preference {
             // A single role has nothing to choose from.
             roleRow.setVisibility(roles > 1 ? View.VISIBLE : View.GONE);
             if (!hasRole(selectedRole)) {
-                selectedRole = hasRole(ACCENT) ? ACCENT : BACKGROUND;
+                selectedRole = ACCENT;
             }
 
             // Without an overlay of the app the picker cannot give the background a color of its own.
@@ -516,13 +515,11 @@ public class ThemeColorPreference extends Preference {
             for (Preset preset : presets) {
                 View dot = new View(context);
                 final int background = presetBackground(preset);
-                final boolean selected = background == background(editedTheme) && (invertedLight
-                        || preset.foreground() == foregrounds[editedTheme] && preset.accent() == accents[editedTheme]);
-                // An app inverted for its light theme keeps its own text and accent, which would only cover the
-                // background.
-                dot.setBackground(invertedLight
-                        ? new PresetDrawable(background, foreground(editedTheme), Color.TRANSPARENT, selected)
-                        : new PresetDrawable(background, preset.foreground(), preset.accent(), selected));
+                final int foreground = hasRole(FOREGROUND) ? preset.foreground() : foreground(editedTheme);
+                final boolean selected = background == background(editedTheme)
+                        && foreground == foreground(editedTheme)
+                        && preset.accent() == accents[editedTheme];
+                dot.setBackground(new PresetDrawable(background, foreground, preset.accent(), selected));
                 dot.setOnClickListener(v -> {
                     applyPreset(preset);
                     showSelected();
@@ -543,13 +540,14 @@ public class ThemeColorPreference extends Preference {
         private void updatePreview() {
             final boolean inverted = isInvertedLight(editedTheme);
             float[] matrix = ThemeFilterPatch.createWindowMatrix(
-                    ThemeUtils.getAppBackgroundColor(), appDark ? Color.WHITE : Color.BLACK,
-                    inverted ? ThemeFilterPatch.darkBackgroundOf(background(LIGHT)) : background(editedTheme),
-                    inverted ? Color.WHITE : foreground(editedTheme));
-            if (inverted) {
+                    ThemeUtils.getAppBackgroundColor(), ThemeUtils.getAppForegroundColor(),
+                    inverted ? ThemeFilterPatch.darkThemeColorOf(background(LIGHT)) : background(editedTheme),
+                    inverted ? ThemeFilterPatch.darkThemeColorOf(foreground(LIGHT)) : foreground(editedTheme));
+            float[] inversion = inverted ? ThemeFilterPatch.createWindowMatrix(true, false) : null;
+            if (inversion != null) {
                 ColorMatrix combined = new ColorMatrix();
                 if (matrix != null) combined.set(matrix);
-                combined.postConcat(new ColorMatrix(ThemeFilterPatch.createWindowMatrix(true, false)));
+                combined.postConcat(new ColorMatrix(inversion));
                 matrix = combined.getArray();
             }
 
