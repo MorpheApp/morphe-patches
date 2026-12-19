@@ -14,6 +14,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -987,7 +988,7 @@ public final class LyricsCache {
      * the source (for example to QQ or NetEase) forces a fresh fetch instead of
      * returning lyrics cached under a different source.
      */
-    static String key(TrackInfo track, String source) {
+    private static String key(TrackInfo track, String source) {
         // Retry YouTube Music lookups that failed when the request included account headers.
         String revision = "YTMusic".equals(source) ? "|2" : "";
         return track.cacheKey() + "|" + source + revision;
@@ -1201,14 +1202,14 @@ public final class LyricsCache {
     }
 
     @Nullable
-    static Lyrics parseContentLines(String content, boolean synced, String provider,
-                                    @Nullable List<String> songwriters,
-                                    @Nullable List<String> credits,
-                                    @Nullable String sourceUrl,
-                                    @Nullable String formatType,
-                                    @Nullable String rawFormat, String key,
-                                    @Nullable String about,
-                                    @Nullable Map<String, String> agentNames) {
+    private static Lyrics parseContentLines(String content, boolean synced, String provider,
+                                            @Nullable List<String> songwriters,
+                                            @Nullable List<String> credits,
+                                            @Nullable String sourceUrl,
+                                            @Nullable String formatType,
+                                            @Nullable String rawFormat, String key,
+                                            @Nullable String about,
+                                            @Nullable Map<String, String> agentNames) {
         // An LRC line cannot hold a reading on the word or the reading keyed by language, and
         // both are gone for good once written as one. Reading the file back brings them.
         if (TTML_FORMAT_TYPE.equals(formatType) && rawFormat != null && !rawFormat.isEmpty()) {
@@ -1797,21 +1798,15 @@ public final class LyricsCache {
      */
     static void copySidecarsForKey(String sourceCacheKey, File targetDirectory,
                                    String targetPrefix) {
-        File sourceDir = offlineDirectory();
-        if (sourceDir == null) {
-            return;
+        File rombed = embeddedRomanizationFile(sourceCacheKey);
+        if (rombed != null) {
+            copyIfExists(rombed, new File(targetDirectory, targetPrefix + ".rombed.txt"));
         }
-        String sourceHex = Integer.toHexString(sourceCacheKey.hashCode());
-        File rombed = new File(sourceDir, sourceHex + ".rombed.txt");
-        copyIfExists(rombed, new File(targetDirectory, targetPrefix + ".rombed.txt"));
-
-        String transPrefix = sourceHex + ".trans.";
-        File[] transFiles = sourceDir.listFiles((dir, name) ->
-                name.startsWith(transPrefix) && name.endsWith(".txt"));
-        if (transFiles != null) {
-            for (File transFile : transFiles) {
-                String suffix = transFile.getName().substring(sourceHex.length());
-                copyIfExists(transFile, new File(targetDirectory, targetPrefix + suffix));
+        for (String language : embeddedTranslationLanguages(sourceCacheKey)) {
+            File translation = embeddedTranslationsFile(sourceCacheKey, language);
+            if (translation != null) {
+                copyIfExists(translation, new File(targetDirectory,
+                        targetPrefix + ".trans." + language + ".txt"));
             }
         }
     }
@@ -1821,8 +1816,7 @@ public final class LyricsCache {
             return;
         }
         try {
-            byte[] data = Files.readAllBytes(source.toPath());
-            Files.write(target.toPath(), data);
+            Files.copy(source.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not promote lyrics sidecar: " + source.getName(), ex);
         }

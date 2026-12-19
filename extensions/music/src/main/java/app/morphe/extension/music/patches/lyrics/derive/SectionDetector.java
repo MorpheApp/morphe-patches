@@ -16,6 +16,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.BooleanSupplier;
 
+import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
@@ -69,7 +70,10 @@ public final class SectionDetector {
             texts.add(line.text());
         }
         final String source = lyrics.providerName();
-        final String videoId = LyricsManager.getInstance().getActiveVideoId();
+        // Sections of downloaded lyrics are saved with them, for offline playback.
+        final String videoId = DownloadLyricsSync.isEnabled()
+                ? LyricsManager.getInstance().getActiveVideoId()
+                : null;
 
         executor.execute(() -> {
             try {

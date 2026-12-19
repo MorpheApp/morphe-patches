@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6700
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -20,6 +20,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.music.patches.album.AlbumRequests;
+import app.morphe.extension.music.patches.album.PlaylistRequest;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsLanguageDetector;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTranslator;
 import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
@@ -49,7 +50,6 @@ public final class DownloadLyricsSync {
 
     private static final long SONG_METADATA_TIMEOUT_MS = 5_000L;
     private static final long PLAYLIST_TRACK_DELAY_MS = 300L;
-    private static final String BYLINE_SEPARATOR = " • ";
 
     private static final String TRANSLATION_SOURCE_FOLLOW = "follow";
     private static final Set<String> ALLOWED_DOWNLOAD_TRANSLATORS = Set.of(
@@ -90,7 +90,7 @@ public final class DownloadLyricsSync {
         }
         videoGenerations.merge(videoId, 1, Integer::sum);
         cancelledVideoIds.remove(videoId);
-        enqueueVideo(videoId, false);
+        enqueueVideo(videoId);
     }
 
     /**
@@ -125,7 +125,7 @@ public final class DownloadLyricsSync {
      * Injection point. Called when a downloaded song or video is removed.
      */
     public static void onVideoRemoved(@Nullable String videoId) {
-        if (videoId == null || videoId.isEmpty()) {
+        if (!isEnabled() || videoId == null || videoId.isEmpty()) {
             return;
         }
         final int removedGen = videoGenerations.merge(videoId, 1, Integer::sum);
@@ -147,14 +147,6 @@ public final class DownloadLyricsSync {
                 }
             }
         });
-    }
-
-    /**
-     * Cancels all pending offline lyrics sync tasks (e.g. when clearing downloaded lyrics)
-     * without poisoning {@link #cancelledVideoIds} for future downloads.
-     */
-    public static void cancelPending() {
-        batchGeneration.incrementAndGet();
     }
 
     /**
@@ -192,7 +184,11 @@ public final class DownloadLyricsSync {
         }
     }
 
-    private static boolean isEnabled() {
+    /**
+     * @return If lyrics of downloads are saved and used. When off, the downloaded lyrics are
+     *         neither read nor written, as if the feature was not included.
+     */
+    public static boolean isEnabled() {
         return Settings.LYRICS_ENABLED.get() && Settings.LYRICS_AUTO_FETCH_DOWNLOADS.get();
     }
 
@@ -223,19 +219,19 @@ public final class DownloadLyricsSync {
         }
     }
 
-    private static void enqueueVideo(String videoId, boolean throttle) {
+    private static void enqueueVideo(String videoId) {
         final int batchGen = batchGeneration.get();
         if (!claimPending(videoId, batchGen)) {
             return;
         }
         queuedTotal.incrementAndGet();
         // Notification updates run on the background executor to avoid binder IPC on UI hooks.
-        submitVideoTask(videoId, throttle, batchGen);
+        submitVideoTask(videoId, false, batchGen);
     }
 
     /**
      * Claims {@code videoId} for {@code batchGen}, allowing a newer generation (after
-     * {@link #cancelPending()}) to supersede a stale cancelled entry.
+     * {@link #clearDownloaded()}) to supersede a stale cancelled entry.
      */
     private static boolean claimPending(String videoId, int batchGen) {
         while (true) {
@@ -344,7 +340,7 @@ public final class DownloadLyricsSync {
             saved = tryPromoteFromCache(videoId, track, allProviders, wantWordSync, batchGen);
             if (saved == null && !isStale(videoId, batchGen)) {
                 if (!Utils.isNetworkConnected()) {
-                    Logger.printDebug(() -> "DownloadLyricsSync: skipped " + videoId
+                    Logger.printDebug(() -> "Skipped " + videoId
                             + " (offline and not cached)");
                     return false;
                 }
@@ -377,7 +373,7 @@ public final class DownloadLyricsSync {
                 return null;
             }
             promoteDerivedExtras(videoId, track, preferred, batchGen);
-            Logger.printDebug(() -> "DownloadLyricsSync: promoted preference for " + videoId
+            Logger.printDebug(() -> "Promoted preference for " + videoId
                     + " (" + preferred.providerName() + ")");
             return preferred;
         }
@@ -399,7 +395,7 @@ public final class DownloadLyricsSync {
             return null;
         }
         promoteDerivedExtras(videoId, track, lyrics, batchGen);
-        Logger.printDebug(() -> "DownloadLyricsSync: promoted cached lyrics for "
+        Logger.printDebug(() -> "Promoted cached lyrics for "
                 + videoId + " (" + cached.providerName() + ")");
         return lyrics;
     }
@@ -438,7 +434,7 @@ public final class DownloadLyricsSync {
                     continue;
                 }
                 if (!result.isHighMatch(track)) {
-                    Logger.printDebug(() -> "DownloadLyricsSync: rejected low-match lyrics for "
+                    Logger.printDebug(() -> "Rejected low-match lyrics for "
                             + videoId + " from " + provider.name()
                             + " (title=" + result.sourceTitle()
                             + ", artist=" + result.sourceArtist()
@@ -450,7 +446,7 @@ public final class DownloadLyricsSync {
                             () -> DownloadedLyricsStore.save(videoId, lyrics))) {
                         return null;
                     }
-                    Logger.printDebug(() -> "DownloadLyricsSync: fetched " + videoId
+                    Logger.printDebug(() -> "Fetched " + videoId
                             + " via " + provider.name());
                     return lyrics;
                 }
@@ -614,13 +610,9 @@ public final class DownloadLyricsSync {
                 return null;
             }
             PlaylistQueueRenderer.Video song = PlaylistQueueRenderer.Video.parseFrom(entry);
-            String title = textOf(song.getTitle(), null);
-            String artist = textOf(song.getShortBylineText(), BYLINE_SEPARATOR);
-            if (title.isEmpty() || artist.isEmpty()) {
-                return null;
-            }
-            int durationSeconds = parseDurationSeconds(textOf(song.getLengthText(), null));
-            return buildTrackInfo(title, artist, durationSeconds);
+            TrackInfo track = buildTrackInfo(AlbumRequests.songTitle(song), AlbumRequests.songArtist(song),
+                    PlaylistRequest.parseDuration(AlbumRequests.songLength(song)));
+            return (track.title().isEmpty() || track.artist().isEmpty()) ? null : track;
         } catch (Exception ex) {
             Logger.printDebug(() -> "Could not resolve track metadata for " + videoId, ex);
             return null;
@@ -628,53 +620,10 @@ public final class DownloadLyricsSync {
     }
 
     /**
-     * Builds a normalized {@link TrackInfo} matching {@link LyricsManager}'s key format.
-     * {@link MetadataCleaner#parseCleanTitleAndArtist} returns {@code [artist, title]}.
+     * Builds the track as {@link LyricsManager} does for the cache keys.
      */
     static TrackInfo buildTrackInfo(String rawTitle, String rawArtist, int durationSeconds) {
         String[] parsed = MetadataCleaner.parseCleanTitleAndArtist(rawTitle, rawArtist);
-        String cleanArtist = (parsed != null && parsed.length > 0 && !parsed[0].isEmpty())
-                ? parsed[0] : rawArtist;
-        String cleanTitle = (parsed != null && parsed.length > 1 && !parsed[1].isEmpty())
-                ? parsed[1] : rawTitle;
-        return new TrackInfo(cleanTitle, cleanArtist, "", durationSeconds);
-    }
-
-    /** Parses {@code MM:SS} or {@code HH:MM:SS} length text into seconds, or 0 if invalid. */
-    static int parseDurationSeconds(@Nullable String lengthText) {
-        if (lengthText == null || lengthText.isEmpty()) {
-            return 0;
-        }
-        String[] parts = lengthText.trim().split(":");
-        if (parts.length < 2 || parts.length > 3) {
-            return 0;
-        }
-        int total = 0;
-        try {
-            for (String part : parts) {
-                int value = Integer.parseInt(part.trim());
-                if (value < 0) {
-                    return 0;
-                }
-                total = total * 60 + value;
-            }
-            return total;
-        } catch (NumberFormatException ex) {
-            return 0;
-        }
-    }
-
-    private static String textOf(PlaylistQueueRenderer.Text text, @Nullable String stopAt) {
-        if (text.getRunsCount() == 0) {
-            return text.getSimpleText();
-        }
-        StringBuilder builder = new StringBuilder();
-        for (PlaylistQueueRenderer.TextRun run : text.getRunsList()) {
-            if (run.getText().equals(stopAt)) {
-                break;
-            }
-            builder.append(run.getText());
-        }
-        return builder.toString();
+        return new TrackInfo(parsed[1], parsed[0], "", durationSeconds);
     }
 }

@@ -1479,6 +1479,7 @@ public final class LyricsManager {
             if (writeBackSource != null
                     && writeBackSource != Lyrics.NOT_FOUND
                     && !writeBackSource.isEmpty()
+                    && DownloadLyricsSync.isEnabled()
                     && DownloadedLyricsStore.contains(videoId)
                     && !DownloadedLyricsStore.matchesContent(videoId, writeBackSource)) {
                 DownloadedLyricsStore.replace(videoId, writeBackSource);
@@ -1787,8 +1788,10 @@ public final class LyricsManager {
                 notFoundCached++;
             }
         }
-        Lyrics downloaded = DownloadedLyricsStore.load(preferenceVideoId);
-        if (downloaded != null && downloaded != Lyrics.NOT_FOUND) {
+        Lyrics downloaded = DownloadLyricsSync.isEnabled()
+                ? DownloadedLyricsStore.load(preferenceVideoId)
+                : null;
+        if (downloaded != null) {
             if (!wantWordSync || LyricsRequests.syncRank(downloaded) == 2) {
                 publishFromLookup(id, downloaded);
                 if (!suppressed) {
@@ -2610,7 +2613,7 @@ public final class LyricsManager {
             texts.add(line.text());
         }
         List<String> sections = LyricsCache.getSectionAI(track, lyrics.providerName(), texts);
-        if (sections == null) {
+        if (sections == null && DownloadLyricsSync.isEnabled()) {
             sections = DownloadedLyricsStore.loadSections(preferenceVideoId, texts.size());
         }
         Lyrics restored = SectionDetector.applySections(lyrics, sections);

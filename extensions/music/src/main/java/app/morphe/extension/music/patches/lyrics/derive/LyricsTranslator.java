@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -145,7 +146,10 @@ public final class LyricsTranslator {
             return;
         }
 
-        final String videoId = LyricsManager.getInstance().getActiveVideoId();
+        // Translations of downloaded lyrics are saved with them, for offline playback.
+        final String videoId = DownloadLyricsSync.isEnabled()
+                ? LyricsManager.getInstance().getActiveVideoId()
+                : null;
         executor.execute(() -> {
             try {
                 // A later provider may still have a translation, so keep asking.

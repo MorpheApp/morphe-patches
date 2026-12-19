@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6700
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -13,11 +13,11 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -42,7 +42,6 @@ public final class DownloadedLyricsStore {
     private static final String SECTIONS_SUFFIX = ".sec.txt";
     private static final String TRANS_SEGMENT = ".trans.";
     private static final String TXT_SUFFIX = ".txt";
-    private static final String TEMP_SUFFIX = ".tmp";
     private static final String TTML_FORMAT_TYPE = "ttml";
 
     private DownloadedLyricsStore() {
@@ -138,7 +137,7 @@ public final class DownloadedLyricsStore {
         try {
             List<String> fileLines = new ArrayList<>();
             LyricsCache.appendLyrics(fileLines, lyrics, videoId);
-            writeAtomically(file, String.join("\n", fileLines).getBytes(StandardCharsets.UTF_8));
+            ImportedLyricsStore.writeAtomically(file, String.join("\n", fileLines).getBytes(StandardCharsets.UTF_8));
             LyricsCache.writeRaw(file, lyrics.rawFormat());
             if (replaceSidecars) {
                 deleteSidecars(file);
@@ -218,7 +217,7 @@ public final class DownloadedLyricsStore {
         }
         File target = new File(file.getParentFile(), file.getName() + suffix);
         try {
-            writeAtomically(target, String.join("\n", lines).getBytes(StandardCharsets.UTF_8));
+            ImportedLyricsStore.writeAtomically(target, String.join("\n", lines).getBytes(StandardCharsets.UTF_8));
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not save downloaded " + label + " for " + videoId, ex);
         }
@@ -262,7 +261,7 @@ public final class DownloadedLyricsStore {
                 || !String.valueOf(stored.providerName()).equals(String.valueOf(candidate.providerName()))) {
             return false;
         }
-        return sameLineTexts(stored.lines(), candidate.lines());
+        return sameLineTexts(stored.lines(), lineTexts(candidate.lines()));
     }
 
     /**
@@ -277,28 +276,23 @@ public final class DownloadedLyricsStore {
             return false;
         }
         Lyrics stored = load(videoId);
-        if (stored == null || stored.lines().size() != expectedLines.size()) {
-            return false;
-        }
-        List<LyricsLine> storedLines = stored.lines();
-        for (int i = 0; i < storedLines.size(); i++) {
-            String a = storedLines.get(i).text();
-            String b = expectedLines.get(i);
-            if (!(a == null ? "" : a).equals(b == null ? "" : b)) {
-                return false;
-            }
-        }
-        return true;
+        return stored != null && sameLineTexts(stored.lines(), expectedLines);
     }
 
-    private static boolean sameLineTexts(List<LyricsLine> a, List<LyricsLine> b) {
-        if (a.size() != b.size()) {
+    private static List<String> lineTexts(List<LyricsLine> lines) {
+        List<String> texts = new ArrayList<>(lines.size());
+        for (LyricsLine line : lines) {
+            texts.add(line.text());
+        }
+        return texts;
+    }
+
+    private static boolean sameLineTexts(List<LyricsLine> lines, List<String> texts) {
+        if (lines.size() != texts.size()) {
             return false;
         }
-        for (int i = 0; i < a.size(); i++) {
-            String left = a.get(i).text();
-            String right = b.get(i).text();
-            if (!(left == null ? "" : left).equals(right == null ? "" : right)) {
+        for (int i = 0; i < lines.size(); i++) {
+            if (!Objects.toString(lines.get(i).text(), "").equals(Objects.toString(texts.get(i), ""))) {
                 return false;
             }
         }
@@ -401,18 +395,6 @@ public final class DownloadedLyricsStore {
 
     private static String fileName(String videoId) {
         return LyricsCache.sanitizeFileComponent(videoId) + LRC_SUFFIX;
-    }
-
-    private static void writeAtomically(File target, byte[] data) throws IOException {
-        File temp = new File(target.getParentFile(), target.getName() + TEMP_SUFFIX);
-        Files.write(temp.toPath(), data);
-        try {
-            Files.move(temp.toPath(), target.toPath(),
-                    StandardCopyOption.REPLACE_EXISTING,
-                    StandardCopyOption.ATOMIC_MOVE);
-        } catch (IOException atomicUnsupported) {
-            Files.move(temp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        }
     }
 
     private static Lyrics attachSidecars(File lrcFile, Lyrics base,

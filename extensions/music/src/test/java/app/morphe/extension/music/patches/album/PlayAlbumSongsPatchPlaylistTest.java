@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6700
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -31,7 +31,7 @@ public class PlayAlbumSongsPatchPlaylistTest {
         PlayAlbumSongsPatch.AlbumQueuePage page =
                 PlayAlbumSongsPatch.readPlaylistPage(response, "PL12345");
 
-        assertEquals(List.of("vidA", "vidB"), page.songVideoIds());
+        assertEquals(List.of("vidA", "vidB"), page.videoIds());
         assertNotNull(page.next());
         assertEquals("vidB", page.next().videoId());
         assertEquals(1L, page.next().index());
@@ -46,7 +46,7 @@ public class PlayAlbumSongsPatchPlaylistTest {
         PlayAlbumSongsPatch.AlbumQueuePage page =
                 PlayAlbumSongsPatch.readPlaylistPage(response, "PL12345");
 
-        assertEquals(List.of("vidA"), page.songVideoIds());
+        assertEquals(List.of("vidA"), page.videoIds());
         assertNull(page.next());
     }
 
@@ -58,7 +58,7 @@ public class PlayAlbumSongsPatchPlaylistTest {
         PlayAlbumSongsPatch.AlbumQueuePage page =
                 PlayAlbumSongsPatch.readPlaylistPage(response, "PL12345");
 
-        assertTrue(page.songVideoIds().isEmpty());
+        assertTrue(page.videoIds().isEmpty());
         assertNull(page.next());
     }
 

@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6700
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -26,16 +26,6 @@ public class DownloadLyricsSyncTest {
     @BeforeClass
     public static void setUpClass() {
         LyricsTestEnv.bootstrap();
-    }
-
-    @Test
-    public void parseDurationSecondsHandlesMinutesHoursAndInvalidInput() {
-        assertEquals(251, DownloadLyricsSync.parseDurationSeconds("4:11"));
-        assertEquals(3723, DownloadLyricsSync.parseDurationSeconds("1:02:03"));
-        assertEquals(0, DownloadLyricsSync.parseDurationSeconds(""));
-        assertEquals(0, DownloadLyricsSync.parseDurationSeconds(null));
-        assertEquals(0, DownloadLyricsSync.parseDurationSeconds("invalid"));
-        assertEquals(0, DownloadLyricsSync.parseDurationSeconds("1:-5"));
     }
 
     @Test

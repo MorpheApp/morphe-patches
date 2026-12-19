@@ -62,8 +62,6 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -652,34 +650,27 @@ val lyricsPatch = patch(
             "invoke-static {}, $EXTENSION_CLASS->onPlayVideo()V",
         )
 
-        // Keep downloaded track lyrics in sync with in-app and native offline downloads.
-        MusicOfflineVideoEndpointFingerprint.let {
-            val saveCall = it.instructionMatches.first()
-            val videoIdRegister = saveCall.instruction.registersUsed[1]
+        // Save the lyrics of downloaded songs, videos, albums and playlists.
+        // The registers of both save calls are the instance, then the video or playlist ID.
+        mapOf(
+            MusicOfflineVideoEndpointFingerprint to "onVideoDownloaded",
+            SaveOfflinePlaylistCallFingerprint to "onPlaylistDownloaded",
+        ).forEach { (fingerprint, hookMethod) ->
+            val saveCall = fingerprint.instructionMatches.first()
+            val idRegister = saveCall.instruction.registersUsed[1]
 
-            it.method.addInstructionsAtControlFlowLabel(
+            fingerprint.method.addInstructionsAtControlFlowLabel(
                 saveCall.index,
-                "invoke-static { v$videoIdRegister }, " +
-                    "$DOWNLOAD_LYRICS_SYNC_CLASS->onVideoDownloaded(Ljava/lang/String;)V"
+                "invoke-static { v$idRegister }, $DOWNLOAD_LYRICS_SYNC_CLASS->$hookMethod(Ljava/lang/String;)V"
             )
         }
-        SaveOfflinePlaylistCallFingerprint.let {
-            val saveCall = it.instructionMatches.first()
-            val playlistIdRegister = when (val call = saveCall.instruction) {
-                is RegisterRangeInstruction -> call.startRegister + 1
-                is FiveRegisterInstruction -> call.registerD
-                else -> saveCall.instruction.registersUsed[1]
-            }
 
-            it.method.addInstructionsAtControlFlowLabel(
-                saveCall.index,
-                "invoke-static { v$playlistIdRegister }, " +
-                    "$DOWNLOAD_LYRICS_SYNC_CLASS->onPlaylistDownloaded(Ljava/lang/String;)V"
-            )
-        }
+        // Remove the lyrics of songs and videos that are removed from the downloads.
         val offlineVideoRemovedHook = "invoke-static { p1 }, " +
             "$DOWNLOAD_LYRICS_SYNC_CLASS->onVideoRemoved(Ljava/lang/String;)V"
+
         MusicRemoveOfflineTrackFingerprint.method.addInstruction(0, offlineVideoRemovedHook)
+
         MusicRemoveOfflineTrackActionFingerprint.let {
             it.method.addInstructionsAtControlFlowLabel(
                 it.instructionMatches.first().index + 1,

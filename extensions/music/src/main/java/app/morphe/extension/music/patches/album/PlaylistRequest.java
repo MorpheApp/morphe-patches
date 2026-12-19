@@ -326,7 +326,7 @@ public final class PlaylistRequest {
     /**
      * @return Seconds of a "m:ss" or "h:mm:ss" length, or zero if it cannot be read.
      */
-    private static int parseDuration(String lengthText) {
+    public static int parseDuration(String lengthText) {
         int seconds = 0;
         for (String part : lengthText.split(":")) {
             try {
