@@ -310,9 +310,14 @@ final class ElementVideoParser {
         if (model.hasLockupModel()) {
             LockupViewModelHolder holder = model.getLockupModel().getViewModel();
             LockupViewModel lockup = holder.getLockupViewModel();
-            return holder.hasReelPlayerOverlayViewModel() || holder.hasReelActionBarViewModel()
-                    || holder.hasReelMetapanelViewModel() || holder.hasVideoActionBarViewModel()
-                    || lockup.getContentImage().hasCollectionThumbnailViewModel();
+            if (holder.hasReelPlayerOverlayViewModel() || holder.hasReelActionBarViewModel()
+                    || holder.hasReelMetapanelViewModel()
+                    || lockup.getContentImage().hasCollectionThumbnailViewModel()) {
+                return true;
+            }
+            // New-UI video cards (lockup_css) embed compactify_video_action_bar.e.
+            return holder.hasVideoActionBarViewModel()
+                    && !BaseVideoInformation.isVideoId(lockup.getContentId());
         }
         if (model.hasVideoWithContextModel()) {
             VideoWithContextData data = model.getVideoWithContextModel().getData();

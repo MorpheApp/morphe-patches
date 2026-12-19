@@ -1445,11 +1445,13 @@ public final class FeedVideoCardsPatch {
                 final boolean previousSingle = isKnownSingleVideoId(previous);
                 final boolean collection = isCollectionCard(root);
                 final String result;
-                if (collection) {
-                    result = PLAYLIST;
-                } else if (byDuration != null && (byDuration.equals(playerId)
+                // A duration-qualified single video can be known before a collection signal clears,
+                // such as on a new-UI card parsed before its duration badge is drawn.
+                if (byDuration != null && (byDuration.equals(playerId)
                         || byDuration.equals(responseId) || overInline)) {
                     result = byDuration;
+                } else if (collection) {
+                    result = PLAYLIST;
                 } else if (previousSingle && (previous.equals(playerId)
                         || previous.equals(responseId) || previous.equals(byDuration))) {
                     result = previous;
