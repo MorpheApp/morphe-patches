@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">فعال‌سازی تعویض صدا/ویدئو</string>
   <string name="morphe_music_enable_audio_video_switch_summary">تلاش برای جابه‌جایی بین نسخهٔ ترک صوتی و موزیک‌ویدئوی رسمی</string>
+  <string name="morphe_music_manual_replacement_title">جایگزینی دستی آهنگ</string>
+  <string name="morphe_music_manual_replacement_summary">گزینه \"جایگزینی آهنگ\" را به منوی آهنگ‌های لیست پخش اضافه می‌کند. آهنگ جایگزین شده، به عنوان آهنگ یا ویدیوی انتخاب شده نمایش داده و پخش می‌شود. جایگزینی‌ها فقط روی این دستگاه ذخیره می‌شوند</string>
+  <string name="morphe_music_clear_replacements_title">پاک کردن تمام جایگزینی‌های آهنگ</string>
+  <string name="morphe_music_clear_replacements_message">آیا تمام جایگزینی‌های ذخیره شده آهنگ در این دستگاه حذف شوند؟</string>
+  <string name="morphe_music_replace_song">جایگزینی آهنگ</string>
+  <string name="morphe_music_replace_song_edit">ویرایش جایگزینی آهنگ</string>
+  <string name="morphe_music_replace_song_original">آهنگ اصلی</string>
+  <string name="morphe_music_replace_song_copy_id">کپی ID</string>
+  <string name="morphe_music_replace_song_link">لینک YouTube / YouTube Music یا ID ویدیو</string>
+  <string name="morphe_music_replace_song_invalid_link">یک لینک معتبر YouTube یا ID ویدیوی ۱۱ کاراکتری را وارد کنید</string>
+  <string name="morphe_music_replace_song_same_original">این ID با آهنگ اصلی مطابقت دارد</string>
+  <string name="morphe_music_replace_song_resync">همگام‌سازی مجدد</string>
+  <string name="morphe_music_replace_song_loading">در حال بررسی جایگزین…</string>
+  <string name="morphe_music_replace_song_unavailable">امکان بارگذاری جایگزین وجود نداشت</string>
+  <string name="morphe_music_replace_song_saved">آهنگ جایگزین شد</string>
+  <string name="morphe_music_replace_song_restore">بازگرداندن نسخه اصلی</string>
+  <string name="morphe_music_replace_song_restored">آهنگ اصلی بازگردانده شد</string>
   <string name="morphe_music_auto_song_version_title">همیشه پخش نسخه آهنگ</string>
   <string name="morphe_music_auto_song_version_summary">ویدیوهای رسمی موسیقی در صف را با آهنگ متناظر جایگزین می‌کند. این قابلیت نیازمند فعال بودن تنظیمات اپلیکیشن «پخش نکردن ویدیوهای موسیقی» است. آهنگ‌هایی که تطابق دقیق ندارند، بدون تغییر باقی می‌مانند</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_explore_shelf_title">پنهان‌کردن قفسهٔ کاوش</string>
   <string name="morphe_music_hide_filter_bar_title">پنهان‌کردن نوار فیلتر</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">ردیف چیپ‌های مربوط به حالت روحی و فعالیت را از بالای فید خانه حذف می‌کند</string>
+  <string name="morphe_music_hide_floating_play_button_title">پنهان‌کردن دکمهٔ پخش شناور</string>
+  <string name="morphe_music_hide_floating_play_button_summary">دکمهٔ پخش شناور را در موسیقی‌های پسندیده و سایر فهرست‌های پخش پنهان می‌کند</string>
   <string name="morphe_music_hide_grid_shelves_title">پنهان‌کردن قفسه‌های شبکه‌ای</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">بخش‌های کارتی چندستونی را از فیدهای خانه و مرور حذف می‌کند</string>
   <string name="morphe_music_hide_new_button_title">پنهان‌کردن دکمهٔ جدید</string>
   <string name="morphe_music_hide_new_button_summary">دکمهٔ New را در زبانهٔ Library پنهان می‌کند</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">مخفی کردن \"قسمت‌ها برای بعد\"</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">مخفی کردن \"قسمت‌ها برای بعد\" در برگه کتابخانه</string>
+  <string name="morphe_music_hide_library_liked_music_title">مخفی کردن \"موسیقی پسندیده\"</string>
+  <string name="morphe_music_hide_library_liked_music_summary">مخفی کردن \"موسیقی پسندیده\" در برگه کتابخانه</string>
+  <string name="morphe_music_hide_library_artists_title">پنهان‌کردن هنرمندان</string>
+  <string name="morphe_music_hide_library_artists_summary">هنرمندان را در زبانه کتابخانه پنهان می‌کند</string>
   <string name="morphe_music_hide_list_shelves_title">پنهان‌کردن قفسه‌های فهرستی</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">ردیف‌های عمودی آهنگ‌ها و لیست‌های پخش را از فیدهای خانه و مرور حذف می‌کند</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">پنل متن آهنگ</string>
@@ -314,6 +339,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">شروع حلقه روی %s تنظیم شد</string>
   <string name="morphe_music_ab_loop_toast_end">پایان حلقه روی %s تنظیم شد</string>
   <string name="morphe_music_ab_loop_toast_cleared">حلقه پاک شد</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">ذخیره زمان شروع</string>
+  <string name="morphe_music_save_start_time_summary">گزینه «تنظیم زمان شروع» را به منوی پخش‌کننده اضافه می‌کند تا آهنگ‌ها از یک موقعیت ذخیره شده شروع شوند</string>
+  <string name="morphe_music_set_start_time_title">تنظیم زمان شروع</string>
+  <string name="morphe_music_start_time_dialog_message">یک برچسب زمانی به صورت m:ss یا h:mm:ss وارد کنید، مانند 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">۱:۲۳</string>
+  <string name="morphe_music_start_time_save">ذخیره</string>
+  <string name="morphe_music_start_time_clear">پاک‌کردن</string>
+  <string name="morphe_music_start_time_saved">زمان شروع روی %s تنظیم شد</string>
+  <string name="morphe_music_start_time_cleared">زمان شروع پاک شد</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">بدون میکس خودکار</string>
   <string name="morphe_music_no_automatic_mix_summary">به جای شروع یک میکس، تنها یک آهنگ واحد پخش می‌شود. میکس تنها در صورتی پس از آن پخش می‌شود که پخش خودکار روشن باشد</string>
@@ -423,6 +458,10 @@ Second \"item\" text"</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">تغییر رنگ</string>
   <string name="morphe_music_change_miniplayer_color_summary">رنگ مینی‌پخش‌کننده را با پخش‌کنندهٔ تمام‌صفحه هماهنگ می‌کند</string>
+  <string name="morphe_music_custom_miniplayer_color_title">رنگ سفارشی</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">به جای رنگ‌های جلد آلبوم، از یک رنگ سفارشی استفاده می‌کند</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">رنگ مینی‌پخش‌کننده</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">رنگ پس‌زمینه مینی‌پخش‌کننده</string>
   <string name="morphe_music_change_navigation_bar_color_title">تغییر رنگ نوار پیمایش</string>
   <string name="morphe_music_change_navigation_bar_color_summary">رنگ نوار پیمایش را با پخش‌کنندهٔ تمام‌صفحه هماهنگ می‌کند</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_summary">مینی‌پخش‌کننده شناور را به صورت یک کارت شیشه‌ای گرد و نیمه‌شفاف نمایش می‌دهد</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">ادغام با نوار پیمایش</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">مینی‌پلیر شیشه‌ای و نوار پیمایش شیشه‌ای را به صورت یک کارت شیشه‌ای واحد نمایش می‌دهد. نیازمند نوار پیمایش شیشه‌ای است</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">استفاده از مینی‌پلیر معمولی در متن ترانه‌ها و نظرات</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">در هنگام باز بودن متن ترانه‌ها، نظرات یا لیست انتظار، مینی‌پلیر استاندارد را به جای کارت شیشه‌ای نمایش می‌دهد</string>
   <string name="morphe_music_miniplayer_glass_style_title">استایل مینی‌پخش‌کننده شیشه‌ای</string>
   <string name="morphe_music_miniplayer_glass_style_summary">تنظیم شعاع گوشه‌ها، فاصله کاور، روشنایی لبه و شفافیت مینی‌پخش‌کننده شیشه‌ای به‌همراه پیش‌نمایش</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">فاصله کاور</string>
@@ -575,7 +616,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">هنرمند</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">عنوان آهنگ</string>
   <string name="morphe_discord_rpc_button_label_summary">متن دکمه‌ای که آهنگ را باز می‌کند</string>
-  <string name="morphe_discord_rpc_details_template_summary">جایگزین‌ها: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">جای‌گذارها: {song.name}، {artist.name}، {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">حذف ترک از پروفایل شما در زمانی که پخش متوقف شده است</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">پاک‌سازی فراداده</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">حذف موارد زائد مانند \"Official Video\"، \"Remastered\" و \"- Topic\"</string>
@@ -583,7 +624,6 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_show_album_summary">نمایش نام آلبوم به همراه اثر هنری</string>
   <string name="morphe_discord_rpc_show_buttons_summary">نمایش دکمه‌ای که ترک را در YouTube Music باز می‌کند</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">نمایش زمان سپری شده و باقی‌مانده از ترک</string>
-  <string name="morphe_discord_rpc_state_template_summary">جای‌گذاران: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">رد کردن قطعات هنرمندانی که جامعه به عنوان AI گزارش کرده‌اند</string>
@@ -648,6 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">دکمه‌های عملیاتی شیشه‌ای</string>
   <string name="morphe_music_glass_action_buttons_summary">دکمه‌های عملیاتی پخش‌کننده، مانند لایک و اشتراک‌گذاری را با استایل شیشه‌ای نمایش می‌دهد تا روی آثار هنری متحرک خوانا باقی بمانند</string>
+  <string name="morphe_music_sharp_album_art_corners_title">گوشه‌های تیز کاور آلبوم</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">کاور آلبوم پخش‌کننده را به جای گوشه‌های گرد، با گوشه‌های مربعی نمایش می‌دهد</string>
   <string name="morphe_music_fullscreen_animated_player_title">پخش‌کننده تمام‌صفحه</string>
   <string name="morphe_music_fullscreen_animated_player_summary">تمام آثار هنری متحرک را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد و کنترل‌های پخش‌کننده را پس از ۵ ثانیه یا با ضربه زدن روی اثر هنری مخفی می‌کند</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">استثنا کردن اثر هنری Apple Music از پخش‌کننده تمام‌صفحه</string>
@@ -1034,6 +1076,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_miniplayer_summary">خط فعلی را در پخش‌کننده کوچک نشان می‌دهد، با حرکت ترانه به زیرنویس</string>
   <string name="morphe_music_lyrics_player_live_title">نمایش متن ترانه زنده در زیر عنوان آهنگ</string>
   <string name="morphe_music_lyrics_player_live_summary">یک پیش‌نمایش کارائوکه تک‌خطی همگام‌سازی شده را در زیر عنوان آهنگ و هنرمند نمایش می‌دهد. فقط ترجمه فعال، فقط رومانیزه یا حالت دوگانه را دنبال می‌کند</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">پنهان‌کردن نام هنرمند</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">خط مربوط به هنرمند را در زیر عنوان آهنگ، هنگام نمایش متن زنده، پنهان می‌کند</string>
   <string name="morphe_music_lyrics_player_live_fetching">در حال دریافت متن ترانه</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">آهنگ در حال شروع است</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">شروع موسیقی</string>

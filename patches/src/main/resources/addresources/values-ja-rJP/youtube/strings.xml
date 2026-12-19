@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">ビデオ画質</string>
   <string name="morphe_cast_ad_free_quality_summary">最高画質でCastデバイスに送信されます。ネットワークが遅い場合は低画質で再生されます</string>
   <string name="morphe_cast_ad_free_stop">キャストを停止</string>
+  <string name="morphe_disable_tv_autoconnect_title">TVへの自動接続を無効にする</string>
+  <string name="morphe_disable_tv_autoconnect_summary">同じアカウントで動画を再生しているTVにアプリが自動的に接続しなくなり、TVのリモコンも開かなくなります</string>
   <string name="morphe_restore_old_cast_behavior_title">以前のCast動作を復元する</string>
   <string name="morphe_restore_old_cast_behavior_summary">キャスト セッションは、別の動画を選択したりプレーヤーを閉じたりしても接続されたままになるため、テレビで動画の再生が継続されます</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">チャンネル名</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">動画タイトル</string>
   <string name="morphe_discord_rpc_button_label_summary">動画を開くボタンのテキスト</string>
-  <string name="morphe_discord_rpc_details_template_summary">プレースホルダー: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">プレースホルダー: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">再生が一時停止している間、プロフィールからビデオを削除します</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTubeでビデオを開くボタンを表示します</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">ビデオの経過時間と残り時間を表示します</string>
-  <string name="morphe_discord_rpc_state_template_summary">プレースホルダー: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">ダブルタップによるチャプター スキップを無効化</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">チャプターをスキップする、二本指でのダブルタップ ジェスチャーを無効にします。このジェスチャーが有効の場合、一本指でのダブルタップ ジェスチャーが二本指だと誤認識され、意図せずチャプターをスキップしてしまう場合があります</string>
@@ -685,6 +686,8 @@ Second \"item\" text"</string>
   <string name="morphe_quick_actions_top_margin_title">クイック アクション上部の余白</string>
   <string name="morphe_quick_actions_top_margin_summary">クイック アクション領域上部の余白を設定します (0-32 dp) 。この領域および余白は、クイック アクションを非表示にした場合でも表示されるため、非表示にしたときのシークバーの位置を調整するのに利用できます</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">開いた時に検索をクリア</string>
+  <string name="morphe_clear_search_on_open_summary">検索ページを開いた時に、前回の検索クエリを消去します</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">ナビゲーション バーの自動非表示を無効化</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">スクロール中にナビゲーション バーを常に表示します</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">ナビゲーション ボタンの最上部への移動を無効化</string>
@@ -711,6 +714,13 @@ Second \"item\" text"</string>
   <string name="morphe_hide_toolbar_chat_button_title">チャットボタンを非表示</string>
   <string name="morphe_hide_toolbar_companion_button_title">コンパニオン ボタンを非表示</string>
   <string name="morphe_hide_toolbar_microphone_button_title">検索の音声入力ボタンを非表示</string>
+  <string name="morphe_hide_toolbar_settings_button_title">アカウントページの設定ボタンを非表示にする</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">アカウントページのツールバーにあるYouTube設定ボタンを非表示にします</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"これはアカウントページの設定ボタンを非表示にします。このボタンは設定にアクセスするために使用されます。
+
+設定にアクセスするには、以下から設定ボタンを有効にしてください：
+• ナビゲーション → ナビゲーションバー → 設定ボタンを表示
+• ナビゲーション → ツールバー → 設定ボタンを表示"</string>
   <string name="morphe_narrow_navigation_buttons_title">ボタンの間隔を詰める</string>
   <string name="morphe_narrow_navigation_buttons_summary">ボタン間の水平方向の間隔を狭めます。ガラス風ナビゲーション バーでは独自のボタン間隔が設定されているため、利用できません</string>
   <string name="morphe_navigation_bar_animations_title">ナビゲーション バーのアニメーションを有効化</string>
@@ -792,20 +802,11 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">ミュート中に表示</string>
   <string name="morphe_caption_known_audio_languages_title">既知の言語</string>
   <string name="morphe_caption_known_audio_languages_summary">理解している言語の自動字幕を非表示にする</string>
-  <string name="morphe_auto_captions_style_summary">モードを選択すると、動画とショートに適用されます。以降の字幕設定の変更は、それぞれ個別に保存されます</string>
-  <string name="morphe_caption_shorts_mode_migrated">字幕の設定を選択するまで、ショートではこのモードが使用されます</string>
-  <string name="morphe_shorts_auto_captions_style_title">ショートの自動字幕表示</string>
+  <string name="morphe_caption_regular_videos">通常の動画</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">通常の動画と同じ</string>
+  <string name="morphe_caption_link_shorts">ショートに同じ設定を適用する</string>
   <string name="morphe_caption_known_languages_empty">既知の言語が選択されていません</string>
-  <string name="morphe_caption_reset_cc_title">字幕の手動設定をリセット</string>
-  <string name="morphe_caption_reset_cc_summary">保存されたオン/オフの設定を解除し、現在の表示モードに戻します</string>
-  <string name="morphe_caption_reset_watch_cc">動画の設定を解除</string>
-  <string name="morphe_caption_reset_shorts_cc">ショートの選択設定をリセット</string>
-  <string name="morphe_caption_visibility_reset_hint">モードを変更すると、動画とショートで記憶されていた手動のCC設定がクリアされます</string>
   <string name="morphe_caption_known_picker_hint">ここで選択した言語のオーディオである場合、自動字幕を非表示にします</string>
-  <string name="morphe_caption_reset_cc_empty">保存された字幕の手動設定はありません</string>
-  <string name="morphe_caption_reset_watch_done">動画に現在の字幕表示モードが適用されました</string>
-  <string name="morphe_caption_reset_shorts_done">ショートは現在の字幕表示モードを使用します</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">追加の自動翻訳言語</string>
   <string name="morphe_auto_translate_additional_languages_summary">メニューにラベル付きの翻訳ターゲットを追加します。利用可能なターゲットは、選択したソースによって異なります</string>
@@ -829,7 +830,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_presentation_title">外観と動作</string>
   <string name="morphe_caption_visibility_group_title">表示</string>
   <string name="morphe_caption_languages_group_title">言語</string>
-  <string name="morphe_caption_visibility_explanation">動画とショートに適用されます。手動のCC設定は個別に記憶され、このモードを変更するまで優先されます</string>
   <string name="morphe_community_captions_title">コミュニティ字幕を有効にする</string>
   <string name="morphe_community_captions_summary">現在のYouTube動画IDをNekoCapに送信して公開字幕を探します。字幕コンテンツは、トラックを選択したときにのみ取得されます</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_raw_format">このNekoCapトラックはサポートされていない字幕ファイル形式を使用しています。現在の字幕が維持されます</string>
   <string name="morphe_community_captions_error">コミュニティ字幕を読み込めませんでした。現在の字幕が維持されます</string>
   <string name="morphe_community_captions_ready">このビデオにコミュニティ字幕を設定しました</string>
-  <string name="morphe_captions_about_visibility_title">自動字幕表示</string>
-  <string name="morphe_captions_about_visibility_summary">"字幕をYouTubeの設定に従うか、常に表示するか、オフにするか、またはオーディオのミュート/解除時にのみ表示するかを選択します。
+  <string name="morphe_captions_about_automatic_visibility_title">自動表示</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"デフォルトではYouTubeの設定に従います。ショートに別のモードを選択するには、[自動字幕]を開いて\"ショートに同じ設定を適用する\"をオフにします。各タブでモードを選択し、[保存]をタップしてください。
 
-手動でのCC選択が優先され、「動画」と「ショート」で個別に記憶されます。「手動の字幕選択をリセット」を使用すると、自動モードを変更せずに、保存されたいずれかの選択を消去できます。別のモードを選択すると、保存された両方の選択が消去されます。"</string>
+CCボタンは現在の動画の表示設定を変更します。次の動画には自動設定が適用されます。"</string>
   <string name="morphe_captions_about_languages_title">言語設定</string>
   <string name="morphe_captions_about_languages_summary">"優先する言語を優先順位に従って配置してください。利用可能な最初の選択肢が使用されます。「アプリの言語」は現在のアプリの言語に従い、「元の動画の言語」は固定の言語ではなく動画に従います。
 
@@ -1400,7 +1400,10 @@ Automotive レイアウト
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">「メンバー限定」動画を非表示</string>
   <string name="morphe_hide_members_only_videos_summary">フィード、チャンネル ページ、関連動画でチャンネル メンバーシップの「メンバー限定」バッジが付いた動画、およびチャンネル フィルタ バーの「メンバー限定」チップを非表示にします</string>
+  <string name="morphe_hide_course_cards_title">コース カードを非表示</string>
   <string name="morphe_hide_mix_playlists_title">ミックスリストを非表示</string>
+  <string name="morphe_hide_playlist_cards_title">プレイリスト カードを非表示</string>
+  <string name="morphe_hide_podcast_cards_title">ポッドキャスト カードを非表示</string>
   <string name="morphe_hide_movies_section_title">映画セクションを非表示</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">通知メニューのヘッダーを非表示</string>
@@ -1489,10 +1492,10 @@ Automotive レイアウト
   <string name="morphe_disable_comment_replies_collapse_summary">コメントをタップしても返信が折りたたまれたり、返信が独自のページで開かれたりせず、また返信をタップしても内容が短縮されません</string>
   <string name="morphe_hide_comments_by_members_header_title">「メンバーによるコメント」ヘッダーを非表示</string>
   <string name="morphe_hide_comments_carousel_title">横スワイプ欄のフィルタを有効化</string>
-  <string name="morphe_hide_comments_carousel_summary">"• キーワードまたはフルネームを入力してください（例：Ask、Community、Hype、Listen）
-• すべてのアイテムを非表示にすると、コメントセクション全体が非表示になります"</string>
+  <string name="morphe_hide_comments_carousel_summary">"• 横スワイプ欄のタイトルまたはその一部を入力してください (例:「質問する」「コミュニティ」「ハイプ」「聴く」)
+• すべての横スワイプ欄が非表示になる場合は、コメント セクション全体が表示されなくなる"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">横スワイプ欄のフィルタ</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">非表示にするコメントセクションの横スワイプ欄項目</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">非表示にする横スワイプ欄 (コメント セクション)</string>
   <string name="morphe_hide_comments_channel_guidelines_title">チャンネルのガイドラインを非表示</string>
   <string name="morphe_hide_comments_contexts_title">コメントの表示方法のヒントを非表示</string>
   <string name="morphe_hide_comments_create_a_short_button_title">「ショート動画を作成」ボタンを非表示</string>
@@ -1768,6 +1771,8 @@ Automotive レイアウト
   <string name="morphe_hide_shorts_gesture_hints_title">ジェスチャーヒントを非表示</string>
   <string name="morphe_hide_shorts_green_screen_button_title">「グリーン スクリーン」ボタンを非表示</string>
   <string name="morphe_hide_shorts_hashtag_button_title">ハッシュタグ ボタンを非表示</string>
+  <string name="morphe_hide_shorts_header_title">ヘッダーを非表示</string>
+  <string name="morphe_hide_shorts_header_summary">ショートのプレーヤー上部にある戻るボタン、タイトル、検索、メニューボタンを非表示にします。これにより、ショートでは検索とメニューが利用できなくなり、システムの戻るジェスチャーまたはボタンでのみ戻ることができます</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">ホームフィードと関連動画で非表示</string>
   <string name="morphe_hide_shorts_info_panel_title">情報パネルを非表示</string>
@@ -1999,12 +2004,12 @@ Automotive レイアウト
   <string name="morphe_reverse_playlist_autoplay_title">プレイリストの自動再生を逆順にする</string>
   <string name="morphe_reverse_playlist_autoplay_summary">プレイリストが最後のビデオから最初のビデオまで自動再生されます。ミックスは逆順になりません</string>
   <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
-  <string name="morphe_restore_home_feed_title">ホームフィードを復元する</string>
-  <string name="morphe_restore_home_feed_summary">ホームを更新した後、ツールバーにある元に戻すボタンで、置き換えられる前のフィードをスクロール位置まで戻せます</string>
-  <string name="morphe_restore_home_feed_redo_title">やり直しボタンを表示</string>
-  <string name="morphe_restore_home_feed_redo_summary">元に戻した後にボタンを保持し、元いたフィードに戻れるようにします。これをオフにすると、ボタンは元に戻す操作のみを行います</string>
+  <string name="morphe_restore_home_feed_title">ホームフィードの更新を取り消す</string>
+  <string name="morphe_restore_home_feed_summary">ホームフィードが更新された後、ツールバーに表示される取り消しボタンをタップすると、スクロールして読み込んでいた位置まで更新前のフィードを復元します</string>
+  <string name="morphe_restore_home_feed_redo_title">取り消した更新を再適用</string>
+  <string name="morphe_restore_home_feed_redo_summary">更新を取り消した後も、取り消しボタンを表示します。このときにタップすると、取り消した更新を再度適用します。この設定をオフにすると、更新の取り消し後にボタンが表示されなくなり、取り消した更新を復元できなくなります</string>
   <string name="morphe_restore_home_feed_undo_description">ホームフィードの更新を取り消す</string>
-  <string name="morphe_restore_home_feed_redo_description">ホームフィードの更新をやり直す</string>
+  <string name="morphe_restore_home_feed_redo_description">取り消したホームフィードの更新を再適用する</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">フィード サムネイルのいいねの位置</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">視聴回数の隣</string>
@@ -2089,6 +2094,7 @@ Automotive レイアウト
   <string name="morphe_change_start_page_entry_sports">スポーツ</string>
   <string name="morphe_change_start_page_entry_trending">急上昇</string>
   <string name="morphe_change_start_page_entry_virtual_reality">バーチャル リアリティ</string>
+  <string name="morphe_change_start_page_entry_you">あなた</string>
   <string name="morphe_change_start_page_entry_your_clips">クリップ</string>
   <string name="morphe_change_start_page_entry_your_videos">自分の動画</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2236,6 +2242,11 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_external_browser_summary">アプリ内ブラウザではなく外部ブラウザでリンクを開きます</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">共有されたテキストにYouTubeリンクが含まれていません</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">RenderNextを強制的に使用</string>
+  <string name="morphe_force_rendernext_summary_on">レイアウトコンポーネントは、アプリの新しいレンダラーであるRenderNextで描画されます。Morpheによって非表示にされたコンポーネントは、引き続きLithoで描画されます</string>
+  <string name="morphe_force_rendernext_summary_off">レイアウトコンポーネントは、アプリで選択されたレンダラーで描画されます</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNextはアプリ内ではまだ実験的な機能であり、一部のコンポーネントが正しく描画されないか、全く描画されない場合があります</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">以前のプレーヤー ボタンのデザインに戻す</string>
   <string name="morphe_restore_old_player_buttons_summary">動画プレーヤーのコントロールのデザインを、現在の太字デザインから以前の細字デザインに戻します</string>

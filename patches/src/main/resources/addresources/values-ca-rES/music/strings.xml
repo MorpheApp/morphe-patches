@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Habilita el commutador d\'àudio/vídeo</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Intenta canviar entre la versió de la pista d\'àudio i el vídeo musical oficial</string>
+  <string name="morphe_music_manual_replacement_title">Substitució manual de cançons</string>
+  <string name="morphe_music_manual_replacement_summary">Afegeix \'Substitueix cançó\' al menú de cançons de la llista de reproducció. Una cançó substituïda s\'està mostra i es reproducció com la cançó o el vídeo escollits. Les substitucions s\'emmagatzemen només en aquest dispositiu</string>
+  <string name="morphe_music_clear_replacements_title">Neteja totes les substitucions de cançons</string>
+  <string name="morphe_music_clear_replacements_message">Elimina totes les substitucions de cançons desades en aquest dispositiu?</string>
+  <string name="morphe_music_replace_song">Substitueix la cançó</string>
+  <string name="morphe_music_replace_song_edit">Edita la substitució de la cançó</string>
+  <string name="morphe_music_replace_song_original">Cançó original</string>
+  <string name="morphe_music_replace_song_copy_id">Copia l\'ID</string>
+  <string name="morphe_music_replace_song_link">Enllaç de YouTube / YouTube Music o ID del vídeo</string>
+  <string name="morphe_music_replace_song_invalid_link">Introdueix un enllaç de YouTube vàlid o un ID de vídeo de 11 caràcters</string>
+  <string name="morphe_music_replace_song_same_original">Aquest ID coincideix amb la cançó original</string>
+  <string name="morphe_music_replace_song_resync">Sincronitza de nou</string>
+  <string name="morphe_music_replace_song_loading">Comprovant la substitució...</string>
+  <string name="morphe_music_replace_song_unavailable">No s\'ha pogut carregar el substitut</string>
+  <string name="morphe_music_replace_song_saved">Cançó substituïda</string>
+  <string name="morphe_music_replace_song_restore">Restaurar l\'original</string>
+  <string name="morphe_music_replace_song_restored">Cançó original restaurada</string>
   <string name="morphe_music_auto_song_version_title">Reproduir sempre la versió de la cançó</string>
   <string name="morphe_music_auto_song_version_summary">Substitueix els vídeos musicals oficials a la cua per la cançó corresponent. Requereix que l\'ajust de l\'app \'No reproduir vídeos musicals\' estigui activat. Les cançons sense una coincidència exacta es deixen sense canvis</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Ocultar l\'estant d\'exploració</string>
   <string name="morphe_music_hide_filter_bar_title">Ocultar la barra de filtres</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Elimina la fila de fitxes d\'estats d\'ànim i activitats a la part superior del feed d\'inici</string>
+  <string name="morphe_music_hide_floating_play_button_title">Amaga el botó de reproducció flotant</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Amaga el botó de reproducció flotant a la música amb \"M\'agrada\" i a altres llistes de reproducció</string>
   <string name="morphe_music_hide_grid_shelves_title">Ocultar els estants de quadrícula</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Elimina les seccions de targetes de diverses columnes dels feeds d\'inici i de navegació</string>
   <string name="morphe_music_hide_new_button_title">Oculta el botó Nou</string>
   <string name="morphe_music_hide_new_button_summary">Oculta el botó Nou a la pestanya de la Biblioteca</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Oculta \"Episodis per a més tard\"</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Oculta \"Episodis per a més tard\" a la pestanya de la Biblioteca</string>
+  <string name="morphe_music_hide_library_liked_music_title">Oculta \"Música amb m\'agrada\"</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Oculta \"Música amb m\'agrada\" a la pestanya de la Biblioteca</string>
+  <string name="morphe_music_hide_library_artists_title">Oculta els artistes</string>
+  <string name="morphe_music_hide_library_artists_summary">Oculta els artistes a la pestanya de la Biblioteca</string>
   <string name="morphe_music_hide_list_shelves_title">Ocultar els estants de llista</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Elimina les files verticals de cançons i llistes de reproducció dels feeds d\'inici i de recerca</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panell de lletres</string>
@@ -314,6 +339,16 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_ab_loop_toast_start">Inici del bucle establert a %s</string>
   <string name="morphe_music_ab_loop_toast_end">Final del bucle establert a %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Bucle eliminat</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Desa l\'hora d\'inici</string>
+  <string name="morphe_music_save_start_time_summary">Afegeix \"Establir l\'hora d\'inici\" al menú del reproductor, de manera que les cançons comencin en una posició desada</string>
+  <string name="morphe_music_set_start_time_title">Establir l\'hora d\'inici</string>
+  <string name="morphe_music_start_time_dialog_message">Introdueix una marca de temps en m:ss o h:mm:ss, com ara 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Desar</string>
+  <string name="morphe_music_start_time_clear">Esborra</string>
+  <string name="morphe_music_start_time_saved">Hora d\'inici configurada a %s</string>
+  <string name="morphe_music_start_time_cleared">Hora d\'inici esborrada</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Sense mescla automàtica</string>
   <string name="morphe_music_no_automatic_mix_summary">Reprodueix una cançó sola en lloc d\'iniciar una mescla. La mescla s\'executarà despré només si la reproducció automàtica està activada</string>
@@ -423,6 +458,10 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Canvia el color</string>
   <string name="morphe_music_change_miniplayer_color_summary">Ajusta el color del miniplayer al del reproductor a pantalla completa</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Color personalitzat</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Utilitza un color personalitzat en lloc dels colors de la portada de l\'àlbum</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Color del miniplayer</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Color de fons del miniplayer</string>
   <string name="morphe_music_change_navigation_bar_color_title">Canvia el color de la barra de navegació</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Ajusta el color de la barra de navegació al reproductor de pantalla completa</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_miniplayer_glass_summary">Mostra el minireproductor flotant com una targeta de vidre translúcida i arrodonada</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Fusionar amb la barra de navegació</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Mostra el miniplayer de vidre i la barra de navegació de vidre com una sola targeta de vidre. Requereix la barra de navegació de vidre</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Utilitza el miniplayer normal a les lletres i els comentaris</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Mostra el miniplayer estàndard en lloc de la targeta de vidre mentre les lletres, els comentaris o la llista de reproducció estan oberts</string>
   <string name="morphe_music_miniplayer_glass_style_title">Estil del minireproductor de vidre</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Ajusta el radi de la cantonada, el marge de la portada, la brillantor del ratge i l\'opacitat del minireproductor de vidre, amb una vista prèvia</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Marge de la portada</string>
@@ -575,7 +616,7 @@ Perquè segueixi funcionant durant la reproducció en segon pla, configura l'ús
   <string name="morphe_discord_rpc_activity_name_entry_author">Artista</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Títol de la cançó</string>
   <string name="morphe_discord_rpc_button_label_summary">Text del botó que obre la pista</string>
-  <string name="morphe_discord_rpc_details_template_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Elimina la pista del teu perfil mentre la reproducció està en pausa</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Netejar metadades</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Elimina elements superfluos com \"Official Video\", \"Remastered\" i \"- Topic\"</string>
@@ -583,7 +624,6 @@ Perquè segueixi funcionant durant la reproducció en segon pla, configura l'ús
   <string name="morphe_discord_rpc_show_album_summary">Mostra el nom de l\'àlbum amb la portada</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Mostra un botó que obre la cançó a YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Mostra el temps transcorregut i el restant de la cançó</string>
-  <string name="morphe_discord_rpc_state_template_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Salta les cançons d\'artistes que la comunitat ha marcat com a IA</string>
@@ -648,6 +688,8 @@ La base de dades està llicenciada sota la llicència ODC Open Database License 
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Botons d\'acció de vidre</string>
   <string name="morphe_music_glass_action_buttons_summary">Mostra els botons d\'acció del reproductor, com ara \"m\'agrada\" i compartir, amb un estil de vidre, perquè siguin llegibles sobre l\'art animat</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Canteres de la portada de l\'àlbum rectangulars</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Mostra la portada de l\'àlbum del reproductor amb cantonades quadrades en lloc de cantonades arrodonides</string>
   <string name="morphe_music_fullscreen_animated_player_title">Reproductor a pantalla completa</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Mostra totes les portades animades com a fons del reproductor, i amaga els controls del reproductor després de 5 segons o quan es toca la portada</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Exclou l\'art de Apple Music del reproductor de pantalla completa</string>
@@ -1034,6 +1076,8 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_miniplayer_summary">Mostra la línia actual al reproductor minimitzat, amb la pista moguda al subtítol</string>
   <string name="morphe_music_lyrics_player_live_title">Mostra les lletres en directe sota el títol de la cançó</string>
   <string name="morphe_music_lyrics_player_live_summary">Mostra una vista prèvia de karaoke sincronitzada d\'una sola línia sota el títol de la cançó i l\'artista. Segueix només la traducció activa, només la romanització o el mode dual</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Ocultar el nom de l\'artista</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Oculta la línia de l\'artista sota el títol de la cançó mentre es mostren les lletres en directe</string>
   <string name="morphe_music_lyrics_player_live_fetching">Obtint les lletres</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">La cançó està començant</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Iniciant la música</string>

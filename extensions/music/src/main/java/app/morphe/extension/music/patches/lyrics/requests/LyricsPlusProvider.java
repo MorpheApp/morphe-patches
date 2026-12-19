@@ -27,6 +27,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
@@ -71,11 +72,11 @@ public final class LyricsPlusProvider implements LyricsProvider {
             long startTime = candidate.syl.optLong("time");
             long duration = candidate.syl.optLong("duration");
             long endTime = startTime + duration;
-            String text = candidate.syl.optString("text", "");
+            String text = HtmlEntities.decode(candidate.syl.optString("text", ""));
             boolean endsWithSpace = text.endsWith(" ") || text.endsWith("\t");
 
             String cleanWord = isBackground ? text.replaceAll("[()（）]", "").trim() : text.trim();
-            String cleanRoma = candidate.romaji;
+            String cleanRoma = HtmlEntities.decode(candidate.romaji);
             if (isBackground && cleanRoma != null) {
                 cleanRoma = cleanRoma.replaceAll("[()（）]", "").trim();
             }
@@ -389,7 +390,7 @@ public final class LyricsPlusProvider implements LyricsProvider {
             if (sw != null && sw.length() > 0) {
                 songwriters = new ArrayList<>();
                 for (int i = 0; i < sw.length(); i++) {
-                    String writer = sw.optString(i);
+                    String writer = HtmlEntities.decode(sw.optString(i));
                     if (!writer.isEmpty()) {
                         songwriters.add(writer);
                     }
@@ -412,7 +413,7 @@ public final class LyricsPlusProvider implements LyricsProvider {
             long lineDuration = item.optLong("duration", 0);
             long lineEndTime = (lineTime != LyricsLine.NO_TIME && lineDuration > 0)
                     ? lineTime + lineDuration : LyricsLine.NO_TIME;
-            String rawLineText = item.optString("text", "");
+            String rawLineText = HtmlEntities.decode(item.optString("text", ""));
 
             JSONObject element = item.optJSONObject("element");
             String agentId = null;
@@ -433,10 +434,11 @@ public final class LyricsPlusProvider implements LyricsProvider {
 
             JSONArray syllabus = item.optJSONArray("syllabus");
             JSONObject transliteration = item.optJSONObject("transliteration");
-            String transText = item.has("translation") ? item.optString("translation") : null;
+            String transText = item.has("translation") ? HtmlEntities.decode(item.optString("translation")) : null;
 
             JSONArray transSyls = transliteration != null ? transliteration.optJSONArray("syllabus") : null;
-            String transliterationText = transliteration != null && transliteration.has("text") ? transliteration.optString("text") : null;
+            String transliterationText = transliteration != null && transliteration.has("text")
+                    ? HtmlEntities.decode(transliteration.optString("text")) : null;
 
             int addedLines = 0;
             if (syllabus != null && syllabus.length() > 0) {

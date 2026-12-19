@@ -35,9 +35,9 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.7.0-dev.6](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;323 patches total
+> **[v2.7.0-dev.8](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;326 patches total
 <details>
-<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;75 patches</summary>
+<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;77 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -50,13 +50,13 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [A-B loop](#a-b-loop) | Adds an option to loop part of a song by long-pressing the seekbar to set the loop start and end. |  |
 | [Android Auto](#android-auto) | Bypasses certificate checks and restores YouTube Music Home recommendations, Library collections, and podcasts in Android Auto. |  |
 | [Android Auto third-party apps](#android-auto-third-party-apps) | Allows third-party Android Auto apps, such as DriveDeck, Gearslip, AARE and Flywheel, to browse Home and Library. Any installed app can then browse YouTube Music. |  |
-| [Animated artwork](#animated-artwork) | Adds options to show the animated artwork of Spotify (Canvas), Apple Music and Yandex Music (video shots) in the player, and to show the player action buttons with a glass style. |  |
+| [Animated artwork](#animated-artwork) | Adds options to show the animated artwork of Spotify (Canvas), Apple Music and Yandex Music (video shots) in the player, to show the player action buttons with a glass style, and to show the album art of the player with square corners. |  |
 | [App refresh rate](#app-refresh-rate) | Adds an option to change the app refresh rate. |  |
 | [Apple Music player](#apple-music-player) | Adds an option to show song artwork edge to edge at the top of the player, like the Apple Music player. |  |
 | [Ask Music](#ask-music) | Adds a button to the toolbar that opens a chat with an AI of your choice, which finds songs, makes playlists and explains lyrics. |  |
 | [Casting](#casting) | Adds an option to cast without ads to Cast devices, and to stream the audio to Sonos and other UPnP speakers on the same Wi-Fi network, from the Cast button. |  |
 | [Change header](#change-header) | Adds an option to change the header logo in the top left corner of the app. | • Custom header logo |
-| [Change miniplayer color](#change-miniplayer-color) | Adds an option to change the miniplayer background color to match the fullscreen player. |  |
+| [Change miniplayer color](#change-miniplayer-color) | Adds options to change the miniplayer background color to match the fullscreen player or to a custom color. |  |
 | [Change start page](#change-start-page) | Adds an option to set which page the app opens in instead of the homepage. |  |
 | [Check watch history domain name resolution](#check-watch-history-domain-name-resolution) | Checks if the device DNS server is preventing user watch history from being saved. |  |
 | [Crossfade](#crossfade) | Adds a true dual-player crossfade between consecutive tracks. |  |
@@ -85,6 +85,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide layout components](#hide-layout-components) | Adds options to hide general layout components. |  |
 | [Hide music action buttons](#hide-music-action-buttons) | Adds options to hide action buttons under the player. |  |
 | [Jam queue sharing](#jam-queue-sharing) | Shares the host queue and playback controls through an authenticated Jam bridge. Root installation is not supported. |  |
+| [Manual song replacement](#manual-song-replacement) | Adds an option to replace songs of playlists with another song or video, using a YouTube or YouTube Music link. |  |
 | [Media notification controls](#media-notification-controls) | Adds options to disable the seekbar and previous/next buttons in the media notification and headphone controls. |  |
 | [Miniplayer previous and next buttons](#miniplayer-previous-and-next-buttons) | Adds options to show previous and next track buttons in the miniplayer. |  |
 | [Navigation bar](#navigation-bar) | Adds options to hide and change the bottom navigation bar (such as the Upgrade button) and the upper navigation toolbar. |  |
@@ -107,6 +108,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Remove viewer discretion dialog](#remove-viewer-discretion-dialog) | Adds an option to remove the dialog that appears when opening a video that has been age-restricted by accepting it automatically. This does not bypass the age restriction. |  |
 | [Return YouTube Dislike](#return-youtube-dislike) | Adds an option to show the dislike count of tracks with Return YouTube Dislike. |  |
 | [Sanitize sharing links](#sanitize-sharing-links) | Removes the tracking query parameters from shared links. |  |
+| [Save start time](#save-start-time) | Adds an option to set a custom start time for each song, which is used whenever the song plays again. |  |
 | [Scrobbling](#scrobbling) | Adds options to add played tracks to Last.fm and ListenBrainz. |  |
 | [Settings assistant](#settings-assistant) | Adds AI search to the settings search: describe what you want to do, and on-device Gemini Nano or a downloaded AI model finds the settings. |  |
 | [Settings menu filter](#settings-menu-filter) | Adds an option to hide items on the standard YouTube Music settings screen by their visible name. |  |
@@ -126,7 +128,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;145 patches</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;146 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -188,6 +190,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Feed card layout](#feed-card-layout) | Adds an option to show the feed videos that YouTube sends as cards in an A/B test with the classic layout. |  |
 | [Feed video actions](#feed-video-actions) | Adds a Watch later button to video thumbnails in feeds, and opens the video menu by tapping and holding anywhere on a video. |  |
 | [Feed view count](#feed-view-count) | Adds the view count to the bottom left of the thumbnails of feed videos. |  |
+| [Force RenderNext](#force-rendernext) | Adds an option to draw the layout components with RenderNext instead of Litho. |  |
 | [Force animations](#force-animations) | Adds an option to always turn on or off the app animations that YouTube can turn off, such as the player transitions, to animate the floating menus, and to move the seekbar progress continuously while the video plays. |  |
 | [Force fullscreen landscape](#force-fullscreen-landscape) | Adds an option to rotate the player to landscape when entering fullscreen mode on tablets and other large screen devices. |  |
 | [Force original audio](#force-original-audio) | Adds an option to always use the original audio track. |  |

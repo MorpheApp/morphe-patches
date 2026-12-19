@@ -11,7 +11,7 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-/** Persisted viewer choices and the native selection reasons that give those choices precedence. */
+/** Automatic modes and the temporary CC override for one playback. */
 public final class CaptionVisibility {
     private CaptionVisibility() {}
 
@@ -22,6 +22,10 @@ public final class CaptionVisibility {
         WITH_VOLUME_ONLY,
         WITHOUT_VOLUME_ONLY,
         INHERIT;
+
+        AutoCaptionsStyle resolve(AutoCaptionsStyle regular) {
+            return this == INHERIT ? regular : this;
+        }
 
         boolean disableAutoCaptions(boolean original, boolean automaticSelection) {
             return this == DEFAULT || this == INHERIT || !automaticSelection
@@ -52,25 +56,17 @@ public final class CaptionVisibility {
     private static final int SELECTION_REASON_USER = 1;
 
     public enum ManualVisibility {
-        LEGACY, UNSET, ON, OFF;
-
-        static ManualVisibility migrateShorts(AutoCaptionsStyle previous) {
-            return switch (previous) {
-                case BOTH_ENABLED -> ON;
-                case BOTH_DISABLED -> OFF;
-                default -> UNSET;
-            };
-        }
+        UNSET, ON, OFF;
 
         boolean enableDefaultSelection(AutoCaptionsStyle mode, boolean original) {
-            return original || this == ON || (this != OFF && mode == AutoCaptionsStyle.BOTH_ENABLED);
+            return this == ON || (this == UNSET && (original || mode == AutoCaptionsStyle.BOTH_ENABLED));
         }
 
         boolean disableCaptions(AutoCaptionsStyle mode, boolean original, boolean automaticSelection) {
             return switch (this) {
                 case ON -> false;
                 case OFF -> true;
-                default -> mode.disableAutoCaptions(original, automaticSelection);
+                case UNSET -> mode.disableAutoCaptions(original, automaticSelection);
             };
         }
 
@@ -82,7 +78,7 @@ public final class CaptionVisibility {
         boolean useMuteAutoCaptions(AutoCaptionsStyle mode, boolean original) {
             return switch (this) {
                 case ON, OFF -> false;
-                default -> mode.disableMuteAutoCaptions(original);
+                case UNSET -> mode.disableMuteAutoCaptions(original);
             };
         }
     }

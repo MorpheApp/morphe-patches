@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Kvaliteta videa</string>
   <string name="morphe_cast_ad_free_quality_summary">Na napravo Cast je poslana najvišja kvaliteta. Ko je omrežje počasno, se predvaja nižja kvaliteta</string>
   <string name="morphe_cast_ad_free_stop">Ustavi predvajanje</string>
+  <string name="morphe_disable_tv_autoconnect_title">Onemogoči samodejno povezovanje s TV-jem</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Aplikacija se ne poveže samodejno s TV-jem, ki predvaja video z istim računom, in ne odpre daljinskega upravljalnika za TV</string>
   <string name="morphe_restore_old_cast_behavior_title">Restore stari način delovanja funkcije Cast</string>
   <string name="morphe_restore_old_cast_behavior_summary">Seja Cast ostane povezana pri izbiri drugega videa ali zapiranju predvornika, zato se videi predvajajo naprej na televizorju</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Da bo funkcija delovala tudi med predvajanjem v ozadju, nastavite uporabo bateri
   <string name="morphe_discord_rpc_activity_name_entry_author">Ime kanala</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Naslov videa</string>
   <string name="morphe_discord_rpc_button_label_summary">Besedilo gumba, ki odpre video</string>
-  <string name="morphe_discord_rpc_details_template_summary">Zastopniki: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Zastavki: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Odstrani video s profila, ko je predvajanje zaustavljeno</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Prikaži gumb, ki odpre video v YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Prikaži preteklo in preostalo obdobje videa</string>
-  <string name="morphe_discord_rpc_state_template_summary">Zastopniki: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Onemogoči preskok poglavja z dvojnim dotikom</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Onemogoči gesto dvojnega tapkanja s prstom, ki preskoči poglavja, ki bi se jo lahko pomotoma sprožila s prstom</string>
@@ -685,6 +686,8 @@ Opozorilo: morda ne deluje na prenosih v živo"</string>
   <string name="morphe_quick_actions_top_margin_title">Zgornji rob hitrih dejanj</string>
   <string name="morphe_quick_actions_top_margin_summary">Nastavite zgornji rob vrstice hitrih dejanj (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Počisti iskanje ob odpiranju</string>
+  <string name="morphe_clear_search_on_open_summary">Ob odpiranju strani za iskanje počisti prejšnji iskalni poimproviziran zapis</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Onemogoči samodejno skrivanje navigacijske vrstice</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Ohrani vrstico za navigacijo vidno med pomikanjem</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Onemogoči navigacijske zavihke v vrstici z orodji</string>
@@ -711,6 +714,13 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_hide_toolbar_chat_button_title">Skrij gumb Klepet</string>
   <string name="morphe_hide_toolbar_companion_button_title">Skrij gumb Companion</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Skrij gumb za mikrofon</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Skrij gumb za nastavitve na strani računa</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Skrije gumb za nastavitve YouTube v vrstici alatov na strani računa</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"To skrije gumb za nastavitve na strani računa, ki se uporablja za dostop do nastavitev.
+
+Za dostop do nastavitev omogočite gumb za nastavitve preko:
+• Navigacija → Navigacijska vrstica → Prikaži gumb za nastavitve
+• Navigacija → Vrstica alatov → Prikaži gumb za nastavitve"</string>
   <string name="morphe_narrow_navigation_buttons_title">Omogoči ozka gumba za navigacijo</string>
   <string name="morphe_narrow_navigation_buttons_summary">Zmanjša vodoravni razmik med gumbi. Ni na voljo pri stekleni navigacijski vrstici, ki ima svoj razmik gumbov</string>
   <string name="morphe_navigation_bar_animations_title">Omogoči animacije navigacijske vrstice</string>
@@ -792,20 +802,11 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_auto_captions_style_entry_4">Pokaži, ko je izklopljen zvok</string>
   <string name="morphe_caption_known_audio_languages_title">Znani jeziki</string>
   <string name="morphe_caption_known_audio_languages_summary">Skrij samodejne podpise za jezike, ki jih razumete</string>
-  <string name="morphe_auto_captions_style_summary">Izbira načina ga uporabi za videoposnetke in Shorts. Vsak izmed njih kasneje ločeno zapomni spremembe podpisa</string>
-  <string name="morphe_caption_shorts_mode_migrated">Shorts zdaj uporabljajo ta način, dokler ne izberete nastavitev podpisa</string>
-  <string name="morphe_shorts_auto_captions_style_title">Vidnost samodejnih podnapisov v Shorts</string>
+  <string name="morphe_caption_regular_videos">Redni videi</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Enako kot pri običajnih videoposnetkih</string>
+  <string name="morphe_caption_link_shorts">Uporabi isto nastavitev za Shorts</string>
   <string name="morphe_caption_known_languages_empty">Izbrani jeziki niso znani</string>
-  <string name="morphe_caption_reset_cc_title">Ponastavi ročne izbire podnapisov</string>
-  <string name="morphe_caption_reset_cc_summary">Pozabi shranjeno izbiro vklopa ali izklopa in se vrni v trenutni način vidnosti</string>
-  <string name="morphe_caption_reset_watch_cc">Pozabi izbiro za videoposnetke</string>
-  <string name="morphe_caption_reset_shorts_cc">Pozabi izbiro za Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">S spremembo načina se izbrišejo zapomnjene ročne izbire podpisa za videoposnetke in Shorts</string>
   <string name="morphe_caption_known_picker_hint">Skrij samodejne podpise, ko je zvok v jeziku, ki ga tukaj izberete</string>
-  <string name="morphe_caption_reset_cc_empty">Ni shranjenih ročnih izbir podnapisov</string>
-  <string name="morphe_caption_reset_watch_done">Videoposnetki uporabljajo trenutni način vidnosti podnapisov</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts uporabljajo trenutni način vidnosti podnaslovov</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Dodatni jeziki za samodejni prevod</string>
   <string name="morphe_auto_translate_additional_languages_summary">V meni doda označene ciljne jezike za prevajanje. Razpoložljivost je odvisna od izbranega vira</string>
@@ -829,7 +830,6 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_captions_presentation_title">Videz in vedenje</string>
   <string name="morphe_caption_visibility_group_title">Vidnost</string>
   <string name="morphe_caption_languages_group_title">Jeziki</string>
-  <string name="morphe_caption_visibility_explanation">Velja za videoposnetke in Shorts. Ročne izbire podnapisov se shranijo posebej in imajo prednost, dokler tega načina ne spremenite</string>
   <string name="morphe_community_captions_title">Omogoči skupnostne podnaslove</string>
   <string name="morphe_community_captions_summary">Pošljite trenutno ID- številko videoposnetka YouTube v NekoCap, da najdete javne podnapise. Vsebina podnapisov se pridobi le, ko izberete zapis</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_community_captions_raw_format">Ta zapis NekoCap uporablja nepodprto oblikovanje datoteke podnapisov. Trenutni podnapisi bodo ohranjeni</string>
   <string name="morphe_community_captions_error">Skupnostnih podnapisov ni bilo mogoče naložiti. Trenutni podnapisi bodo ohranjeni</string>
   <string name="morphe_community_captions_ready">Za ta videoposnetek so nastavljeni skupnostni podnapisov</string>
-  <string name="morphe_captions_about_visibility_title">Vidnost samodejnih podnapisov</string>
-  <string name="morphe_captions_about_visibility_summary">"Izberite, ali naj podnapisovi sledijo nastavitvam YouTube, naj bodo vedno vidni, izklopljeni ali pa vidni le, ko je zvok prtljen ali vklopljen.
+  <string name="morphe_captions_about_automatic_visibility_title">Samodejna vidnost</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Privzeto sledi YouTube. Če želite za Shorts izbrati drug način, odprite Samodejne podnapise in izklopite \"Uporabi isto nastavitev za Shorts\". Izberite način na vsakem zavihku in nato tapnite Shrani.
 
-Vaše ročne izbire CC imajo prednost in se shranjujejo posebej za vsebini Watch in Shorts. Uporabite Ponastavi ročne izbire podnapisov, da počistite katero koli shranjeno izbiro, ne da bi spremenili samodejni način. Izbira drugega načina počisti obe shranjeni izbiri."</string>
+Gumb CC spremeni vidnost za trenutni video. Naslednji video uporabi svojo samodejno nastavitev."</string>
   <string name="morphe_captions_about_languages_title">Nastavitve jezika</string>
   <string name="morphe_captions_about_languages_summary">"Uredite prednostne jezike po vrstvu prioritete. Uporabljena bo prva razpoložljiva izbira. Jezik aplikacije sledi trenutnemu jeziku aplikacije; izvirni jezik videoposnetka pa sledi videoposnetku namesto fiksnemu jeziku.
 
@@ -1399,7 +1399,10 @@ Nastavitve → Predvajanje (ali Samodejno predvajanje) → Samodejno predvajanje
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Skrij videoposnetke \"Samo za člane\"</string>
   <string name="morphe_hide_members_only_videos_summary">V feedih, na straneh kanalov in pri povezanih videoposnetkih skrije videoposnetke z oznako \"Samo za člane\" za članstva kanalov ter oznako \"Samo za člane\" v vrstici filtrov kanala</string>
+  <string name="morphe_hide_course_cards_title">Skrij ploščice tečajev</string>
   <string name="morphe_hide_mix_playlists_title">Skrij sezname mešanih skladb</string>
+  <string name="morphe_hide_playlist_cards_title">Skrij ploščice seznamov predvajanja</string>
+  <string name="morphe_hide_podcast_cards_title">Skrij ploščice podcastov</string>
   <string name="morphe_hide_movies_section_title">Skrij razdelek s filmi</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Skrij glavo menija Obvestila</string>
@@ -1767,6 +1770,8 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_hide_shorts_gesture_hints_title">Skrij namige za poteze</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Skrij gumb \'Zeleni zaslon\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Skrij gumb Hashtag</string>
+  <string name="morphe_hide_shorts_header_title">Skrij zaglavje</string>
+  <string name="morphe_hide_shorts_header_summary">Skrije gumb Nazaj, naslov, iskanje in gumbe menija na vrhu predvajalnika Shorts. Iskanje in meni nato v Shorts nista na voljo, nazaj pa gre le s sistemsko gesto ali gumbom Nazaj</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Skrij v domačem viru in povezanih videoposnetkih</string>
   <string name="morphe_hide_shorts_info_panel_title">Skrij informacijski plošči</string>
@@ -2088,6 +2093,7 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_change_start_page_entry_sports">Šport</string>
   <string name="morphe_change_start_page_entry_trending">Trendi</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtualna resničnost</string>
+  <string name="morphe_change_start_page_entry_you">Vi</string>
   <string name="morphe_change_start_page_entry_your_clips">Vaši posnetki</string>
   <string name="morphe_change_start_page_entry_your_videos">Vaši videoposnetki</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2234,6 +2240,11 @@ Seznam se prenese iz GitHub-a, videoposnetki pa se filtrirajo na vaši napravi"<
   <string name="morphe_external_browser_summary">Odpre povezave v zunanjem brskalniku namesto v brskalniku v aplikaciji</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">V deljenem besedilu ni povezave do YouTube</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Prisili RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Komponente razporeditve se narišejo z RenderNext, novejšim rendererjem aplikacije. Komponente, ki jih skrije Morphe, se še vedno narišejo z Lithom</string>
+  <string name="morphe_force_rendernext_summary_off">Komponente razporeditve se narišejo z rendererjem, ki ga izbere aplikacija</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext je v aplikaciji še vedno eksperimentalen in nekatere komponente se lahko narišejo napačno ali sploh ne narišejo</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Obnovi star slog gumbov predvajalnika</string>
   <string name="morphe_restore_old_player_buttons_summary">Povrne drzne gumbe predvajalnika videa v starejši, tanjši vizualni slog</string>

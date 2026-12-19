@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Activer le bouton de bascule audio/vidéo</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Essayez de basculer entre la Version Audio et le Clip Vidéo Officiel</string>
+  <string name="morphe_music_manual_replacement_title">Remplacement manuel de chanson</string>
+  <string name="morphe_music_manual_replacement_summary">Ajoute \'Remplacer la chanson\' au menu des chansons de la playlist. Une chanson remplacée s\'affiche et se lance comme la chanson ou la vidéo choisie. Les remplacements sont enregistrés uniquement sur cet appareil</string>
+  <string name="morphe_music_clear_replacements_title">Effacer tous les remplacements de chansons</string>
+  <string name="morphe_music_clear_replacements_message">Supprimer tous les remplacements de chansons enregistrés sur cet appareil ?</string>
+  <string name="morphe_music_replace_song">Remplacer la chanson</string>
+  <string name="morphe_music_replace_song_edit">Modifier le remplacement de la chanson</string>
+  <string name="morphe_music_replace_song_original">Chanson originale</string>
+  <string name="morphe_music_replace_song_copy_id">Copier l\'ID</string>
+  <string name="morphe_music_replace_song_link">Lien YouTube / YouTube Music ou ID de la vidéo</string>
+  <string name="morphe_music_replace_song_invalid_link">Entrez un lien YouTube valide ou un ID de vidéo de 11 caractères</string>
+  <string name="morphe_music_replace_song_same_original">Cet ID correspond à la chanson originale</string>
+  <string name="morphe_music_replace_song_resync">Synchroniser à nouveau</string>
+  <string name="morphe_music_replace_song_loading">Vérification du remplacement…</string>
+  <string name="morphe_music_replace_song_unavailable">Impossible de charger le remplacement</string>
+  <string name="morphe_music_replace_song_saved">Chanson remplacée</string>
+  <string name="morphe_music_replace_song_restore">Restaurer l\'originale</string>
+  <string name="morphe_music_replace_song_restored">Chanson originale restaurée</string>
   <string name="morphe_music_auto_song_version_title">Toujours lire la version audio de la chanson</string>
   <string name="morphe_music_auto_song_version_summary">Remplace les clips vidéo officiels dans la file d\'attente par la chanson correspondante. Nécessite que le paramètre de l\'application \'Ne pas lire les clips vidéo\' soit activé. Les morceaux sans correspondance exacte restent inchangés.</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Masquer l\'étagère \'Explorer\'</string>
   <string name="morphe_music_hide_filter_bar_title">Masquer la barre de filtres</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Supprime la rangée de pastilles d\'humeur et d\'activité en haut du flux d\'accueil.</string>
+  <string name="morphe_music_hide_floating_play_button_title">Masquer le bouton flottant \'Lire\'</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Masque le bouton flottant \'Lire\' dans \'Musique \"J\'aime\"\'et les autres playlists</string>
   <string name="morphe_music_hide_grid_shelves_title">Masquer les étagères en grille</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Supprime les sections de cartes sur plusieurs colonnes des flux d\'accueil et de découverte</string>
   <string name="morphe_music_hide_new_button_title">Masquer le bouton \'Nouveau\'</string>
   <string name="morphe_music_hide_new_button_summary">Masque le bouton \'Nouveau\' dans l\'onglet \'Bibliothèque\'</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Masquer \'Épisodes pour plus tard\'</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Masque \'Épisodes pour plus tard\' dans l\'onglet \'Bibliothèque\'</string>
+  <string name="morphe_music_hide_library_liked_music_title">Masquer \'Musique \"J\'aime\"\'</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Masque \'Musique \"J\'aime\"\' dans l\'onglet \'Bibliothèque\'</string>
+  <string name="morphe_music_hide_library_artists_title">Masquer les artistes</string>
+  <string name="morphe_music_hide_library_artists_summary">Masque les artistes dans l\'onglet \'Bibliothèque\'</string>
   <string name="morphe_music_hide_list_shelves_title">Masquer les étagères de listes</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Supprime les rangées verticales de chansons et de playlist des flux d\'accueil et de découverte</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panneau des paroles</string>
@@ -314,6 +339,16 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_ab_loop_toast_start">Début de la boucle défini à %s</string>
   <string name="morphe_music_ab_loop_toast_end">Fin de la boucle définie à %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Boucle effacée</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Enregistrer le temps de démarrage</string>
+  <string name="morphe_music_save_start_time_summary">Ajoute \'Définir le temps de démarrage\' au menu du lecteur, afin que les chansons commencent à une position enregistrée</string>
+  <string name="morphe_music_set_start_time_title">Définir le temps de démarrage</string>
+  <string name="morphe_music_start_time_dialog_message">Entrez un horodatage au format m:ss ou h:mm:ss, par ex. 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Enregistrer</string>
+  <string name="morphe_music_start_time_clear">Effacer</string>
+  <string name="morphe_music_start_time_saved">Temps de démarrage défini sur %s</string>
+  <string name="morphe_music_start_time_cleared">Temps de démarrage effacé</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Pas de mix automatique</string>
   <string name="morphe_music_no_automatic_mix_summary">Lit une seule chanson isolément au lieu de lancer un mix. Le mix ne se lance ensuite que si la lecture automatique est activée</string>
@@ -423,6 +458,10 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Changer la couleur</string>
   <string name="morphe_music_change_miniplayer_color_summary">Adapte la couleur du mini-lecteur à celle du lecteur en plein écran</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Couleur personnalisée</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Utilise une couleur personnalisée au lieu des couleurs de la pochette de l\'album</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Couleur du mini-lecteur</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Couleur d\'arrière-plan du mini-lecteur</string>
   <string name="morphe_music_change_navigation_bar_color_title">Changer la couleur de la barre de navigation</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Adapte la couleur de la barre de navigation à celle du lecteur en plein écran</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_miniplayer_glass_summary">Affiche le mini-lecteur flottant sous forme de carte en verre translucide aux bords arrondis</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Fusionner avec la barre de navigation</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Affiche le mini-lecteur en verre et la barre de navigation en verre sous forme d\'une seule carte en verre. Nécessite la barre de navigation en verre</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Utiliser le mini-lecteur normal dans les paroles et les commentaires</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Affiche le mini-lecteur standard au lieu de la carte en verre lorsque les paroles, les commentaires ou la file d\'attente sont ouverts</string>
   <string name="morphe_music_miniplayer_glass_style_title">Style du mini-lecteur en verre</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Ajustez le rayon d\'arrondi, la marge de la pochette, la luminosité du contour et l\'opacité du mini-lecteur en verre, avec un aperçu</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Marge de la pochette</string>
@@ -575,7 +616,7 @@ Pour que cela continue de fonctionner lors de la lecture en arrière-plan, régl
   <string name="morphe_discord_rpc_activity_name_entry_author">Artiste</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Titre de la chanson</string>
   <string name="morphe_discord_rpc_button_label_summary">Texte du bouton qui permet d\'ouvrir le morceau</string>
-  <string name="morphe_discord_rpc_details_template_summary">Variables de remplacement : {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Variables de remplacement : {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Retirer le morceau de votre profil lorsque la lecture est en pause</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Nettoyer les métadonnées</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Supprimer les éléments superflus tels que \"Official Video\", \"Remastered\" et \"- Topic\"</string>
@@ -583,7 +624,6 @@ Pour que cela continue de fonctionner lors de la lecture en arrière-plan, régl
   <string name="morphe_discord_rpc_show_album_summary">Afficher le nom de l\'album avec la pochette</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Afficher un bouton permettant d\'ouvrir le morceau dans YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Afficher le temps écoulé et le temps restant du morceau</string>
-  <string name="morphe_discord_rpc_state_template_summary">Variables de remplacement : {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Passer les morceaux des artistes signalés comme étant générés par IA par la communauté</string>
@@ -648,6 +688,8 @@ La base de données est sous licence ODC Open Database License (ODbL). Les entr�
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Boutons d\'action en verre</string>
   <string name="morphe_music_glass_action_buttons_summary">Affiche les boutons d\'action du lecteur, tels que \'J\'aime\' et \'Partager\', avec un effet de verre, afin qu\'ils restent lisibles sur les pochettes animées</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Coins de pochette d\'album carrés</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Affiche la pochette d\'album du lecteur avec des coins carrés plutôt que des coins arrondis</string>
   <string name="morphe_music_fullscreen_animated_player_title">Lecteur en plein écran</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Affiche toutes les pochettes animées en arrière-plan du lecteur et masque les contrôles du lecteur après 5 secondes ou lorsque l\'on appuie sur la pochette</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Exclure les pochettes d\'Apple Music du lecteur en plein écran</string>
@@ -950,7 +992,7 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_import_ttml_stale">La chanson a changé pendant l\'importation du fichier</string>
   <string name="morphe_music_lyrics_saved">Enregistré</string>
   <string name="morphe_music_lyrics_written_by">Écrit par : %s</string>
-  <string name="morphe_music_lyrics_word_sync_title">Mettre en surbrillance les mots ou les syllabes synchronisés</string>
+  <string name="morphe_music_lyrics_word_sync_title">Mettre en évidence les mots ou les syllabes synchronisés</string>
   <string name="morphe_music_lyrics_word_sync_summary">Privilégier les paroles mot à mot lorsqu\'elles sont disponibles. Lorsque les paroles disposent d\'un minutage mot à mot, mettre en surbrillance chaque mot ou chaque syllabe en rythme avec la musique</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Style de mise en évidence des mots</string>
   <string name="morphe_music_lyrics_word_anim_style_label">Style de mise en évidence</string>
@@ -1034,6 +1076,8 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_miniplayer_summary">Affiche la ligne en cours dans le mini-lecteur, avec le titre déplacé vers le sous-titre</string>
   <string name="morphe_music_lyrics_player_live_title">Afficher les paroles en direct sous le titre du morceau</string>
   <string name="morphe_music_lyrics_player_live_summary">Affiche un aperçu karaoké synchronisé sur une seule ligne sous le titre de la chanson et nom de l\'artiste. Suit le mode actif : traduction uniquement, romanisation uniquement ou mode double</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Masquer le nom de l\'artiste</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Masque la ligne de l\'artiste sous le titre du morceau lorsque les paroles en direct sont affichées</string>
   <string name="morphe_music_lyrics_player_live_fetching">Récupération des paroles</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">La chanson commence</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Démarrage de la musique</string>

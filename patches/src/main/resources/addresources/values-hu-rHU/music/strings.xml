@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Hang/videó váltás engedélyezése</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Próbálja meg átváltani az audioverzió és a hivatalos videóklip között</string>
+  <string name="morphe_music_manual_replacement_title">Manuális dalcsere</string>
+  <string name="morphe_music_manual_replacement_summary">Hozzáadja a \"Dal cseréje\" opciót a lejátszási lista dalainak menüjéhez. A lecserélt dal a választott dal vagy videóként jelenik meg és szól. A cserék csak ezen az eszközön mentésre kerülnek</string>
+  <string name="morphe_music_clear_replacements_title">Összes dalcsere törlése</string>
+  <string name="morphe_music_clear_replacements_message">Töröljük az összes mentett dalcserét ezen az eszközön?</string>
+  <string name="morphe_music_replace_song">Dal cseréje</string>
+  <string name="morphe_music_replace_song_edit">Dalcsere szerkesztése</string>
+  <string name="morphe_music_replace_song_original">Eredeti dal</string>
+  <string name="morphe_music_replace_song_copy_id">ID másolása</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music link vagy videó azonosító</string>
+  <string name="morphe_music_replace_song_invalid_link">Adjon meg egy érvényes YouTube linket vagy egy 11 karakteres videó azonosítót</string>
+  <string name="morphe_music_replace_song_same_original">Ez az azonosító megegyezik az eredeti dallal</string>
+  <string name="morphe_music_replace_song_resync">Újraszinkronizálás</string>
+  <string name="morphe_music_replace_song_loading">A csere ellenőrzése…</string>
+  <string name="morphe_music_replace_song_unavailable">A csere nem tölthető be</string>
+  <string name="morphe_music_replace_song_saved">Dal lecserélve</string>
+  <string name="morphe_music_replace_song_restore">Eredeti visszaállítása</string>
+  <string name="morphe_music_replace_song_restored">Eredeti dal visszaállítva</string>
   <string name="morphe_music_auto_song_version_title">Mindig a dal verzióját játssza le</string>
   <string name="morphe_music_auto_song_version_summary">A sorban lévő hivatalos videóklipeket a megfelelő dalszámmal cseréli. Ehhez az alkalmazásbeállításban a „Ne játsszon videóklipeket” opciójának be kell swimmerne. Azok a számok, amelyeknek nincs pontos egyezése, változatlanok maradnak</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Export mappa: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Felfedezés polc elrejtése</string>
   <string name="morphe_music_hide_filter_bar_title">Szűrőpanel elrejtése</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Eltávolítja a hangulat- és tevékenységchipek sorát a kezdőoldal hírfolyamának tetejéről</string>
+  <string name="morphe_music_hide_floating_play_button_title">Lebegő lejátszás gomb elrejtése</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Elrejti a lebegő lejátszás gombot a kedvenc zenékben és egyéb lejátszási listákon</string>
   <string name="morphe_music_hide_grid_shelves_title">Rács polcok elrejtése</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Eltávolítja a többoszlopos kártyaszekciókat a kezdőoldal és a böngésző hírfolyamokból</string>
   <string name="morphe_music_hide_new_button_title">Új gomb elrejtése</string>
   <string name="morphe_music_hide_new_button_summary">Elrejti az Új gombot a Könyvtár fülön</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Elrejtés az \"Epizódok későbbre\" szekcióját</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Elrejti az \"Epizódok későbbre\" szekciót a Könyvtár fülön</string>
+  <string name="morphe_music_hide_library_liked_music_title">Elrejtés a \"Kedvelt dalok\" szekcióját</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Elrejti a \"Kedvelt dalok\" szekciót a Könyvtár fülön</string>
+  <string name="morphe_music_hide_library_artists_title">Művészek elrejtése</string>
+  <string name="morphe_music_hide_library_artists_summary">Elrejti a művészeket a Könyvtár fülön</string>
   <string name="morphe_music_hide_list_shelves_title">Lista polcok elrejtése</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Eltávolítja a függőleges dal- és lejátszilista-sorokat a kezdőoldal és a böngésző feedjeiből</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Szövegpanelek</string>
@@ -314,6 +339,16 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_ab_loop_toast_start">A loop kezdete beállítva: %s</string>
   <string name="morphe_music_ab_loop_toast_end">A loop vége beállítva: %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop törölve</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Kezdési idő mentése</string>
+  <string name="morphe_music_save_start_time_summary">Hozzáadja a „Kezdési idő beállítása” opciót a lejátszó menühöz, így a dalok egy mentett pozíción indulnak</string>
+  <string name="morphe_music_set_start_time_title">Kezdési idő beállítása</string>
+  <string name="morphe_music_start_time_dialog_message">Adjon meg egy időbélyegzőt m:ss vagy h:mm:ss formátumban, például 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Mentés</string>
+  <string name="morphe_music_start_time_clear">Törlés</string>
+  <string name="morphe_music_start_time_saved">Kezdési idő beállítva: %s</string>
+  <string name="morphe_music_start_time_cleared">Kezdési idő törölve</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Nincs automatikus mix</string>
   <string name="morphe_music_no_automatic_mix_summary">Egyetlen dalt játszít le külön, a mix indítása helyett. A mix csak utána játszik el, ha az automatikus lejátszás be van kapcsolva</string>
@@ -423,6 +458,10 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Szín megváltoztatása</string>
   <string name="morphe_music_change_miniplayer_color_summary">A minilejátszó színe illeszkedjen a teljes képernyős lejátszóhoz</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Egyedi szín</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Egy egyedi színt használ az albumborítás színei helyett</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Minilejátszó színe</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">A minilejátszó háttérszíne</string>
   <string name="morphe_music_change_navigation_bar_color_title">Változtassa meg a navigációs sáv színét</string>
   <string name="morphe_music_change_navigation_bar_color_summary">A navigációs sáv színe igazodik a teljes képernyős lejátszóhoz</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_miniplayer_glass_summary">A lebeglő minilejátszó egy kerekletű, áttetsző üvegkártyaként jelenik meg</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Összevonás a navigációs sávval</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">A glass miniplayert és a glass navigációs sávot egyetlen glass kártyaként jeleníti meg. Ehhez a glass navigációs sáv szükséges</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Normál miniplayer használata a dalszövegekben és a kommentekben</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">A standard miniplayert jeleníti meg a glass kártya helyett, amíg a dalszövegek, a kommentek vagy a sorrend lista nyitva van</string>
   <string name="morphe_music_miniplayer_glass_style_title">Üveg minilejátszó stílusa</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Állítsa be az üveg minilejátszó sarkainak gömöléset, a borítók paddingjét, a szegély fényerőjét és az átlátszóságot, előnézettel</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Borítók paddingje</string>
@@ -575,7 +616,7 @@ A háttérben történő lejátszás során történő működéshez állítsd a
   <string name="morphe_discord_rpc_activity_name_entry_author">Művész</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Dal címe</string>
   <string name="morphe_discord_rpc_button_label_summary">A számot megnyitó gomb szövege</string>
-  <string name="morphe_discord_rpc_details_template_summary">Helyőrzők: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Helyőrzők: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Távolítsa el a számot a profiljából a lejátszás szüneteltetése közben</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metaadatok tisztítása</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Olyan zavaró elemek eltávolítása, mint az \"Official Video\", a \"Remastered\" és a \"- Topic\"</string>
@@ -583,7 +624,6 @@ A háttérben történő lejátszás során történő működéshez állítsd a
   <string name="morphe_discord_rpc_show_album_summary">Az album név megjelenítése a borítóképpel</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Egy gomb megjelenítése, amely megnyitja a számot a YouTube Musicben</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">A szám eltelt és hátralévő idejének megjelenítése</string>
-  <string name="morphe_discord_rpc_state_template_summary">Helyőrzők: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Ugralja át azon művészek számait, akiket a közösség AI-ként jelentett</string>
@@ -648,6 +688,8 @@ Az adatbázis az ODC Open Database License (ODbL) licenc alatt áll. Az xoundbyt
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Üveges műveletgombok</string>
   <string name="morphe_music_glass_action_buttons_summary">Üveges stílusban jeleníti meg a lejátszó műveletgombjait, például a kedvelést és a megosztást, hogy azok olvashatóak maradjanak az animált borítók felett</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Éles albumborító sarkok</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">A lejátszó albumborítóját négyzet szarlakkal jeleníti meg a lekerekített sarkok helyett</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Apple Music borítókék 제외ása a teljes képernyős lejátszóból</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Négyzet alakú Apple Music borítóképet jelenít meg a lejátszó borítóképén, vagy az Apple Music lejátszó stílusában, بدلاً того hogy lejátszó háttérként szerepelne, ahol nagy része levágódna</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;A lejátszó háttérében megjeleníti az ismétlődő Canvas videót. A Spotify tokent használja, ugyanúgy, mint a Spotify dalszövegek.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music borítóképek&lt;/b&gt;&lt;br&gt;A lejátszó borítóképe felett megjeleníti az animált albumborítót.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videófelvételek&lt;/b&gt;&lt;br&gt;A lejátszó háttérében megjeleníti az ismétlődő videófelvételt. Fiók nem szükséges, de a Yandex Music nem minden országban érhető el.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferált borítókép&lt;/b&gt;&lt;br&gt;Ha több is engedélyezve van, a preferált borítóképet használja, ha a dal rendelkezik vele. Az animált borítóképek nem jelennek meg, amíg a lejátszó videót mutat.&lt;br&gt;&lt;br&gt;&lt;b&gt;Teljes képernyős lejátszó&lt;/b&gt;&lt;br&gt;Minden forrás animált borítóképét megjeleníti a lejátszó háttérében. A lejátszó vezérlései 5 másodperc után, vagy a borítókép érintése után eltűnnek, és egy sáv mutatja a dalt, az élő dalszövegeket és a haladást. Koppints a vezérlések újra megjelenítéséhez, vagy koppints a dalszövegekre a megnyitásukhoz.&lt;br&gt;&lt;br&gt;&lt;b&gt;Üveges műveletgombok&lt;/b&gt;&lt;br&gt;A lejátszó műveletgombjait, például a kedvelést és a megosztást, üvegkapszulákként rajzolja. Animált borítóképpel vagy annak nélkül is működik.&lt;br&gt;&lt;br&gt;&lt;b&gt;Jogi nyilatkozat&lt;/b&gt;&lt;br&gt;A Spotify Canvas egy nem hivatalos Spotify API-t használ a Spotify fiókjával. Használja óvatosan!</string>
@@ -1030,6 +1072,8 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_miniplayer_summary">Jelenlegi sor megjelenítése a miniLejátszóban, a szám áthelyezésével az alfejlécbe</string>
   <string name="morphe_music_lyrics_player_live_title">Élő dalszövegek megjelenítése a szám címe alatt</string>
   <string name="morphe_music_lyrics_player_live_summary">Szinkronizált egysoros karaoke előnézetet jelenít meg a dal címe és a művész alatt. Csak az aktív fordítást, csak a romanizációt, vagy kettős módot követ</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Előadó nevének elrejtése</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Elrejti az előadót a szám címén alatt, amíg az élő dalszövegek láthatók</string>
   <string name="morphe_music_lyrics_player_live_fetching">Dalszöveg betöltése</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">A dal kezdődik</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">A zene kezdődik</string>

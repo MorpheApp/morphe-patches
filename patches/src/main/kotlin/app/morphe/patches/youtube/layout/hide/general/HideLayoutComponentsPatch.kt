@@ -49,10 +49,8 @@ import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCa
 import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.shared.misc.spans.addSpanFilter
 import app.morphe.patches.shared.misc.spans.inclusiveSpanPatch
-import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableStringResult
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
-import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
 import app.morphe.patches.youtube.ad.injectHideViewCall
 import app.morphe.patches.youtube.layout.hide.shelves.hideHorizontalShelvesPatch
 import app.morphe.patches.youtube.layout.hide.updatescreen.hideUpdateScreenPatch
@@ -168,7 +166,6 @@ val hideLayoutComponentsPatch = patch(
         fixProtoLibraryPatch,
         treeNodeElementHookPatch,
         inclusiveSpanPatch,
-        textComponentPatch,
         lithoSpannableStringPatch,
         renderNextHookPatch,
     )
@@ -546,6 +543,7 @@ val hideLayoutComponentsPatch = patch(
         PreferenceScreen.FEED_SHELVES.addPreferences(
             SwitchPreference("morphe_hide_album_cards", summary = true),
             SwitchPreference("morphe_hide_artist_cards", summary = true),
+            SwitchPreference("morphe_hide_course_cards"),
             SwitchPreference("morphe_hide_history_shelf"),
             SwitchPreference("morphe_hide_horizontal_shelves", summary = true),
             SwitchPreference("morphe_hide_image_shelf", summary = true),
@@ -554,6 +552,8 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_mix_playlists"),
             SwitchPreference("morphe_hide_movies_section"),
             SwitchPreference("morphe_hide_playables", summary = true),
+            SwitchPreference("morphe_hide_playlist_cards"),
+            SwitchPreference("morphe_hide_podcast_cards"),
             SwitchPreference("morphe_hide_search_term_thumbnails", summary = true),
             SwitchPreference("morphe_hide_ticket_shelf"),
             SwitchPreference("morphe_hide_web_search_results", summary = true),
@@ -689,12 +689,15 @@ val hideLayoutComponentsPatch = patch(
         hookElement("$VIEW_COUNT_FILTER->onElementLoaded")
         // The labels of the elements that RenderNext draws are not parts of their own.
         hookElement("$LAYOUT_COMPONENTS_FILTER->hideVideoLabels")
+        hookElement("$LAYOUT_COMPONENTS_FILTER->hideChannelCardButtons")
         hookTreeNodeResult("$COMMENTS_FILTER->hideCommentsFilterBarOptions")
 
         // region hide mix playlists
 
-        // The mixes of the card layout have no url of the mix, and are hidden by their element.
-        hookElement("$LAYOUT_COMPONENTS_FILTER->hideMixCards")
+        // The mixes of the card layout have no url of the mix, and are hidden by their element,
+        // like the playlists, courses and podcasts of the card layout. The cards are hidden before
+        // the Feed card layout patch converts them to the classic layout, which has no content type.
+        hookElement("$LAYOUT_COMPONENTS_FILTER->hidePlaylistCards", beforeOtherHooks = true)
 
         ParseElementFromBufferFingerprint.let {
             // The conversion context parameter is reused before the filter is called.
@@ -832,12 +835,6 @@ val hideLayoutComponentsPatch = patch(
                 "hideAlbumCard"
             )
         }
-
-        // endregion
-
-        // region hide comment preview
-
-        hookLithoSpannableString(COMMENTS_FILTER)
 
         // endregion
 

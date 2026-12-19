@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">ऑडियो/वीडियो स्विच चालू करें</string>
   <string name="morphe_music_enable_audio_video_switch_summary">ऑडियो ट्रैक और ऑफ़िशियल म्यूज़िक वीडियो के बीच स्विच करने की कोशिश करें</string>
+  <string name="morphe_music_manual_replacement_title">मैनुअल गाना प्रतिस्थापन</string>
+  <string name="morphe_music_manual_replacement_summary">प्लेलिस्ट गानों के मेनू में \'गाना बदलें\' जोड़ता है। बदला गया गाना चुने हुए गाने या वीडियो के रूप में दिखाई देता है और बजता है। प्रतिस्थापन केवल इस डिवाइस पर सहेजे जाते हैं</string>
+  <string name="morphe_music_clear_replacements_title">सभी गाना प्रतिस्थापन साफ़ करें</string>
+  <string name="morphe_music_clear_replacements_message">क्या इस डिवाइस पर सहेजे गए सभी गाना प्रतिस्थापन हटा दिए जाएं?</string>
+  <string name="morphe_music_replace_song">गाना बदलें</string>
+  <string name="morphe_music_replace_song_edit">गाना बदलने को एडिट करें</string>
+  <string name="morphe_music_replace_song_original">ओरिजिनल गाना</string>
+  <string name="morphe_music_replace_song_copy_id">ID कॉपी करें</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music लिंक या वीडियो ID</string>
+  <string name="morphe_music_replace_song_invalid_link">एक वैध YouTube लिंक या 11-अक्षरों वाली वीडियो ID दर्ज करें</string>
+  <string name="morphe_music_replace_song_same_original">यह ID ओरिजिनल गाने से मेल खाती है</string>
+  <string name="morphe_music_replace_song_resync">फिर से सिंक करें</string>
+  <string name="morphe_music_replace_song_loading">बदलाव की जाँच की जा रही है…</string>
+  <string name="morphe_music_replace_song_unavailable">रिप्लेसमेंट लोड नहीं हो सका</string>
+  <string name="morphe_music_replace_song_saved">गाना रिप्लेस कर दिया गया</string>
+  <string name="morphe_music_replace_song_restore">ओरिजिनल वापस लाएँ</string>
+  <string name="morphe_music_replace_song_restored">ओरिजिनल गाना वापस आ गया</string>
   <string name="morphe_music_auto_song_version_title">हमेशा गाने का वर्शन चलाएं</string>
   <string name="morphe_music_auto_song_version_summary">कतार में आधिकारिक संगीत वीडियो को मिलते-जुलते गाने से बदल देता है। इसके लिए ऐप सेटिंग \'संगीत वीडियो न चलाएं\' का चालू होना आवश्यक है। बिना सटीक मिलान वाले ट्रैक अपरिवर्तित रहते हैं</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_explore_shelf_title">एक्सप्लोर शेल्फ छुपाएं</string>
   <string name="morphe_music_hide_filter_bar_title">फ़िल्टर बार छुपाएं</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">होम फ़ीड के शीर्ष पर मूड और गतिविधि चिप्स की पंक्ति हटाता है</string>
+  <string name="morphe_music_hide_floating_play_button_title">फ़्लोटिंग प्ले बटन छिपाएँ</string>
+  <string name="morphe_music_hide_floating_play_button_summary">पसंद किए गए संगीत और अन्य प्लेलिस्ट में फ़्लोटिंग प्ले बटन को छिपाता है</string>
   <string name="morphe_music_hide_grid_shelves_title">ग्रिड शेल्फ छुपाएं</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">होम और ब्राउज़ फ़ीड से मल्टी-कॉलम कार्ड सेक्शन हटाता है</string>
   <string name="morphe_music_hide_new_button_title">नया बटन छिपाएं</string>
   <string name="morphe_music_hide_new_button_summary">लाइब्रेरी टैब में मौजूद नया बटन छिपाता है</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">\'बाद के लिए एपिसोड\' छिपाएं</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">लाइब्रेरी टैब में \'बाद के लिए एपिसोड\' छिपाता है</string>
+  <string name="morphe_music_hide_library_liked_music_title">\'पसंद किया गया संगीत\' छिपाएं</string>
+  <string name="morphe_music_hide_library_liked_music_summary">लाइब्रेरी टैब में \'पसंद किया गया संगीत\' छिपाता है</string>
+  <string name="morphe_music_hide_library_artists_title">कलाकारों को छिपाएँ</string>
+  <string name="morphe_music_hide_library_artists_summary">लाइब्रेरी टैब में कलाकारों को छिपाता है</string>
   <string name="morphe_music_hide_list_shelves_title">सूची शेल्फ छुपाएं</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">होम और ब्राउज़ फीड से वर्टिकल गाना और प्लेलिस्ट रो को हटाता है</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">गीत के बोल पैनल</string>
@@ -314,6 +339,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">लूप की शुरुआत %s पर सेट की गई</string>
   <string name="morphe_music_ab_loop_toast_end">लूप का अंत %s पर सेट किया गया</string>
   <string name="morphe_music_ab_loop_toast_cleared">लूप हटा दिया गया</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">शुरुआत का समय सहेजें</string>
+  <string name="morphe_music_save_start_time_summary">प्लेयर मेनू में \'शुरुआत का समय सेट करें\' जोड़ता है, ताकि गाने सहेजे गए स्थान से शुरू हों</string>
+  <string name="morphe_music_set_start_time_title">शुरुआत का समय सेट करें</string>
+  <string name="morphe_music_start_time_dialog_message">m:ss या h:mm:ss में टाइमस्टैम्प दर्ज करें, जैसे 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">सेव करें</string>
+  <string name="morphe_music_start_time_clear">साफ़ करें</string>
+  <string name="morphe_music_start_time_saved">शुरुआत का समय %s पर सेट किया गया</string>
+  <string name="morphe_music_start_time_cleared">शुरुआत का समय हटा दिया गया</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">कोई ऑटोमैटिक मिक्स नहीं</string>
   <string name="morphe_music_no_automatic_mix_summary">मिक्स शुरू करने के बजाय केवल एक गाना बजाता है। मिक्स इसके बाद केवल तभी बजता है जब ऑटोप्ले चालू हो</string>
@@ -423,6 +458,10 @@ Second \"item\" text"</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">रंग बदलें</string>
   <string name="morphe_music_change_miniplayer_color_summary">मिनीप्लेयर के रंग को फुलस्क्रीन प्लेयर से मिलाता है</string>
+  <string name="morphe_music_custom_miniplayer_color_title">कस्टम रंग</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">एल्बम आर्ट रंगों के बजाय एक कस्टम रंग का उपयोग करता है</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">मिनीप्लेयर का रंग</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">मिनीप्लेयर का बैकग्राउंड रंग</string>
   <string name="morphe_music_change_navigation_bar_color_title">नेविगेशन बार का रंग बदलें</string>
   <string name="morphe_music_change_navigation_bar_color_summary">फुलस्क्रीन प्लेयर से नेविगेशन बार का रंग मिलाएं</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_summary">फ्लोटिंग मिनीप्लेयर को एक राउंडेड, ट्रांसलूसेंट ग्लास कार्ड के रूप में दिखाता है</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">नेविगेशन बार के साथ मर्ज करें</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">ग्लास मिनीप्लेयर और ग्लास नेविगेशन बार को एक ग्लास कार्ड के रूप में दिखाता है। इसके लिए ग्लास नेविगेशन बार की आवश्यकता होती है</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">लिरिक्स और कमेंट्स में सामान्य मिनीप्लेयर का उपयोग करें</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">जब लिरिक्स, कमेंट्स, या क्यू शीट खुली हो, तो ग्लास कार्ड के बजाय स्टैंडर्ड मिनीप्लेयर दिखाता है</string>
   <string name="morphe_music_miniplayer_glass_style_title">ग्लास मिनीप्लेयर स्टाइल</string>
   <string name="morphe_music_miniplayer_glass_style_summary">ग्लास मिनीप्लेयर के कॉर्नर रेडियस, आर्टवर्क पैडिंग, रिम ब्राइटनेस और अपारदर्शिता को प्रिव्यू के साथ एडजस्ट करें</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">आर्टवर्क पैडिंग</string>
@@ -575,7 +616,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">आर्टिस्ट</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">गाने का नाम</string>
   <string name="morphe_discord_rpc_button_label_summary">उस बटन का टेक्स्ट जो ट्रैक को खोलता है</string>
-  <string name="morphe_discord_rpc_details_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">प्लेबैक पॉज़ होने पर अपने प्रोफ़ाइल से ट्रैक हटा दें</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">मेटाडेटा साफ़ करें</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" और \"- Topic\" जैसी अनावश्यक चीज़ों को हटा दें</string>
@@ -583,7 +624,6 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_show_album_summary">आर्टवर्क के साथ एल्बम का नाम दिखाएं</string>
   <string name="morphe_discord_rpc_show_buttons_summary">एक बटन दिखाएं जो YouTube Music में ट्रैक खोलता है</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">ट्रैक का बीता हुआ और शेष समय दिखाएं</string>
-  <string name="morphe_discord_rpc_state_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">उन कलाकारों के ट्रैक छोड़ें जिन्हें समुदाय ने AI के रूप में रिपोर्ट किया है</string>
@@ -648,6 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">ग्लास एक्शन बटन</string>
   <string name="morphe_music_glass_action_buttons_summary">प्लेयर के एक्शन बटन, जैसे कि लाइक और शेयर, को ग्लास स्टाइल में दिखाता है, ताकि वे एनिमेटेड आर्टवर्क पर भी पढ़े जा सकें</string>
+  <string name="morphe_music_sharp_album_art_corners_title">शार्प एल्बम आर्ट कॉर्नर्स</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">प्लेयर की एल्बम आर्ट को राउंडेड कॉर्नर्स के बजाय चौकोर कॉर्नर्स के साथ दिखाता है</string>
   <string name="morphe_music_fullscreen_animated_player_title">फुल-स्क्रीन प्लेयर</string>
   <string name="morphe_music_fullscreen_animated_player_summary">सभी एनिमेटेड आर्टवर्क को प्लेयर बैकग्राउंड के रूप में दिखाता है, और 5 सेकंड बाद या आर्टवर्क पर टैप करने पर प्लेयर कंट्रोल्स को छिपा देता है</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">फुल-स्क्रीन प्लेयर से Apple Music आर्टवर्क को बाहर करें</string>
@@ -1029,6 +1071,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_miniplayer_summary">मिनीप्लेयर में वर्तमान पंक्ति दिखाता है, और ट्रैक उपशीर्षक में चला जाता है</string>
   <string name="morphe_music_lyrics_player_live_title">ट्रैक शीर्षक के नीचे लाइव लिरिक्स दिखाएं</string>
   <string name="morphe_music_lyrics_player_live_summary">गाने के शीर्षक और कलाकार के नीचे एक सिंक किया हुआ सिंगल-लाइन कराओके प्रीव्यू दिखाता है। यह केवल सक्रिय अनुवाद, केवल रोमनकरण, या डुअल मोड का अनुसरण करता है</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">कलाकार का नाम छिपाएँ</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">लाइव लिरिक्स दिखाते समय ट्रैक शीर्षक के नीचे कलाकार की लाइन को छिपाता है</string>
   <string name="morphe_music_lyrics_player_live_fetching">लिरिक्स प्राप्त किए जा रहे हैं</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">गाना शुरू हो रहा है</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">संगीत शुरू हो रहा है</string>

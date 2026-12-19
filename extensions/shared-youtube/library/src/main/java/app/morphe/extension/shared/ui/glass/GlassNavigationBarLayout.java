@@ -89,6 +89,16 @@ public final class GlassNavigationBarLayout {
     }
 
     /**
+     * @param barWidth     The width of the navigation bar.
+     * @param widthPercent The most width of the capsule, in percent of the width of the bar.
+     * @param margin       The least room between the ends of the capsule and the edges of the screen.
+     * @return The most width of the capsule.
+     */
+    public static int getMaxCapsuleWidth(int barWidth, int widthPercent, int margin) {
+        return Math.max(0, (barWidth - 2 * margin) * widthPercent / 100);
+    }
+
+    /**
      * The buttons that fit in the capsule and their width.
      *
      * @param barWidth     The width of the navigation bar.
@@ -109,7 +119,7 @@ public final class GlassNavigationBarLayout {
     public static int[] getButtonsLayout(int barWidth, int buttons, int selected, int kept, int contentWidth,
                                          int appMinWidth, int widthPercent, int spacing, int margin,
                                          boolean fullWidth) {
-        final int maxWidth = Math.max(0, (barWidth - 2 * margin) * widthPercent / 100);
+        final int maxWidth = getMaxCapsuleWidth(barWidth, widthPercent, margin);
         final int minWidth = Math.max(MIN_BUTTON_WIDTH, appMinWidth);
         final int minButtonWidth = Math.max(minWidth, contentWidth + MIN_BUTTON_SPACING);
         int shown = Math.max(1, Math.min(buttons, maxWidth / minButtonWidth));

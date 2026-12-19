@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Audio-/Video-Umschaltung aktivieren</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Es wird versucht, zwischen Audio-Track-Version und offiziellem Musikvideo umzuschalten</string>
+  <string name="morphe_music_manual_replacement_title">Manuelles Ersetzen von Songs</string>
+  <string name="morphe_music_manual_replacement_summary">Fügt \"Song ersetzen\" zum Menü der Playlist-Songs hinzu. Ein ersetzter Song wird als der gewählte Song oder das gewählte Video angezeigt und abgespielt. Ersetzungen werden nur auf diesem Gerät gespeichert</string>
+  <string name="morphe_music_clear_replacements_title">Alle Song-Ersetzungen löschen</string>
+  <string name="morphe_music_clear_replacements_message">Alle gespeicherten Song-Ersetzungen auf diesem Gerät entfernen?</string>
+  <string name="morphe_music_replace_song">Song ersetzen</string>
+  <string name="morphe_music_replace_song_edit">Song-Ersetzung bearbeiten</string>
+  <string name="morphe_music_replace_song_original">Originalsong</string>
+  <string name="morphe_music_replace_song_copy_id">ID kopieren</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music-Link oder Video-ID</string>
+  <string name="morphe_music_replace_song_invalid_link">Geben Sie einen gültigen YouTube-Link oder eine 11-stellige Video-ID ein</string>
+  <string name="morphe_music_replace_song_same_original">Diese ID entspricht dem Originalsong</string>
+  <string name="morphe_music_replace_song_resync">Erneut synchronisieren</string>
+  <string name="morphe_music_replace_song_loading">Ersetzung wird geprüft…</string>
+  <string name="morphe_music_replace_song_unavailable">Ersetzung konnte nicht geladen werden</string>
+  <string name="morphe_music_replace_song_saved">Song ersetzt</string>
+  <string name="morphe_music_replace_song_restore">Original wiederherstellen</string>
+  <string name="morphe_music_replace_song_restored">Originalsong wiederhergestellt</string>
   <string name="morphe_music_auto_song_version_title">Immer die Song-Version abspielen</string>
   <string name="morphe_music_auto_song_version_summary">Ersetzt offizielle Musikvideos in der Warteschlange durch den passenden Song. Erfordert, dass die App-Einstellung „Musikvideos nicht abspielen“ aktiviert ist. Tracks ohne exakte Übereinstimmung bleiben unverändert</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Exportordner: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Entdecken-Bereich ausblenden</string>
   <string name="morphe_music_hide_filter_bar_title">Filterleiste ausblenden</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Entfernt die Reihe von Mood- und Aktivitäts-Chips oben im Home-Feed</string>
+  <string name="morphe_music_hide_floating_play_button_title">Schwebenden Play-Button ausblenden</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Blendet den schwebenden Play-Button in \"Gefällt mir\"-Musik und anderen Playlists aus</string>
   <string name="morphe_music_hide_grid_shelves_title">Raster-Regale ausblenden</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Entfernt mehrspaltige Kartenabschnitte aus den Home- und Browse-Feeds</string>
   <string name="morphe_music_hide_new_button_title">Schaltfläche „Neu“ ausblenden</string>
   <string name="morphe_music_hide_new_button_summary">Blendet den Button „Neu“ im Tab Mediathek aus</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">\"Episoden für später\" ausblenden</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Blendet \"Episoden für später\" im Tab Mediathek aus</string>
+  <string name="morphe_music_hide_library_liked_music_title">\"Gelikte Musik\" ausblenden</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Blendet \"Gelikte Musik\" im Tab Mediathek aus</string>
+  <string name="morphe_music_hide_library_artists_title">Künstler ausblenden</string>
+  <string name="morphe_music_hide_library_artists_summary">Blendet Künstler im Tab Mediathek aus</string>
   <string name="morphe_music_hide_list_shelves_title">Listen-Regale ausblenden</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Entfernt vertikale Song- und Playlist-Reihen aus den Home- und Browse-Feeds</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Songtext-Fenster</string>
@@ -314,6 +339,16 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
   <string name="morphe_music_ab_loop_toast_start">Loop-Start auf %s gesetzt</string>
   <string name="morphe_music_ab_loop_toast_end">Loop-Ende auf %s gesetzt</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop gelöscht</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Startzeit speichern</string>
+  <string name="morphe_music_save_start_time_summary">Fügt \"Startzeit festlegen\" zum Player-Menü hinzu, sodass Lieder an einer gespeicherten Position beginnen</string>
+  <string name="morphe_music_set_start_time_title">Startzeit festlegen</string>
+  <string name="morphe_music_start_time_dialog_message">Geben Sie einen Zeitstempel im Format m:ss oder h:mm:ss ein, z. B. 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Speichern</string>
+  <string name="morphe_music_start_time_clear">Löschen</string>
+  <string name="morphe_music_start_time_saved">Startzeit auf %s gesetzt</string>
+  <string name="morphe_music_start_time_cleared">Startzeit gelöscht</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Kein automatischer Mix</string>
   <string name="morphe_music_no_automatic_mix_summary">Spielt ein einzelnes Lied allein, anstatt einen Mix zu starten. Der Mix wird danach nur abgespielt, wenn die Autoplay-Funktion aktiviert ist</string>
@@ -423,6 +458,10 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Farbe ändern</string>
   <string name="morphe_music_change_miniplayer_color_summary">Miniplayer-Farbe entspricht dem Vollbild-Player</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Benutzerdefinierte Farbe</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Verwendet eine benutzerdefinierte Farbe anstelle der Albumcover-Farben</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Miniplayer-Farbe</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Hintergrundfarbe des Miniplayers</string>
   <string name="morphe_music_change_navigation_bar_color_title">Farbe der Navigationsleiste ändern</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Farbe der Navigationsleiste passt sich an den Vollbild-Player an</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
   <string name="morphe_music_miniplayer_glass_summary">Zeigt den schwebenden Miniplayer als abgerundete, transluzente Glaskarte an</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Mit Navigationsleiste zusammenführen</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Zeigt den Glass-Miniplayer und die Glass-Navigationsleiste als eine einzige Glass-Karte an. Erfordert die Glass-Navigationsleiste</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Normalen Miniplayer in Songtexten und Kommentaren verwenden</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Zeigt den Standard-Miniplayer anstelle der Glass-Karte an, während der Songtext, die Kommentare oder die Warteschlange geöffnet sind</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stil des Glas-Miniplayers</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Passe den Eckenradius, den Artwork-Abstand, die Randhelligkeit und die Opazität des Glas-Miniplayers mithilfe einer Vorschau an</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Artwork-Abstand</string>
@@ -575,7 +616,7 @@ Damit dies auch bei der Wiedergabe im Hintergrund funktioniert, setzen Sie die A
   <string name="morphe_discord_rpc_activity_name_entry_author">Künstler</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Songtitel</string>
   <string name="morphe_discord_rpc_button_label_summary">Text der Schaltfläche, die den Titel öffnet</string>
-  <string name="morphe_discord_rpc_details_template_summary">Platzhalter: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Platzhalter: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Entfernt den Titel aus Ihrem Profil, während die Wiedergabe pausiert ist</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metadaten bereinigen</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Überflüssige Angaben wie \"Official Video\", \"Remastered\" und \"- Topic\" entfernen</string>
@@ -583,7 +624,6 @@ Damit dies auch bei der Wiedergabe im Hintergrund funktioniert, setzen Sie die A
   <string name="morphe_discord_rpc_show_album_summary">Den Albumnamen zusammen mit dem Artwork anzeigen</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Eine Schaltfläche anzeigen, die den Titel in YouTube Music öffnet</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Die verstrichene und verbleibende Zeit des Titels anzeigen</string>
-  <string name="morphe_discord_rpc_state_template_summary">Platzhalter: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Titel von Künstlern überspringen, die von der Community als KI gemeldet wurden</string>
@@ -648,6 +688,8 @@ Die Datenbank ist unter der ODC Open Database License (ODbL) lizenziert. Einträ
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Glas-Aktionstasten</string>
   <string name="morphe_music_glass_action_buttons_summary">Zeigt die Aktionstasten des Players, wie z. B. Liken und Teilen, in einem Glas-Stil an, damit sie über animierten Cover-Bildern lesbar bleiben</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Eckige Albumcover-Ecken</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Zeigt das Albumcover des Players mit quadratischen Ecken statt abgerundeten Ecken an</string>
   <string name="morphe_music_fullscreen_animated_player_title">Vollbild-Player</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Zeigt alle animierten Cover als Player-Hintergrund an und blendet die Player-Steuerung nach 5 Sekunden oder beim Tippen auf das Cover aus</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Apple Music Artwork aus Vollbild-Player ausschließen</string>
@@ -1034,6 +1076,8 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_miniplayer_summary">Zeigt die aktuelle Zeile im Miniplayer an, wobei der Titel in den Untertitel verschoben wird</string>
   <string name="morphe_music_lyrics_player_live_title">Live-Songtexte unter dem Titel anzeigen</string>
   <string name="morphe_music_lyrics_player_live_summary">Zeigt eine synchronisierte einzeilige Karaoke-Vorschau unter dem Songtitel und dem Interpreten an. Folgt nur der aktiven Übersetzung, nur der Romanisierung oder dem Dual-Modus</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Künstlernamen ausblenden</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Blendet die Künstlerzeile unter dem Titel des Titels aus, während Live-Songtexte angezeigt werden</string>
   <string name="morphe_music_lyrics_player_live_fetching">Songtexte werden abgerufen</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Song startet</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Musik beginnt</string>

@@ -9,6 +9,7 @@ package app.morphe.patches.reddit.layout.emojireply
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
@@ -88,7 +89,7 @@ internal object OnClickCommentEventToStringFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
     filters = listOf(
-        string("OnClickCommentEvent(modelPosition=-1, modelIdWithKind=")
+        string("OnClickCommentEvent(modelPosition=", StringComparisonType.STARTS_WITH)
     )
 )
 

@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Kalidad ng video</string>
   <string name="morphe_cast_ad_free_quality_summary">Pinakamataas na kalidad ang ipinapadala sa Cast device. Nagpe-play ito ng mas mababang kalidad kapag mabagal ang network</string>
   <string name="morphe_cast_ad_free_stop">Itigil ang pag-cast</string>
+  <string name="morphe_disable_tv_autoconnect_title">I-disable ang automatic na koneksyon sa TV</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Hindi kusa na kumokonekta ang app sa TV na nagpapatugtog ng video gamit ang parehong account, at hindi rin binubuksan ang remote ng TV</string>
   <string name="morphe_restore_old_cast_behavior_title">Ibalik ang lumang gawi ng Cast</string>
   <string name="morphe_restore_old_cast_behavior_summary">Mananatiling nakakonekta ang Cast session kapag pumipili ng ibang video o isinasara ang player, kaya patuloy na magpe-play ang mga video sa TV</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Para manatili itong gumagana habang naka-background playback, i-set ang battery 
   <string name="morphe_discord_rpc_activity_name_entry_author">Pangalan ng channel</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Pamagat ng video</string>
   <string name="morphe_discord_rpc_button_label_summary">Teksto ng button na nagbubukas ng video</string>
-  <string name="morphe_discord_rpc_details_template_summary">Mga placeholder: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Mga Placeholder: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Alisin ang video mula sa iyong profile habang naka-pause ang playback</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Magpakita ng button na magbubukas ng video sa YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Ipakita ang lumipas at natitirang oras ng video</string>
-  <string name="morphe_discord_rpc_state_template_summary">Mga Placeholder: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Patayin ang double tap na paglaktaw sa kabanata</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Hindi pinapagana ang double-tap gesture gamit ang dalawang daliri na lumalaktaw sa mga chapter, na maaaring hindi sinasadyang ma-trigger gamit ang isang daliri</string>
@@ -685,6 +686,8 @@ Para ayusin ito, i-on ang 'I-spoof ang mga video stream' at baguhin ang 'Default
   <string name="morphe_quick_actions_top_margin_title">Mabilis na mga aksyon sa itaas na margin</string>
   <string name="morphe_quick_actions_top_margin_summary">Itakda ang itaas na margin ng mabilis na mga aksyon bar (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Linisin ang paghahanap kapag binuksan</string>
+  <string name="morphe_clear_search_on_open_summary">Linisin ang nakaraang query sa paghahanap kapag binuksan ang pahina ng paghahanap</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">I-disable ang auto-hiding navigation bar</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Pinapanatili ang navigation bar na visible habang nag-scroll</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">I-disable ang mga navigation tab ng toolbar</string>
@@ -711,6 +714,13 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Navi
   <string name="morphe_hide_toolbar_chat_button_title">Itago ang Chat button</string>
   <string name="morphe_hide_toolbar_companion_button_title">Itago ang button na Companion</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Itago ang Microphone button</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Itago ang button ng Settings sa page ng account</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Itinatago ang YouTube Settings button sa toolbar ng page ng account</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Itinatago nito ang Settings button ng page ng account, na ginagamit para ma-access ang Settings.
+
+Para ma-access ang Settings, i-enable ang Settings button via:
+• Navigation → Navigation bar → Ipakita ang Settings button
+• Navigation → Toolbar → Ipakita ang Settings button"</string>
   <string name="morphe_narrow_navigation_buttons_title">Paganahin ang makitid na navigation button</string>
   <string name="morphe_narrow_navigation_buttons_summary">Binabawasan ang horizontal na espasyo sa pagitan ng mga button. Hindi available sa glass navigation bar, na may sariling button spacing</string>
   <string name="morphe_navigation_bar_animations_title">I-enable ang mga animasyon ng navigation bar</string>
@@ -792,20 +802,11 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Navi
   <string name="morphe_auto_captions_style_entry_4">Ipakita kapag naka-mute</string>
   <string name="morphe_caption_known_audio_languages_title">Mga kilalang wika</string>
   <string name="morphe_caption_known_audio_languages_summary">Itago ang mga automatic caption para sa mga wikang nauunawaan mo</string>
-  <string name="morphe_auto_captions_style_summary">Ang pagpili ng mode ay ilalapat sa mga video at Shorts. Kinikilala ng bawat isa ang mga pagbabago sa CC nang hiwalay sa huli</string>
-  <string name="morphe_caption_shorts_mode_migrated">Ginagamit na ngayon ng Shorts ang mode na ito hanggang sa pumili ka ng CC</string>
-  <string name="morphe_shorts_auto_captions_style_title">Visibility ng auto captions sa Shorts</string>
+  <string name="morphe_caption_regular_videos">Mga regular na video</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Katulad ng sa mga regular na video</string>
+  <string name="morphe_caption_link_shorts">Gamitin ang parehong setting para sa Shorts</string>
   <string name="morphe_caption_known_languages_empty">Walang napiling mga wikang nauunawaan</string>
-  <string name="morphe_caption_reset_cc_title">I-reset ang mga manual na pagpipilian sa caption</string>
-  <string name="morphe_caption_reset_cc_summary">Kalimutan ang na-save na pagpipilian na on o off at bumalik sa kasalukuyang visibility mode</string>
-  <string name="morphe_caption_reset_watch_cc">Kalimutan ang pagpipilian para sa mga video</string>
-  <string name="morphe_caption_reset_shorts_cc">Kalimutan ang pagpipilian para sa Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">Ang pagpapalit ng mode ay nagbubura sa mga naalalang manual na pagpipilian ng CC para sa mga video at Shorts</string>
   <string name="morphe_caption_known_picker_hint">Itago ang mga automatic na caption kapag ang audio ay nasa wikang pipiliin mo rito</string>
-  <string name="morphe_caption_reset_cc_empty">Walang na-save na mga manual na pagpipilian sa caption</string>
-  <string name="morphe_caption_reset_watch_done">Ginagamit ng mga video ang kasalukuyang caption visibility mode</string>
-  <string name="morphe_caption_reset_shorts_done">Ginagamit ng Shorts ang kasalukuyang mode ng visibility ng caption</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Karagdagang mga wika para sa auto-translate</string>
   <string name="morphe_auto_translate_additional_languages_summary">Nagdaragdag ng mga may label na translation target sa menu. Ang availability ay depende sa piniling source</string>
@@ -829,7 +830,6 @@ Dapat ibigay ang 'Caption cookies'"</string>
   <string name="morphe_captions_presentation_title">Anyo at gawi</string>
   <string name="morphe_caption_visibility_group_title">Pagiging visible</string>
   <string name="morphe_caption_languages_group_title">Mga Wika</string>
-  <string name="morphe_caption_visibility_explanation">Nalalapat sa mga video at Shorts. Ang mga manual na pagpipilian ng CC ay naalala nang hiwalay at binibigyang-priyoridad hanggang sa palitan mo ang mode na ito</string>
   <string name="morphe_community_captions_title">I-enable ang mga community caption</string>
   <string name="morphe_community_captions_summary">Ipadala ang kasalukuyang YouTube video ID sa NekoCap para mahanap ang mga pampublikong subtitle. Ang nilalaman ng subtitle ay kinukuha lamang kapag pumili ka ng track</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Dapat ibigay ang 'Caption cookies'"</string>
   <string name="morphe_community_captions_raw_format">Ang NekoCap track na ito ay gumagamit ng hindi suportadong format ng subtitle file. Pananatilihin ang mga kasalukuyang subtitle</string>
   <string name="morphe_community_captions_error">Hindi ma-load ang mga community subtitle. Pananatilihin ang mga kasalukuyang subtitle</string>
   <string name="morphe_community_captions_ready">Naitakda na ang community subtitles para sa videong ito</string>
-  <string name="morphe_captions_about_visibility_title">Awtomatikong visibility</string>
-  <string name="morphe_captions_about_visibility_summary">"Pumili kung ang mga caption ay susunod sa YouTube, laging lilitaw, mananatiling naka-off, o lilitaw lamang kapag ang audio ay naka-mute o hindi naka-mute.
+  <string name="morphe_captions_about_automatic_visibility_title">Awtomatikong visibility</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Sumusunod ang default sa YouTube. Para pumili ng ibang mode para sa Shorts, buksan ang Awtomatikong captions at i-off ang \"Gamitin ang parehong setting para sa Shorts\". Pumili ng mode sa bawat tab, pagkatapos ay i-tap ang Save.
 
-Mas prayoridad ang iyong mga manwal na pagpili ng CC at natatandaan nang hiwalay para sa Watch at Shorts. Gamitin ang I-reset ang mga manwal na pagpili ng caption para burahin ang alinman sa mga nakatagong pagpili nang hindi binabago ang awtomatikong mode. Ang pagpili ng ibang mode ay bubura sa parehong nakatagong pagpili."</string>
+Binabago ng button na CC ang visibility para sa kasalukuyang video. Ang susunod na video ay gagamit ng awtomatikong setting nito."</string>
   <string name="morphe_captions_about_languages_title">Mga kagustuhan sa wika</string>
   <string name="morphe_captions_about_languages_summary">"Ayusin ang mga Mas gustong wika ayon sa prayoridad. Ang unang available na pagpipilian ang gagamitin. Ang wika ng App ay sumusunod sa iyong kasalukuyang wika ng app; ang Orihinal na wika ng video ay sumusunod sa video sa halip na sa isang nakapirming wika.
 
@@ -1400,7 +1400,10 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Itago ang mga video na \"Para sa mga member lang\"</string>
   <string name="morphe_hide_members_only_videos_summary">Itinatago ang mga video na may badge na \"Para sa mga member lang\" ng channel memberships sa mga feed, pahina ng channel at mga kaugnay na video, at ang chip na \"Para sa mga member lang\" ng filter bar ng channel</string>
+  <string name="morphe_hide_course_cards_title">Itago ang mga course card</string>
   <string name="morphe_hide_mix_playlists_title">Itago ang mga nakahalong playlist</string>
+  <string name="morphe_hide_playlist_cards_title">Itago ang mga playlist card</string>
+  <string name="morphe_hide_podcast_cards_title">Itago ang mga podcast card</string>
   <string name="morphe_hide_movies_section_title">Itago ang seksyon ng mga pelikula</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Itago ang header ng menu ng Mga Abiso</string>
@@ -1768,6 +1771,8 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_hide_shorts_gesture_hints_title">Itago ang mga gesture hint</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Itago ang button ng \'Green screen\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Itago ang button na Hashtag</string>
+  <string name="morphe_hide_shorts_header_title">Itago ang header</string>
+  <string name="morphe_hide_shorts_header_summary">Itinatago ang back button, pamagat, search at mga button ng menu sa itaas ng Shorts player. Hindi na magagamit ang Search at ang menu sa Shorts, at tanging ang system back gesture o button na lamang ang magbabalik</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Itago sa Home feed &amp; related videos</string>
   <string name="morphe_hide_shorts_info_panel_title">Itago ang panel ng impormasyon</string>
@@ -2089,6 +2094,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_change_start_page_entry_sports">Palakasan</string>
   <string name="morphe_change_start_page_entry_trending">Trending</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtual na Katotohanan</string>
+  <string name="morphe_change_start_page_entry_you">Ikaw</string>
   <string name="morphe_change_start_page_entry_your_clips">Mga clip mo</string>
   <string name="morphe_change_start_page_entry_your_videos">Iyong mga video</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2235,6 +2241,11 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_external_browser_summary">Binubuksan ang mga link sa isang external browser sa halip na sa in-app browser</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Walang YouTube link sa ibinahaging text</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Ipuwersa ang RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Ang mga layout component ay iginuguhit gamit ang RenderNext, ang mas bagong renderer ng app. Ang mga component na itinago ng Morphe ay iginuguhit pa rin gamit ang Litho</string>
+  <string name="morphe_force_rendernext_summary_off">Ang mga layout component ay iginuguhit gamit ang renderer na pinili ng app</string>
+  <string name="morphe_force_rendernext_user_dialog_message">Experimental pa rin ang RenderNext sa app, at ang ilang mga component ay maaaring maiguhit nang mali o hindi maiguhit</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Ibalik ang lumang estilo ng button ng player</string>
   <string name="morphe_restore_old_player_buttons_summary">Ibabalik ang bold video player controls sa mas lumang, mas manipis na visual style</string>

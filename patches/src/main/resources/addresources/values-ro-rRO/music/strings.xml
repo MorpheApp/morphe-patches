@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Activează comutarea audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Încearcă să comute între versiunea audio și videoclipul muzical oficial</string>
+  <string name="morphe_music_manual_replacement_title">Înlocuirea manuală a melodiilor</string>
+  <string name="morphe_music_manual_replacement_summary">Adaugă opțiunea \"Înlocuiește melodia\" în meniul melodiilor din lista de redare. O melodie înlocuită este afișată și redată ca melodia sau videoclipul ales. Înlocuirile sunt salvate doar pe acest dispozitiv</string>
+  <string name="morphe_music_clear_replacements_title">Șterge toate înlocuirile de melodii</string>
+  <string name="morphe_music_clear_replacements_message">Elimină toate înlocuirile de melodii salvate pe acest dispozitiv?</string>
+  <string name="morphe_music_replace_song">Înlocuiește melodia</string>
+  <string name="morphe_music_replace_song_edit">Editează înlocuirea melodiei</string>
+  <string name="morphe_music_replace_song_original">Melodie originală</string>
+  <string name="morphe_music_replace_song_copy_id">Copiază ID-ul</string>
+  <string name="morphe_music_replace_song_link">Link YouTube / YouTube Music sau ID-ul videoclipului</string>
+  <string name="morphe_music_replace_song_invalid_link">Introdu un link YouTube valid sau un ID de videoclip cu 11 caractere</string>
+  <string name="morphe_music_replace_song_same_original">Acest ID corespunde melodiei originale</string>
+  <string name="morphe_music_replace_song_resync">Sincronizează din nou</string>
+  <string name="morphe_music_replace_song_loading">Se verifică înlocuirea…</string>
+  <string name="morphe_music_replace_song_unavailable">Înlocuirea nu a putut fi încărcată</string>
+  <string name="morphe_music_replace_song_saved">Melodie înlocuită</string>
+  <string name="morphe_music_replace_song_restore">Restaurare original</string>
+  <string name="morphe_music_replace_song_restored">Melodia originală a fost restaurată</string>
   <string name="morphe_music_auto_song_version_title">Redu întotdeauna versiunea melodiei</string>
   <string name="morphe_music_auto_song_version_summary">Înlocuiește videoclipurile muzicale oficiale din coadă cu melodia corespunzătoare. Necesită ca setarea aplicației „Nu reda videoclipuri muzicale” să fie activată. Piesele fără o potrivire exactă rămân neschimbate</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Folder de export: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Ascunde raftul Explore</string>
   <string name="morphe_music_hide_filter_bar_title">Ascunde bara de filtre</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Elimină rândul de cipuri pentru stări și activități de la începutul feed-ului principal</string>
+  <string name="morphe_music_hide_floating_play_button_title">Ascunderea butonului Play plutitor</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Ascunde butonul Play plutitor în Muzica preferată și în alte liste de redare</string>
   <string name="morphe_music_hide_grid_shelves_title">Ascunde rafturile tip grilă</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Elimină secțiunile de carduri cu mai multe coloane din feed-urile principal și de explorare</string>
   <string name="morphe_music_hide_new_button_title">Ascunde butonul Nou</string>
   <string name="morphe_music_hide_new_button_summary">Ascunde butonul Nou din fila Bibliotecă</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Ascunde \"Episoade pentru mai târziu\"</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Ascunde \"Episoade pentru mai târziu\" în fila Bibliotecă</string>
+  <string name="morphe_music_hide_library_liked_music_title">Ascunde \"Muzică apreciată\"</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Ascunde \"Muzică apreciată\" în fila Bibliotecă</string>
+  <string name="morphe_music_hide_library_artists_title">Ascunde artiștii</string>
+  <string name="morphe_music_hide_library_artists_summary">Ascunde artiștii din fila Bibliotecă</string>
   <string name="morphe_music_hide_list_shelves_title">Ascunde rafturile tip listă</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Elimină rândurile verticale de melodii și playlisturi din feed-urile de start și navigare</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panou versuri</string>
@@ -314,6 +339,16 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <string name="morphe_music_ab_loop_toast_start">Începutul buclei a fost setat la %s</string>
   <string name="morphe_music_ab_loop_toast_end">Sfârșitul buclei a fost setat la %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Buclă ștersă</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Salvează ora de început</string>
+  <string name="morphe_music_save_start_time_summary">Adaugă „Seteați ora de început” în meniul playerului, astfel încât melodiile să înceapă de la o poziție salvată</string>
+  <string name="morphe_music_set_start_time_title">Seteați ora de început</string>
+  <string name="morphe_music_start_time_dialog_message">Introduceți o marcă temporală în format m:ss sau h:mm:ss, cum ar fi 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Salvează</string>
+  <string name="morphe_music_start_time_clear">Golește</string>
+  <string name="morphe_music_start_time_saved">Ora de start setată la %s</string>
+  <string name="morphe_music_start_time_cleared">Ora de start a fost ștearsă</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Fără mixaj automat</string>
   <string name="morphe_music_no_automatic_mix_summary">Redă o singură piesă în detrimentul pornirii unui mix. Mixajul va fi redat ulterior doar dacă redarea automată este activată</string>
@@ -423,6 +458,10 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Schimbă culoarea</string>
   <string name="morphe_music_change_miniplayer_color_summary">Culoarea miniplayer-ului se potrivește cu player-ul pe ecran complet</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Culoare personalizată</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Utilizează o culoare personalizată în loc de culorile copertii albumului</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Culoarea minijucătorului</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Culoarea de fundal a minijucătorului</string>
   <string name="morphe_music_change_navigation_bar_color_title">Schimbă culoarea barei de navigare</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Potrivește culoarea barei de navigare cu playerul pe ecran complet</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <string name="morphe_music_miniplayer_glass_summary">Afișează miniplayerul plutitor ca pe un card de sticlă rotunjit și translucid</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Fusionare cu bara de navigare</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Afișează miniplayer-ul de sticlă și bara de navigare de sticlă ca un singur card de sticlă. Necesită bara de navigare de sticlă</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Utilizați miniplayerul normal în versuri și comentarii</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Afișează miniplayerul standard în locul cardului de sticlă în timp ce versurile, comentariile sau lista de așteptare sunt deschise</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stil miniplayer din sticlă</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Ajustează raza colțurilor, padding-ul copertii, luminozitatea marginii și opacitatea miniplayerului din sticlă, cu o previzualizare</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Padding copertă</string>
@@ -575,7 +616,7 @@ Pentru a menține funcționarea în timpul redării în fundal, setează utiliza
   <string name="morphe_discord_rpc_activity_name_entry_author">Artist</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Titlul melodiei</string>
   <string name="morphe_discord_rpc_button_label_summary">Textul butonului care deschide piesa</string>
-  <string name="morphe_discord_rpc_details_template_summary">Placeholder-uri: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Placeholder-e: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Elimină piesa de pe profilul tău în timp ce redarea este în pauză</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Curăță metadatele</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Elimină elementele inutile precum \"Official Video\", \"Remastered\" și \"- Topic\"</string>
@@ -583,7 +624,6 @@ Pentru a menține funcționarea în timpul redării în fundal, setează utiliza
   <string name="morphe_discord_rpc_show_album_summary">Afișează numele albumului împreună cu coperta</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Afișează un buton care deschide piesa în YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Afișează timpul scurs și timpul rămas al piesei</string>
-  <string name="morphe_discord_rpc_state_template_summary">Placeholdere: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Omite piesele artiștilor raportați de comunitate ca fiind AI</string>
@@ -648,6 +688,8 @@ Baza de date este licențiată sub Licența de Bază de Date Deschisă ODC (ODbL
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Butoane de acțiune cu efect de sticlă</string>
   <string name="morphe_music_glass_action_buttons_summary">Afișează butoanele de acțiune ale playerului, cum ar fi „place” și „distribuie”, cu un stil de sticlă, astfel încât să rămână lizibile peste coperta animată</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Colțuri ascuțite pentru coperta albumului</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Afișează coperta albumului playerului cu colțuri pătrate în loc de colțuri rotunjite</string>
   <string name="morphe_music_fullscreen_animated_player_title">Player pe tot ecranul</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Afișează toate copertile animate ca fundal al playerului și ascunde controalele playerului după 5 secunde sau când se atinge coperta</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Exclude coperta Apple Music din player-ul full-screen</string>
@@ -1029,6 +1071,8 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_miniplayer_summary">Afișează linia curentă în miniplayer, cu piesa mutată în subtitlu</string>
   <string name="morphe_music_lyrics_player_live_title">Afișează versurile în timp real sub titlul piesei</string>
   <string name="morphe_music_lyrics_player_live_summary">Afișează o previzualizare karaoke sincronizată pe un singur rând sub titlul piesei și artist. Urmează doar traducerea activă, doar romanizarea sau modul dual</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Ascunde numele artistului</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Ascunde linia cu artistul de sub titlul piesei în timp ce versurile live sunt afișate</string>
   <string name="morphe_music_lyrics_player_live_fetching">Se preiau versurile</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Piesa începe</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Muzica începe</string>

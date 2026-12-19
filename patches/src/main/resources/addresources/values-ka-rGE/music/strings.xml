@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">აუდიო/ვიდეო გადამრთველის ჩართვა</string>
   <string name="morphe_music_enable_audio_video_switch_summary">სცადეთ აუდიო ტრეკის ვერსიისა და ოფიციალური მუსიკალური ვიდეოს გადართვა</string>
+  <string name="morphe_music_manual_replacement_title">სიმღერის يدმანიური ჩანაცვლება</string>
+  <string name="morphe_music_manual_replacement_summary">ამატებს \"სიმღერის ჩანაცვლებას\" პლეილისტის სიმღერების მენიუში. ჩანაცვლებულ სიმღერას ჩანაცვლებულად ჩანს და უკრავს არჩეული სიმღერა ან ვიდეო. ჩანაცვლებები ინახება მხოლოდ ამ მოწყობილობაზე</string>
+  <string name="morphe_music_clear_replacements_title">სიმღერების ყველა ჩანაცვლების გასუფთავება</string>
+  <string name="morphe_music_clear_replacements_message">წაშალოთ ამ მოწყობილობაზე შენახული სიმღერების ყველა ჩანაცვლება?</string>
+  <string name="morphe_music_replace_song">სიმღერის შეცვლა</string>
+  <string name="morphe_music_replace_song_edit">სიმღერის შეცვლის რედაქტირება</string>
+  <string name="morphe_music_replace_song_original">ორიგინალი სიმღერა</string>
+  <string name="morphe_music_replace_song_copy_id">ID-ის კოპირება</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music ბმული ან ვიდეოს ID</string>
+  <string name="morphe_music_replace_song_invalid_link">შეიყვანეთ YouTube-ის ვალიდური ბმული ან 11-სიმბოლოიანი ვიდეოს ID</string>
+  <string name="morphe_music_replace_song_same_original">ეს ID ემთხვევა ორიგინალ სიმღერას</string>
+  <string name="morphe_music_replace_song_resync">სინქრონიზაცია ხელახლა</string>
+  <string name="morphe_music_replace_song_loading">შეცვლის შემოწმება...</string>
+  <string name="morphe_music_replace_song_unavailable">შეცვლის ჩატვირთვა ვერ მოხერხდა</string>
+  <string name="morphe_music_replace_song_saved">სიმღერა ჩანაცვლებულია</string>
+  <string name="morphe_music_replace_song_restore">ორიგინალის აღდგენა</string>
+  <string name="morphe_music_replace_song_restored">ორიგინალი სიმღერა აღდგენილია</string>
   <string name="morphe_music_auto_song_version_title">სიმღერის ვერსიის მუდმივი დაკვრა</string>
   <string name="morphe_music_auto_song_version_summary">ნაცვლებს ოფიციალურ მუსიკალურ ვიდეოებს რიგში შესაბამისი სიმღერით. საჭიროებს აპლიკაციის პარამეტრის „ნუ ჩართავ მუსიკალურ ვიდეოებს“ ჩართვას. ტრეკები, რომლებსაც ზუსტი შესაბამისობა არ გააჩნიათ, უცვლელად რჩება</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_explore_shelf_title">დამალეთ Explore-ის თარო</string>
   <string name="morphe_music_hide_filter_bar_title">მოიხსნათ ფილტრების პანელი</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">აშორებს განწყობისა და აქტივობების ჩიპების რიგს მთავარი ფიდის ზედა ნაწილში</string>
+  <string name="morphe_music_hide_floating_play_button_title">დამალეთ დაკვრის მცურავი ღილაკი</string>
+  <string name="morphe_music_hide_floating_play_button_summary">მალავს დაკვრის მცურავ ღილაკს მოწონებულ მუსიკასა და სხვა ფლეილისტებში</string>
   <string name="morphe_music_hide_grid_shelves_title">ბადისებრი თვლების დამალვა</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">აშორებს მრავალსვეტიან ბარათების სექციებს მთავარი და დათვალიერების ფიდებიდან</string>
   <string name="morphe_music_hide_new_button_title">\"ახალი\" ღილაკის დამალვა</string>
   <string name="morphe_music_hide_new_button_summary">მალავს ღილაკს \"ახალი\" ბიბლიოთეკის ჩანართში</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">დამალეთ \"ეპიზოდები მოგვიანებით\"</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">მალავს \"ეპიზოდები მოგვიანებით\"-ს ბიბლიოთეკის ჩანართში</string>
+  <string name="morphe_music_hide_library_liked_music_title">დამალეთ \"მოწონებული მუსიკა\"</string>
+  <string name="morphe_music_hide_library_liked_music_summary">მალავს \"მოწონებული მუსიკა\"-ს ბიბლიოთეკის ჩანართში</string>
+  <string name="morphe_music_hide_library_artists_title">მ শিল্পীების დამალვა</string>
+  <string name="morphe_music_hide_library_artists_summary">მალავს შემსრულებლებს ბიბლიოთეკის ჩანართში</string>
   <string name="morphe_music_hide_list_shelves_title">სიების თვლების დამალვა</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">მთავარი გვერდისა და ძიების ფიდიდან აქრობს სიმღერებისა და პლეილისტების ვერტიკალურ სტრიქონებს</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">ტექსტების პანელი</string>
@@ -314,6 +339,16 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_ab_loop_toast_start">ციკლის დასაწყისი დაყენებულია %s-ზე</string>
   <string name="morphe_music_ab_loop_toast_end">ციკლის დასასრული დაყენებულია %s-ზე</string>
   <string name="morphe_music_ab_loop_toast_cleared">ციკლი გასუფთავებულია</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">დაისახელეთ დაწყების დროის შენახვა</string>
+  <string name="morphe_music_save_start_time_summary">ამატებს \"დაწყების დროის განსაზღვრას\" მოთამაშის მენიუში, რათა სიმღერები დაიწყოს შენახული პოზიციიდან</string>
+  <string name="morphe_music_set_start_time_title">დაწყების დროის განსაზღვრა</string>
+  <string name="morphe_music_start_time_dialog_message">შეიყვანეთ დროის ნიშნული ფორმატით m:ss ან h:mm:ss, მაგალითად 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">შენახვა</string>
+  <string name="morphe_music_start_time_clear">გასუფთავება</string>
+  <string name="morphe_music_start_time_saved">დაწყების დრო განისაზღვრა %s-ზე</string>
+  <string name="morphe_music_start_time_cleared">დაწყების დრო წაშლილია</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">ავტომატური მიქსირების გარეშე</string>
   <string name="morphe_music_no_automatic_mix_summary">ნაცვლად მიქსის დაწყებისა, სრულდება მხოლოდ ერთი სიმღერა. მიქსი ჩაირთვება მხოლოდ იმ შემთხვევაში, თუ ავტომატური დაკვრა ჩართულია</string>
@@ -423,6 +458,10 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">ფერის შეცვლა</string>
   <string name="morphe_music_change_miniplayer_color_summary">მინიპლეიერის ფერს ავსებს სრულეკრანიანი პლეიერის ფერამდე</string>
+  <string name="morphe_music_custom_miniplayer_color_title">საკუთარი ფერი</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">იყენებს მორგებულ ფერს ალბომის გარეკანის ფერების ნაცვლად</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">მინი-პლეერის ფერი</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">მინი-პლეერის ფონის ფერი</string>
   <string name="morphe_music_change_navigation_bar_color_title">შეცვალეთ ნავიგაციის პანელის ფერი</string>
   <string name="morphe_music_change_navigation_bar_color_summary">ემთხვევა ნავიგაციის პანელის ფერი სრულეკრანიანი პლეერის ფერს</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_miniplayer_glass_summary">აჩვენებს მცურავ მინი-პლეიერს მომრგვალებული, გამჭვირვალე მინისებრი ბარათის სახით</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">გააერთვანეთ ნავიგაციის პანელთან</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">აჩვენებს მინის მინიპლეერსა და მინის ნავიგაციის პანელს, როგორც ერთ მინის ბარათს. საჭიროებს მინის ნავიგაციის პანელს</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">გამოიყენეთ ჩვეულებრივი მინიპლეიერი ტექსტებისა და კომენტარების დროს</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">აჩვენებს სტანდარტულ მინიპლეიერს შუშის ბარათის ნაცვლად, როდესაც ღიაა ტექსტები, კომენტარები ან მოლოდინის სია</string>
   <string name="morphe_music_miniplayer_glass_style_title">მინისებრი მინი-პლეიერის სტილი</string>
   <string name="morphe_music_miniplayer_glass_style_summary">დაარეგულირეთ კუთხის რადიუსი, გلافის დაცილება, კიდის სიკაშკაშე და მინისებრი მინი-პლეიერის გამჭვირვალობა, წინასწარი ნახვით</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">გلافის დაცილება</string>
@@ -575,7 +616,7 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_discord_rpc_activity_name_entry_author">არტისტი</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">სიმღერის სათაური</string>
   <string name="morphe_discord_rpc_button_label_summary">ღილაკის ტექსტი, რომელიც ხსნის ტრექს</string>
-  <string name="morphe_discord_rpc_details_template_summary">პლეისჰოლდერები: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">პლაცჰოლდერები: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">წაშალეთ ტრეკი თქვენი პროფილებიდან დაკვრის პაუზის დროს</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">მეტამონაცემების გასუფთავება</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">წაშალეთ ზედმეტი ინფორმაცია, როგორიცაა \"Official Video\", \"Remastered\" და \"- Topic\"</string>
@@ -583,7 +624,6 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_discord_rpc_show_album_summary">ალბომის სახელის ჩვენება გრაფიკასთან ერთად</string>
   <string name="morphe_discord_rpc_show_buttons_summary">ღილაკის ჩვენება, რომელიც ხსნის ტრექს YouTube Music-ში</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">ტრეკის გავლილი და დარჩენილი დროის ჩვენება</string>
-  <string name="morphe_discord_rpc_state_template_summary">პლეისჰოლდერები: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">გამოტოვეთ იმ შემსრულებლების ტრეკები, რომლებიც საზოგადოებამ AI-დ აღნიშნა</string>
@@ -648,6 +688,8 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">შუშისებრი მოქმედების ღილაკები</string>
   <string name="morphe_music_glass_action_buttons_summary">აჩვენებს პლეერის მოქმედების ღილაკებს, როგორიცაა მოწონება და გაზიარება, შუშის სტილით, რათა ისინი წაკითხვადი დარჩეს ანიმირებულ გრაფიკაზე</string>
+  <string name="morphe_music_sharp_album_art_corners_title">ალბომის გარეკანის მახვილი კუთხეები</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">აჩვენებს ప్ლეიერის ალბომის გარეკანს კვადრატული კუთხეებით მომრგვალებული კუთხეების ნაცვლად</string>
   <string name="morphe_music_fullscreen_animated_player_title">სრულეკრანიანი ప్ლეიერი</string>
   <string name="morphe_music_fullscreen_animated_player_summary">აჩვენებს ყველა ანიმირებულ გრაფიკას ప్ლეიერის ფონად და მალავს პლეიერის მართვის პანელს 5 წამის შემდეგ ან გრაფიკაზე დაჭერისას</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">გამორიცხეთ Apple Music-ის გრაფიკა სრული ეკრანის პლეერიდან</string>
@@ -1034,6 +1076,8 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_miniplayer_summary">აჩვენებს მიმდინარე ხაზს მინი-პლეიერში, ხოლო ტრეკი გადატანილია ქვესათაურში</string>
   <string name="morphe_music_lyrics_player_live_title">აჩვენოს სინქრონიზებული ტექსტი ტრეკის სათაურის ქვემოთ</string>
   <string name="morphe_music_lyrics_player_live_summary">აჩვენებს სინქრონიზებულ ერთხაზიან კარაოკე პრევიუს სულის სათაურისა და შემსრულებლის ქვემოთ. მიჰყვება მხოლოდ აქტიურ თარგმანს, მხოლოდ რომანიზაციას ან ორმაგ რეჟიმს</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">მომღერლის სახელის დამალვა</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">მალავს მომღერლის სახელს ტრეკის სათაურის ქვემოთ, როდესაც ჩნდება ცოცხალი ლირიკა</string>
   <string name="morphe_music_lyrics_player_live_fetching">ტექსტის ჩატვირთვა</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">სიმღერა იწყება</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">მუსიკა იწყებაonDestroy</string>

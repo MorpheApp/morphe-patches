@@ -142,6 +142,7 @@ private val hideShortsComponentsResourcePatch = patch {
         )
 
         PreferenceScreen.SHORTS_PLAYER_VIDEO_DETAILS.addPreferences(
+            SwitchPreference("morphe_hide_shorts_header", summary = true),
             SwitchPreference("morphe_hide_shorts_join_button", titleKey = "morphe_hide_join_button_title"),
             SwitchPreference("morphe_hide_shorts_subscribe_button", titleKey = "morphe_hide_subscribe_button_title"),
             SwitchPreference("morphe_hide_shorts_ai_button"),
@@ -217,6 +218,26 @@ val hideShortsComponentsPatch = patch(
     execute {
         addLithoFilter(EXTENSION_FILTER)
         setExtensionIsPatchIncluded(EXTENSION_FILTER)
+
+        // region Hide the Shorts header.
+
+        // The header is hidden in the layout, and the app shows it after looking it up.
+        ShortsStaticHeaderFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches[2].index
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                addInstructions(
+                    index + 1,
+                    """
+                        invoke-static/range { v$register .. v$register }, $EXTENSION_FILTER->hideShortsHeader(Landroid/view/View;)Landroid/view/View;
+                        move-result-object v$register
+                    """
+                )
+            }
+        }
+
+        // endregion
 
         // region Hide the empty bar below a Short.
 

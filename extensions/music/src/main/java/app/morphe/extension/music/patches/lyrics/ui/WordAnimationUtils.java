@@ -947,22 +947,22 @@ public final class WordAnimationUtils {
         return layout;
     }
 
+    private static TextPaint createScaledLyricsPaint(TextPaint lyricPaint, float scale, int color) {
+        TextPaint paint = new TextPaint(lyricPaint);
+        paint.setTextSize(lyricPaint.getTextSize() * scale);
+        LyricsViewSupport.applyLyricsBoldPaint(paint);
+        paint.setLetterSpacing(0f);
+        paint.setTextScaleX(1f);
+        paint.setColor(color);
+        return paint;
+    }
+
     public static TextPaint createRomanPaint(TextPaint lyricPaint, int color) {
-        TextPaint romPaint = new TextPaint(lyricPaint);
-        romPaint.setTextSize(lyricPaint.getTextSize() * 0.7f);
-        LyricsViewSupport.applyLyricsBoldPaint(romPaint);
-        romPaint.setLetterSpacing(0f);
-        romPaint.setColor(color);
-        return romPaint;
+        return createScaledLyricsPaint(lyricPaint, 0.7f, color);
     }
 
     public static TextPaint createRubyPaint(TextPaint lyricPaint, int color) {
-        TextPaint rubyPaint = new TextPaint(lyricPaint);
-        rubyPaint.setTextSize(lyricPaint.getTextSize() * 0.5f);
-        LyricsViewSupport.applyLyricsBoldPaint(rubyPaint);
-        rubyPaint.setLetterSpacing(0f);
-        rubyPaint.setColor(color);
-        return rubyPaint;
+        return createScaledLyricsPaint(lyricPaint, 0.5f, color);
     }
 
     public static boolean hasAnyRubySyllables(
@@ -1173,7 +1173,9 @@ public final class WordAnimationUtils {
                 mainText, lyricPaint, Integer.MAX_VALUE / 4, Layout.Alignment.ALIGN_NORMAL, false);
 
         final int nSyl = alignedSyllables.size();
-        final float minClusterGap = Math.max(1.5f, fontSizePx * 0.05f);
+        final float minClusterGap = minRomanClusterGap(fontSizePx);
+        final float rubyClusterGap = minRubyClusterGap(fontSizePx);
+        final boolean wordBoundaryRequired = hasWordBoundaryGroups(alignedSyllables);
         float[] sylSlotWidths = new float[nSyl];
         for (int sylIdx = 0; sylIdx < nSyl; sylIdx++) {
             AlignedSyllable syl = alignedSyllables.get(sylIdx);
@@ -1184,15 +1186,18 @@ public final class WordAnimationUtils {
                 String rt = resolvedRoman.texts[sylIdx];
                 if (rt != null && !rt.trim().isEmpty()) {
                     romWidth = measureRunWidth(rt, romRunPaint);
-                    if (!rt.endsWith(" ") && !syl.syllable.hasTrailingSpace && sylIdx + 1 < nSyl) {
+                    if (!rt.endsWith(" ") && sylIdx + 1 < nSyl) {
                         AlignedSyllable nextSyl = alignedSyllables.get(sylIdx + 1);
                         String curSlice = safeSubstring(mainText, syl.startOffset, syl.endOffset);
                         String nextSlice = safeSubstring(mainText, nextSyl.startOffset, nextSyl.endOffset);
                         String nextRt = resolvedRoman.texts[sylIdx + 1];
+                        boolean sameWord = syl.syllable.wordGroup() >= 0
+                                && syl.syllable.wordGroup() == nextSyl.syllable.wordGroup();
                         if (nextRt != null && !nextRt.trim().isEmpty()
-                                && !canJoinUnspacedJapaneseSyllables(
+                                && !canMergeRomanSyllable(
                                 curSlice, nextSlice, syl.endOffset, nextSyl.startOffset,
-                                syl.syllable.hasTrailingSpace, rt)) {
+                                syl.syllable.hasTrailingSpace, rt, nextRt, 1,
+                                sameWord, wordBoundaryRequired)) {
                             romWidth += minClusterGap;
                         }
                     }
@@ -1206,7 +1211,7 @@ public final class WordAnimationUtils {
                     if (sylIdx + 1 < nSyl) {
                         String nextRb = alignedSyllables.get(sylIdx + 1).syllable.ruby;
                         if (nextRb != null && !nextRb.trim().isEmpty()) {
-                            rubyWidth += minClusterGap;
+                            rubyWidth += rubyClusterGap;
                         }
                     }
                 }
@@ -1589,13 +1594,7 @@ public final class WordAnimationUtils {
         if (resolved == null) return Collections.emptyList();
 
         int n = alignedSyllables.size();
-        boolean wordBoundaryRequired = false;
-        for (AlignedSyllable syllable : alignedSyllables) {
-            if (syllable.syllable.wordGroup() >= 0) {
-                wordBoundaryRequired = true;
-                break;
-            }
-        }
+        boolean wordBoundaryRequired = hasWordBoundaryGroups(alignedSyllables);
         TextPaint configuredRomPaint = createConfiguredRunPaint(romPaint, expressiveAccent, false);
         List<RomanizedWordCluster> result = new ArrayList<>(n);
         long[][] wordWindows = wordWindowsForSyllables(alignedSyllables);
@@ -1640,6 +1639,51 @@ public final class WordAnimationUtils {
             }
         }
         return result;
+    }
+
+    private static final float MIN_ROMAN_CLUSTER_GAP_PX = 2.5f;
+    private static final float ROMAN_CLUSTER_GAP_FONT_RATIO = 0.14f;
+    private static final float MIN_RUBY_CLUSTER_GAP_PX = 1.5f;
+    private static final float RUBY_CLUSTER_GAP_FONT_RATIO = 0.05f;
+
+    /**
+     * Minimum horizontal gap preserved between adjacent romaji clusters so neighboring words
+     * never touch or collapse visually when a preceding cluster lacks a trailing space.
+     */
+    static float minRomanClusterGap(float fontSizePx) {
+        return Math.max(MIN_ROMAN_CLUSTER_GAP_PX, fontSizePx * ROMAN_CLUSTER_GAP_FONT_RATIO);
+    }
+
+    /**
+     * Minimum horizontal gap preserved between adjacent ruby clusters (proportional to the 0.5x
+     * ruby font size).
+     */
+    static float minRubyClusterGap(float fontSizePx) {
+        return Math.max(MIN_RUBY_CLUSTER_GAP_PX, fontSizePx * RUBY_CLUSTER_GAP_FONT_RATIO);
+    }
+
+    private static boolean hasNextClusterOnLine(
+            int nextIdx,
+            int nSyl,
+            Map<Integer, RomanizedWordCluster> clusterMap,
+            List<AlignedSyllable> alignedSyllables,
+            String mainText,
+            Layout textLayoutResult,
+            int lineIdx,
+            int maxCharIdx) {
+        return nextIdx < nSyl
+                && clusterMap.containsKey(nextIdx)
+                && (mainText.isEmpty() || textLayoutResult.getLineForOffset(
+                        Math.max(0, Math.min(maxCharIdx, alignedSyllables.get(nextIdx).startOffset))) == lineIdx);
+    }
+
+    private static boolean hasWordBoundaryGroups(List<AlignedSyllable> alignedSyllables) {
+        for (int i = 0; i < alignedSyllables.size(); i++) {
+            if (alignedSyllables.get(i).syllable.wordGroup() >= 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static String safeSubstring(String text, int start, int end) {
@@ -1779,7 +1823,8 @@ public final class WordAnimationUtils {
         int currentLine = -1;
         int coveredUntilSyl = -1;
         int maxCharIdx = Math.max(0, mainText.length() - 1);
-        final float minClusterGap = Math.max(1.5f, fontSizePx * 0.05f);
+        final float minClusterGap = minRomanClusterGap(fontSizePx);
+        final float rubyClusterGap = minRubyClusterGap(fontSizePx);
 
         for (int sylIdx = 0; sylIdx < nSyl; sylIdx++) {
             AlignedSyllable syl = alignedSyllables.get(sylIdx);
@@ -1864,7 +1909,8 @@ public final class WordAnimationUtils {
             float mainWidth = Math.max(1f, endX - startX);
             float romWidth = (cluster != null) ? cluster.romanWidth : 0f;
             if (cluster != null && !cluster.romanText.endsWith(" ")
-                    && lastCoveredSyl + 1 < nSyl && clusterMap.containsKey(lastCoveredSyl + 1)) {
+                    && hasNextClusterOnLine(lastCoveredSyl + 1, nSyl, clusterMap,
+                            alignedSyllables, mainText, textLayoutResult, li, maxCharIdx)) {
                 romWidth += minClusterGap;
             }
             float rubyWidth = 0f;
@@ -1873,14 +1919,15 @@ public final class WordAnimationUtils {
                 RomanizedWordCluster rc = rubyMap.get(rIdx);
                 if (rc != null) {
                     if (rubyCountInSpan > 0) {
-                        rubyWidth += minClusterGap;
+                        rubyWidth += rubyClusterGap;
                     }
                     rubyWidth += rc.romanWidth;
                     rubyCountInSpan++;
                 }
             }
-            if (rubyCountInSpan > 0 && lastCoveredSyl + 1 < nSyl && rubyMap.containsKey(lastCoveredSyl + 1)) {
-                rubyWidth += minClusterGap;
+            if (rubyCountInSpan > 0 && hasNextClusterOnLine(lastCoveredSyl + 1, nSyl, rubyMap,
+                    alignedSyllables, mainText, textLayoutResult, li, maxCharIdx)) {
+                rubyWidth += rubyClusterGap;
             }
             float slotSubWidth = Math.max(romWidth, rubyWidth);
 
@@ -2357,9 +2404,10 @@ public final class WordAnimationUtils {
             float[] mainStart = new float[n];
             float[] mainEnd = new float[n];
             float[] romWidth = new float[n];
+            final float minClusterGap = minRomanClusterGap(fontSizePx);
             int maxWordIdx = isRtl
                     ? populateRtlRomanLine(cs, charXMap, lineLeft, lineRight, totalWidth, isRightAligned, drawX, mainStart, mainEnd, romWidth)
-                    : populateLtrRomanLine(cs, charXMap, romanStartShift, lineLeft, lineStart, totalWidth, drawX, mainStart, mainEnd, romWidth);
+                    : populateLtrRomanLine(cs, charXMap, romanStartShift, lineLeft, lineStart, totalWidth, minClusterGap, drawX, mainStart, mainEnd, romWidth);
 
             float firstRomX = drawX[0];
             float[] localStart = new float[n];
@@ -2453,13 +2501,14 @@ public final class WordAnimationUtils {
         return maxWordIdx;
     }
 
-    private static int populateLtrRomanLine(
+    static int populateLtrRomanLine(
             List<RomanizedWordCluster> cs,
             float[] charXMap,
             float[] romanStartShift,
             float lineLeft,
             float lineStart,
             float totalWidth,
+            float minClusterGap,
             float[] drawX,
             float[] mainStart,
             float[] mainEnd,
@@ -2486,21 +2535,17 @@ public final class WordAnimationUtils {
         for (int i = 0; i < n; i++) {
             RomanizedWordCluster c = cs.get(i);
             float dx = baseDrawX[i];
-            float mainSpanW = mainEnd[i] - mainStart[i];
-            int trimLen = c.romanText.length();
-            while (trimLen > 0 && c.romanText.charAt(trimLen - 1) == ' ') {
-                trimLen--;
+            if (i > 0) {
+                float prevGap = clusterTrailingGap(cs.get(i - 1), minClusterGap);
+                dx = Math.max(dx, drawX[i - 1] + romWidth[i - 1] + prevGap);
             }
-            float visRomW = (trimLen < c.romanText.length() && trimLen > 0
-                    && c.subLayout.getText().length() >= trimLen)
-                    ? Math.max(1f, c.subLayout.getPrimaryHorizontal(trimLen))
-                    : c.romanWidth;
-            if (mainSpanW > visRomW + 1f
-                    && (c.endIndex - c.startIndex <= 4
-                    || (c.endIndex - c.startIndex <= 10 && c.romanText.trim().indexOf(' ') < 0))) {
+            float mainSpanW = mainEnd[i] - mainStart[i];
+            float visRomW = visibleRomanWidth(c);
+            if (shouldCenterRomanCluster(c, mainSpanW, visRomW)) {
                 float centerOffset = (mainSpanW - visRomW) * 0.5f;
                 if (i + 1 < n) {
-                    float maxOffset = Math.max(0f, baseDrawX[i + 1] - dx - c.romanWidth);
+                    float gapNeeded = clusterTrailingGap(c, minClusterGap);
+                    float maxOffset = Math.max(0f, baseDrawX[i + 1] - dx - c.romanWidth - gapNeeded);
                     centerOffset = Math.min(centerOffset, maxOffset);
                 }
                 dx += Math.max(0f, centerOffset);
@@ -2508,6 +2553,28 @@ public final class WordAnimationUtils {
             drawX[i] = dx;
         }
         return maxWordIdx;
+    }
+
+    private static float clusterTrailingGap(RomanizedWordCluster cluster, float minClusterGap) {
+        return cluster.romanText.endsWith(" ") ? 0f : minClusterGap;
+    }
+
+    private static float visibleRomanWidth(RomanizedWordCluster cluster) {
+        int trimLen = cluster.romanText.length();
+        while (trimLen > 0 && cluster.romanText.charAt(trimLen - 1) == ' ') {
+            trimLen--;
+        }
+        return (trimLen < cluster.romanText.length() && trimLen > 0
+                && cluster.subLayout != null && cluster.subLayout.getText().length() >= trimLen)
+                ? Math.max(1f, cluster.subLayout.getPrimaryHorizontal(trimLen))
+                : cluster.romanWidth;
+    }
+
+    private static boolean shouldCenterRomanCluster(
+            RomanizedWordCluster cluster, float mainSpanW, float visRomW) {
+        int charLen = cluster.endIndex - cluster.startIndex;
+        return mainSpanW > visRomW + 1f
+                && (charLen <= 4 || (charLen <= 10 && cluster.romanText.trim().indexOf(' ') < 0));
     }
 
     private static float clampCharX(float[] charXMap, int charIndex) {

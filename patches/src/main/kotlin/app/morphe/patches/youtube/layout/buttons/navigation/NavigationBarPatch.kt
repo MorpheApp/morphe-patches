@@ -48,6 +48,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.hide.general.MoreCommentsIconFingerprint
 import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
+import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.contexthook.Endpoint
 import app.morphe.patches.youtube.misc.contexthook.addOSNameHook
@@ -58,6 +59,7 @@ import app.morphe.patches.youtube.misc.navigation.PivotBarDispatchTouchEventFing
 import app.morphe.patches.youtube.misc.navigation.SetEnumMapFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseResponseTabsHook
+import app.morphe.patches.youtube.misc.navigation.addSearchViewHook
 import app.morphe.patches.youtube.misc.navigation.hookNavigationButtonCreated
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
@@ -243,6 +245,7 @@ val navigationBarPatch = patch(
         navigationBarResourcePatch,
         translucentNavigationBarFeatureFlagsPatch,
         commandRouterHookPatch,
+        authHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -830,6 +833,18 @@ val navigationBarPatch = patch(
         }
 
         //
+        // Clear search when opened
+        //
+
+        // Applies to the search page opened from any button, not only the navigation bar,
+        // so it is not in the navigation bar screen.
+        PreferenceScreen.NAVIGATION.addPreferences(
+            SwitchPreference("morphe_clear_search_on_open", summary = true)
+        )
+
+        addSearchViewHook("$EXTENSION_CLASS->clearSearchOnOpen(Ljava/lang/Object;Landroid/view/View;)V")
+
+        //
         // Navigation search and settings button
         //
         ActionBarSearchResultsFingerprint.let {
@@ -881,7 +896,7 @@ val navigationBarPatch = patch(
         PivotBarDispatchTouchEventFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p1 }, $EXTENSION_CLASS->navigationBarTouched(Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
+                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->navigationBarTouched(Landroid/view/View;Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
                 move-result-object p1
             """
         )
@@ -993,6 +1008,7 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_hide_toolbar_microphone_button"),
             SwitchPreference("morphe_hide_toolbar_notification_button", titleKey = "morphe_hide_notifications_button_title"),
             SwitchPreference("morphe_hide_toolbar_search_button", titleKey = "morphe_hide_search_button_title"),
+            SwitchPreference("morphe_hide_toolbar_settings_button", summary = true),
             SwitchPreference("morphe_show_toolbar_settings_button", titleKey = "morphe_show_settings_button_title"),
             SwitchPreference(
                 "morphe_show_toolbar_settings_button_type",

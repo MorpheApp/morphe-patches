@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Տեսանյութի որակը</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast սարքին ուղարկվում է ամենաբարձր որակը: Երբ ցանցը դանդաղ է, նվագարկվում են ավելի ցածր որակներ</string>
   <string name="morphe_cast_ad_free_stop">Դադարեցնել հեռարձակումը</string>
+  <string name="morphe_disable_tv_autoconnect_title">Անջատել հեռուստացույցի ավտոմատ միացումը</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Հավելվածն ինքնուրույն չի միացնում նույն հաշվով տեսանյութ նվագող հեռուստացույցին և չի բացում հեռուստացույցի հեռկառավարման վահանակը</string>
   <string name="morphe_restore_old_cast_behavior_title">Վերականգնել Cast-ի հին վարքագիծը</string>
   <string name="morphe_restore_old_cast_behavior_summary">Cast սեսիան մնում է միացած այլ տեսանյութ ընտրելիս կամ նվագարկիչը փակելիս, ուստի տեսանյութերը շարունակում են նվագարկվել հեռուստացույցում</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Ալիքի անունը</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Տեսանյութի վերնագիրը</string>
   <string name="morphe_discord_rpc_button_label_summary">Տեսանյութը բացող կոճակի տեքստը</string>
-  <string name="morphe_discord_rpc_details_template_summary">Տեղադրնշաններ՝ {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Տեղադրնշաններ՝ {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Հեռացնել տեսանյութը ձեր պրոֆիլից, երբ նվագարկումը դադարեցված է</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Ցուցադրել կոճակ, որը բացում է տեսանյութը YouTube-ում</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Ցուցադրել տեսանյութի անցած և մնացած ժամանակը</string>
-  <string name="morphe_discord_rpc_state_template_summary">Տեղադրնշաններ՝ {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Անջատել գլուխների բաց թողման կրկնակի հպումը</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Անջատում է երկու մատով կրկնակի հպման ժեստը, որը բաց է թողնում գլուխները, ինչը կարող է պատահաբար ակտիվանալ մեկ մատով</string>
@@ -685,6 +686,8 @@ Second \"item\" text"</string>
   <string name="morphe_quick_actions_top_margin_title">Արագ գործողությունների վերին լուսանցք</string>
   <string name="morphe_quick_actions_top_margin_summary">Սահմանեք արագ գործողությունների գոտու վերին լուսանցքը (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Մաքրել որոնումը բացելիս</string>
+  <string name="morphe_clear_search_on_open_summary">Մաքրում է նախորդ որոնման հարցումը, երբ որոնման էջը բացվում է</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Անջատել նավիգացիայի վահանակի ավտոմատ թաքցումը</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Պահպանում է նավիգացիոն վահանակի տեսանելիությունը ոլորման ժամանակ</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Անջատել գործիքագոտու նավիգացիոն ներդիրները</string>
@@ -711,6 +714,13 @@ Second \"item\" text"</string>
   <string name="morphe_hide_toolbar_chat_button_title">Թաքցնել չաթի կոճակը</string>
   <string name="morphe_hide_toolbar_companion_button_title">Թաքցնել ուղեկցի կոճակը</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Թաքցնել խոսափողի կոճակը</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Թաքցնել Կարգավորումների կոճակը հաշվի էջում</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Թաքցնում է YouTube-ի Կարգավորումների կոճակը հաշվի էջի գործիքների վահանակում</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Սա թաքցնում է հաշվի էջի Կարգավորումների կոճակը, որն օգտագործվում է Կարգավորումների բաժնին մուտք գործելու համար
+
+Կարգավորումներին մուտք գործելու համար ակտիվացրեք Կարգավորումների կոճակը հետևյալ ճանապարհով.
+• Գնավարում → Գնավարման վահանակ → Ցուցադրել Կարգավորումների կոճակը
+• Գնավարում → Գործիքների վահանակ → Ցուցադրել Կարգավորումների կոճակը"</string>
   <string name="morphe_narrow_navigation_buttons_title">Միացնել նավիգացիայի նեղ կոճակները</string>
   <string name="morphe_narrow_navigation_buttons_summary">Նվազեցնում է կոճակների միջև հորիզոնական հեռավորությունը: Հասանելի չէ ապակե նավիգացիոն վահանակի դեպքում, որն ունի կոճակների իր սեփական հեռավորությունը</string>
   <string name="morphe_navigation_bar_animations_title">Միացնել նավիգացիայի վահանակի անիմացիաները</string>
@@ -792,20 +802,11 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">Ցուցադրել, երբ ձայնը անջատված է</string>
   <string name="morphe_caption_known_audio_languages_title">Հայտնի լեզուներ</string>
   <string name="morphe_caption_known_audio_languages_summary">Թաքցնել ավտոմատ ենթագրերը այն լեզուների համար, որոնք դուք հասկանում եք</string>
-  <string name="morphe_auto_captions_style_summary">Ռեժիմի ընտրությունը կիրառվում է տեսանյութերի և Shorts-երի համար: Յուրաքանչյուրը հետագայում առանձին է հիշում CC փոփոխությունները</string>
-  <string name="morphe_caption_shorts_mode_migrated">Shorts-երը այժմ օգտագործում են այս ռեժիմը, մինչև դուք կկատարեք CC ընտրություն</string>
-  <string name="morphe_shorts_auto_captions_style_title">Shorts-ի ավտոմատ ենթագրերի տեսանելիությունը</string>
+  <string name="morphe_caption_regular_videos">Սովորական տեսանյութեր</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Նույնը, ինչ սովորական տեսանյութերի դեպքում</string>
+  <string name="morphe_caption_link_shorts">Օգտագործել նույն կարգավորումը Shorts-երի համար</string>
   <string name="morphe_caption_known_languages_empty">Հայտնի լեզուներ ընտրված չեն</string>
-  <string name="morphe_caption_reset_cc_title">Վերակայացնել ենթագրերի ձեռքով ընտրությունը</string>
-  <string name="morphe_caption_reset_cc_summary">Ջնջել պահպանված միացման կամ անջատման ընտրությունը և վերադառնալ տեսանելիության ընթացիկ ռեժիմին</string>
-  <string name="morphe_caption_reset_watch_cc">Ջնջել ընտրությունը տեսանյութերի համար</string>
-  <string name="morphe_caption_reset_shorts_cc">Ջնջել ընտրությունը Shorts-երի համար</string>
-  <string name="morphe_caption_visibility_reset_hint">Ռեժիմի փոփոխությունը մաքրում է տեսանյութերի և Shorts-երի համար հիշված ձեռքով կատարված CC ընտրությունները</string>
   <string name="morphe_caption_known_picker_hint">Թաքցնել ավտոմատ ենթագրերը, երբ ձայնը այն լեզվով է, որը դուք ընտրում եք այստեղ</string>
-  <string name="morphe_caption_reset_cc_empty">Ենթագրերի ձեռքով ընտրություններ պահպանված չեն</string>
-  <string name="morphe_caption_reset_watch_done">Տեսանյութերն օգտագործում են ենթագրերի տեսանելիության ընթացիկ ռեժիմը</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts-ը օգտագործում է ենթագրերի տեսանելիության ընթացիկ ռեժիմը</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Լրացուցիչ ավտոթարգմանչ լեզուներ</string>
   <string name="morphe_auto_translate_additional_languages_summary">Ավելացնում է մակնշված թարգմանության թիրախներ մենյուին: Հասանելիությունը կախված է ընտրված աղբյուրից</string>
@@ -829,7 +830,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_presentation_title">Արտաքին տեսքը և վարքագիծը</string>
   <string name="morphe_caption_visibility_group_title">Տեսանելիություն</string>
   <string name="morphe_caption_languages_group_title">Լեզուներ</string>
-  <string name="morphe_caption_visibility_explanation">Կիրառվում է տեսանյութերի և Shorts-ի համար: CC-ի ձեռքով ընտրված տարբերակները հիշվում են առանձին և առաջնահերթություն ունեն, մինչև դուք փոխեք այս ռեժիմը</string>
   <string name="morphe_community_captions_title">Միացնել համայնքային ենթագրերը</string>
   <string name="morphe_community_captions_summary">Ուղարկեք YouTube տեսանյութի ընթացիկ ID-ն NekoCap-ին՝ հանրային ենթագրեր գտնելու համար: Ենթագրերի բովանդակությունը վերցվում է միայն այն ժամանակ, երբ դուք ընտրում եք թրեքը</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_raw_format">Այս NekoCap թրեքն օգտագործում է ենթագրերի ֆայլի չաջակցվող ձևաչափ: Ընթացիկ ենթագրերը կպահպանվեն</string>
   <string name="morphe_community_captions_error">Չհաջողվեց բեռնել համայնքային ենթագրերը: Ընթացիկ ենթագրերը կպահպանվեն</string>
   <string name="morphe_community_captions_ready">Այս տեսանյութի համար սահմանվել են համայնքային սուբտիտրներ</string>
-  <string name="morphe_captions_about_visibility_title">Ավտոմատ տեսանելիություն</string>
-  <string name="morphe_captions_about_visibility_summary">"Ընտրեք՝ արդյոք սուբտիտրները հետևեն YouTube-ին, միշտ լինեն տեսանելի, լինեն անջատված, թե հայտնվեն միայն այն ժամանակ, երբ ձայնը լռեցված է կամ միացված:
+  <string name="morphe_captions_about_automatic_visibility_title">Ավտոմատ տեսանելիություն</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Լռելյայն կարգավորումը հետևում է YouTube-ին: Shorts-երի համար այլ ռեժիմ ընտրելու համար բացեք «Ավտոմատ ենթագրերը» և անջատեք «Օգտագործել նույն կարգավորումը Shorts-երի համար» տարբերակը: Յուրաքանչյուր ներդիրում ընտրեք ռեժիմը, ապա սեղմեք «Պահպանել»:
 
-Ձեր CC-ի ձեռքով ընտրությունները ունեն առաջնահերթություն և հիշվում են առանձին՝ Watch-ի և Shorts-ի համար: Օգտագործեք «Reset manual caption choices»՝ պահպանված ընտրությունները մաքրելու համար՝ առանց ավտոմատ ռեժիմը փոխելու: Այլ ռեժիմի ընտրությունը մաքրում է երկու պահպանված ընտրությունները:"</string>
+CC կոճիռը փոխում է տեսանելիությունը ընթացիկ տեսանյութի համար: Հաջորդ տեսանյութն օգտագործում է իր ավտոմատ կարգավորումը:"</string>
   <string name="morphe_captions_about_languages_title">Լեզվական նախընտրություններ</string>
   <string name="morphe_captions_about_languages_summary">"Դասավորեք նախընտրելի լեզուները առաջնահերթության կարգով: Օգտագործվում է առաջին հասանելի ընտրությունը: Հավելվածի լեզուն հետևում է ձեր հավելվածի ընթացիկ լեզվին. տեսանյութի բնօրինակ լեզուն հետևում է տեսանյութին, այլ ոչ թե ֆիքսված լեզվին:
 
@@ -1400,7 +1400,10 @@ Second \"item\" text"</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Թաքցնել \"Միայն անդամների համար\" տեսանյութերը</string>
   <string name="morphe_hide_members_only_videos_summary">Թաքցնում է ալիքի անդամակցության \"Միայն անդամների համար\" նշանով տեսանյութերը ленտաներում, ալիքի էջերում և կապված տեսանյութերի բաժնում, ինչպես նաև ալիքի զտիչների տողի \"Միայն անդամների համար\" կոճակը</string>
+  <string name="morphe_hide_course_cards_title">Թաքցնել դասընթացների քարտերը</string>
   <string name="morphe_hide_mix_playlists_title">Թաքցնել Mix պլեյլիստները</string>
+  <string name="morphe_hide_playlist_cards_title">Թաքցնել պլեյլիստների քարտերը</string>
+  <string name="morphe_hide_podcast_cards_title">Թաքցնել փոդքաստների քարտերը</string>
   <string name="morphe_hide_movies_section_title">Թաքցնել ֆիլմերի բաժինը</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Թաքցնել Ծանուցումների մենյուի վերնագիրը</string>
@@ -1768,6 +1771,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Թաքցնել ժեստերի հուշումները</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Թաքցնել «Կանաչ էկրան» կոճակը</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Թաքցնել հեշթեգի կոճակը</string>
+  <string name="morphe_hide_shorts_header_title">Թաքցնել վերնագիրը</string>
+  <string name="morphe_hide_shorts_header_summary">Թաքցնում է հետդարձի կոճակը, վերնագիրը, որոնման և մենյուի կոճակները Shorts-ի նվագարկիչի վերևում: Այդ դեպքում որոնումն ու մենյուն հասանելի չեն Shorts-ում, և միայն համակարգային հետդարձ ժեստը կամ կոճակը է հետ գնում</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Թաքցնել «Գլխավոր» լիգայում և հարակից տեսանյութերում</string>
   <string name="morphe_hide_shorts_info_panel_title">Թաքցնել տեղեկատվական վահանակը</string>
@@ -2089,6 +2094,7 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_sports">Սպորտ</string>
   <string name="morphe_change_start_page_entry_trending">Թրենդներ</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Վիրտուալ իրականություն</string>
+  <string name="morphe_change_start_page_entry_you">Դուք</string>
   <string name="morphe_change_start_page_entry_your_clips">Ձեր հատվածները</string>
   <string name="morphe_change_start_page_entry_your_videos">Ձեր տեսանյութերը</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2235,6 +2241,11 @@ Second \"item\" text"</string>
   <string name="morphe_external_browser_summary">Բացում է հղումները արտաքին բրաուզերում՝ հավելվածի ներսի բրաուզերի փոխարեն</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Կիսված տեքստում YouTube հղում չկա</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Հարկադիր RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Դասավորության բաղադրիչները գծվում են RenderNext-ով՝ հավելվածի ավելի նոր ռենդերերով: Morphe-ի կողմից թաքցված բաղադրիչները դեռևս գծվում են Litho-ով</string>
+  <string name="morphe_force_rendernext_summary_off">Դասավորության բաղադրիչները գծվում են հավելվածի կողմից ընտրված ռենդերերով</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext-ը դեռևս փորձ experimental է հավելվածում, և որոշ բաղադրիչներ կարող են գծվել սխալ կամ ընդհանրապես չգծվել</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Վերականգնել նվագարկիչի կոճակների հին ոճը</string>
   <string name="morphe_restore_old_player_buttons_summary">Վերադարձնում է տեսանյութի նվագարկիչի հաստ կառավարման կոճակները հին, ավելի բարակ տեսողական ոճին</string>

@@ -43,8 +43,10 @@ public final class ToolbarButton {
         MenuItem item = menu.findItem(itemId);
         if (item == null) {
             item = menu.add(Menu.NONE, itemId, TOOLBAR_MENU_ITEM_ORDER, label);
-            item.setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
         }
+        // Always keep the action view in the toolbar instead of letting it fall into
+        // the overflow menu on pages that clear and rebuild the menu from server buttons.
+        item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
 
         if (item.getActionView() == null) {
             Activity activity = Utils.getActivity();

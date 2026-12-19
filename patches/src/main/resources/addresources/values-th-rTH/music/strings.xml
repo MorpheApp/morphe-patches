@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">เปิดใช้งานการสลับเสียง/วิดีโอ</string>
   <string name="morphe_music_enable_audio_video_switch_summary">ลองสลับเวอร์ชันแทร็กเสียงและมิวสิกวิดีโออย่างเป็นทางการ</string>
+  <string name="morphe_music_manual_replacement_title">การแทนที่เพลงด้วยตนเอง</string>
+  <string name="morphe_music_manual_replacement_summary">เพิ่ม \"แทนที่เพลง\" ลงในเมนูของเพลงในเพลย์ลิสต์ เพลงที่ถูกแทนที่ จะแสดงและเล่นเป็นเพลงหรือวิดีโอที่เลือก การแทนที่จะถูกบันทึกไว้ในอุปกรณ์นี้เท่านั้น</string>
+  <string name="morphe_music_clear_replacements_title">ล้างการแทนที่เพลงทั้งหมด</string>
+  <string name="morphe_music_clear_replacements_message">ลบการแทนที่เพลงที่บันทึกไว้ทั้งหมดในอุปกรณ์นี้หรือไม่?</string>
+  <string name="morphe_music_replace_song">เปลี่ยนเพลง</string>
+  <string name="morphe_music_replace_song_edit">แก้ไขการเปลี่ยนเพลง</string>
+  <string name="morphe_music_replace_song_original">เพลงต้นฉบับ</string>
+  <string name="morphe_music_replace_song_copy_id">คัดลอก ID</string>
+  <string name="morphe_music_replace_song_link">ลิงก์ YouTube / YouTube Music หรือ ID วิดีโอ</string>
+  <string name="morphe_music_replace_song_invalid_link">กรุณาใส่ลิงก์ YouTube ที่ถูกต้อง หรือ ID วิดีโอ 11 หลัก</string>
+  <string name="morphe_music_replace_song_same_original">ID นี้ตรงกับเพลงต้นฉบับ</string>
+  <string name="morphe_music_replace_song_resync">ซิงค์อีกครั้ง</string>
+  <string name="morphe_music_replace_song_loading">กำลังตรวจสอบการเปลี่ยนเพลง…</string>
+  <string name="morphe_music_replace_song_unavailable">ไม่สามารถโหลดเพลงที่จะใช้แทนที่ได้</string>
+  <string name="morphe_music_replace_song_saved">แทนที่เพลงแล้ว</string>
+  <string name="morphe_music_replace_song_restore">คืนค่าต้นฉบับ</string>
+  <string name="morphe_music_replace_song_restored">คืนค่าเพลงต้นฉบับแล้ว</string>
   <string name="morphe_music_auto_song_version_title">เล่นเวอร์ชันเพลงเสมอ</string>
   <string name="morphe_music_auto_song_version_summary">แทนที่มิวสิกวิดีโออย่างเป็นทางการในคิวด้วยเพลงที่ตรงกัน จำเป็นต้องเปิดการตั้งค่าแอป \'ไม่เล่นมิวสิกวิดีโอ\' เพลงที่ไม่มีคู่ที่ตรงกันเป๊ะจะไม่มีการเปลี่ยนแปลง</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_explore_shelf_title">ซ่อนชั้นวาง \'สำรวจ\'</string>
   <string name="morphe_music_hide_filter_bar_title">ซ่อนแถบตัวกรอง</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">นำแถวของชิปอารมณ์และกิจกรรมที่ด้านบนของฟีดหน้าแรกออก</string>
+  <string name="morphe_music_hide_floating_play_button_title">ซ่อนปุ่มเล่นแบบลอย</string>
+  <string name="morphe_music_hide_floating_play_button_summary">ซ่อนปุ่มเล่นแบบลอยในเพลงที่ชอบและเพลย์ลิสต์อื่นๆ</string>
   <string name="morphe_music_hide_grid_shelves_title">ซ่อนชั้นวางกริด</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">นำส่วนการ์ดแบบหลายคอลัมน์ออกจากฟีดหน้าแรกและฟีดเรียกดู</string>
   <string name="morphe_music_hide_new_button_title">ซ่อนปุ่มใหม่</string>
   <string name="morphe_music_hide_new_button_summary">ซ่อนปุ่ม New ในแท็บ Library</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">ซ่อน \'ตอนสำหรับฟังภายหลัง\'</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">ซ่อน \'ตอนสำหรับฟังภายหลัง\' ในแท็บคลัง</string>
+  <string name="morphe_music_hide_library_liked_music_title">ซ่อน \'เพลงที่ชอบ\'</string>
+  <string name="morphe_music_hide_library_liked_music_summary">ซ่อน \'เพลงที่ชอบ\' ในแท็บคลัง</string>
+  <string name="morphe_music_hide_library_artists_title">ซ่อนศิลปิน</string>
+  <string name="morphe_music_hide_library_artists_summary">ซ่อนศิลปินในแท็บคลังเพลง</string>
   <string name="morphe_music_hide_list_shelves_title">ซ่อนชั้นวางรายการ</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">นำแถวเพลงและเพลย์ลิสต์แนวตั้งออกจากฟีดหน้าแรกและฟีดเรียกดู</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">แผงเนื้อเพลง</string>
@@ -314,6 +339,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">กำหนดจุดเริ่มต้นลูปเป็น %s</string>
   <string name="morphe_music_ab_loop_toast_end">กำหนดจุดสิ้นสุดลูปเป็น %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">ล้างการวนซ้ำแล้ว</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">บันทึกเวลาเริ่มต้น</string>
+  <string name="morphe_music_save_start_time_summary">เพิ่ม \"ตั้งเวลาเริ่มต้น\" ในเมนูเครื่องเล่น เพื่อให้เพลงเริ่มเล่นจากตำแหน่งที่บันทึกไว้</string>
+  <string name="morphe_music_set_start_time_title">ตั้งเวลาเริ่มต้น</string>
+  <string name="morphe_music_start_time_dialog_message">ป้อนรหัสเวลาในรูปแบบ m:ss หรือ h:mm:ss เช่น 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">บันทึก</string>
+  <string name="morphe_music_start_time_clear">โปร่งใส</string>
+  <string name="morphe_music_start_time_saved">ตั้งเวลาเริ่มต้นเป็น %s</string>
+  <string name="morphe_music_start_time_cleared">ล้างเวลาเริ่มต้นแล้ว</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">ไม่มีการมิกซ์อัตโนมัติ</string>
   <string name="morphe_music_no_automatic_mix_summary">เล่นเพลงเดียวโดยไม่เริ่มการมิกซ์ โดยการมิกซ์จะเล่นต่อเมื่อเปิดใช้งานการเล่นอัตโนมัติเท่านั้น</string>
@@ -423,6 +458,10 @@ Second \"item\" text"</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">เปลี่ยนสี</string>
   <string name="morphe_music_change_miniplayer_color_summary">สีมินิเพลเยอร์ตรงกับเครื่องเล่นแบบเต็มหน้าจอ</string>
+  <string name="morphe_music_custom_miniplayer_color_title">สีแบบกำหนดเอง</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">ใช้สีที่กำหนดเองแทนสีของภาพปกอัลบั้ม</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">สีของมินิเพลเยอร์</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">สีพื้นหลังของมินิเพลเยอร์</string>
   <string name="morphe_music_change_navigation_bar_color_title">เปลี่ยนสีแถบนำทาง</string>
   <string name="morphe_music_change_navigation_bar_color_summary">จับคู่สีของแถบนำทางกับเครื่องเล่นเต็มหน้าจอ</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_summary">แสดงมินิเพลเยอร์แบบลอยตัวเป็นแผ่นกระจกทรงมนโปร่งแสง</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">ผสานกับแถบนำทาง</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">แสดงมินิเพลเยอร์แบบกระจกและแถบนำทางแบบกระจกเป็นหนึ่งการ์ดกระจก ต้องใช้แถบนำทางแบบกระจก</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">ใช้มินิเพลเยอร์แบบปกติในเนื้อเพลงและคอมเมนต์</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">แสดงมินิเพลเยอร์มาตรฐานแทนการ์ดแบบกระจกในขณะที่เปิดเนื้อเพลง คอมเมนต์ หรือรายการคิว</string>
   <string name="morphe_music_miniplayer_glass_style_title">สไตล์มินิเพลเยอร์แบบกระจก</string>
   <string name="morphe_music_miniplayer_glass_style_summary">ปรับรัศมีมุม ระยะห่างของรูปหน้าปก ความสว่างของขอบ และความโปร่งใสของมินิเพลเยอร์แบบกระจก พร้อมตัวอย่างแสดงผล</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">ระยะห่างของรูปหน้าปก</string>
@@ -575,7 +616,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">ศิลปิน</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">ชื่อเพลง</string>
   <string name="morphe_discord_rpc_button_label_summary">ข้อความของปุ่มที่จะเปิดแทร็ก</string>
-  <string name="morphe_discord_rpc_details_template_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">นำแทร็กออกจากโปรไฟล์ของคุณในขณะที่หยุดการเล่นชั่วคราว</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">ล้างข้อมูลเมตา</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">ลบส่วนเกิน เช่น \"Official Video\", \"Remastered\" และ \"- Topic\"</string>
@@ -583,7 +624,6 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_show_album_summary">แสดงชื่ออัลบั้มพร้อมกับภาพหน้าปก</string>
   <string name="morphe_discord_rpc_show_buttons_summary">แสดงปุ่มที่เปิดแทร็กใน YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">แสดงเวลาที่ผ่านไปและเวลาที่เหลือของแทร็ก</string>
-  <string name="morphe_discord_rpc_state_template_summary">ตัวแทน: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">ข้ามแทร็กของศิลปินที่ชุมชนรายงานว่าเป็น AI</string>
@@ -648,6 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">ปุ่มดำเนินการแบบกระจก</string>
   <string name="morphe_music_glass_action_buttons_summary">แสดงปุ่มดำเนินการของผู้เล่น เช่น ถูกใจและแชร์ ในสไตล์กระจก เพื่อให้สามารถอ่านได้ชัดเจนเมื่ออยู่บนภาพอาร์ตเวิร์กที่มีการเคลื่อนไหว</string>
+  <string name="morphe_music_sharp_album_art_corners_title">มุมภาพหน้าปกอัลบั้มแบบเหลี่ยม</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">แสดงภาพหน้าปกอัลบั้มของเครื่องเล่นด้วยมุมเหลี่ยมแทนที่จะเป็นมุมมน</string>
   <string name="morphe_music_fullscreen_animated_player_title">เครื่องเล่นแบบเต็มหน้าจอ</string>
   <string name="morphe_music_fullscreen_animated_player_summary">แสดงผลงานศิลปะแบบเคลื่อนไหวทั้งหมดเป็นพื้นหลังของเครื่องเล่น และซ่อนการควบคุมเครื่องเล่นหลังจาก 5 วินาทีหรือเมื่อแตะที่ผลงานศิลปะ</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">ยกเว้นภาพอาร์ตเวิร์กของ Apple Music จากเครื่องเล่นแบบเต็มหน้าจอ</string>
@@ -1034,6 +1076,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_miniplayer_summary">แสดงบรรทัดปัจจุบันในมินิเพลเยอร์ โดยย้ายแทร็กไปยังส่วนบรรยาย</string>
   <string name="morphe_music_lyrics_player_live_title">แสดงเนื้อเพลงแบบเรียลไทม์ใต้ชื่อแทร็ก</string>
   <string name="morphe_music_lyrics_player_live_summary">แสดงตัวอย่างคาราโอเกะบรรทัดเดียวที่ซิงค์แล้วใต้ชื่อเพลงและศิลปิน โดยเลือกได้ว่าจะเป็นการแปลที่ใช้งานอยู่เท่านั้น การถอดเสียงเท่านั้น หรือโหมดคู่</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">ซ่อนชื่อศิลปิน</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">ซ่อนบรรทัดชื่อศิลปินใต้ชื่อเพลงในขณะที่แสดงเนื้อเพลงแบบเรียลไทม์</string>
   <string name="morphe_music_lyrics_player_live_fetching">กำลังดึงเนื้อเพลง</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">เพลงกำลังจะเริ่ม</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">เพลงกำลังเริ่ม</string>

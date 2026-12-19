@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">جودة الفيديو</string>
   <string name="morphe_cast_ad_free_quality_summary">يتم إرسال أعلى جودة إلى جهاز البث. ويتم تشغيل جودات أقل عندما تكون الشبكة بطيئة</string>
   <string name="morphe_cast_ad_free_stop">إيقاف البث</string>
+  <string name="morphe_disable_tv_autoconnect_title">تعطيل الاتصال التلقائي بالتلفاز</string>
+  <string name="morphe_disable_tv_autoconnect_summary">لن يتصل التطبيق تلقائيًا بالتلفاز الذي يشغل مقطع فيديو بنفس الحساب، ولن يفتح جهاز التحكم عن بُعد الخاص بالتلفاز</string>
   <string name="morphe_restore_old_cast_behavior_title">استعادة سلوك البث القديم</string>
   <string name="morphe_restore_old_cast_behavior_summary">تظل جلسة البث متصلة عند اختيار فيديو مختلف أو إغلاق المشغل، بحيث تستمر الفيديوهات في التشغيل على التلفاز</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">اسم القناة</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">عنوان الفيديو</string>
   <string name="morphe_discord_rpc_button_label_summary">نص الزر الذي يفتح الفيديو</string>
-  <string name="morphe_discord_rpc_details_template_summary">عناصر نائبة: {video.name}، {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">عناصر نائبة: {video.name}، {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">إزالة الفيديو من ملف تعريفك عند إيقاف التشغيل</string>
   <string name="morphe_discord_rpc_show_buttons_summary">إظهار زر يفتح الفيديو في YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">إظهار الوقت المنقضي والمتبقي من الفيديو</string>
-  <string name="morphe_discord_rpc_state_template_summary">عناصر نائبة: {video.name}، {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">تعطيل تخطي الفصل بالنقر المزدوج</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">يعطّل إيماءة النقر المزدوج بإصبعين التي تتخطى الفصول، والتي قد يتم تشغيلها عن طريق الخطأ بإصبع واحد</string>
@@ -247,9 +248,9 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_screen_summary">التحكم في المشغل من لوحة مفاتيح مادية</string>
   <string name="morphe_keyboard_shortcuts_title">اختصارات لوحة المفاتيح</string>
   <string name="morphe_keyboard_shortcuts_summary">إضافة الاختصارات التي يوفرها الموقع الإلكتروني إلى التطبيق. يتم تجاهل المفاتيح أثناء الكتابة</string>
-  <string name="morphe_keyboard_shortcut_play_pause_title">المفتاح K للتشغيل والإيقاف المؤقت</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">المفتاح K للتشغيل والإيقاف</string>
   <string name="morphe_keyboard_shortcut_hold_speed_title">اضغط باستمرار على المسافة لزيادة السرعة</string>
-  <string name="morphe_keyboard_shortcut_hold_speed_summary">الضغط باستمرار على المسافة يشغل الفيديو بضعف السرعة حتى تترك المفتاح، بدلاً من التشغيل والإيقاف المتكرر. أما الضغط العادي على المسافة فيستمر في التشغيل والإيقاف المؤقت</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">الضغط باستمرار على المسافة يشغل الفيديو بضعف السرعة حتى تترك المفتاح، بدلًا من التشغيل والإيقاف المتكرر. أما الضغط العادي على المسافة فيستمر في التشغيل والإيقاف</string>
   <string name="morphe_keyboard_shortcut_seek_title">المفتاحان J و L للرجوع للخلف والتقديم السريع</string>
   <string name="morphe_keyboard_shortcut_seek_length_title">طول مدة الرجوع و التقديم السريع</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 ثوانٍ</string>
@@ -260,7 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcut_speed_title">مفتاح Shift مع , و . لتغيير السرعة</string>
   <string name="morphe_keyboard_shortcut_speed_summary">كل ضغطة تغير سرعة التشغيل بمقدار ربع</string>
   <string name="morphe_keyboard_shortcut_step_title">المفتاحان , و . للتنقل خطوة بخطوة عبر الفيديو</string>
-  <string name="morphe_keyboard_shortcut_step_summary">يتوقف وينتقل حوالي إطار واحد. يتم البحث حسب الوقت بدلاً من الإطار، لذا فإن الخطوة تهبط على إطار قريب بدلاً من الإطار التالي بالضبط</string>
+  <string name="morphe_keyboard_shortcut_step_summary">يتوقف وينتقل حوالي إطار واحد. يتم البحث حسب الوقت بدلًا من الإطار، لذا فإن الخطوة تهبط على إطار قريب بدلًا من الإطار التالي بالضبط</string>
   <string name="morphe_keyboard_shortcut_start_end_title">ينتقل مفتاحا Home و End إلى النهايات</string>
   <string name="morphe_keyboard_shortcut_percentage_title">الأرقام من 0 إلى 9 تنتقل عبر الفيديو</string>
   <string name="morphe_keyboard_shortcut_percentage_summary">ينتقل إلى ذلك العشر من الفيديو، لذا فإن الرقم 5 يعني المنتصف</string>
@@ -270,7 +271,7 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcut_mute_summary">يكتم مستوى صوت الوسائط، لأن التطبيق لا يوفر طريقة لكتم المشغل بمفرده</string>
   <string name="morphe_keyboard_shortcut_fullscreen_title">مفتاح F يبدل إلى ملء الشاشة</string>
   <string name="morphe_keyboard_shortcut_miniplayer_title">تصغير المشغل</string>
-  <string name="morphe_keyboard_shortcut_miniplayer_summary">يضع المشغل في الزاوية، ويعيده مرة أخرى. لا يفعل شيئاً في وضع ملء الشاشة، حيث يؤدي الرجوع إلى الخروج من وضع ملء الشاشة بدلاً من ذلك</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">يضع المشغل في الزاوية، ويعيده مرة أخرى. لا يفعل شيئًا في وضع ملء الشاشة، حيث يؤدي الرجوع إلى الخروج من وضع ملء الشاشة بدلًا من ذلك</string>
   <string name="morphe_keyboard_shortcut_next_previous_title">مفتاح Shift مع N و P لتغيير الفيديو</string>
   <string name="morphe_keyboard_shortcut_next_previous_summary">يضغط على زري التالي والسابق في المشغل، لذا لن يحدث شيء إذا كان المشغل لا يوفر هذه الخيارات</string>
   <string name="morphe_keyboard_shortcut_search_title">مفتاح Control و F لفتح البحث</string>
@@ -279,7 +280,7 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_show_list_title">مفتاح Control يفتح قائمة الاختصارات</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">يفتح التطبيق قائمة الاختصارات الخاصة به عند الضغط على مفتاح Control بمفرده. قم بإيقاف هذا الخيار لمنع ذلك. سيظل مفتاح Control يعمل كجزء من الاختصارات</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">إبقاء عناصر تحكم المشغل مخفية</string>
-  <string name="morphe_keyboard_shortcuts_hide_controls_summary">يمنع ظهور عناصر تحكم المشغل عند إيقاف التشغيل أو البحث باستخدام اختصار، بما أنك استخدمت لوحة المفاتيح بدلاً من الأزرار</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">يمنع ظهور عناصر تحكم المشغل عند إيقاف التشغيل أو البحث باستخدام اختصار، بما أنك استخدمت لوحة المفاتيح بدلًا من الأزرار</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">عدد مرات التكرار</string>
   <string name="morphe_loop_count_screen_summary">اختر عدد مرات تكرار الفيديو قبل الانتقال إلى الفيديو التالي</string>
@@ -686,6 +687,8 @@ Second \"item\" text"</string>
   <string name="morphe_quick_actions_top_margin_title">إزاحة الإجراءات السريعة للأعلى</string>
   <string name="morphe_quick_actions_top_margin_summary">ضبط إزاحة شريط الإجراءات السريعة للأعلى (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">مسح البحث عند الفتح</string>
+  <string name="morphe_clear_search_on_open_summary">يمسح استعلام البحث السابق عند فتح صفحة البحث</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">تعطيل إخفاء شريط التنقل تلقائيًا</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">يبقي شريط التنقل ظاهرًا أثناء التمرير</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">تعطيل علامات تبويب التنقل في شريط الأدوات</string>
@@ -712,6 +715,13 @@ Second \"item\" text"</string>
   <string name="morphe_hide_toolbar_chat_button_title">إخفاء زر دردشة</string>
   <string name="morphe_hide_toolbar_companion_button_title">إخفاء زر الرفيق</string>
   <string name="morphe_hide_toolbar_microphone_button_title">إخفاء زر الميكروفون</string>
+  <string name="morphe_hide_toolbar_settings_button_title">إخفاء زر الإعدادات في صفحة الحساب</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">يخفي زر إعدادات YouTube في شريط الأدوات الخاص بصفحة الحساب</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"يؤدي هذا إلى إخفاء زر الإعدادات في صفحة الحساب، والذي يُستخدم للوصول إلى الإعدادات.
+
+للوصول إلى الإعدادات، قم بتفعيل زر الإعدادات عبر:
+• التنقل ← شريط التنقل ← عرض زر الإعدادات
+• التنقل ← شريط الأدوات ← عرض زر الإعدادات"</string>
   <string name="morphe_narrow_navigation_buttons_title">تفعيل أزرار التنقل الضيقة</string>
   <string name="morphe_narrow_navigation_buttons_summary">يقلل المسافة الأفقية بين الأزرار. غير متاح مع شريط التنقل الزجاجي، الذي له مسافة أزرار خاصة به</string>
   <string name="morphe_navigation_bar_animations_title">تفعيل تأثير حركة التنقل في شريط التنقل</string>
@@ -793,20 +803,11 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">عرضها عند كتم الصوت</string>
   <string name="morphe_caption_known_audio_languages_title">اللغات المعروفة</string>
   <string name="morphe_caption_known_audio_languages_summary">إخفاء الترجمات التلقائية للغات التي تتقنها</string>
-  <string name="morphe_auto_captions_style_summary">يؤدي اختيار وضع ما إلى تطبيقه على الفيديوهات وفيديوهات Shorts. ويتذكر كل منهما تغييرات الترجمات المصاحبة اللاحقة بشكل منفصل</string>
-  <string name="morphe_caption_shorts_mode_migrated">تستخدم فيديوهات Shorts الآن هذا الوضع حتى تختار إعدادًا للترجمات المصاحبة</string>
-  <string name="morphe_shorts_auto_captions_style_title">إمكانية ظهور الترجمة التلقائية في Shorts</string>
+  <string name="morphe_caption_regular_videos">فيديوهات عادية</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">مثل الفيديوهات العادية</string>
+  <string name="morphe_caption_link_shorts">استخدام الإعداد نفسه لـ Shorts</string>
   <string name="morphe_caption_known_languages_empty">لم يتم تحديد أي لغات معروفة</string>
-  <string name="morphe_caption_reset_cc_title">إعادة تعيين خيارات الترجمة اليدوية</string>
-  <string name="morphe_caption_reset_cc_summary">تجاهل خيار التشغيل أو الإيقاف المحفوظ والعودة إلى وضع الظهور الحالي</string>
-  <string name="morphe_caption_reset_watch_cc">تجاهل الخيار للفيديوهات</string>
-  <string name="morphe_caption_reset_shorts_cc">تجاهل الخيار لـ Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">يؤدي تغيير الوضع إلى مسح خيارات الترجمة اليدوية المحفوظة للفيديوهات و Shorts</string>
   <string name="morphe_caption_known_picker_hint">إخفاء الترجمات التلقائية عندما يكون الصوت بلغة تختارها من هنا</string>
-  <string name="morphe_caption_reset_cc_empty">لم يتم حفظ أي خيارات ترجمة يدوية</string>
-  <string name="morphe_caption_reset_watch_done">تستخدم الفيديوهات وضع ظهور الترجمة الحالي</string>
-  <string name="morphe_caption_reset_shorts_done">يستخدم Shorts وضع ظهور الترجمة الحالي</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">لغات إضافية للترجمة التلقائية</string>
   <string name="morphe_auto_translate_additional_languages_summary">يُضيف أهداف ترجمة مُصنّفة إلى القائمة. التوفر يعتمد على المصدر المحدد</string>
@@ -830,7 +831,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_presentation_title">المظهر والسلوك</string>
   <string name="morphe_caption_visibility_group_title">الظهور</string>
   <string name="morphe_caption_languages_group_title">اللغات</string>
-  <string name="morphe_caption_visibility_explanation">ينطبق على الفيديوهات و Shorts. يتم تذكر خيارات الترجمة اليدوية بشكل منفصل ولها الأولوية حتى تقوم بتغيير هذا الوضع</string>
   <string name="morphe_community_captions_title">تفعيل ترجمات المجتمع</string>
   <string name="morphe_community_captions_summary">إرسال معرف فيديو YouTube الحالي إلى NekoCap للعثور على ترجمات عامة. يتم جلب محتوى الترجمة فقط عند اختيار مسار</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -853,10 +853,10 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_raw_format">يستخدم مسار NekoCap هذا تنسيق ملف ترجمة غير مدعوم. سيتم الاحتفاظ بالترجمات الحالية</string>
   <string name="morphe_community_captions_error">تعذر تحميل ترجمات المجتمع. سيتم الاحتفاظ بالترجمات الحالية</string>
   <string name="morphe_community_captions_ready">تم تعيين ترجمات المجتمع لهذا الفيديو</string>
-  <string name="morphe_captions_about_visibility_title">إمكانية الظهور التلقائي</string>
-  <string name="morphe_captions_about_visibility_summary">"اختر ما إذا كانت الترجمة تتبع YouTube، أو تظهر دائمًا، أو تظل متوقفة، أو تظهر فقط عند كتم الصوت أو إلغاء كتمه.
+  <string name="morphe_captions_about_automatic_visibility_title">إمكانية الظهور التلقائي</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"يتبع الإعداد الافتراضي YouTube. لاختيار وضع مختلف لـ Shorts، افتح الترجمات التوضيحية التلقائية وأوقف تفعيل \"استخدام الإعداد نفسه لـ Shorts\". اختر وضعًا في كل علامة تبويب، ثم انقر على حفظ.
 
-تكون خيارات الترجمة اليدوية ذات أولوية ويتم تذكرها بشكل منفصل لكل من للمشاهدة و Shorts. استخدم إعادة تعيين خيارات الترجمة اليدوية لمسح أي من الخيارات المحفوظة دون تغيير الوضع التلقائي. يؤدي اختيار وضع مختلف إلى مسح كلا الخيارين المحفوظين."</string>
+يغير زر CC مستوى الظهور للفيديو الحالي، بينما يستخدم الفيديو التالي إعداده التلقائي."</string>
   <string name="morphe_captions_about_languages_title">تفضيلات اللغة</string>
   <string name="morphe_captions_about_languages_summary">"رتب اللغات المفضلة حسب ترتيب الأولوية. سيتم استخدام الخيار الأول المتاح. تتبع لغة التطبيق لغة تطبيقك الحالية؛ وتتبع لغة الفيديو الأصلية الفيديو بدلًا من لغة ثابتة.
 
@@ -1017,7 +1017,7 @@ Second \"item\" text"</string>
   <string name="morphe_transcript_search_ai_hint">البحث عن كلمات أو عبارات منطوقة في النص المكتوب للفيديو والانتقال إلى الطوابع الزمنية الخاصة بها</string>
   <string name="morphe_transcript_search_summary">إضافة زر بحث إلى لوحة النص المكتوب للعثور على الكلمات المنطوقة، وتمييز المطابقات على شريط التمرير، والتنقل بين المطابقات</string>
   <string name="morphe_transcript_search_flyout_title">عرض في قائمة المشغل</string>
-  <string name="morphe_transcript_search_flyout_summary">إضافة عنصر \"البحث في النص المكتوب\" إلى قائمة مشغل الفيديو</string>
+  <string name="morphe_transcript_search_flyout_summary">إضافة عنصر البحث في النص المكتوب إلى قائمة مشغل الفيديو</string>
   <string name="morphe_transcript_search_menu_title">البحث في النص المكتوب</string>
   <string name="morphe_transcript_search_hint">البحث عن الكلمات المنطوقة</string>
   <string name="morphe_transcript_search_line_one">سطر واحد</string>
@@ -1028,7 +1028,7 @@ Second \"item\" text"</string>
   <string name="morphe_transcript_search_match_one">تطابق واحد</string>
   <string name="morphe_transcript_search_match_many">%s تطابقات</string>
   <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
-  <string name="morphe_transcript_search_open_list">إظهار قائمة التطابقات</string>
+  <string name="morphe_transcript_search_open_list">عرض قائمة التطابقات</string>
   <string name="morphe_transcript_search_previous">التطابق السابق</string>
   <string name="morphe_transcript_search_next">التطابق التالي</string>
   <string name="morphe_transcript_search_close">إغلاق البحث في النص المكتوب</string>
@@ -1401,7 +1401,10 @@ Second \"item\" text"</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">إخفاء فيديوهات \'الأعضاء فقط\'</string>
   <string name="morphe_hide_members_only_videos_summary">يخفي الفيديوهات التي تحمل شارة \'الأعضاء فقط\' الخاصة بعضويات القنوات في الخلاصات وصفحات القنوات والفيديوهات ذات الصلة، وعنصر \'الأعضاء فقط\' من شريط تصفية القناة</string>
+  <string name="morphe_hide_course_cards_title">إخفاء بطاقات الدورات</string>
   <string name="morphe_hide_mix_playlists_title">إخفاء قوائم تشغيل التشكيلة</string>
+  <string name="morphe_hide_playlist_cards_title">إخفاء بطاقات قوائم التشغيل</string>
+  <string name="morphe_hide_podcast_cards_title">إخفاء بطاقات البودكاست</string>
   <string name="morphe_hide_movies_section_title">إخفاء قسم الأفلام</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">إخفاء عنوان قائمة الإشعارات</string>
@@ -1769,6 +1772,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_gesture_hints_title">إخفاء تلميحات الإيماءات</string>
   <string name="morphe_hide_shorts_green_screen_button_title">إخفاء زر \'الشاشة الخضراء\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">إخفاء زر هاشتاغ</string>
+  <string name="morphe_hide_shorts_header_title">إخفاء الرأس</string>
+  <string name="morphe_hide_shorts_header_summary">يخفي زر الرجوع والعنوان وزر البحث وأزرار القائمة الموجودة في أعلى مشغل Shorts. وبذلك لن يتوفر البحث والقائمة في Shorts، وسيعود المستخدم للخلف فقط من خلال إيماءة الرجوع الخاصة بالنظام أو الزر</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">إخفاء في خلاصة الصفحة الرئيسية &amp; الفيديوهات ذات الصلة</string>
   <string name="morphe_hide_shorts_info_panel_title">إخفاء لوحة المعلومات</string>
@@ -2090,6 +2095,7 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_sports">رياضة</string>
   <string name="morphe_change_start_page_entry_trending">المحتوى الرائج</string>
   <string name="morphe_change_start_page_entry_virtual_reality">الواقع الافتراضي</string>
+  <string name="morphe_change_start_page_entry_you">أنت</string>
   <string name="morphe_change_start_page_entry_your_clips">فيديوهاتك</string>
   <string name="morphe_change_start_page_entry_your_videos">فيديوهاتك</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2236,6 +2242,11 @@ Second \"item\" text"</string>
   <string name="morphe_external_browser_summary">يفتح الروابط في متصفح خارجي بدلًا من المتصفح داخل التطبيق</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">لا يوجد رابط YouTube في النص المشارك</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">فرض RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">يتم رسم مكونات التخطيط باستخدام RenderNext، وهو برنامج الرندرة الأحدث في التطبيق. أما المكونات التي يخفيها Morphe فيظل رسمها باستخدام Litho</string>
+  <string name="morphe_force_rendernext_summary_off">يتم رسم مكونات التخطيط باستخدام برنامج الرندرة الذي يختاره التطبيق</string>
+  <string name="morphe_force_rendernext_user_dialog_message">لا يزال RenderNext تجريبيًا في التطبيق، وقد يتم رسم بعض المكونات بشكل غير صحيح أو قد لا يتم رسمها على الإطلاق</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">استعادة نمط أزرار المشغل القديم</string>
   <string name="morphe_restore_old_player_buttons_summary">يعيد أزرار مشغل الفيديو السميكة إلى النمط المرئي القديم الأقل سُمكًا</string>

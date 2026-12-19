@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Video sifati</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast qurilmasiga eng yuqori sifat yuboriladi. Tarmoq sekin bo\'lganda pastroq sifatlarda ijro etiladi</string>
   <string name="morphe_cast_ad_free_stop">Uzatishni to\'xtatish</string>
+  <string name="morphe_disable_tv_autoconnect_title">TVga avtomatik ulanishni o\"chirish</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Ilova bir xil hisobdan video ijro etayotgan TVga mustaqil ravishda ulanmaydi va TV masofaviy boshqaruvini ochmaydi</string>
   <string name="morphe_restore_old_cast_behavior_title">Eski Cast xulqini tiklash</string>
   <string name="morphe_restore_old_cast_behavior_summary">Boshqa video tanlanganda yoki pleyerni yopganda Cast seansining aloqasi uzilmaydi, shuning uchun videolar televizorda ijro etilishda davom etadi</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Fonda ijro etilayotgan vaqtda ishlashini ta'minlash uchun YouTube'ning batareya 
   <string name="morphe_discord_rpc_activity_name_entry_author">Kanal nomi</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Video sarlavhasi</string>
   <string name="morphe_discord_rpc_button_label_summary">Videoni ochadigan tugma matni</string>
-  <string name="morphe_discord_rpc_details_template_summary">Pleysholderlar: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Pleysholderlar: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Ijro to\'xtatilganda videoni profilingizdan olib tashlang</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Videoni YouTube​da ochadigan tugmani ko\'rsatish</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Videoning o\'tgan va qolgan vaqtini ko\'rsatish</string>
-  <string name="morphe_discord_rpc_state_template_summary">Joy holdagi belgilar: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Boblarni oʻtkazib yuborishni ikki marta bosishni oʻchirish</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Boblarni o\'tkazib yuboradigan ikki barmoqli ikki marta bosish harakatini o\'chirish, bu bir barmoq bilan tasodifan ishga tushirilishi mumkin</string>
@@ -685,6 +686,8 @@ Buni tuzatish uchun \"Video oqimlarini soxtalashtirish\" funksiyasini yoqing va 
   <string name="morphe_quick_actions_top_margin_title">Tez harakatlar yuqori marginasi</string>
   <string name="morphe_quick_actions_top_margin_summary">Tez harakatlar panelining tepa marginini belgilang (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Ochilganda qidiruvni tozalash</string>
+  <string name="morphe_clear_search_on_open_summary">Qidiruv sahifasi ochilganda avvalgi qidiruv so\'rovini tozalaydi</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Avtomatik yashiriladigan navigatsiya panelini oʻchirish</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Prokrul paytida navigatsiya panelini koʻrinishda ushlab turadi</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Asboblar paneli navigatsiya vkladkalarini o\'chirish</string>
@@ -711,6 +714,13 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <string name="morphe_hide_toolbar_chat_button_title">Chat tugmasini yashirish</string>
   <string name="morphe_hide_toolbar_companion_button_title">Hamroh tugmasini yashirish</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Mikrofon tugmasini yashirish</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Hisob sahifasida Sozlamalar tugmasini yashirish</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Hisob sahifasi asboblar panelidagi YouTube Sozlamalar tugmasini yashiradi</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Bu hisob sahifasining Sozlamalar tugmasini yashiradi, u Sozlamalarga kirish uchun ishlatiladi.
+
+Sozlamalarga kirish uchun Sozlamalar tugmasini quyidagilar orqali yoqing:
+• Navigatsiya $\rightarrow$ Navigatsiya paneli $\rightarrow$ Sozlamalar tugmasini ko'rsatish
+• Navigatsiya $\rightarrow$ Asboblar paneli $\rightarrow$ Sozlamalar tugmasini ko'rsatish"</string>
   <string name="morphe_narrow_navigation_buttons_title">Tor navigatsiya tugmalarini yoqish</string>
   <string name="morphe_narrow_navigation_buttons_summary">Tugmalar orasidagi gorizontal masofani kamaytiradi. O\'zining tugmalar masofasiga ega bo\'lgan shaffof navigatsiya paneli bilan ishlamaydi</string>
   <string name="morphe_navigation_bar_animations_title">Navigatsiya paneli animatsiyalarini yoqish</string>
@@ -792,20 +802,11 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <string name="morphe_auto_captions_style_entry_4">Ovozsiz paytda ko\'rsatish</string>
   <string name="morphe_caption_known_audio_languages_title">Ma\'lum tillar</string>
   <string name="morphe_caption_known_audio_languages_summary">Tushunadigan tillaringiz uchun avtomatik subtitrlarni yashirish</string>
-  <string name="morphe_auto_captions_style_summary">Rejimni tanlash uni videolar va Shorts\'larga tatbiq etadi. Har biri keyingi CC o\'zgarishlarini alohida eslab qoladi</string>
-  <string name="morphe_caption_shorts_mode_migrated">CC tanlovi qilguningizcha, Shorts endi ushbu rejimdan foydalanadi</string>
-  <string name="morphe_shorts_auto_captions_style_title">Shorts avtomatik yozuvlar ko¢rinishi</string>
+  <string name="morphe_caption_regular_videos">Oddiy videolar</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Oddiy videolar bilan bir xil</string>
+  <string name="morphe_caption_link_shorts">Shorts uchun ham xuddi shu sozlamadan foydalanish</string>
   <string name="morphe_caption_known_languages_empty">Hech qanday ma\'lum tillar tanlanmagan</string>
-  <string name="morphe_caption_reset_cc_title">Yozuvlar uchun qo\'lda tanlangan sozlamalarni qayta tiklash</string>
-  <string name="morphe_caption_reset_cc_summary">Saqlangan yoqish yoki o\'chirish tanlovini bekor qilish va joriy ko\'rinish rejimiga qaytish</string>
-  <string name="morphe_caption_reset_watch_cc">Videolar uchun tanlovni bekor qilish</string>
-  <string name="morphe_caption_reset_shorts_cc">Shorts uchun tanlovni bekor qilish</string>
-  <string name="morphe_caption_visibility_reset_hint">Rejimni o\'zgartirish videolar va Shorts\'lar uchun eslab qolingan qo\'lda kiritilgan CC tanlovlarini tozalaydi</string>
   <string name="morphe_caption_known_picker_hint">Audio bu yerda tanlagan tilingizda bo\'lganda avtomatik subtitrlarni yashirish</string>
-  <string name="morphe_caption_reset_cc_empty">Yozuvlar uchun qo\'lda tanlangan sozlamalar saqlanmagan</string>
-  <string name="morphe_caption_reset_watch_done">Videolarda joriy subtitrlarning ko\'rinish rejimi ishlatiladi</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts videolarida joriy subtitrlarning ko\'rinish rejimi ishlatiladi</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Qo\'shimcha avtomatik tarjima tillari</string>
   <string name="morphe_auto_translate_additional_languages_summary">Menyuga belgilangan tarjima maqsadlarini qo\'shadi. Mavjudligi tanlangan manbaga bog\'liq</string>
@@ -829,7 +830,6 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <string name="morphe_captions_presentation_title">Tashqi ko\'rinish va xulq-atvor</string>
   <string name="morphe_caption_visibility_group_title">Ko\'rinish</string>
   <string name="morphe_caption_languages_group_title">Tillar</string>
-  <string name="morphe_caption_visibility_explanation">Videolar va Shorts­larga tegishli. Qo»lyi CC tanlovlari alohida eslab qolinadi va siz ushbu rejimni o»zgartirganingizgacha ustunlikka ega bo»ladi</string>
   <string name="morphe_community_captions_title">Hamjamiyat subtitrlarini yoqish</string>
   <string name="morphe_community_captions_summary">Ochiq subtitrlarni topish uchun joriy YouTube video ID»sini NekoCap»ga yuboring. Subtitrlar mazmuni faqat siz trekni tanlaganingizda yuklanadi</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <string name="morphe_community_captions_raw_format">Ushbu NekoCap treki qo»llab-quvvatlanmaydigan subtitr fayli formatidan foydalanadi. Joriy subtitrlar saqlanadi</string>
   <string name="morphe_community_captions_error">Hamjamiyat subtitrlari yuklanmadi. Joriy subtitrlar saqlanadi</string>
   <string name="morphe_community_captions_ready">Ushbu video uchun hamjamiyat subtitrlari o\'rnatildi</string>
-  <string name="morphe_captions_about_visibility_title">Avtomatik ko\'rinish</string>
-  <string name="morphe_captions_about_visibility_summary">"Subtitrlarning YouTube'ga mos kelishini, har doim ko'rinishini, o'chirilgan holda qolishini yoki faqat audio o'chirilgan yoki yoqilgan holda ko'rinishini tanlang.
+  <string name="morphe_captions_about_automatic_visibility_title">Avtomatik ko\'rinish</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Standart sozlama YouTube sozlamalariga muvofiq ishlaydi. Shorts uchun boshqa rejimni tanlash uchun \"Avtomatik yozuvlar\" bo'limini oching va \"Shorts uchun ham xuddi shu sozlamadan foydalanish\" funksiyasini o'chiring. Har bir vkladkada rejimni tanlang va \"Saqlash\" tugmasini bosing.
 
-Sizning qo'lda tanlagan CC sozlamalaringiz ustunlikka ega va Watch hamda Shorts uchun alohida eslab qolinadi. Avtomatik rejimni o'zgartirmasdan, saqlangan tanlovni tozalash uchun \"Qo'lda tanlangan subtitrlarni qayta tiklash\" funksiyasidan foydalaning. Boshqa rejimni tanlash ikkala saqlangan tanlovni ham tozalaydi."</string>
+CC tugmasi joriy video uchun ko'rinishni o'zgartiradi. Keyingi video esa o'zining avtomatik sozlamasidan foydalanadi."</string>
   <string name="morphe_captions_about_languages_title">Til sozlamalari</string>
   <string name="morphe_captions_about_languages_summary">"Afzal tillarni ustuvorlik tartibida joylashtiring. Birinchi mavjud tanlovdan foydalaniladi. Ilova tili sizning joriy ilova tilingizga muvofiq bo'ladi; Original video tili esa qat'iy tilga emas, balki videoga muvofiq bo'ladi.
 
@@ -1400,7 +1400,10 @@ Sozlamalar → Oynatish (yoki Avtoijro) → Keyingi videoni avtomatik ravishda i
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">\"Faqat a\'zolar uchun\" videolarini yashirish</string>
   <string name="morphe_hide_members_only_videos_summary">Lentalar, kanal sahifalari va tegishli videolarda kanal a\'zoligi bilan bog\'liq \"Faqat a\'zolar uchun\" belgisi tushirilgan videolarni hamda kanal filtrlar satrining \"Faqat a\'zolar uchun\" chipini yashiradi</string>
+  <string name="morphe_hide_course_cards_title">Kurs kartalarini yashirish</string>
   <string name="morphe_hide_mix_playlists_title">Miks pleylistlarni yashirish</string>
+  <string name="morphe_hide_playlist_cards_title">Pleylist kartalarini yashirish</string>
+  <string name="morphe_hide_podcast_cards_title">Podkast kartalarini yashirish</string>
   <string name="morphe_hide_movies_section_title">Filmlar bo\'limini yashirish</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Bildirishnomalar menyusini yashirish</string>
@@ -1768,6 +1771,8 @@ Cheklovlar:
   <string name="morphe_hide_shorts_gesture_hints_title">Ishora yordamlarini yashirish</string>
   <string name="morphe_hide_shorts_green_screen_button_title">“Yashil ekran” tugmasini yashirish</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Hashtag tugmasini yashirish</string>
+  <string name="morphe_hide_shorts_header_title">Sarlavhani yashirish</string>
+  <string name="morphe_hide_shorts_header_summary">Shorts pleyerining yuqori qismidagi orqaga qaytish tugmasi, sarlavha, qidiruv va menyu tugmalarini yashiradi. Bunda Shorts\'da qidiruv va menyudan foydalanib bo\'lmaydi va faqat tizimning orqaga qaytish imo-ishorasi yoki tugmasi orqali orqaga qaytish mumkin</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Uy sahifasida va tavsiyalarda yashirish</string>
   <string name="morphe_hide_shorts_info_panel_title">Ma\'lumot panelini yashirish</string>
@@ -2089,6 +2094,7 @@ Cheklovlar:
   <string name="morphe_change_start_page_entry_sports">Sport</string>
   <string name="morphe_change_start_page_entry_trending">Trendlar</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtual haqiqat</string>
+  <string name="morphe_change_start_page_entry_you">Siz</string>
   <string name="morphe_change_start_page_entry_your_clips">O\'z kliplaringiz</string>
   <string name="morphe_change_start_page_entry_your_videos">Videolaringiz</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2235,6 +2241,11 @@ Ro'yxat GitHub'dan yuklab olinadi va videolar qurilmangizda filtrlanadi"</string
   <string name="morphe_external_browser_summary">Ilova ichidagi brauzer o\'rniga tashqi brauzerda havolalarni ochadi</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Ulashilgan matnda YouTube havolasi yo\"q</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">RenderNextíni majburiy ishlatish</string>
+  <string name="morphe_force_rendernext_summary_on">Maket komponentlari ilovaning yangi rendereri—RenderNext yordamida chiziladi. Morphe tomonidan yashirilgan komponentlar esa hali ham Litho yordamida chiziladi</string>
+  <string name="morphe_force_rendernext_summary_off">Maket komponentlari ilova tomonidan tanlangan renderer yordamida chiziladi</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext hali ilovada eksperimental bosqichda, shuning uchun ba’zi komponentlar noto’g’ri chizilishi yoki umuman chizilmasligi mumkin</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Oldingi pleer tugmasi uslubini tiklash</string>
   <string name="morphe_restore_old_player_buttons_summary">Qadimgi, ingichka vizual uslubga video pleer kontrollerlarini qaytarish</string>

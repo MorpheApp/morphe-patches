@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">ভিডিওর মান</string>
   <string name="morphe_cast_ad_free_quality_summary">কাস্ট ডিভাইসে সর্বোচ্চ মানের ভিডিও পাঠানো হয়েছে। নেটওয়ার্ক ধীর হলে এটি নিম্ন মানের ভিডিও চালায়</string>
   <string name="morphe_cast_ad_free_stop">কাস্টিং বন্ধ করুন</string>
+  <string name="morphe_disable_tv_autoconnect_title">স্বয়ংক্রিয় টিভি সংযোগ নিষ্ক্রিয় করুন</string>
+  <string name="morphe_disable_tv_autoconnect_summary">অ্যাপটি একই অ্যাকাউন্ট দিয়ে ভিডিও চালানোর কোনো টিভির সাথে নিজে থেকে সংযোগ স্থাপন করবে না এবং টিভির রিমোট খুলবে না</string>
   <string name="morphe_restore_old_cast_behavior_title">পুরানো Cast আচরণ পুনরুদ্ধার করুন</string>
   <string name="morphe_restore_old_cast_behavior_summary">অন্য কোনো ভিডিও নির্বাচন করার সময় বা প্লেয়ার বন্ধ করার সময় Cast সেশন সংযুক্ত থাকে, যাতে টিভি-তে ভিডিও চলতে থাকে</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">চ্যানেলের নাম</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">ভিডিওর শিরোনাম</string>
   <string name="morphe_discord_rpc_button_label_summary">ভিডিওটি খোলার বাটনের টেক্সট</string>
-  <string name="morphe_discord_rpc_details_template_summary">প্লেসহোল্ডার: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">প্লেসহোল্ডার: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">প্লেব্যাক পজ করা থাকলে আপনার প্রোফাইল থেকে ভিডিওটি সরিয়ে ফেলুন</string>
   <string name="morphe_discord_rpc_show_buttons_summary">একটি বোতাম দেখান যা YouTube-এ ভিডিওটি খোলে</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">ভিডিওর অতিক্রান্ত এবং অবশিষ্ট সময় দেখান</string>
-  <string name="morphe_discord_rpc_state_template_summary">প্লেসহোল্ডার: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">ডাবল ট্যাপ করে অধ্যায় পরিবর্তন করা বন্ধ করুন</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">দুটি আঙুলের ডাবল-ট্যাপ অঙ্গভঙ্গি অক্ষম করে যা অধ্যায়গুলি এড়িয়ে যায়, যা একটি আঙুল দিয়ে ভুলবশত ট্রিগার হতে পারে।</string>
@@ -685,6 +686,8 @@ Second \"item\" text"</string>
   <string name="morphe_quick_actions_top_margin_title">কুইক অ্যাকশনগুলির উপরের মার্জিন</string>
   <string name="morphe_quick_actions_top_margin_summary">কুইক অ্যাকশন বার-এর উপরের মার্জিন সেট করুন (০-৩২ dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">খোলার সময় অনুসন্ধান মুছুন</string>
+  <string name="morphe_clear_search_on_open_summary">অনুসন্ধান পাতাটি খোলার সময় আগের অনুসন্ধান কুয়েরি মুছে ফেলে</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">স্বয়ংক্রিয়ভাবে নেভিগেশন বার লুকানো নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">স্ক্রোল করার সময় নেভিগেশন বারটি দৃশ্যমান রাখে</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">টুলবার নেভিগেশন ট্যাব নিষ্ক্রিয় করুন</string>
@@ -711,6 +714,13 @@ Second \"item\" text"</string>
   <string name="morphe_hide_toolbar_chat_button_title">চ্যাট বাটন লুকিয়ে রাখুন</string>
   <string name="morphe_hide_toolbar_companion_button_title">Companion বোতামটি লুকান</string>
   <string name="morphe_hide_toolbar_microphone_button_title">মাইক্রোফোন বাটন লুকান</string>
+  <string name="morphe_hide_toolbar_settings_button_title">অ্যাকাউন্ট পেজে সেটিংস বোতামটি হাইড করুন</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">অ্যাকাউন্ট পেজের টুলবারে থাকা YouTube সেটিংস বোতামটি হাইড করে</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"এটি অ্যাকাউন্ট পেজের সেটিংস বোতামটি হাইড করে, যা সেটিংস অ্যাক্সেস করতে ব্যবহৃত হয়।
+
+সেটিংস অ্যাক্সেস করতে, নিচের মাধ্যমে সেটিংস বোতামটি এনাবল করুন:
+• নেভিগেশন $\rightarrow$ নেভিগেশন বার $\rightarrow$ সেটিংস বোতাম দেখান
+• নেভিগেশন $\rightarrow$ টুলবার $\rightarrow$ সেটিংস বোতাম দেখান"</string>
   <string name="morphe_narrow_navigation_buttons_title">নেভিগেশন বাটনগুলোকে সংকুচিত করুন</string>
   <string name="morphe_narrow_navigation_buttons_summary">বাটনগুলোর মধ্যে অনুভূমিক স্পেসিং কমায়। গ্লাস নেভিগেশন বারের ক্ষেত্রে এটি উপলব্ধ নয়, কারণ তার নিজস্ব বাটন স্পেসিং রয়েছে</string>
   <string name="morphe_navigation_bar_animations_title">নেভিগেশন বার অ্যানিমেশন সক্ষম করুন</string>
@@ -792,20 +802,11 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">মিউট অবস্থায় দেখান</string>
   <string name="morphe_caption_known_audio_languages_title">পরিচিত ভাষাগুলো</string>
   <string name="morphe_caption_known_audio_languages_summary">আপনার জানা ভাষাগুলোর জন্য স্বয়ংক্রিয় ক্যাপশন হাইড করুন</string>
-  <string name="morphe_auto_captions_style_summary">একটি মোড বেছে নিলে তা ভিডিও এবং Shorts-এর ক্ষেত্রে প্রযোজ্য হবে। প্রতিটি পরে করা CC পরিবর্তন আলাদাভাবে মনে রাখে</string>
-  <string name="morphe_caption_shorts_mode_migrated">আপনি CC-এর জন্য কোনো পছন্দ না করা পর্যন্ত Shorts এখন এই মোডটি ব্যবহার করবে</string>
-  <string name="morphe_shorts_auto_captions_style_title">Shorts-এর স্বয়ংক্রিয় ক্যাপশনের দৃশ্যমানতা</string>
+  <string name="morphe_caption_regular_videos">সাধারণ ভিডিও</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">সাধারণ ভিডিওর মতোই</string>
+  <string name="morphe_caption_link_shorts">Shorts-এর জন্য একই সেটিংস ব্যবহার করুন</string>
   <string name="morphe_caption_known_languages_empty">কোনো পরিচিত ভাষা নির্বাচন করা হয়নি</string>
-  <string name="morphe_caption_reset_cc_title">ম্যানুয়াল ক্যাপশন পছন্দগুলি রিসেট করুন</string>
-  <string name="morphe_caption_reset_cc_summary">সেভ করা অন বা অফ পছন্দটি মুছে ফেলুন এবং বর্তমান ভিজিবিলিটি মোডে ফিরে যান</string>
-  <string name="morphe_caption_reset_watch_cc">ভিডিওর জন্য পছন্দটি মুছে ফেলুন</string>
-  <string name="morphe_caption_reset_shorts_cc">Shorts-এর জন্য পছন্দটি মুছে ফেলুন</string>
-  <string name="morphe_caption_visibility_reset_hint">মোড পরিবর্তন করলে ভিডিও এবং Shorts-এর জন্য মনে রাখা ম্যানুয়াল CC পছন্দগুলো মুছে যাবে</string>
   <string name="morphe_caption_known_picker_hint">অডিওটি আপনার এখানে নির্বাচিত ভাষায় থাকলে স্বয়ংক্রিয় ক্যাপশনগুলি হাইড করুন</string>
-  <string name="morphe_caption_reset_cc_empty">কোনো ম্যানুয়াল ক্যাপশন পছন্দ সেভ করা হয়নি</string>
-  <string name="morphe_caption_reset_watch_done">ভিডিওগুলি বর্তমান ক্যাপশন ভিজিবিলিটি মোড ব্যবহার করে</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts বর্তমান ক্যাপশন ভিজিবিলিটি মোড ব্যবহার করে</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">অতিরিক্ত অটো-ট্রান্সলেট ভাষা</string>
   <string name="morphe_auto_translate_additional_languages_summary">মেনুতে লেবেলযুক্ত অনুবাদের লক্ষ্যগুলি যুক্ত করে। প্রাপ্যতা নির্বাচিত উৎসের ওপর নির্ভর করে</string>
@@ -829,7 +830,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_presentation_title">চেহারা এবং আচরণ</string>
   <string name="morphe_caption_visibility_group_title">ভিজিবিলিটি</string>
   <string name="morphe_caption_languages_group_title">ভাষাগুলি</string>
-  <string name="morphe_caption_visibility_explanation">ভিডিও এবং Shorts-এর ক্ষেত্রে প্রযোজ্য। ম্যানুয়াল CC পছন্দগুলো আলাদাভাবে মনে রাখা হয় এবং আপনি এই মোড পরিবর্তন না করা পর্যন্ত সেগুলো অগ্রাধিকার পায়</string>
   <string name="morphe_community_captions_title">কমিউনিটি ক্যাপশন সক্ষম করুন</string>
   <string name="morphe_community_captions_summary">পাবলিক সাবটাইটেল খুঁজে পেতে বর্তমান YouTube ভিডিও আইডি NekoCap-এ পাঠান। সাবটাইটেল কন্টেন্ট শুধুমাত্র আপনি একটি ট্র্যাক বেছে নিলে ফেচ করা হয়</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_raw_format">এই NekoCap ট্র্যাকটি একটি অসমর্থিত সাবটাইটেল ফাইল ফরম্যাট ব্যবহার করে। বর্তমান সাবটাইটেলগুলো রাখা হবে</string>
   <string name="morphe_community_captions_error">কমিউনিটি সাবটাইটেল লোড করা যায়নি। বর্তমান সাবটাইটেলগুলো রাখা হবে</string>
   <string name="morphe_community_captions_ready">এই ভিডিওর জন্য কমিউনিটি সাবটাইটেল সেট করা হয়েছে</string>
-  <string name="morphe_captions_about_visibility_title">স্বয়ংক্রিয় দৃশ্যমানতা</string>
-  <string name="morphe_captions_about_visibility_summary">"ক্যাপশনগুলো YouTube-এর অনুসারী হবে, সর্বদা প্রদর্শিত হবে, বন্ধ থাকবে, অথবা শুধুমাত্র অডিও মিউট বা আনমিউট করা হলে প্রদর্শিত হবে কিনা তা বেছে নিন।
+  <string name="morphe_captions_about_automatic_visibility_title">স্বয়ংক্রিয় দৃশ্যমানতা</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"ডিফল্ট সেটিংস YouTube-এর সাথে সামঞ্জস্যপূর্ণ। Shorts-এর জন্য আলাদা মোড বেছে নিতে, \"Automatic captions\" খুলুন এবং \"Use the same setting for Shorts\" অপশনটি বন্ধ করুন। প্রতিটি ট্যাবে একটি মোড বেছে নিন, তারপর Save ট্যাপ করুন।
 
-আপনার ম্যানুয়াল CC পছন্দগুলো অগ্রাধিকার পায় এবং Watch ও Shorts-এর জন্য আলাদাভাবে মনে রাখা হয়। স্বয়ংক্রিয় মোড পরিবর্তন না করে সংরক্ষিত পছন্দের যেকোনোটি মুছতে 'Reset manual caption choices' ব্যবহার করুন। ভিন্ন কোনো মোড বেছে নিলে উভয় সংরক্ষিত পছন্দ মুছে যায়।"</string>
+CC বোতামটি বর্তমান ভিডিওর দৃশ্যমানতা পরিবর্তন করে। পরবর্তী ভিডিওটি তার স্বয়ংক্রিয় সেটিংস ব্যবহার করে।"</string>
   <string name="morphe_captions_about_languages_title">ভাষার পছন্দসমূহ</string>
   <string name="morphe_captions_about_languages_summary">"পছন্দের ভাষাগুলিকে অগ্রাধিকার অনুযায়ী সাজান। প্রথম উপলব্ধ পছন্দটি ব্যবহার করা হয়। অ্যাপের ভাষা আপনার বর্তমান অ্যাপের ভাষাকে অনুসরণ করে; মূল ভিডিওর ভাষা কোনো নির্দিষ্ট ভাষার পরিবর্তে ভিডিওর ভাষাকে অনুসরণ করে।
 
@@ -1400,7 +1400,10 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">\'শুধুমাত্র সদস্যদের জন্য\' ভিডিওগুলো লুকাও</string>
   <string name="morphe_hide_members_only_videos_summary">ফিড, চ্যানেলের পেজ এবং সম্পর্কিত ভিডিওতে চ্যানেল মেম্বারশিপের \'শুধুমাত্র সদস্যদের জন্য\' ব্যাজযুক্ত ভিডিওগুলো এবং চ্যানেল ফিল্টার বারের \'শুধুমাত্র সদস্যদের জন্য\' চিপটি লুকাও</string>
+  <string name="morphe_hide_course_cards_title">কোর্স কার্ড লুকান</string>
   <string name="morphe_hide_mix_playlists_title">মিক্স প্লেলিস্ট লুকান</string>
+  <string name="morphe_hide_playlist_cards_title">প্লেলিস্ট কার্ড লুকান</string>
+  <string name="morphe_hide_podcast_cards_title">পডকাস্ট কার্ড লুকান</string>
   <string name="morphe_hide_movies_section_title">চলচ্চিত্র বিভাগ লুকান</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">বিজ্ঞপ্তি মেনুর হেডার লুকান</string>
@@ -1768,6 +1771,8 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_hide_shorts_gesture_hints_title">জেসচার ইঙ্গিত লুকান</string>
   <string name="morphe_hide_shorts_green_screen_button_title">\'গ্রিন স্ক্রিন\' বোতাম লুকান</string>
   <string name="morphe_hide_shorts_hashtag_button_title">হ্যাশট্যাগ বোতাম লুকান</string>
+  <string name="morphe_hide_shorts_header_title">হেডার লুকান</string>
+  <string name="morphe_hide_shorts_header_summary">Shorts প্লেয়ারের উপরের দিকে থাকা ব্যাক বোতাম, শিরোনাম, সার্চ এবং মেনু বোতামগুলো লুকিয়ে ফেলে। এরপর Shorts-এ সার্চ এবং মেনু আর পাওয়া যাবে না, এবং শুধুমাত্র সিস্টেম ব্যাক জেসচার বা বোতামের মাধ্যমে পিছনে যাওয়া যাবে</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">হোম ফিড এবং সম্পর্কিত ভিডিওতে লুকান</string>
   <string name="morphe_hide_shorts_info_panel_title">তথ্য প্যানেল লুকান</string>
@@ -2089,6 +2094,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_change_start_page_entry_sports">খেলাধুলা</string>
   <string name="morphe_change_start_page_entry_trending">এখন জনপ্রিয়</string>
   <string name="morphe_change_start_page_entry_virtual_reality">ভার্চুয়াল রিয়ালিটি</string>
+  <string name="morphe_change_start_page_entry_you">আপনি</string>
   <string name="morphe_change_start_page_entry_your_clips">আপনার ক্লিপ</string>
   <string name="morphe_change_start_page_entry_your_videos">আপনার ভিডিওগুলি</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2235,6 +2241,11 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_external_browser_summary">ইন-অ্যাপ ব্রাউজারের পরিবর্তে একটি বাহ্যিক ব্রাউজারে লিঙ্ক খোলে।</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">শেয়ার করা টেক্সটে কোনো YouTube লিঙ্ক নেই</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Force RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Layout components গুলো RenderNext দিয়ে ড্র করা হয়, যা অ্যাপের নতুন রেন্ডারার। Morphe দ্বারা লুকানো কম্পোনেন্টগুলো এখনও Litho দিয়ে ড্র করা হয়</string>
+  <string name="morphe_force_rendernext_summary_off">Layout components গুলো অ্যাপের দ্বারা নির্বাচিত রেন্ডারার দিয়ে ড্র করা হয়</string>
+  <string name="morphe_force_rendernext_user_dialog_message">অ্যাপে RenderNext এখনও পরীক্ষামূলক, এবং কিছু কম্পোনেন্ট ভুলভাবে ড্র হতে পারে অথবা একেবারেই ড্র নাও হতে পারে</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">পুরানো প্লেয়ারের বোতামের স্টাইল পুনরুদ্ধার করুন</string>
   <string name="morphe_restore_old_player_buttons_summary">মোটা ভিডিও প্লেয়ার কন্ট্রোলগুলিকে আগের, পাতলা ভিজ্যুয়াল শৈলীতে ফিরিয়ে আনে</string>

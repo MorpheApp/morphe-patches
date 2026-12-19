@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Увімкнути перемикач аудіо/відео</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Спробувати перемикати аудіоверсію треку та офіційне музичне відео</string>
+  <string name="morphe_music_manual_replacement_title">Ручна заміна пісень</string>
+  <string name="morphe_music_manual_replacement_summary">Додає пункт \"Замінити пісню\" до меню пісень у плейлисті. Замінена пісня відображається та відтворюється як обрана пісня або відео. Заміни зберігаються лише на цьому пристрої</string>
+  <string name="morphe_music_clear_replacements_title">Очистити всі заміни пісень</string>
+  <string name="morphe_music_clear_replacements_message">Видалити всі збережені заміни пісень на цьому пристрої?</string>
+  <string name="morphe_music_replace_song">Замінити пісню</string>
+  <string name="morphe_music_replace_song_edit">Редагувати заміну пісні</string>
+  <string name="morphe_music_replace_song_original">Початкова пісня</string>
+  <string name="morphe_music_replace_song_copy_id">Копіювати ID</string>
+  <string name="morphe_music_replace_song_link">Посилання на YouTube / YouTube Music або ID відео</string>
+  <string name="morphe_music_replace_song_invalid_link">Введіть коректне посилання на YouTube або 11-символьний ID відео</string>
+  <string name="morphe_music_replace_song_same_original">Цей ID збігається з початковою піснею</string>
+  <string name="morphe_music_replace_song_resync">Синхронізувати ще раз</string>
+  <string name="morphe_music_replace_song_loading">Перевірка заміни…</string>
+  <string name="morphe_music_replace_song_unavailable">Не вдалося завантажити заміну</string>
+  <string name="morphe_music_replace_song_saved">Пісню замінено</string>
+  <string name="morphe_music_replace_song_restore">Відновити оригінал</string>
+  <string name="morphe_music_replace_song_restored">Оригінальну пісню відновлено</string>
   <string name="morphe_music_auto_song_version_title">Завжди відтворювати версію пісні</string>
   <string name="morphe_music_auto_song_version_summary">Замінює офіційні музичні відео в черзі відповідною піснею. Потрібно, щоб у застосунку було ввімкнено налаштування \"Не відтворювати музичні відео\". Треки без точного збігу залишаються без змін</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_explore_shelf_title">Приховати панель \"Навігація\"</string>
   <string name="morphe_music_hide_filter_bar_title">Приховати панель фільтрів</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Видаляє рядок фільтрів настрою та активності у верхній частині головної стрічки</string>
+  <string name="morphe_music_hide_floating_play_button_title">Приховати плаваючу кнопку відтворення</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Приховує плаваючу кнопку відтворення в «Подобається» та інших плейлистах</string>
   <string name="morphe_music_hide_grid_shelves_title">Приховати панелі сіток</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Видаляє багатоколонкові розділи карток зі стрічок головної сторінки та пошуку</string>
   <string name="morphe_music_hide_new_button_title">Приховати кнопку \"Новий\"</string>
   <string name="morphe_music_hide_new_button_summary">Приховує кнопку \"Новий\" на вкладці \"Бібліотека\"</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Приховати \"Послухати пізніше\"</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Приховує \"Послухати пізніше\" на вкладці \"Бібліотека\"</string>
+  <string name="morphe_music_hide_library_liked_music_title">Приховати \"Вподобана музика\"</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Приховує \"Вподобана музика\" на вкладці \"Бібліотека\"</string>
+  <string name="morphe_music_hide_library_artists_title">Сховати виконавців</string>
+  <string name="morphe_music_hide_library_artists_summary">Приховує виконавців на вкладці \"Бібліотека\"</string>
   <string name="morphe_music_hide_list_shelves_title">Приховати панелі-списки</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Видаляє вертикальні рядки пісень і списків відтворення зі стрічок головної сторінки та пошуку</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Панель текстів пісень</string>
@@ -314,6 +339,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">Початок повтору встановлено на %s</string>
   <string name="morphe_music_ab_loop_toast_end">Кінець повтору встановлено на %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Повтор скасовано</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Зберегти час початку anthems</string>
+  <string name="morphe_music_save_start_time_summary">Додає пункт «Встановити час початку» до меню програвача, щоб пісні починалися зі збереженої позиції</string>
+  <string name="morphe_music_set_start_time_title">Встановити час початку</string>
+  <string name="morphe_music_start_time_dialog_message">Введіть мітку часу у форматі х:сс або г:хх:сс, наприклад 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Зберегти</string>
+  <string name="morphe_music_start_time_clear">Прозорий</string>
+  <string name="morphe_music_start_time_saved">Час початку встановлено на %s</string>
+  <string name="morphe_music_start_time_cleared">Час початку скинуто</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Без автоматичного міксу</string>
   <string name="morphe_music_no_automatic_mix_summary">Відтворює одну пісню окремо замість запуску міксу. Мікс відтворюється після неї лише за ввімкненого автовідтворення</string>
@@ -423,6 +458,10 @@ Second \"item\" text"</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Змінити колір</string>
   <string name="morphe_music_change_miniplayer_color_summary">Підлаштовує колір міні плеєра під повноекранний плеєр</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Власний колір</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Використовує власний колір замість кольорів обкладинки альбому</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Колір мініплеєра</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Колір фону мініплеєра</string>
   <string name="morphe_music_change_navigation_bar_color_title">Змінити колір панелі навігації</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Підлаштовує колір панелі навігації під повноекранний плеєр</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_summary">Показує плаваючий міні плеєр як закруглену напівпрозору скляну картку</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Об\'єднати з панеллю навігації</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Показує скляний міні плеєр і скляну панель навігації як одну скляну картку. Потребує скляної панелі навігації</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Використовувати звичайний мініплеєр у текстах пісень та коментарях</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Показує стандартний мініплеєр замість скляної картки, коли відкрито тексти пісень, коментарі або чергу відтворення</string>
   <string name="morphe_music_miniplayer_glass_style_title">Стиль скляного міні плеєра</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Налаштуйте радіус кутів, відступи обкладинки, яскравість краю та непрозорість скляного міні плеєра з попереднім переглядом</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Відступи обкладинки</string>
@@ -575,7 +616,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Виконавець</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Назва пісні</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст кнопки, що відкриває трек</string>
-  <string name="morphe_discord_rpc_details_template_summary">Заповнювачі: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Заповнювачі: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Видалити трек із вашого профілю, поки відтворення призупинено</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Очистити метадані</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Видаляє зайві позначки, як-от \"Official Video\", \"Remastered\" та \"- Topic\"</string>
@@ -583,7 +624,6 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_show_album_summary">Показувати назву альбому разом із обкладинкою</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Показувати кнопку, що відкриває трек у YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Показувати час, що минув, і час, що залишився до кінця треку</string>
-  <string name="morphe_discord_rpc_state_template_summary">Заповнювачі: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Пропускати треки виконавців, яких спільнота позначила як ШІ</string>
@@ -648,6 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Скляні кнопки дій</string>
   <string name="morphe_music_glass_action_buttons_summary">Показує кнопки дій плеєра, такі як \"Подобається\" та \"Поділитися\", у скляному стилі, щоб вони залишалися читабельними на фоні анімованих обкладинок</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Гострі кути обкладинки альбому</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Відображає обкладинку альбому плеєра з квадратними кутами замість закруглених</string>
   <string name="morphe_music_fullscreen_animated_player_title">Повноекранний плеєр</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Показує всі анімовані обкладинки як фон плеєра та приховує елементи керування через 5 секунд або після натискання обкладинки</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Виключити обкладинки Apple Music із повноекранного плеєра</string>
@@ -1034,6 +1076,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Показує поточний рядок у міні плеєрі, а трек переноситься в підзаголовок</string>
   <string name="morphe_music_lyrics_player_live_title">Показувати текст пісні в реальному часі під назвою треку</string>
   <string name="morphe_music_lyrics_player_live_summary">Показує синхронізований однорядковий попередній перегляд караоке під назвою пісні та виконавцем. Відповідає лише активному перекладу, лише романізації або подвійному режиму</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Приховати ім\'я виконавця</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Приховує рядок з виконавцем під назвою треку під час відображення тексту пісні в реальному часі</string>
   <string name="morphe_music_lyrics_player_live_fetching">Отримання тексту пісні</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Пісня починається</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Початок музики</string>

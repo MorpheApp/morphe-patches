@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Gæði myndbands</string>
   <string name="morphe_cast_ad_free_quality_summary">Hæsta gæðin eru send á Cast-tækið. Lágt gæði eru spiluð þegar netið er hægt</string>
   <string name="morphe_cast_ad_free_stop">Stöðva sendingu</string>
+  <string name="morphe_disable_tv_autoconnect_title">Slökkva á sjálfvirkri tengingu við sjónvarp</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Forritið tengist ekki sjálfkrafa við sjónvarp sem spilar myndband með sama reikningnum og opnar ekki stýringar sjónvarpsins</string>
   <string name="morphe_restore_old_cast_behavior_title">Endurheimta gamla Cast-hegðun</string>
   <string name="morphe_restore_old_cast_behavior_summary">Cast-lóðin heldur tengingunni þegar valið er annað myndband eða spilari lokað, svo halda myndböndum áfram að spila á sjónvarpinu</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouT
   <string name="morphe_discord_rpc_activity_name_entry_author">Hefna rásar</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Titill myndskeiðs</string>
   <string name="morphe_discord_rpc_button_label_summary">Texti hnappsins sem opnar myndskeiðið</string>
-  <string name="morphe_discord_rpc_details_template_summary">Staðgötur: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Plassgötur: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Fjarlæg myndbandið af prófílnum þegar spilunin er stöðvuð</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Sýna hnapp sem opnar myndbandið í YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Sýna liðinn og eftirstandandi tíma myndbandsins</string>
-  <string name="morphe_discord_rpc_state_template_summary">Plásshaldar: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Slökkva á að sleppa kafla með tvísmelli</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Slökkva á tvísmelli með tveimur fingrum sem sleppir köflum, en það gæti óvart virkjast með einum fingri</string>
@@ -685,6 +686,8 @@ Til að laga þetta skaltu kveikja á 'Falsa myndstrauma' og breyta 'Sjálfgefin
   <string name="morphe_quick_actions_top_margin_title">Efri spássía flýtiaðgerða</string>
   <string name="morphe_quick_actions_top_margin_summary">Stilltu efri spássíu flýtiaðgerðastikunnar (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Hreinsa leit þegar opnað er</string>
+  <string name="morphe_clear_search_on_open_summary">Hreinsar fyrri leitarniðurstöðu þegar leitarsíðan er opnuð</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Slökkva á sjálfvirkri felu leiðsögustiku</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Heldur leiðsöguslánni sýnilegri meðan skrunað er</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Slökkva á flakkflipum í tækjastiku</string>
@@ -711,6 +714,13 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_hide_toolbar_chat_button_title">Fela Chat-hnappinn</string>
   <string name="morphe_hide_toolbar_companion_button_title">Fela Companion-hnappinn</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Fela Hljóðnema-hnappinn</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Fela stillingjarhnapp á reikningssíðu</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Felur YouTube stillingjarhnapp í tólbálkanum á reikningssíðunni</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Þetta felur stillingjarhnapp reikningssíðunnar, sem er notaður til að aðganga stillingar.
+
+Til að aðganga stillingar, virkja stillingjarhnapp í gegnum:
+• Siglingar → Siglingarstika → Sýna stillingjarhnapp
+• Siglingar → Tólbálki → Sýna stillingjarhnapp"</string>
   <string name="morphe_narrow_navigation_buttons_title">Virkja mjó leiðsöguhnappa</string>
   <string name="morphe_narrow_navigation_buttons_summary">Minnkar lárétt bil á milli hnappa. Ekki í boði með glerleiðsögustikunni, sem hefur sitt eigið hnappabil</string>
   <string name="morphe_navigation_bar_animations_title">Virkja hreyfimyndir í leiðsögustiku</string>
@@ -792,20 +802,11 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_auto_captions_style_entry_4">Sýna þegar slökkt er á hljóði</string>
   <string name="morphe_caption_known_audio_languages_title">Þekkt tungumál</string>
   <string name="morphe_caption_known_audio_languages_summary">Fela sjálfvirkar textaþýðingar fyrir tungumál sem þú skilur</string>
-  <string name="morphe_auto_captions_style_summary">Val á hammi gildir fyrir myndband og Shorts. Hvert og eitt mun muna síðari breytingar á lokaðum texta sérhvert</string>
-  <string name="morphe_caption_shorts_mode_migrated">Shorts nota nú þennan ham þar til þú velur lokaðan texta</string>
-  <string name="morphe_shorts_auto_captions_style_title">Sýnileiki sjálfvirkra texta í Shorts</string>
+  <string name="morphe_caption_regular_videos">Venjuleg myndband</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Sama og á venjulegum myndböndum</string>
+  <string name="morphe_caption_link_shorts">Nota sömu stillingu fyrir Shorts</string>
   <string name="morphe_caption_known_languages_empty">Engar þekktar tungumál valdar</string>
-  <string name="morphe_caption_reset_cc_title">Endurstilla handvalda textatexta</string>
-  <string name="morphe_caption_reset_cc_summary">Gleymir vistuðum valum um sýnileika og snýr aftur til núverandi sýnileikastillu</string>
-  <string name="morphe_caption_reset_watch_cc">Gleymir vali fyrir myndbönd</string>
-  <string name="morphe_caption_reset_shorts_cc">Gleymir vali fyrir Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">Breyting á hammi eyðir minni um handvirkar valkosti fyrir lokaðan texta í myndböndum og Shorts</string>
   <string name="morphe_caption_known_picker_hint">Fela sjálfvirka texta þegar hljóðið er á tungumáli sem þú velur hér</string>
-  <string name="morphe_caption_reset_cc_empty">Engin handvalin textatexta vistuð</string>
-  <string name="morphe_caption_reset_watch_done">Myndbanda er notaður núverandi sýnileikastiðill fyrir texta</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts nota núverandi sýnileikastiðill fyrir texta</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Viðbótarmál fyrir sjálfvirka þýðingu</string>
   <string name="morphe_auto_translate_additional_languages_summary">Bætir merktum þýðingarmarkmiðum við valmyndina. Forritning veltur á valinni uppruni</string>
@@ -829,7 +830,6 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_captions_presentation_title">Útlit og hegðun</string>
   <string name="morphe_caption_visibility_group_title">Sýnileiki</string>
   <string name="morphe_caption_languages_group_title">Tungumál</string>
-  <string name="morphe_caption_visibility_explanation">Gildir fyrir myndbönd og Shorts. Handvirkar valkostir fyrir lokaðan texta eru munir sérstaklega og hafa forgang þar til þú breytir þessum ham</string>
   <string name="morphe_community_captions_title">Virkja texta frá samfélaginu</string>
   <string name="morphe_community_captions_summary">Sendi núverandi YouTube-myndbandsskilgreiningu til NekoCap til að finna opinberar textaþýðingar. Efni textaþýðinga er sótt aðeins þegar þú velur spor</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_community_captions_raw_format">Þetta NekoCap-spor notar textasnið sem er ekki studdað. Núverandi textaþýðingar verða haldnar</string>
   <string name="morphe_community_captions_error">Gat ekki sótt textaþýðingar samfélagsins. Núverandi textaþýðingar verða haldnar</string>
   <string name="morphe_community_captions_ready">Samfélagstextar settir fyrir þetta myndband</string>
-  <string name="morphe_captions_about_visibility_title">Sýnileiki sjálfvirkra texta</string>
-  <string name="morphe_captions_about_visibility_summary">"Veldu hvort textar fylgi YouTube, birtist alltaf, séu slökkuð eða birtist aðeins þegar hljóð er hljóðlát eða með hljóð.
+  <string name="morphe_captions_about_automatic_visibility_title">Sýnileiki sjálfvirkra texta</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Sjálfgefið fylgir YouTube. Til að velja annan ham fyrir Shorts, opnaðu Sjálfvirka texta og slökkvðu á \"Nota sömu stillingu fyrir Shorts\". Veldu ham á hverjum reit og ýttu svo á Vista.
 
-Handvirk valið þitt fyrir texta hefur forgang og er munað sérstaklega fyrir Watch og Shorts. Notaðu „Endurstilla handvirk valið fyrir texta“ til að hreinsa annað af vistuðum valum án þess að breyta sjálfvirka hamnum. Ef valið er annan ham eru bæði vistuðu valin hreinsuð."</string>
+CC-hnappurinn breytir sýnileika fyrir núverandi myndband. Nästa myndband notar sjálfvirka stillingu sína."</string>
   <string name="morphe_captions_about_languages_title">Tungumálskostir</string>
   <string name="morphe_captions_about_languages_summary">"Raðaðu föktullum tungumálum eftir forgangi. Fyrsti valmögulegur kosturinn er notaður. Tungumál apps fylgir núverandi tungumáli apps; upprunalegt tungumál myndbands fylgir myndbandinu frekar en fastu tungumáli.
 
@@ -1400,7 +1400,10 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Fela myndbönd sem eru \"aðeins fyrir meðlimi\"</string>
   <string name="morphe_hide_members_only_videos_summary">Felur myndbönd með merkið \"aðeins fyrir meðlimi\" frá áskrifnum rásum í straumunum, á rássíðum og í tengdum myndböndum, ás well sem merkið \"aðeins fyrir meðlimi\" í síunarrámi rásarinnar</string>
+  <string name="morphe_hide_course_cards_title">Fela námskeiðspjöld</string>
   <string name="morphe_hide_mix_playlists_title">Fela blandaða spilunarlista</string>
+  <string name="morphe_hide_playlist_cards_title">Fela spilunalistaspjöld</string>
+  <string name="morphe_hide_podcast_cards_title">Fela kastadspjöld</string>
   <string name="morphe_hide_movies_section_title">Fela kvikmyndadeild</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Fela haus Tilkynningavalmyndar</string>
@@ -1768,6 +1771,8 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_hide_shorts_gesture_hints_title">Fela bendingaábendingar</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Fela hnappinn „Grænn skjár“</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Fela myllumerkjahnappinn</string>
+  <string name="morphe_hide_shorts_header_title">Fela haus</string>
+  <string name="morphe_hide_shorts_header_summary">Felur afturhnapp, titil, leit og valmyndunarhnappa efst í Shorts-spilaranum. Leit og valmynd eru þá ekki aðgengilegar í Shorts og aðeins kerfisstýrð afturstýring eða hnappur fer aftur</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Fela á forsíðustraumi og tengdum myndskeiðum</string>
   <string name="morphe_hide_shorts_info_panel_title">Fela upplýsingaspjald</string>
@@ -2089,6 +2094,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_change_start_page_entry_sports">Íþróttir</string>
   <string name="morphe_change_start_page_entry_trending">Vinsælt</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Sýndarveruleiki</string>
+  <string name="morphe_change_start_page_entry_you">Þú</string>
   <string name="morphe_change_start_page_entry_your_clips">Klippurnar þínar</string>
   <string name="morphe_change_start_page_entry_your_videos">Vídeón þín</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2235,6 +2241,11 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_external_browser_summary">Opnar tengla í utanaðkomandi vafra í stað innbyggðs vafra</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Enginn YouTube tengill fannst í deildum texta</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Þvinga RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Útlagsþættir eru teiknaðir með RenderNext, nýrra rendering-kerfinu í forritinu. Þættir sem Morphe felur eru samt teiknaðir með Litho</string>
+  <string name="morphe_force_rendernext_summary_off">Útlagsþættir eru teiknaðir með því rendering-kerfi sem forritið velur</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext er enn í tilraunaþátti í forritinu og sumir þættir gætu verið rangt teiknaðir eða ekki teiknaðir alls</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Endurheimta gamlan stíl spilarahnappa</string>
   <string name="morphe_restore_old_player_buttons_summary">Skilar djörfum stjórntækjum spilarans í eldra, grennra útlit</string>

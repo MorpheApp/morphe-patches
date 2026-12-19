@@ -18,7 +18,7 @@ import org.xml.sax.helpers.AttributesImpl;
 import java.text.BreakIterator;
 import java.util.Locale;
 
-public class NativeCaptionFormattingTest {
+public class NativeCaptionFormattingTest extends CaptionsEnabledTest {
     @Test
     public void recognizesOnlyDotDelimitedMonospaceAnimationPadding() {
         String fragment = "\u200b\u200b\u200b \u200b.\u00a0\u00a0\u00a0\u00a0ABCDE"

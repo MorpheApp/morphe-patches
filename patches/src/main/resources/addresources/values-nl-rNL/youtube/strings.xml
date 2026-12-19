@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Videokwaliteit</string>
   <string name="morphe_cast_ad_free_quality_summary">Hoogste kwaliteit verzonden naar het Cast-apparaat. Er worden lagere kwaliteiten afgespeeld wanneer het netwerk traag is</string>
   <string name="morphe_cast_ad_free_stop">Stoppen met casten</string>
+  <string name="morphe_disable_tv_autoconnect_title">Automatische tv-verbinding uitschakelen</string>
+  <string name="morphe_disable_tv_autoconnect_summary">De app maakt niet automatisch verbinding met een tv waarop een video met hetzelfde account wordt afgespeeld, en opent de afstandsbediening van de tv niet</string>
   <string name="morphe_restore_old_cast_behavior_title">Oud Cast-gedrag herstellen</string>
   <string name="morphe_restore_old_cast_behavior_summary">De Cast-sessie blijft verbonden bij het selecteren van een andere video of het sluiten van de speler, zodat video\'s blijven afspelen op de tv</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Om dit tijdens het afspelen op de achtergrond te laten werken, moet het batterij
   <string name="morphe_discord_rpc_activity_name_entry_author">Kanaalnaam</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Videotitel</string>
   <string name="morphe_discord_rpc_button_label_summary">Tekst van de knop die de video opent</string>
-  <string name="morphe_discord_rpc_details_template_summary">Placeholders: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Placeholders: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Verwijder de video uit je profiel terwijl het afspelen is gepauzeerd</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Toon een knop die de video opent in YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Toon de verstreken en resterende tijd van de video</string>
-  <string name="morphe_discord_rpc_state_template_summary">Placeholders: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Schakel dubbeltik hoofdstuk overslaan uit</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Schakelt de dubbele tik met twee vingers uit die hoofdstukken overslaat, wat per ongeluk met één vinger kan worden geactiveerd</string>
@@ -685,6 +686,8 @@ Om dit op te lossen, schakel 'Videostreams vervalsen' in en wijzig de 'Standaard
   <string name="morphe_quick_actions_top_margin_title">Snelle acties bovenmarge</string>
   <string name="morphe_quick_actions_top_margin_summary">Stel de bovenmarge van de balk met snelle acties in (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Wissen bij openen</string>
+  <string name="morphe_clear_search_on_open_summary">Wist de vorige zoekopdracht wanneer de zoekpagina wordt geopend</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Automatisch verbergen van navigatiebalk uitschakelen</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Houdt de navigatiebalk zichtbaar tijdens het scrollen</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Navigatietabs in werkbalk uitschakelen</string>
@@ -711,6 +714,13 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_hide_toolbar_chat_button_title">Verberg Chat-knop</string>
   <string name="morphe_hide_toolbar_companion_button_title">Verberg de knop \"Companion\"</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Verberg Microfoon-knop</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Verberg Instellingen-knop op accountpagina</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Verbergt de YouTube Instellingen-knop in de werkbalk van de accountpagina</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Dit verbergt de Instellingen-knop van de accountpagina, die wordt gebruikt om toegang te krijgen tot Instellingen.
+
+Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via:
+• Navigatie → Navigatiebalk → Toon Instellingen-knop
+• Navigatie → Werkbalk → Toon Instellingen-knop"</string>
   <string name="morphe_narrow_navigation_buttons_title">Smalle navigatieknoppen inschakelen</string>
   <string name="morphe_narrow_navigation_buttons_summary">Vermindert de horizontale afstand tussen knoppen. Niet beschikbaar voor de glazen navigatiebalk, die zijn eigen knopafstand heeft</string>
   <string name="morphe_navigation_bar_animations_title">Navigatiebalkanimaties inschakelen</string>
@@ -792,20 +802,11 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_auto_captions_style_entry_4">Weergeven wanneer gedempt</string>
   <string name="morphe_caption_known_audio_languages_title">Bekende talen</string>
   <string name="morphe_caption_known_audio_languages_summary">Verberg automatische ondertitels voor talen die je begrijpt</string>
-  <string name="morphe_auto_captions_style_summary">Door een modus te kiezen, wordt deze toegepast op video\'s en Shorts. Elk onthoudt latere wijzigingen in ondertitels afzonderlijk</string>
-  <string name="morphe_caption_shorts_mode_migrated">Shorts gebruiken nu deze modus totdat je een keuze maakt voor ondertitels</string>
-  <string name="morphe_shorts_auto_captions_style_title">Zichtbaarheid van automatische ondertitels voor Shorts</string>
+  <string name="morphe_caption_regular_videos">Gewone video\'s</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Hetzelfde als bij gewone video\'s</string>
+  <string name="morphe_caption_link_shorts">Gebruik dezelfde instelling voor Shorts</string>
   <string name="morphe_caption_known_languages_empty">Geen bekende talen geselecteerd</string>
-  <string name="morphe_caption_reset_cc_title">Handmatige keuzes voor ondertiteling resetten</string>
-  <string name="morphe_caption_reset_cc_summary">Vergeet de opgeslagen keuze voor aan of uit en keer terug naar de huidige zichtbaarheidsmodus</string>
-  <string name="morphe_caption_reset_watch_cc">Keuze voor video\'s vergeten</string>
-  <string name="morphe_caption_reset_shorts_cc">Keuze voor Shorts vergeten</string>
-  <string name="morphe_caption_visibility_reset_hint">Door de modus te wijzigen, worden onthouden handmatige keuzes voor ondertitels voor video\'s en Shorts gewist</string>
   <string name="morphe_caption_known_picker_hint">Verberg automatische ondertitels wanneer de audio in een taal is die je hier selecteert</string>
-  <string name="morphe_caption_reset_cc_empty">Geen handmatige keuzes voor ondertiteling opgeslagen</string>
-  <string name="morphe_caption_reset_watch_done">Video\'s gebruiken de huidige zichtbaarheidsmodus voor ondertitels</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts gebruiken de huidige zichtbaarheidsmodus voor ondertitels</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Extra talen voor automatische vertaling</string>
   <string name="morphe_auto_translate_additional_languages_summary">Voegt gelabelde vertaaldoelen toe aan het menu. Beschikbaarheid hangt af van de geselecteerde bron</string>
@@ -829,7 +830,6 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_captions_presentation_title">Uiterlijk en gedrag</string>
   <string name="morphe_caption_visibility_group_title">Zichtbaarheid</string>
   <string name="morphe_caption_languages_group_title">Talen</string>
-  <string name="morphe_caption_visibility_explanation">Van toepassing op video\'s en Shorts. Handmatige CC-keuzes worden apart onthouden en hebben voorrang totdat u deze modus wijzigt</string>
   <string name="morphe_community_captions_title">Community-ondertitels inschakelen</string>
   <string name="morphe_community_captions_summary">Stuur de huidige YouTube-video-ID naar NekoCap om openbare ondertitelingen te vinden. De inhoud van de ondertiteling wordt alleen opgehaald wanneer u een track kiest</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_community_captions_raw_format">Deze NekoCap-track gebruikt een niet-ondersteund bestandsformaat voor ondertitelingen. De huidige ondertitelingen worden behouden</string>
   <string name="morphe_community_captions_error">Community-ondertitelingen konden niet worden geladen. De huidige ondertitelingen worden behouden</string>
   <string name="morphe_community_captions_ready">Community-ondertitels zijn ingesteld voor deze video</string>
-  <string name="morphe_captions_about_visibility_title">Zichtbaarheid van automatische ondertitels</string>
-  <string name="morphe_captions_about_visibility_summary">"Kies of ondertitels YouTube volgen, altijd verschijnen, uit blijven of alleen verschijnen wanneer het geluid gedempt of ongedempt is.
+  <string name="morphe_captions_about_automatic_visibility_title">Zichtbaarheid van automatische ondertitels</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"De standaardinstelling volgt YouTube. Om een andere modus voor Shorts te kiezen, open je Automatische ondertitels en schakel je \"Gebruik dezelfde instelling voor Shorts\" uit. Kies een modus op elk tabblad en tik vervolgens op Opslaan.
 
-Je handmatige CC-keuzes hebben voorrang en worden afzonderlijk onthouden voor Watch en Shorts. Gebruik 'Handmatige ondertitelkeuzes resetten' om een van de opgeslagen keuzes te wissen zonder de automatische modus te wijzigen. Als je een andere modus kiest, worden beide opgeslagen keuzes gewist."</string>
+De CC-knop wijzigt de zichtbaarheid voor de huidige video. De volgende video gebruikt de automatische instelling."</string>
   <string name="morphe_captions_about_languages_title">Taalvoorkeuren</string>
   <string name="morphe_captions_about_languages_summary">"Rangschik de voorkeurstalen op volgorde van prioriteit. De eerste beschikbare keuze wordt gebruikt. De app-taal volgt je huidige app-taal; de oorspronkelijke videotaal volgt de video in plaats van een vaste taal.
 
@@ -1400,7 +1400,10 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Verberg video\'s voor \"Alleen leden\"</string>
   <string name="morphe_hide_members_only_videos_summary">Verbergt video\'s met de badge \"Alleen leden\" van kanaallidmaatschappen in de feeds, op kanaalpagina\'s en bij gerelateerde video\'s, en de chip \"Alleen leden\" in de filterbalk van het kanaal</string>
+  <string name="morphe_hide_course_cards_title">Verberg cursuskaarten</string>
   <string name="morphe_hide_mix_playlists_title">Mix-afspeellijsten verbergen</string>
+  <string name="morphe_hide_playlist_cards_title">Verberg afspeellijstkaarten</string>
+  <string name="morphe_hide_podcast_cards_title">Verberg podcastkaarten</string>
   <string name="morphe_hide_movies_section_title">Verberg films sectie</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Verberg de menukop van Meldingen</string>
@@ -1768,6 +1771,8 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_hide_shorts_gesture_hints_title">Verberg gebarenhints</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Verberg \'Groen scherm\' knop</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Verberg de knop \"Hashtag\"</string>
+  <string name="morphe_hide_shorts_header_title">Header verbergen</string>
+  <string name="morphe_hide_shorts_header_summary">Verbergt de terugknop, titel, zoekfunctie en menuknoppen bovenaan de Shorts-speler. Zoeken en het menu zijn dan niet beschikbaar in Shorts, en alleen het teruggebaar of de terugknop van het systeem gaat terug</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Verbergen in Home-feed &amp; gerelateerde video\'s</string>
   <string name="morphe_hide_shorts_info_panel_title">Verberg het informatiepaneel</string>
@@ -2089,6 +2094,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_change_start_page_entry_sports">Sport</string>
   <string name="morphe_change_start_page_entry_trending">Trends</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuele realiteit</string>
+  <string name="morphe_change_start_page_entry_you">Jij</string>
   <string name="morphe_change_start_page_entry_your_clips">Je clips</string>
   <string name="morphe_change_start_page_entry_your_videos">Je video\'s</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2235,6 +2241,11 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_external_browser_summary">Opent links in een externe browser in plaats van de in-app browser</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Geen YouTube-link in de gedeelde tekst</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Forceer RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Lay-outcomponenten worden getekend met RenderNext, de nieuwere renderer van de app. Componenten die door Morphe zijn verborgen, worden nog steeds getekend met Litho</string>
+  <string name="morphe_force_rendernext_summary_off">Lay-outcomponenten worden getekend met de renderer die door de app is gekozen</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext is nog experimenteel in de app, en sommige componenten kunnen onjuist of helemaal niet worden getekend</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Oude spelerknopstijl herstellen</string>
   <string name="morphe_restore_old_player_buttons_summary">Zet de vetgedrukte bedieningselementen van de videospeler terug naar de oudere, dunnere visuele stijl</string>

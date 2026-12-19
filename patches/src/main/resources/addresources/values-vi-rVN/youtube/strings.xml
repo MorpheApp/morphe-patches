@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Chất lượng video</string>
   <string name="morphe_cast_ad_free_quality_summary">Chất lượng cao nhất được gửi đến thiết bị Cast. Video sẽ phát ở chất lượng thấp hơn khi mạng chậm</string>
   <string name="morphe_cast_ad_free_stop">Dừng truyền</string>
+  <string name="morphe_disable_tv_autoconnect_title">Tắt tự động kết nối TV</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Ứng dụng sẽ không tự động kết nối với TV đang phát video bằng cùng một tài khoản, và không mở điều khiển từ xa của TV</string>
   <string name="morphe_restore_old_cast_behavior_title">Khôi phục hành vi Cast cũ</string>
   <string name="morphe_restore_old_cast_behavior_summary">Phiên Cast vẫn duy trì kết nối khi chọn video khác hoặc đóng trình phát, nhờ đó các video tiếp tục phát trên TV</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Nếu video không hiển thị, hãy bật \"Chia sẻ hoạt động được 
   <string name="morphe_discord_rpc_activity_name_entry_author">Tên kênh</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Tiêu đề video</string>
   <string name="morphe_discord_rpc_button_label_summary">Văn bản của nút mở video</string>
-  <string name="morphe_discord_rpc_details_template_summary">Trình giữ chỗ: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Trình giữ chỗ: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Xóa video khỏi hồ sơ của bạn khi tạm dừng phát</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Hiển thị nút để mở video trong YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Hiển thị thời gian đã trôi qua và thời gian còn lại của video</string>
-  <string name="morphe_discord_rpc_state_template_summary">Trình giữ chỗ: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Tắt chạm hai lần để bỏ qua chương</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Tắt cử chỉ chạm bằng hai ngón để chuyển chương, tránh vô tình kích hoạt bằng một ngón</string>
@@ -685,6 +686,8 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_quick_actions_top_margin_title">Lề trên bảng nút thao tác nhanh</string>
   <string name="morphe_quick_actions_top_margin_summary">Đặt lề trên của bảng nút thao tác nhanh (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Xóa tìm kiếm khi mở</string>
+  <string name="morphe_clear_search_on_open_summary">Xóa truy vấn tìm kiếm trước đó khi trang tìm kiếm được mở</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Tắt tự động ẩn thanh điều hướng</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Giữ thanh điều hướng hiển thị khi cuộn</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Vô hiệu hóa các tab điều hướng trên thanh công cụ</string>
@@ -711,6 +714,13 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_hide_toolbar_chat_button_title">Ẩn nút Trò chuyện</string>
   <string name="morphe_hide_toolbar_companion_button_title">Ẩn nút Companion</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Ẩn nút Micro</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Ẩn nút Cài đặt trên trang tài khoản</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Ẩn nút Cài đặt YouTube trong thanh công cụ của trang tài khoản</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Tùy chọn này ẩn nút Cài đặt của trang tài khoản, vốn được dùng để truy cập Cài đặt.
+
+Để truy cập Cài đặt, hãy bật nút Cài đặt thông qua:
+• Điều hướng → Thanh điều hướng → Hiện nút Cài đặt
+• Điều hướng → Thanh công cụ → Hiện nút Cài đặt"</string>
   <string name="morphe_narrow_navigation_buttons_title">Thu hẹp nút điều hướng</string>
   <string name="morphe_narrow_navigation_buttons_summary">Giảm khoảng cách ngang giữa các nút. Không khả dụng với thanh điều hướng dạng kính, vốn có khoảng cách nút riêng</string>
   <string name="morphe_navigation_bar_animations_title">Bật hiệu ứng thanh điều hướng</string>
@@ -792,20 +802,11 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_auto_captions_style_entry_4">Hiển thị khi tắt tiếng</string>
   <string name="morphe_caption_known_audio_languages_title">Các ngôn ngữ đã biết</string>
   <string name="morphe_caption_known_audio_languages_summary">Ẩn phụ đề tự động cho những ngôn ngữ bạn hiểu</string>
-  <string name="morphe_auto_captions_style_summary">Chọn một chế độ sẽ áp dụng chế độ đó cho video và Shorts. Mỗi loại sẽ ghi nhớ các thay đổi CC sau đó một cách riêng biệt</string>
-  <string name="morphe_caption_shorts_mode_migrated">Shorts hiện sẽ sử dụng chế độ này cho đến khi bạn thực hiện lựa chọn CC</string>
-  <string name="morphe_shorts_auto_captions_style_title">Khả năng hiển thị phụ đề tự động của Shorts</string>
+  <string name="morphe_caption_regular_videos">Video thông thường</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Giống như video thông thường</string>
+  <string name="morphe_caption_link_shorts">Sử dụng cùng cài đặt cho Shorts</string>
   <string name="morphe_caption_known_languages_empty">Không có ngôn ngữ quen thuộc nào được chọn</string>
-  <string name="morphe_caption_reset_cc_title">Đặt lại các lựa chọn phụ đề thủ công</string>
-  <string name="morphe_caption_reset_cc_summary">Quên lựa chọn bật hoặc tắt đã lưu và quay lại chế độ hiển thị hiện tại</string>
-  <string name="morphe_caption_reset_watch_cc">Quên lựa chọn cho video</string>
-  <string name="morphe_caption_reset_shorts_cc">Quên lựa chọn cho Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">Thay đổi chế độ sẽ xóa các lựa chọn CC thủ công đã ghi nhớ cho video và Shorts</string>
   <string name="morphe_caption_known_picker_hint">Ẩn phụ đề tự động khi âm thanh bằng ngôn ngữ bạn chọn tại đây</string>
-  <string name="morphe_caption_reset_cc_empty">Không có lựa chọn phụ đề thủ công nào được lưu</string>
-  <string name="morphe_caption_reset_watch_done">Video sử dụng chế độ hiển thị phụ đề hiện tại</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts sử dụng chế độ hiển thị phụ đề hiện tại</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Các ngôn ngữ tự động dịch bổ sung</string>
   <string name="morphe_auto_translate_additional_languages_summary">Thêm các mục tiêu dịch có nhãn vào menu. Khả năng hiển thị tùy thuộc vào nguồn đã chọn</string>
@@ -829,7 +830,6 @@ Cần thiết lập \"Cookie phụ đề\""</string>
   <string name="morphe_captions_presentation_title">Diện mạo và hành vi</string>
   <string name="morphe_caption_visibility_group_title">Hiển thị</string>
   <string name="morphe_caption_languages_group_title">Ngôn ngữ</string>
-  <string name="morphe_caption_visibility_explanation">Áp dụng cho video và Shorts. Các lựa chọn CC thủ công được ghi nhớ riêng biệt và được ưu tiên cho đến khi bạn thay đổi chế độ này</string>
   <string name="morphe_community_captions_title">Bật phụ đề cộng đồng</string>
   <string name="morphe_community_captions_summary">Gửi ID video YouTube hiện tại đến NekoCap để tìm phụ đề công khai. Nội dung phụ đề chỉ được lấy khi bạn chọn một bản track</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Cần thiết lập \"Cookie phụ đề\""</string>
   <string name="morphe_community_captions_raw_format">Bản track NekoCap này sử dụng định dạng tệp phụ đề không được hỗ trợ. Phụ đề hiện tại sẽ được giữ nguyên</string>
   <string name="morphe_community_captions_error">Không thể tải phụ đề cộng đồng. Phụ đề hiện tại sẽ được giữ nguyên</string>
   <string name="morphe_community_captions_ready">Phụ đề cộng đồng đã được thiết lập cho video này</string>
-  <string name="morphe_captions_about_visibility_title">Hiển thị tự động</string>
-  <string name="morphe_captions_about_visibility_summary">"Chọn xem phụ đề sẽ tuân theo YouTube, luôn xuất hiện, luôn tắt, hoặc chỉ xuất hiện khi âm thanh bị tắt tiếng hoặc bật tiếng.
+  <string name="morphe_captions_about_automatic_visibility_title">Khả năng hiển thị tự động</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Mặc định sẽ tuân theo YouTube. Để chọn chế độ khác cho Shorts, hãy mở Phụ đề tự động và tắt \"Sử dụng cùng cài đặt cho Shorts\". Chọn một chế độ trong mỗi tab, sau đó nhấn Lưu.
 
-Các lựa chọn CC thủ công của bạn sẽ được ưu tiên và được ghi nhớ riêng cho Watch và Shorts. Sử dụng Đặt lại lựa chọn phụ đề thủ công để xóa bất kỳ lựa chọn đã lưu nào mà không thay đổi chế độ tự động. Việc chọn một chế độ khác sẽ xóa cả hai lựa chọn đã lưu."</string>
+Nút CC thay đổi khả năng hiển thị cho video hiện tại. Video tiếp theo sẽ sử dụng cài đặt tự động của video đó."</string>
   <string name="morphe_captions_about_languages_title">Tùy chọn ngôn ngữ</string>
   <string name="morphe_captions_about_languages_summary">"Sắp xếp các ngôn ngữ Ưu tiên theo thứ tự ưu tiên. Lựa chọn khả dụng đầu tiên sẽ được sử dụng. Ngôn ngữ ứng dụng tuân theo ngôn ngữ ứng dụng hiện tại của bạn; Ngôn ngữ video gốc tuân theo video thay vì một ngôn ngữ cố định.
 
@@ -1400,7 +1400,10 @@ Cài đặt → Phát (hoặc Tự động phát) → tự động phát video t
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Ẩn video \"Chỉ dành cho hội viên\"</string>
   <string name="morphe_hide_members_only_videos_summary">Ẩn các video có huy hiệu \"Chỉ dành cho hội viên\" của hội viên kênh trong các nguồn cấp dữ liệu, trang kênh và video liên quan, cũng như thẻ \"Chỉ dành cho hội viên\" của thanh bộ lọc kênh</string>
+  <string name="morphe_hide_course_cards_title">Ẩn thẻ khóa học</string>
   <string name="morphe_hide_mix_playlists_title">Ẩn danh sách phát kết hợp</string>
+  <string name="morphe_hide_playlist_cards_title">Ẩn thẻ danh sách phát</string>
+  <string name="morphe_hide_podcast_cards_title">Ẩn thẻ podcast</string>
   <string name="morphe_hide_movies_section_title">Ẩn phần phim</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Ẩn tiêu đề menu Thông báo</string>
@@ -1768,6 +1771,8 @@ Hạn chế:
   <string name="morphe_hide_shorts_gesture_hints_title">Ẩn gợi ý cử chỉ</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Ẩn nút \"Phông xanh\"</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Ẩn nút hashtag</string>
+  <string name="morphe_hide_shorts_header_title">Ẩn tiêu đề</string>
+  <string name="morphe_hide_shorts_header_summary">Ẩn nút quay lại, tiêu đề, tìm kiếm và các nút menu ở phía trên cùng của trình phát Shorts. Khi đó, tìm kiếm và menu sẽ không khả dụng trong Shorts, và chỉ cử chỉ hoặc nút quay lại của hệ thống mới có thể quay lại</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ẩn trong Trang chủ và video liên quan</string>
   <string name="morphe_hide_shorts_info_panel_title">Ẩn bảng thông tin</string>
@@ -2089,6 +2094,7 @@ Hạn chế:
   <string name="morphe_change_start_page_entry_sports">Thể thao</string>
   <string name="morphe_change_start_page_entry_trending">Xu hướng</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Thực tế ảo</string>
+  <string name="morphe_change_start_page_entry_you">Bạn</string>
   <string name="morphe_change_start_page_entry_your_clips">Clip của bạn</string>
   <string name="morphe_change_start_page_entry_your_videos">Video của bạn</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2235,6 +2241,11 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_external_browser_summary">Mở liên kết trong trình duyệt bên ngoài thay vì trình duyệt trong ứng dụng</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Không có liên kết YouTube trong văn bản được chia sẻ</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Buộc RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Các thành phần bố cục được vẽ bằng RenderNext, trình kết xuất mới hơn của ứng dụng. Các thành phần bị Morphe ẩn vẫn được vẽ bằng Litho</string>
+  <string name="morphe_force_rendernext_summary_off">Các thành phần bố cục được vẽ bằng trình kết xuất do ứng dụng chọn</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext vẫn đang trong giai đoạn thử nghiệm trong ứng dụng, và một số thành phần có thể được vẽ không chính xác hoặc không được vẽ</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Khôi phục kiểu nút trình phát cũ</string>
   <string name="morphe_restore_old_player_buttons_summary">Khôi phục giao diện điều khiển trình phát kiểu cũ, mỏng hơn</string>

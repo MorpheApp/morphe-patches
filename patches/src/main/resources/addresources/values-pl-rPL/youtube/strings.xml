@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Jakość filmu</string>
   <string name="morphe_cast_ad_free_quality_summary">Najwyższa jakość wysyłana do urządzenia Cast. Przy wolnym połączeniu odtwarzane są niższe jakości</string>
   <string name="morphe_cast_ad_free_stop">Zatrzymaj przesyłanie</string>
+  <string name="morphe_disable_tv_autoconnect_title">Wyłącz automatyczne łączenie z telewizorem</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Aplikacja nie łączy się samoczynnie z telewizorem odtwarzającym film na tym samym koncie i nie otwiera pilota do telewizora</string>
   <string name="morphe_restore_old_cast_behavior_title">Przywróć stare zachowanie przesyłania</string>
   <string name="morphe_restore_old_cast_behavior_summary">Sesja przesyłania pozostaje połączona po wybraniu innego filmu lub zamknięciu odtwarzacza, dzięki czemu filmy nadal odtwarzają się na telewizorze</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Nazwa kanału</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Tytuł filmu</string>
   <string name="morphe_discord_rpc_button_label_summary">Tekst przycisku otwierającego film</string>
-  <string name="morphe_discord_rpc_details_template_summary">Zmienne: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Zmienne: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Usuwa film z profilu, gdy odtwarzanie jest wstrzymane</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Wyświetla przycisk otwierający film w YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Wyświetla upływający i pozostały czas filmu</string>
-  <string name="morphe_discord_rpc_state_template_summary">Zmienne: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Wyłącz pominięcie rozdziału podwójnym dotknięciem</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Wyłącza gest podwójnego dotknięcia dwoma palcami do pomijania rozdziałów, który bywa przypadkowo wywoływany jednym palcem</string>
@@ -244,42 +245,42 @@ Folder eksportu: %s"</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Zablokowana prędkość zostaje wyłączona po rozpoczęciu innego filmu</string>
   <!-- interaction.keyboard.keyboardShortcutsPatch -->
   <string name="morphe_keyboard_shortcuts_screen_title">Skróty klawiszowe</string>
-  <string name="morphe_keyboard_shortcuts_screen_summary">Steruj odtwarzaczem za pomocą klawiatury sprzętowej</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">Steruj odtwarzaczem za pomocą fizycznej klawiatury</string>
   <string name="morphe_keyboard_shortcuts_title">Skróty klawiszowe</string>
-  <string name="morphe_keyboard_shortcuts_summary">Dodaje do aplikacji skróty dostępne na stronie internetowej. Klawisze są ignorowane podczas pisania</string>
-  <string name="morphe_keyboard_shortcut_play_pause_title">K odtwarza i wznawia</string>
+  <string name="morphe_keyboard_shortcuts_summary">Dodaje do aplikacji skróty znane ze strony internetowej. Klawisze są ignorowane podczas pisania</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K odtwarza i wstrzymuje</string>
   <string name="morphe_keyboard_shortcut_hold_speed_title">Przytrzymaj spację, aby przyspieszyć</string>
-  <string name="morphe_keyboard_shortcut_hold_speed_summary">Przytrzymanie spacji odtwarza materiał z podwójną prędkością do momentu puszczenia, zamiast wielokrotnego odtwarzania i wstrzymywania. Naciśnięcie spacji nadal wstrzymuje i wznawia odtwarzanie</string>
-  <string name="morphe_keyboard_shortcut_seek_title">Klawisze J i L cofają i przewijają do przodu</string>
-  <string name="morphe_keyboard_shortcut_seek_length_title">Długość cofania &amp; przewijania</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">Przytrzymanie spacji odtwarza z podwójną prędkością do momentu jej puszczenia, zamiast w kółko odtwarzać i wstrzymywać. Krótkie naciśnięcie spacji nadal odtwarza i wstrzymuje</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J i L przewijają do tyłu i do przodu</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">Długość przewijania do tyłu i do przodu</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 sekund</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 sekund</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 sekund</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 sekund</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 sekund</string>
-  <string name="morphe_keyboard_shortcut_speed_title">Shift z klawiszami , i . zmienia prędkość</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift z , i . zmieniają prędkość</string>
   <string name="morphe_keyboard_shortcut_speed_summary">Każde naciśnięcie zmienia prędkość odtwarzania o jedną czwartą</string>
-  <string name="morphe_keyboard_shortcut_step_title">Klawisze , i . pozwalają przesuwać się po wideo</string>
-  <string name="morphe_keyboard_shortcut_step_summary">Wstrzymuje i przesuwa o około jedną klatkę. Przeszukiwanie odbywa się według czasu, a nie klatek, więc krok ląduje na pobliskiej klatce zamiast dokładnie na następnej</string>
-  <string name="morphe_keyboard_shortcut_start_end_title">Home i End przeskakują do końców</string>
-  <string name="morphe_keyboard_shortcut_percentage_title">0-9 przeskakują w filmie</string>
-  <string name="morphe_keyboard_shortcut_percentage_summary">Przeskakuje do odpowiedniej dziesiątej części filmu, więc 5 to połowa</string>
+  <string name="morphe_keyboard_shortcut_step_title">, i . przewijają film klatka po klatce</string>
+  <string name="morphe_keyboard_shortcut_step_summary">Wstrzymuje odtwarzanie i przesuwa o około jedną klatkę. Przewijanie odbywa się według czasu, a nie klatek, więc krok trafia w pobliską klatkę zamiast dokładnie w następną</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home i End skaczą na początek i koniec</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">Od 0 do 9 skaczą po filmie</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">Skacze do odpowiedniej dziesiątej części filmu, więc 5 to połowa</string>
   <string name="morphe_keyboard_shortcut_volume_title">Strzałki w górę i w dół zmieniają głośność</string>
-  <string name="morphe_keyboard_shortcut_volume_summary">Tylko gdy film jest otwarty. W pozostałych miejscach strzałki poruszają się między elementami na ekranie, a ta funkcja je od tego odciąga</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">Tylko gdy otwarty jest film. W pozostałych miejscach strzałki służą do poruszania się po elementach na ekranie, a ta opcja im to odbiera</string>
   <string name="morphe_keyboard_shortcut_mute_title">M wycisza</string>
-  <string name="morphe_keyboard_shortcut_mute_summary">Wycisza głośność multimediów, ponieważ aplikacja nie oferuje sposobu na samodzielne wyciszenie odtwarzacza</string>
-  <string name="morphe_keyboard_shortcut_fullscreen_title">F przełącza tryb pełnoekranowy</string>
-  <string name="morphe_keyboard_shortcut_miniplayer_title">I pomniejsza odtwarzacz</string>
-  <string name="morphe_keyboard_shortcut_miniplayer_summary">Przenosi odtwarzacz do rogu i przywraca go z powrotem. Nie działa w trybie pełnoekranowym, gdzie powrót skutkuje wyjściem z tego trybu</string>
-  <string name="morphe_keyboard_shortcut_next_previous_title">Shift z N i P zmienia wideo</string>
-  <string name="morphe_keyboard_shortcut_next_previous_summary">Naciska przyciski następnego i poprzedniego filmu w odtwarzaczu, więc nic się nie dzieje tam, gdzie odtwarzacz ich nie oferuje</string>
-  <string name="morphe_keyboard_shortcut_search_title">Control i F otwierają wyszukiwanie</string>
-  <string name="morphe_keyboard_shortcut_refresh_title">Control i R odświeżają feed</string>
-  <string name="morphe_keyboard_shortcut_refresh_summary">Odświeża feed w taki sam sposób, jak pociągnięcie w dół. Działa tylko tam, gdzie istnieje feed do pociągnięcia</string>
-  <string name="morphe_keyboard_shortcuts_show_list_title">Control otwiera listę skrótów</string>
-  <string name="morphe_keyboard_shortcuts_show_list_summary">Aplikacja otwiera własną listę skrótów, gdy klawisz control jest naciskany samodzielnie. Wyłącz to, aby to zatrzymać. Control nadal działa jako część skrótu</string>
-  <string name="morphe_keyboard_shortcuts_hide_controls_title">Ukryj sterowanie odtwarzaczem</string>
-  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Zapobiega wyświetlaniu sterowania odtwarzaczem podczas wstrzymywania lub przewijania za pomocą skrótów, ponieważ korzystasz z klawiatury, a nie z przycisków</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">Wycisza głośność multimediów, ponieważ aplikacja sama nie oferuje wyciszenia odtwarzacza</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F przełącza pełny ekran</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">I zmniejsza odtwarzacz</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">Chowa odtwarzacz w rogu i przywraca go z powrotem. Nie działa na pełnym ekranie, gdzie cofnięcie zamiast tego zamyka tryb pełnoekranowy</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift z N i P zmieniają film</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">Naciska przyciski następnego i poprzedniego filmu w odtwarzaczu, więc nic się nie dzieje, jeśli odtwarzacz ich nie udostępnia</string>
+  <string name="morphe_keyboard_shortcut_search_title">Ctrl i F otwierają wyszukiwanie</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Ctrl i R odświeżają stronę</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">Odświeża stronę tak samo jak przeciągnięcie w dół. Działa tylko tam, gdzie jest strona do odświeżenia</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Ctrl otwiera listę skrótów</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">Aplikacja otwiera własną listę skrótów po naciśnięciu samego klawisza Ctrl. Wyłącz tę opcję, aby temu zapobiec. Ctrl nadal działa jako część skrótu</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">Pozostaw przyciski sterowania odtwarzacza ukryte</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Zapobiega pojawianiu się przycisków sterowania odtwarzacza, gdy skrót wstrzymuje lub przewija film, skoro używasz klawiatury zamiast przycisków</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Liczba zapętleń</string>
   <string name="morphe_loop_count_screen_summary">Zdecyduj, ile razy film ma zostać zapętlony przed przejściem do następnego filmu</string>
@@ -685,6 +686,8 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <string name="morphe_quick_actions_top_margin_title">Górny margines paska akcji</string>
   <string name="morphe_quick_actions_top_margin_summary">Ustaw górny margines paska akcji (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Wyczyść wyszukiwanie przy otwieraniu</string>
+  <string name="morphe_clear_search_on_open_summary">Wyczyszcza poprzednie zapytanie wyszukiwania podczas otwierania strony wyszukiwania</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Wyłącz automatyczne ukrywanie paska nawigacji</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Utrzymuje widoczność paska nawigacji podczas przewijania</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Wyłącz zakładki nawigacji na pasku narzędzi</string>
@@ -711,6 +714,13 @@ Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzęd
   <string name="morphe_hide_toolbar_chat_button_title">Ukryj przycisk Czat</string>
   <string name="morphe_hide_toolbar_companion_button_title">Ukryj przycisk Towarzysz</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Ukryj przycisk Mikrofon</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Ukryj przycisk Ustawienia na stronie konta</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Ukrywa przycisk Ustawienia YouTube na pasku narzędzi strony konta</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Ukrywa to przycisk Ustawienia na stronie konta, który służy do otwierania Ustawień.
+
+Aby uzyskać dostęp do Ustawień, włącz przycisk Ustawienia w:
+• Nawigacja → Pasek nawigacji → Pokaż przycisk Ustawienia
+• Nawigacja → Pasek narzędzi → Pokaż przycisk Ustawienia"</string>
   <string name="morphe_narrow_navigation_buttons_title">Włącz wąskie przyciski nawigacji</string>
   <string name="morphe_narrow_navigation_buttons_summary">Zmniejsza poziomy odstęp między przyciskami. Niedostępne przy szklanym pasku nawigacji, który ma własne ustawienia odstępów</string>
   <string name="morphe_navigation_bar_animations_title">Włącz animacje paska nawigacji</string>
@@ -792,20 +802,11 @@ Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzęd
   <string name="morphe_auto_captions_style_entry_4">Pokazuj przy wyciszonym dźwięku</string>
   <string name="morphe_caption_known_audio_languages_title">Znane języki</string>
   <string name="morphe_caption_known_audio_languages_summary">Ukrywaj automatyczne napisy dla języków, które rozumiesz</string>
-  <string name="morphe_auto_captions_style_summary">Wybór trybu stosuje go do filmów i Shorts. Każdy z nich zapamiętuje późniejsze zmiany napisów osobno</string>
-  <string name="morphe_caption_shorts_mode_migrated">Shorts używają teraz tego trybu do czasu ręcznego wyboru napisów</string>
-  <string name="morphe_shorts_auto_captions_style_title">Widoczność automatycznych napisów w Shorts</string>
+  <string name="morphe_caption_regular_videos">Zwykłe filmy</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Tak jak w zwykłych filmach</string>
+  <string name="morphe_caption_link_shorts">Użyj tego samego ustawienia dla Shorts</string>
   <string name="morphe_caption_known_languages_empty">Nie wybrano żadnych znanych języków</string>
-  <string name="morphe_caption_reset_cc_title">Zresetuj ręczne wybory napisów</string>
-  <string name="morphe_caption_reset_cc_summary">Zapomina o zapisanym wyborze włączenia lub wyłączenia i wraca do bieżącego trybu widoczności</string>
-  <string name="morphe_caption_reset_watch_cc">Zapomnij o wyborze dla filmów</string>
-  <string name="morphe_caption_reset_shorts_cc">Zapomnij o wyborze dla Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">Zmiana trybu czyści zapamiętane ręczne wybory napisów dla filmów i Shorts</string>
   <string name="morphe_caption_known_picker_hint">Ukrywaj automatyczne napisy, gdy ścieżka dźwiękowa jest w wybranym tutaj języku</string>
-  <string name="morphe_caption_reset_cc_empty">Brak zapisanych ręcznych wyborów napisów</string>
-  <string name="morphe_caption_reset_watch_done">Filmy używają bieżącego trybu widoczności napisów</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts używają bieżącego trybu widoczności napisów</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Dodatkowe języki automatycznego tłumaczenia</string>
   <string name="morphe_auto_translate_additional_languages_summary">Dodaje do menu oznaczone języki docelowe tłumaczenia. Dostępność zależy od wybranego źródła</string>
@@ -829,7 +830,6 @@ Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzęd
   <string name="morphe_captions_presentation_title">Wygląd i działanie</string>
   <string name="morphe_caption_visibility_group_title">Widoczność</string>
   <string name="morphe_caption_languages_group_title">Języki</string>
-  <string name="morphe_caption_visibility_explanation">Dotyczy filmów i Shorts. Ręczne wybory napisów są zapamiętywane osobno i mają pierwszeństwo do momentu zmiany tego trybu</string>
   <string name="morphe_community_captions_title">Włącz napisy społeczności</string>
   <string name="morphe_community_captions_summary">Wysyła bieżący identyfikator filmu YouTube do NekoCap, aby znaleźć publiczne napisy. Treść napisów jest pobierana dopiero po wybraniu ścieżki</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzęd
   <string name="morphe_community_captions_raw_format">Ta ścieżka NekoCap używa nieobsługiwanego formatu pliku napisów. Bieżące napisy zostaną zachowane</string>
   <string name="morphe_community_captions_error">Nie udało się wczytać napisów społeczności. Bieżące napisy zostaną zachowane</string>
   <string name="morphe_community_captions_ready">Ustawiono napisy społeczności dla tego filmu</string>
-  <string name="morphe_captions_about_visibility_title">Automatyczna widoczność</string>
-  <string name="morphe_captions_about_visibility_summary">"Wybierz, czy napisy mają działać zgodnie z ustawieniami YouTube, zawsze się wyświetlać, pozostawać wyłączone, czy pojawiać się tylko przy wyciszonym lub włączonym dźwięku
+  <string name="morphe_captions_about_automatic_visibility_title">Automatyczna widoczność</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Ustawienie domyślne jest zgodne z YouTube. Aby wybrać inny tryb dla Shorts, otwórz \"Automatyczne napisy\" i wyłącz opcję \"Użyj tego samego ustawienia dla Shorts\". Wybierz tryb na każdej karcie, a następnie dotknij \"Zapisz\".
 
-Twoje ręczne wybory napisów mają pierwszeństwo i są zapamiętywane osobno dla filmów i Shorts. Użyj opcji \"Zresetuj ręczne wybory napisów\", aby wyczyścić dowolny z zapisanych wyborów bez zmiany trybu automatycznego. Wybór innego trybu czyści oba zapisane wybory"</string>
+​Przycisk napisów zmienia widoczność dla bieżącego filmu. Następny film użyje swojego ustawienia automatycznego."</string>
   <string name="morphe_captions_about_languages_title">Ustawienia języka</string>
   <string name="morphe_captions_about_languages_summary">"Ułóż \"Preferowane języki\" w kolejności priorytetów. Używany jest pierwszy dostępny wybór. \"Język aplikacji\" podąża za bieżącym językiem aplikacji, a \"Oryginalny język filmu\" dostosowuje się do filmu zamiast stałego języka
 
@@ -1013,25 +1013,26 @@ Transkrypcja musi być dostępna. Pliki SRT i WebVTT wykorzystują jej dostępne
   <!-- layout.captions.transcriptSearchPatch -->
   <string name="morphe_transcript_search_category_title">Wyszukiwanie w transkrypcji</string>
   <string name="morphe_transcript_search_title">Włącz wyszukiwanie w transkrypcji</string>
-  <string name="morphe_transcript_search_ai_hint">Znajduj wypowiedziane słowa lub frazy w transkrypcji filmu i przechodź do ich znaczników czasowych</string>
-  <string name="morphe_transcript_search_summary">Dodaje przycisk wyszukiwania do panelu transkrypcji, aby odnaleźć wypowiedziane słowa, podświetlić dopasowania na pasku postępu i przełączać się między nimi</string>
+  <string name="morphe_transcript_search_ai_hint">Znajdź wypowiedziane słowa lub frazy w transkrypcji filmu i przejdź do ich znaczników czasu</string>
+  <string name="morphe_transcript_search_summary">Dodaje przycisk wyszukiwania do panelu transkrypcji, aby znajdować wypowiedziane słowa, podświetlać dopasowania na pasku postępu i przechodzić między nimi</string>
   <string name="morphe_transcript_search_flyout_title">Pokaż w menu odtwarzacza</string>
-  <string name="morphe_transcript_search_flyout_summary">Dodaje opcję \"Wyszukaj w transkrypcji\" do menu odtwarzacza wideo</string>
+  <string name="morphe_transcript_search_flyout_summary">Dodaje opcję \"Szukaj w transkrypcji\" do menu odtwarzacza filmów</string>
   <string name="morphe_transcript_search_menu_title">Szukaj w transkrypcji</string>
   <string name="morphe_transcript_search_hint">Szukaj wypowiedzianych słów</string>
   <string name="morphe_transcript_search_line_one">1 wiersz</string>
-  <string name="morphe_transcript_search_no_transcript">Brak transkrypcji dla tego filmu</string>
+  <string name="morphe_transcript_search_line_many">Wiersze: %s</string>
+  <string name="morphe_transcript_search_no_transcript">Brak dostępnej transkrypcji dla tego filmu</string>
   <string name="morphe_transcript_search_no_matches">Nie znaleziono dopasowań</string>
-  <string name="morphe_transcript_search_error">Nie udało się załadować transkrypcji</string>
+  <string name="morphe_transcript_search_error">Nie udało się wczytać transkrypcji</string>
   <string name="morphe_transcript_search_match_one">1 dopasowanie</string>
-  <string name="morphe_transcript_search_match_many">%s dopasowań</string>
+  <string name="morphe_transcript_search_match_many">Dopasowania: %s</string>
   <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
   <string name="morphe_transcript_search_open_list">Pokaż listę dopasowań</string>
   <string name="morphe_transcript_search_previous">Poprzednie dopasowanie</string>
   <string name="morphe_transcript_search_next">Następne dopasowanie</string>
   <string name="morphe_transcript_search_close">Zamknij wyszukiwanie w transkrypcji</string>
   <string name="morphe_transcript_search_precision_word">Czas słowa</string>
-  <string name="morphe_transcript_search_precision_line">Początek linii</string>
+  <string name="morphe_transcript_search_precision_line">Początek wiersza</string>
   <string name="morphe_transcript_search_truncated">Wyświetlanie dopasowań z pierwszych %s min (osiągnięto limit rozmiaru transkrypcji)</string>
   <string name="morphe_copy_transcript_language_title">Język</string>
   <string name="morphe_copy_transcript_auto_generated">%s (wygenerowane automatycznie)</string>
@@ -1398,7 +1399,10 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Ukryj filmy \"Tylko wspierający\"</string>
   <string name="morphe_hide_members_only_videos_summary">Ukrywa filmy z plakietką wspierania kanału \"Tylko wspierający\" w kanałach, na stronach kanałów i w powiązanych filmach oraz filtr \"Tylko wspierający\" na pasku filtrów kanału</string>
+  <string name="morphe_hide_course_cards_title">Ukryj karty kursów</string>
   <string name="morphe_hide_mix_playlists_title">Ukryj składanki</string>
+  <string name="morphe_hide_playlist_cards_title">Ukryj karty playlist</string>
+  <string name="morphe_hide_podcast_cards_title">Ukryj karty podcastów</string>
   <string name="morphe_hide_movies_section_title">Ukryj sekcję filmów kinowych</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Ukryj nagłówek menu Powiadomienia</string>
@@ -1766,6 +1770,8 @@ Ograniczenia:
   <string name="morphe_hide_shorts_gesture_hints_title">Ukryj podpowiedzi gestów</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Ukryj przycisk \"Zielone tło\"</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Ukryj przycisk Hashtag</string>
+  <string name="morphe_hide_shorts_header_title">Ukryj nagłówek</string>
+  <string name="morphe_hide_shorts_header_summary">Ukrywa przycisk wstecz, tytuł, wyszukiwanie i przyciski menu u góry odtwarzacza Shorts. Wyszukiwanie i menu są wtedy niedostępne w Shorts, a jedynie systemowy gest lub przycisk wstecz pozwala wrócić</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ukryj na stronie głównej i w powiązanych filmach</string>
   <string name="morphe_hide_shorts_info_panel_title">Ukryj panel informacyjny</string>
@@ -2087,6 +2093,7 @@ Ograniczenia:
   <string name="morphe_change_start_page_entry_sports">Sport</string>
   <string name="morphe_change_start_page_entry_trending">Na czasie</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Rzeczywistość wirtualna</string>
+  <string name="morphe_change_start_page_entry_you">Ty</string>
   <string name="morphe_change_start_page_entry_your_clips">Klipy</string>
   <string name="morphe_change_start_page_entry_your_videos">Twoje filmy</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2200,7 +2207,7 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_daily_video_limit_reached_message">Osiągnięto dzienny limit filmów (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_render_next_title">Logowanie RenderNext</string>
-  <string name="morphe_debug_render_next_summary">Loguje widoki, teksty i obrazy rysowane przez RenderNext dla każdego komponentu układu. Może to pomóc znaleźć wewnętrzne części komponentów, których nie pokazuje logowanie Litho</string>
+  <string name="morphe_debug_render_next_summary">Loguje widoki, teksty i obrazy rysowane przez RenderNext dla każdego elementu układu. Może to pomóc znaleźć wewnętrzne części elementów, których nie pokazuje logowanie Litho</string>
   <string name="morphe_debug_render_next_user_dialog_message">"Loguje teksty rysowane na ekranie, które mogą zawierać dane użytkownika, takie jak nazwa Twojego kanału i komentarze"</string>
   <string name="morphe_debug_save_push_notifications_title">Zapisuj powiadomienia push</string>
   <string name="morphe_debug_save_push_notifications_summary">Zapisuje otrzymane powiadomienia push do pliku w danych aplikacji. Plik może zawierać prywatne informacje, takie jak treści powiadomień i nazwy kanałów</string>
@@ -2233,6 +2240,11 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_external_browser_summary">Otwiera linki w zewnętrznej przeglądarce zamiast we wbudowanej</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Brak linku do YouTube w udostępnionym tekście</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Wymuś RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Elementy układu są rysowane za pomocą RenderNext, nowszego silnika renderującego aplikacji. Elementy ukrywane przez Morphe nadal są rysowane za pomocą Litho</string>
+  <string name="morphe_force_rendernext_summary_off">Elementy układu są rysowane za pomocą silnika renderującego wybranego przez aplikację</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext jest w aplikacji nadal funkcją eksperymentalną, dlatego niektóre elementy mogą wyświetlać się nieprawidłowo lub wcale</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Przywróć stary styl przycisków odtwarzacza</string>
   <string name="morphe_restore_old_player_buttons_summary">Przywraca pogrubione elementy sterujące odtwarzaczem do starszego, cieńszego stylu wizualnego</string>
