@@ -36,8 +36,6 @@ import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.JavaScriptClient
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.JavaScriptVariantAvailability;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.WebsiteClientAvailability;
 import app.morphe.extension.shared.spoof.js.JavaScriptVariant;
-import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorChangeForegroundAvailability;
-import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorCustomAvailability;
 import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorDark;
 import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorLight;
 
@@ -91,9 +89,14 @@ public class SharedYouTubeSettings extends BaseSettings {
     // Theme
     public static final EnumSetting<ThemeColorDark> THEME_COLOR_DARK = new EnumSetting<>("morphe_theme_color_dark", ThemeColorDark.PURE_BLACK, true);
     public static final EnumSetting<ThemeColorLight> THEME_COLOR_LIGHT = new EnumSetting<>("morphe_theme_color_light", ThemeColorLight.WHITE, true);
-    public static final StringSetting THEME_COLOR_DARK_CUSTOM = new StringSetting("morphe_theme_color_dark_custom", "#0F0F0F", true, new ThemeColorCustomAvailability(THEME_COLOR_DARK));
-    public static final StringSetting THEME_COLOR_LIGHT_CUSTOM = new StringSetting("morphe_theme_color_light_custom", "#FFFFFF", true, new ThemeColorCustomAvailability(THEME_COLOR_LIGHT));
-    public static final BooleanSetting THEME_COLOR_CHANGE_FOREGROUND = new BooleanSetting("morphe_theme_color_change_foreground", false, true, new ThemeColorChangeForegroundAvailability());
+    public static final StringSetting THEME_COLOR_DARK_CUSTOM = new StringSetting("morphe_theme_color_dark_custom", "#0F0F0F", true);
+    public static final StringSetting THEME_COLOR_LIGHT_CUSTOM = new StringSetting("morphe_theme_color_light_custom", "#FFFFFF", true);
+    public static final StringSetting THEME_COLOR_DARK_FOREGROUND = new StringSetting("morphe_theme_color_dark_foreground", "#FFFFFF", true);
+    public static final StringSetting THEME_COLOR_LIGHT_FOREGROUND = new StringSetting("morphe_theme_color_light_foreground", "#000000", true);
+    public static final StringSetting THEME_COLOR_DARK_ACCENT = new StringSetting("morphe_theme_color_dark_accent", "#FF0000", true);
+    public static final StringSetting THEME_COLOR_LIGHT_ACCENT = new StringSetting("morphe_theme_color_light_accent", "#FF0000", true);
+    public static final BooleanSetting MUSIC_LIGHT_THEME = new BooleanSetting("morphe_music_light_theme", FALSE, true);
+    public static final BooleanSetting THEME_COLOR_CHANGE_FOREGROUND = new BooleanSetting("morphe_theme_color_change_foreground", FALSE, true);
     public static final BooleanSetting THEME_LAST_USED_DARK_MODE = new BooleanSetting("morphe_theme_last_used_dark_mode", Utils.isDarkModeEnabled(), false, ImportExport.EXCLUDE);
     public static final IntegerSetting THEME_LAST_SPLASH_SCREEN_INDEX = new IntegerSetting("morphe_theme_last_splash_screen_index", -1, false, ImportExport.EXCLUDE);
 

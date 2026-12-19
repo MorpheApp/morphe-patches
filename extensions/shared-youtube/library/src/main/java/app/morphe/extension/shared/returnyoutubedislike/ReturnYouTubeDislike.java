@@ -226,7 +226,7 @@ public class ReturnYouTubeDislike {
                     // Check if colors match to fix changing light/dark mode while player is opened
                     // and avoid recreating the span. But if theme foreground color is replaced
                     // then always use replacement span as-is.
-                    if ((ThemeColorPatch.isPatchIncluded() && SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get())
+                    if ((ThemeColorPatch.isPatchIncluded() && ThemeColorPatch.isForegroundColorChanged())
                             || spansHaveEqualTextAndColor(original, originalDislikeSpan)) {
                         Logger.printDebug(() -> "Replacing span: " + original + " with " +
                                 "previously created dislike span of data: " + videoId);

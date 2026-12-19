@@ -11,12 +11,15 @@
 package app.morphe.patches.music.layout.theme
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
@@ -63,4 +66,58 @@ internal object TopBarNewContentDotFingerprint : Fingerprint(
             location = MatchAfterWithin(5)
         )
     )
+)
+
+/**
+ * Glide `SingleRequest.onResourceReady`, which has the model of the request, such as the url,
+ * and the loaded image together. Glide keeps both strings for its error messages.
+ */
+internal object GlideOnResourceReadyFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("Expected to receive an object of "),
+        string("Expected to receive a Resource<R> with an object of "),
+        // Resource.get(), the loaded image.
+        methodCall(
+            parameters = listOf(),
+            returnType = "Ljava/lang/Object;",
+            opcode = Opcode.INVOKE_INTERFACE
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        // The model, which Glide formats into its log line.
+        fieldAccess(type = "Ljava/lang/Object;", opcode = Opcode.IGET_OBJECT),
+        methodCall(
+            definingClass = "Ljava/lang/String;",
+            name = "valueOf",
+            parameters = listOf("Ljava/lang/Object;"),
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Constructor of the drawable the app draws a loaded bitmap with, which the image views
+ * of the feed and of Litho hold.
+ */
+internal object BitmapImageDrawableConstructorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    parameters = listOf("Landroid/graphics/Bitmap;", $$"Landroid/widget/ImageView$ScaleType;", "L"),
+    custom = { _, classDef ->
+        classDef.superclass == "Landroid/graphics/drawable/Drawable;"
+    }
+)
+
+/**
+ * Constructor of the rounded drawable of the RoundedImageView library, which the thumbnails
+ * of the library hold.
+ */
+internal object RoundedDrawableConstructorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    parameters = listOf("Landroid/graphics/Bitmap;"),
+    filters = listOf(
+        methodCall(definingClass = "Landroid/graphics/BitmapShader;", name = "<init>")
+    ),
+    custom = { _, classDef ->
+        classDef.superclass == "Landroid/graphics/drawable/Drawable;"
+    }
 )
