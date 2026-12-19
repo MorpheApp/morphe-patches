@@ -314,8 +314,10 @@ public final class SoundFxEngine {
         if (track == null) {
             ByteBuffer out = ByteBuffer.allocateDirect(safeSize).order(ByteOrder.LITTLE_ENDIAN);
             ByteBuffer dup = src.duplicate();
-            dup.position(origPos).limit(origPos + safeSize);
-            out.put(dup).flip();
+            dup.position(origPos);
+            dup.limit(origPos + safeSize);
+            out.put(dup);
+            out.flip();
             return out;
         }
 
@@ -666,7 +668,8 @@ public final class SoundFxEngine {
                     && fingerprint(src, origPos, origPos + pendingRemaining) == pendingSig) {
                 int off = origPos - scratchSrcStart;
                 if (off >= 0 && off + size <= scratch.capacity()) {
-                    scratch.limit(off + size).position(off);
+                    scratch.limit(off + size);
+                    scratch.position(off);
                     return scratch;
                 }
             }
@@ -675,8 +678,11 @@ public final class SoundFxEngine {
             }
             scratch.clear();
             ByteBuffer dup = src.duplicate();
-            dup.position(origPos).limit(origPos + size);
-            scratch.put(dup).flip().order(ByteOrder.LITTLE_ENDIAN);
+            dup.position(origPos);
+            dup.limit(origPos + size);
+            scratch.put(dup);
+            scratch.flip();
+            scratch.order(ByteOrder.LITTLE_ENDIAN);
             if (runDsp && p != null) processStereo(scratch, size, enc, p);
             scratch.rewind();
             if (allowCache) {
