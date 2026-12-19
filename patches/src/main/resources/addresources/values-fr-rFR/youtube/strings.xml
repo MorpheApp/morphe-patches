@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Qualité vidéo</string>
   <string name="morphe_cast_ad_free_quality_summary">Qualité maximale envoyée à l\'appareil \'Caster\'. Des qualités inférieures sont utilisées lorsque le réseau est lent</string>
   <string name="morphe_cast_ad_free_stop">Arrêter le casting</string>
+  <string name="morphe_disable_tv_autoconnect_title">Désactiver la connexion automatique à la TV</string>
+  <string name="morphe_disable_tv_autoconnect_summary">L\'application ne se connecte pas d\'elle-même à une TV qui diffuse une vidéo avec le même compte, et n\'ouvre pas la télécommande de la TV</string>
   <string name="morphe_restore_old_cast_behavior_title">Rétablir l\'ancien comportement \'Caster\'</string>
   <string name="morphe_restore_old_cast_behavior_summary">La session \'Caster\' reste connectée lorsque vous sélectionnez une autre vidéo ou fermez le lecteur, afin que les vidéos continuent d\'être lues sur la TV</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Pour que cela continue de fonctionner lors de la lecture en arrière-plan, régl
   <string name="morphe_discord_rpc_activity_name_entry_author">Nom de la chaîne</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Titre de la vidéo</string>
   <string name="morphe_discord_rpc_button_label_summary">Texte du bouton qui permet d\'ouvrir la vidéo</string>
-  <string name="morphe_discord_rpc_details_template_summary">Variables de remplacement : {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Variables de remplacement : {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Retirer la vidéo de votre profil lorsque la lecture est en pause</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Afficher un bouton permettant d\'ouvrir la vidéo dans YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Afficher le temps écoulé et le temps restant de la vidéo</string>
-  <string name="morphe_discord_rpc_state_template_summary">Variables de remplacement : {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Désactiver le double appui pour passer un chapitre</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Désactive le geste de double appui à deux doigts permettant de passer des chapitres, qui peut être déclenché accidentellement avec un seul doigt</string>
@@ -244,12 +245,12 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Une vitesse verrouillée prend fin lorsqu\'une autre vidéo démarre</string>
   <!-- interaction.keyboard.keyboardShortcutsPatch -->
   <string name="morphe_keyboard_shortcuts_screen_title">Raccourcis clavier</string>
-  <string name="morphe_keyboard_shortcuts_screen_summary">Contrôler le lecteur depuis un clavier physique</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">Contrôler le lecteur à l\'aide d\'un clavier physique</string>
   <string name="morphe_keyboard_shortcuts_title">Raccourcis clavier</string>
   <string name="morphe_keyboard_shortcuts_summary">Ajoute à l\'application les raccourcis clavier du site web. Les touches sont ignorées lorsque vous saisissez du texte</string>
   <string name="morphe_keyboard_shortcut_play_pause_title">K pour lire et mettre en pause</string>
-  <string name="morphe_keyboard_shortcut_hold_speed_title">Appuyer longuement sur \'Espace\' pour accélérer</string>
-  <string name="morphe_keyboard_shortcut_hold_speed_summary">Appuyer longuement sur \'Espace\' permet de lire la vidéo en vitesse double jusqu\'à ce que vous la relâchiez, au lieu d\'alterner sans cesse entre lecture et pause. Un appui sur \'Espace\' permet toujours de lire et de mettre en pause la lecture</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">Maintenir la barre d\'espace pour accélérer</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">Maintenir la barre d\'espace enfoncée permet de lire à vitesse double jusqu\'à ce que vous la relâchiez, au lieu d\'alterner sans cesse entre lecture et pause. Un appui sur la barre d\'espace permet toujours de lire et de mettre en pause</string>
   <string name="morphe_keyboard_shortcut_seek_title">J et L pour revenir en arrière et avancer rapidement</string>
   <string name="morphe_keyboard_shortcut_seek_length_title">Durée du retour en arrière &amp; de l\'avance rapide</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 secondes</string>
@@ -260,26 +261,26 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_keyboard_shortcut_speed_title">Maj avec , et . pour changer la vitesse</string>
   <string name="morphe_keyboard_shortcut_speed_summary">Chaque appui change la vitesse de lecture d\'un quart</string>
   <string name="morphe_keyboard_shortcut_step_title">, et . pour naviguer dans la vidéo</string>
-  <string name="morphe_keyboard_shortcut_step_summary">Met en pause et déplace d\'environ une image. Le déplacement se fait par temps plutôt que par image, donc une étape arrive sur une image proche plutôt que la suivante exactement</string>
-  <string name="morphe_keyboard_shortcut_start_end_title">Début et Fin permettent d\'aller aux extrémités</string>
+  <string name="morphe_keyboard_shortcut_step_summary">Met en pause et avance ou recule d\'environ une image. Le déplacement s\'effectuant par durée et non par image, chaque appui atteint une image proche plutôt que la suivante exactement</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Début et fin pour accéder aux extrémités de la vidéo</string>
   <string name="morphe_keyboard_shortcut_percentage_title">0 à 9 pour naviguer dans la vidéo</string>
-  <string name="morphe_keyboard_shortcut_percentage_summary">Passe à ce dixième de la vidéo ; donc 5 correspond à la moitié</string>
-  <string name="morphe_keyboard_shortcut_volume_title">Les flèches haut et bas pour changer le volume</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">Passe à ce un dixième de la vidéo : 5 correspond à la moitié</string>
+  <string name="morphe_keyboard_shortcut_volume_title">Flèches haut et bas pour régler le volume</string>
   <string name="morphe_keyboard_shortcut_volume_summary">Uniquement lorsqu\'une vidéo est ouverte. Partout ailleurs, les flèches permettent de naviguer entre les éléments à l\'écran, et ce raccourci les détourne de cet usage</string>
   <string name="morphe_keyboard_shortcut_mute_title">M pour couper le son</string>
-  <string name="morphe_keyboard_shortcut_mute_summary">Coupe le volume multimédia, car l\'application ne propose aucun moyen de couper le son du lecteur par elle-même</string>
-  <string name="morphe_keyboard_shortcut_fullscreen_title">F bascule le plein écran</string>
-  <string name="morphe_keyboard_shortcut_miniplayer_title">I réduit le lecteur</string>
-  <string name="morphe_keyboard_shortcut_miniplayer_summary">Place le lecteur dans le coin, et le fait réapparaître. Ne fait rien en plein écran, où le retour permet plutôt de quitter le plein écran</string>
-  <string name="morphe_keyboard_shortcut_next_previous_title">Maj avec N et P change la vidéo</string>
-  <string name="morphe_keyboard_shortcut_next_previous_summary">Appuie sur les boutons suivant et précédent du lecteur, donc rien ne se passe là où le lecteur ne les propose pas</string>
-  <string name="morphe_keyboard_shortcut_search_title">Control et F ouvrent la recherche</string>
-  <string name="morphe_keyboard_shortcut_refresh_title">Control et R rechargent le flux</string>
-  <string name="morphe_keyboard_shortcut_refresh_summary">Recharge le flux comme lorsque vous le tirez vers le bas. Ne fonctionne que lorsqu\'il y a un flux à tirer</string>
-  <string name="morphe_keyboard_shortcuts_show_list_title">Control ouvre la liste des raccourcis</string>
-  <string name="morphe_keyboard_shortcuts_show_list_summary">L\'application ouvre sa propre liste de raccourcis lorsque Control est pressé seul. Désactivez cette option pour arrêter cela. Control fonctionne toujours dans le cadre d\'un raccourci</string>
-  <string name="morphe_keyboard_shortcuts_hide_controls_title">Maintenir les commandes du lecteur masquées</string>
-  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Empêche l\'apparition des commandes du lecteur lorsqu\'un raccourci met en pause ou effectue un saut, puisque vous utilisez le clavier plutôt que les boutons</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">Coupe le son du volume média, car l\'application ne permet pas de couper le son du lecteur indépendamment</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F pour basculer en plein écran</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">I pour réduire le lecteur</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">Réduit le lecteur dans un coin, puis le fait réapparaître. Sans effet en plein écran, où le retour permet plutôt de quitter le plein écran</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Maj avec N et P pour changer de vidéo</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">Appuie sur les boutons \'Suivant\' et \'Précédent\' du lecteur, rien ne se passe donc là où le lecteur ne les propose pas</string>
+  <string name="morphe_keyboard_shortcut_search_title">Ctrl et F pour ouvrir la recherche</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Ctrl et R pour actualiser le flux</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">Actualise le flux comme lorsqu\'on le tire vers le bas. Fonctionne uniquement là où il est possible de tirer le flux vers le bas</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Ctrl pour ouvrir la liste des raccourcis</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">L\'application ouvre sa propre liste de raccourcis lorsque la touche Ctrl est pressée seule. Désactivez cette option pour empêcher son affichage. Ctrl reste fonctionnelle dans les combinaisons de raccourcis</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">Garder les contrôles du lecteur masqués</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Empêche les contrôles du lecteur de s\'afficher lorsqu\'un raccourci met en pause ou navigue dans la vidéo, puisque vous utilisez le clavier plutôt que les boutons</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Nombre de boucles</string>
   <string name="morphe_loop_count_screen_summary">Choisissez combien de fois une vidéo doit être lue en boucle avant de passer à la suivante</string>
@@ -685,6 +686,8 @@ Pour corriger cela, activez 'Falsifier les flux vidéo' et définissez 'Client p
   <string name="morphe_quick_actions_top_margin_title">Marge supérieure des actions rapides</string>
   <string name="morphe_quick_actions_top_margin_summary">Définir la marge supérieure de la barre d\'actions rapides (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Effacer la recherche à l\'ouverture</string>
+  <string name="morphe_clear_search_on_open_summary">Efface la recherche précédente lorsque la page de recherche est ouverte</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Désactiver le masquage automatique de la barre de navigation</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Garde la barre de navigation visible lors du défilement</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Désactiver les onglets de navigation de la barre d\'outils</string>
@@ -711,6 +714,13 @@ Pour accéder aux Paramètres, activez le bouton 'Paramètres' via 'Navigation' 
   <string name="morphe_hide_toolbar_chat_button_title">Masquer le bouton \'Discuter\'</string>
   <string name="morphe_hide_toolbar_companion_button_title">Masquer le bouton \'Compagnon\'</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Masquer le bouton \'Micro\'</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Masquer le bouton \'Paramètres\' sur la page du compte</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Masque le bouton \'Paramètres\' de YouTube dans la barre d\'outils de la page du compte</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Cela masque le bouton 'Paramètres' de la page du compte, qui est utilisé pour accéder à 'Paramètres'.
+
+Pour accéder à 'Paramètres', activez le bouton 'Paramètres' via :
+• Navigation → Barre de navigation → Afficher un bouton 'Paramètres'
+• Navigation → Barre d'outils → Afficher un bouton 'Paramètres'"</string>
   <string name="morphe_narrow_navigation_buttons_title">Activer les boutons de navigation compacts</string>
   <string name="morphe_narrow_navigation_buttons_summary">Réduit l\'espacement horizontal entre les boutons. Non disponible avec la barre de navigation en verre, qui possède son propre espacement entre les boutons</string>
   <string name="morphe_navigation_bar_animations_title">Activer les animations de la barre de navigation</string>
@@ -769,7 +779,7 @@ Pour accéder aux Paramètres, activez le bouton 'Paramètres' via 'Navigation' 
   <string name="morphe_player_top_buttons_background_summary">Affiche également l\'arrière-plan derrière les boutons de contrôle situés en haut du lecteur, afin qu\'ils restent lisibles sur une vidéo lumineuse</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Arrière-plan des contrôles du lecteur en verre</string>
-  <string name="morphe_glass_player_control_buttons_summary">Affiche l\'arrière-plan des boutons de contrôle du lecteur, la durée de la vidéo, les actions rapides en plein écran et les boutons d\'ignorer de SponsorBlock avec un effet de verre dépoli. Nécessite Android 12 ou version ultérieure</string>
+  <string name="morphe_glass_player_control_buttons_summary">Affiche l\'arrière-plan des boutons de contrôle du lecteur, la durée de la vidéo, les actions rapides en plein écran et les boutons de saut de SponsorBlock avec un effet de verre dépoli. Nécessite Android 12 ou version ultérieure</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Teinte des contrôles du lecteur en verre</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Aucune teinte</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Bleu</string>
@@ -792,20 +802,11 @@ Pour accéder aux Paramètres, activez le bouton 'Paramètres' via 'Navigation' 
   <string name="morphe_auto_captions_style_entry_4">Afficher quand coupé</string>
   <string name="morphe_caption_known_audio_languages_title">Langues connues</string>
   <string name="morphe_caption_known_audio_languages_summary">Masquer les sous-titres automatiques pour les langues que vous comprenez</string>
-  <string name="morphe_auto_captions_style_summary">Le choix d\'un mode l\'applique aux vidéos et aux Shorts. Chacun mémorise séparément les modifications ultérieures des sous-titres</string>
-  <string name="morphe_caption_shorts_mode_migrated">Les Shorts utilisent désormais ce mode jusqu\'à ce que vous choisissiez une option de sous-titrage</string>
-  <string name="morphe_shorts_auto_captions_style_title">Visibilité des sous-titres automatiques des Shorts</string>
+  <string name="morphe_caption_regular_videos">Vidéos classiques</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Identique aux vidéos classiques</string>
+  <string name="morphe_caption_link_shorts">Utiliser le même paramètre pour les Shorts</string>
   <string name="morphe_caption_known_languages_empty">Aucune langue connue sélectionnée</string>
-  <string name="morphe_caption_reset_cc_title">Réinitialiser les choix manuels de sous-titres</string>
-  <string name="morphe_caption_reset_cc_summary">Oublier le choix d\'activation ou de désactivation enregistré et revenir au mode de visibilité actuel</string>
-  <string name="morphe_caption_reset_watch_cc">Oublier le choix pour les vidéos</string>
-  <string name="morphe_caption_reset_shorts_cc">Oublier le choix pour les Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">Changer de mode efface les choix manuels de sous-titres mémorisés pour les vidéos et les Shorts</string>
   <string name="morphe_caption_known_picker_hint">Masquer les sous-titres automatiques lorsque l\'audio est dans une langue que vous sélectionnez ici</string>
-  <string name="morphe_caption_reset_cc_empty">Aucun choix manuel de sous-titres enregistré</string>
-  <string name="morphe_caption_reset_watch_done">Les vidéos utilisent le mode de visibilité des sous-titres actuel</string>
-  <string name="morphe_caption_reset_shorts_done">Les Shorts utilisent le mode de visibilité des sous-titres actuel</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Langues supplémentaires pour la traduction automatique</string>
   <string name="morphe_auto_translate_additional_languages_summary">Ajoute des cibles de traduction libellées au menu. La disponibilité dépend de la source sélectionnée</string>
@@ -829,7 +830,6 @@ Les 'Cookies des sous-titres' doivent être fournis"</string>
   <string name="morphe_captions_presentation_title">Apparence et comportement</string>
   <string name="morphe_caption_visibility_group_title">Visibilité</string>
   <string name="morphe_caption_languages_group_title">Langues</string>
-  <string name="morphe_caption_visibility_explanation">S\'applique aux vidéos et aux Shorts. Les choix manuels de sous-titres sont mémorisés séparément et restent prioritaires jusqu\'à ce que vous changiez ce mode</string>
   <string name="morphe_community_captions_title">Activer les sous-titres de la communauté</string>
   <string name="morphe_community_captions_summary">Envoie l\'ID de la vidéo YouTube en cours à NekoCap pour rechercher des sous-titres publics. Le contenu des sous-titres n\'est récupéré que lorsque vous sélectionnez une piste</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Les 'Cookies des sous-titres' doivent être fournis"</string>
   <string name="morphe_community_captions_raw_format">Cette piste NekoCap utilise un format de fichier de sous-titres non pris en charge. Les sous-titres actuels seront conservés</string>
   <string name="morphe_community_captions_error">Impossible de charger les sous-titres de la communauté. Les sous-titres actuels seront conservés</string>
   <string name="morphe_community_captions_ready">Les sous-titres de la communauté ont été définis pour cette vidéo</string>
-  <string name="morphe_captions_about_visibility_title">Visibilité automatique</string>
-  <string name="morphe_captions_about_visibility_summary">"Choisissez si les sous-titres suivent YouTube, apparaissent toujours, restent désactivés ou n'apparaissent uniquement lorsque l'audio est coupé ou activé.
+  <string name="morphe_captions_about_automatic_visibility_title">Visibilité automatique</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"​Par défaut, le comportement suit celui de YouTube. Pour choisir un mode différent pour les Shorts, ouvrez 'Sous-titres automatiques' et désactivez \"Utiliser le même paramètre pour les Shorts\". Choisissez un mode dans chaque onglet, puis appuyez sur 'Enregistrer'.
 
-Vos choix manuels de sous-titres sont prioritaires et mémorisés séparément pour la lecture vidéo et les Shorts. Utilisez 'Réinitialiser les choix manuels de sous-titres' pour effacer l'un ou l'autre choix enregistré sans modifier le mode automatique. Le choix d'un mode différent efface les deux choix enregistrés."</string>
+Le bouton 'CC' modifie la visibilité pour la vidéo en cours. La vidéo suivante utilisera son paramètres automatique."</string>
   <string name="morphe_captions_about_languages_title">Préférences linguistiques</string>
   <string name="morphe_captions_about_languages_summary">"Organisez les langues préférées par ordre de priorité. Le premier choix disponible est utilisé. La langue de l'application suit la langue actuelle de votre application ; la langue originale de la vidéo suit celle de la vidéo plutôt qu'une langue fixe.
 
@@ -1402,7 +1402,10 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Masquer les vidéos \'Réservé aux membres\'</string>
   <string name="morphe_hide_members_only_videos_summary">Masque les vidéos portant le badge \'Réservé aux membres\' des souscriptions aux chaînes dans les flux, les pages de chaînes et les vidéos similaires, ainsi que le filtre \'Réservé aux membres\' de la barre de filtres des chaînes</string>
+  <string name="morphe_hide_course_cards_title">Masquer les cartes de cours</string>
   <string name="morphe_hide_mix_playlists_title">Masquer les playlists mix</string>
+  <string name="morphe_hide_playlist_cards_title">Masquer les cartes de playlists</string>
+  <string name="morphe_hide_podcast_cards_title">Masquer les cartes de podcasts</string>
   <string name="morphe_hide_movies_section_title">Masquer la section dédiée aux films</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Masquer l\'en-tête du menu \'Notifications\'</string>
@@ -1770,6 +1773,8 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_hide_shorts_gesture_hints_title">Masquer les indications des gestes</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Masquer le bouton \'Fond vert\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Masquer le bouton \'Hashtag\'</string>
+  <string name="morphe_hide_shorts_header_title">Masquer l\'en-tête</string>
+  <string name="morphe_hide_shorts_header_summary">Masque le bouton retour, le titre, la recherche et les boutons du menu en haut du lecteur Shorts. La recherche et le menu deviennent alors indisponibles dans Shorts, et seul le geste ou le bouton retour du système permet de revenir en arrière</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Masquer dans le flux \'Accueil\' &amp; les vidéos similaires</string>
   <string name="morphe_hide_shorts_info_panel_title">Masquer le panneau d\'informations</string>
@@ -2091,6 +2096,7 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_change_start_page_entry_sports">Sports</string>
   <string name="morphe_change_start_page_entry_trending">Tendances</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Réalité virtuelle</string>
+  <string name="morphe_change_start_page_entry_you">Vous</string>
   <string name="morphe_change_start_page_entry_your_clips">Vos clips</string>
   <string name="morphe_change_start_page_entry_your_videos">Vos vidéos</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2237,6 +2243,11 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
   <string name="morphe_external_browser_summary">Ouvre les liens dans un navigateur externe au lieu du navigateur intégré à l\'application</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Aucun lien YouTube dans le texte partagé</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Forcer RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Les composants de mise en page sont affichés à l\'aide de RenderNext, le nouveau moteur de rendu de l\'application. Les composants masqués par Morphe sont toujours affichés à l\'aide de Litho</string>
+  <string name="morphe_force_rendernext_summary_off">Les composants de mise en page sont affichés à l\'aide du moteur de rendu choisi par l\'application</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext est encore expérimental dans l\'application, et certains composants peuvent donc s\'afficher incorrectement ou ne pas s\'afficher du tout</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Restaurer l\'ancien style de bouton du lecteur</string>
   <string name="morphe_restore_old_player_buttons_summary">Rétablit les contrôles épaisses du lecteur vidéo dans leur ancien style visuel, plus fin</string>

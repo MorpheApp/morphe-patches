@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Аудио/видео шилжүүлэгчийг идэвхжүүлэх</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Аудио трекий хувилбар болон албан ёсны хөгжмийн клипийг шилжүүлж үзэх</string>
+  <string name="morphe_music_manual_replacement_title">Дуу гараар солих</string>
+  <string name="morphe_music_manual_replacement_summary">Тоглолтын жагсаалтын дуунуудын цэсэнд \'Дууг солих\' функцийг нэмнэ. Сольсон дуу нь сонгосон дуу эсвэл видео хэлбэрээр харагдаж, тоглогдоно. Сольсон тохиргоо нь зөвхөн энэ төхөөрөмж дээр хадгалагдана</string>
+  <string name="morphe_music_clear_replacements_title">Дуу солилтыг бүгдийг нь устгах</string>
+  <string name="morphe_music_clear_replacements_message">Энэ төхөөрөмж дээр хадгалсан дуу солилтыг бүгдийг нь устгах уу?</string>
+  <string name="morphe_music_replace_song">Дууг солих</string>
+  <string name="morphe_music_replace_song_edit">Дуу солилтыг засах</string>
+  <string name="morphe_music_replace_song_original">Эх дуу</string>
+  <string name="morphe_music_replace_song_copy_id">ID-г хуулах</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music холбоос эсвэл видео ID</string>
+  <string name="morphe_music_replace_song_invalid_link">Зөв YouTube холбоос эсвэл 11 тэмдэгттэй видео ID оруулна уу</string>
+  <string name="morphe_music_replace_song_same_original">Энэхүү ID нь эх дуутай тохирч байна</string>
+  <string name="morphe_music_replace_song_resync">Дахин синхрончлох</string>
+  <string name="morphe_music_replace_song_loading">Солилтыг шалгаж байна...</string>
+  <string name="morphe_music_replace_song_unavailable">Орлуулах дууг ачаалж чадсангүй</string>
+  <string name="morphe_music_replace_song_saved">Дууг сольсон</string>
+  <string name="morphe_music_replace_song_restore">Эх хувилбарыг сэргээх</string>
+  <string name="morphe_music_replace_song_restored">Эх дууг сэргээв</string>
   <string name="morphe_music_auto_song_version_title">Үргэлж дууны хувилбарыг тоглуулах</string>
   <string name="morphe_music_auto_song_version_summary">Дарааллын албан ёсны хөгжмийн бичлэгүүдийг тохирох дуугаар сольж солино. Үүний тулд апп-ын \'Хөгжмийн бичлэгүүдийг тоглуулахгүй\' гэсэн тохиргоо идэвхтэй байх шаардлагатай. Яг таарсан хувилбаргүй дуунууд өөрчлөгдөөгүй хэвээр үлдэнэ</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_explore_shelf_title">Хайгуурын хэсгийг нуух</string>
   <string name="morphe_music_hide_filter_bar_title">Шүүлтүүрийн хэсгийг нуух</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Нүүр хуудасны feed-ийн дээд хэсэгт байрлах сэтгэл хөдлөл болон үйлдлийн чипүүдийн мөрийг устгана</string>
+  <string name="morphe_music_hide_floating_play_button_title">Хөвөх Play товчийг нуух</string>
+  <string name="morphe_music_hide_floating_play_button_summary">\"Таалагдсан хөгжим\" болон бусад тоглолтын жагсаалтад хөвөх Play товчийг нууна</string>
   <string name="morphe_music_hide_grid_shelves_title">Торхэл хэсгүүдийг нуух</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Нүүр хуудас болон хайх feed-ээс олон баганатай картын хэсгүүдийг устгана</string>
   <string name="morphe_music_hide_new_button_title">\"Шинэ\" товчийг нуух</string>
   <string name="morphe_music_hide_new_button_summary">Санг таб дахь \"Шинэ\" товчийг нуух</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">\'Дараа үзэх дууг\' нуух</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Сангийн таб дээрх \'Дараа үзэх дууг\' хэсгийг нууна</string>
+  <string name="morphe_music_hide_library_liked_music_title">\'Таалагдсан хөгжим\'-ийг нуух</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Сангийн таб дээрх \'Таалагдсан хөгжим\'-ийг нууна</string>
+  <string name="morphe_music_hide_library_artists_title">Уран бүтээлчдийг нуух</string>
+  <string name="morphe_music_hide_library_artists_summary">Сан хэсэг дээрх уран бүтээлчдийг нуух</string>
   <string name="morphe_music_hide_list_shelves_title">Жагсаалтын тавиурыг нуух</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Нүүр хуудас болон хайх feed-ээс босоо дуу болон тоглуулах жагсаалтын мөрүүдийг устгана</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Дууны үгний хэсэг</string>
@@ -314,6 +339,16 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_ab_loop_toast_start">Давталтын эхлэлийг %s хэсэгт тохирууллаа</string>
   <string name="morphe_music_ab_loop_toast_end">Давталтын төгсгөлийг %s хэсэгт тохирууллаа</string>
   <string name="morphe_music_ab_loop_toast_cleared">Давталтыг цуцалсан</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Эхлэх цагийг хадгалах</string>
+  <string name="morphe_music_save_start_time_summary">Дууг хадгалсан хэсгээс эхлүүлэх боломжтой болгохын тулд тоглуулагчийн цэсэнд \"Эхлэх цагийг тохируулах\" функцийг нэмнэ</string>
+  <string name="morphe_music_set_start_time_title">Эхлэх цагийг тохируулах</string>
+  <string name="morphe_music_start_time_dialog_message">Цаг хугацааг m:ss эсвэл h:mm:ss хэлбэрээр оруулна уу, жишээ нь 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Хадгалах</string>
+  <string name="morphe_music_start_time_clear">Цэвэрлэх</string>
+  <string name="morphe_music_start_time_saved">Эхлэх цаг %s болгож тохирууллаа</string>
+  <string name="morphe_music_start_time_cleared">Эхлэх цагийг цэвэрлэв</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Автомат хольцгүй</string>
   <string name="morphe_music_no_automatic_mix_summary">Хольц эхлүүлэхгүйгээр ганц дууг тусад нь тоглууна. Автомат тоглуулалт асаалттай бол түүний дараа хольц тоглогдоно</string>
@@ -423,6 +458,10 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Өнгөг өөрчлөх</string>
   <string name="morphe_music_change_miniplayer_color_summary">Жижиг тоглуулагчийн өнгийг бүтэн дэлгэцийн тоглуулагчийнхтай тааруулна</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Өөрийн өнгө</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Цомгийн зургийн өнгөний оронд тусгай өнгийг ашиглах болно</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Мини-тоглуулагчийн өнгө</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Мини-тоглуулагчийн дэвсгэр өнгө</string>
   <string name="morphe_music_change_navigation_bar_color_title">Навигацийн зурвасны өнгийг өөрчлөх</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Навигацийн зурвасны өнгийг дүүрэн дэлгэцийн тоглуулагчид тохируулна</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_miniplayer_glass_summary">Хуягт мини-плеерийг бөөрөнхий, хагас тунгалаг шилэн карт хэлбэрээр харуулна</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Навигацийн түүгнүүртэй нэгтгэх</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Шилэн мини тоглуулагч болон шилэн навигацийн түүгнүүрийг нэг шилэн карт болгож харуулна. Шилэн навигацийн түүгнүүр шаардлагатай</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Дууны үг болон сэтгэгдэл дээр жирийн мини тоглуулагчийг ашиглах</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Дууны үг, сэтгэгдэл эсвэл дарааллын жагсаалт нээлттэй байх үед шилэн картын оронд стандарт мини тоглуулагчийг харуулна</string>
   <string name="morphe_music_miniplayer_glass_style_title">Шилэн мини-плеерийн загвар</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Шилэн мини-плеерийн булангийн радиус, зургийн зай, ирмэгийн гэрэлтүүлэлт болон тунгалаг байдлыг урьдчилан харах хэсэгтэйгээр тохируулна</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Зургийн зай</string>
@@ -575,7 +616,7 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_discord_rpc_activity_name_entry_author">Уран бүтээлч</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Дууны нэр</string>
   <string name="morphe_discord_rpc_button_label_summary">Трекийг нээнэ товчлуурын текст</string>
-  <string name="morphe_discord_rpc_details_template_summary">Орлуулах утгууд: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Орлуулах утгууд: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Тоглуулалт түр зогссон үед трекийг профайлаас устгах</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Мета өгөгдлийг цэвэрлэх</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" болон \"- Topic\" гэх мэт илүүц мэдээллийг устгах</string>
@@ -583,7 +624,6 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_discord_rpc_show_album_summary">Цомгийн нэрийг зургийн хамт харуулах</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Дууг YouTube Music дээр нээх товчийг харуулах</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Дууны өнгөрсөн болон үлдсэн хугацааг харуулах</string>
-  <string name="morphe_discord_rpc_state_template_summary">Орлуулах утгууд: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Олон нийтийн мэдээлсэн AI уран бүтээлчдийн трекүүдийг алгасах</string>
@@ -648,6 +688,8 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Шилэн үйлдлийн товчнууд</string>
   <string name="morphe_music_glass_action_buttons_summary">Тоглуулагчийн \"таалагдах\" болон \"хуваалцах\" гэх мэт үйлдлийн товчнуудыг шилэн загвараар харуулж, хөдөлгөөнт зургийн дээр уншигдах байдлыг хангана</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Альбомын зургийн хурц булан</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Тоглуулагчийн альбомын зургийг дугуй булангийн оронд дөрвөлжин булантайгаар харуулна</string>
   <string name="morphe_music_fullscreen_animated_player_title">Бүрэн дэлгэцийн тоглуулагч</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Бүх хөдөлгөөнт урлагийн бүтээлийг тоглуулагчийн дэвсгэр болгож харуулна бөгөөд удирдлагын хэсгийг 5 секундын дараа эсвэл бүтээл дээр товших үед нуух болно</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Бүрэн дэлгэцийн тоглуулагчаас Apple Music-ийн зургийг хасах</string>
@@ -1034,6 +1076,8 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_miniplayer_summary">Мини-плейер дээр одоогийн мөрийг харуулна, трек нь дэд гарчиг руу шилжинэ</string>
   <string name="morphe_music_lyrics_player_live_title">Дууны нэрний доор шууд дууны үгийг харуулах</string>
   <string name="morphe_music_lyrics_player_live_summary">Дууны нэр болон уран бүтээгчийн доор нэг мөр бүхий синхрончлогдсон караоке урьдчилан харагдлыг харуулна. Зөвхөн идэвхтэй орчуулга, зөвхөн романизаци эсвэл хос горимыг дагаж ажиллана</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Уран бүтээгчийн нэрийг нуух</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Шууд дууны үг харагдаж байх үед трек нэрийн доорх уран бүтээгчийн мөрийг нууна</string>
   <string name="morphe_music_lyrics_player_live_fetching">Дууны үгийг татаж байна</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Дуу эхэлж байна</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Хөгжим эхэлж байна</string>

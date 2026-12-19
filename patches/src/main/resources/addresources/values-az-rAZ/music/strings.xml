@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Səs/video keçidini aktivləşdir</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Səs Treki Versiyasını və Rəsmi Musiqi Videosunu dəyişdirməyə çalış</string>
+  <string name="morphe_music_manual_replacement_title">Mahnının əllə əvəz edilməsi</string>
+  <string name="morphe_music_manual_replacement_summary">Pleylist mahnılarının menyusuna \"Mahnını əvəz et\" seçimini əlavə edir. Əvəz edilmiş mahnı seçilmiş mahnı və ya video kimi görünür və oxudulur. Əvəzləmələr yalnız bu cihazda saxlanılır</string>
+  <string name="morphe_music_clear_replacements_title">Bütün mahnı əvəzləmələrini təmizlə</string>
+  <string name="morphe_music_clear_replacements_message">Bu cihazdakı bütün saxlanılmış mahnı əvəzləmələri silinsin?</string>
+  <string name="morphe_music_replace_song">Mahnını əvəzlə</string>
+  <string name="morphe_music_replace_song_edit">Mahnı əvəzetməsini redaktə et</string>
+  <string name="morphe_music_replace_song_original">Orijinal mahnı</string>
+  <string name="morphe_music_replace_song_copy_id">ID-ni köçür</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music linki və ya video ID-si</string>
+  <string name="morphe_music_replace_song_invalid_link">Düzgün YouTube linki və ya 11 simvollu video ID daxil edin</string>
+  <string name="morphe_music_replace_song_same_original">Bu ID orijinal mahnı ilə üst-üstə düşür</string>
+  <string name="morphe_music_replace_song_resync">Yenidən sinxronizasiya et</string>
+  <string name="morphe_music_replace_song_loading">Əvəzedici yoxlanılır…</string>
+  <string name="morphe_music_replace_song_unavailable">Əvəzedicini yükləmək olmadı</string>
+  <string name="morphe_music_replace_song_saved">Mahnı əvəz edildi</string>
+  <string name="morphe_music_replace_song_restore">Orijinalı bərpa et</string>
+  <string name="morphe_music_replace_song_restored">Orijinal mahnı bərpa edildi</string>
   <string name="morphe_music_auto_song_version_title">Həmişə mahnı versiyasını oynat</string>
   <string name="morphe_music_auto_song_version_summary">Növbədəki rəsmi musiqi videolarını uyğun mahnı ilə əvəzləyir. Tətbiq tənzimləmələrində \'Musiqi videolarını oynatmamanın\' aktiv olmasını tələb edir. Dəqiq uyğunluğu olmayan treklər dəyişdirilmədən saxlanılır</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_explore_shelf_title">Kəşf et bölməsini gizlət</string>
   <string name="morphe_music_hide_filter_bar_title">Filtr cərgəsini gizlət</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Ana axının yuxarı hissəsindəki əhval-ruhiyyə və fəaliyyət çipləri sətrini silir</string>
+  <string name="morphe_music_hide_floating_play_button_title">Üzən Play düyməsini gizlət</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Bəyənilən musiqilərdə və digər pleylistlərdə üzən Play düyməsini gizlədir</string>
   <string name="morphe_music_hide_grid_shelves_title">Şəbəkə bölmələrini gizlət</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Ana və gəzmə axınlarından çoxsütunlu kart bölmələrini silir</string>
   <string name="morphe_music_hide_new_button_title">Yeni düyməsini gizlət</string>
   <string name="morphe_music_hide_new_button_summary">Kitabxana panelində Yeni düyməsini gizlədir</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">\"Sonra üçün epizodlar\"ı gizlət</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Kitabxana panelində \"Sonra üçün epizodlar\"ı gizlədir</string>
+  <string name="morphe_music_hide_library_liked_music_title">\"Bəyənilmiş musiqini\" gizlət</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Kitabxana panelində \"Bəyənilmiş musiqini\" gizlədir</string>
+  <string name="morphe_music_hide_library_artists_title">Sənətçiləri gizlət</string>
+  <string name="morphe_music_hide_library_artists_summary">Kitabxana panelində sənətçiləri gizlədir</string>
   <string name="morphe_music_hide_list_shelves_title">Siyahı bölmələrini gizlət</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Əsas səhifə və kəşf xəbər axınlarından şaquli mahnı və siyahı sətirlərini silir</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Mahnı sözləri paneli</string>
@@ -314,6 +339,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">Təkrarın başlanğıcı %s olaraq təyin edildi</string>
   <string name="morphe_music_ab_loop_toast_end">Təkrarın sonu %s olaraq təyin edildi</string>
   <string name="morphe_music_ab_loop_toast_cleared">Təkrar silindi</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Başlanğıc vaxtını yadda saxla</string>
+  <string name="morphe_music_save_start_time_summary">Mahnıların yadda saxlanılmış mövqedən başlaması üçün pleyer menyusuna \"Başlanğıc vaxtını təyin et\" seçimini əlavə edir</string>
+  <string name="morphe_music_set_start_time_title">Başlanğıc vaxtını təyin et</string>
+  <string name="morphe_music_start_time_dialog_message">1:23 kimi m:ss və ya h:mm:ss formatında zaman mövqeyi daxil edin</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Yadda saxla</string>
+  <string name="morphe_music_start_time_clear">Təmizlə</string>
+  <string name="morphe_music_start_time_saved">Başlama vaxtı %s olaraq təyin edildi</string>
+  <string name="morphe_music_start_time_cleared">Başlama vaxtı təmizləndi</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Avtomatik miks yoxdur</string>
   <string name="morphe_music_no_automatic_mix_summary">Miks başlatmaq əvəzinə tək bir mahnı oxudur. Avtopaly aktivdirsə, miks ondan sonra başlayır</string>
@@ -423,6 +458,10 @@ Second \"item\" text"</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Rəngi dəyiş</string>
   <string name="morphe_music_change_miniplayer_color_summary">Kiçik səsləndirici rəngini tam ekran səsləndiriciyə uyuşdurur</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Fərdi rəng</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Albom şəkli rəngləri əvəzinə xüsusi rəngdən istifadə edir</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Kiçik oynadıcı rəngi</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Kiçik oynadıcının fon rəngi</string>
   <string name="morphe_music_change_navigation_bar_color_title">Fəaliyyət cərgəsi rəngini dəyişdir</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Fəaliyyət cərgəsi rəngini tam ekran səsləndiriciyə uyuşdurur</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_summary">Üzən kiçik oynadıcı kənarlarını dairəvi, yarımşəffaf şüşə kart kimi göstərir</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Naviqasiya paneli ilə birləşdir</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Şüşə miniplayeri və şüşə naviqasiya panelini tək bir şüşə kart kimi göstərir. Şüşə naviqasiya paneli tələb olunur</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Mahnı sözləri və şərhlərdə normal miniplayer-dən istifadə et</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Mahnı sözləri, şərhlər və ya növbə vərəqi açıq olduqda şüşə kart əvəzinə standart miniplayer-i göstərir</string>
   <string name="morphe_music_miniplayer_glass_style_title">Şüşə kiçik oynadıcı üslubu</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Önizləmə ilə şüşə kiçik oynadıcı künc radiusunu, üzlük boşluğunu, çərçivə parlaqlığını və qeyri-şəffaflığını tənzimlə</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Örtük boşluğu</string>
@@ -575,7 +616,7 @@ Fon səsləndirmə zamanı analiz sinxronlaşdırılmasına əmin olmaq üçün 
   <string name="morphe_discord_rpc_activity_name_entry_author">İfaçı</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Mahnı başlığı</string>
   <string name="morphe_discord_rpc_button_label_summary">Treki açan düymənin mətni</string>
-  <string name="morphe_discord_rpc_details_template_summary">Dəyişənlər: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Dəyişənlər: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Oynatma dayandırılarkən treki profilinizdən silin</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Şərhi məlumatı təmizlə</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" və \"- Topic\" kimi artıq əlavələri sil</string>
@@ -583,7 +624,6 @@ Fon səsləndirmə zamanı analiz sinxronlaşdırılmasına əmin olmaq üçün 
   <string name="morphe_discord_rpc_show_album_summary">Albom adını üzlük ilə göstər</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube Music-də treki açan düyməni göstər</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Trekin keçən və qalan vaxtını göstər</string>
-  <string name="morphe_discord_rpc_state_template_summary">Dəyişənlər: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">İcmanın süni intellekt kimi bildirdiyi sənətçilərin treklərini ötür</string>
@@ -648,6 +688,8 @@ Məlumat bazası ODC Open Database License (ODbL) lisenziyası altındadır. xou
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Şüşə fəaliyyət düymələri</string>
   <string name="morphe_music_glass_action_buttons_summary">Pleyerin bəyənmə və paylaşma kimi fəaliyyət düymələrini şüşə üslubunda göstərir, beləliklə, onlar animasiyalı albom üzərində oxunaqlı qalır</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Albom şəklinin iti küncləri</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Pleyerin albom şəklini dairəvi künclər əvəzinə kvadrat künclərlə göstərir</string>
   <string name="morphe_music_fullscreen_animated_player_title">Tam ekran pleyer</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Bütün animasiyalı üz qablarını pleyer fonu kimi göstərir və 5 saniyədən sonra və ya üz qabına toxunduqda pleyer idarəetmələrinə gizlədir</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Apple Music üz qabıqlarını tam ekran pleyerdən istisna et</string>
@@ -1034,6 +1076,8 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_miniplayer_summary">Cari sətri kiçik oynadıcıda göstərir, trek altyazıya keçirilir</string>
   <string name="morphe_music_lyrics_player_live_title">Canlı mahnı sözlərini trekin başlığının altında göstər</string>
   <string name="morphe_music_lyrics_player_live_summary">Mahnı başlığı və sənətçinin altında sinxronlaşdırılmış təksətirli karaoke önizləməsi göstərir. Yalnız aktiv tərcümə, yalnız transkripsiya və ya ikili rejimi izləyir</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Sənətkar adını gizlət</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Canlı sözlər göstərilərkən trek başlığının altındakı sənətkar sətrini gizlədir</string>
   <string name="morphe_music_lyrics_player_live_fetching">Mahnı sözlərini əldə edir</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Mahnı başlayır</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Musiqi başlayır</string>

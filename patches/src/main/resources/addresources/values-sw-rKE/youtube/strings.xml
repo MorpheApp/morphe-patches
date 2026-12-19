@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Ubora wa video</string>
   <string name="morphe_cast_ad_free_quality_summary">Ubora wa juu zaidi umetumwa kwenye kifaa cha Cast. Inacheza ubora wa chini zaidi wakati mtandao unapokuwa wa polepole</string>
   <string name="morphe_cast_ad_free_stop">Acha kutuma</string>
+  <string name="morphe_disable_tv_autoconnect_title">Zima muunganisho wa TV wa kiotomatiki</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Programu haijiunganishi yenyewe kwenye TV inayocheza video kwa akaunti hiyo hiyo, na haifungui rimoti ya TV</string>
   <string name="morphe_restore_old_cast_behavior_title">Rejesha tabia ya zamani ya Cast</string>
   <string name="morphe_restore_old_cast_behavior_summary">Kipindi cha Cast kinabaki kimeunganishwa unapochagua video tofauti au kufunga kicheza video, hivyo video zinaendelea kucheza kwenye TV</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Ili kuendelea kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya betri y
   <string name="morphe_discord_rpc_activity_name_entry_author">Jina la chaneli</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Kichwa cha video</string>
   <string name="morphe_discord_rpc_button_label_summary">Maandishi ya kitufe kinachofungua video</string>
-  <string name="morphe_discord_rpc_details_template_summary">Wekaishio: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Viashiria: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Ondoa video kwenye wasifu wako wakati uchezaji umesitishwa</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Onyesha kitufe kinachofungua video kwenye YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Onyesha muda uliopita na uliobaki wa video</string>
-  <string name="morphe_discord_rpc_state_template_summary">Weka placeholders: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Zima urukaji wa sura kwa kugusa mara mbili</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Huondoa ishara ya kugusa mara mbili kwa vidole viwili inayoruka sura, ambayo inaweza kuchochewa kwa bahati mbaya kwa kidole kimoja</string>
@@ -685,6 +686,8 @@ Ili kurekebisha hili, washa 'Ghushi mkondo wa video' na ubadilishe 'Mteja chaguo
   <string name="morphe_quick_actions_top_margin_title">Margin ya juu ya vitendo vya haraka</string>
   <string name="morphe_quick_actions_top_margin_summary">Weka margin ya juu ya baa ya vitendo vya haraka (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Futa utafutaji inapofunguliwa</string>
+  <string name="morphe_clear_search_on_open_summary">Hufuta ombi la utafutaji lililopita wakati ukurasa wa utafutaji unapofunguliwa</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Zima kuficha kiotomatiki upau wa urambazaji</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Huweka baa ya urambazaji ionekane wakati wa kusogeza</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Zima vichupo vya urambazaji vya upau wa juu</string>
@@ -711,6 +714,13 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_hide_toolbar_chat_button_title">Ficha kitufe cha Chat</string>
   <string name="morphe_hide_toolbar_companion_button_title">Ficha kitufe cha Companion</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Ficha kitufe cha Maikrofoni</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Ficha kitufe cha Mipangilio kwenye ukurasa wa akaunti</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Huficha kitufe cha Mipangilio ya YouTube kwenye toolbar ya ukurasa wa akaunti</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Hii huficha kitufe cha Mipangilio cha ukurasa wa akaunti, ambacho hutumiwa kufikia Mipangilio.
+
+Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
+• Urambazaji → Upau wa urambazaji → Onyesha kitufe cha Mipangilio
+• Urambazaji → Toolbar → Onyesha kitufe cha Mipangilio"</string>
   <string name="morphe_narrow_navigation_buttons_title">Washa vitufe vya urambazaji vyembamba</string>
   <string name="morphe_narrow_navigation_buttons_summary">Hupunguza nafasi ya mlalo kati ya vitufe. Haipatikani kwenye baa ya urambazaji ya kioo, ambayo ina nafasi yake ya vitufe</string>
   <string name="morphe_navigation_bar_animations_title">Washa uhuishaji wa baa ya urambazaji</string>
@@ -792,20 +802,11 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_auto_captions_style_entry_4">Onyesha wakati imezimwa sauti</string>
   <string name="morphe_caption_known_audio_languages_title">Lugha zinazojulikana</string>
   <string name="morphe_caption_known_audio_languages_summary">Ficha manukuu ya kiotomatiki kwa lugha unazozielewa</string>
-  <string name="morphe_auto_captions_style_summary">Kuchagua modi kunaifanya itumike kwenye video na Shorts. Kila kimoja hukumbuka mabadiliko ya baadaye ya CC kando</string>
-  <string name="morphe_caption_shorts_mode_migrated">Sasa Shorts zinatumia modi hii hadi utakapofanya uchaguzi wa CC</string>
-  <string name="morphe_shorts_auto_captions_style_title">Uonekano wa maelezo ya automatic ya Shorts</string>
+  <string name="morphe_caption_regular_videos">Video za kawaida</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Sawa na video za kawaida</string>
+  <string name="morphe_caption_link_shorts">Tumia mpangilio huo huo kwa Shorts</string>
   <string name="morphe_caption_known_languages_empty">Hakuna lugha zinazojulikana zilizochaguliwa</string>
-  <string name="morphe_caption_reset_cc_title">Rudisha chaguzi za maelezo ya maandishi za mwongozo Precipitation</string>
-  <string name="morphe_caption_reset_cc_summary">Sahau chaguo lililohifadhiwa la kuwasha au kuzima na urejee kwenye hali ya sasa ya uonekano</string>
-  <string name="morphe_caption_reset_watch_cc">Sahau chaguo la video</string>
-  <string name="morphe_caption_reset_shorts_cc">Sahau chaguo la Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">Kubadilisha modi kufuta machaguo ya CC ya mwongozo yaliyokumbukwa kwa video na Shorts</string>
   <string name="morphe_caption_known_picker_hint">Ficha manukuu ya kiotomatiki wakati sauti ikiwa katika lugha unayochagua hapa</string>
-  <string name="morphe_caption_reset_cc_empty">Hakuna chaguzi za mwongozo za maelezo ya maandishi zilizohifadhiwa</string>
-  <string name="morphe_caption_reset_watch_done">Video zinatumia hali ya sasa ya uonekano wa maelezo ya maandishi</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts hutumia hali ya sasa ya uonekano wa maelezo</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Lugha za ziada za kutafsiri kiotomatiki</string>
   <string name="morphe_auto_translate_additional_languages_summary">Huongeza malengo ya tafsiri yaliyotiwa lebo kwenye menyu. Upatikanaji unategemea chanzo kilichochaguliwa</string>
@@ -829,7 +830,6 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_captions_presentation_title">Mwonekano na tabia</string>
   <string name="morphe_caption_visibility_group_title">Uonekano</string>
   <string name="morphe_caption_languages_group_title">Lugha</string>
-  <string name="morphe_caption_visibility_explanation">Inatumika kwa video na Shorts. Chaguzi za CC za mwongozo hukumbukwa kando na zina kipaumbele hadi ubadilishe modi hii</string>
   <string name="morphe_community_captions_title">Washa maelezo ya jamii</string>
   <string name="morphe_community_captions_summary">Tuma ID ya sasa ya video ya YouTube kwenda NekoCap ili kupata vibalo vya umma. Maudhui ya vibalo huchukuliwa tu unapochagua nyjia</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_community_captions_raw_format">Nyjia hii ya NekoCap inatumia muundo wa faili ya vibalo usioungwa mkono. Vibalo vya sasa vitabaki</string>
   <string name="morphe_community_captions_error">Imeshindwa kupakia vibalo vya jamii. Vibalo vya sasa vitabaki</string>
   <string name="morphe_community_captions_ready">Maelezo ya chini ya jamii yamewekwa kwa video hii</string>
-  <string name="morphe_captions_about_visibility_title">Uonekano wa kiotomatiki</string>
-  <string name="morphe_captions_about_visibility_summary">"Chagua kama maelezo ya chini yafuate YouTube, yaonekane kila wakati, yabaki yakiwa yamezimwa, au yaonekane tu wakati sauti imezimwa au imewashwa.
+  <string name="morphe_captions_about_automatic_visibility_title">Uonekano wa kiotomatiki</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Mpangilio wa kawaida unafuata YouTube. Ili kuchagua modi tofauti kwa Shorts, fungua Maelezo ya kiotomatiki na uzime \"Tumia mpangilio huo huo kwa Shorts\". Chagua modi kwenye kila tabu, kisha gusa Hifadhi.
 
-Machaguo yako ya CC ya mkono yanapata kipaumbele na kukumbukwa kando kwa Watch na Shorts. Tumia Sasisha machaguo ya maelezo ya chini ya mkono ili kufuta chaguo lolote lililohifadhiwa bila kubadilisha hali ya kiotomatiki. Kuchagua hali tofauti hufuta machaguo yote mawili yaliyohifadhiwa."</string>
+Kitufe cha CC hubadilisha uonekano kwa video ya sasa. Video inayofuata hutumia mpangilio wake wa kiotomatiki."</string>
   <string name="morphe_captions_about_languages_title">Mapendeleo ya lugha</string>
   <string name="morphe_captions_about_languages_summary">"Panga lugha Zinazopendelewa kulingana na kipaumbele. Chaguo la kwanza linalopatikana hutumiwa. Lugha ya programu hufuata lugha yako ya sasa ya programu; Lugha asilia ya video hufuata video badala ya lugha maalum.
 
@@ -1400,7 +1400,10 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Ficha video za \"Wanachama pekee\"</string>
   <string name="morphe_hide_members_only_videos_summary">Huficha video zenye beji ya \"Wanachama pekee\" ya uanachama wa chaneli katika feed, kurasa za chaneli na video zinazohusiana, na chip ya \"Wanachama pekee\" ya upau wa kichujio cha chaneli</string>
+  <string name="morphe_hide_course_cards_title">Ficha kadi za kozi</string>
   <string name="morphe_hide_mix_playlists_title">Ficha orodha za nyimbo mchanganyiko</string>
+  <string name="morphe_hide_playlist_cards_title">Ficha kadi za orodha ya nyimbo</string>
+  <string name="morphe_hide_podcast_cards_title">Ficha kadi za podcast</string>
   <string name="morphe_hide_movies_section_title">Ficha sehemu ya sinema</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Ficha kichwa cha menyu ya Arifa</string>
@@ -1768,6 +1771,8 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_hide_shorts_gesture_hints_title">Ficha vidokezo vya ishara</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Ficha kitufe cha \'Skrini ya kijani\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Ficha kitufe cha Hashtag</string>
+  <string name="morphe_hide_shorts_header_title">Ficha kichwa chenye kichwa</string>
+  <string name="morphe_hide_shorts_header_summary">Huficha kitufe cha kurudi nyuma, kichwa, utafutaji na vitufe vya menyu juu ya kicheza Shorts. Utafutaji na menyu basi havipatikani katika Shorts, na ishara au kitufe cha mfumo cha kurudi nyuma pekee ndicho kinachorudisha nyuma</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ficha kwenye feed ya Nyumbani &amp; video zinazohusiana</string>
   <string name="morphe_hide_shorts_info_panel_title">Ficha jopo la habari</string>
@@ -2089,6 +2094,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_change_start_page_entry_sports">Michezo</string>
   <string name="morphe_change_start_page_entry_trending">Yaliyovuma</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Uhalisia Pepe</string>
+  <string name="morphe_change_start_page_entry_you">Wewe</string>
   <string name="morphe_change_start_page_entry_your_clips">Vipande vyako</string>
   <string name="morphe_change_start_page_entry_your_videos">Video zako</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2235,6 +2241,11 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_external_browser_summary">Hufungua viungo katika kivinjari cha nje badala ya kivinjari cha ndani ya programu</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Hakuna kiungo cha YouTube katika maandishi yaliyoshirikiwa</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Lazimisha RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Vipengele vya mpangilio huchorwa kwa RenderNext, mchoraji mpya wa programu hii. Vipengele vilivyofichwa na Morphe bado huchorwa kwa Litho</string>
+  <string name="morphe_force_rendernext_summary_off">Vipengele vya mpangilio huchorwa kwa mchoraji aliyochaguliwa na programu</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext bado ni ya majaribio katika programu hii, na baadhi ya vipengele vinaweza kuchorwa vibaya au visichorwe kabisa</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Rejesha mtindo wa zamani wa kitufe cha kicheza</string>
   <string name="morphe_restore_old_player_buttons_summary">Hurudisha vidhibiti vya kidirisha cha video vilivyo nene kuwa mtindo wa zamani wa mwonekano mwembamba</string>

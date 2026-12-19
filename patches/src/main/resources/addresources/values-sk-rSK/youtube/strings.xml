@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Kvalita videa</string>
   <string name="morphe_cast_ad_free_quality_summary">Na Cast zariadenie sa posiela najvyššia kvalita. Pri pomalšej sieti sa prehrávajú nižšie kvality</string>
   <string name="morphe_cast_ad_free_stop">Zastaviť prenos</string>
+  <string name="morphe_disable_tv_autoconnect_title">Zakázať automatické pripojenie k TV</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Aplikácia sa automaticky nepripojí k televízoru, ktorý prehráva video s rovnakým účtom, a neotvorí diaľkový ovladač televízora</string>
   <string name="morphe_restore_old_cast_behavior_title">Obnoviť staré správanie Cast</string>
   <string name="morphe_restore_old_cast_behavior_summary">Pri výbere iného videa alebo zatvorení prehrávača zostáva relia Cast pripojená, takže videá sa na TV prehrávajú ďalej</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Aby funkcia fungovala aj pri prehrávaní na pozadí, nastavte spotrebu batérie
   <string name="morphe_discord_rpc_activity_name_entry_author">Názov kanála</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Názov videa</string>
   <string name="morphe_discord_rpc_button_label_summary">Text tlačidla, ktoré otvorí video</string>
-  <string name="morphe_discord_rpc_details_template_summary">Zástupky: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Zástupné znaky: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Odstrániť video z vášho profilu počas pozastavenia prehrávania</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Zobraziť tlačidlo, ktoré otvorí video v YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Zobraziť uplynulý a zostávajúci čas videa</string>
-  <string name="morphe_discord_rpc_state_template_summary">Zástupné znaky: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Zakázať preskočenie kapitoly dvojitým ťuknutím</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Zakáže gestá dvojitého ťuknutia dvoma prstami, ktoré preskakujú kapitoly, ktoré sa môžu neúmyselne spustiť jedným prstom</string>
@@ -685,6 +686,8 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <string name="morphe_quick_actions_top_margin_title">Horná medzera rýchlych akcií</string>
   <string name="morphe_quick_actions_top_margin_summary">Nastavte hornú medzeru pre panel rýchlych akcií (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Vymazať vyhľadávanie pri otvorení</string>
+  <string name="morphe_clear_search_on_open_summary">Pri otvorení stránky vyhľadávania vymaže predošlý vyhľadávací dopyt</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Zakázať automatické skrytie navigačného panela</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Udržuje navigačnú lištu viditeľnú pri posúvaní</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Zakázať navigačné karty nástrojového panela</string>
@@ -711,6 +714,13 @@ Ak chcete pristúpiť k Nastaveniam, povollte tlačidlo Nastavenia cez Navigáci
   <string name="morphe_hide_toolbar_chat_button_title">Skryť tlačidlo Chat</string>
   <string name="morphe_hide_toolbar_companion_button_title">Skryť tlačidlo Spoločník</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Skryť tlačidlo mikrofónu</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Skryť tlačidlo Nastavenia na stránke účtu</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Skryje tlačidlo Nastavenia YouTube v nástrojovom paneli stránky účtu</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Toto skryje tlačidlo Nastavenia na stránke účtu, ktoré slúži na prístup k Nastaveniam.
+
+Prístup k Nastaveniam umožnite aktivovaním tlačidla Nastavenia cez:
+• Navigácia → Navigačná lišta → Zobraziť tlačidlo Nastavenia
+• Navigácia → Nástrojový panel → Zobraziť tlačidlo Nastavenia"</string>
   <string name="morphe_narrow_navigation_buttons_title">Povoliť úzke navigačné tlačidlá</string>
   <string name="morphe_narrow_navigation_buttons_summary">Znižuje horizontálny rozostup medzi tlačidlami. Nie je k dispozícii pri sklenom navigačnom paneli, ktorý má vlastný rozostup tlačidiel</string>
   <string name="morphe_navigation_bar_animations_title">Povoliť animácie navigačného panela</string>
@@ -792,20 +802,11 @@ Ak chcete pristúpiť k Nastaveniam, povollte tlačidlo Nastavenia cez Navigáci
   <string name="morphe_auto_captions_style_entry_4">Zobraziť, keď je zvuk stlmený</string>
   <string name="morphe_caption_known_audio_languages_title">Známe jazyky</string>
   <string name="morphe_caption_known_audio_languages_summary">Skryť automatické titulky pre jazyky, ktoré rozumiete</string>
-  <string name="morphe_auto_captions_style_summary">Výber režimu sa aplikuje na videá a Shorts. Každé z nich si neskôr zapamätá zmeny titulkov samostatne</string>
-  <string name="morphe_caption_shorts_mode_migrated">Shorts teraz používajú tento režim, kým si nevyberiete nastavenie titulkov</string>
-  <string name="morphe_shorts_auto_captions_style_title">Viditeľnosť automatických titulkov v Shorts</string>
+  <string name="morphe_caption_regular_videos">Běžné videá</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">To isté ako pri bežných videách</string>
+  <string name="morphe_caption_link_shorts">Použiť rovnaké nastavenie pre Shorts</string>
   <string name="morphe_caption_known_languages_empty">Žiadne známe jazyky nie sú vybrané</string>
-  <string name="morphe_caption_reset_cc_title">Resetovať manuálne voľby titulkov</string>
-  <string name="morphe_caption_reset_cc_summary">Zabudnúť zapamätanú voľbu zapnutia alebo vypnutia a vrátiť sa k aktuálnemu režimu viditeľnosti</string>
-  <string name="morphe_caption_reset_watch_cc">Zabudnúť voľbu pre videá</string>
-  <string name="morphe_caption_reset_shorts_cc">Zabudnúť voľbu pre Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">Zmena režimu vymaže zapamätané manuálne voľby titulkov pre videá a Shorts</string>
   <string name="morphe_caption_known_picker_hint">Skryť automatické titulky, keď je zvuk v jazyku, ktorý tu vyberiete</string>
-  <string name="morphe_caption_reset_cc_empty">Neboli uložené žiadne manuálne voľby titulkov</string>
-  <string name="morphe_caption_reset_watch_done">Videá používajú aktuálny režim viditeľnosti titulkov</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts používajú aktuálny režim viditeľnosti titulkov</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Ďalšie jazyky pre automatický preklad</string>
   <string name="morphe_auto_translate_additional_languages_summary">Pridáva do ponuky označené cieľové jazyky pre preklad. Dostupnosť závisí od vybraného zdroja</string>
@@ -829,7 +830,6 @@ Je potrebné poskytnúť 'Cookies pre titulky'"</string>
   <string name="morphe_captions_presentation_title">Vzhľad a správanie</string>
   <string name="morphe_caption_visibility_group_title">Viditeľnosť</string>
   <string name="morphe_caption_languages_group_title">Jazyky</string>
-  <string name="morphe_caption_visibility_explanation">Aplikuje sa na videá a Shorts. Manuálne voľby titulkov sa zapamätajú samostatne a majú prednosť, kým nezmeníte tento režim</string>
   <string name="morphe_community_captions_title">Povoliť titulky od komunity</string>
   <string name="morphe_community_captions_summary">Odosielajte aktuálne ID videa z YouTube do NekoCap na vyhľadanie verejných titulkov. Obsah titulkov sa načíta až vtedy, keď si vyberiete stopu</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Je potrebné poskytnúť 'Cookies pre titulky'"</string>
   <string name="morphe_community_captions_raw_format">Táto stopa NekoCap používa nepodporovaný formát súboru titulkov. Aktuálne titulky zostanú zachované</string>
   <string name="morphe_community_captions_error">Nepodarilo sa načítať titulky komunity. Aktuálne titulky zostanú zachované</string>
   <string name="morphe_community_captions_ready">Pre toto video sú nastavené titulky komunity</string>
-  <string name="morphe_captions_about_visibility_title">Automatická viditeľnosť</string>
-  <string name="morphe_captions_about_visibility_summary">"Vyberte si, či sa titulky majú prispasobiť nastaveniam YouTube, zobraziť vždy, nezobrazovať vôbec alebo zobraziť len v prípade, keď je zvuk stíšený alebo zapnutý.
+  <string name="morphe_captions_about_automatic_visibility_title">Automatická viditeľnosť</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Predvolené nastavenie nasleduje YouTube. Ak si chcete pre Shorts vybrať iný režim, otvorete Automatické titulky a vypnite možnosť \"Použiť rovnaké nastavenie pre Shorts\". Vyberte režim na každej karte a potom klepnite na Uložiť.
 
-Vaše manuálne voľby titulkov majú prednosť a ukladajú sa samostatne pre videá Watch a Shorts. Na vymazanie uložených volôb bez zmeny automatického režimu použite možnosť Resetovať manuálne voľby titulkov. Výber iného režimu vymaže obe uložené voľby."</string>
+Tlačidlo CC mení viditeľnosť pre aktuálne video. Nasledujúce video použije svoje automatické nastavenie."</string>
   <string name="morphe_captions_about_languages_title">Preferencie jazyka</string>
   <string name="morphe_captions_about_languages_summary">"Uporiadnite preferované jazyky podľa priority. Použije sa prvá dostupná voľba. Jazyk aplikácie nasleduje aktuálny jazyk aplikácie; pôvodný jazyk videa nasleduje video namiesto pevného jazyka.
 
@@ -1398,7 +1398,10 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Skryť videá \"Len pre členov\"</string>
   <string name="morphe_hide_members_only_videos_summary">Skryje videá so značkou \"Len pre členov\" z platených členstiev v feedoch, na stránkach kanálov a pri súvisiacich videách, ako aj čip \"Len pre členov\" v lište filtrovania kanála</string>
+  <string name="morphe_hide_course_cards_title">Skryť karty kurzov</string>
   <string name="morphe_hide_mix_playlists_title">Skryť mixy</string>
+  <string name="morphe_hide_playlist_cards_title">Skryť karty playlistov</string>
+  <string name="morphe_hide_podcast_cards_title">Skryť karty podcastov</string>
   <string name="morphe_hide_movies_section_title">Skryť sekciu filmov</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Skryť hlavičku menu Upozornenia</string>
@@ -1766,6 +1769,8 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_hide_shorts_gesture_hints_title">Skryť nápovedy gest</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Skryť tlačidlo \'Zelená obrazovka\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Skryť tlačidlo Hashtag</string>
+  <string name="morphe_hide_shorts_header_title">Skryť hlavičku</string>
+  <string name="morphe_hide_shorts_header_summary">Skryje tlačidlo späť, názov, vyhľadávanie a tlačidlá menu v hornej časti prehrávača Shorts. Vyhľadávanie a menu nie sú v Shorts k dispozícii a späť sa vracia iba systémové gesto alebo tlačidlo späť</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Skryť v Domovskej feede a v príbuzných videách</string>
   <string name="morphe_hide_shorts_info_panel_title">Skryť informačný panel</string>
@@ -2087,6 +2092,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_change_start_page_entry_sports">Športy</string>
   <string name="morphe_change_start_page_entry_trending">Trendy</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuálna realita</string>
+  <string name="morphe_change_start_page_entry_you">Vy</string>
   <string name="morphe_change_start_page_entry_your_clips">Vaše videá</string>
   <string name="morphe_change_start_page_entry_your_videos">Vaše videá</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2233,6 +2239,11 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_external_browser_summary">Otvára odkazy v externom prehliadači namiesto prehliadača v aplikácii</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">V zdieľanom texte nie je odkaz na YouTube</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Vynútiť RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Komponenty rozloženia sa vykresľujú pomocou RenderNext, novšieho vykresľovača aplikácie. Komponenty skryté aplikáciou Morphe sa stále vykresľujú pomocou Litho</string>
+  <string name="morphe_force_rendernext_summary_off">Komponenty rozloženia sa vykresľujú pomocou vykresľovača zvoleného aplikáciou</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext je v aplikácii stále experimentálny a niektoré komponenty sa môžu vykresliť nesprávne alebo vôbec</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Obnoviť predchádzajúci štýl tlačidiel prehrávača</string>
   <string name="morphe_restore_old_player_buttons_summary">Obnoví tučné ovládacie prvky prehrávača videa do staršieho, tenšieho vizuálneho štýlu</string>

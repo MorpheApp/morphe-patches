@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Квалитет видеа</string>
   <string name="morphe_cast_ad_free_quality_summary">Највиши квалитет се шаље на Cast уређај. Пуштају се нижи квалитети када је мрежа спора</string>
   <string name="morphe_cast_ad_free_stop">Заустави стримовање</string>
+  <string name="morphe_disable_tv_autoconnect_title">Онемогући аутоматско повезивање на ТВ</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Апликација се не повезује самостално на ТВ који пушта видео са истим налогом и не отвара даљински управљач за ТВ</string>
   <string name="morphe_restore_old_cast_behavior_title">Врати старо понашање Cast-а</string>
   <string name="morphe_restore_old_cast_behavior_summary">Cast сесија остаје повезана при избору другог видео снимка или затварању плејера, тако да се видео снимци и даље репродукују на ТВ-у</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Назив канала</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Наслов видеа</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст дугмета које отвара видео</string>
-  <string name="morphe_discord_rpc_details_template_summary">Заменици: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Заменители: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Уклоните видео са свог профила док је пуштање паузирано</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Прикажи дугме које отвара видео на YouTube-у</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Прикажи протекло и преостало време видеа</string>
-  <string name="morphe_discord_rpc_state_template_summary">Заменители: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Онемогући прескакање поглавља дуплим додиром</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Онемогућава гест двоструког додира са два прста који прескаче поглавља, који се може случајно покренути са једним прстом</string>
@@ -685,6 +686,8 @@ Second \"item\" text"</string>
   <string name="morphe_quick_actions_top_margin_title">Горњи маргин брзих акција</string>
   <string name="morphe_quick_actions_top_margin_summary">Подесите горњи маргин траке брзих акција (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Очисти претрагу при отварању</string>
+  <string name="morphe_clear_search_on_open_summary">Брише претходни упит за претрагу када се отвори страница за претрагу</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Онемогући аутоматско скривање навигационе траке</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Држи навигациону траку видљивом током померања.</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Онемогући навигационе картице у алатној траци</string>
@@ -711,6 +714,13 @@ Second \"item\" text"</string>
   <string name="morphe_hide_toolbar_chat_button_title">Сакриј дугме за ћаскање</string>
   <string name="morphe_hide_toolbar_companion_button_title">Сакриј дугме „Пратилац”</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Сакриј дугме „Микрофон“</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Сакриј дугме Подешавања на страници налога</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Сакрива дугме за YouTube подешавања у алтбарном менију на страници налога</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Ово сакрива дугме Подешавања на страници налога, које се користи за приступ Подешавањима.
+
+За приступ Подешавањима, омогућите дугме Подешавања путем:
+• Навигација → Навигациона трака → Прикажи дугме Подешавања
+• Навигација → Алтбарни мени → Прикажи дугме Подешавања"</string>
   <string name="morphe_narrow_navigation_buttons_title">Омогући уске дугмиће за навигацију</string>
   <string name="morphe_narrow_navigation_buttons_summary">Смањује хоризонтални размак између дугмади. Није доступно за стаклену траку за навигацију, која има сопствени размак дугмади</string>
   <string name="morphe_navigation_bar_animations_title">Омогући анимације траке за навигацију</string>
@@ -792,20 +802,11 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">Прикажи када је звук искључен</string>
   <string name="morphe_caption_known_audio_languages_title">Познати језици</string>
   <string name="morphe_caption_known_audio_languages_summary">Сакриј аутоматске титлове за језике које разумете</string>
-  <string name="morphe_auto_captions_style_summary">Избор режима га примењује на видео-снимке и Shorts. Сваки касније памти промене CC посебно</string>
-  <string name="morphe_caption_shorts_mode_migrated">Shorts сада користе овај режим све док не направите избор CC</string>
-  <string name="morphe_shorts_auto_captions_style_title">Видљивост аутоматских титлова за Shorts</string>
+  <string name="morphe_caption_regular_videos">Регуларни видеи</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Исто као за обичне видео снимке</string>
+  <string name="morphe_caption_link_shorts">Користите исту поставку за Shorts</string>
   <string name="morphe_caption_known_languages_empty">Није изабран ниједан познат језик</string>
-  <string name="morphe_caption_reset_cc_title">Ресетуј ручне изборе за титлове</string>
-  <string name="morphe_caption_reset_cc_summary">Заборави сачуван избор укључивања или искључивања и врати се на тренутни режим видљивости</string>
-  <string name="morphe_caption_reset_watch_cc">Заборави избор за видео снимке</string>
-  <string name="morphe_caption_reset_shorts_cc">Заборави избор за Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">Промена режима брише запамћење ручних избора за CC за видео снимке и Shorts</string>
   <string name="morphe_caption_known_picker_hint">Сакриј аутоматске титлове када је аудио на језику који овде одаберете</string>
-  <string name="morphe_caption_reset_cc_empty">Није сачуван ниједан ручни избор за титлове</string>
-  <string name="morphe_caption_reset_watch_done">Видео снимци користе тренутни режим видљивости титлова</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts користе тренутни режим видљивости титлова</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Додатни језици за аутоматски превод</string>
   <string name="morphe_auto_translate_additional_languages_summary">Додаје означене циљне језике за превод у мени. Доступност зависи од изабраног изворног језика</string>
@@ -829,7 +830,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_presentation_title">Изглед и понашање</string>
   <string name="morphe_caption_visibility_group_title">Видљивост</string>
   <string name="morphe_caption_languages_group_title">Језици</string>
-  <string name="morphe_caption_visibility_explanation">Важи за видео снимке и Shorts. Ручни избори за CC се памте одвојено и имају приоритет док не промените овај режим</string>
   <string name="morphe_community_captions_title">Омогући заједничке титлове</string>
   <string name="morphe_community_captions_summary">Пошаљите тренутни YouTube ID видео снимка у NekoCap како бисте пронашли јавне титлове. Садржај титлова се преузима само када одаберете траку</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_raw_format">Овај NekoCap трака користи неподржан формат датотеке титлова. Тренутни титлови ће бити задржани</string>
   <string name="morphe_community_captions_error">Није било могућности да се учитају заједнички титлови. Тренутни титлови ће бити задржани</string>
   <string name="morphe_community_captions_ready">Заједнички титлови су постављени за овај видео снимак</string>
-  <string name="morphe_captions_about_visibility_title">Видљивост аутоматских титлова</string>
-  <string name="morphe_captions_about_visibility_summary">"Изаберите да ли ће титлови пратити YouTube, увек бити видљиви, бити искључени или се појављивати само када је звук искључен или укључен.
+  <string name="morphe_captions_about_automatic_visibility_title">Видљивост аутоматских титлова</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Подражавано прати YouTube. Да бисте изабрали другачији режим за Shorts, отворите Аутоматски титлови и искључите \"Користите исту поставку за Shorts\". Изаберите режим на свакој картици, а затим додирните Сакувај.
 
-Ваши ручни избори за CC имају приоритет и памте се одвојено за Watch и Shorts. Користите „Ресетуј ручне изборе титлова” да обришете било који сачувани избор без промене аутоматског режима. Избором другог режима бришу се оба сачувана избора."</string>
+Дугоме CC мења видљивост за тренутни видео. Следећи видео користи своју аутоматску поставку."</string>
   <string name="morphe_captions_about_languages_title">Подешавања језика</string>
   <string name="morphe_captions_about_languages_summary">"Поређајте жељене језике по приоритету. Користи се први доступни избор. Језик апликације прати ваш тренутни језик апликације; оригинални језик видео записа прати видео, а не фиксиран језик.
 
@@ -1400,7 +1400,10 @@ Second \"item\" text"</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Сакриј видео-записе „Само за чланове“</string>
   <string name="morphe_hide_members_only_videos_summary">Сакрива видео-записе са ознаком „Само за чланове“ за чланатства на каналима у фидовима, на страницама канала и повезаним видео-записима, као и чип „Само за чланове“ у траци за филтрирање канала</string>
+  <string name="morphe_hide_course_cards_title">Сакриј картице курсева</string>
   <string name="morphe_hide_mix_playlists_title">Сакриј микс плејлисте</string>
+  <string name="morphe_hide_playlist_cards_title">Сакриј картице плејлиста</string>
+  <string name="morphe_hide_podcast_cards_title">Сакриј картице подкаста</string>
   <string name="morphe_hide_movies_section_title">Сакриј одељак за филмове</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Сакриј заглавље менија Обавештења</string>
@@ -1768,6 +1771,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Сакриј наговештаје за гестове</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Сакриј дугме \'Зелени екран\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Сакриј дугме хеш-ознаке</string>
+  <string name="morphe_hide_shorts_header_title">Сакриј заглавље</string>
+  <string name="morphe_hide_shorts_header_summary">Сакрива дугме за враћање, наслов, претрагу и дугмад за мени на врху Shorts плејера. Претрага и мени тада нису доступни у Shorts-у, а само системска геста за враћање или дугме за враћање служе за повратку</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Сакриј у фиду „Почетна” и сродним видеоима</string>
   <string name="morphe_hide_shorts_info_panel_title">Сакриј окно са информацијама</string>
@@ -2089,6 +2094,7 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_sports">Спорт</string>
   <string name="morphe_change_start_page_entry_trending">У тренду</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Виртуелна реалност</string>
+  <string name="morphe_change_start_page_entry_you">Ви</string>
   <string name="morphe_change_start_page_entry_your_clips">Ваши клипови</string>
   <string name="morphe_change_start_page_entry_your_videos">Ваши видео записи</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2235,6 +2241,11 @@ Second \"item\" text"</string>
   <string name="morphe_external_browser_summary">Отвара линкове у спољашњем прегледачу уместо у прегледачу апликације</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Нема YouTube линка у зажељеном тексту</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Присилно RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Компоненте изгледа се цртају помоћу RenderNext-а, новијег рендерера апликације. Компоненте које је Morphe сакрио и даље се цртају помоћу Litho-а</string>
+  <string name="morphe_force_rendernext_summary_off">Компоненте изгледа се цртају помоћу рендерера који је изабрала апликација</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext је и даље експерименталан у апликацији, и неке компоненте се могу нацртати погрешно или уопште не цртати</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Врати стари стил дугмади плејера</string>
   <string name="morphe_restore_old_player_buttons_summary">Враћа контроле плејера видеа на старији, тањи визуелни стил</string>

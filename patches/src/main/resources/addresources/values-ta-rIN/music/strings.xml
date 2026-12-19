@@ -30,6 +30,23 @@ Second \"item\" text"</string>
   <!-- misc.album.albumMusicVideoPatch -->
   <string name="morphe_music_play_album_songs_summary">இசை வீடியோக்களுக்குப் பதிலாக ஒரு ஆல்பத்தின் பாடல்களை இயக்கவும்</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
+  <string name="morphe_music_manual_replacement_title">பாடல்களை கைமுறையாக மாற்றுதல்</string>
+  <string name="morphe_music_manual_replacement_summary">பிளேலிஸ்ட் பாடல்களின் மெனுவில் \'பாடலை மாற்றவும்\' என்பதைச் சேர்க்கிறது. மாற்றப்பட்ட பாடல், தேர்ந்தெடுக்கப்பட்ட பாடல் அல்லது வீடியோவாகக் காட்டப்பட்டு இயங்கும். மாற்றங்கள் இந்த சாதனத்தில் மட்டுமே சேமிக்கப்படும்</string>
+  <string name="morphe_music_clear_replacements_title">அனைத்து பாடல் மாற்றங்களையும் நீக்கவும்</string>
+  <string name="morphe_music_clear_replacements_message">இந்த சாதனத்தில் சேமிக்கப்பட்டுள்ள அனைத்து பாடல் மாற்றங்களையும் நீக்க வேண்டுமா?</string>
+  <string name="morphe_music_replace_song">பாடலை மாற்றவும்</string>
+  <string name="morphe_music_replace_song_edit">பாடல் மாற்றத்தைத் திருத்து</string>
+  <string name="morphe_music_replace_song_original">அசல் பாடல்</string>
+  <string name="morphe_music_replace_song_copy_id">ID-யை நகலெடு</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music இணைப்பு அல்லது வீடியோ ID</string>
+  <string name="morphe_music_replace_song_invalid_link">சரியான YouTube இணைப்பு அல்லது 11-இலக்க வீடியோ ID-யை உள்ளிடவும்</string>
+  <string name="morphe_music_replace_song_same_original">இந்த ID அசல் பாடலுடன் பொருந்துகிறது</string>
+  <string name="morphe_music_replace_song_resync">மீண்டும் ஒத்திசைக்கவும்</string>
+  <string name="morphe_music_replace_song_loading">மாற்றத்தைச் சரிபார்க்கிறது...</string>
+  <string name="morphe_music_replace_song_unavailable">மாற்றுப் பாடலைப் பதிவிறக்க முடியவில்லை</string>
+  <string name="morphe_music_replace_song_saved">பாடல் மாற்றப்பட்டது</string>
+  <string name="morphe_music_replace_song_restore">அசல் பாடலை மீட்டெடு</string>
+  <string name="morphe_music_replace_song_restored">அசல் பாடல் மீட்டெடுக்கப்பட்டது</string>
   <string name="morphe_music_auto_song_version_title">எப்போதும் பாடல் பதிப்பையே இயக்கு</string>
   <string name="morphe_music_auto_song_version_summary">வரிசையில் உள்ள அதிகாரப்பூர்வ இசை வீடியோக்களை அதற்குப் பொருத்தமான பாடலால் மாற்றும். இதற்கு செயலியின் அமைப்பில் \'இசை வீடியோக்களை இயக்காதே\' என்பது ஆன் செய்யப்பட வேண்டும். சரியான பொருத்தம் இல்லாத பாடல்கள் மாற்றப்படாமல் இருக்கும்</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -69,9 +86,17 @@ Second \"item\" text"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_music_hide_ask_for_music_shelf_title">\'இசையைக் கேள்\' அலமாரியை மறைக்கவும்</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">ஹோம் ஃபீடின் மேற்பகுதியில் உள்ள மனநிலை மற்றும் செயல்பாட்டு சிப் வரிசையை நீக்குகிறது</string>
+  <string name="morphe_music_hide_floating_play_button_title">மிதக்கும் இயக்கு பொத்தானை மறைக்கவும்</string>
+  <string name="morphe_music_hide_floating_play_button_summary">பிடித்த பாடல்கள் மற்றும் பிற çalist-களில் மிதக்கும் இயக்கு பொத்தானை மறைக்கும்</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">ஹோம் மற்றும் பிரவுஸ் ஃபீடுகளில் இருந்து பல-பத்திக் கார்டு பிரிவுகளை நீக்குகிறது</string>
   <string name="morphe_music_hide_new_button_title">புதிய பொத்தானை மறைக்கவும்</string>
   <string name="morphe_music_hide_new_button_summary">Library தாவலில் New பொத்தானை மறைக்கிறது</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">\'பிற்காலப் பகுதிகளையை\' மறைக்கவும்</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">நூலகப் தாவலில் \'பிற்காலப் பகுதிகளை\' மறைக்கிறது</string>
+  <string name="morphe_music_hide_library_liked_music_title">\'பிடித்த இசை\'யை மறைக்கவும்</string>
+  <string name="morphe_music_hide_library_liked_music_summary">நூலகப் தாவலில் \'பிடித்த இசையை\' மறைக்கிறது</string>
+  <string name="morphe_music_hide_library_artists_title">கலைஞர்களை மறைக்கவும்</string>
+  <string name="morphe_music_hide_library_artists_summary">நூலகத் தாவலில் கலைஞர்களை மறைக்கிறது</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">ஹோம் மற்றும் பிரவுஸ் ஃபீடுகளில் இருந்து செங்குத்தான பாடல் மற்றும் பிளேலிஸ்ட் வரிசைகளை நீக்குகிறது</string>
   <string name="morphe_music_hide_speed_dial_shelf_ai_hint">ஹோம் பக்கத்தின் மேற்பகுதியில் உள்ள விருப்பமான பாடல்கள் மற்றும் கலைஞர்களின் விரைவு-தேர்வு கிரிடை நீக்குகிறது</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'உங்களுக்கு இதுவும் பிடிக்கலாம்\' பகுதியை மறைக்கவும்</string>
@@ -158,6 +183,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">லூப் தொடக்கம் %s என அமைக்கப்பட்டது</string>
   <string name="morphe_music_ab_loop_toast_end">லூப் முடிவு %s என அமைக்கப்பட்டது</string>
   <string name="morphe_music_ab_loop_toast_cleared">லூப் நீக்கப்பட்டது</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">தொடக்க நேரத்தைச் சேமிக்கவும்</string>
+  <string name="morphe_music_save_start_time_summary">பாடல்கள் சேமிக்கப்பட்ட நிலையில் தொடங்குவதற்காக, பிளேயர் மெனுவில் \'தொடக்க நேரத்தை அமைக்கவும்\' என்பதைச் சேர்க்கிறது</string>
+  <string name="morphe_music_set_start_time_title">தொடக்க நேரத்தை அமைக்கவும்</string>
+  <string name="morphe_music_start_time_dialog_message">1:23 என்பதைப் போல m:ss அல்லது h:mm:ss வடிவத்தில் நேர முத்திரையை உள்ளிடவும்</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">சேமிக்கவும்</string>
+  <string name="morphe_music_start_time_clear">அழிக்கவும்</string>
+  <string name="morphe_music_start_time_saved">தொடக்க நேரம் %s என அமைக்கப்பட்டது</string>
+  <string name="morphe_music_start_time_cleared">தொடக்க நேரம் அழிக்கப்பட்டது</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">தானியங்கி மிக்ஸ் இல்லை</string>
   <string name="morphe_music_no_automatic_mix_summary">மிக்ஸைத் தொடங்குவதற்குப் பதிலாக ஒரு ஒற்றை பாடலை மட்டும் இயக்கும். ஆட்டோப்ளே ஆன் செய்யப்பட்டிருந்தால் மட்டுமே அதற்குப் பிறகு மிக்ஸ் இயங்கும்</string>
@@ -215,6 +250,10 @@ Second \"item\" text"</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">நிறத்தை மாற்றவும்</string>
+  <string name="morphe_music_custom_miniplayer_color_title">தனிப்பயன் நிறம்</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">ஆல்பம் கலை வண்ணங்களுக்குப் பதிலாக தனிப்பயன் வண்ணத்தைப் பயன்படுத்துகிறது</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">குறைக்கப்பட்ட பிளேயர் வண்ணம்</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">குறைக்கப்பட்ட பிளேயரின் பின்னணி வண்ணம்</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">அடுத்த பொத்தானைக் காட்டு</string>
   <string name="morphe_music_miniplayer_previous_button_title">முந்தைய பொத்தானைக் காட்டு</string>
@@ -256,6 +295,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_summary">மிதக்கும் மினிப்ளேயரை வட்ட வடிவ, ஒளிஊடுருவும் கிளாஸ் கார்டாகக் காண்பிக்கிறது</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">நேவிகேஷன் பாருடன் இணைக்கவும்</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">கிளாஸ் மினிபிளேயர் மற்றும் கிளாஸ் நேவிகேஷன் பாரை ஒரே கிளாஸ் கார்டாகக் காட்டுகிறது. இதற்கு கிளாஸ் நேவிகேஷன் பார் தேவை</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">வரிகள் மற்றும் கருத்துகளில் சாதாரண மினிபிளேயரைப் பயன்படுத்தவும்</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">வரிகள், கருத்துகள் அல்லது வரிசைத் தாள் திறந்திருக்கும் போது கிளாஸ் கார்டிற்குப் பதிலாக நிலையான மினிபிளேயரைக் காண்பிக்கிறது</string>
   <string name="morphe_music_miniplayer_glass_style_title">கிளாஸ் மினிபிளேயர் ஸ்டைல்</string>
   <string name="morphe_music_miniplayer_glass_style_summary">கிளாஸ் மினிபிளேயரின் மூலை ஆரம், கலைப்படைப்பு இடைவெளி, விளிம்பு பிரகாசம் மற்றும் ஒளிபுகும் தன்மை ஆகியவற்றை முன்னோட்டத்துடன் சரிசெய்யவும்</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">கலைப்படைப்பு இடைவெளி</string>
@@ -305,7 +346,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">கலைஞர்</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">பாடலின் தலைப்பு</string>
   <string name="morphe_discord_rpc_button_label_summary">பாடத்தைத் திறக்கும் பொத்தானின் உரை</string>
-  <string name="morphe_discord_rpc_details_template_summary">இட ஒதுக்கீடுகள்: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">பிளேஸ்ஹோல்டர்கள்: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">இயக்கம் நிறுத்தப்பட்டிருக்கும்போது உங்கள் சுயவிவரத்திலிருந்து பாடலை நீக்கவும்</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">மெட்டாடேட்டாவைச் சுத்தப்படுத்து</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" மற்றும் \"- Topic\" போன்ற தேவையற்றவற்றை நீக்கவும்</string>
@@ -313,7 +354,6 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_show_album_summary">ஆல்பம் artwork-உடன் ஆல்பம் பெயரைக்காட்டு</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube Music-இல் பாடையைத் திறக்கும் பொத்தானைக்காட்டு</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">பாடையின் கடந்த மற்றும் மீதமுள்ள நேரத்தைக் காட்டு</string>
-  <string name="morphe_discord_rpc_state_template_summary">இட ஒதுக்கீடுகள்: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">சமூகத்தால் AI என்று புகாரளிக்கப்பட்ட கலைஞர்களின் பாடல்களைத் தவிர்க்கவும்</string>
@@ -378,6 +418,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">கண்ணாடி வடிவ செயல் பொத்தான்கள்</string>
   <string name="morphe_music_glass_action_buttons_summary">பிடித்தவை மற்றும் பகிர்வு போன்ற பிளேயரின் செயல் பொத்தான்களை கண்ணாடி வடிவத்தில் காண்பிக்கும், இதனால் அவை அனிமேட்டட் கலைப்படைப்புகளின் மீதும் தெளிவாகத் தெரியும்</string>
+  <string name="morphe_music_sharp_album_art_corners_title">கூர்மையான ஆல்பம் கலை மூலைகள்</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">வட்ட வடிவ மூலைகளுக்குப் பதிலாக சதுர வடிவ மூலைகளுடன் பிளேயரின் ஆல்பம் கலையைக் காட்டுகிறது</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">முழுத்திரை பிளேயரிலிருந்து Apple Music கலைப்படைப்புகளைத் தவிர்க்கவும்</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">பிளேயர் பின்னணியில் பெரும்பகுதி வெட்டப்படுவதற்குப் பதிலாக, பிளேயர் கலைப்படைப்பின் மேல் சதுர வடிவ Apple Music கலைப்படைப்பையோ அல்லது Apple Music பிளேயர் பாணியையோ காட்டுகிறது</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;லூப்பிங் (looping) Canvas வீடியோவை பிளேயர் பின்னணியாகக் காண்பிக்கும். இது Spotify பாடல் வரிகளைப் போலவே உங்கள் Spotify டோக்கனைப் பயன்படுத்துகிறது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;பிளேயர் ஆர்ட்வொர்க்கிற்கு மேல் அனிமேட்டட் ஆல்பம் ஆர்ட்வொர்க்கைக் காண்பிக்கும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;லூப்பிங் வீடியோ ஷாட்டை பிளேயர் பின்னணியாகக் காண்பிக்கும். கணக்கு எதுவும் தேவையில்லை, ஆனால் Yandex Music அனைத்து நாடுகளிலும் கிடைப்பதில்லை.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;ஒன்றிற்கும் மேற்பட்டவை செயல்படுத்தப்பட்டிருந்தால், பாடலில் அது இருக்கும்போது விரும்பிய ஆர்ட்வொர்க் பயன்படுத்தப்படும். பிளேயர் வீடியோவைக் காண்பிக்கும்போது அனிமேட்டட் ஆர்ட்வொர்க் காட்டப்படாது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;அனைத்து ஆதாரங்களின் அனிமேட்டட் ஆர்ட்வொர்க்கை பிளேயர் பின்னணியாகக் காண்பிக்கும். 5 விநாடிகளுக்குப் பிறகு அல்லது ஆர்ட்வொர்க்கைத் தொடும்போது பிளேயர் கட்டுப்பாடுகள் மறைக்கப்படும், மேலும் ஒரு பார் பாடல், நேரடி வரிகள் மற்றும் முன்னேற்றத்தைக் காண்பிக்கும். கட்டுப்பாடுகளை மீண்டும் காட்டத் தட்டவும், அல்லது வரிகளைத் திறக்க வரிகளைத் தட்டவும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;பிளேயரின் like மற்றும் share போன்ற ஆக்ஷன் பட்டன்களை கண்ணாடி கேப்சூல்களாக வரையும். இது அனிமேட்டட் ஆர்ட்வொர்க் இருந்தாலும் இல்லாவிட்டாலும் வேலை செய்யும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas உங்கள் Spotify கணக்கைப் பயன்படுத்தி அதிகாரப்பூர்வமற்ற Spotify API-ஐப் பயன்படுத்துகிறது. எச்சரிக்கையுடன் பயன்படுத்தவும்</string>
@@ -682,6 +724,8 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO சிஸ்டம்கள்) லாக்-ஸ்கிரீன் வரிகள் மற்றும் lyricInfo-வை வாசிக்கும் பிற செயலிகள் அல்லது மாட்யூல்களுக்காக lyricInfo மெட்டாடேட்டாவில் காலநேரம் குறிப்பிடப்பட்ட வரிகளை வெளியிடுகிறது; சில சிஸ்டம்களுக்கு குறிப்பிட்ட பேக்கேஜ் பெயருக்கு இதை இயக்குவது அவசியம்</string>
   <string name="morphe_music_lyrics_player_live_title">பாடல் தலைப்பிற்கு கீழே நேரடி வரிகளைக் காட்டு</string>
   <string name="morphe_music_lyrics_player_live_summary">பாடல் தலைப்பு மற்றும் கலைஞருக்கு கீழே ஒத்திசைக்கப்பட்ட ஒற்றை வரி காரோக்கி முன்னோட்டத்தைக் காட்டுகிறது. செயலில் உள்ள மொழிபெயர்ப்பை மட்டும், ரோமானைசேஷனை மட்டும் அல்லது இரட்டை பயன்முறையைப் பின்பற்றுகிறது</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">கலைஞர் பெயரை மறைக்கவும்</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">நேரடி பாடல் வரிகள் காட்டப்படும் போது, பாடல் தலைப்புக்குக் கீழே உள்ள கலைஞர் வரியை மறைக்கிறது</string>
   <string name="morphe_music_lyrics_player_live_fetching">வரிகள் பெறப்படுகின்றன</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">பாடல் தொடங்குகிறது</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">இசை தொடங்குகிறது</string>

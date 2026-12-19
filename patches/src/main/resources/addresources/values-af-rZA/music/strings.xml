@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Aktiveer oudio/video-skakelaar</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Probeer om tussen die oudiosnitweergawe en die amptelike musiekvideo te wissel</string>
+  <string name="morphe_music_manual_replacement_title">Handmatige liedjie-vervanging</string>
+  <string name="morphe_music_manual_replacement_summary">Voeg \'Vervang liedjie\' by die spyskaart van speellyst-liedjies. \'n Vervangde liedjie word vertoon en gespeel as die gekose liedjie of video. Vervangings word slegs op hierdie toestel gestoor</string>
+  <string name="morphe_music_clear_replacements_title">Vee alle liedjie-vervangings uit</string>
+  <string name="morphe_music_clear_replacements_message">Verwyder alle gestoorde liedjie-vervangings op hierdie toestel?</string>
+  <string name="morphe_music_replace_song">Vervang liedjie</string>
+  <string name="morphe_music_replace_song_edit">Wysig liedjie-vervanging</string>
+  <string name="morphe_music_replace_song_original">Oorspronklike liedjie</string>
+  <string name="morphe_music_replace_song_copy_id">Kopieer-ID</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music-skakel of video-ID</string>
+  <string name="morphe_music_replace_song_invalid_link">Voer \'n geldige YouTube-skakel of 11-karakter video-ID in</string>
+  <string name="morphe_music_replace_song_same_original">Hierdie ID stem ooreen met die oorspronklike liedjie</string>
+  <string name="morphe_music_replace_song_resync">Sink weer</string>
+  <string name="morphe_music_replace_song_loading">Kontroleer die vervanging…</string>
+  <string name="morphe_music_replace_song_unavailable">Kon nie die vervanging laai nie</string>
+  <string name="morphe_music_replace_song_saved">Liedjie is vervang</string>
+  <string name="morphe_music_replace_song_restore">Herstel oorspronklike</string>
+  <string name="morphe_music_replace_song_restored">Oorspronklike liedjie is herstel</string>
   <string name="morphe_music_auto_song_version_title">Speel altyd die liedjie-weergawe</string>
   <string name="morphe_music_auto_song_version_summary">Vervang amptelike musiekvideo\'s in die touery met die ooreenstemmende liedjie. Vereis dat die app-instelling \'Moenie musiekvideo\'s speel nie\' aan is. Snystukkies sonder \'n presiese ooreenkoms bly onveranderd</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Uitvoergids: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Verberg Verken-rak</string>
   <string name="morphe_music_hide_filter_bar_title">Versteek filterbalk</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Verwyder die ry van stemming- en aktiwiteitskyffies bo-aan die tuisvoer</string>
+  <string name="morphe_music_hide_floating_play_button_title">Verberg swewende Play-knoppie</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Verberg die swewende Play-knoppie in Gegunstigde musiek en ander speellyste</string>
   <string name="morphe_music_hide_grid_shelves_title">Verberg rooster-rakke</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Verwyder meerkolomkaartafdelings vanaf die tuis- en blaai-voere</string>
   <string name="morphe_music_hide_new_button_title">Verberg Nuut-knoppie</string>
   <string name="morphe_music_hide_new_button_summary">Verberg die Nuut-knoppie in die Biblioteek-tab</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Steek \'Episodes vir later\' weg</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Steek \'Episodes vir later\' in die Biblioteek-tab weg</string>
+  <string name="morphe_music_hide_library_liked_music_title">Steek \'Gelike musiek\' weg</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Steek \'Gelike musiek\' in die Biblioteek-tab weg</string>
+  <string name="morphe_music_hide_library_artists_title">Verberg kunstenaars</string>
+  <string name="morphe_music_hide_library_artists_summary">Verberg kunstenaars in die Biblioteek-tab</string>
   <string name="morphe_music_hide_list_shelves_title">Verberg lys-rakke</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Verwyder vertikale liedjie- en spelysierye vanaf die tuis- en blader-feeds</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Lirieke paneel</string>
@@ -314,6 +339,16 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_ab_loop_toast_start">Lus-begin gestel na %s</string>
   <string name="morphe_music_ab_loop_toast_end">Lus-einde gestel na %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Lus skoongemaak</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Stoor begintyd remercie</string>
+  <string name="morphe_music_save_start_time_summary">Voeg \"Stel begintyd\" by die speler-kieslys sodat liedjies by \'n gestoorde posisie begin</string>
+  <string name="morphe_music_set_start_time_title">Stel begintyd</string>
+  <string name="morphe_music_start_time_dialog_message">Voer \'n tydstempel in m:ss of h:mm:ss in, soos 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Stoor</string>
+  <string name="morphe_music_start_time_clear">Wis</string>
+  <string name="morphe_music_start_time_saved">Begintyd is gestel na %s</string>
+  <string name="morphe_music_start_time_cleared">Begintyd is geklaar</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Geen outomatiese mengsel</string>
   <string name="morphe_music_no_automatic_mix_summary">Speel \'n enkele liedjie alleen in plaas daarvan om \'n mengsel te begin. Die mengsel speel daarna slegs as outospeel aan is</string>
@@ -423,6 +458,10 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Verander kleur</string>
   <string name="morphe_music_change_miniplayer_color_summary">Pas die mini-speler se kleur aan die volskerm-speler se kleur aan</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Pasgemaakte kleur</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Gebruik \'n pasgemaakte kleur in plaas van albumkunskleure</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Mini-spelerkleur</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Agtergrondkleur van die mini-speler</string>
   <string name="morphe_music_change_navigation_bar_color_title">Verander navigasiebalk kleur</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Pas die navigasiebalk se kleur aan by die volskermspeler</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_miniplayer_glass_summary">Wys die drywende mini-speler as \'n afgeronde, deursigtige glaskaart</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Voeg saam met navigasiebalk</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Wys die glas-minispeler en die glas-navigasiebalk as een glaskaart. Vereis die glas-navigasiebalk</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Gebruik normale miniplayer in lirieke en kommentare</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Wys die standaard miniplayer in plaas van die glaskaart terwyl die lirieke, kommentare of tou-blad oop is</string>
   <string name="morphe_music_miniplayer_glass_style_title">Glas mini-speler styl</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Pas die hoekradius, die kunswerk-padding, die randhelderheid en die opasiteit van die glas mini-speler aan, met \'n voorbehoud</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Kunswerk-padding</string>
@@ -575,7 +616,7 @@ Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van 
   <string name="morphe_discord_rpc_activity_name_entry_author">Kunstenaar</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Liedjie-titel</string>
   <string name="morphe_discord_rpc_button_label_summary">Teks van die knoppie wat die snit oopmaak</string>
-  <string name="morphe_discord_rpc_details_template_summary">Knoppies: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Koshouers: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Verwyder die snit van jou profiel terwyl terugspeeling gepouseer is</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Maak metadata skoon</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Verwyder rommel soos \"Official Video\", \"Remastered\" en \"- Topic\"</string>
@@ -583,7 +624,6 @@ Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van 
   <string name="morphe_discord_rpc_show_album_summary">Wys die albumnaam saam met die kunswerk</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Wys \'n knoppie wat die snit in YouTube Music oopmaak</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Wys die vervloeiene en oorblywende tyd van die snit</string>
-  <string name="morphe_discord_rpc_state_template_summary">Kiesers: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Slaan snitte van kunstenaars oor wat deur die gemeenskap as KI aangemeld is</string>
@@ -648,6 +688,8 @@ Die databasis is gelisensieer onder die ODC Open Database License (ODbL). Inskry
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Glas-aksieknoppies</string>
   <string name="morphe_music_glass_action_buttons_summary">Wys die aksieknoppies van die speler, soos hou van en deel, met \'n glasstyl, sodat hulle leesbaar bly oor geanimeerde kunswerk</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Skerp albumkunshoeke</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Wys die albumkuns van die speler met vierkantige hoeke in plaas van afgeronde hoeke</string>
   <string name="morphe_music_fullscreen_animated_player_title">Volskermspeler</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Wys alle geanimeerde kunswerk as die speleragtergrond, en steek die spelerkontroles weg na 5 sekondes of wanneer die kunswerk getik word</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Sluit Apple Music-kunswerk uit van volle-skermspeler</string>
@@ -1034,6 +1076,8 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_miniplayer_summary">Wys die huidige lyn in die minispeler, met die snit na die onderskrif verskuif</string>
   <string name="morphe_music_lyrics_player_live_title">Wys regstreekse lirieke onder snittitel</string>
   <string name="morphe_music_lyrics_player_live_summary">Wys \'n gesinkroniseerde enkellyn-karaoke-voorskou onder die liedtitel en kunstenaar. Volg slegs aktiewe vertaling, slegs romanisasie, of dubbelmodus</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Steek kunstenaar se naam weg</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Steek die kunstenaarlyn onder die snit titel weg terwyl regstreekse lirieke gewys word</string>
   <string name="morphe_music_lyrics_player_live_fetching">Haal lirieke op</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Lied begin</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Musiek begin</string>

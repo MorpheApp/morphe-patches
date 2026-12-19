@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Качество видео</string>
   <string name="morphe_cast_ad_free_quality_summary">На устройство Cast отправляется видео в самом высоком качестве. При медленном соединении качество будет снижено</string>
   <string name="morphe_cast_ad_free_stop">Остановить трансляцию</string>
+  <string name="morphe_disable_tv_autoconnect_title">Отключить автоматическое подключение к ТВ</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Приложение не будет автоматически подключаться к ТВ, на котором воспроизводится видео под той же учетной записью, и не будет открывать пульт управления ТВ</string>
   <string name="morphe_restore_old_cast_behavior_title">Восстановить старое поведение Cast</string>
   <string name="morphe_restore_old_cast_behavior_summary">Сеанс Cast остается активным при выборе другого видео или закрытии проигрывателя, поэтому видео продолжают воспроизводиться на ТВ</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Название канала</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Название видео</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст кнопки, которая открывает видео</string>
-  <string name="morphe_discord_rpc_details_template_summary">Заполнители: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Заполнители: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Удалять видео из вашего профиля, когда воспроизведение приостановлено</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Показывать кнопку, которая открывает видео в YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Показывать прошедшее и оставшееся время видео</string>
-  <string name="morphe_discord_rpc_state_template_summary">Заполнители: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Отключить пропуск эпизодов двойным нажатием</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Отключает жест двойного нажатия двумя пальцами для пропуска эпизодов, который можно случайно сделать одним пальцем</string>
@@ -685,6 +686,8 @@ Second \"item\" text"</string>
   <string name="morphe_quick_actions_top_margin_title">Верхний отступ быстрых действий</string>
   <string name="morphe_quick_actions_top_margin_summary">Установите верхний отступ панели быстрых действий (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Очищать поиск при открытии</string>
+  <string name="morphe_clear_search_on_open_summary">Очищает предыдущий поисковый запрос при открытии страницы поиска</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Отключить автоскрытие панели навигации</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Не скрывать панель навигации при прокрутке</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Отключить вкладки навигации на панели инструментов</string>
@@ -711,6 +714,13 @@ Second \"item\" text"</string>
   <string name="morphe_hide_toolbar_chat_button_title">Скрыть кнопку чата</string>
   <string name="morphe_hide_toolbar_companion_button_title">Скрыть кнопку \"Companion\"</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Скрыть кнопку \"Микрофон\"</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Скрыть кнопку \"Настройки\" на странице аккаунта</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Скрывает кнопку \"Настройки\" YouTube на панели инструментов страницы аккаунта</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Это скрывает кнопку \"Настройки\" на странице аккаунта, которая используется для доступа к Настройкам.
+
+Чтобы получить доступ к Настройкам, включите кнопку \"Настройки\" через:
+• Навигация → Панель навигации → Показать кнопку \"Настройки\"
+• Навигация → Панель инструментов → Показать кнопку \"Настройки\""</string>
   <string name="morphe_narrow_navigation_buttons_title">Включить узкие кнопки навигации</string>
   <string name="morphe_narrow_navigation_buttons_summary">Уменьшает горизонтальный интервал между кнопками. Недоступно при использовании стеклянной панели навигации, которая имеет собственные настройки интервала кнопок</string>
   <string name="morphe_navigation_bar_animations_title">Включить анимацию панели навигации</string>
@@ -792,20 +802,11 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">Показывать при выключенном звуке</string>
   <string name="morphe_caption_known_audio_languages_title">Известные языки</string>
   <string name="morphe_caption_known_audio_languages_summary">Скрыть автоматические субтитры для языков, которые вы понимаете</string>
-  <string name="morphe_auto_captions_style_summary">Выбранный режим применяется к видео и Shorts. Для каждого типа контента последующие изменения субтитров запоминаются отдельно</string>
-  <string name="morphe_caption_shorts_mode_migrated">Теперь в Shorts используется этот режим, пока вы не выберете настройки субтитров</string>
-  <string name="morphe_shorts_auto_captions_style_title">Видимость автоматических субтитров в Shorts</string>
+  <string name="morphe_caption_regular_videos">Обычные видео</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Так же, как в обычных видео</string>
+  <string name="morphe_caption_link_shorts">Использовать те же настройки для Shorts</string>
   <string name="morphe_caption_known_languages_empty">Известные языки не выбраны</string>
-  <string name="morphe_caption_reset_cc_title">Сбросить ручной выбор субтитров</string>
-  <string name="morphe_caption_reset_cc_summary">Забыть сохраненный выбор вкл. или выкл. и вернуться к текущему режиму видимости</string>
-  <string name="morphe_caption_reset_watch_cc">Забыть выбор для видео</string>
-  <string name="morphe_caption_reset_shorts_cc">Забыть выбор для Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">При смене режима запомненные ручные настройки субтитров для видео и Shorts будут сброшены</string>
   <string name="morphe_caption_known_picker_hint">Скрывать автоматические субтитры, если аудио записано на языке, выбранном здесь</string>
-  <string name="morphe_caption_reset_cc_empty">Ручной выбор субтитров не сохранен</string>
-  <string name="morphe_caption_reset_watch_done">Для видео используется текущий режим видимости субтитров</string>
-  <string name="morphe_caption_reset_shorts_done">В Shorts используется текущий режим видимости субтитров</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Дополнительные языки автоперевода</string>
   <string name="morphe_auto_translate_additional_languages_summary">Добавляет в меню промаркированные языки перевода. Доступность зависит от выбранного исходного языка</string>
@@ -829,7 +830,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_presentation_title">Внешний вид и поведение</string>
   <string name="morphe_caption_visibility_group_title">Видимость</string>
   <string name="morphe_caption_languages_group_title">Языки</string>
-  <string name="morphe_caption_visibility_explanation">Применяется к видео и Shorts. Ручные настройки субтитров запоминаются отдельно и имеют приоритет, пока вы не измените этот режим</string>
   <string name="morphe_community_captions_title">Включить субтитры сообщества</string>
   <string name="morphe_community_captions_summary">Отправить текущий ID видео YouTube в NekoCap для поиска общедоступных субтитров. Содержимое субтитров загружается только при выборе дорожки</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_raw_format">Эта дорожка NekoCap использует неподдерживаемый формат файла субтитров. Текущие субтитры будут сохранены</string>
   <string name="morphe_community_captions_error">Не удалось загрузить субтитры сообщества. Текущие субтитры будут сохранены</string>
   <string name="morphe_community_captions_ready">Для этого видео включены субтитры сообщества</string>
-  <string name="morphe_captions_about_visibility_title">Автоматическая видимость</string>
-  <string name="morphe_captions_about_visibility_summary">"Выберите, должны ли субтитры соответствовать настройкам YouTube, отображаться всегда, быть выключенными или появляться только при отключении или включении звука.
+  <string name="morphe_captions_about_automatic_visibility_title">Автоматическая видимость</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"По умолчанию используются настройки YouTube. Чтобы выбрать другой режим для Shorts, откройте раздел «Автоматические субтитры» и отключите опцию «Использовать те же настройки для Shorts». Выберите режим на каждой вкладке, затем нажмите «Сохранить».
 
-Ваш ручной выбор CC имеет приоритет и запоминается отдельно для Watch и Shorts. Используйте \"Сбросить ручной выбор субтитров\", чтобы очистить любой из сохраненных вариантов, не меняя автоматический режим. Выбор другого режима очищает оба сохраненных варианта."</string>
+Кнопка CC изменяет видимость для текущего видео. Для следующего видео будет использоваться его автоматическая настройка."</string>
   <string name="morphe_captions_about_languages_title">Языковые настройки</string>
   <string name="morphe_captions_about_languages_summary">"Расположите предпочитаемые языки в порядке приоритета. Используется первый доступный вариант. Язык приложения соответствует текущему языку вашего приложения; язык оригинала видео соответствует самому видео, а не фиксированному языку.
 
@@ -1020,10 +1020,12 @@ Second \"item\" text"</string>
   <string name="morphe_transcript_search_menu_title">Поиск по расшифровке</string>
   <string name="morphe_transcript_search_hint">Поиск по сказанным словам</string>
   <string name="morphe_transcript_search_line_one">1 строка</string>
+  <string name="morphe_transcript_search_line_many">%s линии</string>
   <string name="morphe_transcript_search_no_transcript">Для этого видео нет расшифровки</string>
   <string name="morphe_transcript_search_no_matches">Совпадений не найдено</string>
   <string name="morphe_transcript_search_error">Не удалось загрузить расшифровку</string>
   <string name="morphe_transcript_search_match_one">1 совпадение</string>
+  <string name="morphe_transcript_search_match_many">%s совпадений</string>
   <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
   <string name="morphe_transcript_search_open_list">Показать список совпадений</string>
   <string name="morphe_transcript_search_previous">Предыдущее совпадение</string>
@@ -1398,7 +1400,10 @@ Second \"item\" text"</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Скрыть видео \"Только для спонсоров\"</string>
   <string name="morphe_hide_members_only_videos_summary">Скрывает видео с отметкой \"Только для спонсоров\" в лентах, на страницах каналов и в похожих видео, а также фильтр \"Только для спонсоров\" на панели фильтров канала</string>
+  <string name="morphe_hide_course_cards_title">Скрыть карточки курсов</string>
   <string name="morphe_hide_mix_playlists_title">Скрыть плейлисты \"Микс\"</string>
+  <string name="morphe_hide_playlist_cards_title">Скрыть карточки плейлистов</string>
+  <string name="morphe_hide_podcast_cards_title">Скрыть карточки подкастов</string>
   <string name="morphe_hide_movies_section_title">Скрыть раздел фильмов</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Скрыть заголовок меню \"Уведомления\"</string>
@@ -1766,6 +1771,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Скрыть подсказки о жестах</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Скрыть кнопку \"Зелёный экран\"</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Скрыть кнопку хэштега</string>
+  <string name="morphe_hide_shorts_header_title">Скрыть заголовок</string>
+  <string name="morphe_hide_shorts_header_summary">Скрывает кнопку «Назад», заголовок, поиск и кнопки меню в верхней части плеера Shorts. В этом случае поиск и меню становятся недоступны в Shorts, а возврат осуществляется только с помощью системного жеста или кнопки «Назад»</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Скрыть в ленте \"Главной\" и похожих видео</string>
   <string name="morphe_hide_shorts_info_panel_title">Скрыть информационную панель</string>
@@ -2087,6 +2094,7 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_sports">Спорт</string>
   <string name="morphe_change_start_page_entry_trending">В тренде</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Виртуальная реальность</string>
+  <string name="morphe_change_start_page_entry_you">Вы</string>
   <string name="morphe_change_start_page_entry_your_clips">Ваши клипы</string>
   <string name="morphe_change_start_page_entry_your_videos">Ваши видео</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2233,6 +2241,11 @@ Second \"item\" text"</string>
   <string name="morphe_external_browser_summary">Открывает ссылки во внешнем браузере, а не во встроенном браузере</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">В переданном тексте нет ссылки на YouTube</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Принудительный RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Компоненты макета отрисовываются с помощью RenderNext, более нового рендерера приложения. Компоненты, скрытые Morphe, по-прежнему отрисовываются с помощью Litho</string>
+  <string name="morphe_force_rendernext_summary_off">Компоненты макета отрисовываются с помощью рендерера, выбранного приложением</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext все еще находится в стадии экспериментального тестирования в приложении, поэтому некоторые компоненты могут отрисовываться некорректно или не отрисовываться вовсе</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Восстановить старый стиль кнопок плеера</string>
   <string name="morphe_restore_old_player_buttons_summary">Возвращает жирные элементы управления видеопроигрывателем к старому, более тонкому визуальному стилю</string>

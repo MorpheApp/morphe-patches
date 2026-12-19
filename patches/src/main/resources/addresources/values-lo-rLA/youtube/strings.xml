@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">ຄຸນນະພາບວິດີໂອ</string>
   <string name="morphe_cast_ad_free_quality_summary">ສົ່ງຄຸນນະພາບສູງສຸດໄປຍັງອຸປະກອນ Cast. ມັນຈະຫຼິ້ນຄຸນນະພາບທີ່ຕ່ຳລົງເມື່ອເຄືອຂ່າຍຊ້າ</string>
   <string name="morphe_cast_ad_free_stop">ຢຸດການ Cast</string>
+  <string name="morphe_disable_tv_autoconnect_title">ປິດການເຊື່ອມຕໍ່ TV ອັດຕະໂນມັດ</string>
+  <string name="morphe_disable_tv_autoconnect_summary">ແອັບຈະບໍ່ເຊື່ອມຕໍ່ດ້ວຍຕົນເອງກັບ TV ທີ່ຫຼິ້ນວິດີໂອດ້ວຍບັນຊີດຽວກັນ, ແລະ ຈະບໍ່ເປີດຣີໂມດຂອງ TV</string>
   <string name="morphe_restore_old_cast_behavior_title">ຟື້ນຟູພຶດຕິກຳການ Cast ແບບເກົ່າ</string>
   <string name="morphe_restore_old_cast_behavior_summary">ເຊດຊັນການ Cast ຈະຍັງຄົງເຊື່ອມຕໍ່ຢູ່ ເມື່ອເລືອກວິດີໂອອື່ນ ຫຼື ປິດເຄື່ອງຫຼິ້ນ, ດັ່ງນັ້ນວິດີໂອຈຶ່ງຫຼິ້ນຕໍ່ໄປໃນທີວີ</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">ຊື່ຊ່ອງ</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">ຫົວຂໍ້ວິດີໂອ</string>
   <string name="morphe_discord_rpc_button_label_summary">ຂໍ້ຄວາມຂອງປຸ່ມທີ່ເປີດວິດີໂອ</string>
-  <string name="morphe_discord_rpc_details_template_summary">ຕົວປ້ອນຂໍ້ມູນ: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">ຕົວແທນ: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">ເອົາວິດີໂອອອກຈາກໂປຣຟາຍຂອງທ່ານ ໃນຂະນະທີ່ການຫຼິ້ນຖືກຢຸດຊົ່ວຄາວ</string>
   <string name="morphe_discord_rpc_show_buttons_summary">ສະແດງປຸ່ມທີ່ເປີດວິດີໂອໃນ YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">ສະແດງເວລາທີ່ຜ່ານໄປ ແລະ ເວລາທີ່ເຫຼືອຂອງວິດີໂອ</string>
-  <string name="morphe_discord_rpc_state_template_summary">ຕົວແທນ: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">ປິດການຂ້າມບົດດ້ວຍການແຕະສອງຄັ້ງ</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">ປິດການນຳໃຊ້ທ່າທາງການແຕະສອງຄັ້ງດ້ວຍສອງນິ້ວເພື່ອຂ້າມບົດ, ເຊິ່ງອາດຈະຖືກກະຕຸ້ນໂດຍບັງເອີນດ້ວຍນິ້ວດຽວ</string>
@@ -684,6 +685,8 @@ Second \"item\" text"</string>
   <string name="morphe_quick_actions_top_margin_title">ຂອບເທິງຂອງການດຳເນີນການດ່ວນ</string>
   <string name="morphe_quick_actions_top_margin_summary">ກຳນົດຂອບເທິງຂອງແຖບການດຳເນີນການດ່ວນ (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">ລຶບການຄົ້ນຫາເມື່ອເປີດ</string>
+  <string name="morphe_clear_search_on_open_summary">ລຶບຄຳຄົ້ນຫາກ່ອນໜ້ານີ້ ເມື່ອເປີດໜ້າການຄົ້ນຫາ</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">ປິດການຊ່ອນແຖບນຳທາງອັດຕະໂນມັດ</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">ໃຫ້ແຖບນຳທາງສະແດງຢູ່ສະເໝີໃນຂະນະທີ່ເລື່ອນ</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">ປິດການນຳໃຊ້ແຖບການນຳທາງຂອງແຖບເຄື່ອງມື</string>
@@ -710,6 +713,13 @@ Second \"item\" text"</string>
   <string name="morphe_hide_toolbar_chat_button_title">ເຊື່ອງປຸ່ມແຊັດ</string>
   <string name="morphe_hide_toolbar_companion_button_title">ເຊື່ອງປຸ່ມ Companion</string>
   <string name="morphe_hide_toolbar_microphone_button_title">ເຊື່ອງປຸ່ມໄມໂຄຣໂຟນ</string>
+  <string name="morphe_hide_toolbar_settings_button_title">ເຊື່ອງປຸ່ມການຕັ້ງຄ່າໃນໜ້າບັນຊີ</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">ເຊື່ອງປຸ່ມການຕັ້ງຄ່າ YouTube ໃນແຖບເຄື່ອງມືຂອງໜ້າບັນຊີ</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"ສິ່ງນີ້ຈະເຊື່ອງປຸ່ມການຕັ້ງຄ່າຂອງໜ້າບັນຊີ, ເຊິ່ງໃຊ້ເພື່ອເຂົ້າເຖິງການຕັ້ງຄ່າ.
+
+ເພື່ອເຂົ້າເຖິງການຕັ້ງຄ່າ, ໃຫ້ເປີດໃຊ້ປຸ່ມການຕັ້ງຄ່າຜ່ານ:
+• ການນຳທາງ → ແຖບການນຳທາງ → ສະແດງປຸ່ມການຕັ້ງຄ່າ
+• ການນຳທາງ → ແຖບເຄື່ອງມື → ສະແດງປຸ່ມການຕັ້ງຄ່າ"</string>
   <string name="morphe_narrow_navigation_buttons_title">ເປີດໃຊ້ປຸ່ມນຳທາງແບບແຄບ</string>
   <string name="morphe_narrow_navigation_buttons_summary">ຫຼຸດໄລຍະຫ່າງຕາມລວງນອນລະຫວ່າງປຸ່ມ. ບໍ່ສາມາດໃຊ້ໄດ້ກັບແຖບນຳທາງແບບແກ້ວ, ເຊິ່ງມີໄລຍະຫ່າງຂອງປຸ່ມເປັນຂອງຕົນເອງ</string>
   <string name="morphe_navigation_bar_animations_title">ເປີດໃຊ້ງານແອນິເມຊັນຂອງແຖບນຳທາງ</string>
@@ -791,20 +801,11 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">ສະແດງເມື່ອປິດສຽງ</string>
   <string name="morphe_caption_known_audio_languages_title">ພາສາທີ່ຮູ້ຈັກ</string>
   <string name="morphe_caption_known_audio_languages_summary">ເຊື່ອງຄຳບັນຍາຍອັດຕະໂນມັດສຳລັບພາສາທີ່ທ່ານເຂົ້າໃຈ</string>
-  <string name="morphe_auto_captions_style_summary">ການເລືອກໂໝດຈະນຳໄປໃຊ້ກັບວິດີໂອ ແລະ Shorts. ແຕ່ລະອັນຈະຈື່ການປ່ຽນແປງ CC ໃນພາຍຫຼັງແຍກກັນ</string>
-  <string name="morphe_caption_shorts_mode_migrated">ດຽວນີ້ Shorts ຈະໃຊ້ໂໝດນີ້ ຈົນກວ່າທ່ານຈະເລືອກ CC</string>
-  <string name="morphe_shorts_auto_captions_style_title">ການເບິ່ງເຫັນຄຳບັນຍາຍອັດຕະໂນມັດຂອງ Shorts</string>
+  <string name="morphe_caption_regular_videos">ວິດີໂອທົ່ວໄປ</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">ຄືກັນກັບວິດີໂອປົກກະຕິ</string>
+  <string name="morphe_caption_link_shorts">ໃຊ້ການຕັ້ງຄ່າດຽວກັນສຳລັບ Shorts</string>
   <string name="morphe_caption_known_languages_empty">ບໍ່ມີພາສາທີ່ຮູ້ຈັກຖືກເລືອກ</string>
-  <string name="morphe_caption_reset_cc_title">ຣີເຊັດການເລືອກຄຳບັນຍາຍດ້ວຍຕົນເອງ</string>
-  <string name="morphe_caption_reset_cc_summary">ລຶບການເລືອກ ເປີດ ຫຼື ປິດ ທີ່ບັນທຶກໄວ້ ແລະ ກັບຄືນໄປຫາໂໝດການເບິ່ງເຫັນໃນປັດຈຸບັນ</string>
-  <string name="morphe_caption_reset_watch_cc">ລຶບການເລືອກສຳລັບວິດີໂອ</string>
-  <string name="morphe_caption_reset_shorts_cc">ລຶບການເລືອກສຳລັບ Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">ການປ່ຽນໂໝດຈະລຶບການເລືອກ CC ແບບປົກຕິທີ່ຖືກຈື່ໄວ້ສຳລັບວິດີໂອ ແລະ Shorts</string>
   <string name="morphe_caption_known_picker_hint">ເຊື່ອງຄຳບັນຍາຍອັດຕະໂນມັດ ເມື່ອສຽງເປັນພາສາທີ່ທ່ານເລືອກຢູ່ທີ່ນີ້</string>
-  <string name="morphe_caption_reset_cc_empty">ບໍ່ມີການບັນທຶກການເລືອກຄຳບັນຍາຍດ້ວຍຕົນເອງ</string>
-  <string name="morphe_caption_reset_watch_done">ວິດີໂອໃຊ້ໂໝດການເບິ່ງເຫັນຄຳບັນຍາຍໃນປັດຈຸບັນ</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts ໃຊ້ໂໝດການສະແດງຄຳບັນຍາກອນປັດຈຸບັນ</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">ພາສາແປອັດຕະໂນມັດເພີ່ມເຕີມ</string>
   <string name="morphe_auto_translate_additional_languages_summary">ເພີ່ມເປົ້າໝາຍການແປທີ່ມີປ້າຍກຳກັບລົງໃນເມນູ. ຄວາມສາມາດໃນການນຳໃຊ້ແມ່ນຂຶ້ນກັບແຫຼ່ງທີ່ເລືອກ</string>
@@ -828,7 +829,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_presentation_title">ຮູບລັກສະນະ ແລະ ພຶດຕິກຳ</string>
   <string name="morphe_caption_visibility_group_title">ການເບິ່ງເຫັນ</string>
   <string name="morphe_caption_languages_group_title">ພາສາ</string>
-  <string name="morphe_caption_visibility_explanation">ນຳໃຊ້ກັບວິດີໂອ ແລະ Shorts. ທາງເລືອກ CC ແບບປັບດ້ວຍຕົນເອງຈະຖືກຈົດຈຳແຍກກັນ ແລະ ຈະມີບຸລິມະສິດຈົນກວ່າທ່ານຈະປ່ຽນໂໝດນີ້</string>
   <string name="morphe_community_captions_title">ເປີດໃຊ້ງານຄຳບັນຍາກອນຊຸມຊົນ</string>
   <string name="morphe_community_captions_summary">ສົ່ງ ID ຂອງວິດີໂອ YouTube ປັດຈຸບັນໄປຍັງ NekoCap ເພື່ອຊອກຫາຄຳບັນຍາຍສາທາລະນະ. ເນື້ອໃນຄຳບັນຍາຍຈະຖືກດຶງມາສະເພາະເມື່ອທ່ານເລືອກແທຣັກເທົ່ານັ້ນ</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -851,10 +851,10 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_raw_format">ແທຣັກ NekoCap ນີ້ໃຊ້ຮູບແບບໄຟລ໌ຄຳບັນຍາຍທີ່ບໍ່ຮອງຮັບ. ຄຳບັນຍາຍປັດຈຸບັນຈະຖືກຮັກສາໄວ້</string>
   <string name="morphe_community_captions_error">ບໍ່ສາມາດໂຫຼດຄຳບັນຍາຍຊຸມຊົນໄດ້. ຄຳບັນຍາຍປັດຈຸບັນຈະຖືກຮັກສາໄວ້</string>
   <string name="morphe_community_captions_ready">ຕັ້ງຄ່າຄຳບັນຍາກຳກັບຈາກຊຸມຊົນສຳລັບວິດີໂອນີ້ແລ້ວ</string>
-  <string name="morphe_captions_about_visibility_title">ການເບິ່ງເຫັນອັດຕະໂນມັດ</string>
-  <string name="morphe_captions_about_visibility_summary">"ເລືອກວ່າຈະໃຫ້ຄຳບັນຍາກຳກັບເປັນໄປຕາມ YouTube, ປະກົດຂຶ້ນສະເໝີ, ປິດໄວ້, ຫຼື ປະກົດຂຶ້ນສະເພາະເມື່ອປິດສຽງ ຫຼື ເປີດສຽງ.
+  <string name="morphe_captions_about_automatic_visibility_title">ການເບິ່ງເຫັນແບບອັດຕະໂນມັດ</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"ຄ່າເລີ່ມຕົ້ນຈະປະຕິບັດຕາມ YouTube. ເພື່ອເລືອກໂໝດທີ່ແຕກຕ່າງສຳລັບ Shorts, ໃຫ້ເປີດ ຄຳບັນຍາງອັດຕະໂນມັດ ແລະ ປິດ \"ໃຊ້ການຕັ້ງຄ່າດຽວກັນສຳລັບ Shorts\". ເລືອກໂໝດໃນແຕ່ລະແຖບ, ຈາກນັ້ນແຕະ ບັນທຶກ.
 
-ຕົວເລືອກ CC ດ້ວຍຕົນເອງຂອງທ່ານຈະມີບຸລິມະສິດ ແລະ ຖືກຈົດຈຳແຍກກັນສຳລັບ Watch ແລະ Shorts. ໃຊ້ ຣີເຊັດຕົວເລືອກຄຳບັນຍາກຳກັບດ້ວຍຕົນເອງ ເພື່ອລຶບຕົວເລືອກທີ່ບັນທຶກໄວ້ໂດຍບໍ່ປ່ຽນໂໝດອັດຕະໂນມັດ. ການເລືອກໂໝດທີ່ແຕກຕ່າງກັນຈະລຶບຕົວເລືອກທີ່ບັນທຶກໄວ້ທັງສອງ."</string>
+ປຸ່ມ CC ຈະປ່ຽນການເບິ່ງເຫັນສຳລັບວິດີໂອປັດຈຸບັນ. ວິດີໂອຖັດໄປຈະໃຊ້ການຕັ້ງຄ່າອັດຕະໂນມັດຂອງມັນ."</string>
   <string name="morphe_captions_about_languages_title">ການຕັ້ງຄ່າພາສາທີ່ມັກ</string>
   <string name="morphe_captions_about_languages_summary">"ຈັດລຽງພາສາທີ່ມັກຕາມລຳດັບຄວາມສຳຄັນ. ຕົວເລືອກທຳອິດທີ່ມີຈະຖືກນຳໃຊ້. ພາສາຂອງແອັບຈະເປັນໄປຕາມພາສາຂອງແອັບໃນປັດຈຸບັນ; ພາສາວິດີໂອຕົ້ນສະບັບຈະເປັນໄປຕາມວິດີໂອ ແທນທີ່ຈະເປັນພາສາທີ່ກຳນົດໄວ້.
 
@@ -1399,7 +1399,10 @@ Second \"item\" text"</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">ເຊື່ອງວິດີໂອ \"ສຳລັບສະມາຊິກເທົ່ານັ້ນ\"</string>
   <string name="morphe_hide_members_only_videos_summary">ເຊື່ອງວິດີໂອທີ່ມີປ້າຍ \"ສຳລັບສະມາຊິກເທົ່ານັ້ນ\" ຂອງການເປັນສະມາຊິກຊ່ອງໃນ feed, ໜ້າຊ່ອງ ແລະ ວິດີໂອທີ່ກ່ຽວຂ້ອງ, ແລະ chip \"ສຳລັບສະມາຊິກເທົ່ານັ້ນ\" ຂອງແຖບຕົວກອງຊ່ອງ</string>
+  <string name="morphe_hide_course_cards_title">ເຊື່ອງບັດຫຼັກສູດ</string>
   <string name="morphe_hide_mix_playlists_title">ເຊື່ອງລາຍການເພງມິກ</string>
+  <string name="morphe_hide_playlist_cards_title">ເຊື່ອງບັດເພລລິສ</string>
+  <string name="morphe_hide_podcast_cards_title">ເຊື່ອງບັດພອດແຄສ</string>
   <string name="morphe_hide_movies_section_title">ເຊື່ອງພາກສ່ວນຮູບເງົາ</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">ເຊື່ອງຫົວຂໍ້ເມນູການແຈ້ງເຕືອນ</string>
@@ -1767,6 +1770,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_gesture_hints_title">ເຊື່ອງຄຳແນະນຳການໃຊ້ທ່າທາງ</string>
   <string name="morphe_hide_shorts_green_screen_button_title">ເຊື່ອງປຸ່ມ \'ຈໍສີຂຽວ\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">ເຊື່ອງປຸ່ມແຮຊແທັກ</string>
+  <string name="morphe_hide_shorts_header_title">ເຊື່ອງສ່ວນຫົວ</string>
+  <string name="morphe_hide_shorts_header_summary">ເຊື່ອງປຸ່ມກັບຄືນ, ຫົວຂໍ້, ການຄົ້ນຫາ ແລະ ປຸ່ມເມນູ ຢູ່ສ່ວນເທິງຂອງເຄື່ອງຫຼິ້ນ Shorts. ຈາກນັ້ນ ການຄົ້ນຫາ ແລະ ເມນູ ຈະບໍ່ສາມາດນຳໃຊ້ໄດ້ໃນ Shorts, ແລະ ມີພຽງແຕ່ທ່າທາງ ຫຼື ປຸ່ມກັບຄືນຂອງລະບົບເທົ່ານັ້ນທີ່ຈະກັບຄືນໄປໄດ້</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">ເຊື່ອງໃນຟີດໜ້າຫຼັກ &amp; ວິດີໂອທີ່ກ່ຽວຂ້ອງ</string>
   <string name="morphe_hide_shorts_info_panel_title">ເຊື່ອງແຜງຂໍ້ມູນ</string>
@@ -2088,6 +2093,7 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_sports">ກິລາ</string>
   <string name="morphe_change_start_page_entry_trending">ທີ່ກຳລັງຮິດ</string>
   <string name="morphe_change_start_page_entry_virtual_reality">ຄວາມເປັນຈິງສະເໝືອນ</string>
+  <string name="morphe_change_start_page_entry_you">ທ່ານ</string>
   <string name="morphe_change_start_page_entry_your_clips">ຄລິບຂອງທ່ານ</string>
   <string name="morphe_change_start_page_entry_your_videos">ວິດີໂອຂອງທ່ານ</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2234,6 +2240,11 @@ Second \"item\" text"</string>
   <string name="morphe_external_browser_summary">ເປີດລິ້ງໃນບຣາວເຊີພາຍນອກ ແທນທີ່ບຣາວເຊີພາຍໃນແອັບ</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">ບໍ່ມີລິ້ງ YouTube ໃນຂໍ້ຄວາມທີ່ແຊຣ໌</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">ບັງຄັບ RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">ສ່ວນປະກອບຂອງ Layout ຈະຖືກແຕ້ມດ້ວຍ RenderNext, ເຊິ່ງເປັນຕົວ Render ທີ່ໃໝ່ກວ່າຂອງແອັບ. ສ່ວນປະກອບທີ່ຖືກເຊື່ອງໂດຍ Morphe ຍັງຄົງຖືກແຕ້ມດ້ວຍ Litho</string>
+  <string name="morphe_force_rendernext_summary_off">ສ່ວນປະກອບຂອງ Layout ຈະຖືກແຕ້ມດ້ວຍຕົວ Render ທີ່ແອັບເລືອກ</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext ຍັງຢູ່ໃນຂັ້ນຕອນການທົດລອງໃນແອັບ, ແລະ ບາງສ່ວນປະກອບອາດຈະຖືກແຕ້ມບໍ່ຖືກຕ້ອງ ຫຼື ບໍ່ສະແດງເລີຍ</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">ກູ້ຄືນຮູບແບບປຸ່ມເຄື່ອງຫຼິ້ນແບບເກົ່າ</string>
   <string name="morphe_restore_old_player_buttons_summary">ປ່ຽນປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນວິດີໂອແບບໜາ ໃຫ້ກັບໄປເປັນຮູບແບບທີ່ບາງກວ່າໃນສະບັບກ່ອນ</string>

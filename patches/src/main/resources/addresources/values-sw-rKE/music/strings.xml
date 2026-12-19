@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Wezesha swichi ya sauti/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Jaribu kubadilisha Toleo la Nyimbo za Sauti na Video Rasmi ya Muziki</string>
+  <string name="morphe_music_manual_replacement_title">Ubadilishaji wa wimbo kwa mkono</string>
+  <string name="morphe_music_manual_replacement_summary">Huongeza \'Badilisha wimbo\' kwenye menyu ya nyimbo za orodha ya nyimbo. Wimbo uliobadilishwa huonyeshwa na kuchezwa kama wimbo au video iliyochaguliwa. Ubadilishaji huhifadhiwa kwenye kifaa hiki pekee</string>
+  <string name="morphe_music_clear_replacements_title">Futa ubadilishaji wote wa nyimbo</string>
+  <string name="morphe_music_clear_replacements_message">Ondoa ubadilishaji wote wa nyimbo uliohifadhiwa kwenye kifaa hiki?</string>
+  <string name="morphe_music_replace_song">Badilisha wimbo</string>
+  <string name="morphe_music_replace_song_edit">Hariri ubadilishaji wa wimbo</string>
+  <string name="morphe_music_replace_song_original">Wimbo wa asili</string>
+  <string name="morphe_music_replace_song_copy_id">Nakili ID</string>
+  <string name="morphe_music_replace_song_link">Kiungo cha YouTube / YouTube Music au ID ya video</string>
+  <string name="morphe_music_replace_song_invalid_link">Ingiza kiungo sahihi cha YouTube au ID ya video ya herufi 11</string>
+  <string name="morphe_music_replace_song_same_original">ID hii inalingana na wimbo wa asili</string>
+  <string name="morphe_music_replace_song_resync">Oanisha tena</string>
+  <string name="morphe_music_replace_song_loading">Inakagua ubadilishaji…</string>
+  <string name="morphe_music_replace_song_unavailable">Imeshindwa kupakia ubadilishaji</string>
+  <string name="morphe_music_replace_song_saved">Wimbo umebadilishwa</string>
+  <string name="morphe_music_replace_song_restore">Rejesha ya awali</string>
+  <string name="morphe_music_replace_song_restored">Wimbo wa awali umerejeshwa</string>
   <string name="morphe_music_auto_song_version_title">Cheza toleo la wimbo kila wakati</string>
   <string name="morphe_music_auto_song_version_summary">Inabadala video rasmi za muziki kwenye foleni na wimbo unaolingana. Inahitaji mpangilio wa programu \'Usicheze video za muziki\' kuwa wazi. Nyimbo zisizo na mlingano kamili huachwa kama zilivyo</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Folda ya usadirishaji: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Ficha rafu ya Explore</string>
   <string name="morphe_music_hide_filter_bar_title">Ficha upau wa kichujio</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Huondoa safu ya chipu za hali ya hisia na shughuli juu ya feed ya nyumbani</string>
+  <string name="morphe_music_hide_floating_play_button_title">Ficha kitufe cha Play kinachoelea</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Huficha kitufe cha Play kinachoelea katika muziki uliopendwa na orodha nyingine za nyimbo</string>
   <string name="morphe_music_hide_grid_shelves_title">Ficha rafu za gridi</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Huondoa sehemu za kadi za safu nyingi kutoka kwenye feed za nyumbani na za kuvinjari</string>
   <string name="morphe_music_hide_new_button_title">Ficha kitufe cha Upya</string>
   <string name="morphe_music_hide_new_button_summary">Huficha kitufe cha Upya katika tabo ya Maktaba</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Ficha \'Vipindi vya baadaye\'</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Huficha \'Vipindi vya baadaye\' kwenye tab ya Maktaba</string>
+  <string name="morphe_music_hide_library_liked_music_title">Ficha \'Muziki unaopendwa\'</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Huficha \'Muziki unaopendwa\' kwenye tab ya Maktaba</string>
+  <string name="morphe_music_hide_library_artists_title">Ficha wasanii</string>
+  <string name="morphe_music_hide_library_artists_summary">Huficha wasanii katika tabo ya Maktaba</string>
   <string name="morphe_music_hide_list_shelves_title">Ficha rafu za orodha</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Huondoa safu za wima za nyimbo na orodha za uchukuaji kutoka kwenye feed za nyumbani na za kuvinjari</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Paneli ya mashairi</string>
@@ -314,6 +339,16 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_ab_loop_toast_start">Mwanzo wa mzunguko umewekwa kwenye %s</string>
   <string name="morphe_music_ab_loop_toast_end">Mwisho wa mzunguko umewekwa kwenye %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop imefutwa</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Hifadhi muda wa kuanza</string>
+  <string name="morphe_music_save_start_time_summary">Huongeza \"Weka muda wa kuanza\" kwenye menyu ya kicheza, ili nyimbo zianze katika nafasi iliyohifadhiwa</string>
+  <string name="morphe_music_set_start_time_title">Weka muda wa kuanza</string>
+  <string name="morphe_music_start_time_dialog_message">Ingiza alama ya muda katika m:ss au h:mm:ss, kama vile 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Hifadhi</string>
+  <string name="morphe_music_start_time_clear">Futa</string>
+  <string name="morphe_music_start_time_saved">Muda wa kuanza umewekwa kuwa %s</string>
+  <string name="morphe_music_start_time_cleared">Muda wa kuanza umefutwa</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Hakuna mchanganyiko wa kiotomatiki</string>
   <string name="morphe_music_no_automatic_mix_summary">Inacheza wimbo mmoja pekee badala ya kuanza mchanganyiko. Mchanganyiko utacheza baada yake ikiwa tu uchezaji wa kiotomatiki umewashwa</string>
@@ -423,6 +458,10 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Badilisha rangi</string>
   <string name="morphe_music_change_miniplayer_color_summary">Inalinganisha rangi ya miniplayer na ya kicheza cha skrini nzima</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Rangi maalum</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Hutumia rangi maalum badala ya rangi za jalada la albamu</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Rangi ya kidchezaji kidogo</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Rangi ya nyuma ya kidchezaji kidogo</string>
   <string name="morphe_music_change_navigation_bar_color_title">Badilisha rangi ya baa ya urambazaji</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Oanisha rangi ya baa ya urambazaji na kicheza muziki cha skrini nzima</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_miniplayer_glass_summary">Huonyesha kicheza-mini kinachoelea kama kadi ya kioo ya duara na inayopitisha mwanga</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Unganisha na baa ya usafiri</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Inaonyesha miniplayer ya kioo na baa ya usafiri ya kioo kama kadi moja ya kioo. Inahitaji baa ya usafiri ya kioo</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Tumia miniplayer ya kawaida kwenye mashairi na maoni</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Inaonyesha miniplayer ya kawaida badala ya kadi ya kioo wakati mashairi, maoni, au orodha ya foleni ikiwa wazi</string>
   <string name="morphe_music_miniplayer_glass_style_title">Mtindo wa kicheza-mini cha kioo</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Rekebisha radius ya kona, nafasi ya picha, mng\'ao wa ukingo na wezeshi wa kicheza-mini cha kioo, pamoja na onyesho la kukagua</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Nafasi ya picha</string>
@@ -575,7 +616,7 @@ Ili kuifanya iendelee kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya
   <string name="morphe_discord_rpc_activity_name_entry_author">Msanii</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Kichwa cha wimbo</string>
   <string name="morphe_discord_rpc_button_label_summary">Maandishi ya kitufe kinachofungua wimbo</string>
-  <string name="morphe_discord_rpc_details_template_summary">Vitu vinavyowekwa: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Weka nafasi: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Ondoa wimbo kwenye wasifu wako wakati uchezaji umesitishwa</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Safisha metadata</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ondoa mambo yasiyo ya lazima kama \"Official Video\", \"Remastered\" na \"- Topic\"</string>
@@ -583,7 +624,6 @@ Ili kuifanya iendelee kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya
   <string name="morphe_discord_rpc_show_album_summary">Onyesha jina la albamu pamoja na picha ya jalada</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Onyesha kitufe kinachofungua wimbo katika YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Onyesha muda uliopita na uliobaki wa wimbo</string>
-  <string name="morphe_discord_rpc_state_template_summary">Weka mbadala: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Ruka nyimbo za wasanii ambao jamii imewaripoti kama AI</string>
@@ -648,6 +688,8 @@ Hifadhidata hii ina leseni chini ya ODC Open Database License (ODbL). Maingizo k
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Vifungo vya vitendo vya kioo</string>
   <string name="morphe_music_glass_action_buttons_summary">Huonyesha vifungo vya vitendo vya kidchezaji, kama vile kupenda na kushiriki, kwa mtindo wa kioo, ili vibaki vinasomeka juu ya sanaa inayocheza</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Pembe kali za picha ya albamu</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Inaonyesha picha ya albamu ya kinawiri ikiwa na pembe za mraba badala ya pembe za duara</string>
   <string name="morphe_music_fullscreen_animated_player_title">Kicheza muziki cha skrini nzima</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Inaonyesha sanaa zote zinazocheza kama mandhari ya kicheza muziki, na kuficha vidhibiti vya kicheza muziki baada ya sekunde 5 au pindi sanaa inapoguswa</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Tenga sanaa ya Apple Music kutoka kwa kivinjari cha skrini nzima</string>
@@ -1034,6 +1076,8 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_miniplayer_summary">Inaonyesha mstari wa sasa katika miniplayer, huku wimbo ukihamishiwa kwenye kichwa kidogo</string>
   <string name="morphe_music_lyrics_player_live_title">Onyesha mashairi ya moja kwa moja chini ya kichwa cha wimbo</string>
   <string name="morphe_music_lyrics_player_live_summary">Inaonyesha onyo la karaoke la mstari mmoja lililosawazishwa chini ya kichwa cha wimbo na msanii. Inafuata tafsiri inayofanya kazi tu, romanization pekee, au hali mseto</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Ficha jina la msanii</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Huficha mstari wa msanii chini ya kichwa cha wimbo wakati mashairi ya moja kwa moja yanapoonyeshwa</string>
   <string name="morphe_music_lyrics_player_live_fetching">Inapakua mashairi</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Wimbo unaanza</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Muziki unaanza</string>

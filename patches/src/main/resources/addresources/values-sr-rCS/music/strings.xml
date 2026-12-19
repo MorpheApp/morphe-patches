@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Omogući prebacivanje audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Pokušava da prebaci između verzije audio zapisa i zvaničnog muzičkog spota</string>
+  <string name="morphe_music_manual_replacement_title">Ručna zamena pesama</string>
+  <string name="morphe_music_manual_replacement_summary">Dodaje opciju \"Zameni pesmu\" u meni pesama na plejlisti. Zamenjena pesma se prikazuje i reprodukuje kao izabrana pesma ili video. Zamene se čuvaju samo na ovom uređaju</string>
+  <string name="morphe_music_clear_replacements_title">Obriši sve zamene pesama</string>
+  <string name="morphe_music_clear_replacements_message">Uklonite sve sačuvane zamene pesama na ovom uređaju?</string>
+  <string name="morphe_music_replace_song">Zameni pesmu</string>
+  <string name="morphe_music_replace_song_edit">Izmeni zamenu pesme</string>
+  <string name="morphe_music_replace_song_original">Originalna pesma</string>
+  <string name="morphe_music_replace_song_copy_id">Kopiraj ID</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music link ili video ID</string>
+  <string name="morphe_music_replace_song_invalid_link">Unesite validan YouTube link ili video ID od 11 znakova</string>
+  <string name="morphe_music_replace_song_same_original">Ovaj ID odgovara originalnoj pesmi</string>
+  <string name="morphe_music_replace_song_resync">Ponovi sinhronizaciju</string>
+  <string name="morphe_music_replace_song_loading">Provera zamene…</string>
+  <string name="morphe_music_replace_song_unavailable">Zamena nije mogla biti učitana</string>
+  <string name="morphe_music_replace_song_saved">Pesma je zamenjena</string>
+  <string name="morphe_music_replace_song_restore">Vrati original</string>
+  <string name="morphe_music_replace_song_restored">Originalna pesma je vraćena</string>
   <string name="morphe_music_auto_song_version_title">Uvek pusti verziju pesme</string>
   <string name="morphe_music_auto_song_version_summary">Zamenjuje zvanične muzičke spotove u redu čekanja odgovarajućom pesmom. Zahteva da podešavanje aplikacije \'Ne puštaj muzičke spotove\' bude uključeno. Trake bez tačnog poklapanja ostaju nepromenjene</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Folder za izvoz: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Sakrij policu sa otkrićima</string>
   <string name="morphe_music_hide_filter_bar_title">Sakrij traku filtera</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Uklanja red čipova za raspoloženje i aktivnost na vrhu početnog feed-a</string>
+  <string name="morphe_music_hide_floating_play_button_title">Sakrij plutajuće dugme za reprodukciju</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Sakriva plutajuće dugme za reprodukciju u Omiljenoj muzici i drugim plejlistama</string>
   <string name="morphe_music_hide_grid_shelves_title">Sakrij police</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Uklanja sekcije sa karticama u više kolona sa početnog feed-a i feed-a za pretraživanje</string>
   <string name="morphe_music_hide_new_button_title">Sakrij dugme „Novo”</string>
   <string name="morphe_music_hide_new_button_summary">Skriva dugme „Novo” u kartici Biblioteka</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Sakrij \"Epizode za kasnije\"</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Sakriva \"Epizode za kasnije\" u kartici Biblioteka</string>
+  <string name="morphe_music_hide_library_liked_music_title">Sakrij \"Omiljenu muziku\"</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Sakriva \"Omiljenu muziku\" u kartici Biblioteka</string>
+  <string name="morphe_music_hide_library_artists_title">Sakrij izvođače</string>
+  <string name="morphe_music_hide_library_artists_summary">Sakriva izvođače u kartici Biblioteka</string>
   <string name="morphe_music_hide_list_shelves_title">Sakrij police sa listom</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Uklanja vertikalne redove pesama i plejlista sa početnog feed-a i feed-a za pretraživanje</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel tekstova</string>
@@ -314,6 +339,16 @@ Pauziranje Crossfade-a da biste gledali muzički spot može ostaviti neke spotov
   <string name="morphe_music_ab_loop_toast_start">Početak petlje je postavljen na %s</string>
   <string name="morphe_music_ab_loop_toast_end">Kraj petlje je postavljen na %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Petlja je obrisana</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Sačuvaj vreme početka</string>
+  <string name="morphe_music_save_start_time_summary">Dodaje opciju „Postavi vreme početka“ u meni plejera, tako da pesme počinju od sačuvanog položaja</string>
+  <string name="morphe_music_set_start_time_title">Postavi vreme početka</string>
+  <string name="morphe_music_start_time_dialog_message">Unesite vremenski pečat u formatu m:ss ili h:mm:ss, kao na primer 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Sačuvaj</string>
+  <string name="morphe_music_start_time_clear">Obriši</string>
+  <string name="morphe_music_start_time_saved">Vreme početka je postavljeno na %s</string>
+  <string name="morphe_music_start_time_cleared">Vreme početka je obrisano</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Bez automatskog miksovanja</string>
   <string name="morphe_music_no_automatic_mix_summary">Pušta jednu pesmu samu umesto pokretanja miksa. Miks se pušta nakon nje samo ako je automatsko puštanje uključeno</string>
@@ -423,6 +458,10 @@ Pauziranje Crossfade-a da biste gledali muzički spot može ostaviti neke spotov
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Promeni boju</string>
   <string name="morphe_music_change_miniplayer_color_summary">Boja mini-plejera odgovara plejeru preko celog ekrana</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Prilagođena boja</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Koristi prilagođenu boju umesto boja omota albuma</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Boja mini-plejera</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Boja pozadine mini-plejera</string>
   <string name="morphe_music_change_navigation_bar_color_title">Promeni boju navigacione trake</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Usklađuje boju navigacione trake sa plejskim ekranom</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Pauziranje Crossfade-a da biste gledali muzički spot može ostaviti neke spotov
   <string name="morphe_music_miniplayer_glass_summary">Prikazuje plutajući miniplejer kao zaobljenu, prozirnu staklenu karticu</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Spoji sa trakom za navigaciju</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Prikazuje stakleni mini-plejer i staklenu traku za navigaciju kao jednu staklenu karticu. Zahteva staklenu traku za navigaciju</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Koristi normalni mini-plejer u tekstovima pesama i komentarima</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Prikazuje standardni mini-plejer umesto staklene kartice dok su otvoreni tekstovi pesama, komentari ili lista za reprodukciju</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stil staklenog miniplejera</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Prilagodite radijus uglova, padding omota, osvetljenost ivice i providnost staklenog miniplejera, uz pregled</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Padding omota</string>
@@ -575,7 +616,7 @@ Da biste omogućili rad tokom reprodukcije u pozadini, postavite potrošnju bate
   <string name="morphe_discord_rpc_activity_name_entry_author">Izvođač</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Naslov pesme</string>
   <string name="morphe_discord_rpc_button_label_summary">Tekst dugmeta koje otvara traku</string>
-  <string name="morphe_discord_rpc_details_template_summary">Placeholderi: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Rezervacije mesta: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Ukloni traku sa vašeg profila dok je reprodukcija pauzirana</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Očisti metapodatke</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ukloni nepotrebne elemente kao što su \"Official Video\", \"Remastered\" i \"- Topic\"</string>
@@ -583,7 +624,6 @@ Da biste omogućili rad tokom reprodukcije u pozadini, postavite potrošnju bate
   <string name="morphe_discord_rpc_show_album_summary">Prikaži naziv albuma sa omotom</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Prikaži dugme koje otvara traku u YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Prikaži proteklo i preostalo vreme trake</string>
-  <string name="morphe_discord_rpc_state_template_summary">Placeholderi: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Preskoči numere izvođača za koje je zajednica prijavila da su AI</string>
@@ -648,6 +688,8 @@ Baza podataka je licencirana pod ODC Open Database License (ODbL). Unosi iz Soul
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Staklena dugmad za akcije</string>
   <string name="morphe_music_glass_action_buttons_summary">Prikazuje dugmad za akcije plejera, kao što su „svidi mi se“ i „podeli“, u staklenom stilu, kako bi ostala čitljiva preko animiranih omota</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Oštri uglovi omota albuma</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Prikazuje omot albuma u plejeru sa kvadratnim uglovima umesto zaobljenih</string>
   <string name="morphe_music_fullscreen_animated_player_title">Plejer u punom ekranu</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Prikazuje sve animirane omote kao pozadinu plejera i sakriva kontrole plejera nakon 5 sekundi ili kada se dodirne omot</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Isključi Apple Music omote iz plejera u punom ekranu</string>
@@ -1034,6 +1076,8 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_miniplayer_summary">Prikazuje trenutnu liniju u miniplereju, sa pomeranjem tračke u titl</string>
   <string name="morphe_music_lyrics_player_live_title">Prikaži tekst uživo ispod naslova trake</string>
   <string name="morphe_music_lyrics_player_live_summary">Prikazuje sinhronizovan karaoke pregled u jednom redu ispod naslova pesme i izvođača. Prati samo aktivni prevod, samo romanizaciju ili dualni režim</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Sakrij ime izvođača</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Sakriva red sa izvođačem ispod naslova trake dok se prikazuju tekstovi uživo</string>
   <string name="morphe_music_lyrics_player_live_fetching">Preuzimanje teksta</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Pesma počinje</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Muzika počinje</string>

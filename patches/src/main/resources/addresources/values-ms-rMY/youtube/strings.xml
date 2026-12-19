@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Kualiti video</string>
   <string name="morphe_cast_ad_free_quality_summary">Kualiti tertinggi dihantar ke peranti Cast. Ia memainkan kualiti yang lebih rendah apabila rangkaian perlahan</string>
   <string name="morphe_cast_ad_free_stop">Hentikan penghantaran</string>
+  <string name="morphe_disable_tv_autoconnect_title">Nyahaktifkan sambungan TV automatik</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Aplikasi tidak akan menyambung sendiri ke TV yang memainkan video dengan akaun yang sama, dan tidak akan membuka alat kawalan jauh TV</string>
   <string name="morphe_restore_old_cast_behavior_title">Pulihkan kelakuan Cast lama</string>
   <string name="morphe_restore_old_cast_behavior_summary">Sesi Cast kekal disambungkan apabila memilih video lain atau menutup pemain, jadi video terus dimainkan pada TV</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Untuk memastikan ia terus berfungsi semasa main balik latar belakang, tetapkan p
   <string name="morphe_discord_rpc_activity_name_entry_author">Nama saluran</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Tajuk video</string>
   <string name="morphe_discord_rpc_button_label_summary">Teks butang yang membuka video</string>
-  <string name="morphe_discord_rpc_details_template_summary">Placeholder: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Penampal: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Keluarkan video daripada profil anda apabila main balik dijeda</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Tunjukkan butang yang membuka video dalam YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Tunjukkan masa yang telah berlalu dan masa yang tinggal bagi video</string>
-  <string name="morphe_discord_rpc_state_template_summary">Placeholder: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Nyahaktifkan langkau bab ketik dua kali</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Nyahaktifkan gerak isyarat ketik dua kali dengan dua jari yang melangkau bab, yang mungkin dicetuskan secara tidak sengaja dengan satu jari</string>
@@ -685,6 +686,8 @@ Untuk membetulkannya, hidupkan 'Spoof strim video' dan tukar 'Klien lalai' kepad
   <string name="morphe_quick_actions_top_margin_title">Margin atas tindakan pantas</string>
   <string name="morphe_quick_actions_top_margin_summary">Tetapkan margin atas bar tindakan pantas (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Kosongkan carian apabila dibuka</string>
+  <string name="morphe_clear_search_on_open_summary">Mengosongkan pertanyaan carian sebelumnya apabila halaman carian dibuka</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Nyahdayakan sorokkan bar pandu arah secara automatik</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Kekalkan bar navigasi kelihatan semasa menatal</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Nyahaktifkan tab navigasi bar alat</string>
@@ -711,6 +714,13 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui Navigasi → Bar alat �
   <string name="morphe_hide_toolbar_chat_button_title">Sorokkan butang Sembang</string>
   <string name="morphe_hide_toolbar_companion_button_title">Sorokkan butang Companion</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Sorokkan butang Mikrofon</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Sembunyikan butang Tetapan pada halaman akaun</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Menyembunyikan butang Tetapan YouTube dalam bar alatan halaman akaun</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Ini menyembunyikan butang Tetapan pada halaman akaun, yang digunakan untuk mengakses Tetapan.
+
+Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
+• Navigasi $→$ Bar navigasi $→$ Tunjukkan butang Tetapan
+• Navigasi $→$ Bar alatan $→$ Tunjukkan butang Tetapan"</string>
   <string name="morphe_narrow_navigation_buttons_title">Dayakan butang navigasi sempit</string>
   <string name="morphe_narrow_navigation_buttons_summary">Mengurangkan jarak mendatar antara butang. Tidak tersedia untuk bar pandu arah kaca, yang mempunyai jarak butangnya sendiri</string>
   <string name="morphe_navigation_bar_animations_title">Dayakan animasi bar pandu arah</string>
@@ -792,20 +802,11 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui Navigasi → Bar alat �
   <string name="morphe_auto_captions_style_entry_4">Tunjukkan apabila disenyapkan</string>
   <string name="morphe_caption_known_audio_languages_title">Bahasa yang diketahui</string>
   <string name="morphe_caption_known_audio_languages_summary">Sembunyikan sari kata automatik untuk bahasa yang anda fahami</string>
-  <string name="morphe_auto_captions_style_summary">Pemilihan mod akan diguna pakai pada video dan Shorts. Setiap satu akan mengingati perubahan CC kemudian secara berasingan</string>
-  <string name="morphe_caption_shorts_mode_migrated">Shorts kini menggunakan mod ini sehingga anda membuat pilihan CC</string>
-  <string name="morphe_shorts_auto_captions_style_title">Keterlihatan sari kata automatik Shorts</string>
+  <string name="morphe_caption_regular_videos">Video biasa</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Sama seperti video biasa</string>
+  <string name="morphe_caption_link_shorts">Gunakan tetapan yang sama untuk Shorts</string>
   <string name="morphe_caption_known_languages_empty">Tiada bahasa yang diketahui dipilih</string>
-  <string name="morphe_caption_reset_cc_title">Tetapkan semula pilihan sari kata manual</string>
-  <string name="morphe_caption_reset_cc_summary">Lupakan pilihan hidup atau mati yang disimpan dan kembali ke mod keterlihatan semasa</string>
-  <string name="morphe_caption_reset_watch_cc">Lupakan pilihan untuk video</string>
-  <string name="morphe_caption_reset_shorts_cc">Lupakan pilihan untuk Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">Menukar mod akan memadamkan pilihan CC manual yang diingati untuk video dan Shorts</string>
   <string name="morphe_caption_known_picker_hint">Sembunyikan sari kata automatik apabila audio dalam bahasa yang anda pilih di sini</string>
-  <string name="morphe_caption_reset_cc_empty">Tiada pilihan sari kata manual disimpan</string>
-  <string name="morphe_caption_reset_watch_done">Video menggunakan mod keterlihatan sari kata semasa</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts menggunakan mod keterlihatan sari kata semasa</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Bahasa terjemahan automatik tambahan</string>
   <string name="morphe_auto_translate_additional_languages_summary">Menambah sasaran terjemahan berlabel ke menu. Ketersediaan bergantung pada sumber yang dipilih</string>
@@ -829,7 +830,6 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui Navigasi → Bar alat �
   <string name="morphe_captions_presentation_title">Rupa dan tingkah laku</string>
   <string name="morphe_caption_visibility_group_title">Keterlihatan</string>
   <string name="morphe_caption_languages_group_title">Bahasa</string>
-  <string name="morphe_caption_visibility_explanation">Terpakai untuk video dan Shorts. Pilihan CC manual diingati secara berasingan dan diberi keutamaan sehingga anda menukar mod ini</string>
   <string name="morphe_community_captions_title">Dayakan sari kata komuniti</string>
   <string name="morphe_community_captions_summary">Hantar ID video YouTube semasa ke NekoCap untuk mencari sari kata awam. Kandungan sari kata hanya diambil apabila anda memilih trek</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -852,10 +852,10 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui Navigasi → Bar alat �
   <string name="morphe_community_captions_raw_format">Trek NekoCap ini menggunakan format fail sari kata yang tidak disokong. Sari kata semasa akan dikekalkan</string>
   <string name="morphe_community_captions_error">Gagal memuatkan sari kata komuniti. Sari kata semasa akan dikekalkan</string>
   <string name="morphe_community_captions_ready">Sari kata komuniti ditetapkan untuk video ini</string>
-  <string name="morphe_captions_about_visibility_title">Keterlihatan automatik</string>
-  <string name="morphe_captions_about_visibility_summary">"Pilih sama ada sari kata mengikut YouTube, sentiasa muncul, kekal dimatikan, atau muncul hanya apabila audio disenyapkan atau tidak disenyapkan.
+  <string name="morphe_captions_about_automatic_visibility_title">Keterlihatan automatik</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Lalai mengikut YouTube. Untuk memilih mod berbeza bagi Shorts, buka Sari kata automatik dan matikan \"Gunakan tetapan yang sama untuk Shorts\". Pilih mod pada setiap tab, kemudian ketik Simpan.
 
-Pilihan CC manual anda diberi keutamaan dan diingati secara berasingan untuk Tonton dan Shorts. Gunakan Tetapkan semula pilihan sari kata manual untuk mengosongkan mana-mana pilihan yang disimpan tanpa mengubah mod automatik. Memilih mod yang berbeza akan mengosongkan kedua-dua pilihan yang disimpan."</string>
+Butang CC mengubah keterlihatan untuk video semasa. Video seterusnya menggunakan tetapan automatiknya."</string>
   <string name="morphe_captions_about_languages_title">Keutamaan bahasa</string>
   <string name="morphe_captions_about_languages_summary">"Susun bahasa Pilihan mengikut urutan keutamaan. Pilihan pertama yang tersedia akan digunakan. Bahasa aplikasi mengikut bahasa aplikasi semasa anda; Bahasa video asal mengikut video dan bukannya bahasa tetap.
 
@@ -1400,7 +1400,10 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Sembunyikan video \'Keahlian sahaja\'</string>
   <string name="morphe_hide_members_only_videos_summary">Menyembunyikan video dengan lencana \'Keahlian sahaja\' bagi keahlian saluran dalam feed, halaman saluran dan video berkaitan, serta cip \'Keahlian sahaja\' pada bar penapis saluran</string>
+  <string name="morphe_hide_course_cards_title">Sorokkan kad kursus</string>
   <string name="morphe_hide_mix_playlists_title">Sorokkan senarai main adun</string>
+  <string name="morphe_hide_playlist_cards_title">Sorokkan kad senarai main</string>
+  <string name="morphe_hide_podcast_cards_title">Sorokkan kad podcast</string>
   <string name="morphe_hide_movies_section_title">Sorokkan bahagian filem</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Sorokkan pengepala menu Pemberitahuan</string>
@@ -1768,6 +1771,8 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_hide_shorts_gesture_hints_title">Sembunyikan petunjuk gerak isyarat</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Sorokkan butang \'Skrin hijau\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Sorokkan butang Hashtag</string>
+  <string name="morphe_hide_shorts_header_title">Sembunyikan pengepala</string>
+  <string name="morphe_hide_shorts_header_summary">Menyembunyikan butang kembali, tajuk, carian dan butang menu di bahagian atas pemain Shorts. Carian dan menu kemudiannya tidak tersedia dalam Shorts, dan hanya gerak isyarat atau butang kembali sistem yang akan kembali</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Sorokkan dalam suapan Utama &amp; video berkaitan</string>
   <string name="morphe_hide_shorts_info_panel_title">Sorokkan panel maklumat</string>
@@ -2089,6 +2094,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_change_start_page_entry_sports">Sukan</string>
   <string name="morphe_change_start_page_entry_trending">Tular</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Realiti Maya</string>
+  <string name="morphe_change_start_page_entry_you">Anda</string>
   <string name="morphe_change_start_page_entry_your_clips">Klip anda</string>
   <string name="morphe_change_start_page_entry_your_videos">Video anda</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2235,6 +2241,11 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_external_browser_summary">Membuka pautan dalam pelayar luaran dan bukannya pelayar dalam aplikasi</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Tiada pautan YouTube dalam teks yang dikongsi</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Paksa RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">Komponen susun atur dilukis dengan RenderNext, penapis yang lebih baharu bagi apl ini. Komponen yang disembunyikan oleh Morphe masih dilukis dengan Litho</string>
+  <string name="morphe_force_rendernext_summary_off">Komponen susun atur dilukis dengan penapis yang dipilih oleh apl</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext masih dalam peringkat eksperimen dalam apl ini, dan beberapa komponen mungkin dilukis secara tidak betul atau tidak dilukis langsung</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Pulihkan gaya butang pemain lama</string>
   <string name="morphe_restore_old_player_buttons_summary">Mengembalikan kawalan pemain video yang tebal kepada gaya visual lama yang lebih nipis</string>

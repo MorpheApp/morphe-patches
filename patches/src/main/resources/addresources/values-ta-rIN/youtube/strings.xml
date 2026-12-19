@@ -60,6 +60,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">வீடியோ தரம்</string>
   <string name="morphe_cast_ad_free_quality_summary">மிக உயர்ந்த தரம் Cast சாதனத்திற்கு அனுப்பப்படுகிறது. நெட்வொர்க் மெதுவாக இருக்கும்போது இது குறைந்த தரத்தில் இயங்கும்</string>
   <string name="morphe_cast_ad_free_stop">காஸ்ட் செய்வதை நிறுத்து</string>
+  <string name="morphe_disable_tv_autoconnect_title">தானியங்கி டிவி இணைப்பை முடக்கு</string>
+  <string name="morphe_disable_tv_autoconnect_summary">ஒரே கணக்கைக் கொண்டு வீடியோவை இயக்கும் டிவியுடன் இந்த ஆப் தானாகவே இணைக்காது மற்றும் டிவியின் ரிமோட்டைத் திறக்காது</string>
   <string name="morphe_restore_old_cast_behavior_title">பழைய Cast செயல்பாட்டை மீட்டமைக்கவும்</string>
   <string name="morphe_restore_old_cast_behavior_summary">மற்றொரு வீடியோவைத் தேர்ந்தெடுக்கும்போது அல்லது பிளேயரை மூடும்போது Cast அமர்வு இணைக்கப்பட்டே இருக்கும், எனவே வீடியோக்கள் டிவியில் தொடர்ந்து இயங்கும்</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -96,11 +98,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">சேனல் பெயர்</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">வீடியோ தலைப்பு</string>
   <string name="morphe_discord_rpc_button_label_summary">வீடியோவைத் திறக்கும் பொத்தானின் உரை</string>
-  <string name="morphe_discord_rpc_details_template_summary">இடholders: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">பிளேஸ்ஹோல்டர்கள் (Placeholders): {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">இயக்கம் நிறுத்தப்பட்டிருக்கும் போது உங்கள் சுயவிவரத்திலிருந்து வீடியோவை நீக்கவும்</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube-இல் வீடியோவைத் திறக்கும் பொத்தானைக் காட்டு</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">வீடியோவின் கடந்த மற்றும் மீதமுள்ள நேரத்தைக் காட்டு</string>
-  <string name="morphe_discord_rpc_state_template_summary">இடholders: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
@@ -424,6 +425,8 @@ Second \"item\" text"</string>
   <!-- 'Stop ads' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- 'Thanks' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">திறக்கும்போது தேடலை நீக்கு</string>
+  <string name="morphe_clear_search_on_open_summary">தேடல் பக்கம் திறக்கும்போது முந்தைய தேடல் வினவலை நீக்குகிறது</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_you_button_title">உங்களை மறைக்கும் பொத்தானை மறைக்கவும்</string>
@@ -439,6 +442,13 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <!-- 'Shorts' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_toolbar_companion_button_title">Companion பொத்தானை மறைக்கவும்</string>
+  <string name="morphe_hide_toolbar_settings_button_title">கணக்கு பக்கத்தில் அமைப்புகள் பொத்தானை மறைக்கவும்</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">கணக்கு பக்கத்தின் கருவிப்பட்டையில் உள்ள YouTube அமைப்புகள் பொத்தானை மறைக்கிறது</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"இது கணக்கு பக்கத்தின் அமைப்புகள் பொத்தானை மறைக்கிறது, இது அமைப்புகளை அணுகப் பயன்படுகிறது.
+
+அமைப்புகளை அணுக, பின்வருபதன் மூலம் அமைப்புகள் பொத்தானை இயக்கவும்:
+• வழிசெலுத்தல் $\rightarrow$ வழிசெலுத்தல் பட்டை $\rightarrow$ அமைப்புகள் பொத்தானைக் காட்டு
+• வழிசெலுத்தல் $\rightarrow$ கருவிப்பட்டை $\rightarrow$ அமைப்புகள் பொத்தானைக் காட்டு"</string>
   <string name="morphe_narrow_navigation_buttons_summary">பொத்தான்களுக்கு இடையிலான கிடைமட்ட இடைவெளியைக் குறைக்கிறது. கண்ணாடி நேவிகேஷன் பாரில் இது கிடைக்காது, ஏனெனில் அதற்குத் தனிப்பயனாக்கப்பட்ட பொத்தான் இடைவெளி உள்ளது</string>
   <string name="morphe_navigation_bar_glass_summary">நேவிகேஷன் பாரை மிதக்கும், வட்ட வடிவ, ஒளிபுகும் கேப்சூல் போலக் காட்டும். Opaque நேவிகேஷன் பார் ஸ்டைலில் இது கிடைக்காது</string>
   <string name="morphe_navigation_bar_glass_bottom_margin_title">கண்ணாடி நேவிகேஷன் பார் கீழ் விளிம்பு இடைவெளி</string>
@@ -494,20 +504,11 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_auto_captions_style_entry_default">இயல்பானது</string>
   <string name="morphe_caption_known_audio_languages_title">தெரிந்த மொழிகள்</string>
   <string name="morphe_caption_known_audio_languages_summary">உங்களுக்குப் புரிந்த மொழிகளுக்கான தானியங்கி தலைப்புகளை மறைக்கவும்</string>
-  <string name="morphe_auto_captions_style_summary">ஒரு பயன்முறையைத் தேர்ந்தெடுப்பதன் மூலம் அது வீடியோக்கள் மற்றும் Shorts-க்குப் பயன்படுத்தப்படும். ஒவ்வொன்றும் பின்னரான CC மாற்றங்களைத் தனித்தனியாக நினைவில் கொள்ளும்</string>
-  <string name="morphe_caption_shorts_mode_migrated">நீங்கள் ஒரு CC தேர்வைச் செய்யும் வரை Shorts இப்போது இந்தப் பயன்முறையைப் பயன்படுத்தும்</string>
-  <string name="morphe_shorts_auto_captions_style_title">Shorts தானியங்கி தலைப்புகள் தெரிவுத்திறன்</string>
+  <string name="morphe_caption_regular_videos">சாதாரண வீடியோக்கள்</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">சாதாரண வீடியோக்களைப் போலவே</string>
+  <string name="morphe_caption_link_shorts">Shorts-க்கு இதே அமைப்பைப் பயன்படுத்தவும்</string>
   <string name="morphe_caption_known_languages_empty">தெரிந்த மொழிகள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை</string>
-  <string name="morphe_caption_reset_cc_title">கைமுறை தலைப்புத் தேர்வுக்களை மீட்டமைக்கவும்</string>
-  <string name="morphe_caption_reset_cc_summary">சேமிக்கப்பட்ட ஆன் அல்லது ஆஃப் தேர்வை மறந்து, தற்போதைய தெரிவுநிலை பயன்முறைக்குத் திரும்பவும்</string>
-  <string name="morphe_caption_reset_watch_cc">வீடியோக்களுக்கான தேர்வை மறக்கவும்</string>
-  <string name="morphe_caption_reset_shorts_cc">Shorts-க்கான தேர்வை மறக்கவும்</string>
-  <string name="morphe_caption_visibility_reset_hint">பயன்முறையை மாற்றுவது வீடியோக்கள் மற்றும் Shorts-க்கான நினைவில் வைக்கப்பட்ட கைமுறை CC தேர்வுகளை நீக்கும்</string>
   <string name="morphe_caption_known_picker_hint">ஆடியோ நீங்கள் இங்கே தேர்ந்தெடுக்கும் மொழியில் இருக்கும்போது தானியங்கி தலைப்புகளை மறைக்கவும்</string>
-  <string name="morphe_caption_reset_cc_empty">கைமுறை தலைப்புத் தேர்வுகள் எதுவும் சேமிக்கப்படவில்லை</string>
-  <string name="morphe_caption_reset_watch_done">வீடியோக்கள் தற்போதைய தலைப்பு தெரிவுநிலை பயன்முறையைப் பயன்படுத்துகின்றன</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts தற்போதைய தலைப்புத் தெரிவுநிலை பயன்முறையைப் பயன்படுத்துகின்றன</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">கூடுதல் தானியங்கி மொழிபெயர்ப்பு மொழிகள்</string>
   <string name="morphe_auto_translate_additional_languages_summary">மெனுவில் லேபிளிடப்பட்ட மொழிபெயர்ப்பு இலக்குகளைச் சேர்க்கிறது. கிடைக்கும் தன்மை தேர்ந்தெடுக்கப்பட்ட மூலத்தைப் பொறுத்தது</string>
@@ -519,7 +520,6 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_captions_presentation_title">தோற்றம் மற்றும் செயல்பாடு</string>
   <string name="morphe_caption_visibility_group_title">தெரிவுநிலை</string>
   <string name="morphe_caption_languages_group_title">மொழிகள்</string>
-  <string name="morphe_caption_visibility_explanation">வீடியோக்கள் மற்றும் Shorts-க்கு பொருந்தும். கைமுறை CC தேர்வுகள் தனித்தனியாக நினைவில் கொள்ளப்படும் மற்றும் நீங்கள் இந்த பயன்முறையை மாற்றும் வரை முன்னுரிமை பெறும்</string>
   <string name="morphe_community_captions_title">சமூகத் தலைப்புகளை இயக்கு</string>
   <string name="morphe_community_captions_summary">பொது துணைத்தலைப்புகளைக் கண்டறிய தற்போதைய YouTube வீடியோ ஐடியை NekoCap-க்கு அனுப்பவும். நீங்கள் ஒரு ட்ராக்கை தேர்ந்தெடுக்கும்போது மட்டுமே துணைத்தலைப்பு உள்ளடக்கம் பெறப்படும்</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -541,10 +541,10 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_community_captions_raw_format">இந்த NekoCap ட்ராக் ஆதரவற்ற துணைத்தலைப்பு கோப்பு வடிவத்தைப் பயன்படுத்துகிறது. தற்போதைய துணைத்தலைப்புகள் அப்படியே வைக்கப்படும்</string>
   <string name="morphe_community_captions_error">சமூக துணைத்தலைப்புகளை ஏற்ற முடியவில்லை. தற்போதைய துணைத்தலைப்புகள் அப்படியே வைக்கப்படும்</string>
   <string name="morphe_community_captions_ready">இந்த வீடியோவிற்கு சமூக துணைத்தலைப்புகள் அமைக்கப்பட்டுள்ளன</string>
-  <string name="morphe_captions_about_visibility_title">தானியங்கி தெரிவுத்திறன்</string>
-  <string name="morphe_captions_about_visibility_summary">"துணைத்தலைப்புகள் YouTube-ஐப் பின்பற்ற வேண்டுமா, எப்போதும் தோன்ற வேண்டுமா, ஆஃப் செய்யப்பட வேண்டுமா அல்லது ஆடியோ மியூட் செய்யப்பட்டிருக்கும் போது அல்லது மியூட் நீக்கப்பட்ட போது மட்டும் தோன்ற வேண்டுமா என்பதைத் தேர்வு செய்யவும்.
+  <string name="morphe_captions_about_automatic_visibility_title">தானியங்கி தெரிவுத்திறன்</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"இயல்பானது YouTube-ஐப் பின்பற்றும். Shorts-க்கு வேறு பயன்முறையைத் தேர்ந்தெடுக்க, தானியங்கி தலைப்புகளைத் திறந்து \"Shorts-க்கு இதே அமைப்பைப் பயன்படுத்தவும்\" என்பதை முடக்கவும். ஒவ்வொரு தாவலிலும் ஒரு பயன்முறையைத் தேர்ந்தெடுத்து, சேமி என்பதைத் தட்டவும்.
 
-உங்கள் கைமுறை CC தேர்வுகள் முன்னுரிமை பெறும் மற்றும் அவை Watch மற்றும் Shorts ஆகியவற்றிற்கு தனித்தனியாக நினைவில் கொள்ளப்படும். தானியங்கி முறையை மாற்றாமல் சேமிக்கப்பட்ட தேர்வை அழிக்க கைமுறை துணைத்தலைப்பு தேர்வுகளை மீட்டமை என்பதைப் பயன்படுத்தவும். வேறு முறையைத் தேர்ந்தெடுப்பதன் மூலம் சேமிக்கப்பட்ட இரண்டு தேர்வுகளும் அழிக்கப்படும்."</string>
+CC பொத்தான் தற்போதைய வீடியோவின் தெரிவுத்திறனை மாற்றும். அடுத்த வீடியோ அதன் தானியங்கி அமைப்பைப் பயன்படுத்தும்."</string>
   <string name="morphe_captions_about_languages_title">மொழி விருப்பத்தேர்வுகள்</string>
   <string name="morphe_captions_about_languages_summary">"விருப்பமான மொழிகளை முன்னுரிமை வரிசையில் அடுக்குங்கள். முதலில் கிடைக்கும் தேர்வு பயன்படுத்தப்படும். ஆப் மொழி உங்கள் தற்போதைய ஆப் மொழியைப் பின்பற்றுகிறது; அசல் வீடியோ மொழி ஒரு நிலையான மொழியை விட வீடியோவைப் பின்பற்றுகிறது.
 
@@ -913,6 +913,9 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">\'உறுப்பினர்களுக்கு மட்டும்\' வீடியோக்களை மறைக்கவும்</string>
   <string name="morphe_hide_members_only_videos_summary">ஃபீட்கள், சேனல் பக்கங்கள் மற்றும் தொடர்புடைய வீடியோக்களில் சேனல் உறுப்பினர் சேர்க்கைகளின் \'உறுப்பினர்களுக்கு மட்டும்\' பேட்ஜ் கொண்ட வீடியோக்களையும், சேனல் வடிகட்டி பட்டியில் உள்ள \'உறுப்பினர்களுக்கு மட்டும்\' சிப்பையும் மறைக்கிறது</string>
+  <string name="morphe_hide_course_cards_title">பாடநெறி அட்டைகளை மறைக்கவும்</string>
+  <string name="morphe_hide_playlist_cards_title">பிளேலிஸ்ட் அட்டைகளை மறைக்கவும்</string>
+  <string name="morphe_hide_podcast_cards_title">பாட்காஸ்ட் அட்டைகளை மறைக்கவும்</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears in the Subscriptions feed for future live streams or unreleased videos. -->
@@ -1102,6 +1105,8 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_disable_shorts_vertical_swiping_title">செங்குத்து ஸ்வைப்பிங்கை முடக்கவும்</string>
   <string name="morphe_hide_shorts_action_button_labels_title">செயல் பொத்தான் லேபிள்களை மறைக்கவும்</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts தலைப்பிற்கு மேலே உள்ள தொடர்புடைய முழு நீள கிளிப் பில்லை நீக்கவும்</string>
+  <string name="morphe_hide_shorts_header_title">தலைப்பை மறைக்கவும்</string>
+  <string name="morphe_hide_shorts_header_summary">Shorts பிளேயரின் மேற்பகுதியிலுள்ள பின் பொத்தான், தலைப்பு, தேடல் மற்றும் மெனு பொத்தான்களை மறைக்கும். தேடல் மற்றும் மெனு ஆகியவை Shorts-இல் கிடைக்காது, மேலும் கணினியின் பின் நகரும் சைகை அல்லது பொத்தான் மட்டுமே பின்னோக்கிச் செல்லும்</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_notifications_title">புஷ் அறிவிப்புகளில் மறைக்கவும்</string>
@@ -1291,6 +1296,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_premium_member_hub">Premium உறுப்பினர் மையம்</string>
   <string name="morphe_change_start_page_entry_purchases">வாங்குதல்கள்</string>
+  <string name="morphe_change_start_page_entry_you">நீங்கள்</string>
   <string name="morphe_change_start_page_entry_your_videos">உங்கள் வீடியோக்கள்</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_ai_hint">கடிகாரம், பேட்டரி மற்றும் அறிவிப்புகளைக் கொண்ட மேல்பகுதியின் சிஸ்டம் பட்டையை மறைக்கவும்</string>
@@ -1350,6 +1356,11 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- misc.links.openLinksExternallyPatch -->
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">பகிரப்பட்ட உரையில் YouTube இணைப்பு எதுவுமில்லை</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">RenderNext-ஐ வலுக்கட்டாயமாக இயக்கு</string>
+  <string name="morphe_force_rendernext_summary_on">லேஅவுட் கூறுகள் ஆப்பின் புதிய ரெண்டரரான RenderNext மூலம் வரையப்படுகின்றன. Morphe-ஆல் மறைக்கப்பட்ட கூறுகள் இன்னும் Litho மூலம் வரையப்படுகின்றன</string>
+  <string name="morphe_force_rendernext_summary_off">லேஅவுட் கூறுகள் ஆப்பால் தேர்ந்தெடுக்கப்பட்ட ரெண்டரர் மூலம் வரையப்படுகின்றன</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext இன்னும் ஆப்பில் சோதனை முயற்சியில் உள்ளது, எனவே சில கூறுகள் தவறாக வரையப்படலாம் அல்லது வரையப்படாமலே இருக்கலாம்</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <!-- misc.privacy.disablePostHistoryPatch -->
   <string name="morphe_disable_post_history_title">பதிவு வரலாற்றை முடக்கு</string>

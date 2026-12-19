@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">啟用音訊/視訊切換</string>
   <string name="morphe_music_enable_audio_video_switch_summary">嘗試切換音訊軌道版本與官方音樂錄影帶</string>
+  <string name="morphe_music_manual_replacement_title">手動歌曲替換</string>
+  <string name="morphe_music_manual_replacement_summary">將「替換歌曲」新增至播放清單歌曲的選單中。被替換的歌曲將顯示並播放為所選的歌曲或影片。替換設定僅儲存在此裝置上</string>
+  <string name="morphe_music_clear_replacements_title">清除所有歌曲替換</string>
+  <string name="morphe_music_clear_replacements_message">要移除此裝置上所有儲存的歌曲替換嗎？</string>
+  <string name="morphe_music_replace_song">取代歌曲</string>
+  <string name="morphe_music_replace_song_edit">編輯歌曲取代</string>
+  <string name="morphe_music_replace_song_original">原曲</string>
+  <string name="morphe_music_replace_song_copy_id">複製 ID</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music 連結或影片 ID</string>
+  <string name="morphe_music_replace_song_invalid_link">請輸入有效的 YouTube 連結或 11 位數的影片 ID</string>
+  <string name="morphe_music_replace_song_same_original">此 ID 與原曲相符</string>
+  <string name="morphe_music_replace_song_resync">重新同步</string>
+  <string name="morphe_music_replace_song_loading">正在檢查替換內容……</string>
+  <string name="morphe_music_replace_song_unavailable">無法載入替換內容</string>
+  <string name="morphe_music_replace_song_saved">歌曲已替換</string>
+  <string name="morphe_music_replace_song_restore">還原原版</string>
+  <string name="morphe_music_replace_song_restored">原版歌曲已還原</string>
   <string name="morphe_music_auto_song_version_title">始終播放歌曲版本</string>
   <string name="morphe_music_auto_song_version_summary">將隊列中的官方音樂影片替換為對應的歌曲。需要開啟應用程式設定中的「不播放音樂影片」。沒有完全匹配項目的曲目將保持不變</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_explore_shelf_title">隱藏「探索」區塊</string>
   <string name="morphe_music_hide_filter_bar_title">隱藏篩選列</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">移除首頁動態頂部的心情與活動標籤列</string>
+  <string name="morphe_music_hide_floating_play_button_title">隱藏「懸浮播放」按鈕</string>
+  <string name="morphe_music_hide_floating_play_button_summary">隱藏「喜歡的音樂」及其他播放清單中的懸浮播放按鈕</string>
   <string name="morphe_music_hide_grid_shelves_title">隱藏格狀區塊</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">從首頁和瀏覽動態中移除多欄卡片區塊</string>
   <string name="morphe_music_hide_new_button_title">隱藏新建按鈕</string>
   <string name="morphe_music_hide_new_button_summary">隱藏「媒體庫」分頁中的「新增」按鈕</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">隱藏「待播清單」</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">在「媒體庫」分頁中隱藏「待播清單」</string>
+  <string name="morphe_music_hide_library_liked_music_title">隱藏「喜歡的音樂」</string>
+  <string name="morphe_music_hide_library_liked_music_summary">在「媒體庫」分頁中隱藏「喜歡的音樂」</string>
+  <string name="morphe_music_hide_library_artists_title">隱藏藝人</string>
+  <string name="morphe_music_hide_library_artists_summary">隱藏「媒體庫」分頁中的藝人</string>
   <string name="morphe_music_hide_list_shelves_title">隱藏列表區塊</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">從首頁和瀏覽 feed 中移除垂直的歌曲和播放清單列</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">歌詞面板</string>
@@ -314,6 +339,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">循環開始點已設定為 %s</string>
   <string name="morphe_music_ab_loop_toast_end">循環結束點已設定為 %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">已清除循環</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">儲存開始時間</string>
+  <string name="morphe_music_save_start_time_summary">在播放器選單中新增「設定開始時間」，使歌曲從儲存的位置開始播放</string>
+  <string name="morphe_music_set_start_time_title">設定開始時間</string>
+  <string name="morphe_music_start_time_dialog_message">請輸入 m:ss 或 h:mm:ss 格式的時間戳記，例如 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">儲存</string>
+  <string name="morphe_music_start_time_clear">清除</string>
+  <string name="morphe_music_start_time_saved">開始時間已設定為 %s</string>
+  <string name="morphe_music_start_time_cleared">開始時間已清除</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">無自動混音</string>
   <string name="morphe_music_no_automatic_mix_summary">單獨播放一首歌曲，而非開始混音。僅在開啟自動播放時，混音才會在該歌曲之後播放</string>
@@ -423,6 +458,10 @@ Second \"item\" text"</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">更改顏色</string>
   <string name="morphe_music_change_miniplayer_color_summary">迷你播放器顏色符合全螢幕播放器</string>
+  <string name="morphe_music_custom_miniplayer_color_title">自訂色彩</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">使用自定義顏色而非專輯封面顏色</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">迷你播放器顏色</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">迷你播放器的背景顏色</string>
   <string name="morphe_music_change_navigation_bar_color_title">變更導航列顏色</string>
   <string name="morphe_music_change_navigation_bar_color_summary">將導航列顏色調整為全螢幕播放器的顏色</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_summary">將浮動迷你播放器顯示為圓角、半透明的玻璃卡片</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">與導覽列合併</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">將玻璃效果的迷你播放器與玻璃效果的導覽列顯示為單一玻璃卡片。需要啟用玻璃效果導覽列</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">在歌詞和評論中使用一般迷你播放器</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">當開啟歌詞、評論或播放隊列時，顯示標準迷你播放器而非玻璃卡片</string>
   <string name="morphe_music_miniplayer_glass_style_title">玻璃迷你播放器樣式</string>
   <string name="morphe_music_miniplayer_glass_style_summary">調整玻璃迷你播放器的圓角半徑、封面內邊距、邊框亮度和不透明度，並提供預覽</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">封面內邊距</string>
@@ -575,7 +616,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">藝人</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">歌曲標題</string>
   <string name="morphe_discord_rpc_button_label_summary">開啟曲目的按鈕文字</string>
-  <string name="morphe_discord_rpc_details_template_summary">預留位置：{song.name}、{artist.name}、{album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">預留位置：{song.name}、{artist.name}、{album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">在播放暫停時從您的設定檔中移除曲目</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">清理元資料</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">移除如 \"Official Video」、「Remastered」及 \"- Topic\" 等冗餘資訊</string>
@@ -583,7 +624,6 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_show_album_summary">與封面圖案一同顯示專輯名稱</string>
   <string name="morphe_discord_rpc_show_buttons_summary">顯示一個可在 YouTube Music 中開啟該曲目的按鈕</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">顯示曲目的已播放時間和剩餘時間</string>
-  <string name="morphe_discord_rpc_state_template_summary">預留位置：{song.name}、{artist.name}、{album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">跳過社群回報為 AI 的藝人曲目</string>
@@ -648,6 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">玻璃質感操作按鈕</string>
   <string name="morphe_music_glass_action_buttons_summary">以玻璃質感顯示播放器的操作按鈕，例如喜歡和分享，使其在動畫封面圖上仍清晰可見</string>
+  <string name="morphe_music_sharp_album_art_corners_title">銳角專輯封面</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">將播放器的專輯封面顯示為直角而非圓角</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">從全螢幕播放器中排除 Apple Music 專輯封面</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">在播放器封面之上以正方形顯示 Apple Music 專輯封面，或以 Apple Music 播放器風格顯示，而非作為大部分會被裁切掉的播放器背景</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;將循環的 Canvas 影片顯示為播放器背景。使用您的 Spotify 權杖，與 Spotify 歌詞相同。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 封面藝術&lt;/b&gt;&lt;br&gt;在播放器封面之上顯示動畫專輯封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 影片片段&lt;/b&gt;&lt;br&gt;將循環的影片片段顯示為播放器背景。不需要帳戶，但 Yandex Music 並非在所有國家/地區都可用。&lt;br&gt;&lt;br&gt;&lt;b&gt;優先封面藝術&lt;/b&gt;&lt;br&gt;如果啟用了多個選項，當歌曲具有封面藝術時，將使用優先封面藝術。當播放器顯示影片時，不會顯示動畫封面藝術。&lt;br&gt;&lt;br&gt;&lt;b&gt;全螢幕播放器&lt;/b&gt;&lt;br&gt;將所有來源的動畫封面藝術顯示為播放器背景。播放控制項會在 5 秒後或點擊封面藝術時隱藏，並顯示一條包含歌曲、即時歌詞和進度的進度條。點擊以再次顯示控制項，或點擊歌詞以開啟歌詞。&lt;br&gt;&lt;br&gt;&lt;b&gt;玻璃效果操作按鈕&lt;/b&gt;&lt;br&gt;將播放器的操作按鈕（如喜歡和分享）繪製為玻璃膠囊狀。無論是否使用動畫封面藝術均可運作。&lt;br&gt;&lt;br&gt;&lt;b&gt;免責聲明&lt;/b&gt;&lt;br&gt;Spotify Canvas 使用非官方的 Spotify API 並連接您的 Spotify 帳戶。請謹慎使用。</string>
@@ -1030,6 +1072,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_miniplayer_summary">在小播放器中顯示當前行，並將歌曲移動至字幕位置</string>
   <string name="morphe_music_lyrics_player_live_title">在曲目標題下方顯示即時歌詞</string>
   <string name="morphe_music_lyrics_player_live_summary">在歌曲標題和藝人下方顯示同步的單行卡拉 OK 預覽。僅跟隨活動翻譯、僅羅馬字或雙語模式</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">隱藏藝人名稱</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">在顯示即時歌詞時，隱藏曲目名稱下方的藝人欄位</string>
   <string name="morphe_music_lyrics_player_live_fetching">正在獲取歌詞</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">歌曲即將開始</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">音樂開始</string>

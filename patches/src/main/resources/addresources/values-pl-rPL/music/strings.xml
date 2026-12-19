@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Włącz przełącznik Utwór/Teledysk</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Próbuje przełączać między utworem a oficjalnym teledyskiem</string>
+  <string name="morphe_music_manual_replacement_title">Ręczne zastępowanie utworów</string>
+  <string name="morphe_music_manual_replacement_summary">Dodaje opcję \"Zastąp utwór\" do menu utworów na playliście. Zastąpiony utwór wyświetla się i odtwarza jako wybrany utwór lub film. Zastąpienia są zapisywane wyłącznie na tym urządzeniu</string>
+  <string name="morphe_music_clear_replacements_title">Wyczyść wszystkie zastąpienia utworów</string>
+  <string name="morphe_music_clear_replacements_message">Usunąć wszystkie zapisane zastąpienia utworów na tym urządzeniu?</string>
+  <string name="morphe_music_replace_song">Zastąp utwór</string>
+  <string name="morphe_music_replace_song_edit">Edytuj zastąpienie utworu</string>
+  <string name="morphe_music_replace_song_original">Oryginalny utwór</string>
+  <string name="morphe_music_replace_song_copy_id">Skopiuj identyfikator</string>
+  <string name="morphe_music_replace_song_link">Link YouTube / YouTube Music lub identyfikator filmu</string>
+  <string name="morphe_music_replace_song_invalid_link">Wprowadź prawidłowy link YouTube lub 11-znakowy identyfikator filmu</string>
+  <string name="morphe_music_replace_song_same_original">Ten identyfikator pasuje do oryginalnego utworu</string>
+  <string name="morphe_music_replace_song_resync">Synchronizuj ponownie</string>
+  <string name="morphe_music_replace_song_loading">Sprawdzanie zastąpienia…</string>
+  <string name="morphe_music_replace_song_unavailable">Nie udało się wczytać zastąpienia</string>
+  <string name="morphe_music_replace_song_saved">Zastąpiono utwór</string>
+  <string name="morphe_music_replace_song_restore">Przywróć oryginał</string>
+  <string name="morphe_music_replace_song_restored">Przywrócono oryginalny utwór</string>
   <string name="morphe_music_auto_song_version_title">Zawsze odtwarzaj wersję utworu</string>
   <string name="morphe_music_auto_song_version_summary">Zastępuje w kolejce oficjalne teledyski odpowiadającymi im utworami. Wymaga włączenia w ustawieniach aplikacji opcji \"Nie odtwarzaj teledysków\". Utwory bez dokładnego odpowiednika pozostają bez zmian</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_explore_shelf_title">Ukryj sekcję Odkrywaj</string>
   <string name="morphe_music_hide_filter_bar_title">Ukryj pasek filtrów</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Usuwa wiersz filtrów nastroju i aktywności u góry strony głównej</string>
+  <string name="morphe_music_hide_floating_play_button_title">Ukryj pływający przycisk odtwarzania</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Ukrywa pływający przycisk odtwarzania w Polubionych utworach i innych playlistach</string>
   <string name="morphe_music_hide_grid_shelves_title">Ukryj sekcje siatki</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Usuwa wielokolumnowe sekcje kart ze strony głównej i zakładki \"Odkrywaj\"</string>
   <string name="morphe_music_hide_new_button_title">Ukryj przycisk Nowa</string>
   <string name="morphe_music_hide_new_button_summary">Ukrywa przycisk Nowa w zakładce Biblioteka</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Ukryj \"Odcinki na później\"</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Ukrywa \"Odcinki na później\" w zakładce Biblioteka</string>
+  <string name="morphe_music_hide_library_liked_music_title">Ukryj \"Polubioną muzykę\"</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Ukrywa \"Polubioną muzykę\" w zakładce Biblioteka</string>
+  <string name="morphe_music_hide_library_artists_title">Ukryj artystów</string>
+  <string name="morphe_music_hide_library_artists_summary">Ukrywa artystów w zakładce Biblioteka</string>
   <string name="morphe_music_hide_list_shelves_title">Ukryj sekcje listy</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Usuwa pionowe wiersze utworów i playlist ze strony głównej i zakładki \"Odkrywaj\"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel tekstu</string>
@@ -314,6 +339,16 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_ab_loop_toast_start">Początek pętli ustawiono na %s</string>
   <string name="morphe_music_ab_loop_toast_end">Koniec pętli ustawiono na %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Wyczyszczono pętlę</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Zapisz czas rozpoczęcia</string>
+  <string name="morphe_music_save_start_time_summary">Dodaje opcję \"Ustaw czas rozpoczęcia\" do menu odtwarzacza, dzięki czemu utwory zaczynają się od zapisanego momentu</string>
+  <string name="morphe_music_set_start_time_title">Ustaw czas rozpoczęcia</string>
+  <string name="morphe_music_start_time_dialog_message">Wprowadź znacznik czasu w formacie m:ss lub h:mm:ss, np. 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Zapisz</string>
+  <string name="morphe_music_start_time_clear">Wyczyść</string>
+  <string name="morphe_music_start_time_saved">Czas rozpoczęcia ustawiono na %s</string>
+  <string name="morphe_music_start_time_cleared">Wyczyszczono czas rozpoczęcia</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Bez automatycznej składanki</string>
   <string name="morphe_music_no_automatic_mix_summary">Odtwarza pojedynczy utwór, zamiast uruchamiać składankę. Składanka włączy się po nim tylko wtedy, gdy włączone jest autoodtwarzanie</string>
@@ -423,6 +458,10 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Zmień kolor</string>
   <string name="morphe_music_change_miniplayer_color_summary">Dopasowuje kolor miniodtwarzacza do odtwarzacza pełnoekranowego</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Własny kolor</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Używa niestandardowego koloru zamiast kolorów okładki albumu</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Kolor miniodtwarzacza</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Kolor tła miniodtwarzacza</string>
   <string name="morphe_music_change_navigation_bar_color_title">Zmień kolor paska nawigacji</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Dopasowuje kolor paska nawigacji do odtwarzacza pełnoekranowego</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_miniplayer_glass_summary">Wyświetla pływający miniodtwarzacz jako zaokrągloną, półprzezroczystą szklaną kartę</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Połącz z paskiem nawigacji</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Wyświetla szklany miniodtwarzacz i szklany pasek nawigacji jako jedną szklaną kartę. Wymaga szklanego paska nawigacji</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Używaj zwykłego miniodtwarzacza w tekstach i komentarzach</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Wyświetla standardowy miniodtwarzacz zamiast szklanej karty, gdy otwarty jest panel tekstu, komentarzy lub kolejki</string>
   <string name="morphe_music_miniplayer_glass_style_title">Styl szklanego miniodtwarzacza</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Dostosuj promień zaokrąglenia rogów, odstęp okładki, jasność krawędzi oraz krycie szklanego miniodtwarzacza za pomocą podglądu</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Odstęp okładki</string>
@@ -575,7 +616,7 @@ Aby zapewnić ciągłość synchronizacji podczas odtwarzania w tle, upewnij si�
   <string name="morphe_discord_rpc_activity_name_entry_author">Wykonawca</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Tytuł utworu</string>
   <string name="morphe_discord_rpc_button_label_summary">Tekst przycisku otwierającego utwór</string>
-  <string name="morphe_discord_rpc_details_template_summary">Zmienne: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Zmienne: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Usuwa utwór z profilu, gdy odtwarzanie jest wstrzymane</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Oczyszczaj metadane</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Usuwa zbędne dopiski, takie jak \"Official Video\", \"Remastered\" i \"- Topic\"</string>
@@ -583,7 +624,6 @@ Aby zapewnić ciągłość synchronizacji podczas odtwarzania w tle, upewnij si�
   <string name="morphe_discord_rpc_show_album_summary">Wyświetla nazwę albumu wraz z okładką</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Wyświetla przycisk otwierający utwór w YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Wyświetla upływający i pozostały czas utworu</string>
-  <string name="morphe_discord_rpc_state_template_summary">Zmienne: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Pomijaj utwory wykonawców zgłoszonych przez społeczność jako AI</string>
@@ -648,6 +688,8 @@ Aby zapewnić ciągłość synchronizacji podczas odtwarzania w tle, upewnij si�
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Szklane przyciski akcji</string>
   <string name="morphe_music_glass_action_buttons_summary">Wyświetla przyciski akcji odtwarzacza, takie jak polubienie i udostępnienie, w szklanym stylu, aby pozostały czytelne na tle animowanej okładki</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Ostre rogi okładki albumu</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Wyświetla okładkę albumu w odtwarzaczu z prostokątnymi rogami zamiast zaokrąglonych</string>
   <string name="morphe_music_fullscreen_animated_player_title">Odtwarzacz pełnoekranowy</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Wyświetla wszystkie animowane okładki jako tło odtwarzacza i ukrywa przyciski sterowania po 5 sekundach lub po dotknięciu okładki</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Wyklucz okładki Apple Music z pełnoekranowego odtwarzacza</string>
@@ -1034,6 +1076,8 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_miniplayer_summary">Wyświetla bieżący wers w miniodtwarzaczu, przenosząc nazwę utworu do podtytułu</string>
   <string name="morphe_music_lyrics_player_live_title">Pokaż tekst na żywo pod tytułem utworu</string>
   <string name="morphe_music_lyrics_player_live_summary">Wyświetla zsynchronizowany, jednowierszowy podgląd karaoke pod tytułem utworu i wykonawcą. Uwzględnia aktywny tryb samego tłumaczenia, samej romanizacji lub tryb podwójny</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Ukryj nazwę artysty</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Ukrywa linię z artystą poniżej tytułu utworu podczas wyświetlania tekstów na żywo</string>
   <string name="morphe_music_lyrics_player_live_fetching">Pobieranie tekstu</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Utwór się rozpoczyna</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Zaczyna się utwór</string>

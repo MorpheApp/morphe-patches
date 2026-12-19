@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">音声/動画切り替えを有効にする</string>
   <string name="morphe_music_enable_audio_video_switch_summary">音声トラックのバージョンと公式ミュージックビデオの切り替えを試みます</string>
+  <string name="morphe_music_manual_replacement_title">曲の手動置換</string>
+  <string name="morphe_music_manual_replacement_summary">プレイリストの曲のメニューに「曲を置換」を追加します。置換された曲は、選択した曲またはビデオとして表示され、再生されます。置換設定はこのデバイスにのみ保存されます</string>
+  <string name="morphe_music_clear_replacements_title">すべての曲の置換をクリア</string>
+  <string name="morphe_music_clear_replacements_message">このデバイスに保存されているすべての曲の置換を削除しますか？</string>
+  <string name="morphe_music_replace_song">曲を置換</string>
+  <string name="morphe_music_replace_song_edit">曲の置換を編集</string>
+  <string name="morphe_music_replace_song_original">オリジナルの曲</string>
+  <string name="morphe_music_replace_song_copy_id">IDをコピー</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music のリンクまたはビデオID</string>
+  <string name="morphe_music_replace_song_invalid_link">有効なYouTubeリンクまたは11桁のビデオIDを入力してください</string>
+  <string name="morphe_music_replace_song_same_original">このIDはオリジナルの曲と一致しています</string>
+  <string name="morphe_music_replace_song_resync">再同期</string>
+  <string name="morphe_music_replace_song_loading">置換を確認中…</string>
+  <string name="morphe_music_replace_song_unavailable">差し替え曲を読み込めませんでした</string>
+  <string name="morphe_music_replace_song_saved">曲を差し替えました</string>
+  <string name="morphe_music_replace_song_restore">元に戻す</string>
+  <string name="morphe_music_replace_song_restored">元の曲を復元しました</string>
   <string name="morphe_music_auto_song_version_title">常に曲バージョンを再生する</string>
   <string name="morphe_music_auto_song_version_summary">キュー内の公式ミュージックビデオを、一致する楽曲に置き換えます。アプリ設定の「ミュージックビデオを再生しない」がオンである必要があります。完全な一致がないトラックは変更されません</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_explore_shelf_title">探索欄を非表示</string>
   <string name="morphe_music_hide_filter_bar_title">フィルタバーを非表示</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">ホームフィード上部のムードとアクティビティチップの行を削除します</string>
+  <string name="morphe_music_hide_floating_play_button_title">フローティング再生ボタンを非表示</string>
+  <string name="morphe_music_hide_floating_play_button_summary">「いいね」した曲やその他のプレイリストにあるフローティング再生ボタンを非表示にします</string>
   <string name="morphe_music_hide_grid_shelves_title">グリッド表示欄を非表示</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">ホームおよび閲覧フィードからマルチカラムのカードセクションを削除します</string>
   <string name="morphe_music_hide_new_button_title">新規作成ボタンを非表示</string>
   <string name="morphe_music_hide_new_button_summary">ライブラリタブに表示される新規作成ボタンを非表示にします</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">「後で視聴するエピソード」を非表示にする</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">ライブラリタブに表示される「後で視聴するエピソード」を非表示にします</string>
+  <string name="morphe_music_hide_library_liked_music_title">「高く評価した音楽」を非表示にする</string>
+  <string name="morphe_music_hide_library_liked_music_summary">ライブラリタブに表示される「高く評価した音楽」を非表示にします</string>
+  <string name="morphe_music_hide_library_artists_title">アーティストを非表示</string>
+  <string name="morphe_music_hide_library_artists_summary">ライブラリタブのアーティストを非表示にします</string>
   <string name="morphe_music_hide_list_shelves_title">リスト表示欄を非表示</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">ホームおよび閲覧フィードから、曲とプレイリストの垂直行を削除します</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">歌詞欄</string>
@@ -314,6 +339,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">ループ開始点を %s に設定しました</string>
   <string name="morphe_music_ab_loop_toast_end">ループ終了点を %s に設定しました</string>
   <string name="morphe_music_ab_loop_toast_cleared">ループを解除しました</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">開始時間を保存</string>
+  <string name="morphe_music_save_start_time_summary">プレイヤーメニューに「開始時間を設定」を追加し、曲を保存した位置から開始できるようにします</string>
+  <string name="morphe_music_set_start_time_title">開始時間を設定</string>
+  <string name="morphe_music_start_time_dialog_message">1:23のように、m:ssまたはh:mm:ss形式でタイムスタンプを入力してください</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">保存</string>
+  <string name="morphe_music_start_time_clear">解除</string>
+  <string name="morphe_music_start_time_saved">開始時間が%sに設定されました</string>
+  <string name="morphe_music_start_time_cleared">開始時間が解除されました</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">自動ミックスなし</string>
   <string name="morphe_music_no_automatic_mix_summary">ミックスを開始せずに、単曲のみを再生します。オートプレイがオンの場合のみ、その後にミックスが再生されます</string>
@@ -423,6 +458,10 @@ Second \"item\" text"</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">色を変更</string>
   <string name="morphe_music_change_miniplayer_color_summary">ミニプレーヤーの色をフルスクリーン プレーヤーの色に合わせます</string>
+  <string name="morphe_music_custom_miniplayer_color_title">カスタムカラー</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">アルバムアートの色ではなくカスタムカラーを使用します</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">ミニプレーヤーの色</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">ミニプレーヤーの背景色</string>
   <string name="morphe_music_change_navigation_bar_color_title">ナビゲーション バーの色を変更</string>
   <string name="morphe_music_change_navigation_bar_color_summary">ナビゲーション バーの色をフルスクリーン プレーヤーの色に合わせます</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_summary">フローティング ミニプレーヤーを、丸みを帯びた半透明のガラスカードとして表示します</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">ナビゲーション バーと統合</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">グラス ミニプレイヤーとグラス ナビゲーション バーを 1 つのグラス カードとして表示します。グラス ナビゲーション バーが必要です</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">歌詞やコメントで通常のミニプレーヤーを使用する</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">歌詞、コメント、またはキューシートが開いている間、グラスカードの代わりに標準のミニプレーヤーを表示します</string>
   <string name="morphe_music_miniplayer_glass_style_title">ガラス風ミニプレーヤーのスタイル</string>
   <string name="morphe_music_miniplayer_glass_style_summary">プレビューを見ながら、グラスミニプレーヤーの角の半径、アートワークのパディング、リムの明るさ、不透明度を調整します</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">アートワークのパディング</string>
@@ -575,7 +616,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">アーティスト</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">曲名</string>
   <string name="morphe_discord_rpc_button_label_summary">トラックを開くボタンのテキスト</string>
-  <string name="morphe_discord_rpc_details_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">再生が一時停止されている間、プロフィールからトラックを削除します</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">メタデータから不要なテキストを除去</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\"、\"Remastered\"、\"- Topic\"などの不要な情報を削除します</string>
@@ -583,7 +624,6 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_show_album_summary">アルバム名とアートワークを表示</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube Musicでトラックを開くボタンを表示</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">トラックの経過時間と残り時間を表示</string>
-  <string name="morphe_discord_rpc_state_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">コミュニティによってAIであると報告されたアーティストのトラックをスキップします</string>
@@ -648,6 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">グラス形式のアクションボタン</string>
   <string name="morphe_music_glass_action_buttons_summary">「いいね」や「共有」などのプレイヤーのアクションボタンをグラススタイルで表示し、アニメーション付きのアートワーク上でも読みやすくします</string>
+  <string name="morphe_music_sharp_album_art_corners_title">アルバムアートの角を鋭角にする</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">プレーヤーのアルバムアートを、角丸ではなく四角い角で表示します</string>
   <string name="morphe_music_fullscreen_animated_player_title">フルスクリーンプレーヤー</string>
   <string name="morphe_music_fullscreen_animated_player_summary">すべてのアニメーション付きアートワークをプレーヤーの背景として表示し、5秒後またはアートワークをタップしたときにプレーヤーのコントロールを非表示にします</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">フルスクリーンプレーヤーからApple Musicのアートワークを除外</string>
@@ -1034,6 +1076,8 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_miniplayer_summary">ミニプレーヤーに現在の行を表示し、トラックを字幕の位置に移動します</string>
   <string name="morphe_music_lyrics_player_live_title">トラックタイトルの下にライブ歌詞を表示</string>
   <string name="morphe_music_lyrics_player_live_summary">曲名とアーティスト名の下に、同期した 1 行のカラオケプレビューを表示します。「アクティブ翻訳のみ」、「ローマ字表記のみ」、または「デュアルモード」のいずれかに従います</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">アーティスト名を非表示</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">ライブ歌詞の表示中に、トラックタイトルの下のアーティスト行を非表示にします</string>
   <string name="morphe_music_lyrics_player_live_fetching">歌詞を取得中</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">曲が始まります</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">音楽が始まります</string>

@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">影片品質</string>
   <string name="morphe_cast_ad_free_quality_summary">將最高品質發送到投放裝置。當網路速度較慢時，將播放較低品質的影片</string>
   <string name="morphe_cast_ad_free_stop">停止投放</string>
+  <string name="morphe_disable_tv_autoconnect_title">停用自動連線至電視</string>
+  <string name="morphe_disable_tv_autoconnect_summary">應用程式不會自動連線至使用相同帳戶播放影片的電視，也不會開啟電視遙控器</string>
   <string name="morphe_restore_old_cast_behavior_title">還原舊版 Cast 行為</string>
   <string name="morphe_restore_old_cast_behavior_summary">在選擇不同影片或關閉播放器時，Cast 工作階段仍保持連線，因此影片會在電視上繼續播放</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -137,11 +139,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">頻道名稱</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">影片標題</string>
   <string name="morphe_discord_rpc_button_label_summary">開啟影片按鈕的文字</string>
-  <string name="morphe_discord_rpc_details_template_summary">佔位符：{video.name}、{channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">佔位符：{video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">當播放暫停時，從您的個人資料中移除影片</string>
   <string name="morphe_discord_rpc_show_buttons_summary">顯示一個可在 YouTube 中開啟影片的按鈕</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">顯示影片已播放及剩餘時間</string>
-  <string name="morphe_discord_rpc_state_template_summary">佔位符：{video.name}、{channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">停用按兩下跳過章節功能</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">停用雙指輕點跳過章節的動作，這可能會因為單指操作而意外觸發</string>
@@ -683,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_quick_actions_top_margin_title">快速操作頂端邊距</string>
   <string name="morphe_quick_actions_top_margin_summary">設定快速操作欄的頂端邊距 (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">開啟時清除搜尋</string>
+  <string name="morphe_clear_search_on_open_summary">開啟搜尋頁面時，清除上一次的搜尋查詢</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">停用自動隱藏導航欄</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">在捲動時，保持導覽列可見</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">停用工具列導覽分頁</string>
@@ -709,6 +712,13 @@ Second \"item\" text"</string>
   <string name="morphe_hide_toolbar_chat_button_title">隱藏聊天按鈕</string>
   <string name="morphe_hide_toolbar_companion_button_title">隱藏「同伴」按鈕</string>
   <string name="morphe_hide_toolbar_microphone_button_title">隱藏麥克風按鈕</string>
+  <string name="morphe_hide_toolbar_settings_button_title">在帳戶頁面隱藏設定按鈕</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">隱藏帳戶頁面工具列中的 YouTube 設定按鈕</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"此選項將隱藏帳戶頁面的設定按鈕，該按鈕用於進入設定。
+
+若要進入設定，請透過以下路徑啟用設定按鈕：
+• 導覽 → 導覽列 → 顯示設定按鈕
+• 導覽 → 工具列 → 顯示設定按鈕"</string>
   <string name="morphe_narrow_navigation_buttons_title">啟用窄導航按鈕</string>
   <string name="morphe_narrow_navigation_buttons_summary">縮小按鈕之間的水平間距。不適用於玻璃導覽列，玻璃導覽列有其專屬的按鈕間距</string>
   <string name="morphe_navigation_bar_animations_title">啟用導覽列動畫</string>
@@ -790,20 +800,11 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">靜音時顯示</string>
   <string name="morphe_caption_known_audio_languages_title">已知語言</string>
   <string name="morphe_caption_known_audio_languages_summary">針對您精通的語言隱藏自動字幕</string>
-  <string name="morphe_auto_captions_style_summary">選擇模式後將套用到影片和 Shorts。兩者會分別記錄後續的 CC 變更</string>
-  <string name="morphe_caption_shorts_mode_migrated">在您做出 CC 選擇之前，Shorts 現在將使用此模式</string>
-  <string name="morphe_shorts_auto_captions_style_title">Shorts 自動字幕可見度</string>
+  <string name="morphe_caption_regular_videos">一般影片</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">與一般影片相同</string>
+  <string name="morphe_caption_link_shorts">對 Shorts 使用相同設定</string>
   <string name="morphe_caption_known_languages_empty">未選擇任何已知語言</string>
-  <string name="morphe_caption_reset_cc_title">重設手動字幕選項</string>
-  <string name="morphe_caption_reset_cc_summary">忘記已儲存的開啟或關閉選項，並恢復到目前的顯示模式</string>
-  <string name="morphe_caption_reset_watch_cc">忘記影片的選項</string>
-  <string name="morphe_caption_reset_shorts_cc">忘記 Shorts 的選項</string>
-  <string name="morphe_caption_visibility_reset_hint">變更模式會清除影片和 Shorts 中記錄的手動 CC 選擇</string>
   <string name="morphe_caption_known_picker_hint">當音訊為您在此處選擇的語言時，隱藏自動字幕</string>
-  <string name="morphe_caption_reset_cc_empty">未儲存手動字幕選項</string>
-  <string name="morphe_caption_reset_watch_done">影片使用目前的字幕顯示模式</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts 使用目前的字幕顯示模式</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">額外自動翻譯語言</string>
   <string name="morphe_auto_translate_additional_languages_summary">將標記的翻譯目標新增至選單。可用性取決於所選的來源</string>
@@ -827,7 +828,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_presentation_title">外觀與行為</string>
   <string name="morphe_caption_visibility_group_title">顯示</string>
   <string name="morphe_caption_languages_group_title">語言</string>
-  <string name="morphe_caption_visibility_explanation">適用於影片和 Shorts。手動 CC 選擇將被單獨記錄，且在您更改此模式之前優先於其他設定</string>
   <string name="morphe_community_captions_title">啟用社群字幕</string>
   <string name="morphe_community_captions_summary">將目前的 YouTube 影片 ID 發送至 NekoCap 以尋找公開字幕。僅在您選擇軌道時才會獲取字幕內容</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -850,10 +850,10 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_raw_format">此 NekoCap 軌道使用了不支援的字幕檔案格式。將保留目前的字幕</string>
   <string name="morphe_community_captions_error">無法載入社群字幕。將保留目前的字幕</string>
   <string name="morphe_community_captions_ready">此影片已設定社群字幕</string>
-  <string name="morphe_captions_about_visibility_title">自動可見度</string>
-  <string name="morphe_captions_about_visibility_summary">"選擇字幕是要遵循 YouTube、始終顯示、保持關閉，或僅在音訊靜音或取消靜音時顯示。
+  <string name="morphe_captions_about_automatic_visibility_title">自動可見度</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"預設遵循 YouTube。若要為 Shorts 選擇不同的模式，請開啟「自動字幕」並關閉 \"對 Shorts 使用相同設定\"。在每個分頁上選擇模式，然後點擊儲存。
 
-您的手動 CC 選擇具有優先權，且在 Watch 和 Shorts 中分別被記錄。使用「重設手動字幕選擇」可清除任一儲存的選擇，而不會更改自動模式。選擇不同的模式會清除兩種儲存的選擇。"</string>
+CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動設定。"</string>
   <string name="morphe_captions_about_languages_title">語言偏好設定</string>
   <string name="morphe_captions_about_languages_summary">"請按優先順序排列偏好語言。系統將使用第一個可用的選項。應用程式語言將遵循您目前的應用程式語言；原片語言則遵循影片而非固定語言。
 
@@ -1398,7 +1398,10 @@ Second \"item\" text"</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">隱藏「僅限會員」影片</string>
   <string name="morphe_hide_members_only_videos_summary">在動態、頻道頁面和相關影片中隱藏帶有頻道會員「僅限會員」徽章的影片，以及頻道篩選列中的「僅限會員」標籤</string>
+  <string name="morphe_hide_course_cards_title">隱藏課程資訊卡</string>
   <string name="morphe_hide_mix_playlists_title">隱藏合輯</string>
+  <string name="morphe_hide_playlist_cards_title">隱藏播放清單資訊卡</string>
+  <string name="morphe_hide_podcast_cards_title">隱藏 Podcast 資訊卡</string>
   <string name="morphe_hide_movies_section_title">隱藏電影版面</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">隱藏通知選單標題</string>
@@ -1766,6 +1769,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_gesture_hints_title">隱藏手勢提示</string>
   <string name="morphe_hide_shorts_green_screen_button_title">隱藏「綠幕」按鈕</string>
   <string name="morphe_hide_shorts_hashtag_button_title">隱藏主題標記按鈕</string>
+  <string name="morphe_hide_shorts_header_title">隱藏標題</string>
+  <string name="morphe_hide_shorts_header_summary">隱藏 Shorts 播放器頂端的返回按鈕、標題、搜尋和選單按鈕。之後在 Shorts 中將無法使用搜尋和選單，僅能透過系統返回手勢或按鈕返回</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">在首頁推薦內容和相關影片中隱藏</string>
   <string name="morphe_hide_shorts_info_panel_title">隱藏資訊面板</string>
@@ -2087,6 +2092,7 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_sports">運動</string>
   <string name="morphe_change_start_page_entry_trending">發燒影片</string>
   <string name="morphe_change_start_page_entry_virtual_reality">虛擬實境</string>
+  <string name="morphe_change_start_page_entry_you">您</string>
   <string name="morphe_change_start_page_entry_your_clips">你的剪輯</string>
   <string name="morphe_change_start_page_entry_your_videos">您的影片</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -2233,6 +2239,11 @@ Second \"item\" text"</string>
   <string name="morphe_external_browser_summary">在外部瀏覽器中開啟連結，而不是應用程式內瀏覽器</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">共用文字中沒有 YouTube 連結</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">強制使用 RenderNext</string>
+  <string name="morphe_force_rendernext_summary_on">版面配置元件將使用應用程式較新的渲染器 RenderNext 進行繪製。被 Morphe 隱藏的元件仍使用 Litho 繪製</string>
+  <string name="morphe_force_rendernext_summary_off">版面配置元件將使用應用程式所選的渲染器進行繪製</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext 在應用程式中仍處於實驗階段，某些元件可能會繪製錯誤或完全無法繪製</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">還原舊播放器按鈕樣式</string>
   <string name="morphe_restore_old_player_buttons_summary">還原為較舊、較細的視覺風格，取代粗體的影片播放器控制項</string>

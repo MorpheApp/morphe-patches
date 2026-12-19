@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Aktivera ljud/videoväxling</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Försök att byta ljudspårsversion och officiell musikvideo</string>
+  <string name="morphe_music_manual_replacement_title">Manuellt utbyte av låtar</string>
+  <string name="morphe_music_manual_replacement_summary">Lägger till \"Ersätt låt\" i menyn för låtar i spellistan. En ersatt låt visas och spelas som den valda låten eller videon. Ersättningar sparas endast på den här enheten</string>
+  <string name="morphe_music_clear_replacements_title">Rensa alla låtersättningar</string>
+  <string name="morphe_music_clear_replacements_message">Ta bort alla sparade låtersättningar på den här enheten?</string>
+  <string name="morphe_music_replace_song">Ersätt låt</string>
+  <string name="morphe_music_replace_song_edit">Redigera låtersättning</string>
+  <string name="morphe_music_replace_song_original">Ursprunglig låt</string>
+  <string name="morphe_music_replace_song_copy_id">Kopiera ID</string>
+  <string name="morphe_music_replace_song_link">Länk eller video-ID från YouTube / YouTube Music</string>
+  <string name="morphe_music_replace_song_invalid_link">Ange en giltig YouTube-länk eller ett 11-teckens video-ID</string>
+  <string name="morphe_music_replace_song_same_original">Det här ID:t matchar den ursprungliga låten</string>
+  <string name="morphe_music_replace_song_resync">Synka igen</string>
+  <string name="morphe_music_replace_song_loading">Kontrollerar ersättningen…</string>
+  <string name="morphe_music_replace_song_unavailable">Kunde inte läsa in ersättningen</string>
+  <string name="morphe_music_replace_song_saved">Låten har ersatts</string>
+  <string name="morphe_music_replace_song_restore">Återställ original</string>
+  <string name="morphe_music_replace_song_restored">Originallåten har återställts</string>
   <string name="morphe_music_auto_song_version_title">Spara alltid låtversionen</string>
   <string name="morphe_music_auto_song_version_summary">Ersätter officiella musikvideor i kön med motsvarande låt. Kräver att appinställningen \'Spela inte musikvideor\' är aktiverad. Spår utan en exakt matchning förblir oförändrade</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,18 @@ Exportmapp: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Dölj avsnittet Utforska</string>
   <string name="morphe_music_hide_filter_bar_title">Dölj filterfält</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Tar bort raden med chip för humör och aktivitet högst upp i hemflödet</string>
+  <string name="morphe_music_hide_floating_play_button_title">Dölj flytande uppspelningsknapp</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Döljer den flytande uppspelningsknappen i Gilla-markerad musik och andra spellistor</string>
   <string name="morphe_music_hide_grid_shelves_title">Dölj rutnätshyllor</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Tar bort kortsektioner med flera kolumner från hem- och utforskaflödena</string>
   <string name="morphe_music_hide_new_button_title">Dölj knappen Ny</string>
   <string name="morphe_music_hide_new_button_summary">Döljer knappen Ny i fliken Bibliotek</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Dölj \"Avsnitt som sparats till senare\"</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Döljer \"Avsnitt som sparats till senare\" i fliken Bibliotek</string>
+  <string name="morphe_music_hide_library_liked_music_title">Dölj \"Musik jag gillar\"</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Döljer \"Musik jag gillar\" i fliken Bibliotek</string>
+  <string name="morphe_music_hide_library_artists_title">Dölj artister</string>
+  <string name="morphe_music_hide_library_artists_summary">Döljer artister i fliken Bibliotek</string>
   <string name="morphe_music_hide_list_shelves_title">Dölj listhyllor</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Tar bort vertikala rader med låtar och spellistor från hem- och utforskaflödena</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Sångtextpanel</string>
@@ -314,6 +339,16 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_ab_loop_toast_start">Loopstart inställd på %s</string>
   <string name="morphe_music_ab_loop_toast_end">Loopslut inställt på %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop rensad</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Spara starttid</string>
+  <string name="morphe_music_save_start_time_summary">Lägger till \"Ange starttid\" i spelarmenyn så att låtar startar vid en sparad position</string>
+  <string name="morphe_music_set_start_time_title">Ange starttid</string>
+  <string name="morphe_music_start_time_dialog_message">Ange en tidsstämpel i m:ss eller h:mm:ss, till exempel 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Spara</string>
+  <string name="morphe_music_start_time_clear">Rensa</string>
+  <string name="morphe_music_start_time_saved">Starttid inställd på %s</string>
+  <string name="morphe_music_start_time_cleared">Starttid rensad</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Ingen automatisk mix</string>
   <string name="morphe_music_no_automatic_mix_summary">Spelar en enstaka låt ensam istället för att starta en mix. Mixen spelas efteråt endast om autouppspelning är aktiverad</string>
@@ -423,6 +458,10 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Ändra färg</string>
   <string name="morphe_music_change_miniplayer_color_summary">Minispelarens färg matchar helskärmsspelaren</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Anpassad färg</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Använder en anpassad färg istället för albumomslagets färger</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Minispelarfärg</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Bakgrundsfärg för minispelaren</string>
   <string name="morphe_music_change_navigation_bar_color_title">Ändra navigeringsfältets färg</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Matchar navigeringsfältets färg med helskärmsspelaren</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -474,6 +513,8 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_miniplayer_glass_summary">Visar den flytande minispelaren som ett rundat, genomskinligt glaskort</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Slå ihop med navigeringsfältet</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Visar glassminiplayern och glasnavigeringsfältet som ett enda glaskort. Kräver glasnavigeringsfältet</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Använd vanlig miniplayer i texter och kommentarer</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Visar den standardiserade miniplayern istället för glaskortet när texter, kommentarer eller kön är öppen</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stil för glasminispelare</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Justera hörnradien, utfyllnaden för albumomslaget, kantens ljusstyrka och opaciteten för glasminispelaren, med en förhandsvisning</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Utfyllnad för albumomslag</string>
@@ -575,7 +616,7 @@ För att det ska fortsätta fungera under uppspelning i bakgrunden, ställ in ba
   <string name="morphe_discord_rpc_activity_name_entry_author">Artist</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Låttitel</string>
   <string name="morphe_discord_rpc_button_label_summary">Texten på knappen som öppnar låten</string>
-  <string name="morphe_discord_rpc_details_template_summary">Platshållare: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Platshållare: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Ta bort låten från din profil när uppspelningen är pausad</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Rensa metadata</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ta bort onödig text som \"Official Video\", \"Remastered\" och \"- Topic\"</string>
@@ -583,7 +624,6 @@ För att det ska fortsätta fungera under uppspelning i bakgrunden, ställ in ba
   <string name="morphe_discord_rpc_show_album_summary">Visa albuminamnet tillsammans med omslagskonsten</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Visa en knapp som öppnar spåret i YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Visa spårets förflutna och återstående tid</string>
-  <string name="morphe_discord_rpc_state_template_summary">Platshållare: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Hoppa över spår av artister som communityn har rapporterat som AI</string>
@@ -648,6 +688,8 @@ Databasen är licensierad under ODC Open Database License (ODbL). Poster från S
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Glasartade åtgärdsknappar</string>
   <string name="morphe_music_glass_action_buttons_summary">Visar spelarens åtgärdsknappar, som gilla och dela, med en glasstil så att de förblir läsbara över animerade bilder</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Skarpa hörn på albumomslaget</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Visar spelarens albumomslag med fyrkantiga hörn istället för rundade hörn</string>
   <string name="morphe_music_fullscreen_animated_player_title">Helskärmsspelare</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Visar all animerad grafik som bakgrund i spelaren, och döljer spelarkontrollerna efter 5 sekunder eller när grafiken trycks på</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Exkludera Apple Music-omslag från helskärmsspelaren</string>
@@ -1029,6 +1071,8 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_miniplayer_summary">Visar nuvarande rad i minispelaren, med spåret flyttat till undertexten</string>
   <string name="morphe_music_lyrics_player_live_title">Visa texter i realtid under låttiteln</string>
   <string name="morphe_music_lyrics_player_live_summary">Visar en synkad karaokeförhandsvisning på en rad under låttitel och artist. Följer endast aktiv översättning, endast romanisering eller dubbelt läge</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Dölj artistnamn</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Döljer artistraden under låttiteln när live-lyrik visas</string>
   <string name="morphe_music_lyrics_player_live_fetching">Hämtar texter</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Låten startar</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Musiken börjar</string>
