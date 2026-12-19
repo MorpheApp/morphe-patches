@@ -185,7 +185,8 @@ public final class JamBridgeService extends Service {
                 .put("revision", generation + ":" + revision)
                 .put("items", rows)
                 .put("autoplay", suggested)
-                .put("clock", JamClock.snapshot());
+                .put("clock", JamClock.snapshot())
+                .put("sessionPlayback", true);
     }
 
     private static JSONObject snapshot() throws Exception {
@@ -201,6 +202,8 @@ public final class JamBridgeService extends Service {
                 !Arrays.asList(
                         "ADD",
                         "PLAY_NEXT",
+                        "PLAY_SONG",
+                        "PLAY_COLLECTION",
                         "REMOVE",
                         "MOVE",
                         "PLAY",
@@ -283,11 +286,21 @@ public final class JamBridgeService extends Service {
                         result = snapshot().put("confirmed", true);
                     }
                 }
-                case "ADD", "PLAY_NEXT" -> {
+                case "PLAY_COLLECTION" -> {
+                    byte[] command = QueueCommand.playPlaylist(r.getString("playlistId"));
+                    snapshot(); // Validate the host's local queue before replacing it.
+
+                    JamUI.runOnMainThreadAndWait(() -> {
+                        JamPlayback.dispatchLocal(command);
+                        return null;
+                    });
+                    result = new JSONObject().put("ok", true).put("dispatched", true);
+                }
+                case "ADD", "PLAY_NEXT", "PLAY_SONG" -> {
                     String video = r.getString("videoId");
                     byte[] command = QueueCommand.encode(
                             video,
-                            "PLAY_NEXT".equals(op)
+                            !"ADD".equals(op)
                     );
                     JamCompletion.Ticket ticket = nativeCall(() -> {
                         YouTubeMusicBridge.QueueAccess a = YouTubeMusicBridge.access();
@@ -316,6 +329,10 @@ public final class JamBridgeService extends Service {
                                     video.equals(item.optString("videoId")) &&
                                             inserted.contains(item.getString("id"))
                             ) {
+                                if ("PLAY_SONG".equals(op)) {
+                                    JamClock.playHost(item.getLong("id"));
+                                    s = snapshot();
+                                }
                                 found = true;
                                 break;
                             }

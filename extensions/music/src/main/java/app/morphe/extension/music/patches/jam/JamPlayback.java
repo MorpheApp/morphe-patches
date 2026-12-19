@@ -13,6 +13,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.res.Resources;
 import android.view.View;
+import androidx.annotation.Nullable;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import java.lang.ref.WeakReference;
@@ -21,6 +22,7 @@ import java.util.Collections;
 import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /** Native command choices and native now-playing adapter refresh. No local audio mirror. */
@@ -125,9 +127,14 @@ public final class JamPlayback {
             Object endpoint,
             Object map,
             byte[] bytes
-    ) {
+    ) throws JSONException {
         capture(owner);
         String video = QueueCommand.watchVideo(bytes);
+        JSONObject roomCommand = roomCommand(video, bytes);
+        if (roomCommand != null) {
+            JamUI.edit(Utils.getContext(), roomCommand);
+            return true;
+        }
         if (!participant()) return false;
         if (video == null) {
             if (QueueCommand.isPlayback(bytes)) {
@@ -145,6 +152,29 @@ public final class JamPlayback {
                 )
         );
         return true;
+    }
+
+    /**
+     * @return The command that plays the selection for everyone in an internet Jam,
+     *         or null if the selection plays locally.
+     */
+    @Nullable
+    private static JSONObject roomCommand(@Nullable String video, byte[] bytes) throws JSONException {
+        JSONObject session = JamUI.latest.optJSONObject("session");
+        // The last known room is kept when the companion goes away. Without the companion nothing
+        // can reach the room, and the selection must still play.
+        if (session == null || !JamUI.connected()) return null;
+        String role = session.optString("role");
+        boolean guest = JamPanel.internetGuest(role) && session.optBoolean("sessionPlayback");
+        boolean host = "Host".equals(role) && session.optBoolean("sessionHostPlayback");
+        if (video != null) {
+            return guest || host ? JamUI.command("PLAY_SONG").put("videoId", video) : null;
+        }
+        // A collection the host plays already replaces the shared queue.
+        String playlist = guest ? QueueCommand.watchPlaylist(bytes) : null;
+        return playlist == null
+                ? null
+                : JamUI.command("PLAY_COLLECTION").put("playlistId", playlist);
     }
 
     @SuppressWarnings("unused")
@@ -266,11 +296,15 @@ public final class JamPlayback {
     }
 
     private static void local(String video) {
+        dispatchLocal(QueueCommand.watch(video));
+    }
+
+    static void dispatchLocal(byte[] command) {
         Router r = hostRouter();
         if (r == null) throw new IllegalStateException(
                 str("morphe_music_jam_open_song_first")
         );
-        r.patch_jamWatch(QueueCommand.watch(video));
+        r.patch_jamWatch(command);
     }
 
     private static void choices(
