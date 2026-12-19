@@ -135,7 +135,7 @@ public final class CaptionLanguage {
         String second = normalizeLanguageCode(metadata);
         // Generic metadata may describe a qualified source, but two distinct qualified
         // tags cannot identify the same track merely because they share a translation target.
-        return first.equals(second) || (first.indexOf('-') < 0 || second.indexOf('-') < 0)
+        return sameLanguage(first, second) || (first.indexOf('-') < 0 || second.indexOf('-') < 0)
                 && matchRank(first, second) >= 2;
     }
 
@@ -168,7 +168,8 @@ public final class CaptionLanguage {
             if ("pt".equals(base)) {
                 // Retain a bare pt fallback, but never substitute an explicit opposing region.
                 if (!first.equals(base) && !second.equals(base)) return 0;
-            } else if (!base.equals(candidateKey) && !base.equals(targetKey)) return 0;
+            } else if (!first.equals(base) && !second.equals(base)
+                    && !base.equals(candidateKey) && !base.equals(targetKey)) return 0;
         }
         if (!candidateScript.isEmpty() && candidateScript.equals(targetScript)) return 3;
         return first.equals(base) || second.equals(base) ? 2 : 1;
@@ -224,6 +225,20 @@ public final class CaptionLanguage {
         return primary.equals(canonical) ? code : canonical + code.substring(primary.length());
     }
 
+    /** Whether two tags identify the same caption language, preserving regional differences outside Chinese scripts. */
+    static boolean sameLanguage(@Nullable String first, @Nullable String second) {
+        String firstTag = normalizeLanguageCode(first);
+        String secondTag = normalizeLanguageCode(second);
+        if (firstTag.isEmpty() || secondTag.isEmpty()) return false;
+        if (firstTag.equals(secondTag)) return true;
+        return isChinese(firstTag) && isChinese(secondTag)
+                && getLanguageKey(firstTag).equals(getLanguageKey(secondTag));
+    }
+
+    private static boolean isChinese(String tag) {
+        return "zh".equals(tag) || tag.startsWith("zh-");
+    }
+
     /**
      * @return Key that is the same for all codes of a language.
      */
@@ -234,12 +249,12 @@ public final class CaptionLanguage {
         switch (primary) {
             // Traditional and Simplified Chinese are different translations.
             case "zh":
-                // Script takes priority over region.
+                // Script takes priority over region. A generic tag is Simplified Chinese.
                 if (code.contains("-hant")) return "zh-hant";
                 if (code.contains("-hans")) return "zh-hans";
-                if (code.endsWith("-tw") || code.endsWith("-hk")) return "zh-hant";
+                if (code.endsWith("-tw") || code.endsWith("-hk") || code.endsWith("-mo")) return "zh-hant";
                 if (code.endsWith("-cn") || code.endsWith("-sg")) return "zh-hans";
-                return code;
+                return "zh-hans";
             // YouTube translates to Brazilian (pt) and European (pt-PT) Portuguese.
             case "pt":
                 return code.endsWith("-pt") ? "pt-pt" : "pt";
