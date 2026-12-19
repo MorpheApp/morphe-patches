@@ -177,7 +177,7 @@ public class PreferredCaptionLanguagePatch {
 
     static ManualVisibility manualVisibility(SubtitleManagerInterface manager) {
         Selection choice = manualChoice(manager);
-        return choice == null ? ManualVisibility.UNSET : choice.visibility;
+        return choice == null ? AutoCaptionsPatch.channelVisibility(manager) : choice.visibility;
     }
 
     static boolean hasUserSelectedTrack(@Nullable SubtitleManagerInterface manager) {
@@ -213,6 +213,12 @@ public class PreferredCaptionLanguagePatch {
                 final boolean explicit = (preferred && enabled) || hasUserSelectedTrack(manager);
                 selections.put(scope(manager), new Selection(owner, explicit,
                         enabled ? ManualVisibility.ON : ManualVisibility.OFF, isVideoId(video) ? video : null));
+            }
+            if (CaptionChannelMemory.isVisibilityMemoryEnabled() && isVideoId(video)
+                    && AutoCaptionsPatch.isRegularForeground(manager)
+                    && video.equals(VideoInformation.getVideoId())) {
+                CaptionChannelMemory.setVisibility(VideoInformation.getChannelId(),
+                        VideoInformation.getChannelName(), enabled);
             }
             if (!enabled) {
                 CaptionTracks.onSelectionCleared(manager);
