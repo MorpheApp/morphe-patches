@@ -184,6 +184,8 @@ final class AskMusicStudioDialog {
 
         chatScroll = new ScrollView(context);
         chatScroll.setFillViewport(true);
+        chatScroll.setFocusable(false);
+        chatScroll.setFocusableInTouchMode(false);
         chatLayout = vertical(context);
         chatLayout.setPadding(Dim.dp16, Dim.dp4, Dim.dp16, Dim.dp12);
         chatScroll.addView(chatLayout);
@@ -311,14 +313,21 @@ final class AskMusicStudioDialog {
         root.addView(sheet, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int top;
+            int bottomInset;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 Insets ime = insets.getInsets(WindowInsets.Type.ime());
                 Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
-                v.setPadding(0, bars.top, 0, Math.max(ime.bottom, bars.bottom));
+                top = bars.top;
+                bottomInset = Math.max(ime.bottom, bars.bottom);
             } else {
-                v.setPadding(0, insets.getSystemWindowInsetTop(), 0, insets.getSystemWindowInsetBottom());
+                top = insets.getSystemWindowInsetTop();
+                bottomInset = insets.getSystemWindowInsetBottom();
             }
-            scrollToEnd();
+            if (v.getPaddingTop() != top || v.getPaddingBottom() != bottomInset) {
+                v.setPadding(0, top, 0, bottomInset);
+                scrollToEnd();
+            }
             return insets;
         });
 
@@ -932,6 +941,6 @@ final class AskMusicStudioDialog {
     }
 
     private void scrollToEnd() {
-        chatScroll.post(() -> chatScroll.fullScroll(View.FOCUS_DOWN));
+        chatScroll.post(() -> chatScroll.scrollTo(0, chatLayout.getHeight()));
     }
 }
