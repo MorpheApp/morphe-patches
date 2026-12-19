@@ -16,10 +16,13 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.proto.RenderNextEnablementCheckFingerprint
 import app.morphe.patches.youtube.layout.hide.shorts.RenderNextUIFeatureFlagFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val PAINT_UNIT_PACKAGE =
     "Lcom/google/android/libraries/multiplatform/elements/paintunit"
@@ -469,4 +472,102 @@ internal object RenderNextConfigFingerprint : Fingerprint(
     filters = listOf(
         literal(45822394L)
     )
+)
+
+/**
+ * Presents an element of a list with RenderNext, or with Litho if RenderNext can't draw it.
+ * Matches the check that the element is meant to be drawn with RenderNext, its class.
+ */
+internal object HybridElementPresenterFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf(
+        "HybridElementPresenter requires a known width to use RenderNext.",
+        "HybridElementPresenter: ElementsServices not provided through builder or PresentContext."
+    ),
+    filters = listOf(
+        opcode(Opcode.INSTANCE_OF)
+    )
+)
+
+/**
+ * The constructor of the presenters of a list, given as the providers of the presenters by the
+ * class of the item they present. Matches the call to the constructor of the superclass.
+ */
+internal object PresenterViewPoolConstructorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    parameters = listOf("Ljava/util/Map;", "Ljava/util/Map;"),
+    strings = listOf(
+        "Duplicate keys are not allowed in the maps provided to BasePresenterViewPool.Repeated entries: "
+    ),
+    filters = listOf(
+        methodCall(smali = "Ljava/lang/Object;-><init>()V", location = MatchFirst())
+    )
+)
+
+/**
+ * Gives the view type of an item of a list: the index of the presenter registered for its class,
+ * or -1 if the list has none, and then the item is drawn as an empty space.
+ * Matches the read of the view types by class.
+ */
+internal object PresenterViewTypeFingerprint : Fingerprint(
+    classFingerprint = PresenterViewPoolConstructorFingerprint,
+    returnType = "I",
+    parameters = listOf("Ljava/lang/Object;"),
+    strings = listOf("AutoValue_"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/util/Map;"),
+        methodCall(
+            smali = "Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Registers the factory of the presenter of the items of a class.
+ */
+internal object RegisterPresenterFactoryFingerprint : Fingerprint(
+    classFingerprint = PresenterViewPoolConstructorFingerprint,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Class;", "L"),
+    strings = listOf(
+        "Attempted to register a presenter factory with the same model type twice.model=%s  registered=%s  new=%s"
+    )
+)
+
+/**
+ * Creates the presenter of a view type. Matches the cast of the provider of the presenter.
+ */
+internal object CreatePresenterFingerprint : Fingerprint(
+    classFingerprint = PresenterViewPoolConstructorFingerprint,
+    returnType = "L",
+    parameters = listOf("I", "Landroid/view/ViewGroup;"),
+    filters = listOf(
+        methodCall(smali = "Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.CHECK_CAST, location = MatchAfterImmediately()),
+        opcode(Opcode.INVOKE_INTERFACE, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * The factory that gives the presenter of a provider, as the app registers the presenter of
+ * the elements drawn with RenderNext. Matches the read of the provider.
+ */
+internal object ProviderPresenterFactoryFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("Landroid/view/ViewGroup;"),
+    filters = listOf(
+        opcode(Opcode.IGET_OBJECT, location = MatchFirst()),
+        opcode(Opcode.INVOKE_INTERFACE, location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.CHECK_CAST, location = MatchAfterImmediately()),
+        opcode(Opcode.RETURN_OBJECT, location = MatchAfterImmediately())
+    ),
+    custom = { method, classDef ->
+        classDef.interfaces.contains(RegisterPresenterFactoryFingerprint.method.parameterTypes[1].toString()) &&
+                method.implementation?.instructions?.firstOrNull()
+                    ?.getReference<FieldReference>()?.type ==
+                CreatePresenterFingerprint.instructionMatches[2].instruction.getReference<TypeReference>()!!.type
+    }
 )
