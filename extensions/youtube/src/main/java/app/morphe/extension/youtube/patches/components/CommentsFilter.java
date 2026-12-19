@@ -613,6 +613,7 @@ public class CommentsFilter extends Filter {
     public static byte[] onCommentsLoaded(byte[] bytes) {
         try {
             final boolean hideTopics = Settings.HIDE_COMMENTS_TOPICS.get();
+            final boolean sortByNewest = Settings.SORT_COMMENTS_BY_NEWEST.get();
             // The titles are also read while none is filtered, so the filter can list them.
             final boolean filterCarousel = Settings.HIDE_COMMENTS_CAROUSEL.get();
             // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar,
@@ -620,8 +621,8 @@ public class CommentsFilter extends Filter {
             // see FeedVideoCardsPatch.getElementText().
             String elementText = FeedVideoCardsPatch.getElementText(bytes);
             NewElement newElement = null;
-            if (hideTopics && elementText.contains(CHIP_BAR_PATH_PREFIX)) {
-                newElement = CommentsElements.removeTopicsFilter(NewElement.parseFrom(bytes));
+            if ((hideTopics || sortByNewest) && elementText.contains(CHIP_BAR_PATH_PREFIX)) {
+                newElement = CommentsElements.changeFilterBar(NewElement.parseFrom(bytes), hideTopics, sortByNewest);
             } else if ((hideTopics || filterCarousel) && elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
                 newElement = CommentsElements.filterCarousel(NewElement.parseFrom(bytes), hideTopics,
                         filterCarousel ? commentsCarouselFilterStrings : Collections.emptyList(),

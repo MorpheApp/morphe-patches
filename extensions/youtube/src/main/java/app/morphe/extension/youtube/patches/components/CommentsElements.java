@@ -19,6 +19,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CarouselIte
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ChipBarModel;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CollapsedReplies;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CollapsedRepliesElement;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentsFilterFormData;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.FilterOptions;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.Model;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
@@ -32,6 +33,11 @@ import app.morphe.extension.youtube.settings.DiscoveredNames;
 final class CommentsElements {
 
     private static final int NO_REPLIES_SHOWN = 0;
+
+    /**
+     * Sort of the 'Newest' option of the comments filter bar.
+     */
+    private static final int SORT_BY_NEWEST = 2;
 
     private static final int MAX_COLLAPSED_REPLIES = 200;
 
@@ -116,24 +122,33 @@ final class CommentsElements {
     }
 
     /**
-     * Removes the 'Topics' option of the comments filter bar, so the comments are never grouped by topic.
-     * The filter bar is the element itself or one of its child elements.
+     * Changes the comments filter bar. The filter bar is the element itself or one of its child elements.
      *
-     * @return The element without the option, or null if it has no such option.
+     * @param removeTopics Removes the 'Topics' option, so the comments are never grouped by topic.
+     * @param sortByNewest Selects the 'Newest' option by default instead of 'Top'.
+     *                     The comments are then loaded with that sort, and the option can still be changed.
+     * @return The changed element, or null if nothing is changed.
      */
     @Nullable
-    static NewElement removeTopicsFilter(NewElement element) {
+    static NewElement changeFilterBar(NewElement element, boolean removeTopics, boolean sortByNewest) {
         Model model = element.getType().getComponentType().getModel();
         if (model.hasChipBarModel()) {
-            ChipBarModel chipBar = removeTopicsFilter(model.getChipBarModel());
-            return chipBar == null
+            ChipBarModel original = model.getChipBarModel();
+            ChipBarModel chipBar = original;
+            if (removeTopics) {
+                chipBar = removeTopicsFilter(chipBar);
+            }
+            if (sortByNewest) {
+                chipBar = setDefaultSortNewest(chipBar);
+            }
+            return chipBar == original
                     ? null
                     : setModel(element, model.toBuilder().setChipBarModel(chipBar).build());
         }
 
         NewElement.Builder builder = null;
         for (int i = 0, count = element.getChildElementsCount(); i < count; i++) {
-            NewElement child = removeTopicsFilter(element.getChildElements(i));
+            NewElement child = changeFilterBar(element.getChildElements(i), removeTopics, sortByNewest);
             if (child != null) {
                 if (builder == null) {
                     builder = element.toBuilder();
@@ -144,7 +159,9 @@ final class CommentsElements {
         return builder == null ? null : builder.build();
     }
 
-    @Nullable
+    /**
+     * @return The filter bar without the 'Topics' option, or the same filter bar if it has no such option.
+     */
     private static ChipBarModel removeTopicsFilter(ChipBarModel chipBar) {
         final int defaultIndex = chipBar.getDefaultFilterIndex();
         int newDefaultIndex = defaultIndex;
@@ -158,7 +175,7 @@ final class CommentsElements {
             int removed = 0;
 
             for (int j = 0, optionCount = sortOptions.getFilterOptionsCount(); j < optionCount; j++, optionIndex++) {
-                if (!isTopicsOption(sortOptions.getFilterOptions(j))) {
+                if (!getCommentsFilterFormData(sortOptions.getFilterOptions(j)).hasCommentsTopicParams()) {
                     continue;
                 }
 
@@ -186,25 +203,50 @@ final class CommentsElements {
         }
 
         return builder == null
-                ? null
+                ? chipBar
                 : builder.setDefaultFilterIndex(newDefaultIndex).build();
     }
 
-    private static boolean isTopicsOption(FilterOptions option) {
-        return option.getOnSelected().getApplyFilterCommand().getFilterFormData()
-                .getCommentsFilterFormData().hasCommentsTopicParams();
+    /**
+     * The 'Newest' option is found by its sort, as its position differs, such as after a 'Timed' option.
+     * Filter bars of other screens have no comments sort, and are not changed.
+     *
+     * @return The filter bar with the 'Newest' option as default, or the same filter bar if
+     *         it already is the default or there is no such option.
+     */
+    private static ChipBarModel setDefaultSortNewest(ChipBarModel chipBar) {
+        // Index of the option over all sort options, as the default index counts them all.
+        int optionIndex = 0;
+        for (int i = 0, sortCount = chipBar.getSortOptionsCount(); i < sortCount; i++) {
+            SortOptions sortOptions = chipBar.getSortOptions(i);
+            for (int j = 0, optionCount = sortOptions.getFilterOptionsCount(); j < optionCount; j++, optionIndex++) {
+                if (getCommentsFilterFormData(sortOptions.getFilterOptions(j))
+                        .getCommentsFilter().getSortBy() != SORT_BY_NEWEST) {
+                    continue;
+                }
+
+                if (optionIndex == chipBar.getDefaultFilterIndex()) {
+                    return chipBar;
+                }
+                Logger.printDebug(() -> "Setting comments default sort to Newest");
+                return chipBar.toBuilder().setDefaultFilterIndex(optionIndex).build();
+            }
+        }
+        return chipBar;
+    }
+
+    private static CommentsFilterFormData getCommentsFilterFormData(FilterOptions option) {
+        return option.getOnSelected().getApplyFilterCommand().getFilterFormData().getCommentsFilterFormData();
     }
 
     /**
      * Removes the 'Topic' previews from the comment previews of the carousel below the video,
      * and the carousel items whose title includes any of the hidden titles.
      *
+     * @param titles Saves the titles of the carousel, or null to not save them.
      * @return The changed element, or null if nothing is removed.
      */
     @Nullable
-    /**
-     * @param titles Saves the titles of the carousel, or null to not save them.
-     */
     static NewElement filterCarousel(NewElement element, boolean hideTopicPreviews, List<String> hiddenTitles,
                                      @Nullable DiscoveredNames titles) {
         Model model = element.getType().getComponentType().getModel();

@@ -271,6 +271,7 @@ val hideLayoutComponentsPatch = patch(
             ),
             SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
             SwitchPreference("morphe_sanitize_comments_highlighted_search_links", summary = true),
+            SwitchPreference("morphe_sort_comments_by_newest", summary = true),
             PreferenceScreenPreference(
                 "morphe_live_chat_screen",
                 preferences = setOf(
@@ -886,7 +887,7 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
-        // region hide comments carousel and Topics, and disable collapsing of the replies
+        // region hide comments carousel and Topics, sort comments by newest, and disable collapsing of the replies
 
         hookElement("$COMMENTS_FILTER->onCommentsLoaded")
 
