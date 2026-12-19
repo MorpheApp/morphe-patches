@@ -61,7 +61,7 @@ public enum LauncherAction {
         return switch (this) {
             case LOOP -> LoopVideoPatch.isPatchIncluded();
             case WATCH_LATER -> SaveToWatchLaterPatch.isPatchIncluded();
-            case TRANSCRIPT_SEARCH -> TranscriptSearchPatch.isPatchIncluded() && Settings.TRANSCRIPT_SEARCH.get();
+            case TRANSCRIPT_SEARCH -> TranscriptSearchPatch.isPatchIncluded() && TranscriptSearchPatch.isEnabled();
             default -> true;
         };
     }

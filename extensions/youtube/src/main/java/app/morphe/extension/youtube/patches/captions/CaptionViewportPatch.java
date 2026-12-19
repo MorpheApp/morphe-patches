@@ -227,6 +227,7 @@ public final class CaptionViewportPatch {
 
     /** Injection point after the watch PlayerView has laid out its video child. */
     public static void onPlayerViewLayout(View player) {
+        if (!CaptionsActive.captions()) return;
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return;
         try {
             if (!CaptionVideoGeometry.bindPlayer(player, CaptionVideoGeometry.viewport())) return;
@@ -239,6 +240,7 @@ public final class CaptionViewportPatch {
 
     /** Receives player-local video bounds after fullscreen scaling or alignment. */
     public static void onVideoTransform(@Nullable View player, @Nullable Bounds content, boolean matrixChanged) {
+        if (!CaptionsActive.captions()) return;
         if (!CaptionVideoGeometry.updateTransform(player, content, matrixChanged)) return;
         refreshVideoBounds(CaptionVideoGeometry.viewport());
         NekoCapPlayback.onPlayerLayout(player);
@@ -318,6 +320,8 @@ public final class CaptionViewportPatch {
     }
 
     public static float scaleFontSize(View view, float size) {
+        // In system style mode YouTube already applied the Android caption scale.
+        if (!CaptionsActive.morpheStyle()) return size;
         float applied = resolvedFontSize(view, size);
         if (view instanceof NativeCaptionFormatting.Window) {
             FontSize previous = fontSizes.get(view);
@@ -354,6 +358,7 @@ public final class CaptionViewportPatch {
 
     /** Change the native presenter's font argument before the existing user-scale setter. */
     public static float publisherFontSize(ViewGroup presenter, View window, float size) {
+        if (!CaptionsActive.captions()) return size;
         try {
             if (!(presenter instanceof CaptionPosition.Viewport viewport)
                     || !(window instanceof NativeCaptionFormatting.Window styled)
@@ -385,6 +390,7 @@ public final class CaptionViewportPatch {
      * Injection point.
      */
     public static void onVideoId(String videoId) {
+        if (!CaptionsActive.captions()) return;
         if (CaptionVideoGeometry.formats.select(videoId)) {
             if (CaptionPlaybackTrace.enabled()) CaptionPlaybackTrace.beginVideo();
             if (CaptionWidthTrace.enabled()) CaptionWidthTrace.beginVideo();
@@ -397,6 +403,7 @@ public final class CaptionViewportPatch {
      */
     public static List<VideoFormat.FormatInterface> onFormats(
             String videoId, List<VideoFormat.FormatInterface> formats) {
+        if (!CaptionsActive.captions()) return formats;
         try {
             long bestArea = 0;
             int bestWidth = 0, bestHeight = 0;
@@ -428,6 +435,7 @@ public final class CaptionViewportPatch {
      * @return Height to calculate the caption font size with.
      */
     public static int normalizeHeight(View view, int width, int height) {
+        if (!CaptionsActive.captions()) return height;
         try {
             if (latestView.get() != view) latestView = new WeakReference<>(view);
             PlayerType type = PlayerType.getCurrent();
@@ -446,6 +454,7 @@ public final class CaptionViewportPatch {
 
     /** A paused cue must be resized even when no new subtitle or format arrives. */
     public static synchronized void onPresentationChanged() {
+        if (!CaptionsActive.captions()) return;
         final boolean fullscreen = PlayerType.getCurrent() == PlayerType.WATCH_WHILE_FULLSCREEN;
         final boolean regular = CaptionVideoGeometry.isRegularCaptionViewport();
         final boolean compact = CaptionVideoGeometry.isCompactCaptionViewport();

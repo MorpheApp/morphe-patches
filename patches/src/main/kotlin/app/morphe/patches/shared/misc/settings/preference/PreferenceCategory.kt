@@ -13,6 +13,7 @@ import app.morphe.patcher.xml.XmlElement
  * @param layout Layout declaration.
  * @param tag The tag or full class name of the preference.
  * @param preferences The preferences in this category.
+ * @param dependency The key of a switch that must be on for this category to be enabled.
  */
 open class PreferenceCategory(
     key: String? = null,
@@ -22,11 +23,13 @@ open class PreferenceCategory(
     layout: String? = null,
     sorting: Sorting = Sorting.BY_TITLE,
     tag: String = "app.morphe.extension.shared.settings.preference.TitledPreferenceCategory",
-    val preferences: Set<BasePreference>
+    val preferences: Set<BasePreference>,
+    val dependency: String? = null,
 ) : BasePreference(sorting.appendSortType(key), titleKey, null, icon, iconBold, layout, tag) {
 
     override fun serialize(parent: XmlElement, index: Int, resourceCallback: (BaseResource) -> Unit) =
         super.serialize(parent, index, resourceCallback).apply {
+            dependency?.let { setAttribute("android:dependency", it) }
             preferences.forEach {
                 it.serialize(this, children.size, resourceCallback)
             }

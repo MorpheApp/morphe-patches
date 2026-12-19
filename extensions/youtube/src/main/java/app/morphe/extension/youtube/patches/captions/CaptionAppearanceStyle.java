@@ -214,6 +214,10 @@ public final class CaptionAppearanceStyle {
 
     boolean hasOutline() { return get(Field.SHADOW) == OUTLINE; }
 
+    static float shadowOffset(TextPaint paint) {
+        return Math.max(1f, paint.getTextSize() * .065f);
+    }
+
     static boolean isOutlinePass() { return Boolean.TRUE.equals(outlinePass.get()); }
 
     int foregroundColor(int nativeColor) {
@@ -228,30 +232,38 @@ public final class CaptionAppearanceStyle {
 
     /** Use the layout's own shaped and wrapped glyphs, as the native outline does. */
     public static void drawCaptionLayout(Layout layout, Canvas canvas) {
+        if (!CaptionsActive.captions()) {
+            layout.draw(canvas);
+            return;
+        }
         CharSequence text = layout.getText();
         if (text instanceof Spanned spans
                 && spans.nextSpanTransition(-1, text.length(), TextStyle.class) < text.length()) {
             TextStyle[] styles = spans.getSpans(0, text.length(), TextStyle.class);
             if (styles.length == 1 && styles[0].isOutline() && canDrawOutline(spans)) {
-                TextPaint paint = layout.getPaint();
-                Paint.Style style = paint.getStyle();
-                Paint.Join join = paint.getStrokeJoin();
-                float width = paint.getStrokeWidth();
-                outlinePass.set(true);
-                try {
-                    paint.setStyle(Paint.Style.STROKE);
-                    paint.setStrokeJoin(Paint.Join.ROUND);
-                    paint.setStrokeWidth(Math.max(1, paint.getTextSize() / 14));
-                    layout.draw(canvas);
-                } finally {
-                    paint.setStyle(style);
-                    paint.setStrokeJoin(join);
-                    paint.setStrokeWidth(width);
-                    outlinePass.remove();
-                }
+                drawOutline(layout, canvas);
             }
         }
         layout.draw(canvas);
+    }
+
+    static void drawOutline(Layout layout, Canvas canvas) {
+        TextPaint paint = layout.getPaint();
+        Paint.Style style = paint.getStyle();
+        Paint.Join join = paint.getStrokeJoin();
+        final float width = paint.getStrokeWidth();
+        outlinePass.set(true);
+        try {
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+            paint.setStrokeWidth(Math.max(1, paint.getTextSize() / 14));
+            layout.draw(canvas);
+        } finally {
+            paint.setStyle(style);
+            paint.setStrokeJoin(join);
+            paint.setStrokeWidth(width);
+            outlinePass.remove();
+        }
     }
 
     static boolean canDrawOutline(Spanned text) {
@@ -320,7 +332,7 @@ public final class CaptionAppearanceStyle {
                 if (paint.getAlpha() == 0 || hasNoEdge()) paint.clearShadowLayer();
                 else if (!hasOutline() && get(Field.SHADOW) != INHERIT) {
                     int edge = resolveColor(0xFF000000, get(Field.SHADOW_COLOR), INHERIT);
-                    float offset = Math.max(1f, paint.getTextSize() * 0.065f);
+                    final float offset = shadowOffset(paint);
                     paint.setShadowLayer(get(Field.SHADOW) == 0 ? 0.25f : offset,
                             offset, offset, (edge & 0xFFFFFF) | (paint.getAlpha() << 24));
                 }

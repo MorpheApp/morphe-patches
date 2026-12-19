@@ -318,7 +318,8 @@ public final class NativeCaptionDirection {
     }
 
     public static float desiredWidth(CharSequence text, TextPaint paint) {
-        float nativeWidth = Layout.getDesiredWidth(text, paint);
+        final float nativeWidth = Layout.getDesiredWidth(text, paint);
+        if (!CaptionsActive.captions()) return nativeWidth;
         try {
             if (!(text instanceof Spanned spans) || !hasSpan(spans, Limit.class)
                     || (!hasSpan(spans, CaptionAppearanceStyle.OutlineSafe.class)

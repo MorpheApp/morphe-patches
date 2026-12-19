@@ -8,11 +8,12 @@
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.validate
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction22t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -40,14 +41,19 @@ internal val captionWindowMeasurePatch = patch(
                         && heightModeRegister != branch.registerA) { "Unexpected caption measure operands" }
             }
 
-            it.method.replaceInstruction(
+            // Branch on the height mode, or use the original branch on the width mode if Morphe captions are off.
+            it.method.addInstructionsAtControlFlowLabel(
                 branchIndex,
-                BuilderInstruction22t(
-                    branch.opcode,
-                    heightModeRegister,
-                    branch.registerB,
-                    branch.target
-                )
+                """
+                    sget-boolean t0, $CAPTIONS_ACTIVE
+                    if-eqz t0, :captions_disabled
+                    ${branch.opcode.name} v$heightModeRegister, v${branch.registerB}, :branch_target
+                    goto :after_branch
+                    :captions_disabled
+                    nop
+                """,
+                ExternalLabel("branch_target", branch.target.location.index),
+                ExternalLabel("after_branch", branchIndex + 1),
             )
         }
     }
