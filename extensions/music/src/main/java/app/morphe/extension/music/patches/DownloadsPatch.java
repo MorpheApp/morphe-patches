@@ -81,11 +81,6 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
     private static final long SONG_DETAILS_TIMEOUT_MILLISECONDS = 5 * 1000;
 
     /**
-     * Separator of the parts of the byline of a queue entry, such as the artist and the duration.
-     */
-    private static final String BYLINE_SEPARATOR = " • ";
-
-    /**
      * Injection point.
      * <p>
      * Called off the main thread with the player response the app saves a song with.
@@ -131,12 +126,12 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
             PlaylistQueueRenderer.Video song = PlaylistQueueRenderer.Video.parseFrom(entry);
             VideoDetails.Builder builder = details.toBuilder();
 
-            String title = textOf(song.getTitle(), null);
+            String title = AlbumRequests.songTitle(song);
             if (!title.isEmpty()) {
                 builder.setTitle(title);
             }
 
-            String artist = textOf(song.getShortBylineText(), BYLINE_SEPARATOR);
+            String artist = AlbumRequests.songArtist(song);
             if (!artist.isEmpty()) {
                 builder.setOwnerChannelName(artist);
             }
@@ -165,25 +160,6 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
             Logger.printException(() -> "withSongDetails failure", ex);
             return response;
         }
-    }
-
-    /**
-     * @param stopAt Text of the run to stop at, or null for all runs.
-     * @return The text of the runs before the run with the stop text.
-     */
-    private static String textOf(PlaylistQueueRenderer.Text text, @Nullable String stopAt) {
-        if (text.getRunsCount() == 0) {
-            return text.getSimpleText();
-        }
-
-        StringBuilder builder = new StringBuilder();
-        for (PlaylistQueueRenderer.TextRun run : text.getRunsList()) {
-            if (run.getText().equals(stopAt)) {
-                break;
-            }
-            builder.append(run.getText());
-        }
-        return builder.toString();
     }
 
     /**
