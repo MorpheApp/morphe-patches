@@ -162,14 +162,9 @@ public final class CaptionLanguage {
         if (!candidateScript.isEmpty() && !targetScript.isEmpty() && !candidateScript.equals(targetScript)) return 0;
 
         if ("zh".equals(base) || "pt".equals(base)) {
-            String candidateKey = getLanguageKey(first);
-            String targetKey = getLanguageKey(second);
-            if (candidateKey.equals(targetKey)) return 3;
-            if ("pt".equals(base)) {
-                // Retain a bare pt fallback, but never substitute an explicit opposing region.
-                if (!first.equals(base) && !second.equals(base)) return 0;
-            } else if (!first.equals(base) && !second.equals(base)
-                    && !base.equals(candidateKey) && !base.equals(targetKey)) return 0;
+            if (getLanguageKey(first).equals(getLanguageKey(second))) return 3;
+            // Retain a bare fallback, but never substitute an explicit opposing variant.
+            if (!first.equals(base) && !second.equals(base)) return 0;
         }
         if (!candidateScript.isEmpty() && candidateScript.equals(targetScript)) return 3;
         return first.equals(base) || second.equals(base) ? 2 : 1;
@@ -225,7 +220,10 @@ public final class CaptionLanguage {
         return primary.equals(canonical) ? code : canonical + code.substring(primary.length());
     }
 
-    /** Whether two tags identify the same caption language, preserving regional differences outside Chinese scripts. */
+    /**
+     * Whether two tags identify the same caption language. Regions and scripts stay distinct
+     * (en-US and en-GB, sr-Latn and sr-Cyrl), except aliases of one Chinese script (zh, zh-CN and zh-Hans).
+     */
     static boolean sameLanguage(@Nullable String first, @Nullable String second) {
         String firstTag = normalizeLanguageCode(first);
         String secondTag = normalizeLanguageCode(second);
@@ -253,8 +251,8 @@ public final class CaptionLanguage {
                 if (code.contains("-hant")) return "zh-hant";
                 if (code.contains("-hans")) return "zh-hans";
                 if (code.endsWith("-tw") || code.endsWith("-hk") || code.endsWith("-mo")) return "zh-hant";
-                if (code.endsWith("-cn") || code.endsWith("-sg")) return "zh-hans";
-                return "zh-hans";
+                if (dash < 0 || code.endsWith("-cn") || code.endsWith("-sg")) return "zh-hans";
+                return code;
             // YouTube translates to Brazilian (pt) and European (pt-PT) Portuguese.
             case "pt":
                 return code.endsWith("-pt") ? "pt-pt" : "pt";

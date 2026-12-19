@@ -1178,10 +1178,6 @@ public final class CaptionTracks {
         }
         String primary = CaptionLanguage.getLanguageKey(delivery.primary);
         String secondary = delivery.companion();
-        if (secondary != null) {
-            secondary = CaptionLanguage.getLanguageKey(secondary);
-            if (primary.equals(secondary)) secondary = null;
-        }
         final boolean firstUploaded = delivery.nativeFirst();
         final boolean secondUploaded = delivery.nativeSecond();
         if (document.session == null || !document.session.isActive()
@@ -1323,8 +1319,7 @@ public final class CaptionTracks {
             String metadata = track.patch_getLanguageCode();
             String tag = CaptionLanguage.normalizeLanguageCode(metadata);
             final boolean exact = tag.equals(target);
-            if (!exact && (alternative != null || !(tag.equals(fallback) || CaptionLanguage.sameLanguage(tag, target))))
-                continue;
+            if (!exact && (alternative != null || !tag.equals(fallback) && !CaptionLanguage.sameLanguage(tag, target))) continue;
             var fields = AutoTranslateCaptionsPatch.captionParameters(track.patch_getUrl());
             if (fields == null || !video.equals(fields.get("v")) || fields.containsKey("tlang") || fields.containsKey("kind")) continue;
             String id = sourceIdentity(track, fields);

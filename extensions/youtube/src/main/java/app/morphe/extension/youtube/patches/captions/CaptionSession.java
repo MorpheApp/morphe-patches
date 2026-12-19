@@ -215,9 +215,9 @@ final class CaptionSession {
                    Executor worker, Consumer<CaptionSession> changed, Consumer<CaptionSession> failed, LongSupplier clock,
                    boolean translatePrimary, boolean translateSecondary) {
         this.source = List.copyOf(source);
-        this.sourceLanguage = CaptionLanguage.getLanguageKey(Objects.requireNonNull(sourceLanguage));
-        this.primaryLanguage = CaptionLanguage.getLanguageKey(Objects.requireNonNull(primaryLanguage));
-        this.secondaryLanguage = distinctSecondary(this.primaryLanguage, secondaryLanguage);
+        this.sourceLanguage = Objects.requireNonNull(sourceLanguage);
+        this.primaryLanguage = Objects.requireNonNull(primaryLanguage);
+        this.secondaryLanguage = distinctSecondary(primaryLanguage, secondaryLanguage);
         this.translator = translator;
         this.worker = worker;
         this.changed = changed;
@@ -251,16 +251,12 @@ final class CaptionSession {
 
     @Nullable
     private static String distinctSecondary(String primary, @Nullable String secondary) {
-        if (secondary == null) return null;
-        String primaryKey = CaptionLanguage.getLanguageKey(primary);
-        String secondaryKey = CaptionLanguage.getLanguageKey(secondary);
-        return primaryKey.equals(secondaryKey) ? null : secondaryKey;
+        return CaptionLanguage.sameLanguage(primary, secondary) ? null : secondary;
     }
 
     /** The source document binds the input. These fields determine the outputs of its active session. */
     boolean matchesOutputs(String primary, @Nullable String secondary, boolean providerPrimary, boolean providerSecondary) {
-        return primaryLanguage.equals(CaptionLanguage.getLanguageKey(primary))
-                && translatePrimary == providerPrimary && translateSecondary == providerSecondary
+        return primaryLanguage.equals(primary) && translatePrimary == providerPrimary && translateSecondary == providerSecondary
                 && Objects.equals(secondaryLanguage, distinctSecondary(primary, secondary));
     }
 

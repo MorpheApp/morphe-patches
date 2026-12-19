@@ -502,6 +502,21 @@ public class UploadedCaptionAttemptTest {
         assertNull(CaptionTracks.currentTranslation(state, request));
     }
 
+    @Test public void regionalUploadedCompanionKeepsItsOwnSecondaryLane() {
+        var input = request(english);
+        CaptionTracks.bindNativeRequest(handler, input);
+        // en-US and en-GB share a provider key, but an uploaded en-GB file is a distinct companion.
+        var british = track("en-GB", "four");
+        var companion = new CaptionTracks.UploadedCandidate(british, CaptionTracks.UploadSource.from(british));
+        var plan = CaptionTracks.installDelivery("en-us", null, false, null, companion);
+        assertEquals("en-gb", plan.companion());
+        var state = accept(input, english);
+        var active = CaptionTracks.currentTranslation(state, state.nativeRequest);
+        assertNotNull(active);
+        assertEquals("en", active.primaryLanguage);
+        assertEquals("en-gb", active.secondaryLanguage);
+    }
+
     @Test public void changingTargetDoesNotAuthorizeThePendingReplacement() {
         var input = request(english);
         CaptionTracks.bindNativeRequest(handler, input);

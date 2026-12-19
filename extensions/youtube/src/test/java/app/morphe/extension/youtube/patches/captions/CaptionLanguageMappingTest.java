@@ -29,6 +29,13 @@ public final class CaptionLanguageMappingTest {
         assertFalse(CaptionLanguage.sameLanguage("zh", "zh-Hant"));
         assertFalse(CaptionLanguage.sameLanguage("zh-Hans", "zh-Hant"));
         assertFalse(CaptionLanguage.sameLanguage("en-US", "en-GB"));
+        assertFalse(CaptionLanguage.sameLanguage("en-US", "en"));
+        assertFalse(CaptionLanguage.sameLanguage("sr-Latn", "sr-Cyrl"));
+        assertFalse(CaptionLanguage.sameLanguage("zha", "zh"));
+        assertTrue(CaptionLanguage.sameLanguage("iw", "he"));
+        // Unknown Chinese variants keep their own identity.
+        assertEquals("zh-yue", CaptionLanguage.getLanguageKey("zh-yue"));
+        assertFalse(CaptionLanguage.sameLanguage("zh-yue", "zh-Hans"));
         assertEquals("zh-Hans", CaptionLanguage.translationLanguage("zh"));
     }
 
