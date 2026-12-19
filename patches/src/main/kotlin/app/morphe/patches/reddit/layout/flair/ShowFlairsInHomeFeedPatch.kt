@@ -21,7 +21,9 @@ import app.morphe.patches.reddit.misc.version.is_2026_51_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import app.morphe.util.removeFlags
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -150,16 +152,19 @@ val showFlairsInHomeFeedPatch = patch(
         }
 
         val previewAddHomeFlairSmali = if (is_2026_51_0_or_greater) {
-            val cardClassDef = PostPreviewCardLayoutToStringFingerprint.classDef
+            val cardClassDef = PostPreviewCardLayoutToStringFingerprint.originalClassDef
             val cardType = cardClassDef.type
             val layoutInterfaceType = cardClassDef.interfaces.first()
             val (cardHeaderField, cardFlairsField, cardBodyField) =
                 PostPreviewCardLayoutToStringFingerprint.instructionMatches.let { matches ->
                     listOf(matches[1], matches[3], matches[5]).map { it.fieldReference }
                 }
-            val classicType = PostPreviewClassicLayoutToStringFingerprint.classDef.type
+            val classicType = PostPreviewClassicLayoutToStringFingerprint.originalClassDef.type
             val classicLayoutElementField =
                 PostPreviewClassicLayoutToStringFingerprint.instructionMatches[1].fieldReference
+            // The flairs element of a classic post is set in place, from the post preview class.
+            ClassicPostElementConstructorFingerprint.instructionMatches.first().getFieldAccessed()
+                .removeFlags(AccessFlags.FINAL)
 
             val previewCopyFingerprint = PostPreviewFeedElementCopyLayoutFingerprint
             val previewCopyMethod = previewCopyFingerprint.method

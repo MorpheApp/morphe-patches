@@ -9,6 +9,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.reddit.misc.version.is_2026_51_0_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -47,18 +48,22 @@ internal object InvokePostTitleFingerprint : Fingerprint(
 
 /**
  * Post title composable, used by the post detail screen title section and by link previews.
- * Parameter order differs between versions.
+ * Parameters: title, action handler, modifier, max lines, clickable, composer, changed flags,
+ * default flags. 2026.51.0+ sorts them by type.
  */
 internal object PostTitleFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
+    parameters = {
+        if (is_2026_51_0_or_greater) {
+            listOf("I", "I", "I", "L", "L", "Ljava/lang/String;", "Lkotlin/jvm/functions/Function1;", "Z")
+        } else {
+            listOf("Ljava/lang/String;", "Lkotlin/jvm/functions/Function1;", "L", "I", "Z", "L", "I", "I")
+        }
+    },
     filters = listOf(
         string("post_title")
-    ),
-    custom = { method, _ ->
-        method.parameterTypes.map { it.toString() }
-            .containsAll(listOf("Ljava/lang/String;", "Lkotlin/jvm/functions/Function1;"))
-    }
+    )
 )
 
 internal object PostTitleSectionToStringFingerprint : Fingerprint(
