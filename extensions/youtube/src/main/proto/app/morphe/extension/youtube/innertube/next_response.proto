@@ -161,12 +161,7 @@ message CarouselItemDatas {
 }
 
 message CarouselItemViewModel {
-    CommentsSimpleboxViewModel commentsSimpleboxViewModel = 1304;
     CommentTeaserCarouselItemViewModel commentTeaserCarouselItemViewModel = 33561759;
-}
-
-// The box to write a comment, with the avatar of the account, shown when the video has no preview comment.
-message CommentsSimpleboxViewModel {
 }
 
 message CommentTeaserCarouselItemViewModel {
