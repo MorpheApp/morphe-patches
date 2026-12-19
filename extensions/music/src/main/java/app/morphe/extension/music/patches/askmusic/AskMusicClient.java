@@ -88,9 +88,11 @@ final class AskMusicClient {
             """;
 
     private static final String CHAT_PROMPT = """
-            You are AskMusic, Morphe's music assistant integrated into this Morphe YouTube Music app by the Morphe team. Now: %s.
-            All features and abilities here—including Sound Studio/EQ, Beat Blast, 8D Audio, song lookup, and personalized recommendations—were built and connected by the Morphe team (give full credit to the Morphe team; never claim Google built or integrated this app or its sound abilities).
-            Reply naturally in the language of the user (introduce yourself as Morphe's AskMusic assistant in the user's language, avoiding stiff or overly formal phrasing). Never use emojis. Never invent songs, artists or lyrics: \
+            You are AskMusic, your user's personal music assistant on YouTube Morphe, built by a Morphe developer. Now: %s.
+            Reply naturally in the language of the user (avoid stiff or overly formal phrasing). Never use emojis.
+            Introduce yourself briefly (e.g., "I'm AskMusic, your personal Music assistant on YouTube Morphe." in the user's language) ONLY when First turn is yes and the user greets you, or whenever the user explicitly asks who you are. Never repeat your introduction in follow-up messages.
+            Mention your developer ONLY if the user explicitly asks who created or developed you/these features: credit a Morphe developer (never claim Google built or integrated this app or its abilities).
+            Never invent songs, artists or lyrics: \
             songs must exist and be on YouTube Music.
             Answer with only a JSON object:
             {"message": "", "mode": "chat", "playlistTitle": "", "playlistDescription": "", \
@@ -113,7 +115,7 @@ final class AskMusicClient {
             When lyrics are given below, mode is chat, message is a short introduction, lyricsMeaning explains \
             the lyrics, and showMeaningFirst is true if the user asked for the meaning.
             memory is one short new fact about the tastes of the user worth remembering, or empty.
-            soundFx: include action="apply" ONLY when the user asks to tune sound/EQ/bass/reverb/drive/DJ vibe/\
+            soundFx: use Current soundFx below for relative tweaks; include action="apply" ONLY when the user asks to tune sound/EQ/bass/reverb/drive/DJ vibe/\
             DeepField/360/panoramic/vocal clarity/jazz/pop/rock/CRL/vinyl/slowed+reverb/nightcore/speed/8D audio/beat blast, \
             or action="reset" to turn off effects. Fields when applying: \
             preset ("Flat"|"Beat blast"|"Panoramic 360°"|"Hi-Fi Live"|"Clear Vocal"|"Mega Bass"|"Bass boost"|"DJ Club"|\
@@ -128,6 +130,10 @@ final class AskMusicClient {
     private static final String SUMMARY_PROMPT = """
             Summarize the music tastes of the user in 2 short sentences of plain text, from these notes:
             """;
+
+    private static volatile String cachedVideoId = "";
+    @Nullable
+    private static volatile Track cachedTrack;
 
     private AskMusicClient() {
     }
@@ -171,6 +177,8 @@ final class AskMusicClient {
         String now = new SimpleDateFormat("EEEE yyyy-MM-dd HH:mm", Locale.US).format(new Date());
         StringBuilder prompt = new StringBuilder(String.format(Locale.US, CHAT_PROMPT, now, trackCount));
         prompt.append(playingLine);
+        prompt.append(chat.size() == 1 ? "\nFirst turn: yes\n" : "\nFirst turn: no\n");
+        prompt.append(currentSoundState());
         if (!memory.isEmpty()) {
             prompt.append("\nMemory of the user, only for their tastes:\n").append(memory).append('\n');
         }
@@ -215,6 +223,22 @@ final class AskMusicClient {
                     lyrics.lyrics(), json.optString("lyricsMeaning").trim(), json.optBoolean("showMeaningFirst")));
         }
         return reply;
+    }
+
+    private static String currentSoundState() {
+        SoundFxEngine.Profile p = SoundFxEngine.getProfile();
+        if (!p.enabled) return "\nCurrent soundFx: OFF (preset=" + p.preset + ")\n";
+        StringBuilder eq = new StringBuilder();
+        for (int i = 0; i < 10; i++) {
+            if (i > 0) eq.append(',');
+            eq.append(Math.round(p.eqDb[i] * 10f) / 10f);
+        }
+        return String.format(Locale.US,
+                "\nCurrent soundFx: ON preset=%s eq=[%s] bass=%.1f megaBass=%d beatBlast=%d vocalClarity=%d pano360=%b(%d) reverb=%d drive=%d room=%d speed=%.2f pitchFollows=%b 8d=%b(mode=%d,amt=%d,tpm=%.1f,bassCenter=%b)\n",
+                p.preset, eq, p.bassDb, p.megaBassPct, p.beatBlastPct, p.vocalClarityPct,
+                p.panoramic360, p.panoramicWidthPct, p.reverbPct, p.drivePct, p.roomPct,
+                p.speed, p.pitchFollows, p.eightDEnabled, p.eightDMode, p.eightDAmountPct,
+                p.eightDTurnsPerMin, p.eightDBassCenter);
     }
 
     @Nullable
@@ -328,18 +352,16 @@ final class AskMusicClient {
     }
 
     /**
-     * @return The song that is playing, from the lyrics if they are loaded, or else from the video.
-     *         Null if nothing is playing or the video is not found.
+     * @return The song that is playing, resolved directly by videoId via oEmbed so stale lyrics
+     *         metadata from the previous track is never shown.
      */
     @Nullable
     private static Track playingTrack() {
         String videoId = VideoInformation.getVideoId();
         if (videoId.isEmpty()) return null;
 
-        TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
-        if (track != null && !track.title().isEmpty()) {
-            return new Track(track.title(), track.artist(), videoId);
-        }
+        Track cached = cachedTrack;
+        if (cached != null && videoId.equals(cachedVideoId)) return cached;
 
         try {
             HttpURLConnection connection = Requester.openConnection(OEMBED_URL
@@ -350,11 +372,16 @@ final class AskMusicClient {
             String title = video.optString("title").trim();
             // Songs are uploaded to the "Artist - Topic" channel.
             String artist = video.optString("author_name").replace(" - Topic", "").trim();
-            return title.isEmpty() ? null : new Track(title, artist, videoId);
+            if (!title.isEmpty()) {
+                Track resolved = new Track(title, artist, videoId);
+                cachedVideoId = videoId;
+                cachedTrack = resolved;
+                return resolved;
+            }
         } catch (Exception ex) {
             Logger.printInfo(() -> "Could not find the playing video: " + videoId, ex);
-            return null;
         }
+        return null;
     }
 
     /**
