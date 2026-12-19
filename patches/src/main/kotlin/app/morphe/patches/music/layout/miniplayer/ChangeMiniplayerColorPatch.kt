@@ -162,7 +162,7 @@ internal val miniplayerColorHookPatch = patch {
 
 val changeMiniplayerColorPatch = patch(
     name = "Change miniplayer color",
-    description = "Adds an option to change the miniplayer background color to match the fullscreen player."
+    description = "Adds options to change the miniplayer background color to match the fullscreen player or to a custom color."
 ) {
     dependsOn(miniplayerColorHookPatch)
 

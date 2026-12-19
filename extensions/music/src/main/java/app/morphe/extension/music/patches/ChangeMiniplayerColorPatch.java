@@ -3,6 +3,7 @@ package app.morphe.extension.music.patches;
 import android.graphics.Color;
 import android.view.View;
 
+import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -10,6 +11,7 @@ import java.lang.ref.WeakReference;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.StringSetting;
 
 @SuppressWarnings("unused")
 public class ChangeMiniplayerColorPatch {
@@ -46,6 +48,14 @@ public class ChangeMiniplayerColorPatch {
     private static volatile Integer dismissedSongColor;
 
     /**
+     * The custom miniplayer color, or null if the miniplayer is not given a custom color.
+     */
+    @Nullable
+    private static final Integer CUSTOM_COLOR = changeColor() && Settings.CUSTOM_MINIPLAYER_COLOR.get()
+            ? loadCustomColor()
+            : null;
+
+    /**
      * Injection point.
      *
      * @return If the color of the album art is taken, to color the miniplayer or to tint the glass with it.
@@ -63,18 +73,23 @@ public class ChangeMiniplayerColorPatch {
         return Settings.CHANGE_MINIPLAYER_COLOR.get() && !Settings.MINIPLAYER_GLASS.get();
     }
 
+    @ColorInt
+    private static int loadCustomColor() {
+        final StringSetting setting = Settings.CUSTOM_MINIPLAYER_COLOR_VALUE;
+        try {
+            return Color.parseColor(setting.get());
+        } catch (IllegalArgumentException ex) {
+            Logger.printException(() -> "Invalid custom miniplayer color: " + setting.get(), ex);
+            return Color.parseColor(setting.resetToDefault());
+        }
+    }
+
     /**
-     * @return The custom miniplayer color, if it is enabled, otherwise {@code color}.
+     * @return The custom miniplayer color if one is set, otherwise {@code color}.
      */
     private static int getMiniplayerColor(int color) {
-        if (changeColor() && Settings.CUSTOM_MINIPLAYER_COLOR.get()) {
-            try {
-                return Color.parseColor(Settings.CUSTOM_MINIPLAYER_COLOR_VALUE.get());
-            } catch (Exception ex) {
-                Logger.printException(() -> "Invalid custom miniplayer color", ex);
-            }
-        }
-        return color;
+        final Integer customColor = CUSTOM_COLOR;
+        return customColor != null ? customColor : color;
     }
 
     /**
@@ -105,8 +120,7 @@ public class ChangeMiniplayerColorPatch {
         }
 
         final Integer defaultColor = defaultMiniplayerColor;
-        final int fallbackColor = defaultColor != null ? defaultColor : color;
-        return changeColor() ? getMiniplayerColor(fallbackColor) : fallbackColor;
+        return getMiniplayerColor(defaultColor != null ? defaultColor : color);
     }
 
     /**
