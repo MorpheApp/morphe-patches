@@ -33,9 +33,11 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
@@ -1112,6 +1114,12 @@ public final class ShortsFilter extends Filter {
         }
     }
 
+    private static final int REEL_STATIC_HEADER_GROUP_ID =
+            ResourceUtils.getIdIdentifier("reel_static_header_group");
+
+    /** Shorts headers kept hidden by a pre-draw check. Used only on the main thread. */
+    private static final Map<View, Boolean> hiddenShortsHeaders = new WeakHashMap<>();
+
     /**
      * Injection point.
      * <p>
@@ -1124,9 +1132,60 @@ public final class ShortsFilter extends Filter {
     public static View hideShortsHeader(@Nullable View header) {
         if (header != null && Settings.HIDE_SHORTS_HEADER.get()) {
             header.setVisibility(View.GONE);
+            keepShortsHeaderHidden(header);
             return null;
         }
         return header;
+    }
+
+    /**
+     * Injection point.
+     * Fallback for layouts that look up the header in another way.
+     */
+    public static void hideShortsHeaderInLayout(@Nullable View layout) {
+        try {
+            if (layout == null || !Settings.HIDE_SHORTS_HEADER.get() || REEL_STATIC_HEADER_GROUP_ID == 0) {
+                return;
+            }
+            hideShortsHeader(layout.findViewById(REEL_STATIC_HEADER_GROUP_ID));
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideShortsHeaderInLayout failure", ex);
+        }
+    }
+
+    /**
+     * Hides the header again if the app shows it after a lookup that was not hooked.
+     */
+    private static void keepShortsHeaderHidden(View header) {
+        if (hiddenShortsHeaders.put(header, Boolean.TRUE) != null) {
+            return;
+        }
+        ViewTreeObserver.OnPreDrawListener listener = () -> {
+            try {
+                if (!Settings.HIDE_SHORTS_HEADER.get() || header.getVisibility() == View.GONE) {
+                    return true;
+                }
+                header.setVisibility(View.GONE);
+                return false;
+            } catch (Exception ex) {
+                Logger.printException(() -> "Shorts header visibility check failure", ex);
+                return true;
+            }
+        };
+        header.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(@NonNull View view) {
+                view.getViewTreeObserver().addOnPreDrawListener(listener);
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(@NonNull View view) {
+                view.getViewTreeObserver().removeOnPreDrawListener(listener);
+            }
+        });
+        if (header.isAttachedToWindow()) {
+            header.getViewTreeObserver().addOnPreDrawListener(listener);
+        }
     }
 
     /**
