@@ -126,6 +126,7 @@ public final class HideNavigationButtonsPatch {
 
     private static final Map<String, NavigationButtonLegacy> labelToButtonLegacy = new HashMap<>();
     private static final Map<String, Integer> offeredTabs = new LinkedHashMap<>();
+    private static volatile int unmappedTabCount;
     /**
      * Tabs the app builds but doesn't show, which are offered as removed tabs.
      */
@@ -409,6 +410,23 @@ public final class HideNavigationButtonsPatch {
         computeTabLists(getOfferedTabs().keySet(), outVisible, outRemoved);
     }
 
+    /**
+     * Buttons the bar will show after a restart, including pending edits in the preview.
+     */
+    static List<String> getConfiguredTabs(@Nullable List<String> pending, boolean searchButton) {
+        List<String> names = new ArrayList<>();
+        if (pending == null) {
+            computeTabLists(names, new ArrayList<>());
+        } else {
+            names.addAll(pending);
+        }
+        if (!searchButton) {
+            names.remove(TAB_SEARCH);
+        }
+        final int limit = getMaxVisibleTabs(searchButton, names.contains(TAB_SEARCH)) - unmappedTabCount;
+        return capVisibleTabs(names, limit);
+    }
+
     private static void computeTabLists(Collection<String> appOrder,
                                         List<String> outVisible,
                                         List<String> outRemoved) {
@@ -636,6 +654,7 @@ public final class HideNavigationButtonsPatch {
                 synchronized (offeredTabs) {
                     offeredTabs.clear();
                     offeredTabs.putAll(seenOffered);
+                    unmappedTabCount = unmappedItems.size();
                 }
             }
 
@@ -644,6 +663,7 @@ public final class HideNavigationButtonsPatch {
                 hasExtraTabs = !extraTabs.isEmpty();
             }
             if (!hasExtraTabs && Settings.NAVIGATION_BAR_TABS.get().isEmpty()) {
+                ChangeStartPagePatch.onNavigationTabsReady(screen, itemsByName, seenOffered.keySet());
                 return tabs;
             }
 
@@ -662,6 +682,7 @@ public final class HideNavigationButtonsPatch {
             }
             result.addAll(unmappedItems);
             NavigationShortcutHighlight.setShortcutsInBar(NavigationShortcuts.hasSelectableShortcut(visibleNames));
+            ChangeStartPagePatch.onNavigationTabsReady(screen, itemsByName, visibleNames);
             return result;
         } catch (Exception ex) {
             Logger.printException(() -> "editNavigationTabs failure", ex);

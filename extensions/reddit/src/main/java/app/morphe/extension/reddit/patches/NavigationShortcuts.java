@@ -408,6 +408,35 @@ public final class NavigationShortcuts {
         return true;
     }
 
+    static void openStartFeed(Activity activity, String path, @Nullable Object model) {
+        if (!(activity instanceof ChangeStartPagePatch.FeedHost host)) {
+            return;
+        }
+        Intent feed = ChangeStartPagePatch.createFeedIntent(activity, path);
+        if (feed == null) {
+            return;
+        }
+        if (model == null) {
+            host.patch_openStartFeed(feed);
+            return;
+        }
+
+        // As with Saved, the screen can attach before the handler returns.
+        Shortcut shortcut = modelToShortcut.get(model);
+        if (shortcut == null) {
+            return;
+        }
+        NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.opensTab, shortcut.screenClasses);
+        boolean opened = false;
+        try {
+            opened = host.patch_openStartFeed(feed);
+        } finally {
+            if (!opened) {
+                NavigationShortcutHighlight.expectPage(shortcut.labelId, false, new String[0]);
+            }
+        }
+    }
+
     /**
      * Injection point. Called by the deep link activity before it starts the screen of a link.
      * <p>

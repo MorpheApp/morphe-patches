@@ -1204,6 +1204,11 @@ public final class GlassNavigationBarPatch {
         return SEARCH_BUTTON_ENABLED;
     }
 
+    static boolean isSearchButtonConfigured() {
+        return isPatchIncluded() && Settings.GLASS_NAVIGATION_BAR.get()
+                && isSearchButtonSupported() && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
+    }
+
     /**
      * @return If the round search button is shown, which it is not while Search is a navigation bar tab.
      */
