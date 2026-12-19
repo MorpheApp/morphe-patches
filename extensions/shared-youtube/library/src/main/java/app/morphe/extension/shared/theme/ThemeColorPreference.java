@@ -41,6 +41,7 @@ import android.widget.TextView;
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -114,6 +115,9 @@ public class ThemeColorPreference extends Preference {
             new Preset(ThemeColorDark.DARK_BLUE, 0xFF001029, 0xFFE0E8FF, 0xFF7AA2F7),
             new Preset(ThemeColorDark.DARK_PINK, 0xFF290025, 0xFFFFE0F7, 0xFFFF6EC7),
             new Preset(ThemeColorDark.DARK_GREEN, 0xFF002905, 0xFFE0FFE4, 0xFF4CD964),
+            new Preset(ThemeColorDark.DARK_YELLOW, 0xFF282900, 0xFFFFFFE0, 0xFFFFD60A),
+            new Preset(ThemeColorDark.DARK_ORANGE, 0xFF291800, 0xFFFFF0E0, 0xFFFF9F0A),
+            new Preset(ThemeColorDark.DARK_RED, 0xFF290000, 0xFFFFE0E0, 0xFFFF453A),
             new Preset(null, 0xFF2E3440, 0xFFECEFF4, 0xFF88C0D0), // Nord.
             new Preset(null, 0xFF002B36, 0xFFEEE8D5, 0xFFCB4B16), // Solarized.
     };
@@ -125,6 +129,9 @@ public class ThemeColorPreference extends Preference {
             new Preset(ThemeColorLight.LIGHT_BLUE, 0xFFD1E0FF, 0xFF0A1A3A, 0xFF2F5FD0),
             new Preset(ThemeColorLight.LIGHT_PINK, 0xFFFCCFF3, 0xFF3A0030, 0xFFC2185B),
             new Preset(ThemeColorLight.LIGHT_GREEN, 0xFFCCFFCC, 0xFF0A2A0F, 0xFF2E7D32),
+            new Preset(ThemeColorLight.LIGHT_YELLOW, 0xFFFDFFCC, 0xFF2A2A00, 0xFF8A6D00),
+            new Preset(ThemeColorLight.LIGHT_ORANGE, 0xFFFFE6CC, 0xFF3A1F00, 0xFFC25E00),
+            new Preset(ThemeColorLight.LIGHT_RED, 0xFFFFD6D6, 0xFF3A0000, 0xFFC62828),
             new Preset(null, 0xFFECEFF4, 0xFF2E3440, 0xFF5E81AC), // Nord.
             new Preset(null, 0xFFFDF6E3, 0xFF073642, 0xFFCB4B16), // Solarized.
     };
@@ -452,11 +459,7 @@ public class ThemeColorPreference extends Preference {
 
             final boolean dark = editedTheme == DARK;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                presets.add(new Preset(
-                        dark ? ThemeColorDark.MATERIAL_YOU_NEUTRAL : ThemeColorLight.MATERIAL_YOU_NEUTRAL,
-                        context.getColor(dark ? android.R.color.system_neutral1_900 : android.R.color.system_neutral1_100),
-                        context.getColor(dark ? android.R.color.system_neutral1_50 : android.R.color.system_neutral1_900),
-                        context.getColor(dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600)));
+                presets.addAll(dark ? materialYouDarkPresets() : materialYouLightPresets());
             }
             presets.addAll(List.of(dark ? DARK_PRESETS : LIGHT_PRESETS));
 
@@ -472,6 +475,56 @@ public class ThemeColorPreference extends Preference {
                 }
             }
             return available;
+        }
+
+        /**
+         * The Material You backgrounds of the app, with the text and the accent of the same palette.
+         */
+        @RequiresApi(api = Build.VERSION_CODES.S)
+        private List<Preset> materialYouDarkPresets() {
+            final int text = context.getColor(android.R.color.system_neutral1_50);
+            return List.of(
+                    materialYouPreset(ThemeColorDark.MATERIAL_YOU_PURE_BLACK, Color.BLACK, text,
+                            android.R.color.system_accent1_200),
+                    materialYouPreset(ThemeColorDark.MATERIAL_YOU_NEUTRAL,
+                            context.getColor(android.R.color.system_neutral1_900), text,
+                            android.R.color.system_accent1_200),
+                    materialYouPreset(ThemeColorDark.MATERIAL_YOU_PRIMARY,
+                            context.getColor(android.R.color.system_accent1_800), text,
+                            android.R.color.system_accent1_200),
+                    materialYouPreset(ThemeColorDark.MATERIAL_YOU_SECONDARY,
+                            context.getColor(android.R.color.system_accent2_800), text,
+                            android.R.color.system_accent2_200),
+                    materialYouPreset(ThemeColorDark.MATERIAL_YOU_TERTIARY,
+                            context.getColor(android.R.color.system_accent3_800), text,
+                            android.R.color.system_accent3_200)
+            );
+        }
+
+        @RequiresApi(api = Build.VERSION_CODES.S)
+        private List<Preset> materialYouLightPresets() {
+            final int text = context.getColor(android.R.color.system_neutral1_900);
+            return List.of(
+                    materialYouPreset(ThemeColorLight.MATERIAL_YOU_WHITE, Color.WHITE, text,
+                            android.R.color.system_accent1_600),
+                    materialYouPreset(ThemeColorLight.MATERIAL_YOU_NEUTRAL,
+                            context.getColor(android.R.color.system_neutral1_100), text,
+                            android.R.color.system_accent1_600),
+                    materialYouPreset(ThemeColorLight.MATERIAL_YOU_PRIMARY,
+                            context.getColor(android.R.color.system_accent1_200), text,
+                            android.R.color.system_accent1_600),
+                    materialYouPreset(ThemeColorLight.MATERIAL_YOU_SECONDARY,
+                            context.getColor(android.R.color.system_accent2_200), text,
+                            android.R.color.system_accent2_600),
+                    materialYouPreset(ThemeColorLight.MATERIAL_YOU_TERTIARY,
+                            context.getColor(android.R.color.system_accent3_200), text,
+                            android.R.color.system_accent3_600)
+            );
+        }
+
+        private Preset materialYouPreset(ThemeColor listed, @ColorInt int background, @ColorInt int text,
+                                         int accentId) {
+            return new Preset(listed, background, text, context.getColor(accentId));
         }
 
         /**
