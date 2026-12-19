@@ -59,6 +59,7 @@ import app.morphe.patches.youtube.misc.navigation.PivotBarDispatchTouchEventFing
 import app.morphe.patches.youtube.misc.navigation.SetEnumMapFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseResponseTabsHook
+import app.morphe.patches.youtube.misc.navigation.addSearchViewHook
 import app.morphe.patches.youtube.misc.navigation.hookNavigationButtonCreated
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
@@ -830,6 +831,18 @@ val navigationBarPatch = patch(
                 }
             }
         }
+
+        //
+        // Clear search when opened
+        //
+
+        // Applies to the search page opened from any button, not only the navigation bar,
+        // so it is not in the navigation bar screen.
+        PreferenceScreen.NAVIGATION.addPreferences(
+            SwitchPreference("morphe_clear_search_on_open", summary = true)
+        )
+
+        addSearchViewHook("$EXTENSION_CLASS->clearSearchOnOpen(Ljava/lang/Object;Landroid/view/View;)V")
 
         //
         // Navigation search and settings button
