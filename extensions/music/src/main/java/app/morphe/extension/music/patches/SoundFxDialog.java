@@ -23,7 +23,14 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.drawable.ClipDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
@@ -45,7 +52,6 @@ import java.util.function.IntConsumer;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -57,6 +63,7 @@ import app.morphe.extension.shared.ui.SheetBottomDialog;
  */
 public final class SoundFxDialog {
 
+    private static final int ACCENT_ORANGE = Color.parseColor("#FF7A1A");
     /** Steps of the speed sliders, which change the speed by 0.01. */
     private static final float SPEED_STEP = 0.01f;
     /** Steps of the bass slider, which change the bass by 0.5 dB. */
@@ -146,6 +153,7 @@ public final class SoundFxDialog {
         SheetBottomDialog.addScrollableContent(sheet, body);
 
         effectsSwitch = CustomDialog.createSwitch(context, str("morphe_music_sound_studio_effects"), profile.enabled);
+        stylePillSwitch(effectsSwitch);
         effectsSwitch.setOnCheckedChangeListener((view, checked) -> {
             if (syncing) return;
             profile.enabled = checked;
@@ -429,11 +437,75 @@ public final class SoundFxDialog {
         return card;
     }
 
+    private static void stylePillSwitch(Switch sw) {
+        sw.setTrackTintList(null);
+        sw.setThumbTintList(null);
+        sw.setShowText(false);
+        sw.setSwitchMinWidth(Dim.dp(50));
+
+        GradientDrawable onTrack = new GradientDrawable();
+        onTrack.setColor(ACCENT_ORANGE);
+        onTrack.setCornerRadius(Dim.dp(14));
+        onTrack.setSize(Dim.dp(50), Dim.dp(28));
+
+        GradientDrawable offTrack = new GradientDrawable();
+        offTrack.setColor(ThemeUtils.getDialogFaintColor());
+        offTrack.setCornerRadius(Dim.dp(14));
+        offTrack.setSize(Dim.dp(50), Dim.dp(28));
+
+        StateListDrawable track = new StateListDrawable();
+        track.addState(new int[]{android.R.attr.state_checked}, onTrack);
+        track.addState(new int[]{}, offTrack);
+        sw.setTrackDrawable(track);
+
+        GradientDrawable pillThumb = new GradientDrawable();
+        pillThumb.setColor(Color.WHITE);
+        pillThumb.setSize(Dim.dp(26), Dim.dp(22));
+        pillThumb.setCornerRadius(Dim.dp(11));
+        pillThumb.setStroke(Dim.dp(1), Color.parseColor("#22000000"));
+        sw.setThumbDrawable(new InsetDrawable(pillThumb, Dim.dp(3), Dim.dp(3), Dim.dp(3), Dim.dp(3)));
+    }
+
+    private static void stylePillSlider(SeekBar slider) {
+        slider.setProgressTintList(null);
+        slider.setProgressBackgroundTintList(null);
+        slider.setThumbTintList(null);
+        slider.setSplitTrack(false);
+        slider.setPadding(Dim.dp(14), Dim.dp(6), Dim.dp(14), Dim.dp(6));
+
+        GradientDrawable thumb = new GradientDrawable();
+        thumb.setColor(Color.WHITE);
+        thumb.setSize(Dim.dp(28), Dim.dp(18));
+        thumb.setCornerRadius(Dim.dp(9));
+        thumb.setStroke(Dim.dp(1), Color.parseColor("#22000000"));
+        slider.setThumb(thumb);
+        slider.setThumbOffset(Dim.dp(14));
+
+        GradientDrawable trackBg = new GradientDrawable();
+        trackBg.setColor(ThemeUtils.getDialogFaintColor());
+        trackBg.setCornerRadius(Dim.dp(3));
+
+        GradientDrawable trackFill = new GradientDrawable();
+        trackFill.setColor(ACCENT_ORANGE);
+        trackFill.setCornerRadius(Dim.dp(3));
+
+        ClipDrawable trackProg = new ClipDrawable(trackFill, Gravity.START, ClipDrawable.HORIZONTAL);
+        LayerDrawable layers = new LayerDrawable(new Drawable[]{trackBg, trackProg});
+        layers.setId(0, android.R.id.background);
+        layers.setId(1, android.R.id.progress);
+        layers.setLayerHeight(0, Dim.dp(5));
+        layers.setLayerHeight(1, Dim.dp(5));
+        layers.setLayerGravity(0, Gravity.CENTER_VERTICAL);
+        layers.setLayerGravity(1, Gravity.CENTER_VERTICAL);
+        slider.setProgressDrawable(layers);
+    }
+
     /**
      * @param change Changes the profile, which is then applied.
      */
     private void addSwitch(LinearLayout parent, String titleKey, BooleanGetter value, Consumer<Boolean> change) {
         Switch view = CustomDialog.createSwitch(context, str(titleKey), value.get());
+        stylePillSwitch(view);
         view.setTextSize(14);
         view.setOnCheckedChangeListener((CompoundButton button, boolean checked) -> {
             if (syncing) return;
@@ -460,6 +532,7 @@ public final class SoundFxDialog {
         parent.addView(labels);
 
         SeekBar slider = SheetBottomDialog.createSlider(context);
+        stylePillSlider(slider);
         slider.setContentDescription(str(titleKey));
         slider.setMax(max);
         slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
