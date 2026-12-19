@@ -930,7 +930,6 @@ public final class MusicGlassNavigationBar {
                     if (buttons.isValid() && laidOutButton != null) {
                         // The width of the buttons comes from their content, and the buttons that do not fit
                         // in the width of the bar are hidden.
-                        // The merged card is as wide as the miniplayer.
                         // The capsule is at most as wide as the miniplayer, which is narrower in landscape.
                         final int cardWidth = getMiniplayerCardWidth(pivotBar);
                         final int layoutWidth = cardWidth > 0
@@ -939,12 +938,12 @@ public final class MusicGlassNavigationBar {
                         final int selectedIndex = buttons.views.indexOf(selected);
                         final int keptIndex = KEEP_SETTINGS_BUTTON
                                 ? buttons.views.indexOf(settingsButton.get()) : -1;
-                        // In merged mode the capsule keeps the width of the miniplayer, so the buttons
-                        // use the spacing setting instead of being stretched to the full width.
+                        // In merged mode the capsule always has its most width, so the buttons use
+                        // the spacing setting instead of being stretched to the full width.
                         final boolean stretchButtons = fullWidth && !mergedEnabled;
                         final int[] layout = GlassNavigationBarLayout.getButtonsLayout(layoutWidth,
                                 buttons.views.size(), selectedIndex, keptIndex, buttons.contentWidth, buttons.minWidth,
-                                mergedEnabled ? 100 : widthPercent, buttonSpacing, MARGIN_HORIZONTAL,
+                                widthPercent, buttonSpacing, MARGIN_HORIZONTAL,
                                 stretchButtons);
                         final int shown = layout[0];
                         if (GlassNavigationBarLayout.fitButtons(buttons.views, shown, selectedIndex, keptIndex,
@@ -997,9 +996,12 @@ public final class MusicGlassNavigationBar {
                         final int roomBelowBar = getRoomBelow(pivotBar);
                         final int paddingBottom = Math.max(0, neededRoom - roomBelowButtons - roomBelowBar);
 
-                        // In merged mode, keep the capsule width aligned with the miniplayer card even when
-                        // the buttons inside are spaced closer together.
-                        final int capsuleHorizontalPadding = mergedEnabled ? minHorizontalPadding : horizontalPadding;
+                        // In merged mode the capsule has the most width the width setting allows, the width
+                        // of the miniplayer card at 100%, even when the buttons inside are spaced closer together.
+                        final int capsuleHorizontalPadding = mergedEnabled
+                                ? (pivotBar.getWidth() - GlassNavigationBarLayout.getMaxCapsuleWidth(
+                                        layoutWidth, widthPercent, MARGIN_HORIZONTAL)) / 2
+                                : horizontalPadding;
                         final int capsuleLeft = tabs.getLeft() + capsuleHorizontalPadding;
                         final int capsuleRight = tabs.getRight() - capsuleHorizontalPadding;
                         capsuleHost.set(capsuleLeft, capsuleTop, capsuleRight, capsuleBottom);
@@ -1146,13 +1148,17 @@ public final class MusicGlassNavigationBar {
     }
 
     /**
-     * @return The top of the navigation bar capsule in the window, or 0 if no capsule is drawn.
+     * Sets {@code out} to the bounds of the navigation bar capsule in the window.
+     *
+     * @return If a capsule is drawn.
      */
-    static int getMergedNavCapsuleTopInWindow() {
+    static boolean getMergedNavCapsuleBoundsInWindow(Rect out) {
         View pivotBar = currentPivotBar.get();
-        if (pivotBar == null || mergedNavCapsuleInBar.isEmpty()) return 0;
+        if (pivotBar == null || mergedNavCapsuleInBar.isEmpty()) return false;
         pivotBar.getLocationInWindow(windowLocation);
-        return windowLocation[1] + mergedNavCapsuleInBar.top;
+        out.set(mergedNavCapsuleInBar);
+        out.offset(windowLocation[0], windowLocation[1]);
+        return true;
     }
 
     static void invalidateMergedDock() {

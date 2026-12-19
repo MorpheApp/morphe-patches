@@ -147,11 +147,10 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_discord_rpc_activity_name_entry_author">Channel name</string>
     <string name="morphe_discord_rpc_activity_name_entry_title">Video title</string>
     <string name="morphe_discord_rpc_button_label_summary">Text of the button that opens the video</string>
-    <string name="morphe_discord_rpc_details_template_summary">Placeholders: {video.name}, {channel.name}</string>
+    <string name="morphe_discord_rpc_placeholders_summary">Placeholders: {video.name}, {channel.name}</string>
     <string name="morphe_discord_rpc_hide_when_paused_summary">Remove the video from your profile while playback is paused</string>
     <string name="morphe_discord_rpc_show_buttons_summary">Show a button that opens the video in YouTube</string>
     <string name="morphe_discord_rpc_show_timestamps_summary">Show the elapsed and remaining time of the video</string>
-    <string name="morphe_discord_rpc_state_template_summary">Placeholders: {video.name}, {channel.name}</string>
 
     <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
     <string name="morphe_disable_chapter_skip_double_tap_title">Disable double-tap chapter skip</string>
@@ -754,6 +753,8 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_quick_actions_top_margin_summary">Set the top margin of the quick actions bar (0-32 dp)</string>
 
     <!-- layout.buttons.navigation.navigationBarPatch -->
+    <string name="morphe_clear_search_on_open_title">Clear search when opened</string>
+    <string name="morphe_clear_search_on_open_summary">Clears the previous search query when the search page is opened</string>
     <string name="morphe_disable_auto_hide_navigation_bar_title">Disable auto-hiding navigation bar</string>
     <string name="morphe_disable_auto_hide_navigation_bar_summary">Keeps the navigation bar visible while scrolling</string>
     <string name="morphe_disable_toolbar_navigation_tabs_title">Disable toolbar navigation tabs</string>
@@ -780,6 +781,13 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_hide_toolbar_chat_button_title">Hide Chat button</string>
     <string name="morphe_hide_toolbar_companion_button_title">Hide Companion button</string>
     <string name="morphe_hide_toolbar_microphone_button_title">Hide Microphone button</string>
+    <string name="morphe_hide_toolbar_settings_button_title">Hide Settings button on account page</string>
+    <string name="morphe_hide_toolbar_settings_button_summary">Hides the YouTube Settings button in the toolbar of the account page</string>
+    <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"This hides the Settings button of the account page, which is used to access Settings.
+
+To access Settings, enable the Settings button via:
+• Navigation → Navigation bar → Show Settings button
+• Navigation → Toolbar → Show Settings button"</string>
     <string name="morphe_narrow_navigation_buttons_title">Enable narrow navigation buttons</string>
     <string name="morphe_narrow_navigation_buttons_summary">Reduces the horizontal spacing between buttons. Not available with the glass navigation bar, which has its own button spacing</string>
     <string name="morphe_navigation_bar_animations_title">Enable navigation bar animations</string>
@@ -1877,6 +1885,8 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_hide_shorts_gesture_hints_title">Hide gesture hints</string>
     <string name="morphe_hide_shorts_green_screen_button_title">Hide \'Green screen\' button</string>
     <string name="morphe_hide_shorts_hashtag_button_title">Hide Hashtag button</string>
+    <string name="morphe_hide_shorts_header_title">Hide header</string>
+    <string name="morphe_hide_shorts_header_summary">Hides the back button, title, search and menu buttons at the top of the Shorts player. Search and the menu are then not available in Shorts, and only the system back gesture or button goes back</string>
     <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
     <string name="morphe_hide_shorts_home_title">Hide in Home feed &amp; related videos</string>
     <string name="morphe_hide_shorts_info_panel_title">Hide info panel</string>

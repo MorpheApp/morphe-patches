@@ -14,6 +14,7 @@ import android.view.ViewGroup;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.Map;
 
 import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -30,6 +31,8 @@ public final class ForceRenderNextPatch {
 
     private static WeakReference<Context> lastServicesContext = new WeakReference<>(null);
     private static WeakReference<Object> lastServices = new WeakReference<>(null);
+
+    private static volatile WeakReference<Object> renderNextPresenterProvider = new WeakReference<>(null);
 
     /**
      * Injection point.
@@ -48,6 +51,53 @@ public final class ForceRenderNextPatch {
      */
     public static boolean forceRenderConfigFlag(boolean enabled) {
         return enabled || FORCE_RENDERNEXT;
+    }
+
+    /**
+     * Injection point.
+     * Called with the flag of RenderNext that draws the texts with a paragraph of native code.
+     * It is turned off, as the paragraph is released once laid out: the patches can't read or
+     * replace these texts, such as the likes and the views of the videos, the titles of DeArrow
+     * and the dislikes of the player.
+     */
+    public static boolean forceRenderTextEngineFlag(boolean enabled) {
+        return enabled && !FORCE_RENDERNEXT;
+    }
+
+    /**
+     * Injection point.
+     * Called with the providers of the presenters of a new list, by the class of the item they
+     * present. Keeps the provider of the presenter of the elements drawn with RenderNext.
+     */
+    public static void setRenderNextPresenterProvider(Map<?, ?> presenters, Map<?, ?> otherPresenters,
+                                                      Class<?> renderNextElementClass) {
+        if (!FORCE_RENDERNEXT) return;
+
+        Object provider = presenters.get(renderNextElementClass);
+        if (provider == null) {
+            provider = otherPresenters.get(renderNextElementClass);
+        }
+        if (provider != null) {
+            renderNextPresenterProvider = new WeakReference<>(provider);
+        }
+    }
+
+    /**
+     * Injection point.
+     * Called with the class of an item of a list, to find its presenter. Some lists, such as the
+     * menu of the player, have no presenter for the elements drawn with RenderNext, and draw them
+     * as an empty space.
+     *
+     * @return The provider of the presenter of the elements drawn with RenderNext, to register in
+     *         the list, or null if the list has a presenter for the item.
+     */
+    @Nullable
+    public static Object getMissingRenderNextPresenterProvider(Map<?, ?> viewTypes, Class<?> itemClass,
+                                                               Class<?> renderNextElementClass) {
+        if (FORCE_RENDERNEXT && itemClass == renderNextElementClass && !viewTypes.containsKey(itemClass)) {
+            return renderNextPresenterProvider.get();
+        }
+        return null;
     }
 
     /**
@@ -98,4 +148,5 @@ public final class ForceRenderNextPatch {
                 ? lastServices.get()
                 : null;
     }
+
 }

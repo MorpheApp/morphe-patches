@@ -207,10 +207,18 @@ Export folder: %s"</string>
     <string name="morphe_music_hide_explore_shelf_title">Hide Explore shelf</string>
     <string name="morphe_music_hide_filter_bar_title">Hide filter bar</string>
     <string name="morphe_music_hide_filter_bar_ai_hint">Removes the row of mood and activity chips at the top of the home feed</string>
+    <string name="morphe_music_hide_floating_play_button_title">Hide floating Play button</string>
+    <string name="morphe_music_hide_floating_play_button_summary">Hides the floating Play button in Liked music and other playlists</string>
     <string name="morphe_music_hide_grid_shelves_title">Hide grid shelves</string>
     <string name="morphe_music_hide_grid_shelves_ai_hint">Removes multi-column card sections from the home and browse feeds</string>
     <string name="morphe_music_hide_new_button_title">Hide New button</string>
     <string name="morphe_music_hide_new_button_summary">Hides the New button in the Library tab</string>
+    <string name="morphe_music_hide_library_episodes_for_later_title">Hide \'Episodes for later\'</string>
+    <string name="morphe_music_hide_library_episodes_for_later_summary">Hides \'Episodes for later\' in the Library tab</string>
+    <string name="morphe_music_hide_library_liked_music_title">Hide \'Liked music\'</string>
+    <string name="morphe_music_hide_library_liked_music_summary">Hides \'Liked music\' in the Library tab</string>
+    <string name="morphe_music_hide_library_artists_title">Hide artists</string>
+    <string name="morphe_music_hide_library_artists_summary">Hides artists in the Library tab</string>
     <string name="morphe_music_hide_no_connection_bar_title">Hide no connection bar</string>
     <string name="morphe_music_hide_no_connection_bar_summary">Hides the bottom status bar and offline prompt shown when there is no connection</string>
     <string name="morphe_music_hide_no_connection_bar_ai_hint">Removes the persistent offline bar and the redundant 'No connection' prompt so the bottom of the screen stays clean</string>
@@ -667,7 +675,7 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_discord_rpc_activity_name_entry_author">Artist</string>
     <string name="morphe_discord_rpc_activity_name_entry_title">Song title</string>
     <string name="morphe_discord_rpc_button_label_summary">Text of the button that opens the track</string>
-    <string name="morphe_discord_rpc_details_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+    <string name="morphe_discord_rpc_placeholders_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
     <string name="morphe_discord_rpc_hide_when_paused_summary">Remove the track from your profile while playback is paused</string>
     <string name="morphe_music_discord_rpc_metadata_cleanup_title">Clean up metadata</string>
     <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Remove clutter such as \"Official Video\", \"Remastered\" and \"- Topic\"</string>
@@ -675,7 +683,6 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_discord_rpc_show_album_summary">Show the album name with the artwork</string>
     <string name="morphe_discord_rpc_show_buttons_summary">Show a button that opens the track in YouTube Music</string>
     <string name="morphe_discord_rpc_show_timestamps_summary">Show the elapsed and remaining time of the track</string>
-    <string name="morphe_discord_rpc_state_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
 
     <!-- interaction.soundproof.soundProofPatch -->
     <!-- 'SoundProof' must be kept untranslated -->
@@ -1139,6 +1146,8 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_miniplayer_summary">Shows the current line in the miniplayer, with the track moved to the subtitle</string>
     <string name="morphe_music_lyrics_player_live_title">Show live lyrics below track title</string>
     <string name="morphe_music_lyrics_player_live_summary">Shows a synced single-line karaoke preview below the song title and artist. Follows active translation only, romanization only, or dual mode</string>
+    <string name="morphe_music_lyrics_player_live_hide_artist_title">Hide artist name</string>
+    <string name="morphe_music_lyrics_player_live_hide_artist_summary">Hides the artist line below the track title while live lyrics are shown</string>
     <string name="morphe_music_lyrics_player_live_fetching">Fetching lyrics</string>
     <string name="morphe_music_lyrics_player_live_gap_intro_1">Song is starting</string>
     <string name="morphe_music_lyrics_player_live_gap_intro_2">Music starting</string>

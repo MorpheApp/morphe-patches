@@ -1121,6 +1121,23 @@ public final class ShortsFilter extends Filter {
 
     /**
      * Injection point.
+     * <p>
+     * The header with the back button, title, search and menu buttons is hidden in the layout
+     * until the app shows it. Without the header view the app does not set it up or show it.
+     *
+     * @return The header, or null if it's hidden.
+     */
+    @Nullable
+    public static View hideShortsHeader(@Nullable View header) {
+        if (header != null && Settings.HIDE_SHORTS_HEADER.get()) {
+            header.setVisibility(View.GONE);
+            return null;
+        }
+        return header;
+    }
+
+    /**
+     * Injection point.
      */
     public static void hideGestureHints(View view) {
         try {

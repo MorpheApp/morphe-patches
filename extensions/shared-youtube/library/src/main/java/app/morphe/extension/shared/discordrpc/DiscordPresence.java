@@ -53,8 +53,13 @@ final class DiscordPresence {
                                 @Nullable String image, boolean local) throws JSONException {
         // A track without a video, such as a local file, has no link.
         final String trackUrl = track.videoId.isEmpty() ? null : TRACK_URL + track.videoId;
+        String name = SharedYouTubeSettings.DISCORD_RPC_ACTIVITY_NAME.get().getText(track).trim();
+        if (name.isEmpty()) {
+            // Discord does not show an activity without a name.
+            name = SharedYouTubeSettings.DISCORD_RPC_ACTIVITY_NAME.defaultValue.getText(track);
+        }
         JSONObject activity = new JSONObject()
-                .put("name", truncate(SharedYouTubeSettings.DISCORD_RPC_ACTIVITY_NAME.get().getText(track), MAX_TEXT_LENGTH))
+                .put("name", truncate(name, MAX_TEXT_LENGTH))
                 .put("type", ACTIVITY_TYPE);
         if (trackUrl != null) {
             // Makes the first line a link to the track.
@@ -130,7 +135,7 @@ final class DiscordPresence {
      * Fills in the placeholders {song.name}, {artist.name} and {album.name} of YouTube Music,
      * and {video.name} and {channel.name} of YouTube. A blank template uses the default template.
      */
-    private static String renderTemplate(StringSetting setting, Track track) {
+    static String renderTemplate(StringSetting setting, Track track) {
         String template = setting.get();
         if (template.isBlank()) {
             template = setting.defaultValue;

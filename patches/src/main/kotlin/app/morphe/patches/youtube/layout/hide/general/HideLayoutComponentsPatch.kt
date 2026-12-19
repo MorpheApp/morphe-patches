@@ -691,6 +691,7 @@ val hideLayoutComponentsPatch = patch(
         hookElement("$VIEW_COUNT_FILTER->onElementLoaded")
         // The labels of the elements that RenderNext draws are not parts of their own.
         hookElement("$LAYOUT_COMPONENTS_FILTER->hideVideoLabels")
+        hookElement("$LAYOUT_COMPONENTS_FILTER->hideChannelCardButtons")
         hookTreeNodeResult("$COMMENTS_FILTER->hideCommentsFilterBarOptions")
 
         // region hide mix playlists
