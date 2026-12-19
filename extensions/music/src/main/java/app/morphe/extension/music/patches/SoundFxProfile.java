@@ -56,7 +56,7 @@ public final class SoundFxProfile {
 
     /** Presets in the order they are shown. The names are also used by Ask Music. */
     public static final List<String> PRESETS = List.of(
-            PRESET_FLAT, "Beat blast", "Panoramic 360°", "Hi-Fi Live", "Clear Vocal", "Mega Bass",
+            PRESET_CUSTOM, PRESET_FLAT, "Beat blast", "Panoramic 360°", "Hi-Fi Live", "Clear Vocal", "Mega Bass",
             "Bass boost", "DJ Club", "Vinyl", "Jazz", "Pop", "Rock", "CRL",
             "Slowed + reverb", "Nightcore", PRESET_8D
     );
@@ -85,35 +85,43 @@ public final class SoundFxProfile {
     public boolean eightDBassCenter = true;
     public boolean eightDReverse;
 
+    @Nullable
+    private SoundFxProfile savedCustom;
+
     /**
      * Set by {@link SoundFxEngine} when the profile is applied. A processor recalculates
      * its filters when this changes.
      */
     int generation = -1;
 
+    private static void copyFields(SoundFxProfile dst, SoundFxProfile src) {
+        dst.enabled = src.enabled;
+        dst.preset = src.preset;
+        System.arraycopy(src.eqDb, 0, dst.eqDb, 0, BAND_COUNT);
+        dst.bassDb = src.bassDb;
+        dst.reverbPct = src.reverbPct;
+        dst.drivePct = src.drivePct;
+        dst.roomPct = src.roomPct;
+        dst.speed = src.speed;
+        dst.pitchFollows = src.pitchFollows;
+        dst.panoramic360 = src.panoramic360;
+        dst.panoramicWidthPct = src.panoramicWidthPct;
+        dst.megaBassPct = src.megaBassPct;
+        dst.vocalClarityPct = src.vocalClarityPct;
+        dst.beatBlastPct = src.beatBlastPct;
+        dst.eightDEnabled = src.eightDEnabled;
+        dst.eightDMode = src.eightDMode;
+        dst.eightDAmountPct = src.eightDAmountPct;
+        dst.eightDTurnsPerMin = src.eightDTurnsPerMin;
+        dst.eightDHeightPct = src.eightDHeightPct;
+        dst.eightDBassCenter = src.eightDBassCenter;
+        dst.eightDReverse = src.eightDReverse;
+    }
+
     public SoundFxProfile copy() {
         SoundFxProfile p = new SoundFxProfile();
-        p.enabled = enabled;
-        p.preset = preset;
-        System.arraycopy(eqDb, 0, p.eqDb, 0, BAND_COUNT);
-        p.bassDb = bassDb;
-        p.reverbPct = reverbPct;
-        p.drivePct = drivePct;
-        p.roomPct = roomPct;
-        p.speed = speed;
-        p.pitchFollows = pitchFollows;
-        p.panoramic360 = panoramic360;
-        p.panoramicWidthPct = panoramicWidthPct;
-        p.megaBassPct = megaBassPct;
-        p.vocalClarityPct = vocalClarityPct;
-        p.beatBlastPct = beatBlastPct;
-        p.eightDEnabled = eightDEnabled;
-        p.eightDMode = eightDMode;
-        p.eightDAmountPct = eightDAmountPct;
-        p.eightDTurnsPerMin = eightDTurnsPerMin;
-        p.eightDHeightPct = eightDHeightPct;
-        p.eightDBassCenter = eightDBassCenter;
-        p.eightDReverse = eightDReverse;
+        copyFields(p, this);
+        p.savedCustom = savedCustom;
         return p;
     }
 
@@ -147,9 +155,10 @@ public final class SoundFxProfile {
     }
 
     /**
-     * Turns off all effects and resets 8D to its defaults. Keeps the effects switch as it is.
+     * Turns off all effects and resets 8D and saved Custom to their defaults. Keeps the effects switch as it is.
      */
     public void resetToFlat() {
+        savedCustom = null;
         eightDEnabled = false;
         eightDMode = EIGHT_D_MODE_ROUND;
         eightDAmountPct = DEFAULT_EIGHT_D_AMOUNT_PERCENT;
@@ -183,6 +192,15 @@ public final class SoundFxProfile {
      */
     public boolean applyPreset(@Nullable String name) {
         if (name == null || !PRESETS.contains(name)) return false;
+
+        if (PRESET_CUSTOM.equals(name)) {
+            final boolean keep8D = eightDEnabled;
+            if (savedCustom != null) copyFields(this, savedCustom);
+            enabled = true;
+            preset = PRESET_CUSTOM;
+            eightDEnabled = keep8D;
+            return true;
+        }
 
         if (PRESET_8D.equals(name)) {
             enabled = true;
@@ -251,7 +269,7 @@ public final class SoundFxProfile {
      * Clamps all values to their ranges, and replaces values that are not numbers with the defaults.
      */
     public SoundFxProfile sanitize() {
-        if (preset == null || !(PRESETS.contains(preset) || PRESET_CUSTOM.equals(preset))) {
+        if (preset == null || !PRESETS.contains(preset)) {
             preset = PRESET_CUSTOM;
         }
         for (int i = 0; i < BAND_COUNT; i++) eqDb[i] = clamp(eqDb[i], -MAX_EQ_DB, MAX_EQ_DB, 0f);
@@ -268,6 +286,11 @@ public final class SoundFxProfile {
         eightDAmountPct = clampPercent(eightDAmountPct);
         eightDTurnsPerMin = clamp(eightDTurnsPerMin, MIN_TURNS_PER_MINUTE, MAX_TURNS_PER_MINUTE, DEFAULT_TURNS_PER_MINUTE);
         eightDHeightPct = clampPercent(eightDHeightPct);
+        if (PRESET_CUSTOM.equals(preset)) {
+            SoundFxProfile snapshot = new SoundFxProfile();
+            copyFields(snapshot, this);
+            savedCustom = snapshot;
+        }
         return this;
     }
 
@@ -301,12 +324,18 @@ public final class SoundFxProfile {
         eightDHeightPct = json.optInt("8dHeight", eightDHeightPct);
         eightDBassCenter = json.optBoolean("8dBassCenter", eightDBassCenter);
         eightDReverse = json.optBoolean("8dRev", eightDReverse);
+        JSONObject custom = json.optJSONObject("custom");
+        if (custom != null) {
+            SoundFxProfile c = new SoundFxProfile();
+            c.readJson(custom);
+            savedCustom = c.sanitize();
+        }
     }
 
     public JSONObject toJson() throws JSONException {
         JSONArray eq = new JSONArray();
         for (float db : eqDb) eq.put(roundTo(db, 10f));
-        return new JSONObject()
+        JSONObject json = new JSONObject()
                 .put("enabled", enabled)
                 .put("preset", preset)
                 .put("eq", eq)
@@ -328,6 +357,8 @@ public final class SoundFxProfile {
                 .put("8dHeight", eightDHeightPct)
                 .put("8dBassCenter", eightDBassCenter)
                 .put("8dRev", eightDReverse);
+        if (savedCustom != null) json.put("custom", savedCustom.toJson());
+        return json;
     }
 
     /**
