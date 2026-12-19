@@ -202,7 +202,9 @@ private fun hookPlaylistPages() {
                 if-eqz v0, :none
                 invoke-virtual { v0 }, ${BrowseModelBrowseIdFingerprint.method}
                 move-result-object v0
+                return-object v0
                 :none
+                const/4 v0, 0x0
                 return-object v0
             """
         )
