@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.misc.privacy.ghostplay
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -39,6 +40,7 @@ import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.request.mediaRequestPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.toolbar.actionBarMenuHookPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.hookVideoStarted
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
@@ -71,7 +73,9 @@ private const val EXTENSION_BUTTON =
  */
 private fun MutableMethod.addStatsGuard(videoIdField: FieldReference? = null) {
     // v0 is free at the start of the method, as long as it is not a parameter.
-    require(p0Register > 0) { "No free register in $this" }
+    if (validate) {
+        require(p0Register > 0) { "No free register in $this" }
+    }
 
     addInstructions(
         0,
@@ -111,6 +115,8 @@ val ghostPlayPatch = patch(
         playerResponseMethodHookPatch,
         startVideoInformerPatch,
         navigationBarHookPatch,
+        // The toolbar button follows the color of the icons of the action bar.
+        actionBarMenuHookPatch,
         playerOverlayButtonsSettingsPatch,
         playerOverlayButtonsHookPatch,
         fixProtoLibraryPatch,
@@ -137,6 +143,7 @@ val ghostPlayPatch = patch(
                     ),
                     PreferenceCategory(
                         key = "morphe_ghost_play_cat_buttons",
+                        titleKey = "morphe_buttons_category_title",
                         sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_ghost_play_toolbar_button", summary = true),
@@ -226,7 +233,9 @@ val ghostPlayPatch = patch(
         // Before the link is resolved, which already requests it, and before the app opens.
         UrlActivityResolveLinkFingerprint.method.apply {
             // v0 is free at the start of the method, as long as it is not a parameter.
-            require(p0Register > 0) { "No free register in $this" }
+            if (validate) {
+                require(p0Register > 0) { "No free register in $this" }
+            }
 
             addInstructions(
                 0,
@@ -242,7 +251,9 @@ val ghostPlayPatch = patch(
         }
 
         UrlActivityStartActivityFingerprint.method.apply {
-            require(p0Register > 0) { "No free register in $this" }
+            if (validate) {
+                require(p0Register > 0) { "No free register in $this" }
+            }
 
             addInstructions(
                 0,

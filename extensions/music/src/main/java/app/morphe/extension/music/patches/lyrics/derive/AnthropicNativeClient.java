@@ -13,7 +13,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -22,6 +21,7 @@ import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.requests.Requester;
 
 /**
  * Native Anthropic Claude {@code /v1/messages} protocol adapter.
@@ -181,11 +181,7 @@ public final class AnthropicNativeClient {
             conn.setRequestProperty("x-api-key", apiToken);
             conn.setRequestProperty("anthropic-version", ANTHROPIC_VERSION);
             conn.setDoOutput(true);
-            conn.setFixedLengthStreamingMode(payload.length);
-
-            try (OutputStream os = conn.getOutputStream()) {
-                os.write(payload);
-            }
+            Requester.writeBody(conn, payload);
 
             int code = conn.getResponseCode();
             if (code == 200) {

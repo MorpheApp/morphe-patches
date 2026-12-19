@@ -14,6 +14,7 @@ import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
+import app.morphe.patches.youtube.interaction.feedactions.FeedComponentHostTouchFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
@@ -57,7 +58,7 @@ val copyTextPatch = patch(
 
         // The texts are drawn by Litho and have no view of their own,
         // so the host that draws them is found by its text when touched.
-        ComponentHostDispatchTouchEventFingerprint.method.addInstruction(
+        FeedComponentHostTouchFingerprint.method.addInstruction(
             0,
             "invoke-static { p0, p1 }, $EXTENSION_CLASS->" +
                     "onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)V"

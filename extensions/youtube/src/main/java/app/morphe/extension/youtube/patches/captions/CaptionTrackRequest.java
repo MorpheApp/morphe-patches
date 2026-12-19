@@ -9,12 +9,14 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static app.morphe.extension.youtube.patches.captions.CaptionLanguage.getLanguageKey;
+
 import androidx.annotation.Nullable;
-import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.getLanguageKey;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.json.JSONTokener;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -22,6 +24,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -68,10 +71,16 @@ public final class CaptionTrackRequest {
     /**
      * @param defaultIndex Index of the default track of the default audio track, or -1 if there is none.
      */
-    public record Captions(List<Track> tracks, int defaultIndex) {
+    public record Captions(List<Track> tracks, int defaultIndex, List<String> translationLanguages) {
+        public Captions(List<Track> tracks, int defaultIndex) {
+            this(tracks, defaultIndex, List.of());
+        }
+
         public Captions {
             tracks = List.copyOf(tracks);
+            translationLanguages = List.copyOf(translationLanguages);
         }
+
         /**
          * The track the transcript panel opens with, which YouTube picks on its servers:
          * an uploaded track of the app language, otherwise the default track.
@@ -110,6 +119,10 @@ public final class CaptionTrackRequest {
      * Must be called off the main thread.
      */
     public static Captions fetchCaptions(String videoId) throws IOException, JSONException {
+        return fetchCaptions(videoId, false);
+    }
+
+    static Captions fetchCaptions(String videoId, boolean export) throws IOException, JSONException {
         Utils.verifyOffMainThread();
 
         JSONObject client = new JSONObject()
@@ -134,7 +147,7 @@ public final class CaptionTrackRequest {
             try (OutputStream output = connection.getOutputStream()) {
                 output.write(body.toString().getBytes(StandardCharsets.UTF_8));
             }
-            renderer = readJson(connection);
+            renderer = new JSONObject(readJson(connection, export));
         } finally {
             connection.disconnect();
         }
@@ -176,7 +189,15 @@ public final class CaptionTrackRequest {
             }
         }
 
-        return new Captions(tracks, defaultIndex < tracks.size() ? defaultIndex : -1);
+        List<String> languages = new ArrayList<>();
+        JSONArray translations = renderer.optJSONArray("translationLanguages");
+        if (translations != null) {
+            for (int i = 0; i < translations.length(); i++) {
+                JSONObject language = translations.optJSONObject(i);
+                if (language != null && language.opt("languageCode") instanceof String code) languages.add(code);
+            }
+        }
+        return new Captions(tracks, defaultIndex < tracks.size() ? defaultIndex : -1, languages);
     }
 
     /**
@@ -194,72 +215,136 @@ public final class CaptionTrackRequest {
         return fetchLines(openTimedText(trackUrl), preserveSource);
     }
 
-    static List<Line> fetchLines(HttpURLConnection connection) throws IOException, JSONException {
-        return fetchLines(connection, false);
+    static List<Line> fetchLines(HttpURLConnection connection, boolean preserveSource)
+            throws IOException, JSONException {
+        return preserveSource
+                ? parseExport(readTimedText(connection, null, true))
+                : parseLines(fetchEvents(connection, null));
     }
 
-    private static List<Line> fetchLines(HttpURLConnection connection, boolean preserveSource)
+    /**
+     * Must be called off the main thread.
+     *
+     * @param trackUrl Url of a {@link Track}, optionally with a {@code tlang} parameter.
+     * @param cookies  Cookies of {@link CaptionCookiesPatch} to send, or null.
+     * @return Caption events with the time of each word, or null if there are none.
+     */
+    @Nullable
+    static JSONArray fetchEvents(String trackUrl, @Nullable String cookies) throws IOException, JSONException {
+        Utils.verifyOffMainThread();
+        return fetchEvents(openTimedText(trackUrl), cookies);
+    }
+
+    @Nullable
+    static JSONArray fetchEvents(HttpURLConnection connection, @Nullable String cookies)
             throws IOException, JSONException {
-        JSONArray events;
+        return new JSONObject(readTimedText(connection, cookies, false)).optJSONArray("events");
+    }
+
+    private static String readTimedText(HttpURLConnection connection, @Nullable String cookies, boolean export)
+            throws IOException, JSONException {
         try {
-            // The signed URL comes from an independent, unauthenticated player request.
-            // Headers captured from the native player cannot establish its account context.
-            connection.setRequestProperty("User-Agent", USER_AGENT);
-            events = readJson(connection).optJSONArray("events");
+            if (cookies == null) {
+                // The signed URL comes from an independent, unauthenticated player request.
+                // Headers captured from the native player cannot establish its account context.
+                connection.setRequestProperty("User-Agent", USER_AGENT);
+            } else {
+                connection.setRequestProperty("User-Agent", CaptionCookiesPatch.getUserAgent());
+                connection.setRequestProperty("Cookie", cookies);
+            }
+            return readJson(connection, export);
         } finally {
             connection.disconnect();
         }
-
-        return parseLines(events, preserveSource);
     }
 
-    static List<Line> parseLines(@androidx.annotation.Nullable JSONArray events) {
-        return parseLines(events, false);
+    /** Release each JSON3 event after extracting its text. A full event tree can exceed the player heap. */
+    static List<Line> parseExport(String response) throws JSONException {
+        JSONTokener input = new JSONTokener(response);
+        List<Line> lines = new ArrayList<>();
+        boolean seen = false;
+        if (input.nextClean() != '{') throw new JSONException("Expected caption document");
+        char token = input.nextClean();
+        if (token == '}' && input.nextClean() == 0) return lines;
+        if (token == '}') throw new JSONException("Trailing caption data");
+        input.back();
+        do {
+            Object key = input.nextValue();
+            if (!(key instanceof String) || input.nextClean() != ':') throw new JSONException("Invalid caption field");
+            if ("events".equals(key)) {
+                if (seen || input.nextClean() != '[') throw new JSONException("Invalid caption events");
+                seen = true;
+                if (input.nextClean() != ']') {
+                    input.back();
+                    do {
+                        Object event = input.nextValue();
+                        if (event != JSONObject.NULL && (!(event instanceof JSONObject row) || !appendLine(row, true, lines)))
+                            throw new JSONException("Malformed caption text");
+                    } while ((token = input.nextClean()) == ',');
+                    if (token != ']') throw new JSONException("Truncated caption events");
+                }
+            } else {
+                input.nextValue();
+            }
+        } while ((token = input.nextClean()) == ',');
+        if (token != '}' || input.nextClean() != 0) throw new JSONException("Invalid caption document");
+        return lines;
     }
 
-    static List<Line> parseLines(@androidx.annotation.Nullable JSONArray events, boolean preserveSource) {
+    static List<Line> parseLines(@Nullable JSONArray events) {
         List<Line> lines = new ArrayList<>();
         if (events == null) {
             return lines;
         }
 
-        for (int i = 0, length = events.length(); i < length; i++) {
-            JSONObject event = events.optJSONObject(i);
-            if (event == null) continue;
-
-            JSONArray segments = event.optJSONArray("segs");
-            final long startMs = readMilliseconds(event, "tStartMs", -1);
-            if (segments == null || startMs < 0) continue;
-
-            String text = "";
-            StringBuilder combined = null;
-            for (int j = 0, segmentsLength = segments.length(); j < segmentsLength; j++) {
-                JSONObject segment = segments.optJSONObject(j);
-                if (segment == null || !(segment.opt("utf8") instanceof String value) || value.isEmpty()) continue;
-                if (combined != null) {
-                    combined.append(value);
-                } else if (text.isEmpty()) {
-                    text = value;
-                } else {
-                    combined = new StringBuilder(text).append(value);
-                }
-            }
-            if (combined != null) text = combined.toString();
-            // Blank ASR append events scroll the window. An append with text still carries speech.
-            String line = preserveSource ? text : text.replace("\r\n", " ").replace('\r', ' ').replace('\n', ' ').trim();
-            long duration = readMilliseconds(event, "dDurationMs",
-                    preserveSource ? 0 : DEFAULT_EVENT_DURATION_MILLISECONDS);
-            if (duration <= 0 || (preserveSource && startMs > Long.MAX_VALUE - duration)) {
-                duration = preserveSource ? 0 : DEFAULT_EVENT_DURATION_MILLISECONDS;
-            }
-            if (!line.trim().isEmpty() && startMs <= Long.MAX_VALUE - duration) {
-                lines.add(new Line(startMs, duration, line));
-            }
-        }
+        for (int i = 0; i < events.length(); i++) appendLine(events.optJSONObject(i), false, lines);
         return lines;
     }
 
-    private static long readMilliseconds(JSONObject event, String key, long fallback) {
+    /** Null placeholders and window instructions are valid. A damaged text row must fail the whole export. */
+    private static boolean appendLine(@Nullable JSONObject event, boolean preserveSource, List<Line> lines) {
+        if (event == null) return true;
+        JSONArray segments = event.optJSONArray("segs");
+        if (segments == null) return !preserveSource || event.isNull("segs");
+        final long startMs = readMilliseconds(event, "tStartMs", -1);
+        if (!preserveSource && startMs < 0) return true;
+
+        String text = "";
+        StringBuilder combined = null;
+        for (int j = 0, segmentsLength = segments.length(); j < segmentsLength; j++) {
+            JSONObject segment = segments.optJSONObject(j);
+            if (segment == null) {
+                if (preserveSource && !segments.isNull(j)) return false;
+                continue;
+            }
+            if (!(segment.opt("utf8") instanceof String value)) {
+                if (preserveSource && !segment.isNull("utf8")) return false;
+                continue;
+            }
+            if (value.isEmpty()) continue;
+            if (combined != null) {
+                combined.append(value);
+            } else if (text.isEmpty()) {
+                text = value;
+            } else {
+                combined = new StringBuilder(text).append(value);
+            }
+        }
+        if (combined != null) text = combined.toString();
+        // Blank ASR append events scroll the window. An append with text still carries speech.
+        String line = preserveSource ? text : text.replace("\r\n", " ").replace('\r', ' ').replace('\n', ' ').trim();
+        long duration = readMilliseconds(event, "dDurationMs",
+                preserveSource ? 0 : DEFAULT_EVENT_DURATION_MILLISECONDS);
+        if (duration <= 0 || (preserveSource && startMs > Long.MAX_VALUE - duration)) {
+            duration = preserveSource ? 0 : DEFAULT_EVENT_DURATION_MILLISECONDS;
+        }
+        if (!line.trim().isEmpty() && startMs <= Long.MAX_VALUE - duration) {
+            lines.add(new Line(startMs, duration, line));
+        }
+        return true;
+    }
+
+    static long readMilliseconds(JSONObject event, String key, long fallback) {
         Object value = event.opt(key);
         if (value instanceof Integer number) return number;
         if (value instanceof Long number) return number;
@@ -291,7 +376,7 @@ public final class CaptionTrackRequest {
         return connection;
     }
 
-    private static JSONObject readJson(HttpURLConnection connection) throws IOException, JSONException {
+    private static String readJson(HttpURLConnection connection, boolean export) throws IOException, JSONException {
         final int status = connection.getResponseCode();
         if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {
             try (InputStream error = connection.getErrorStream()) {
@@ -306,7 +391,13 @@ public final class CaptionTrackRequest {
                 if (bytes.size() + count > MAX_RESPONSE_BYTES) throw new IOException("Caption response too large");
                 bytes.write(buffer, 0, count);
             }
-            return new JSONObject(new String(bytes.toByteArray(), StandardCharsets.UTF_8));
+            String text = bytes.toString(StandardCharsets.UTF_8.name());
+            // Only pay for a second, reporting decode when a literal replacement character
+            // and malformed input are indistinguishable. Other clients keep tolerant decoding.
+            if (export && text.indexOf('\uFFFD') >= 0) {
+                StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes.toByteArray()));
+            }
+            return text;
         }
     }
 }

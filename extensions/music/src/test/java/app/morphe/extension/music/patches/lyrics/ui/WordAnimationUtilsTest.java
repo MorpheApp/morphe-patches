@@ -21,6 +21,7 @@ import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.AlignedSy
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.MergedRomanCluster;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.MergedRuby;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.ReconstructedWord;
+import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.RomanizedWordCluster;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.VisualCluster;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.WipeResult;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.WordTimestamp;
@@ -653,5 +654,64 @@ public class WordAnimationUtilsTest {
         float duringShift = WordSweepAnimator.resolveRubyClusterElevY(
                 -5f, new int[]{0}, drawYDuringShift, restYDuringShift, new float[]{1f, 1f, 1f}, pivotY);
         Assert.assertEquals(-5f, duringShift, 0.001f);
+    }
+
+    @Test
+    public void testDifferentJapaneseWordGroupsDoNotMergeEvenWithoutSpaces() {
+        Assert.assertFalse(WordAnimationUtils.canMergeRomanSyllable(
+                "キミの", "前では", 3, 3, false, "kimi no", "mae dewa", 1, false, true));
+        Assert.assertTrue(WordAnimationUtils.canMergeRomanSyllable(
+                "キミ", "の", 2, 2, false, "kimi", "no", 1, true, true));
+    }
+
+    @Test
+    public void testPopulateLtrRomanLinePreservesMinClusterGap() {
+        float gap = WordAnimationUtils.minRomanClusterGap(70f);
+        float rubyGap = WordAnimationUtils.minRubyClusterGap(70f);
+        Assert.assertTrue("cluster gap should scale noticeably with font size", gap >= 9.5f);
+        Assert.assertTrue("ruby gap should remain narrower than full-word romaji gap", rubyGap < gap);
+
+        // Two unspaced-romaji clusters ("maibyou", "mai") where centering the first cluster
+        // under a wider main span must still leave at least minClusterGap before the next cluster.
+        List<RomanizedWordCluster> clusters = List.of(
+                new RomanizedWordCluster(0, 0, 2, "maibyou", 0, 0L, 500L, 0f, null, 80f, List.of()),
+                new RomanizedWordCluster(1, 3, 5, "mai", 0, 500L, 1000L, 0f, null, 45f, List.of())
+        );
+        float[] charXMap = new float[]{0f, 60f, 120f, 120f, 160f, 200f};
+        float[] romanStartShift = new float[]{0f, 0f};
+        float[] drawX = new float[2];
+        float[] mainStart = new float[2];
+        float[] mainEnd = new float[2];
+        float[] romWidth = new float[2];
+
+        WordAnimationUtils.populateLtrRomanLine(
+                clusters, charXMap, romanStartShift, 0f, 0f, 200f, gap,
+                drawX, mainStart, mainEnd, romWidth);
+
+        float actualGap = drawX[1] - (drawX[0] + romWidth[0]);
+        Assert.assertTrue("expected gap >= " + gap + " but got " + actualGap, actualGap >= gap - 0.01f);
+    }
+
+    @Test
+    public void testPopulateLtrRomanLineSeparatesCollapsedTrailingSpaceClusters() {
+        float gap = WordAnimationUtils.minRomanClusterGap(70f);
+        // Simulate a preceding cluster whose base X overlaps the following cluster.
+        List<RomanizedWordCluster> clusters = List.of(
+                new RomanizedWordCluster(0, 0, 2, "hansei", 0, 0L, 500L, 0f, null, 110f, List.of()),
+                new RomanizedWordCluster(1, 3, 4, "ten", 0, 500L, 1000L, 0f, null, 45f, List.of())
+        );
+        float[] charXMap = new float[]{0f, 50f, 100f, 100f, 140f};
+        float[] romanStartShift = new float[]{0f, 0f};
+        float[] drawX = new float[2];
+        float[] mainStart = new float[2];
+        float[] mainEnd = new float[2];
+        float[] romWidth = new float[2];
+
+        WordAnimationUtils.populateLtrRomanLine(
+                clusters, charXMap, romanStartShift, 0f, 0f, 140f, gap,
+                drawX, mainStart, mainEnd, romWidth);
+
+        float actualGap = drawX[1] - (drawX[0] + romWidth[0]);
+        Assert.assertEquals(gap, actualGap, 0.01f);
     }
 }

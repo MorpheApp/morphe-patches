@@ -104,6 +104,20 @@ public class PublisherCaptionLayersTest {
     }
 
     @Test
+    public void parserPreservesOriginalBytesWhenAnotherUsedDefinitionIsUnresolved() throws Exception {
+        String layers = layer(100, 1) + layer(100, 2);
+        for (String use : List.of("", "wp='18' ws='1' p='99'", "wp='99' ws='1' p='1'",
+                "wp='18' ws='99' p='1'")) {
+            byte[] original = input(layers + (use.isEmpty() ? "" : "<p t='400' d='100' " + use + ">Keep</p>"));
+            try (var stream = TranslatedCaptionPensPatch.repairInput(
+                    new java.io.ByteArrayInputStream(original), false, true)) {
+                assertEquals(use, !use.isEmpty(), java.util.Arrays.equals(original, stream.readAllBytes()));
+                assertTrue(PublisherCaptionPolicy.isParsingProtectedTrack());
+            } finally { PublisherCaptionPolicy.resetParsing(); }
+        }
+    }
+
+    @Test
     public void doesNotDuplicateAnAuthoredWindowBorder() {
         String layers = layer(100, 1) + layer(100, 2);
         for (String border : List.of("1", "2", "invalid")) {

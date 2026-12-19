@@ -5,11 +5,13 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import android.text.Spanned;
-import android.view.View;
+import androidx.annotation.Nullable;
+
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -19,6 +21,12 @@ import java.util.Set;
 /** A track-level decision, independent of user appearance and the current frame. */
 public final class PublisherCaptionPolicy {
     enum ProtectedLine { INSTANCE }
+    enum Authority { PLAIN, AUTHORED, UNRESOLVED }
+
+    // Visual fields read by this classifier. Avoid copying arbitrary XML attributes down a long chain.
+    private static final Set<String> VISUAL_ATTRIBUTES = Set.of("fs", "fo", "bo", "et", "fc", "bc",
+            "sz", "b", "i", "u", "of", "rb", "hg", "ec", "ap", "ah", "av", "rc", "cc",
+            "ju", "pd", "sd", "wfo", "wbt", "wfc");
 
     private static final ThreadLocal<Boolean> parsing = new ThreadLocal<>();
 
@@ -26,20 +34,14 @@ public final class PublisherCaptionPolicy {
 
     static void resetParsing() { parsing.remove(); }
 
-    static void capture(Document document, boolean automatic) {
+    static Authority capture(Document document, boolean automatic) {
         resetParsing();
-        if (isStyledTrack(document, automatic)) parsing.set(true);
+        Authority authority = classify(document, automatic);
+        if (authority != Authority.PLAIN) parsing.set(true);
+        return authority;
     }
 
     public static boolean isParsingProtectedTrack() { return Boolean.TRUE.equals(parsing.get()); }
-
-    static boolean protects(Object cue) {
-        return cue instanceof NativeCaptionFormatting.Cue nativeCue && nativeCue.patch_hasProtectedPublisherTrack();
-    }
-
-    static boolean protectsWindow(View view) {
-        return view instanceof NativeCaptionFormatting.Window window && protects(window.patch_getStyledCue());
-    }
 
     static boolean protectsText(CharSequence text) {
         return text instanceof Spanned spans && spans.getSpanStart(ProtectedLine.INSTANCE) >= 0;
@@ -50,10 +52,10 @@ public final class PublisherCaptionPolicy {
     }
 
     /** Only referenced definitions count. Default SRV3 encoding alone is not authored styling. */
-    static boolean isStyledTrack(Document document, boolean automatic) {
-        if (automatic || document == null) return false;
+    private static Authority classify(@Nullable Document document, boolean automatic) {
+        if (automatic || document == null) return Authority.PLAIN;
         Element root = document.getDocumentElement();
-        if (root == null || !"timedtext".equals(root.getTagName()) || !"3".equals(root.getAttribute("format"))) return false;
+        if (root == null || !"timedtext".equals(root.getTagName()) || !"3".equals(root.getAttribute("format"))) return Authority.PLAIN;
         Map<String, Element> pens = new HashMap<>(), positions = new HashMap<>(), styles = new HashMap<>();
         Element body = null;
         for (Element child : CaptionXml.children(root)) {
@@ -66,10 +68,17 @@ public final class PublisherCaptionPolicy {
                     case "ws" -> styles;
                     default -> null;
                 };
-                if (map != null && definition.hasAttribute("id")) map.put(definition.getAttribute("id"), definition);
+                if (map == null || !definition.hasAttribute("id")) continue;
+                String id = definition.getAttribute("id");
+                String parent = definition.getTagName().equals("pen") ? "p" : definition.getTagName();
+                // Keep ambiguous or forward references in the table so only tracks using them fall back.
+                final boolean unsupported = map.containsKey(id)
+                        || definition.hasAttribute(parent) && !map.containsKey(definition.getAttribute(parent));
+                map.put(id, unsupported ? null : definition);
             }
         }
-        if (body == null) return false;
+        if (body == null) return Authority.PLAIN;
+        boolean timed = false;
         Set<String> usedPens = new HashSet<>(), usedPositions = new HashSet<>(), usedStyles = new HashSet<>();
         Map<String, Element> windows = new HashMap<>();
         for (Element event : CaptionXml.children(body)) {
@@ -77,54 +86,82 @@ public final class PublisherCaptionPolicy {
                 windows.put(reference(event, "id", "0"), event);
                 continue;
             }
-            if (!"p".equals(event.getTagName()) || event.getTextContent().isEmpty()) continue;
+            if (!"p".equals(event.getTagName())) continue;
             Element window = windows.get(reference(event, "w", "0"));
             Element placement = window == null ? event : window;
-            usedPositions.add(reference(placement, "wp", "0"));
-            usedStyles.add(reference(placement, "ws", "0"));
+            boolean hasText = false;
             String paragraphPen = reference(event, "p", window == null ? "0" : reference(window, "p", "0"));
             for (Node node = event.getFirstChild(); node != null; node = node.getNextSibling()) {
                 if (node instanceof Element segment && "s".equals(segment.getTagName())) {
                     if (segment.getTextContent().isEmpty()) continue;
+                    hasText = true;
                     usedPens.add(reference(segment, "p", paragraphPen));
-                    if (number(segment, "t", 0) > 0) return true;
+                    if (!timed && number(segment, "t", 0) > 0) timed = true;
                 } else if ((node.getNodeType() == Node.TEXT_NODE || node.getNodeType() == Node.CDATA_SECTION_NODE)
                         && !node.getNodeValue().isEmpty()) {
+                    hasText = true;
                     usedPens.add(paragraphPen);
+                } else if (node instanceof Element other && !other.getTextContent().isEmpty()) {
+                    hasText = true;
                 }
             }
+            if (hasText) {
+                usedPositions.add(reference(placement, "wp", "0"));
+                usedStyles.add(reference(placement, "ws", "0"));
+            }
         }
-        return styledDefinitions(pens, usedPens, "p") || styledDefinitions(positions, usedPositions, "wp")
-                || styledDefinitions(styles, usedStyles, "ws");
+        Authority pen = styledDefinitions(pens, usedPens, "p");
+        Authority position = styledDefinitions(positions, usedPositions, "wp");
+        Authority style = styledDefinitions(styles, usedStyles, "ws");
+        if (pen == Authority.UNRESOLVED || position == Authority.UNRESOLVED || style == Authority.UNRESOLVED) {
+            return Authority.UNRESOLVED;
+        }
+        return timed || pen == Authority.AUTHORED || position == Authority.AUTHORED || style == Authority.AUTHORED
+                ? Authority.AUTHORED : Authority.PLAIN;
     }
 
     private static String reference(Element element, String attribute, String fallback) {
         return element.hasAttribute(attribute) ? element.getAttribute(attribute) : fallback;
     }
 
-    private static boolean styledDefinitions(Map<String, Element> definitions, Set<String> used, String kind) {
+    private static Authority styledDefinitions(Map<String, Element> definitions, Set<String> used, String kind) {
         // Resolve effective values, not an overridden attribute on an unused parent.
         List<Integer> previous = null;
+        boolean styled = false;
+        Map<String, Map<String, String>> resolved = new HashMap<>();
+        ArrayDeque<Element> chain = new ArrayDeque<>();
         for (String id : used) {
-            Map<String, String> attributes = new HashMap<>();
-            Set<String> visited = new HashSet<>();
-            while (visited.size() < 32 && visited.add(id)) {
-                Element element = definitions.get(id);
-                if (element == null) break;
+            // An undefined implicit default is ordinary SRV3. Explicit missing parents are unsupported.
+            if ("0".equals(id) && !definitions.containsKey(id)) continue;
+            String ancestor = id;
+            while (ancestor != null && !resolved.containsKey(ancestor)) {
+                Element element = definitions.get(ancestor);
+                if (element == null) return Authority.UNRESOLVED;
+                chain.push(element);
+                ancestor = element.hasAttribute(kind) ? element.getAttribute(kind) : null;
+            }
+            Map<String, String> attributes = ancestor == null ? Map.of() : resolved.get(ancestor);
+            while (!chain.isEmpty()) {
+                Element element = chain.pop();
+                Map<String, String> inherited = attributes;
                 var attrs = element.getAttributes();
                 for (int i = 0; i < attrs.getLength(); i++) {
                     var attr = attrs.item(i);
-                    attributes.putIfAbsent(attr.getNodeName(), attr.getNodeValue());
+                    if (!VISUAL_ATTRIBUTES.contains(attr.getNodeName())) continue;
+                    if (attributes == inherited) attributes = new HashMap<>(inherited);
+                    attributes.put(attr.getNodeName(), attr.getNodeValue());
                 }
-                if (!element.hasAttribute(kind)) break;
-                id = element.getAttribute(kind);
+                resolved.put(element.getAttribute("id"), attributes);
             }
-            if (attributes.isEmpty()) continue;
+            if (styled) continue;
             if (switch (kind) {
                 case "p" -> styledPen(attributes);
                 case "wp" -> styledPosition(attributes);
                 default -> styledWindow(attributes);
-            }) return true;
+            }) {
+                styled = true;
+                continue;
+            }
             // Even otherwise neutral settings can encode an authored transition.
             // Compare effective visual values, not definition IDs or white aliases.
             List<Integer> current = switch (kind) {
@@ -133,10 +170,10 @@ public final class PublisherCaptionPolicy {
                 case "wp" -> List.of(number(attributes, "av", 100));
                 default -> List.of();
             };
-            if (previous != null && !previous.equals(current)) return true;
+            if (previous != null && !previous.equals(current)) styled = true;
             previous = current;
         }
-        return false;
+        return styled ? Authority.AUTHORED : Authority.PLAIN;
     }
 
     private static boolean styledPen(Map<String, String> e) {

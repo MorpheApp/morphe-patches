@@ -11,7 +11,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
@@ -90,9 +89,7 @@ public final class WebRequests {
             connection.setDoOutput(true);
             connection.setRequestProperty("User-Agent", USER_AGENT);
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-            try (OutputStream output = connection.getOutputStream()) {
-                output.write(payload);
-            }
+            Requester.writeBody(connection, payload);
 
             status = connection.getResponseCode();
             if (status == Requester.HTTP_STATUS_CODE_SUCCESS) {

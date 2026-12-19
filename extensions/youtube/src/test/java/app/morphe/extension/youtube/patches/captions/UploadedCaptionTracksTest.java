@@ -20,100 +20,127 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class UploadedCaptionTracksTest {
+    @Test public void pairingUsesOnlyAutomaticTranslationInputAndLeavesNativeIntervalsIntact() {
+        var policy = StableCaptionBlockPolicyTest.policy(StableCaptionBlockPolicyTest.p(0, 5600,
+                "<s t='0'>We found a quiet path through the woods.</s><s t='2800'> The bridge is still closed.</s>"));
+        var automatic = new CaptionTracks.Track("asr", "en", "video", true, false, "");
+        var uploaded = new CaptionTracks.Track("manual", "en", "video", false, false, "");
+        var source = new CaptionTracks.Captured(automatic, policy, null);
+        assertEquals(1, source.intervals(false).size());
+        assertEquals(2, source.intervals(true).size());
+        assertEquals(1, new CaptionTracks.Captured(uploaded, policy, null).intervals(true).size());
+        var nativeCues = List.of(new CaptionInterval.Text(90, 2376, "Independent upload."));
+        var nativeSource = new CaptionTracks.Captured(automatic, null, nativeCues);
+        assertSame(nativeCues, nativeSource.intervals(true));
+        assertSame(nativeCues, nativeSource.intervals(false));
+    }
+
     @Test
     public void callbackMustBelongToTheExactHandlerRequestAndPlaybackCatalog() {
-        Object handler = new Object(), catalog = new Object();
-        // The native request can compare equal across two loads of the same track.
-        Object request = new String("same track");
-        Object repeated = new String("same track");
+        Object catalog = new Object();
+        Object[] activeCatalog = {catalog};
+        String[] nonce = {"first"};
+        var type = PreferredCaptionLanguagePatch.SubtitleManagerInterface.class;
+        Class<?>[] interfaces = {type, KnownCaptionLanguages.Dispatcher.class};
+        java.lang.reflect.InvocationHandler managerAccess = (proxy, method, args) ->
+                method.getName().equals("patch_captionPlaybackNonce") ? nonce[0] : activeCatalog[0];
+        var manager = type.cast(Proxy.newProxyInstance(type.getClassLoader(), interfaces, managerAccess));
+        var replacement = type.cast(Proxy.newProxyInstance(type.getClassLoader(), interfaces, managerAccess));
+        var installed = new PreferredCaptionLanguagePatch.SubtitleManagerInterface[]{manager};
+        var handlerType = CaptionTracks.CaptionTrackHandlerInterface.class;
+        var handler = handlerType.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{handlerType},
+                (proxy, method, args) -> installed[0]));
+        Object request = new String("same track"), repeated = new String("same track");
         assertEquals(request, repeated);
-        var origin = new CaptionTracks.NativeRequest(new WeakReference<>(handler),
-                new WeakReference<>(request), new WeakReference<>(catalog));
-        assertTrue(origin.matches(handler, request, catalog));
-        assertFalse(origin.matches(handler, repeated, catalog));
-        assertFalse(origin.matches(new Object(), request, catalog));
-        assertFalse(origin.matches(handler, request, new Object()));
-        assertFalse(origin.matches(handler, request, null));
+        var origin = new CaptionTracks.NativeRequest(CaptionTracks.SelectionOwner.from(handler),
+                new WeakReference<>(request));
+        assertTrue(origin.identifies(handler, request));
+        assertTrue(origin.owner().isInstalled());
+        assertFalse(origin.identifies(handler, repeated));
+        assertFalse(origin.identifies(new Object(), request));
+        installed[0] = replacement;
+        assertFalse(origin.owner().isInstalled());
+        installed[0] = manager;
+        activeCatalog[0] = new Object();
+        assertFalse(origin.owner().isInstalled());
+        activeCatalog[0] = catalog;
+        nonce[0] = null;
+        assertFalse(origin.owner().isInstalled());
+        var legacy = CaptionTracks.SelectionOwner.from(handler);
+        assertTrue(legacy.isInstalled());
+        installed[0] = replacement;
+        assertFalse(legacy.isInstalled());
+        installed[0] = manager;
+        activeCatalog[0] = new Object();
+        assertFalse(legacy.isInstalled());
+        activeCatalog[0] = catalog;
+        nonce[0] = "next";
+        assertFalse(origin.owner().isInstalled());
+        nonce[0] = "first";
         var auth = app.morphe.extension.shared.innertube.utils.AuthUtils.isIncognito();
         try {
             app.morphe.extension.shared.innertube.utils.AuthUtils.setIncognitoStatus(!auth);
-            assertFalse(origin.matches(handler, request, catalog));
+            assertFalse(origin.owner().isInstalled());
         } finally {
             app.morphe.extension.shared.innertube.utils.AuthUtils.setIncognitoStatus(auth);
         }
     }
 
-    @SuppressWarnings("unchecked")
+    @Test
+    public void selectionUsesExactRenditionEvenWhenProviderLanguageAndSourceMatch() {
+        var cyrillic = new CaptionTracks.Track("source", "sr-Cyrl", "video", false, false, "");
+        var latin = new CaptionTracks.Track("source", "sr-Latn", "video", false, false, "");
+        var translated = new CaptionTracks.Track("source", "sr-Cyrl", "video", false, true, "");
+        assertEquals(cyrillic.language, latin.language);
+        assertFalse(cyrillic.sameRendition(latin));
+        assertFalse(cyrillic.sameRendition(translated));
+        assertFalse(cyrillic.sameRendition(null));
+        var norwegian = new CaptionTracks.Track("shared", "no", "video", false, true, "");
+        var bokmal = new CaptionTracks.Track("shared", "nb", "video", false, true, "");
+        assertEquals(norwegian.language, bokmal.language);
+        assertFalse(norwegian.sameRendition(bokmal));
+        assertTrue(cyrillic.sameRendition(new CaptionTracks.Track("source", "sr-Cyrl", "video", false, false, "")));
+    }
+
     @Test
     public void capturingSelectedSingleAsrKeepsTheMeasuredBlockPath() throws Exception {
-        var type = Class.forName(CaptionTracks.class.getName() + "$Track");
-        var constructor = type.getDeclaredConstructor(
-                String.class, String.class, String.class, String.class, boolean.class, boolean.class);
-        constructor.setAccessible(true);
         String id = "26P1KyvrmjI";
-        Object track = constructor.newInstance("source", "en", null, id, true, false);
-        var parsingField = CaptionTracks.class.getDeclaredField("parsing");
-        var videoField = CaptionTracks.class.getDeclaredField("video");
-        var sessionField = CaptionTracks.class.getDeclaredField("translatedSession");
-        for (var field : List.of(parsingField, videoField, sessionField)) field.setAccessible(true);
-        var parsing = (ThreadLocal<Object>) parsingField.get(null);
-        Object oldVideo = videoField.get(null);
-        Object oldSession = sessionField.get(null);
+        var track = new CaptionTracks.Track("source", "en", id, true, false, "");
+        var documentField = CaptionTracks.class.getDeclaredField("acceptedSource");
+        documentField.setAccessible(true);
+        Object originalDocument = documentField.get(null);
         try {
-            videoField.set(null, id);
-            sessionField.set(null, null);
-            parsing.set(track);
+            documentField.set(null, null);
             var state = new StableCaptionBlocks.State(true);
-            state.policy = StableCaptionBlockPolicy.parse(CaptionXml.read("""
+            state.policy = StableCaptionBlockPolicy.parseSource(CaptionXml.read("""
                     <timedtext format='3'><body><w t='0' id='1'/>
                     <p w='1' t='1000' d='2000'>Stable text</p></body></timedtext>
                     """.getBytes(StandardCharsets.UTF_8)));
             assertNotNull(state.policy);
-            CaptionTracks.observe(null, state);
+            state.captured = CaptionTracks.Captured.fromXml(track, null, state.policy);
             assertNotNull(state.captured);
-            assertNull("a single source needs a measured plan, not a translation session", state.translation);
+            assertNull("a single source needs a measured plan, not a translation session", CaptionTracks.currentTranslation(state, state.nativeRequest));
         } finally {
-            sessionField.set(null, oldSession);
-            videoField.set(null, oldVideo);
-            parsing.remove();
+            documentField.set(null, originalDocument);
         }
     }
 
-    @SuppressWarnings("unchecked")
     @Test
     public void prefetchedNativeTrackKeepsMetadataWithoutReplacingSelectedSession() throws Exception {
-        var type = Class.forName(CaptionTracks.class.getName() + "$Track");
-        var constructor = type.getDeclaredConstructor(
-            String.class, String.class, String.class, String.class, boolean.class, boolean.class);
-        constructor.setAccessible(true);
-        Object track = constructor.newInstance("prefetched-source", "de", "tr", "26P1KyvrmjI", false, false);
-        var parsingField = CaptionTracks.class.getDeclaredField("parsing");
-        parsingField.setAccessible(true);
-        var videoField = CaptionTracks.class.getDeclaredField("video");
-        videoField.setAccessible(true);
-        Object oldVideo = videoField.get(null);
-        var sessionField = CaptionTracks.class.getDeclaredField("translatedSession");
-        sessionField.setAccessible(true);
-        Object oldSession = sessionField.get(null);
-        ThreadLocal<Object> parsing = (ThreadLocal<Object>) parsingField.get(null);
-        assertNotNull(parsing);
-        try {
-            videoField.set(null, "other-video");
-            parsing.set(track);
-            var state = new StableCaptionBlocks.State(false);
-            CaptionTracks.observe(
-                CaptionXml.read(
-                    "<timedtext format='3'><body><p t='1000' d='1000'>Original</p></body></timedtext>"
-                        .getBytes(StandardCharsets.UTF_8)),
-                state);
-            assertNotNull("cached prefetch must remain capturable when selected later", state.captured);
-            assertNull("provider metadata cannot enable measured Stable Blocks", state.policy);
-            assertNull("prefetch cannot become the active output", state.translation);
-            assertSame(oldSession, sessionField.get(null));
-        } finally {
-            videoField.set(null, oldVideo);
-            parsing.remove();
-        }
+        var track = new CaptionTracks.Track("prefetched-source", "de", "26P1KyvrmjI", false, false, "");
+        var documentField = CaptionTracks.class.getDeclaredField("acceptedSource");
+        documentField.setAccessible(true);
+        Object originalDocument = documentField.get(null);
+        var state = new StableCaptionBlocks.State(false);
+        state.captured = CaptionTracks.Captured.fromXml(track,
+            CaptionXml.read(
+                "<timedtext format='3'><body><p t='1000' d='1000'>Original</p></body></timedtext>"
+                    .getBytes(StandardCharsets.UTF_8)),
+            state.policy);
+        assertNotNull("cached prefetch must remain capturable when selected later", state.captured);
+        assertNull("provider metadata cannot enable measured Stable Blocks", state.policy);
+        assertNull("prefetch cannot become the active output", CaptionTracks.currentTranslation(state, state.nativeRequest));
+        assertSame(originalDocument, documentField.get(null));
     }
     record Track(String language, String vss, String url)
         implements AutoTranslateCaptionsPatch.CaptionTrackInterface {
@@ -131,6 +158,9 @@ public class UploadedCaptionTracksTest {
             throw new AssertionError("Probe must not manufacture translation descriptors");
         }
     }
+    private static CaptionTracks.Track descriptor(Track track) {
+        return new CaptionTracks.Track(AutoTranslateCaptionsPatch.sourceIdentity(track), track.language(), "26P1KyvrmjI", false, false, "");
+    }
     private Track authored(String language) {
         return new Track(language, "." + language,
             "https://www.youtube.com/api/timedtext?v=26P1KyvrmjI&lang=" + language + "&caps=asr");
@@ -140,11 +170,27 @@ public class UploadedCaptionTracksTest {
         return candidate.track();
     }
     @Test
+    public void nativeReuseRequiresTheExactSelectedFile() {
+        var selected = authored("en");
+        var first = CaptionTracks.findUploadedTrack(List.of(selected), "en", false, "26P1KyvrmjI");
+        assertNotNull(first);
+        assertTrue(first.matches(descriptor(selected)));
+        assertTrue(first.matches(descriptor(new Track("en", ".en", selected.url + "&sig=renewed"))));
+        var unrelated = new Track("en", ".en", selected.url.replace("26P1KyvrmjI", "12345678901"));
+        assertSame(selected, track(CaptionTracks.findUploadedTrack(List.of(unrelated, selected), "en", false, "26P1KyvrmjI")));
+        assertTrue(first.matches(descriptor(authored("en"))));
+        assertFalse(first.matches(descriptor(new Track("en", ".en", selected.url + "&name=description"))));
+        assertFalse(first.matches(descriptor(new Track("en", ".en.alternate", selected.url))));
+        assertFalse(first.matches(descriptor(new Track("en-GB", ".en", selected.url))));
+        assertFalse(first.matches(descriptor(new Track("en", ".en", selected.url.replace("26P1KyvrmjI", "12345678901")))));
+    }
+
+    @Test
     public void findsSecondLanguageInFullCatalogWithoutSelectingAnotherTrack() {
         var tr = authored("tr");
         var de = authored("de");
-        assertSame(de, track(CaptionTracks.findUploadedTrack(List.of(tr, de), "de")));
-        assertSame(tr, track(CaptionTracks.findUploadedTrack(List.of(de, tr), "tr")));
+        assertSame(de, track(CaptionTracks.findUploadedTrack(List.of(tr, de), "de", false, "26P1KyvrmjI")));
+        assertSame(tr, track(CaptionTracks.findUploadedTrack(List.of(de, tr), "tr", false, "26P1KyvrmjI")));
     }
     @Test
     public void rejectsAsrAndTranslatedCandidates() {
@@ -152,7 +198,7 @@ public class UploadedCaptionTracksTest {
             new Track("tr", "a.tr", "https://www.youtube.com/api/timedtext?v=26P1KyvrmjI&lang=tr&kind=asr");
         var translated = new Track(
             "tr", "t.en.tr", "https://www.youtube.com/api/timedtext?v=26P1KyvrmjI&lang=en&tlang=tr");
-        assertNull(CaptionTracks.findUploadedTrack(List.of(asr, translated), "tr"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(asr, translated), "tr", false, "26P1KyvrmjI"));
     }
 
     @Test
@@ -191,82 +237,74 @@ public class UploadedCaptionTracksTest {
         var uncommon = authored("qaa");
         assertSame(uncommon, track(CaptionTracks.findOriginalSecondaryTrack(
                 List.of(uncommon), "26P1KyvrmjI", "qaa", "en")));
-        assertEquals("qaa", CaptionTracks.originalSecondaryOutput("qaa", "en", "en", true, true));
-        assertNull(CaptionTracks.originalSecondaryOutput("qaa", "en", "en", false, true));
-        assertEquals("qaa", CaptionTracks.originalSecondaryOutput("qaa", "qaa", "en", false, true));
+        assertNull(CaptionTracks.originalSecondaryTarget("qaa", "en", "en", true));
+        assertEquals("qaa", CaptionTracks.originalSecondaryTarget("qaa", "qaa", "en", true));
+    }
+    @Test
+    public void genericChineseUploadMatchesSimplifiedAlias() {
+        var simplified = authored("zh-Hans");
+        assertSame(simplified, track(CaptionTracks.findUploadedTrack(
+                List.of(simplified), "zh", false, "26P1KyvrmjI")));
+        var generic = authored("zh");
+        assertSame(generic, track(CaptionTracks.findUploadedTrack(
+                List.of(generic), "zh-Hans", false, "26P1KyvrmjI")));
+        assertNull(CaptionTracks.findUploadedTrack(
+                List.of(authored("zh-Hant")), "zh", false, "26P1KyvrmjI"));
     }
     @Test
     public void regionsAndScriptsDoNotCollapse() {
-        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("pt-BR")), "pt-PT"));
-        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("zh-Hans")), "zh-Hant"));
-        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("sr-Cyrl")), "sr-Latn"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("pt-BR")), "pt-PT", false, "26P1KyvrmjI"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("zh-Hans")), "zh-Hant", false, "26P1KyvrmjI"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("sr-Cyrl")), "sr-Latn", false, "26P1KyvrmjI"));
     }
     @Test
     public void canonicalAliasKeepsOriginalDescriptor() {
         var legacy = authored("iw");
-        assertSame(legacy, track(CaptionTracks.findUploadedTrack(List.of(legacy), "he")));
+        assertSame(legacy, track(CaptionTracks.findUploadedTrack(List.of(legacy), "he", false, "26P1KyvrmjI")));
     }
     @Test
     public void doesNotInventMissingLanguage() {
-        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("en")), "tr"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("en")), "tr", false, "26P1KyvrmjI"));
     }
     @Test
     public void rejectsDuplicateIdentityParameters() {
         var bad = new Track("tr", ".tr", authored("tr").url() + "&lang=de");
-        assertNull(CaptionTracks.findUploadedTrack(List.of(bad), "tr"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(bad), "tr", false, "26P1KyvrmjI"));
     }
     @Test
     public void invalidNativeIdentifierIsRejectedWithoutCrashingCatalogScan() {
         var invalid = new Track("tr", null, authored("tr").url());
-        assertNull(CaptionTracks.findUploadedTrack(List.of(invalid), "tr"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(invalid), "tr", false, "26P1KyvrmjI"));
     }
 
     @Test
     public void selectedVideoStateRequiresAnActualEnabledSelection() throws Exception {
         var type = CaptionTracks.class;
-        var video = type.getDeclaredField("video");
-        var source = type.getDeclaredField("source");
-        var disabled = type.getDeclaredField("selectionDisabled");
-        video.setAccessible(true);
-        source.setAccessible(true);
-        disabled.setAccessible(true);
-        Object oldVideo = video.get(null), oldSource = source.get(null), oldDisabled = disabled.get(null);
+        var selection = type.getDeclaredField("installedSelection");
+        selection.setAccessible(true);
+        Object oldSelection = selection.get(null);
         try {
-            video.set(null, "26P1KyvrmjI");
-            source.set(null, "source");
-            disabled.set(null, false);
+            var descriptor = new CaptionTracks.Track("source", "en", "26P1KyvrmjI", false, false, "");
+            selection.set(null, new CaptionTracks.InstalledSelection(null, descriptor, null));
             assertTrue(CaptionTracks.isSelectedVideo("26P1KyvrmjI"));
             assertFalse(CaptionTracks.isSelectedVideo("differentId"));
-            disabled.set(null, true);
-            assertFalse(CaptionTracks.isSelectedVideo("26P1KyvrmjI"));
-            disabled.set(null, false);
-            source.set(null, null);
+            selection.set(null, null);
             assertFalse(CaptionTracks.isSelectedVideo("26P1KyvrmjI"));
             assertFalse(CaptionTracks.isSelectedVideo(null));
         } finally {
-            video.set(null, oldVideo);
-            source.set(null, oldSource);
-            disabled.set(null, oldDisabled);
+            selection.set(null, oldSelection);
         }
     }
 
     @Test
     public void lateUploadedResultOnlyReloadsWhileCaptionsAreEnabled() throws Exception {
         var type = CaptionTracks.class;
-        var disabled = type.getDeclaredField("selectionDisabled");
-        var uploadedHandler = type.getDeclaredField("uploadedHandler");
-        var selectedHandler = type.getDeclaredField("selectedHandler");
-        var uploadedCatalog = type.getDeclaredField("uploadedCatalog");
-        var reload = type.getDeclaredMethod("reloadUploaded");
-        disabled.setAccessible(true);
-        uploadedHandler.setAccessible(true);
-        selectedHandler.setAccessible(true);
-        uploadedCatalog.setAccessible(true);
+        var selection = type.getDeclaredField("installedSelection");
+        var reload = type.getDeclaredMethod("reloadUploaded", CaptionTracks.SelectionOwner.class,
+                CaptionTracks.UploadedCaptionCallback.class);
+        selection.setAccessible(true);
         reload.setAccessible(true);
-        final boolean oldDisabled = disabled.getBoolean(null);
-        Object oldHandler = uploadedHandler.get(null);
-        Object oldSelectedHandler = selectedHandler.get(null);
-        Object oldCatalog = uploadedCatalog.get(null);
+        Object oldSelection = selection.get(null);
 
         AtomicInteger reloads = new AtomicInteger();
         Object catalog = new Object();
@@ -292,24 +330,23 @@ public class UploadedCaptionTracksTest {
             }
         };
         try {
-            uploadedHandler.set(null, new WeakReference<>(handler));
-            selectedHandler.set(null, new WeakReference<>(handler));
-            uploadedCatalog.set(null, new WeakReference<>(catalog));
-            disabled.setBoolean(null, false);
-            reload.invoke(null);
+            var origin = CaptionTracks.SelectionOwner.from(handler);
+            var descriptor = new CaptionTracks.Track("source", "en", "26P1KyvrmjI", false, false, "");
+            selection.set(null, new CaptionTracks.InstalledSelection(origin, descriptor, null));
+            reload.invoke(null, origin, null);
             assertEquals(1, reloads.get());
-            disabled.setBoolean(null, false);
             currentCatalog[0] = new Object();
-            reload.invoke(null);
+            reload.invoke(null, origin, null);
             assertEquals(1, reloads.get());
-            disabled.setBoolean(null, true);
-            reload.invoke(null);
+            currentCatalog[0] = catalog;
+            selection.set(null, null);
+            reload.invoke(null, origin, null);
+            assertEquals(1, reloads.get());
+            selection.set(null, new CaptionTracks.InstalledSelection(CaptionTracks.SelectionOwner.from(handler), descriptor, null));
+            reload.invoke(null, origin, null);
             assertEquals(1, reloads.get());
         } finally {
-            disabled.setBoolean(null, oldDisabled);
-            uploadedHandler.set(null, oldHandler);
-            selectedHandler.set(null, oldSelectedHandler);
-            uploadedCatalog.set(null, oldCatalog);
+            selection.set(null, oldSelection);
             Reference.reachabilityFence(handler);
         }
     }
@@ -318,9 +355,9 @@ public class UploadedCaptionTracksTest {
     public void appDefaultCanUseGenericUploadedLanguage() {
         var english = authored("en");
         assertSame(english, track(CaptionTracks.findUploadedTrack(
-            List.of(english), Locale.US.toLanguageTag(), true)));
+            List.of(english), Locale.US.toLanguageTag(), true, "26P1KyvrmjI")));
         var turkish = authored("tr");
-        assertSame(turkish, track(CaptionTracks.findUploadedTrack(List.of(turkish), "tr-TR", true)));
+        assertSame(turkish, track(CaptionTracks.findUploadedTrack(List.of(turkish), "tr-TR", true, "26P1KyvrmjI")));
     }
 
     @Test
@@ -328,18 +365,19 @@ public class UploadedCaptionTracksTest {
         var generic = authored("en");
         var regional = authored("en-US");
         assertSame(regional, track(CaptionTracks.findUploadedTrack(
-            List.of(generic, regional), "en-US", true)));
-        assertNull(CaptionTracks.findUploadedTrack(List.of(generic), "en-US", false));
-        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("pt-BR")), "pt-PT", true));
-        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("pt")), "pt-PT", true));
+            List.of(generic, regional), "en-US", true, "26P1KyvrmjI")));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(generic), "en-US", false, "26P1KyvrmjI"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("pt-BR")), "pt-PT", true, "26P1KyvrmjI"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("pt")), "pt-PT", true, "26P1KyvrmjI"));
     }
 
     @Test
     public void appDefaultNeverDropsAnExplicitScript() {
-        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("sr")), "sr-Cyrl", true));
-        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("zh-Hans")), "zh-Hant-TW", true));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("sr")), "sr-Cyrl", true, "26P1KyvrmjI"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("sr")), "sr_Cyrl", true, "26P1KyvrmjI"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("zh-Hans")), "zh-Hant-TW", true, "26P1KyvrmjI"));
         var traditional = authored("zh-Hant");
         assertSame(traditional, track(CaptionTracks.findUploadedTrack(
-            List.of(traditional), "zh-Hant-TW", true)));
+            List.of(traditional), "zh-Hant-TW", true, "26P1KyvrmjI")));
     }
 }

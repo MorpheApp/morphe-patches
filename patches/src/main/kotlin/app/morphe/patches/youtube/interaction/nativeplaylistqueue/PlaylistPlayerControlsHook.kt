@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -26,12 +27,14 @@ internal fun installPlaylistPlayerControls(
             .instructionMatches.last().fieldReference
         val request = playlistNavigationSingletonFingerprint(wrapperType, enumField)
             .instructionMatches.last().fieldReference
-        request to playlistControlAvailabilityFingerprint(navigatorType, request)
+        request to playlistControlAvailabilityFingerprint(navigatorType, request).match()
     }
 
     val controlsType = availability.first().second.originalClassDef.type
-    check(availability.all { it.second.originalClassDef.type == controlsType }) {
-        "Native playlist queue: Next/Previous must share their native controls owner"
+    if (validate) {
+        check(availability.all { it.second.originalClassDef.type == controlsType }) {
+            "Native playlist queue: Next/Previous must share their native controls owner"
+        }
     }
 
     val controls = mutableClassDefBy(controlsType)
@@ -65,8 +68,10 @@ internal fun installPlaylistPlayerControls(
         val compare = match.instructionMatches.last().getInstruction<TwoRegisterInstruction>()
         val cachedMatch = match.instructionMatches[match.instructionMatches.lastIndex - 1]
         val cached = cachedMatch.getInstruction<TwoRegisterInstruction>()
-        check(compare.registerA == cached.registerA || compare.registerB == cached.registerA) {
-            "Native playlist queue: control availability must compare the cached and computed values"
+        if (validate) {
+            check(compare.registerA == cached.registerA || compare.registerB == cached.registerA) {
+                "Native playlist queue: control availability must compare the cached and computed values"
+            }
         }
 
         val originalRegister = if (compare.registerA == cached.registerA) compare.registerB else compare.registerA

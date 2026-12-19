@@ -217,23 +217,11 @@ public final class WatchedVideoFilter extends Filter {
      */
     private static float getProgress(LockupViewModel card) {
         for (ThumbnailOverlay overlay : card.getContentImage().getThumbnailViewModel().getOverlaysList()) {
-            if (overlay.hasThumbnailElementOverlay()) {
-                // Progress bar that Feed card layout draws over the thumbnail of a classic video
-                // converted to a card. It has the watched fraction of the classic layout.
-                final float fraction = overlay.getThumbnailElementOverlay().getElement().getType()
-                        .getComponentType().getModel().getLockupModel().getViewModel()
-                        .getThumbnailBottomOverlayViewModel().getProgressBar()
-                        .getThumbnailOverlayProgressBarViewModel().getProgress();
-                if (fraction > 0) {
-                    return fraction;
-                }
-            } else {
-                // The cards have the watched percentage.
-                final float percentage = overlay.getThumbnailBottomOverlayViewModel().getProgressBar()
-                        .getThumbnailOverlayProgressBarViewModel().getProgress();
-                if (percentage > 0) {
-                    return percentage / 100;
-                }
+            // The cards have the watched percentage.
+            final float percentage = overlay.getThumbnailBottomOverlayViewModel().getProgressBar()
+                    .getThumbnailOverlayProgressBarViewModel().getProgress();
+            if (percentage > 0) {
+                return percentage / 100;
             }
         }
         return 0;

@@ -18,6 +18,7 @@ import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
 import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.videoquality.VideoQualityPickerCommandFingerprint
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/ModernVideoQualityMenuPatch;"

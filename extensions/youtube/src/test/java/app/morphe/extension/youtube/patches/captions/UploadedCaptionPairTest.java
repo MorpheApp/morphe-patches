@@ -9,6 +9,7 @@ package app.morphe.extension.youtube.patches.captions;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -18,8 +19,9 @@ import java.util.List;
 import java.util.TreeSet;
 
 public class UploadedCaptionPairTest {
-    private record NativeCue(String text) implements StableCaptionBlocks.Cue {
-        public boolean patch_isCaptionVisible() { return true; }
+    private record NativeCue(String text, boolean visible) implements StableCaptionBlocks.Cue {
+        NativeCue(String text) { this(text, true); }
+        public boolean patch_isCaptionVisible() { return visible; }
         public int patch_getCaptionId() { return 0; }
         public CharSequence patch_getOriginalCaptionFull() { return text; }
         public CharSequence patch_getOriginalCaptionVisible() {
@@ -93,6 +95,74 @@ public class UploadedCaptionPairTest {
         return new UploadedCaptionPair(timeline(tr), timeline(de));
     }
     @Test
+    public void mixedUploadsKeepCompleteSourceCuesAndReadEachVisibleLaneAtItsOwnTime() {
+        var document = StableCaptionBlockPolicyTest.automaticDocument(
+                StableCaptionBlockPolicyTest.p(0, 1300, "One.") + StableCaptionBlockPolicyTest.p(1000, 1000, "Two."));
+        var track = new CaptionTracks.Track("a.en", "en", "video", true, false, "");
+        var original = timeline(List.of(new StableCaptionBlockPolicy.Block(0, 1000, "One.", true),
+                new StableCaptionBlockPolicy.Block(1000, 2000, "Two.", true)));
+        var upload = timeline(List.of(new StableCaptionBlockPolicy.Block(40, 2500, "Hallo", true)));
+        for (boolean stable : List.of(true, false)) {
+            var state = new StableCaptionBlocks.State(true);
+            state.policy = stable ? StableCaptionBlockPolicy.parseForStableBlocks(document) : null;
+            state.captured = CaptionTracks.Captured.fromXml(track, document, state.policy);
+            assertTrue(state.captured.policy().nativeTiming);
+            var groups = state.captured.intervals(true);
+            assertEquals(1, groups.size());
+            assertEquals("One. Two.", groups.getFirst().text());
+            state.unmergedPrimary = original;
+            state.mergedTracks = new UploadedCaptionPair(null, upload);
+            var session = FakeTranslator.session(groups, "en", "en", "de", (from, to, texts) -> {
+                throw new AssertionError("An uploaded translation must not trigger a request");
+            }, Runnable::run, ignored -> {}, ignored -> {}, true, false);
+            for (int time : List.of(100, 1100, 2100, 100)) {
+                var frame = new StableCaptionBlocks.Frame(state, time, time);
+                session.demand(time, 1);
+                var sample = session.snapshot(time, true, time, frame.sourceText(new NativeCue("Hallo")));
+                var shown = frame.lanes(time, sample);
+                String expected = time < 1000 ? "One." : time < 2000 ? "Two." : "";
+                assertEquals(expected, shown.primary());
+                assertEquals("Hallo", shown.secondary());
+                var current = frame.lanes(time, session.retainedAt(time));
+                var reading = DualCaptionOverlay.Reading.visible(shown, current, true, true);
+                assertEquals(expected, reading.primary());
+                assertEquals("Hallo", reading.secondary());
+                assertNull(DualCaptionOverlay.Reading.visible(shown, frame.lanes(2500, null), true, true));
+            }
+        }
+    }
+
+    @Test
+    public void completeNativeTextComesFromTheSourceWindowEvenWithoutAStablePlan() {
+        var document = StableCaptionBlockPolicyTest.automaticDocument(
+                StableCaptionBlockPolicyTest.p(0, 1000, "One.") + StableCaptionBlockPolicyTest.p(1100, 900, "Two."));
+        var state = new StableCaptionBlocks.State(false);
+        var track = new CaptionTracks.Track("a.en", "en", "video", true, false, "");
+        state.captured = CaptionTracks.Captured.fromXml(track, document, null);
+        var frame = new StableCaptionBlocks.Frame(state, 1150, 1100);
+        assertEquals("Two.", frame.sourceText(new NativeCue("Two.")));
+        state.unmergedPrimary = timeline(List.of(new StableCaptionBlockPolicy.Block(0, 1000, "One.", true),
+                new StableCaptionBlockPolicy.Block(1100, 2000, "Two.", true)));
+        state.mergedTracks = new UploadedCaptionPair(timeline(read(SECOND)), null);
+        var gap = new StableCaptionBlocks.Frame(state, 1050, 1050);
+        assertEquals("", gap.sourceText(new NativeCue("Second original")));
+        var session = FakeTranslator.session(state.captured.intervals(true), "en", "de", "en",
+                (from, to, texts) -> List.of(), Runnable::run, ignored -> {}, ignored -> {}, false, true);
+        var sample = session.snapshot(1150, true, 1150, frame.sourceText(new NativeCue("Second original")));
+        var shown = frame.lanes(1150, sample);
+        assertEquals("Second original", shown.primary());
+        assertEquals("Two.", shown.secondary());
+        state.nativePair = new NativeCaptionPair(state.mergedTracks, state.unmergedPrimary);
+        assertEquals("Two.", frame.sourceText(new NativeCue("Two.")));
+        assertEquals("", frame.lanes(1150, sample).primary());
+        assertEquals("Two.", frame.lanes(1150, sample).secondary());
+        var progressive = StableCaptionBlockPolicyTest.automaticDocument(
+                StableCaptionBlockPolicyTest.p(0, 1000, "<s>One.</s><s t='500'> Two.</s>"));
+        state.captured = CaptionTracks.Captured.fromXml(track, progressive, null);
+        assertNull(frame.sourceText(new NativeCue("One.")));
+    }
+
+    @Test
     public void usesUploadedTextInsteadOfTranslatedFallback() {
         var f = pair().at(100, "machine Turkish", "machine German", 0);
         assertEquals("First original", f.primary());
@@ -140,4 +210,22 @@ public class UploadedCaptionPairTest {
         assertTrue(p.at(5125, "", "", 0).primary().startsWith("First before gap"));
         assertEquals("", p.at(0, "fake", "fake", 0).primary());
     }
+    @Test public void visibleWindowsKeepTheirLineBreaksAndHiddenTextDoesNotLeak() {
+        var track = new StableCaptionBlocks.Timeline() {
+            public List<?> patch_getOriginalCaptions(long time) {
+                return List.of(new NativeCue("first  speaker\n[music]"), new NativeCue("retired", false),
+                        new NativeCue("second speaker"));
+            }
+            public StableCaptionBlocks.State patch_getBlockState() { return null; }
+            public StableCaptionBlocks.Timeline patch_mergeWith(StableCaptionBlocks.Timeline other) {
+                throw new UnsupportedOperationException();
+            }
+            public void patch_setBlockState(StableCaptionBlocks.State state) {}
+            public List<Long> patch_getCaptionEventTimes() { return List.of(0L); }
+        };
+        var frame = new UploadedCaptionPair(null, track).at(0, "primary", "", 0);
+        assertEquals("first  speaker\n[music]\nsecond speaker", frame.secondary());
+        assertEquals("primary", frame.primary());
+    }
+
 }

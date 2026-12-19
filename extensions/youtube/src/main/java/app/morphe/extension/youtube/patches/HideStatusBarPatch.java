@@ -14,7 +14,6 @@ import android.content.res.Configuration;
 import android.graphics.Insets;
 import android.graphics.Rect;
 import android.os.Build;
-import android.os.Bundle;
 import android.view.DisplayCutout;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,6 +32,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -87,8 +87,7 @@ public final class HideStatusBarPatch {
      * and a theme the activity sets after that, such as the Morphe settings theme, is not applied.
      */
     private static final Application.ActivityLifecycleCallbacks ACTIVITY_LIFECYCLE_CALLBACKS
-            = new Application.ActivityLifecycleCallbacks() {
-
+            = new ActivityLifecycleAdapter() {
         public void onActivityStarted(@NonNull Activity activity) {
             try {
                 hideStatusBar(activity);
@@ -96,13 +95,6 @@ public final class HideStatusBarPatch {
                 Logger.printException(() -> "onActivityStarted failure", ex);
             }
         }
-
-        public void onActivityCreated(@NonNull Activity a, @Nullable Bundle b) {}
-        public void onActivityResumed(@NonNull Activity a) {}
-        public void onActivityPaused(@NonNull Activity a) {}
-        public void onActivityStopped(@NonNull Activity a) {}
-        public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle b) {}
-        public void onActivityDestroyed(@NonNull Activity a) {}
     };
 
     private static boolean activityLifecycleCallbacksRegistered;
@@ -117,8 +109,7 @@ public final class HideStatusBarPatch {
      * when it is initialized, so its position is watched once it is started.
      */
     private static final Application.ActivityLifecycleCallbacks WINDOW_POSITION_LIFECYCLE_CALLBACKS
-            = new Application.ActivityLifecycleCallbacks() {
-
+            = new ActivityLifecycleAdapter() {
         public void onActivityStarted(@NonNull Activity activity) {
             try {
                 if (windowPositionActivities.remove(activity)) {
@@ -133,13 +124,6 @@ public final class HideStatusBarPatch {
                 Logger.printException(() -> "onActivityStarted window position failure", ex);
             }
         }
-
-        public void onActivityCreated(@NonNull Activity a, @Nullable Bundle b) {}
-        public void onActivityResumed(@NonNull Activity a) {}
-        public void onActivityPaused(@NonNull Activity a) {}
-        public void onActivityStopped(@NonNull Activity a) {}
-        public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle b) {}
-        public void onActivityDestroyed(@NonNull Activity a) {}
     };
 
     private static boolean windowPositionLifecycleCallbacksRegistered;
@@ -181,6 +165,23 @@ public final class HideStatusBarPatch {
      * see {@link #setWindowInsetsTop(Rect, Rect)}.
      */
     private static volatile int maxWindowInsetTop = -1;
+
+    /**
+     * Main activity last initialized, whose window shows the player, see {@link #getPlayerOverlaysInsets(Rect)}.
+     */
+    private static WeakReference<Activity> mainActivity = new WeakReference<>(null);
+
+    /**
+     * Last top inset of the player overlays logged, see {@link #getPlayerOverlaysInsets(Rect)}.
+     */
+    @Nullable
+    private static String lastPlayerOverlaysInsetsLog;
+
+    /**
+     * Last system window insets logged, see {@link #setSystemWindowInsetTop(Rect, View)}.
+     */
+    @Nullable
+    private static volatile String lastInsetTopLog;
 
     /**
      * Height of the status bar background view last logged, see {@link #hideStatusBarBackground(View)}.
@@ -281,6 +282,8 @@ public final class HideStatusBarPatch {
      * Called when the main activity is created.
      */
     public static void initialize(Activity activity) {
+        mainActivity = new WeakReference<>(activity);
+
         // The window position and the tabletop layout are watched once the activity is started,
         // see watchWindowPosition() and TabletopStatusBar.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || HIDE_STATUS_BAR_TABLETOP) {
@@ -739,15 +742,114 @@ public final class HideStatusBarPatch {
         try {
             View decorView = view.getRootView();
             WindowInsets insets = decorView.getRootWindowInsets();
-            if (insets == null || isStatusBarVisible(decorView)) {
+            if (insets == null) {
                 return;
             }
+            final int insetTop = systemWindowInsets.top;
+            final boolean statusBarVisible = isStatusBarVisible(decorView);
+            if (!statusBarVisible) {
+                systemWindowInsets.top = watchingVideo && !AVOID_CUTOUT
+                        ? 0 : getDisplayCutoutInsetTop(insets);
+            }
 
-            systemWindowInsets.top = watchingVideo && !AVOID_CUTOUT
-                    ? 0 : getDisplayCutoutInsetTop(insets);
+            final String insetTopLog = "System window inset top: " + insetTop + " -> " + systemWindowInsets.top
+                    + ", status bar visible: " + statusBarVisible + ", watching: " + watchingVideo
+                    + ", player type: " + PlayerType.getCurrent()
+                    + ", display cutout top: " + getDisplayCutoutInsetTop(insets)
+                    + ", stable inset top: " + insets.getStableInsetTop();
+            if (!insetTopLog.equals(lastInsetTopLog)) {
+                lastInsetTopLog = insetTopLog;
+                Logger.printDebug(() -> insetTopLog);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "setSystemWindowInsetTop failure", ex);
         }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * In fullscreen and in multi-window the player overlays make room for the display cutout, for
+     * the stable insets and with 21.25+ for the system window insets. The stable insets keep the height
+     * of the status bar also when it is hidden, and on some devices so do the system window insets.
+     * The overlays can also keep the insets read before the screen was rotated to landscape,
+     * with the display cutout still at the top. The top bar of the overlays is then laid out below
+     * an empty bar (<a href="https://github.com/MorpheApp/morphe-patches/issues/6508">issue 6508</a>).
+     * While the status bar is hidden, the top inset is kept within the display cutout at the top
+     * of the window, so the overlays still make room for a front camera hole.
+     * The status bar can still be shown, such as in multi-window, and then nothing is changed.
+     */
+    public static Rect getPlayerOverlaysInsets(Rect insets) {
+        Rect overlaysInsets = insets;
+        if (insets.top != 0 && (HIDE_STATUS_BAR || getHiddenTabletopStatusBar() != null)) {
+            try {
+                Activity activity = mainActivity.get();
+                View decorView = activity == null ? null : activity.getWindow().getDecorView();
+                WindowInsets windowInsets = decorView == null ? null : decorView.getRootWindowInsets();
+                if (windowInsets != null && !isStatusBarVisible(decorView)) {
+                    final int maxInsetTop = getDisplayCutoutInsetTop(windowInsets);
+                    if (insets.top > maxInsetTop) {
+                        overlaysInsets = new Rect(insets);
+                        overlaysInsets.top = maxInsetTop;
+                    }
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "getPlayerOverlaysInsets failure", ex);
+            }
+        }
+
+        if (insets.top != 0 || HIDE_STATUS_BAR || HIDE_STATUS_BAR_TABLETOP) {
+            // The insets of the window when the overlays are laid out, to compare them with
+            // the insets the overlays use, which can be read before the screen was rotated.
+            String windowInsetsLog = "none";
+            try {
+                Activity activity = mainActivity.get();
+                View decorView = activity == null ? null : activity.getWindow().getDecorView();
+                WindowInsets windowInsets = decorView == null ? null : decorView.getRootWindowInsets();
+                if (windowInsets != null) {
+                    windowInsetsLog = "display cutout top: " + getDisplayCutoutInsetTop(windowInsets)
+                            + ", stable inset top: " + windowInsets.getStableInsetTop()
+                            + ", status bar visible: " + isStatusBarVisible(decorView)
+                            + ", landscape: " + (activity.getResources().getConfiguration().orientation
+                            == Configuration.ORIENTATION_LANDSCAPE);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "getPlayerOverlaysInsets window insets failure", ex);
+            }
+
+            final String insetsLog = "Player overlays insets: " + insets + " -> top " + overlaysInsets.top
+                    + ", player type: " + PlayerType.getCurrent() + ", window: " + windowInsetsLog;
+            if (!insetsLog.equals(lastPlayerOverlaysInsetsLog)) {
+                lastPlayerOverlaysInsetsLog = insetsLog;
+                Logger.printDebug(() -> insetsLog);
+            }
+        }
+        return overlaysInsets;
+    }
+
+    /**
+     * Injection point. 20.51 - 21.48.
+     * <p>
+     * Without the edge to edge top bar, the layout of the window consumes the window insets,
+     * so the views of the player are not given new insets. The player overlays keep the insets
+     * read when the player was created, such as the insets of portrait in fullscreen landscape,
+     * and the top bar of the overlays is laid out below an empty bar
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/6508">issue 6508</a>).
+     * The overlays then use the insets the layout of the window sends on every change,
+     * the same as 20.26 does without the edge to edge top bar.
+     *
+     * @param insets             The insets the views of the player are given.
+     * @param windowLayoutInsets The insets the layout of the window sends.
+     * @return The insets the player overlays use.
+     */
+    public static Object getPlayerOverlaysInsetsSource(Object insets, @Nullable Object windowLayoutInsets) {
+        final boolean useWindowLayoutInsets = EDGE_TO_EDGE_TOP_BAR_TURNED_OFF && windowLayoutInsets != null;
+        Logger.printDebug(() -> "Player overlays insets source: "
+                + (useWindowLayoutInsets ? "window layout" : "player views")
+                + " (player views: " + (insets == null ? null : insets.getClass().getName())
+                + ", window layout: " + (windowLayoutInsets == null ? null : windowLayoutInsets.getClass().getName())
+                + ", edge to edge top bar: " + isEdgeToEdgeTopBar() + ")");
+        return useWindowLayoutInsets ? windowLayoutInsets : insets;
     }
 
     /**

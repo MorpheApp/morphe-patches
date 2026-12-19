@@ -77,6 +77,26 @@ internal object ShortsPlayerViewCreatedFingerprint : Fingerprint(
 )
 
 /**
+ * Looks up the Shorts header with the back button, title, search and menu buttons,
+ * which the app then sets up and shows.
+ */
+internal object ShortsStaticHeaderFingerprint : Fingerprint(
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "reel_static_header_group"),
+        methodCall(
+            smali = "Landroid/view/View;->findViewById(I)Landroid/view/View;",
+            location = MatchAfterWithin(5)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            type = "Landroid/view/View;",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
  * Reads the height of the navigation bar, the bottom bar container, for the room below the Shorts player.
  * 21.48 and older read it in the method of [ShortsPlayerViewCreatedFingerprint].
  */
@@ -174,7 +194,44 @@ internal object RenderNextUIFeatureFlagFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Keeps the first tap of a double tap in one of two fields, depending on whether the taps are traced.
+ */
 internal object DoubleTapToLikeLogicFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+    filters = listOf(
+        literal(255),
+        methodCall("Landroid/view/MotionEvent;->getEventTime()J"),
+        methodCall("Ljava/lang/Math;->hypot(DD)D"),
+        // If the taps are traced.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(),
+            returnType = "Z",
+            location = MatchAfterWithin(15)
+        ),
+        // Traced first tap.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(15)
+        ),
+        opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
+        // If there is a first tap that is not traced.
+        fieldAccess(
+            opcode = Opcode.IGET_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        ),
+        opcode(Opcode.IF_NEZ, location = MatchAfterWithin(5))
+    )
+)
+
+/**
+ * 21.50 and older.
+ */
+internal object DoubleTapToLikeLogicLegacyFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("Landroid/view/MotionEvent;"),
     filters = listOf(

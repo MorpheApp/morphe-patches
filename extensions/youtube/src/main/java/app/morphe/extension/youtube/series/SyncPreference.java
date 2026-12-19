@@ -10,52 +10,29 @@ package app.morphe.extension.youtube.series;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.preference.SwitchPreference;
 import android.util.AttributeSet;
-import android.view.View;
-import android.widget.CompoundButton;
 
 import app.morphe.extension.shared.Utils;
 
-/** Explicit consent; enabling from a settings import cannot bind consent to another account. */
-@SuppressWarnings({"unused", "deprecation"})
-public final class SyncPreference extends SwitchPreference {
+@SuppressWarnings("unused")
+public final class SyncPreference extends ConsentSwitchPreference {
     public SyncPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setPersistent(false);
     }
 
-    // Morphe synchronizes SwitchPreference values after any settings write. The
-    // consent state is authoritative, including while its dialog is committing.
     @Override
-    public boolean isChecked() {
+    boolean isAllowed() {
         return RecordingPrivacy.allowsSync();
     }
 
     @Override
-    protected void onBindView(View view) {
-        setChecked(RecordingPrivacy.allowsSync());
-        super.onBindView(view);
-        // SwitchPreference's widget listener bypasses onClick(). Route widget taps
-        // through the same consent action as row/accessibility clicks.
-        View widget = view.findViewById(android.R.id.switch_widget);
-        if (widget instanceof CompoundButton toggle) {
-            toggle.setOnCheckedChangeListener(null);
-            toggle.setOnClickListener(v -> {
-                toggle.setChecked(RecordingPrivacy.allowsSync());
-                onClick();
-            });
-        }
+    void disable() {
+        RecordingPrivacy.disableSync();
     }
 
     @Override
-    protected void onClick() {
-        if (RecordingPrivacy.allowsSync()) {
-            RecordingPrivacy.disableSync();
-            setChecked(false);
-            return;
-        }
-        requestEnable(getContext(), () -> setChecked(RecordingPrivacy.allowsSync()));
+    void requestEnable(Runnable done) {
+        requestEnable(getContext(), done);
     }
 
     static void requestEnable(Context context, Runnable done) {

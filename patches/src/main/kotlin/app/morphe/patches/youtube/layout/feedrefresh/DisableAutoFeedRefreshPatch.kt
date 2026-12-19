@@ -333,11 +333,11 @@ internal val keepPagesPatch = patch(
                 val pageStyleProviderMethod = it.instructionMatches[2].methodReference
                 val pageStyleType = it.instructionMatches[4].getInstruction<ReferenceInstruction>().reference
                 val pageStyleMethod = it.instructionMatches[5].methodReference
-                val currentPageListenerField = it.instructionMatches[6].fieldReference
+                val currentPageListenerField = it.instructionMatches[7].fieldReference
 
                 val tellsCurrentPage = if (is_21_50_or_greater) {
                     // The listeners object holds both listeners of the current page.
-                    listOf(7, 10).joinToString(
+                    listOf(8, 11).joinToString(
                         separator = "\n",
                         prefix = "iget-object v0, p0, $currentPageListenerField\n"
                     ) { matchIndex ->
@@ -354,7 +354,7 @@ internal val keepPagesPatch = patch(
                 } else {
                     """
                         iget-object v0, p0, $currentPageListenerField
-                        invoke-interface { v0, p0 }, ${it.instructionMatches[7].methodReference}
+                        invoke-interface { v0, p0 }, ${it.instructionMatches[8].methodReference}
                     """
                 }
 
@@ -377,13 +377,13 @@ internal val keepPagesPatch = patch(
             }
         } else if (is_20_51_or_greater) {
             PaneFragmentOnStartLegacyFingerprint.let {
-                val currentPageListenerField = it.instructionMatches[0].fieldReference
-                val currentPageListenerMethod = it.instructionMatches[1].methodReference
-                val updatesPageStyleCall = it.instructionMatches[2]
-                val pageStyleProviderField = it.instructionMatches[5].fieldReference
-                val pageStyleProviderMethod = it.instructionMatches[6].methodReference
-                val pageStyleType = it.instructionMatches[8].getInstruction<ReferenceInstruction>().reference
-                val pageStyleMethod = it.instructionMatches[9].methodReference
+                val currentPageListenerField = it.instructionMatches[1].fieldReference
+                val currentPageListenerMethod = it.instructionMatches[2].methodReference
+                val updatesPageStyleCall = it.instructionMatches[3]
+                val pageStyleProviderField = it.instructionMatches[6].fieldReference
+                val pageStyleProviderMethod = it.instructionMatches[7].methodReference
+                val pageStyleType = it.instructionMatches[9].getInstruction<ReferenceInstruction>().reference
+                val pageStyleMethod = it.instructionMatches[10].methodReference
 
                 mutableClassDefBy(paneFragmentType).addPatchInterface(
                     EXTENSION_PANE_FRAGMENT_INTERFACE,
@@ -407,11 +407,11 @@ internal val keepPagesPatch = patch(
             }
         } else {
             val onResumeMatch = PaneFragmentOnResumeBefore2051Fingerprint.match()
-            val navigatorField = onResumeMatch.instructionMatches[1].fieldReference
-            val currentPageListenersField = onResumeMatch.instructionMatches[2].fieldReference
-            val currentPageListenersMethod = onResumeMatch.instructionMatches[3].methodReference
-            val currentPageObserversField = onResumeMatch.instructionMatches[4].fieldReference
-            val currentPageObserversMethod = onResumeMatch.instructionMatches[5].methodReference
+            val navigatorField = onResumeMatch.instructionMatches[2].fieldReference
+            val currentPageListenersField = onResumeMatch.instructionMatches[3].fieldReference
+            val currentPageListenersMethod = onResumeMatch.instructionMatches[4].methodReference
+            val currentPageObserversField = onResumeMatch.instructionMatches[5].fieldReference
+            val currentPageObserversMethod = onResumeMatch.instructionMatches[6].methodReference
 
             PaneFragmentOnStartBefore2051Fingerprint.let {
                 val updatesPageStyleCall = it.instructionMatches[0]
@@ -443,6 +443,26 @@ internal val keepPagesPatch = patch(
                     """
                 )
             }
+        }
+
+        // When the app comes back from the background, the hidden pages start again with the page shown.
+        // A hidden page skips the listeners of the current page, as the pages that are not the current page do.
+        when {
+            is_21_50_or_greater -> PaneFragmentOnStartFingerprint to 6
+            is_21_49_or_greater -> PaneFragmentOnStart2149Fingerprint to 6
+            is_20_51_or_greater -> PaneFragmentOnStartLegacyFingerprint to 0
+            else -> PaneFragmentOnResumeBefore2051Fingerprint to 1
+        }.let { (fingerprint, skipMatchIndex) ->
+            val skipIndex = fingerprint.instructionMatches[skipMatchIndex].index
+            val skipRegister = fingerprint.method.getInstruction<OneRegisterInstruction>(skipIndex).registerA
+
+            fingerprint.method.addInstructions(
+                skipIndex,
+                """
+                    invoke-static { v$skipRegister, p0 }, $EXTENSION_CLASS->skipCurrentPageListeners(ZLjava/lang/Object;)Z
+                    move-result v$skipRegister
+                """
+            )
         }
 
         // When a page resumes, it gives the container of the pages the background color the server sends
@@ -643,7 +663,7 @@ internal val keepPagesPatch = patch(
 
 val disableAutoFeedRefreshPatch = patch(
     name = "Disable auto feed refresh",
-    description = "Adds options to stop the Home and Subscriptions feeds from refreshing automatically after they become outdated, " +
+    description = "Adds options to stop the Home and Subscriptions feeds and the playlists from refreshing automatically after they become outdated, " +
             "and to stop the Home feed from refreshing when the Home button is tapped."
 ) {
     dependsOn(

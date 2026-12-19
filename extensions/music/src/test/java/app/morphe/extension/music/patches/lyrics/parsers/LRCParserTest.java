@@ -475,4 +475,19 @@ public class LRCParserTest {
         assertEquals("[00:24.27]<00:24.27>Verse <00:24.36>1<00:24.48>", written);
         assertEquals(parsed.text(), LRCParser.parseSynced(written).get(0).text());
     }
+
+    @Test
+    public void parseSyncedAndPlainDecodeHtmlEntitiesWithoutBreakingWordTags() {
+        List<LyricsLine> synced = LRCParser.parseSynced(
+                "[00:14.41]<00:14.41>It&apos;s <00:14.96>2 &lt; 3 &amp; &quot;true&quot;");
+        assertEquals(1, synced.size());
+        LyricsLine line = synced.get(0);
+        assertEquals("It's 2 < 3 & \"true\"", line.text());
+        assertEquals("It's", line.words().get(0).text());
+        assertEquals("2 < 3 & \"true\"", line.words().get(1).text());
+
+        List<LyricsLine> plain = LRCParser.parsePlain("It&apos;s true &#39;n&#x27; roll");
+        assertEquals(1, plain.size());
+        assertEquals("It's true 'n' roll", plain.get(0).text());
+    }
 }

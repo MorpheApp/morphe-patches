@@ -14,11 +14,13 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.music.layout.playlisttags.libraryItemsHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.shared.layout.comments.hookCommentsInfoButton
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -45,6 +47,7 @@ val hideLayoutComponentsPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         lithoFilterPatch,
+        libraryItemsHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -58,9 +61,13 @@ val hideLayoutComponentsPatch = patch(
                 summary = true
             ),
             SwitchPreference("morphe_music_hide_explore_shelf"),
+            SwitchPreference("morphe_music_hide_floating_play_button", summary = true),
             SwitchPreference("morphe_music_hide_grid_shelves"),
             SwitchPreference("morphe_music_hide_filter_bar"),
             SwitchPreference("morphe_music_hide_horizontal_shelves", titleKey = "morphe_hide_horizontal_shelves_title"),
+            SwitchPreference("morphe_music_hide_library_episodes_for_later", summary = true),
+            SwitchPreference("morphe_music_hide_library_liked_music", summary = true),
+            SwitchPreference("morphe_music_hide_library_artists", summary = true),
             SwitchPreference("morphe_music_hide_list_shelves"),
             SwitchPreference("morphe_music_hide_new_button", summary = true),
             SwitchPreference("morphe_music_hide_new_from_shelf"),
@@ -111,7 +118,6 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_music_hide_comments_timestamp_button", titleKey = "morphe_hide_comments_timestamp_button_title")
                 )
             ),
-            SwitchPreference("morphe_music_hide_audio_video_toggle"),
             PreferenceCategory(
                 titleKey = "morphe_music_hide_lyrics_panel_category_title",
                 preferences = setOf(
@@ -122,8 +128,12 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_music_hide_lyrics_translate_button", titleKey = "morphe_hide_translate_button_title")
                 )
             ),
+        )
+
+        PreferenceScreen.PLAYER_BUTTONS.addPreferences(
+            SwitchPreference("morphe_music_hide_audio_video_toggle"),
             SwitchPreference("morphe_music_hide_repeat_button"),
-            SwitchPreference("morphe_music_hide_shuffle_button"),
+            SwitchPreference("morphe_music_hide_shuffle_button")
         )
 
         addLithoFilter(COMMENTS_FILTER)
@@ -162,17 +172,7 @@ val hideLayoutComponentsPatch = patch(
         // endregion
 
         // region hide comments info button
-        InformationButtonFingerprint.let {
-            it.method.apply {
-                val checkCastIndex = it.instructionMatches[1].index
-                val viewRegister = getInstruction<OneRegisterInstruction>(checkCastIndex).registerA
-
-                addInstruction(
-                    checkCastIndex + 1,
-                    "invoke-static { v$viewRegister }, $COMMENTS_FILTER->hideCommentsInfoButton(Landroid/view/View;)V"
-                )
-            }
-        }
+        hookCommentsInfoButton("$COMMENTS_FILTER->hideCommentsInfoButton(Landroid/view/View;)V")
         //endregion
 
         // region hide repeat button
@@ -334,6 +334,18 @@ val hideLayoutComponentsPatch = patch(
                     "invoke-static { p0, v$sectionListRegister }, $hideSectionMethod"
                 )
             }
+        }
+        // endregion
+
+        // region hide the floating Play button in playlists
+        FloatingPlayButtonFingerprint.let {
+            val moveResult = it.instructionMatches.last()
+            val register = moveResult.getInstruction<OneRegisterInstruction>().registerA
+
+            it.method.addInstruction(
+                moveResult.index + 1,
+                "invoke-static { v$register }, $LAYOUT_COMPONENTS_FILTER->hideFloatingPlayButton(Landroid/view/View;)V"
+            )
         }
         // endregion
 

@@ -9,16 +9,15 @@
 
 package app.morphe.patches.youtube.layout.captions
 
-import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.literal
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.addPatchInterface
@@ -26,12 +25,11 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutab
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
-import app.morphe.patches.shared.misc.litho.node.hookTreeNodeResult
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.flyout.FeedBottomSheetFlyoutFingerprint
-import app.morphe.patches.youtube.misc.litho.node.treeNodeElementHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.cloneMutable
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -41,8 +39,6 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -60,7 +56,6 @@ private const val EXTENSION_VIEWPORT_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/CaptionViewportPatch;"
 private const val EXTENSION_VIEWPORT_POLICY =
     "Lapp/morphe/extension/youtube/patches/captions/CaptionViewportPolicy;"
-private const val WATCH_CAPTION_RELOCATION_FLAG = 45763355L
 private const val EXTENSION_OVERLAY_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/DualCaptionOverlay;"
 private const val EXTENSION_STATE_CLASS =
@@ -91,7 +86,6 @@ internal val stableCaptionBlocksPatch = patch(
         translatedCaptionPensPatch,
         captionTrackCapturePatch,
         captionWindowMeasurePatch,
-        treeNodeElementHookPatch,
     )
 
     execute {
@@ -123,7 +117,7 @@ internal val stableCaptionBlocksPatch = patch(
         }
 
         // Bilingual captions toggle of the Litho captions bottom sheet.
-        hookTreeNodeResult("$EXTENSION_MENU_CLASS->onCaptionSheet", isLazilyConvertedElement = false)
+        hookNativeCaptionSheet()
 
         FeedBottomSheetFlyoutFingerprint.method.apply {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
@@ -151,7 +145,9 @@ internal val stableCaptionBlocksPatch = patch(
             .instructionMatches.take(5).map { it.fieldReference }
         val visibleSettingsField = settingsFields[3]
         val anchorFields = settingsFields.take(3) + settingsFields[4]
-        check(anchorFields.distinct().size == anchorFields.size)
+        if (validate) {
+            check(anchorFields.distinct().size == anchorFields.size)
+        }
 
         // Recenter generated blocks while retaining publisher-authored cue settings.
         mutableClassDefBy(cueType).apply {
@@ -171,7 +167,7 @@ internal val stableCaptionBlocksPatch = patch(
                 """
             )
 
-            getCaptionAuthoredBackgroundFingerprint(cueType, settingsField.type).let {
+            CaptionAuthoredBackgroundFingerprint.let {
                 val style = it.instructionMatches[2].fieldReference
                 val color = it.instructionMatches[3].fieldReference
                 val opacity = it.instructionMatches[5].fieldReference
@@ -406,7 +402,16 @@ internal val stableCaptionBlocksPatch = patch(
                 """
                         invoke-static { p0, p1 }, $EXTENSION_VIEWPORT_CLASS->limitWindowWidth(Landroid/view/View;I)I
                         move-result p1
-                        invoke-static { p0, p1 }, $EXTENSION_CLASS->prepare(Landroid/view/View;I)V
+                        invoke-static { p0, p1 }, $EXTENSION_CLASS->prepare(Landroid/view/View;I)$EXTENSION_FRAME_CLASS
+                        move-result-object v0
+                        if-eqz v0, :measure
+                        # Complete automatic cues keep the first native measurement unless
+                        # the actual rows demonstrate a correctable wrapping problem.
+                        invoke-direct { p0, p1, p2 }, $nativeBody
+                        invoke-static { p0, p1, v0 }, $EXTENSION_CLASS->reflow(Landroid/view/View;I$EXTENSION_FRAME_CLASS)Z
+                        move-result v0
+                        if-eqz v0, :overlay
+                        :measure
                         invoke-direct { p0, p1, p2 }, $nativeBody
                         invoke-static { p0 }, $EXTENSION_CLASS->restoreAfterLayoutMismatch(Landroid/view/View;)Z
                         move-result v0
@@ -434,7 +439,7 @@ internal val stableCaptionBlocksPatch = patch(
         }
 
         // Player subclasses can recreate the cue placement.
-        val basePresenter = getCaptionOverlayPresenterFingerprint(cueType).method
+        val basePresenter = CaptionOverlayPresenterFingerprint.method
         basePresenter.addInstructions(
             0,
             """
@@ -444,23 +449,25 @@ internal val stableCaptionBlocksPatch = patch(
         )
 
         // Install publisher placement before the ordinary viewport layout hook.
-        val viewportLayout = getCaptionOverlayLayoutFingerprint(cueType)
-        installPublisherPlacement(viewportLayout.instructionMatches[4].methodReference, basePresenter)
+        val viewportLayout = CaptionOverlayLayoutFingerprint
+        installPublisherPlacement(viewportLayout.instructionMatches[4], basePresenter)
         val dimensions = viewportLayout.instructionMatches.take(4)
         val (xInset, yInset, innerWidth, innerHeight) = dimensions.map { it.methodReference }
-        val (xInsetCall, yInsetCall, widthCall, heightCall) = dimensions.map {
-            it.getInstruction<FiveRegisterInstruction>()
-        }
-        check(xInset == yInset && innerWidth == innerHeight && xInset != innerWidth &&
-                dimensions.all {
-                    it.instruction.opcode == Opcode.INVOKE_VIRTUAL &&
-                        it.getInstruction<FiveRegisterInstruction>().registerCount == 2
-                } &&
-                listOf(xInsetCall, yInsetCall, widthCall, heightCall).all {
-                    it.registerC == xInsetCall.registerC
-                } && xInsetCall.registerD == widthCall.registerD &&
-                yInsetCall.registerD == heightCall.registerD && xInsetCall.registerD != yInsetCall.registerD) {
-            "Caption viewport layout no longer applies matching inset/size calls on both axes"
+        if (validate) {
+            val (xInsetCall, yInsetCall, widthCall, heightCall) = dimensions.map {
+                it.getInstruction<FiveRegisterInstruction>()
+            }
+            check(xInset == yInset && innerWidth == innerHeight && xInset != innerWidth &&
+                    dimensions.all {
+                        it.instruction.opcode == Opcode.INVOKE_VIRTUAL &&
+                            it.getInstruction<FiveRegisterInstruction>().registerCount == 2
+                    } &&
+                    listOf(xInsetCall, yInsetCall, widthCall, heightCall).all {
+                        it.registerC == xInsetCall.registerC
+                    } && xInsetCall.registerD == widthCall.registerD &&
+                    yInsetCall.registerD == heightCall.registerD && xInsetCall.registerD != yInsetCall.registerD) {
+                "Caption viewport layout no longer applies matching inset/size calls on both axes"
+            }
         }
         mutableClassDefBy(viewportLayout.classDef.type).apply {
             listOf("patch_getCaptionSafeInset" to yInset, "patch_getCaptionSafeSize" to innerHeight)
@@ -481,7 +488,7 @@ internal val stableCaptionBlocksPatch = patch(
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                 addInstructionsAtControlFlowLabel(
                     index,
-                    "invoke-static { p0 }, $EXTENSION_OVERLAY_CLASS->afterViewportLayout(Landroid/view/View;)V"
+                    "invoke-static { p0 }, Lapp/morphe/extension/youtube/patches/captions/CaptionPresentation;->afterViewportLayout(Landroid/view/View;)V"
                 )
             }
         }
@@ -556,6 +563,7 @@ internal val stableCaptionBlocksPatch = patch(
                 hookDarkTextCaptionPair(sampler)
 
                 methods.add(sampler.cloneMutable(name = "patch_getOriginalCaptions"))
+                hookScrubPreview()
 
                 sampler.addInstructions(
                     0,
@@ -574,30 +582,50 @@ internal val stableCaptionBlocksPatch = patch(
     }
 }
 
+/** Only the drag sample is posted to an executor. The other call builds cue ranges. */
+private fun hookScrubPreview() {
+    val preview = CaptionScrubPreviewFingerprint
+    val steps = preview.instructionMatches
+    val sample = steps[0].instruction.registersUsed
+    if (validate) {
+        // The host can wrap the Runnable before execution. Verify the input at its constructor.
+        val task = steps[2].getInstruction<OneRegisterInstruction>().registerA
+        val post = steps[3].instruction.registersUsed
+        check(sample.size == 3 && post.size >= 3 && post[0] == task &&
+                post[2] == steps[1].getInstruction<OneRegisterInstruction>().registerA &&
+                steps[3].methodReference.parameterTypes[1].toString() == "Ljava/lang/Object;") {
+            "Scrub task must receive the sampled cue list"
+        }
+    }
+    preview.method.replaceInstruction(steps[0].index,
+        "invoke-static { v${sample[0]}, v${sample[1]}, v${sample[2]} }, " +
+                "$EXTENSION_CLASS->preview(${EXTENSION_TIMELINE_INTERFACE}J)Ljava/util/List;")
+}
+
 /**
  * Dark text that follows a transparent caption is shown with the text it replaces.
  */
 private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
-    val reads = getCaptionSamplerTextReadsFingerprint(sampler).instructionMatches
-    val windowType = reads[0].fieldReference.definingClass
-    val historyType = reads[2].methodReference.definingClass
+    val reads = CaptionSamplerTextReadsFingerprint.instructionMatches
 
-    validateCaptionHistoryOperands(historyType)
-    val historyRead = reads[0].getInstruction<TwoRegisterInstruction>()
-    val zero = reads[1].getInstruction<OneRegisterInstruction>()
-    val search = reads[2].getInstruction<FiveRegisterInstruction>()
-    val textRead = reads[3].getInstruction<TwoRegisterInstruction>()
-    val first = reads[4].getInstruction<FiveRegisterInstruction>()
-    val second = reads[8].getInstruction<FiveRegisterInstruction>()
-    check(search.registerC == historyRead.registerA && search.registerF == zero.registerA &&
-            textRead.registerB == historyRead.registerA && textRead.registerA == first.registerC &&
-            first.registerC == second.registerC && reads[3].fieldReference ==
-                getCaptionTextHistoryConstructorFingerprint(historyType).instructionMatches[8].fieldReference) {
-        "Caption sampler text reads do not share the selected history"
+    if (validate) {
+        validateCaptionHistoryOperands()
+        val historyRead = reads[0].getInstruction<TwoRegisterInstruction>()
+        val zero = reads[1].getInstruction<OneRegisterInstruction>()
+        val search = reads[2].getInstruction<FiveRegisterInstruction>()
+        val textRead = reads[3].getInstruction<TwoRegisterInstruction>()
+        val first = reads[4].getInstruction<FiveRegisterInstruction>()
+        val second = reads[8].getInstruction<FiveRegisterInstruction>()
+        check(search.registerC == historyRead.registerA && search.registerF == zero.registerA &&
+                textRead.registerB == historyRead.registerA && textRead.registerA == first.registerC &&
+                first.registerC == second.registerC && reads[3].fieldReference ==
+                    CaptionTextHistoryConstructorFingerprint.instructionMatches[8].fieldReference) {
+            "Caption sampler text reads do not share the selected history"
+        }
     }
 
-    getCaptionTextHistoryConstructorFingerprint(historyType).let {
-        mutableClassDefBy(historyType).apply {
+    CaptionTextHistoryConstructorFingerprint.let {
+        it.classDef.apply {
             listOf("patch_getDarkPairStarts", "patch_getDarkPairEnds", "patch_getDarkPairText")
                 .zip(listOf(2, 5, 8)).forEach { (name, index) ->
                     addPatchInterface(EXTENSION_DARK_PAIR_HISTORY_INTERFACE, name, it.instructionMatches[index].fieldReference)
@@ -605,9 +633,9 @@ private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
         }
     }
 
-    getCaptionTimelineWindowConstructorFingerprint(windowType, historyType).method.apply {
-        addInstructionsAtControlFlowLabel(
-            indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+    CaptionTimelineWindowConstructorFingerprint.let {
+        it.method.addInstructionsAtControlFlowLabel(
+            it.instructionMatches.last().index,
             "invoke-static { p1, p2 }, $EXTENSION_DARK_PAIR_CLASS->bind(I$EXTENSION_DARK_PAIR_HISTORY_INTERFACE)V"
         )
     }
@@ -650,14 +678,14 @@ internal fun MutableMethod.wrapCaptionMeasure(bodyName: String, body: (MutableMe
 }
 
 /** Publisher cues retain native measurement and layout, with Web's safe-area arguments. */
-private fun installPublisherPlacement(nativePlacement: MethodReference, basePresenter: MethodReference) {
+private fun installPublisherPlacement(placementCall: Match.InstructionMatch, basePresenter: MethodReference) {
     // Keep the native q/r functions and change only their per-cue safe-area arguments.
+    val nativePlacement = placementCall.methodReference
     val presenterClass = mutableClassDefBy(nativePlacement.definingClass)
-    val nativePosition = presenterClass.methods.single {
-        it.name == nativePlacement.name && it.parameterTypes == nativePlacement.parameterTypes
-                && it.returnType == "V"
+    val nativePosition = placementCall.getMethodCalled()
+    if (validate) {
+        check(nativePosition.p0Register > 0) { "Native caption placement has no scratch register" }
     }
-    check(nativePosition.p0Register > 0) { "Native caption placement has no scratch register" }
     nativePosition.addInstructions(0, """
         invoke-static { p2 }, $EXTENSION_POSITION_CLASS->useWebPublisherPlacement(Ljava/lang/Object;)Z
         move-result v0
@@ -678,101 +706,55 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
         nop
     """)
     // New presenters store left/right reservations; older presenters only store the left one.
-    val measure = presenterClass.methods.single { it.name == "onMeasure" &&
-            it.parameterTypes.map(CharSequence::toString) == listOf("I", "I") }
-    val measureFields = measure.implementation!!.instructions.mapNotNull {
-        if (it.opcode == Opcode.IGET) (it as? ReferenceInstruction)?.reference as? FieldReference else null
-    }.toSet()
-    val reservationSetters = presenterClass.methods.mapNotNull { method ->
-        val count = method.parameterTypes.size
-        if (method.returnType != "V" || count !in 1..2
-                || method.parameterTypes.any { it.toString() != "I" }
-                || method.accessFlags and AccessFlags.STATIC.value != 0) return@mapNotNull null
-        val instructions = method.implementation?.instructions ?: return@mapNotNull null
-        if (instructions.size != count + 1 || instructions.last().opcode != Opcode.RETURN_VOID
-                || instructions.take(count).any { it.opcode != Opcode.IPUT }) return@mapNotNull null
-        val stores = instructions.take(count).map { it as TwoRegisterInstruction }
-        if (stores.any { it.registerB != method.p0Register }
-                || stores.map { it.registerA }.toSet() != (1..count).map { method.p0Register + it }.toSet())
-            return@mapNotNull null
-        stores.sortedBy { it.registerA }.map { (it as ReferenceInstruction).reference as FieldReference }
-            .takeIf { fields -> fields.distinct().size == count &&
-                    fields.all { it.definingClass == presenterClass.type && it.type == "I" && it in measureFields } }
+    val reservations = (
+        if (is_21_28_or_greater) CaptionReservationsFingerprint
+        else CaptionReservationsLegacyFingerprint
+    ).instructionMatches
+    presenterClass.addPatchInterface(
+        EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionLeftReservation", reservations[0].fieldReference
+    )
+    if (is_21_28_or_greater) {
+        presenterClass.addPatchInterface(
+            EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionRightReservation", reservations[1].fieldReference
+        )
+    } else {
+        presenterClass.addPatchInterface(EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionRightReservation",
+            "const/4 v0, 0x0\nreturn v0")
     }
-    val reservations = reservationSetters.singleOrNull { it.size == 2 }
-        ?: reservationSetters.singleOrNull { it.size == 1 }
-    reservations?.let { fields ->
-        presenterClass.addPatchInterface(EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionLeftReservation", fields[0])
-        if (fields.size == 2) {
-            presenterClass.addPatchInterface(EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionRightReservation", fields[1])
-        } else {
-            presenterClass.addPatchInterface(EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionRightReservation",
-                "const/4 v0, 0x0\nreturn v0")
-        }
-    }
+
     // Read the actual native user-size field, including when a Watch subclass skips f().
-    val nativeScaleFields = presenterClass.methods.filter {
-        it.returnType == "V" && it.parameterTypes.map(CharSequence::toString) == listOf("F")
-    }.flatMap { method ->
-        val instructions = method.implementation?.instructions.orEmpty()
-        val calls = instructions.mapNotNull { (it as? ReferenceInstruction)?.reference as? MethodReference }
-        if (calls.none { it.name == "getWidth" } || calls.none { it.name == "getHeight" })
-            emptyList()
-        else instructions.filter { it.opcode == Opcode.IPUT }.mapNotNull { it ->
-            val field = (it as? ReferenceInstruction)?.reference as? FieldReference
-            field?.takeIf { it.definingClass == presenterClass.type && it.type == "F" }
-        }
-    }.distinct()
-    val fontSetter = CaptionWindowFontSizeFingerprint.method
-    val fontCalls = presenterClass.methods.flatMap { method ->
-        if (method.parameterTypes.map(CharSequence::toString) != listOf(SUBTITLE_WINDOW_VIEW_CLASS)
-                || method.returnType != "V" || method.accessFlags and AccessFlags.STATIC.value != 0)
-            emptyList()
-        else {
-            val instructions = method.implementation?.instructions.orEmpty()
-            instructions.mapIndexedNotNull { index, instruction ->
-                val call = (instruction as? FiveRegisterInstruction) ?: return@mapIndexedNotNull null
-                val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                // The native setter's size register must be dead after the call.
-                val next = instructions.getOrNull(index + 1) as? TwoRegisterInstruction
-                if (reference?.definingClass == fontSetter.definingClass && reference.name == fontSetter.name
-                        && reference.parameterTypes == fontSetter.parameterTypes && reference.returnType == "V"
-                        && call.registerCount == 2 && call.registerC == method.p0Register + 1
-                        && method.p0Register < 15 && call.registerD < method.p0Register
-                        && next?.opcode == Opcode.IGET_OBJECT && next.registerA == call.registerD
-                        && next.registerB != call.registerD) Triple(method, index, call.registerD) else null
+    val scaleField = CaptionUserScaleFingerprint.instructionMatches.first().fieldReference
+    presenterClass.addPatchInterface(EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionUserScale",
+        "iget v0, p0, $scaleField\nreturn v0")
+
+    CaptionWindowStyleFingerprint.let {
+        val (fontCall, nextRead) = it.instructionMatches
+        val call = fontCall.getInstruction<FiveRegisterInstruction>()
+        val size = call.registerD
+        if (validate) {
+            val next = nextRead.getInstruction<TwoRegisterInstruction>()
+            check(call.registerC == it.method.p0Register + 1 && size < it.method.p0Register
+                    && next.registerA == size && next.registerB != size) {
+                "Caption font size register is used after the native setter"
             }
         }
-    }
-    val scaleField = nativeScaleFields.singleOrNull()
-    val fontCall = fontCalls.singleOrNull()
-    if (scaleField != null && fontCall != null) {
-        presenterClass.addPatchInterface(EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionUserScale",
-            "iget v0, p0, $scaleField\nreturn v0")
-        val (method, index, size) = fontCall
-        method.addInstructionsAtControlFlowLabel(index, """
+        it.method.addInstructionsAtControlFlowLabel(fontCall.index, """
             invoke-static { p0, p1, v$size }, $EXTENSION_VIEWPORT_CLASS->publisherFontSize(Landroid/view/ViewGroup;Landroid/view/View;F)F
             move-result v$size
         """)
     }
 
-    val watchClasses = Fingerprint(filters = listOf(literal(WATCH_CAPTION_RELOCATION_FLAG)))
-        .matchAllClasses()
-    val overrides = watchClasses.mapNotNull { owner ->
-        val override = owner.methods.singleOrNull {
-            it.name == nativePlacement.name &&
-                it.parameterTypes.map(CharSequence::toString) == nativePlacement.parameterTypes.map(CharSequence::toString) &&
-                it.returnType == "V" && it.implementation != null && it.p0Register > 0
-        } ?: return@mapNotNull null
-        val parent = owner.superclass ?: return@mapNotNull null
-        if (parent != nativePlacement.definingClass &&
-            classDefByOrNull(parent)?.superclass != nativePlacement.definingClass)
-            return@mapNotNull null
-        override
+    // Watch caches per-window vertical positions. Match that override separately from the
+    // single-visible-cue rewrite. Experiment reads can live in unrelated configuration classes.
+    val placement = WatchCaptionPlacementFingerprint.method
+    val rewrite = WatchCaptionRewriteFingerprint.method
+    if (validate) {
+        listOf(placement, rewrite).forEach {
+            check(it.p0Register > 0) { "Watch override needs a local register: $it" }
+        }
     }
-    val watchOverride = overrides.singleOrNull()
-    watchOverride?.addInstructions(0, """
-        invoke-static { p2 }, $EXTENSION_POSITION_CLASS->preservePublisherAnchor(Ljava/lang/Object;)Z
+    placement.addInstructions(0, """
+        invoke-static/range { p2 .. p2 }, $EXTENSION_POSITION_CLASS->preservePublisherAnchor(Ljava/lang/Object;)Z
         move-result v0
         if-eqz v0, :original
         invoke-super/range { p0 .. p6 }, $nativePlacement
@@ -780,27 +762,20 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
         :original
         nop
     """)
-    // 45763354 also recreates a single cue at the center, dropping its authored metadata.
-    // Leave that native behavior intact for ordinary captions, but retain publisher cues.
-    watchOverride?.let { placementOverride ->
-        mutableClassDefBy(placementOverride.definingClass).methods.singleOrNull {
-            it.name == basePresenter.name && it.parameterTypes == basePresenter.parameterTypes
-                    && it.returnType == "V" && it.p0Register > 0
-        }?.addInstructions(0, """
-            invoke-static { p1 }, $EXTENSION_POSITION_CLASS->preserveSinglePublisherPlacement(Ljava/util/List;)Z
-            move-result v0
-            if-eqz v0, :original
-            invoke-super { p0, p1 }, $basePresenter
-            return-void
-            :original
-            nop
-        """)
-    }
+    rewrite.addInstructions(0, """
+        invoke-static/range { p1 .. p1 }, $EXTENSION_POSITION_CLASS->preserveSinglePublisherPlacement(Ljava/util/List;)Z
+        move-result v0
+        if-eqz v0, :original
+        invoke-super/range { p0 .. p1 }, $basePresenter
+        return-void
+        :original
+        nop
+    """)
 }
 
 /** The three same-typed lists must retain their constructor argument identity. */
-internal fun validateCaptionHistoryOperands(historyType: String) {
-    val match = getCaptionTextHistoryConstructorFingerprint(historyType)
+internal fun validateCaptionHistoryOperands() {
+    val match = CaptionTextHistoryConstructorFingerprint
     val constructor = match.method
     check(constructor.parameterTypes.take(3) == List(3) { "Ljava/util/List;" }) {
         "Unexpected caption history arguments"

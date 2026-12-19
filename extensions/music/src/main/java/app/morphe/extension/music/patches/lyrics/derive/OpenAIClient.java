@@ -20,7 +20,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -35,6 +34,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.requests.Requester;
 
 public final class OpenAIClient {
 
@@ -223,12 +223,6 @@ public final class OpenAIClient {
         };
     }
 
-    /** Validates with the stored extra headers and body. */
-    public static boolean validateConfig(String baseUrl, String apiToken, String model) {
-        return validationError(baseUrl, apiToken, model, Settings.LYRICS_AI_EXTRA_HEADERS.get(),
-                Settings.LYRICS_AI_EXTRA_BODY.get(), reasoningEffort()) == null;
-    }
-
     /** Validates the endpoint's own headers, body and effort. */
     public static boolean validateConfig(LyricsAiEndpointConfig.Endpoint config) {
         return validationError(config) == null;
@@ -315,11 +309,6 @@ public final class OpenAIClient {
                 || lower.contains("extra inputs are not permitted");
     }
 
-    public static String[] fetchReasoningEfforts(String baseUrl, String apiToken, String model) {
-        return fetchReasoningEfforts(baseUrl, apiToken, model,
-                Settings.LYRICS_AI_EXTRA_HEADERS.get());
-    }
-
     private static String[] fetchReasoningEfforts(String baseUrl, String apiToken, String model,
                                                   @Nullable String extraHeaders) {
         final String models = listModels(baseUrl, apiToken, extraHeaders);
@@ -345,11 +334,6 @@ public final class OpenAIClient {
         }
         return fetchReasoningEfforts(config.baseUrl(), config.apiToken(), config.model(),
                 config.extraHeaders());
-    }
-
-    /** The ids of the models the endpoint lists, empty when it lists none. */
-    public static List<String> fetchModels(String baseUrl, @Nullable String apiToken) {
-        return fetchModels(baseUrl, apiToken, Settings.LYRICS_AI_EXTRA_HEADERS.get());
     }
 
     private static List<String> fetchModels(String baseUrl, @Nullable String apiToken,
@@ -784,10 +768,7 @@ public final class OpenAIClient {
             // Applied last, so user headers override defaults.
             applyExtraHeaders(conn, extraHeaders);
             conn.setDoOutput(true);
-            conn.setFixedLengthStreamingMode(payload.length);
-            try (OutputStream stream = conn.getOutputStream()) {
-                stream.write(payload);
-            }
+            Requester.writeBody(conn, payload);
 
             final int code = conn.getResponseCode();
             return new ChatResult(code,
@@ -1128,35 +1109,9 @@ public final class OpenAIClient {
     }
 
     @Nullable
-    public static List<WeightedWord> extractWeightedKeywords(String baseUrl, String apiToken,
-                                                             String model, String prompt,
-                                                             int maxItems) {
-        return WordCloudBuilder.parseWeightedKeywords(
-                request(baseUrl, apiToken, model, prompt), maxItems);
-    }
-
-    @Nullable
     public static List<WeightedWord> extractWeightedKeywords(LyricsAiEndpointConfig.Endpoint config,
                                                              String prompt, int maxItems) {
         return WordCloudBuilder.parseWeightedKeywords(request(config, prompt), maxItems);
-    }
-
-    @Nullable
-    public static List<String> mapLines(String baseUrl, String apiToken, String model,
-                                        String prompt, List<String> sourceLines) {
-        if (!fitsOneRequest(sourceLines)) {
-            return null;
-        }
-        return mapResponse(request(baseUrl, apiToken, model, prompt), sourceLines);
-    }
-
-    @Nullable
-    public static List<String> mapLines(LyricsAiEndpointConfig.Endpoint config, String prompt,
-                                        List<String> sourceLines) {
-        if (!fitsOneRequest(sourceLines)) {
-            return null;
-        }
-        return mapResponse(request(config, prompt), sourceLines);
     }
 
     static boolean fitsOneRequest(List<String> sourceLines) {

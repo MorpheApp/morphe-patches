@@ -13,7 +13,6 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Bundle;
 import android.util.TypedValue;
 
 import androidx.annotation.NonNull;
@@ -22,6 +21,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 /**
  * Host for apps whose Morphe settings are a preference fragment in their own activity,
@@ -45,31 +45,7 @@ public abstract class ActivitySettingsAssistantHost implements SettingsAssistant
         if (app == null) {
             return;
         }
-        app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-            @Override
-            public void onActivityCreated(@NonNull Activity a, @Nullable Bundle savedInstanceState) {
-            }
-
-            @Override
-            public void onActivityStarted(@NonNull Activity a) {
-            }
-
-            @Override
-            public void onActivityResumed(@NonNull Activity a) {
-            }
-
-            @Override
-            public void onActivityPaused(@NonNull Activity a) {
-            }
-
-            @Override
-            public void onActivityStopped(@NonNull Activity a) {
-            }
-
-            @Override
-            public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle outState) {
-            }
-
+        app.registerActivityLifecycleCallbacks(new ActivityLifecycleAdapter() {
             @Override
             public void onActivityDestroyed(@NonNull Activity a) {
                 if (a == targetActivity) {

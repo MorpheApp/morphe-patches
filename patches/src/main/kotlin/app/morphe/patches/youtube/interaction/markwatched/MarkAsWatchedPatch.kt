@@ -39,7 +39,7 @@ val markAsWatchedPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.FEED.addPreferences(
+        PreferenceScreen.FEED_VIDEO_MENU.addPreferences(
             SwitchPreference("morphe_mark_as_watched_flyout_button", summary = true)
         )
 

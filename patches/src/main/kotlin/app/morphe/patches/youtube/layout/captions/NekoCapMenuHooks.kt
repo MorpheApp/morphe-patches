@@ -8,6 +8,7 @@
 
 package app.morphe.patches.youtube.layout.captions
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -27,18 +28,17 @@ private const val EXTENSION_WATCH_ENTRY_INTERFACE =
 internal fun hookCommunityCaptionMenu() {
     val availability = CaptionMenuItemAvailabilityFingerprint
     val availabilityMatches = availability.instructionMatches
-    val providerType = availabilityMatches[1].fieldReference.definingClass
     val flagField = availabilityMatches[1].fieldReference
     val modelField = availabilityMatches[3].fieldReference
     val modelGetter = availabilityMatches[4].methodReference
     val availabilityPublish = availabilityMatches[9].methodReference
 
-    val summaryUpdate = getCaptionMenuItemSummaryFingerprint(providerType, modelGetter)
+    val summaryUpdate = CaptionMenuItemSummaryFingerprint
     val summaryField = summaryUpdate.instructionMatches[2].fieldReference
     val summaryPublish = summaryUpdate.instructionMatches[4].methodReference
 
-    val provider = mutableClassDefBy(providerType)
-    val contextField = provider.fields.single { it.type == "Landroid/content/Context;" }
+    val provider = mutableClassDefBy(captionMenuProviderType)
+    val contextField = CaptionMenuItemConstructorFingerprint.instructionMatches.first().fieldReference
 
     hookLithoSpannableString(EXTENSION_CLASS, "onCaptionMenuText")
     hookRenderNextSpannableString(EXTENSION_CLASS, "onCaptionMenuText")
@@ -56,7 +56,7 @@ internal fun hookCommunityCaptionMenu() {
     )
 
     // Use the native bottom sheet state setter once the extra caption rows are installed.
-    mutableClassDefBy(EXTENSION_CLASS).methods.single { it.name == "expandNativeSheet" }.addInstructions(
+    Fingerprint(definingClass = EXTENSION_CLASS, name = "expandNativeSheet").method.addInstructions(
         0,
         """
             invoke-static { p0 }, ${BottomSheetBehaviorFromViewFingerprint.method}
@@ -64,7 +64,7 @@ internal fun hookCommunityCaptionMenu() {
             invoke-virtual { p0, p1 }, ${BottomSheetBehaviorSetStateFingerprint.method}
         """
     )
-    mutableClassDefBy(EXTENSION_CLASS).methods.single { it.name == "menuPresentationPatched" }.returnEarly(true)
+    Fingerprint(definingClass = EXTENSION_CLASS, name = "menuPresentationPatched").method.returnEarly(true)
 
     provider.addPatchInterface(
         EXTENSION_WATCH_ENTRY_INTERFACE,
@@ -88,17 +88,21 @@ internal fun hookCommunityCaptionMenu() {
         """
     )
 
-    // The watch entry refreshes the availability itself.
+    // Leave the native availability update intact when community captions are off.
     val provideRegister = availabilityMatches[0].getInstruction<OneRegisterInstruction>().registerA
     availability.method.addInstructions(
         availabilityMatches[1].index + 1,
         """
-            invoke-static { v$provideRegister }, $EXTENSION_CLASS->bindWatchEntry($EXTENSION_WATCH_ENTRY_INTERFACE)V
+            invoke-static { v$provideRegister }, $EXTENSION_CLASS->bindWatchEntry($EXTENSION_WATCH_ENTRY_INTERFACE)Z
+            move-result t0
+            if-eqz t0, :native
             return-void
+            :native
+            nop
         """
     )
 
-    getCaptionMenuOpenFingerprint(providerType).method.addInstructions(
+    CaptionMenuOpenFingerprint.method.addInstructions(
         0,
         """
             iget-boolean v0, p0, $flagField
@@ -112,7 +116,7 @@ internal fun hookCommunityCaptionMenu() {
         """
     )
 
-    getCaptionMenuRowFingerprint(providerType, summaryField).let {
+    CaptionMenuRowFingerprint.let {
         val rowSetter = it.instructionMatches[1].methodReference
         val rowField = it.instructionMatches[2].fieldReference
         val rowRead = it.instructionMatches[2].index

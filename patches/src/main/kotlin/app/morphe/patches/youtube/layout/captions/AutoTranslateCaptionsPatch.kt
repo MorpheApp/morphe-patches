@@ -14,16 +14,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
-import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
@@ -96,12 +93,24 @@ internal val autoTranslateCaptionsPatch = patch(
             smali = """
                 invoke-virtual { p0 }, $autoTracks
                 move-result-object v0
+                if-eqz v0, :done
+                invoke-static {}, $EXTENSION_CLASS->expandTranslations()Z
+                move-result v1
+                if-eqz v1, :done
+                invoke-interface { v0 }, Ljava/util/List;->isEmpty()Z
+                move-result v1
+                if-eqz v1, :native
                 invoke-virtual { p0 }, $directTracks
                 move-result-object v1
+                goto :source
+                :native
+                const/4 v1, 0x0
+                :source
                 invoke-virtual { p0 }, $translationSource
                 move-result-object v2
                 invoke-static { v0, v1, v2 }, $EXTENSION_CLASS->restoreTranslationTracks(Ljava/util/List;Ljava/util/List;$PREFERRED_CAPTION_TRACK_INTERFACE)Ljava/util/List;
                 move-result-object v0
+                :done
                 return-object v0
             """
         )
@@ -135,26 +144,18 @@ internal val autoTranslateCaptionsPatch = patch(
             method.addInstructions(
                 countMatch.index + 1,
                 """
+                    if-gtz v$count, :done
+                    invoke-static {}, $EXTENSION_CLASS->expandTranslations()Z
+                    move-result t0
+                    if-eqz t0, :done
                     invoke-virtual { p0 }, $translationSource
                     move-result-object t0
                     invoke-static { v$count, v$result, t0 }, $EXTENSION_CLASS->getTranslationCount(ILjava/util/List;$PREFERRED_CAPTION_TRACK_INTERFACE)I
                     move-result v$count
+                    :done
+                    nop
                 """
             )
-        }
-
-        CaptionTracksManagerAutoTranslateTracksFingerprint.method.apply {
-            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
-
-                addInstructionsAtControlFlowLabel(
-                    index,
-                    """
-                        invoke-static { v$register }, $EXTENSION_CLASS->addTranslationLanguages(Ljava/util/List;)Ljava/util/List;
-                        move-result-object v$register
-                    """
-                )
-            }
         }
     }
 }

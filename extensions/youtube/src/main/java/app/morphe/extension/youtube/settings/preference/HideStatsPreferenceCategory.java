@@ -70,7 +70,7 @@ abstract class HideStatsPreferenceCategory extends TitledPreferenceCategory {
         Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener);
     }
 
-    private void refresh() {
+    protected void refresh() {
         Logger.printDebug(() -> "refresh");
         removeAll();
         buildRows();

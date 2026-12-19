@@ -7,12 +7,9 @@
 
 package app.morphe.extension.reddit.settings.preference;
 
-import static app.morphe.extension.shared.StringRef.str;
-
 import android.content.Context;
 import android.text.InputType;
 
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.settings.FloatSetting;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.ResettableEditTextPreference;
@@ -24,12 +21,7 @@ import app.morphe.extension.shared.settings.preference.ResettableEditTextPrefere
 public class NumberSettingPreference extends ResettableEditTextPreference {
     public NumberSettingPreference(Context context, Setting<? extends Number> setting) {
         super(context);
-        setTitle(str(setting.key + "_title"));
-
-        String summaryKey = setting.key + "_summary";
-        if (ResourceUtils.getStringIdentifier(summaryKey) != 0) {
-            setSummary(str(summaryKey));
-        }
+        SettingTexts.apply(this, setting);
 
         setKey(setting.key);
         setSetting(setting);

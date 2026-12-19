@@ -16,6 +16,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.music.interaction.downloads.MusicMenuBottomSheetLayoutFingerprint
 import app.morphe.patches.music.misc.androidauto.GridRendererItemsFingerprint
 import app.morphe.patches.music.misc.androidauto.HandleMusicReloadShelfEventFingerprint
 import com.android.tools.smali.dexlib2.Opcode
@@ -143,21 +144,10 @@ internal object DeletePlaylistEventConstructorFingerprint : Fingerprint(
 )
 
 /**
- * Returns the layout of the flyout menu bottom sheet.
- */
-internal object MenuBottomSheetLayoutFingerprint : Fingerprint(
-    returnType = "I",
-    parameters = listOf(),
-    filters = listOf(
-        resourceLiteral(ResourceType.LAYOUT, "music_menu_bottom_sheet_dialog_fragment")
-    )
-)
-
-/**
  * Adds the items of the menu renderer, which is kept in an Object field, to the bottom sheet list.
  */
 internal object MenuBottomSheetItemsFingerprint : Fingerprint(
-    classFingerprint = MenuBottomSheetLayoutFingerprint,
+    classFingerprint = MusicMenuBottomSheetLayoutFingerprint,
     returnType = "L",
     parameters = listOf(),
     filters = listOf(
@@ -168,7 +158,7 @@ internal object MenuBottomSheetItemsFingerprint : Fingerprint(
 )
 
 internal object MenuBottomSheetOnStartFingerprint : Fingerprint(
-    classFingerprint = MenuBottomSheetLayoutFingerprint,
+    classFingerprint = MusicMenuBottomSheetLayoutFingerprint,
     name = "onStart",
     returnType = "V",
     parameters = listOf(),

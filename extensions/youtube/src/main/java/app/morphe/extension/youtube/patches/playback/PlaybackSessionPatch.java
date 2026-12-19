@@ -50,7 +50,7 @@ import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType;
 import app.morphe.extension.youtube.patches.OpenShortsInRegularPlayerPatch.ShortsPlayerType;
 import app.morphe.extension.youtube.patches.OpenVideosFullscreenHookPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
-import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -196,6 +196,7 @@ public final class PlaybackSessionPatch {
 
     static void initializeActivity(Activity activity, @Nullable Bundle state) {
         if (activity == owner.get()) return;
+        RestoredMiniplayerLabel.resetSplashScreenShowing();
         boolean firstActivity = !initialized;
         if (firstActivity) {
             storage = new AtomicFile(new File(activity.getNoBackupFilesDir(), "morphe_playback_session.json"));

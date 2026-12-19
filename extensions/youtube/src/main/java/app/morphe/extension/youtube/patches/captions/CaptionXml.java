@@ -54,7 +54,7 @@ final class CaptionXml {
     }
 
     /** The native ordinary-caption grid, shared by appearance and reflow policies. */
-    static boolean isDefaultGrid(String rows, String columns) {
+    static boolean isDefaultGrid(@Nullable String rows, @Nullable String columns) {
         return (rows == null || rows.equals("0") || rows.equals("2"))
                 && (columns == null || columns.equals("0") || columns.equals("40"));
     }
@@ -72,7 +72,7 @@ final class CaptionXml {
         try {
             return Integer.parseInt(value);
         } catch (NumberFormatException ex) {
-            Logger.printDebug(() -> "Invalid number: " + value, ex);
+            Logger.printDebug(() -> "Invalid numeric caption attribute");
             return fallback;
         }
     }
@@ -87,7 +87,8 @@ final class CaptionXml {
         return out.toByteArray();
     }
 
-    static Document read(byte[] input) {
+    @Nullable
+    static Document read(@Nullable byte[] input) {
         if (input == null || input.length == 0 || input.length > MAX_BYTES) return null;
         try {
             String source =
@@ -130,7 +131,7 @@ final class CaptionXml {
                     ? document
                     : null;
         } catch (Exception ex) {
-            Logger.printInfo(() -> "Unsupported caption document" + ": " + ex.getClass().getSimpleName());
+            Logger.printInfo(() -> "Unsupported caption document: " + ex.getClass().getSimpleName());
             return null;
         }
     }

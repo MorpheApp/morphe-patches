@@ -43,12 +43,23 @@ public final class HorizontalShelvesFilter extends Filter {
     private static final String MOVIES_PAGE_BROWSE_ID = "FEstorefront";
 
     /**
+     * Url of the Movies page, opened by the header of some shelves of movies instead of the browse id.
+     */
+    private static final String MOVIES_PAGE_URL = "youtube.com/feed/storefront";
+
+    /**
+     * Channel id of YouTube Movies, the browse id of the Movies page when it is opened as a channel.
+     */
+    private static final String MOVIES_CHANNEL_ID = "UClgRkhTL3_hImCAmdLfDE4g";
+
+    /**
      * Pages of the Explore menu, other than the pages ending with {@link #EXPLORE_PAGE_BROWSE_ID_SUFFIX},
      * such as Podcasts. Music, Live, Gaming, Sports, News, Fashion &amp; beauty and Learning are
      * channels of YouTube.
      */
     private static final Set<String> EXPLORE_PAGE_BROWSE_IDS = Set.of(
             MOVIES_PAGE_BROWSE_ID,
+            MOVIES_CHANNEL_ID,
             "FEchannel_memberships",
             "FEhype_leaderboard",
             "UC-9-kyTW8ZkZNDHQJ6FgpwQ",
@@ -117,7 +128,8 @@ public final class HorizontalShelvesFilter extends Filter {
                 "movie_card.e",
                 // Shelves of movies shown as videos, such as 'Primetime movies for you',
                 // which open the Movies page with the header and the 'Explore more movies' button.
-                MOVIES_PAGE_BROWSE_ID
+                MOVIES_PAGE_BROWSE_ID,
+                MOVIES_PAGE_URL
         );
     }
 
@@ -173,7 +185,8 @@ public final class HorizontalShelvesFilter extends Filter {
             return true;
         }
         // The movies of the Movies page are its content.
-        if (!MOVIES_PAGE_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
+        final String browseId = LayoutComponentsFilter.browseId;
+        if (!MOVIES_PAGE_BROWSE_ID.equals(browseId) && !MOVIES_CHANNEL_ID.equals(browseId)
                 && moviesSection.check(buffer).isFiltered()) {
             return true;
         }

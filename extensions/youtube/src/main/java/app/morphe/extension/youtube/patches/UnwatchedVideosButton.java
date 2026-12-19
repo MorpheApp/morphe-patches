@@ -10,25 +10,13 @@ package app.morphe.extension.youtube.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-
-import androidx.annotation.Nullable;
-
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.components.WatchedVideoFilter;
 import app.morphe.extension.youtube.patches.components.WatchedVideoFilter.Screen;
 import app.morphe.extension.youtube.settings.Settings;
@@ -36,6 +24,7 @@ import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.SectionList;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
+import app.morphe.extension.youtube.shared.ToolbarViewButton;
 
 /**
  * Toolbar button that turns "Hide watched videos" on and off, shown on the screens
@@ -44,8 +33,6 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
 @SuppressWarnings("unused")
 public final class UnwatchedVideosButton {
 
-    private static final String BUTTON_TAG = "morphe_unwatched_videos_button";
-
     /**
      * Voice search button of the toolbar of the search results.
      */
@@ -53,10 +40,8 @@ public final class UnwatchedVideosButton {
 
     private static final int MEDIA_ROUTE_BUTTON_ID = ResourceUtils.getIdIdentifier("media_route_button");
 
-    /**
-     * Buttons that were added. Only used on the main thread.
-     */
-    private static final Set<View> buttons = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final ToolbarViewButton BUTTON = new ToolbarViewButton("morphe_unwatched_videos_button",
+            UnwatchedVideosButton::toggle, UnwatchedVideosButton::update);
 
     private static boolean listenersRegistered;
 
@@ -80,35 +65,10 @@ public final class UnwatchedVideosButton {
                 PlayerType.getOnChange().addObserver(type -> refresh());
             }
 
-            parentView.post(() -> addBeforeMenuItem(parentView));
+            BUTTON.addBeforeMenuItem(parentView);
         } catch (Exception ex) {
             Logger.printException(() -> "onToolbarIcon failure", ex);
         }
-    }
-
-    /**
-     * Adds the button before the menu item of the view, if the view is in a toolbar menu item.
-     */
-    private static void addBeforeMenuItem(View view) {
-        try {
-            View item = view;
-            while (item.getParent() instanceof ViewGroup menu) {
-                if (isMenuItem(item)) {
-                    addButton(menu, menu.indexOfChild(item), item);
-                    return;
-                }
-                item = menu;
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "addBeforeMenuItem failure", ex);
-        }
-    }
-
-    private static boolean isMenuItem(View view) {
-        final int id = view.getId();
-        // Generated ids, such as of Litho views, have no resource name.
-        return id != View.NO_ID && (id >>> 24) != 0
-                && view.getResources().getResourceEntryName(id).startsWith("menu_item_");
     }
 
     /**
@@ -133,51 +93,7 @@ public final class UnwatchedVideosButton {
             return;
         }
 
-        addButton(menu, menu.indexOfChild(castButton) + 1, voiceSearch);
-    }
-
-    /**
-     * @param sizeTemplate View whose layout parameters are copied, so the button has the height of the others.
-     */
-    private static void addButton(ViewGroup menu, int index, View sizeTemplate) {
-        FrameLayout button = menu.findViewWithTag(BUTTON_TAG);
-        if (button == null) {
-            Drawable drawable = ResourceUtils.getDrawable("morphe_unwatched_videos_button");
-            if (drawable == null) {
-                return;
-            }
-            drawable.mutate().setTint(ThemeUtils.getAppForegroundColor());
-
-            ImageView icon = new ImageView(menu.getContext());
-            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            icon.setImageDrawable(drawable);
-
-            button = new FrameLayout(menu.getContext());
-            button.setTag(BUTTON_TAG);
-            button.setClickable(true);
-            button.setFocusable(true);
-            button.setOnClickListener(UnwatchedVideosButton::toggle);
-            button.addView(icon, new FrameLayout.LayoutParams(Dim.dp24, Dim.dp24, Gravity.CENTER));
-
-            menu.addView(button, index, createLayoutParams(sizeTemplate.getLayoutParams()));
-            buttons.add(button);
-        }
-
-        update(button);
-    }
-
-    private static ViewGroup.LayoutParams createLayoutParams(@Nullable ViewGroup.LayoutParams template) {
-        if (template instanceof LinearLayout.LayoutParams linear) {
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(linear);
-            params.width = Dim.dp48;
-            params.weight = 0;
-            if (params.height <= 0) {
-                params.height = Dim.dp48;
-            }
-            return params;
-        }
-
-        return new ViewGroup.LayoutParams(Dim.dp48, Dim.dp48);
+        BUTTON.add(menu, menu.indexOfChild(castButton) + 1, voiceSearch);
     }
 
     /**
@@ -194,9 +110,7 @@ public final class UnwatchedVideosButton {
                     addToSearchToolbar();
                 }
 
-                for (View button : buttons) {
-                    update(button);
-                }
+                BUTTON.update();
                 UnwatchedChannelButton.refresh();
             } catch (Exception ex) {
                 Logger.printException(() -> "refresh failure", ex);

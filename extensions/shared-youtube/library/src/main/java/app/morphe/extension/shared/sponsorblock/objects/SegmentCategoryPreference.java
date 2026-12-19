@@ -17,7 +17,6 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.util.AttributeSet;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -28,8 +27,6 @@ import androidx.annotation.Nullable;
 import java.util.Objects;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceType;
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
@@ -189,9 +186,9 @@ public class SegmentCategoryPreference extends ColorPickerPreference {
         if (category == null) return;
         CategoryBehaviour behaviour = savedBehaviour(category);
         SpannableStringBuilder summary = new SpannableStringBuilder(behaviour.description.toString());
-        // Accent shows the behavior is a changeable value, gray when it has no effect.
+        // The text color sets the behavior apart from the description, gray when it has no effect.
         if (isEnabled() && behaviour != CategoryBehaviour.IGNORE) {
-            summary.setSpan(new ForegroundColorSpan(getAccentColor()), 0, summary.length(),
+            summary.setSpan(new ForegroundColorSpan(ThemeUtils.getAppForegroundColor()), 0, summary.length(),
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         summary.append('\n').append(category.description.toString());
@@ -204,26 +201,6 @@ public class SegmentCategoryPreference extends ColorPickerPreference {
     private static CategoryBehaviour savedBehaviour(SegmentCategory category) {
         CategoryBehaviour behaviour = CategoryBehaviour.byMorpheKeyValue(category.behaviorSetting().get());
         return behaviour != null ? behaviour : category.behaviour;
-    }
-
-    /**
-     * The color of the settings switches. The accent of the settings theme is the text color.
-     */
-    private int getAccentColor() {
-        Context context = getContext();
-        TypedValue value = new TypedValue();
-        final int attribute = ResourceUtils.getIdentifier(ResourceType.ATTR, "colorControlActivated");
-        if (attribute != 0 && context.getTheme().resolveAttribute(attribute, value, true)) {
-            if (value.type >= TypedValue.TYPE_FIRST_COLOR_INT && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
-                return value.data;
-            }
-            if (value.resourceId != 0) {
-                return context.getColorStateList(value.resourceId).getDefaultColor();
-            }
-        }
-
-        context.getTheme().resolveAttribute(android.R.attr.colorAccent, value, true);
-        return value.data;
     }
 
     @Override

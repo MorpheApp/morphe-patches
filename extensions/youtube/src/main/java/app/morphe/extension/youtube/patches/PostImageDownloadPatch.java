@@ -18,9 +18,7 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
@@ -50,6 +48,7 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -70,6 +69,7 @@ import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
@@ -1236,8 +1236,11 @@ public final class PostImageDownloadPatch {
         String key;
         final DownloadButton button = new DownloadButton();
         boolean buttonAdded;
-        /** Buttons moved left to make room for the download button. */
-        final List<View> shiftedButtons = new ArrayList<>();
+        /**
+         * Buttons moved left to make room for the download button. Kept weakly, as they are in the root host,
+         * which is the key of the post cards and would otherwise never be removed.
+         */
+        final List<WeakReference<View>> shiftedButtons = new ArrayList<>();
 
         /**
          * Places the button in the row of the anchor button.
@@ -1353,7 +1356,7 @@ public final class PostImageDownloadPatch {
                 }
                 view.setTranslationX(-size);
                 view.addOnAttachStateChangeListener(SHIFTED_BUTTON_RESET);
-                shiftedButtons.add(view);
+                shiftedButtons.add(new WeakReference<>(view));
             }
             return right;
         }
@@ -1369,7 +1372,11 @@ public final class PostImageDownloadPatch {
         }
 
         private void resetShiftedButtons(ViewGroup root) {
-            for (View view : shiftedButtons) {
+            for (WeakReference<View> ref : shiftedButtons) {
+                View view = ref.get();
+                if (view == null) {
+                    continue;
+                }
                 view.removeOnAttachStateChangeListener(SHIFTED_BUTTON_RESET);
                 // The view can be used again for another component.
                 if (isDescendant(view, root)) {
@@ -1404,7 +1411,7 @@ public final class PostImageDownloadPatch {
     /**
      * Download icon of the app, drawn like the other buttons of the post.
      */
-    private static final class DownloadButton extends Drawable {
+    private static final class DownloadButton extends TranslucentDrawable {
         private final Paint pressedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private boolean pressed;
         private int color = Color.WHITE;
@@ -1437,20 +1444,6 @@ public final class PostImageDownloadPatch {
                 icon.setBounds(left, top, left + iconSize, top + iconSize);
                 icon.draw(canvas);
             }
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 

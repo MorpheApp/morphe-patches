@@ -14,7 +14,6 @@ import android.content.Context;
 import android.media.MediaDataSource;
 import android.media.MediaExtractor;
 import android.media.MediaFormat;
-import android.net.Uri;
 import android.os.Build;
 import android.text.format.Formatter;
 import android.view.View;
@@ -132,11 +131,6 @@ public final class ExportVideoDownloader {
 
     private static final Pattern CODECS_PATTERN = Pattern.compile("codecs=\"([^\"]+)\"");
     private static final Pattern QUALITY_LABEL_PATTERN = Pattern.compile("^(\\d+)p");
-    /**
-     * Url parameter with the tags of a stream, such as "drc=1" for audio with dynamic range compression.
-     */
-    private static final String XTAGS_PARAMETER = "xtags";
-    private static final String DRC_TAG = "drc=1";
     /**
      * The id of the audio track of the original language ends with this, such as "en.4".
      */
@@ -306,11 +300,7 @@ public final class ExportVideoDownloader {
          * Fetches the streams like the in-app downloads do. Blocks the calling thread.
          */
         static Video fetch(String videoId) throws IOException, NoStreamsException {
-            StreamingDataRequest.StreamData data = StreamingDataRequest.fetchRequestForDownload(
-                    videoId,
-                    BaseInAppDownloadsPatch.DOWNLOAD_CLIENTS,
-                    BaseInAppDownloadsPatch.DOWNLOAD_CLIENTS.get(0)
-            ).getStream();
+            StreamingDataRequest.StreamData data = BaseInAppDownloadsPatch.fetchDownloadStreams(videoId);
             if (data == null) {
                 throw new NoStreamsException("No client answered with streams");
             }
@@ -322,7 +312,7 @@ public final class ExportVideoDownloader {
             Set<String> trackIds = new HashSet<>();
             for (Format format : response.getStreamingData().getAdaptiveFormatsList()) {
                 // Live streams have no urls, only manifests.
-                if (format.getUrl().isEmpty() || format.getContentLength() <= 0 || isDrcAudio(format)) {
+                if (format.getUrl().isEmpty() || format.getContentLength() <= 0 || AudioTrackTags.isStableVolume(format)) {
                     continue;
                 }
                 String mime = format.getMimeType();
@@ -413,26 +403,6 @@ public final class ExportVideoDownloader {
             final int width = format.getWidth();
             final int height = format.getHeight();
             return width > 0 && height > 0 ? Math.min(width, height) : height;
-        }
-
-        /**
-         * @return If the stream is audio with dynamic range compression, which is quieter.
-         *         The other audio stream of the same quality is downloaded instead.
-         */
-        private static boolean isDrcAudio(Format format) {
-            if (!format.getMimeType().startsWith("audio/")) {
-                return false;
-            }
-            @Nullable String xtags = Uri.parse(format.getUrl()).getQueryParameter(XTAGS_PARAMETER);
-            if (xtags == null) {
-                return false;
-            }
-            for (String tag : xtags.split(":")) {
-                if (tag.equals(DRC_TAG)) {
-                    return true;
-                }
-            }
-            return false;
         }
 
         /**

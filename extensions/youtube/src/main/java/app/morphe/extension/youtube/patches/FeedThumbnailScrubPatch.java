@@ -12,17 +12,14 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.BitmapRegionDecoder;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.support.v7.widget.RecyclerView;
 import android.text.TextPaint;
 import android.text.TextUtils;
@@ -53,6 +50,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.Chapter;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.FrameLocation;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.SpecResult;
@@ -331,6 +329,13 @@ public final class FeedThumbnailScrubPatch {
      */
     static void onCardRebound(ViewGroup rootHost, @Nullable String videoId) {
         if (rootHostRef.get() != rootHost || activeVideoId == null) {
+            return;
+        }
+        if (FeedVideoCardsPatch.isPlaylistCard(rootHost)) {
+            // A card that plays in the feed hides its duration, so it looks like a mix or a playlist too.
+            if (!activeVideoId.equals(FeedVideoCardsPatch.findVideoIdByDescription(rootHost, true))) {
+                FeedVideoActionsPatch.onScrubHostInvalidated();
+            }
             return;
         }
         String shownVideoId = videoId != null
@@ -775,12 +780,8 @@ public final class FeedThumbnailScrubPatch {
         Rect thumbInCard = frame.thumbnail() != null ? new Rect(frame.thumbnail()) : null;
         boolean sideCard = false;
         if (thumbInCard == null) {
-            ViewGroup side = FeedVideoCardsPatch.findSideThumbnail(cardHost);
-            if (side != null) {
-                thumbInCard = new Rect(0, 0, side.getWidth(), side.getHeight());
-                cardHost.offsetDescendantRectToMyCoords(side, thumbInCard);
-                sideCard = true;
-            }
+            thumbInCard = FeedVideoCardsPatch.findSideThumbnailBounds(cardHost);
+            sideCard = thumbInCard != null;
         } else if (thumbInCard.width() <= cardHost.getWidth() * 3 / 4) {
             sideCard = true;
         }
@@ -831,32 +832,68 @@ public final class FeedThumbnailScrubPatch {
 
     /**
      * @return If the thumbnail image has rounded corners: an image view clipped to its outline,
-     *         or a RenderNext view with a rounded outline that draws an image as wide as the thumbnail.
+     *         a RenderNext view or list item with a rounded outline, or a clipped RenderNext layer.
      */
     private static boolean hasClippedThumbnailImage(ViewGroup cardHost, Rect thumbInCard) {
         final int tolerance = dp(cardHost, CLIPPED_IMAGE_WIDTH_TOLERANCE_DP);
-        Rect rect = new Rect();
-        for (int i = 0, count = cardHost.getChildCount(); i < count; i++) {
-            View child = cardHost.getChildAt(i);
-            if (child.getVisibility() != View.VISIBLE) {
-                continue;
-            }
-            if (child instanceof ImageView && child.getClipToOutline()) {
-                rect.set(0, 0, child.getWidth(), child.getHeight());
-                cardHost.offsetDescendantRectToMyCoords(child, rect);
-                if (Math.abs(rect.width() - thumbInCard.width()) <= tolerance) {
+        if (hasClippedThumbnailImage(cardHost, cardHost, thumbInCard, tolerance, new Rect())) {
+            return true;
+        }
+        // The item of the list around the card can clip the corners of a thumbnail at the top of the card.
+        if (thumbInCard.left <= tolerance
+                && cardHost.getWidth() - thumbInCard.right <= tolerance
+                && thumbInCard.top <= tolerance) {
+            for (ViewParent parent = cardHost.getParent();
+                 parent instanceof View parentView
+                         && !(parentView instanceof RecyclerView)
+                         && !(parentView instanceof ScrollView)
+                         && !FeedVideoCardsPatch.isHorizontalList(parentView);
+                 parent = parentView.getParent()) {
+                if (parentView.getClipToOutline() && hasRoundedOutline(parentView)) {
                     return true;
                 }
             }
-            if (ElementHostsPatch.isElementHost(child) && hasRoundedOutline(child)) {
-                for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(child)) {
+        }
+        return false;
+    }
+
+    private static boolean hasClippedThumbnailImage(ViewGroup cardHost, View view, Rect thumbInCard,
+                                                    int tolerance, Rect rect) {
+        rect.set(0, 0, view.getWidth(), view.getHeight());
+        if (view != cardHost) {
+            cardHost.offsetDescendantRectToMyCoords(view, rect);
+        }
+        final int viewLeft = rect.left;
+        final int viewTop = rect.top;
+        final boolean coversThumbnail = ElementHostsPatch.coversBounds(rect, thumbInCard, tolerance);
+        if (view instanceof ImageView && view.getClipToOutline() && coversThumbnail) {
+            return true;
+        }
+        if (ElementHostsPatch.isElementHost(view)) {
+            if (hasRoundedOutline(view)) {
+                if (coversThumbnail) {
+                    return true;
+                }
+                for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
                     if (Math.abs(image.bounds().width() - thumbInCard.width()) <= tolerance) {
                         return true;
                     }
                 }
             }
-            if (child instanceof ViewGroup group && hasClippedThumbnailImage(group, thumbInCard)) {
+            rect.set(thumbInCard);
+            rect.offset(-viewLeft, -viewTop);
+            if (ElementHostsPatch.hasClippedLayer(view, rect, tolerance)) {
                 return true;
+            }
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() == View.VISIBLE
+                        && !FeedVideoCardsPatch.isHorizontalList(child)
+                        && hasClippedThumbnailImage(cardHost, child, thumbInCard, tolerance, rect)) {
+                    return true;
+                }
             }
         }
         return false;
@@ -951,7 +988,7 @@ public final class FeedThumbnailScrubPatch {
     /**
      * Lightweight Canvas overlay drawn over the card's thumbnail during active scrubbing.
      */
-    private static final class ScrubOverlayDrawable extends Drawable {
+    private static final class ScrubOverlayDrawable extends TranslucentDrawable {
         private final Paint bitmapPaint = new Paint(
                 Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG | Paint.ANTI_ALIAS_FLAG);
         private final Paint topScrimPaint = new Paint();
@@ -1331,20 +1368,6 @@ public final class FeedThumbnailScrubPatch {
             }
             trackBgPaint.setStrokeWidth(trackStrokePx);
             progressPaint.setStrokeWidth(trackStrokePx);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

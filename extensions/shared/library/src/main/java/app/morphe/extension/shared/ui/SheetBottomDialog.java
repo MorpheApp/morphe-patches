@@ -93,8 +93,7 @@ public class SheetBottomDialog {
         wrapperLayout.setOrientation(LinearLayout.VERTICAL);
 
         // Drag container.
-        DraggableLinearLayout dragContainer = new DraggableLinearLayout(context, dialog);
-        dragContainer.setOrientation(LinearLayout.VERTICAL);
+        DraggableLinearLayout dragContainer = new DraggableLinearLayout(context, dialog, null);
 
         // Top spacer - drag handle and tap-to-dismiss area above the sheet content.
         View spacer = new View(context);
@@ -121,6 +120,26 @@ public class SheetBottomDialog {
         dialog.animView = dragContainer;
 
         return dialog;
+    }
+
+    /**
+     * Lets a dialog of the app that is a sheet at the bottom of the screen be dragged downward to dismiss it,
+     * as a sheet of {@link #createSlideDialog}. The whole window content moves, so the window background
+     * moves with it.
+     *
+     * @param dialog  The dialog of the sheet.
+     * @param content The content view of the dialog, before it is set to the dialog.
+     * @return The view to set as the content of the dialog in place of the content view.
+     */
+    public static View addDragToDismiss(Dialog dialog, View content) {
+        Window window = dialog.getWindow();
+        if (window == null) return content;
+
+        DraggableLinearLayout dragContainer = new DraggableLinearLayout(
+                content.getContext(), dialog, window.getDecorView());
+        dragContainer.addView(content, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
+        return dragContainer;
     }
 
     /**
@@ -381,7 +400,8 @@ public class SheetBottomDialog {
     }
 
     /**
-     * A custom {@link LinearLayout} that provides drag-to-dismiss functionality for a {@link SlideDialog}.
+     * A custom {@link LinearLayout} that provides drag-to-dismiss functionality for a {@link SlideDialog},
+     * or for a dialog of the app that is a sheet at the bottom of the screen.
      * This layout intercepts touch events to allow dragging the dialog downward to dismiss it when the
      * content cannot scroll upward. It ensures compatibility with scrollable content (e.g., {@link ListView},
      * {@link ScrollView}) and clickable elements (e.g., buttons, {@link android.widget.SeekBar}) by prioritizing
@@ -403,12 +423,18 @@ public class SheetBottomDialog {
         private final VelocityTracker velocityTracker;
         private final Runnable settleRunnable;
 
-        private final SlideDialog dialog;
+        private final Dialog dialog;
+        private final View sheet; // The view that follows the drag.
         private float dismissThreshold;
 
-        DraggableLinearLayout(Context context, SlideDialog dialog) {
+        /**
+         * @param sheet The view that follows the drag, or null to move this layout.
+         */
+        DraggableLinearLayout(Context context, Dialog dialog, @Nullable View sheet) {
             super(context);
             this.dialog = dialog;
+            this.sheet = sheet == null ? this : sheet;
+            setOrientation(LinearLayout.VERTICAL);
             scroller = new Scroller(context, new DecelerateInterpolator());
             velocityTracker = VelocityTracker.obtain();
             settleRunnable = this::runSettleAnimation;
@@ -445,7 +471,7 @@ public class SheetBottomDialog {
                     removeCallbacks(settleRunnable);
                     velocityTracker.clear();
                     velocityTracker.addMovement(ev);
-                    dragOffset = getTranslationY();
+                    dragOffset = sheet.getTranslationY();
                     break;
 
                 case MotionEvent.ACTION_MOVE:
@@ -478,7 +504,7 @@ public class SheetBottomDialog {
                     if (isDragging) {
                         float deltaY = ev.getRawY() - initialTouchRawY;
                         dragOffset = Math.max(0, deltaY); // Prevent upward drag.
-                        setTranslationY(dragOffset); // 1:1 following finger.
+                        sheet.setTranslationY(dragOffset); // 1:1 following finger.
                     }
                     return true;
 
@@ -490,7 +516,7 @@ public class SheetBottomDialog {
                     // Slide the dialog downward to dismiss it, or back to its original position.
                     scroller.startScroll(0, (int) dragOffset, 0,
                             (dragOffset > dismissThreshold || velocityY > MIN_FLING_VELOCITY
-                                    ? getHeight() : 0) - (int) dragOffset,
+                                    ? sheet.getHeight() : 0) - (int) dragOffset,
                             ANIMATION_DURATION);
                     post(settleRunnable);
                     isDragging = false;
@@ -507,16 +533,16 @@ public class SheetBottomDialog {
         private void runSettleAnimation() {
             if (scroller.computeScrollOffset()) {
                 dragOffset = scroller.getCurrY();
-                setTranslationY(dragOffset);
+                sheet.setTranslationY(dragOffset);
 
-                if (dragOffset >= getHeight()) {
+                if (dragOffset >= sheet.getHeight()) {
                     dialog.dismiss();
                     scroller.forceFinished(true);
                 } else {
                     post(settleRunnable);
                 }
             } else {
-                dragOffset = getTranslationY();
+                dragOffset = sheet.getTranslationY();
             }
         }
 

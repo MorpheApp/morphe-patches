@@ -16,18 +16,20 @@ import android.text.Layout;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 import android.text.style.LineBackgroundSpan;
 import android.text.style.MetricAffectingSpan;
 import android.text.style.ReplacementSpan;
+import android.text.style.UpdateAppearance;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.Arrays;
 import java.util.StringJoiner;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.settings.Settings;
 
 /** Per-field overrides. An absent override leaves the native/publisher result intact. */
 public final class CaptionAppearanceStyle {
@@ -53,17 +55,8 @@ public final class CaptionAppearanceStyle {
     private static final int MIN_WEIGHT = 1;
     private static final int BOLD_WEIGHT = 700;
     public static final CaptionAppearanceStyle DEFAULT = new CaptionAppearanceStyle();
-    private static volatile Cached single = new Cached("", DEFAULT);
-    private static volatile Cached dual = single;
-    private static volatile Cached secondary = single;
-    private static volatile SecondaryProfile resolvedSecondary;
-
-    private record SecondaryProfile(CaptionAppearanceStyle primary, CaptionAppearanceStyle secondary,
-                                    int primarySize, int secondarySize, CaptionAppearanceStyle resolved) {}
     private final int[] values;
     private final float sizeMultiplier;
-
-    private record Cached(String setting, CaptionAppearanceStyle style) {}
 
     private CaptionAppearanceStyle() {
         values = new int[FIELDS.length];
@@ -80,6 +73,11 @@ public final class CaptionAppearanceStyle {
         return sizeMultiplier == multiplier ? this : new CaptionAppearanceStyle(values, multiplier);
     }
 
+    /** Transfer a measured text extent between the two profiles, excluding fixed insets. */
+    int relativeHeight(int height, CaptionAppearanceStyle peer) {
+        return Math.round(height * (peer.sizeMultiplier / sizeMultiplier));
+    }
+
     public static Typeface fontSample(int index) {
         if (CaptionCustomFont.isImported(index)) {
             Typeface imported = CaptionCustomFont.current(index);
@@ -93,7 +91,7 @@ public final class CaptionAppearanceStyle {
     }
 
     public static CaptionAppearanceStyle decode(String setting) {
-        if (setting.isEmpty()) return DEFAULT;
+        if (setting.isEmpty() || EXPLICIT_DEFAULT.equals(setting)) return DEFAULT;
         String[] fields = setting.split(",", -1);
         if (fields.length != FIELDS.length + 1 || !fields[0].equals("1")) return DEFAULT;
         CaptionAppearanceStyle style = new CaptionAppearanceStyle();
@@ -103,7 +101,7 @@ public final class CaptionAppearanceStyle {
                 if (validOption(field, value)) style.values[field.ordinal()] = value;
             }
         } catch (NumberFormatException ex) {
-            Logger.printDebug(() -> "Invalid caption appearance style: " + setting, ex);
+            Logger.printDebug(() -> "Invalid numeric caption appearance field");
             return DEFAULT;
         }
         return style;
@@ -135,96 +133,28 @@ public final class CaptionAppearanceStyle {
 
     public CaptionAppearanceStyle with(Field field, int value) {
         if (!validOption(field, value)) throw new IllegalArgumentException(field.name());
+        if (get(field) == value) return this;
         int[] copy = values.clone();
         copy[field.ordinal()] = value;
         return new CaptionAppearanceStyle(copy, sizeMultiplier);
     }
 
-    private static CaptionAppearanceStyle current(boolean bilingual) {
-        String setting = (bilingual ? Settings.BILINGUAL_CAPTION_STYLE : Settings.CAPTION_STYLE).get();
-        Cached cached = bilingual ? dual : single;
-        if (cached.setting.equals(setting)) return cached.style;
-        cached = new Cached(setting, decode(setting));
-        if (bilingual) dual = cached;
-        else single = cached;
-        return cached.style;
-    }
-
     public static boolean isPatchIncluded() { return false; }
 
-    static CaptionAppearanceStyle current() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !isPatchIncluded() || (Settings.CAPTION_STYLE.get().isEmpty()
-                && Settings.BILINGUAL_CAPTION_STYLE.get().isEmpty())) return DEFAULT;
-        return current(CaptionViewportPatch.useBilingualAppearance());
-    }
+    /** Replacement spans whose drawing preserves an existing stroke pass. */
+    interface OutlineSafe {}
+    /** Shaped native and legacy outlines can also be nested inside a ruby base or note. */
+    interface OutlineSpan extends OutlineSafe {}
 
-    static CaptionAppearanceStyle communitySingle() {
-        return current(false);
-    }
-
-    static CaptionAppearanceStyle bilingualPrimary() {
-        return current(true);
-    }
-
-    static CaptionAppearanceStyle bilingualSecondary() {
-        CaptionAppearanceStyle primary = bilingualPrimary();
-        if (!BilingualCaptionAppearance.independent()) return primary;
-        String setting = Settings.BILINGUAL_SECONDARY_CAPTION_STYLE.get();
-        Cached cached = secondary;
-        if (!setting.isEmpty() && !cached.setting.equals(setting)) {
-            secondary = cached = new Cached(setting, decode(setting));
-        }
-        CaptionAppearanceStyle style = setting.isEmpty() ? primary : cached.style;
-        int primarySize = Settings.BILINGUAL_CAPTION_SCALE.get();
-        int secondarySize = Settings.BILINGUAL_SECONDARY_CAPTION_SCALE.get();
-        SecondaryProfile resolved = resolvedSecondary;
-        if (resolved != null && resolved.primary == primary && resolved.secondary == style
-                && resolved.primarySize == primarySize && resolved.secondarySize == secondarySize) {
-            return resolved.resolved;
-        }
-        CaptionAppearanceStyle result = BilingualCaptionAppearance.secondaryStyle(primary, style,
-                primarySize, secondarySize);
-        resolvedSecondary = new SecondaryProfile(primary, style, primarySize, secondarySize, result);
-        return result;
-    }
-
-    static boolean isNativePairFrame(StableCaptionBlocks.Frame frame) {
-        return frame != null && frame.nativeStyle && frame.state.nativePair != null;
-    }
-
-    static CaptionAppearanceStyle forCue(Object cue) {
-        return forCue(cue, null);
-    }
-
-    static CaptionAppearanceStyle forCue(Object cue, StableCaptionBlocks.Frame frame) {
-        return forCue(cue, frame, PublisherCaptionPolicy.protects(cue));
-    }
-
-    static CaptionAppearanceStyle forCue(Object cue, StableCaptionBlocks.Frame frame, boolean publisher) {
-        // Authored tracks must bypass every Morphe appearance field, including independent dual styles.
-        if (publisher) return DEFAULT;
-        // The normal profile selection keeps independent native pair styles.
-        if (BilingualCaptionAppearance.independent()) {
-            if (!isNativePairFrame(frame) && cue instanceof StableCaptionBlocks.Cue nativeCue)
-                frame = nativeCue.patch_getBlockFrame();
-            if (isNativePairFrame(frame)) return frame.secondaryNativeCaption() ? bilingualSecondary() : bilingualPrimary();
-        }
-        return current();
-    }
-
-    /**
-     * The RGB of a fully transparent color is not visible, such as Android's transparent blue
-     * "no window" color, so raising its opacity must show black and not that RGB.
-     */
-    static int visibleRgb(int color) {
-        return (color >>> 24) == 0 ? 0 : color & 0xFFFFFF;
+    /** A transparent Android default can contain a placeholder RGB (notably blue). */
+    static int withOpacity(int inherited, int alpha) {
+        final int rgb = alpha > 0 && (inherited >>> 24) == 0 ? 0 : inherited & 0xFFFFFF;
+        return rgb | (alpha << 24);
     }
 
     static int resolveColor(int inherited, int rgb, int alphaStep) {
-        int color = rgb != INHERIT ? COLORS[rgb]
-                : alphaStep > 0 ? visibleRgb(inherited) : inherited & 0xFFFFFF;
         int alpha = alphaStep == INHERIT ? inherited >>> 24 : (alphaStep * 255 + 5) / 10;
-        return color | (alpha << 24);
+        return rgb == INHERIT ? withOpacity(inherited, alpha) : COLORS[rgb] | (alpha << 24);
     }
 
     boolean overridesColor(Field color, Field opacity) {
@@ -237,13 +167,6 @@ public final class CaptionAppearanceStyle {
 
     int lineColor(int inherited) { return color(inherited, Field.LINE_COLOR, Field.LINE_OPACITY); }
     int windowColor(int inherited) { return color(inherited, Field.WINDOW_COLOR, Field.WINDOW_OPACITY); }
-
-    /** An explicit Morphe edge replaces the base edge on ordinary captions. */
-    boolean hasShadowOverride() { return get(Field.SHADOW) != INHERIT; }
-
-    int foregroundColor(int inherited) {
-        return color(inherited, Field.TEXT_COLOR, Field.TEXT_OPACITY);
-    }
 
     /** An imported font that is missing or cannot be loaded keeps the native font. */
     boolean hasFontOverride() {
@@ -260,13 +183,31 @@ public final class CaptionAppearanceStyle {
         if (Utils.isEmpty(text)) return text;
         boolean previous = text instanceof Spanned spans
                 && spans.nextSpanTransition(-1, text.length(), TextStyle.class) < text.length();
-        if (!previous && !changesText()) return text;
+        final boolean apply = changesText();
+        if (!previous && !apply) return text;
         SpannableString styled = new SpannableString(text);
         if (previous) {
             for (TextStyle span : styled.getSpans(0, text.length(), TextStyle.class)) styled.removeSpan(span);
+            for (BaseOpacity span : styled.getSpans(0, text.length(), BaseOpacity.class)) styled.removeSpan(span);
         }
-        if (changesText()) styled.setSpan(new TextStyle(), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        if (apply) {
+            final int opacity = get(Field.TEXT_OPACITY);
+            if (opacity != INHERIT && !(text instanceof Spanned && hasPriorityForeground(styled))) {
+                // Set the row default before native character styles establish each run's foreground.
+                styled.setSpan(new BaseOpacity((opacity * 255 + 5) / 10), 0, text.length(),
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE | Spanned.SPAN_PRIORITY);
+            }
+            styled.setSpan(new TextStyle(), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
         return styled;
+    }
+
+    private static boolean hasPriorityForeground(Spanned text) {
+        // Equal priorities run in insertion order. An unknown existing paint setter must keep its alpha.
+        for (CharacterStyle span : text.getSpans(0, text.length(), CharacterStyle.class)) {
+            if ((text.getSpanFlags(span) & Spanned.SPAN_PRIORITY) == Spanned.SPAN_PRIORITY) return true;
+        }
+        return false;
     }
 
     boolean hasNoEdge() { return get(Field.SHADOW) == NONE; }
@@ -274,6 +215,10 @@ public final class CaptionAppearanceStyle {
     boolean hasOutline() { return get(Field.SHADOW) == OUTLINE; }
 
     static boolean isOutlinePass() { return Boolean.TRUE.equals(outlinePass.get()); }
+
+    int foregroundColor(int nativeColor) {
+        return preserveTransparency(nativeColor, color(nativeColor, Field.TEXT_COLOR, Field.TEXT_OPACITY));
+    }
 
     int outlineColor(int inherited) {
         int foreground = foregroundColor(inherited);
@@ -313,14 +258,31 @@ public final class CaptionAppearanceStyle {
         // A paragraph background or opaque replacement would be drawn again by the outline pass.
         if (text.nextSpanTransition(-1, text.length(), LineBackgroundSpan.class) < text.length()) return false;
         for (ReplacementSpan span : text.getSpans(0, text.length(), ReplacementSpan.class)) {
-            if (!(span instanceof NativeCaptionRuby.RubySpan)
-                    && !(span instanceof NativeCaptionFormatting.LegacyOutline)
-                    && !(span instanceof NativeCaptionFormatting.RichOutline)) return false;
+            if (!(span instanceof OutlineSafe)) return false;
         }
         return true;
     }
 
+    static int preserveTransparency(int authored, int requested) {
+        final int alpha = Math.min(authored >>> 24, requested >>> 24);
+        return (requested & 0xFFFFFF) | (alpha << 24);
+    }
+
+    private static final class BaseOpacity extends CharacterStyle implements UpdateAppearance {
+        private final int alpha;
+
+        BaseOpacity(int alpha) { this.alpha = alpha; }
+
+        @Override public void updateDrawState(TextPaint paint) {
+            if (paint.getStyle() == Paint.Style.FILL || isOutlinePass()) paint.setAlpha(alpha);
+        }
+    }
+
     final class TextStyle extends MetricAffectingSpan {
+        @Nullable
+        private final Typeface customFont = CaptionCustomFont.isImported(get(Field.FONT))
+                ? CaptionCustomFont.current(get(Field.FONT)) : null;
+
         boolean isOutline() { return hasOutline(); }
 
         @Override public void updateMeasureState(@NonNull TextPaint paint) {
@@ -330,7 +292,6 @@ public final class CaptionAppearanceStyle {
             Typeface current = paint.getTypeface();
             int style = current == null ? Typeface.NORMAL : current.getStyle();
             if (CaptionCustomFont.isImported(font)) {
-                Typeface customFont = CaptionCustomFont.current(font);
                 if (customFont != null) {
                     // Preserve the imported font's own weight and slant as well as native emphasis.
                     if (style == Typeface.NORMAL) {

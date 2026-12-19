@@ -13,10 +13,8 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
-import android.database.Cursor;
 import android.net.Uri;
 import android.preference.Preference;
-import android.provider.OpenableColumns;
 import android.util.AttributeSet;
 import android.view.WindowManager;
 
@@ -30,6 +28,7 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsFontManager.FontImport
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.settings.preference.CustomFontFilePreference;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
@@ -149,7 +148,7 @@ public class LyricsCustomFontPreference extends Preference {
             Context appContext = context.getApplicationContext();
             Utils.runOnBackgroundThread(() -> {
                 try {
-                    String fileName = queryFileName(appContext, uri);
+                    String fileName = CustomFontFilePreference.getFileName(appContext, uri);
                     FontImportResult result = LyricsFontManager.importFontFile(appContext, uri, fileName);
                     Utils.runOnMainThread(() -> {
                         if (!result.success()) {
@@ -173,21 +172,5 @@ public class LyricsCustomFontPreference extends Preference {
             IMPORT_IN_FLIGHT.set(false);
             Logger.printException(() -> "LyricsCustomFontPreference.handleActivityResult failure", ex);
         }
-    }
-
-    @Nullable
-    private static String queryFileName(Context context, Uri uri) {
-        try (Cursor cursor = context.getContentResolver().query(
-                uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
-            if (cursor != null && cursor.moveToFirst()) {
-                String name = cursor.getString(0);
-                if (name != null && !name.isEmpty()) {
-                    return name;
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not query font file display name: " + uri, ex);
-        }
-        return uri.getLastPathSegment();
     }
 }

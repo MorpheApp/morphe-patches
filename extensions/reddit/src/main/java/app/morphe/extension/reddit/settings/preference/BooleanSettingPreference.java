@@ -20,11 +20,8 @@ public class BooleanSettingPreference
 
     public BooleanSettingPreference(Context context, BooleanSetting setting) {
         super(context, setting);
-        this.setTitle(str(setting.key + "_title"));
         String summaryKey = setting.key + "_summary";
-        if (ResourceUtils.getStringIdentifier(summaryKey) != 0) {
-            this.setSummary(str(summaryKey));
-        } else if (ResourceUtils.getStringIdentifier(summaryKey + "_on") != 0) {
+        if (!SettingTexts.apply(this, setting) && ResourceUtils.getStringIdentifier(summaryKey + "_on") != 0) {
             this.setSummaryOn(str(summaryKey + "_on"));
             this.setSummaryOff(str(summaryKey + "_off"));
         }

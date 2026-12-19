@@ -13,6 +13,7 @@ import app.morphe.patcher.InstructionFilter
 import app.morphe.patcher.InstructionLocation
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.InstructionLocation.MatchBeforeAnywhere
 import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.checkCast
@@ -25,8 +26,16 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.shared.CurrentAudioVideoFormatToStringFingerprint
+import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
+import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_47_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_50_or_greater
 import app.morphe.patches.youtube.shared.PlayerTypeEnumFingerprint
+import app.morphe.patches.youtube.shared.SeekbarFingerprint
 import app.morphe.patches.youtube.shared.YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE
+import app.morphe.patches.youtube.video.information.PlayerInitFingerprint
+import app.morphe.util.findMethodFromToString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -126,6 +135,27 @@ internal object TimedTextSegmentElementFingerprint : Fingerprint(
         string("t"),
         string("ac"),
         string("<br/>")
+    )
+)
+
+/**
+ * Builds the text spans of a pen.
+ * 21.49+ moved it to a static method of another class.
+ */
+internal object TimedTextPenSpansFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(smali = "Landroid/text/style/RelativeSizeSpan;-><init>(F)V"),
+        methodCall(
+            parameters = listOf("Landroid/text/SpannableStringBuilder;", "Ljava/lang/Object;"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            parameters = { listOf(TimedTextSegmentElementFingerprint.instructionMatches[2].methodReference.returnType) },
+            returnType = "I",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
     )
 )
 
@@ -395,6 +425,15 @@ internal class CaptionAudioCatalogFingerprint(
     )
 )
 
+/** Sets the default audio track id. */
+internal object CaptionAudioTrackConstructorFingerprint : Fingerprint(
+    definingClass = { CaptionTracksManagerTranslationSourceFingerprint.instructionMatches[1].fieldReference.type },
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+    )
+)
+
 /**
  * Calls of the caption tracks manager auto-translate getter inside the subtitle manager.
  */
@@ -505,10 +544,10 @@ internal object CaptionSelectionFingerprint : Fingerprint(
 
 /**
  * Enum of the caption selection reasons. Matches at the field of the default reason.
- * The enum is the second parameter of [CaptionSelectionFingerprint].
+ * The enum is the second parameter of [SetSubtitleTrackFingerprint].
  */
 internal object CaptionDefaultSelectionFingerprint : Fingerprint(
-    definingClass = { CaptionSelectionFingerprint.originalMethod.parameterTypes[1] },
+    definingClass = { SetSubtitleTrackFingerprint.originalMethod.parameterTypes[1] },
     name = "<clinit>",
     filters = listOf(
         string("DEFAULT"),
@@ -516,10 +555,90 @@ internal object CaptionDefaultSelectionFingerprint : Fingerprint(
         fieldAccess(
             opcode = Opcode.SPUT_OBJECT,
             definingClass = "this",
-            type = { CaptionSelectionFingerprint.originalMethod.parameterTypes[1] },
+            type = { SetSubtitleTrackFingerprint.originalMethod.parameterTypes[1] },
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Field of the reason for a track that the viewer selected in the captions menu.
+ */
+private object CaptionPreferredSelectionFingerprint : Fingerprint(
+    definingClass = { SetSubtitleTrackFingerprint.originalMethod.parameterTypes[1] },
+    name = "<clinit>",
+    filters = listOf(
+        string("PREFERRED_TRACK"),
+        methodCall(name = "<init>", location = MatchAfterWithin(5)),
+        fieldAccess(
+            opcode = Opcode.SPUT_OBJECT,
+            definingClass = "this",
+            type = { SetSubtitleTrackFingerprint.originalMethod.parameterTypes[1] },
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * The caption track class.
+ */
+internal val captionTrackType
+    get() = DefaultCaptionTrackFingerprint.originalMethod.returnType
+
+private val captionSelector
+    get() = (if (is_20_51_or_greater) CaptionSelectionFingerprint else SetSubtitleTrackFingerprint).originalMethod
+
+/**
+ * Forwards a track and selection reason to the subtitle manager, for the captions menu and button.
+ */
+internal object CaptionSelectionFacadeFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = { SetSubtitleTrackFingerprint.originalMethod.parameterTypes.take(2) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = { captionSelector.definingClass }),
+        methodCall(reference = { captionSelector }, location = MatchAfterImmediately()),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
+    )
+)
+
+/**
+ * Selects the track of the captions menu.
+ */
+internal object CaptionMenuSelectionFingerprint : Fingerprint(
+    classFingerprint = CaptionSelectionFacadeFingerprint,
+    returnType = "V",
+    parameters = { SetSubtitleTrackFingerprint.originalMethod.parameterTypes.take(1) },
+    filters = listOf(
+        fieldAccess(reference = { CaptionPreferredSelectionFingerprint.instructionMatches.last().fieldReference }),
+        methodCall(
+            reference = { CaptionSelectionFacadeFingerprint.originalMethod },
             location = MatchAfterImmediately()
         ),
-    ),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
+    )
+)
+
+/**
+ * Toggle callback of the captions button. Accepts the native catalog,
+ * and selects either its OFF row or a displayable row.
+ */
+internal object CaptionButtonSelectionFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/util/List;"),
+    filters = listOf(
+        methodCall(definingClass = "Ljava/util/List;", name = "size"),
+        methodCall(definingClass = "Ljava/util/List;", name = "get"),
+        fieldAccess(reference = { CaptionDefaultSelectionFingerprint.instructionMatches.last().fieldReference }),
+        methodCall(
+            reference = { CaptionSelectionFacadeFingerprint.originalMethod },
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(reference = { CaptionDefaultSelectionFingerprint.instructionMatches.last().fieldReference }),
+        methodCall(
+            reference = { CaptionSelectionFacadeFingerprint.originalMethod },
+            location = MatchAfterImmediately()
+        )
+    )
 )
 
 /**
@@ -536,47 +655,36 @@ internal object CaptionTrackHandlerErrorFingerprint : Fingerprint(
 
 /**
  * Track selection of the native caption track handler, which creates the track request.
- *
- * @param requestTrack Caption track field of the track request.
- * @param trackType Class of the caption track, which the field of the track request
- *                  can declare as an Object.
- * @param subtitleManagerType Class of [SubtitleManagerFingerprint].
  */
-internal class CaptionTrackHandlerSelectFingerprint(
-    requestTrack: FieldReference,
-    trackType: String,
-    subtitleManagerType: String
-) : Fingerprint(
+internal object CaptionTrackHandlerSelectFingerprint : Fingerprint(
     classFingerprint = CaptionTrackHandlerErrorFingerprint,
-    returnType = "V",
-    parameters = listOf(trackType),
+    returnType = { "V" },
+    parameters = { listOf(captionTrackType) },
     filters = listOf(
         // Loader of the track requests.
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
         methodCall(
-            definingClass = requestTrack.definingClass,
+            definingClass = { CaptionFileParserFingerprint.instructionMatches[1].fieldReference.definingClass },
             name = "<init>",
-            parameters = listOf(trackType),
+            parameters = listOf("L"),
             location = MatchAfterWithin(4)
         ),
         // Request of the loader, with the request and its callback.
         methodCall(
             opcode = Opcode.INVOKE_INTERFACE,
-            parameters = listOf(requestTrack.definingClass, "L"),
+            parameters = { listOf(CaptionFileParserFingerprint.instructionMatches[1].fieldReference.definingClass, "L") },
             returnType = "V",
             location = MatchAfterWithin(4)
         ),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = subtitleManagerType)
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = { SubtitleManagerFingerprint.originalClassDef })
     )
 )
 
 /**
  * Track selection event of the subtitle manager, the same method as [SubtitleManagerFingerprint].
  * Matches at the field of the selected track.
- *
- * @param trackType Caption track class.
  */
-internal class SubtitleManagerSelectedTrackFingerprint(trackType: String) : Fingerprint(
+internal object SubtitleManagerSelectedTrackFingerprint : Fingerprint(
     classFingerprint = SubtitleManagerFingerprintClassFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
@@ -584,11 +692,11 @@ internal class SubtitleManagerSelectedTrackFingerprint(trackType: String) : Fing
     filters = listOf(
         string(""),
         // Track of the selection event.
-        fieldAccess(opcode = Opcode.IGET_OBJECT, type = trackType, location = MatchAfterWithin(5)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = { captionTrackType }, location = MatchAfterWithin(5)),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
-            type = trackType,
+            type = { captionTrackType },
             location = MatchAfterWithin(3)
         )
     )
@@ -649,6 +757,20 @@ internal object SubtitleManagerManifestTrackGateFingerprint : Fingerprint(
             returnType = "Ljava/util/List;",
             location = MatchAfterImmediately()
         )
+    )
+)
+
+/** Caption tracks of the current playback. */
+internal object SubtitleManagerPlaybackFingerprint : Fingerprint(
+    classFingerprint = SubtitleManagerFingerprintClassFingerprint,
+    returnType = "Ljava/util/List;",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = { SubtitleManagerDefaultTrackGateFingerprint.originalMethod.parameterTypes.first() }
+        ),
     )
 )
 
@@ -737,13 +859,14 @@ internal object PlayerOverlayStateToStringFingerprint : Fingerprint(
  */
 internal object PlayerOverlayVisibilityFingerprint : Fingerprint(
     filters = listOf(
-        methodCall(definingClass = { PlayerOverlayStateToStringFingerprint.originalClassDef }, name = "<init>"),
+        methodCall(opcode = Opcode.INVOKE_DIRECT, definingClass = { PlayerOverlayStateToStringFingerprint.originalClassDef }, name = "<init>"),
         methodCall(
             opcode = Opcode.INVOKE_INTERFACE,
             parameters = { listOf(PlayerOverlayStateToStringFingerprint.originalClassDef) },
             returnType = "Z",
             location = MatchAfterImmediately()
-        )
+        ),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
     )
 )
 
@@ -779,23 +902,33 @@ internal object CaptionsOverlayNameFingerprint : Fingerprint(
 /**
  * Sets the caption track of a caption track event.
  */
-internal fun getCaptionTrackEventFingerprint(trackType: String) = object : Fingerprint(
+internal object CaptionTrackEventFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L"),
     filters = listOf(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
-            type = trackType
+            type = { captionTrackType }
         ),
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
             definingClass = "this",
-            parameters = listOf(trackType),
+            parameters = { listOf(captionTrackType) },
             returnType = "V",
             location = MatchAfterImmediately()
         )
     )
-) {}
+)
+
+/** Keeps the caption track that is set. */
+internal fun getCaptionTrackSetterFingerprint(setter: Method) = methodFiltersFingerprint(
+    setter,
+    fieldAccess(
+        opcode = Opcode.IPUT_OBJECT,
+        definingClass = "this",
+        type = setter.parameterTypes.single().toString()
+    ),
+)
 
 /**
  * Cue range manager seek. Its class also adds and removes cue ranges.
@@ -1003,14 +1136,14 @@ internal object CaptionDefaultSettingsFingerprint : Fingerprint(
 )
 
 /** The fields the native row uses before falling back to Android's background. */
-internal fun getCaptionAuthoredBackgroundFingerprint(cueType: String, settingsType: String) = object : Fingerprint(
+internal object CaptionAuthoredBackgroundFingerprint : Fingerprint(
     classFingerprint = CaptionWindowBackgroundColorFingerprint,
     returnType = "I",
     parameters = emptyList(),
     filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = cueType),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = cueType, type = settingsType),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = settingsType, type = "L",
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = { captionCueType }),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = { captionCueType }, type = { captionSettingsType }),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = { captionSettingsType }, type = "L",
             location = MatchAfterImmediately()),
         fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/Integer;"),
         methodCall(smali = "Ljava/lang/Integer;->intValue()I"),
@@ -1018,8 +1151,8 @@ internal fun getCaptionAuthoredBackgroundFingerprint(cueType: String, settingsTy
         // User line background color, blended with the authored opacity.
         fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I", location = MatchAfterWithin(5)),
         methodCall(smali = "Ljava/lang/Integer;->intValue()I"),
-    ),
-) {}
+    )
+)
 
 /**
  * Returns the caption cues shown at a video time. The cues are of [CaptionCueToStringFingerprint].
@@ -1202,34 +1335,34 @@ internal object CaptionRowLayoutFactoryFingerprint : Fingerprint(
 /**
  * Shows the caption cues of the subtitle overlay.
  */
-internal fun getCaptionOverlayPresenterFingerprint(cueType: String) = object : Fingerprint(
+internal object CaptionOverlayPresenterFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC),
     returnType = "V",
     parameters = listOf("Ljava/util/List;"),
     filters = listOf(
         methodCall(
             definingClass = SUBTITLE_WINDOW_VIEW_CLASS,
-            parameters = listOf(cueType),
+            parameters = { listOf(captionCueType) },
             returnType = "V"
         )
     )
-) {}
+)
 
 /**
  * Layout of the subtitle overlay, which contains the caption windows.
  */
-internal fun getCaptionOverlayLayoutFingerprint(cueType: String) = object : Fingerprint(
-    classFingerprint = getCaptionOverlayPresenterFingerprint(cueType),
+internal object CaptionOverlayLayoutFingerprint : Fingerprint(
+    classFingerprint = CaptionOverlayPresenterFingerprint,
     name = "onLayout",
     returnType = "V",
     parameters = listOf("Z", "I", "I", "I", "I"),
     filters = List(4) { methodCall(definingClass = "this", parameters = listOf("I"), returnType = "I") } +
             methodCall(
                 definingClass = "this",
-                parameters = listOf(SUBTITLE_WINDOW_VIEW_CLASS, cueType, "I", "I", "I", "I"),
+                parameters = { listOf(SUBTITLE_WINDOW_VIEW_CLASS, captionCueType, "I", "I", "I", "I") },
                 returnType = "V"
             )
-) {}
+)
 
 /**
  * Caption font size, calculated from the size of the subtitle overlay.
@@ -1402,19 +1535,24 @@ internal object LinkedCaptionTextFlagFingerprint : Fingerprint(
 internal object LegacyCaptionHtmlNormalizerFingerprint : Fingerprint(
     returnType = "Ljava/lang/CharSequence;",
     // 21.49+ adds a boolean parameter.
-    filters = listOf(string("br/"), string("font"), string("color=")),
+    filters = listOf(
+        string("br/"),
+        string("font"),
+        string("color="),
+        opcode(Opcode.RETURN_OBJECT, location = MatchBeforeAnywhere()),
+    ),
 )
 
 /**
  * Decoders of the legacy caption HTML. YouTube 21.46+ no longer uses `android.text.Html`.
  */
-internal fun getLegacyCaptionHtmlDecoderFingerprint(normalizer: Method) = object : Fingerprint(
+internal object LegacyCaptionHtmlDecoderFingerprint : Fingerprint(
     filters = listOf(
-        methodCall(reference = normalizer),
+        methodCall(reference = { LegacyCaptionHtmlNormalizerFingerprint.originalMethod }),
         methodCall(smali = "Landroid/text/Html;->fromHtml(Ljava/lang/String;)Landroid/text/Spanned;",
             location = MatchAfterWithin(10)),
     )
-) {}
+)
 
 /** Outline span of rich captions. */
 internal object CaptionOutlineSpanConstructorFingerprint : Fingerprint(
@@ -1461,13 +1599,12 @@ internal object CaptionRowEdgeTypeFingerprint : Fingerprint(
 )
 
 /** Caption window of the alternate presenter, which lays out its rows itself. */
-internal fun getAlternateCaptionWindowSetterFingerprint(cueType: String, setterName: String) = object : Fingerprint(
+internal object AlternateCaptionWindowSetterFingerprint : Fingerprint(
     superclass = SUBTITLE_WINDOW_VIEW_CLASS,
-    name = setterName,
     returnType = "V",
-    parameters = listOf(cueType),
+    parameters = { listOf(captionCueType) },
     filters = listOf(
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = cueType),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = { captionCueType }),
         methodCall(smali = "Ljava/util/List;->clear()V"),
         // Split the visible text, then the full text.
         methodCall(
@@ -1482,52 +1619,75 @@ internal fun getAlternateCaptionWindowSetterFingerprint(cueType: String, setterN
             location = MatchAfterWithin(2)
         )
     )
-) {}
+)
+
+/** The alternate caption window has one caption row that is only used to measure. */
+internal object AlternateCaptionWindowConstructorFingerprint : Fingerprint(
+    classFingerprint = AlternateCaptionWindowSetterFingerprint,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = { CaptionRowLayoutFingerprint.originalClassDef }),
+    )
+)
 
 /** Applies the user line background color to the rows of the alternate caption window. */
-internal fun getAlternateCaptionWindowBackgroundFingerprint(windowType: String, rowType: String) = object : Fingerprint(
-    definingClass = windowType,
+internal object AlternateCaptionWindowBackgroundFingerprint : Fingerprint(
+    classFingerprint = AlternateCaptionWindowSetterFingerprint,
     returnType = "V",
     parameters = listOf("I"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I"),
-        methodCall(smali = "$rowType->setBackgroundColor(I)V"),
+        methodCall(
+            definingClass = { CaptionRowLayoutFingerprint.originalClassDef },
+            name = "setBackgroundColor",
+            parameters = listOf("I"),
+            returnType = "V"
+        ),
     ),
-) {}
+)
 
-internal fun getAlternateCaptionWindowMeasureFingerprint(windowType: String, userColor: FieldReference) = object : Fingerprint(
-    definingClass = windowType,
+internal object AlternateCaptionWindowMeasureFingerprint : Fingerprint(
+    classFingerprint = AlternateCaptionWindowSetterFingerprint,
     name = "onMeasure",
     returnType = "V",
     parameters = listOf("I", "I"),
     filters = listOf(
-        fieldAccess(reference = userColor, opcode = Opcode.IGET),
+        fieldAccess(
+            reference = { AlternateCaptionWindowBackgroundFingerprint.instructionMatches[0].fieldReference },
+            opcode = Opcode.IGET
+        ),
     )
-) {}
+)
 
 /** Row alignment of the alternate caption window, 34 (bottom center) without a cue. */
-internal fun getAlternateCaptionWindowLayoutFingerprint(
-    windowType: String,
-    cueField: FieldReference,
-    settingsField: FieldReference,
-    anchorField: FieldReference,
-) = object : Fingerprint(
-    definingClass = windowType,
+internal object AlternateCaptionWindowLayoutFingerprint : Fingerprint(
+    classFingerprint = AlternateCaptionWindowSetterFingerprint,
     name = "onLayout",
     returnType = "V",
     parameters = listOf("Z", "I", "I", "I", "I"),
     filters = listOf(
-        fieldAccess(reference = cueField, opcode = Opcode.IGET_OBJECT),
-        fieldAccess(reference = settingsField, opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(3)),
-        fieldAccess(reference = anchorField, opcode = Opcode.IGET, location = MatchAfterImmediately()),
+        fieldAccess(
+            reference = { AlternateCaptionWindowSetterFingerprint.instructionMatches[0].fieldReference },
+            opcode = Opcode.IGET_OBJECT
+        ),
+        fieldAccess(
+            reference = { CaptionCueToStringFingerprint.instructionMatches[4].fieldReference },
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(3)
+        ),
+        fieldAccess(
+            reference = { CaptionSettingsPlacementFingerprint.instructionMatches[0].fieldReference },
+            opcode = Opcode.IGET,
+            location = MatchAfterImmediately()
+        ),
         literal(34, location = MatchAfterWithin(3)),
     )
-) {}
+)
 
 /**
  * Presenters that reuse a caption window if its cue is equal to the new cue.
  */
-internal fun getCaptionWindowReuseFingerprint(cueType: String) = object : Fingerprint(
+internal object CaptionWindowReuseFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/util/List;"),
     filters = listOf(
@@ -1535,10 +1695,10 @@ internal fun getCaptionWindowReuseFingerprint(cueType: String) = object : Finger
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
         opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
         methodCall(definingClass = SUBTITLE_WINDOW_VIEW_CLASS, name = "setTag", location = MatchAfterWithin(3)),
-        methodCall(definingClass = SUBTITLE_WINDOW_VIEW_CLASS, parameters = listOf(cueType), returnType = "V",
+        methodCall(definingClass = SUBTITLE_WINDOW_VIEW_CLASS, parameters = { listOf(captionCueType) }, returnType = "V",
             location = MatchAfterWithin(3)),
     )
-) {}
+)
 
 /**
  * Layout of the alternate presenter, which lays out the windows itself instead of a per window method.
@@ -1561,55 +1721,59 @@ internal object AlternateCaptionPresenterLayoutFingerprint : Fingerprint(
     )
 )
 
-internal fun getAlternateCaptionPresenterFingerprint(cueType: String) = object : Fingerprint(
+internal object AlternateCaptionPresenterFingerprint : Fingerprint(
     classFingerprint = AlternateCaptionPresenterLayoutFingerprint,
     returnType = "V",
     parameters = listOf("Ljava/util/List;"),
     filters = listOf(
-        methodCall(definingClass = SUBTITLE_WINDOW_VIEW_CLASS, parameters = listOf(cueType), returnType = "V"),
+        methodCall(definingClass = SUBTITLE_WINDOW_VIEW_CLASS, parameters = { listOf(captionCueType) }, returnType = "V"),
     )
-) {}
+)
 
 /**
  * Non-scrolling branch of the caption sampler, which searches the text history of a window
  * and then reads the text of the found cue and of the last cue with the same time.
  */
-internal fun getCaptionSamplerTextReadsFingerprint(sampler: Method) = methodFiltersFingerprint(
-    sampler,
-    // Text history of the window.
-    fieldAccess(opcode = Opcode.IGET_OBJECT),
-    literal(0, opcodes = listOf(Opcode.CONST_4), location = MatchAfterImmediately()),
-    methodCall(
-        opcode = Opcode.INVOKE_VIRTUAL,
-        parameters = listOf("J", "Z"),
-        returnType = "I",
-        location = MatchAfterImmediately()
-    ),
-    // Text list of the history.
-    fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/util/List;", location = MatchAfterWithin(8)),
-    methodCall(smali = "Ljava/util/List;->get(I)Ljava/lang/Object;", location = MatchAfterImmediately()),
-    opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-    checkCast("Ljava/lang/CharSequence;", location = MatchAfterImmediately()),
-    methodCall(
-        parameters = listOf("Ljava/lang/CharSequence;"),
-        returnType = "Ljava/lang/CharSequence;",
-        location = MatchAfterImmediately()
-    ),
-    methodCall(smali = "Ljava/util/List;->get(I)Ljava/lang/Object;"),
-    opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-    checkCast("Ljava/lang/CharSequence;", location = MatchAfterImmediately()),
-    methodCall(
-        parameters = listOf("Ljava/lang/CharSequence;"),
-        returnType = "Ljava/lang/CharSequence;",
-        location = MatchAfterImmediately()
+internal object CaptionSamplerTextReadsFingerprint : Fingerprint(
+    classFingerprint = CaptionWindowsConstructorFingerprint,
+    returnType = "Ljava/util/List;",
+    parameters = listOf("J"),
+    filters = listOf(
+        // Text history of the window.
+        fieldAccess(opcode = Opcode.IGET_OBJECT),
+        literal(0, opcodes = listOf(Opcode.CONST_4), location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("J", "Z"),
+            returnType = "I",
+            location = MatchAfterImmediately()
+        ),
+        // Text list of the history.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/util/List;", location = MatchAfterWithin(8)),
+        methodCall(smali = "Ljava/util/List;->get(I)Ljava/lang/Object;", location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        checkCast("Ljava/lang/CharSequence;", location = MatchAfterImmediately()),
+        methodCall(
+            parameters = listOf("Ljava/lang/CharSequence;"),
+            returnType = "Ljava/lang/CharSequence;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(smali = "Ljava/util/List;->get(I)Ljava/lang/Object;"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        checkCast("Ljava/lang/CharSequence;", location = MatchAfterImmediately()),
+        methodCall(
+            parameters = listOf("Ljava/lang/CharSequence;"),
+            returnType = "Ljava/lang/CharSequence;",
+            location = MatchAfterImmediately()
+        )
     )
 )
 
 /**
  * Text history of a caption window, with the start times, end times and texts in that order.
  */
-internal fun getCaptionTextHistoryConstructorFingerprint(historyType: String) = object : Fingerprint(
-    definingClass = historyType,
+internal object CaptionTextHistoryConstructorFingerprint : Fingerprint(
+    definingClass = { CaptionSamplerTextReadsFingerprint.instructionMatches[2].methodReference.definingClass },
     name = "<init>",
     returnType = "V",
     filters = listOf(
@@ -1628,37 +1792,24 @@ internal fun getCaptionTextHistoryConstructorFingerprint(historyType: String) = 
         fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/util/List;",
             location = MatchAfterImmediately()),
     )
-) {}
+)
 
 /**
  * Caption window of a timeline, created with its window id and text history.
  */
-internal fun getCaptionTimelineWindowConstructorFingerprint(windowType: String, historyType: String) = object : Fingerprint(
-    definingClass = windowType,
+internal object CaptionTimelineWindowConstructorFingerprint : Fingerprint(
+    definingClass = { CaptionSamplerTextReadsFingerprint.instructionMatches[0].fieldReference.definingClass },
     name = "<init>",
-    returnType = "V",
-    parameters = listOf("I", historyType, "L"),
+    returnType = { "V" },
+    parameters = { listOf("I", CaptionTextHistoryConstructorFingerprint.originalClassDef, "L") },
     filters = listOf(
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = historyType),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = { CaptionTextHistoryConstructorFingerprint.originalClassDef }),
+        opcode(Opcode.RETURN_VOID),
     )
-) {}
+)
 
 internal const val SABR_FORMAT_ID_CLASS =
     $$"Lcom/google/android/apps/youtube/proto/streaming/FormatIdOuterClass$FormatId;"
-
-/**
- * Publishes the media format of a SABR stream, which then is passed to the stream of the format.
- */
-internal fun getSabrFormatPublishFingerprint(formatType: String, builderType: String) = object : Fingerprint(
-    returnType = "V",
-    parameters = listOf(formatType),
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = SABR_FORMAT_ID_CLASS),
-        methodCall(definingClass = formatType, name = "<init>", parameters = listOf(builderType)),
-        // Stream of the format.
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(3)),
-    )
-) {}
 
 /**
  * Track type enum of SABR streams.
@@ -1673,54 +1824,449 @@ internal object SabrTrackTypeEnumFingerprint : Fingerprint(
     )
 )
 
+/** Creates a caption selection event with the nonce of its playback. */
+internal object CaptionSelectionEventConstructorFingerprint : Fingerprint(
+    definingClass = { captionSelectionEventType },
+    name = "<init>",
+    parameters = { listOf(captionTrackType, "L", "I", "Ljava/lang/String;") },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+    )
+)
+
+private val captionSelectionEventType
+    get() = SubtitleManagerFingerprint.originalMethod.parameterTypes.single()
+
+/**
+ * Entry of the caption track selections, which creates the event with the playback nonce
+ * of the subtitle manager.
+ */
+internal object CaptionSelectionEventCreatorFingerprint : Fingerprint(
+    classFingerprint = SubtitleManagerFingerprintClassFingerprint,
+    parameters = { listOf(captionTrackType, "L", "I") },
+    filters = listOf(
+        methodCall(definingClass = "this", parameters = listOf(), returnType = "Ljava/lang/String;"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            definingClass = { captionSelectionEventType },
+            name = "<init>",
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** Sets the video ID of a caption track. */
+private object CaptionTrackBuilderVideoIdFingerprint : Fingerprint(
+    classFingerprint = CaptionTrackBuilderBuildFingerprint,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        string("Null videoId"),
+    )
+)
+
+/** Copies the video ID of a caption track to the track builder. */
+internal object CaptionTrackVideoIdFingerprint : Fingerprint(
+    classFingerprint = CaptionTrackBuilderBuildFingerprint,
+    name = "<init>",
+    parameters = { listOf(captionTrackType) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = { captionTrackType }, type = "Ljava/lang/String;"),
+        fieldAccess(
+            reference = { CaptionTrackBuilderVideoIdFingerprint.instructionMatches[0].fieldReference },
+            opcode = Opcode.IPUT_OBJECT,
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** If a caption track is forced. */
+internal object ForcedCaptionTrackFingerprint : Fingerprint(
+    classFingerprint = SubtitleManagerFingerprintClassFingerprint,
+    isStatic = true,
+    returnType = { "Z" },
+    parameters = { listOf(captionTrackType) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = { captionTrackType }, type = "Z"),
+    )
+)
+
+/** Selects the caption track again after the audio track changed. */
+internal object CaptionAudioChangeFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        checkCast({ CurrentAudioVideoFormatToStringFingerprint.originalClassDef }),
+        fieldAccess(
+            reference = { SubtitleManagerSelectedTrackFingerprint.instructionMatches.last().fieldReference },
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(40)
+        ),
+        methodCall(reference = { ForcedCaptionTrackFingerprint.originalMethod }, location = MatchAfterImmediately()),
+        fieldAccess(
+            reference = { SubtitleManagerSelectedTrackFingerprint.instructionMatches.last().fieldReference },
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(4)
+        ),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = { captionTrackType },
+            type = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = { captionTrackType },
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+    )
+)
+
+/** Writes audio to the native audio track. */
+internal object AudioSinkWriteFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        methodCall("Landroid/media/AudioTrack;->write(Ljava/nio/ByteBuffer;II)I"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_GEZ, location = MatchAfterImmediately()),
+    )
+)
+
+/**
+ * Write error path of the audio sink, which reads the active configuration and its input format.
+ * The class fingerprint scopes the catch path to the same sink instead of bounding its distance from AudioTrack.write.
+ */
+internal object AudioSinkInputFormatFingerprint : Fingerprint(
+    classFingerprint = AudioSinkWriteFingerprint,
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        opcode(Opcode.MOVE_EXCEPTION),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "L", location = MatchAfterWithin(22)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "L", location = MatchAfterImmediately()),
+        methodCall(name = "<init>", parameters = listOf("I", "L", "Z"), location = MatchAfterImmediately()),
+    )
+)
+
+private object PlaybackStatsFingerprint : Fingerprint(
+    strings = listOf("Null multiAudioTrackId"),
+)
+
+internal object PlaybackStatsVideoIdFingerprint : Fingerprint(
+    classFingerprint = PlaybackStatsFingerprint,
+    returnType = "V",
+    filters = listOf(
+        string("ns"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        string("docid", location = MatchAfterImmediately()),
+        string("ver"),
+    ),
+)
+
+internal object PlaybackStatsNonceFingerprint : Fingerprint(
+    classFingerprint = PlaybackStatsFingerprint,
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        string("cpn", location = MatchAfterImmediately()),
+        methodCall(parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
+            location = MatchAfterImmediately()),
+        string("docid", location = MatchAfterWithin(14)),
+    ),
+)
+
+internal object PlaybackStatsAudioFormatFingerprint : Fingerprint(
+    classFingerprint = PlaybackStatsFingerprint,
+    returnType = "V",
+    parameters = { listOf(CurrentAudioVideoFormatToStringFingerprint.originalClassDef) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = { FormatStreamModelToStringFingerprint.originalClassDef }),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = { FormatStreamModelToStringFingerprint.originalClassDef }),
+        methodCall(definingClass = { FormatStreamModelToStringFingerprint.originalClassDef }, returnType = "Ljava/lang/String;"),
+    ),
+)
+
+/**
+ * Getter of a format stream model that reads a value of its audio track.
+ */
+internal class AudioFormatFieldFingerprint(
+    formatField: FieldReference,
+    getter: MethodReference,
+    readOpcode: Opcode,
+    returnOpcode: Opcode
+) : Fingerprint(
+    classFingerprint = FormatStreamModelToStringFingerprint,
+    name = getter.name,
+    returnType = getter.returnType,
+    filters = listOf(
+        fieldAccess(reference = formatField, location = MatchFirst()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = formatField.type,
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(opcode = readOpcode, type = getter.returnType),
+        opcode(returnOpcode, location = MatchAfterImmediately())
+    )
+)
+
+/** Audio track ID of a format stream model. */
+internal val audioTrackIdMethod
+    get() = FormatStreamModelToStringFingerprint.originalMethod.findMethodFromToString("audioTrackId=")
+
+/** Media format class of the audio sink. */
+private val audioFormatType
+    get() = AudioSinkInputFormatFingerprint.instructionMatches[2].fieldReference.type
+
+/**
+ * Creates the media format of a format stream model. Its builder copies the same
+ * track ID getter that is used for playback stats.
+ */
+internal object AudioFormatBuilderFingerprint : Fingerprint(
+    classFingerprint = FormatStreamModelToStringFingerprint,
+    returnType = { audioFormatType },
+    parameters = { listOf() },
+    filters = listOf(
+        methodCall(reference = { audioTrackIdMethod }),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/String;", location = MatchAfterImmediately()),
+        methodCall(definingClass = { audioFormatType }, name = "<init>", location = MatchAfterWithin(5)),
+    )
+)
+
+/** Creates a media format from its builder, and matches at the normalized track ID. */
+internal object AudioFormatConstructorFingerprint : Fingerprint(
+    definingClass = { audioFormatType },
+    name = "<init>",
+    parameters = { listOf(AudioFormatBuilderFingerprint.instructionMatches[2].fieldReference.definingClass) },
+    filters = listOf(
+        fieldAccess(
+            reference = { AudioFormatBuilderFingerprint.instructionMatches[2].fieldReference },
+            opcode = Opcode.IGET_OBJECT
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+internal object AudioFormatEqualsFingerprint : Fingerprint(
+    definingClass = { audioFormatType },
+    name = "equals",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        checkCast({ audioFormatType }),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I", location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I", location = MatchAfterImmediately()),
+    )
+)
+
+/**
+ * Publishes the media format of a SABR stream, which then is passed to the stream of the format.
+ */
+internal object SabrFormatPublishFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = { listOf(audioFormatType) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = SABR_FORMAT_ID_CLASS),
+        methodCall(definingClass = { audioFormatType }, name = "<init>", parameters = listOf("L")),
+        // Stream of the format.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(3)),
+    )
+)
+
 /**
  * Stream of a SABR format, which stores its track type.
  */
-internal fun getSabrStreamTrackTypeFingerprint(streamType: String, trackTypeEnum: String) = object : Fingerprint(
-    definingClass = streamType,
+internal object SabrStreamTrackTypeFingerprint : Fingerprint(
+    definingClass = { SabrFormatPublishFingerprint.instructionMatches.last().fieldReference.type },
     name = "<init>",
     returnType = "V",
     filters = listOf(
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = trackTypeEnum),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { SabrTrackTypeEnumFingerprint.originalClassDef }
+        ),
     )
-) {}
+)
 
 /**
  * Copies the language of a media format to a format builder.
  */
-internal fun getSabrFormatCopyFingerprint(formatField: FieldReference, builderField: FieldReference) = object : Fingerprint(
+internal object SabrFormatCopyFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        fieldAccess(reference = formatField, opcode = Opcode.IGET_OBJECT),
-        fieldAccess(reference = builderField, opcode = Opcode.IPUT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(
+            reference = { AudioFormatConstructorFingerprint.instructionMatches.last().fieldReference },
+            opcode = Opcode.IGET_OBJECT
+        ),
+        fieldAccess(
+            reference = { AudioFormatBuilderFingerprint.instructionMatches[2].fieldReference },
+            opcode = Opcode.IPUT_OBJECT,
+            location = MatchAfterImmediately()
+        ),
     )
-) {}
+)
+
+/** Resolves the MediaPeriod UID of the active configuration of the audio sink. */
+internal object AudioSinkTimelineFingerprint : Fingerprint(
+    classFingerprint = AudioSinkWriteFingerprint,
+    returnType = "V",
+    parameters = listOf("J"),
+    filters = listOf(
+        fieldAccess(
+            reference = { AudioSinkInputFormatFingerprint.instructionMatches[1].fieldReference },
+            opcode = Opcode.IGET_OBJECT
+        ),
+        // Timeline.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = { AudioSinkInputFormatFingerprint.instructionMatches[2].fieldReference.definingClass },
+            type = "L",
+            location = MatchAfterImmediately()
+        ),
+        // UID of the period.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = { AudioSinkInputFormatFingerprint.instructionMatches[2].fieldReference.definingClass },
+            type = "Ljava/lang/Object;",
+            location = MatchAfterImmediately()
+        ),
+        // Period of the timeline.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/Object;", "L"),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+private val timelineType
+    get() = AudioSinkTimelineFingerprint.instructionMatches[1].fieldReference.type
+
+internal object TimelinePeriodIndexFingerprint : Fingerprint(
+    definingClass = { timelineType },
+    returnType = "I",
+    parameters = listOf("Ljava/lang/Object;"),
+)
 
 /**
- * Attaches an overlay view if the player type gate allows the overlay. YouTube 21.28 to 21.40.
+ * The VOD media item carries the same native session object as YouTube's media event listener.
  */
-internal fun getOverlayAttachFingerprint(legacyGate: Method, indexed: Boolean) = object : Fingerprint(
-    definingClass = legacyGate.definingClass,
-    returnType = if (indexed) "I" else "V",
-    parameters = if (indexed) {
-        listOf(legacyGate.parameterTypes.single().toString(), "Landroid/view/View;", "Landroid/view/View;", "I")
-    } else {
-        listOf(legacyGate.parameterTypes.single().toString(), "Landroid/view/View;")
-    },
+private object VodMediaSourceFingerprint : Fingerprint(
+    name = "<init>",
     filters = listOf(
-        methodCall(reference = legacyGate),
-        methodCall(name = "removeView", parameters = listOf("Landroid/view/View;")),
-        if (indexed) {
-            methodCall(name = "addView", parameters = listOf("Landroid/view/View;", "I",
-                $$"Landroid/view/ViewGroup$LayoutParams;"
-            ))
-        } else {
-            methodCall(name = "addView", parameters = listOf("Landroid/view/View;",
-                $$"Landroid/view/ViewGroup$LayoutParams;"
-            ))
-        }
+        string("VodMediaSource"),
+        fieldAccess("Landroid/net/Uri;->EMPTY:Landroid/net/Uri;", opcode = Opcode.SGET_OBJECT,
+            location = MatchAfterWithin(4)),
+        methodCall(name = "<init>", parameters = listOf("L", "L"), location = MatchAfterWithin(5)),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/Object;", location = MatchAfterImmediately()),
     )
-) {}
+)
+
+/** Constructor of the media item tag, with the session object that owns it. */
+private val mediaOwnerTag
+    get() = VodMediaSourceFingerprint.instructionMatches[2].methodReference
+
+private val mediaOwnerType
+    get() = mediaOwnerTag.parameterTypes[1]
+
+/** Session object of a timeline window. */
+internal object TimelineWindowOwnerFingerprint : Fingerprint(
+    definingClass = { mediaOwnerTag.definingClass },
+    isStatic = true,
+    returnType = { mediaOwnerType },
+    parameters = { listOf("L") },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "L"),
+        // The owner of the media item, or in 21.50+ the media item tag that holds it.
+        methodCall(
+            definingClass = { mediaOwnerTag.definingClass },
+            parameters = listOf("L"),
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** Session object of a timeline period. */
+internal object TimelinePeriodOwnerFingerprint : Fingerprint(
+    returnType = { mediaOwnerType },
+    parameters = { listOf(timelineType, "L") },
+    filters = listOf(
+        methodCall(reference = { AudioSinkTimelineFingerprint.instructionMatches[3].methodReference }),
+        // Index of the window.
+        fieldAccess(
+            opcode = Opcode.IGET,
+            definingClass = { AudioSinkTimelineFingerprint.instructionMatches[3].methodReference.returnType },
+            type = "I",
+            location = MatchAfterImmediately()
+        ),
+        // Followed by the window owner call, which 21.50+ inlines.
+        methodCall(definingClass = { timelineType }, parameters = listOf("I", "L", "J"), returnType = "L"),
+    )
+)
+
+/** Stores the playback nonce of a session object. */
+internal object MediaOwnerConstructorFingerprint : Fingerprint(
+    definingClass = { mediaOwnerType },
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/String;"),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** Finds the format stream model of a SABR format in the formats of the session object. */
+internal object SabrFormatLookupFingerprint : Fingerprint(
+    returnType = { FormatStreamModelToStringFingerprint.originalClassDef },
+    parameters = { listOf(SABR_FORMAT_ID_CLASS) },
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = { mediaOwnerType }),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/util/List;", location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(SABR_FORMAT_ID_CLASS, "Ljava/util/List;"),
+            returnType = { FormatStreamModelToStringFingerprint.originalClassDef },
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** Finds the format stream model of a SABR format in a list. */
+internal object SabrFormatCatalogFingerprint : Fingerprint(
+    definingClass = { SabrFormatLookupFingerprint.instructionMatches[2].methodReference.definingClass },
+    returnType = { FormatStreamModelToStringFingerprint.originalClassDef },
+    parameters = { listOf(SABR_FORMAT_ID_CLASS, "Ljava/util/List;") },
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = { listOf(SABR_FORMAT_ID_CLASS, FormatStreamModelToStringFingerprint.originalClassDef) },
+            returnType = "Z"
+        ),
+    )
+)
 
 /**
  * Updates if the captions item of the player menu is available.
@@ -1754,36 +2300,54 @@ internal object CaptionMenuItemAvailabilityFingerprint : Fingerprint(
 )
 
 /**
+ * The provider of the captions item of the player menu.
+ * [CaptionMenuItemAvailabilityFingerprint] is in a different class and writes a field of the provider.
+ */
+internal val captionMenuProviderType
+    get() = CaptionMenuItemAvailabilityFingerprint.instructionMatches[1].fieldReference.definingClass
+
+internal object CaptionMenuItemConstructorFingerprint : Fingerprint(
+    definingClass = { captionMenuProviderType },
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Landroid/content/Context;"),
+    )
+)
+
+/**
  * Updates the summary of the captions item of the player menu.
  */
-internal fun getCaptionMenuItemSummaryFingerprint(providerType: String, modelGetter: MethodReference) = object : Fingerprint(
-    definingClass = providerType,
+internal object CaptionMenuItemSummaryFingerprint : Fingerprint(
+    definingClass = { captionMenuProviderType },
     returnType = "V",
     filters = listOf(
-        methodCall(reference = modelGetter),
+        methodCall(reference = { CaptionMenuItemAvailabilityFingerprint.instructionMatches[4].methodReference }),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = providerType, type = "Ljava/lang/String;",
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;",
             location = MatchAfterImmediately()),
         string("menu_item_captions", location = MatchAfterImmediately()),
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = modelGetter.returnType,
+            definingClass = { CaptionMenuItemAvailabilityFingerprint.instructionMatches[4].methodReference.returnType },
             parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
             returnType = "V",
             location = MatchAfterImmediately()
         )
     )
-) {}
+)
 
 /**
  * Creates the captions row of the player menu once, and then returns it.
  */
-internal fun getCaptionMenuRowFingerprint(providerType: String, summaryField: FieldReference) = object : Fingerprint(
-    definingClass = providerType,
+internal object CaptionMenuRowFingerprint : Fingerprint(
+    definingClass = { captionMenuProviderType },
     returnType = "L",
     parameters = listOf(),
     filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, reference = summaryField),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            reference = { CaptionMenuItemSummaryFingerprint.instructionMatches[2].fieldReference }
+        ),
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
             parameters = listOf("Ljava/lang/String;"),
@@ -1795,19 +2359,19 @@ internal fun getCaptionMenuRowFingerprint(providerType: String, summaryField: Fi
         methodCall(smali = "Ljava/lang/Object;->getClass()Ljava/lang/Class;", location = MatchAfterImmediately()),
         opcode(Opcode.RETURN_OBJECT, location = MatchAfterImmediately()),
     )
-) {}
+)
 
 /**
  * Opens the captions panel from the captions row of the player menu.
  */
-internal fun getCaptionMenuOpenFingerprint(providerType: String) = object : Fingerprint(
-    definingClass = providerType,
+internal object CaptionMenuOpenFingerprint : Fingerprint(
+    definingClass = { captionMenuProviderType },
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
         opcode(Opcode.NEW_INSTANCE),
         methodCall(opcode = Opcode.INVOKE_DIRECT, name = "<init>", parameters = listOf("Ljava/lang/Object;", "I")),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = providerType, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterImmediately()),
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
             parameters = listOf("L"),
@@ -1816,7 +2380,7 @@ internal fun getCaptionMenuOpenFingerprint(providerType: String) = object : Fing
         ),
         opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
     )
-) {}
+)
 
 internal object MainActivityStartActivityForResultFingerprint : Fingerprint(
     definingClass = YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE,
@@ -1860,6 +2424,24 @@ internal object PlaybackModalitySurfaceFingerprint : Fingerprint(
     )
 )
 
+internal object PlaybackModalitySurfaceViewFingerprint : Fingerprint(
+    definingClass = { PlaybackModalitySurfaceFingerprint.instructionMatches.first().fieldReference.type },
+    returnType = "Landroid/view/ViewGroup;",
+    parameters = listOf(),
+)
+
+internal object PlayerControllerModalityFingerprint : Fingerprint(
+    classFingerprint = PlayerInitFingerprint,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { PlaybackModalitySurfaceFingerprint.originalClassDef }
+        )
+    )
+)
+
 /**
  * 21.42+ Unwraps a playback session wrapper to the session it wraps.
  */
@@ -1873,4 +2455,270 @@ internal fun playbackSessionUnwrapFingerprint(sessionType: String) = Fingerprint
         opcode(Opcode.CHECK_CAST, location = MatchAfterImmediately()),
         methodCall(parameters = listOf(), returnType = sessionType, location = MatchAfterImmediately()),
     )
+)
+
+private object ElementSheetFragmentFingerprint : Fingerprint(
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        string("ELEMENT_BOTTOM_SHEET_FRAGMENT_KEY"),
+        string("Error decoding Element"),
+    )
+)
+
+private val captionSheetBinderParameters
+    get() = listOf("Ljava/util/List;", "Landroid/support/v7/widget/RecyclerView;", "L", "L", "L", "L", "L", "L", "L") +
+            (if (is_21_47_or_greater) listOf("Ljava/lang/Object;", "Ljava/util/Map;") else listOf()) +
+            (if (is_21_50_or_greater) listOf("L") else listOf())
+
+/**
+ * Creates the native caption sheet. Both branches call the same binder,
+ * and the second branch first converts the list of elements.
+ */
+internal object CaptionSheetFactoryFingerprint : Fingerprint(
+    classFingerprint = ElementSheetFragmentFingerprint,
+    returnType = "Lj$/util/Optional;",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(parameters = { captionSheetBinderParameters }, returnType = "L"),
+        methodCall(parameters = { captionSheetBinderParameters }, returnType = "L"),
+        string("bottom_sheet_scroll_position_key"),
+    )
+)
+
+/** Converts the list of elements to sheet rows before calling the binder. */
+internal fun getCaptionSheetRowConversionFingerprint(method: Method, binder: MethodReference) =
+    methodFiltersFingerprint(
+        method,
+        methodCall(parameters = listOf("Ljava/util/List;"), returnType = "L"),
+        methodCall(reference = binder),
+    )
+
+/** Field of the sheet rows. */
+internal fun getCaptionSheetRowsFingerprint(factory: Method, rowsType: String) =
+    methodFiltersFingerprint(
+        factory,
+        fieldAccess(type = rowsType, opcode = Opcode.IGET_OBJECT),
+    )
+
+/** Clears the retained rows, and casts each entry to the concrete row type. */
+internal fun getCaptionSheetRowClearFingerprint(rows: FieldReference) = object : Fingerprint(
+    definingClass = rows.definingClass,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(reference = rows, opcode = Opcode.IGET_OBJECT),
+        methodCall(smali = "Ljava/util/List;->get(I)Ljava/lang/Object;"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.CHECK_CAST, location = MatchAfterWithin(3)),
+        fieldAccess(reference = rows, opcode = Opcode.IPUT_OBJECT),
+    )
+) {}
+
+internal fun getCaptionSheetRowConstructorFingerprint(rowType: String) = object : Fingerprint(
+    definingClass = rowType,
+    name = "<init>",
+    parameters = listOf("L"),
+    filters = listOf(
+        methodCall(smali = "Ljava/lang/Object;->getClass()Ljava/lang/Class;"),
+        fieldAccess(definingClass = "this", opcode = Opcode.IPUT_OBJECT, location = MatchAfterWithin(3)),
+    )
+) {}
+
+/** Font size setter that overrides [CaptionWindowFontSizeFingerprint] without calling it. */
+internal object AlternateCaptionWindowFontSizeFingerprint : Fingerprint(
+    classFingerprint = AlternateCaptionWindowSetterFingerprint,
+    returnType = "V",
+    parameters = listOf("F"),
+    filters = listOf(
+        methodCall(smali = "Ljava/lang/Math;->abs(F)F"),
+        fieldAccess(definingClass = "this", opcode = Opcode.IPUT, type = "F"),
+    )
+)
+
+private const val CAPTIONING_MANAGER_CLASS = "Landroid/view/accessibility/CaptioningManager;"
+internal const val PLATFORM_CAPTION_STYLE = $$"Landroid/view/accessibility/CaptioningManager$CaptionStyle;"
+internal const val PLATFORM_CAPTION_TYPEFACE_METHOD =
+    "$PLATFORM_CAPTION_STYLE->getTypeface()Landroid/graphics/Typeface;"
+internal const val PLATFORM_CAPTION_FONT_SCALE_METHOD = "$CAPTIONING_MANAGER_CLASS->getFontScale()F"
+
+/** Resolves the font of the caption style created by [CaptionStyleAdapterFingerprint]. */
+internal object CaptionTypefaceResolverFingerprint : Fingerprint(
+    returnType = "Landroid/graphics/Typeface;",
+    parameters = listOf("Landroid/content/Context;", "L"),
+    filters = listOf(
+        methodCall(smali = PLATFORM_CAPTION_TYPEFACE_METHOD),
+    )
+)
+
+/** Copies the Android caption style to the caption style of the app. */
+internal object CaptionStyleAdapterFingerprint : Fingerprint(
+    definingClass = { CaptionTypefaceResolverFingerprint.originalMethod.parameterTypes[1] },
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(smali = "$PLATFORM_CAPTION_STYLE->foregroundColor:I"),
+    )
+)
+
+/** Provides the Android caption preferences to the player. */
+internal object CaptionStyleProviderFingerprint : Fingerprint(
+    returnType = { CaptionTypefaceResolverFingerprint.originalMethod.parameterTypes[1] },
+    parameters = { listOf() },
+    filters = listOf(
+        methodCall(smali = "$CAPTIONING_MANAGER_CLASS->getUserStyle()$PLATFORM_CAPTION_STYLE"),
+    )
+)
+
+internal object CaptionFontScaleFingerprint : Fingerprint(
+    classFingerprint = CaptionStyleProviderFingerprint,
+    returnType = "F",
+    filters = listOf(
+        methodCall(smali = PLATFORM_CAPTION_FONT_SCALE_METHOD),
+    )
+)
+
+internal object CaptionFontScaleChangedFingerprint : Fingerprint(
+    name = "onFontScaleChanged",
+    parameters = listOf("F"),
+    superclass = $$"Landroid/view/accessibility/CaptioningManager$CaptioningChangeListener;",
+    filters = listOf(
+        methodCall(definingClass = { CaptionStyleProviderFingerprint.originalClassDef }, parameters = listOf("F"), returnType = "V"),
+    )
+)
+
+internal const val SPANNABLE_BUILDER_APPEND_METHOD =
+    "Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;"
+
+/**
+ * Styled text history, which copies the previous text and appends the new text in both timestamp paths.
+ */
+internal object StyledCaptionAppendFingerprint : Fingerprint(
+    classFingerprint = LazyCaptionTextFlagFingerprint,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/CharSequence;", "I", "I"),
+    filters = List(2) {
+        listOf(
+            newInstance("Landroid/text/SpannableStringBuilder;"),
+            methodCall(
+                smali = "Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V",
+                location = MatchAfterImmediately()
+            ),
+            methodCall(smali = SPANNABLE_BUILDER_APPEND_METHOD, location = MatchAfterImmediately()),
+            opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        )
+    }.flatten()
+)
+
+/** Chooses between a rounded and a rectangular background path for the lines of a caption row. */
+internal object CaptionRowContourFingerprint : Fingerprint(
+    classFingerprint = CaptionRowLayoutFingerprint,
+    name = "onLayout",
+    returnType = "V",
+    parameters = listOf("Z", "I", "I", "I", "I"),
+    filters = listOf(
+        methodCall(smali = "Landroid/graphics/RectF;->set(FFFF)V"),
+        fieldAccess(definingClass = "this", type = "Z", opcode = Opcode.IGET_BOOLEAN),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        methodCall(definingClass = "Landroid/graphics/Path;", name = "addRoundRect"),
+        methodCall(definingClass = "Landroid/graphics/Path;", name = "addRect"),
+    )
+)
+
+/** Samples the cues of a seek position, and posts them to an executor. */
+internal object CaptionScrubPreviewFingerprint : Fingerprint(
+    name = "run",
+    returnType = "V",
+    filters = listOf(
+        methodCall(reference = { CaptionSamplerFingerprint.originalMethod }),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.NEW_INSTANCE, location = MatchAfterWithin(3)),
+        methodCall(name = "<init>", opcode = Opcode.INVOKE_DIRECT, location = MatchAfterWithin(3)),
+        methodCall(
+            smali = "Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V",
+            location = MatchAfterWithin(5)
+        ),
+    )
+)
+
+/** Stores the width reserved on the left and right of the captions. */
+internal object CaptionReservationsFingerprint : Fingerprint(
+    classFingerprint = CaptionOverlayPresenterFingerprint,
+    returnType = "V",
+    parameters = listOf("I", "I"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I", location = MatchFirst()),
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I", location = MatchAfterImmediately()),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
+    )
+)
+
+/** Before 21.28 only the width on the left is reserved. */
+internal object CaptionReservationsLegacyFingerprint : Fingerprint(
+    classFingerprint = CaptionOverlayPresenterFingerprint,
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I", location = MatchFirst()),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
+    )
+)
+
+/** Stores the font scale the user chose, and updates the font size of the caption windows. */
+internal object CaptionUserScaleFingerprint : Fingerprint(
+    classFingerprint = CaptionOverlayPresenterFingerprint,
+    returnType = "V",
+    parameters = listOf("F"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "F"),
+        methodCall(definingClass = "this", name = "getWidth"),
+        methodCall(definingClass = "this", name = "getHeight"),
+    )
+)
+
+/** Applies the font size and the colors to a caption window. */
+internal object CaptionWindowStyleFingerprint : Fingerprint(
+    classFingerprint = CaptionOverlayPresenterFingerprint,
+    returnType = "V",
+    parameters = listOf(SUBTITLE_WINDOW_VIEW_CLASS),
+    filters = listOf(
+        methodCall(reference = { CaptionWindowFontSizeFingerprint.originalMethod }),
+        opcode(Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+    )
+)
+
+/** Watch player override that caches the vertical position of each caption window. */
+internal object WatchCaptionPlacementFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = { listOf(SUBTITLE_WINDOW_VIEW_CLASS, captionCueType, "I", "I", "I", "I") },
+    filters = listOf(
+        methodCall(smali = "Landroid/util/SparseArray;->get(I)Ljava/lang/Object;"),
+        methodCall(smali = "$SUBTITLE_WINDOW_VIEW_CLASS->layout(IIII)V"),
+    )
+)
+
+/** Watch player override that rewrites a single visible cue. */
+internal object WatchCaptionRewriteFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/util/List;"),
+    filters = listOf(
+        methodCall(smali = "Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"),
+        opcode(Opcode.ADD_INT_LIT8),
+        opcode(Opcode.IF_GT),
+        newInstance({ captionCueType }),
+        methodCall(parameters = listOf("Ljava/util/List;"), opcode = Opcode.INVOKE_SUPER),
+    )
+)
+
+internal object SeekbarOnLayoutFingerprint : Fingerprint(
+    classFingerprint = SeekbarFingerprint,
+    name = "onLayout",
+    returnType = "V",
+    parameters = listOf("Z", "I", "I", "I", "I"),
+)
+
+internal object SeekbarOnTouchEventFingerprint : Fingerprint(
+    classFingerprint = SeekbarFingerprint,
+    name = "onTouchEvent",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
 )

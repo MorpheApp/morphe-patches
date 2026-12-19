@@ -25,6 +25,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.shared.layout.comments.InformationButtonFingerprint
 import app.morphe.patches.youtube.layout.player.overlay.CreatePlayerOverviewFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_21_31_or_greater
 import app.morphe.patches.youtube.video.speed.custom.TapAndHoldSpeedFingerprint
@@ -752,14 +753,6 @@ internal object ChannelTabAddFingerprint : Fingerprint(
     },
     filters = listOf(
         methodCall("Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z")
-    )
-)
-
-internal object InformationButtonFingerprint : Fingerprint(
-    parameters = listOf("Landroid/content/Context;"),
-    filters = listOf(
-        resourceLiteral(ResourceType.ID, "information_button"),
-        opcode(Opcode.CHECK_CAST)
     )
 )
 

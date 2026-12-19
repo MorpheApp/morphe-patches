@@ -384,8 +384,7 @@ public final class AlbumRequests {
             connection.setReadTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
 
             byte[] bytes = body.toString().getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(bytes.length);
-            connection.getOutputStream().write(bytes);
+            Requester.writeBody(connection, bytes);
 
             final int responseCode = connection.getResponseCode();
             if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {

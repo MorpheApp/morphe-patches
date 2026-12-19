@@ -14,10 +14,16 @@ import android.animation.PropertyValuesHolder;
 import android.animation.ValueAnimator;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorSpace;
+import android.graphics.HardwareRenderer;
 import android.graphics.Picture;
+import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RenderNode;
 import android.graphics.drawable.BitmapDrawable;
+import android.hardware.HardwareBuffer;
+import android.media.Image;
+import android.media.ImageReader;
 import android.os.Build;
 import android.transition.TransitionValues;
 import android.transition.Visibility;
@@ -181,25 +187,55 @@ public final class ForceAnimationsPatch {
             }
 
             try {
-                Bitmap snapshot = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-                try {
-                    // A bitmap is drawn without hardware acceleration, which cannot draw a render node.
-                    // The render nodes are left out.
-                    view.draw(new Canvas(snapshot) {
-                        @Override
-                        public void drawRenderNode(@NonNull RenderNode renderNode) {
+                Bitmap snapshot;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    // Drawn with hardware acceleration as on screen: drawn without it, the app's images
+                    // decoded by the GPU are copied without their transparency and show as squares,
+                    // also once the menu shows again.
+                    RenderNode menu = new RenderNode(SNAPSHOT);
+                    menu.setPosition(0, 0, width, height);
+                    view.draw(menu.beginRecording());
+                    menu.endRecording();
+
+                    ImageReader reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 1,
+                            HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE | HardwareBuffer.USAGE_GPU_COLOR_OUTPUT);
+                    HardwareRenderer renderer = new HardwareRenderer();
+                    try {
+                        renderer.setOpaque(false);
+                        renderer.setSurface(reader.getSurface());
+                        renderer.setContentRoot(menu);
+                        renderer.createRenderRequest().setWaitForPresent(true).syncAndDraw();
+                        try (Image image = reader.acquireNextImage();
+                             HardwareBuffer buffer = image.getHardwareBuffer()) {
+                            snapshot = Bitmap.wrapHardwareBuffer(buffer, ColorSpace.get(ColorSpace.Named.SRGB));
                         }
-                    });
-                } catch (RuntimeException ex) {
-                    // Nor can it draw a hardware bitmap, such as an image of the menu decoded by the app, which a
-                    // picture records instead. The picture is then drawn into a bitmap with hardware acceleration.
-                    // Litho wraps the error of a view it draws in its own exception.
-                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) throw ex;
-                    snapshot.recycle();
-                    Picture picture = new Picture();
-                    view.draw(picture.beginRecording(width, height));
-                    picture.endRecording();
-                    snapshot = Bitmap.createBitmap(picture);
+                    } finally {
+                        renderer.destroy();
+                        reader.close();
+                        menu.discardDisplayList();
+                    }
+                    if (snapshot == null) return;
+                } else {
+                    snapshot = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                    try {
+                        // A bitmap is drawn without hardware acceleration, which cannot draw a render node.
+                        // The render nodes are left out.
+                        view.draw(new Canvas(snapshot) {
+                            @Override
+                            public void drawRenderNode(@NonNull RenderNode renderNode) {
+                            }
+                        });
+                    } catch (RuntimeException ex) {
+                        // Nor can it draw a hardware bitmap, such as an image of the menu decoded by the app, which
+                        // a picture records instead. The picture is then drawn into a bitmap with hardware
+                        // acceleration. Litho wraps the error of a view it draws in its own exception.
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) throw ex;
+                        snapshot.recycle();
+                        Picture picture = new Picture();
+                        view.draw(picture.beginRecording(width, height));
+                        picture.endRecording();
+                        snapshot = Bitmap.createBitmap(picture);
+                    }
                 }
                 transitionValues.values.put(SNAPSHOT, snapshot);
                 transitionValues.values.put(BOUNDS,

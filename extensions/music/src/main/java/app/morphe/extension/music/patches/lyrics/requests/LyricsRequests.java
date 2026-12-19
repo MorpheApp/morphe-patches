@@ -18,7 +18,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.InterruptedIOException;
-import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.URLEncoder;
@@ -43,6 +42,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -392,10 +392,7 @@ public final class LyricsRequests {
         }
         connection.setDoOutput(true);
         byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
-        connection.setFixedLengthStreamingMode(bytes.length);
-        try (OutputStream output = connection.getOutputStream()) {
-            output.write(bytes);
-        }
+        Requester.writeBody(connection, bytes);
         return connection;
     }
 
@@ -485,7 +482,7 @@ public final class LyricsRequests {
             return lines;
         }
         for (String line : text.split("\\r?\\n")) {
-            final String trimmed = line.trim();
+            final String trimmed = HtmlEntities.decode(line.trim());
             if (!trimmed.isEmpty()) {
                 lines.add(new LyricsLine(LyricsLine.NO_TIME, trimmed));
             }

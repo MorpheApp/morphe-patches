@@ -9,20 +9,13 @@ package app.morphe.extension.shared.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Activity;
-import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 @SuppressWarnings({"deprecation", "unused"})
@@ -31,29 +24,14 @@ public class ExternalPoTokenProviderAboutPreference extends Preference {
     /**
      * Callback when the app is resumed. Used to enable preference switch after helper is installed.
      */
-    private final Application.ActivityLifecycleCallbacks ACTIVITY_LIFECYCLE_CALLBACKS
-            = new Application.ActivityLifecycleCallbacks() {
+    private final PreferenceResumeCallbacks resumeCallbacks = new PreferenceResumeCallbacks(this, this::updateSummary);
 
-        public void onActivityResumed(@NonNull Activity activity) {
-            Logger.printDebug(() -> "onActivityResumed");
-            String summaryKey = isAvailable()
-                    ? "morphe_external_potoken_provider_settings_summary"
-                    : "morphe_external_potoken_provider_about_summary";
-            setSummary(str(summaryKey));
-        }
-
-        public void onActivityCreated(@NonNull Activity a, @Nullable Bundle b) {}
-        public void onActivityStarted(@NonNull Activity a) {}
-        public void onActivityPaused(@NonNull Activity a) {}
-        public void onActivityStopped(@NonNull Activity a) {}
-        public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle b) {}
-        public void onActivityDestroyed(@NonNull Activity a) {
-            // onPrepareForRemoval() is not called when the settings Activity is destroyed.
-            if (a == getContext()) {
-                a.getApplication().unregisterActivityLifecycleCallbacks(this);
-            }
-        }
-    };
+    private void updateSummary() {
+        String summaryKey = isAvailable()
+                ? "morphe_external_potoken_provider_settings_summary"
+                : "morphe_external_potoken_provider_about_summary";
+        setSummary(str(summaryKey));
+    }
 
     private static boolean isAvailable() {
         return SharedYouTubeSettings.EXTERNAL_POTOKEN_PROVIDER.isAvailable();
@@ -62,17 +40,13 @@ public class ExternalPoTokenProviderAboutPreference extends Preference {
     @Override
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);
-        ((Application) getContext().getApplicationContext()).registerActivityLifecycleCallbacks(
-                ACTIVITY_LIFECYCLE_CALLBACKS
-        );
+        resumeCallbacks.register();
     }
 
     @Override
     protected void onPrepareForRemoval() {
         super.onPrepareForRemoval();
-        ((Application) getContext().getApplicationContext()).unregisterActivityLifecycleCallbacks(
-                ACTIVITY_LIFECYCLE_CALLBACKS
-        );
+        resumeCallbacks.unregister();
     }
 
     @Override

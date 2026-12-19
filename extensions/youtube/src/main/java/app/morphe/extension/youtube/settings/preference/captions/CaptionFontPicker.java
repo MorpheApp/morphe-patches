@@ -19,7 +19,6 @@ import android.os.Bundle;
 import androidx.annotation.Nullable;
 
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.IntConsumer;
 
 import app.morphe.extension.shared.Logger;
@@ -35,13 +34,20 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class CaptionFontPicker extends Fragment {
     private static final String TAG = "MorpheCaptionFontPicker";
     private static final int REQUEST = 0xC493;
-    private static final AtomicBoolean IMPORTING = new AtomicBoolean();
+    // Only the main thread claims and releases an import. The worker installs a file, never a choice.
+    @Nullable private static StringSetting importing;
+    private static boolean superseded;
+
+    static void fontChosen(StringSetting profile) {
+        if (importing == profile) superseded = true;
+    }
+
     private static final String PROFILE_ARGUMENT = "profile";
     @Nullable private IntConsumer onImported;
 
     static void open(Context context, StringSetting profile, IntConsumer onImported) {
         Activity activity = Utils.findActivity(context);
-        if (activity == null || activity.isFinishing() || activity.isDestroyed() || IMPORTING.get()) return;
+        if (activity == null || activity.isFinishing() || activity.isDestroyed() || importing != null) return;
         var manager = activity.getFragmentManager();
         if (manager.isStateSaved() || manager.findFragmentByTag(TAG) != null) return;
         CaptionFontPicker picker = new CaptionFontPicker();
@@ -98,19 +104,19 @@ public final class CaptionFontPicker extends Fragment {
         StringSetting profile = profiles().get(args == null ? 0 : args.getInt(PROFILE_ARGUMENT));
         remove();
         if (host == null || resultCode != Activity.RESULT_OK || data == null || data.getData() == null
-                || !IMPORTING.compareAndSet(false, true)) return;
+                || importing != null) return;
+        importing = profile;
+        superseded = false;
         Uri uri = data.getData();
         Context context = host.getApplicationContext();
         Utils.runOnBackgroundThread(() -> {
-            int id;
-            try {
-                id = CaptionCustomFont.importFile(context, uri);
-            } finally {
-                IMPORTING.set(false);
-            }
+            final int id = CaptionCustomFont.importFile(context, uri);
             Utils.runOnMainThread(() -> {
+                importing = null;
                 if (id == CaptionCustomFont.IMPORT_FAILED) {
                     Utils.showToastLong(str("morphe_caption_appearance_custom_font_invalid"));
+                } else if (superseded) {
+                    Utils.showToastShort(str("morphe_caption_font_added"));
                 } else if (callback != null) {
                     callback.accept(id);
                 } else {

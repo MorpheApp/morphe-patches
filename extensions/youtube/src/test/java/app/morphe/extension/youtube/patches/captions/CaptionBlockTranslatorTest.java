@@ -9,6 +9,7 @@ package app.morphe.extension.youtube.patches.captions;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -24,6 +25,7 @@ import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
 import java.net.ProtocolException;
 import java.net.URL;
@@ -43,8 +45,21 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BooleanSupplier;
 
 public class CaptionBlockTranslatorTest {
+    private static List<String> request(CaptionSession.Translator provider, String from, String to,
+                                        List<String> texts) throws IOException {
+        return request(provider, from, to, texts, () -> true);
+    }
+
+    private static List<String> request(CaptionSession.Translator provider, String from, String to,
+                                        List<String> texts, BooleanSupplier active) throws IOException {
+        var result = provider.translateBatch(from, to, texts, active, () -> true, ignored -> {});
+        assertNull(result.failures());
+        return result.values();
+    }
+
     private static class Reply extends HttpURLConnection {
         final byte[] bytes;
         final ByteArrayOutputStream sent = new ByteArrayOutputStream();
@@ -74,7 +89,7 @@ public class CaptionBlockTranslatorTest {
         final List<String> urls = new ArrayList<>();
         long now;
         Runnable onPause = () -> {};
-        final CaptionBlockTranslator translator = new CaptionBlockTranslator(url -> {
+        final CaptionBlockTranslator transport = new CaptionBlockTranslator(url -> {
             urls.add(url);
             if (replies.isEmpty()) throw new IOException("Unexpected request");
             return replies.remove();
@@ -82,11 +97,25 @@ public class CaptionBlockTranslatorTest {
             public long millis() { return now; }
             public void pause(long millis) { now += millis; onPause.run(); }
         });
+        final CaptionSession.Translator translator = transport.forDocument(() -> true);
         Reply add(int code, String body) throws Exception {
             Reply r = new Reply(code, body); replies.add(r); return r;
         }
         List<String> translate(String... texts) throws IOException {
-            return translator.translate("en", "de", Arrays.asList(texts));
+            return request(translator, "en", "de", Arrays.asList(texts));
+        }
+
+        CaptionSession.TranslationBatch batch(String... texts) throws IOException {
+            return translator.translateBatch("en", "de", Arrays.asList(texts), () -> true, () -> true, ignored -> {});
+        }
+
+        CaptionSession.Failure assertFailed(String... texts) throws IOException {
+            var result = batch(texts);
+            assertEquals(Collections.nCopies(texts.length, null), result.values());
+            assertNotNull(result.failures());
+            assertEquals(texts.length, result.failures().length);
+            for (var failure : result.failures()) assertNotNull(failure);
+            return result.failures()[0];
         }
     }
     static String ms(String... values) throws Exception {
@@ -98,6 +127,299 @@ public class CaptionBlockTranslatorTest {
     static String google(String value) {
         return new JSONArray().put(new JSONArray().put(value)).toString();
     }
+    @Test public void bothActiveTranslationsPrecedeLookAheadWithoutExtraRequests() throws Exception {
+        var f = new Fixture();
+        var cues = new ArrayList<CaptionInterval.Text>();
+        for (int i = 0; i < 5; i++) cues.add(new CaptionInterval.Text(i * 3000, i * 3000 + 3000, "line" + i));
+        for (String text : List.of("eins", "bir", "zwei", "drei", "vier", "fünf", "iki", "üç", "dört", "beş")) {
+            f.replies.add(new Reply(200, google(text)) {
+                @Override public void connect() { f.now += 400; }
+            });
+        }
+        List<Long> visible = new ArrayList<>();
+        var session = new CaptionSession(cues, "en", "de", "tr", f.transport.forDocument(() -> true),
+                Runnable::run, current -> {
+                    if (f.now >= 3000) return;
+                    var sample = current.snapshot(f.now);
+                    if (sample.complete) {
+                        assertEquals("eins", sample.primary);
+                        assertEquals("bir", sample.secondary);
+                        visible.add(f.now);
+                    }
+                }, ignored -> fail(), () -> f.now, true, true);
+        session.snapshot(0);
+        session.demand(0, 1);
+        assertEquals(Long.valueOf(800), visible.get(0));
+        assertEquals(10, f.urls.size());
+        assertEquals("vier", session.snapshot(9000).primary);
+        assertEquals("dört", session.snapshot(9000).secondary);
+    }
+
+    @Test public void googleCooldownKeepsBothMicrosoftBatchesIntact() throws Exception {
+        var f = new Fixture();
+        f.add(429, "limited").retry = "60";
+        f.add(200, ms("vorher"));
+        f.translate("prior");
+        f.add(200, ms("eins", "zwei"));
+        f.add(200, ms("bir", "iki").replace("\"de\"", "\"tr\""));
+        var cues = List.of(new CaptionInterval.Text(0, 3000, "one"), new CaptionInterval.Text(3000, 6000, "two"));
+        var session = new CaptionSession(cues, "en", "de", "tr", f.transport.forDocument(() -> true),
+                Runnable::run, ignored -> {}, ignored -> fail(), true, true);
+        session.demand(0, 1);
+        assertEquals("eins", session.snapshot(100).primary);
+        assertEquals("iki", session.snapshot(3500).secondary);
+        assertEquals(4, f.urls.size());
+    }
+
+    @Test public void refusalIsIndependentOfPrefetchAndDuplicates() throws Exception {
+        var f = new Fixture();
+        f.add(403, "").retry = "60";
+        f.add(403, "").retry = "60";
+        var batch = f.translator.translateBatch("en", "de", List.of("a", "b", "a"), () -> true, () -> true,
+                ignored -> fail("No result"));
+        assertFalse(batch.failures()[0].retryable);
+        assertTrue(batch.failures()[1].retryable);
+        assertTrue(batch.failures()[0] == batch.failures()[2]);
+        var deferred = f.translator.translateBatch("en", "de", List.of("c"), () -> true, () -> true,
+                ignored -> fail("No result"));
+        assertTrue(deferred.failures()[0].deferred);
+        assertEquals(2, f.urls.size());
+    }
+
+    @Test public void bothProvidersCoolingDownShowSourceAndRecoverAtTheExistingDeadline() throws Exception {
+        var f = new Fixture();
+        f.add(429, "").retry = "60";
+        f.add(429, "").retry = "60";
+        f.translator.translateBatch("en", "de", List.of("prior"), () -> true, () -> true, ignored -> fail());
+        var session = new CaptionSession(List.of(new CaptionInterval.Text(0, 3000, "one")),
+                "en", "de", "fr", f.translator, Runnable::run, ignored -> {}, ignored -> {}, () -> f.now, true, true);
+        session.demand(0, 1);
+        assertEquals("one", session.snapshot(0).primary);
+        assertTrue(session.observe(-1).sample().sourceFallback);
+        assertEquals(2, f.urls.size());
+        var retry = session.observe(-1).retry();
+        assertNotNull(retry);
+        assertFalse(session.retry(retry));
+        f.now = retry.deadline();
+        f.add(200, google("eins"));
+        f.add(200, google("un"));
+        session.demand(0, 1);
+        var ready = session.snapshot(0, true);
+        assertEquals("eins", ready.primary);
+        assertEquals("un", ready.secondary);
+        assertEquals(4, f.urls.size());
+    }
+
+    @Test public void committedSeekYieldsBetweenSerialSendsAndKeepsCompletedText() throws Exception {
+        var f = new Fixture();
+        var cues = List.of(new CaptionInterval.Text(0, 3000, "one"),
+                new CaptionInterval.Text(3000, 6000, "two"),
+                new CaptionInterval.Text(6000, 9000, "three"),
+                new CaptionInterval.Text(90000, 93000, "landing"));
+        var session = new CaptionSession(cues, "en", "en", "de", f.translator,
+                Runnable::run, ignored -> {}, ignored -> fail(), () -> f.now, true, true);
+        f.replies.add(new Reply(200, google("eins")) {
+            @Override public int getResponseCode() {
+                session.demand(90000, 1);
+                session.snapshot(90000);
+                return 200;
+            }
+        });
+        var next = f.add(200, google("Ziel"));
+        f.add(200, google("zwei"));
+        f.add(200, google("drei"));
+        session.demand(0, 1);
+        assertEquals(2, f.urls.size());
+        assertTrue(next.sent.toString(StandardCharsets.UTF_8).contains("landing"));
+        assertEquals("Ziel", session.snapshot(90400).secondary);
+
+        session.demand(0, 1);
+        assertEquals(4, f.urls.size());
+        assertEquals("eins", session.snapshot(0).secondary);
+        assertEquals("zwei", session.snapshot(3000).secondary);
+        assertEquals("drei", session.snapshot(6000).secondary);
+    }
+
+    @Test public void seekBeforeProviderFallbackRetainsCooldownWithoutSendingTheOldBatch() throws Exception {
+        var f = new Fixture();
+        var cues = List.of(new CaptionInterval.Text(0, 3000, "one"),
+                new CaptionInterval.Text(3000, 6000, "two"),
+                new CaptionInterval.Text(90000, 93000, "landing"));
+        var session = new CaptionSession(cues, "en", "de", null, f.translator,
+                Runnable::run, ignored -> {}, ignored -> fail(), () -> f.now, true, true);
+        Reply first = new Reply(429, "") {
+            @Override public int getResponseCode() {
+                session.demand(90000, 1);
+                return 429;
+            }
+        };
+        first.retry = "60";
+        f.replies.add(first);
+        var landing = f.add(200, ms("Ziel"));
+        var returned = f.add(200, ms("eins", "zwei"));
+        session.demand(0, 1);
+        assertEquals("[\"landing\"]", landing.sent.toString(StandardCharsets.UTF_8));
+        assertEquals("Ziel", session.snapshot(90000).primary);
+        session.demand(100, 1);
+        assertEquals("[\"one\",\"two\"]", returned.sent.toString(StandardCharsets.UTF_8));
+        assertEquals("eins", session.snapshot(100).primary);
+        assertEquals("zwei", session.snapshot(3100).primary);
+        assertEquals(3, f.urls.size());
+    }
+
+    @Test public void activeCompanionIsPublishedWithoutSplittingFallback() throws Exception {
+        var f = new Fixture();
+        f.add(200, google("eins"));
+        f.add(503, "");
+        f.add(503, "");
+        f.add(200, ms("zwei", "drei"));
+        var published = new ArrayList<Integer>();
+        var session = new CaptionSession(List.of(new CaptionInterval.Text(0, 3000, "one"),
+                new CaptionInterval.Text(3000, 6000, "two"), new CaptionInterval.Text(6000, 9000, "three")),
+                "en", "en", "de", f.translator, Runnable::run,
+                s -> {
+                    assertEquals("eins", s.snapshot(400).secondary);
+                    published.add(f.urls.size());
+                }, ignored -> fail("Unexpected failure"), true, true);
+        session.snapshot(0);
+        session.demand(0, 1);
+        assertEquals(List.of(1, 4), published);
+        assertEquals("drei", session.snapshot(6000).secondary);
+    }
+
+    @Test public void providerHandoffRequiresTheSameLiveSourceAndRequest() {
+        var request = new CaptionTracks.NativeRequest(null, new WeakReference<>(new Object()));
+        var other = new CaptionTracks.NativeRequest(null, new WeakReference<>(new Object()));
+        String body = StableCaptionBlockPolicyTest.p(1000, 3500, "<s>Same words</s>");
+        var captured = new CaptionTracks.Captured(null, StableCaptionBlockPolicyTest.policy(body), null);
+        var reparsed = new CaptionTracks.Captured(null, StableCaptionBlockPolicyTest.policy(body), null);
+        var reference = new WeakReference<>(captured);
+        var receipt = new CaptionTracks.AcceptedSource(request, reference, new Fixture().transport.forDocument(() -> true));
+
+        assertTrue(receipt.matches(request, captured));
+        assertFalse(receipt.matches(other, captured));
+        assertFalse(receipt.matches(request, reparsed));
+        reference.clear(); // Simulate native eviction and collection deterministically.
+        assertFalse(receipt.matches(request, captured));
+        assertFalse(receipt.matches(request, null));
+    }
+
+    @Test public void replacementDocumentDoesNotInheritTextWhileCurrentDocumentReusesIt() throws Exception {
+        Fixture f = new Fixture();
+        var active = new AtomicBoolean(true);
+        var river = f.transport.forDocument(active::get);
+        f.add(200, google("Ufer"));
+        assertEquals(List.of("Ufer"), request(river, "en", "de", List.of("bank")));
+        assertEquals(List.of("Ufer"), request(river, "en", "de", List.of("bank")));
+        assertEquals(1, f.urls.size());
+        active.set(false);
+        assertNull(river.cached("en", "de", "bank"));
+        assertThrows(CancellationException.class, () -> request(river, "en", "de", List.of("bank")));
+        f.add(200, google("Bank"));
+        var finance = f.transport.forDocument(() -> true);
+        assertNull(finance.cached("en", "de", "bank"));
+        assertEquals(List.of("Bank"), request(finance, "en", "de", List.of("bank")));
+        assertEquals(2, f.urls.size());
+    }
+
+    @Test public void queuedSessionWorkCannotSendOrPublishAfterItsDocumentRetires() throws Exception {
+        Fixture f = new Fixture();
+        var active = new AtomicBoolean(true);
+        var queue = new ArrayDeque<Runnable>();
+        var session = new CaptionSession(List.of(new StableCaptionBlockPolicy.Block(0, 1000, "first", true)),
+                "en", "de", null, f.transport.forDocument(active::get), queue::add,
+                ignoredSession -> fail("Retired data was published"), ignoredSession -> fail("Retirement is not a provider failure"), true, true);
+        session.demand(100, 1);
+        assertEquals(1, queue.size());
+        active.set(false);
+        queue.remove().run();
+        assertEquals(0, f.urls.size());
+        assertFalse(session.isActive());
+        assertNull(session.snapshot(100));
+    }
+
+    @Test public void retiredDocumentDropsItsCacheAndCannotPrimeItsReplacement() throws Exception {
+        Fixture f = new Fixture();
+        var old = f.transport.forDocument(() -> true);
+        f.add(200, google("ready"));
+        request(old, "en", "de", List.of("earlier"));
+        var pending = new WaitingReply(true, google("obsolete"));
+        f.replies.add(pending);
+        var late = new FutureTask<>(() -> request(old, "en", "de", List.of("word")));
+        var thread = new Thread(late);
+        thread.start();
+        try {
+            assertTrue(pending.entered.await(2, TimeUnit.SECONDS));
+            old.retire();
+            assertNull(old.cached("en", "de", "earlier"));
+            var replacement = f.transport.forDocument(() -> true);
+            f.transport.cancelInactive();
+            assertTrue(pending.disconnected);
+            assertTrue(assertThrows(ExecutionException.class, () -> late.get(2, TimeUnit.SECONDS)).getCause()
+                    instanceof CancellationException);
+            assertNull(replacement.cached("en", "de", "word"));
+            f.add(200, google("current"));
+            assertEquals(List.of("current"), request(replacement, "en", "de", List.of("word")));
+        } finally {
+            pending.release.countDown();
+            thread.join(2000);
+        }
+    }
+
+    @Test public void newRequestForSameDocumentCanUseOnlyPreviouslyCompletedResultsOffline() throws Exception {
+        Fixture f = new Fixture();
+        var first = f.transport.forDocument(() -> true);
+        f.add(200, google("completed"));
+        request(first, "en", "de", List.of("done"));
+        var pending = new WaitingReply(true, google("late"));
+        f.replies.add(pending);
+        var late = new FutureTask<>(() -> request(first, "en", "de", List.of("busy")));
+        var thread = new Thread(late);
+        thread.start();
+        try {
+            assertTrue(pending.entered.await(2, TimeUnit.SECONDS));
+            var next = first.replaceRequest();
+            pending.release.countDown();
+            assertTrue(assertThrows(ExecutionException.class, () -> late.get(2, TimeUnit.SECONDS)).getCause()
+                    instanceof CancellationException);
+            assertNull(first.cached("en", "de", "done"));
+            assertNull(next.cached("en", "de", "busy"));
+            assertEquals(List.of("completed"), request(next, "en", "de", List.of("done")));
+            assertEquals(2, f.urls.size());
+        } finally {
+            pending.release.countDown();
+            thread.join(2000);
+        }
+    }
+
+    @Test public void revocationWhileOpeningTheOutputStreamSendsNoCaptionBody() throws Exception {
+        Fixture f = new Fixture();
+        var current = new AtomicBoolean(true);
+        var doc = f.transport.forDocument(current::get);
+        var reply = new Reply(200, google("late")) {
+            public OutputStream getOutputStream() {
+                current.set(false);
+                return super.getOutputStream();
+            }
+        };
+        f.replies.add(reply);
+        assertThrows(CancellationException.class, () -> request(doc, "en", "de", List.of("text")));
+        assertEquals(0, reply.sent.size());
+        assertTrue(reply.disconnected);
+        assertEquals(1, f.urls.size());
+    }
+
+    @Test public void sourceChangesShareProviderPacing() throws Exception {
+        Fixture f = new Fixture();
+        for (int i = 0; i < 21; i++) {
+            f.add(200, google("Antwort"));
+            var document = f.transport.forDocument(() -> true);
+            request(document, "en", "de", List.of("question"));
+        }
+        assertEquals(21, f.urls.size());
+        assertEquals(125, f.now);
+    }
+
     @Test public void googleSuccessDoesNotContactMicrosoft() throws Exception {
         Fixture f = new Fixture();
         f.add(200, google("eins"));
@@ -136,7 +458,7 @@ public class CaptionBlockTranslatorTest {
         Fixture f = new Fixture();
         for (int i = 0; i < 20; i++) { f.add(200, google("eins")); f.translate("text" + i); }
         AtomicBoolean active = new AtomicBoolean(true); f.onPause = () -> active.set(false);
-        assertThrows(CancellationException.class, () -> f.translator.translate("en", "de", List.of("new"), active::get));
+        assertThrows(CancellationException.class, () -> request(f.translator, "en", "de", List.of("new"), active::get));
         assertEquals(20, f.urls.size());
     }
     @Test public void pacingUsesPrimaryBudgetAndLeavesMicrosoftFallbackAvailable() throws Exception {
@@ -151,7 +473,7 @@ public class CaptionBlockTranslatorTest {
     @Test public void sameLanguageReturnsImmutableOriginalWithoutNetwork() throws Exception {
         Fixture f = new Fixture();
         List<String> input = new ArrayList<>(Collections.singletonList("hello"));
-        List<String> result = f.translator.translate("zh-Hant", "ZH-hant", input);
+        List<String> result = request(f.translator, "zh-Hant", "ZH-hant", input);
         input.set(0, "changed");
         assertEquals(Collections.singletonList("hello"), result);
         assertThrows(UnsupportedOperationException.class, () -> result.set(0, "bad"));
@@ -162,9 +484,9 @@ public class CaptionBlockTranslatorTest {
         for (List<String> values : Arrays.asList(Collections.<String>emptyList(),
                 Collections.singletonList((String)null), Collections.singletonList("  "), Collections.singletonList("x".repeat(513)),
                 Arrays.asList("1","2","3","4","5","6"))) {
-            assertThrows(IOException.class, () -> f.translator.translate("en", "de", values));
+            assertThrows(IOException.class, () -> request(f.translator, "en", "de", values));
         }
-        assertThrows(IOException.class, () -> f.translator.translate("en&key=x", "de", Collections.singletonList("x")));
+        assertThrows(IOException.class, () -> request(f.translator, "en&key=x", "de", Collections.singletonList("x")));
         assertTrue(f.urls.isEmpty());
     }
     @Test public void preservesOrderEscapesRequestAndDecodesExactlyOnce() throws Exception {
@@ -194,7 +516,7 @@ public class CaptionBlockTranslatorTest {
     @Test public void rejectsPartialNullBlankOversizedAndWrongLanguageWithoutCaching() throws Exception {
         for (String bad : Arrays.asList("[]", ms("only one"), "[null,null]", ms("a","b").replace("\"de\"", "\"tr\""))) {
             Fixture f = new Fixture(); f.add(500, "error"); f.add(500, "error"); f.add(200, bad);
-            assertThrows(IOException.class, () -> f.translate("first", "second"));
+            f.assertFailed("first", "second");
             f.add(500, "error"); f.add(500, "error"); f.add(200, ms("eins", "zwei"));
             assertEquals(Arrays.asList("eins", "zwei"), f.translate("first", "second"));
             assertEquals(6, f.urls.size());
@@ -207,7 +529,7 @@ public class CaptionBlockTranslatorTest {
                 String language = field.equals("to") ? invalid : "\"de\"";
                 Fixture f = new Fixture(); f.add(500, "Google unavailable");
                 f.add(200, "[{\"translations\":[{\"text\":" + text + ",\"to\":" + language + "}]}]");
-                assertThrows(IOException.class, () -> f.translate("one"));
+                f.assertFailed("one");
                 f.add(500, "Google unavailable"); f.add(200, ms("eins"));
                 assertEquals(Collections.singletonList("eins"), f.translate("one"));
                 assertEquals(4, f.urls.size());
@@ -218,7 +540,7 @@ public class CaptionBlockTranslatorTest {
         for (String invalid : Arrays.asList("null", "42", "{}")) {
             Fixture f = new Fixture(); f.add(200, "[[" + invalid + "]]");
             f.add(500, "Microsoft unavailable");
-            assertThrows(IOException.class, () -> f.translate("one"));
+            f.assertFailed("one");
             f.add(200, google("eins"));
             assertEquals(Collections.singletonList("eins"), f.translate("one"));
             assertEquals(3, f.urls.size());
@@ -227,9 +549,9 @@ public class CaptionBlockTranslatorTest {
     @Test public void cacheIncludesSourceTargetAndEvictsOldestBeyond256() throws Exception {
         Fixture f = new Fixture(); f.add(200, google("eins")); f.translate("one");
         assertEquals(Collections.singletonList("eins"), f.translate("one")); assertEquals(1, f.urls.size());
-        f.add(200, google("anderes")); f.translator.translate("fr", "de", Collections.singletonList("one"));
+        f.add(200, google("anderes")); request(f.translator, "fr", "de", Collections.singletonList("one"));
         f.add(200, google("anders"));
-        f.translator.translate("en", "nl", Collections.singletonList("one"));
+        request(f.translator, "en", "nl", Collections.singletonList("one"));
         for (int i = 0; i < 256; i++) { f.add(200, google("text")); f.translate("value" + i); }
         f.add(200, google("neu")); assertEquals(Collections.singletonList("neu"), f.translate("one"));
         assertEquals(260, f.urls.size());
@@ -245,10 +567,10 @@ public class CaptionBlockTranslatorTest {
                 reply.date = "Wed, 21 Oct 2015 07:28:00 GMT";
                 reply.retry = dates[i];
             }
-            var failure = (CaptionBlockTranslator.Failure) assertThrows(IOException.class, () -> f.translate("one"));
+            var failure = f.assertFailed("one");
             assertEquals(delays[i], failure.retryAfterMs);
             f.now = delays[i] - 1;
-            assertThrows(IOException.class, () -> f.translate("one"));
+            f.assertFailed("one");
             assertEquals(2, f.urls.size());
             f.now = delays[i]; f.add(200, google("eins"));
             assertEquals(List.of("eins"), f.translate("one"));
@@ -258,8 +580,8 @@ public class CaptionBlockTranslatorTest {
         for (int code : new int[]{403,429}) {
             Fixture f = new Fixture(); Reply primary = f.add(code, "blocked"), fallback = f.add(code, "blocked");
             primary.retry = fallback.retry = "9999";
-            assertThrows(IOException.class, () -> f.translate("one"));
-            assertThrows(IOException.class, () -> f.translate("another"));
+            f.assertFailed("one");
+            f.assertFailed("another");
             assertEquals(2, f.urls.size()); assertTrue(primary.disconnected && fallback.disconnected);
             f.now = 300_000; f.add(200, google("eins")); f.translate("one"); assertEquals(3, f.urls.size());
         }
@@ -267,7 +589,10 @@ public class CaptionBlockTranslatorTest {
     @Test public void partialGoogleBatchCachesSuccessfulTextOnly() throws Exception {
         Fixture f = new Fixture();
         f.add(200, google("eins")); f.add(200, "[[null]]"); f.add(500, "bad");
-        assertEquals(Arrays.asList("eins", null), f.translate("one", "two"));
+        var result = f.batch("one", "two");
+        assertEquals(Arrays.asList("eins", null), result.values());
+        assertNull(result.failures()[0]);
+        assertNotNull(result.failures()[1]);
         f.add(200, google("zwei"));
         assertEquals(List.of("eins", "zwei"), f.translate("one", "two"));
         assertEquals("https://translate-pa.googleapis.com/v1/translateHtml", f.urls.get(3));
@@ -292,10 +617,10 @@ public class CaptionBlockTranslatorTest {
         Reply challenge = f.add(302, "verify");
         challenge.redirect = "https://www.google.com/sorry/index?continue=opaque";
         f.add(500, "unavailable");
-        assertThrows(IOException.class, () -> f.translate("one"));
+        f.assertFailed("one");
         assertTrue(challenge.disconnected);
         f.add(500, "still unavailable");
-        assertThrows(IOException.class, () -> f.translate("one"));
+        f.assertFailed("one");
         assertEquals(3, f.urls.size());
         f.add(200, ms("eins"));
         assertEquals(List.of("eins"), f.translate("one"));
@@ -309,12 +634,12 @@ public class CaptionBlockTranslatorTest {
             @Override public int getResponseCode() { f.now = 8000; return 500; }
         };
         f.replies.add(slow);
-        assertThrows(IOException.class, () -> f.translate("one"));
+        f.assertFailed("one");
         assertEquals(1, f.urls.size()); assertTrue(slow.disconnected);
     }
     @Test public void fallbackDenialDoesNotBlockHealthyPrimary() throws Exception {
         Fixture f = new Fixture(); f.add(400, "unsupported"); f.add(403, "forbidden");
-        assertThrows(IOException.class, () -> f.translate("one"));
+        f.assertFailed("one");
         f.now = 59999; f.add(200, google("eins")); assertEquals(List.of("eins"), f.translate("one"));
         assertEquals(3, f.urls.size());
         f.now = 60000; f.add(500, "unavailable"); f.add(200, ms("zwei"));
@@ -324,7 +649,7 @@ public class CaptionBlockTranslatorTest {
         Fixture f = new Fixture();
         String source = "😀".repeat(512);
         Reply reply = f.add(200, google("😀".repeat(4096)));
-        assertEquals(8192, f.translator.translate("zh-Hant", "sr-Latn", Collections.singletonList(source)).get(0).length());
+        assertEquals(8192, request(f.translator, "zh-Hant", "sr-Latn", Collections.singletonList(source)).get(0).length());
         JSONArray request = new JSONArray(reply.sent.toString(StandardCharsets.UTF_8)).getJSONArray(0);
         assertEquals("zh-hant", request.getString(1));
         assertEquals("sr-latn", request.getString(2));
@@ -342,19 +667,22 @@ public class CaptionBlockTranslatorTest {
     }
     @Test public void unicodeBlankOutputIsRejected() throws Exception {
         Fixture f = new Fixture(); f.add(200, google(" ")); f.add(500, "bad");
-        assertThrows(IOException.class, () -> f.translate("one"));
+        f.assertFailed("one");
     }
     @Test public void responseSizeIsBoundedAndResourcesCloseOnFailure() throws Exception {
         Fixture f = new Fixture(); Reply r = f.add(200, "x".repeat(262145));
         Reply g = f.add(200, "null");
-        assertThrows(IOException.class, () -> f.translate("one"));
+        f.assertFailed("one");
         assertTrue(r.closed && r.disconnected && g.closed && g.disconnected);
         assertEquals(2, f.urls.size());
     }
     @Test public void partialMicrosoftResultCachesValidSiblingAndRetriesOnlyMissingText() throws Exception {
         Fixture f = new Fixture(); f.add(500, "unavailable"); f.add(500, "unavailable");
         f.add(200, ms("eins", ""));
-        assertEquals(Arrays.asList("eins", null), f.translate("one", "two"));
+        var result = f.batch("one", "two");
+        assertEquals(Arrays.asList("eins", null), result.values());
+        assertNull(result.failures()[0]);
+        assertNotNull(result.failures()[1]);
         f.add(500, "unavailable"); Reply missing = f.add(200, ms("zwei"));
         assertEquals(List.of("eins", "zwei"), f.translate("one", "two"));
         assertEquals("[\"two\"]", missing.sent.toString(StandardCharsets.UTF_8));
@@ -369,13 +697,12 @@ public class CaptionBlockTranslatorTest {
     @Test public void fallbackFailurePreservesLongestProviderRetryDelay() throws Exception {
         Fixture f = new Fixture(); Reply limited = f.add(429, "limited"); limited.retry = "60";
         f.add(503, "unavailable");
-        IOException failure = assertThrows(IOException.class, () -> f.translate("one"));
-        assertTrue(failure instanceof CaptionBlockTranslator.Failure);
-        assertEquals(60000, ((CaptionBlockTranslator.Failure) failure).retryAfterMs);
-        assertTrue(((CaptionBlockTranslator.Failure) failure).retryable);
+        var failure = f.assertFailed("one");
+        assertEquals(60000, failure.retryAfterMs);
+        assertTrue(failure.retryable);
         Fixture unequal = new Fixture(); unequal.add(429, "limited").retry = "60";
         unequal.add(429, "limited").retry = "120";
-        var longer = (CaptionBlockTranslator.Failure) assertThrows(IOException.class, () -> unequal.translate("one"));
+        var longer = unequal.assertFailed("one");
         assertEquals(120000, longer.retryAfterMs);
     }
 
@@ -387,16 +714,16 @@ public class CaptionBlockTranslatorTest {
         var source = List.of(new StableCaptionBlockPolicy.Block(0, 3000, "one", true),
                 new StableCaptionBlockPolicy.Block(3000, 6000, "two", true));
         var session = new CaptionSession(source, "en", "de", null, f.translator,
-                Runnable::run, () -> {}, () -> {}, () -> f.now);
+                Runnable::run, ignoredSession -> {}, ignoredSession -> {}, () -> f.now, true, true);
 
-        session.demand(0);
+        session.demand(0, 1);
         assertEquals("eins", session.snapshot(0).primary);
         f.now = 1000;
-        session.demand(100);
+        session.demand(100, 1);
         assertEquals(3, f.urls.size());
         f.add(200, google("zwei"));
         f.now = 60_000;
-        session.demand(3100);
+        session.demand(3100, 1);
         assertEquals("zwei", session.snapshot(3100).primary);
         assertEquals(4, f.urls.size());
     }
@@ -429,11 +756,11 @@ public class CaptionBlockTranslatorTest {
             Fixture f = new Fixture(); if (microsoft) f.add(500, "unavailable");
             WaitingReply reply = new WaitingReply(body, microsoft ? ms("eins") : google("eins"));
             f.replies.add(reply); AtomicBoolean active = new AtomicBoolean(true);
-            FutureTask<List<String>> task = new FutureTask<>(() -> f.translator.translate("en", "de", List.of("one"), active::get));
+            FutureTask<List<String>> task = new FutureTask<>(() -> request(f.translator, "en", "de", List.of("one"), active::get));
             Thread thread = new Thread(task); thread.start();
             try {
                 assertTrue(reply.entered.await(1, TimeUnit.SECONDS));
-                active.set(false); f.translator.cancelInactive();
+                active.set(false); f.transport.cancelInactive();
                 ExecutionException failure = assertThrows(ExecutionException.class, () -> task.get(1, TimeUnit.SECONDS));
                 assertTrue(failure.getCause() instanceof CancellationException);
                 assertTrue(reply.disconnected);
@@ -450,9 +777,9 @@ public class CaptionBlockTranslatorTest {
             f.replies.add(old); f.replies.add(replacement);
             AtomicBoolean active = new AtomicBoolean(true);
             FutureTask<List<String>> oldTask = new FutureTask<>(() ->
-                    f.translator.translate("en", "de", List.of("old"), active::get));
+                    request(f.translator, "en", "de", List.of("old"), active::get));
             FutureTask<List<String>> newTask = new FutureTask<>(() ->
-                    f.translator.translate("en", "de", List.of("new")));
+                    request(f.translator, "en", "de", List.of("new")));
             Thread oldThread = new Thread(oldTask), newThread = new Thread(newTask);
             oldThread.start();
             try {
@@ -460,7 +787,7 @@ public class CaptionBlockTranslatorTest {
                 active.set(false);
                 newThread.start();
                 assertTrue(replacement.entered.await(1, TimeUnit.SECONDS));
-                f.translator.cancelInactive();
+                f.transport.cancelInactive();
                 assertTrue("Inactive connection must still be tracked", old.disconnected);
                 assertFalse("Replacement must remain connected", replacement.disconnected);
                 ExecutionException failure = assertThrows(ExecutionException.class,
@@ -480,12 +807,12 @@ public class CaptionBlockTranslatorTest {
         for (boolean cancelled : new boolean[]{true, false}) {
             WaitingReply reply = new WaitingReply(false, google("eins")); f.replies.add(reply);
             AtomicBoolean active = new AtomicBoolean(true);
-            FutureTask<List<String>> task = new FutureTask<>(() -> f.translator.translate("en", "de", List.of("one"), active::get));
+            FutureTask<List<String>> task = new FutureTask<>(() -> request(f.translator, "en", "de", List.of("one"), active::get));
             Thread thread = new Thread(task); thread.start();
             try {
                 assertTrue(reply.entered.await(1, TimeUnit.SECONDS));
                 if (cancelled) active.set(false);
-                f.translator.cancelInactive();
+                f.transport.cancelInactive();
                 if (cancelled) {
                     ExecutionException failure = assertThrows(ExecutionException.class, () -> task.get(1, TimeUnit.SECONDS));
                     assertTrue(failure.getCause() instanceof CancellationException);
@@ -500,16 +827,17 @@ public class CaptionBlockTranslatorTest {
         Reply reply = new Reply(200, google("eins")) { public void connect() { fail("Cancelled request must not connect"); } };
         CountDownLatch opened = new CountDownLatch(1), release = new CountDownLatch(1);
         AtomicBoolean active = new AtomicBoolean(true);
-        CaptionBlockTranslator translator = new CaptionBlockTranslator(url -> {
+        CaptionBlockTranslator transport = new CaptionBlockTranslator(url -> {
             opened.countDown();
             try { if (!release.await(3, TimeUnit.SECONDS)) throw new IOException("Test open timed out"); }
             catch (InterruptedException interrupted) { throw new IOException(interrupted); }
             return reply;
         }, () -> 0);
-        FutureTask<List<String>> task = new FutureTask<>(() -> translator.translate("en", "de", List.of("one"), active::get));
+        var translator = transport.forDocument(() -> true);
+        FutureTask<List<String>> task = new FutureTask<>(() -> request(translator, "en", "de", List.of("one"), active::get));
         Thread thread = new Thread(task); thread.start();
         try {
-            assertTrue(opened.await(1, TimeUnit.SECONDS)); active.set(false); translator.cancelInactive(); release.countDown();
+            assertTrue(opened.await(1, TimeUnit.SECONDS)); active.set(false); transport.cancelInactive(); release.countDown();
             ExecutionException failure = assertThrows(ExecutionException.class, () -> task.get(1, TimeUnit.SECONDS));
             assertTrue(failure.getCause() instanceof CancellationException); assertTrue(reply.disconnected);
         } finally { release.countDown(); thread.join(1000); }
@@ -518,14 +846,25 @@ public class CaptionBlockTranslatorTest {
         Fixture f = new Fixture(); AtomicBoolean active = new AtomicBoolean(true);
         Reply reply = new Reply(200, google("eins")) {
             public void setRequestMethod(String method) throws ProtocolException {
-                super.setRequestMethod(method); active.set(false); f.translator.cancelInactive();
+                super.setRequestMethod(method); active.set(false); f.transport.cancelInactive();
             }
             public void connect() { fail("Cancelled request must not connect"); }
         };
         f.replies.add(reply);
-        assertThrows(CancellationException.class, () -> f.translator.translate("en", "de", List.of("one"), active::get));
+        assertThrows(CancellationException.class, () -> request(f.translator, "en", "de", List.of("one"), active::get));
         assertTrue(reply.disconnected); assertEquals(1, f.urls.size());
     }
+    @Test public void transportCleanupCannotReplaceSuccessfulReplyOrSkipDisconnect() throws Exception {
+        Fixture f = new Fixture();
+        Reply reply = new Reply(200, google("eins")) {
+            @Override public InputStream getErrorStream() { throw new IllegalStateException("closed"); }
+        };
+        f.replies.add(reply);
+        assertEquals(List.of("eins"), f.translate("one"));
+        assertTrue(reply.disconnected);
+        assertEquals(1, f.urls.size());
+    }
+
     @Test public void cancellationAtEndOfBodySkipsResponseFinalization() throws Exception {
         Fixture f = new Fixture();
         AtomicBoolean active = new AtomicBoolean(true);
@@ -547,7 +886,7 @@ public class CaptionBlockTranslatorTest {
             @Override public InputStream getErrorStream() { return null; }
         };
         f.replies.add(reply);
-        assertThrows(CancellationException.class, () -> f.translator.translate(
+        assertThrows(CancellationException.class, () -> request(f.translator,
                 "en", "de", List.of("one"), () -> {
                     assertFalse("Cancellation must be observed before closing the response body",
                             !active.get() && reply.closed);
@@ -566,18 +905,18 @@ public class CaptionBlockTranslatorTest {
         };
         f.replies.add(interrupted);
         assertThrows(java.util.concurrent.CancellationException.class,
-                () -> f.translator.translate("en", "de", List.of("one"), () -> active[0]));
+                () -> request(f.translator, "en", "de", List.of("one"), () -> active[0]));
         assertEquals(1, f.urls.size()); assertTrue(interrupted.disconnected);
     }
 
     @Test public void nativeWholeCueSourceRetainsGoogleToMicrosoftFallback() throws Exception {
         var timeline=NativeCaptionSourceTest.timeline(List.of(0L,100L,2000L),time->
                 List.of(new NativeCaptionSourceTest.Cue("word","complete phrase")));
-        var policy=StableCaptionBlockPolicy.fromNative(timeline,()->true);
+        var policy=NativeCaptionSource.read(timeline,()->true);
         Fixture f=new Fixture();f.add(503,"unavailable");f.add(200,ms("ganzer Satz"));
-        var session=new CaptionSession(Objects.requireNonNull(policy).sourceBlocks("en"),"en","tr","de",f.translator,
-                Runnable::run,()->{},()->{},false,true);
-        session.demand(100);var frame=session.snapshot(100,true);
+        var session=new CaptionSession(Objects.requireNonNull(policy),"en","tr","de",f.translator,
+                Runnable::run,ignoredSession->{},ignoredSession->{},false,true);
+        session.demand(100, 1);var frame=session.snapshot(100,true);
         assertEquals("", Objects.requireNonNull(frame).primary);assertEquals("ganzer Satz",frame.secondary);assertTrue(frame.complete);
         assertEquals(2,f.urls.size());assertTrue(f.urls.get(0).contains("googleapis.com"));
         assertTrue(f.urls.get(1).contains("edge.microsoft.com"));

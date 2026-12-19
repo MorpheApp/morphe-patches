@@ -24,10 +24,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import java.lang.ref.WeakReference;
 import java.util.Arrays;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -57,9 +56,29 @@ public final class CaptionCustomFont {
     private static final Pattern ENTRY_NAME = Pattern.compile("(\\d{4,10})_(.+)", Pattern.DOTALL);
     private static final Random random = new Random();
     @Nullable private static Map<Integer, Entry> entries;
-    private static final Map<Integer, Typeface> cache = new HashMap<>();
+    /** The directory owns metadata. Active spans and visible samples keep their typeface alive. */
+    static final class Entry {
+        private final File file;
+        private final String label;
+        @Nullable private WeakReference<Typeface> face;
+        private boolean invalid;
 
-    record Entry(File file, String label) {}
+        Entry(File file, String label) { this.file = file; this.label = label; }
+
+        String label() { return label; }
+        File file() { return file; }
+
+        @RequiresApi(Build.VERSION_CODES.Q)
+        @Nullable synchronized Typeface typeface() {
+            Typeface cached = face == null ? null : face.get();
+            if (cached == null && !invalid) {
+                cached = load(file);
+                invalid = cached == null;
+                if (!invalid) face = new WeakReference<>(cached);
+            }
+            return cached;
+        }
+    }
 
     private CaptionCustomFont() {}
 
@@ -94,21 +113,20 @@ public final class CaptionCustomFont {
     }
 
     @Nullable
-    public static synchronized Typeface current(int id) {
+    public static Typeface current(int id) {
         if (!isImported(id) || !isSupported() || !Utils.isContextSet()) return null;
-        Entry entry = entries(Utils.getContext()).get(id);
+        Entry entry;
+        synchronized (CaptionCustomFont.class) { entry = entries(Utils.getContext()).get(id); }
         if (entry == null) return null;
-        if (!cache.containsKey(id)) cache.put(id, load(entry.file()));
-        return cache.get(id);
+        // Loading one face must not block metadata access or unrelated font loads.
+        Typeface face = entry.typeface();
+        synchronized (CaptionCustomFont.class) { return entries.get(id) == entry ? face : null; }
     }
 
+    /** Listing names never opens a font. Each face is validated at import and resolved when used. */
     public static synchronized List<Integer> options() {
         if (!isSupported() || !Utils.isContextSet()) return List.of();
-        List<Integer> result = new ArrayList<>();
-        for (int id : entries(Utils.getContext()).keySet()) {
-            if (current(id) != null) result.add(id);
-        }
-        return result;
+        return List.copyOf(entries(Utils.getContext()).keySet());
     }
 
     public static synchronized String displayName(int id) {
@@ -131,11 +149,10 @@ public final class CaptionCustomFont {
         Entry entry = map.get(id);
         if (entry == null) return false;
         if (entry.file().exists() && !entry.file().delete()) {
-            Logger.printException(() -> "Could not delete caption font: " + entry.file());
+            Logger.printException(() -> "Could not delete imported caption font");
             return false;
         }
         map.remove(id);
-        cache.remove(id);
         return true;
     }
 
@@ -148,7 +165,7 @@ public final class CaptionCustomFont {
             return new Typeface.CustomFallbackBuilder(new FontFamily.Builder(font).build())
                     .setSystemFallback("sans-serif").setStyle(font.getStyle()).build();
         } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not load caption font: " + file, ex);
+            Logger.printDebug(() -> "Could not load imported caption font: " + ex.getClass().getSimpleName());
             return null;
         }
     }
@@ -204,15 +221,16 @@ public final class CaptionCustomFont {
                 String label = label(name);
                 File target = new File(directory, id + "_" + label);
                 if (!temp.renameTo(target)) {
-                    Logger.printException(() -> "Could not save caption font: " + target);
+                    Logger.printException(() -> "Could not save imported caption font");
                     return IMPORT_FAILED;
                 }
-                map.put(id, new Entry(target, label));
-                cache.put(id, imported);
+                Entry entry = new Entry(target, label);
+                entry.face = new WeakReference<>(imported);
+                map.put(id, entry);
                 return id;
             }
         } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not import caption font", ex);
+            Logger.printDebug(() -> "Could not import caption font: " + ex.getClass().getSimpleName());
             return IMPORT_FAILED;
         } finally {
             if (temp != null) Utils.deleteQuietly(temp);

@@ -90,7 +90,7 @@ public final class LegacyCaptionPen {
             return new Style(bg, opacity, ((int) foreground >>> 9) & 7,
                     offset, edge, (int) (foreground >>> 17), ruby, packed ? 1 : 0, size, resolvedEdge);
         } catch (NumberFormatException ex) {
-            Logger.printDebug(() -> "Not a legacy pen tag", ex);
+            Logger.printDebug(() -> "Not a legacy pen tag: " + ex.getClass().getSimpleName());
             // Leave unrelated tags to the existing decoders.
         }
         return null;

@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patches.youtube.layout.originaltitles.PlaylistPanelVideoBindFingerprint
@@ -29,8 +30,10 @@ internal fun installPlaylistRowPlayback(
     val videoIdFields = PlaylistPanelVideoBindFingerprint.matchAll().map {
         it.instructionMatches[2].fieldReference
     }.distinct().toList()
-    check(videoIdFields.size == 1) {
-        "Native playlist queue: row binders disagree on the native video ID field: $videoIdFields"
+    if (validate) {
+        check(videoIdFields.size == 1) {
+            "Native playlist queue: row binders disagree on the native video ID field: $videoIdFields"
+        }
     }
 
     val videoIdField = videoIdFields.single()

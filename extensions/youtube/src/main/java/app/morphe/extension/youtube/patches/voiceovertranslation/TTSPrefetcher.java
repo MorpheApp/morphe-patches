@@ -66,11 +66,12 @@ final class TTSPrefetcher {
     static void updateVideo(String videoId, List<TranscriptSegment> segments) {
         synchronized (lock) {
             if (!videoId.equals(currentVideoId)) {
+                currentVideoTimeMs = 0;
                 loadingLatch = new CountDownLatch(1);
             }
             currentVideoId = videoId;
-            currentSegments = Collections.unmodifiableList(segments);
-            currentVideoTimeMs = 0;
+            // Transcript updates replace the entire list, never modify it in place.
+            currentSegments = segments;
             if (running) {
                 lock.notifyAll();
             } else {
@@ -92,8 +93,12 @@ final class TTSPrefetcher {
         }
     }
 
-    static void updateTime(long timeMs) {
+    static void updateTime(String videoId, List<TranscriptSegment> segments, long timeMs) {
         synchronized (lock) {
+            // Pick up incremental translations and replay after clear() on ENDED.
+            if (!segments.isEmpty() && (!videoId.equals(currentVideoId) || currentSegments != segments)) {
+                updateVideo(videoId, segments);
+            }
             currentVideoTimeMs = timeMs;
             if (waiting) {
                 lock.notifyAll();
@@ -210,7 +215,7 @@ final class TTSPrefetcher {
                         loadingLatch = null;
                     }
                     if (success) {
-                        currentBackoffMs = Math.max(0, currentBackoffMs - 500);
+                        currentBackoffMs = 0;
                     } else {
                         if (currentBackoffMs == 0) currentBackoffMs = BACKOFF_MIN_MS;
                         else currentBackoffMs = (int) Math.min(BACKOFF_MAX_MS, currentBackoffMs * BACKOFF_FACTOR);
@@ -244,10 +249,11 @@ final class TTSPrefetcher {
         final int segmentsSize = segments.size();
         int firstFutureIndex = segmentsSize;
 
-        // Priority 1: Future segments, closest first.
+        // Include a partially elapsed slot when starting or seeking mid-sentence.
+        // Otherwise a cache miss here waits behind the entire rest of the video.
         for (int i = 0; i < segmentsSize; i++) {
             TranscriptSegment seg = segments.get(i);
-            if (seg.startMs >= timeMs) {
+            if (seg.playbackEndMs > timeMs) {
                 if (firstFutureIndex == segmentsSize) {
                     firstFutureIndex = i;
                 }

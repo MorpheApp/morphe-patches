@@ -9,7 +9,6 @@ package app.morphe.patches.reddit.layout.quickbuttons
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -21,12 +20,6 @@ import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_FEED_CLICK_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedPostClick;"
-private const val EXTENSION_FEED_POST_MENU_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedPostMenu;"
-private const val EXTENSION_FEED_POST_MENU_HANDLER_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedPostMenuHandler;"
-private const val EXTENSION_FEED_POST_MENU_ITEM_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedPostMenuItem;"
 private const val EXTENSION_POST_DETAIL_VIEW_MODEL_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$PostDetailViewModel;"
 
@@ -90,62 +83,6 @@ internal fun hookFeedPostClick() {
             return-object v0
         """
     )
-}
-
-/**
- * Runs the chosen action in place of showing the post menu.
- */
-internal fun hookFeedPostMenu() = ShowActionSheetFingerprint.let {
-    val handlerField = it.instructionMatches.first().fieldReference
-    val unitField = it.instructionMatches[1].fieldReference
-
-    it.classDef.addPatchInterface(
-        EXTENSION_FEED_POST_MENU_INTERFACE,
-        "patch_getHandler",
-        handlerField
-    )
-
-    mutableClassDefBy(handlerField.type).apply {
-        addPatchInterface(
-            EXTENSION_FEED_POST_MENU_HANDLER_INTERFACE,
-            "patch_getMenuItems",
-            HandleActionFingerprint.instructionMatches.first().fieldReference
-        )
-        addPatchInterface(
-            EXTENSION_FEED_POST_MENU_HANDLER_INTERFACE,
-            "patch_handleAction",
-            HandleActionFingerprint.method
-        )
-    }
-
-    it.method.addInstructions(
-        0,
-        """
-            invoke-static { p0 }, $EXTENSION_CLASS->runFeedMenuAction($EXTENSION_FEED_POST_MENU_INTERFACE)Z
-            move-result t0
-            if-eqz t0, :show
-            sget-object t0, $unitField
-            return-object t0
-            :show
-            nop
-        """
-    )
-}
-
-internal fun hookFeedPostMenuItems() = OverflowItemToStringFingerprint.let {
-    val matches = it.instructionMatches
-    it.classDef.apply {
-        addPatchInterface(
-            EXTENSION_FEED_POST_MENU_ITEM_INTERFACE,
-            "patch_getText",
-            matches[2].fieldReference
-        )
-        addPatchInterface(
-            EXTENSION_FEED_POST_MENU_ITEM_INTERFACE,
-            "patch_getContentDescription",
-            matches[4].fieldReference
-        )
-    }
 }
 
 /**

@@ -16,11 +16,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicBoolean;
 
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
@@ -45,15 +41,8 @@ public final class PinyinDictionaryStore {
             "pinyin_words_" + WORDS_REVISION + ".bin",
             new byte[]{'M', 'P', 'Y', 'W', '0', '0', '0', '1'}, 1 << 20);
 
-    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "lyrics-pinyin-dict");
-        thread.setDaemon(true);
-        return thread;
-    });
-
-    private static final AtomicBoolean RUNNING = new AtomicBoolean();
-
-    private static final RomanizationDictionary.Channel CHANNEL = new RomanizationDictionary.Channel();
+    private static final DictionaryBuild BUILD = new DictionaryBuild("lyrics-pinyin-dict", "Pinyin dictionary build failed");
+    private static final RomanizationDictionary.Channel CHANNEL = BUILD.channel;
 
     private PinyinDictionaryStore() {
     }
@@ -106,20 +95,7 @@ public final class PinyinDictionaryStore {
             listener.onReady(entries());
             return;
         }
-        CHANNEL.attach(listener, RUNNING.get());
-        if (!RUNNING.compareAndSet(false, true)) return;
-
-        WORKER.execute(() -> {
-            try {
-                build();
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Pinyin dictionary build failed", ex);
-                CHANNEL.onFailed();
-            } finally {
-                RUNNING.set(false);
-                CHANNEL.detach();
-            }
-        });
+        BUILD.start(listener, PinyinDictionaryStore::build);
     }
 
     private static int entries() {

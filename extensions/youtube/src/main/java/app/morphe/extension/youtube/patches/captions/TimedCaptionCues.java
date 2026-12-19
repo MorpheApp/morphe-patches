@@ -11,9 +11,8 @@ package app.morphe.extension.youtube.patches.captions;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.TreeMap;
-import java.util.TreeSet;
 
 /** Bounded plain-text cue normalization on the media timeline. */
 final class TimedCaptionCues {
@@ -22,64 +21,83 @@ final class TimedCaptionCues {
     static final int MAX_CUES = 10_000;
     private static final int MAX_OVERLAP = 8;
 
-    record Timeline(List<Long> starts, List<Long> ends, List<String> text) {}
-    record Cue(long start, long end, String text) {}
-    private record Edge(int index, boolean starts) {}
+    // High word: nonnegative millisecond. Low word: end before start, then input ordinal.
+    private static final long START_EDGE = 1L << 31;
 
-    private final List<Cue> cues;
+    final List<CaptionInterval.Text> intervals;
 
-    private TimedCaptionCues(List<Cue> cues) { this.cues = cues; }
+    private TimedCaptionCues(List<CaptionInterval.Text> intervals) { this.intervals = intervals; }
 
     @Nullable
-    static TimedCaptionCues fromCues(List<Cue> cues) {
+    static TimedCaptionCues fromCues(List<CaptionInterval.Text> cues) {
         if (cues.isEmpty() || cues.size() > MAX_CUES) return null;
-        for (Cue cue : cues) {
-            if (cue.start < 0 || cue.end <= cue.start || cue.end > MAX_END_MS
-                    || cue.text.length() > 8192 || cue.text.indexOf('\0') >= 0 || cue.text.trim().isEmpty()) return null;
+        boolean ordered = true;
+        long previousEnd = 0;
+        long inputCharacters = 0;
+        for (CaptionInterval.Text cue : cues) {
+            if (cue.start() < 0 || cue.end() <= cue.start() || cue.end() > MAX_END_MS
+                    || cue.text().length() > 8192 || cue.text().indexOf('\0') >= 0 || cue.text().trim().isEmpty()) return null;
+            if (cue.start() < previousEnd) ordered = false;
+            previousEnd = cue.end();
+            inputCharacters += cue.text().length();
         }
+        // Every input cue appears at least once in the normalized output.
+        if (inputCharacters > MAX_BYTES * 2L) return null;
+        if (ordered) return new TimedCaptionCues(List.copyOf(cues));
 
-        // Normalize overlapping cues into disjoint native intervals while retaining source order.
-        var edges = new TreeMap<Long, List<Edge>>();
+        return normalizeOverlaps(cues);
+    }
+
+    @Nullable
+    private static TimedCaptionCues normalizeOverlaps(List<CaptionInterval.Text> cues) {
+        long[] edges = new long[cues.size() * 2];
         for (int i = 0; i < cues.size(); i++) {
-            Cue cue = cues.get(i);
-            edges.computeIfAbsent(cue.start, ignored -> new ArrayList<>()).add(new Edge(i, true));
-            edges.computeIfAbsent(cue.end, ignored -> new ArrayList<>()).add(new Edge(i, false));
+            CaptionInterval.Text cue = cues.get(i);
+            edges[2 * i] = (cue.start() << Integer.SIZE) | START_EDGE | i;
+            edges[2 * i + 1] = (cue.end() << Integer.SIZE) | i;
         }
-        var active = new TreeSet<Integer>();
-        var intervals = new ArrayList<Cue>();
+        Arrays.sort(edges);
+        int[] active = new int[MAX_OVERLAP];
+        int count = 0;
+        var intervals = new ArrayList<CaptionInterval.Text>();
         long previous = 0;
         long outputCharacters = 0;
-        for (var boundary : edges.entrySet()) {
-            long next = boundary.getKey();
-            if (!active.isEmpty()) {
-                var text = new StringBuilder();
-                for (int index : active) {
-                    if (text.length() != 0) text.append('\n');
-                    text.append(cues.get(index).text);
+        for (int i = 0; i < edges.length;) {
+            final long time = edges[i] >>> Integer.SIZE;
+            if (count > 0) {
+                String text = cues.get(active[0]).text();
+                if (count > 1) {
+                    var joined = new StringBuilder(text);
+                    for (int j = 1; j < count; j++) joined.append('\n').append(cues.get(active[j]).text());
+                    text = joined.toString();
                 }
                 outputCharacters += text.length();
                 if (outputCharacters > MAX_BYTES * 2L) return null;
-                intervals.add(new Cue(previous, next, text.toString()));
+                intervals.add(new CaptionInterval.Text(previous, time, text));
             }
-            for (Edge edge : boundary.getValue()) {
-                if (edge.starts) active.add(edge.index);
-                else active.remove(edge.index);
-            }
-            if (active.size() > MAX_OVERLAP) return null;
-            previous = next;
+            do {
+                final long edge = edges[i++];
+                final int ordinal = (int) (edge & Integer.MAX_VALUE);
+                int slot = Arrays.binarySearch(active, 0, count, ordinal);
+                if ((edge & START_EDGE) != 0) {
+                    if (count == MAX_OVERLAP) return null;
+                    slot = -slot - 1;
+                    System.arraycopy(active, slot, active, slot + 1, count - slot);
+                    active[slot] = ordinal;
+                    count++;
+                } else {
+                    // Input validation ensures every end closes an already active cue.
+                    count--;
+                    System.arraycopy(active, slot + 1, active, slot, count - slot);
+                }
+            } while (i < edges.length && (edges[i] >>> Integer.SIZE) == time);
+            previous = time;
         }
         return new TimedCaptionCues(List.copyOf(intervals));
     }
 
-    Timeline timeline() {
-        var starts = new ArrayList<Long>();
-        var ends = new ArrayList<Long>();
-        var text = new ArrayList<String>();
-        for (Cue cue : cues) {
-            starts.add(cue.start);
-            ends.add(cue.end);
-            text.add(cue.text);
-        }
-        return new Timeline(List.copyOf(starts), List.copyOf(ends), List.copyOf(text));
+    /** Index of the active [start, end) interval, or -1 during a gap. */
+    int cueAt(long millis) {
+        return CaptionInterval.indexAt(intervals, millis);
     }
 }

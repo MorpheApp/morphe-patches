@@ -12,7 +12,6 @@ import androidx.annotation.Nullable;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.util.Collections;
 import java.util.Map;
@@ -74,10 +73,7 @@ final class OriginalDescriptionRequest {
         try {
             byte[] requestBody = ChannelIdRoutes.createBody(videoId);
             HttpURLConnection connection = ChannelIdRoutes.getConnection(ChannelIdRoutes.GET_DESCRIPTION);
-            connection.setFixedLengthStreamingMode(requestBody.length);
-            try (OutputStream output = connection.getOutputStream()) {
-                output.write(requestBody);
-            }
+            Requester.writeBody(connection, requestBody);
 
             final int responseCode = connection.getResponseCode();
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {

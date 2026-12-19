@@ -18,6 +18,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import app.morphe.extension.shared.patches.components.StringFilterGroup;
+
 /**
  * Filters litho based components.
  * <p>
@@ -31,15 +33,15 @@ public abstract class SpanFilter {
 
     /**
      * Path callbacks. Do not add to this instance,
-     * and instead use {@link #addCallbacks(StringSpanFilterGroup...)}.
+     * and instead use {@link #addCallbacks(StringFilterGroup...)}.
      */
-    public final List<StringSpanFilterGroup> callbacks = new ArrayList<>();
+    public final List<StringFilterGroup> callbacks = new ArrayList<>();
 
     /**
-     * Adds callbacks to {@link #skip(String, CharSequence, SpannableString, Object, int, int, int, boolean, SpanType, StringSpanFilterGroup)}
+     * Adds callbacks to {@link #skip(String, CharSequence, SpannableString, Object, int, int, int, boolean, SpanType, StringFilterGroup)}
      * if any of the groups are found.
      */
-    protected final void addCallbacks(StringSpanFilterGroup... groups) {
+    protected final void addCallbacks(StringFilterGroup... groups) {
         callbacks.addAll(Arrays.asList(groups));
     }
 
@@ -61,7 +63,7 @@ public abstract class SpanFilter {
      * @param matchedGroup The actual filter that matched.
      */
     public boolean skip(String identifier, CharSequence path, SpannableString spannableString, Object span, int start, int end,
-                        int flags, boolean isWord, SpanType spanType, StringSpanFilterGroup matchedGroup) {
+                        int flags, boolean isWord, SpanType spanType, StringFilterGroup matchedGroup) {
         return true;
     }
 }

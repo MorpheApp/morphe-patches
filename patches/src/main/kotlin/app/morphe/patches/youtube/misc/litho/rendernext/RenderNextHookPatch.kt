@@ -10,10 +10,12 @@ package app.morphe.patches.youtube.misc.litho.rendernext
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
@@ -27,10 +29,14 @@ import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/ElementHostsPatch;"
@@ -55,6 +61,9 @@ private const val EXTENSION_BACKGROUND_PAINT_UNIT_INTERFACE =
 
 private const val EXTENSION_PAINT_UNIT_LAYER_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$PaintUnitLayerInterface;"
+
+private const val EXTENSION_NODE_TREE_PROCESSOR_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$NodeTreeProcessorInterface;"
 
 private const val EXTENSION_TEXT_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$TextPaintUnitInterface;"
@@ -121,6 +130,11 @@ val renderNextHookPatch = patch(
                 "patch_draw",
                 it.method
             )
+            it.classDef.addPatchInterface(
+                EXTENSION_PAINT_UNIT_INTERFACE,
+                "patch_getNodeId",
+                PaintUnitGetNodeIdFingerprint.method
+            )
         }
         // 20.26 has no bounds.
         if (!is_20_51_or_greater) {
@@ -161,11 +175,54 @@ val renderNextHookPatch = patch(
             }
         }
 
-        BackgroundPaintUnitDrawFingerprint.classDef.apply {
-            addPatchInterface(
+        BackgroundPaintUnitDrawFingerprint.let {
+            it.classDef.addPatchInterface(
                 EXTENSION_BACKGROUND_PAINT_UNIT_INTERFACE,
                 "patch_getOwner",
-                instanceFields.first { field -> field.type == PAINT_UNIT_OWNER_CLASS }
+                it.classDef.instanceFields.first { field -> field.type == PAINT_UNIT_OWNER_CLASS }
+            )
+
+            // The paint unit draws its color, its border, which draws itself, and its drawable.
+            val setColorIndex = it.instructionMatches.last().index
+            val colorRegister = it.method.getInstruction<FiveRegisterInstruction>(setColorIndex).registerD
+            val colorField = it.method.getInstruction(
+                it.method.indexOfFirstInstructionReversedOrThrow(setColorIndex) {
+                    opcode == Opcode.IGET && (this as TwoRegisterInstruction).registerA == colorRegister
+                }
+            ).getReference<FieldReference>()!!
+            val drawableField = it.classDef.instanceFields.single { field ->
+                field.type == "Landroid/graphics/drawable/Drawable;"
+            }
+            val borderField = it.method.instructions.firstNotNullOf { instruction ->
+                val reference = instruction.getReference<MethodReference>()
+                if (instruction.opcode == Opcode.INVOKE_VIRTUAL && reference?.returnType == "V"
+                    && reference.parameterTypes == listOf("Landroid/graphics/Canvas;")
+                ) {
+                    it.classDef.instanceFields.singleOrNull { field ->
+                        field != drawableField && field.type == reference.definingClass
+                    }
+                } else {
+                    null
+                }
+            }
+            it.classDef.addPatchInterface(
+                EXTENSION_BACKGROUND_PAINT_UNIT_INTERFACE,
+                "patch_drawsNothing",
+                """
+                    iget v0, p0, $colorField
+                    const/high16 v1, -0x1000000
+                    and-int/2addr v0, v1
+                    if-nez v0, :draws
+                    iget-object v0, p0, $borderField
+                    if-nez v0, :draws
+                    iget-object v0, p0, $drawableField
+                    if-nez v0, :draws
+                    const/4 v0, 0x1
+                    return v0
+                    :draws
+                    const/4 v0, 0x0
+                    return v0
+                """
             )
         }
 
@@ -291,11 +348,13 @@ val renderNextHookPatch = patch(
             val getKeyPath = NodeViewGetKeyPathFingerprint.method
             NodeViewOnLayoutFingerprint.matchAll().forEach {
                 // The node view of a leaf node (a View and not a ViewGroup) has no key path:
-                // its implementation only throws.
+                // its implementation only throws, or newer versions don't implement it at all.
                 val keyPathImplementation = it.classDef.methods.firstOrNull { method ->
                     method.name == getKeyPath.name && method.parameters.map { p -> p.type } == getKeyPath.parameters.map { p -> p.type }
                 }?.implementation
-                if (keyPathImplementation?.instructions?.any { instruction -> instruction.opcode == Opcode.THROW } == true) {
+                if (keyPathImplementation == null ||
+                    keyPathImplementation.instructions.any { instruction -> instruction.opcode == Opcode.THROW }
+                ) {
                     return@forEach
                 }
 
@@ -329,6 +388,18 @@ val renderNextHookPatch = patch(
                     0,
                     "invoke-static/range { p0 .. p1 }, " +
                             "$EXTENSION_CLASS->setProcessorElement(Ljava/lang/Object;[B)V"
+                )
+            }
+
+            NodeTreeProcessorRelayoutNodeFingerprint.let {
+                it.classDef.addPatchInterface(
+                    EXTENSION_NODE_TREE_PROCESSOR_INTERFACE,
+                    "patch_relayoutNode",
+                    """
+                        const/4 v0, 0x0
+                        invoke-virtual { p0, p1, v0 }, ${it.method}
+                        return-void
+                    """
                 )
             }
 

@@ -14,12 +14,14 @@ import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
@@ -34,19 +36,17 @@ import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.findInstructionIndicesReversedOrThrow
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.util.logging.Logger
@@ -113,7 +113,7 @@ internal fun installNativeCaptionFormatting() {
     val settingsField = CaptionCueToStringFingerprint.instructionMatches[4].fieldReference
     val cueType = settingsField.definingClass
 
-    val lineBackground = getCaptionAuthoredBackgroundFingerprint(cueType, settingsField.type)
+    val lineBackground = CaptionAuthoredBackgroundFingerprint
     val styleField = lineBackground.instructionMatches[2].fieldReference
     val lineColorField = lineBackground.instructionMatches[3].fieldReference
     val lineOpacityField = lineBackground.instructionMatches[5].fieldReference
@@ -132,33 +132,20 @@ internal fun installNativeCaptionFormatting() {
     val protectedTrackField = publicField(settingsField.type, PROTECTED_TRACK_FIELD, "Z")
 
     mutableClassDefBy(cueType).apply {
-        addPatchInterface(
-            EXTENSION_CUE_INTERFACE,
-            "patch_hasPublisherPlacement",
-            """
+        for ((getter, flag) in listOf(
+            "patch_hasPublisherPlacement" to publisherPlacementField,
+            "patch_hasProtectedPublisherTrack" to protectedTrackField
+        )) {
+            addPatchInterface(EXTENSION_CUE_INTERFACE, getter, """
                 iget-object v0, p0, $settingsField
                 if-eqz v0, :absent
-                iget-boolean v0, v0, $publisherPlacementField
+                iget-boolean v0, v0, $flag
                 return v0
                 :absent
                 const/4 v0, 0x0
                 return v0
-            """
-        )
-
-        addPatchInterface(
-            EXTENSION_CUE_INTERFACE,
-            "patch_hasProtectedPublisherTrack",
-            """
-                iget-object v0, p0, $settingsField
-                if-eqz v0, :absent
-                iget-boolean v0, v0, $protectedTrackField
-                return v0
-                :absent
-                const/4 v0, 0x0
-                return v0
-            """
-        )
+            """)
+        }
 
         addPatchInterface(
             EXTENSION_CUE_INTERFACE,
@@ -176,33 +163,26 @@ internal fun installNativeCaptionFormatting() {
     hookPublisherPen()
 
     // Rows rebind during measurement using the current presentation and native edge type.
-    val edgeRead = CaptionRowEdgeTypeFingerprint.instructionMatches.first()
-    val edgeRegister = edgeRead.getInstruction<TwoRegisterInstruction>().registerA
-    CaptionRowEdgeTypeFingerprint.method.addInstructions(edgeRead.index + 1, """
-        invoke-static { p0, v$edgeRegister }, $EXTENSION_CLASS->resolveNativeRowEdge(Landroid/view/View;I)I
-        move-result v$edgeRegister
-    """)
+    val edgeTypeField = CaptionRowEdgeTypeFingerprint.instructionMatches.first().fieldReference
     CaptionRowSetTextFingerprint.method.addInstructions(
         0,
         """
-            invoke-static { p0, p1 }, $EXTENSION_CLASS->prepareRowText(Landroid/view/View;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+            iget v0, p0, $edgeTypeField
+            invoke-static { p0, p1, v0 }, $EXTENSION_CLASS->prepareRowText(Landroid/view/View;Ljava/lang/CharSequence;I)Ljava/lang/CharSequence;
             move-result-object p1
         """
     )
 
     hookSegmentBackgroundDrawing()
+    hookLineContour()
     // Keep the native row's cap, padding and width rounding. Only its desired
     // advance can be too small for a complete directional Ruby or multi-column plan.
     CaptionRowTextWidthFingerprint.method.apply {
-        val calls = implementation!!.instructions.mapIndexedNotNull { index, instruction ->
-            val call = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-            index.takeIf { call?.definingClass == "Landroid/text/Layout;" && call.name == "getDesiredWidth"
-                    && call.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/CharSequence;", "Landroid/text/TextPaint;") }
-        }
-        check(calls.isNotEmpty())
-        calls.asReversed().forEach { index ->
+        findInstructionIndicesReversedOrThrow(
+            methodCall(smali = "Landroid/text/Layout;->getDesiredWidth(Ljava/lang/CharSequence;Landroid/text/TextPaint;)F")
+        ).forEach { index ->
             val registers = getInstruction(index).registersUsed
-            replaceInstructions(index, "invoke-static { v${registers[0]}, v${registers[1]} }, $EXTENSION_DIRECTION_CLASS->desiredWidth(Ljava/lang/CharSequence;Landroid/text/TextPaint;)F")
+            replaceInstruction(index, "invoke-static { v${registers[0]}, v${registers[1]} }, $EXTENSION_DIRECTION_CLASS->desiredWidth(Ljava/lang/CharSequence;Landroid/text/TextPaint;)F")
         }
     }
     hookWindowRowPlacementComparison(settingsField)
@@ -223,7 +203,7 @@ internal fun installNativeCaptionFormatting() {
     hookWindowDrawing(setter.method, setter.instructionMatches[5], setter.instructionMatches[6])
 
     // Alternate caption window, a subclass that stores its own cue and user background.
-    val alternateSetter = getAlternateCaptionWindowSetterFingerprint(cueType, setter.method.name)
+    val alternateSetter = AlternateCaptionWindowSetterFingerprint
     val alternateType = alternateSetter.classDef.type
     val alternateCueField = alternateSetter.instructionMatches[0].fieldReference
     // In 21.49+ the subclass inherits the final background setter of the regular window, which is already hooked.
@@ -231,7 +211,7 @@ internal fun installNativeCaptionFormatting() {
         alternateSetter.method, alternateSetter.instructionMatches[2], alternateSetter.instructionMatches[3],
         hookBackground = !is_21_49_or_greater
     )
-    hookAlternateAlignment(alternateType, alternateCueField, settingsField)
+    hookAlternateAlignment()
 
     // The subclass overrides these methods.
     mutableClassDefBy(SUBTITLE_WINDOW_VIEW_CLASS).methods.filter {
@@ -242,15 +222,21 @@ internal fun installNativeCaptionFormatting() {
         method.accessFlags = method.accessFlags and AccessFlags.FINAL.value.inv()
     }
 
-    val backgroundUpdater = getAlternateCaptionWindowBackgroundFingerprint(
-        alternateType, CaptionRowLayoutFingerprint.classDef.type
-    )
+    val backgroundUpdater = AlternateCaptionWindowBackgroundFingerprint
     val alternateUserColorField = backgroundUpdater.instructionMatches[0].fieldReference
     val resolveBackground = "$alternateType->patch_resolvedLineBackground()I"
     mutableClassDefBy(alternateType).apply {
+        // This presenter overrides the setter without delegating to SubtitleWindowView.
+        val base = CaptionWindowFontSizeFingerprint.method
+        val alternate = AlternateCaptionWindowFontSizeFingerprint.method
+        if (validate) {
+            check(alternate.findInstructionIndicesReversed(methodCall(reference = base)).isEmpty()) { "Alternate caption font setter delegates to the already scaled base setter" }
+        }
+        alternate.hookWindowFontSize()
+
         addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getStyledCue", alternateCueField)
         addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getUserLineColor", alternateUserColorField)
-        val measureRow = instanceFields.single { it.type == CaptionRowLayoutFingerprint.classDef.type }
+        val measureRow = AlternateCaptionWindowConstructorFingerprint.instructionMatches.first().fieldReference
         addPatchInterface(EXTENSION_ALTERNATE_WINDOW_INTERFACE, "patch_getDirectionalMeasureRow", measureRow)
         addPatchInterface(
             EXTENSION_ALTERNATE_WINDOW_INTERFACE,
@@ -274,7 +260,7 @@ internal fun installNativeCaptionFormatting() {
         """
     )
 
-    getAlternateCaptionWindowMeasureFingerprint(alternateType, alternateUserColorField).let {
+    AlternateCaptionWindowMeasureFingerprint.let {
         val read = it.instructionMatches.first()
         val registers = read.getInstruction<TwoRegisterInstruction>()
 
@@ -306,7 +292,7 @@ internal fun installNativeCaptionFormatting() {
     )
 
     // A window is reused if its cue is equal, but the style or placement can still differ.
-    getCaptionWindowReuseFingerprint(cueType).matchAll().forEach { match ->
+    CaptionWindowReuseFingerprint.matchAll().forEach { match ->
         val result = match.instructionMatches[1].getInstruction<OneRegisterInstruction>().registerA
         val setterCall = match.instructionMatches.last().getInstruction<FiveRegisterInstruction>()
 
@@ -325,71 +311,39 @@ internal fun installNativeCaptionFormatting() {
 }
 
 private const val CAPTION_BASE_STYLE_CLASS = "Lapp/morphe/extension/youtube/patches/captions/CaptionBaseStyle;"
-private const val PLATFORM_CAPTION_STYLE = "Landroid/view/accessibility/CaptioningManager\$CaptionStyle;"
 
 /**
- * Replaces every read of the Android caption preferences with fixed app defaults, so the Morphe
- * appearance settings are the only user styling. Covers the initial style and style-change callbacks.
+ * Keep Android appearance out of the caption style adapter, its scale source and its listener.
+ * Leave independent users of CaptioningManager (including system CC enablement) alone.
  */
 private fun hookIndependentCaptionDefaults() {
     val styleFields = setOf("foregroundColor", "backgroundColor", "windowColor", "edgeType", "edgeColor")
-    val adapters = Fingerprint(
-        name = "<init>",
-        filters = listOf(fieldAccess(smali = "$PLATFORM_CAPTION_STYLE->foregroundColor:I")),
-    ).matchAll().filter { match ->
-        match.method.parameterTypes.any { it.toString() == PLATFORM_CAPTION_STYLE }
-    }
-    check(adapters.isNotEmpty()) { "Native caption style adapter not found" }
-
-    adapters.forEach { match ->
-        match.method.apply {
-            styleFields.forEach { field ->
-                findInstructionIndicesReversedOrThrow(
-                    fieldAccess(definingClass = PLATFORM_CAPTION_STYLE, name = field, opcode = Opcode.IGET)
-                ).forEach { index ->
-                    val register = getInstruction<TwoRegisterInstruction>(index).registerA
-                    replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->$field()I")
-                    addInstruction(index + 1, "move-result v$register")
-                }
+    CaptionStyleAdapterFingerprint.method.apply {
+        styleFields.forEach { field ->
+            findInstructionIndicesReversedOrThrow(
+                fieldAccess(definingClass = PLATFORM_CAPTION_STYLE, name = field, opcode = Opcode.IGET)
+            ).forEach { index ->
+                val register = getInstruction<TwoRegisterInstruction>(index).registerA
+                replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->$field()I")
+                addInstruction(index + 1, "move-result v$register")
             }
-            replaceCalls(
-                "$PLATFORM_CAPTION_STYLE->hasBackgroundColor()Z",
-                "hasBackgroundColor()Z",
-            )
         }
-    }
-
-    replaceNativeCaptionCalls(
-        "$PLATFORM_CAPTION_STYLE->getTypeface()Landroid/graphics/Typeface;",
-        "typeface()Landroid/graphics/Typeface;",
-    )
-    replaceNativeCaptionCalls(
-        "Landroid/view/accessibility/CaptioningManager;->getFontScale()F",
-        "fontScale()F",
-    )
-
-    // A system font-scale change must not bring back the Android scale.
-    Fingerprint(
-        name = "onFontScaleChanged",
-        parameters = listOf("F"),
-        superclass = "Landroid/view/accessibility/CaptioningManager\$CaptioningChangeListener;",
-    ).matchAll().forEach { match ->
-        match.method.addInstructions(
-            0,
-            """
-                invoke-static {}, $CAPTION_BASE_STYLE_CLASS->fontScale()F
-                move-result p1
-            """
+        replaceCalls(
+            "$PLATFORM_CAPTION_STYLE->hasBackgroundColor()Z",
+            "hasBackgroundColor()Z",
         )
     }
-}
+    CaptionTypefaceResolverFingerprint.method.replaceCalls(
+        PLATFORM_CAPTION_TYPEFACE_METHOD,
+        "typeface()Landroid/graphics/Typeface;"
+    )
 
-/** Replaces every call to [platformCall] in app code with the [CAPTION_BASE_STYLE_CLASS] default. */
-private fun replaceNativeCaptionCalls(platformCall: String, baseMethod: String) {
-    val callers = Fingerprint(filters = listOf(methodCall(smali = platformCall))).matchAll()
-        .filterNot { it.classDef.type.startsWith("Lapp/morphe/") }
-    check(callers.isNotEmpty()) { "No native caller of $platformCall" }
-    callers.forEach { it.method.replaceCalls(platformCall, baseMethod) }
+    CaptionFontScaleFingerprint.method.replaceCalls(PLATFORM_CAPTION_FONT_SCALE_METHOD, "fontScale()F")
+
+    CaptionFontScaleChangedFingerprint.method.addInstructions(0, """
+        invoke-static {}, $CAPTION_BASE_STYLE_CLASS->fontScale()F
+        move-result p1
+    """)
 }
 
 /**
@@ -637,7 +591,7 @@ private fun hookOutlineSpan() {
 
         // Stub that creates the native outline span.
         val extension = mutableClassDefBy(EXTENSION_CLASS)
-        val stub = extension.methods.single { method -> method.name == "newNativeOutline" }
+        val stub = Fingerprint(definingClass = EXTENSION_CLASS, name = "newNativeOutline").method
         val factory = ImmutableMethod(
             stub.definingClass,
             stub.name,
@@ -675,19 +629,46 @@ private fun useLazyCaptionText() {
         else -> return
     }
 
+    if (is_21_46_or_greater) shareStyledCaptionPrefixes()
     fingerprint.let {
         // Overrides every read of the flag. 21.49 reads the lazy text flag twice.
         it.method.insertLiteralOverride(it.instructionMatches.first().index, true)
     }
 }
 
-private fun hookLegacyHtmlDecoders() {
-    LegacyCaptionHtmlNormalizerFingerprint.method.apply {
-        val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
-        val register = getInstruction<OneRegisterInstruction>(returnIndex).registerA
+/**
+ * Only the lazy history accepts an arbitrary Spanned without passing it through HTML.
+ * Replace the two copy-and-append expressions, leaving both native timestamp paths intact.
+ */
+private fun shareStyledCaptionPrefixes() {
+    val append = StyledCaptionAppendFingerprint
+    // Both timestamp paths have the same instructions.
+    val sites = append.instructionMatches.chunked(append.instructionMatches.size / 2)
+    if (validate) {
+        val writes = append.method.findInstructionIndicesReversedOrThrow(methodCall(SPANNABLE_BUILDER_APPEND_METHOD))
+        check(writes.size == sites.size) { "Unexpected styled caption append path" }
+    }
+    for ((create, copy, add) in sites.asReversed()) {
+        val constructor = copy.instruction.registersUsed
+        val call = add.instruction.registersUsed
+        if (validate) {
+            check(create.getInstruction<OneRegisterInstruction>().registerA == constructor[0] &&
+                    constructor[0] == call[0]) { "Styled caption append must copy the previous prefix" }
+        }
+        append.method.replaceInstruction(create.index, "invoke-static { v${constructor[1]}, v${call[1]} }, " +
+                "$EXTENSION_CLASS->appendStyledCaption(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;")
+        append.method.removeInstruction(copy.index)
+        append.method.removeInstruction(copy.index)
+    }
+}
 
-        addInstructionsAtControlFlowLabel(
-            returnIndex,
+private fun hookLegacyHtmlDecoders() {
+    LegacyCaptionHtmlNormalizerFingerprint.let {
+        val returnMatch = it.instructionMatches.last()
+        val register = returnMatch.getInstruction<OneRegisterInstruction>().registerA
+
+        it.method.addInstructionsAtControlFlowLabel(
+            returnMatch.index,
             """
                 invoke-static { v$register }, $EXTENSION_LEGACY_PEN_CLASS->restore(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
                 move-result-object v$register
@@ -696,17 +677,33 @@ private fun hookLegacyHtmlDecoders() {
     }
 
     if (!is_21_46_or_greater) {
-        getLegacyCaptionHtmlDecoderFingerprint(LegacyCaptionHtmlNormalizerFingerprint.originalMethod)
-            .matchAll().forEach { match ->
-                val call = match.instructionMatches.last()
-                val input = call.getInstruction<FiveRegisterInstruction>().registerC
+        LegacyCaptionHtmlDecoderFingerprint.matchAll().forEach { match ->
+            val call = match.instructionMatches.last()
+            val input = call.getInstruction<FiveRegisterInstruction>().registerC
 
-                match.method.replaceInstruction(
-                    call.index,
-                    "invoke-static { v$input }, $EXTENSION_LEGACY_PEN_CLASS->fromHtml(Ljava/lang/String;)Landroid/text/Spanned;"
-                )
-            }
+            match.method.replaceInstruction(
+                call.index,
+                "invoke-static { v$input }, $EXTENSION_LEGACY_PEN_CLASS->fromHtml(Ljava/lang/String;)Landroid/text/Spanned;"
+            )
+        }
     }
+}
+
+/** Qualify the branch between the row's existing paths. Never change the presenter's inset flags. */
+private fun hookLineContour() {
+    val (_, flag, jump, round, rect) = CaptionRowContourFingerprint.instructionMatches
+    val read = flag.getInstruction<TwoRegisterInstruction>()
+    if (validate) {
+        val branch = CaptionRowContourFingerprint.method.getInstruction<BuilderInstruction21t>(jump.index)
+        check(read.registerA != read.registerB && branch.registerA == read.registerA &&
+                branch.target.location.index in (round.index + 1)..rect.index) {
+            "Caption contour flag must select the rectangular path"
+        }
+    }
+    CaptionRowContourFingerprint.method.addInstructions(jump.index, """
+        invoke-static { v${read.registerB}, v${read.registerA} }, $EXTENSION_CLASS->roundedLine(Landroid/view/View;Z)Z
+        move-result v${read.registerA}
+    """)
 }
 
 private fun hookSegmentBackgroundDrawing() {
@@ -841,7 +838,9 @@ private fun hookPublisherWindowStyle(cueWindowStyleField: FieldReference): Field
 
         // The native window style uses the row alignment of the publisher window style, and keeps that style.
         val style = styleConstructor.getInstruction<FiveRegisterInstruction>()
-        check(style.registerCount == 4) { "Unexpected caption window style constructor arguments" }
+        if (validate) {
+            check(style.registerCount == 4) { "Unexpected caption window style constructor arguments" }
+        }
         replaceInstructionsAtControlFlowLabel(
             styleConstructor.index,
             1,
@@ -956,7 +955,7 @@ private fun hookAlternatePublisherPlacement(cueType: String, settingsField: Fiel
     val cuesField = layout.instructionMatches[0].fieldReference
     val windowsField = layout.instructionMatches[2].fieldReference
 
-    listOf(getAlternateCaptionPresenterFingerprint(cueType).method, layout.method).forEach { method ->
+    listOf(AlternateCaptionPresenterFingerprint.method, layout.method).forEach { method ->
         method.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             method.addInstructionsAtControlFlowLabel(
                 index,
@@ -971,10 +970,8 @@ private fun hookAlternatePublisherPlacement(cueType: String, settingsField: Fiel
     }
 }
 
-private fun hookAlternateAlignment(windowType: String, cueField: FieldReference, settingsField: FieldReference) {
-    val anchorField = CaptionSettingsPlacementFingerprint.instructionMatches[0].fieldReference
-
-    getAlternateCaptionWindowLayoutFingerprint(windowType, cueField, settingsField, anchorField).let {
+private fun hookAlternateAlignment() {
+    AlternateCaptionWindowLayoutFingerprint.let {
         val cue = it.instructionMatches[0].getInstruction<TwoRegisterInstruction>().registerA
         val defaultAnchor = it.instructionMatches[3]
         val anchor = defaultAnchor.getInstruction<OneRegisterInstruction>().registerA

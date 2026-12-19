@@ -13,6 +13,7 @@ import java.util.EnumSet;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.ActivityName;
+import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.CustomActivityNameAvailability;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.AppRefreshType;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.RefreshRateType;
 import app.morphe.extension.shared.patches.CustomBrandingPatch;
@@ -193,6 +194,8 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final BooleanSetting DISCORD_RPC_ENABLED = new BooleanSetting("morphe_discord_rpc_enabled", FALSE, true);
     public static final EnumSetting<ActivityName> DISCORD_RPC_ACTIVITY_NAME = new EnumSetting<>("morphe_discord_rpc_activity_name",
             IS_YOUTUBE_MUSIC ? ActivityName.YT_MUSIC_MORPHE : ActivityName.YOUTUBE_MORPHE, false, parent(DISCORD_RPC_ENABLED));
+    public static final StringSetting DISCORD_RPC_CUSTOM_ACTIVITY_NAME = new StringSetting("morphe_discord_rpc_custom_activity_name",
+            IS_YOUTUBE_MUSIC ? "YouTube Music" : "YouTube", false, new CustomActivityNameAvailability());
     public static final StringSetting DISCORD_RPC_DETAILS_TEMPLATE = new StringSetting("morphe_discord_rpc_details_template",
             IS_YOUTUBE_MUSIC ? "{song.name}" : "{video.name}", false, parent(DISCORD_RPC_ENABLED));
     public static final StringSetting DISCORD_RPC_STATE_TEMPLATE = new StringSetting("morphe_discord_rpc_state_template",
@@ -212,7 +215,6 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final StringSetting DISCORD_RPC_LOGIN_VERIFIER = new StringSetting("morphe_discord_rpc_login_verifier", "", false, ImportExport.EXCLUDE);
 
     // Migration
-    private static final BooleanSetting DEPRECATED_SANITIZE_URL_QUERY = new BooleanSetting("morphe_sanitize_url_query", TRUE);
     private static final BooleanSetting DEPRECATED_VIDEO_QUALITY_PRIORITIZE = new BooleanSetting("morphe_video_quality_prioritize", TRUE);
     private static final BooleanSetting DEPRECATED_DISABLE_DRC_AUDIO = new BooleanSetting("morphe_disable_drc_audio", FALSE);
     private static final BooleanSetting DEPRECATED_DEBUG_PROTOBUFFER = new BooleanSetting("morphe_debug_protobuffer", FALSE, false, ImportExport.EXCLUDE);
@@ -241,7 +243,6 @@ public class SharedYouTubeSettings extends BaseSettings {
                 0, 80, 5, "%"));
 
         // TODO: Eventually remove these migrations
-        migrateOldSettingToNew(DEPRECATED_SANITIZE_URL_QUERY, SANITIZE_SHARING_LINKS);
         migrateOldSettingToNew(DEPRECATED_VIDEO_QUALITY_PRIORITIZE, PRIORITIZE_VIDEO_QUALITY);
         if (DEPRECATED_DISABLE_DRC_AUDIO.get()) {
             DISABLE_DRC_AUDIO.save(true);

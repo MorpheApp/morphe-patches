@@ -13,9 +13,9 @@ package app.morphe.extension.youtube.patches.spans;
 import android.text.SpannableString;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.patches.spans.SpanFilter;
 import app.morphe.extension.shared.patches.spans.SpanType;
-import app.morphe.extension.shared.patches.spans.StringSpanFilterGroup;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -28,7 +28,7 @@ public final class SearchLinksFilter extends SpanFilter {
 
     public SearchLinksFilter() {
         addCallbacks(
-                new StringSpanFilterGroup(
+                new StringFilterGroup(
                         Settings.SANITIZE_COMMENTS_HIGHLIGHTED_SEARCH_LINKS,
                         "|comment."
                 )
@@ -51,7 +51,7 @@ public final class SearchLinksFilter extends SpanFilter {
 
     @Override
     public boolean skip(String identifier, CharSequence path, SpannableString spannableString, Object span,
-                        int start, int end, int flags, boolean isWord, SpanType spanType, StringSpanFilterGroup matchedGroup) {
+                        int start, int end, int flags, boolean isWord, SpanType spanType, StringFilterGroup matchedGroup) {
         if (isWord && isSearchLinks(spannableString, end)) {
 
             if (spanType == SpanType.IMAGE) {

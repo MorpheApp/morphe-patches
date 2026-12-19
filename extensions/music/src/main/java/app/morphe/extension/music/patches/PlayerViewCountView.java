@@ -9,14 +9,11 @@ package app.morphe.extension.music.patches;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.support.v7.widget.RecyclerView;
 import android.util.AttributeSet;
 import android.util.TypedValue;
@@ -27,13 +24,17 @@ import android.view.ViewTreeObserver;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.animatedartwork.GlassActionButtons;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.PlayerActionBar;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewDirection;
+import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 
 /**
  * Added to the player layout beside the action bar ({@code @id/video_action_bar}), and never shown itself.
@@ -154,7 +155,7 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
         }
     }
 
-    private static final class CountDrawable extends Drawable {
+    private static final class CountDrawable extends TranslucentDrawable {
 
         private static final float TEXT_SIZE_SP = 14;
         private static final Typeface TYPEFACE = Typeface.create("sans-serif-medium", Typeface.NORMAL);
@@ -172,6 +173,7 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
          */
         private static final int BUTTON_GAP = Dim.dp8;
         private static final int BACKGROUND_ALPHA = 0x1A;
+        private static final boolean GLASS = Settings.GLASS_ACTION_BUTTONS.get();
 
         final RecyclerView list;
         private final Paint backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -182,6 +184,12 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
         private final RectF capsule = new RectF();
         private final Rect buttonBounds = new Rect();
         private final Rect clickableBounds = new Rect();
+
+        /**
+         * Background of the capsule if the action buttons are glass, so the count looks like them.
+         */
+        @Nullable
+        private final GlassCapsuleDrawable glass;
 
         @Nullable
         private String text;
@@ -218,6 +226,7 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
             iconPaint.setStrokeCap(Paint.Cap.ROUND);
             iconPaint.setStrokeWidth(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
                     ICON_STROKE_DP, list.getResources().getDisplayMetrics()));
+            glass = GLASS ? GlassActionButtons.createGlass(list) : null;
         }
 
         /**
@@ -348,10 +357,15 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
             capsule.set(left, buttonTop, left + width, buttonBottom);
 
             final int foreground = ThemeUtils.getAppForegroundColor();
-            backgroundPaint.setColor(foreground);
-            backgroundPaint.setAlpha(BACKGROUND_ALPHA);
-            final float radius = capsule.height() / 2;
-            canvas.drawRoundRect(capsule, radius, radius, backgroundPaint);
+            if (glass != null) {
+                glass.setBounds(left, buttonTop, left + width, buttonBottom);
+                glass.draw(canvas);
+            } else {
+                backgroundPaint.setColor(foreground);
+                backgroundPaint.setAlpha(BACKGROUND_ALPHA);
+                final float radius = capsule.height() / 2;
+                canvas.drawRoundRect(capsule, radius, radius, backgroundPaint);
+            }
 
             // The play icon is not mirrored, as in the playback controls.
             final float centerY = capsule.centerY();
@@ -379,19 +393,6 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
             textPaint.setColor(foreground);
             Paint.FontMetrics metrics = textPaint.getFontMetrics();
             canvas.drawText(drawnText, textLeft, centerY - (metrics.ascent + metrics.descent) / 2, textPaint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

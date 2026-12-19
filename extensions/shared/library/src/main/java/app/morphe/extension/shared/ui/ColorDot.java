@@ -23,6 +23,7 @@ import static app.morphe.extension.shared.settings.preference.ColorPickerPrefere
 import static app.morphe.extension.shared.theme.ThemeUtils.getAppBackgroundColor;
 
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 
@@ -66,8 +67,15 @@ public class ColorDot {
      * Applies the color dot drawable to the target view.
      */
     public static void applyColorDot(View targetView, @ColorInt int color, boolean enabled) {
+        applyDot(targetView, createColorDotDrawable(color), enabled);
+    }
+
+    /**
+     * Applies a dot, such as a color dot, to the target view.
+     */
+    public static void applyDot(View targetView, Drawable dot, boolean enabled) {
         if (targetView == null) return;
-        targetView.setBackground(createColorDotDrawable(color));
+        targetView.setBackground(dot);
         targetView.setAlpha(enabled ? 1.0f : DISABLED_ALPHA);
         if (!isDarkModeEnabled()) {
             targetView.setClipToOutline(true);

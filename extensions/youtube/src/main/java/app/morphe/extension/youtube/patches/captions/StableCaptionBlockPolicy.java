@@ -21,11 +21,8 @@ import org.w3c.dom.NodeList;
 import java.text.BreakIterator;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
-import java.util.function.BooleanSupplier;
 import java.util.function.IntFunction;
 import java.util.regex.Pattern;
 
@@ -34,8 +31,9 @@ import app.morphe.extension.shared.Logger;
 /** Source-timed complete blocks; the renderer supplies the actual two-line capacity. */
 final class StableCaptionBlockPolicy {
     static final int MAX_ATOMS = 20000, MAX_BLOCK_CHARS = 512;
-    private static final int MAX_NATIVE_EVENTS = 80000;
-    private static final long MAX_NATIVE_CUE_SAMPLES = 1000000;
+    // A standalone source segment is already limited to this many UTF-16 units. Apply the same
+    // allocation limit to an indivisible source segment.
+    private static final int MAX_TEXT_UNITS = 4096;
     static final long MAX_PREVIEW_MS = 8000, MIN_DURATION_MS = 1500, MAX_GAP_MS = 2000;
 
     /**
@@ -46,6 +44,7 @@ final class StableCaptionBlockPolicy {
     private static final int MAX_SOURCE_WORDS = 15;
     private static final int MAX_MULTI_ATOM_SOURCE_CHARS = 80;
     private static final Pattern HORIZONTAL_SPACES = Pattern.compile("[ \\t]+");
+    private static final Pattern LINE_BREAKS = Pattern.compile("[\\r\\n]+");
     private static final Pattern WORD_SEPARATORS = Pattern.compile("\\s+");
 
     interface Fit {
@@ -53,7 +52,7 @@ final class StableCaptionBlockPolicy {
     }
 
     interface Measure {
-        Lines measure(String text, int width, boolean source);
+        Lines measure(String text, int width);
     }
 
     record Lines(int count, int widest) {
@@ -62,35 +61,27 @@ final class StableCaptionBlockPolicy {
         }
     }
 
-    private record SourceRow(long firstAtomTime, long lastAtomTime, String text) {}
-
-    private record ParagraphTiming(long start, long duration, int segments, int timedSegments,
-                                   int distinctStarts, int firstAtom, int lastAtom, int newAtoms) {}
-
-    record FitRejection(int from, int to, int limit, int measuredPrefixEnd, String reason) {}
-
     @SuppressWarnings("ClassCanBeRecord")
-    static final class Block {
+    static final class Block implements CaptionInterval {
         final long start, end;
         final String text;
         final boolean fits;
         final int layoutWidth;
-        final int sourceTarget;
-        @Nullable final FitRejection rejection;
+
+        public long start() { return start; }
+        public long end() { return end; }
+        public String text() { return text; }
 
         Block(long start, long end, String text, boolean fits) {
-            this(start, end, text, fits, 0, 0, null);
+            this(start, end, text, fits, 0);
         }
 
-        private Block(long start, long end, String text, boolean fits, int layoutWidth, int sourceTarget,
-                      @Nullable FitRejection rejection) {
+        private Block(long start, long end, String text, boolean fits, int layoutWidth) {
             this.start = start;
             this.end = end;
             this.text = text;
             this.fits = fits;
             this.layoutWidth = layoutWidth;
-            this.sourceTarget = sourceTarget;
-            this.rejection = rejection;
         }
     }
 
@@ -109,27 +100,26 @@ final class StableCaptionBlockPolicy {
     }
 
     private final List<Atom> atoms;
-    private final List<SourceRow> sourceRows;
-    private final List<ParagraphTiming> paragraphTimings;
-    final boolean preserveNativeWindow;
+    // Original source row starts. A linked run is indivisible for native fallback.
+    private final int[] rows;
     private final int[] characters;
-    private final boolean[] boundaries;
-    @Nullable
-    private List<Block> sourcePlan;
-    private boolean sourcePlanCompact;
+    private final byte[] cuts;
+    private static final byte CLOSING = -2, AFTER_SPEAKER = -1, WORD = 1, SENTENCE = 2, SPEAKER = 3;
+    final CaptionPhrasing phrasing;
+    /** Whole-document evidence. Provider requests still use the original source rows. */
+    final boolean nativeTiming;
+    @Nullable private List<Block> sourcePlan;
+    private boolean sourcePlanCompact, sourcePlanPaired;
 
-    private StableCaptionBlockPolicy(List<Atom> atoms, List<SourceRow> sourceRows, boolean preserveNativeWindow) {
-        this(atoms, sourceRows, preserveNativeWindow, List.of());
-    }
-
-    private StableCaptionBlockPolicy(List<Atom> atoms, List<SourceRow> sourceRows,
-                                     boolean preserveNativeWindow, List<ParagraphTiming> paragraphTimings) {
-        this.paragraphTimings = paragraphTimings;
+    private StableCaptionBlockPolicy(List<Atom> atoms, List<Integer> rowStarts,
+                                     CaptionPhrasing phrasing, boolean complete) {
+        this.phrasing = phrasing;
         this.atoms = List.copyOf(atoms);
-        this.sourceRows = List.copyOf(sourceRows);
-        this.preserveNativeWindow = preserveNativeWindow;
+        rows = new int[rowStarts.size() + 1];
+        for (int i = 0; i < rowStarts.size(); i++) rows[i] = rowStarts.get(i);
+        rows[rows.length - 1] = atoms.size();
         characters = new int[atoms.size() + 1];
-        boundaries = new boolean[atoms.size() + 1];
+        cuts = new byte[atoms.size() + 1];
         int[] offsets = new int[atoms.size()];
         StringBuilder text = new StringBuilder();
         for (int i = 0; i < atoms.size(); i++) {
@@ -141,12 +131,57 @@ final class StableCaptionBlockPolicy {
         }
         BreakIterator lines = BreakIterator.getLineInstance(Locale.ROOT);
         lines.setText(text.toString());
-        for (int i = 1; i < atoms.size(); i++) boundaries[i] = lines.isBoundary(offsets[i]);
+        cuts[0] = cuts[atoms.size()] = WORD;
+        for (int i = 1; i < atoms.size(); i++) {
+            Atom atom = atoms.get(i);
+            final int at = offsets[i];
+            if (!atom.barrierBefore && !(lines.isBoundary(at) && canStartBlock(atom.text))) continue;
+            if (at + 2 <= text.length() && text.charAt(at) == '>' && text.charAt(at + 1) == '>'
+                    && (at + 2 == text.length() || Character.isWhitespace(text.charAt(at + 2)))) cuts[i] = SPEAKER;
+            else if (afterSpeakerMarker(text, at)) cuts[i] = AFTER_SPEAKER;
+            else if (endsSentence(atoms.get(i - 1).text)) cuts[i] = SENTENCE;
+            else cuts[i] = WORD;
+        }
+        // Some translated rows begin with a separately timed closing mark. Its onset
+        // is not a legal cut. Keep it with the preceding row for display ownership.
+        for (int row = 1; row < rows.length - 1; row++) {
+            final int i = rows[row];
+            Atom a = atoms.get(i);
+            if (cuts[i] != 0 || a.barrierBefore || atoms.get(i - 1).end < a.start) continue;
+            String mark = a.text.strip();
+            if (mark.codePointCount(0, mark.length()) == 1 && (!canStartBlock(mark)
+                    || "。，、！？…؛،؟".indexOf(mark.codePointAt(0)) >= 0)) {
+                cuts[i] = CLOSING;
+                complete = false;
+            }
+        }
+        nativeTiming = complete;
+    }
+
+    private static boolean afterSpeakerMarker(CharSequence text, int at) {
+        while (at > 0 && Character.isWhitespace(text.charAt(at - 1))) at--;
+        return at >= 2 && text.charAt(at - 1) == '>' && text.charAt(at - 2) == '>'
+                && (at == 2 || Character.isWhitespace(text.charAt(at - 3)));
+    }
+
+    private static boolean endsSentence(String text) {
+        for (int i = text.length(); i > 0;) {
+            final int c = text.codePointBefore(i);
+            i -= Character.charCount(c);
+            if (Character.isWhitespace(c) || Character.getType(c) == Character.END_PUNCTUATION
+                    || Character.getType(c) == Character.FINAL_QUOTE_PUNCTUATION || c == '"') continue;
+            return ".!?…。！？؟".indexOf(c) >= 0;
+        }
+        return false;
     }
 
     /** Accept ordinary bottom-center authored captions, leaving special layouts native. */
-    static StableCaptionBlockPolicy parseManual(Document document) {
+    @Nullable
+    static StableCaptionBlockPolicy parseManual(@Nullable Document document) {
         if (document == null) return null;
+        // The manual reader accepts at most one window. Reject before resolving its definitions.
+        NodeList windows = document.getElementsByTagName("w");
+        if (windows.getLength() > 1) return null;
         for (String tag : List.of("wp", "ws")) {
             NodeList definitions = document.getElementsByTagName(tag);
             for (int i = 0; i < definitions.getLength(); i++) {
@@ -160,9 +195,8 @@ final class StableCaptionBlockPolicy {
                 } else if (!attributes(e, "id", "ju") || !defaultValue(e, "ju", "2")) return null;
             }
         }
-        NodeList windows = document.getElementsByTagName("w");
-        for (int i = 0; i < windows.getLength(); i++) {
-            Element window = (Element) windows.item(i);
+        if (windows.getLength() == 1) {
+            Element window = (Element) windows.item(0);
             if (!attributes(window, "t", "id", "wp", "ws")) return null;
             for (String tag : List.of("wp", "ws")) {
                 if (!window.hasAttribute(tag)) continue;
@@ -173,62 +207,7 @@ final class StableCaptionBlockPolicy {
                 if (matches != 1) return null;
             }
         }
-        return parse(document, false, true, false);
-    }
-
-    /** Uses native complete cue text for translation; word-reveal events do not become fragments. */
-    @Nullable
-    static StableCaptionBlockPolicy fromNative(StableCaptionBlocks.Timeline timeline,
-                                               BooleanSupplier current) {
-        List<Long> times = timeline.patch_getCaptionEventTimes();
-        if (times.size() < 2 || times.size() > MAX_NATIVE_EVENTS) return null;
-        List<Atom> atoms = new ArrayList<>();
-        long cueSamples = 0;
-        for (int i = 0; i < times.size() - 1; i++) {
-            if ((i & 63) == 0 && !current.getAsBoolean()) return null;
-            long start = times.get(i), end = times.get(i + 1);
-            if (start < 0 || end <= start) return null;
-            List<?> cues = timeline.patch_getOriginalCaptions(start);
-            if (cues == null) return null;
-            // Bound the actual visits. A single busy event does not imply
-            // that every other event has the same number of windows.
-            cueSamples += cues.size();
-            if (cueSamples > MAX_NATIVE_CUE_SAMPLES) return null;
-            Set<String> texts = new LinkedHashSet<>();
-            int characters = 0;
-            for (Object item : cues) {
-                if (!(item instanceof StableCaptionBlocks.Cue cue) || !cue.patch_isCaptionVisible()) continue;
-                CharSequence full = cue.patch_getOriginalCaptionFull();
-                if (full == null) continue;
-                if (full.length() > 4096) return null;
-                String text = full.toString().replace("\ufeff", "").replaceAll("\\s+", " ");
-                // Publisher padding can surround a cue. Inside the cue, U+200B can mark a word boundary.
-                int left = 0, right = text.length();
-                while (left < right && (text.charAt(left) == '\u200b' || Character.isWhitespace(text.charAt(left)))) {
-                    left++;
-                }
-                while (right > left && (text.charAt(right - 1) == '\u200b' || Character.isWhitespace(text.charAt(right - 1)))) {
-                    right--;
-                }
-                text = text.substring(left, right);
-                if (!text.isEmpty() && texts.add(text)) {
-                    characters += text.length() + (texts.size() == 1 ? 0 : 1);
-                    if (characters > 4096) return null;
-                }
-            }
-            String text = String.join(" ", texts);
-            if (text.isEmpty()) continue;
-            if (!atoms.isEmpty()) {
-                Atom last = atoms.get(atoms.size() - 1);
-                if (last.end == start && last.text.equals(text)) {
-                    atoms.set(atoms.size() - 1, new Atom(last.start, end, text, true));
-                    continue;
-                }
-            }
-            if (atoms.size() >= MAX_ATOMS) return null;
-            atoms.add(new Atom(start, end, text, true));
-        }
-        return atoms.isEmpty() ? null : new StableCaptionBlockPolicy(atoms, List.of(), false);
+        return parse(document, true, CaptionPhrasing.UNKNOWN, false);
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
@@ -236,24 +215,14 @@ final class StableCaptionBlockPolicy {
         return !element.hasAttribute(name) || element.getAttribute(name).equals(value);
     }
 
-    static StableCaptionBlockPolicy parse(Document d) {
-        return parse(d, false, false, true);
+    @Nullable
+    static StableCaptionBlockPolicy parseForStableBlocks(@Nullable Document d) {
+        return parseForStableBlocks(d, CaptionPhrasing.UNKNOWN);
     }
 
-    static StableCaptionBlockPolicy parseForStableBlocks(Document d) {
-        return parseForStableBlocks(d, false);
-    }
-
-    static StableCaptionBlockPolicy parseForStableBlocks(Document d, boolean traceFit) {
-        StableCaptionBlockPolicy strict = parse(d, false, false, true, traceFit);
-        if (strict != null || d == null) return strict;
-        NodeList windows = d.getElementsByTagName("w");
-        if (windows.getLength() != 1) return null;
-        Element window = (Element) windows.item(0);
-        if (!attributes(window, "id", "t", "wp", "ws") || !children(window).isEmpty()) return null;
-        if ((window.hasAttribute("wp") || window.hasAttribute("ws"))
-                && !compatibleWrapWindow(d, window)) return null;
-        return parse(d, true, false, true, traceFit);
+    @Nullable
+    static StableCaptionBlockPolicy parseForStableBlocks(@Nullable Document d, CaptionPhrasing phrasing) {
+        return parse(d, false, phrasing, true);
     }
 
     /** Only the ordinary native two-row/40-column defaults are compatible with reflow. */
@@ -263,21 +232,31 @@ final class StableCaptionBlockPolicy {
     }
 
     private static boolean compatibleWrapWindow(Document document, Element window) {
+        boolean asrGrid = false;
         if (window.hasAttribute("wp")) {
             Element position = windowDefinition(document, window, "wp");
             if (position == null || !attributes(position, "id", "ap", "ah", "av", "rc", "cc")
                     || !defaultValue(position, "av", "100")
                     || !compatibleGrid(position)) return false;
-            // Native bottom-center and the bottom-left two-row ASR window.
-            if (!(defaultValue(position, "ap", "7") && defaultValue(position, "ah", "50"))
-                    && !(position.getAttribute("ap").equals("6") && position.getAttribute("ah").equals("20")))
+            if (position.getAttribute("ap").equals("6") && position.getAttribute("ah").equals("20")) {
+                asrGrid = position.hasAttribute("av") && position.getAttribute("rc").equals("2")
+                        && position.getAttribute("cc").equals("40");
+            } else if (!defaultValue(position, "ap", "7") || !defaultValue(position, "ah", "50")) {
                 return false;
+            }
         }
         if (!window.hasAttribute("ws")) return true;
         Element style = windowDefinition(document, window, "ws");
+        if (style == null) return false;
+        // Automatic Arabic, including native translation, uses the same ASR grid but
+        // right justification. A right-aligned window alone isn't evidence of that convention.
+        if (style.getAttribute("ju").equals("1")) {
+            return asrGrid && style.getAttribute("mh").equals("2") && style.getAttribute("sd").equals("3")
+                    && attributes(style, "id", "mh", "ju", "sd");
+        }
         // The verified native WS parser only consumes the fields below plus id. Other
         // attributes are ignored by that parser, so they cannot change the native cue.
-        return style != null && !style.hasAttribute("ws")
+        return !style.hasAttribute("ws")
                 && (defaultValue(style, "mh", "0") || defaultValue(style, "mh", "2"))
                 && (defaultValue(style, "ju", "2") || defaultValue(style, "ju", "0"))
                 && defaultValue(style, "pd", "0") && defaultValue(style, "sd", "3")
@@ -285,6 +264,7 @@ final class StableCaptionBlockPolicy {
                 && !style.hasAttribute("wbt") && !style.hasAttribute("wbc");
     }
 
+    @Nullable
     private static Element windowDefinition(Document document, Element window, String tag) {
         long id = number(window, tag);
         if (id <= 0 || id > Integer.MAX_VALUE || !window.getAttribute(tag).equals(Long.toString(id)))
@@ -307,17 +287,14 @@ final class StableCaptionBlockPolicy {
     }
 
     /** Native ASR may contain untimed line wraps; retain its paragraph clock. */
-    static StableCaptionBlockPolicy parseSource(Document d) {
-        return parse(d, true, false, false);
+    @Nullable
+    static StableCaptionBlockPolicy parseSource(@Nullable Document d) {
+        return parse(d, false, CaptionPhrasing.UNKNOWN, false);
     }
 
-    private static StableCaptionBlockPolicy parse(Document d, boolean source, boolean manual,
-                                                  boolean measureSource) {
-        return parse(d, source, manual, measureSource, false);
-    }
-
-    private static StableCaptionBlockPolicy parse(Document d, boolean source, boolean manual,
-                                                  boolean measureSource, boolean traceFit) {
+    @Nullable
+    private static StableCaptionBlockPolicy parse(@Nullable Document d, boolean manual,
+                                                  CaptionPhrasing phrasing, boolean requireOrdinaryWindow) {
         try {
             if (d == null || d.getElementsByTagName("pen").getLength() != 0) return null;
             Element root = d.getDocumentElement(), body = null;
@@ -327,20 +304,26 @@ final class StableCaptionBlockPolicy {
                     body = e;
                 }
             if (body == null) return null;
+            boolean complete = false;
             String window = manual ? "" : null;
             List<Atom> atoms = new ArrayList<>();
-            List<SourceRow> sourceRows = new ArrayList<>();
-            List<ParagraphTiming> timings = traceFit ? new ArrayList<>() : List.of();
+            List<Integer> rowStarts = new ArrayList<>();
             long previousParagraph = -1;
             boolean barrier = false;
-            boolean preserveNativeWindow = false;
             for (Element e : children(body)) {
                 if (e.getTagName().equals("w")) {
                     if (window != null && !window.isEmpty() || number(e, "t") != 0 || e.getAttribute("id").isEmpty())
                         return null;
+                    // Bilingual playback needs the original cue clock even with Stable Blocks off.
+                    // A nonstandard window can still supply translation input, but never a reflow.
+                    if (!manual) {
+                        final boolean ordinary = d.getElementsByTagName("w").getLength() == 1
+                                && attributes(e, "id", "t", "wp", "ws") && children(e).isEmpty()
+                                && compatibleWrapWindow(d, e);
+                        if (!ordinary && requireOrdinaryWindow) return null;
+                        complete = ordinary && e.hasAttribute("wp") && e.hasAttribute("ws");
+                    }
                     window = e.getAttribute("id");
-                    preserveNativeWindow = source && measureSource && (e.hasAttribute("wp") || e.hasAttribute("ws"));
-                    measureSource = measureSource && (preserveNativeWindow || isCenteredSourceWindow(d, e));
                     continue;
                 }
                 if (window == null
@@ -348,6 +331,7 @@ final class StableCaptionBlockPolicy {
                         || !window.equals(e.getAttribute("w"))
                         || !attributes(e, "t", "d", "w", "a", "p")) return null;
                 if (e.getAttribute("a").equals("1")) {
+                    complete = false;
                     if (manual || !e.getTextContent().equals("\n") || !children(e).isEmpty()) return null;
                     continue;
                 }
@@ -368,70 +352,58 @@ final class StableCaptionBlockPolicy {
                         if (!segment.getTagName().equals("s") || !children(segment).isEmpty()
                                 || !attributes(segment, "t", "ac")
                                 || segment.hasAttribute("t") && number(segment, "t") != 0) return null;
+                    final int first = atoms.size();
                     if (!add(atoms, start, start + duration,
-                            e.getTextContent().replaceAll("[\\r\\n]+", " "), true, true)) return null;
+                            paragraphText(e), true, true, phrasing)) return null;
+                    if (atoms.size() > first) rowStarts.add(first);
                     continue;
                 }
                 int before = atoms.size();
                 Atom previous = before == 0 ? null : atoms.get(before - 1);
+                // Overlapping expiry is normal for successive replacements in one window.
+                // A nested interval, append, pen or any later reveal makes the entire track ineligible.
+                if (complete && (e.hasAttribute("p") || previous != null && previous.end > start + duration))
+                    complete = false;
                 long previousOffset = -1;
-                int timedSegments = 0, distinctStarts = 0;
                 boolean first = true;
-                StringBuilder whitespace = new StringBuilder();
                 if (segments.isEmpty()) {
-                    String text = e.getTextContent();
-                    if (source) text = text.replaceAll("[\\r\\n]+", " ");
-                    if (!add(atoms, start, start + duration, text, true, barrier))
+                    String text = paragraphText(e);
+                    if (!add(atoms, start, start + duration, text, true, barrier, phrasing))
                         return null;
                 } else {
                     for (Node n = e.getFirstChild(); n != null; n = n.getNextSibling())
                         if ((n.getNodeType() == Node.TEXT_NODE
                                         || n.getNodeType() == Node.CDATA_SECTION_NODE)
                                 && !n.getTextContent().isBlank()) return null;
+                    StringBuilder whitespace = new StringBuilder();
                     for (Element segment : segments) {
                         if (!segment.getTagName().equals("s")
                                 || !children(segment).isEmpty()
                                 || !attributes(segment, "t", "p", "ac")) return null;
                         long offset = segment.hasAttribute("t") ? number(segment, "t") : 0;
                         if (offset < 0 || offset < previousOffset || offset >= duration) return null;
-                        if (traceFit) {
-                            if (segment.hasAttribute("t")) timedSegments++;
-                            if (offset != previousOffset) distinctStarts++;
-                        }
+                        if (offset != 0 || segment.hasAttribute("p")) complete = false;
                         previousOffset = offset;
-                        String text = segment.getTextContent();
-                        if (source) text = text.replaceAll("[\\r\\n]+", " ");
+                        String text = paragraphText(segment);
                         if (text.isBlank()) {
-                            if (text.indexOf('\n') >= 0 || text.indexOf('\r') >= 0) return null;
                             whitespace.append(text);
                         } else {
                             if (!add(
                                     atoms,
                                     start + offset,
                                     start + duration,
-                                    whitespace + text,
+                                    whitespace.length() == 0 ? text : whitespace + text,
                                     first,
-                                    first && barrier)) return null;
+                                    first && barrier, phrasing)) return null;
                             whitespace.setLength(0);
                             first = false;
                         }
                     }
                 }
-                int firstAtom = previous != null && previous != atoms.get(before - 1) ? before - 1 : before;
-                if (traceFit && firstAtom < atoms.size()) {
-                    timings.add(new ParagraphTiming(start, duration, segments.size(), timedSegments,
-                            distinctStarts, firstAtom, atoms.size() - 1, atoms.size() - before));
-                }
-                if (measureSource) {
-                    if (firstAtom < atoms.size()) {
-                        String row = segments.isEmpty() ? e.getTextContent().strip()
-                                : sourceRowText(segments);
-                        if (!row.isEmpty()) {
-                            sourceRows.add(new SourceRow(atoms.get(firstAtom).start,
-                                    atoms.get(atoms.size() - 1).start, row));
-                        }
-                    }
-                }
+                if (atoms.size() == before) complete = false;
+                // A shared onset is one indivisible atom even when two source rows supplied it.
+                if (atoms.size() > before && (previous == null || previous == atoms.get(before - 1)))
+                    rowStarts.add(before);
                 if (atoms.size() == before && !atoms.isEmpty()) {
                     Atom last = atoms.get(atoms.size() - 1);
                     if (last.start >= start) return null;
@@ -444,41 +416,20 @@ final class StableCaptionBlockPolicy {
                     barrier = false;
                 }
             }
-            return atoms.isEmpty() ? null : new StableCaptionBlockPolicy(atoms, sourceRows, preserveNativeWindow, timings);
+            return atoms.isEmpty() ? null : new StableCaptionBlockPolicy(atoms, rowStarts, phrasing, complete);
         } catch (RuntimeException ex) {
             Logger.printException(() -> "parse failure", ex);
             return null;
         }
     }
 
-    /** A centered source window uses the native horizontal capacity of the block window. */
-    private static boolean isCenteredSourceWindow(Document document, Element window) {
-        if (!window.hasAttribute("wp")) return true;
-        NodeList positions = document.getElementsByTagName("wp");
-        Element match = null;
-        for (int i = 0; i < positions.getLength(); i++) {
-            Element position = (Element) positions.item(i);
-            if (window.getAttribute("wp").equals(position.getAttribute("id"))) {
-                if (match != null) return false;
-                match = position;
-            }
-        }
-        return match != null && defaultValue(match, "ah", "50")
-                && (!match.hasAttribute("ap") || switch (match.getAttribute("ap")) {
-                    case "1", "4", "7" -> true;
-                    default -> false;
-                });
+    /** Normalize native source wraps only in the working text. Leave the host document intact. */
+    private static String paragraphText(Element element) {
+        String text = element.getTextContent();
+        return text.indexOf('\n') < 0 && text.indexOf('\r') < 0 ? text : LINE_BREAKS.matcher(text).replaceAll(" ");
     }
 
-    private static String sourceRowText(List<Element> segments) {
-        StringBuilder row = new StringBuilder();
-        for (Element segment : segments) row.append(segment.getTextContent());
-        return row.toString().strip();
-    }
-
-    /**
-     * @return False if the source is too complex for stable blocks.
-     */
+    /** @return False if the source is too complex for stable blocks. */
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean add(
             List<Atom> atoms,
@@ -486,9 +437,8 @@ final class StableCaptionBlockPolicy {
             long end,
             String text,
             boolean paragraph,
-            boolean barrier) {
-        if (text.length() > 4096 || text.indexOf('\n') >= 0 || text.indexOf('\r') >= 0)
-            return false;
+            boolean barrier, CaptionPhrasing phrasing) {
+        if (text.length() > MAX_TEXT_UNITS) return false;
         if (text.isBlank()) return true;
         if (!atoms.isEmpty()) {
             Atom last = atoms.get(atoms.size() - 1);
@@ -497,9 +447,10 @@ final class StableCaptionBlockPolicy {
             if (paragraph
                     && !Character.isWhitespace(last.text.charAt(last.text.length() - 1))
                     && !Character.isWhitespace(text.charAt(0))
+                    && !phrasing.unspacedJoin(last.text, text)
                     && ".,!?;:)]}".indexOf(text.charAt(0)) < 0) text = " " + text;
             if (time == last.start) {
-                if (last.text.length() + text.length() > 4096) return false;
+                if (last.text.length() + text.length() > MAX_TEXT_UNITS) return false;
                 atoms.set(
                         atoms.size() - 1,
                         new Atom(
@@ -518,6 +469,10 @@ final class StableCaptionBlockPolicy {
     private String text(int from, int to) {
         StringBuilder s = new StringBuilder();
         for (int i = from; i < to; i++) s.append(atoms.get(i).text);
+        return normalized(s);
+    }
+
+    private static String normalized(StringBuilder s) {
         String text = s.toString().strip();
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
@@ -549,11 +504,7 @@ final class StableCaptionBlockPolicy {
         return end;
     }
 
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    private boolean boundary(int at) {
-        if (at >= atoms.size() || atoms.get(at).barrierBefore) return true;
-        if (!boundaries[at]) return false;
-        String raw = atoms.get(at).text;
+    private static boolean canStartBlock(String raw) {
         String next = raw.stripLeading();
         if (next.isEmpty()) return false;
         int first = next.codePointAt(0), type = Character.getType(first);
@@ -562,64 +513,60 @@ final class StableCaptionBlockPolicy {
                 && type != Character.FINAL_QUOTE_PUNCTUATION;
     }
 
+    /** Only the ordinary ASR soft wrap is replaceable. Never borrow another cue's text. */
+    @Nullable
+    String reflow(String text, boolean overflow) {
+        if (text.isBlank() || text.length() > MAX_BLOCK_CHARS || text.indexOf('\r') >= 0) return null;
+        final int split = text.indexOf('\n');
+        if (split < 0) return overflow ? text : null;
+        if (split == 0 || split != text.lastIndexOf('\n')) return null;
+        String next = text.substring(split + 1);
+        String right = next.stripLeading();
+        if (right.isEmpty() || right.startsWith(">>") || "-–—[♪".indexOf(right.codePointAt(0)) >= 0) return null;
+        String previous = text.substring(0, split);
+        String left = previous.stripTrailing();
+        if (left.isEmpty() || endsSentence(left) || left.endsWith(">>") || left.endsWith(":")
+                || left.endsWith("]") || left.endsWith("♪")) return null;
+        if (!canStartBlock(next)) {
+            return next.length() == 1 && canStartBlock(previous) ? previous + next : null;
+        }
+        if (!canStartBlock(previous)) return null;
+        if (phrasing.unspacedJoin(previous, next)) return overflow ? previous + next : null;
+        String joined = text.replace('\n', ' ');
+        return overflow || phrasing.binds(joined, split) ? joined : null;
+    }
+
     /**
-     * Uses the same reading-time planner before either translation or screen measurement.
+     * Groups translation input independently of presentation and screen measurements.
      * The plan is kept, since toggling captions can create a new session on the main thread.
      */
-    synchronized List<Block> sourceBlocks(String language) {
+    List<Block> sourceBlocks(String language) {
+        return sourceBlocks(language, true);
+    }
+
+    synchronized List<Block> sourceBlocks(String language, boolean paired) {
         String code = Locale.forLanguageTag(language).getLanguage();
         final boolean compact = COMPACT_LANGUAGES.contains(code);
-        if (sourcePlan == null || sourcePlanCompact != compact) {
-            sourcePlan = plan(text -> (compact
-                    ? text.codePointCount(0, text.length()) <= MAX_COMPACT_SOURCE_CHARS
-                    : WORD_SEPARATORS.split(text).length <= MAX_SOURCE_WORDS), true);
+        if (sourcePlan == null || sourcePlanCompact != compact || sourcePlanPaired != paired) {
+            final int line = (compact ? MAX_COMPACT_SOURCE_CHARS : MAX_MULTI_ATOM_SOURCE_CHARS) / 2;
+            var words = WORD_SEPARATORS.matcher("");
+            sourcePlan = plan(text -> {
+                if (compact) return text.codePointCount(0, text.length()) <= MAX_COMPACT_SOURCE_CHARS;
+                words.reset(text);
+                int count = 1;
+                while (words.find()) {
+                    if (words.end() < text.length() && ++count > MAX_SOURCE_WORDS) return false;
+                }
+                return true;
+            }, paired ? line : 0);
             sourcePlanCompact = compact;
+            sourcePlanPaired = paired;
         }
         return sourcePlan;
     }
 
-    List<Block> plan(Fit fit) {
-        return plan(fit, false);
-    }
-
     String traceSource() {
-        return "atoms=" + atoms.size() + " sourceRows=" + sourceRows.size();
-    }
-
-    /** Keep the timing plan, then lay out each block against the source rows it spans. */
-    List<Block> planDisplay(int limit, Measure measure) {
-        return planDisplay(limit, limit, false, measure);
-    }
-
-    List<Block> planDisplay(int limit, int preferred, boolean automatic, Measure measure) {
-        Fit compact = automatic && preferred < limit
-                ? text -> measure.measure(text, preferred, false).fits(preferred) : null;
-        List<Block> blocks = plan(text -> measure.measure(text, limit, false).fits(limit), false, compact, true);
-        List<Block> display = new ArrayList<>(blocks.size());
-        int[] widths = new int[automatic ? 0 : sourceRows.size()];
-        int row = 0;
-        for (Block block : blocks) {
-            if (!block.fits) {
-                display.add(block);
-                continue;
-            }
-            if (automatic) {
-                int width = automaticDisplayWidth(preferred, limit, w -> measure.measure(block.text, w, false));
-                display.add(new Block(block.start, block.end, block.text, true, width, preferred, null));
-                continue;
-            }
-            while (row < sourceRows.size() && sourceRows.get(row).lastAtomTime < block.start) row++;
-            int target = 0;
-            for (int i = row; i < sourceRows.size(); i++) {
-                SourceRow sourceRow = sourceRows.get(i);
-                if (sourceRow.firstAtomTime >= block.end) break;
-                if (widths[i] == 0) widths[i] = Math.max(1, measure.measure(sourceRow.text, limit, true).widest);
-                target = Math.max(target, widths[i]);
-            }
-            int width = displayWidth(block.text, target == 0 ? limit : Math.min(target, limit), limit, measure);
-            display.add(new Block(block.start, block.end, block.text, true, width, target, null));
-        }
-        return List.copyOf(display);
+        return "atoms=" + atoms.size() + " sourceRows=" + (rows.length - 1);
     }
 
     /** Width bands keep neighboring two-line cues at a stable width. Keep one-line cues intact. */
@@ -639,123 +586,295 @@ final class StableCaptionBlockPolicy {
         return middle > expanded && measure.apply(middle).fits(middle) ? middle : limit;
     }
 
-    private static int displayWidth(String text, int target, int limit, Measure measure) {
-        Lines natural = measure.measure(text, target, false);
-        if (natural.fits(target)) {
-            // Retain natural bounds when the same number of lines fits at that width.
-            int intrinsic = Math.max(1, natural.widest);
-            if (intrinsic < target && (natural.count == 1 || target == limit)) {
-                Lines compact = measure.measure(text, intrinsic, false);
-                if (compact.count == natural.count && compact.fits(intrinsic)) return intrinsic;
+    // A soft cadence in source time. Speed and viewport changes must not change provider keys.
+    private static final long PAIR_HOLD_MS = 2000;
+    private static final int CHANGE_COST = 40;
+
+    private static double readingCost(int chars, long duration) {
+        return chars * (double) chars * 1000 / duration;
+    }
+
+    // Media time at risk of both roles wrapping. The translation and viewport are unknown.
+    private static double wrappedTime(int chars, long duration, int line) {
+        return duration * Math.min(1, Math.max(0, 2.0 * (chars - line) / line));
+    }
+
+    // Subdivide only inside one feasible source span. A later punctuation mark must not move
+    // earlier mid-phrase cuts and change the translation of unrelated text.
+    private int pairBoundary(int from, int to, int line, int[] next, List<Block> out) {
+        final long start = atoms.get(from).start, duration = blockEnd(to) - start;
+        final int chars = characters[to] - characters[from];
+        if (chars <= line || duration < 2 * MIN_DURATION_MS) return to;
+        double best = 0;
+        int boundary = to;
+        for (int i = from + 1; i < to; i++) {
+            if (cuts[i] < SENTENCE) continue;
+            final long left = atoms.get(i).start - start, right = duration - left;
+            if (Math.min(left, right) < MIN_DURATION_MS) continue;
+            final int first = characters[i] - characters[from], last = chars - first;
+            final double saved = wrappedTime(chars, duration, line)
+                    - wrappedTime(first, left, line) - wrappedTime(last, right, line);
+            if (saved <= 0) continue;
+            // A brief reply is sometimes worthwhile. Do not spend the same reading
+            // opportunity twice by putting another quick change immediately next to it.
+            if (left < PAIR_HOLD_MS && (right < PAIR_HOLD_MS
+                    || !out.isEmpty() && start - out.get(out.size() - 1).start < PAIR_HOLD_MS)) continue;
+            if (right < PAIR_HOLD_MS && to < next.length
+                    && blockEnd(Math.abs(next[to])) - start - duration < PAIR_HOLD_MS) continue;
+
+            final double extra = readingCost(first, left) + readingCost(last, right) - readingCost(chars, duration);
+            double gain = CHANGE_COST * saved / PAIR_HOLD_MS - extra;
+            if (cuts[i] != SPEAKER) gain -= CHANGE_COST / 2;
+            if (Math.min(left, right) < PAIR_HOLD_MS) gain -= CHANGE_COST;
+            if (gain > best) {
+                best = gain;
+                boundary = i;
             }
-            return target;
         }
-        int low = target + 1, high = limit;
-        while (low < high) {
-            int middle = (low + high) >>> 1;
-            if (measure.measure(text, middle, false).fits(middle)) high = middle;
-            else low = middle + 1;
-        }
-        return low;
+        return boundary;
     }
 
-    private List<Block> plan(Fit fit, boolean source) {
-        return plan(fit, source, null, false);
+    List<Block> plan(Fit fit) {
+        return plan(fit, 0);
     }
 
-    private int fittingPrefix(int from, int limit, Fit fit) {
-        int low = from + 1, high = limit, best = from;
-        while (low <= high) {
-            int mid = (low + high) >>> 1;
-            if (bounded(from, mid) && fit.fits(text(from, mid))) {
-                best = mid;
-                low = mid + 1;
-            } else high = mid - 1;
-        }
-        return best;
-    }
-
-    private List<Block> plan(Fit fit, boolean source, @Nullable Fit compact, boolean readableDisplay) {
-        int size = atoms.size();
-        int[] next = new int[size];
-        boolean[] supported = new boolean[size];
-        FitRejection[] rejections = !source && !paragraphTimings.isEmpty() ? new FitRejection[size] : null;
-        long[] shortfall = new long[size + 1];
-        double[] cost = new double[size + 1];
-        for (int from = size - 1; from >= 0; from--) {
-            int limit = from + 1;
-            while (limit < size
-                    && !atoms.get(limit).barrierBefore
-                    && atoms.get(limit).start - atoms.get(limit - 1).end <= MAX_GAP_MS
-                    && bounded(from, limit + 1)) limit++;
-            int best = fittingPrefix(from, limit, fit);
-            // The longest fitting prefix often already fits the preferred width.
-            int compactEnd = compact == null || best == from || compact.fits(text(from, best))
-                    ? best : fittingPrefix(from, best - 1, compact);
+    private List<Block> plan(Fit fit, int line) {
+        final int count = atoms.size(), slots = Math.min(count + 1, MAX_BLOCK_CHARS + 1);
+        int[] next = new int[count];
+        double[] cost = new double[slots];
+        long[] shortfall = new long[slots];
+        StringBuilder span = new StringBuilder();
+        int fallbackEnd = count;
+        long fallbackShort = 0;
+        double fallbackCost = 0;
+        for (int from = count - 1; from >= 0; from--) {
+            span.setLength(0);
             long bestShort = Long.MAX_VALUE;
             double bestCost = Double.POSITIVE_INFINITY;
-            for (int to = from + 1; to <= best; to++) {
-                if (!boundary(to)) continue;
+            for (int to = from + 1; to <= count && bounded(from, to); to++) {
+                Atom last = atoms.get(to - 1);
+                if (to > from + 1 && (last.barrierBefore || last.start - atoms.get(to - 2).end > MAX_GAP_MS)) break;
+                span.append(last.text);
+                if (cuts[to] <= 0) continue;
                 long duration = blockEnd(to) - atoms.get(from).start;
-                if (duration <= 0 || source && duration > MAX_PREVIEW_MS) continue;
-                String candidate = text(from, to);
+                if (duration <= 0 || duration > MAX_PREVIEW_MS) continue;
+                final long missing = shortfall(duration) + shortfall[to % slots];
+                if (missing > bestShort) continue;
+                String candidate = normalized(span);
                 int chars = candidate.codePointCount(0, candidate.length());
-                if (source && to > from + 1 && chars > MAX_MULTI_ATOM_SOURCE_CHARS) continue;
-                long missing = durationCost(duration, readableDisplay) + shortfall[to];
-                // Relative reading load, without a language-specific characters-per-second limit.
-                int endingCost = readableDisplay ? phraseEndCost(candidate, to)
-                        : Character.isLetterOrDigit(candidate.charAt(candidate.length() - 1)) ? 20 : 0;
-                double value =
-                        cost[to]
-                                + chars * (double) chars * 1000 / duration
-                                + 40
-                                + (to > compactEnd ? 90 : 0)
-                                + endingCost;
-                if (missing < bestShort || (missing == bestShort && value < bestCost)) {
+                if (to > from + 1 && chars > MAX_MULTI_ATOM_SOURCE_CHARS) break;
+                // Waive the normal page charge at a timed reply, but never reward pulling
+                // distant words forward to reach it. Exposure shortfall still takes priority.
+                final boolean turn = cuts[to] == SPEAKER && atoms.get(to - 1).start - atoms.get(from).start <= PAIR_HOLD_MS;
+                final double value = cost[to % slots] + readingCost(chars, duration) + (turn ? 0 : CHANGE_COST)
+                        + (Character.isLetterOrDigit(candidate.charAt(candidate.length() - 1)) ? 20 : 0);
+                if (missing < bestShort || value < bestCost) {
+                    // Provider budgets grow monotonically. Only test a span that can win.
+                    if (!fit.fits(candidate)) break;
                     bestShort = missing;
                     bestCost = value;
                     next[from] = to;
-                    supported[from] = true;
                 }
             }
             if (next[from] == 0) {
-                int to = from + 1;
-                while (to < size && !boundary(to) && (!source
-                        || !atoms.get(to).barrierBefore
-                                && atoms.get(to).start - atoms.get(to - 1).end <= MAX_GAP_MS)) to++;
-                if (rejections != null) {
-                    String reason = best > from ? "noValidBoundaryInFittingPrefix"
-                            : bounded(from, from + 1) ? "noMeasuredFit" : "lengthLimit";
-                    rejections[from] = new FitRejection(from, to, limit, best, reason);
+                next[from] = -fallbackEnd;
+                bestShort = shortfall(blockEnd(fallbackEnd) - atoms.get(from).start) + fallbackShort;
+                bestCost = fallbackCost + CHANGE_COST;
+            }
+            shortfall[from % slots] = bestShort;
+            cost[from % slots] = bestCost;
+            if (cuts[from] > 0 || from > 0 && (atoms.get(from).barrierBefore
+                    || atoms.get(from).start - atoms.get(from - 1).end > MAX_GAP_MS)) {
+                fallbackEnd = from;
+                fallbackShort = bestShort;
+                fallbackCost = bestCost;
+            }
+        }
+        List<Block> out = new ArrayList<>();
+        for (int from = 0; from < count;) {
+            final int to = Math.abs(next[from]);
+            final boolean fits = next[from] > 0;
+            // The search bounds provider context. Choose a natural internal change before
+            // materializing requests. Both halves inherit the span's monotone source limits.
+            if (line > 0 && fits && to > from + 1) {
+                final int boundary = pairBoundary(from, to, line, next, out);
+                if (boundary < to) {
+                    out.add(block(from, boundary, true));
+                    from = boundary;
                 }
-                next[from] = to;
-                bestShort = durationCost(blockEnd(to) - atoms.get(from).start, readableDisplay) + shortfall[to];
-                bestCost = cost[to] + 40;
+            }
+            out.add(block(from, to, fits));
+            from = to;
+        }
+        return List.copyOf(out);
+    }
+
+    private int rowAt(long time) {
+        int lo = 0, hi = rows.length - 1;
+        if (hi == 0 || time < atoms.get(0).start || time >= atoms.get(atoms.size() - 1).end) return -1;
+        while (lo + 1 < hi) {
+            final int mid = (lo + hi) >>> 1;
+            if (atoms.get(rows[mid]).start <= time) lo = mid;
+            else hi = mid;
+        }
+        return lo;
+    }
+
+    /**
+     * A native handback can include a still-live row whose prefix a previous page
+     * has retired. Only keep the continuing suffix of this exact source row.
+     */
+    int nativeSuffix(Block previous, Block current, long time, CharSequence row) {
+        if (nativeTiming || !previous.fits || current.fits || previous.end != current.start
+                || time < current.start || time >= current.end || row.length() > MAX_BLOCK_CHARS) return 0;
+        final int source = rowAt(previous.start);
+        if (source < 0 || source + 2 >= rows.length) return 0;
+        final int first = rows[source], end = rows[source + 1];
+        if (atoms.get(first).start == previous.start || atoms.get(end).start != current.start
+                || atoms.get(end).barrierBefore || atoms.get(end - 1).end <= time
+                || source + 3 < rows.length && time >= atoms.get(rows[source + 2]).start
+                || characters[end] - characters[first] > MAX_BLOCK_CHARS) return 0;
+
+        int at = 0, keep = 0;
+        while (at < row.length() && Character.isWhitespace(row.charAt(at))) at++;
+        for (int i = first; i < end; i++) {
+            Atom atom = atoms.get(i);
+            if (atom.start == previous.start) keep = at;
+            String part = atom.text;
+            if (i == first) part = part.stripLeading();
+            if (i + 1 == end) part = part.stripTrailing();
+            for (int k = 0; k < part.length(); k++) {
+                if (at == row.length() || row.charAt(at++) != part.charAt(k)) return 0;
+            }
+        }
+        while (at < row.length() && Character.isWhitespace(row.charAt(at))) at++;
+        if (at != row.length() || keep == 0) return 0;
+        while (keep < at && Character.isWhitespace(row.charAt(keep))) keep++;
+        return keep < at ? keep : 0;
+    }
+
+    /**
+     * Allocate reading time across the document. Bound each page by the onset span,
+     * text length, measured fit and explicit source boundaries. Keep provider grouping
+     * independent of geometry and playback speed.
+     */
+    List<Block> planDisplay(int limit, int preferred, boolean automatic, Measure measure) {
+        if (nativeTiming) return List.of();
+        Fit fit = text -> measure.measure(text, limit).fits(limit);
+        Fit compact = automatic && preferred < limit
+                ? text -> measure.measure(text, preferred).fits(preferred) : null;
+        final int size = atoms.size();
+        int best = size, compactEnd = size;
+        int row = rows.length - 2, nativeEnd = size;
+        StringBuilder span = new StringBuilder();
+        int[] next = new int[size];
+        long[] shortfall = new long[size + 1];
+        double[] cost = new double[size + 1];
+        for (int from = size - 1; from >= 0; from--) {
+            // Native handback exposes a complete row, including any earlier words.
+            // If that row cannot be fully planned, leave it intact, including linked punctuation.
+            if (row > 0 && from < rows[row]) {
+                if (next[rows[row]] != 0) nativeEnd = rows[row];
+                row--;
+            }
+            if (cuts[from] <= 0 && !atoms.get(from).barrierBefore
+                    && atoms.get(from).start - atoms.get(from - 1).end <= MAX_GAP_MS) continue;
+            int end = from + 1;
+            while (end < size && !atoms.get(end).barrierBefore
+                    && atoms.get(end).start - atoms.get(end - 1).end <= MAX_GAP_MS
+                    && bounded(from, end + 1)) {
+                // Keep a timed reply separate when both turns have reading time.
+                // A rapid exchange keeps its explicit >> markers on a shared page.
+                if (cuts[end] == SPEAKER && atoms.get(end).start - atoms.get(from).start >= MIN_DURATION_MS
+                        && next[end] > 0 && blockEnd(next[end]) - atoms.get(end).start >= MIN_DURATION_MS) break;
+                end++;
+            }
+            best = fittingPrefix(from, end, best, fit);
+            compactEnd = compact == null ? best : fittingPrefix(from, best, compactEnd, compact);
+            span.setLength(0);
+            long bestShort = Long.MAX_VALUE;
+            double bestCost = Double.POSITIVE_INFINITY;
+            for (int to = from + 1; to <= best; to++) {
+                span.append(atoms.get(to - 1).text);
+                if (cuts[to] <= 0) continue;
+                if (to < size && next[to] < 0 && Arrays.binarySearch(rows, to) < 0) continue;
+                final long duration = blockEnd(to) - atoms.get(from).start;
+                if (duration <= 0) continue;
+                final long deficit = shortfall(duration);
+                final long missing = deficit * deficit + shortfall[to];
+                if (missing > bestShort) continue;
+                String candidate = normalized(span);
+                final int chars = candidate.codePointCount(0, candidate.length());
+                final double value = cost[to] + readingCost(chars, duration) + CHANGE_COST
+                        + (to > compactEnd ? 90 : 0) + phraseEndCost(candidate, to);
+                if (missing < bestShort || missing == bestShort && value < bestCost) {
+                    bestShort = missing;
+                    bestCost = value;
+                    next[from] = to;
+                }
+            }
+            if (next[from] == 0) {
+                final int to = nativeEnd;
+                next[from] = -to;
+                final long deficit = shortfall(blockEnd(to) - atoms.get(from).start);
+                bestShort = deficit * deficit + shortfall[to];
+                bestCost = cost[to] + CHANGE_COST;
             }
             shortfall[from] = bestShort;
             cost[from] = bestCost;
         }
         List<Block> out = new ArrayList<>();
-        for (int from = 0; from < size; from = next[from]) {
-            Block b = block(from, next[from], supported[from]);
-            if (b.fits && !fit.fits(b.text)) {
-                b = block(from, next[from], false);
-                if (rejections != null) {
-                    rejections[from] = new FitRejection(from, next[from], next[from], from, "fitRecheck");
-                }
+        for (int from = 0; from < size;) {
+            int to = Math.abs(next[from]);
+            if (next[from] < 0) {
+                // Consecutive native steps are one handback. Retain the same boundary
+                // while the player continues to show the previously split source row.
+                while (to < size && next[to] < 0 && !atoms.get(to).barrierBefore
+                        && atoms.get(to).start <= atoms.get(to - 1).end) to = -next[to];
+                out.add(new Block(atoms.get(from).start, blockEnd(to), "", false));
+            } else {
+                String value = text(from, to);
+                final int width = automatic
+                        ? automaticDisplayWidth(preferred, limit, w -> measure.measure(value, w))
+                        : displayWidth(value, limit, measure);
+                out.add(new Block(atoms.get(from).start, blockEnd(to), value, true, width));
             }
-            if (rejections != null && rejections[from] != null) {
-                b = new Block(b.start, b.end, b.text, false, 0, 0, rejections[from]);
-            }
-            out.add(b);
+            from = to;
         }
         return List.copyOf(out);
     }
 
-    private static long durationCost(long duration, boolean readableDisplay) {
-        long missing = shortfall(duration);
-        // Prefer removing the fastest flashes over spreading small deficits evenly.
-        return readableDisplay ? missing * missing : missing;
+    // Neighboring starts usually fill the same two lines up to the same word or
+    // its predecessor. Use that endpoint only as a probe, never as a constraint.
+    private int fittingPrefix(int from, int limit, int hint, Fit fit) {
+        if (from >= limit || !bounded(from, from + 1)) return from;
+        int low = from, high = limit + 1;
+        final int probe = Math.min(limit, Math.max(from + 1, hint));
+        if (fit.fits(text(from, probe))) {
+            low = probe;
+            if (low == limit || !fit.fits(text(from, low + 1))) return low;
+            low++;
+        } else {
+            high = probe;
+            if (high == from + 1 || fit.fits(text(from, high - 1))) return high - 1;
+            high--;
+        }
+        while (low + 1 < high) {
+            final int mid = (low + high) >>> 1;
+            if (fit.fits(text(from, mid))) low = mid;
+            else high = mid;
+        }
+        return low;
+    }
+
+    private static int displayWidth(String text, int limit, Measure measure) {
+        Lines natural = measure.measure(text, limit);
+        final int intrinsic = Math.max(1, natural.widest);
+        if (intrinsic < limit && natural.fits(limit)) {
+            Lines compact = measure.measure(text, intrinsic);
+            if (compact.count == natural.count && compact.fits(intrinsic)) return intrinsic;
+        }
+        return limit;
     }
 
     private int phraseEndCost(String candidate, int nextAtom) {
@@ -776,51 +895,6 @@ final class StableCaptionBlockPolicy {
             end -= Character.charCount(ch);
         }
         return 135;
-    }
-
-    /** Format structural diagnostics for one observed rejection, without retaining source XML. */
-    String describeFitRejection(Block block, int width, Measure measure) {
-        FitRejection rejected = block.rejection;
-        if (rejected == null) return "reason=unavailable";
-        Lines measured = measure.measure(block.text, width, false);
-        StringBuilder result = new StringBuilder("reason=").append(rejected.reason)
-                .append(" candidateStartMs=").append(block.start).append(" candidateEndMs=").append(block.end)
-                .append(" rowPx=").append(width).append(" lines=").append(measured.count)
-                .append(" widestPx=").append(measured.widest)
-                .append(" exceedsLines=").append(measured.count > 2)
-                .append(" exceedsWidth=").append(measured.widest > width)
-                .append(" fittingPrefixAtoms=").append(rejected.measuredPrefixEnd - rejected.from)
-                .append(" boundaryMs=[");
-        int count = 0;
-        for (int to = rejected.from + 1; to <= rejected.limit; to++) {
-            if (!boundary(to) || !bounded(rejected.from, to)
-                    || blockEnd(to) <= block.start) continue;
-            if (count++ < 8) result.append(blockEnd(to)).append(',');
-        }
-        result.append("] boundaryCount=").append(count);
-        int low = 0, high = paragraphTimings.size();
-        while (low < high) {
-            int mid = (low + high) >>> 1;
-            if (paragraphTimings.get(mid).lastAtom < rejected.from) low = mid + 1;
-            else high = mid;
-        }
-        count = 0;
-        for (int i = low; i < paragraphTimings.size(); i++) {
-            ParagraphTiming paragraph = paragraphTimings.get(i);
-            if (paragraph.firstAtom >= rejected.to) break;
-            if (count++ == 3) {
-                result.append(" moreParagraphs=true");
-                break;
-            }
-            result.append(" p={startMs=").append(paragraph.start)
-                    .append(" durationMs=").append(paragraph.duration)
-                    .append(" segments=").append(paragraph.segments)
-                    .append(" timedSegments=").append(paragraph.timedSegments)
-                    .append(" distinctSegmentStarts=").append(paragraph.distinctStarts)
-                    .append(" atoms=").append(paragraph.lastAtom - paragraph.firstAtom + 1)
-                    .append(" newAtoms=").append(paragraph.newAtoms).append('}');
-        }
-        return result.toString();
     }
 
     /** Native timeline template used only while source text or a bounded borrowed gap is active. */
@@ -848,16 +922,10 @@ final class StableCaptionBlockPolicy {
         return Math.max(0, MIN_DURATION_MS - duration);
     }
 
+    @Nullable
     static Block at(List<Block> blocks, long time) {
-        int low = 0, high = blocks.size() - 1;
-        while (low <= high) {
-            int mid = (low + high) >>> 1;
-            Block b = blocks.get(mid);
-            if (time < b.start) high = mid - 1;
-            else if (time >= b.end) low = mid + 1;
-            else return b;
-        }
-        return null;
+        final int index = CaptionInterval.indexAt(blocks, time);
+        return index < 0 ? null : blocks.get(index);
     }
 
     /**
@@ -865,7 +933,15 @@ final class StableCaptionBlockPolicy {
      */
     private static long number(Element e, String key) {
         String s = e.getAttribute(key);
-        return s.matches("[0-9]{1,10}") ? Long.parseLong(s) : -1;
+        final int digits = s.length();
+        if (digits == 0 || digits > 10) return -1;
+        long value = 0;
+        for (int i = 0; i < digits; i++) {
+            final int digit = s.charAt(i) - '0';
+            if (digit < 0 || digit > 9) return -1;
+            value = value * 10 + digit;
+        }
+        return value;
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")

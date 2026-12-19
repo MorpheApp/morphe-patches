@@ -9,12 +9,10 @@ package app.morphe.extension.reddit.patches;
 
 import android.app.Activity;
 import android.app.Application;
-import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -23,6 +21,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 @SuppressWarnings("unused")
 public final class ImmersiveModePatch {
@@ -49,29 +48,11 @@ public final class ImmersiveModePatch {
             return;
         }
 
-        application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+        application.registerActivityLifecycleCallbacks(new ActivityLifecycleAdapter() {
             @Override
             public void onActivityResumed(@NonNull Activity activity) {
                 hideStatusBar(activity.getWindow());
             }
-
-            @Override
-            public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {}
-
-            @Override
-            public void onActivityStarted(@NonNull Activity activity) {}
-
-            @Override
-            public void onActivityPaused(@NonNull Activity activity) {}
-
-            @Override
-            public void onActivityStopped(@NonNull Activity activity) {}
-
-            @Override
-            public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {}
-
-            @Override
-            public void onActivityDestroyed(@NonNull Activity activity) {}
         });
     }
 

@@ -19,9 +19,6 @@ import java.io.OutputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.GZIPInputStream;
 
 import app.morphe.extension.shared.Logger;
@@ -77,14 +74,8 @@ public final class KuromojiDictStore {
             "e9842ac062646d8da0e6728483eaeed58ee5518d2b6313d393c4fa4c16e84dbd"  // unk_invoke.dat
     };
 
-    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "lyrics-kuromoji-dict");
-        thread.setDaemon(true);
-        return thread;
-    });
-
-    private static final AtomicBoolean RUNNING = new AtomicBoolean();
-    private static final RomanizationDictionary.Channel CHANNEL = new RomanizationDictionary.Channel();
+    private static final DictionaryBuild BUILD = new DictionaryBuild("lyrics-kuromoji-dict", "Kuromoji dictionary build failed");
+    private static final RomanizationDictionary.Channel CHANNEL = BUILD.channel;
 
     @Nullable
     private static volatile KuromojiTokenizer cachedTokenizer;
@@ -126,22 +117,7 @@ public final class KuromojiDictStore {
             listener.onReady(ready.dictionary().size());
             return;
         }
-        CHANNEL.attach(listener, RUNNING.get());
-        if (!RUNNING.compareAndSet(false, true)) {
-            return;
-        }
-
-        WORKER.execute(() -> {
-            try {
-                build();
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Kuromoji dictionary build failed", ex);
-                CHANNEL.onFailed();
-            } finally {
-                RUNNING.set(false);
-                CHANNEL.detach();
-            }
-        });
+        BUILD.start(listener, KuromojiDictStore::build);
     }
 
     /** Returns the ready {@link KuromojiTokenizer}, opening the memory-mapped file on first use. */

@@ -20,6 +20,7 @@ import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.PaintUnitDrawFingerprint
 import app.morphe.patches.youtube.misc.litho.rendernext.TextPaintUnitSetLayoutFingerprint
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
@@ -60,8 +61,8 @@ internal val videoTitlesHookPatch = patch(
         hookLithoSpannableString(EXTENSION_CLASS)
         hookRenderNextSpannableString(EXTENSION_CLASS)
 
-        // RenderNext lays out a title that is loading with the text it replaces, as the loading text is shorter,
-        // and the loading text is drawn in the bounds of the text. The text hook of RenderNext is used from 21.13.
+        // RenderNext sizes a title that is loading for the loading text, which is drawn as a placeholder
+        // until the title is found. The text hook of RenderNext is used from 21.13.
         if (is_21_13_or_greater) {
             TextPaintUnitSetLayoutFingerprint.method.apply {
                 // The layout is the last parameter.
@@ -74,6 +75,17 @@ internal val videoTitlesHookPatch = patch(
                     """
                 )
             }
+
+            // An element can be laid out before it's shown, and its title fetched meanwhile,
+            // so a placeholder is checked again when it's drawn.
+            val drawMethod = PaintUnitDrawFingerprint.method
+            TextPaintUnitSetLayoutFingerprint.classDef.methods.first { method ->
+                method.name == drawMethod.name && method.parameterTypes == drawMethod.parameterTypes
+                        && method.implementation != null
+            }.addInstruction(
+                0,
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_RELAYOUT_CLASS->onRenderNextTextDrawn(Ljava/lang/Object;)V"
+            )
         }
 
         // The original description is fetched when the video is opened,

@@ -15,7 +15,6 @@ import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Bundle;
 import android.text.Editable;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -67,6 +66,7 @@ import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.requests.NetworkReconnect;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 import app.morphe.extension.youtube.patches.CopyTextPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowBrandingRequest;
@@ -257,7 +257,7 @@ public final class RestoreOriginalTitlesPatch {
      * @param span      The span that the text had.
      * @param component Name of the element of the text, or null if not known.
      * @param text      The text that RenderNext gave to the text hook.
-     * @param loading   If the title is loading, so the loading text is drawn in place of the text.
+     * @param loading   If the title is loading, so the card is sized for the loading text.
      */
     private record RenderNextTextSpan(LithoRelayoutPatch.RelayoutSpan span, @Nullable String component,
                                       CharSequence text, boolean loading) implements LithoRelayoutPatch.RelayoutSpan {
@@ -288,6 +288,9 @@ public final class RestoreOriginalTitlesPatch {
         public CharSequence getUpdatedText(Spanned outdatedText) {
             try {
                 CharSequence updatedText = renderNextText(component, text);
+                if (loading) {
+                    return TextUtils.equals(updatedText, LOADING_TITLE.toString()) ? null : updatedText;
+                }
                 // A text whose title did not change is kept, as the text hooks after this one
                 // can have changed it, such as the view count removed from the text below the title.
                 final int markerStart = findTitleMarker(text);
@@ -435,7 +438,6 @@ public final class RestoreOriginalTitlesPatch {
             Pattern.compile("^[^\\s|]+\\.[^\\s|]+\\|[0-9a-f]{1,16}$");
 
     private static final Pattern CHANNEL_ID_PATTERN = Pattern.compile("^UC[A-Za-z0-9_-]{22}$");
-
 
     private static final Pattern LETTER_PATTERN = Pattern.compile("\\p{L}");
 
@@ -632,20 +634,12 @@ public final class RestoreOriginalTitlesPatch {
      * are checked once the window is shown again.
      */
     private static final Application.ActivityLifecycleCallbacks HIDDEN_RETRIES_LIFECYCLE_CALLBACKS
-            = new Application.ActivityLifecycleCallbacks() {
-
+            = new ActivityLifecycleAdapter() {
         public void onActivityResumed(@NonNull Activity activity) {
             if (!hiddenRetries.isEmpty()) {
                 onLithoViewMeasured();
             }
         }
-
-        public void onActivityCreated(@NonNull Activity a, @Nullable Bundle b) {}
-        public void onActivityStarted(@NonNull Activity a) {}
-        public void onActivityPaused(@NonNull Activity a) {}
-        public void onActivityStopped(@NonNull Activity a) {}
-        public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle b) {}
-        public void onActivityDestroyed(@NonNull Activity a) {}
     };
 
     private static boolean hiddenRetriesLifecycleCallbacksRegistered;
@@ -915,9 +909,7 @@ public final class RestoreOriginalTitlesPatch {
     /**
      * @return The text of {@link #restoreText(String, CharSequence)}, with the spans of a text that is laid out again
      *         replaced with {@link RenderNextTextSpan}, as RenderNext does not lay out its texts again.
-     *         RenderNext can't lay out the title in the bounds of the loading text, which is shorter,
-     *         so the text is laid out instead of the loading text, and the loading text is drawn
-     *         in its bounds until the title is found.
+     *         The card is sized for the loading text, and sized again for the title when it is found.
      */
     private static CharSequence renderNextText(@Nullable String component, CharSequence text) {
         CharSequence restored = restoreText(component, text);
@@ -925,16 +917,6 @@ public final class RestoreOriginalTitlesPatch {
             return restored;
         }
         final boolean loading = TextUtils.equals(restored, LOADING_TITLE.toString());
-        if (loading) {
-            final int markerStart = findTitleMarker(text);
-            SpannableString shownText = new SpannableString(markerStart < 0 ? text : text.subSequence(0, markerStart));
-            for (LithoRelayoutPatch.RelayoutSpan span : spannable.getSpans(
-                    0, spannable.length(), LithoRelayoutPatch.RelayoutSpan.class)) {
-                shownText.setSpan(span, 0, shownText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            }
-            spannable = shownText;
-            restored = shownText;
-        }
         for (LithoRelayoutPatch.RelayoutSpan span : spannable.getSpans(
                 0, spannable.length(), LithoRelayoutPatch.RelayoutSpan.class)) {
             // The DeArrow icon is shown again by the text hook when RenderNext lays out the element again.

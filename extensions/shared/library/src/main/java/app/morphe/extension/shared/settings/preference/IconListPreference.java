@@ -120,6 +120,26 @@ public class IconListPreference extends CustomDialogListPreference {
     }
 
     /**
+     * @return The size of the icon of a row, a dimension in pixels or
+     *         {@link ViewGroup.LayoutParams#WRAP_CONTENT} for the width of the drawable.
+     */
+    protected int getIconWidth() {
+        return Dim.dp48;
+    }
+
+    protected int getIconHeight() {
+        return Dim.dp48;
+    }
+
+    /**
+     * @return If a row with an icon shows the icon in place of the name, for an icon that shows
+     *         the name itself, such as a logo. A row without an icon still shows its name.
+     */
+    protected boolean iconReplacesText() {
+        return false;
+    }
+
+    /**
      * Builds a rounded icon drawable for each entry by combining
      * {@code morphe_adaptive_background_{value}} and {@code morphe_adaptive_foreground_{value}}.
      * Falls back to the app's launcher icon for unrecognized entries (e.g. ORIGINAL).
@@ -277,7 +297,7 @@ public class IconListPreference extends CustomDialogListPreference {
      * Adapter that renders each list row with a checkmark, an adaptive icon preview,
      * and a text label.
      */
-    public static class IconListPreferenceAdapter extends ArrayAdapter<CharSequence> {
+    public class IconListPreferenceAdapter extends ArrayAdapter<CharSequence> {
 
         private static class ViewHolder {
             ImageView checkIcon;
@@ -317,8 +337,9 @@ public class IconListPreference extends CustomDialogListPreference {
                 ImageView itemIcon = new ImageView(itemContext);
                 itemIcon.setId(ID_MORPHE_ITEM_ICON);
                 itemIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                itemIcon.setAdjustViewBounds(true);
                 itemIcon.setVisibility(View.INVISIBLE);
-                LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(Dim.dp48, Dim.dp48);
+                LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(getIconWidth(), getIconHeight());
                 iconParams.setMarginEnd(Dim.dp(14));
                 // Before the text, after the checkmark and its placeholder.
                 row.addView(itemIcon, row.getChildCount() - 1, iconParams);
@@ -348,8 +369,12 @@ public class IconListPreference extends CustomDialogListPreference {
                     holder.itemIcon.setImageDrawable(icon);
                     holder.itemIcon.setVisibility(View.VISIBLE);
                 } else {
-                    holder.itemIcon.setVisibility(View.INVISIBLE);
+                    // The names of a list of icons line up, a name alone has no gap before it.
+                    holder.itemIcon.setVisibility(iconReplacesText() ? View.GONE : View.INVISIBLE);
                 }
+                final boolean iconOnly = iconReplacesText() && icon != null;
+                holder.itemText.setVisibility(iconOnly ? View.GONE : View.VISIBLE);
+                holder.itemIcon.setContentDescription(iconOnly ? getItem(position) : null);
             }
 
             return view;

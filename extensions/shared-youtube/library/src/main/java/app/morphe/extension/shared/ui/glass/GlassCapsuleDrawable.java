@@ -34,6 +34,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 
 /**
  * Draws a navigation bar or a miniplayer as a floating, rounded, translucent capsule, shared by the apps.
@@ -802,7 +803,7 @@ public final class GlassCapsuleDrawable extends Drawable {
     /**
      * The selected button indicator of a button, where its touch feedback is drawn.
      */
-    private static final class IndicatorMask extends Drawable {
+    private static final class IndicatorMask extends TranslucentDrawable {
         private final View button;
         private final ButtonIndicator source;
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -824,19 +825,6 @@ public final class GlassCapsuleDrawable extends Drawable {
             }
             indicator.offset(bounds.left, bounds.top);
             canvas.drawRoundRect(indicator, radius, radius, paint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 

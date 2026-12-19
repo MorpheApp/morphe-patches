@@ -203,21 +203,11 @@ public final class NetworkProxyPatch {
 
         return new ProxyFallbackHttpURLConnection(
                 connection,
-                openDirectHttpConnection(url),
+                PlaintextHttpURLConnection.openDirect(url),
                 ex -> Logger.printInfo(
                         () -> "HTTP proxy is unavailable; using direct fallback",
                         ex
                 )
-        );
-    }
-
-    private static HttpURLConnection openDirectHttpConnection(URL url) throws IOException {
-        if (!"http".equalsIgnoreCase(url.getProtocol())) {
-            throw new IOException("Platform connection is restricted to plaintext HTTP");
-        }
-
-        return new PlaintextHttpURLConnection(
-                (HttpURLConnection) url.openConnection()
         );
     }
 

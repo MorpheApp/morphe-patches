@@ -101,20 +101,33 @@ public class CustomSeekbarThumbPreference extends Preference {
             }
 
             Uri uri = data.getData();
-            String fileName = CustomFontFilePreference.getFileName(context, uri);
-            if (fileName == null || !CustomSeekbarThumbPatch.importThumbFile(context, uri)) {
-                Utils.showToastLong(str("morphe_custom_seekbar_thumb_file_invalid"));
-                return;
-            }
+            Context appContext = context.getApplicationContext();
+            // Copied off the main thread, because the document provider can download the file first.
+            Utils.runOnBackgroundThread(() -> {
+                String fileName = CustomFontFilePreference.getFileName(appContext, uri);
+                final boolean imported = fileName != null
+                        && CustomSeekbarThumbPatch.importThumbFile(appContext, uri);
 
-            Settings.CUSTOM_SEEKBAR_THUMB_FILE.save(fileName);
+                Utils.runOnMainThread(() -> {
+                    try {
+                        if (!imported) {
+                            Utils.showToastLong(str("morphe_custom_seekbar_thumb_file_invalid"));
+                            return;
+                        }
 
-            CustomSeekbarThumbPreference preference = shownPreference.get();
-            if (preference != null) {
-                preference.updateSummary();
-            }
+                        Settings.CUSTOM_SEEKBAR_THUMB_FILE.save(fileName);
 
-            CustomSeekbarThumbPatch.reloadThumb();
+                        CustomSeekbarThumbPreference preference = shownPreference.get();
+                        if (preference != null) {
+                            preference.updateSummary();
+                        }
+
+                        CustomSeekbarThumbPatch.reloadThumb();
+                    } catch (Exception ex) {
+                        Logger.printException(() -> "handleActivityResult imported failure", ex);
+                    }
+                });
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "handleActivityResult failure", ex);
         }

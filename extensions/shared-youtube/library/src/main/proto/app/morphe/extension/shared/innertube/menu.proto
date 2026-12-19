@@ -46,6 +46,12 @@ message MenuNavigationItemRenderer {
     optional string morpheSmartDownloadsPinVideoId = 536870905;
     // Not a field of the app. Marks the Playback speed item added by Morphe.
     optional bool morphePlaybackSpeed = 536870904;
+    // Not a field of the app. Marks the Replace song item added by Morphe, with the video it replaces.
+    optional string morpheReplaceSongVideoId = 536870903;
+    // Not a field of the app. Title of the song the Replace song item replaces.
+    optional string morpheReplaceSongTitle = 536870902;
+    // Not a field of the app. Marks the Set start time item added by Morphe.
+    optional bool morpheStartTime = 536870901;
 }
 
 message MenuText {

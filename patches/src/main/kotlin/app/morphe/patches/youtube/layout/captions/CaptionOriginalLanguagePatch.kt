@@ -8,13 +8,9 @@
 
 package app.morphe.patches.youtube.layout.captions
 
-import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.InstructionLocation.MatchFirst
-import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
@@ -24,34 +20,11 @@ import app.morphe.patches.youtube.video.format.videoFormatPatch
 import app.morphe.util.findMethodFromToString
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/CaptionOriginalLanguage;"
 private const val FORMAT_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/CaptionOriginalLanguage$Format;"
-
-private class AudioFormatFieldFingerprint(
-    formatField: FieldReference,
-    getter: MethodReference,
-    readOpcode: Opcode,
-    returnOpcode: Opcode
-) : Fingerprint(
-    classFingerprint = FormatStreamModelToStringFingerprint,
-    name = getter.name,
-    returnType = getter.returnType,
-    filters = listOf(
-        fieldAccess(reference = formatField, location = MatchFirst()),
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            definingClass = formatField.type,
-            location = MatchAfterImmediately()
-        ),
-        fieldAccess(opcode = readOpcode, type = getter.returnType),
-        opcode(returnOpcode, location = MatchAfterImmediately())
-    )
-)
 
 internal val captionOriginalLanguagePatch = patch {
     dependsOn(videoFormatPatch, versionCheckPatch)
@@ -70,7 +43,9 @@ internal val captionOriginalLanguagePatch = patch {
             Opcode.IGET_BOOLEAN, Opcode.RETURN
         ).instructionMatches
         val audio = id[1].fieldReference
-        check(audio == dubbed[1].fieldReference) { "Caption audio fields belong to different formats" }
+        if (validate) {
+            check(audio == dubbed[1].fieldReference) { "Caption audio fields belong to different formats" }
+        }
 
         mutableClassDefBy(format.type).apply {
             addPatchInterface(

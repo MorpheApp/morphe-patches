@@ -339,8 +339,13 @@ public final class UnwatchedChannelButton {
 
                 @Override
                 public void onViewDetachedFromWindow(@NonNull View view) {
-                    chip.setVisibility(View.GONE);
-                    setChipBarPaddingEnd(chipBar, originalPaddingEnd);
+                    // The chip and the chip bar are not kept here, as the chip bar is the key of the chips,
+                    // which would otherwise never be removed.
+                    TextView shownChip = chipRef.get();
+                    if (shownChip != null) {
+                        shownChip.setVisibility(View.GONE);
+                    }
+                    setChipBarPaddingEnd((ViewGroup) view, originalPaddingEnd);
                 }
             };
             chipBar.addOnAttachStateChangeListener(chipBarAttachListener);

@@ -15,9 +15,51 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
-import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.CompactFit;
 
 public class CaptionViewportPolicyTest {
+    @Test
+    public void ordinaryAppearanceUsesBlackBehindTheTextAndAClearWindow() {
+        assertEquals(0xCC000000, CaptionBaseStyle.backgroundColor());
+        assertEquals(0, CaptionBaseStyle.windowColor() >>> 24);
+    }
+
+    @Test
+    public void ordinaryScaleFollowsTheCaptionPlaneAndPreservesCompactProportions() {
+        assertEquals(13f, CaptionViewportPolicy.ordinaryFontPixels(240, 135, 13, 14), 0);
+        assertEquals(13.5f, CaptionViewportPolicy.ordinaryFontPixels(384, 216, 13, 14), 0);
+        assertEquals(14f, CaptionViewportPolicy.ordinaryFontPixels(252, 448, 13, 14), 0);
+        assertEquals(14f, CaptionViewportPolicy.ordinaryFontPixels(400, 224, 13, 14), 0);
+        float previous = 0;
+        for (int height = 1; height <= 8192; height++) {
+            float pixels = CaptionViewportPolicy.ordinaryFontPixels(16384, height, 13, 14);
+            assertTrue(pixels >= previous && pixels <= 28);
+            previous = pixels;
+        }
+        float tall = CaptionViewportPolicy.ordinaryFontPixels(504, 896, 13, 14);
+        assertEquals(Math.sqrt(14 * 28), tall, .001);
+        assertEquals(tall, CaptionViewportPolicy.ordinaryFontPixels(504, 1008, 13, 14), 0);
+        assertEquals(13, CaptionViewportPolicy.ordinaryFontPixels(0, 0, 13, 14), 0);
+    }
+
+    @Test
+    public void continuousPortraitSizingUsesTheActualPictureShape() {
+        float square = CaptionViewportPolicy.ordinaryFontPixels(504, 504, 13, 14);
+        assertEquals(21, square, .001);
+        assertEquals(square, CaptionViewportPolicy.ordinaryFontPixels(504, 505, 13, 14), .005);
+        // Halfway from square to 9:16, the divisor is 17.
+        assertEquals(Math.sqrt(14 * 504 / 17d),
+                CaptionViewportPolicy.ordinaryFontPixels(504, 700, 13, 14), .001);
+    }
+
+    @Test
+    public void theBaseCeilingDoesNotCapAnExplicitSizeOrOverrideSavedLineOpacity() {
+        float base = CaptionViewportPolicy.ordinaryFontPixels(1920, 1080, 13, 14);
+        assertEquals(28, base, 0);
+        assertEquals(base, CaptionViewportPolicy.scaleFontSize(base, 100), 0);
+        assertEquals(42, CaptionViewportPolicy.scaleFontSize(base, 150), 0);
+        assertEquals(0xB3000000, CaptionAppearanceStyle.resolveColor(CaptionBaseStyle.backgroundColor(), -1, 7));
+    }
+
     private static final String A = "videoA00001", B = "videoB00002";
 
     @Test
@@ -86,43 +128,41 @@ public class CaptionViewportPolicyTest {
     }
 
     @Test
-    public void sharedWidthReusesOnlyExistingPairSpaceWithinOneExpansion() {
-        assertEquals(48, CaptionViewportPolicy.sharedSingleLineWidth(40, 2, 48));
-        assertEquals(50, CaptionViewportPolicy.sharedSingleLineWidth(40, 2, 80));
-        assertEquals(40, CaptionViewportPolicy.sharedSingleLineWidth(40, 2, 40));
-        assertEquals(40, CaptionViewportPolicy.sharedSingleLineWidth(40, 1, 80));
-        assertEquals(40, CaptionViewportPolicy.sharedSingleLineWidth(40, 3, 80));
+    public void pairedWrapCanGrowIndependentlyAndReuseAlreadyOccupiedSpace() {
+        // At 1920 px both the 1010 px source and 918 px translation can use one line.
+        int reading = CaptionViewportPolicy.stableReadingWidth(1878, 1920, 891 + 891 / 2);
+        assertEquals(1305, CaptionViewportPolicy.pairedLineLimit(891, 891, 0, reading));
+        assertEquals(48, CaptionViewportPolicy.pairedLineLimit(40, 48, 0, 32));
+        assertEquals(50, CaptionViewportPolicy.pairedLineLimit(40, 80, 0, 32));
+        assertEquals(49, CaptionViewportPolicy.pairedLineLimit(40, 35, 33, 54));
+        assertEquals(42, CaptionViewportPolicy.pairedLineLimit(40, 35, 28, 54));
+        assertEquals(40, CaptionViewportPolicy.pairedLineLimit(40, 35, 12, 54));
+        assertEquals(40, CaptionViewportPolicy.pairedLineLimit(40, 35, 0, 0));
     }
 
     @Test
-    public void compactPlayerKeepsFittingTextAtItsNativeSize() {
-        var area = new Bounds(0, 12, 260, 128);
-        assertEquals(new CompactFit(1, 0, 0),
-                CaptionViewportPolicy.compactFit(new Bounds(48, 97, 212, 124), area));
-        assertEquals(new CompactFit(1, 0, 0),
-                CaptionViewportPolicy.compactFit(new Bounds(18, 43, 241, 125), area));
+    public void pairNeverWidensBeyondTheCapOrTheReadingAreaForNewSpace() {
+        for (int cap = 1; cap <= 1440; cap += 13) {
+            for (int own = 1; own <= cap; own += 17) {
+                int area = CaptionViewportPolicy.stableReadingWidth(cap, cap + 20, own + own / 2);
+                for (int peer = 1; peer <= cap; peer += 11) {
+                    int limit = CaptionViewportPolicy.pairedLineLimit(own, peer, peer, area);
+                    assertTrue(own <= limit && limit <= cap);
+                    if (limit > Math.max(own, peer)) {
+                        assertTrue(limit <= area);
+                        assertTrue(limit <= peer * 1.5);
+                    }
+                }
+            }
+        }
     }
 
-    @Test
-    public void compactPlayerScalesTheWholeOverflowingGroupAndKeepsItsBottomAnchor() {
-        var group = new Bounds(40, -30, 220, 130);
-        var small = new Bounds(0, 20, 260, 120);
-        var fit = CaptionViewportPolicy.compactFit(group, small);
-        assertEquals(0.625f, fit.scale(), 0f);
-        assertEquals(20f, fit.y(group.top()), .001f);
-        assertEquals(120f, fit.y(group.bottom()), .001f);
-        assertEquals(130f, fit.x(130), .001f);
-        assertEquals(25f, fit.y(70) - fit.y(30), .001f);
-        assertEquals(new CompactFit(1, 0, 0),
-                CaptionViewportPolicy.compactFit(group, new Bounds(0, -40, 300, 160)));
-    }
-
-    @Test
-    public void compactPlayerRepositionsAnAlreadyFittingWindowWithoutShrinkingIt() {
-        var fit = CaptionViewportPolicy.compactFit(new Bounds(-8, 72, 102, 104), new Bounds(0, 0, 130, 100));
-        assertEquals(new CompactFit(1, 8, -4), fit);
-        assertEquals(new CompactFit(1, 0, 0),
-                CaptionViewportPolicy.compactFit(new Bounds(0, 0, 100, 30), new Bounds(0, 0, 0, 0)));
+    @Test public void fullSizeCompactRowsKeepTheNativeAnchorUnlessTheyCanFit() {
+        assertEquals(0, CaptionViewportPolicy.fitOffset(97, 124, 12, 128));
+        assertEquals(-4, CaptionViewportPolicy.fitOffset(72, 104, 0, 100));
+        assertEquals(8, CaptionViewportPolicy.fitOffset(-8, 102, 0, 130));
+        assertEquals(0, CaptionViewportPolicy.fitOffset(-8, 172, 0, 130));
+        assertFalse(CaptionViewportPolicy.fitsLanes(Integer.MAX_VALUE, 2, 1, Integer.MAX_VALUE));
     }
 
     @Test
@@ -267,6 +307,22 @@ public class CaptionViewportPolicyTest {
         assertEquals(51, CaptionViewportPolicy.migrateSafeWidth(60));
         assertEquals(68, CaptionViewportPolicy.migrateSafeWidth(80));
         assertEquals(85, CaptionViewportPolicy.migrateSafeWidth(100));
+    }
+
+    @Test public void automaticProviderWidthAllowsAComfortableSingleWithoutFillingThePicture() {
+        // Same net picture, different effective type. On a tight screen reclaim only half the reserve.
+        assertEquals(1200, CaptionViewportPolicy.providerLineLimit(1880, 800));
+        assertEquals(1440, CaptionViewportPolicy.providerLineLimit(1880, 1000));
+        assertEquals(435, CaptionViewportPolicy.providerLineLimit(450, 420));
+        assertEquals(1, CaptionViewportPolicy.providerLineLimit(1, 1));
+        for (int cap = 1; cap <= 4096; cap++) {
+            for (float glyph : new float[]{6, 12, 24, 48, 96}) {
+                int preferred = CaptionViewportPolicy.preferredReadingWidth(cap, glyph);
+                int limit = CaptionViewportPolicy.providerLineLimit(cap, preferred);
+                assertTrue(limit >= preferred && limit <= cap);
+                assertTrue(limit - preferred <= preferred / 2);
+            }
+        }
     }
 
     @Test public void scalesEverySliderStepRelativeToNativeFont() {
@@ -417,5 +473,24 @@ public class CaptionViewportPolicyTest {
         assertEquals(1968, p.height(2184, 1968, true, true));
         p.record(A, 1440, 1080);
         assertEquals(1638, p.height(2184, 1968, true, true));
+    }
+
+    @Test
+    public void asymmetricArrivalKeepsEitherHeldRowAtItsSelectedPosition() {
+        for (int position : new int[]{0, 25, 50, 72, 100}) {
+            float pending = CaptionViewportPolicy.positionOffset(position, 0, 156, 0, 1080);
+            float complete = CaptionViewportPolicy.positionOffset(position, 0, 280, 0, 1080);
+            // 140 px first row, 109 px arriving row, 15 px gap, 16 px window padding.
+            for (boolean upper : new boolean[]{true, false}) {
+                float before = pending + CaptionViewportPolicy.reservationOffset(position, upper, 155, 0);
+                float after = complete + CaptionViewportPolicy.reservationOffset(position, upper, 31, 0);
+                assertEquals(before, after + (upper ? 0 : 124), .001f);
+
+                // A smaller secondary can leave room above its text in the native window.
+                float taller = CaptionViewportPolicy.positionOffset(position, 0, 222, 0, 1080);
+                float anchored = taller + 66 + CaptionViewportPolicy.reservationOffset(position, upper, 155, 66);
+                assertEquals(before, anchored, .001f);
+            }
+        }
     }
 }

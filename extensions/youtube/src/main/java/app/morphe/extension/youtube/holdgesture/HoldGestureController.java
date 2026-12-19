@@ -27,13 +27,10 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import java.lang.ref.WeakReference;
-import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.EnumSetting;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.ui.WindowTouchInterceptor;
 import app.morphe.extension.youtube.holdgesture.HoldGesture.Adjust;
 import app.morphe.extension.youtube.holdgesture.HoldGesture.Outcome;
@@ -85,40 +82,12 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         }
     }
 
-    /**
-     * A slot of the launcher can be set while the launcher has that many slots.
-     */
-    public static final class LauncherSlotAvailability implements Setting.Availability {
-        private final int slot;
-
-        public LauncherSlotAvailability(int slot) {
-            this.slot = slot;
-        }
-
-        @Override
-        public boolean isAvailable() {
-            return Settings.HOLD_GESTURE.get() && Settings.HOLD_GESTURE_LAUNCHER.get()
-                    && Settings.HOLD_GESTURE_LAUNCHER_SLOT_COUNT.get() >= slot;
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.HOLD_GESTURE, Settings.HOLD_GESTURE_LAUNCHER,
-                    Settings.HOLD_GESTURE_LAUNCHER_SLOT_COUNT);
-        }
-    }
-
     private static final float SLOWEST_SPEED = 0.1f;
     private static final long LOCK_FLASH_MS = 1500;
     private static final long UNLOCK_FLASH_MS = 1200;
     /** How long after a new video starts a locked speed is put back when something else changes it. */
     private static final long KEEP_LOCK_AFTER_VIDEO_CHANGE_MS = 5000;
     private static final float BADGE_ALPHA_WITHOUT_CONTROLS = 0.55f;
-    private static final int LAUNCHER_FEWEST_SLOTS = 3;
-    private static final List<EnumSetting<LauncherAction>> LAUNCHER_SLOTS = List.of(
-            Settings.HOLD_GESTURE_LAUNCHER_SLOT_1, Settings.HOLD_GESTURE_LAUNCHER_SLOT_2,
-            Settings.HOLD_GESTURE_LAUNCHER_SLOT_3, Settings.HOLD_GESTURE_LAUNCHER_SLOT_4,
-            Settings.HOLD_GESTURE_LAUNCHER_SLOT_5);
     private static final long UNLOCK_AFTER_LAUNCHER_MS = 400;
 
     private static final HoldGestureController instance = new HoldGestureController();
@@ -148,7 +117,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     /** Where the long press was, in the window, in dp. */
     private float pressX;
     private float pressY;
-    private LauncherAction[] launcherActions = new LauncherAction[0];
+    private List<LauncherAction> launcherActions = List.of();
     /** Null until the launcher is open. */
     @Nullable
     private RadialLayout launcherLayout;
@@ -401,7 +370,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         final HoldGesture.Config config = new HoldGesture.Config(
                 Settings.HOLD_GESTURE_SPEED_SWIPE.get(),
                 Settings.HOLD_GESTURE_LOCK.get(),
-                launcherActions.length > 0,
+                !launcherActions.isEmpty(),
                 step.speed, minSpeed, maxSpeed,
                 Settings.HOLD_GESTURE_SPEED_SENSITIVITY.get().stepDistance);
 
@@ -573,14 +542,14 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         if (layout == null) {
             final RectF area = launcher.safeArea();
             layout = RadialLayout.create(pressX - left, pressY - top, fingerInViewX, fingerInViewY,
-                    area.left, area.top, area.right, area.bottom, launcherActions.length);
+                    area.left, area.top, area.right, area.bottom, launcherActions.size());
             launcherLayout = layout;
-            final HoldLauncherView.Item[] items = new HoldLauncherView.Item[launcherActions.length];
+            final HoldLauncherView.Item[] items = new HoldLauncherView.Item[launcherActions.size()];
             for (int i = 0; i < items.length; i++) {
-                final LauncherAction action = launcherActions[i];
+                final LauncherAction action = launcherActions.get(i);
                 items[i] = new HoldLauncherView.Item(new LauncherIcon(action), action.label(), action.isOn());
             }
-            Logger.printDebug(() -> "Launcher opens with: " + List.of(launcherActions));
+            Logger.printDebug(() -> "Launcher opens with: " + launcherActions);
             launcher.open(layout, items, fingerInViewX, fingerInViewY);
             haptic(HapticFeedbackConstants.KEYBOARD_TAP);
         }
@@ -588,7 +557,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         final int selected = layout.select(fingerInViewX, fingerInViewY, launcherSelected);
         if (selected != launcherSelected) {
             launcherSelected = selected;
-            Logger.printDebug(() -> "Launcher points at: " + (selected < 0 ? "nothing" : launcherActions[selected]));
+            Logger.printDebug(() -> "Launcher points at: " + (selected < 0 ? "nothing" : launcherActions.get(selected)));
             if (selected >= 0) {
                 haptic(HapticFeedbackConstants.CLOCK_TICK);
             }
@@ -601,7 +570,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         Logger.printDebug(() -> "Hold ends: " + outcome + " at " + speed + "x");
         gesture = null;
         final LauncherAction picked = outcome == Outcome.LAUNCHER && launcherSelected >= 0
-                ? launcherActions[launcherSelected]
+                ? launcherActions.get(launcherSelected)
                 : null;
         if (launcherLayout != null) {
             launcherLayout = null;
@@ -630,22 +599,10 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     // region launcher and screen lock
 
     /**
-     * @return The actions of the slots that are in use, each one once, without those of patches
-     *         that were not used on the app. Empty if the launcher is off.
+     * @return The actions of the launcher. Empty if the launcher is off.
      */
-    private static LauncherAction[] launcherActions() {
-        if (!Settings.HOLD_GESTURE_LAUNCHER.get()) return new LauncherAction[0];
-
-        final int count = Utils.clamp(Settings.HOLD_GESTURE_LAUNCHER_SLOT_COUNT.get(),
-                LAUNCHER_FEWEST_SLOTS, LAUNCHER_SLOTS.size());
-        final List<LauncherAction> actions = new ArrayList<>(count);
-        for (EnumSetting<LauncherAction> slot : LAUNCHER_SLOTS.subList(0, count)) {
-            final LauncherAction action = slot.get();
-            if (action.isAvailable() && !actions.contains(action)) {
-                actions.add(action);
-            }
-        }
-        return actions.toArray(new LauncherAction[0]);
+    private static List<LauncherAction> launcherActions() {
+        return Settings.HOLD_GESTURE_LAUNCHER.get() ? LauncherAction.fromSettings() : List.of();
     }
 
     private void runLauncherAction(LauncherAction action) {
@@ -758,15 +715,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
      * Keeps the back gesture from the app on Android versions where it does not come as a key.
      */
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private static final class BackBlocker {
-        private final OnBackInvokedDispatcher dispatcher;
-        private final OnBackInvokedCallback callback;
-
-        private BackBlocker(OnBackInvokedDispatcher dispatcher, OnBackInvokedCallback callback) {
-            this.dispatcher = dispatcher;
-            this.callback = callback;
-        }
-
+    private record BackBlocker(OnBackInvokedDispatcher dispatcher, OnBackInvokedCallback callback) {
         static Object block(Activity activity, Runnable onBack) {
             final OnBackInvokedDispatcher dispatcher = activity.getOnBackInvokedDispatcher();
             final OnBackInvokedCallback callback = onBack::run;

@@ -70,7 +70,7 @@ val quickButtonsPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch, composePatch)
+    dependsOn(settingsPatch, versionCheckPatch, composePatch, feedPostMenuPatch)
 
     execute {
         if (!is_2026_40_0_or_greater) {
@@ -87,8 +87,6 @@ val quickButtonsPatch = patch(
         if (is_2026_42_0_or_greater) hookShareSheetDownload() else hookShareSheetDownloadLegacy()
         hookShareSheetViewModel()
         hookFeedPostClick()
-        hookFeedPostMenu()
-        hookFeedPostMenuItems()
         hookPostDetail()
         if (is_2026_47_0_or_greater) hookPostActionState()
 

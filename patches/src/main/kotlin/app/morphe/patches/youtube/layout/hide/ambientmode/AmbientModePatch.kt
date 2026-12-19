@@ -31,6 +31,7 @@ import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.layout.theme.MainActivityOnCreateFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -41,6 +42,7 @@ import app.morphe.patches.youtube.misc.navigation.EXTENSION_BROWSE_PAGE_INTERFAC
 import app.morphe.patches.youtube.misc.navigation.EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE
 import app.morphe.patches.youtube.misc.navigation.addBrowsePageHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseViewHook
+import app.morphe.patches.youtube.misc.navigation.addDownloadsViewHook
 import app.morphe.patches.youtube.misc.navigation.addSearchResultsPageHook
 import app.morphe.patches.youtube.misc.navigation.addSearchResultsViewHook
 import app.morphe.patches.youtube.misc.navigation.addSearchViewHook
@@ -131,36 +133,40 @@ val ambientModePatch = patch(
                 key = "morphe_ambient_mode_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference("morphe_enhanced_ambient_mode", summary = true),
-                    ListPreference("morphe_enhanced_ambient_mode_placement"),
-                    NonInteractivePreference(
-                        key = "morphe_enhanced_ambient_mode_strength",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                        selectable = true
+                    noTitleUnsortedPreferenceCategory(
+                        SwitchPreference("morphe_enhanced_ambient_mode", summary = true),
+                        ListPreference("morphe_enhanced_ambient_mode_placement"),
+                        NonInteractivePreference(
+                            key = "morphe_enhanced_ambient_mode_strength",
+                            tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                            selectable = true
+                        ),
+                        NonInteractivePreference(
+                            key = "morphe_enhanced_ambient_mode_blur",
+                            tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                            selectable = true
+                        ),
+                        NonInteractivePreference(
+                            key = "morphe_enhanced_ambient_mode_smoothing",
+                            tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                            selectable = true
+                        ),
+                        SwitchPreference("morphe_enhanced_ambient_mode_readable_text", summary = true),
+                        SwitchPreference("morphe_enhanced_ambient_mode_dim_while_scrolling", summary = true),
+                        NonInteractivePreference(
+                            key = "morphe_enhanced_ambient_mode_dim_duration",
+                            tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                            selectable = true
+                        ),
+                        ListPreference("morphe_enhanced_ambient_mode_battery_saving")
                     ),
-                    NonInteractivePreference(
-                        key = "morphe_enhanced_ambient_mode_blur",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                        selectable = true
-                    ),
-                    NonInteractivePreference(
-                        key = "morphe_enhanced_ambient_mode_smoothing",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                        selectable = true
-                    ),
-                    SwitchPreference("morphe_enhanced_ambient_mode_readable_text", summary = true),
-                    SwitchPreference("morphe_enhanced_ambient_mode_dim_while_scrolling", summary = true),
-                    NonInteractivePreference(
-                        key = "morphe_enhanced_ambient_mode_dim_duration",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                        selectable = true
-                    ),
-                    ListPreference("morphe_enhanced_ambient_mode_battery_saving"),
-                    SwitchPreference("morphe_shorts_ambient_mode", summary = true),
-                    SwitchPreference("morphe_interface_ambient_colors", summary = true),
-                    SwitchPreference("morphe_bypass_ambient_mode_restrictions", summary = true),
-                    SwitchPreference("morphe_disable_ambient_mode"),
-                    SwitchPreference("morphe_disable_fullscreen_ambient_mode"),
+                    noTitleUnsortedPreferenceCategory(
+                        SwitchPreference("morphe_shorts_ambient_mode", summary = true),
+                        SwitchPreference("morphe_interface_ambient_colors", summary = true),
+                        SwitchPreference("morphe_bypass_ambient_mode_restrictions", summary = true),
+                        SwitchPreference("morphe_disable_ambient_mode"),
+                        SwitchPreference("morphe_disable_fullscreen_ambient_mode")
+                    )
                 )
             )
         )
@@ -249,7 +255,8 @@ val ambientModePatch = patch(
         )
 
         //
-        // Interface ambient colors (home feeds, channel pages and the search pages).
+        // Interface ambient colors (home feeds, channel pages, the search pages, the pages of the 'You' tab, playlists
+        // and the comments opened from a notification).
         //
         addBrowsePageHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setBrowsePage(${EXTENSION_BROWSE_PAGE_INTERFACE}Ljava/lang/String;)V"
@@ -265,6 +272,9 @@ val ambientModePatch = patch(
         )
         addSearchViewHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onSearchViewCreated(Ljava/lang/Object;Landroid/view/View;)V"
+        )
+        addDownloadsViewHook(
+            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onDownloadsViewCreated(Ljava/lang/Object;Landroid/view/View;)V"
         )
         BackgroundPromoBindFingerprint.let {
             it.method.apply {

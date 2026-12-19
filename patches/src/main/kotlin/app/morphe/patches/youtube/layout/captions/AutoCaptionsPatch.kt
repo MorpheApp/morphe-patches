@@ -10,10 +10,10 @@
 
 package app.morphe.patches.youtube.layout.captions
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -67,7 +67,16 @@ internal val autoCaptionsPatch = patch(
                 val call = if (is_21_30_or_greater) {
                     installKnownCaptionDispatch(index, register)
                 } else {
-                    "invoke-static { v$register }, $EXTENSION_CLASS->disableAutoCaptions(Z)Z"
+                    val read = it.instructionMatches.first()
+                    val reason = read.getInstruction<TwoRegisterInstruction>().registerA
+                    if (validate) {
+                        // Native dispatch keeps the event reason live from its first field read to this gate.
+                        val prefix = implementation!!.instructions.toList().subList(read.index + 1, index)
+                        check(prefix.none { op -> op.opcode.setsRegister() && (op as OneRegisterInstruction).let { dest ->
+                            dest.registerA == reason || op.opcode.setsWideRegister() && dest.registerA + 1 == reason
+                        } }) { "Legacy caption reason overwritten before visibility gate" }
+                    }
+                    "invoke-static { p0, v$reason, v$register }, $EXTENSION_CLASS->disableAutoCaptions(${EXTENSION_SUBTITLE_MANAGER_INTERFACE}IZ)Z"
                 }
                 addInstructions(
                     index,
@@ -76,16 +85,6 @@ internal val autoCaptionsPatch = patch(
                         move-result v$register
                     """
                 )
-
-                if (!is_21_30_or_greater) {
-                    // Older targets still use the native selection reason recorded at method entry.
-                    val reasonIndex = it.instructionMatches.first().index
-                    val reasonRegister = getInstruction<TwoRegisterInstruction>(reasonIndex).registerA
-                    addInstruction(
-                        reasonIndex + 1,
-                        "invoke-static { v$reasonRegister }, $EXTENSION_CLASS->setCaptionSelectionReason(I)V"
-                    )
-                }
             }
         }
 
@@ -99,22 +98,27 @@ internal val autoCaptionsPatch = patch(
                 addInstructions(
                     index + 1,
                     """
-                        invoke-static { v$register }, $EXTENSION_CLASS->showForcedCaptions(Z)Z
+                        invoke-static { p0, v$register }, $EXTENSION_CLASS->showForcedCaptions(${EXTENSION_SUBTITLE_MANAGER_INTERFACE}Z)Z
                         move-result v$register
                     """
                 )
             }
         }
 
-        onCreateHook(EXTENSION_CLASS, "newVideoStarted")
+        if (!is_21_30_or_greater) {
+            // These dispatchers expose no controller. Retain the original startup window.
+            onCreateHook(EXTENSION_CLASS, "newVideoStarted")
+            hookVideoStarted("$EXTENSION_CLASS->videoInformationLoaded()V")
+        }
 
-        hookVideoStarted("$EXTENSION_CLASS->videoInformationLoaded()V")
-
+        // Modern hosts also read the switch while constructing listeners, before a player
+        // is known. Apply manual CC choices only when the owning manager selects a track.
+        val muteHook = if (is_21_30_or_greater) "enableMuteListener" else "disableMuteAutoCaptions"
         NoVolumeCaptionsFeatureFlagFingerprint.matchAll().forEach {
             // 21.30+ inlines the flag lookup and must patch ~4 places.
             it.method.insertLiteralOverride(
                 it.instructionMatches.first().index,
-                "$EXTENSION_CLASS->disableMuteAutoCaptions(Z)Z"
+                "$EXTENSION_CLASS->$muteHook(Z)Z"
             )
         }
     }

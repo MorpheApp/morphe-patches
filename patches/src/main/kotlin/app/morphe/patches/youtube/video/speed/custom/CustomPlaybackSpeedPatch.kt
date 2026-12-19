@@ -14,6 +14,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
@@ -42,6 +45,7 @@ import app.morphe.patches.youtube.shared.InitializePlaybackSpeedValuesFingerprin
 import app.morphe.patches.youtube.shared.PlaybackSpeedOnItemClickParentFingerprint
 import app.morphe.patches.youtube.shared.SpeedLimiterFingerprint
 import app.morphe.patches.youtube.shared.SpeedLimiterParentFingerprint
+import app.morphe.patches.youtube.video.information.PlaybackSpeedOnItemClickFingerprint
 import app.morphe.patches.youtube.video.speed.settingsMenuVideoSpeedGroup
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
@@ -50,7 +54,9 @@ import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
@@ -288,6 +294,71 @@ internal val customPlaybackSpeedPatch = patch(
                     "$EXTENSION_CLASS->useNewFlyoutMenu(Z)Z"
                 )
             }
+        }
+
+        // The playback speed item of the player settings menu shows the label of the speed in the
+        // speeds of the old playback speed menu, and nothing for a speed that is not one of them.
+        PlaybackSpeedItemSpeedFingerprint.let {
+            it.method.addInstructionsAtControlFlowLabel(
+                it.instructionMatches.last().index,
+                "invoke-static { p2 }, $EXTENSION_CLASS->setPlaybackSpeedItemSpeed(F)V"
+            )
+        }
+
+        PlaybackSpeedItemTextFingerprint.let {
+            it.method.apply {
+                val textIndex = it.instructionMatches.first().index
+                val textRegister = getInstruction<TwoRegisterInstruction>(textIndex).registerA
+
+                addInstructionsAtControlFlowLabel(
+                    textIndex,
+                    """
+                        invoke-static { v$textRegister }, $EXTENSION_CLASS->getPlaybackSpeedItemText(Ljava/lang/String;)Ljava/lang/String;
+                        move-result-object v$textRegister
+                    """
+                )
+            }
+        }
+
+        // The old playback speed menu is a dialog at the bottom of the screen that cannot be dragged,
+        // unlike the other menus. Let it be dragged downward to dismiss it.
+        PlaybackSpeedOnItemClickFingerprint.classDef.apply {
+            val superclasses = generateSequence(classDefBy(superclass!!)) { classDef ->
+                classDef.superclass?.let { classDefByOrNull(it) }
+            }
+            val createViewParameters = listOf(
+                "Landroid/view/LayoutInflater;",
+                "Landroid/view/ViewGroup;",
+                "Landroid/os/Bundle;"
+            )
+            fun Method.isCreateView() = returnType == "Landroid/view/View;" &&
+                    parameterTypes.map { it.toString() } == createViewParameters
+
+            if (methods.any { it.isCreateView() }) {
+                throw PatchException("Old playback speed menu already creates its view")
+            }
+            // The list fragment of the menu that creates the view of the menu.
+            val createViewMethod = superclasses.flatMap { it.methods }.first { method ->
+                method.isCreateView() && method.implementation != null
+            }
+            // The dialog of the dialog fragment.
+            val dialogField = superclasses.flatMap { it.fields }.single { field ->
+                field.type == "Landroid/app/Dialog;"
+            }
+
+            addMethod(
+                name = createViewMethod.name,
+                returnType = "Landroid/view/View;",
+                parameters = createViewParameters,
+                smali = """
+                    invoke-super { p0, p1, p2, p3 }, $superclass->${createViewMethod.name}(${createViewParameters.joinToString("")})Landroid/view/View;
+                    move-result-object v0
+                    iget-object v1, p0, $dialogField
+                    invoke-static { v1, v0 }, $EXTENSION_CLASS->onOldPlaybackSpeedMenuViewCreated(Landroid/app/Dialog;Landroid/view/View;)Landroid/view/View;
+                    move-result-object v0
+                    return-object v0
+                """
+            )
         }
 
         // endregion

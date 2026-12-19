@@ -73,6 +73,8 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.youtube.ambientlight.PageAmbientColors;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
+import app.morphe.extension.youtube.patches.VersionCheckPatch;
+import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerLabel;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -149,6 +151,17 @@ public class ThemePatch extends BaseThemePatch {
     /**
      * Injection point.
      * <p>
+     * When the transparent top bar flags are turned off for the tabs bar, a transparent color
+     * from a page with a server background would be made opaque black ({@code 0 | 0xFF000000}).
+     */
+    @ColorInt
+    public static int getTabsBarColor(@ColorInt int color) {
+        return color == Color.TRANSPARENT ? ThemeUtils.getAppBackgroundColor() : color;
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Called with the original color of a Litho background drawable, before {@link #getValue(int)}.
      * The feed video cards keep their color, otherwise they are not visible on the feed background.
      */
@@ -156,8 +169,7 @@ public class ThemePatch extends BaseThemePatch {
     public static int getFeedCardColor(Drawable drawable, @ColorInt int color) {
         try {
             if (color == DARK_CHIP_AND_CARD_COLOR && keepsFeedCardColor(drawable)) {
-                // Only exact colors are themed. The lowest bit of green is not visible, and blue is not used
-                // because the feed card layout hook flips its lowest bit, which would undo the change.
+                // Only exact colors are themed, and the lowest bit of green is not visible.
                 return color ^ 0x100;
             }
         } catch (Exception ex) {
@@ -383,7 +395,7 @@ public class ThemePatch extends BaseThemePatch {
      * A gradient that fades into a background of the app, such as the fade at the end of the collapsed text
      * of a description, then ends in the selected background color. Each color keeps its own alpha.
      * <p>
-     * Only the gradients made while the description panel is open are changed. Elsewhere the same colors are
+     * Only the gradients made while the description panel is open are changed. Elsewhere, the same colors are
      * the colors of things that keep their own color, such as the gradient over the blurred avatar at the bottom
      * of the feed video cards, which fades into the color of the card.
      *
@@ -1048,7 +1060,11 @@ public class ThemePatch extends BaseThemePatch {
      */
     public static void setRiveSplashScreenBackground(View animationView) {
         try {
-            if (!isRiveSplashScreenEnabled() || !(animationView.getParent() instanceof View parent)) {
+            if (!isRiveSplashScreenEnabled()) {
+                return;
+            }
+            RestoredMiniplayerLabel.setSplashAnimationView(animationView);
+            if (!(animationView.getParent() instanceof View parent)) {
                 return;
             }
 
@@ -1508,6 +1524,7 @@ public class ThemePatch extends BaseThemePatch {
      */
     public static void setSplashAnimationLottie(LottieAnimationView view, int resourceId) {
         try {
+            RestoredMiniplayerLabel.setSplashAnimationView(view);
             // The Morphe styles replace the YouTube logo animation with the Morphe one.
             if (SplashAnimationPatch.setBrandedSplashAnimation(view)) {
                 return;
@@ -1535,7 +1552,26 @@ public class ThemePatch extends BaseThemePatch {
      * Injection point.
      */
     public static boolean showSplashScreen(boolean original) {
-        return SharedYouTubeSettings.SPLASH_SCREEN_STYLE.get() != SplashScreenAnimationStyle.DISABLED && original;
+        final boolean show = SharedYouTubeSettings.SPLASH_SCREEN_STYLE.get()
+                != SplashScreenAnimationStyle.DISABLED && original;
+        // The removal of the startup animation is only hooked with 21.30 and newer.
+        if (VersionCheckPatch.IS_21_30_OR_GREATER) {
+            RestoredMiniplayerLabel.setSplashScreenShowing(show);
+        }
+        return show;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when the startup animation is removed from the window.
+     */
+    public static void onSplashScreenRemoved() {
+        try {
+            RestoredMiniplayerLabel.onSplashScreenRemoved();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onSplashScreenRemoved failure", ex);
+        }
     }
 
     /**
