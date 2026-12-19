@@ -28,6 +28,10 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String LIST_ITEM_EXTRA_DETAILS_PATH = "music_list_item_extra_details.e";
     private static final String TIMED_LYRICS_IDENTIFIER = "timed_lyrics";
     private static final String TOGGLE_BUTTON_PATH = "toggle_button.e";
+    /**
+     * Browse id prefix of a channel. Artist pages are channels.
+     */
+    private static final String ARTIST_BROWSE_ID_PREFIX = "UC";
 
     /**
      * Resource id of the search box, resolved on first use.
@@ -175,6 +179,30 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void hideNewButton(View view) {
         Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);
+    }
+
+    /**
+     * @return If any of the options that hide Library items is on.
+     */
+    public static boolean isHideLibraryItemsEnabled() {
+        return Settings.HIDE_LIBRARY_ARTISTS.get();
+    }
+
+    /**
+     * Called by the Library item filter of {@link app.morphe.extension.music.patches.PlaylistTagsPatch}.
+     *
+     * @param browseId The browse id of a Library list or grid item, or null if it has none.
+     * @return If the item should be hidden.
+     */
+    public static boolean hideLibraryItem(@Nullable String browseId) {
+        if (browseId == null) return false;
+
+        final boolean hide = browseId.startsWith(ARTIST_BROWSE_ID_PREFIX)
+                && Settings.HIDE_LIBRARY_ARTISTS.get();
+        if (hide) {
+            Logger.printDebug(() -> "Hiding Library item: " + browseId);
+        }
+        return hide;
     }
 
     /**
