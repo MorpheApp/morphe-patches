@@ -14,6 +14,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.CaptioningManager.CaptionStyle;
 
 import androidx.annotation.Nullable;
 
@@ -107,7 +108,7 @@ public final class DualCaptionOverlay extends ViewGroup {
         final boolean ordinary = CaptionPosition.hasDefaultPlacement(view);
         final boolean below = ordinary && CaptionProfiles.primaryBelow();
         final boolean changed = layer.bind(first, second, paint, primary,
-                CaptionProfiles.bilingualSecondary(primary), CaptionBaseStyle.overlayForeground(),
+                CaptionProfiles.bilingualSecondary(primary), CaptionBaseStyle.overlayStyle(),
                 window.patch_getCaptionBackgroundColor(),
                 reset || previous.firstKey() != lanes.firstKey(), reset || previous.secondKey() != lanes.secondKey());
         // A pending row sets the anchor for this sample, in either display order.
@@ -132,13 +133,13 @@ public final class DualCaptionOverlay extends ViewGroup {
     /** Bind both profiles. The host supplies its actual line color. */
     boolean bind(String first, String second, TextPaint paint,
                  CaptionAppearanceStyle main, CaptionAppearanceStyle companion,
-                 int foreground, int nativeLine, boolean resetFirst, boolean resetSecond) {
+                 @Nullable CaptionStyle style, int nativeLine, boolean resetFirst, boolean resetSecond) {
         // Playback's host window owns the shared fill and any authored border.
         // Keep a withheld companion invisible until onMeasure decides whether it fits again.
         primary.setVisibility(first.isEmpty() ? GONE : VISIBLE);
         secondary.setVisibility(second.isEmpty() ? GONE : hiddenForSpace ? INVISIBLE : VISIBLE);
-        final boolean firstChanged = primary.configure(first, paint, main, foreground, main.lineColor(nativeLine), resetFirst);
-        final boolean secondChanged = secondary.configure(second, paint, companion, foreground, companion.lineColor(nativeLine), resetSecond);
+        final boolean firstChanged = primary.configure(first, paint, main, style, main.lineColor(nativeLine), resetFirst);
+        final boolean secondChanged = secondary.configure(second, paint, companion, style, companion.lineColor(nativeLine), resetSecond);
         // The row already knows when its identity, text or metrics changed.
         if (held == primary && firstChanged || held == secondary && secondChanged) held = null;
         return firstChanged || secondChanged;

@@ -450,6 +450,7 @@ public final class NativeCaptionFormatting {
 
     /** Replace the native publisher size before script spans measure their baseline. */
     public static void applyPublisherSize(Spannable text, Object source) {
+        if (!CaptionsActive.captions()) return;
         try {
             if (!(source instanceof Pen pen)) return;
             int size = pen.patch_getCaptionSize();
@@ -468,7 +469,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static void applyPen(SpannableStringBuilder text, Object source) {
-        if (Utils.isEmpty(text) || !(source instanceof Pen pen)
+        if (!CaptionsActive.captions() || Utils.isEmpty(text) || !(source instanceof Pen pen)
                 || (TranslatedCaptionPensPatch.isAutoTranslated()
                     && !TranslatedCaptionPensPatch.preservesPublisherPens())) return;
         SegmentBackground background = pen.patch_getSegmentBackground();

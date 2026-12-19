@@ -78,6 +78,8 @@ import app.morphe.extension.youtube.settings.preference.YouTubePreferenceFragmen
 @SuppressWarnings("deprecation")
 public final class CaptionAppearanceEditor {
     private static final String PREFIX = "morphe_caption_appearance_";
+    private static final int PREVIEW_VERTICAL_INSETS_DP = 132;
+    private static final int STYLE_SWITCH_HEIGHT_DP = 48;
     private static final int EDGE_CARD_HEIGHT_DP = 64;
     private static final int EDGE_SAMPLE_HEIGHT_DP = 28;
     private static final int ADD_FONT = -2;
@@ -205,20 +207,22 @@ public final class CaptionAppearanceEditor {
     private void buildPanel(LinearLayout root, Toolbar toolbar, Configuration configuration) {
         root.removeAllViews();
         toolbar.getMenu().clear();
-        boolean androidStyle = styling && Settings.USE_ANDROID_CAPTION_STYLE.get();
-        boolean wide = configuration.screenWidthDp >= 480
+        final boolean androidStyle = styling && Settings.USE_ANDROID_CAPTION_STYLE.get();
+        final boolean wide = configuration.screenWidthDp >= 480
                 && configuration.orientation == Configuration.ORIENTATION_LANDSCAPE;
         LinearLayout body = new LinearLayout(context);
         body.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         var example = new CaptionAppearancePreview(context, androidStyle);
         example.setBackground(surface(Color.BLACK, 12, Color.TRANSPARENT));
         example.setClipToOutline(true);
-        int width = wide ? Math.min(configuration.screenWidthDp * 4 / 10, Math.max(128, (configuration.screenHeightDp - (styling ? 180 : 132)) * 16 / 9))
+        final int previewHeight = configuration.screenHeightDp - PREVIEW_VERTICAL_INSETS_DP
+                - (styling ? STYLE_SWITCH_HEIGHT_DP : 0);
+        final int width = wide ? Math.min(configuration.screenWidthDp * 4 / 10, previewHeight * 16 / 9)
                 : Math.min(configuration.screenWidthDp - 32, Math.min(560, configuration.screenHeightDp * 4 / 7));
         LinearLayout sample = column(context);
         sample.setGravity(Gravity.CENTER_HORIZONTAL);
         sample.setPadding(Dim.dp16, Dim.dp12, Dim.dp16, Dim.dp12);
-        int previewWidth = Dim.dp(Math.max(128, width));
+        final int previewWidth = Dim.dp(Math.max(128, width));
         sample.addView(example, new LinearLayout.LayoutParams(previewWidth, -2));
         body.addView(sample, new LinearLayout.LayoutParams(wide ? previewWidth + Dim.dp32 : -1, -2));
 

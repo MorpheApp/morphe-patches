@@ -162,8 +162,7 @@ public final class CaptionAppearancePreview extends FrameLayout {
             // Preview has no native caption window behind the rows.
             captions.setBackgroundColor(style == null
                     ? appearance.windowColor(CaptionBaseStyle.windowColor()) : style.windowColor);
-            captions.bind(primaryText, dual ? companionText : "", paint, appearance, secondaryAppearance,
-                    style == null ? Color.WHITE : style.foregroundColor,
+            captions.bind(primaryText, dual ? companionText : "", paint, appearance, secondaryAppearance, style,
                     style == null ? CaptionBaseStyle.backgroundColor() : style.backgroundColor, true, true);
             captions.arrange(dual && primaryBelow, gap, textSize);
             captions.forceLayout();

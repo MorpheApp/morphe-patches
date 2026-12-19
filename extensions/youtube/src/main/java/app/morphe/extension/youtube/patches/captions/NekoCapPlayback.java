@@ -9,7 +9,6 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.os.Build;
@@ -290,7 +289,7 @@ final class NekoCapPlayback {
             CaptionVideoGeometry.requestCaptionLayout();
             NekoCap.trace("overlay-drawing");
         }
-        row.configure(text, paint, appearance, style == null ? Color.WHITE : style.foregroundColor,
+        row.configure(text, paint, appearance, style,
                 appearance.lineColor(style == null ? CaptionBaseStyle.backgroundColor() : style.backgroundColor), true);
         row.setBackgroundColor(appearance.windowColor(
                 style == null ? CaptionBaseStyle.windowColor() : style.windowColor));

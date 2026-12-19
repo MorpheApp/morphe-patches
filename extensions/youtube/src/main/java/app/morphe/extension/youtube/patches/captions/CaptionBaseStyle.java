@@ -28,18 +28,18 @@ public final class CaptionBaseStyle {
 
     private CaptionBaseStyle() {}
 
-    // The native measurement paint lacks the text color. Share the last system
-    // foreground with the two overlay rows without polling Android on each frame.
-    private static volatile int overlayForeground = Color.WHITE;
+    // The native measurement paint lacks the foreground and edge. Reuse the
+    // style YouTube read instead of polling Android when binding each row.
+    @Nullable private static volatile CaptionStyle overlayStyle;
 
-    static int overlayForeground() { return overlayForeground; }
+    @Nullable static CaptionStyle overlayStyle() { return overlayStyle; }
     static int backgroundColor() { return LINE_BACKGROUND; }
     static int windowColor() { return TRANSPARENT_WINDOW; }
     @Nullable static Typeface typeface() { return null; }
 
     public static int foregroundColor(CaptionStyle style) {
         if (CaptionsActive.morpheStyle()) return Color.WHITE;
-        if (CaptionsActive.captions()) overlayForeground = style.foregroundColor;
+        if (CaptionsActive.captions()) overlayStyle = style;
         return style.foregroundColor;
     }
 

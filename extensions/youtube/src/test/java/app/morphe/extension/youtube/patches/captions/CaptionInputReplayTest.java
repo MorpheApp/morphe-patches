@@ -21,13 +21,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
-public class CaptionInputReplayTest {
-    @org.junit.BeforeClass
-    public static void captionsActive() {
-        CaptionsActive.overrideForTest(true, true);
-    }
-
-
+public class CaptionInputReplayTest extends CaptionsEnabledTest {
     @Test
     public void noProgressBulkReadDoesNotSpinOrLoseTheNextByte() throws Exception {
         byte[] bytes = {0, 1, 2, 3};

@@ -35,7 +35,7 @@ public final class CaptionsActive {
     }
 
     /** Unit tests only. */
-    public static void overrideForTest(boolean captions, boolean morpheStyle) {
+    static void overrideForTest(@Nullable Boolean captions, @Nullable Boolean morpheStyle) {
         captionsOverride = captions;
         morpheStyleOverride = morpheStyle;
     }
