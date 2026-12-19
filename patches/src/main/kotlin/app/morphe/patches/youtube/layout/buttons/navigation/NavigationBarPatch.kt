@@ -249,6 +249,7 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_hide_subscriptions_button"),
             SwitchPreference("morphe_hide_notifications_button"),
             SwitchPreference("morphe_hide_you_button"),
+            SwitchPreference("morphe_move_you_button_to_toolbar", summary = true),
             SwitchPreference("morphe_show_search_button"),
             SwitchPreference("morphe_show_watch_later_button"),
             SwitchPreference("morphe_show_settings_button"),
