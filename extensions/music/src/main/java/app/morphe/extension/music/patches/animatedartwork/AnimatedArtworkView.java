@@ -56,6 +56,7 @@ import java.util.Map;
 
 import app.morphe.extension.music.patches.AppleMusicPlayerPatch;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
+import app.morphe.extension.music.shared.ArtworkOverlayCleaner;
 import app.morphe.extension.music.shared.ParentClipping;
 import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.music.settings.Settings;
@@ -349,6 +350,7 @@ final class AnimatedArtworkView extends TextureView
 
     void remove() {
         resetFullscreenState();
+        ArtworkOverlayCleaner.restore(this);
         playbackErrorListener = null;
         if (getParent() instanceof ViewGroup parent) {
             parent.removeView(this);
@@ -420,6 +422,7 @@ final class AnimatedArtworkView extends TextureView
     @Override
     protected void onDetachedFromWindow() {
         resetFullscreenState();
+        ArtworkOverlayCleaner.restore(this);
         playerPage = null;
         miniplayer = null;
         getViewTreeObserver().removeOnPreDrawListener(this);
@@ -471,6 +474,12 @@ final class AnimatedArtworkView extends TextureView
                 setParentClipping(!shown);
                 // Keep the player artwork until the first frame, then show only the video.
                 setThumbnailImageAlpha(shown && rendering ? IMAGE_ALPHA_TRANSPARENT : IMAGE_ALPHA_OPAQUE);
+                if (shown && rendering) {
+                    // The double tap to seek overlay dims the video where the artwork was.
+                    ArtworkOverlayCleaner.clearViewsAbove(this, thumbnail, playerPage);
+                } else {
+                    ArtworkOverlayCleaner.restore(this);
+                }
                 if (fullscreenOverlay != null) {
                     if (!shown || !rendering) {
                         resetFullscreenState();
