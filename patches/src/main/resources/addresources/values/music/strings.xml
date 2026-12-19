@@ -664,7 +664,7 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_discord_rpc_activity_name_entry_author">Artist</string>
     <string name="morphe_discord_rpc_activity_name_entry_title">Song title</string>
     <string name="morphe_discord_rpc_button_label_summary">Text of the button that opens the track</string>
-    <string name="morphe_discord_rpc_details_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+    <string name="morphe_discord_rpc_placeholders_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
     <string name="morphe_discord_rpc_hide_when_paused_summary">Remove the track from your profile while playback is paused</string>
     <string name="morphe_music_discord_rpc_metadata_cleanup_title">Clean up metadata</string>
     <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Remove clutter such as \"Official Video\", \"Remastered\" and \"- Topic\"</string>
@@ -672,7 +672,6 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_discord_rpc_show_album_summary">Show the album name with the artwork</string>
     <string name="morphe_discord_rpc_show_buttons_summary">Show a button that opens the track in YouTube Music</string>
     <string name="morphe_discord_rpc_show_timestamps_summary">Show the elapsed and remaining time of the track</string>
-    <string name="morphe_discord_rpc_state_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
 
     <!-- interaction.soundproof.soundProofPatch -->
     <!-- 'SoundProof' must be kept untranslated -->
