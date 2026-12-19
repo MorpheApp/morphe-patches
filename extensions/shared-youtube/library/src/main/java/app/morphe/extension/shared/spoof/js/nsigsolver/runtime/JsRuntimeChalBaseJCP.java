@@ -65,6 +65,12 @@ public abstract class JsRuntimeChalBaseJCP extends JsChallengeProvider {
     // Track the current player hash loaded in the JS runtime
     private String loadedPlayerHash = "";
 
+    /**
+     * Set by the runtime when it ended during a solve and was replaced by a new one,
+     * so the challenges are solved again and the failure is not an error yet.
+     */
+    protected boolean runtimeRestarted;
+
     // LRU Cache equivalent
     @GuardedBy("itself")
     protected final Map<String, String> cache = Utils.createSizeRestrictedMap(15, true);
@@ -183,7 +189,14 @@ public abstract class JsRuntimeChalBaseJCP extends JsChallengeProvider {
             for (JsChallengeRequest request : requests) {
                 responses.add(new JsChallengeProviderResponse(request, ex));
             }
-            Logger.printException(() -> "BulkSolve failed", ex);
+            if (runtimeRestarted) {
+                Logger.printDebug(() -> "BulkSolve failed, the JavaScript runtime was restarted", ex);
+            } else if (Thread.currentThread().isInterrupted()) {
+                // The request that waits for the challenges timed out and was cancelled.
+                Logger.printDebug(() -> "BulkSolve interrupted", ex);
+            } else {
+                Logger.printException(() -> "BulkSolve failed", ex);
+            }
         }
 
         return responses;

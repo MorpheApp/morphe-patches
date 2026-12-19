@@ -2401,6 +2401,12 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <!-- misc.links.openSharedLinksPatch -->
     <string name="morphe_open_shared_links_no_link">No YouTube link in the shared text</string>
 
+    <!-- misc.litho.rendernext.forceRenderNextPatch -->
+    <string name="morphe_force_rendernext_title">Force RenderNext</string>
+    <string name="morphe_force_rendernext_summary_on">Layout components are drawn with RenderNext, the newer renderer of the app. Components hidden by Morphe are still drawn with Litho</string>
+    <string name="morphe_force_rendernext_summary_off">Layout components are drawn with the renderer chosen by the app</string>
+    <string name="morphe_force_rendernext_user_dialog_message">RenderNext is still experimental in the app, and some components can be drawn incorrectly or not at all</string>
+
     <!-- misc.playercontrols.legacyPlayerControlsPatch -->
     <string name="morphe_restore_old_player_buttons_title">Restore old player button style</string>
     <string name="morphe_restore_old_player_buttons_summary">Reverts the bold video player controls to the older, thinner visual style</string>
