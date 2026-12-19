@@ -22,6 +22,7 @@ import java.util.WeakHashMap;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
@@ -31,6 +32,12 @@ public final class FixPagePaddingPatch {
      * The panel container shown above the page instead of on the watch page.
      */
     private static final int APP_ENGAGEMENT_PANEL_ID = ResourceUtils.getIdIdentifier("app_engagement_panel");
+
+    /**
+     * The query text field of the search results toolbar. Used to keep treating the closing search
+     * page as search while it is still shown during its exit animation.
+     */
+    private static final int SEARCH_QUERY_ID = ResourceUtils.getIdIdentifier("search_query");
 
     /**
      * Padding compensations deferred until the list of a starting activity is shown.
@@ -63,11 +70,13 @@ public final class FixPagePaddingPatch {
      * The original margin is also kept while the page hides the navigation bar, such as a conversation
      * of the direct messages, as there is no navigation bar to keep behind the keyboard, and the text
      * fields at the bottom of such a page rely on the margin to stay above the keyboard.
-     * Except for the text fields of a panel shown above the page, as above.
+     * Except for the search page, which also hides the navigation bar but has no bottom text field,
+     * and must keep the full height so its closing animation is not clipped at the keyboard height.
+     * And except for the text fields of a panel shown above the page, as above.
      *
      * @param original The keyboard height the app computed for the margin.
      * @return 0 to keep the layout at the bottom, or the keyboard height if the watch page,
-     *         a page without the navigation bar or the legacy miniplayer is shown.
+     *         a page without the navigation bar (other than search) or the legacy miniplayer is shown.
      */
     public static int getKeyboardMargin(int original) {
         try {
@@ -83,7 +92,8 @@ public final class FixPagePaddingPatch {
                     ? null
                     : activity.findViewById(NavigationBarPatch.PIVOT_BAR);
             if (navigationBar != null && navigationBar.getVisibility() == View.GONE
-                    && !isFocusInAppEngagementPanel()) {
+                    && !isFocusInAppEngagementPanel()
+                    && !isSearchShown(activity)) {
                 return original;
             }
 
@@ -103,6 +113,22 @@ public final class FixPagePaddingPatch {
 
         keyboardMarginRemoved = true;
         return 0;
+    }
+
+    /**
+     * @return If the search results page is shown, including while it is closing.
+     */
+    private static boolean isSearchShown(Activity activity) {
+        if (NavigationBar.isSearchBarActive()) {
+            return true;
+        }
+        // During the in-app back button close animation the search bar is already marked as
+        // closing, but the search page and its query field are still shown until it detaches.
+        if (activity == null || SEARCH_QUERY_ID == 0) {
+            return false;
+        }
+        View searchQuery = activity.findViewById(SEARCH_QUERY_ID);
+        return searchQuery != null && searchQuery.isShown();
     }
 
     /**
