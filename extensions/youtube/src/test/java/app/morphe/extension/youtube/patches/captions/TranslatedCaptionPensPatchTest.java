@@ -20,6 +20,11 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class TranslatedCaptionPensPatchTest {
+    @org.junit.BeforeClass
+    public static void captionsActive() {
+        CaptionsActive.overrideForTest(true, true);
+    }
+
     private static final int DEFAULT_PEN = Integer.MIN_VALUE;
 
     @SuppressWarnings("ClassCanBeRecord")

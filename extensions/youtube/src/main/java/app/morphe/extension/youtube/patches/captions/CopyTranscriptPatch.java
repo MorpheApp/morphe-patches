@@ -108,7 +108,7 @@ public final class CopyTranscriptPatch {
      *              Panels reuse their header, so this is called for every panel.
      */
     public static void onPanelHeaderSetUp(@Nullable View panel) {
-        if (!Settings.CAPTIONS_ACTIVE) return;
+        if (!CaptionsActive.captions()) return;
         if (panel == null) return;
 
         final boolean showCopy = Settings.COPY_TRANSCRIPT.get();
@@ -207,7 +207,7 @@ public final class CopyTranscriptPatch {
      * Called by {@link FlyoutUtils} for the menus of Shorts.
      */
     public static int addFlyoutButton(Object flyoutPanel, int nextButtonIndex, String videoId) {
-        if (!Settings.CAPTIONS_ACTIVE) return nextButtonIndex;
+        if (!CaptionsActive.captions()) return nextButtonIndex;
         if (!Settings.COPY_TRANSCRIPT.get() || !Settings.COPY_TRANSCRIPT_SHORTS_FLYOUT.get()
                 || videoId.isEmpty()) {
             return nextButtonIndex;

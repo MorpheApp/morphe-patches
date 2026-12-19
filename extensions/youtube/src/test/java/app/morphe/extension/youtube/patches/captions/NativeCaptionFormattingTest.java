@@ -19,6 +19,11 @@ import java.text.BreakIterator;
 import java.util.Locale;
 
 public class NativeCaptionFormattingTest {
+    @org.junit.BeforeClass
+    public static void captionsActive() {
+        CaptionsActive.overrideForTest(true, true);
+    }
+
     @Test
     public void recognizesOnlyDotDelimitedMonospaceAnimationPadding() {
         String fragment = "\u200b\u200b\u200b \u200b.\u00a0\u00a0\u00a0\u00a0ABCDE"

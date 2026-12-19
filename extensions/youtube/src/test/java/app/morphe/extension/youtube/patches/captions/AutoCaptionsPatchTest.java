@@ -24,6 +24,11 @@ import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.Ma
 import org.junit.Test;
 
 public class AutoCaptionsPatchTest {
+    @org.junit.BeforeClass
+    public static void captionsActive() {
+        CaptionsActive.overrideForTest(true, true);
+    }
+
     @Test
     public void readyClosesOnlyItsOwnStartupWindowAndCannotRearmIt() {
         class Player implements AutoCaptionsPatch.CaptionStartup {

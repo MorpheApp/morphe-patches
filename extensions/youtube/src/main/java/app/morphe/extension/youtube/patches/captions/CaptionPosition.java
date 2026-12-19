@@ -50,7 +50,7 @@ public final class CaptionPosition {
 
     /** Authored non-default windows must not follow the Watch player's control-avoidance animation. */
     public static boolean preservePublisherAnchor(Object cue) {
-        if (!Settings.CAPTIONS_ACTIVE) return false;
+        if (!CaptionsActive.captions()) return false;
         try {
             return CaptionVideoGeometry.isRegularCaptionViewport()
                     && !CaptionTracks.hasBilingualAppearance()
@@ -79,7 +79,7 @@ public final class CaptionPosition {
 
     /** The native Watch rewrite only affects lists with exactly one visible, nonempty cue. */
     public static boolean preserveSinglePublisherPlacement(@Nullable List<?> cues) {
-        if (!Settings.CAPTIONS_ACTIVE) return false;
+        if (!CaptionsActive.captions()) return false;
         try {
             if (cues == null) return false;
             StableCaptionBlocks.Cue active = null;
@@ -127,7 +127,7 @@ public final class CaptionPosition {
 
     /** Uses the active cue rather than the cue last bound to a reused window. */
     public static void applyAlternatePublisherPositions(ViewGroup parent, SparseArray<?> cues, SparseArray<?> windows) {
-        if (!Settings.CAPTIONS_ACTIVE) return;
+        if (!CaptionsActive.captions()) return;
         try {
             final int width = parent.getWidth();
             if (width <= 0) return;

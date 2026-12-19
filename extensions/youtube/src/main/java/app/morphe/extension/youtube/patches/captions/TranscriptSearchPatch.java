@@ -99,7 +99,7 @@ public final class TranscriptSearchPatch {
     }
 
     public static boolean isEnabled() {
-        return Settings.CAPTIONS_ACTIVE && Settings.TRANSCRIPT_SEARCH.get();
+        return CaptionsActive.captions() && Settings.TRANSCRIPT_SEARCH.get();
     }
 
     @SuppressWarnings("SameReturnValue")
@@ -240,7 +240,7 @@ public final class TranscriptSearchPatch {
      * Opens the search of the video in the regular player.
      */
     public static void openSearch() {
-        if (!Settings.CAPTIONS_ACTIVE) return;
+        if (!CaptionsActive.captions()) return;
         try {
             String videoId = VideoInformation.getVideoId();
             Activity activity = Utils.getActivity();

@@ -19,6 +19,11 @@ import static app.morphe.extension.youtube.patches.captions.FakeTranslator.sessi
 import static org.junit.Assert.*;
 
 public class UploadedCaptionAttemptTest {
+    @org.junit.BeforeClass
+    public static void captionsActive() {
+        CaptionsActive.overrideForTest(true, true);
+    }
+
     private static final String VIDEO = "26P1KyvrmjI";
     private final Map<Field, Object> saved = new LinkedHashMap<>();
     private final Object catalog = new Object();

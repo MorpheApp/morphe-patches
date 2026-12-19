@@ -17,7 +17,6 @@ import android.view.accessibility.CaptioningManager.CaptionStyle;
 
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.youtube.settings.Settings;
 
 /** Ordinary caption defaults shared by native windows, external rows and previews. */
 @SuppressWarnings("unused")
@@ -39,42 +38,42 @@ public final class CaptionBaseStyle {
     @Nullable static Typeface typeface() { return null; }
 
     public static int foregroundColor(CaptionStyle style) {
-        if (Settings.MORPHE_CAPTION_STYLE_ACTIVE) return Color.WHITE;
-        if (Settings.CAPTIONS_ACTIVE) overlayForeground = style.foregroundColor;
+        if (CaptionsActive.morpheStyle()) return Color.WHITE;
+        if (CaptionsActive.captions()) overlayForeground = style.foregroundColor;
         return style.foregroundColor;
     }
 
     public static int backgroundColor(CaptionStyle style) {
-        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? backgroundColor() : style.backgroundColor;
+        return CaptionsActive.morpheStyle() ? backgroundColor() : style.backgroundColor;
     }
 
     public static int windowColor(CaptionStyle style) {
-        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? windowColor() : style.windowColor;
+        return CaptionsActive.morpheStyle() ? windowColor() : style.windowColor;
     }
 
     public static int edgeColor(CaptionStyle style) {
-        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? Color.BLACK : style.edgeColor;
+        return CaptionsActive.morpheStyle() ? Color.BLACK : style.edgeColor;
     }
 
     public static int edgeType(CaptionStyle style) {
-        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? CaptionStyle.EDGE_TYPE_NONE : style.edgeType;
+        return CaptionsActive.morpheStyle() ? CaptionStyle.EDGE_TYPE_NONE : style.edgeType;
     }
 
     public static boolean hasBackgroundColor(CaptionStyle style) {
-        return Settings.MORPHE_CAPTION_STYLE_ACTIVE || style.hasBackgroundColor();
+        return CaptionsActive.morpheStyle() || style.hasBackgroundColor();
     }
 
     @Nullable
     public static Typeface typeface(CaptionStyle style) {
-        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? typeface() : style.getTypeface();
+        return CaptionsActive.morpheStyle() ? typeface() : style.getTypeface();
     }
 
     public static float fontScale(CaptioningManager manager) {
-        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? 1f : manager.getFontScale();
+        return CaptionsActive.morpheStyle() ? 1f : manager.getFontScale();
     }
 
     public static float fontScale(float scale) {
-        return Settings.MORPHE_CAPTION_STYLE_ACTIVE ? 1f : scale;
+        return CaptionsActive.morpheStyle() ? 1f : scale;
     }
 
     // Community cues have no native caption window to supply a scaled font.

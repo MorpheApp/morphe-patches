@@ -61,7 +61,7 @@ final class NekoCapPlayback {
     }
 
     static boolean isEnabled() {
-        return Settings.CAPTIONS_ACTIVE && isSupported() && Settings.COMMUNITY_CAPTIONS.get();
+        return CaptionsActive.captions() && isSupported() && Settings.COMMUNITY_CAPTIONS.get();
     }
 
     private static boolean isPatchIncluded() { return false; }
@@ -273,7 +273,7 @@ final class NekoCapPlayback {
         Context context = player.getContext();
         var appearance = CaptionProfiles.communitySingle();
         var paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-        var manager = Settings.MORPHE_CAPTION_STYLE_ACTIVE ? null : context.getSystemService(CaptioningManager.class);
+        var manager = CaptionsActive.morpheStyle() ? null : context.getSystemService(CaptioningManager.class);
         var style = manager == null ? null : manager.getUserStyle();
         var metrics = context.getResources().getDisplayMetrics();
         paint.setTypeface(style == null ? CaptionBaseStyle.typeface() : style.getTypeface());

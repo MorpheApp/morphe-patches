@@ -23,6 +23,11 @@ import java.util.HashMap;
 import java.util.List;
 
 public class NativeCaptionDirectionTest {
+    @org.junit.BeforeClass
+    public static void captionsActive() {
+        CaptionsActive.overrideForTest(true, true);
+    }
+
     @Test public void terminalSpacerConsumesNoVerticalCell() {
         String full = "日".repeat(64);
         assertEquals(64, NativeCaptionDirection.groupedUnits(full + "\u200B", java.util.List.of()).size());

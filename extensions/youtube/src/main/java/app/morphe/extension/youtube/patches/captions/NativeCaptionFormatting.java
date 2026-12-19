@@ -61,7 +61,7 @@ public final class NativeCaptionFormatting {
     private NativeCaptionFormatting() {}
 
     public static boolean useLazyCaptionText(boolean original) {
-        return Settings.CAPTIONS_ACTIVE || original;
+        return CaptionsActive.captions() || original;
     }
 
     /**
@@ -70,7 +70,7 @@ public final class NativeCaptionFormatting {
      */
     public static CharSequence appendStyledCaption(CharSequence previous, CharSequence part) {
         try {
-            if (!Settings.CAPTIONS_ACTIVE || previous.length() == 0 || !shareable(part))
+            if (!CaptionsActive.captions() || previous.length() == 0 || !shareable(part))
                 return new SpannableStringBuilder(previous).append(part);
             SpannableStringBuilder buffer;
             if (previous instanceof StyledPrefix prefix && prefix.end == prefix.buffer.length()) {
@@ -243,7 +243,7 @@ public final class NativeCaptionFormatting {
 
     /** Only the existing contour choice. Keep row measurements and native insets untouched. */
     public static boolean roundedLine(View row, boolean rounded) {
-        if (!Settings.CAPTIONS_ACTIVE) return rounded;
+        if (!CaptionsActive.captions()) return rounded;
         try {
             return rounded || row.getParent() instanceof Window window && ordinary(window.patch_getStyledCue());
         } catch (Exception ex) {
@@ -284,7 +284,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static boolean readPublisherPlacement(Attributes attributes, boolean inherited) {
-        if (!Settings.CAPTIONS_ACTIVE) return inherited;
+        if (!CaptionsActive.captions()) return inherited;
         if (TranslatedCaptionPensPatch.isParsedAutomatic()) return false;
         return inherited || value(attributes, "ap", 8, null) != null
                 || value(attributes, "ah", 100, null) != null
@@ -293,7 +293,7 @@ public final class NativeCaptionFormatting {
 
     /** Matching text can be redrawn with a different authored background. */
     public static boolean canReuseCue(boolean sameText, Object view, Object nextCue) {
-        if (!Settings.CAPTIONS_ACTIVE) return sameText;
+        if (!CaptionsActive.captions()) return sameText;
         try {
             return hasReusableStyle(sameText, view, nextCue);
         } catch (Exception ex) {
@@ -354,7 +354,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static int resolveAlternateLineBackground(int userColor, @Nullable Object cue) {
-        if (!Settings.CAPTIONS_ACTIVE) return userColor;
+        if (!CaptionsActive.captions()) return userColor;
         try {
             final int nativeColor = resolveLineBackground(userColor, cue);
             CaptionAppearanceStyle appearance = forCue(cue);
@@ -369,7 +369,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static void refreshLineBackground(ViewGroup view) {
-        if (!Settings.CAPTIONS_ACTIVE) return;
+        if (!CaptionsActive.captions()) return;
         try {
             final int color = ((AlternateWindow) view).patch_resolvedLineBackground();
             for (int i = 0, count = view.getChildCount(); i < count; i++) {
@@ -411,7 +411,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static void appendLegacyEmphasis(StringBuilder tags, Object source, boolean closing) {
-        if (!Settings.CAPTIONS_ACTIVE) return;
+        if (!CaptionsActive.captions()) return;
         Pen pen = (Pen) source;
         int family = pen.patch_getFontFamily();
         int offset = pen.patch_getScriptOffset();
@@ -798,7 +798,7 @@ public final class NativeCaptionFormatting {
      * for the stock row draw when it still needs to run.
      */
     public static int drawSegmentBackgrounds(View row, Canvas canvas, Layout layout, Path rowPath, Paint paint) {
-        if (!Settings.CAPTIONS_ACTIVE) return paint.getAlpha();
+        if (!CaptionsActive.captions()) return paint.getAlpha();
         final int original = paint.getColor();
         try {
             return drawLineBackground(row, canvas, layout, rowPath, paint, original);
@@ -1074,7 +1074,7 @@ public final class NativeCaptionFormatting {
 
     @Nullable
     public static WindowStyle readWindowStyle(Attributes attrs, @Nullable WindowStyle inherited) {
-        if (!Settings.CAPTIONS_ACTIVE) return inherited;
+        if (!CaptionsActive.captions()) return inherited;
         // Window attributes belong to the delivered cue and do not map source words to target words.
         int alignment = value(attrs, "ju", 2, inherited == null ? -1 : inherited.alignment);
         int printDirection = value(attrs, "pd", 3, inherited == null ? 0 : inherited.printDirection);
@@ -1152,7 +1152,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static void applyWindowCue(ViewGroup view, List<CharSequence> visible, List<CharSequence> full) {
-        if (!Settings.CAPTIONS_ACTIVE) return;
+        if (!CaptionsActive.captions()) return;
         try {
             Window window = (Window) view;
             Object cue = window.patch_getStyledCue();
@@ -1180,7 +1180,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static CharSequence prepareRowText(View row, CharSequence text, int userEdge) {
-        if (!Settings.CAPTIONS_ACTIVE) return text;
+        if (!CaptionsActive.captions()) return text;
         try {
             return styleRowText(row, text, userEdge);
         } catch (Exception ex) {
@@ -1298,7 +1298,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static boolean applyWindowBackground(ViewGroup view, int userColor) {
-        if (!Settings.CAPTIONS_ACTIVE) return false;
+        if (!CaptionsActive.captions()) return false;
         try {
             Window window = (Window) view;
             window.patch_setUserWindowColor(userColor);

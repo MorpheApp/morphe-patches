@@ -22,6 +22,11 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 public class CaptionInputReplayTest {
+    @org.junit.BeforeClass
+    public static void captionsActive() {
+        CaptionsActive.overrideForTest(true, true);
+    }
+
 
     @Test
     public void noProgressBulkReadDoesNotSpinOrLoseTheNextByte() throws Exception {
