@@ -70,8 +70,8 @@ import app.morphe.extension.youtube.shared.PlayerType;
  * Feed pages (home, subscriptions) take the color of the thumbnails near the top of the screen,
  * and follow them when the page is scrolled. Channel pages take it from the banner and avatar.
  * The search pages, the 'You' tab and its pages, such as the history, the playlists and the downloads,
- * the notifications, the comments a notification opens and the list of all the subscribed channels
- * glow with the colors of the feed.
+ * the notifications, the comments a notification opens, the messages and the list of all the
+ * subscribed channels glow with the colors of the feed.
  * YouTube's own glow of a page, such as the one of the 'You' tab with the color of the avatar,
  * is hidden, so all pages glow alike.
  * The glow is the background of the whole page with all its tabs, and the page colored
@@ -86,8 +86,8 @@ public final class PageAmbientColors {
         NONE, FEED, CHANNEL,
         /**
          * The search pages, the 'You' tab and its pages, the notifications, the comments a
-         * notification opens and the list of all the subscribed channels, which glow with the
-         * colors of the feed.
+         * notification opens, the messages and the list of all the subscribed channels,
+         * which glow with the colors of the feed.
          */
         FEED_COLORED
     }
@@ -100,10 +100,11 @@ public final class PageAmbientColors {
     };
     /**
      * The 'You' tab, the history, the notifications tab, the notifications opened from the top bar,
-     * the comments a notification opens and the list of all the subscribed channels.
+     * the comments a notification opens, the messages and the list of all the subscribed channels.
      */
     private static final String[] FEED_COLORED_BROWSE_IDS = {
-            "FElibrary", "FEhistory", "FEactivity", "FEnotifications_inbox", "FEcomment_stream", "FEchannels"
+            "FElibrary", "FEhistory", "FEactivity", "FEnotifications_inbox", "FEcomment_stream",
+            "FEconnections_inbox", "FEchannels"
     };
     /** Playlists, also Watch later and Liked videos, are their id after this prefix. */
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
@@ -936,6 +937,10 @@ public final class PageAmbientColors {
     private static final Map<Object, WeakReference<View>> renderNextHeaderImages = new WeakHashMap<>();
     /** RenderNext backgrounds the glow shows through. Main thread. */
     private static final Map<Object, Boolean> renderNextSeeThrough = new WeakHashMap<>();
+    /** The last RenderNext background of a color other than the page color that covers its whole view. Main thread. */
+    private static final Map<View, WeakReference<Object>> renderNextHostFills = new WeakHashMap<>();
+    /** RenderNext backgrounds filled with the color of the glow behind them, and that color. Main thread. */
+    private static final Map<Object, Integer> renderNextGlowFills = new WeakHashMap<>();
 
     /**
      * Injection point.
@@ -1045,6 +1050,16 @@ public final class PageAmbientColors {
             int replacement = seeThroughColor(color);
             if (replacement == color) {
                 keepRenderNextColor(unit);
+                if (Looper.myLooper() == Looper.getMainLooper()) {
+                    View view = ElementHostsPatch.getBackgroundView(unit);
+                    if (view != null) {
+                        Rect bounds = ElementHostsPatch.getBounds(view, unit);
+                        if (bounds.left == 0 && bounds.top == 0 && bounds.width() == view.getWidth()
+                                && bounds.height() == view.getHeight()) {
+                            renderNextHostFills.put(view, new WeakReference<>(unit));
+                        }
+                    }
+                }
                 return color;
             }
             View view = ElementHostsPatch.getBackgroundView(unit);
@@ -1073,6 +1088,22 @@ public final class PageAmbientColors {
                 return color;
             }
             renderNextViews.put(view, Boolean.TRUE);
+            // A background that covers a background of another color, as the rows of a playlist over the
+            // background revealed when a row is swiped to remove it, is filled with the color of the glow behind it.
+            for (View current = view; current != null && current != root && !(current instanceof RecyclerView)
+                    && current.getWidth() == bounds.width() && current.getHeight() == bounds.height();
+                 current = parentOf(current)) {
+                WeakReference<Object> coveredRef = renderNextHostFills.get(current);
+                Object covered = coveredRef == null ? null : coveredRef.get();
+                if (covered != null && covered != unit
+                        // The background of the view itself, which is not one of its paint units.
+                        && ElementHostsPatch.getBackgroundView(covered) == current) {
+                    keepRenderNextColor(unit);
+                    final int glow = light.glowColorAt(view, bounds);
+                    renderNextGlowFills.put(unit, glow);
+                    return glow;
+                }
+            }
             return seeThroughRenderNextColor(view, unit, bounds, color, replacement);
         } catch (Exception ex) {
             Logger.printException(() -> "getRenderNextColor failure", ex);
@@ -1105,6 +1136,9 @@ public final class PageAmbientColors {
         if (!renderNextSeeThrough.isEmpty()) {
             renderNextSeeThrough.remove(unit);
         }
+        if (!renderNextGlowFills.isEmpty()) {
+            renderNextGlowFills.remove(unit);
+        }
     }
 
     static void clearRenderNextView(@Nullable View view) {
@@ -1123,6 +1157,27 @@ public final class PageAmbientColors {
      * Draws the RenderNext views that entered or left the glowing page again.
      */
     private static void updateRenderNextViews(View root) {
+        // The color of the glow behind a background changes as it scrolls and as the glow fades.
+        if (!renderNextGlowFills.isEmpty()) {
+            PageLight light = lights.get(root);
+            List<View> changed = new ArrayList<>();
+            for (Iterator<Map.Entry<Object, Integer>> iterator = renderNextGlowFills.entrySet().iterator(); iterator.hasNext(); ) {
+                Map.Entry<Object, Integer> entry = iterator.next();
+                Object unit = entry.getKey();
+                if (unit == null) continue;
+                View view = ElementHostsPatch.getBackgroundView(unit);
+                if (view != null && (!isInside(view, root) || !view.isShown())) continue;
+                if (view == null || light == null || light.glowColorAt(view,
+                        ElementHostsPatch.getBounds(view, unit)) != entry.getValue()) {
+                    // Added again when it is drawn again.
+                    iterator.remove();
+                    if (view != null) changed.add(view);
+                }
+            }
+            for (View view : changed) {
+                ElementHostsPatch.invalidateWithLayers(view);
+            }
+        }
         if (renderNextViews.isEmpty()) return;
         for (Iterator<Map.Entry<View, Boolean>> iterator = renderNextViews.entrySet().iterator(); iterator.hasNext(); ) {
             Map.Entry<View, Boolean> entry = iterator.next();
@@ -1141,6 +1196,11 @@ public final class PageAmbientColors {
 
     private static void restoreRenderNextViews() {
         List<View> views = new ArrayList<>();
+        for (Object unit : renderNextGlowFills.keySet()) {
+            View view = unit == null ? null : ElementHostsPatch.getBackgroundView(unit);
+            if (view != null) views.add(view);
+        }
+        renderNextGlowFills.clear();
         for (Map.Entry<View, Boolean> entry : renderNextViews.entrySet()) {
             View view = entry.getKey();
             if (view != null && entry.getValue()) {

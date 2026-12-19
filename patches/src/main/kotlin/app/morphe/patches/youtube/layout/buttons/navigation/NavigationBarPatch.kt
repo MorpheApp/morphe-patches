@@ -48,6 +48,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.hide.general.MoreCommentsIconFingerprint
 import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
+import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.contexthook.Endpoint
 import app.morphe.patches.youtube.misc.contexthook.addOSNameHook
@@ -243,6 +244,7 @@ val navigationBarPatch = patch(
         navigationBarResourcePatch,
         translucentNavigationBarFeatureFlagsPatch,
         commandRouterHookPatch,
+        authHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)

@@ -56,6 +56,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
@@ -291,6 +292,30 @@ internal val customPlaybackSpeedPatch = patch(
                 it.method.insertLiteralOverride(
                     it.instructionMatches.first().index,
                     "$EXTENSION_CLASS->useNewFlyoutMenu(Z)Z"
+                )
+            }
+        }
+
+        // The playback speed item of the player settings menu shows the label of the speed in the
+        // speeds of the old playback speed menu, and nothing for a speed that is not one of them.
+        PlaybackSpeedItemSpeedFingerprint.let {
+            it.method.addInstructionsAtControlFlowLabel(
+                it.instructionMatches.last().index,
+                "invoke-static { p2 }, $EXTENSION_CLASS->setPlaybackSpeedItemSpeed(F)V"
+            )
+        }
+
+        PlaybackSpeedItemTextFingerprint.let {
+            it.method.apply {
+                val textIndex = it.instructionMatches.first().index
+                val textRegister = getInstruction<TwoRegisterInstruction>(textIndex).registerA
+
+                addInstructionsAtControlFlowLabel(
+                    textIndex,
+                    """
+                        invoke-static { v$textRegister }, $EXTENSION_CLASS->getPlaybackSpeedItemText(Ljava/lang/String;)Ljava/lang/String;
+                        move-result-object v$textRegister
+                    """
                 )
             }
         }
