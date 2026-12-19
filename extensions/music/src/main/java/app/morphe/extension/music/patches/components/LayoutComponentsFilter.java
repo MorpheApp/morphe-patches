@@ -178,25 +178,16 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
-     * Hides the persistent bottom "No connection" bar inflated when offline.
+     * Called when the bottom connection status bar ("No connection", "Back online") is inflated.
      */
     public static void hideNoConnectionBar(View view) {
-        if (Settings.HIDE_NO_CONNECTION_BAR.get()) {
-            view.setVisibility(View.GONE);
-        }
+        Utils.hideViewUnderCondition(Settings.HIDE_NO_CONNECTION_BAR, view);
     }
 
     /**
      * Injection point.
-     * Keeps the bottom status bar hidden if the app changes its visibility.
-     */
-    public static int getNoConnectionBarVisibility(int visibility) {
-        return Settings.HIDE_NO_CONNECTION_BAR.get() ? View.GONE : visibility;
-    }
-
-    /**
-     * Injection point.
-     * Returns if the offline "No connection" mealbar should be hidden.
+     *
+     * @return If the offline "No connection" prompt should not be shown.
      */
     public static boolean hideOfflineMealbar() {
         return Settings.HIDE_NO_CONNECTION_BAR.get();

@@ -366,33 +366,18 @@ val hideLayoutComponentsPatch = patch(
         // endregion
 
         // region hide the offline "No connection" bar and mealbar
-        SlimStatusBarFingerprint.let {
-            // Hide the status bar as soon as it is inflated, before it is added to the layout.
-            it.method.addInstruction(
-                0,
-                "invoke-static { p0 }, $LAYOUT_COMPONENTS_FILTER->hideNoConnectionBar(Landroid/view/View;)V"
-            )
-
-            // Keep it hidden if the app changes its visibility, such as during a layout transition.
-            it.classDef.addMethod(
-                name = "setVisibility",
-                accessFlags = listOf(AccessFlags.PUBLIC),
-                parameters = listOf("I"),
-                smali = """
-                    invoke-static { p1 }, $LAYOUT_COMPONENTS_FILTER->getNoConnectionBarVisibility(I)I
-                    move-result p1
-                    invoke-super { p0, p1 }, Landroid/widget/LinearLayout;->setVisibility(I)V
-                    return-void
-                """
-            )
-        }
+        // The app only adds and removes the status bar view, and never changes its visibility.
+        SlimStatusBarFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, $LAYOUT_COMPONENTS_FILTER->hideNoConnectionBar(Landroid/view/View;)V"
+        )
 
         OfflineMealbarFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $LAYOUT_COMPONENTS_FILTER->hideOfflineMealbar()Z
-                move-result v0
-                if-eqz v0, :show_offline_mealbar
+                move-result t0
+                if-eqz t0, :show_offline_mealbar
                 return-void
                 :show_offline_mealbar
                 nop

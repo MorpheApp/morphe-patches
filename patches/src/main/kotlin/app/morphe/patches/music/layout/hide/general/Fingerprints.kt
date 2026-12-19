@@ -17,12 +17,11 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
-import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
- * The persistent bottom "No connection" status bar shared with YouTube.
+ * Bottom status bar that shows "No connection", "Bad connection" and "Back online".
  */
 internal object SlimStatusBarFingerprint : Fingerprint(
     definingClass = "Lcom/google/android/libraries/youtube/slimstatusbar/SlimStatusBar;",
@@ -32,18 +31,14 @@ internal object SlimStatusBarFingerprint : Fingerprint(
 )
 
 /**
- * Builds and shows the offline mealbar ("No connection", "It looks like you're offline")
- * with a button that opens the Downloads page.
+ * Shows the offline prompt ("No connection", "Looks like you're offline") with a button to Downloads.
  */
 internal object OfflineMealbarFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
         resourceLiteral(ResourceType.STRING, "offline_mealbar_title"),
-        resourceLiteral(ResourceType.STRING, "offline_mealbar_message"),
-        resourceLiteral(ResourceType.STRING, "offline_mealbar_downloads_dismiss_button_text"),
-        string("FEmusic_offline"),
-        resourceLiteral(ResourceType.STRING, "offline_mealbar_downloads_action_button_text")
+        resourceLiteral(ResourceType.STRING, "offline_mealbar_message")
     )
 )
 
