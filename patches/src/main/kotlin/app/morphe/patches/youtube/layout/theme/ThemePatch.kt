@@ -49,6 +49,8 @@ import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPrefere
 import app.morphe.patches.youtube.layout.seekbar.seekbarColorPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextImageDraw
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
@@ -401,6 +403,8 @@ val themePatch = baseThemePatch(
             versionCheckPatch,
             // The colors of the gradients are changed only in the description panel.
             engagementPanelHookPatch,
+            // RenderNext draws the fade of a description as an image of the view that draws the text.
+            renderNextHookPatch,
             // The system bars of the Shorts player get the dark theme color.
             navigationBarHookPatch,
             playerTypeHookPatch,
@@ -475,6 +479,10 @@ val themePatch = baseThemePatch(
                 )
             }
         }
+
+        // RenderNext draws the fade at the end of the collapsed description as an image of the view that
+        // draws the text, so it is composited as an eraser when it is drawn.
+        hookRenderNextImageDraw("$EXTENSION_CLASS->drawRenderNextImage(Ljava/lang/Object;Landroid/graphics/Canvas;)Z")
 
         // The view below the ambient mode image is always black, and 21.47+ shows it behind the whole watch page.
         // The extension also screens the ambient mode image and its scrim, which fade to black, with the same color.

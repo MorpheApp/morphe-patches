@@ -159,6 +159,48 @@ public final class RYDVoteData {
         }
     }
 
+    /**
+     * @return The like count with the vote of the user, without changing the counts.
+     */
+    public long getLikeCount(Vote vote) {
+        final int likesToAdd = vote == Vote.LIKE ? 1 : 0;
+
+        // If a video has no public likes but RYD has raw like data,
+        // then use the raw data instead.
+        final boolean videoHasNoPublicLikes = fetchedLikeCount == 0;
+        final boolean hasRawData = fetchedRawLikeCount != null && fetchedRawDislikeCount != null;
+
+        if (videoHasNoPublicLikes && hasRawData && fetchedRawDislikeCount > 0) {
+            // YT creator has hidden the likes count, and this is an older video that
+            // RYD does not provide estimated like counts.
+            //
+            // But we can calculate the public likes the same way RYD does for newer videos with hidden likes,
+            // by using the same raw to estimated scale factor applied to dislikes.
+            // This calculation exactly matches the public likes RYD provides for newer hidden videos.
+            final float estimatedRawScaleFactor = (float) fetchedDislikeCount / fetchedRawDislikeCount;
+            Logger.printDebug(() -> "Using locally calculated estimated likes since RYD did not return an estimate");
+            return (long) (estimatedRawScaleFactor * fetchedRawLikeCount) + likesToAdd;
+        }
+        return fetchedLikeCount + likesToAdd;
+    }
+
+    /**
+     * @return The dislike count with the vote of the user, without changing the counts.
+     */
+    public long getDislikeCount(Vote vote) {
+        // RYD now always returns an estimated dislike count, even if the likes are hidden.
+        return fetchedDislikeCount + (vote == Vote.DISLIKE ? 1 : 0);
+    }
+
+    /**
+     * @return The percentage of dislikes with the vote of the user, without changing the counts.
+     */
+    public float getDislikePercentage(Vote vote) {
+        final long dislikes = getDislikeCount(vote);
+        final float totalCount = getLikeCount(vote) + dislikes;
+        return totalCount == 0 ? 0 : dislikes / totalCount;
+    }
+
     @NonNull
     @Override
     public String toString() {

@@ -49,10 +49,8 @@ import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCa
 import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.shared.misc.spans.addSpanFilter
 import app.morphe.patches.shared.misc.spans.inclusiveSpanPatch
-import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableStringResult
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
-import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
 import app.morphe.patches.youtube.ad.injectHideViewCall
 import app.morphe.patches.youtube.layout.hide.shelves.hideHorizontalShelvesPatch
 import app.morphe.patches.youtube.layout.hide.updatescreen.hideUpdateScreenPatch
@@ -168,7 +166,6 @@ val hideLayoutComponentsPatch = patch(
         fixProtoLibraryPatch,
         treeNodeElementHookPatch,
         inclusiveSpanPatch,
-        textComponentPatch,
         lithoSpannableStringPatch,
         renderNextHookPatch,
     )
@@ -837,12 +834,6 @@ val hideLayoutComponentsPatch = patch(
                 "hideAlbumCard"
             )
         }
-
-        // endregion
-
-        // region hide comment preview
-
-        hookLithoSpannableString(COMMENTS_FILTER)
 
         // endregion
 
