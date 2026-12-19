@@ -1144,50 +1144,62 @@ public final class ShortsFilter extends Filter {
                 || shortsHeaderLayouts.put(layout, Boolean.TRUE) != null) {
             return;
         }
-        ViewTreeObserver.OnPreDrawListener listener = new ViewTreeObserver.OnPreDrawListener() {
-            @Override
-            public boolean onPreDraw() {
-                try {
-                    if (!Settings.HIDE_SHORTS_HEADER.get()) {
-                        return true;
-                    }
-                    View header = layout.findViewById(REEL_STATIC_HEADER_GROUP_ID);
-                    if (header == null && layout.isAttachedToWindow()) {
-                        header = layout.getRootView().findViewById(REEL_STATIC_HEADER_GROUP_ID);
-                    }
-                    if (header == null) {
-                        return true;
-                    }
-                    Logger.printDebug(() -> "Hidden Shorts header from layout");
-                    hideShortsHeader(header);
-                    removeOnPreDraw(layout, this);
-                    return false;
-                } catch (Exception ex) {
-                    Logger.printException(() -> "Shorts header layout check failure", ex);
-                    return true;
-                }
-            }
-        };
+        // Global layout fires when views are added or visibility changes, so this also catches
+        // re-created header instances and headers on other pages after the first find.
+        ViewTreeObserver.OnGlobalLayoutListener listener =
+                () -> scanShortsHeadersInLayout(layout);
         layout.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override
             public void onViewAttachedToWindow(@NonNull View view) {
-                view.getViewTreeObserver().addOnPreDrawListener(listener);
+                view.getViewTreeObserver().addOnGlobalLayoutListener(listener);
+                scanShortsHeadersInLayout(view);
             }
 
             @Override
             public void onViewDetachedFromWindow(@NonNull View view) {
-                view.getViewTreeObserver().removeOnPreDrawListener(listener);
+                removeOnGlobalLayout(view, listener);
             }
         });
         if (layout.isAttachedToWindow()) {
-            layout.getViewTreeObserver().addOnPreDrawListener(listener);
+            layout.getViewTreeObserver().addOnGlobalLayoutListener(listener);
+            scanShortsHeadersInLayout(layout);
         }
     }
 
-    private static void removeOnPreDraw(View view, ViewTreeObserver.OnPreDrawListener listener) {
+    private static void scanShortsHeadersInLayout(View layout) {
+        try {
+            if (!Settings.HIDE_SHORTS_HEADER.get()) {
+                return;
+            }
+            View root = layout.isAttachedToWindow() ? layout.getRootView() : layout;
+            ArrayDeque<View> views = new ArrayDeque<>();
+            views.add(root);
+            while (!views.isEmpty()) {
+                View view = views.poll();
+                if (view == null) {
+                    continue;
+                }
+                if (view.getId() == REEL_STATIC_HEADER_GROUP_ID) {
+                    if (!hiddenShortsHeaders.containsKey(view)) {
+                        Logger.printDebug(() -> "Hidden Shorts header from layout");
+                    }
+                    hideShortsHeader(view);
+                }
+                if (view instanceof ViewGroup group) {
+                    for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                        views.add(group.getChildAt(i));
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Shorts header layout check failure", ex);
+        }
+    }
+
+    private static void removeOnGlobalLayout(View view, ViewTreeObserver.OnGlobalLayoutListener listener) {
         ViewTreeObserver observer = view.getViewTreeObserver();
         if (observer.isAlive()) {
-            observer.removeOnPreDrawListener(listener);
+            observer.removeOnGlobalLayoutListener(listener);
         }
     }
 
