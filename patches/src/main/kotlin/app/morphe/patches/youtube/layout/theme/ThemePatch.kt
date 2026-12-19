@@ -32,6 +32,7 @@ import app.morphe.patches.shared.layout.theme.STYLE_DEFAULT_COLOR_NAMES_LIGHT
 import app.morphe.patches.shared.layout.theme.THEME_COLOR_EXTENSION_CLASS
 import app.morphe.patches.shared.layout.theme.THEME_DEFAULT_COLOR_NAMES_DARK
 import app.morphe.patches.shared.layout.theme.THEME_DEFAULT_COLOR_NAMES_LIGHT
+import app.morphe.patches.shared.layout.theme.ThemeTextColors
 import app.morphe.patches.shared.layout.theme.baseThemePatch
 import app.morphe.patches.shared.layout.theme.baseThemeResourcePatch
 import app.morphe.patches.shared.layout.theme.hookValueColors
@@ -73,6 +74,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/theme/ThemePatch;"
+
+private const val SECONDARY_TEXT_ITEM = "yt_sys_color_baseline_text_secondary"
 
 /** The background of the light theme, and also the white the app draws over a video. */
 private const val STATIC_WHITE_COLOR_NAME = "yt_white1"
@@ -357,6 +360,19 @@ val themePatch = baseThemePatch(
                 colorNamesLight = youTubeColorNamesLight,
                 styleColorNamesDark = youTubeStyleNamesDark,
                 styleColorNamesLight = youTubeStyleNamesLight,
+                // The primary text is the background of the other theme, but the secondary text is a gray of its own.
+                textColors = ThemeTextColors(
+                    darkStyleItems = mapOf(
+                        "yt.sys.color.baseline.dark" to setOf(SECONDARY_TEXT_ITEM),
+                        "yt.sys.color.baseline.dark.colors.mainstage" to setOf(SECONDARY_TEXT_ITEM)
+                    ),
+                    lightStyleItems = mapOf(
+                        "yt.sys.color.baseline" to setOf(SECONDARY_TEXT_ITEM),
+                        "yt.sys.color.baseline.colors.mainstage" to setOf(SECONDARY_TEXT_ITEM)
+                    ),
+                    // The summaries of the settings in the dark theme, which do not use the palette.
+                    darkColorStateLists = setOf("settings_secondary_text_dark")
+                ),
                 // The theme of the launcher activity, which the system draws the splash with.
                 splashScreenThemeParent = "@style/Theme.YouTube.Home"
             ),

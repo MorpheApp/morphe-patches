@@ -147,7 +147,7 @@ val themePatch = baseThemePatch(
                 includeAccent = false,
                 // Most text and icons take their color from these, which the value hooks do not reach.
                 textColors = ThemeTextColors(
-                    colors = setOf(
+                    darkColors = setOf(
                         // The white of the interface, which the app keeps apart from the white over artwork.
                         "ytm_color_white",
                         "ytm_text_color_secondary",
@@ -157,7 +157,7 @@ val themePatch = baseThemePatch(
                         // The played part of the seekbar, which is white like the text.
                         "inline_time_bar_progress_color"
                     ),
-                    styleItems = mapOf(
+                    darkStyleItems = mapOf(
                         "yt.sys.color.baseline.dark" to setOf(
                             "yt_sys_color_baseline_text_primary",
                             "yt_sys_color_baseline_text_secondary"

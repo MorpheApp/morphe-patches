@@ -760,19 +760,44 @@ public class ThemeColorPatch {
             0xFF09090A, // Carbon palette.
     };
 
-    private static boolean isForegroundValue(@ColorInt int value, boolean dark) {
+    /**
+     * The secondary text colors of each theme, the primary text dimmed into a gray or made translucent.
+     */
+    private static final int[] DARK_THEME_SECONDARY_VALUES = {
+            0xFFAAAAAA, // Default palette.
+            0xB3F8F8FA, // Mainstage palette.
+    };
+
+    private static final int[] LIGHT_THEME_SECONDARY_VALUES = {
+            0xFF606060, // Default palette.
+            0xB309090A, // Mainstage palette.
+    };
+
+    /**
+     * @return The alpha the text color is given in place of a text color of the app, or -1 if the value is not
+     *         one. Secondary text keeps how far it is dimmed from the primary text.
+     */
+    private static int foregroundAlpha(@ColorInt int value, boolean dark) {
         // An app inverted for its light theme draws its text a plain white, dimmed for secondary text. A faint
         // white is a divider or a pressed state instead.
         if (dark && ThemeFilterPatch.isInvertAvailable()
                 && (value | 0xFF000000) == Color.WHITE && Color.alpha(value) >= 0x80) {
-            return true;
+            return Color.alpha(value);
         }
         for (int foreground : dark ? DARK_THEME_FOREGROUND_VALUES : LIGHT_THEME_FOREGROUND_VALUES) {
             if (foreground == value) {
-                return true;
+                return Color.alpha(value);
             }
         }
-        return false;
+        for (int secondary : dark ? DARK_THEME_SECONDARY_VALUES : LIGHT_THEME_SECONDARY_VALUES) {
+            if (secondary == value) {
+                final int weight = dark
+                        ? Math.max(Color.red(value), Math.max(Color.green(value), Color.blue(value)))
+                        : 0xFF - Math.min(Color.red(value), Math.min(Color.green(value), Color.blue(value)));
+                return Color.alpha(value) * weight / 0xFF;
+            }
+        }
+        return -1;
     }
 
     /**
@@ -801,15 +826,19 @@ public class ThemeColorPatch {
 
             // Almost every color that arrives here is not one of the app foreground, and matching
             // the value first keeps all of those to a handful of comparisons.
-            final boolean darkValue = isForegroundValue(originalValue, true);
-            if (!darkValue && !isForegroundValue(originalValue, false)) {
-                return originalValue;
+            int alpha = foregroundAlpha(originalValue, true);
+            final boolean darkValue = alpha >= 0;
+            if (!darkValue) {
+                alpha = foregroundAlpha(originalValue, false);
+                if (alpha < 0) {
+                    return originalValue;
+                }
             }
 
             // Only the text of the theme the app shows is its text, the other one is a background.
             Integer textColor = shownTextColor();
             if (textColor != null && isDarkTheme() == darkValue) {
-                return (originalValue & 0xFF000000) | (textColor & 0x00FFFFFF);
+                return (alpha << 24) | (textColor & 0x00FFFFFF);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "getThemedColor failure", ex);
@@ -1097,6 +1126,7 @@ public class ThemeColorPatch {
                 lightColors.putAll(overlayColors(lightNames, customColor(false)));
             }
             lightColors.putAll(overlayColors(accentColorResourceNames().split(","), SelectedColors.LIGHT_ACCENT));
+            lightColors.putAll(overlayColors(lightTextColorResourceNames().split(","), selectedTextColor(false)));
 
             // The app draws the text and the icons of each theme with the colors of the other one, and a context
             // is only loaded with the overlay of the theme it shows.
@@ -1419,12 +1449,21 @@ public class ThemeColorPatch {
     /**
      * Injection point.
      * <p>
-     * The text color resources of an app without a light theme of its own, which the text color replaces,
-     * separated by a comma. Each is its name and the hexadecimal alpha the text color is given in it, separated
-     * by a colon.
+     * The text color resources of the dark theme, which the text color replaces, separated by a comma. Each is
+     * its name and the hexadecimal alpha the text color is given in it, separated by a colon.
      */
     @SuppressWarnings("SameReturnValue")
     private static String textColorResourceNames() {
+        return ""; // Modified during patching.
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The text color resources of the light theme, in the form of {@link #textColorResourceNames()}.
+     */
+    @SuppressWarnings("SameReturnValue")
+    private static String lightTextColorResourceNames() {
         return ""; // Modified during patching.
     }
 

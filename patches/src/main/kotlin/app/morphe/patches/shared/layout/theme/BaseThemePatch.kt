@@ -22,6 +22,7 @@ import app.morphe.patcher.patch.colorOption
 import app.morphe.patcher.patch.listDecodableFiles
 import app.morphe.patcher.patch.readXml
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.patch.resourceXmlOrNull
 import app.morphe.patcher.xml.ResourceXml
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.returnEarly
@@ -343,22 +344,28 @@ private val ACCENT_RED_VALUES = setOf("#ff0000", "#ff0033", "#e1002d", "#cc0000"
 private var accentColorNames = emptyList<String>()
 
 /**
- * The color resources of the text of an app without a light theme of its own, which an overlay gives the text
- * color of the theme, each with the alpha it is given. An app with a light theme draws the text of each theme
- * with the colors of the other one, which the extension gives the text color instead.
+ * The color resources of the text of each theme, which an overlay gives the text color of the theme, each with
+ * the alpha it is given. An app with a light theme draws its primary text with the background of the other
+ * theme, which the extension gives the text color instead.
  */
-private var textColorAlphas = emptyMap<String, Int>()
+private var darkTextColorAlphas = emptyMap<String, Int>()
+private var lightTextColorAlphas = emptyMap<String, Int>()
 
 /**
- * The text colors of the dark theme that are resources, which the value hooks of the text do not reach.
+ * The text colors that are resources, which the value hooks of the text do not reach.
  *
- * @param colors Each color resource of text.
- * @param styleItems Each style and its items that color text. Each item gets a color resource of its own, with
- *                   the value of the item, so an overlay can replace it alone.
+ * @param darkColors Each color resource of text of the dark theme.
+ * @param darkStyleItems Each style of the dark theme and its items that color text. Each item gets a color
+ *                       resource of its own, with the value of the item, so an overlay can replace it alone.
+ * @param lightStyleItems The same of the light theme.
+ * @param darkColorStateLists Each color state list of text of the dark theme. Its color without a state gets a
+ *                            color resource of its own, and the colors of its states, such as disabled, are kept.
  */
 internal class ThemeTextColors(
-    val colors: Set<String> = emptySet(),
-    val styleItems: Map<String, Set<String>> = emptyMap()
+    val darkColors: Set<String> = emptySet(),
+    val darkStyleItems: Map<String, Set<String>> = emptyMap(),
+    val lightStyleItems: Map<String, Set<String>> = emptyMap(),
+    val darkColorStateLists: Set<String> = emptySet()
 )
 
 private var lightAliasNames = emptyList<String>()
@@ -483,9 +490,8 @@ internal fun baseThemePatch(
             // so the extension replaces the same colors with an overlay of the app.
             DarkColorResourceNamesFingerprint.method.returnEarly(darkAliasNames.joinToString(","))
             AccentColorResourceNamesFingerprint.method.returnEarly(accentColorNames.joinToString(","))
-            TextColorResourceNamesFingerprint.method.returnEarly(
-                textColorAlphas.entries.joinToString(",") { (name, alpha) -> "$name:${"%02X".format(alpha)}" }
-            )
+            TextColorResourceNamesFingerprint.method.returnEarly(darkTextColorAlphas.encodeAlphas())
+            LightTextColorResourceNamesFingerprint.method.returnEarly(lightTextColorAlphas.encodeAlphas())
             if (includeLightColor) {
                 LightColorResourceNamesFingerprint.method
                     .returnEarly(lightAliasNames.joinToString(","))
@@ -712,7 +718,10 @@ internal fun baseThemeResourcePatch(
             emptyList()
         }
 
-        textColorAlphas = addTextColors(styleFiles, declaredColors, textColors)
+        addTextColors(styleFiles, declaredColors, textColors).let { (dark, light) ->
+            darkTextColorAlphas = dark
+            lightTextColorAlphas = light
+        }
 
         // Every alias of a theme color, the ones with an alpha of their own included, is a color an overlay
         // replaces.
@@ -721,7 +730,7 @@ internal fun baseThemeResourcePatch(
                 listOf(THEME_COLOR_LIGHT) + lightAliasNames
             } else {
                 emptyList()
-            }).distinct() + accentColorNames + textColorAlphas.keys
+            }).distinct() + accentColorNames + darkTextColorAlphas.keys + lightTextColorAlphas.keys
         )
 
         // An app without a launcher theme keeps the splash screen it draws itself.
@@ -1043,30 +1052,47 @@ private fun addColorAliases(
 }
 
 /**
- * Adds a color resource for every style item of the text colors.
+ * Adds a color resource for every style item and color state list of the text colors.
  *
- * @return Each color resource of text that this app version has, and its alpha.
+ * @return Each color resource of text of the dark and of the light theme that this app version has, and its alpha.
  */
 private fun addTextColors(
     styleFiles: List<String>,
     declaredColors: Map<String, String>,
     textColors: ThemeTextColors
-): Map<String, Int> {
+): Pair<Map<String, Int>, Map<String, Int>> {
     val itemColors = LinkedHashMap<String, String>()
-    val alphas = LinkedHashMap<String, Int>()
-    textColors.colors.forEach { name ->
-        declaredColors[name]?.let { alphas[name] = textAlpha(resolveColorValue(it, declaredColors)) }
+    val darkAlphas = LinkedHashMap<String, Int>()
+    val lightAlphas = LinkedHashMap<String, Int>()
+    textColors.darkColors.forEach { name ->
+        declaredColors[name]?.let { darkAlphas[name] = textAlpha(resolveColorValue(it, declaredColors), true) }
     }
     styleFiles.forEach { path ->
         resourceXml(path).use { styles ->
             styles.transformStyleItems { styleName, itemName, value ->
-                if (itemName !in textColors.styleItems[styleName].orEmpty()) return@transformStyleItems null
+                val dark = itemName in textColors.darkStyleItems[styleName].orEmpty()
+                if (!dark && itemName !in textColors.lightStyleItems[styleName].orEmpty()) {
+                    return@transformStyleItems null
+                }
                 // Styles can give one item different colors, so each style gets a color of its own.
                 val name = TEXT_COLOR_NAME_PREFIX + "${styleName}_$itemName".replace('.', '_').lowercase()
                 itemColors[name] = value
-                alphas[name] = textAlpha(resolveColorValue(value, declaredColors))
+                (if (dark) darkAlphas else lightAlphas)[name] =
+                    textAlpha(resolveColorValue(value, declaredColors), dark)
                 "@color/$name"
             }
+        }
+    }
+    textColors.darkColorStateLists.forEach { listName ->
+        resourceXmlOrNull("res/color/$listName.xml")?.use { list ->
+            val item = list.elements("item").firstOrNull { item ->
+                item.attributeNames.none { it.startsWith("android:state_") }
+            } ?: return@use
+            val value = item.attribute("android:color") ?: return@use
+            val name = TEXT_COLOR_NAME_PREFIX + listName
+            itemColors[name] = value
+            darkAlphas[name] = textAlpha(resolveColorValue(value, declaredColors), true)
+            item.setAttribute("android:color", "@color/$name")
         }
     }
 
@@ -1081,19 +1107,27 @@ private fun addTextColors(
         }
     }
 
-    return alphas
+    return darkAlphas to lightAlphas
 }
 
 /**
- * The alpha that gives the text color the weight of a text color of the app. Secondary text is a gray or a
- * translucent white, and either is the text color dimmed by the same amount.
+ * Each name and its hexadecimal alpha separated by a colon, the names separated by a comma.
  */
-private fun textAlpha(color: String): Int {
+private fun Map<String, Int>.encodeAlphas() =
+    entries.joinToString(",") { (name, alpha) -> "$name:${"%02X".format(alpha)}" }
+
+/**
+ * The alpha that gives the text color the weight of a text color of the app. Secondary text is a gray or a
+ * translucent one, and either is the text color dimmed by the same amount: a darker white on the dark theme,
+ * and a lighter black on the light theme.
+ */
+private fun textAlpha(color: String, dark: Boolean): Int {
     if (!color.startsWith("#")) return 0xFF
     val hex = color.substring(1)
     if (hex.length != 6 && hex.length != 8) return 0xFF
-    val rgb = hex.takeLast(6).chunked(2).maxOf { it.toInt(16) }
-    return parseAlpha(color) * rgb / 0xFF
+    val channels = hex.takeLast(6).chunked(2).map { it.toInt(16) }
+    val weight = if (dark) channels.max() else 0xFF - channels.min()
+    return parseAlpha(color) * weight / 0xFF
 }
 
 /**

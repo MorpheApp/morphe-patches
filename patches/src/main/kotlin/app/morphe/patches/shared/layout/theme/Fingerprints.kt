@@ -99,6 +99,14 @@ internal object TextColorResourceNamesFingerprint : Fingerprint(
     parameters = listOf()
 )
 
+internal object LightTextColorResourceNamesFingerprint : Fingerprint(
+    definingClass = THEME_COLOR_EXTENSION_CLASS,
+    name = "lightTextColorResourceNames",
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+    returnType = "Ljava/lang/String;",
+    parameters = listOf()
+)
+
 internal object DarkColorResourceNamesFingerprint : Fingerprint(
     definingClass = THEME_COLOR_EXTENSION_CLASS,
     name = "darkColorResourceNames",
