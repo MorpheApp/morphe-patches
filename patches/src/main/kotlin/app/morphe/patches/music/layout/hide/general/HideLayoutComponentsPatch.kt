@@ -53,6 +53,10 @@ val hideLayoutComponentsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
+        PreferenceScreen.GENERAL.addPreferences(
+            SwitchPreference("morphe_music_hide_no_connection_bar", summary = true)
+        )
+
         PreferenceScreen.FEED.addPreferences(
             SwitchPreference("morphe_music_hide_ask_for_music_shelf"),
             SwitchPreference(
@@ -359,6 +363,26 @@ val hideLayoutComponentsPatch = patch(
                 "invoke-static { v$register }, $LAYOUT_COMPONENTS_FILTER->hideNewButton(Landroid/view/View;)V"
             )
         }
+        // endregion
+
+        // region hide the offline "No connection" bar and mealbar
+        // The app only adds and removes the status bar view, and never changes its visibility.
+        SlimStatusBarFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, $LAYOUT_COMPONENTS_FILTER->hideNoConnectionBar(Landroid/view/View;)V"
+        )
+
+        OfflineMealbarFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $LAYOUT_COMPONENTS_FILTER->hideOfflineMealbar()Z
+                move-result t0
+                if-eqz t0, :show_offline_mealbar
+                return-void
+                :show_offline_mealbar
+                nop
+            """
+        )
         // endregion
     }
 }
