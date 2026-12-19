@@ -61,6 +61,7 @@ val hideLayoutComponentsPatch = patch(
                 summary = true
             ),
             SwitchPreference("morphe_music_hide_explore_shelf"),
+            SwitchPreference("morphe_music_hide_floating_play_button", summary = true),
             SwitchPreference("morphe_music_hide_grid_shelves"),
             SwitchPreference("morphe_music_hide_filter_bar"),
             SwitchPreference("morphe_music_hide_horizontal_shelves", titleKey = "morphe_hide_horizontal_shelves_title"),
@@ -331,6 +332,18 @@ val hideLayoutComponentsPatch = patch(
                     "invoke-static { p0, v$sectionListRegister }, $hideSectionMethod"
                 )
             }
+        }
+        // endregion
+
+        // region hide the floating Play button in playlists
+        FloatingPlayButtonFingerprint.let {
+            val moveResult = it.instructionMatches.last()
+            val register = moveResult.getInstruction<OneRegisterInstruction>().registerA
+
+            it.method.addInstruction(
+                moveResult.index + 1,
+                "invoke-static { v$register }, $LAYOUT_COMPONENTS_FILTER->hideFloatingPlayButton(Landroid/view/View;)V"
+            )
         }
         // endregion
 

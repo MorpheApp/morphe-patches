@@ -208,6 +208,13 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Injection point.
      */
+    public static void hideFloatingPlayButton(View view) {
+        Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_FLOATING_PLAY_BUTTON, view);
+    }
+
+    /**
+     * Injection point.
+     */
     public static void hideRepeatButton(View view) {
         Utils.hideViewBy0dpUnderCondition(Settings.HIDE_REPEAT_BUTTON, view);
     }
