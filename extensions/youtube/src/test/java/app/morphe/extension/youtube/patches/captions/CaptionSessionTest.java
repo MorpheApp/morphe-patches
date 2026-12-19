@@ -98,6 +98,44 @@ public class CaptionSessionTest {
     }
 
     @Test
+    public void genericChinesePrimaryMatchesSimplifiedSecondary() {
+        AtomicInteger requests = new AtomicInteger();
+        var session = session(List.of(new CaptionInterval.Text(0, 1000, "字幕")), "zh-hans", "zh-hans", "zh",
+                (from, to, texts) -> {
+                    requests.incrementAndGet();
+                    return texts;
+                }, Runnable::run, ignored -> {}, failed -> fail("unexpected failure"));
+        assertNull(session.secondaryLanguage);
+        assertTrue(session.matchesOutputs("zh-hans", "zh-CN", true, true));
+        assertFalse(session.matchesOutputs("zh-hans", "zh-Hant", true, true));
+        session.demand(0, 1);
+        var shown = session.snapshot(0);
+        assertNotNull(shown);
+        assertEquals("字幕", shown.primary);
+        assertEquals("", shown.secondary);
+        assertEquals(0, requests.get());
+    }
+
+    @Test
+    public void regionalCompanionStaysDistinctFromItsProviderPrimary() {
+        // An uploaded en-GB companion of an en-US primary (provider key en) keeps its own tag.
+        var session = session(SOURCE, "en", "en", "en-gb", (from, to, texts) -> texts,
+                Runnable::run, ignored -> {}, ignored -> {}, true, false);
+        assertEquals("en-gb", session.secondaryLanguage);
+        assertTrue(session.matchesOutputs("en", "en-gb", true, false));
+        assertFalse(session.matchesOutputs("en", null, true, false));
+        assertEquals("sr-cyrl", session(SOURCE, "sr", "sr-latn", "sr-cyrl", (from, to, texts) -> texts,
+                Runnable::run, ignored -> {}, ignored -> {}, true, false).secondaryLanguage);
+    }
+
+    @Test
+    public void genericChineseDeliverySharesTargetWithSimplified() {
+        var delivery = new CaptionTracks.Delivery("zh", "zh-hans", false, null, null, null);
+        assertTrue(delivery.sharedTarget());
+        assertNull(delivery.companion());
+    }
+
+    @Test
     public void usesEffectiveOutputsAndReportsItsOwnPublication() {
         var changed = new ArrayList<CaptionSession>();
         var session = session(List.of(new StableCaptionBlockPolicy.Block(0, 1000, "source", true)),
