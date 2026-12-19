@@ -266,6 +266,9 @@ val cloneAppPatch = patch(
 
         val applyUpdatePermissions : Boolean
         val applyUpdateProviders : Boolean
+        // Declare every provider under both its original and its new authority, for apps
+        // whose code builds some authorities from getPackageName() and hard-codes others.
+        var keepOriginalAuthorities = false
 
         // Override user options with known working values for specific apps.
         when (packageName) {
@@ -273,8 +276,16 @@ val cloneAppPatch = patch(
                 applyUpdatePermissions = true
                 applyUpdateProviders = true
             }
+            "com.google.android.apps.photos" -> {
+                // No GmsCore support patch renames the Photos providers, and the photo editor
+                // saves through an authority prefixed with getPackageName() while other code
+                // hard-codes the original authority, so both must resolve.
+                applyUpdatePermissions = false
+                applyUpdateProviders = true
+                keepOriginalAuthorities = true
+            }
             "com.google.android.youtube", "com.google.android.apps.youtube.music",
-            "com.google.android.apps.photos", "com.google.android.apps.magazines" -> {
+            "com.google.android.apps.magazines" -> {
                 // Permissions and providers are updated by "GmsCore support" patch
                 applyUpdatePermissions = false
                 applyUpdateProviders = false
@@ -311,16 +322,18 @@ val cloneAppPatch = patch(
             if (applyUpdateProviders) {
                 for (provider in manifest.elements("provider")) {
                     val authorities = provider.attribute("android:authorities").orEmpty().split(';')
-                    val newAuthorities = authorities.map {
-                        when {
+                    val newAuthorities = authorities.flatMap {
+                        val renamed = when {
                             it.startsWith("$packageName.") -> it.replaceFirst(packageName, newPackageName)
                             it.startsWith('@') -> {
-                                providerStringResources.add(it.removePrefix("@string/"))
+                                // A string resource holds a single authority, so it cannot carry both.
+                                if (!keepOriginalAuthorities) providerStringResources.add(it.removePrefix("@string/"))
                                 it
                             }
                             else -> "${newPackageName}_$it"
                         }
-                    }
+                        if (keepOriginalAuthorities) listOf(it, renamed) else listOf(renamed)
+                    }.distinct()
                     provider.setAttribute("android:authorities", newAuthorities.joinToString(";"))
                 }
             }
