@@ -89,6 +89,7 @@ public final class SoundFxEngine {
     private static volatile Profile previousProfile = null;
     private static volatile boolean loaded = false;
     private static int configGeneration = 0;
+    private static boolean soundFxOwnsSpeed = false;
     private static volatile double liveEightDAngleRad = 0.0;
 
     private static final Map<AudioTrack, DspState> TRACK_STATES =
@@ -142,12 +143,16 @@ public final class SoundFxEngine {
         if (!clean.enabled || !clean.eightDEnabled) liveEightDAngleRad = 0.0;
         saveToSettings(clean);
 
-        try {
-            float targetSpeed = clean.enabled ? clean.speed : 1.0f;
-            float targetPitch = (clean.enabled && clean.pitchFollows) ? targetSpeed : 1.0f;
-            PlaybackSpeedPatch.saveSettings(targetSpeed, targetPitch, clean.enabled && clean.pitchFollows);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Speed sync skipped: " + ex.getMessage());
+        boolean wantCustomSpeed = clean.enabled && Math.abs(clean.speed - 1.0f) >= 0.005f;
+        if (wantCustomSpeed || soundFxOwnsSpeed) {
+            try {
+                float targetSpeed = wantCustomSpeed ? clean.speed : 1.0f;
+                float targetPitch = (wantCustomSpeed && clean.pitchFollows) ? targetSpeed : 1.0f;
+                PlaybackSpeedPatch.saveSettings(targetSpeed, targetPitch, wantCustomSpeed && clean.pitchFollows);
+                soundFxOwnsSpeed = wantCustomSpeed;
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Speed sync skipped: " + ex.getMessage());
+            }
         }
     }
 
@@ -380,6 +385,7 @@ public final class SoundFxEngine {
         } catch (Exception ignored) {}
         sanitizeProfile(p);
         p.generation = ++configGeneration;
+        soundFxOwnsSpeed = p.enabled && Math.abs(p.speed - 1.0f) >= 0.005f;
         activeProfile = p;
     }
 
@@ -922,7 +928,6 @@ public final class SoundFxEngine {
                     bassL = lrLp.pL(l); bassR = lrLp.pR(r);
                     hiL = lrHp.pL(l);   hiR = lrHp.pR(r);
 
-                    // Asymmetric Vacuum Tube Drive (>115Hz only; zero bass IMD fuzz)
                     if (hasDrive) {
                         float satL = ((float) Math.tanh(hiL * driveGain + 0.14f) - TANH_014) / driveNorm;
                         float satR = ((float) Math.tanh(hiR * driveGain + 0.14f) - TANH_014) / driveNorm;
@@ -932,7 +937,6 @@ public final class SoundFxEngine {
                         hiR = hiR * (1f - curDriveWet) + tR * curDriveWet;
                     }
 
-                    // Psychoacoustic Virtual Bass Harmonics (95-220Hz warm overtones)
                     if (curVirtBassMix > 0.001f) {
                         float sat = (float) Math.tanh(0.5f * (bassL + bassR) * 2.4f + 0.15f) - TANH_015;
                         virtBassLp += lpCoeff95 * (sat - virtBassLp);
@@ -990,7 +994,7 @@ public final class SoundFxEngine {
                     l = bassL + hiL; r = bassR + hiR;
                 }
 
-                // 5. True 8D Spatial Engine (Sample-rate-invariant occlusion + Single earlyBuf)
+                // 5. True 8D Spatial Engine
                 if (has8D) {
                     angle += stepRad;
                     if (angle >= Math.PI * 2.0) angle -= Math.PI * 2.0;
@@ -1034,7 +1038,7 @@ public final class SoundFxEngine {
                     r = (p.eightDBassCenter ? bassMono : 0f) + oR;
                 }
 
-                // 6. Pro Reverb (160Hz Low-Cut + Pre-Delay + Sample-rate-scaled damping + Unity allpasses)
+                // 6. Pro Reverb
                 if (hasRev) {
                     float raw = (l + r) * 0.25f;
                     float hp = raw - revHpIn + revHpCoeff * revHpOut; revHpIn = raw; revHpOut = hp;
