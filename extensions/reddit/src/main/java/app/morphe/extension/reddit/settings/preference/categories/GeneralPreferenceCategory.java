@@ -27,6 +27,7 @@ import app.morphe.extension.reddit.patches.PermanentNsfwPatch;
 import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
 import app.morphe.extension.reddit.patches.SeeThroughStatusBarPatch;
 import app.morphe.extension.reddit.patches.ThemePatch;
+import app.morphe.extension.reddit.patches.ThemePatch.ThemeColorRole;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
@@ -95,14 +96,11 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.THEME_MATERIAL_YOU_STRENGTH
             ));
         }
-        addThemePresetPreferences(context, group, Settings.THEME_DARK, Settings.THEME_DARK_COLOR, true);
-        addThemePresetPreferences(context, group, Settings.THEME_DARK_CANVAS, Settings.THEME_DARK_CANVAS_COLOR, true);
-        addThemePresetPreferences(context, group,
-                Settings.THEME_DARK_SECONDARY, Settings.THEME_DARK_SECONDARY_COLOR, true);
-        addThemePresetPreferences(context, group, Settings.THEME_LIGHT, Settings.THEME_LIGHT_COLOR, false);
-        addThemePresetPreferences(context, group, Settings.THEME_LIGHT_CANVAS, Settings.THEME_LIGHT_CANVAS_COLOR, false);
-        addThemePresetPreferences(context, group,
-                Settings.THEME_LIGHT_SECONDARY, Settings.THEME_LIGHT_SECONDARY_COLOR, false);
+        for (boolean dark : new boolean[]{true, false}) {
+            for (ThemeColorRole role : ThemeColorRole.values()) {
+                addThemePresetPreferences(context, group, role.getSetting(dark), role.getColorSetting(dark), dark);
+            }
+        }
         if (ThemePatch.isAccentSupported()) {
             group.addPreference(new ThemeAccentPreference(context));
             addIndentedPreference(group, new ColorPickerPreference(

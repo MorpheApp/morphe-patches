@@ -12,71 +12,145 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.os.Build;
 
 import androidx.annotation.ColorInt;
-import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
+import app.morphe.extension.reddit.patches.ThemePatch.PreviewColors;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
+import app.morphe.extension.reddit.patches.ThemePatch.ThemeColorRole;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 
+/**
+ * A theme that sets every theme color at once.
+ */
 public enum ThemeColorPreset {
-    REDDIT(new ModeColors(ThemeBackground.APP_DEFAULT, ThemeBackground.APP_DEFAULT, ThemeBackground.APP_DEFAULT),
-            new ModeColors(ThemeBackground.APP_DEFAULT, ThemeBackground.APP_DEFAULT, ThemeBackground.APP_DEFAULT),
-            ThemeAccent.APP_DEFAULT, null),
-    AMOLED(new ModeColors(ThemeBackground.APP_DEFAULT, ThemeBackground.APP_DEFAULT, ThemeBackground.APP_DEFAULT),
-            new ModeColors(ThemeBackground.PURE_BLACK, ThemeBackground.PURE_BLACK, ThemeBackground.APP_DEFAULT),
-            ThemeAccent.APP_DEFAULT, null),
-    WALLPAPER(new ModeColors(ThemeBackground.MATERIAL_YOU_NEUTRAL, ThemeBackground.APP_DEFAULT, ThemeBackground.MATERIAL_YOU_SECONDARY),
-            new ModeColors(ThemeBackground.MATERIAL_YOU_NEUTRAL, ThemeBackground.APP_DEFAULT, ThemeBackground.MATERIAL_YOU_SECONDARY),
-            ThemeAccent.MATERIAL_YOU_PRIMARY, null),
-    CATPPUCCIN(new ModeColors(ThemeBackground.CATPPUCCIN, ThemeBackground.CUSTOM, ThemeBackground.APP_DEFAULT, "#DCE0E8"),
-            new ModeColors(ThemeBackground.CATPPUCCIN, ThemeBackground.CUSTOM, ThemeBackground.APP_DEFAULT, "#11111B"),
-            ThemeAccent.CUSTOM, "#8839EF"),
-    ROSE(new ModeColors(ThemeBackground.PINK, ThemeBackground.CUSTOM, ThemeBackground.APP_DEFAULT, "#F8BBD0"),
-            new ModeColors(ThemeBackground.PINK, ThemeBackground.CUSTOM, ThemeBackground.APP_DEFAULT, "#1C0E15"),
-            ThemeAccent.CUSTOM, "#D81B60"),
-    OCEAN(new ModeColors(ThemeBackground.BLUE, ThemeBackground.CUSTOM, ThemeBackground.APP_DEFAULT, "#C9DDFA"),
-            new ModeColors(ThemeBackground.BLUE, ThemeBackground.CUSTOM, ThemeBackground.APP_DEFAULT, "#0B1420"),
-            ThemeAccent.CUSTOM, "#1E66F5"),
-    FOREST(new ModeColors(ThemeBackground.GREEN, ThemeBackground.CUSTOM, ThemeBackground.APP_DEFAULT, "#CDE8D4"),
-            new ModeColors(ThemeBackground.GREEN, ThemeBackground.CUSTOM, ThemeBackground.APP_DEFAULT, "#0B1710"),
-            ThemeAccent.CUSTOM, "#2E7D32");
+    REDDIT(ModeColors.APP_DEFAULT, ModeColors.APP_DEFAULT, ThemeAccent.APP_DEFAULT, 0),
+    AMOLED(ModeColors.APP_DEFAULT,
+            new ModeColors(ThemeBackground.PURE_BLACK, ThemeBackground.PURE_BLACK, ThemeBackground.APP_DEFAULT, 0),
+            ThemeAccent.APP_DEFAULT, 0),
+    WALLPAPER(ModeColors.WALLPAPER, ModeColors.WALLPAPER, ThemeAccent.MATERIAL_YOU_PRIMARY, 0),
+    CATPPUCCIN(ModeColors.customCanvas(ThemeBackground.CATPPUCCIN, 0xFFDCE0E8),
+            ModeColors.customCanvas(ThemeBackground.CATPPUCCIN, 0xFF11111B),
+            ThemeAccent.CUSTOM, 0xFF8839EF),
+    ROSE(ModeColors.customCanvas(ThemeBackground.PINK, 0xFFF8BBD0),
+            ModeColors.customCanvas(ThemeBackground.PINK, 0xFF1C0E15),
+            ThemeAccent.CUSTOM, 0xFFD81B60),
+    OCEAN(ModeColors.customCanvas(ThemeBackground.BLUE, 0xFFC9DDFA),
+            ModeColors.customCanvas(ThemeBackground.BLUE, 0xFF0B1420),
+            ThemeAccent.CUSTOM, 0xFF1E66F5),
+    FOREST(ModeColors.customCanvas(ThemeBackground.GREEN, 0xFFCDE8D4),
+            ModeColors.customCanvas(ThemeBackground.GREEN, 0xFF0B1710),
+            ThemeAccent.CUSTOM, 0xFF2E7D32);
 
-    public record ModeColors(
-            ThemeBackground background,
-            ThemeBackground canvas,
-            ThemeBackground boxes,
-            @Nullable String canvasColor
-    ) {
-        ModeColors(ThemeBackground background, ThemeBackground canvas, ThemeBackground boxes) {
-            this(background, canvas, boxes, null);
+    /**
+     * Colors of the light or dark theme.
+     *
+     * @param canvasColor Color of a {@link ThemeBackground#CUSTOM} canvas.
+     */
+    record ModeColors(ThemeBackground background,
+                      ThemeBackground canvas,
+                      ThemeBackground secondary,
+                      @ColorInt int canvasColor) {
+        private static final ModeColors APP_DEFAULT = new ModeColors(ThemeBackground.APP_DEFAULT,
+                ThemeBackground.APP_DEFAULT, ThemeBackground.APP_DEFAULT, 0);
+        private static final ModeColors WALLPAPER = new ModeColors(ThemeBackground.MATERIAL_YOU_NEUTRAL,
+                ThemeBackground.APP_DEFAULT, ThemeBackground.MATERIAL_YOU_SECONDARY, 0);
+
+        private static ModeColors customCanvas(ThemeBackground background, @ColorInt int canvasColor) {
+            return new ModeColors(background, ThemeBackground.CUSTOM, ThemeBackground.APP_DEFAULT, canvasColor);
+        }
+
+        ThemeBackground getColor(ThemeColorRole role) {
+            return switch (role) {
+                case BACKGROUND -> background;
+                case CANVAS -> canvas;
+                case SECONDARY -> secondary;
+            };
+        }
+
+        /**
+         * @return The color used if the role is {@link ThemeBackground#CUSTOM}.
+         */
+        @ColorInt
+        int getCustomColor(ThemeColorRole role) {
+            return role == ThemeColorRole.CANVAS ? canvasColor : 0;
         }
     }
 
-    public record PreviewColors(
-            @ColorInt int background,
-            @ColorInt int canvas,
-            @ColorInt int boxes,
-            @ColorInt int foreground,
-            @ColorInt int upvote,
-            @ColorInt int outline
-    ) {
+    private record PresetValue<T>(Setting<T> setting, T value) {
+        void save() {
+            setting.save(value);
+        }
+
+        boolean matches() {
+            final T current = setting.get();
+            // Custom colors can be saved in lower case.
+            return value instanceof String color
+                    ? color.equalsIgnoreCase((String) current)
+                    : value.equals(current);
+        }
     }
 
-    final ModeColors light;
-    final ModeColors dark;
+    private final ModeColors light;
+    private final ModeColors dark;
     final ThemeAccent accent;
-    @Nullable
-    final String accentColor;
+    /**
+     * Color of a {@link ThemeAccent#CUSTOM} accent.
+     */
+    @ColorInt
+    final int accentColor;
 
-    ThemeColorPreset(ModeColors light, ModeColors dark, ThemeAccent accent, @Nullable String accentColor) {
+    /**
+     * The settings this theme sets. Apply and match use the same list, so a theme
+     * is always marked after it is applied.
+     */
+    private final List<PresetValue<?>> values = new ArrayList<>();
+
+    ThemeColorPreset(ModeColors light, ModeColors dark, ThemeAccent accent, @ColorInt int accentColor) {
         this.light = light;
         this.dark = dark;
         this.accent = accent;
         this.accentColor = accentColor;
+
+        for (ThemeColorRole role : ThemeColorRole.values()) {
+            addValues(role, false);
+            addValues(role, true);
+        }
+        // Without accent support the accent settings do nothing.
+        if (ThemePatch.isAccentSupported()) {
+            values.add(new PresetValue<>(Settings.THEME_ACCENT, accent));
+            if (accent == ThemeAccent.CUSTOM) {
+                values.add(new PresetValue<>(Settings.THEME_ACCENT_COLOR, toColorString(accentColor)));
+            }
+        }
     }
 
+    private void addValues(ThemeColorRole role, boolean darkMode) {
+        ModeColors mode = getModeColors(darkMode);
+        ThemeBackground background = mode.getColor(role);
+        values.add(new PresetValue<>(role.getSetting(darkMode), background));
+        if (background == ThemeBackground.CUSTOM) {
+            values.add(new PresetValue<>(role.getColorSetting(darkMode),
+                    toColorString(mode.getCustomColor(role))));
+        }
+    }
+
+    private static String toColorString(@ColorInt int color) {
+        return ColorPickerPreference.getColorString(color, false);
+    }
+
+    ModeColors getModeColors(boolean darkMode) {
+        return darkMode ? dark : light;
+    }
+
+    /**
+     * 'Material You' colors need Android 12.
+     */
     public boolean isAvailable() {
         return this != WALLPAPER || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
     }
@@ -90,37 +164,17 @@ public enum ThemeColorPreset {
     }
 
     public void apply() {
-        Settings.THEME_LIGHT.save(light.background);
-        Settings.THEME_LIGHT_CANVAS.save(light.canvas);
-        if (light.canvasColor != null) {
-            Settings.THEME_LIGHT_CANVAS_COLOR.save(light.canvasColor);
-        }
-        Settings.THEME_LIGHT_SECONDARY.save(light.boxes);
-        Settings.THEME_DARK.save(dark.background);
-        Settings.THEME_DARK_CANVAS.save(dark.canvas);
-        if (dark.canvasColor != null) {
-            Settings.THEME_DARK_CANVAS_COLOR.save(dark.canvasColor);
-        }
-        Settings.THEME_DARK_SECONDARY.save(dark.boxes);
-        if (ThemePatch.isAccentSupported()) {
-            Settings.THEME_ACCENT.save(accent);
-            if (accentColor != null) {
-                Settings.THEME_ACCENT_COLOR.save(accentColor);
-            }
+        for (PresetValue<?> value : values) {
+            value.save();
         }
     }
 
     public boolean matches() {
-        return Settings.THEME_LIGHT.get() == light.background
-                && Settings.THEME_LIGHT_CANVAS.get() == light.canvas
-                && (light.canvasColor == null || light.canvasColor.equalsIgnoreCase(Settings.THEME_LIGHT_CANVAS_COLOR.get()))
-                && Settings.THEME_LIGHT_SECONDARY.get() == light.boxes
-                && Settings.THEME_DARK.get() == dark.background
-                && Settings.THEME_DARK_CANVAS.get() == dark.canvas
-                && (dark.canvasColor == null || dark.canvasColor.equalsIgnoreCase(Settings.THEME_DARK_CANVAS_COLOR.get()))
-                && Settings.THEME_DARK_SECONDARY.get() == dark.boxes
-                && (!ThemePatch.isAccentSupported()
-                || (Settings.THEME_ACCENT.get() == accent
-                && (accentColor == null || accentColor.equalsIgnoreCase(Settings.THEME_ACCENT_COLOR.get()))));
+        for (PresetValue<?> value : values) {
+            if (!value.matches()) {
+                return false;
+            }
+        }
+        return true;
     }
 }

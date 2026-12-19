@@ -13,10 +13,7 @@ import android.content.Context;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 
-import app.morphe.extension.reddit.patches.ThemePatch;
-import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
-import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
-import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.patches.ThemeColorPreset;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
@@ -56,14 +53,8 @@ public final class ThemeWallpaperPreference extends Preference {
     @Override
     protected void onClick() {
         try {
-            if (!matches()) {
-                Settings.THEME_DARK.save(ThemeBackground.MATERIAL_YOU_NEUTRAL);
-                Settings.THEME_DARK_SECONDARY.save(ThemeBackground.MATERIAL_YOU_SECONDARY);
-                Settings.THEME_LIGHT.save(ThemeBackground.MATERIAL_YOU_NEUTRAL);
-                Settings.THEME_LIGHT_SECONDARY.save(ThemeBackground.MATERIAL_YOU_SECONDARY);
-                if (ThemePatch.isAccentSupported()) {
-                    Settings.THEME_ACCENT.save(ThemeAccent.MATERIAL_YOU_PRIMARY);
-                }
+            if (!ThemeColorPreset.WALLPAPER.matches()) {
+                ThemeColorPreset.WALLPAPER.apply();
                 AbstractPreferenceFragment.setRestartNeeded();
             }
             Utils.showToastShort(str(KEY + "_applied"));
@@ -72,16 +63,7 @@ public final class ThemeWallpaperPreference extends Preference {
         }
     }
 
-    private static boolean matches() {
-        return Settings.THEME_DARK.get() == ThemeBackground.MATERIAL_YOU_NEUTRAL
-                && Settings.THEME_DARK_SECONDARY.get() == ThemeBackground.MATERIAL_YOU_SECONDARY
-                && Settings.THEME_LIGHT.get() == ThemeBackground.MATERIAL_YOU_NEUTRAL
-                && Settings.THEME_LIGHT_SECONDARY.get() == ThemeBackground.MATERIAL_YOU_SECONDARY
-                && (!ThemePatch.isAccentSupported()
-                || Settings.THEME_ACCENT.get() == ThemeAccent.MATERIAL_YOU_PRIMARY);
-    }
-
     private void updateSummary() {
-        setSummary(str(matches() ? KEY + "_summary_on" : KEY + "_summary_off"));
+        setSummary(str(ThemeColorPreset.WALLPAPER.matches() ? KEY + "_summary_on" : KEY + "_summary_off"));
     }
 }

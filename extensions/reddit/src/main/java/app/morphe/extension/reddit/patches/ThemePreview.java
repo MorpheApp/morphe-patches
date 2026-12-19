@@ -22,6 +22,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.text.Layout;
 import android.text.StaticLayout;
+import android.text.TextDirectionHeuristics;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.view.MotionEvent;
@@ -32,6 +33,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 
+import app.morphe.extension.reddit.patches.ThemePatch.PreviewColors;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.shared.Logger;
@@ -40,6 +42,9 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.ViewDirection;
 
+/**
+ * Drawing of the Reddit home feed in the theme colors, where each part can be tapped to choose its color.
+ */
 public final class ThemePreview extends View {
 
     public enum Part {
@@ -63,8 +68,10 @@ public final class ThemePreview extends View {
     private static final float BOTTOM_BAR_HEIGHT_DP = 64;
     private static final float PADDING_DP = 16;
 
-    private static final int STOCK_ACCENT_BLUE = 0xFF1870F4;
-    private static final int STOCK_BRAND_ORANGE = 0xFFFF4500;
+    /**
+     * Color of the logo if the app has no logo drawable.
+     */
+    private static final int FALLBACK_LOGO_COLOR = 0xFFFF4500;
     private static final int HIGHLIGHT_COLOR = 0xFFF08C00;
     private static final float HIGHLIGHT_STROKE_DP = 2;
     private static final float HIGHLIGHT_OUTSET_DP = 3;
@@ -80,19 +87,14 @@ public final class ThemePreview extends View {
     private static final String LINK_TEXT = "developer.android.com";
     private static final String UPVOTE_COUNT_TEXT = "1.2k";
     private static final String COMMENT_COUNT_TEXT = "42";
+    private static final String LOGO_NAME = "icon_snoo_logo";
 
     private record Style(
-            @ColorInt int background,
-            @ColorInt int canvas,
-            @ColorInt int boxes,
-            @ColorInt int foreground,
+            PreviewColors colors,
             @ColorInt int muted,
             @ColorInt int divider,
             @ColorInt int outline,
-            @ColorInt int accentContent,
-            @ColorInt int accentButton,
             @ColorInt int accentButtonText,
-            @ColorInt int upvote,
             @ColorInt int upvoteText,
             int[] indent,
             int logoResId
@@ -283,18 +285,14 @@ public final class ThemePreview extends View {
         if (snapshot == null) {
             return Color.TRANSPARENT;
         }
+        PreviewColors colors = snapshot.colors;
         return switch (part) {
-            case CANVAS -> snapshot.canvas;
-            case BACKGROUND -> snapshot.background;
-            case BOXES -> snapshot.boxes;
-            case ACCENT -> snapshot.accentButton;
-            default -> snapshot.foreground;
+            case CANVAS -> colors.canvas();
+            case BACKGROUND -> colors.background();
+            case BOXES -> colors.boxes();
+            case ACCENT -> colors.accentButton();
+            default -> colors.foreground();
         };
-    }
-
-    @ColorInt
-    public static int getSecondarySwatchColor(@ColorInt int color, boolean dark) {
-        return ThemePatch.getPreviewSecondaryColor(color, null, dark);
     }
 
     public void setOnPartClickListener(@Nullable OnPartClickListener listener) {
@@ -311,6 +309,7 @@ public final class ThemePreview extends View {
                         : null;
             }
             style = nextStyle;
+            tintIcons(nextStyle);
             updateLayout();
             invalidate();
         } catch (Exception ex) {
@@ -319,58 +318,53 @@ public final class ThemePreview extends View {
     }
 
     private Style readStyle() {
-        final int background = showStock
-                ? ThemePatch.getPreviewBackgroundColor(null, darkMode)
-                : ThemePatch.getPreviewBackgroundColor(darkMode);
-        final int canvas = showStock
-                ? ThemePatch.getPreviewCanvasColor(null, null, darkMode)
-                : ThemePatch.getPreviewCanvasColor(darkMode);
-        final int boxes = showStock
-                ? ThemePatch.getPreviewSecondaryColor(null, null, darkMode)
-                : ThemePatch.getPreviewSecondaryColor(darkMode);
-        final int foreground = ThemePatch.getPreviewForeground(background);
-        final int muted = ColorUtils.setAlphaComponent(
-                ColorUtils.blendARGB(foreground, background, MUTED_BLEND), 255);
-        final int divider = ColorUtils.setAlphaComponent(
-                ColorUtils.blendARGB(background, foreground, DIVIDER_BLEND), 255);
-        final int outline = ThemePatch.getPreviewOutline(background, foreground);
-
-        final double[][] ramp = showStock ? null : ThemePatch.readAccentLab();
-        final int accentContent = ThemePatch.getPreviewAccent(
-                foreground,
-                darkMode ? ThemePatch.PRIMARY_LIGHT_TARGET_L : ThemePatch.PRIMARY_DARK_TARGET_L,
-                ramp);
-        final int accentButton = ThemePatch.getPreviewAccent(
-                STOCK_ACCENT_BLUE, ThemePatch.toLab(STOCK_ACCENT_BLUE)[0], ramp);
-        final int accentButtonText = ColorUtils.calculateLuminance(accentButton) < DARK_LUMINANCE
-                ? Color.WHITE
-                : Color.BLACK;
-        final int upvote = ThemePatch.getPreviewAccent(
-                STOCK_BRAND_ORANGE,
-                darkMode ? ThemePatch.BRAND_DARK_L : ThemePatch.BRAND_LIGHT_L,
-                ramp);
-        final int upvoteText = ColorUtils.calculateLuminance(upvote) < DARK_LUMINANCE
-                ? Color.WHITE
-                : Color.BLACK;
+        final PreviewColors colors = ThemePatch.getPreviewColors(darkMode, showStock);
+        final int background = colors.background();
+        final int foreground = colors.foreground();
+        final int muted = ThemePatch.blendOpaque(foreground, background, MUTED_BLEND);
+        final int divider = ThemePatch.blendOpaque(background, foreground, DIVIDER_BLEND);
 
         final int[] indent = new int[indentRects.length];
-        final boolean usePalette = !showStock && ColorizeCommentIndentLinesPatch.isPatchIncluded()
-                && Settings.COLORIZE_COMMENT_INDENT_LINES.get();
-        final int[] palette = usePalette ? Settings.COLORIZE_COMMENT_INDENT_LINES_PALETTE.get().colors : null;
+        final int[] palette = !showStock && ColorizeCommentIndentLinesPatch.isPatchIncluded()
+                && Settings.COLORIZE_COMMENT_INDENT_LINES.get()
+                ? Settings.COLORIZE_COMMENT_INDENT_LINES_PALETTE.get().colors
+                : null;
         for (int i = 0; i < indent.length; i++) {
             indent[i] = palette != null ? palette[i % palette.length] : divider;
         }
 
-        final String logoName = !showStock && Settings.THEME_LOGO.get() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                ? ThemePatch.ACCENT_LOGO_PREFIX + Settings.THEME_ACCENT.get().getLogoPalette() + "_icon_snoo_logo"
-                : "icon_snoo_logo";
+        final String logoName = !showStock && ThemePatch.isLogoColored()
+                ? ThemePatch.getAccentLogoName(LOGO_NAME)
+                : LOGO_NAME;
         final int logoResId = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, logoName);
 
-        return new Style(
-                background, canvas, boxes, foreground, muted, divider, outline,
-                accentContent, accentButton, accentButtonText, upvote, upvoteText,
-                indent, logoResId
-        );
+        return new Style(colors, muted, divider, colors.outline(),
+                getContentColor(colors.accentButton()), getContentColor(colors.upvote()),
+                indent, logoResId);
+    }
+
+    /**
+     * @return White or black, whichever is easier to read on the background.
+     */
+    @ColorInt
+    private static int getContentColor(@ColorInt int background) {
+        return ColorUtils.calculateLuminance(background) < DARK_LUMINANCE ? Color.WHITE : Color.BLACK;
+    }
+
+    /**
+     * Tints the icons once per style, as setTint creates a tint list.
+     */
+    private void tintIcons(Style s) {
+        if (searchIcon != null) searchIcon.setTint(s.muted);
+        if (upvoteIcon != null) upvoteIcon.setTint(s.upvoteText);
+        if (commentIcon != null) commentIcon.setTint(s.colors.foreground());
+        if (shareIcon != null) shareIcon.setTint(s.colors.foreground());
+        for (int i = 0; i < bottomIcons.length; i++) {
+            Drawable icon = bottomIcons[i];
+            if (icon != null) {
+                icon.setTint(i == 0 ? s.colors.accentContent() : s.muted);
+            }
+        }
     }
 
     private static String redditString(String redditKey, String fallbackKey) {
@@ -457,10 +451,13 @@ public final class ThemePreview extends View {
         if (layoutRtl) {
             mirrorAllRects();
         }
+        setIconBounds();
 
         final int titleWidth = Math.round((VIRTUAL_WIDTH_DP - 2 * PADDING_DP) * density);
+        // The scene is mirrored, so the title starts at the right even if it is not translated.
         titleLayout = StaticLayout.Builder.obtain(postTitle, 0, postTitle.length(), titlePaint, titleWidth)
-                .setAlignment(layoutRtl ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+                .setTextDirection(layoutRtl ? TextDirectionHeuristics.RTL : TextDirectionHeuristics.LTR)
                 .setMaxLines(2)
                 .setEllipsize(TextUtils.TruncateAt.END)
                 .build();
@@ -660,6 +657,24 @@ public final class ThemePreview extends View {
         }
     }
 
+    private void setIconBounds() {
+        setBounds(logoDrawable, logoRect);
+        setBounds(searchIcon, searchIconRect);
+        setBounds(upvoteIcon, upvoteIconRect);
+        setBounds(commentIcon, commentsIconRect);
+        setBounds(shareIcon, shareIconRect);
+        for (int i = 0; i < bottomIcons.length; i++) {
+            setBounds(bottomIcons[i], bottomIconRects[i]);
+        }
+    }
+
+    private static void setBounds(@Nullable Drawable drawable, RectF rect) {
+        if (drawable != null) {
+            drawable.setBounds(Math.round(rect.left), Math.round(rect.top),
+                    Math.round(rect.right), Math.round(rect.bottom));
+        }
+    }
+
     private void mirror(RectF rect) {
         rect.set(sceneWidth - rect.right, rect.top, sceneWidth - rect.left, rect.bottom);
     }
@@ -681,10 +696,10 @@ public final class ThemePreview extends View {
             canvas.scale(scale, scale);
             canvas.clipPath(sceneClipPath);
 
-            fillPaint.setColor(snapshot.canvas);
+            fillPaint.setColor(snapshot.colors.canvas());
             canvas.drawRect(0, 0, sceneWidth, sceneHeight, fillPaint);
 
-            fillPaint.setColor(snapshot.background);
+            fillPaint.setColor(snapshot.colors.background());
             canvas.drawPath(sheetPath, fillPaint);
 
             drawTopBar(canvas, snapshot);
@@ -709,19 +724,16 @@ public final class ThemePreview extends View {
     }
 
     private void drawTopBar(Canvas canvas, Style s) {
-        fillPaint.setColor(s.accentContent);
+        fillPaint.setColor(s.colors.accentContent());
         final float lineRadius = density;
         for (RectF line : menuLineRects) {
             canvas.drawRoundRect(line, lineRadius, lineRadius, fillPaint);
         }
 
         if (logoDrawable != null) {
-            logoDrawable.setBounds(
-                    Math.round(logoRect.left), Math.round(logoRect.top),
-                    Math.round(logoRect.right), Math.round(logoRect.bottom));
             logoDrawable.draw(canvas);
         } else {
-            fillPaint.setColor(STOCK_BRAND_ORANGE);
+            fillPaint.setColor(FALLBACK_LOGO_COLOR);
             canvas.drawOval(logoRect, fillPaint);
         }
 
@@ -731,7 +743,7 @@ public final class ThemePreview extends View {
         canvas.drawRoundRect(searchFieldRect, searchRadius, searchRadius, strokePaint);
 
         if (searchIcon != null) {
-            drawDrawable(canvas, searchIcon, searchIconRect, s.muted);
+            searchIcon.draw(canvas);
         } else {
             drawFallbackSearchIcon(canvas, searchIconRect, s.muted);
         }
@@ -740,19 +752,19 @@ public final class ThemePreview extends View {
         textPaint.setColor(s.muted);
         drawAlignedText(canvas, searchLabel, searchTextRect, textPaint);
 
-        fillPaint.setColor(s.accentContent);
+        fillPaint.setColor(s.colors.accentContent());
         canvas.drawOval(avatarRingRect, fillPaint);
-        fillPaint.setColor(s.boxes);
+        fillPaint.setColor(s.colors.boxes());
         canvas.drawOval(avatarFillRect, fillPaint);
     }
 
     private void drawTopTabs(Canvas canvas, Style s) {
         textPaint.setTextSize(14 * density);
         textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        textPaint.setColor(s.accentContent);
+        textPaint.setColor(s.colors.accentContent());
         drawCenteredText(canvas, homeLabel, tabHomeRect, textPaint);
 
-        fillPaint.setColor(s.accentContent);
+        fillPaint.setColor(s.colors.accentContent());
         canvas.drawRoundRect(selectedTabUnderlineRect, 1.5f * density, 1.5f * density, fillPaint);
 
         textPaint.setTypeface(Typeface.DEFAULT);
@@ -762,15 +774,15 @@ public final class ThemePreview extends View {
     }
 
     private void drawPost(Canvas canvas, Style s) {
-        fillPaint.setColor(s.boxes);
+        fillPaint.setColor(s.colors.boxes());
         canvas.drawOval(communityIconRect, fillPaint);
 
         textPaint.setTextSize(13 * density);
         textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        textPaint.setColor(s.foreground);
+        textPaint.setColor(s.colors.foreground());
         drawAlignedText(canvas, SUBREDDIT_TEXT, communityTextRect, textPaint);
 
-        fillPaint.setColor(s.accentButton);
+        fillPaint.setColor(s.colors.accentButton());
         final float joinRadius = joinButtonRect.height() / 2f;
         canvas.drawRoundRect(joinButtonRect, joinRadius, joinRadius, fillPaint);
         textPaint.setTextSize(12 * density);
@@ -778,28 +790,28 @@ public final class ThemePreview extends View {
         drawCenteredText(canvas, joinLabel, joinButtonRect, textPaint);
 
         if (titleLayout != null) {
-            titlePaint.setColor(s.foreground);
+            titlePaint.setColor(s.colors.foreground());
             canvas.save();
             canvas.translate(PADDING_DP * density, titleTop);
             titleLayout.draw(canvas);
             canvas.restore();
         }
 
-        fillPaint.setColor(s.boxes);
+        fillPaint.setColor(s.colors.boxes());
         canvas.drawRoundRect(imageAreaRect, 12 * density, 12 * density, fillPaint);
 
         textPaint.setTextSize(12 * density);
         textPaint.setTypeface(Typeface.DEFAULT);
-        textPaint.setColor(s.accentButton);
+        textPaint.setColor(s.colors.accentButton());
         drawAlignedText(canvas, LINK_TEXT, linkTextRect, textPaint);
 
         textPaint.setTypeface(Typeface.DEFAULT_BOLD);
         drawActionPill(canvas, upvotePillRect, upvoteIconRect, upvoteTextRect,
-                s.upvote, s.upvoteText, false, upvoteIcon, UPVOTE_COUNT_TEXT, 0);
+                s.colors.upvote(), s.upvoteText, false, upvoteIcon, UPVOTE_COUNT_TEXT, 0);
         drawActionPill(canvas, commentsPillRect, commentsIconRect, commentsTextRect,
-                s.outline, s.foreground, true, commentIcon, COMMENT_COUNT_TEXT, 1);
+                s.outline, s.colors.foreground(), true, commentIcon, COMMENT_COUNT_TEXT, 1);
         drawActionPill(canvas, sharePillRect, shareIconRect, shareTextRect,
-                s.outline, s.foreground, true, shareIcon, shareLabel, 2);
+                s.outline, s.colors.foreground(), true, shareIcon, shareLabel, 2);
     }
 
     private void drawActionPill(Canvas canvas, RectF pillRect, RectF iconRect, RectF textRect,
@@ -816,7 +828,7 @@ public final class ThemePreview extends View {
         }
 
         if (icon != null) {
-            drawDrawable(canvas, icon, iconRect, contentColor);
+            icon.draw(canvas);
         } else {
             drawFallbackActionIcon(canvas, iconRect, contentColor, fallbackType);
         }
@@ -843,28 +855,20 @@ public final class ThemePreview extends View {
     }
 
     private void drawBottomBar(Canvas canvas, Style s) {
-        fillPaint.setColor(s.background);
+        fillPaint.setColor(s.colors.background());
         canvas.drawRect(bottomBarRect, fillPaint);
 
         fillPaint.setColor(s.divider);
         canvas.drawRect(dividerBottomRect, fillPaint);
 
         for (int i = 0; i < bottomIconRects.length; i++) {
-            final int tint = i == 0 ? s.accentContent : s.muted;
             Drawable icon = bottomIcons[i];
             if (icon != null) {
-                drawDrawable(canvas, icon, bottomIconRects[i], tint);
+                icon.draw(canvas);
             } else {
-                drawFallbackBoxIcon(canvas, bottomIconRects[i], tint);
+                drawFallbackBoxIcon(canvas, bottomIconRects[i], i == 0 ? s.colors.accentContent() : s.muted);
             }
         }
-    }
-
-    private void drawDrawable(Canvas canvas, Drawable drawable, RectF rect, @ColorInt int tint) {
-        drawable.setBounds(Math.round(rect.left), Math.round(rect.top),
-                Math.round(rect.right), Math.round(rect.bottom));
-        drawable.setTint(tint);
-        drawable.draw(canvas);
     }
 
     private void drawFallbackSearchIcon(Canvas canvas, RectF rect, @ColorInt int color) {

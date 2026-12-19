@@ -9,7 +9,6 @@ package app.morphe.extension.reddit.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -17,8 +16,6 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Typeface;
-import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
@@ -38,20 +35,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.reddit.patches.ThemeColorPreset;
-import app.morphe.extension.reddit.patches.ThemeColorPreset.PreviewColors;
-import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.patches.ThemePatch;
+import app.morphe.extension.reddit.patches.ThemePatch.PreviewColors;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
-import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
 
-@SuppressWarnings("deprecation")
-public final class ThemeCardsPreference extends Preference {
+/**
+ * Theme cards that set every theme color at once, and a banner to restart the app
+ * while the settings differ from the colors the app started with.
+ */
+public final class ThemeCardsPreference extends SettingsPreviewPreference {
 
     private static final int STOCK_LOGO_ORANGE = 0xFFFF4500;
+    private static final int CARD_WIDTH_DP = 84;
+    private static final int THUMBNAIL_HEIGHT_DP = 108;
     private static final int TITLE_ALPHA = Math.round(0.7f * 255);
     private static final int BANNER_ALPHA = Math.round(0.12f * 255);
 
@@ -65,22 +66,12 @@ public final class ThemeCardsPreference extends Preference {
 
     private boolean darkMode;
     @Nullable
-    private View containerView;
-    @Nullable
     private LinearLayout applyBanner;
     @Nullable
     private TextView applyBannerText;
     @Nullable
     private TextView applyButton;
     private final List<CardEntry> cardEntries = new ArrayList<>();
-
-    private final Runnable refreshCards = this::updateCards;
-    private final SettingsChangeListener listener = new SettingsChangeListener(() -> {
-        if (containerView != null) {
-            containerView.removeCallbacks(refreshCards);
-            containerView.post(refreshCards);
-        }
-    });
 
     private record CardEntry(
             ThemeColorPreset preset,
@@ -91,10 +82,7 @@ public final class ThemeCardsPreference extends Preference {
     }
 
     public ThemeCardsPreference(Context context) {
-        super(context);
-        setKey("morphe_theme_cards");
-        setPersistent(false);
-        setSelectable(false);
+        super(context, "morphe_theme_cards");
     }
 
     public void setDarkMode(boolean dark) {
@@ -102,32 +90,14 @@ public final class ThemeCardsPreference extends Preference {
             return;
         }
         this.darkMode = dark;
-        updateCards();
+        refresh();
     }
 
     @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        listener.register();
-    }
-
-    @Override
-    protected void onPrepareForRemoval() {
-        super.onPrepareForRemoval();
-        if (containerView != null) {
-            containerView.removeCallbacks(refreshCards);
-        }
-        listener.unregister();
-    }
-
-    @SuppressLint("MissingSuperCall")
-    @Override
-    protected View onCreateView(ViewGroup parent) {
-        Context context = getContext();
+    protected View createView(Context context) {
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(0, Dim.dp8, 0, Dim.dp4);
-        containerView = root;
 
         try {
             applyBanner = createApplyBanner(context);
@@ -144,8 +114,8 @@ public final class ThemeCardsPreference extends Preference {
             TextView title = new TextView(context);
             title.setText(str("morphe_theme_cards_title"));
             title.setTextSize(13);
-            title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            title.setTextColor(ThemePreviewPreference.getTextColor());
+            title.setTypeface(ThemePreviewPreference.MEDIUM_TYPEFACE);
+            title.setTextColor(RedditSettingsStyle.getSettingsTextColor());
             title.setSingleLine(true);
             title.setEllipsize(TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
@@ -156,7 +126,7 @@ public final class ThemeCardsPreference extends Preference {
             TextView hint = new TextView(context);
             hint.setText(str("morphe_theme_cards_hint"));
             hint.setTextSize(12);
-            hint.setTextColor(ThemePreviewPreference.getSecondaryColor());
+            hint.setTextColor(RedditSettingsStyle.getSettingsSecondaryTextColor());
             hint.setGravity(Gravity.END);
             hint.setSingleLine(true);
             hint.setEllipsize(TextUtils.TruncateAt.END);
@@ -176,10 +146,9 @@ public final class ThemeCardsPreference extends Preference {
             row.setClipToPadding(false);
 
             cardEntries.clear();
-            ThemeColorPreset[] presets = ThemeColorPreset.values();
-            int cardWidth = Dim.dp(84);
-            int thumbHeight = Dim.dp(108);
-            for (ThemeColorPreset preset : presets) {
+            final int cardWidth = Dim.dp(CARD_WIDTH_DP);
+            final int thumbHeight = Dim.dp(THUMBNAIL_HEIGHT_DP);
+            for (ThemeColorPreset preset : ThemeColorPreset.values()) {
                 if (!preset.isAvailable()) {
                     continue;
                 }
@@ -221,18 +190,11 @@ public final class ThemeCardsPreference extends Preference {
             root.addView(scrollView, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-            updateCards();
         } catch (Exception ex) {
-            Logger.printException(() -> "onCreateView failure", ex);
+            Logger.printException(() -> "createView failure", ex);
         }
 
         return root;
-    }
-
-    @Override
-    protected void onBindView(View view) {
-        super.onBindView(view);
-        updateCards();
     }
 
     private void onCardClick(ThemeColorPreset preset) {
@@ -241,7 +203,7 @@ public final class ThemeCardsPreference extends Preference {
                 preset.apply();
                 AbstractPreferenceFragment.setRestartNeeded();
             }
-            updateCards();
+            refresh();
         } catch (Exception ex) {
             Logger.printException(() -> "onCardClick failure", ex);
         }
@@ -267,7 +229,7 @@ public final class ThemeCardsPreference extends Preference {
         applyButton = new TextView(context);
         applyButton.setText(str("morphe_theme_apply"));
         applyButton.setTextSize(14);
-        applyButton.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        applyButton.setTypeface(ThemePreviewPreference.MEDIUM_TYPEFACE);
         applyButton.setMinimumHeight(Dim.dp36);
         applyButton.setGravity(Gravity.CENTER);
         applyButton.setPaddingRelative(Dim.dp(14), 0, Dim.dp(14), 0);
@@ -293,12 +255,12 @@ public final class ThemeCardsPreference extends Preference {
         if (applyBanner == null || applyBannerText == null || applyButton == null) {
             return;
         }
-        boolean pending = ThemePreviewPreference.hasPendingChanges();
+        boolean pending = ThemePatch.isRestartNeeded();
         applyBanner.setVisibility(pending ? View.VISIBLE : View.GONE);
         if (!pending) {
             return;
         }
-        int accent = Settings.THEME_ACCENT.get().getColor(getContext()) | 0xFF000000;
+        int accent = ThemePatch.getPreviewColors(darkMode, false).accentButton();
         int settingsBg = RedditSettingsStyle.getSettingsBackgroundColor() | 0xFF000000;
         int bannerBg = ColorUtils.compositeColors(
                 ColorUtils.setAlphaComponent(accent, BANNER_ALPHA), settingsBg);
@@ -310,10 +272,11 @@ public final class ThemeCardsPreference extends Preference {
         applyButton.setTextColor(whiteContrast >= blackContrast ? Color.WHITE : Color.BLACK);
     }
 
-    private void updateCards() {
+    @Override
+    protected void refresh() {
         try {
-            final int textColor = ThemePreviewPreference.getTextColor();
-            final int secondaryColor = ThemePreviewPreference.getSecondaryColor();
+            final int textColor = RedditSettingsStyle.getSettingsTextColor();
+            final int secondaryColor = RedditSettingsStyle.getSettingsSecondaryTextColor();
             final int dividerColor = ThemePreviewPreference.getDividerColor(
                     RedditSettingsStyle.getSettingsBackgroundColor(), textColor);
             updateApplyBanner(textColor);
@@ -328,11 +291,11 @@ public final class ThemeCardsPreference extends Preference {
                 );
                 entry.label.setTextColor(selected ? textColor : secondaryColor);
                 entry.label.setTypeface(selected
-                        ? Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                        ? ThemePreviewPreference.MEDIUM_TYPEFACE
                         : Typeface.DEFAULT);
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "updateCards failure", ex);
+            Logger.printException(() -> "refresh failure", ex);
         }
     }
 

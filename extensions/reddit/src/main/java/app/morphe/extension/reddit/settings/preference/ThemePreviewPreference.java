@@ -20,8 +20,6 @@ import android.graphics.SweepGradient;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
-import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.preference.SwitchPreference;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -46,7 +44,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.function.Consumer;
 
 import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch;
@@ -55,25 +52,28 @@ import app.morphe.extension.reddit.patches.ThemeColorPreset;
 import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
+import app.morphe.extension.reddit.patches.ThemePatch.ThemeColorRole;
 import app.morphe.extension.reddit.patches.ThemePreview;
 import app.morphe.extension.reddit.patches.ThemePreview.Part;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.EnumSetting;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 import app.morphe.extension.shared.settings.preference.ColorPickerView;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
-import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
+/**
+ * Theme editor: a live {@link ThemePreview}, a chip for each color and a panel to choose the color.
+ */
 @SuppressWarnings("deprecation")
-public final class ThemePreviewPreference extends Preference {
+public final class ThemePreviewPreference extends SettingsPreviewPreference {
+
+    static final Typeface MEDIUM_TYPEFACE = Typeface.create("sans-serif-medium", Typeface.NORMAL);
 
     private static final String INDENT_OFF_VALUE = "OFF";
     private static final int TRACK_ALPHA = 0x24;
@@ -86,26 +86,6 @@ public final class ThemePreviewPreference extends Preference {
             0xFF0000FF, 0xFFFF00FF, 0xFFFF0000
     };
 
-    private record ColorPair(EnumSetting<?> enumSetting, StringSetting colorSetting, Enum<?> customValue) {
-    }
-
-    private static final ColorPair[] COLOR_PAIRS = {
-            new ColorPair(Settings.THEME_LIGHT, Settings.THEME_LIGHT_COLOR, ThemeBackground.CUSTOM),
-            new ColorPair(Settings.THEME_LIGHT_CANVAS, Settings.THEME_LIGHT_CANVAS_COLOR, ThemeBackground.CUSTOM),
-            new ColorPair(Settings.THEME_LIGHT_SECONDARY, Settings.THEME_LIGHT_SECONDARY_COLOR, ThemeBackground.CUSTOM),
-            new ColorPair(Settings.THEME_DARK, Settings.THEME_DARK_COLOR, ThemeBackground.CUSTOM),
-            new ColorPair(Settings.THEME_DARK_CANVAS, Settings.THEME_DARK_CANVAS_COLOR, ThemeBackground.CUSTOM),
-            new ColorPair(Settings.THEME_DARK_SECONDARY, Settings.THEME_DARK_SECONDARY_COLOR, ThemeBackground.CUSTOM),
-            new ColorPair(Settings.THEME_ACCENT, Settings.THEME_ACCENT_COLOR, ThemeAccent.CUSTOM)
-    };
-    private static final Setting<?>[] PLAIN_SETTINGS = {
-            Settings.THEME_MATERIAL_YOU_STRENGTH,
-            Settings.THEME_LOGO
-    };
-    private static final Enum<?>[] INITIAL_PAIR_ENUMS = capturePairEnums();
-    private static final String[] INITIAL_PAIR_COLORS = capturePairColors();
-    private static final Object[] INITIAL_PLAIN_VALUES = capturePlainValues();
-
     static final View.AccessibilityDelegate CHECKABLE_DELEGATE = new View.AccessibilityDelegate() {
         @Override
         public void onInitializeAccessibilityNodeInfo(@NonNull View host, @NonNull AccessibilityNodeInfo info) {
@@ -117,59 +97,42 @@ public final class ThemePreviewPreference extends Preference {
     };
 
     private enum Role {
-        CANVAS(Part.CANVAS, "morphe_theme_role_canvas", "morphe_theme_role_canvas_hint",
-                Settings.THEME_LIGHT_CANVAS, Settings.THEME_LIGHT_CANVAS_COLOR,
-                Settings.THEME_DARK_CANVAS, Settings.THEME_DARK_CANVAS_COLOR),
-        BACKGROUND(Part.BACKGROUND, "morphe_theme_role_background", "morphe_theme_role_background_hint",
-                Settings.THEME_LIGHT, Settings.THEME_LIGHT_COLOR,
-                Settings.THEME_DARK, Settings.THEME_DARK_COLOR),
-        BOXES(Part.BOXES, "morphe_theme_role_boxes", "morphe_theme_role_boxes_hint",
-                Settings.THEME_LIGHT_SECONDARY, Settings.THEME_LIGHT_SECONDARY_COLOR,
-                Settings.THEME_DARK_SECONDARY, Settings.THEME_DARK_SECONDARY_COLOR),
-        ACCENT(Part.ACCENT, "morphe_theme_role_accent", "morphe_theme_role_accent_hint",
-                null, Settings.THEME_ACCENT_COLOR,
-                null, Settings.THEME_ACCENT_COLOR);
+        CANVAS(Part.CANVAS, ThemeColorRole.CANVAS, "morphe_theme_role_canvas"),
+        BACKGROUND(Part.BACKGROUND, ThemeColorRole.BACKGROUND, "morphe_theme_role_background"),
+        BOXES(Part.BOXES, ThemeColorRole.SECONDARY, "morphe_theme_role_boxes"),
+        ACCENT(Part.ACCENT, null, "morphe_theme_role_accent");
 
         final Part part;
-        final String titleKey;
-        final String hintKey;
+        /**
+         * Null for the accent, which is the same for light and dark.
+         */
         @Nullable
-        final EnumSetting<ThemeBackground> lightEnum;
-        final StringSetting lightCustom;
-        @Nullable
-        final EnumSetting<ThemeBackground> darkEnum;
-        final StringSetting darkCustom;
+        private final ThemeColorRole colorRole;
+        private final String key;
 
-        Role(Part part, String titleKey, String hintKey,
-             @Nullable EnumSetting<ThemeBackground> lightEnum, StringSetting lightCustom,
-             @Nullable EnumSetting<ThemeBackground> darkEnum, StringSetting darkCustom) {
+        Role(Part part, @Nullable ThemeColorRole colorRole, String key) {
             this.part = part;
-            this.titleKey = titleKey;
-            this.hintKey = hintKey;
-            this.lightEnum = lightEnum;
-            this.lightCustom = lightCustom;
-            this.darkEnum = darkEnum;
-            this.darkCustom = darkCustom;
+            this.colorRole = colorRole;
+            this.key = key;
         }
 
         EnumSetting<ThemeBackground> enumSetting(boolean dark) {
-            EnumSetting<ThemeBackground> setting = dark ? darkEnum : lightEnum;
-            if (setting == null) {
+            if (colorRole == null) {
                 throw new IllegalStateException("No background setting for " + name());
             }
-            return setting;
+            return colorRole.getSetting(dark);
         }
 
         StringSetting customSetting(boolean dark) {
-            return dark ? darkCustom : lightCustom;
+            return colorRole == null ? Settings.THEME_ACCENT_COLOR : colorRole.getColorSetting(dark);
         }
 
         String title() {
-            return str(titleKey);
+            return str(key);
         }
 
         String hint() {
-            return str(hintKey);
+            return str(key + "_hint");
         }
     }
 
@@ -217,11 +180,7 @@ public final class ThemePreviewPreference extends Preference {
     @Nullable
     private TextView resetRoleLabel;
     @Nullable
-    private LinearLayout linkedRow;
-    @Nullable
     private Switch linkedSwitch;
-    @Nullable
-    private TextView linkedLabel;
     @Nullable
     private TextView wallpaperHeader;
     @Nullable
@@ -240,20 +199,8 @@ public final class ThemePreviewPreference extends Preference {
     private final List<SwatchView> wallpaperSwatches = new ArrayList<>();
     private final List<SwatchView> colorSwatches = new ArrayList<>();
 
-    private final Runnable refreshAll = this::updateAll;
-    private final SettingsChangeListener listener = new SettingsChangeListener(() -> {
-        if (preview != null) {
-            // A preset or wallpaper change updates multiple settings at once.
-            preview.removeCallbacks(refreshAll);
-            preview.post(refreshAll);
-        }
-    });
-
     public ThemePreviewPreference(Context context) {
-        super(context);
-        setKey("morphe_theme_preview");
-        setPersistent(false);
-        setSelectable(false);
+        super(context, "morphe_theme_preview");
     }
 
     public boolean isDarkMode() {
@@ -265,27 +212,14 @@ public final class ThemePreviewPreference extends Preference {
     }
 
     @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        listener.register();
-    }
-
-    @Override
     protected void onPrepareForRemoval() {
         super.onPrepareForRemoval();
-        showStock = false;
-        if (preview != null) {
-            preview.removeCallbacks(refreshAll);
-            preview.setShowStock(false);
-        }
-        listener.unregister();
+        setShowStock(false);
     }
 
-    @SuppressLint({"MissingSuperCall", "ClickableViewAccessibility"})
+    @SuppressLint("ClickableViewAccessibility")
     @Override
-    protected View onCreateView(ViewGroup parent) {
-        Context context = getContext();
-
+    protected View createView(Context context) {
         LinearLayout container = new LinearLayout(context);
         container.setOrientation(LinearLayout.VERTICAL);
         container.setPaddingRelative(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp12);
@@ -324,18 +258,11 @@ public final class ThemePreviewPreference extends Preference {
             builtPickerRole = null;
             syncedPickerRole = null;
             lastEmittedPickerColor = null;
-            updateAll();
         } catch (Exception ex) {
-            Logger.printException(() -> "onCreateView failure", ex);
+            Logger.printException(() -> "createView failure", ex);
         }
 
         return container;
-    }
-
-    @Override
-    protected void onBindView(View view) {
-        super.onBindView(view);
-        updateAll();
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -347,8 +274,8 @@ public final class ThemePreviewPreference extends Preference {
         TextView label = new TextView(context);
         label.setText(str("morphe_theme_preview_title"));
         label.setTextSize(13);
-        label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        label.setTextColor(getTextColor());
+        label.setTypeface(MEDIUM_TYPEFACE);
+        label.setTextColor(RedditSettingsStyle.getSettingsTextColor());
         label.setSingleLine(true);
         label.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
@@ -395,7 +322,7 @@ public final class ThemePreviewPreference extends Preference {
         switchTrack.setOrientation(LinearLayout.HORIZONTAL);
         switchTrack.setPadding(Dim.dp4, Dim.dp4, Dim.dp4, Dim.dp4);
         switchTrack.setBackground(CustomDialog.createRoundedBackground(
-                22, Utils.withAlpha(getSecondaryColor(), TRACK_ALPHA)));
+                22, Utils.withAlpha(RedditSettingsStyle.getSettingsSecondaryTextColor(), TRACK_ALPHA)));
 
         lightButton = createSwitchOption(context, str("morphe_theme_preview_light"), false);
         darkButton = createSwitchOption(context, str("morphe_theme_preview_dark"), true);
@@ -475,7 +402,7 @@ public final class ThemePreviewPreference extends Preference {
         TextView title = new TextView(context);
         title.setText(role.title());
         title.setTextSize(13);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        title.setTypeface(MEDIUM_TYPEFACE);
         title.setMaxLines(2);
         title.setEllipsize(TextUtils.TruncateAt.END);
         textCol.addView(title, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -505,7 +432,7 @@ public final class ThemePreviewPreference extends Preference {
         titleCol.setOrientation(LinearLayout.VERTICAL);
         pickerTitle = new TextView(context);
         pickerTitle.setTextSize(15);
-        pickerTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        pickerTitle.setTypeface(MEDIUM_TYPEFACE);
         titleCol.addView(pickerTitle, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         pickerHint = new TextView(context);
@@ -530,7 +457,7 @@ public final class ThemePreviewPreference extends Preference {
         resetRoleLabel = new TextView(context);
         resetRoleLabel.setText(str("morphe_theme_picker_reset"));
         resetRoleLabel.setTextSize(12);
-        resetRoleLabel.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        resetRoleLabel.setTypeface(MEDIUM_TYPEFACE);
         resetRoleLabel.setPadding(Dim.dp12, Dim.dp6, Dim.dp12, Dim.dp6);
         resetRoleLabel.setSingleLine(true);
         resetRoleButton.addView(resetRoleLabel, new FrameLayout.LayoutParams(
@@ -539,33 +466,19 @@ public final class ThemePreviewPreference extends Preference {
 
         panel.addView(header, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        linkedRow = new LinearLayout(context);
-        linkedRow.setOrientation(LinearLayout.HORIZONTAL);
-        linkedRow.setGravity(Gravity.CENTER_VERTICAL);
-        linkedRow.setMinimumHeight(Dim.dp(44));
-        linkedRow.setClickable(true);
-        linkedRow.setFocusable(true);
-
-        linkedLabel = new TextView(context);
-        linkedLabel.setText(str("morphe_theme_picker_linked"));
-        linkedLabel.setTextSize(14);
-        LinearLayout.LayoutParams linkedLabelParams = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        linkedLabelParams.setMarginEnd(Dim.dp12);
-        linkedRow.addView(linkedLabel, linkedLabelParams);
-
         linkedSwitch = new Switch(context);
+        linkedSwitch.setText(str("morphe_theme_picker_linked"));
+        linkedSwitch.setTextSize(14);
         linkedSwitch.setShowText(false);
-        linkedSwitch.setFocusable(false);
-        linkedSwitch.setClickable(false);
-        linkedRow.addView(linkedSwitch, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        linkedRow.setOnClickListener(v -> {
+        linkedSwitch.setMinHeight(Dim.dp(44));
+        linkedSwitch.setSwitchPadding(Dim.dp12);
+        linkedSwitch.setOnCheckedChangeListener((button, checked) -> {
             if (!updatingLinkedSwitch) {
-                linked = !linked;
+                linked = checked;
                 updateAll();
             }
         });
-        panel.addView(linkedRow, panelSectionParams());
+        panel.addView(linkedSwitch, panelSectionParams());
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             wallpaperHeader = createSectionHeader(context, "morphe_theme_picker_wallpaper");
@@ -606,7 +519,7 @@ public final class ThemePreviewPreference extends Preference {
         TextView header = new TextView(context);
         header.setText(str(stringKey));
         header.setTextSize(12);
-        header.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        header.setTypeface(MEDIUM_TYPEFACE);
         return header;
     }
 
@@ -642,7 +555,7 @@ public final class ThemePreviewPreference extends Preference {
         resetAllButton = new TextView(context);
         resetAllButton.setText(str("morphe_theme_reset_all"));
         resetAllButton.setTextSize(14);
-        resetAllButton.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        resetAllButton.setTypeface(MEDIUM_TYPEFACE);
         resetAllButton.setMinimumHeight(Dim.dp(44));
         resetAllButton.setGravity(Gravity.CENTER_VERTICAL);
         resetAllButton.setPaddingRelative(Dim.dp8, 0, Dim.dp8, 0);
@@ -690,6 +603,11 @@ public final class ThemePreviewPreference extends Preference {
         updateAll();
     }
 
+    @Override
+    protected void refresh() {
+        updateAll();
+    }
+
     private void updateAll() {
         try {
             if (preview != null) {
@@ -710,7 +628,7 @@ public final class ThemePreviewPreference extends Preference {
         if (comparePill == null) {
             return;
         }
-        final int textColor = getTextColor();
+        final int textColor = RedditSettingsStyle.getSettingsTextColor();
         final int bgColor = RedditSettingsStyle.getSettingsBackgroundColor();
         final int dividerColor = getDividerColor(bgColor, textColor);
         comparePill.setText(str(showStock ? "morphe_theme_compare_active" : "morphe_theme_compare"));
@@ -735,10 +653,10 @@ public final class ThemePreviewPreference extends Preference {
         option.setSelected(selected);
         option.setTextColor(selected
                 ? RedditSettingsStyle.getSettingsBackgroundColor()
-                : getSecondaryColor());
+                : RedditSettingsStyle.getSettingsSecondaryTextColor());
         option.setTypeface(selected ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
         option.setBackground(selected
-                ? CustomDialog.createRoundedBackground(18, getTextColor())
+                ? CustomDialog.createRoundedBackground(18, RedditSettingsStyle.getSettingsTextColor())
                 : null);
     }
 
@@ -747,8 +665,8 @@ public final class ThemePreviewPreference extends Preference {
             return;
         }
         Context context = getContext();
-        final int textColor = getTextColor();
-        final int secondaryColor = getSecondaryColor();
+        final int textColor = RedditSettingsStyle.getSettingsTextColor();
+        final int secondaryColor = RedditSettingsStyle.getSettingsSecondaryTextColor();
         final int surface = getSurfaceColor();
         final int divider = getDividerColor(surface, textColor);
 
@@ -764,7 +682,7 @@ public final class ThemePreviewPreference extends Preference {
             views.subtitle.setTextColor(secondaryColor);
 
             if (isRoleDefault(role, darkMode)) {
-                views.dot.setDefaultRing(divider);
+                views.dot.setDefaultRing();
             } else {
                 int partColor = preview.getPartColor(role.part);
                 views.dot.setColorFill(partColor, isCloseToSurface(partColor, surface) ? divider : Color.TRANSPARENT);
@@ -778,8 +696,8 @@ public final class ThemePreviewPreference extends Preference {
             return;
         }
         Context context = getContext();
-        final int textColor = getTextColor();
-        final int secondaryColor = getSecondaryColor();
+        final int textColor = RedditSettingsStyle.getSettingsTextColor();
+        final int secondaryColor = RedditSettingsStyle.getSettingsSecondaryTextColor();
         final int surface = getSurfaceColor();
         final int divider = getDividerColor(surface, textColor);
 
@@ -807,9 +725,9 @@ public final class ThemePreviewPreference extends Preference {
             resetRoleLabel.setBackground(createBorderedBackground(18, Color.TRANSPARENT, 1, divider));
         }
 
-        if (linkedRow != null && linkedSwitch != null && linkedLabel != null) {
-            linkedRow.setVisibility(selectedRole == Role.ACCENT ? View.GONE : View.VISIBLE);
-            linkedLabel.setTextColor(textColor);
+        if (linkedSwitch != null) {
+            linkedSwitch.setVisibility(selectedRole == Role.ACCENT ? View.GONE : View.VISIBLE);
+            linkedSwitch.setTextColor(textColor);
             updatingLinkedSwitch = true;
             linkedSwitch.setChecked(linked);
             updatingLinkedSwitch = false;
@@ -895,9 +813,9 @@ public final class ThemePreviewPreference extends Preference {
         SwatchView.Mode mode = swatchMode(bg == ThemeBackground.APP_DEFAULT, bg == ThemeBackground.CUSTOM);
         int color = mode == SwatchView.Mode.SOLID ? bg.getColor(context, darkMode, customSetting) : 0;
         if (mode == SwatchView.Mode.SOLID && selectedRole == Role.BOXES) {
-            color = ThemePreview.getSecondarySwatchColor(color, darkMode);
+            color = ThemePatch.getSecondaryPreviewColor(color, darkMode);
         }
-        return new Swatch(getBackgroundEntryName(bg, darkMode), color, selected, mode,
+        return new Swatch(ThemePresetPreference.getEntry(bg, darkMode), color, selected, mode,
                 () -> {
                     saveRole(selectedRole, bg);
                     updateAll();
@@ -907,7 +825,7 @@ public final class ThemePreviewPreference extends Preference {
     private Swatch accentSwatch(Context context, ThemeAccent accent, boolean selected) {
         SwatchView.Mode mode = swatchMode(accent == ThemeAccent.APP_DEFAULT, accent == ThemeAccent.CUSTOM);
         int color = mode == SwatchView.Mode.SOLID ? accent.getColor(context) : 0;
-        return new Swatch(getAccentEntryName(accent), color, selected, mode,
+        return new Swatch(ThemeAccentPreference.getEntry(accent), color, selected, mode,
                 () -> {
                     saveAccent(accent);
                     updateAll();
@@ -956,7 +874,7 @@ public final class ThemePreviewPreference extends Preference {
             view.setSelected(swatch.selected);
             view.setSelectionState(swatch.selected, textColor);
             switch (swatch.mode) {
-                case DEFAULT_RING -> view.setDefaultRing(divider);
+                case DEFAULT_RING -> view.setDefaultRing();
                 case RAINBOW_RING -> view.setRainbowRing();
                 case SOLID -> view.setColorFill(
                         swatch.color, isCloseToSurface(swatch.color, surface) ? divider : Color.TRANSPARENT);
@@ -1011,18 +929,18 @@ public final class ThemePreviewPreference extends Preference {
             int backgroundColor = preview.getPartColor(Part.BACKGROUND) | 0xFF000000;
             contrast = ColorUtils.calculateContrast(accentColor, backgroundColor);
         } else {
+            // The theme text is always white in dark mode and black in light mode.
             int roleColor = getSelectedRoleRawColor(context) | 0xFF000000;
-            int textColor = ColorUtils.calculateLuminance(roleColor) < DARK_LUMINANCE
-                    ? Color.WHITE
-                    : Color.BLACK;
+            int textColor = darkMode ? Color.WHITE : Color.BLACK;
             contrast = ColorUtils.calculateContrast(textColor, roleColor);
         }
 
         boolean good = contrast >= MIN_CONTRAST;
         String ratio = String.format(Locale.getDefault(), "%.1f", contrast);
+        // Fills based on the boxes color fall back to the stock color if text is hard to read.
         String key = good
                 ? "morphe_theme_contrast_good"
-                : (selectedRole == Role.ACCENT ? "morphe_theme_contrast_bad_accent" : "morphe_theme_contrast_bad");
+                : (selectedRole == Role.BOXES ? "morphe_theme_contrast_bad_boxes" : "morphe_theme_contrast_bad");
 
         int surface = getSurfaceColor();
         boolean darkSurface = ColorUtils.calculateLuminance(surface) < DARK_LUMINANCE;
@@ -1059,50 +977,6 @@ public final class ThemePreviewPreference extends Preference {
                     RedditSettingsStyle.getSettingsBackgroundColor()) < DARK_LUMINANCE;
             resetAllButton.setTextColor(darkSurface ? 0xFFF28B82 : 0xFFC62828);
         }
-    }
-
-    private static Enum<?>[] capturePairEnums() {
-        Enum<?>[] values = new Enum<?>[COLOR_PAIRS.length];
-        for (int i = 0; i < COLOR_PAIRS.length; i++) {
-            values[i] = COLOR_PAIRS[i].enumSetting.get();
-        }
-        return values;
-    }
-
-    private static String[] capturePairColors() {
-        String[] values = new String[COLOR_PAIRS.length];
-        for (int i = 0; i < COLOR_PAIRS.length; i++) {
-            values[i] = COLOR_PAIRS[i].colorSetting.get();
-        }
-        return values;
-    }
-
-    private static Object[] capturePlainValues() {
-        Object[] values = new Object[PLAIN_SETTINGS.length];
-        for (int i = 0; i < PLAIN_SETTINGS.length; i++) {
-            values[i] = PLAIN_SETTINGS[i].get();
-        }
-        return values;
-    }
-
-    static boolean hasPendingChanges() {
-        for (int i = 0; i < COLOR_PAIRS.length; i++) {
-            ColorPair pair = COLOR_PAIRS[i];
-            Enum<?> current = pair.enumSetting.get();
-            if (!Objects.equals(current, INITIAL_PAIR_ENUMS[i])) {
-                return true;
-            }
-            if (current == pair.customValue
-                    && !Objects.equals(pair.colorSetting.get(), INITIAL_PAIR_COLORS[i])) {
-                return true;
-            }
-        }
-        for (int i = 0; i < PLAIN_SETTINGS.length; i++) {
-            if (!Objects.equals(PLAIN_SETTINGS[i].get(), INITIAL_PLAIN_VALUES[i])) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private void saveRole(Role role, ThemeBackground value) {
@@ -1322,9 +1196,12 @@ public final class ThemePreviewPreference extends Preference {
     }
 
     private static boolean computeInitialLinked() {
-        return sameChoice(Settings.THEME_LIGHT.get(), Settings.THEME_DARK.get())
-                && sameChoice(Settings.THEME_LIGHT_CANVAS.get(), Settings.THEME_DARK_CANVAS.get())
-                && sameChoice(Settings.THEME_LIGHT_SECONDARY.get(), Settings.THEME_DARK_SECONDARY.get());
+        for (ThemeColorRole role : ThemeColorRole.values()) {
+            if (!sameChoice(role.getSetting(false).get(), role.getSetting(true).get())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static boolean sameChoice(ThemeBackground light, ThemeBackground dark) {
@@ -1338,7 +1215,7 @@ public final class ThemePreviewPreference extends Preference {
                 String hex = ColorPickerPreference.getColorString(accent.getColor(context), false);
                 return str("morphe_theme_picker_custom_value", hex);
             }
-            return getAccentEntryName(accent);
+            return ThemeAccentPreference.getEntry(accent);
         }
         ThemeBackground bg = role.enumSetting(dark).get();
         if (!bg.isAvailable(dark)) {
@@ -1349,27 +1226,7 @@ public final class ThemePreviewPreference extends Preference {
             String hex = ColorPickerPreference.getColorString(bg.getColor(context, dark, customSetting), false);
             return str("morphe_theme_picker_custom_value", hex);
         }
-        return getBackgroundEntryName(bg, dark);
-    }
-
-    private static String getBackgroundEntryName(ThemeBackground background, boolean dark) {
-        return switch (background) {
-            case APP_DEFAULT -> str("morphe_settings_name_default_item");
-            case CUSTOM -> str("morphe_theme_picker_custom");
-            case PURE_BLACK, MATERIAL_YOU_NEUTRAL, MATERIAL_YOU_PRIMARY,
-                 MATERIAL_YOU_SECONDARY, MATERIAL_YOU_TERTIARY ->
-                    str("morphe_theme_entry_" + background.name().toLowerCase(Locale.ROOT));
-            default -> str("morphe_theme_entry_" + (dark ? "dark_" : "light_")
-                    + background.name().toLowerCase(Locale.ROOT));
-        };
-    }
-
-    private static String getAccentEntryName(ThemeAccent accent) {
-        return switch (accent) {
-            case APP_DEFAULT -> str("morphe_settings_name_default_item");
-            case CUSTOM -> str("morphe_theme_picker_custom");
-            default -> str("morphe_theme_entry_" + accent.name().toLowerCase(Locale.ROOT));
-        };
+        return ThemePresetPreference.getEntry(bg, dark);
     }
 
     private static void styleInlineSwitch(Switch toggle, @ColorInt int textColor,
@@ -1399,20 +1256,6 @@ public final class ThemePreviewPreference extends Preference {
 
     private static LinearLayout.LayoutParams lp(int width, int height) {
         return new LinearLayout.LayoutParams(width, height);
-    }
-
-    @ColorInt
-    static int getTextColor() {
-        return RedditSettingsStyle.isModernStyle()
-                ? RedditSettingsStyle.getTextColor()
-                : ThemeUtils.getAppForegroundColor();
-    }
-
-    @ColorInt
-    static int getSecondaryColor() {
-        return RedditSettingsStyle.isModernStyle()
-                ? RedditSettingsStyle.secondaryColor()
-                : ThemeUtils.getDialogSecondaryTextColor();
     }
 
     @ColorInt
@@ -1476,9 +1319,8 @@ public final class ThemePreviewPreference extends Preference {
             invalidate();
         }
 
-        void setDefaultRing(@ColorInt int outerGreyColor) {
+        void setDefaultRing() {
             this.mode = Mode.DEFAULT_RING;
-            this.outlineColor = outerGreyColor == Color.TRANSPARENT ? DEFAULT_RING_GREY : outerGreyColor;
             invalidate();
         }
 
