@@ -67,9 +67,9 @@ internal object AudioSinkWriteFingerprint : Fingerprint(
 
 /**
  * The method of the same audio sink that applies the player volume to the AudioTrack.
+ * Matched against the class of [AudioSinkWriteFingerprint], whose call is replaced before this matches.
  */
 internal object AudioSinkSetVolumeFingerprint : Fingerprint(
-    classFingerprint = AudioSinkWriteFingerprint,
     returnType = "V",
     parameters = listOf(),
     filters = listOf(

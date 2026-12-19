@@ -18,6 +18,7 @@ import androidx.annotation.Nullable;
 
 import java.nio.ByteBuffer;
 
+import app.morphe.extension.music.patches.SoundFxEngine;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 
@@ -98,24 +99,28 @@ public final class CastingPatch {
 
     /**
      * Injection point. Replaces the AudioTrack write of the ExoPlayer audio sink.
+     * Also used by the Sound Studio effects of Smart loudness control, which change the audio
+     * both on the phone and on a speaker.
      */
     public static int writeAudio(AudioTrack track, ByteBuffer buffer, int sizeInBytes, int writeMode) {
-        if (!SpeakerManager.isConnected()) {
-            return track.write(buffer, sizeInBytes, writeMode);
+        if (!isStreamingToSpeaker()) {
+            return SoundFxEngine.writeAudio(track, buffer, sizeInBytes, writeMode);
         }
 
-        final int position = buffer.position();
-        final int written = track.write(buffer, sizeInBytes, writeMode);
+        ByteBuffer audio = SoundFxEngine.processAudio(track, buffer, sizeInBytes);
+        final int position = audio.position();
+        final int written = track.write(audio, audio == buffer ? sizeInBytes : audio.remaining(), writeMode);
         if (written > 0) {
             try {
-                ByteBuffer audio = buffer.duplicate();
-                audio.position(position);
-                audio.limit(position + written);
-                SpeakerManager.onAudioWritten(track, audio);
+                ByteBuffer copy = audio.duplicate();
+                copy.position(position);
+                copy.limit(position + written);
+                SpeakerManager.onAudioWritten(track, copy);
             } catch (Exception ex) {
                 Logger.printException(() -> "writeAudio failure", ex);
             }
         }
+        SoundFxEngine.onAudioWritten(track, buffer, audio, written);
         return written;
     }
 
