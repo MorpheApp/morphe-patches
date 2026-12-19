@@ -79,11 +79,6 @@ public final class CaptionPlaybackTrace {
         if (ENABLED) log("cc-track", context() + " track=" + CaptionWidthTrace.id(track) + " reason=" + reason);
     }
 
-    static void ccMemory(String source, String state, boolean shorts) {
-        if (ENABLED) log("cc-memory", context() + " source=" + source
-                + " scope=" + (shorts ? "shorts" : "video") + " value=" + state);
-    }
-
     static void ccDecision(String stage, String mode, boolean nativeValue, boolean value) {
         log(stage, context() + " mode=" + mode + " native=" + nativeValue + " decision=" + value);
     }

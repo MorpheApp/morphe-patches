@@ -37,7 +37,7 @@ public class PreferredCaptionRoutingTest {
                 List.of(), translated, null, target, Locale.ENGLISH);
     }
 
-    @Test public void rememberedOnSkipsPseudoTracksWhenNativeSelectionWasOff() {
+    @Test public void manualOnSkipsPseudoTracksWhenNativeSelectionWasOff() {
         Track off = new Track(PreferredCaptionLanguagePatch.DISABLE_OPTION, "-");
         Track translate = new Track(PreferredCaptionLanguagePatch.AUTO_TRANSLATE_OPTION, "");
         Track english = new Track("en", ".en");

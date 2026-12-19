@@ -30,6 +30,10 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String TOGGLE_BUTTON_PATH = "toggle_button.e";
     private static final String LIKED_MUSIC_BROWSE_ID = "VLLM";
     private static final String EPISODES_FOR_LATER_BROWSE_ID = "VLSE";
+    /**
+     * Browse id prefix of a channel. Artist pages are channels.
+     */
+    private static final String ARTIST_BROWSE_ID_PREFIX = "UC";
 
     /**
      * Resource id of the search box, resolved on first use.
@@ -183,7 +187,8 @@ public final class LayoutComponentsFilter extends Filter {
      * @return If any of the options that hide Library items is on.
      */
     public static boolean isHideLibraryItemsEnabled() {
-        return Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
+        return Settings.HIDE_LIBRARY_ARTISTS.get()
+                || Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
                 || Settings.HIDE_LIBRARY_LIKED_MUSIC.get();
     }
 
@@ -199,7 +204,8 @@ public final class LayoutComponentsFilter extends Filter {
         final boolean hide = switch (browseId) {
             case EPISODES_FOR_LATER_BROWSE_ID -> Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get();
             case LIKED_MUSIC_BROWSE_ID -> Settings.HIDE_LIBRARY_LIKED_MUSIC.get();
-            default -> false;
+            default -> browseId.startsWith(ARTIST_BROWSE_ID_PREFIX)
+                    && Settings.HIDE_LIBRARY_ARTISTS.get();
         };
         if (hide) {
             Logger.printDebug(() -> "Hiding Library item: " + browseId);

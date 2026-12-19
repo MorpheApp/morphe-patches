@@ -324,6 +324,7 @@ public final class LyricsPanelInstaller {
 
     private static boolean affectsPlayerLiveLyricsDisplay(String key) {
         return Settings.LYRICS_PLAYER_LIVE.key.equals(key)
+                || Settings.LYRICS_PLAYER_LIVE_HIDE_ARTIST.key.equals(key)
                 || Settings.LYRICS_WORD_SYNC.key.equals(key)
                 || Settings.LYRICS_WORD_ANIMATION_MODE.key.equals(key)
                 || Settings.LYRICS_GAP_DOTS.key.equals(key)

@@ -30,7 +30,6 @@ import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -38,12 +37,11 @@ import androidx.annotation.Nullable;
 import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 
 import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.ArtworkOverlayCleaner;
 import app.morphe.extension.music.shared.ParentClipping;
 import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.shared.Logger;
@@ -120,7 +118,7 @@ public final class AppleMusicPlayerPatch {
         /**
          * How far the faded edge reaches below the original artwork.
          */
-        private static final float OVERLAP_RATIO = 0.05f;
+        private static final float OVERLAP_RATIO = 0.20f;
         /**
          * How long the swiped artwork stays while the player artwork comes back.
          */
@@ -146,21 +144,8 @@ public final class AppleMusicPlayerPatch {
                 ResourceUtils.getIdentifier(ResourceType.ID, "swipeable_mini_player_thumbnail_container");
         private static final int PLAYER_VIEW_PAGER_ID =
                 ResourceUtils.getIdentifier(ResourceType.ID, "player_view_pager");
-        /**
-         * How deep views drawn over the artwork are searched.
-         */
-        private static final int MAX_OVERLAY_DEPTH = 5;
-        private static final String PATCH_VIEW_PREFIX = "app.morphe.";
-
-        /**
-         * How much the bounds of a view may differ from the artwork to count as the same.
-         */
-        private static final float BOUNDS_TOLERANCE = 0.15f;
 
         private final ImageView thumbnail;
-        private final Map<View, Float> hiddenAlphas = new IdentityHashMap<>();
-        private final Map<View, Drawable> hiddenBackgrounds = new IdentityHashMap<>();
-        private final Map<View, Drawable> hiddenForegrounds = new IdentityHashMap<>();
 
         // Reused for each frame.
         private final int[] pageLocation = new int[2];
@@ -291,8 +276,8 @@ public final class AppleMusicPlayerPatch {
 
             // The artwork is drawn outside the bounds of its parents.
             ParentClipping.disable(this, thumbnail, null);
-            hideViewsBehind(view);
-            clearViewsAbove();
+            ArtworkOverlayCleaner.hideViewsBehind(this, thumbnail, playerPage, view);
+            ArtworkOverlayCleaner.clearViewsAbove(this, thumbnail, playerPage);
             if (thumbnail.getImageAlpha() != 0) thumbnail.setImageAlpha(0);
             if (replacedArtwork.get() != thumbnail) replacedArtwork = new WeakReference<>(thumbnail);
             active = true;
@@ -382,8 +367,8 @@ public final class AppleMusicPlayerPatch {
             swipingArtwork = new WeakReference<>(thumbnail);
             ParentClipping.disable(view, pager, null);
             // The black box behind the artwork must not show while swiping.
-            hideViewsBehind(view);
-            clearViewsAbove();
+            ArtworkOverlayCleaner.hideViewsBehind(this, thumbnail, playerPage, view);
+            ArtworkOverlayCleaner.clearViewsAbove(this, thumbnail, playerPage);
 
             hidePagerImages(playerPage);
             if (thumbnail.getImageAlpha() != 0) thumbnail.setImageAlpha(0);
@@ -468,14 +453,14 @@ public final class AppleMusicPlayerPatch {
             final int height = thumbnail.getHeight();
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View child = group.getChildAt(i);
-                if (isPatchView(child) || isMiniplayerView(child)) continue;
+                if (ArtworkOverlayCleaner.isPatchView(child) || isMiniplayerView(child)) continue;
 
                 if (child instanceof ViewGroup childGroup) {
                     hidePagerImages(childGroup);
                 } else if (child instanceof ImageView image && image.getImageAlpha() != 0
                         // A page can still be hidden, so its position is not checked.
-                        && Math.abs(image.getWidth() - width) <= width * BOUNDS_TOLERANCE
-                        && Math.abs(image.getHeight() - height) <= height * BOUNDS_TOLERANCE) {
+                        && Math.abs(image.getWidth() - width) <= width * ArtworkOverlayCleaner.BOUNDS_TOLERANCE
+                        && Math.abs(image.getHeight() - height) <= height * ArtworkOverlayCleaner.BOUNDS_TOLERANCE) {
                     image.setImageAlpha(0);
                     hiddenPagerImages.add(image);
                 }
@@ -548,46 +533,6 @@ public final class AppleMusicPlayerPatch {
         }
 
         /**
-         * The double tap to seek overlay darkens a box where the player artwork was.
-         * Only its dimming is removed. Touches and text are not changed.
-         */
-        private void clearViewsAbove() {
-            View path = thumbnail;
-            while (path != playerPage && path.getParent() instanceof ViewGroup group) {
-                for (int i = group.indexOfChild(path) + 1, count = group.getChildCount(); i < count; i++) {
-                    clearDimming(group.getChildAt(i), 0);
-                }
-                path = group;
-            }
-        }
-
-        private void clearDimming(View view, int depth) {
-            if (view.getVisibility() != View.VISIBLE || isPatchView(view)) return;
-
-            final boolean matches = hasArtworkBounds(view);
-            if (matches) {
-                hideBackground(view);
-                hideForeground(view);
-            }
-
-            if (view instanceof ViewGroup group) {
-                if (depth >= MAX_OVERLAY_DEPTH) return;
-                for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                    clearDimming(group.getChildAt(i), depth + 1);
-                }
-            } else if (matches && !(view instanceof TextView) && !(view instanceof ImageView)) {
-                hideView(view);
-            }
-        }
-
-        /**
-         * @return If the view was added by a patch, such as the artwork itself.
-         */
-        private static boolean isPatchView(View view) {
-            return view.getClass().getName().startsWith(PATCH_VIEW_PREFIX);
-        }
-
-        /**
          * Plays the animated album artwork of Apple Music in place of the still artwork.
          * The still artwork shows until the first video frame.
          */
@@ -650,7 +595,7 @@ public final class AppleMusicPlayerPatch {
             clearReplacedArtwork();
 
             removeVideo();
-            restoreViewsBehind();
+            ArtworkOverlayCleaner.restore(this);
             restorePagerImages();
             thumbnail.setImageAlpha(0);
             ArtworkView view = artworkView;
@@ -663,82 +608,6 @@ public final class AppleMusicPlayerPatch {
                 view.setVisibility(View.GONE);
                 ParentClipping.restore(this);
             });
-        }
-
-        /**
-         * The app keeps a black box with the bounds of the player artwork behind it,
-         * which shows through the faded edge of the new artwork.
-         */
-        private void hideViewsBehind(View artwork) {
-            hideBackground(thumbnail);
-            hideForeground(thumbnail);
-
-            View path = thumbnail;
-            while (path != playerPage && path.getParent() instanceof ViewGroup group) {
-                // Only views drawn before the artwork, which are behind it.
-                for (int i = 0, end = group.indexOfChild(path); i < end; i++) {
-                    View child = group.getChildAt(i);
-                    if (child != artwork && hasArtworkBounds(child)) hideView(child);
-                }
-                // A parent can't be made transparent, so only its background is removed.
-                if (group != playerPage && hasArtworkBounds(group)) hideBackground(group);
-                path = group;
-            }
-        }
-
-        private void hideView(View view) {
-            if (!hiddenAlphas.containsKey(view)) {
-                hiddenAlphas.put(view, view.getAlpha());
-                Logger.printDebug(() -> "Hiding view at the artwork: " + view);
-            }
-            if (view.getAlpha() != 0) view.setAlpha(0);
-        }
-
-        private void hideBackground(View view) {
-            Drawable background = view.getBackground();
-            if (background == null) return;
-            hiddenBackgrounds.put(view, background);
-            view.setBackground(null);
-        }
-
-        private void hideForeground(View view) {
-            Drawable foreground = view.getForeground();
-            if (foreground == null) return;
-            hiddenForegrounds.put(view, foreground);
-            view.setForeground(null);
-        }
-
-        /**
-         * @return If the view is about as large as the player artwork and at the same place.
-         * Larger views, such as the player background, are kept.
-         */
-        private boolean hasArtworkBounds(View view) {
-            view.getLocationInWindow(viewLocation);
-            thumbnail.getLocationInWindow(thumbnailLocation);
-            final int width = thumbnail.getWidth();
-            final int height = thumbnail.getHeight();
-            final float toleranceX = width * BOUNDS_TOLERANCE;
-            final float toleranceY = height * BOUNDS_TOLERANCE;
-
-            return Math.abs(view.getWidth() - width) <= toleranceX
-                    && Math.abs(view.getHeight() - height) <= toleranceY
-                    && Math.abs(viewLocation[0] - thumbnailLocation[0]) <= toleranceX
-                    && Math.abs(viewLocation[1] - thumbnailLocation[1]) <= toleranceY;
-        }
-
-        private void restoreViewsBehind() {
-            for (Map.Entry<View, Float> entry : hiddenAlphas.entrySet()) {
-                entry.getKey().setAlpha(entry.getValue());
-            }
-            for (Map.Entry<View, Drawable> entry : hiddenBackgrounds.entrySet()) {
-                entry.getKey().setBackground(entry.getValue());
-            }
-            for (Map.Entry<View, Drawable> entry : hiddenForegrounds.entrySet()) {
-                entry.getKey().setForeground(entry.getValue());
-            }
-            hiddenAlphas.clear();
-            hiddenBackgrounds.clear();
-            hiddenForegrounds.clear();
         }
 
         private void addArtworkView(ArtworkView view, ViewGroup parent) {
@@ -760,7 +629,7 @@ public final class AppleMusicPlayerPatch {
             restorePagerImages();
             if (!active) {
                 // Left hidden by the end of a swipe.
-                restoreViewsBehind();
+                ArtworkOverlayCleaner.restore(this);
                 if (replacedArtwork.get() == thumbnail) {
                     clearReplacedArtwork();
                     thumbnail.setImageAlpha(OPAQUE);
@@ -776,7 +645,7 @@ public final class AppleMusicPlayerPatch {
                 artworkView.setVisibility(View.INVISIBLE);
             }
             ParentClipping.restore(this);
-            restoreViewsBehind();
+            ArtworkOverlayCleaner.restore(this);
             thumbnail.setImageAlpha(OPAQUE);
         }
 
@@ -933,7 +802,19 @@ public final class AppleMusicPlayerPatch {
         }
 
         private void drawPage(Canvas canvas, Bitmap bitmap, float offset) {
-            source.set(0, 0, bitmap.getWidth(), bitmap.getHeight());
+            // Center crop to fill the view, so the artwork is not stretched when the view is taller
+            // than wide, the same way the animated artwork is scaled.
+            final float viewAspect = (float) artworkWidth / artworkHeight;
+            final float bitmapAspect = (float) bitmap.getWidth() / bitmap.getHeight();
+            if (bitmapAspect > viewAspect) {
+                final float cropWidth = bitmap.getHeight() * viewAspect;
+                final int inset = Math.max(0, Math.round((bitmap.getWidth() - cropWidth) / 2));
+                source.set(inset, 0, bitmap.getWidth() - inset, bitmap.getHeight());
+            } else {
+                final float cropHeight = bitmap.getWidth() / viewAspect;
+                final int inset = Math.max(0, Math.round((bitmap.getHeight() - cropHeight) / 2));
+                source.set(0, inset, bitmap.getWidth(), bitmap.getHeight() - inset);
+            }
             pageBounds.set(offset, 0, offset + artworkWidth, artworkHeight);
             canvas.drawBitmap(bitmap, source, pageBounds, bitmapPaint);
         }

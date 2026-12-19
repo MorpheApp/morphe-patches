@@ -27,8 +27,6 @@ private const val AUTO_CAPTIONS_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch;"
 private const val EXTENSION_CAPTION_STARTUP_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch$CaptionStartup;"
-private const val EXTENSION_SUBTITLE_MANAGER_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$SubtitleManagerInterface;"
 private const val EXTENSION_PLAYBACK_CONTROLLER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/VideoInformation$PlaybackController;"
 private const val EXTENSION_CAPTION_SESSION_INTERFACE =

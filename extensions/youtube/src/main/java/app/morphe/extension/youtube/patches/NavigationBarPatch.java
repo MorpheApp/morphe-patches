@@ -40,6 +40,7 @@ import android.view.ViewTreeObserver;
 import android.view.ViewOutlineProvider;
 import android.view.ViewStub;
 import android.view.WindowInsets;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -71,6 +72,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Accessibility;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.AccessibilityData;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.BrowseEndpoint;
@@ -101,6 +103,7 @@ import app.morphe.extension.shared.patches.ButtonsOrder;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
+import app.morphe.extension.youtube.shared.ActionBarMenu;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -1752,7 +1755,9 @@ public final class NavigationBarPatch {
     private static void openAccountSwitcher(View view) {
         try {
             SignInEndpoint.Builder signInEndpoint = SignInEndpoint.newBuilder();
-            if (USE_LITE_ACCOUNT_SWITCHER) {
+            // Some versions open the lite account switcher in incognito too, with the rows of a
+            // signed in account, instead of the incognito sheet. Newer versions check it themselves.
+            if (USE_LITE_ACCOUNT_SWITCHER && !AuthUtils.isIncognito()) {
                 signInEndpoint.setUseAccountSwitcher(true);
             }
             byte[] command = NavigationEndpoint.newBuilder()
@@ -1771,14 +1776,14 @@ public final class NavigationBarPatch {
     }
 
     @Nullable
-    private static View getLongPressTab(MotionEvent event) {
+    private static View getLongPressTab(View navigationBar, MotionEvent event) {
         if (SHOW_SETTINGS_BUTTON) {
             View tab = settingsTabRef.get();
-            if (tab != null && isTouchInView(event, tab)) return tab;
+            if (tab != null && NavigationBar.isTouchInView(navigationBar, event, tab)) return tab;
         }
         if (YOU_BUTTON_ACCOUNT_SWITCHER) {
             View tab = youTabRef.get();
-            if (tab != null && isTouchInView(event, tab)) return tab;
+            if (tab != null && NavigationBar.isTouchInView(navigationBar, event, tab)) return tab;
         }
         return null;
     }
@@ -1793,7 +1798,7 @@ public final class NavigationBarPatch {
      *
      * @return The touch the navigation bar handles.
      */
-    public static MotionEvent navigationBarTouched(MotionEvent event) {
+    public static MotionEvent navigationBarTouched(View navigationBar, MotionEvent event) {
         if (!SHOW_SETTINGS_BUTTON && !YOU_BUTTON_ACCOUNT_SWITCHER) return event;
 
         try {
@@ -1801,7 +1806,7 @@ public final class NavigationBarPatch {
                 case MotionEvent.ACTION_DOWN -> {
                     cancelTabLongPress();
                     tabLongPressed = false;
-                    View tab = getLongPressTab(event);
+                    View tab = getLongPressTab(navigationBar, event);
                     touchedTabRef = new WeakReference<>(tab);
                     if (tab != null) {
                         tabTouchX = event.getRawX();
@@ -1853,16 +1858,6 @@ public final class NavigationBarPatch {
         }
     }
 
-    private static boolean isTouchInView(MotionEvent event, View view) {
-        if (!view.isShown()) return false;
-        int[] location = new int[2];
-        view.getLocationOnScreen(location);
-        final float x = event.getRawX();
-        final float y = event.getRawY();
-        return x >= location[0] && x < location[0] + view.getWidth()
-                && y >= location[1] && y < location[1] + view.getHeight();
-    }
-
     private static final boolean SHOW_WATCH_LATER_BUTTON = Settings.SHOW_WATCH_LATER_BUTTON.get();
     public static final String WATCH_LATER_PIVOT_IDENTIFIER = "morphe_watch_later";
     private static final String WATCH_LATER_BROWSE_ID = "VLWL";
@@ -1886,6 +1881,38 @@ public final class NavigationBarPatch {
             context.startActivity(intent);
         }
     };
+
+    private static final int searchEditTextId = ResourceUtils.getIdIdentifier("search_edit_text");
+
+    /**
+     * Injection point.
+     * <p>
+     * The search page, where the query is typed, is made again every time it is opened,
+     * and it shows the last query in its text field.
+     */
+    public static void clearSearchOnOpen(Object fragment, @Nullable View view) {
+        try {
+            if (!Settings.CLEAR_SEARCH_ON_OPEN.get() || view == null) {
+                return;
+            }
+
+            if (!(view.findViewById(searchEditTextId) instanceof EditText editText)) {
+                return;
+            }
+
+            // The text listener of the page updates the query and its suggestions.
+            Runnable clearSearch = () -> {
+                if (editText.length() > 0) {
+                    editText.setText("");
+                }
+            };
+            clearSearch.run();
+            // The saved text of the field can be restored after the view is created.
+            view.post(clearSearch);
+        } catch (Exception ex) {
+            Logger.printException(() -> "clearSearchOnOpen failure", ex);
+        }
+    }
 
     /**
      * Injection point.
@@ -2715,6 +2742,11 @@ public final class NavigationBarPatch {
      */
     public static void setToolbarSettingsOnClickListener(String enumName, View parentView, ImageView imageView) {
         if (SHOW_TOOLBAR_SETTINGS_BUTTON && SETTING_BUTTON_ENUM_NAME.equals(enumName)) {
+            if (imageView != null) {
+                // YouTube tints the toolbar icons white in the Shorts player and may keep that color
+                // on the settings button after leaving it, so track it to reset its color.
+                Utils.runOnMainThread(() -> ActionBarMenu.addToolbarIcon(imageView));
+            }
             Utils.runOnMainThreadDelayed(() -> {
                 if (imageView != null) {
                     imageView.setClickable(true);

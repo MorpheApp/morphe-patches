@@ -8,17 +8,23 @@
 package app.morphe.patches.reddit.layout.swipeposts
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/SwipePostsPatch;"
+internal const val OVERFLOW_MENU_TYPE = "Lcom/reddit/feeds/ui/OverflowMenuType;"
+private const val BUILD_LOGGED_IN_MENU_CLASS =
+    $$"Lcom/reddit/feeds/impl/ui/RedditOverflowMenuProvider$buildLoggedInMenu$1;"
 
 /**
  * Clickable modifier of feed post cards. Use with matchAll().
@@ -173,4 +179,34 @@ internal object NewDraggableStateFingerprint : Fingerprint(
     name = "newDraggableState",
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Lkotlin/jvm/functions/Function1;")
+)
+
+/**
+ * Signed-in feed post menu builder, matching the menu type and own-post checks for Hide.
+ */
+internal object PostMenuHideChecksFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        newInstance(BUILD_LOGGED_IN_MENU_CLASS),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "Lcom/reddit/feeds/ui/events/OnOverflowMenuOpened;",
+            type = OVERFLOW_MENU_TYPE
+        ),
+        fieldAccess(
+            definingClass = OVERFLOW_MENU_TYPE,
+            name = "POST_DEFAULT"
+        ),
+        fieldAccess(
+            definingClass = "Lcom/reddit/feeds/data/FeedType;",
+            name = "SAVED_POSTS"
+        ),
+        methodCall(
+            parameters = listOf("L"),
+            returnType = "Z",
+            location = MatchAfterWithin(5)
+        ),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
+    )
 )

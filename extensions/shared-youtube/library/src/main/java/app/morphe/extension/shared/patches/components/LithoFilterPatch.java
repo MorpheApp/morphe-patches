@@ -218,6 +218,12 @@ public final class LithoFilterPatch {
     private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
     /**
+     * If a filter hid the element of the last RenderNext check on the thread.
+     * The app checks the elements on several threads.
+     */
+    private static final ThreadLocal<Boolean> renderNextCheckFiltered = ThreadLocal.withInitial(() -> false);
+
+    /**
      * Protobuf key of the StyleSheet extension (484616221) of the element properties,
      * the stylesheet the CSS classes of the element are resolved with.
      */
@@ -380,6 +386,20 @@ public final class LithoFilterPatch {
      * @return The element, or empty bytes to draw the element with Litho.
      */
     public static byte[] getRenderNextElement(byte[] element) {
+        byte[] checkedElement = getCheckedRenderNextElement(element);
+        renderNextCheckFiltered.set(checkedElement != element);
+        return checkedElement;
+    }
+
+    /**
+     * @return If a filter hid the element of the last RenderNext check on this thread,
+     *         see {@link #getRenderNextElement(byte[])}. The element is then drawn with Litho, or removed.
+     */
+    public static boolean isRenderNextCheckFiltered() {
+        return renderNextCheckFiltered.get();
+    }
+
+    private static byte[] getCheckedRenderNextElement(byte[] element) {
         try {
             ContextInterface context = ElementHostsPatch.getElementContext(element);
             if (context == null) {

@@ -883,12 +883,14 @@
         <item>@string/morphe_miniplayer_type_entry_1</item>
         <item>@string/morphe_miniplayer_type_entry_2</item>
         <item>@string/morphe_miniplayer_type_entry_3</item>
+        <item>@string/morphe_miniplayer_type_entry_7</item>
     </string-array>
     <string-array name="morphe_miniplayer_type_21_29_entry_values">
         <item>DISABLED</item>
         <item>MODERN_4</item>
         <item>MINIMAL_BAR</item>
         <item>MINIMAL_BAR_2</item>
+        <item>MODERN_3</item>
     </string-array>
     <string-array name="morphe_miniplayer_type_legacy_20_03_entries">
         <item>@string/morphe_miniplayer_type_entry_0</item>
@@ -950,7 +952,6 @@
         <item>@string/morphe_change_start_page_entry_fashion</item>
         <item>@string/morphe_change_start_page_entry_gaming</item>
         <item>@string/morphe_change_start_page_entry_history</item>
-        <item>@string/morphe_change_start_page_entry_library</item>
         <item>@string/morphe_change_start_page_entry_liked_videos</item>
         <item>@string/morphe_change_start_page_entry_live</item>
         <item>@string/morphe_change_start_page_entry_movies</item>
@@ -967,6 +968,7 @@
         <item>@string/morphe_change_start_page_entry_subscriptions</item>
         <item>@string/morphe_change_start_page_entry_virtual_reality</item>
         <item>@string/morphe_watch_later</item>
+        <item>@string/morphe_change_start_page_entry_you</item>
         <item>@string/morphe_change_start_page_entry_your_clips</item>
         <item>@string/morphe_change_start_page_entry_your_videos</item>
     </string-array>
@@ -978,7 +980,6 @@
         <item>FASHION</item>
         <item>GAMING</item>
         <item>HISTORY</item>
-        <item>LIBRARY</item>
         <item>LIKED_VIDEO</item>
         <item>LIVE</item>
         <item>MOVIE</item>
@@ -995,6 +996,7 @@
         <item>SUBSCRIPTIONS</item>
         <item>VIRTUAL_REALITY</item>
         <item>WATCH_LATER</item>
+        <item>LIBRARY</item>
         <item>YOUR_CLIPS</item>
         <item>YOUR_VIDEOS</item>
     </string-array>
@@ -1513,12 +1515,14 @@
         <item>YouTube Morphe</item>
         <item>@string/morphe_discord_rpc_activity_name_entry_author</item>
         <item>@string/morphe_discord_rpc_activity_name_entry_title</item>
+        <item>@string/morphe_discord_rpc_activity_name_entry_custom</item>
     </string-array>
     <string-array name="morphe_discord_rpc_activity_name_entry_values">
         <item>YOUTUBE</item>
         <item>YOUTUBE_MORPHE</item>
         <item>AUTHOR</item>
         <item>TITLE</item>
+        <item>CUSTOM</item>
     </string-array>
     <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
     <string-array name="morphe_glass_player_control_buttons_tint_entries">

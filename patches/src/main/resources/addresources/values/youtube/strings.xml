@@ -147,11 +147,10 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_discord_rpc_activity_name_entry_author">Channel name</string>
     <string name="morphe_discord_rpc_activity_name_entry_title">Video title</string>
     <string name="morphe_discord_rpc_button_label_summary">Text of the button that opens the video</string>
-    <string name="morphe_discord_rpc_details_template_summary">Placeholders: {video.name}, {channel.name}</string>
+    <string name="morphe_discord_rpc_placeholders_summary">Placeholders: {video.name}, {channel.name}</string>
     <string name="morphe_discord_rpc_hide_when_paused_summary">Remove the video from your profile while playback is paused</string>
     <string name="morphe_discord_rpc_show_buttons_summary">Show a button that opens the video in YouTube</string>
     <string name="morphe_discord_rpc_show_timestamps_summary">Show the elapsed and remaining time of the video</string>
-    <string name="morphe_discord_rpc_state_template_summary">Placeholders: {video.name}, {channel.name}</string>
 
     <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
     <string name="morphe_disable_chapter_skip_double_tap_title">Disable double-tap chapter skip</string>
@@ -754,6 +753,8 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_quick_actions_top_margin_summary">Set the top margin of the quick actions bar (0-32 dp)</string>
 
     <!-- layout.buttons.navigation.navigationBarPatch -->
+    <string name="morphe_clear_search_on_open_title">Clear search when opened</string>
+    <string name="morphe_clear_search_on_open_summary">Clears the previous search query when the search page is opened</string>
     <string name="morphe_disable_auto_hide_navigation_bar_title">Disable auto-hiding navigation bar</string>
     <string name="morphe_disable_auto_hide_navigation_bar_summary">Keeps the navigation bar visible while scrolling</string>
     <string name="morphe_disable_toolbar_navigation_tabs_title">Disable toolbar navigation tabs</string>
@@ -864,20 +865,11 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_auto_captions_style_entry_4">Show when muted</string>
     <string name="morphe_caption_known_audio_languages_title">Known languages</string>
     <string name="morphe_caption_known_audio_languages_summary">Hide automatic captions for languages you understand</string>
-    <string name="morphe_auto_captions_style_summary">Choosing a mode applies it to videos and Shorts. Each remembers later CC changes separately</string>
-    <string name="morphe_caption_shorts_mode_migrated">Shorts now use this mode until you make a CC choice</string>
-    <string name="morphe_shorts_auto_captions_style_title">Shorts auto captions visibility</string>
+    <string name="morphe_caption_regular_videos">Regular videos</string>
     <string name="morphe_shorts_auto_captions_style_entry_inherit">Same as regular videos</string>
+    <string name="morphe_caption_link_shorts">Use the same setting for Shorts</string>
     <string name="morphe_caption_known_languages_empty">No known languages selected</string>
-    <string name="morphe_caption_reset_cc_title">Reset manual caption choices</string>
-    <string name="morphe_caption_reset_cc_summary">Forget the saved on or off choice and return to the current visibility mode</string>
-    <string name="morphe_caption_reset_watch_cc">Forget choice for videos</string>
-    <string name="morphe_caption_reset_shorts_cc">Forget choice for Shorts</string>
-    <string name="morphe_caption_visibility_reset_hint">Changing the mode clears remembered manual CC choices for videos and Shorts</string>
     <string name="morphe_caption_known_picker_hint">Hide automatic captions when the audio is in a language you select here</string>
-    <string name="morphe_caption_reset_cc_empty">No manual caption choices saved</string>
-    <string name="morphe_caption_reset_watch_done">Videos use the current caption visibility mode</string>
-    <string name="morphe_caption_reset_shorts_done">Shorts use the current caption visibility mode</string>
 
     <!-- layout.captions.autoTranslateCaptionsPatch -->
     <string name="morphe_auto_translate_additional_languages_title">Additional auto-translate languages</string>
@@ -904,7 +896,6 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_captions_presentation_title">Appearance and behavior</string>
     <string name="morphe_caption_visibility_group_title">Visibility</string>
     <string name="morphe_caption_languages_group_title">Languages</string>
-    <string name="morphe_caption_visibility_explanation">Applies to videos and Shorts. Manual CC choices are remembered separately and take priority until you change this mode</string>
     <string name="morphe_community_captions_title">Enable community captions</string>
     <string name="morphe_community_captions_summary">Send the current YouTube video ID to NekoCap to find public subtitles. Subtitle content is fetched only when you choose a track</string>
     <string name="morphe_community_captions_provider">NekoCap</string>
@@ -927,10 +918,10 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_community_captions_raw_format">This NekoCap track uses an unsupported subtitle file format. The current subtitles will be kept</string>
     <string name="morphe_community_captions_error">Could not load community subtitles. The current subtitles will be kept</string>
     <string name="morphe_community_captions_ready">Community subtitles set for this video</string>
-    <string name="morphe_captions_about_visibility_title">Automatic visibility</string>
-    <string name="morphe_captions_about_visibility_summary">"Choose whether captions follow YouTube, always appear, stay off, or appear only when audio is muted or unmuted.
+    <string name="morphe_captions_about_automatic_visibility_title">Automatic visibility</string>
+    <string name="morphe_captions_about_automatic_visibility_summary">"Default follows YouTube. To choose a different mode for Shorts, open Automatic captions and turn off \"Use the same setting for Shorts\". Choose a mode on each tab, then tap Save.
 
-Your manual CC choices take priority and are remembered separately for Watch and Shorts. Use Reset manual caption choices to clear either saved choice without changing the automatic mode. Choosing a different mode clears both saved choices."</string>
+The CC button changes visibility for the current video. The next video uses its automatic setting."</string>
     <string name="morphe_captions_about_languages_title">Language preferences</string>
     <string name="morphe_captions_about_languages_summary">"Arrange Preferred languages in priority order. The first available choice is used. App language follows your current app language; Original video language follows the video rather than a fixed language.
 
@@ -1496,7 +1487,10 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
     <string name="morphe_hide_members_only_videos_title">Hide \'Members only\' videos</string>
     <string name="morphe_hide_members_only_videos_summary">Hides videos with the \'Members only\' badge of channel memberships in the feeds, channel pages and related videos, and the \'Members only\' chip of the channel filter bar</string>
+    <string name="morphe_hide_course_cards_title">Hide course cards</string>
     <string name="morphe_hide_mix_playlists_title">Hide mix playlists</string>
+    <string name="morphe_hide_playlist_cards_title">Hide playlist cards</string>
+    <string name="morphe_hide_podcast_cards_title">Hide podcast cards</string>
     <string name="morphe_hide_movies_section_title">Hide movies section</string>
     <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
     <string name="morphe_hide_notifications_menu_header_title">Hide Notifications menu header</string>
@@ -2245,6 +2239,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_change_start_page_entry_sports">Sports</string>
     <string name="morphe_change_start_page_entry_trending">Trending</string>
     <string name="morphe_change_start_page_entry_virtual_reality">Virtual Reality</string>
+    <string name="morphe_change_start_page_entry_you">You</string>
     <string name="morphe_change_start_page_entry_your_clips">Your clips</string>
     <string name="morphe_change_start_page_entry_your_videos">Your videos</string>
 
@@ -2406,6 +2401,12 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
 
     <!-- misc.links.openSharedLinksPatch -->
     <string name="morphe_open_shared_links_no_link">No YouTube link in the shared text</string>
+
+    <!-- misc.litho.rendernext.forceRenderNextPatch -->
+    <string name="morphe_force_rendernext_title">Force RenderNext</string>
+    <string name="morphe_force_rendernext_summary_on">Layout components are drawn with RenderNext, the newer renderer of the app. Components hidden by Morphe are still drawn with Litho</string>
+    <string name="morphe_force_rendernext_summary_off">Layout components are drawn with the renderer chosen by the app</string>
+    <string name="morphe_force_rendernext_user_dialog_message">RenderNext is still experimental in the app, and some components can be drawn incorrectly or not at all</string>
 
     <!-- misc.playercontrols.legacyPlayerControlsPatch -->
     <string name="morphe_restore_old_player_buttons_title">Restore old player button style</string>

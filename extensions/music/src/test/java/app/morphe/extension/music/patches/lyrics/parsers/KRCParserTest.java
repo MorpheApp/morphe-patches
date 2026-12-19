@@ -129,4 +129,19 @@ public class KRCParserTest {
         assertEquals("Hello", lines.get(0).text());
         assertEquals("World", lines.get(1).text());
     }
+
+    @Test
+    public void parseDecodesHtmlEntitiesInWordsAndPlainLines() {
+        List<LyricsLine> wordSynced = KRCParser.parse(
+                "[14416,9478]<0,550,0>It&apos;s <550,1439,0>&quot;true&quot; &amp; fine");
+        assertEquals(1, wordSynced.size());
+        LyricsLine line = wordSynced.get(0);
+        assertEquals("It's \"true\" & fine", line.text());
+        assertEquals("It's ", line.words().get(0).text());
+        assertEquals("\"true\" & fine", line.words().get(1).text());
+
+        List<LyricsLine> plain = KRCParser.parse("[1000,500]Don&#39;t look &lt;back&gt;");
+        assertEquals(1, plain.size());
+        assertEquals("Don't look <back>", plain.get(0).text());
+    }
 }

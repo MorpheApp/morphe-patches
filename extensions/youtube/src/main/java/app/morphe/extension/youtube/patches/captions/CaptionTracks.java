@@ -213,6 +213,12 @@ public final class CaptionTracks {
             return expected != null && samePlayback(current) && current.patch_getCaptionCatalogIdentity() == expected;
         }
 
+        // A CC choice survives a track list refresh in the same playback. Without a nonce,
+        // the same manager can serve another video, so require the original catalog too.
+        boolean matchesViewerChoice(PreferredCaptionLanguagePatch.SubtitleManagerInterface current) {
+            return nonce == null || nonce.isEmpty() ? matches(current) : samePlayback(current);
+        }
+
         boolean awaitingPlayer() {
             return player != null && epoch == null;
         }

@@ -31,6 +31,8 @@ import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import java.util.logging.Logger
 
 private const val SWIPE_MODIFIER_INTERFACE =
@@ -64,6 +66,7 @@ val swipePostsPatch = patch(
         hookHiddenPostRow()
         hookPostHidden()
         hookHideReplacedCheck(EXTENSION_CLASS)
+        hookPostMenuHideChecks()
         hookSwipeModifier()
         hookSwipeLayerScope()
         hookDragState()
@@ -118,6 +121,33 @@ private fun hookPostHidden() = PostHiddenConstructorFingerprint.method.apply {
             move-result $maskRegister
         """
     )
+}
+
+private fun hookPostMenuHideChecks() = PostMenuHideChecksFingerprint.let {
+    it.clearMatch()
+    val menuTypeMatch = it.instructionMatches[1]
+    val ownPostMatch = it.instructionMatches[5]
+
+    it.method.apply {
+        val ownPostRegister = getInstruction<OneRegisterInstruction>(ownPostMatch.index).registerA
+        addInstructions(
+            ownPostMatch.index + 1,
+            """
+                invoke-static { v$ownPostRegister }, $EXTENSION_CLASS->isOwnPostHideBlocked(Z)Z
+                move-result v$ownPostRegister
+            """
+        )
+
+        val menuTypeRegister = getInstruction<TwoRegisterInstruction>(menuTypeMatch.index).registerA
+        addInstructions(
+            menuTypeMatch.index + 1,
+            """
+                invoke-static { v$menuTypeRegister }, $EXTENSION_CLASS->getPostMenuType(Ljava/lang/Enum;)Ljava/lang/Enum;
+                move-result-object v$menuTypeRegister
+                check-cast v$menuTypeRegister, $OVERFLOW_MENU_TYPE
+            """
+        )
+    }
 }
 
 private fun hookSwipeModifier() {
