@@ -313,6 +313,11 @@ public final class VideoInformation extends BaseVideoInformation {
      */
     public static final Event<String> onVideoIdChange = new Event<>();
 
+    /**
+     * Fires when the video of the last player response changes, which can be before the player reports it.
+     */
+    public static final Event<String> onPlayerResponseVideoIdChange = new Event<>();
+
     @Nullable
     public static VideoQualityInterface[] getCurrentQualities() {
         return currentQualities;
@@ -550,6 +555,7 @@ public final class VideoInformation extends BaseVideoInformation {
         if (!playerResponseVideoId.equals(videoId)) {
             Logger.printDebug(() -> "New player response video ID: " + videoId);
             playerResponseVideoId = videoId;
+            onPlayerResponseVideoIdChange.invoke(videoId);
         }
     }
 

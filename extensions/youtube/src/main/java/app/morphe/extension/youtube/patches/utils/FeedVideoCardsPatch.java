@@ -278,6 +278,7 @@ public final class FeedVideoCardsPatch {
             // checked again rather than only drawn again.
             PlayerType.getOnChange().addObserver(type -> redrawCards());
             VideoInformation.onVideoIdChange.addObserver(videoId -> redrawCards());
+            VideoInformation.onPlayerResponseVideoIdChange.addObserver(videoId -> redrawCards());
             ShortsPlayerState.getOnChange().addObserver(open -> {
                 if (!open) {
                     redrawCards();
@@ -1420,28 +1421,32 @@ public final class FeedVideoCardsPatch {
                 String responseId = VideoInformation.getPlayerResponseVideoId();
                 final boolean previousSingle = isKnownSingleVideoId(previous);
                 final boolean collection = isCollectionCard(root);
-                String result;
-                // A duration-qualified single video can be known before a collection signal clears,
-                // such as on a new-UI card parsed before its duration badge is drawn.
-                if (byDuration != null && (byDuration.equals(playerId)
-                        || byDuration.equals(responseId) || overInline)) {
+                final String result;
+                final String reason;
+                // A confirmed collection is a mix or a playlist, which shows no badges or buttons.
+                if (collection) {
+                    result = PLAYLIST;
+                    reason = "collection";
+                } else if (isKnownSingleVideoId(byDuration)) {
+                    // The single video can be known before the player reports it, so do not require a match.
                     result = byDuration;
-                } else if (collection) {
-                    result = PLAYLIST;
-                } else if (previousSingle && (previous.equals(playerId)
-                        || previous.equals(responseId) || previous.equals(byDuration))) {
+                    reason = "byDuration";
+                } else if (isKnownSingleVideoId(described)) {
+                    result = described;
+                    reason = "described";
+                } else if (previousSingle) {
+                    // Keep the single video of the card instead of latching a playlist while it is checked again.
                     result = previous;
-                } else if (overInline || previousSingle) {
-                    // The player or the description is not ready yet, so do not latch a playlist.
-                    result = NOT_READY;
+                    reason = "previous";
                 } else {
-                    result = PLAYLIST;
+                    result = NOT_READY;
+                    reason = "notReady";
                 }
                 Logger.printDebug(() -> "Inline feed card: described=" + described
                         + " byDuration=" + byDuration + " previous=" + previous
                         + " type=" + PlayerType.getCurrent() + " player=" + playerId
                         + " response=" + responseId + " overInline=" + overInline
-                        + " collection=" + collection + " -> " + result);
+                        + " collection=" + collection + " reason=" + reason + " -> " + result);
                 return result;
             }
             // A mix or a playlist, which shows a badge without a duration.
@@ -2040,9 +2045,18 @@ public final class FeedVideoCardsPatch {
                     }
                 }
                 if (NOT_READY.equals(videoId)) {
+                    final String previousCardVideoId = cardVideoIds.put(root, NOT_READY);
+                    if (previousCardVideoId != null && !NOT_READY.equals(previousCardVideoId)) {
+                        Logger.printDebug(() -> "Card not ready: previous=" + previousCardVideoId
+                                + " -> " + NOT_READY + " playlist=" + PLAYLIST.equals(previousCardVideoId));
+                    }
                     if (enteringVideoId != null && cards.isEmpty()) {
                         FeedEngagementCountsPatch.onCardLaidOut(root, enteringVideoId, null);
                         FeedViewCountPatch.onCardLaidOut(root, enteringVideoId, null);
+                    } else if (!cards.contains(root)) {
+                        // Clear badges and overlays from the previous classification of the card.
+                        FeedEngagementCountsPatch.onCardLaidOut(root, null, null);
+                        FeedViewCountPatch.onCardLaidOut(root, null, null);
                     }
                     // The like count of the Shorts whose title is not drawn yet.
                     for (int i = 0; i < shortsFrames.size(); i++) {
