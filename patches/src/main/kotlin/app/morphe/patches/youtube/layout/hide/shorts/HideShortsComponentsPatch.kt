@@ -224,19 +224,23 @@ val hideShortsComponentsPatch = patch(
         // region Hide the Shorts header.
 
         // The header is hidden in the layout, and the app shows it after looking it up.
-        ShortsStaticHeaderFingerprint.matchAll().forEach { match ->
-            match.method.apply {
-                val index = match.instructionMatches[2].index
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
+        resourceLiteral(
+            ResourceType.ID, "reel_static_header_group"
+        ).matchAllMethodIndicesForEach { literalInstructionIndex ->
+            val viewIndex = indexOfFirstInstruction(
+                literalInstructionIndex,
+                methodCall(name = "findViewById")
+            ) + 1
+            if (viewIndex <= 0 || getInstruction(viewIndex).opcode != Opcode.MOVE_RESULT_OBJECT) {
+                return@matchAllMethodIndicesForEach
 
-                addInstructions(
-                    index + 1,
-                    """
-                        invoke-static { v$register }, $EXTENSION_FILTER->hideShortsHeader(Landroid/view/View;)Landroid/view/View;
-                        move-result-object v$register
-                    """
-                )
             }
+            val viewRegister = getInstruction<OneRegisterInstruction>(viewIndex).registerA
+
+            addInstruction(
+                viewIndex + 1,
+                "invoke-static { v$viewRegister }, $EXTENSION_FILTER->hideShortsHeader(Landroid/view/View;)V"
+            )
         }
 
         // Fallback for layouts that look up the header in another way.

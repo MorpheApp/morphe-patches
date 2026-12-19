@@ -1119,37 +1119,75 @@ public final class ShortsFilter extends Filter {
 
     /** Shorts headers kept hidden by a pre-draw check. Used only on the main thread. */
     private static final Map<View, Boolean> hiddenShortsHeaders = new WeakHashMap<>();
+    /** Layouts checked for a Shorts header before they are drawn. Used only on the main thread. */
+    private static final Map<View, Boolean> shortsHeaderLayouts = new WeakHashMap<>();
 
     /**
      * Injection point.
      * <p>
      * The header with the back button, title, search and menu buttons is hidden in the layout
-     * until the app shows it. Without the header view the app does not set it up or show it.
-     *
-     * @return The header, or null if it's hidden.
+     * until the app shows it.
      */
-    @Nullable
-    public static View hideShortsHeader(@Nullable View header) {
+    public static void hideShortsHeader(@Nullable View header) {
         if (header != null && Settings.HIDE_SHORTS_HEADER.get()) {
             header.setVisibility(View.GONE);
             keepShortsHeaderHidden(header);
-            return null;
         }
-        return header;
     }
 
     /**
      * Injection point.
-     * Fallback for layouts that look up the header in another way.
+     * Fallback for layouts that look up the header in another way, or add it later.
      */
     public static void hideShortsHeaderInLayout(@Nullable View layout) {
-        try {
-            if (layout == null || !Settings.HIDE_SHORTS_HEADER.get() || REEL_STATIC_HEADER_GROUP_ID == 0) {
-                return;
+        if (layout == null || !Settings.HIDE_SHORTS_HEADER.get() || REEL_STATIC_HEADER_GROUP_ID == 0
+                || shortsHeaderLayouts.put(layout, Boolean.TRUE) != null) {
+            return;
+        }
+        ViewTreeObserver.OnPreDrawListener listener = new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                try {
+                    if (!Settings.HIDE_SHORTS_HEADER.get()) {
+                        return true;
+                    }
+                    View header = layout.findViewById(REEL_STATIC_HEADER_GROUP_ID);
+                    if (header == null && layout.isAttachedToWindow()) {
+                        header = layout.getRootView().findViewById(REEL_STATIC_HEADER_GROUP_ID);
+                    }
+                    if (header == null) {
+                        return true;
+                    }
+                    Logger.printDebug(() -> "Hidden Shorts header from layout");
+                    hideShortsHeader(header);
+                    removeOnPreDraw(layout, this);
+                    return false;
+                } catch (Exception ex) {
+                    Logger.printException(() -> "Shorts header layout check failure", ex);
+                    return true;
+                }
             }
-            hideShortsHeader(layout.findViewById(REEL_STATIC_HEADER_GROUP_ID));
-        } catch (Exception ex) {
-            Logger.printException(() -> "hideShortsHeaderInLayout failure", ex);
+        };
+        layout.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(@NonNull View view) {
+                view.getViewTreeObserver().addOnPreDrawListener(listener);
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(@NonNull View view) {
+                view.getViewTreeObserver().removeOnPreDrawListener(listener);
+            }
+        });
+        if (layout.isAttachedToWindow()) {
+            layout.getViewTreeObserver().addOnPreDrawListener(listener);
+        }
+    }
+
+    private static void removeOnPreDraw(View view, ViewTreeObserver.OnPreDrawListener listener) {
+        ViewTreeObserver observer = view.getViewTreeObserver();
+        if (observer.isAlive()) {
+            observer.removeOnPreDrawListener(listener);
         }
     }
 
@@ -1160,6 +1198,7 @@ public final class ShortsFilter extends Filter {
         if (hiddenShortsHeaders.put(header, Boolean.TRUE) != null) {
             return;
         }
+        Logger.printDebug(() -> "Hidden Shorts header");
         ViewTreeObserver.OnPreDrawListener listener = () -> {
             try {
                 if (!Settings.HIDE_SHORTS_HEADER.get() || header.getVisibility() == View.GONE) {
