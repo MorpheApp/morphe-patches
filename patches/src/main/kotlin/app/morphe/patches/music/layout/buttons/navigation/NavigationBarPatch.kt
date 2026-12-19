@@ -34,7 +34,9 @@ import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.misc.toolbar.addToolbarButton
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
+import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
 import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -94,6 +96,7 @@ val navigationBarPatch = patch(
                             SwitchPreference("morphe_music_hide_navigation_bar_explore_button"),
                             SwitchPreference("morphe_music_hide_navigation_bar_library_button"),
                             SwitchPreference("morphe_music_hide_navigation_bar_upgrade_button"),
+                            SwitchPreference("morphe_music_restore_navigation_bar_samples_tab", summary = true),
                             SwitchPreference("morphe_music_show_navigation_bar_downloads_button"),
                             SwitchPreference("morphe_music_show_navigation_bar_settings_button", titleKey = "morphe_show_settings_button_title"),
                             SwitchPreference("morphe_music_show_navigation_bar_settings_button_type", titleKey = "morphe_show_settings_button_type_title", summary = true),
@@ -221,7 +224,7 @@ val navigationBarPatch = patch(
             }
         }
 
-        // Region for the Downloads and Settings buttons in the navigation bar.
+        // Region for the Samples, Downloads and Settings buttons in the navigation bar.
         // The buttons are created with the factory of the buttons shown before the guide response is loaded.
         val navigationButtonFactory = DefaultNavigationButtonsFingerprint.instructionMatches.last().getMethodCalled()
         val factoryType = navigationButtonFactory.definingClass
@@ -282,6 +285,29 @@ val navigationBarPatch = patch(
                 return-object p0
             """
         )
+
+        // The Samples button is parsed with the registry, to keep the reel watch endpoint extension of its command.
+        // The methods have only their parameter registers.
+        Fingerprint(definingClass = EXTENSION_CLASS, name = "getGeneratedRegistry").method.addInstructions(
+            0,
+            """
+                invoke-static { }, $GET_GENERATED_REGISTRY
+                move-result-object v0
+                return-object v0
+            """
+        )
+        parseByteArrayWithRegistryMethodRef.get()!!.let { parseMethod ->
+            Fingerprint(definingClass = EXTENSION_CLASS, name = "parseWithRegistry").method.addInstructions(
+                0,
+                """
+                    check-cast p0, ${parseMethod.parameterTypes.first()}
+                    invoke-static { p0, p1, p2 }, $parseMethod
+                    move-result-object p0
+                    check-cast p0, Lcom/google/protobuf/MessageLite;
+                    return-object p0
+                """
+            )
+        }
 
         NavigationButtonsListFingerprint.let {
             it.method.apply {
