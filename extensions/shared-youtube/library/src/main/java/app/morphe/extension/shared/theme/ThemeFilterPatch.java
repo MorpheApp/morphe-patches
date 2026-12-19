@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6665
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -38,7 +38,6 @@ import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 /**
@@ -89,20 +88,10 @@ public final class ThemeFilterPatch {
         return false; // Modified during patching.
     }
 
-    @ColorInt
-    public static int parseColor(StringSetting setting) {
-        try {
-            return Color.parseColor(setting.get());
-        } catch (Exception ex) {
-            Logger.printException(() -> "Invalid theme color: " + setting.get(), ex);
-            return Color.parseColor(setting.defaultValue);
-        }
-    }
-
     /**
      * @return If the dark theme is shown, while the app shows dark itself or not.
      */
-    public static boolean showsDark(boolean appDark, boolean invert) {
+    private static boolean showsDark(boolean appDark, boolean invert) {
         return appDark != invert;
     }
 
@@ -262,6 +251,16 @@ public final class ThemeFilterPatch {
     }
 
     /**
+     * @return The inverse of the filter of the windows, which photos are drawn with, or null if the windows keep
+     *         the colors of the app.
+     */
+    @Nullable
+    public static float[] createCurrentPhotoMatrix() {
+        if (!isInvertAvailable()) return null;
+        return currentMatrices()[1];
+    }
+
+    /**
      * The filter of the windows and its inverse for the photos, of the theme the app shows now. Every image the
      * app decodes asks for them, and the settings change only with a restart, so each theme is made once.
      */
@@ -353,7 +352,9 @@ public final class ThemeFilterPatch {
         // A window that keeps its colors also keeps a layer the app may have given it.
         if (matrix == null || !filteredWindows.add(rootView)) return;
 
-        setWindowMatrix(rootView, matrix);
+        // The listeners keep the thumbs of the switches in their own colors with every frame.
+        windowMatrices.put(rootView, matrix);
+        setLayerMatrix(rootView, matrix);
         for (Consumer<View> listener : windowListeners) {
             listener.accept(rootView);
         }
@@ -444,7 +445,7 @@ public final class ThemeFilterPatch {
         try {
             if (bitmap == null) return null;
 
-            float[] photoMatrix = currentMatrices()[1];
+            float[] photoMatrix = createCurrentPhotoMatrix();
             if (photoMatrix == null) return bitmap;
 
             Bitmap result = bitmap.isMutable() && bitmap.getConfig() == Bitmap.Config.ARGB_8888

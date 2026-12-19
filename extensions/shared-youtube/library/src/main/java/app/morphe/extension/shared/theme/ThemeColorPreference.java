@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6665
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -332,8 +332,8 @@ public class ThemeColorPreference extends Preference {
 
         private int[] savedColors(StringSetting[] settings) {
             return new int[]{
-                    ThemeFilterPatch.parseColor(settings[DARK]),
-                    ThemeFilterPatch.parseColor(settings[LIGHT])
+                    parseColor(settings[DARK]),
+                    parseColor(settings[LIGHT])
             };
         }
 
@@ -497,7 +497,7 @@ public class ThemeColorPreference extends Preference {
             }
 
             // Without an overlay of the app the picker cannot give the background a color of its own.
-            final boolean pickable = hasRole(selectedRole) && (selectedRole != BACKGROUND || customSupported);
+            final boolean pickable = selectedRole != BACKGROUND || customSupported;
             picker.setVisibility(pickable ? View.VISIBLE : View.GONE);
             hexField.setVisibility(pickable ? View.VISIBLE : View.GONE);
 
@@ -628,6 +628,16 @@ public class ThemeColorPreference extends Preference {
         final double a = Color.luminance(first) + 0.05;
         final double b = Color.luminance(second) + 0.05;
         return Math.max(a, b) / Math.min(a, b);
+    }
+
+    @ColorInt
+    private static int parseColor(StringSetting setting) {
+        try {
+            return Color.parseColor(setting.get());
+        } catch (Exception ex) {
+            Logger.printException(() -> "Invalid theme color: " + setting.get(), ex);
+            return Color.parseColor(setting.defaultValue);
+        }
     }
 
     /**

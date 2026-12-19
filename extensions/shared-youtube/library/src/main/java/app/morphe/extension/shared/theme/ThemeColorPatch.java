@@ -673,7 +673,6 @@ public class ThemeColorPatch {
         return ThemeFilterPatch.isInvertAvailable() ? null : getAccentColor();
     }
 
-
     /**
      * @return The color of a setting, or null if it is left to the app.
      */

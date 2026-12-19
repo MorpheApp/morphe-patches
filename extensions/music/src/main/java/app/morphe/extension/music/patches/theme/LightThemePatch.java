@@ -116,7 +116,7 @@ public class LightThemePatch {
 
         float[] window = ThemeFilterPatch.createCurrentWindowMatrix();
         if (window == null) return;
-        float[] inverse = ThemeFilterPatch.invertMatrix(window);
+        float[] inverse = ThemeFilterPatch.createCurrentPhotoMatrix();
         if (inverse == null) return;
         windowFilter = new ColorMatrixColorFilter(window);
         unfilteredFilter = new ColorMatrixColorFilter(inverse);
