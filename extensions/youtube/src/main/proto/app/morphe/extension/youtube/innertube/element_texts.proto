@@ -93,6 +93,7 @@ message CompactChannelData {
     string name = 2;
     InnertubeCommandHolder endpoint = 5; // Opens the channel.
     string handle = 10; // Such as "@handle".
+    repeated bytes buttons = 16;
 }
 
 message VideoWithContextModel {
