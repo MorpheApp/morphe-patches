@@ -153,7 +153,9 @@ val themePatch = baseThemePatch(
                         "ytm_text_color_secondary",
                         "ytm_text_color_secondary_translucent",
                         "primary_text_default_material_dark",
-                        "secondary_text_default_material_dark"
+                        "secondary_text_default_material_dark",
+                        // The played part of the seekbar, which is white like the text.
+                        "inline_time_bar_progress_color"
                     ),
                     styleItems = mapOf(
                         "yt.sys.color.baseline.dark" to setOf(
