@@ -19,6 +19,7 @@ import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 
 import androidx.annotation.NonNull;
@@ -126,23 +127,37 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
         if (bar == null) {
             return;
         }
-        ViewGroup itemsHost = PlayerActionBar.findItemsHost(bar);
-        RecyclerView list = itemsHost instanceof RecyclerView recyclerView ? recyclerView : null;
         CountDrawable drawable = countDrawable;
-        if (drawable != null && drawable.list != list) {
+        if (drawable != null && !isInside(drawable.list, bar)) {
+            // Unmounted, and Litho can use the list somewhere else.
             removeDrawable();
             drawable = null;
         }
-        if (list == null) {
-            return;
-        }
-        if (drawable == null) {
+        // The buttons are briefly not clickable while Litho mounts them again, and the list is not
+        // found then. The count is kept, as taking back its room moves the buttons.
+        if (PlayerActionBar.findItemsHost(bar) instanceof RecyclerView list
+                && (drawable == null || drawable.list != list)) {
+            removeDrawable();
             drawable = new CountDrawable(list);
             list.getOverlay().add(drawable);
             countDrawable = drawable;
         }
+        if (drawable == null) {
+            return;
+        }
         drawable.setText(count, loading);
         drawable.layout();
+    }
+
+    private static boolean isInside(View view, View ancestor) {
+        ViewParent parent = view.getParent();
+        while (parent instanceof View parentView) {
+            if (parentView == ancestor) {
+                return true;
+            }
+            parent = parentView.getParent();
+        }
+        return false;
     }
 
     private void removeDrawable() {
@@ -173,6 +188,10 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
          */
         private static final int BUTTON_GAP = Dim.dp8;
         private static final int BACKGROUND_ALPHA = 0x1A;
+        /**
+         * The scroll position of right to left lists is computed from estimates, and can be off by one pixel.
+         */
+        private static final int SCROLL_ROUNDING = 1;
         private static final boolean GLASS = Settings.GLASS_ACTION_BUTTONS.get();
 
         final RecyclerView list;
@@ -266,7 +285,7 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
             if (paddingWithCount != appliedPaddingStart) {
                 final int added = paddingWithCount - appliedPaddingStart;
                 appliedPaddingStart = paddingWithCount;
-                final boolean atStart = list.computeHorizontalScrollOffset() == 0;
+                final boolean atStart = isAtStart();
                 list.setPaddingRelative(paddingWithCount, list.getPaddingTop(),
                         list.getPaddingEnd(), list.getPaddingBottom());
                 if (atStart) {
@@ -298,12 +317,30 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
         }
 
         /**
+         * @return How far the list is scrolled from its first button. The scroll offset of the list
+         *         counts from its left, where the last buttons are in right to left layouts, and
+         *         is exact while the first button is laid out.
+         */
+        private int scrollFromStart() {
+            final int offset = list.computeHorizontalScrollOffset();
+            if (!ViewDirection.isRightToLeft(list)) {
+                return offset;
+            }
+            final int width = list.getWidth() - list.getPaddingLeft() - list.getPaddingRight();
+            return list.computeHorizontalScrollRange() - width - offset;
+        }
+
+        private boolean isAtStart() {
+            return Math.abs(scrollFromStart()) <= SCROLL_ROUNDING;
+        }
+
+        /**
          * Measured once for each size of the list, as Litho can mount the buttons again at any time,
          * such as after a like, when they are not where they stay.
          */
         private void measureFirstButton() {
             if ((buttonStart >= 0 && list.getWidth() == measuredWidth && list.getHeight() == measuredHeight)
-                    || list.getChildCount() == 0 || list.computeHorizontalScrollOffset() != 0) {
+                    || list.getChildCount() == 0 || !isAtStart()) {
                 return;
             }
             View item = list.getChildAt(0);
@@ -352,7 +389,7 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
 
             final boolean rightToLeft = ViewDirection.isRightToLeft(list);
             final int width = capsuleWidth();
-            final int start = buttonStart - list.computeHorizontalScrollOffset();
+            final int start = buttonStart - scrollFromStart();
             final int left = rightToLeft ? list.getWidth() - start - width : start;
             capsule.set(left, buttonTop, left + width, buttonBottom);
 
