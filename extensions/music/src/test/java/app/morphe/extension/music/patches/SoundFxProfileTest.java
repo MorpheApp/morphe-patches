@@ -36,12 +36,14 @@ public class SoundFxProfileTest {
             SoundFxProfile profile = new SoundFxProfile();
             assertTrue(preset, profile.applyPreset(preset));
             assertTrue(preset, profile.enabled || SoundFxProfile.PRESET_FLAT.equals(preset));
-            if (!SoundFxProfile.PRESET_FLAT.equals(preset)) assertTrue(preset, profile.changesAudio());
+            if (!SoundFxProfile.PRESET_FLAT.equals(preset) && !SoundFxProfile.PRESET_CUSTOM.equals(preset)) {
+                assertTrue(preset, profile.changesAudio());
+            }
         }
         SoundFxProfile profile = new SoundFxProfile();
         assertFalse(profile.applyPreset("Unknown"));
         assertFalse(profile.applyPreset(null));
-        assertFalse(profile.applyPreset(SoundFxProfile.PRESET_CUSTOM));
+        assertTrue(profile.applyPreset(SoundFxProfile.PRESET_CUSTOM));
     }
 
     @Test
