@@ -609,7 +609,6 @@ public class CommentsFilter extends Filter {
             final boolean sortByNewest = Settings.SORT_COMMENTS_BY_NEWEST.get();
             // The titles are also read while none is filtered, so the filter can list them.
             final boolean filterCarousel = Settings.HIDE_COMMENTS_CAROUSEL.get();
-            final boolean hidePreviewComment = Settings.HIDE_COMMENTS_PREVIEW_COMMENT.get();
             // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar,
             // the carousel and the replies button are also in the bytes of their element,
             // see FeedVideoCardsPatch.getElementText().
@@ -617,9 +616,8 @@ public class CommentsFilter extends Filter {
             NewElement newElement = null;
             if ((hideTopics || sortByNewest) && elementText.contains(CHIP_BAR_PATH_PREFIX)) {
                 newElement = CommentsElements.changeFilterBar(NewElement.parseFrom(bytes), hideTopics, sortByNewest);
-            } else if ((hideTopics || filterCarousel || hidePreviewComment)
-                    && elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
-                newElement = CommentsElements.filterCarousel(NewElement.parseFrom(bytes), hideTopics, hidePreviewComment,
+            } else if ((hideTopics || filterCarousel) && elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
+                newElement = CommentsElements.filterCarousel(NewElement.parseFrom(bytes), hideTopics,
                         filterCarousel ? commentsCarouselFilterStrings : Collections.emptyList(),
                         filterCarousel ? commentsCarouselNames : null);
             } else if (elementText.contains(VIEW_REPLIES_BUTTON_PATH)) {

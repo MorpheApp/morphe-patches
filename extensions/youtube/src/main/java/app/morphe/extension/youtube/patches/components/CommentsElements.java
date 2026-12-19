@@ -240,16 +240,15 @@ final class CommentsElements {
     }
 
     /**
-     * Removes the preview comments or the box to write a comment from the comments page of the carousel
-     * below the video, or else the 'Topic' previews from its comment previews, and the carousel items
-     * whose title includes any of the hidden titles.
+     * Removes the 'Topic' previews from the comment previews of the carousel below the video,
+     * and the carousel items whose title includes any of the hidden titles.
      *
      * @param titles Saves the titles of the carousel, or null to not save them.
      * @return The changed element, or null if nothing is removed.
      */
     @Nullable
-    static NewElement filterCarousel(NewElement element, boolean hideTopicPreviews, boolean hidePreviewComment,
-                                     List<String> hiddenTitles, @Nullable DiscoveredNames titles) {
+    static NewElement filterCarousel(NewElement element, boolean hideTopicPreviews, List<String> hiddenTitles,
+                                     @Nullable DiscoveredNames titles) {
         Model model = element.getType().getComponentType().getModel();
         if (!model.hasVideoMetadataCarouselModel()) {
             return null;
@@ -259,19 +258,7 @@ final class CommentsElements {
         var data = carousel.getData().toBuilder();
         boolean modified = false;
 
-        if (hidePreviewComment) {
-            for (int i = 0, count = data.getCarouselItemDatasCount(); i < count; i++) {
-                CarouselItemDatas item = data.getCarouselItemDatas(i);
-                var viewModel = item.getCarouselItemViewModel();
-                // The page is kept with its title, which opens the comments.
-                if (viewModel.hasCommentTeaserCarouselItemViewModel() || viewModel.hasCommentsSimpleboxViewModel()) {
-                    data.setCarouselItemDatas(i, item.toBuilder().clearCarouselItemViewModel());
-                    modified = true;
-                }
-            }
-        }
-
-        if (hideTopicPreviews && !hidePreviewComment) {
+        if (hideTopicPreviews) {
             for (int i = 0, count = data.getCarouselItemDatasCount(); i < count; i++) {
                 CarouselItemDatas item = removeTopicPreviews(data.getCarouselItemDatas(i));
                 if (item != null) {
