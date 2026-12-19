@@ -74,6 +74,11 @@ public final class CaptionProfiles {
         return result;
     }
 
+    static boolean overridePublisherStyles() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && CaptionAppearanceStyle.isPatchIncluded()
+                && CaptionsActive.morpheStyle() && Settings.OVERRIDE_PUBLISHER_STYLES.get();
+    }
+
     static boolean independent() {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && CaptionAppearanceStyle.isPatchIncluded()
                 && Settings.BILINGUAL_CAPTION_INDEPENDENT.get();

@@ -716,6 +716,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DUAL_CAPTIONS_ENABLED = new BooleanSetting("morphe_dual_captions_enabled", TRUE);
     public static final StringSetting SECONDARY_CAPTION_LANGUAGE = new StringSetting("morphe_secondary_caption_language", "off", true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
+    public static final BooleanSetting OVERRIDE_PUBLISHER_STYLES = new BooleanSetting("morphe_override_publisher_styles", FALSE);
     public static final IntegerSetting CAPTION_SCALE = new IntegerSetting("morphe_caption_scale", 100, true);
     // Retain the old key for settings backups. Its dp value cannot be mapped to a viewport percentage.
     private static final IntegerSetting LEGACY_CAPTION_VERTICAL_OFFSET =
