@@ -7,9 +7,10 @@
 
 package app.morphe.extension.music.patches.askmusic;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import androidx.annotation.Nullable;
 
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -26,7 +27,9 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.Future;
 
+import app.morphe.extension.music.patches.SoundFxDialog;
 import app.morphe.extension.music.patches.SoundFxEngine;
+import app.morphe.extension.music.patches.SoundFxProfile;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.LyricsCard;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Reply;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.SoundCard;
@@ -98,10 +101,9 @@ final class AskMusicClient {
             {"message": "", "mode": "chat", "playlistTitle": "", "playlistDescription": "", \
             "tracks": [{"title": "", "artist": "", "videoId": ""}], \
             "questions": [{"question": "", "options": [""]}], \
-            "lyricsMeaning": "", "showMeaningFirst": false, "memory": "", \
-            "soundFx": {"action": "none"}}
+            "lyricsMeaning": "", "showMeaningFirst": false, "memory": ""}
             mode is one of:
-            - chat: greetings, questions, facts, sound effect changes, or when the details are still too vague \
+            - chat: greetings, questions, facts, sound changes, or when the details are still too vague \
             after asking. tracks is empty. After a few turns, offer a playlist for the mood or the time of day.
             - clarify: the user describes a song they do not remember with only broad clues. tracks is empty, \
             and questions has 1 or 2 short multiple choice questions with 3 or 4 options, \
@@ -115,24 +117,36 @@ final class AskMusicClient {
             When lyrics are given below, mode is chat, message is a short introduction, lyricsMeaning explains \
             the lyrics, and showMeaningFirst is true if the user asked for the meaning.
             memory is one short new fact about the tastes of the user worth remembering, or empty.
-            soundFx: use Current soundFx below for relative tweaks; include action="apply" ONLY when the user asks to tune sound/EQ/bass/reverb/drive/DJ vibe/\
-            DeepField/360/panoramic/vocal clarity/jazz/pop/rock/CRL/vinyl/slowed+reverb/nightcore/speed/8D audio/beat blast, \
-            or action="reset" to turn off effects. Fields when applying: \
-            track ("Title - Artist" of the song tuned: use the song you chose/named when tuning a different song, Playing now when tuning the current song, or "" otherwise), \
-            preset ("Flat"|"Beat blast"|"Panoramic 360°"|"Hi-Fi Live"|"Clear Vocal"|"Mega Bass"|"Bass boost"|"DJ Club"|\
-            "Vinyl"|"Jazz"|"Pop"|"Rock"|"CRL"|"Slowed + reverb"|"Nightcore"|"8D"|"Custom"), \
-            eq (10 dB values -12..12 for 31,62,125,250,500,1k,2k,4k,8k,16k Hz), bass (0..12), \
-            megaBass (0..100), beatBlast (0..100, use 70..100 when beat/kick should hit louder than vocals; avoid deep cuts below -4dB at 125Hz), \
-            vocalClarity (0..100), pano360 (bool), panoWidth (0..100), \
-            reverb (0..100), drive (0..100), room (0..100), speed (0.5..1.6), pitchFollows (bool), \
-            8d (bool, combinable with any preset), 8dMode (0=round,1=ear2ear), 8dAmt (0..100), 8dTpm (1..20), 8dBassCenter (bool).
             """;
+
+    /** Added to the chat prompt if the Sound Studio of Smart loudness control can be used. */
+    private static final String SOUND_FX_PROMPT = """
+            Also add "soundFx": {"action": "none"} to the JSON object, for the Sound Studio effects. \
+            action is "apply" only when the user asks to change the sound, such as the equalizer, bass, \
+            beat, vocals, reverb, drive, a genre, panoramic or 8D audio or the speed, \
+            or "reset" to turn the effects off. Change the current effects below for relative changes. \
+            With "apply", add only the fields to change: \
+            track ("Title - Artist" of the song the sound is for: the song you picked, Playing now, or ""), \
+            preset (one of %s), \
+            eq (10 dB values -12 to 12 for 31, 62, 125, 250, 500, 1k, 2k, 4k, 8k and 16k Hz), bass (dB 0 to 12), \
+            megaBass, beatBlast (70 to 100 makes the beat louder than the vocals), vocalClarity, \
+            pano360 (boolean), panoWidth, reverb, drive, room (all percentages 0 to 100), \
+            speed (%.2f to %.2f), pitchFollows (boolean), 8d (boolean, works with any preset), \
+            8dMode (0 around the head, 1 ear to ear), 8dAmt (0 to 100), 8dTpm (turns per minute %.0f to %.0f), \
+            8dBassCenter (boolean).
+            """;
+
+    /** Fields of the sound effects. Fields of 8D do not make the preset custom. */
+    private static final String[] SOUND_FX_EFFECT_KEYS = {"eq", "bass", "megaBass", "beatBlast", "vocalClarity",
+            "pano360", "panoWidth", "reverb", "drive", "room", "speed", "pitchFollows"};
+    private static final String[] SOUND_FX_8D_KEYS = {"8d", "8dMode", "8dAmt", "8dTpm", "8dHeight",
+            "8dBassCenter", "8dRev"};
 
     private static final String SUMMARY_PROMPT = """
             Summarize the music tastes of the user in 2 short sentences of plain text, from these notes:
             """;
 
-    private static volatile String cachedVideoId = "";
+    /** Last song found by {@link #playingTrack()}. */
     @Nullable
     private static volatile Track cachedTrack;
 
@@ -179,7 +193,7 @@ final class AskMusicClient {
         StringBuilder prompt = new StringBuilder(String.format(Locale.US, CHAT_PROMPT, now, trackCount));
         prompt.append(playingLine);
         prompt.append(chat.size() == 1 ? "\nFirst turn: yes\n" : "\nFirst turn: no\n");
-        prompt.append(currentSoundState());
+        if (SoundFxEngine.isAvailable()) prompt.append(soundFxPrompt());
         if (!memory.isEmpty()) {
             prompt.append("\nMemory of the user, only for their tastes:\n").append(memory).append('\n');
         }
@@ -214,13 +228,8 @@ final class AskMusicClient {
         }
         reply = reply.withTracks(tracks);
 
-        // Prefer AI-selected soundFx.track, then single picked track, then fresh Playing now track.
-        Track fallbackTrack = (tracks.size() == 1) ? tracks.get(0) : playingTrack();
-        if (fallbackTrack == null) fallbackTrack = playing;
-        SoundCard soundCard = applySoundFx(json.optJSONObject("soundFx"), fallbackTrack);
-        if (soundCard != null) {
-            reply = reply.withSoundCard(soundCard);
-        }
+        // Only changes that were applied show a card.
+        reply = reply.withSoundCard(applySoundFx(json.optJSONObject("soundFx"), tracks, playing));
 
         if (lyrics != null) {
             reply = reply.withLyrics(new LyricsCard(lyrics.title(), lyrics.artist(), lyrics.provider(),
@@ -229,124 +238,124 @@ final class AskMusicClient {
         return reply;
     }
 
-    private static String currentSoundState() {
-        SoundFxEngine.Profile p = SoundFxEngine.getProfile();
-        if (!p.enabled) return "\nCurrent soundFx: OFF (preset=" + p.preset + ")\n";
-        StringBuilder eq = new StringBuilder();
-        for (int i = 0; i < 10; i++) {
-            if (i > 0) eq.append(',');
-            eq.append(Math.round(p.eqDb[i] * 10f) / 10f);
+    private static String soundFxPrompt() {
+        StringBuilder presets = new StringBuilder();
+        for (String preset : SoundFxProfile.PRESETS) {
+            if (presets.length() > 0) presets.append(", ");
+            presets.append('"').append(preset).append('"');
         }
-        return String.format(Locale.US,
-                "\nCurrent soundFx: ON preset=%s eq=[%s] bass=%.1f megaBass=%d beatBlast=%d vocalClarity=%d pano360=%b(%d) reverb=%d drive=%d room=%d speed=%.2f pitchFollows=%b 8d=%b(mode=%d,amt=%d,tpm=%.1f,bassCenter=%b)\n",
-                p.preset, eq, p.bassDb, p.megaBassPct, p.beatBlastPct, p.vocalClarityPct,
-                p.panoramic360, p.panoramicWidthPct, p.reverbPct, p.drivePct, p.roomPct,
-                p.speed, p.pitchFollows, p.eightDEnabled, p.eightDMode, p.eightDAmountPct,
-                p.eightDTurnsPerMin, p.eightDBassCenter);
+        String prompt = String.format(Locale.US, SOUND_FX_PROMPT, presets,
+                SoundFxProfile.MIN_SPEED, SoundFxProfile.MAX_SPEED,
+                SoundFxProfile.MIN_TURNS_PER_MINUTE, SoundFxProfile.MAX_TURNS_PER_MINUTE);
+
+        SoundFxProfile profile = SoundFxEngine.getProfile();
+        try {
+            return prompt + "\nCurrent sound effects: " + (profile.enabled ? profile.toJson().toString() : "off") + '\n';
+        } catch (JSONException ex) {
+            Logger.printException(() -> "soundFxPrompt failure", ex);
+            return prompt;
+        }
     }
 
+    private static boolean hasAny(JSONObject json, String[] keys) {
+        for (String key : keys) {
+            if (json.has(key)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Applies the sound effects of a reply. Called on a background thread.
+     *
+     * @return The card of the changes, or null if nothing was changed.
+     */
     @Nullable
-    private static SoundCard applySoundFx(@Nullable JSONObject fx, @Nullable Track playing) {
-        if (fx == null) return null;
-        String action = fx.optString("action", "none").trim().toLowerCase(Locale.US);
-        if ("none".equals(action) || action.isEmpty()) return null;
+    private static SoundCard applySoundFx(@Nullable JSONObject fx, List<Track> tracks, @Nullable Track playing) {
+        if (fx == null || !SoundFxEngine.isAvailable()) return null;
 
-        String aiTrack = fx.optString("track", "").trim();
-        String trackLabel = !aiTrack.isEmpty() ? aiTrack : (playing != null ? playing.label() : "");
-        List<SoundSetting> settingsList = new ArrayList<>();
+        SoundFxProfile profile = SoundFxEngine.getProfile();
+        List<SoundSetting> changes = new ArrayList<>();
+        switch (fx.optString("action").trim().toLowerCase(Locale.US)) {
+            case "apply" -> changeSoundFx(fx, profile, changes);
+            case "reset" -> {
+                profile.resetToFlat();
+                profile.enabled = false;
+                changes.add(new SoundSetting(str("morphe_music_sound_studio_effects"),
+                        str("morphe_music_sound_studio_off")));
+            }
+            default -> {
+                return null;
+            }
+        }
+        Utils.runOnMainThread(() -> SoundFxEngine.applyAndSave(profile));
 
-        if ("reset".equals(action)) {
-            SoundFxEngine.Profile p = SoundFxEngine.getProfile();
-            SoundFxEngine.resetToFlat(p);
-            p.enabled = false;
-            Utils.runOnMainThread(() -> SoundFxEngine.applyAndSave(p));
-            settingsList.add(new SoundSetting("Sound Effects", "Reset to Flat"));
-            return new SoundCard(trackLabel, settingsList);
+        String track = fx.optString("track").trim();
+        if (track.isEmpty()) {
+            // The playing song can have changed while the reply was written.
+            Track song = tracks.size() == 1 ? tracks.get(0) : playingTrack();
+            if (song == null) song = playing;
+            if (song != null) track = song.label();
+        }
+        return new SoundCard(track, changes);
+    }
+
+    private static void changeSoundFx(JSONObject fx, SoundFxProfile profile, List<SoundSetting> changes) {
+        final boolean presetApplied = profile.applyPreset(fx.optString("preset").trim());
+        if (presetApplied) {
+            changes.add(new SoundSetting(str("morphe_music_sound_studio_presets"),
+                    SoundFxDialog.presetName(profile.preset)));
         }
 
-        if ("apply".equals(action)) {
-            SoundFxEngine.Profile p = SoundFxEngine.getProfile();
-            String preset = fx.optString("preset", "").trim();
-            if (!preset.isEmpty() && !"Custom".equalsIgnoreCase(preset)) {
-                SoundFxEngine.applyPreset(p, preset);
-                settingsList.add(new SoundSetting("Preset", preset));
-            }
-            p.enabled = true;
-
-            if (fx.has("eq")) {
-                JSONArray eq = fx.optJSONArray("eq");
-                if (eq != null && eq.length() > 0) {
-                    p.preset = preset.isEmpty() ? "Custom" : preset;
-                    for (int i = 0; i < Math.min(10, eq.length()); i++) {
-                        p.eqDb[i] = Math.max(-12f, Math.min(12f, (float) eq.optDouble(i, p.eqDb[i])));
-                    }
-                    settingsList.add(new SoundSetting("10-Band EQ", "Modified"));
-                }
-            }
-
-            if (fx.has("pano360") || fx.has("panoWidth")) {
-                if (fx.has("pano360")) p.panoramic360 = fx.optBoolean("pano360", p.panoramic360);
-                if (fx.has("panoWidth")) p.panoramicWidthPct = Math.max(0, Math.min(100, fx.optInt("panoWidth", p.panoramicWidthPct)));
-                if (p.panoramic360) {
-                    settingsList.add(new SoundSetting("360° Panoramic", p.panoramicWidthPct + "% Width"));
-                }
-            }
-
-            if (fx.has("megaBass") || fx.has("bass")) {
-                if (fx.has("bass")) p.bassDb = Math.max(0f, Math.min(12f, (float) fx.optDouble("bass", p.bassDb)));
-                if (fx.has("megaBass")) p.megaBassPct = Math.max(0, Math.min(100, fx.optInt("megaBass", p.megaBassPct)));
-                settingsList.add(new SoundSetting("Sub-Bass & Punch",
-                        p.megaBassPct > 0 ? p.megaBassPct + "% Mega" : String.format(Locale.US, "+%.0f dB", p.bassDb)));
-            }
-
-            if (fx.has("beatBlast")) {
-                p.beatBlastPct = Math.max(0, Math.min(100, fx.optInt("beatBlast", p.beatBlastPct)));
-                if (p.beatBlastPct > 0) {
-                    settingsList.add(new SoundSetting("Beat Blast", p.beatBlastPct + "%"));
-                }
-            }
-
-            if (fx.has("vocalClarity")) {
-                p.vocalClarityPct = Math.max(0, Math.min(100, fx.optInt("vocalClarity", p.vocalClarityPct)));
-                if (p.vocalClarityPct > 0) {
-                    settingsList.add(new SoundSetting("Vocal Clarity", p.vocalClarityPct + "%"));
-                }
-            }
-
-            if (fx.has("reverb") || fx.has("drive")) {
-                if (fx.has("reverb")) p.reverbPct = Math.max(0, Math.min(100, fx.optInt("reverb", p.reverbPct)));
-                if (fx.has("drive")) p.drivePct = Math.max(0, Math.min(100, fx.optInt("drive", p.drivePct)));
-                settingsList.add(new SoundSetting("Tone & Reverb", "Enhanced"));
-            }
-
-            if (fx.has("speed")) {
-                p.speed = Math.max(0.50f, Math.min(1.60f, (float) fx.optDouble("speed", p.speed)));
-                if (fx.has("pitchFollows")) p.pitchFollows = fx.optBoolean("pitchFollows", p.pitchFollows);
-                settingsList.add(new SoundSetting("Speed & Pitch", String.format(Locale.US, "%.2fx", p.speed)));
-            }
-
-            if (fx.has("8d")) {
-                p.eightDEnabled = fx.optBoolean("8d", p.eightDEnabled);
-                if (!p.eightDEnabled && "8D".equals(p.preset)) p.preset = "Flat";
-            }
-            if (p.eightDEnabled && (fx.has("8d") || fx.has("8dMode") || fx.has("8dAmt") || fx.has("8dTpm") || fx.has("8dBassCenter"))) {
-                if (fx.has("8dMode")) p.eightDMode = Math.max(0, Math.min(1, fx.optInt("8dMode", p.eightDMode)));
-                if (fx.has("8dAmt")) p.eightDAmountPct = Math.max(0, Math.min(100, fx.optInt("8dAmt", p.eightDAmountPct)));
-                if (fx.has("8dTpm")) p.eightDTurnsPerMin = Math.max(1f, Math.min(20f, (float) fx.optDouble("8dTpm", p.eightDTurnsPerMin)));
-                if (fx.has("8dBassCenter")) p.eightDBassCenter = fx.optBoolean("8dBassCenter", p.eightDBassCenter);
-                settingsList.add(new SoundSetting("8D Spatial", p.eightDMode == 0 ? "Round the head" : "Ear to ear"));
-            } else if (fx.has("8d")) {
-                settingsList.add(new SoundSetting("8D Spatial", "Off"));
-            }
-
-            Utils.runOnMainThread(() -> SoundFxEngine.applyAndSave(p));
-
-            if (settingsList.isEmpty()) {
-                settingsList.add(new SoundSetting("Sound Effects", "Configured"));
-            }
-            return new SoundCard(trackLabel, settingsList);
+        // The preset and the switch are not changed by these.
+        fx.remove("preset");
+        fx.remove("enabled");
+        profile.readJson(fx);
+        profile.enabled = true;
+        profile.sanitize();
+        if (!presetApplied && hasAny(fx, SOUND_FX_EFFECT_KEYS)) {
+            profile.preset = SoundFxProfile.PRESET_CUSTOM;
         }
-        return null;
+        if (!profile.eightDEnabled && SoundFxProfile.PRESET_8D.equals(profile.preset)) {
+            profile.preset = SoundFxProfile.PRESET_FLAT;
+        }
+
+        if (fx.has("eq")) {
+            changes.add(new SoundSetting(str("morphe_music_sound_studio_equalizer"),
+                    str("morphe_music_sound_studio_changed")));
+        }
+        if (fx.has("pano360") || fx.has("panoWidth")) {
+            changes.add(new SoundSetting(str("morphe_music_sound_studio_panoramic"), profile.panoramic360
+                    ? SoundFxDialog.percent(profile.panoramicWidthPct)
+                    : str("morphe_music_sound_studio_off")));
+        }
+        if (fx.has("bass")) {
+            changes.add(new SoundSetting(str("morphe_music_sound_studio_sub_bass"),
+                    SoundFxDialog.bassText(profile.bassDb)));
+        }
+        addPercentChange(fx, changes, "megaBass", "morphe_music_sound_studio_mega_bass", profile.megaBassPct);
+        addPercentChange(fx, changes, "beatBlast", "morphe_music_sound_studio_beat_blast", profile.beatBlastPct);
+        addPercentChange(fx, changes, "vocalClarity", "morphe_music_sound_studio_vocal_clarity", profile.vocalClarityPct);
+        addPercentChange(fx, changes, "reverb", "morphe_music_sound_studio_reverb", profile.reverbPct);
+        addPercentChange(fx, changes, "drive", "morphe_music_sound_studio_drive", profile.drivePct);
+        addPercentChange(fx, changes, "room", "morphe_music_sound_studio_8d_room", profile.roomPct);
+        if (fx.has("speed") || fx.has("pitchFollows")) {
+            changes.add(new SoundSetting(str("morphe_music_sound_studio_speed"),
+                    SoundFxDialog.speedText(profile.speed)));
+        }
+        if (hasAny(fx, SOUND_FX_8D_KEYS)) {
+            changes.add(new SoundSetting(str("morphe_music_sound_studio_8d"), profile.eightDEnabled
+                    ? SoundFxDialog.eightDModeName(profile.eightDMode)
+                    : str("morphe_music_sound_studio_off")));
+        }
+        if (changes.isEmpty()) {
+            changes.add(new SoundSetting(str("morphe_music_sound_studio_effects"),
+                    str("morphe_music_sound_studio_on")));
+        }
+    }
+
+    private static void addPercentChange(JSONObject fx, List<SoundSetting> changes, String key,
+                                         String nameKey, int value) {
+        if (fx.has(key)) changes.add(new SoundSetting(str(nameKey), SoundFxDialog.percent(value)));
     }
 
     /**
@@ -357,8 +366,8 @@ final class AskMusicClient {
     }
 
     /**
-     * @return The song that is playing, resolved directly by videoId via oEmbed so stale lyrics
-     *         metadata from the previous track is never shown.
+     * @return The song that is playing, found from its video. Not from the lyrics, which can still be
+     *         of the previous song. Null if nothing is playing or the video is not found.
      */
     @Nullable
     private static Track playingTrack() {
@@ -366,7 +375,7 @@ final class AskMusicClient {
         if (videoId.isEmpty()) return null;
 
         Track cached = cachedTrack;
-        if (cached != null && videoId.equals(cachedVideoId)) return cached;
+        if (cached != null && videoId.equals(cached.videoId())) return cached;
 
         try {
             HttpURLConnection connection = Requester.openConnection(OEMBED_URL
@@ -378,10 +387,9 @@ final class AskMusicClient {
             // Songs are uploaded to the "Artist - Topic" channel.
             String artist = video.optString("author_name").replace(" - Topic", "").trim();
             if (!title.isEmpty()) {
-                Track resolved = new Track(title, artist, videoId);
-                cachedVideoId = videoId;
-                cachedTrack = resolved;
-                return resolved;
+                Track track = new Track(title, artist, videoId);
+                cachedTrack = track;
+                return track;
             }
         } catch (Exception ex) {
             Logger.printInfo(() -> "Could not find the playing video: " + videoId, ex);

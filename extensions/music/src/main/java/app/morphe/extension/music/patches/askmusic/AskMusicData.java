@@ -23,7 +23,6 @@ final class AskMusicData {
 
     static final String MODE_CHAT = "chat";
     static final String MODE_CLARIFY = "clarify";
-    static final String MODE_SINGLE_TRACK = "single_track";
     static final String MODE_PLAYLIST = "playlist";
 
     private AskMusicData() {
@@ -105,7 +104,7 @@ final class AskMusicData {
     }
 
     /**
-     * Individual setting changed by the AI (e.g. "Custom EQ" -> "Modified").
+     * Sound Studio effect that a reply changed, and its new value.
      */
     record SoundSetting(String name, String status) {
         JSONObject toJson() throws JSONException {
@@ -118,27 +117,29 @@ final class AskMusicData {
     }
 
     /**
-     * Card displayed in chat when sound effects / EQ / 8D are adjusted.
+     * Sound Studio effects that a reply changed.
+     *
+     * @param trackLabel The song the effects were changed for, or empty.
      */
     record SoundCard(String trackLabel, List<SoundSetting> settings) {
         JSONObject toJson() throws JSONException {
-            JSONArray arr = new JSONArray();
-            for (SoundSetting s : settings) arr.put(s.toJson());
+            JSONArray settingsJson = new JSONArray();
+            for (SoundSetting setting : settings) settingsJson.put(setting.toJson());
             return new JSONObject()
                     .put("trackLabel", trackLabel)
-                    .put("settings", arr);
+                    .put("settings", settingsJson);
         }
 
         @Nullable
         static SoundCard fromJson(@Nullable JSONObject json) {
             if (json == null) return null;
-            List<SoundSetting> list = new ArrayList<>();
-            JSONArray arr = json.optJSONArray("settings");
-            for (int i = 0; arr != null && i < arr.length(); i++) {
-                JSONObject obj = arr.optJSONObject(i);
-                if (obj != null) list.add(SoundSetting.fromJson(obj));
+            List<SoundSetting> settings = new ArrayList<>();
+            JSONArray settingsJson = json.optJSONArray("settings");
+            for (int i = 0; settingsJson != null && i < settingsJson.length(); i++) {
+                JSONObject setting = settingsJson.optJSONObject(i);
+                if (setting != null) settings.add(SoundSetting.fromJson(setting));
             }
-            return new SoundCard(json.optString("trackLabel"), list);
+            return settings.isEmpty() ? null : new SoundCard(json.optString("trackLabel"), settings);
         }
     }
 

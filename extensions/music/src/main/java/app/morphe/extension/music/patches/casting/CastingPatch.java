@@ -99,33 +99,28 @@ public final class CastingPatch {
 
     /**
      * Injection point. Replaces the AudioTrack write of the ExoPlayer audio sink.
-     * Chains SoundFxEngine DSP when enabled, both locally and when streaming to speakers.
+     * Also used by the Sound Studio effects of Smart loudness control, which change the audio
+     * both on the phone and on a speaker.
      */
     public static int writeAudio(AudioTrack track, ByteBuffer buffer, int sizeInBytes, int writeMode) {
-        SoundFxEngine.Profile fx = SoundFxEngine.getProfile();
-        if (!SpeakerManager.isConnected()) {
+        if (!isStreamingToSpeaker()) {
             return SoundFxEngine.writeAudio(track, buffer, sizeInBytes, writeMode);
         }
 
-        final int position = buffer.position();
-        ByteBuffer playBuf = (fx.enabled && sizeInBytes > 0)
-                ? SoundFxEngine.processToScratch(track, buffer, sizeInBytes, fx)
-                : buffer;
-        final int written = track.write(playBuf, sizeInBytes, writeMode);
+        ByteBuffer audio = SoundFxEngine.processAudio(track, buffer, sizeInBytes);
+        final int position = audio.position();
+        final int written = track.write(audio, audio == buffer ? sizeInBytes : audio.remaining(), writeMode);
         if (written > 0) {
-            if (playBuf != buffer) {
-                buffer.position(position + written);
-            }
             try {
-                int startPos = (playBuf == buffer) ? position : 0;
-                ByteBuffer audio = playBuf.duplicate();
-                audio.position(startPos);
-                audio.limit(startPos + written);
-                SpeakerManager.onAudioWritten(track, audio);
+                ByteBuffer copy = audio.duplicate();
+                copy.position(position);
+                copy.limit(position + written);
+                SpeakerManager.onAudioWritten(track, copy);
             } catch (Exception ex) {
                 Logger.printException(() -> "writeAudio failure", ex);
             }
         }
+        SoundFxEngine.onAudioWritten(track, buffer, audio, written);
         return written;
     }
 

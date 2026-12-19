@@ -1,30 +1,38 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6697
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.music.patches;
 
+import static app.morphe.extension.music.patches.SoundFxProfile.BAND_COUNT;
+import static app.morphe.extension.music.patches.SoundFxProfile.MAX_BASS_DB;
+import static app.morphe.extension.music.patches.SoundFxProfile.MAX_EQ_DB;
+import static app.morphe.extension.music.patches.SoundFxProfile.MAX_PERCENT;
+import static app.morphe.extension.music.patches.SoundFxProfile.MAX_SPEED;
+import static app.morphe.extension.music.patches.SoundFxProfile.MAX_TURNS_PER_MINUTE;
+import static app.morphe.extension.music.patches.SoundFxProfile.MIN_SPEED;
+import static app.morphe.extension.music.patches.SoundFxProfile.MIN_TURNS_PER_MINUTE;
+import static app.morphe.extension.music.patches.SoundFxProfile.PRESET_8D;
+import static app.morphe.extension.music.patches.SoundFxProfile.PRESET_CUSTOM;
+import static app.morphe.extension.music.patches.SoundFxProfile.PRESET_FLAT;
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.annotation.SuppressLint;
-import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.ClipDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.LayerDrawable;
-import android.graphics.drawable.StateListDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
-import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
+import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -32,858 +40,562 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Consumer;
+import java.util.function.IntConsumer;
 
+import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ChoiceGroup;
+import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SheetBottomDialog;
+
+/**
+ * Sheet of the Sound Studio effects. Changes apply while they are made.
+ */
 public final class SoundFxDialog {
 
-    private static final int ACCENT_ORANGE = Color.parseColor("#FF7A1A");
-    private static final String[] PRESETS = {
-            "Flat", "Beat blast", "Panoramic 360°", "Hi-Fi Live", "Clear Vocal", "Mega Bass",
-            "Bass boost", "DJ Club", "Vinyl", "Jazz", "Pop", "Rock", "CRL",
-            "Slowed + reverb", "Nightcore", "8D"
+    /** Steps of the speed sliders, which change the speed by 0.01. */
+    private static final float SPEED_STEP = 0.01f;
+    /** Steps of the bass slider, which change the bass by 0.5 dB. */
+    private static final float BASS_STEP_DB = 0.5f;
+    /** Steps of the turns slider, which change the turns by 0.1. */
+    private static final float TURNS_STEP = 0.1f;
+    private static final long RADAR_FRAME_MILLIS = 33;
+    private static final int EQ_BAR_HEIGHT_DP = 165;
+    private static final int RADAR_SIZE_DP = 74;
+
+    /** Resource keys of the names of {@link SoundFxProfile#PRESETS}, in the same order. */
+    private static final String[] PRESET_NAME_KEYS = {
+            "flat", "beat_blast", "panoramic_360", "hi_fi_live", "clear_vocal", "mega_bass",
+            "bass_boost", "dj_club", "vinyl", "jazz", "pop", "rock", "crl",
+            "slowed_reverb", "nightcore", "8d"
     };
 
     private final Context context;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private SoundFxEngine.Profile profile;
-    private Dialog dialog;
+    private final SoundFxProfile profile = SoundFxEngine.getProfile();
+    private final boolean speedAvailable = PlaybackSpeedPatch.isPatchIncluded()
+            && Settings.PLAYBACK_SPEED_ENABLED.get();
 
-    private Switch masterSwitch;
-    private final List<TextView> presetChips = new ArrayList<>();
+    private final List<View> presetChips = new ArrayList<>();
+    private final List<Runnable> refreshers = new ArrayList<>();
+    private final EqBar[] eqBars = new EqBar[BAND_COUNT];
+    private Switch effectsSwitch;
+    private ChoiceGroup<Integer> eightDMode;
+    private RadarView radar;
+    /** Set while the views are updated from the profile, so their listeners change nothing. */
+    private boolean syncing;
 
-    // Vivo DeepField Sound Lab Controls
-    private Switch panoSwitch;
-    private SeekBar panoWidthSeek, megaBassSeek, vocalClaritySeek, beatBlastSeek;
-    private TextView panoWidthVal, megaBassVal, vocalClarityVal, beatBlastVal;
+    private final Runnable radarTicker = new Runnable() {
+        @Override
+        public void run() {
+            radar.setAngle(SoundFxEngine.getLiveEightDAngleRad(),
+                    profile.enabled && profile.eightDEnabled,
+                    profile.eightDMode == SoundFxProfile.EIGHT_D_MODE_EAR_TO_EAR);
+            handler.postDelayed(this, RADAR_FRAME_MILLIS);
+        }
+    };
 
-    // 10-Band EQ & Tone
-    private final VerticalEqSlider[] eqBars = new VerticalEqSlider[10];
-    private SeekBar bassSeek, reverbSeek, driveSeek;
-    private TextView bassVal, reverbVal, driveVal;
-
-    // Speed & 8D
-    private SeekBar speedPitchSeek, tempoSeek;
-    private TextView speedPitchVal, tempoVal;
-    private Switch eightDSwitch, bassCenterSwitch, reverseSwitch;
-    private TextView modeRoundBtn, modeEarBtn;
-    private SeekBar amtSeek, turnsSeek, heightSeek, roomSeek;
-    private TextView amtVal, turnsVal, heightVal, roomVal;
-    private EightDRadarView radarView;
-
-    private boolean syncingUi = false;
-    private Runnable radarTicker;
+    public static void show(Context context) {
+        try {
+            new SoundFxDialog(context).open();
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not show Sound Studio", ex);
+        }
+    }
 
     private SoundFxDialog(Context context) {
         this.context = context;
-        this.profile = SoundFxEngine.getProfile();
     }
 
-    public static void show(Context context) {
-        if (context == null) return;
-        new SoundFxDialog(context).open();
+    // region Texts, also used by Ask Music.
+
+    public static String presetName(String preset) {
+        final int index = SoundFxProfile.PRESETS.indexOf(preset);
+        return str(index < 0
+                ? "morphe_music_sound_studio_preset_custom"
+                : "morphe_music_sound_studio_preset_" + PRESET_NAME_KEYS[index]);
     }
+
+    public static String percent(int value) {
+        return str("morphe_music_sound_studio_percent", value);
+    }
+
+    public static String speedText(float speed) {
+        return str("morphe_music_sound_studio_speed_value", String.format(Locale.US, "%.2f", speed));
+    }
+
+    public static String bassText(float db) {
+        return str("morphe_music_smart_loudness_gain_value", String.format(Locale.US, "%.1f", db));
+    }
+
+    public static String eightDModeName(int mode) {
+        return str(mode == SoundFxProfile.EIGHT_D_MODE_EAR_TO_EAR
+                ? "morphe_music_sound_studio_8d_ear_to_ear"
+                : "morphe_music_sound_studio_8d_round");
+    }
+
+    // endregion
 
     private void open() {
-        dialog = new Dialog(context);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        LinearLayout sheet = SheetBottomDialog.createMainLayout(context, str("morphe_music_sound_studio_title"));
+        LinearLayout body = vertical();
+        SheetBottomDialog.addScrollableContent(sheet, body);
 
-        LinearLayout root = new LinearLayout(context);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackground(liquidGlassSheetBg());
-        root.setPadding(dp(16), dp(10), dp(16), dp(16));
-
-        // Drag pill + Header (Reset | Sound | Done)
-        View pill = new View(context);
-        pill.setBackground(pillBg("#55FFFFFF", 4, null));
-        LinearLayout.LayoutParams pLp = new LinearLayout.LayoutParams(dp(38), dp(4));
-        pLp.gravity = Gravity.CENTER_HORIZONTAL;
-        pLp.bottomMargin = dp(10);
-        root.addView(pill, pLp);
-
-        LinearLayout header = new LinearLayout(context);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-
-        TextView resetBtn = makeGlassPillBtn("Reset", Color.parseColor("#E2E8F0"));
-        resetBtn.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-            SoundFxEngine.resetToFlat(profile);
-            profile.enabled = false;
-            SoundFxEngine.applyAndSave(profile);
-            syncUiFromProfile();
-        });
-        header.addView(resetBtn);
-
-        TextView titleTv = new TextView(context);
-        titleTv.setText("Sound Lab");
-        titleTv.setTextColor(Color.WHITE);
-        titleTv.setTextSize(17);
-        titleTv.setTypeface(Typeface.DEFAULT_BOLD);
-        titleTv.setGravity(Gravity.CENTER);
-        header.addView(titleTv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView doneBtn = makeGlassPillBtn("Done", ACCENT_ORANGE);
-        doneBtn.setOnClickListener(v -> dialog.dismiss());
-        header.addView(doneBtn);
-        root.addView(header);
-
-        ScrollView scroll = new ScrollView(context);
-        scroll.setVerticalScrollBarEnabled(false);
-        LinearLayout body = new LinearLayout(context);
-        body.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(body);
-        LinearLayout.LayoutParams scLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
-        scLp.topMargin = dp(10);
-        root.addView(scroll, scLp);
-
-        // Master Switch
-        LinearLayout masterRow = new LinearLayout(context);
-        masterRow.setOrientation(LinearLayout.HORIZONTAL);
-        masterRow.setGravity(Gravity.CENTER_VERTICAL);
-        masterRow.setPadding(dp(4), dp(4), dp(4), dp(10));
-
-        LinearLayout masterText = new LinearLayout(context);
-        masterText.setOrientation(LinearLayout.VERTICAL);
-        TextView mTitle = new TextView(context);
-        mTitle.setText("Sound effects");
-        mTitle.setTextColor(Color.WHITE);
-        mTitle.setTextSize(15.5f);
-        mTitle.setTypeface(Typeface.DEFAULT_BOLD);
-        masterText.addView(mTitle);
-        TextView mSub = new TextView(context);
-        mSub.setText("Your settings stay when this is off.");
-        mSub.setTextColor(Color.parseColor("#A1A1AA"));
-        mSub.setTextSize(11.5f);
-        masterText.addView(mSub);
-        masterRow.addView(masterText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        masterSwitch = makeOrangeSwitch();
-        masterSwitch.setOnCheckedChangeListener((b, checked) -> {
-            if (syncingUi) return;
+        effectsSwitch = CustomDialog.createSwitch(context, str("morphe_music_sound_studio_effects"), profile.enabled);
+        effectsSwitch.setOnCheckedChangeListener((view, checked) -> {
+            if (syncing) return;
             profile.enabled = checked;
-            saveLive();
-            refreshPresetChipStyles();
+            applyChange();
         });
-        masterRow.addView(masterSwitch);
-        body.addView(masterRow);
+        body.addView(effectsSwitch);
+        body.addView(CustomDialog.createSecondaryText(context, str("morphe_music_sound_studio_effects_summary"), 14));
 
-        // Preset Chips (8D works concurrently with any selected preset!)
-        HorizontalScrollView presetScroll = new HorizontalScrollView(context);
-        presetScroll.setHorizontalScrollBarEnabled(false);
-        LinearLayout presetRow = new LinearLayout(context);
-        presetRow.setOrientation(LinearLayout.HORIZONTAL);
-        for (String name : PRESETS) {
-            TextView chip = new TextView(context);
-            chip.setText(name);
-            chip.setTextSize(12.5f);
-            chip.setTypeface(Typeface.DEFAULT_BOLD);
-            chip.setPadding(dp(14), dp(8), dp(14), dp(8));
-            chip.setOnClickListener(v -> {
-                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                if ("8D".equals(name)) {
-                    if (profile.enabled && profile.eightDEnabled) {
-                        profile.eightDEnabled = false;
-                        if ("8D".equals(profile.preset)) {
-                            profile.preset = "Flat";
-                        }
-                    } else {
-                        SoundFxEngine.applyPreset(profile, "8D");
-                    }
-                } else {
-                    SoundFxEngine.applyPreset(profile, name);
-                }
-                SoundFxEngine.applyAndSave(profile);
-                syncUiFromProfile();
-            });
-            presetChips.add(chip);
-            LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            cLp.rightMargin = dp(8);
-            presetRow.addView(chip, cLp);
-        }
-        presetScroll.addView(presetRow);
-        LinearLayout.LayoutParams psLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        psLp.bottomMargin = dp(12);
-        body.addView(presetScroll, psLp);
+        addPresets(body);
+        addSpatial(body);
+        addEqualizer(body);
+        addTone(body);
+        if (speedAvailable) addSpeed(body);
+        addEightD(body);
 
-        // Dedicated DeepField Sound Lab Card
-        body.addView(makeSectionTitle("DeepField Spatial Lab"));
-        LinearLayout deepFieldCard = makeGlassCard();
-        panoSwitch = addToggleRow(deepFieldCard, "360° Panoramic Surround", checked -> {
-            if (syncingUi) return;
-            if (checked) enableCustomMaster();
-            profile.panoramic360 = checked;
-            saveLive();
+        Button reset = CustomDialog.createButton(context, str("morphe_settings_reset"), () -> {
+            profile.resetToFlat();
+            profile.enabled = false;
+            applyChange();
         });
-        panoWidthVal = addSliderRow(deepFieldCard, "Soundstage Width", 0, 100, v -> {
-            panoWidthVal.setText(v + "%");
-            if (!syncingUi) {
-                enableCustomMaster();
-                profile.panoramic360 = true;
-                syncPanoSwitchQuietly(true);
-                profile.panoramicWidthPct = v;
-                saveLive();
-            }
-        }, sb -> panoWidthSeek = sb);
+        Button close = CustomDialog.createAccentButton(context, str("morphe_settings_close"), null);
+        sheet.addView(CustomDialog.createButtonRow(context, reset, close));
 
-        megaBassVal = addSliderRow(deepFieldCard, "Mega Bass (Sub-Punch)", 0, 100, v -> {
-            megaBassVal.setText(v + "%");
-            if (!syncingUi) {
-                enableCustomMaster();
-                profile.megaBassPct = v;
-                saveLive();
-            }
-        }, sb -> megaBassSeek = sb);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet);
+        close.setOnClickListener(v -> dialog.dismiss());
+        dialog.setOnDismissListener(d -> handler.removeCallbacks(radarTicker));
 
-        beatBlastVal = addSliderRow(deepFieldCard, "Beat Blast (Beat > Voice)", 0, 100, v -> {
-            beatBlastVal.setText(v + "%");
-            if (!syncingUi) {
-                enableCustomMaster();
-                profile.beatBlastPct = v;
-                saveLive();
-            }
-        }, sb -> beatBlastSeek = sb);
-
-        vocalClarityVal = addSliderRow(deepFieldCard, "Clear Vocal Presence", 0, 100, v -> {
-            vocalClarityVal.setText(v + "%");
-            if (!syncingUi) {
-                enableCustomMaster();
-                profile.vocalClarityPct = v;
-                saveLive();
-            }
-        }, sb -> vocalClaritySeek = sb);
-        body.addView(deepFieldCard);
-
-        // Equalizer Card (10-Band Vertical Bars)
-        body.addView(makeSectionTitle("10-Band Equalizer"));
-        LinearLayout eqCard = makeGlassCard();
-        LinearLayout eqRow = new LinearLayout(context);
-        eqRow.setOrientation(LinearLayout.HORIZONTAL);
-        eqRow.setGravity(Gravity.CENTER_VERTICAL);
-        for (int i = 0; i < 10; i++) {
-            final int bandIdx = i;
-            VerticalEqSlider bar = new VerticalEqSlider(context, SoundFxEngine.BAND_LABELS[i], db -> {
-                if (syncingUi) return;
-                enableCustomMaster();
-                profile.eqDb[bandIdx] = db;
-                saveLive();
-            });
-            eqBars[i] = bar;
-            eqRow.addView(bar, new LinearLayout.LayoutParams(0, dp(165), 1f));
-        }
-        eqCard.addView(eqRow);
-        body.addView(eqCard);
-
-        // Tone Card (Bass, Reverb, Drive)
-        body.addView(makeSectionTitle("Tone"));
-        LinearLayout toneCard = makeGlassCard();
-        bassVal = addSliderRow(toneCard, "Sub-Bass (<70Hz)", 0, 24, v -> {
-            float db = v / 2f;
-            bassVal.setText(String.format(Locale.US, "+%.0f dB", db));
-            if (!syncingUi) {
-                enableCustomMaster();
-                profile.bassDb = db;
-                saveLive();
-            }
-        }, sb -> bassSeek = sb);
-
-        reverbVal = addSliderRow(toneCard, "Reverb", 0, 100, v -> {
-            reverbVal.setText(v + "%");
-            if (!syncingUi) {
-                enableCustomMaster();
-                profile.reverbPct = v;
-                saveLive();
-            }
-        }, sb -> reverbSeek = sb);
-
-        driveVal = addSliderRow(toneCard, "Warm Drive", 0, 100, v -> {
-            driveVal.setText(v + "%");
-            if (!syncingUi) {
-                enableCustomMaster();
-                profile.drivePct = v;
-                saveLive();
-            }
-        }, sb -> driveSeek = sb);
-        body.addView(toneCard);
-
-        // Speed Card (Pitch Follows vs Tempo Pitch Kept)
-        body.addView(makeSectionTitle("Speed"));
-        LinearLayout speedCard = makeGlassCard();
-        speedPitchVal = addSliderRow(speedCard, "Slowed or sped up (pitch follows)", 0, 110, v -> {
-            float sp = 0.50f + v / 100f;
-            speedPitchVal.setText(String.format(Locale.US, "%.2fx", sp));
-            if (!syncingUi) {
-                enableCustomMaster();
-                profile.speed = sp;
-                profile.pitchFollows = true;
-                syncSpeedSliders();
-                saveLive();
-            }
-        }, sb -> speedPitchSeek = sb);
-
-        tempoVal = addSliderRow(speedCard, "Tempo (pitch kept)", 0, 110, v -> {
-            float sp = 0.50f + v / 100f;
-            tempoVal.setText(String.format(Locale.US, "%.2fx", sp));
-            if (!syncingUi) {
-                enableCustomMaster();
-                profile.speed = sp;
-                profile.pitchFollows = false;
-                syncSpeedSliders();
-                saveLive();
-            }
-        }, sb -> tempoSeek = sb);
-        body.addView(speedCard);
-
-        // 8D Audio Card with Live Orbiting Radar (Independent spatial toggle!)
-        LinearLayout eightDHeader = new LinearLayout(context);
-        eightDHeader.setOrientation(LinearLayout.HORIZONTAL);
-        eightDHeader.setGravity(Gravity.CENTER_VERTICAL);
-        TextView eightDTitle = makeSectionTitle("8D Audio");
-        eightDHeader.addView(eightDTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        eightDSwitch = makeOrangeSwitch();
-        eightDSwitch.setOnCheckedChangeListener((b, checked) -> {
-            if (syncingUi) return;
-            if (checked) {
-                enableMasterKeepPreset();
-            } else if ("8D".equals(profile.preset)) {
-                profile.preset = "Flat";
-            }
-            profile.eightDEnabled = checked;
-            saveLive();
-            syncUiFromProfile();
-        });
-        eightDHeader.addView(eightDSwitch);
-        body.addView(eightDHeader);
-
-        LinearLayout eightDCard = makeGlassCard();
-        LinearLayout radarRow = new LinearLayout(context);
-        radarRow.setOrientation(LinearLayout.HORIZONTAL);
-        radarRow.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams rrLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rrLp.bottomMargin = dp(10);
-
-        radarView = new EightDRadarView(context);
-        radarRow.addView(radarView, new LinearLayout.LayoutParams(dp(74), dp(74)));
-
-        LinearLayout radarRight = new LinearLayout(context);
-        radarRight.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams rRightLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        rRightLp.leftMargin = dp(12);
-
-        TextView eightDHint = new TextView(context);
-        eightDHint.setText("The song goes round your head. Best with headphones.");
-        eightDHint.setTextColor(Color.parseColor("#CBD5E1"));
-        eightDHint.setTextSize(11.5f);
-        radarRight.addView(eightDHint);
-
-        LinearLayout modeSeg = new LinearLayout(context);
-        modeSeg.setOrientation(LinearLayout.HORIZONTAL);
-        modeSeg.setBackground(pillBg("#1EFFFFFF", 16, "#33FFFFFF"));
-        modeSeg.setPadding(dp(3), dp(3), dp(3), dp(3));
-        LinearLayout.LayoutParams msLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        msLp.topMargin = dp(8);
-
-        modeRoundBtn = makeModeSegment("Round the head");
-        modeEarBtn = makeModeSegment("Ear to ear");
-        modeRoundBtn.setOnClickListener(v -> {
-            profile.eightDMode = 0;
-            saveLive();
-            refreshModeSeg();
-        });
-        modeEarBtn.setOnClickListener(v -> {
-            profile.eightDMode = 1;
-            saveLive();
-            refreshModeSeg();
-        });
-        modeSeg.addView(modeRoundBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        modeSeg.addView(modeEarBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        radarRight.addView(modeSeg, msLp);
-        radarRow.addView(radarRight, rRightLp);
-        eightDCard.addView(radarRow, rrLp);
-
-        amtVal = addSliderRow(eightDCard, "Amount", 0, 100, v -> {
-            amtVal.setText(v + "%");
-            if (!syncingUi) {
-                profile.eightDAmountPct = v;
-                saveLive();
-            }
-        }, sb -> amtSeek = sb);
-
-        turnsVal = addSliderRow(eightDCard, "Turns a minute", 10, 200, v -> {
-            float tpm = Math.max(1.0f, v / 10f);
-            turnsVal.setText(String.format(Locale.US, "%.1f", tpm));
-            if (!syncingUi) {
-                profile.eightDTurnsPerMin = tpm;
-                saveLive();
-            }
-        }, sb -> turnsSeek = sb);
-
-        heightVal = addSliderRow(eightDCard, "Height", 0, 100, v -> {
-            heightVal.setText(v + "%");
-            if (!syncingUi) {
-                profile.eightDHeightPct = v;
-                saveLive();
-            }
-        }, sb -> heightSeek = sb);
-
-        roomVal = addSliderRow(eightDCard, "Room", 0, 100, v -> {
-            roomVal.setText(v + "%");
-            if (!syncingUi) {
-                profile.roomPct = v;
-                saveLive();
-            }
-        }, sb -> roomSeek = sb);
-
-        bassCenterSwitch = addToggleRow(eightDCard, "Bass stays in the middle", checked -> {
-            if (!syncingUi) {
-                profile.eightDBassCenter = checked;
-                saveLive();
-            }
-        });
-        reverseSwitch = addToggleRow(eightDCard, "Turn the other way", checked -> {
-            if (!syncingUi) {
-                profile.eightDReverse = checked;
-                saveLive();
-            }
-        });
-        body.addView(eightDCard);
-
-        syncUiFromProfile();
-
-        dialog.setContentView(root);
-        dialog.setOnDismissListener(d -> {
-            if (radarTicker != null) handler.removeCallbacks(radarTicker);
-        });
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-            int maxH = (int) (context.getResources().getDisplayMetrics().heightPixels * 0.86f);
-            int maxW = Math.min(dp(420), (int) (context.getResources().getDisplayMetrics().widthPixels * 0.96f));
-            dialog.getWindow().setLayout(maxW, maxH);
-        }
+        refreshViews();
         dialog.show();
-        startRadarTicker();
-    }
-
-    private void enableCustomMaster() {
-        profile.enabled = true;
-        profile.preset = "Custom";
-        boolean prev = syncingUi;
-        syncingUi = true;
-        masterSwitch.setChecked(true);
-        syncingUi = prev;
-        refreshPresetChipStyles();
-    }
-
-    private void enableMasterKeepPreset() {
-        profile.enabled = true;
-        boolean prev = syncingUi;
-        syncingUi = true;
-        masterSwitch.setChecked(true);
-        syncingUi = prev;
-    }
-
-    private void syncPanoSwitchQuietly(boolean checked) {
-        boolean prev = syncingUi;
-        syncingUi = true;
-        panoSwitch.setChecked(checked);
-        syncingUi = prev;
-    }
-
-    private void startRadarTicker() {
-        radarTicker = new Runnable() {
-            @Override
-            public void run() {
-                if (dialog == null || !dialog.isShowing()) return;
-                if (radarView != null) {
-                    radarView.setAngle(SoundFxEngine.getLiveEightDAngleRad(),
-                            profile.enabled && profile.eightDEnabled, profile.eightDMode == 1);
-                }
-                handler.postDelayed(this, 33L);
-            }
-        };
         handler.post(radarTicker);
     }
 
-    private void saveLive() {
-        SoundFxEngine.applyAndSave(profile);
-    }
+    // region Sections.
 
-    private void syncUiFromProfile() {
-        syncingUi = true;
-        masterSwitch.setChecked(profile.enabled);
-        refreshPresetChipStyles();
+    private void addPresets(LinearLayout body) {
+        body.addView(CustomDialog.createSectionTitle(context, str("morphe_music_sound_studio_presets")));
 
-        panoSwitch.setChecked(profile.panoramic360);
-        panoWidthSeek.setProgress(profile.panoramicWidthPct);
-        panoWidthVal.setText(profile.panoramicWidthPct + "%");
-        megaBassSeek.setProgress(profile.megaBassPct);
-        megaBassVal.setText(profile.megaBassPct + "%");
-        beatBlastSeek.setProgress(profile.beatBlastPct);
-        beatBlastVal.setText(profile.beatBlastPct + "%");
-        vocalClaritySeek.setProgress(profile.vocalClarityPct);
-        vocalClarityVal.setText(profile.vocalClarityPct + "%");
-
-        for (int i = 0; i < 10; i++) {
-            eqBars[i].setDb(profile.eqDb[i]);
-        }
-
-        bassSeek.setProgress(Math.round(profile.bassDb * 2f));
-        bassVal.setText(String.format(Locale.US, "+%.0f dB", profile.bassDb));
-        reverbSeek.setProgress(profile.reverbPct);
-        reverbVal.setText(profile.reverbPct + "%");
-        driveSeek.setProgress(profile.drivePct);
-        driveVal.setText(profile.drivePct + "%");
-
-        syncSpeedSliders();
-
-        eightDSwitch.setChecked(profile.eightDEnabled);
-        refreshModeSeg();
-        amtSeek.setProgress(profile.eightDAmountPct);
-        amtVal.setText(profile.eightDAmountPct + "%");
-        turnsSeek.setProgress(Math.max(0, Math.min(190, Math.round(profile.eightDTurnsPerMin * 10f) - 10)));
-        turnsVal.setText(String.format(Locale.US, "%.1f", profile.eightDTurnsPerMin));
-        heightSeek.setProgress(profile.eightDHeightPct);
-        heightVal.setText(profile.eightDHeightPct + "%");
-        roomSeek.setProgress(profile.roomPct);
-        roomVal.setText(profile.roomPct + "%");
-        bassCenterSwitch.setChecked(profile.eightDBassCenter);
-        reverseSwitch.setChecked(profile.eightDReverse);
-        syncingUi = false;
-    }
-
-    private void syncSpeedSliders() {
-        boolean prev = syncingUi;
-        syncingUi = true;
-        int spIdx = Math.max(0, Math.min(110, Math.round((profile.speed - 0.50f) * 100f)));
-        int defIdx = 50;
-        if (profile.pitchFollows) {
-            speedPitchSeek.setProgress(spIdx);
-            speedPitchVal.setText(String.format(Locale.US, "%.2fx", profile.speed));
-            tempoSeek.setProgress(defIdx);
-            tempoVal.setText("1.00x");
-        } else {
-            tempoSeek.setProgress(spIdx);
-            tempoVal.setText(String.format(Locale.US, "%.2fx", profile.speed));
-            speedPitchSeek.setProgress(defIdx);
-            speedPitchVal.setText("1.00x");
-        }
-        syncingUi = prev;
-    }
-
-    private void refreshPresetChipStyles() {
-        for (TextView chip : presetChips) {
-            String name = chip.getText().toString();
-            boolean sel;
-            if ("8D".equals(name)) {
-                sel = profile.enabled && profile.eightDEnabled;
-            } else if ("Flat".equals(name)) {
-                sel = profile.enabled && "Flat".equals(profile.preset) && !profile.eightDEnabled;
-            } else {
-                sel = profile.enabled && name.equals(profile.preset);
-            }
-            chip.setTextColor(sel ? Color.WHITE : Color.parseColor("#D4D4D8"));
-            chip.setBackground(pillBg(sel ? "#44FF7A1A" : "#1CFFFFFF", 18,
-                    sel ? "#FF7A1A" : "#33FFFFFF"));
-        }
-    }
-
-    private void refreshModeSeg() {
-        boolean round = profile.eightDMode == 0;
-        modeRoundBtn.setTextColor(round ? Color.WHITE : Color.parseColor("#A1A1AA"));
-        modeRoundBtn.setBackground(round ? pillBg("#3BFFFFFF", 14, "#55FFFFFF") : null);
-        modeEarBtn.setTextColor(!round ? Color.WHITE : Color.parseColor("#A1A1AA"));
-        modeEarBtn.setBackground(!round ? pillBg("#3BFFFFFF", 14, "#55FFFFFF") : null);
-    }
-
-    private interface IntConsumer { void accept(int value); }
-    private interface SeekRef { void set(SeekBar sb); }
-    private interface BoolConsumer { void accept(boolean value); }
-
-    private TextView addSliderRow(LinearLayout parent, String label, int min, int max,
-                                  IntConsumer onChange, SeekRef ref) {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams rLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rLp.topMargin = dp(4);
+        for (String preset : SoundFxProfile.PRESETS) {
+            Button chip = CustomDialog.createButton(context, presetName(preset), () -> {
+                if (PRESET_8D.equals(preset) && profile.enabled && profile.eightDEnabled) {
+                    // The 8D chip turns 8D off again.
+                    setEightD(false);
+                } else {
+                    profile.applyPreset(preset);
+                }
+                applyChange();
+            });
+            chip.setTag(preset);
+            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) chip.getLayoutParams();
+            params.setMarginEnd(Dim.dp8);
+            row.addView(chip, params);
+            presetChips.add(chip);
+        }
+        HorizontalScrollView scroll = new HorizontalScrollView(context);
+        scroll.setHorizontalScrollBarEnabled(false);
+        scroll.addView(row);
+        body.addView(scroll);
+        refreshers.add(this::refreshPresetChips);
+    }
 
-        TextView lbl = new TextView(context);
-        lbl.setText(label);
-        lbl.setTextColor(Color.WHITE);
-        lbl.setTextSize(13.5f);
-        row.addView(lbl, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView val = new TextView(context);
-        val.setTextColor(Color.parseColor("#D4D4D8"));
-        val.setTextSize(12.5f);
-        row.addView(val);
-        parent.addView(row, rLp);
-
-        SeekBar sb = new SeekBar(context);
-        sb.setMax(max - min);
-        sb.setSplitTrack(false);
-        sb.setPadding(dp(14), dp(6), dp(14), dp(6));
-
-        GradientDrawable thumb = new GradientDrawable();
-        thumb.setColor(Color.WHITE);
-        thumb.setSize(dp(28), dp(18));
-        thumb.setCornerRadius(dp(9));
-        sb.setThumb(thumb);
-        sb.setThumbOffset(dp(14));
-
-        GradientDrawable trackBg = pillBg("#38FFFFFF", 3, null);
-        ClipDrawable trackProg = new ClipDrawable(pillBg("#FF7A1A", 3, null),
-                Gravity.START, ClipDrawable.HORIZONTAL);
-        LayerDrawable layers = new LayerDrawable(new Drawable[]{trackBg, trackProg});
-        layers.setId(0, android.R.id.background);
-        layers.setId(1, android.R.id.progress);
-        layers.setLayerHeight(0, dp(5));
-        layers.setLayerHeight(1, dp(5));
-        layers.setLayerGravity(0, Gravity.CENTER_VERTICAL);
-        layers.setLayerGravity(1, Gravity.CENTER_VERTICAL);
-        sb.setProgressDrawable(layers);
-
-        sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar bar, int p, boolean fromUser) {
-                onChange.accept(min + p);
-            }
-            @Override public void onStartTrackingTouch(SeekBar bar) {}
-            @Override public void onStopTrackingTouch(SeekBar bar) {}
+    private void addSpatial(LinearLayout body) {
+        body.addView(CustomDialog.createSectionTitle(context, str("morphe_music_sound_studio_spatial")));
+        LinearLayout card = card(body);
+        addSwitch(card, "morphe_music_sound_studio_panoramic", () -> profile.panoramic360, checked -> {
+            if (checked) setCustom();
+            profile.panoramic360 = checked;
         });
-        LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sLp.bottomMargin = dp(6);
-        parent.addView(sb, sLp);
-        ref.set(sb);
-        return val;
+        addSlider(card, "morphe_music_sound_studio_panoramic_width", MAX_PERCENT,
+                () -> profile.panoramicWidthPct, SoundFxDialog::percent, value -> {
+                    setCustom();
+                    profile.panoramic360 = true;
+                    profile.panoramicWidthPct = value;
+                });
+        addSlider(card, "morphe_music_sound_studio_mega_bass", MAX_PERCENT,
+                () -> profile.megaBassPct, SoundFxDialog::percent, value -> {
+                    setCustom();
+                    profile.megaBassPct = value;
+                });
+        addSlider(card, "morphe_music_sound_studio_beat_blast", MAX_PERCENT,
+                () -> profile.beatBlastPct, SoundFxDialog::percent, value -> {
+                    setCustom();
+                    profile.beatBlastPct = value;
+                });
+        addSlider(card, "morphe_music_sound_studio_vocal_clarity", MAX_PERCENT,
+                () -> profile.vocalClarityPct, SoundFxDialog::percent, value -> {
+                    setCustom();
+                    profile.vocalClarityPct = value;
+                });
     }
 
-    private Switch addToggleRow(LinearLayout parent, String label, BoolConsumer onToggle) {
+    private void addEqualizer(LinearLayout body) {
+        body.addView(CustomDialog.createSectionTitle(context, str("morphe_music_sound_studio_equalizer")));
+        LinearLayout card = card(body);
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        for (int i = 0; i < BAND_COUNT; i++) {
+            final int band = i;
+            eqBars[i] = new EqBar(context, SoundFxProfile.BAND_LABELS[i], db -> {
+                setCustom();
+                profile.eqDb[band] = db;
+                applyChange();
+            });
+            row.addView(eqBars[i], new LinearLayout.LayoutParams(0, Dim.dp(EQ_BAR_HEIGHT_DP), 1));
+        }
+        card.addView(row);
+        refreshers.add(() -> {
+            for (int i = 0; i < BAND_COUNT; i++) eqBars[i].setDb(profile.eqDb[i]);
+        });
+    }
+
+    private void addTone(LinearLayout body) {
+        body.addView(CustomDialog.createSectionTitle(context, str("morphe_music_sound_studio_tone")));
+        LinearLayout card = card(body);
+        addSlider(card, "morphe_music_sound_studio_sub_bass", Math.round(MAX_BASS_DB / BASS_STEP_DB),
+                () -> Math.round(profile.bassDb / BASS_STEP_DB),
+                value -> bassText(value * BASS_STEP_DB),
+                value -> {
+                    setCustom();
+                    profile.bassDb = value * BASS_STEP_DB;
+                });
+        addSlider(card, "morphe_music_sound_studio_reverb", MAX_PERCENT,
+                () -> profile.reverbPct, SoundFxDialog::percent, value -> {
+                    setCustom();
+                    profile.reverbPct = value;
+                });
+        addSlider(card, "morphe_music_sound_studio_drive", MAX_PERCENT,
+                () -> profile.drivePct, SoundFxDialog::percent, value -> {
+                    setCustom();
+                    profile.drivePct = value;
+                });
+    }
+
+    private void addSpeed(LinearLayout body) {
+        body.addView(CustomDialog.createSectionTitle(context, str("morphe_music_sound_studio_speed")));
+        LinearLayout card = card(body);
+        final int max = Math.round((MAX_SPEED - MIN_SPEED) / SPEED_STEP);
+        final int normal = Math.round((1f - MIN_SPEED) / SPEED_STEP);
+        // One slider changes the pitch with the speed, the other keeps it. The other slider shows 1x.
+        for (boolean pitchFollows : new boolean[]{true, false}) {
+            addSlider(card, pitchFollows
+                            ? "morphe_music_sound_studio_speed_pitch"
+                            : "morphe_music_sound_studio_tempo", max,
+                    () -> profile.pitchFollows == pitchFollows
+                            ? Math.round((profile.speed - MIN_SPEED) / SPEED_STEP)
+                            : normal,
+                    value -> speedText(MIN_SPEED + value * SPEED_STEP),
+                    value -> {
+                        setCustom();
+                        profile.speed = MIN_SPEED + value * SPEED_STEP;
+                        profile.pitchFollows = pitchFollows;
+                    });
+        }
+    }
+
+    private void addEightD(LinearLayout body) {
+        body.addView(CustomDialog.createSectionTitle(context, str("morphe_music_sound_studio_8d")));
+        LinearLayout card = card(body);
+        addSwitch(card, "morphe_music_sound_studio_8d_enabled", () -> profile.eightDEnabled, this::setEightD);
+
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, dp(4), 0, dp(6));
+        radar = new RadarView(context);
+        row.addView(radar, new LinearLayout.LayoutParams(Dim.dp(RADAR_SIZE_DP), Dim.dp(RADAR_SIZE_DP)));
 
-        TextView tv = new TextView(context);
-        tv.setText(label);
-        tv.setTextColor(Color.WHITE);
-        tv.setTextSize(13.5f);
-        row.addView(tv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout side = vertical();
+        side.addView(CustomDialog.createSecondaryText(context, str("morphe_music_sound_studio_8d_summary"), 14));
+        eightDMode = ChoiceGroup.chips(context, mode -> {
+            if (syncing) return;
+            profile.eightDMode = mode;
+            applyChange();
+        });
+        eightDMode.setOptions(List.of(SoundFxProfile.EIGHT_D_MODE_ROUND, SoundFxProfile.EIGHT_D_MODE_EAR_TO_EAR),
+                SoundFxDialog::eightDModeName);
+        side.addView(eightDMode.getView());
+        LinearLayout.LayoutParams sideParams = new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
+        sideParams.setMarginStart(Dim.dp12);
+        row.addView(side, sideParams);
+        card.addView(row);
+        refreshers.add(() -> eightDMode.setChecked(profile.eightDMode));
 
-        Switch sw = makeOrangeSwitch();
-        sw.setOnCheckedChangeListener((b, checked) -> onToggle.accept(checked));
-        row.addView(sw);
-        parent.addView(row);
-        return sw;
+        addSlider(card, "morphe_music_sound_studio_8d_amount", MAX_PERCENT,
+                () -> profile.eightDAmountPct, SoundFxDialog::percent, value -> profile.eightDAmountPct = value);
+        final int minTurns = Math.round(MIN_TURNS_PER_MINUTE / TURNS_STEP);
+        addSlider(card, "morphe_music_sound_studio_8d_turns",
+                Math.round(MAX_TURNS_PER_MINUTE / TURNS_STEP) - minTurns,
+                () -> Math.round(profile.eightDTurnsPerMin / TURNS_STEP) - minTurns,
+                value -> String.format(Locale.US, "%.1f", (value + minTurns) * TURNS_STEP),
+                value -> profile.eightDTurnsPerMin = (value + minTurns) * TURNS_STEP);
+        addSlider(card, "morphe_music_sound_studio_8d_height", MAX_PERCENT,
+                () -> profile.eightDHeightPct, SoundFxDialog::percent, value -> profile.eightDHeightPct = value);
+        addSlider(card, "morphe_music_sound_studio_8d_room", MAX_PERCENT,
+                () -> profile.roomPct, SoundFxDialog::percent, value -> profile.roomPct = value);
+        addSwitch(card, "morphe_music_sound_studio_8d_bass_center", () -> profile.eightDBassCenter,
+                checked -> profile.eightDBassCenter = checked);
+        addSwitch(card, "morphe_music_sound_studio_8d_reverse", () -> profile.eightDReverse,
+                checked -> profile.eightDReverse = checked);
     }
 
-    private Switch makeOrangeSwitch() {
-        Switch sw = new Switch(context);
-        sw.setShowText(false);
-        sw.setSwitchMinWidth(dp(50));
+    // endregion
 
-        GradientDrawable onTrack = pillBg("#FF7A1A", 14, null);
-        onTrack.setSize(dp(50), dp(28));
-        GradientDrawable offTrack = pillBg("#3DFFFFFF", 14, null);
-        offTrack.setSize(dp(50), dp(28));
-        StateListDrawable track = new StateListDrawable();
-        track.addState(new int[]{android.R.attr.state_checked}, onTrack);
-        track.addState(new int[]{}, offTrack);
-        sw.setTrackDrawable(track);
+    // region Changes.
 
-        GradientDrawable pillThumb = new GradientDrawable();
-        pillThumb.setColor(Color.WHITE);
-        pillThumb.setSize(dp(26), dp(22));
-        pillThumb.setCornerRadius(dp(11));
-        sw.setThumbDrawable(new InsetDrawable(pillThumb, dp(3), dp(3), dp(3), dp(3)));
-        return sw;
+    /**
+     * A change of a single effect turns the effects on and makes the preset custom.
+     */
+    private void setCustom() {
+        profile.enabled = true;
+        profile.preset = PRESET_CUSTOM;
     }
 
-    private TextView makeSectionTitle(String text) {
-        TextView tv = new TextView(context);
-        tv.setText(text);
-        tv.setTextColor(Color.WHITE);
-        tv.setTextSize(15.5f);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(6);
-        lp.bottomMargin = dp(6);
-        tv.setLayoutParams(lp);
-        return tv;
+    private void setEightD(boolean enabled) {
+        if (enabled) {
+            profile.enabled = true;
+        } else if (PRESET_8D.equals(profile.preset)) {
+            profile.preset = PRESET_FLAT;
+        }
+        profile.eightDEnabled = enabled;
     }
 
-    private LinearLayout makeGlassCard() {
-        LinearLayout card = new LinearLayout(context);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(14), dp(12), dp(14), dp(12));
-        card.setBackground(liquidGlassCardBg());
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = dp(12);
-        card.setLayoutParams(lp);
+    private void applyChange() {
+        SoundFxEngine.applyAndSave(profile);
+        refreshViews();
+    }
+
+    private void refreshViews() {
+        syncing = true;
+        try {
+            effectsSwitch.setChecked(profile.enabled);
+            for (Runnable refresher : refreshers) refresher.run();
+        } finally {
+            syncing = false;
+        }
+    }
+
+    private void refreshPresetChips() {
+        for (View chip : presetChips) {
+            String preset = (String) chip.getTag();
+            final boolean selected;
+            if (PRESET_8D.equals(preset)) {
+                selected = profile.enabled && profile.eightDEnabled;
+            } else if (PRESET_FLAT.equals(preset)) {
+                selected = profile.enabled && PRESET_FLAT.equals(profile.preset) && !profile.eightDEnabled;
+            } else {
+                selected = profile.enabled && preset.equals(profile.preset);
+            }
+            CustomDialog.setButtonColors((TextView) chip, selected);
+        }
+    }
+
+    // endregion
+
+    // region Views.
+
+    private interface IntGetter {
+        int get();
+    }
+
+    private interface BooleanGetter {
+        boolean get();
+    }
+
+    private interface Formatter {
+        String format(int value);
+    }
+
+    private LinearLayout vertical() {
+        LinearLayout layout = new LinearLayout(context);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        return layout;
+    }
+
+    private LinearLayout card(LinearLayout body) {
+        LinearLayout card = vertical();
+        card.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
+        card.setBackground(CustomDialog.createCardBackground());
+        body.addView(card);
         return card;
     }
 
-    private TextView makeGlassPillBtn(String text, int color) {
-        TextView tv = new TextView(context);
-        tv.setText(text);
-        tv.setTextColor(color);
-        tv.setTextSize(13.5f);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        tv.setPadding(dp(16), dp(7), dp(16), dp(7));
-        tv.setBackground(pillBg("#24FFFFFF", 20, "#44FFFFFF"));
-        return tv;
+    /**
+     * @param change Changes the profile, which is then applied.
+     */
+    private void addSwitch(LinearLayout parent, String titleKey, BooleanGetter value, Consumer<Boolean> change) {
+        Switch view = CustomDialog.createSwitch(context, str(titleKey), value.get());
+        view.setTextSize(14);
+        view.setOnCheckedChangeListener((CompoundButton button, boolean checked) -> {
+            if (syncing) return;
+            change.accept(checked);
+            applyChange();
+        });
+        parent.addView(view);
+        refreshers.add(() -> view.setChecked(value.get()));
     }
 
-    private TextView makeModeSegment(String text) {
-        TextView tv = new TextView(context);
-        tv.setText(text);
-        tv.setTextSize(11.5f);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        tv.setGravity(Gravity.CENTER);
-        tv.setPadding(dp(6), dp(6), dp(6), dp(6));
-        return tv;
+    /**
+     * @param max    Highest value. The lowest is 0.
+     * @param change Changes the profile, which is then applied.
+     */
+    private void addSlider(LinearLayout parent, String titleKey, int max, IntGetter value,
+                           Formatter format, IntConsumer change) {
+        LinearLayout labels = new LinearLayout(context);
+        labels.setOrientation(LinearLayout.HORIZONTAL);
+        labels.setPadding(0, Dim.dp8, 0, 0);
+        labels.addView(CustomDialog.createText(context, str(titleKey), 14),
+                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        TextView valueView = CustomDialog.createSecondaryText(context, "", 14);
+        labels.addView(valueView);
+        parent.addView(labels);
+
+        SeekBar slider = SheetBottomDialog.createSlider(context);
+        slider.setContentDescription(str(titleKey));
+        slider.setMax(max);
+        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                valueView.setText(format.format(progress));
+                if (syncing || !fromUser) return;
+                change.accept(progress);
+                applyChange();
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar bar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar bar) {
+            }
+        });
+        parent.addView(slider, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        refreshers.add(() -> {
+            final int progress = Math.max(0, Math.min(max, value.get()));
+            slider.setProgress(progress);
+            valueView.setText(format.format(progress));
+        });
     }
 
-    private GradientDrawable liquidGlassSheetBg() {
-        GradientDrawable gd = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.parseColor("#EC141418"), Color.parseColor("#F20B0B0F")});
-        gd.setCornerRadius(dp(26));
-        gd.setStroke(dp(1), Color.parseColor("#3DFFFFFF"));
-        return gd;
-    }
-
-    private GradientDrawable liquidGlassCardBg() {
-        GradientDrawable gd = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.parseColor("#24FFFFFF"), Color.parseColor("#12FFFFFF")});
-        gd.setCornerRadius(dp(18));
-        gd.setStroke(dp(1), Color.parseColor("#36FFFFFF"));
-        return gd;
-    }
-
-    private GradientDrawable pillBg(String fillHex, int radiusDp, String strokeHex) {
-        GradientDrawable gd = new GradientDrawable();
-        gd.setColor(Color.parseColor(fillHex));
-        gd.setCornerRadius(dp(radiusDp));
-        if (strokeHex != null) gd.setStroke(dp(1), Color.parseColor(strokeHex));
-        return gd;
-    }
-
-    private int dp(float v) {
-        return Math.round(v * context.getResources().getDisplayMetrics().density);
-    }
-
+    /**
+     * Vertical slider of an equalizer band.
+     */
     @SuppressLint("ViewConstructor")
-    private static final class VerticalEqSlider extends View {
-        interface OnChange { void onDbChanged(float db); }
+    private static final class EqBar extends View {
+        private static final float STEP_DB = 0.5f;
 
-        private final String freqLabel;
-        private final OnChange onChange;
+        private final String label;
+        private final Consumer<Float> onChange;
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private float db = 0f;
+        private final int textColor = ThemeUtils.getDialogTextColor();
+        private final int secondaryColor = ThemeUtils.getDialogSecondaryTextColor();
+        private final int trackColor = ThemeUtils.getDialogFaintColor();
+        private float db;
 
-        VerticalEqSlider(Context context, String freqLabel, OnChange onChange) {
+        EqBar(Context context, String label, Consumer<Float> onChange) {
             super(context);
-            this.freqLabel = freqLabel;
+            this.label = label;
             this.onChange = onChange;
+            setContentDescription(label);
+            paint.setTextAlign(Paint.Align.CENTER);
         }
 
         void setDb(float db) {
-            this.db = Math.max(-12f, Math.min(12f, db));
+            this.db = db;
             invalidate();
+        }
+
+        private float trackTop() {
+            return Dim.dp24;
+        }
+
+        private float trackBottom() {
+            return getHeight() - Dim.dp(22);
         }
 
         @Override
         protected void onDraw(Canvas canvas) {
-            float w = getWidth(), h = getHeight();
-            float cx = w / 2f;
-            float d = getResources().getDisplayMetrics().density;
+            final float cx = getWidth() / 2f;
+            final float top = trackTop();
+            final float bottom = trackBottom();
+            final float middle = (top + bottom) / 2f;
+            final float thumbY = top + (MAX_EQ_DB - db) / (2 * MAX_EQ_DB) * (bottom - top);
+            final float halfWidth = Dim.dp1 * 1.5f;
 
-            paint.setColor(Math.abs(db) >= 0.5f ? Color.WHITE : Color.parseColor("#A1A1AA"));
-            paint.setTextSize(10.5f * d);
-            paint.setTextAlign(Paint.Align.CENTER);
-            paint.setTypeface(Typeface.DEFAULT_BOLD);
-            int disp = Math.round(db);
-            canvas.drawText((disp >= 0 ? "+" : "") + disp, cx, 13f * d, paint);
+            paint.setTextSize(Dim.dp(10));
+            paint.setColor(Math.abs(db) >= STEP_DB ? textColor : secondaryColor);
+            final int rounded = Math.round(db);
+            canvas.drawText((rounded > 0 ? "+" : "") + rounded, cx, Dim.dp(13), paint);
 
-            float topY = 24f * d;
-            float botY = h - 22f * d;
-            float trackH = Math.max(20f, botY - topY);
-            float midY = topY + trackH / 2f;
-            float trackW = 3f * d;
+            paint.setColor(trackColor);
+            canvas.drawRoundRect(cx - halfWidth, top, cx + halfWidth, bottom, halfWidth, halfWidth, paint);
+            paint.setColor(textColor);
+            canvas.drawRoundRect(cx - halfWidth, Math.min(middle, thumbY), cx + halfWidth,
+                    Math.max(middle, thumbY), halfWidth, halfWidth, paint);
+            canvas.drawCircle(cx, thumbY, Dim.dp(6), paint);
 
-            paint.setColor(Color.parseColor("#33FFFFFF"));
-            canvas.drawRoundRect(new RectF(cx - trackW / 2f, topY, cx + trackW / 2f, botY),
-                    trackW / 2f, trackW / 2f, paint);
-
-            float norm = (12f - db) / 24f;
-            float thumbY = topY + norm * trackH;
-
-            paint.setColor(ACCENT_ORANGE);
-            float fTop = Math.min(midY, thumbY);
-            float fBot = Math.max(midY, thumbY);
-            canvas.drawRoundRect(new RectF(cx - trackW / 2f, fTop, cx + trackW / 2f, fBot),
-                    trackW / 2f, trackW / 2f, paint);
-
-            paint.setColor(Color.WHITE);
-            canvas.drawCircle(cx, thumbY, 6.5f * d, paint);
-
-            paint.setColor(Color.parseColor("#CBD5E1"));
-            paint.setTextSize(10f * d);
-            paint.setTypeface(Typeface.DEFAULT);
-            canvas.drawText(freqLabel, cx, h - 5f * d, paint);
+            paint.setColor(secondaryColor);
+            canvas.drawText(label, cx, getHeight() - Dim.dp(5), paint);
         }
 
         @SuppressLint("ClickableViewAccessibility")
         @Override
         public boolean onTouchEvent(MotionEvent event) {
-            float d = getResources().getDisplayMetrics().density;
-            float topY = 24f * d;
-            float botY = getHeight() - 22f * d;
-            float trackH = Math.max(20f, botY - topY);
-
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
-                    if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+                    // Keeps the sheet from taking the drag.
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    // Fall through.
                 case MotionEvent.ACTION_MOVE:
-                    float clamped = Math.max(topY, Math.min(botY, event.getY()));
-                    float rawDb = 12f - ((clamped - topY) / trackH) * 24f;
-                    float snapped = Math.round(rawDb * 2f) / 2f;
-                    if (Math.abs(snapped - db) >= 0.4f) {
-                        db = snapped;
+                    final float top = trackTop();
+                    final float bottom = trackBottom();
+                    final float y = Math.max(top, Math.min(bottom, event.getY()));
+                    final float newDb = Math.round((MAX_EQ_DB - (y - top) / (bottom - top) * 2 * MAX_EQ_DB) / STEP_DB) * STEP_DB;
+                    if (newDb != db) {
+                        db = newDb;
                         invalidate();
-                        onChange.onDbChanged(db);
+                        onChange.accept(newDb);
                     }
                     return true;
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
-                    if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(false);
+                    getParent().requestDisallowInterceptTouchEvent(false);
                     return true;
+                default:
+                    return false;
             }
-            return false;
         }
     }
 
-    private static final class EightDRadarView extends View {
+    /**
+     * Shows where the sound is while 8D turns it around the head.
+     */
+    private static final class RadarView extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private double angleRad = 0.0;
-        private boolean active = false;
-        private boolean earToEar = false;
+        private final int textColor = ThemeUtils.getDialogTextColor();
+        private final int faintColor = ThemeUtils.getDialogFaintColor();
+        private double angle;
+        private boolean active;
+        private boolean earToEar;
 
-        EightDRadarView(Context context) {
+        RadarView(Context context) {
             super(context);
         }
 
-        void setAngle(double angleRad, boolean active, boolean earToEar) {
-            this.angleRad = angleRad;
+        void setAngle(double angle, boolean active, boolean earToEar) {
+            if (!active && !this.active && earToEar == this.earToEar) return;
+            this.angle = angle;
             this.active = active;
             this.earToEar = earToEar;
             invalidate();
@@ -891,29 +603,23 @@ public final class SoundFxDialog {
 
         @Override
         protected void onDraw(Canvas canvas) {
-            float cx = getWidth() / 2f, cy = getHeight() / 2f;
-            float r = Math.min(cx, cy) - 4f;
-            float d = getResources().getDisplayMetrics().density;
-
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(Color.parseColor("#18FFFFFF"));
-            canvas.drawCircle(cx, cy, r, paint);
+            final float cx = getWidth() / 2f, cy = getHeight() / 2f;
+            final float radius = Math.min(cx, cy) - Dim.dp2;
 
             paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(1.2f * d);
-            paint.setColor(Color.parseColor("#55FFFFFF"));
-            canvas.drawCircle(cx, cy, r, paint);
-
+            paint.setStrokeWidth(Dim.dp1);
+            paint.setColor(faintColor);
+            canvas.drawCircle(cx, cy, radius, paint);
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(Color.parseColor("#44FFFFFF"));
-            canvas.drawCircle(cx, cy, r * 0.25f, paint);
+            canvas.drawCircle(cx, cy, radius * 0.25f, paint);
 
-            float orbitR = r * 0.72f;
-            float dotX = active ? cx + (float) Math.sin(angleRad) * orbitR : cx - orbitR;
-            float dotY = (active && !earToEar) ? cy - (float) Math.cos(angleRad) * orbitR : cy;
-
-            paint.setColor(active ? ACCENT_ORANGE : Color.parseColor("#71717A"));
-            canvas.drawCircle(dotX, dotY, 4.5f * d, paint);
+            final float orbit = radius * 0.72f;
+            final float x = active ? cx + (float) Math.sin(angle) * orbit : cx - orbit;
+            final float y = active && !earToEar ? cy - (float) Math.cos(angle) * orbit : cy;
+            paint.setColor(active ? textColor : faintColor);
+            canvas.drawCircle(x, y, Dim.dp(4), paint);
         }
     }
+
+    // endregion
 }

@@ -54,6 +54,11 @@ public final class PlaybackSpeedPatch {
     private PlaybackSpeedPatch() {
     }
 
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
     /**
      * @return The factor of the text, or null if the text is not a factor in the supported range.
      */

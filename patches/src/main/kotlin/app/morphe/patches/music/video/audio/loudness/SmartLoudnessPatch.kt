@@ -14,6 +14,7 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.music.interaction.casting.audioSinkWriteHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playermenu.addPlayerMenuItem
 import app.morphe.patches.music.misc.playermenu.playerMenuItemPatch
@@ -24,7 +25,7 @@ import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.util.fiveRegisters
+import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
@@ -43,18 +44,20 @@ private const val SINK_DELEGATE_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/SmartLoudnessPatch$SinkDelegate;"
 
 private val soundStudioButtonResourcePatch = patch(
-    description = "Adds the Sound Studio button between Cast and More in the player top bar."
+    description = "Adds the Sound Studio button to the top bar of the player."
 ) {
     dependsOn(versionCheckPatch)
 
     execute {
         val playerLayouts = mutableListOf("res/layout/watch_while_layout.xml")
         if (is_9_39_or_greater) {
+            // Inflated instead of the layout above when a server flag defers the player.
             playerLayouts += "res/layout/watch_while_layout_player.xml"
         }
 
         playerLayouts.forEach { playerLayout ->
             resourceXml(playerLayout).use { layout ->
+                // After the Cast button, before the overflow menu.
                 val castButton = layout.elementByAttribute("android:id", "@id/cast_button_container")
                 val topBar = castButton.parent!!
 
@@ -74,7 +77,7 @@ private val soundStudioButtonResourcePatch = patch(
 val smartLoudnessPatch = patch(
     name = "Smart loudness control",
     description = "Adds an option to change the loudness target of loudness normalization from the player menu, " +
-            "and to raise the volume of quiet tracks.",
+            "to raise the volume of quiet tracks, and to change the sound with an equalizer, effects and 8D audio.",
     default = false,
 ) {
     dependsOn(
@@ -82,6 +85,7 @@ val smartLoudnessPatch = patch(
         settingsPatch,
         versionCheckPatch,
         playerMenuItemPatch,
+        audioSinkWriteHookPatch,
         soundStudioButtonResourcePatch
     )
 
@@ -202,6 +206,7 @@ val smartLoudnessPatch = patch(
             )
 
             val sinkRegister = outputRead.getInstruction<TwoRegisterInstruction>().registerB
+            // Overwritten by the instruction the code goes before.
             val freeRegister = outputRead.getInstruction<TwoRegisterInstruction>().registerA
             it.method.addInstructionsAtControlFlowLabel(
                 outputRead.index,
@@ -239,20 +244,7 @@ val smartLoudnessPatch = patch(
 
         // endregion
 
-        // region Sound Studio PCM DSP (EQ, Bass, Reverb, Drive, 8D).
-
-        AudioSinkWriteSoundFxFingerprint.let {
-            val match = it.instructionMatches.first()
-            if (match.methodReference.definingClass == AUDIO_TRACK) {
-                val index = match.index
-                it.method.replaceInstruction(
-                    index,
-                    "invoke-static { ${it.method.fiveRegisters(index)} }, " +
-                            "$SOUND_FX_EXTENSION_CLASS->writeAudio(${AUDIO_TRACK}Ljava/nio/ByteBuffer;II)I"
-                )
-            }
-        }
-
-        // endregion
+        // The Sound Studio effects change the audio in the AudioTrack write hook.
+        setExtensionIsPatchIncluded(SOUND_FX_EXTENSION_CLASS)
     }
 }

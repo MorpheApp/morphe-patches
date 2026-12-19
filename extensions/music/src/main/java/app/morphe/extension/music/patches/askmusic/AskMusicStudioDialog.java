@@ -10,33 +10,16 @@ package app.morphe.extension.music.patches.askmusic;
 import static app.morphe.extension.music.patches.askmusic.AskMusicStyle.*;
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.Manifest;
 import android.app.Activity;
 import android.app.Dialog;
-import android.app.Fragment;
-import android.app.FragmentManager;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.Intent;
-import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Insets;
-import android.graphics.Paint;
-import android.graphics.PixelFormat;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
-import android.speech.SpeechRecognizer;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
@@ -57,9 +40,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.WorkerThread;
 
@@ -80,6 +61,7 @@ import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig.F
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.preference.AskMusicAiPreference;
+import app.morphe.extension.music.shared.ActivityResultFragment;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
@@ -87,7 +69,7 @@ import app.morphe.extension.shared.ui.Dim;
 /**
  * The chat of Ask Music, a sheet with a drawer of the chats, the memory and the AI settings.
  */
-public final class AskMusicStudioDialog {
+final class AskMusicStudioDialog {
 
     /** Longest side of an image sent to the AI. */
     private static final int MAX_IMAGE_SIZE = 1024;
@@ -117,10 +99,10 @@ public final class AskMusicStudioDialog {
     private final ImageView pendingImageThumbnail;
     private final EditText input;
     private final TextView sendButton;
-    private ImageView micBtn;
-    private LinearLayout voiceListeningBar;
-    private TextView voiceStatusLabel;
-    private View voicePulseDot;
+    private final ImageView voiceButton;
+    private final LinearLayout voiceBar;
+    private final View voiceDot;
+    private final AskMusicVoiceInput voiceInput;
 
     private final List<Turn> turns = new ArrayList<>();
     private String sessionId = AskMusicStore.newSessionId();
@@ -135,15 +117,10 @@ public final class AskMusicStudioDialog {
     @Nullable
     private Runnable typingTicker;
     private boolean busy;
-    @Nullable
-    private AskMusicVoiceController voiceController;
-    private boolean isVoiceListening = false;
-    private boolean pendingVoiceAutoPlay = false;
 
     private final AskMusicCardViews.Actions cardActions = new AskMusicCardViews.Actions() {
         @Override
         public void onSend(String text) {
-            pendingVoiceAutoPlay = false;
             send(text, false);
         }
 
@@ -173,11 +150,9 @@ public final class AskMusicStudioDialog {
 
         @Override
         public void onUndoSoundFx() {
-            if (SoundFxEngine.undo()) {
-                Utils.showToastShort("Sound settings reverted");
-            } else {
-                Utils.showToastShort("Nothing to undo");
-            }
+            Utils.showToastShort(str(SoundFxEngine.undo()
+                    ? "morphe_music_ask_music_sound_undone"
+                    : "morphe_music_ask_music_sound_nothing_to_undo"));
         }
 
         @Override
@@ -234,25 +209,21 @@ public final class AskMusicStudioDialog {
         pendingImageBar.addView(removeImage);
         bottom.addView(pendingImageBar, matchWidth(0, 8));
 
-        // Voice Listening Bar
-        voiceListeningBar = horizontal(context);
-        voiceListeningBar.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
-        voiceListeningBar.setBackground(rounded(0xFF261538, 14, 0xFFEC4899));
-        voiceListeningBar.setVisibility(View.GONE);
-
-        voicePulseDot = new View(context);
-        voicePulseDot.setBackground(rounded(0xFFEC4899, 6, null));
-        voiceListeningBar.addView(voicePulseDot, new LinearLayout.LayoutParams(Dim.dp(10), Dim.dp(10)));
-
-        voiceStatusLabel = text(context, "Listening... Speak your command", 0xFFF5D0FE, 12, false);
-        LinearLayout.LayoutParams vsLp = weight(1, 10, 0);
-        voiceListeningBar.addView(voiceStatusLabel, vsLp);
-
-        TextView cancelVoiceBtn = text(context, "Stop", 0xFFFCA5A5, 12, true);
-        cancelVoiceBtn.setPadding(Dim.dp8, Dim.dp2, Dim.dp4, Dim.dp2);
-        cancelVoiceBtn.setOnClickListener(v -> stopVoiceListening());
-        voiceListeningBar.addView(cancelVoiceBtn);
-        bottom.addView(voiceListeningBar, matchWidth(0, 8));
+        voiceInput = new AskMusicVoiceInput(context);
+        voiceBar = horizontal(context);
+        voiceBar.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
+        voiceBar.setBackground(rounded(0xFF261538, 14, PINK));
+        voiceBar.setVisibility(View.GONE);
+        voiceDot = new View(context);
+        voiceDot.setBackground(rounded(PINK, 6, null));
+        voiceBar.addView(voiceDot, new LinearLayout.LayoutParams(Dim.dp10, Dim.dp10));
+        voiceBar.addView(text(context, str("morphe_music_ask_music_voice_listening"), 0xFFF5D0FE, 12, false),
+                weight(1, 10, 0));
+        TextView stopVoice = text(context, str("morphe_music_ask_music_voice_stop"), TEXT_DANGER, 12, true);
+        stopVoice.setPadding(Dim.dp8, Dim.dp2, Dim.dp4, Dim.dp2);
+        stopVoice.setOnClickListener(v -> stopVoiceInput());
+        voiceBar.addView(stopVoice);
+        bottom.addView(voiceBar, matchWidth(0, 8));
 
         LinearLayout pill = horizontal(context);
         pill.setPadding(Dim.dp10, Dim.dp6, Dim.dp8, Dim.dp6);
@@ -281,8 +252,7 @@ public final class AskMusicStudioDialog {
         });
         input.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId != EditorInfo.IME_ACTION_SEND) return false;
-            if (isVoiceListening) stopVoiceListening();
-            pendingVoiceAutoPlay = false;
+            stopVoiceInput();
             sendInput(false);
             return true;
         });
@@ -302,21 +272,15 @@ public final class AskMusicStudioDialog {
         });
         pill.addView(input, weight(1, 0, 0));
 
-        micBtn = new ImageView(context);
-        micBtn.setImageDrawable(new MicIconDrawable(context, false));
-        micBtn.setPadding(Dim.dp(7), Dim.dp(7), Dim.dp(7), Dim.dp(7));
-        micBtn.setContentDescription(str("morphe_music_ask_music_voice"));
-        micBtn.setOnClickListener(v -> {
+        voiceButton = icon(context, "yt_outline_mic_vd_theme_24", TEXT_LAVENDER,
+                str("morphe_music_ask_music_voice"));
+        voiceButton.setOnClickListener(v -> {
             haptic(v);
-            toggleVoiceInput();
+            startVoiceInput();
         });
-        AskMusicVoiceController testVc = new AskMusicVoiceController(context);
-        if (!testVc.isAvailable()) {
-            micBtn.setVisibility(View.GONE);
-        }
-        LinearLayout.LayoutParams micParams = new LinearLayout.LayoutParams(Dim.dp36, Dim.dp36);
-        micParams.rightMargin = Dim.dp4;
-        pill.addView(micBtn, micParams);
+        LinearLayout.LayoutParams voiceParams = new LinearLayout.LayoutParams(Dim.dp36, Dim.dp36);
+        voiceParams.rightMargin = Dim.dp4;
+        pill.addView(voiceButton, voiceParams);
 
         sendButton = text(context, "↑", TEXT, 18, true);
         sendButton.setGravity(Gravity.CENTER);
@@ -324,8 +288,7 @@ public final class AskMusicStudioDialog {
         sendButton.setBackground(gradient(20));
         sendButton.setOnClickListener(v -> {
             haptic(v);
-            if (isVoiceListening) stopVoiceListening();
-            pendingVoiceAutoPlay = false;
+            stopVoiceInput();
             sendInput(false);
         });
         pill.addView(sendButton, new LinearLayout.LayoutParams(Dim.dp(38), Dim.dp(38)));
@@ -362,10 +325,7 @@ public final class AskMusicStudioDialog {
         dialog.setContentView(root);
         dialog.setOnDismissListener(d -> {
             stopTypingTicker();
-            if (voiceController != null) {
-                voiceController.destroy();
-                voiceController = null;
-            }
+            voiceInput.stop();
             auraBackground.stop();
             inputBackground.stop();
         });
@@ -586,7 +546,7 @@ public final class AskMusicStudioDialog {
 
     private void newChat() {
         if (busy) return;
-        stopVoiceListening();
+        stopVoiceInput();
         turns.clear();
         sessionId = AskMusicStore.newSessionId();
         sessionTitle = "";
@@ -596,7 +556,7 @@ public final class AskMusicStudioDialog {
 
     private void openChat(Session session) {
         if (busy) return;
-        stopVoiceListening();
+        stopVoiceInput();
         turns.clear();
         chatLayout.removeAllViews();
         sessionId = session.id();
@@ -821,106 +781,78 @@ public final class AskMusicStudioDialog {
         updateSendButton();
     }
 
-    // Voice Command Helpers
-    private void toggleVoiceInput() {
+    /**
+     * Sends what the user says, and plays the songs of the reply.
+     * Shows the words in the chat while they are said if the app can use the speech recognizer,
+     * or else opens the speech recognizer.
+     */
+    private void startVoiceInput() {
         if (busy) return;
-        if (isVoiceListening) {
-            stopVoiceListening();
+        if (voiceInput.isListening()) {
+            stopVoiceInput();
+            return;
+        }
+        if (AskMusicVoiceInput.isAvailable(context)) {
+            startVoiceInputInChat();
             return;
         }
 
-        VoicePermissionFragment.ensureRecordAudioPermission(context, granted -> {
-            if (dialog == null || !dialog.isShowing()) return;
-            if (granted) {
-                startVoiceListening();
-            } else {
-                Toast.makeText(context, "Microphone permission is required for voice commands", Toast.LENGTH_SHORT).show();
-            }
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_PROMPT, str("morphe_music_ask_music_voice_prompt"));
+        // No resolveActivity check: the app manifest has no queries entry for speech recognition,
+        // so on Android 11 and later it finds nothing even when a recognizer is installed.
+        boolean started = ActivityResultFragment.start(context, intent, (resultCode, data) -> {
+            if (resultCode != Activity.RESULT_OK || data == null) return;
+            ArrayList<String> results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            if (results == null || results.isEmpty()) return;
+            input.setText(results.get(0));
+            sendInput(true);
         });
+        if (!started) Utils.showToastLong(str("morphe_music_ask_music_voice_unavailable"));
     }
 
-    private void startVoiceListening() {
-        if (voiceController == null) {
-            voiceController = new AskMusicVoiceController(context);
-        }
-        if (!voiceController.isAvailable()) {
-            Toast.makeText(context, "Voice recognition service unavailable on this device", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        isVoiceListening = true;
-        if (voiceListeningBar != null) voiceListeningBar.setVisibility(View.VISIBLE);
-        if (voiceStatusLabel != null) voiceStatusLabel.setText("Listening... Speak now");
-        if (micBtn != null) micBtn.setImageDrawable(new MicIconDrawable(context, true));
-        updateSendButton();
-
-        voiceController.start(new AskMusicVoiceController.Listener() {
+    private void startVoiceInputInChat() {
+        setVoiceListening(true);
+        voiceInput.start(new AskMusicVoiceInput.Listener() {
             @Override
-            public void onReady() {
-                if (dialog == null || !dialog.isShowing()) return;
-                if (voiceStatusLabel != null) voiceStatusLabel.setText("Listening... Speak your music command");
+            public void onVolume(float rmsDb) {
+                final float scale = 1f + Math.max(0f, Math.min(0.65f, (rmsDb + 2f) / 14f));
+                voiceDot.setScaleX(scale);
+                voiceDot.setScaleY(scale);
             }
 
             @Override
-            public void onRmsChanged(float rmsdB) {
-                if (dialog == null || !dialog.isShowing() || !isVoiceListening) return;
-                float scale = 1.0f + Math.max(0f, Math.min(0.65f, (rmsdB + 2f) / 14f));
-                if (voicePulseDot != null) {
-                    voicePulseDot.setScaleX(scale);
-                    voicePulseDot.setScaleY(scale);
-                }
-                if (micBtn != null) {
-                    micBtn.setScaleX(0.95f + (scale - 1f) * 0.35f);
-                    micBtn.setScaleY(0.95f + (scale - 1f) * 0.35f);
-                }
+            public void onPartialText(String text) {
+                input.setText(text);
+                input.setSelection(text.length());
             }
 
             @Override
-            public void onPartialResult(String partialText) {
-                if (dialog == null || !dialog.isShowing() || !isVoiceListening) return;
-                input.setText(partialText);
-                input.setSelection(partialText.length());
-            }
-
-            @Override
-            public void onFinalResult(String finalText) {
-                if (dialog == null || !dialog.isShowing()) return;
-                resetVoiceUiState();
-                pendingVoiceAutoPlay = true;
-                input.setText(finalText);
-                input.setSelection(finalText.length());
+            public void onText(String text) {
+                setVoiceListening(false);
+                input.setText(text);
                 sendInput(true);
             }
 
             @Override
-            public void onError(String message) {
-                if (dialog == null || !dialog.isShowing()) return;
-                resetVoiceUiState();
-                Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
+            public void onError(@Nullable String message) {
+                setVoiceListening(false);
+                if (message != null) Utils.showToastShort(message);
             }
         });
     }
 
-    private void stopVoiceListening() {
-        if (voiceController != null) {
-            voiceController.stop();
-        }
-        resetVoiceUiState();
+    private void stopVoiceInput() {
+        voiceInput.stop();
+        setVoiceListening(false);
     }
 
-    private void resetVoiceUiState() {
-        isVoiceListening = false;
-        if (voiceListeningBar != null) voiceListeningBar.setVisibility(View.GONE);
-        if (voicePulseDot != null) {
-            voicePulseDot.setScaleX(1f);
-            voicePulseDot.setScaleY(1f);
-        }
-        if (micBtn != null) {
-            micBtn.setScaleX(1f);
-            micBtn.setScaleY(1f);
-            micBtn.setImageDrawable(new MicIconDrawable(context, false));
-        }
-        updateSendButton();
+    private void setVoiceListening(boolean listening) {
+        voiceBar.setVisibility(listening ? View.VISIBLE : View.GONE);
+        voiceDot.setScaleX(1f);
+        voiceDot.setScaleY(1f);
+        voiceButton.setImageTintList(ColorStateList.valueOf(listening ? PINK : TEXT_LAVENDER));
     }
 
     // Chat views.
@@ -1001,390 +933,5 @@ public final class AskMusicStudioDialog {
 
     private void scrollToEnd() {
         chatScroll.post(() -> chatScroll.fullScroll(View.FOCUS_DOWN));
-    }
-
-    // Embedded Voice & Mic Helpers (no extra files needed).
-
-    private static final class MicIconDrawable extends Drawable {
-        private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final RectF capsuleRect = new RectF();
-        private final RectF arcRect = new RectF();
-        private final int sizePx;
-        private final boolean active;
-
-        MicIconDrawable(Context context, boolean active) {
-            this.active = active;
-            float density = context.getResources().getDisplayMetrics().density;
-            this.sizePx = Math.round(22 * density);
-
-            int color = active ? Color.parseColor("#EC4899") : Color.parseColor("#E9D5FF");
-            fillPaint.setColor(color);
-            fillPaint.setStyle(Paint.Style.FILL);
-
-            strokePaint.setColor(color);
-            strokePaint.setStyle(Paint.Style.STROKE);
-            strokePaint.setStrokeCap(Paint.Cap.ROUND);
-            strokePaint.setStrokeWidth(1.9f * density);
-
-            glowPaint.setColor(Color.parseColor("#38EC4899"));
-            glowPaint.setStyle(Paint.Style.FILL);
-        }
-
-        @Override public int getIntrinsicWidth() { return sizePx; }
-        @Override public int getIntrinsicHeight() { return sizePx; }
-
-        @Override
-        public void draw(@NonNull Canvas canvas) {
-            Rect b = getBounds();
-            int w = b.width();
-            int h = b.height();
-            if (w <= 0 || h <= 0) return;
-
-            float cx = b.exactCenterX();
-            float cy = b.exactCenterY();
-            float min = Math.min(w, h);
-
-            if (active) {
-                canvas.drawCircle(cx, cy, min * 0.48f, glowPaint);
-            }
-
-            float capW = min * 0.28f;
-            float capH = min * 0.44f;
-            float capTop = cy - min * 0.36f;
-            capsuleRect.set(cx - capW / 2f, capTop, cx + capW / 2f, capTop + capH);
-            canvas.drawRoundRect(capsuleRect, capW / 2f, capW / 2f, fillPaint);
-
-            float arcR = min * 0.27f;
-            float arcCy = capTop + capH - capW / 2f;
-            arcRect.set(cx - arcR, arcCy - arcR, cx + arcR, arcCy + arcR);
-            canvas.drawArc(arcRect, 0f, 180f, false, strokePaint);
-
-            float stemTop = arcCy + arcR;
-            float stemBottom = cy + min * 0.36f;
-            canvas.drawLine(cx, stemTop, cx, stemBottom, strokePaint);
-
-            float baseHalf = min * 0.16f;
-            canvas.drawLine(cx - baseHalf, stemBottom, cx + baseHalf, stemBottom, strokePaint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            fillPaint.setAlpha(alpha);
-            strokePaint.setAlpha(alpha);
-            glowPaint.setAlpha(alpha);
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter cf) {
-            fillPaint.setColorFilter(cf);
-            strokePaint.setColorFilter(cf);
-            glowPaint.setColorFilter(cf);
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
-        }
-    }
-
-    private static final class AskMusicVoiceController {
-
-        interface Listener {
-            void onReady();
-            void onRmsChanged(float rmsdB);
-            void onPartialResult(String partialText);
-            void onFinalResult(String finalText);
-            void onError(String message);
-        }
-
-        private final Context appContext;
-        private final Handler mainHandler = new Handler(Looper.getMainLooper());
-
-        @Nullable
-        private SpeechRecognizer speechRecognizer;
-        @Nullable
-        private Listener activeListener;
-        private boolean isListening;
-
-        AskMusicVoiceController(Context context) {
-            this.appContext = context.getApplicationContext();
-        }
-
-        boolean isAvailable() {
-            try {
-                return SpeechRecognizer.isRecognitionAvailable(appContext);
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Speech recognition availability check failed", ex);
-                return false;
-            }
-        }
-
-        void start(Listener listener) {
-            if (listener == null) return;
-            runOnMain(() -> {
-                if (!isAvailable()) {
-                    listener.onError("Voice recognition service unavailable on this device");
-                    return;
-                }
-
-                releaseRecognizerInternal();
-                activeListener = listener;
-                isListening = true;
-
-                try {
-                    SpeechRecognizer recognizer = SpeechRecognizer.createSpeechRecognizer(appContext);
-                    speechRecognizer = recognizer;
-                    recognizer.setRecognitionListener(new RecognitionListener() {
-                        @Override
-                        public void onReadyForSpeech(Bundle params) {
-                            if (isListening && activeListener != null) {
-                                activeListener.onReady();
-                            }
-                        }
-
-                        @Override
-                        public void onBeginningOfSpeech() {
-                        }
-
-                        @Override
-                        public void onRmsChanged(float rmsdB) {
-                            if (isListening && activeListener != null) {
-                                activeListener.onRmsChanged(rmsdB);
-                            }
-                        }
-
-                        @Override
-                        public void onBufferReceived(byte[] buffer) {
-                        }
-
-                        @Override
-                        public void onEndOfSpeech() {
-                        }
-
-                        @Override
-                        public void onError(int error) {
-                            if (!isListening || activeListener == null) return;
-                            Listener cb = activeListener;
-                            isListening = false;
-                            activeListener = null;
-                            releaseRecognizerInternal();
-                            cb.onError(mapError(error));
-                        }
-
-                        @Override
-                        public void onResults(Bundle results) {
-                            if (!isListening || activeListener == null) return;
-                            Listener cb = activeListener;
-                            isListening = false;
-                            activeListener = null;
-
-                            String best = extractBestResult(results);
-                            releaseRecognizerInternal();
-                            if (best != null && !best.isEmpty()) {
-                                cb.onFinalResult(best);
-                            } else {
-                                cb.onError("Didn't catch that. Please try again.");
-                            }
-                        }
-
-                        @Override
-                        public void onPartialResults(Bundle partialResults) {
-                            if (!isListening || activeListener == null) return;
-                            String partial = extractBestResult(partialResults);
-                            if (partial != null && !partial.isEmpty()) {
-                                activeListener.onPartialResult(partial);
-                            }
-                        }
-
-                        @Override
-                        public void onEvent(int eventType, Bundle params) {
-                        }
-                    });
-
-                    Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-                    intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
-                            RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-                    intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, appContext.getPackageName());
-                    intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
-                    intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
-
-                    recognizer.startListening(intent);
-                } catch (Exception ex) {
-                    Logger.printInfo(() -> "Failed to start voice recognition", ex);
-                    Listener cb = activeListener;
-                    isListening = false;
-                    activeListener = null;
-                    releaseRecognizerInternal();
-                    if (cb != null) {
-                        cb.onError("Unable to start voice recognition");
-                    }
-                }
-            });
-        }
-
-        void stop() {
-            runOnMain(() -> {
-                isListening = false;
-                activeListener = null;
-                releaseRecognizerInternal();
-            });
-        }
-
-        void destroy() {
-            stop();
-        }
-
-        private void releaseRecognizerInternal() {
-            if (speechRecognizer != null) {
-                try {
-                    speechRecognizer.cancel();
-                } catch (Exception ignored) {
-                }
-                try {
-                    speechRecognizer.destroy();
-                } catch (Exception ignored) {
-                }
-                speechRecognizer = null;
-            }
-        }
-
-        private void runOnMain(Runnable task) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                task.run();
-            } else {
-                mainHandler.post(task);
-            }
-        }
-
-        @Nullable
-        private static String extractBestResult(@Nullable Bundle bundle) {
-            if (bundle == null) return null;
-            ArrayList<String> matches = bundle.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-            if (matches == null || matches.isEmpty()) return null;
-            String text = matches.get(0);
-            return text == null ? null : text.trim();
-        }
-
-        private static String mapError(int error) {
-            return switch (error) {
-                case SpeechRecognizer.ERROR_AUDIO -> "Microphone audio error";
-                case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Microphone permission is required";
-                case SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
-                        "Network error during voice recognition";
-                case SpeechRecognizer.ERROR_NO_MATCH -> "Didn't catch that. Please try again.";
-                case SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "Voice service is busy. Try again.";
-                case SpeechRecognizer.ERROR_SERVER -> "Voice recognition server error";
-                case SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "No speech detected";
-                default -> "Voice recognition failed";
-            };
-        }
-    }
-
-    @SuppressWarnings("deprecation")
-    public static final class VoicePermissionFragment extends Fragment {
-
-        @FunctionalInterface
-        interface Callback {
-            void onResult(boolean granted);
-        }
-
-        private static final String TAG = "morphe_ask_music_voice_permission";
-        private static final int REQUEST_CODE = 0x4D56;
-
-        @Nullable
-        private Callback callback;
-        private boolean requestStarted;
-
-        public VoicePermissionFragment() {
-        }
-
-        static void ensureRecordAudioPermission(Context context, Callback callback) {
-            if (callback == null) return;
-
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M
-                    || context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                callback.onResult(true);
-                return;
-            }
-
-            Activity activity = findActivity(context);
-            if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-                Logger.printDebug(() -> "No active activity available to request RECORD_AUDIO permission");
-                callback.onResult(false);
-                return;
-            }
-
-            try {
-                FragmentManager fm = activity.getFragmentManager();
-                Fragment existing = fm.findFragmentByTag(TAG);
-                if (existing != null) {
-                    fm.beginTransaction().remove(existing).commitAllowingStateLoss();
-                }
-
-                VoicePermissionFragment fragment = new VoicePermissionFragment();
-                fragment.callback = callback;
-                fm.beginTransaction()
-                        .add(fragment, TAG)
-                        .commitAllowingStateLoss();
-            } catch (Exception ex) {
-                Logger.printInfo(() -> "Failed to launch voice permission request", ex);
-                callback.onResult(false);
-            }
-        }
-
-        @Override
-        public void onCreate(@Nullable Bundle savedInstanceState) {
-            super.onCreate(savedInstanceState);
-            if (callback == null) {
-                removeSelf();
-                return;
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !requestStarted) {
-                requestStarted = true;
-                requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQUEST_CODE);
-            }
-        }
-
-        @Override
-        public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-            if (requestCode != REQUEST_CODE) return;
-            boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
-            Callback cb = callback;
-            callback = null;
-            removeSelf();
-            if (cb != null) {
-                cb.onResult(granted);
-            }
-        }
-
-        @Override
-        public void onDetach() {
-            super.onDetach();
-            callback = null;
-        }
-
-        private void removeSelf() {
-            try {
-                FragmentManager fm = getFragmentManager();
-                if (fm != null) {
-                    fm.beginTransaction().remove(this).commitAllowingStateLoss();
-                }
-            } catch (Exception ignored) {
-            }
-        }
-
-        @Nullable
-        private static Activity findActivity(@Nullable Context context) {
-            Context current = context;
-            while (current instanceof ContextWrapper wrapper) {
-                if (current instanceof Activity activity) {
-                    return activity;
-                }
-                current = wrapper.getBaseContext();
-            }
-            return Utils.getActivity();
-        }
     }
 }

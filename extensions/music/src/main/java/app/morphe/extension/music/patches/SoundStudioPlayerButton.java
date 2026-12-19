@@ -1,3 +1,10 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6697
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.music.patches;
 
 import android.annotation.SuppressLint;
@@ -16,8 +23,16 @@ import android.widget.ImageButton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.music.settings.Settings;
+import static app.morphe.extension.shared.StringRef.str;
 
+import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ui.Dim;
+
+/**
+ * Sound Studio button in the top bar of the player, inflated from the layout of the patch.
+ * A long press turns the effects on or off.
+ */
 @SuppressLint("AppCompatCustomView")
 @SuppressWarnings("unused")
 public final class SoundStudioPlayerButton extends ImageButton {
@@ -38,13 +53,11 @@ public final class SoundStudioPlayerButton extends ImageButton {
     }
 
     private void init(Context context) {
-        int pad = Math.round(10f * context.getResources().getDisplayMetrics().density);
-        setPadding(pad, pad, pad, pad);
+        setPadding(Dim.dp10, Dim.dp10, Dim.dp10, Dim.dp10);
         setScaleType(ScaleType.FIT_CENTER);
-        setImageDrawable(new AudioLinesDrawable(context));
-        setContentDescription("Sound Studio");
-
-        refreshVisibility();
+        setImageDrawable(new AudioLinesDrawable());
+        setContentDescription(str("morphe_music_sound_studio_title"));
+        setVisibility(isButtonEnabled() ? VISIBLE : GONE);
 
         setOnClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
@@ -52,35 +65,33 @@ public final class SoundStudioPlayerButton extends ImageButton {
         });
 
         setOnLongClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-            SoundFxEngine.Profile p = SoundFxEngine.getProfile();
-            p.enabled = !p.enabled;
-            SoundFxEngine.applyAndSave(p);
+            try {
+                v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                SoundFxProfile profile = SoundFxEngine.getProfile();
+                profile.enabled = !profile.enabled;
+                SoundFxEngine.applyAndSave(profile);
+            } catch (Exception ex) {
+                Logger.printException(() -> "onLongClick failure", ex);
+            }
             return true;
         });
     }
 
-    @Override
-    protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        refreshVisibility();
-    }
-
-    public void refreshVisibility() {
-        boolean show = Settings.SMART_LOUDNESS.get() && Settings.SHOW_SOUND_STUDIO_PLAYER_BUTTON.get();
-        setVisibility(show ? VISIBLE : GONE);
+    private static boolean isButtonEnabled() {
+        return SoundFxEngine.isAvailable() && Settings.SHOW_SOUND_STUDIO_PLAYER_BUTTON.get();
     }
 
     /**
-     * Vector drawable rendering the 5-bar "Audio Lines" waveform icon.
+     * Icon of five vertical audio lines.
      */
     private static final class AudioLinesDrawable extends Drawable {
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final float strokeWidthPx;
+        /** Heights of the lines, relative to the tallest. */
+        private static final float[] HEIGHT_RATIOS = {0.35f, 0.68f, 1.0f, 0.68f, 0.35f};
 
-        AudioLinesDrawable(Context context) {
-            float density = context.getResources().getDisplayMetrics().density;
-            this.strokeWidthPx = 2.4f * density;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final float strokeWidthPx = Dim.dp1 * 2.4f;
+
+        AudioLinesDrawable() {
             paint.setColor(Color.WHITE);
             paint.setStrokeWidth(strokeWidthPx);
             paint.setStrokeCap(Paint.Cap.ROUND);
@@ -96,12 +107,9 @@ public final class SoundStudioPlayerButton extends ImageButton {
             float maxHalfH = (b.height() * 0.36f);
             float barSpacing = strokeWidthPx * 2.1f;
 
-            // 5 vertical audio lines: short, medium, tallest (center), medium, short
-            float[] heightRatios = {0.35f, 0.68f, 1.0f, 0.68f, 0.35f};
-
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < HEIGHT_RATIOS.length; i++) {
                 float x = cx + (i - 2) * barSpacing;
-                float halfH = Math.max(strokeWidthPx / 2f, maxHalfH * heightRatios[i]);
+                float halfH = Math.max(strokeWidthPx / 2f, maxHalfH * HEIGHT_RATIOS[i]);
                 canvas.drawLine(x, cy - halfH, x, cy + halfH, paint);
             }
         }
