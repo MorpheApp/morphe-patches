@@ -65,6 +65,7 @@ import app.morphe.extension.music.patches.lyrics.storage.TrackOffsetStore;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.LocalMedia;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -248,21 +249,6 @@ public final class LyricsManager {
 
     public static LyricsManager getInstance() {
         return INSTANCE;
-    }
-
-    /**
-     * Returns true for tracks backed by a local file ({@code file://} or {@code content://}) as
-     * opposed to a streamed YouTube video ({@code http(s)://}). Only local files can carry
-     * embedded lyrics in their tags.
-     */
-    private static boolean isLocalUri(@Nullable Uri uri) {
-        return uri != null && ("file".equals(uri.getScheme()) || "content".equals(uri.getScheme()));
-    }
-
-    @Nullable
-    public static Uri parseMediaUri(MediaMetadata metadata) {
-        String uri = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_URI);
-        return (uri != null) ? Uri.parse(uri) : null;
     }
 
     private <T> Future<T> submitFetch(int id, CompletionService<T> service,
@@ -535,10 +521,10 @@ public final class LyricsManager {
             return;
         }
 
-        Uri mediaUri = parseMediaUri(metadata);
+        Uri mediaUri = LocalMedia.getMediaUri(metadata);
         String videoId = VideoInformation.getVideoId();
         if (Settings.LYRICS_SB_MATCHING.get()
-                && !isLocalUri(mediaUri) && durationSeconds > 0) {
+                && !LocalMedia.isLocalUri(mediaUri) && durationSeconds > 0) {
             SkipSegments.prefetch(videoId);
         }
         TrackInfo existingTrack = currentTrack;
@@ -1948,7 +1934,7 @@ public final class LyricsManager {
      */
     @Nullable
     private Uri localUriFor(TrackInfo track) {
-        if (isLocalUri(currentMediaUri)) {
+        if (LocalMedia.isLocalUri(currentMediaUri)) {
             return currentMediaUri;
         }
         if (currentMediaUri != null) {
@@ -2410,7 +2396,7 @@ public final class LyricsManager {
     @Nullable
     public String skipSegmentsVideoId() {
         String videoId = currentVideoId;
-        if (videoId.isEmpty() || isLocalUri(currentMediaUri)) {
+        if (videoId.isEmpty() || LocalMedia.isLocalUri(currentMediaUri)) {
             return null;
         }
         return videoId;

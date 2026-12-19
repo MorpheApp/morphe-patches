@@ -1747,6 +1747,15 @@ public final class FeedViewCountPatch {
     // endregion
 
     /**
+     * What a view count badge draws.
+     *
+     * @param rtl If the badge is joined at its left, in right to left languages.
+     */
+    private record Drawn(String viewCount, float textSize, int left, int top, int right, int bottom,
+                         boolean joined, boolean rtl) {
+    }
+
+    /**
      * Dark rounded badge with a play icon and the view count, drawn on the overlay of the card.
      */
     private static final class ViewCountBadge extends FeedVideoCardsPatch.FadeInBadge implements View.OnAttachStateChangeListener {
@@ -1780,6 +1789,12 @@ public final class FeedViewCountPatch {
         private String videoId;
         private boolean added;
         private int alpha = 255;
+        /**
+         * What the badge drew the last time the card was drawn, or null if it drew nothing.
+         * The card is drawn again only if the badge would draw something else.
+         */
+        @Nullable
+        private Drawn drawn;
 
         ViewCountBadge(View host) {
             hostRef = new WeakReference<>(host);
@@ -1871,8 +1886,19 @@ public final class FeedViewCountPatch {
                 startFadeIn();
             } else {
                 endFadeIn();
-                invalidateSelf();
+                if (!getDrawn(host).equals(drawn)) {
+                    invalidateSelf();
+                }
             }
+        }
+
+        /**
+         * @return What the badge draws now, except its alpha, which draws it again when it changes.
+         */
+        private Drawn getDrawn(@Nullable View host) {
+            Rect bounds = getBounds();
+            return new Drawn(viewCount, textPaint.getTextSize(), bounds.left, bounds.top, bounds.right, bounds.bottom,
+                    joined, joined && host != null && isRtl(host));
         }
 
         void detach(View host) {
@@ -1905,10 +1931,15 @@ public final class FeedViewCountPatch {
 
         @Override
         public void draw(@NonNull Canvas canvas) {
-            if (!confirmed || GlassThumbnailBadgesPatch.isDrawingCopy()) {
+            if (GlassThumbnailBadgesPatch.isDrawingCopy()) {
+                return;
+            }
+            if (!confirmed) {
+                drawn = null;
                 return;
             }
             View host = hostRef.get();
+            drawn = getDrawn(host);
             backgroundPaint.setAlpha(Color.alpha(BACKGROUND_COLOR) * alpha / 255);
             textPaint.setAlpha(alpha);
             iconPaint.setAlpha(alpha);
