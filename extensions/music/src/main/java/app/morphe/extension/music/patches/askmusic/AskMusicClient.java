@@ -118,6 +118,7 @@ final class AskMusicClient {
             soundFx: use Current soundFx below for relative tweaks; include action="apply" ONLY when the user asks to tune sound/EQ/bass/reverb/drive/DJ vibe/\
             DeepField/360/panoramic/vocal clarity/jazz/pop/rock/CRL/vinyl/slowed+reverb/nightcore/speed/8D audio/beat blast, \
             or action="reset" to turn off effects. Fields when applying: \
+            track ("Title - Artist" of the song tuned: use the song you chose/named when tuning a different song, Playing now when tuning the current song, or "" otherwise), \
             preset ("Flat"|"Beat blast"|"Panoramic 360°"|"Hi-Fi Live"|"Clear Vocal"|"Mega Bass"|"Bass boost"|"DJ Club"|\
             "Vinyl"|"Jazz"|"Pop"|"Rock"|"CRL"|"Slowed + reverb"|"Nightcore"|"8D"|"Custom"), \
             eq (10 dB values -12..12 for 31,62,125,250,500,1k,2k,4k,8k,16k Hz), bass (0..12), \
@@ -205,18 +206,21 @@ final class AskMusicClient {
         prompt.append("\nConversation:\n").append(conversation);
 
         JSONObject json = requestJson(prompt.toString(), last.image());
-        SoundCard soundCard = applySoundFx(json.optJSONObject("soundFx"), playing);
         Reply reply = Reply.fromJson(json);
-
-        if (soundCard != null) {
-            reply = reply.withSoundCard(soundCard);
-        }
 
         List<Track> tracks = new ArrayList<>();
         for (Track track : reply.playlist().tracks()) {
             tracks.add(videoIds.contains(track.videoId()) ? track : new Track(track.title(), track.artist()));
         }
         reply = reply.withTracks(tracks);
+
+        // Prefer AI-selected soundFx.track, then single picked track, then fresh Playing now track.
+        Track fallbackTrack = (tracks.size() == 1) ? tracks.get(0) : playingTrack();
+        if (fallbackTrack == null) fallbackTrack = playing;
+        SoundCard soundCard = applySoundFx(json.optJSONObject("soundFx"), fallbackTrack);
+        if (soundCard != null) {
+            reply = reply.withSoundCard(soundCard);
+        }
 
         if (lyrics != null) {
             reply = reply.withLyrics(new LyricsCard(lyrics.title(), lyrics.artist(), lyrics.provider(),
@@ -247,7 +251,8 @@ final class AskMusicClient {
         String action = fx.optString("action", "none").trim().toLowerCase(Locale.US);
         if ("none".equals(action) || action.isEmpty()) return null;
 
-        String trackLabel = playing != null ? playing.label() : "";
+        String aiTrack = fx.optString("track", "").trim();
+        String trackLabel = !aiTrack.isEmpty() ? aiTrack : (playing != null ? playing.label() : "");
         List<SoundSetting> settingsList = new ArrayList<>();
 
         if ("reset".equals(action)) {
