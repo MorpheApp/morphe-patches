@@ -102,7 +102,8 @@ internal val preventNsfwFlashingPatch = patch {
 
         // region Show the empty post view of NSFW posts until the NSFW warning is shown.
 
-        val mapperField = PostDetailStateProducerFingerprint.instructionMatches.last().getFieldAccessed()
+        val mapperType = PostDetailStateProducerFingerprint.instructionMatches[1].methodReference.definingClass
+        val mapperField = PostDetailStateProducerFingerprint.classDef.fields.single { it.type == mapperType }
         val mapperPreferencesField = constructorFieldFingerprint(mapperField.type, preferenceRepositoryType)
             .instructionMatches.first().getFieldAccessed()
         val producerField = constructorFieldFingerprint(POST_DETAIL_VIEW_MODEL_CLASS, mapperField.definingClass)
