@@ -1160,19 +1160,6 @@ final class LyricsReadingCalc {
     }
 
     /**
-     * The reading a line shows, laid out beside the line rather than over its words.
-     *
-     * <p>Only a lyric the user asked to be romanized reports per-word readings, so joining
-     * those up cannot put a reading on a line the user never asked for one on.
-     */
-    @SuppressWarnings("unused")
-    @Nullable
-    static String lineReading(LyricsLine line, int index,
-                              @Nullable List<LyricsLine> romanizedLines, boolean perWordRomaji) {
-        return readingFor(line, index, romanizedLines, perWordRomaji, null).text();
-    }
-
-    /**
      * Resolves clean line-level romanization text for Share Lyrics cards and clipboard copy,
      * preferring aligned syllable readings or whole-line romanization so incomplete per-word
      * arrays never leak raw source script characters into the romanization row.

@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.DashPathEffect;
@@ -36,10 +35,10 @@ import java.util.function.Consumer;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.EnumSetting;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.settings.Settings;
@@ -80,8 +79,7 @@ public final class SwipeZonePreference extends Preference {
     private int lastZoneWidth = -1;
     private int lastSpeedZoneHeight = -1;
 
-    private final SharedPreferences.OnSharedPreferenceChangeListener listener =
-            (sharedPreferences, str) -> Utils.runOnMainThread(this::updateUI);
+    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateUI);
 
     private void updateUI() {
         if (zoneView == null || !zoneView.isAttachedToWindow()) return;
@@ -140,13 +138,13 @@ public final class SwipeZonePreference extends Preference {
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);
         updateUI();
-        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(listener);
+        listener.register();
     }
 
     @Override
     protected void onPrepareForRemoval() {
         super.onPrepareForRemoval();
-        Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener);
+        listener.unregister();
     }
 
     private void init() {

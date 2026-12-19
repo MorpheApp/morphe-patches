@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5173
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -16,7 +17,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -26,7 +26,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -58,6 +60,11 @@ final class ChannelNameRequest {
      * is fetched again the next time the handle is shown.
      */
     private static final long FAILED_REQUEST_RETRY_MILLISECONDS = TimeUnit.SECONDS.toMillis(30);
+
+    /**
+     * How long the first handles wait for the saved names while they are read, see {@link #waitForSavedNames}.
+     */
+    private static final long SAVED_NAMES_WAIT_MILLISECONDS = 300;
 
     private static final String PREFERENCES_NAME = "morphe_return_youtube_username";
 
@@ -117,6 +124,9 @@ final class ChannelNameRequest {
             CompletableFuture<Map<String, String>> saved = loadSavedNames();
 
             Map<String, String> loaded = saved.getNow(null);
+            if (loaded == null) {
+                loaded = waitForSavedNames(saved);
+            }
             String savedName = loaded == null ? null : loaded.get(key);
             if (savedName != null) {
                 return CompletableFuture.completedFuture(savedName);
@@ -127,6 +137,28 @@ final class ChannelNameRequest {
             future.thenRun(LithoRelayoutPatch::relayoutOutdatedTexts);
             return future;
         });
+    }
+
+    /**
+     * The saved names are read when the first handle is shown, after the app starts. RenderNext lays out
+     * a text once, and a name that is longer than the handle can't be drawn in its place later,
+     * so the first handles wait a moment for the saved names.
+     *
+     * @return The saved names, or null if they are not read in time.
+     */
+    @Nullable
+    private static Map<String, String> waitForSavedNames(CompletableFuture<Map<String, String>> saved) {
+        try {
+            return saved.get(SAVED_NAMES_WAIT_MILLISECONDS, TimeUnit.MILLISECONDS);
+        } catch (TimeoutException ex) {
+            Logger.printDebug(() -> "Saved channel names are not read yet");
+        } catch (InterruptedException ex) {
+            Logger.printException(() -> "waitForSavedNames interrupted", ex);
+            Thread.currentThread().interrupt();
+        } catch (ExecutionException ex) {
+            Logger.printException(() -> "waitForSavedNames failure", ex);
+        }
+        return null;
     }
 
     /**
@@ -263,10 +295,7 @@ final class ChannelNameRequest {
     @Nullable
     private static JSONObject request(Route.CompiledRoute route, byte[] requestBody) throws IOException, JSONException {
         HttpURLConnection connection = ChannelSearchRoutes.getConnection(route);
-        connection.setFixedLengthStreamingMode(requestBody.length);
-        try (OutputStream output = connection.getOutputStream()) {
-            output.write(requestBody);
-        }
+        Requester.writeBody(connection, requestBody);
 
         final int responseCode = connection.getResponseCode();
         if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {

@@ -15,15 +15,20 @@ import android.text.Spannable;
 import android.text.Spanned;
 import android.text.style.ClickableSpan;
 import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.ui.IconSpan;
 import app.morphe.extension.youtube.settings.Settings;
@@ -102,6 +107,29 @@ public final class DeArrowTitleIcon {
      */
     private static final Set<String> originalBrandingVideoIds = Collections.newSetFromMap(
             Collections.synchronizedMap(Utils.createSizeRestrictedMap(1000)));
+
+    /**
+     * Tap of the icon of a RenderNext text, taken until it is released in the icon or moved out of it.
+     * Used only on the main thread.
+     */
+    private static final class RenderNextIconTap {
+        @Nullable
+        WeakReference<View> viewRef;
+        @Nullable
+        ClickableSpan span;
+        float centerX;
+        float centerY;
+        float radius;
+        float downX;
+        float downY;
+
+        void reset() {
+            viewRef = null;
+            span = null;
+        }
+    }
+
+    private static final RenderNextIconTap renderNextIconTap = new RenderNextIconTap();
 
     private DeArrowTitleIcon() {
     }
@@ -218,6 +246,119 @@ public final class DeArrowTitleIcon {
             Logger.printException(() -> "iconTouchEvent failure", ex);
             return event;
         }
+    }
+
+    /**
+     * Injection point. Called for each touch of a RenderNext view group, before its children.
+     * <p>
+     * RenderNext draws its texts as paint units and handles touches itself, so the tap of the icon
+     * is detected here instead of {@link #iconTouchEvent}. A touch in the touch area around the icon
+     * is taken, and the icon is tapped when the touch is released there, so the video is not opened.
+     *
+     * @return If the touch is taken.
+     */
+    public static boolean onRenderNextTouch(ViewGroup host, MotionEvent event) {
+        if (!SHOW_ICON && !SHOW_THUMBNAIL_ICON) {
+            return false;
+        }
+
+        try {
+            final int action = event.getActionMasked();
+            if (renderNextIconTap.span == null) {
+                if (action == MotionEvent.ACTION_DOWN) {
+                    findIconTap(host, host, event);
+                }
+                return renderNextIconTap.span != null;
+            }
+
+            if (action == MotionEvent.ACTION_UP) {
+                ClickableSpan span = renderNextIconTap.span;
+                View view = renderNextIconTap.viewRef == null ? null : renderNextIconTap.viewRef.get();
+                boolean tapped = view != null
+                        && Math.abs(event.getX() - renderNextIconTap.centerX) <= renderNextIconTap.radius
+                        && Math.abs(event.getY() - renderNextIconTap.centerY) <= renderNextIconTap.radius;
+                renderNextIconTap.reset();
+                if (tapped) {
+                    span.onClick(view);
+                }
+                return true;
+            }
+            if (action == MotionEvent.ACTION_CANCEL) {
+                renderNextIconTap.reset();
+                return true;
+            }
+            if (action == MotionEvent.ACTION_MOVE) {
+                final float dx = event.getRawX() - renderNextIconTap.downX;
+                final float dy = event.getRawY() - renderNextIconTap.downY;
+                final int slop = ViewConfiguration.get(host.getContext()).getScaledTouchSlop();
+                if (dx * dx + dy * dy > slop * slop) {
+                    renderNextIconTap.reset();
+                    return false;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRenderNextTouch failure", ex);
+            renderNextIconTap.reset();
+        }
+        return renderNextIconTap.span != null;
+    }
+
+    /**
+     * Finds the icon tapped by the touch, in the texts drawn by the view and its children.
+     * The center and touch area of the icon are calculated like in {@link #iconTouchEvent}.
+     */
+    private static boolean findIconTap(ViewGroup host, View view, MotionEvent event) {
+        if (view.getVisibility() != View.VISIBLE) {
+            return false;
+        }
+
+        for (ElementHostsPatch.DrawnText drawnText : ElementHostsPatch.getDrawnTexts(view)) {
+            Layout layout = ElementHostsPatch.getTextLayout(drawnText.unit());
+            if (layout == null || !hasIcon(layout.getText())) {
+                continue;
+            }
+
+            Rect bounds = new Rect(drawnText.bounds());
+            if (view != host) {
+                host.offsetDescendantRectToMyCoords(view, bounds);
+            }
+            final float iconStart = layout.getPrimaryHorizontal(0);
+            final float iconEnd = layout.getPrimaryHorizontal(ICON_PLACEHOLDER.length());
+            Paint.FontMetrics metrics = layout.getPaint().getFontMetrics();
+            // Same center as the icon is drawn with.
+            final float centerX = bounds.left + (iconStart + iconEnd) / 2;
+            final float centerY = bounds.top + layout.getLineBaseline(0) + (metrics.ascent + metrics.descent) / 2;
+            final float touchRadius = Math.abs(iconEnd - iconStart) * ICON_TOUCH_SIZE / 2;
+
+            if (Math.abs(event.getX() - centerX) > touchRadius
+                    || Math.abs(event.getY() - centerY) > touchRadius) {
+                continue;
+            }
+
+            Spanned spanned = (Spanned) layout.getText();
+            for (ClickableSpan span : spanned.getSpans(
+                    0, ICON_PLACEHOLDER.length() + ICON_SEPARATOR.length(), ClickableSpan.class)) {
+                if (spanned.getSpanStart(span) == 0) {
+                    renderNextIconTap.viewRef = new WeakReference<>(host);
+                    renderNextIconTap.span = span;
+                    renderNextIconTap.centerX = centerX;
+                    renderNextIconTap.centerY = centerY;
+                    renderNextIconTap.radius = touchRadius;
+                    renderNextIconTap.downX = event.getRawX();
+                    renderNextIconTap.downY = event.getRawY();
+                    return true;
+                }
+            }
+        }
+
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                if (findIconTap(host, group.getChildAt(i), event)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**

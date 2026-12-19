@@ -21,9 +21,7 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemFingerprint
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemIconFingerprint
 import app.morphe.patches.shared.TextComponentLookupFingerprint
-import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
-import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
-import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
+import app.morphe.patches.shared.misc.fix.proto.addSerializedCommandResolver
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -48,27 +46,7 @@ private const val DRAWABLE = "Landroid/graphics/drawable/Drawable;"
  */
 internal fun hookInAppDownloadState() {
     // The resolver of the offline video endpoint is created when a download is first tapped.
-    MusicOfflineVideoEndpointFingerprint.let {
-        val resolveMethod = it.method
-        val commandType = resolveMethod.parameterTypes.first().toString()
-
-        it.classDef.addPatchInterface(
-            ENDPOINT_RESOLVER,
-            "patch_resolveCommand",
-            """
-                sget-object v0, ${protoDefaultInstance(commandType)}
-                invoke-static { }, $GET_GENERATED_REGISTRY
-                move-result-object v1
-                invoke-static { v0, p1, v1 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                move-result-object v0
-                check-cast v0, $commandType
-                new-instance v1, Ljava/util/HashMap;
-                invoke-direct { v1 }, Ljava/util/HashMap;-><init>()V
-                invoke-virtual { p0, v0, v1 }, $resolveMethod
-                return-void
-            """
-        )
-    }
+    MusicOfflineVideoEndpointFingerprint.addSerializedCommandResolver(ENDPOINT_RESOLVER, "patch_resolveCommand")
 
     MusicOfflineVideoEndpointConstructorFingerprint.let {
         it.method.addInstruction(

@@ -70,8 +70,6 @@ message LockupModel {
 
 message LockupViewModelHolder {
     LockupViewModel lockupViewModel = 8179;
-    // Model of thumbnail_bottom_overlay.e.
-    ThumbnailBottomOverlayViewModel thumbnailBottomOverlayViewModel = 1214;
 }
 
 message LockupViewModel {
@@ -88,13 +86,6 @@ message ThumbnailViewModel {
 
 message ThumbnailOverlay {
     ThumbnailBottomOverlayViewModel thumbnailBottomOverlayViewModel = 1214;
-    // Element drawn over the thumbnail, such as the progress bar that Feed card layout adds
-    // to a classic video converted to a card.
-    ThumbnailElementOverlay thumbnailElementOverlay = 36905;
-}
-
-message ThumbnailElementOverlay {
-    Element element = 1;
 }
 
 message ThumbnailBottomOverlayViewModel {
@@ -106,7 +97,6 @@ message ThumbnailOverlayProgressBar {
 }
 
 message ThumbnailOverlayProgressBarViewModel {
-    // Watched percentage, from 0 to 100, in the thumbnail of a card,
-    // and watched fraction, from 0 to 1, in thumbnail_bottom_overlay.e.
+    // Watched percentage, from 0 to 100, in the thumbnail of a card.
     float progress = 1;
 }

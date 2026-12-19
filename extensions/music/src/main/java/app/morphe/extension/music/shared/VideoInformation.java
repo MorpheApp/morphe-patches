@@ -58,11 +58,6 @@ public final class VideoInformation extends BaseVideoInformation {
         Logger.printDebug(() -> "VideoInformation: initialized");
     }
 
-    /** Injection point. */
-    public static void initializeMdx() {
-        Logger.printDebug(() -> "VideoInformation: initialized MDX player");
-    }
-
     /**
      * ID of the current video playing.
      *

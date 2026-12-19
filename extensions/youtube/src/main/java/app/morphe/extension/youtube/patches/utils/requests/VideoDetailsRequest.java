@@ -30,7 +30,7 @@ import app.morphe.extension.shared.Utils;
 
 /**
  * The exact publish date, view count, length, description and tags of videos, one request per video.
- * Only used for search results that the uploads of the channel do not tell about.
+ * Used for search results that the uploads of the channel do not tell about, and the Short that plays.
  */
 @SuppressWarnings("unused")
 public final class VideoDetailsRequest {
@@ -38,6 +38,7 @@ public final class VideoDetailsRequest {
     public static final class VideoDetails {
         /** Seconds since the epoch. */
         public final long publishTimeSeconds;
+        /** -1 if not known. */
         public final long viewCount;
         public final long lengthSeconds;
         /** Description and tags. */
@@ -181,7 +182,7 @@ public final class VideoDetailsRequest {
 
             return new VideoDetails(
                     OffsetDateTime.parse(publishDate).toEpochSecond(),
-                    videoDetails.optLong("viewCount"),
+                    videoDetails.optLong("viewCount", -1),
                     videoDetails.optLong("lengthSeconds"),
                     text.toString()
             );

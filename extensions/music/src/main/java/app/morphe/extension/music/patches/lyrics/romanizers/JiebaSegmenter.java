@@ -28,14 +28,6 @@ public final class JiebaSegmenter {
     private JiebaSegmenter() {
     }
 
-    /** {@return one group id per Han character and -1 elsewhere, or null when the dictionary is not loaded} */
-    @Nullable
-    public static int[] wordGroups(String line) {
-        try (WordReadingTable table = JiebaSegmentStore.words()) {
-            return table == null ? null : wordGroups(line, table);
-        }
-    }
-
     /** Normalizes Chinese text for the simplified jieba word table, preserving indexes. */
     public static String forWordTable(String text) {
         return forWordTable(text, CharactersConverter::toSimplified);

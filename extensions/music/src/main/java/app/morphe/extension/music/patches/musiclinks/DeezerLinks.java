@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.musiclinks;
 
+import android.net.Uri;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -64,6 +66,18 @@ final class DeezerLinks {
         if (type == ItemType.ARTIST) return Item.of(type, result.getString("name"), null);
         if (type == ItemType.PLAYLIST) return readPlaylist(result.getJSONObject("tracks").getJSONArray("data"));
         return Item.of(type, result.getString("title"), result.getJSONObject("artist").getString("name"));
+    }
+
+    /**
+     * @return Deezer link of the song, or null if the search finds none.
+     */
+    @Nullable
+    static String findSong(String title, String artist) throws Exception {
+        // A quote in the title or artist would end the quoted search term.
+        String query = "artist:\"" + artist.replace('"', ' ') + "\" track:\"" + title.replace('"', ' ') + "\"";
+        JSONArray songs = Requester.parseJSONObjectAndDisconnect(MusicLinks.openConnection(
+                API_URL + "search?limit=1&q=" + Uri.encode(query))).getJSONArray("data");
+        return songs.length() == 0 ? null : songs.getJSONObject(0).getString("link");
     }
 
     private static Item readPlaylist(JSONArray tracks) throws Exception {

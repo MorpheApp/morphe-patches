@@ -35,7 +35,10 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch;
 import app.morphe.extension.shared.patches.CustomFontPatch;
+import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 import app.morphe.extension.shared.settings.BaseActivityHook;
+import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -50,6 +53,34 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
         if (requestCode == CustomFontFilePreference.PICK_FONT_REQUEST_CODE && CustomFontPatch.isPatchIncluded()) {
             CustomFontFilePreference.handleActivityResult(getContext(), resultCode, data);
         }
+    }
+
+    /**
+     * Sorts the main settings screen, sets the toolbar of its screens, removes the settings
+     * this install cannot use and marks the new settings.
+     */
+    protected void initializeMainScreen(PreferenceScreen screen) {
+        sortPreferenceGroups(screen);
+        setPreferenceScreenToolbar(screen);
+
+        // Clunky work around until preferences are custom classes that manage themselves.
+        // A mount (root) install has its branding applied while patching and cannot change
+        // it at runtime. But the preferences must be added during patching because of
+        // difficulties detecting during patching if it's a root installation. So instead
+        // the non-functional preferences are removed during runtime.
+        if (GmsCoreSupportPatch.isPackageNameOriginal()) {
+            removePreferences(
+                    SharedYouTubeSettings.CUSTOM_BRANDING_ICON.key,
+                    SharedYouTubeSettings.CUSTOM_BRANDING_NOTIFICATION_ICON.key,
+                    SharedYouTubeSettings.CUSTOM_BRANDING_NAME.key);
+        }
+
+        // The search bar of the main screen has an About button instead.
+        if (SharedSettings.SETTINGS_SEARCH_BAR.get()) {
+            removePreferences("morphe_about");
+        }
+
+        NewSettingsIndicator.markNewPreferences(screen);
     }
 
     /**

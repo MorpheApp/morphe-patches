@@ -9,6 +9,7 @@ package app.morphe.extension.assistant;
 
 import static java.lang.Boolean.FALSE;
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.settings.Setting.ImportExport;
 
 import android.app.Activity;
 import android.content.Context;
@@ -52,11 +53,11 @@ public final class SettingsAssistant {
      * Set if the user removed or canceled the download, so it is not downloaded by itself again.
      */
     private static final BooleanSetting AUTOMATIC_DOWNLOAD_DECLINED = new BooleanSetting(
-            "morphe_settings_ai_search_download_declined", FALSE, false, false);
+            "morphe_settings_ai_search_download_declined", FALSE, false, ImportExport.EXCLUDE);
     private static final IntegerSetting DOWNLOAD_FAILURES = new IntegerSetting(
-            "morphe_settings_ai_search_download_failures", 0, false, false);
+            "morphe_settings_ai_search_download_failures", 0, false, ImportExport.EXCLUDE);
     private static final LongSetting LAST_DOWNLOAD_FAILURE = new LongSetting(
-            "morphe_settings_ai_search_last_download_failure", 0L, false, false);
+            "morphe_settings_ai_search_last_download_failure", 0L, false, ImportExport.EXCLUDE);
 
     private static boolean appStarted;
     private static WeakReference<AssistantSearch> currentSearchRef = new WeakReference<>(null);

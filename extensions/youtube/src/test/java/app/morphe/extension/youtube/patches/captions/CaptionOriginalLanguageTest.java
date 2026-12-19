@@ -37,28 +37,44 @@ public class CaptionOriginalLanguageTest {
         assertNull(CaptionOriginalLanguage.singleAssociatedAsr(EXAMPLE_VIDEO, List.of(translation)));
     }
 
+    private static PreferredCaptionLanguagePatch.SubtitleManagerInterface audioManager(String tag) {
+        var type = PreferredCaptionLanguagePatch.SubtitleManagerInterface.class;
+        return type.cast(java.lang.reflect.Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type},
+                (proxy, method, args) -> switch (method.getName()) {
+                    case "patch_hasSingleUnlabelledCaptionAudio" -> true;
+                    case "patch_getDirectCaptionTracks" -> List.of(asr(EXAMPLE_VIDEO, tag));
+                    default -> throw new AssertionError(method);
+                }));
+    }
+
     @Test public void associatedAsrIsSecondaryOnlyAndCannotOverrideAudioEvidence() {
+        var manager = audioManager("en");
         var noTrackIds = CaptionOriginalLanguage.fromFormats(List.of(new Format(null, false)));
         var dubbed = CaptionOriginalLanguage.fromFormats(List.of(new Format(null, true)));
         var original = CaptionOriginalLanguage.fromFormats(List.of(new Format("fr.4", false)));
         try {
-            assertFalse(CaptionOriginalLanguage.Catalog.recordAssociatedAsr(EXAMPLE_VIDEO, "en"));
+            assertFalse(CaptionOriginalLanguage.Catalog.allowsAssociatedAsr(EXAMPLE_VIDEO));
             CaptionOriginalLanguage.Catalog.record(EXAMPLE_VIDEO, noTrackIds);
-            assertTrue(CaptionOriginalLanguage.Catalog.recordAssociatedAsr(EXAMPLE_VIDEO, "en"));
+            assertTrue(CaptionOriginalLanguage.Catalog.allowsAssociatedAsr(EXAMPLE_VIDEO));
+            assertEquals("en", CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO, manager));
+            assertEquals("de", CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO, audioManager("de")));
+            assertNull(CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO, null));
             assertNull(CaptionOriginalLanguage.forVideo(EXAMPLE_VIDEO));
-            assertEquals("en", CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO));
+            assertEquals("en", CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO, manager));
             assertFalse(CaptionOriginalLanguage.Catalog.record(EXAMPLE_VIDEO, noTrackIds));
-            assertEquals("en", CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO));
-            assertEquals("en", CaptionTracks.originalSecondaryOutput("en", "en", "tr", false, false));
-            assertEquals("en", CaptionTracks.originalSecondaryOutput("en", "de", "tr", true, false));
-            assertNull(CaptionTracks.originalSecondaryOutput("en", "de", "tr", false, false));
-            assertNull(CaptionTracks.originalSecondaryOutput("en", "en", "en", false, false));
+            assertEquals("en", CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO, manager));
+            assertEquals("en", CaptionTracks.originalSecondaryTarget("en", "en", "tr", false));
+            assertNull(CaptionTracks.originalSecondaryTarget("en", "de", "tr", false));
+            var shared = CaptionTracks.originalSecondaryTarget("en", "en", "en", false);
+            var delivery = new CaptionTracks.Delivery("en", shared, true, null, null, null);
+            assertTrue(delivery.sharedTarget());
+            assertNull(delivery.companion());
             CaptionOriginalLanguage.Catalog.record(EXAMPLE_VIDEO, dubbed);
-            assertFalse(CaptionOriginalLanguage.Catalog.recordAssociatedAsr(EXAMPLE_VIDEO, "en"));
-            assertNull(CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO));
+            assertFalse(CaptionOriginalLanguage.Catalog.allowsAssociatedAsr(EXAMPLE_VIDEO));
+            assertNull(CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO, manager));
             CaptionOriginalLanguage.Catalog.record(EXAMPLE_VIDEO, original);
-            assertFalse(CaptionOriginalLanguage.Catalog.recordAssociatedAsr(EXAMPLE_VIDEO, "en"));
-            assertEquals("fr", CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO));
+            assertFalse(CaptionOriginalLanguage.Catalog.allowsAssociatedAsr(EXAMPLE_VIDEO));
+            assertEquals("fr", CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO, manager));
         } finally {
             CaptionOriginalLanguage.Catalog.record(EXAMPLE_VIDEO, null);
         }
@@ -141,7 +157,7 @@ public class CaptionOriginalLanguageTest {
             assertEquals("en", CaptionOriginalLanguage.forVideo(EXAMPLE_VIDEO));
             CaptionOriginalLanguage.Catalog.record(EXAMPLE_VIDEO, other);
             assertFalse(CaptionOriginalLanguage.Catalog.record(EXAMPLE_VIDEO, partial));
-            assertFalse(CaptionOriginalLanguage.Catalog.recordAssociatedAsr(EXAMPLE_VIDEO, "en"));
+            assertFalse(CaptionOriginalLanguage.Catalog.allowsAssociatedAsr(EXAMPLE_VIDEO));
             CaptionOriginalLanguage.Catalog.record(EXAMPLE_VIDEO, verified);
             assertNull(CaptionOriginalLanguage.forVideo(EXAMPLE_VIDEO));
         } finally {

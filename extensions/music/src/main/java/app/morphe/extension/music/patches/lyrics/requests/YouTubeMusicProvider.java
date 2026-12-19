@@ -13,7 +13,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -23,6 +22,7 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
@@ -249,7 +249,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
             if (entry == null) {
                 continue;
             }
-            final String text = entry.optString("lyricLine", "").trim();
+            final String text = HtmlEntities.decode(entry.optString("lyricLine", "").trim());
             if (text.isEmpty()) {
                 continue;
             }
@@ -317,10 +317,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
         conn.setDoOutput(true);
 
         final byte[] bytes = jsonBody.getBytes(StandardCharsets.UTF_8);
-        conn.setFixedLengthStreamingMode(bytes.length);
-        try (OutputStream out = conn.getOutputStream()) {
-            out.write(bytes);
-        }
+        Requester.writeBody(conn, bytes);
         return conn;
     }
 

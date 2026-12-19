@@ -13,11 +13,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -26,6 +21,7 @@ import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.requests.Requester;
 
 /**
  * Native Gemini {@code generateContent} protocol adapter.
@@ -35,7 +31,6 @@ public final class GeminiNativeClient {
 
     public static final String LABEL = "Gemini native";
     public static final String DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
-    public static final String DEFAULT_MODEL = "gemini-flash-latest";
     public static final String[] REASONING_EFFORTS = {"low", "medium", "high", "xhigh"};
 
     private static final int CONNECT_TIMEOUT_MS = 10_000;
@@ -51,6 +46,20 @@ public final class GeminiNativeClient {
                                  @Nullable String model,
                                  @Nullable String effort,
                                  String userPrompt) {
+        return request(baseUrl, apiToken, model, effort, userPrompt, null);
+    }
+
+    /**
+     * @param imageJpegBase64 A JPEG image sent with the prompt, or null for none.
+     * @return assistant text, or null on transport/HTTP/parse/empty response.
+     */
+    @Nullable
+    public static String request(@Nullable String baseUrl,
+                                 @Nullable String apiToken,
+                                 @Nullable String model,
+                                 @Nullable String effort,
+                                 String userPrompt,
+                                 @Nullable String imageJpegBase64) {
         String cleanModel = normalizeModel(model);
         if (apiToken == null || apiToken.trim().isEmpty() || cleanModel.isEmpty()) {
             return null;
@@ -58,12 +67,12 @@ public final class GeminiNativeClient {
         String cleanEffort = sanitizeEffort(effort, cleanModel);
 
         GeminiResponse first = executeGenerate(
-                baseUrl, apiToken.trim(), cleanModel, userPrompt, cleanEffort, true);
+                baseUrl, apiToken.trim(), cleanModel, userPrompt, imageJpegBase64, cleanEffort, true);
         GeminiResponse result = first;
         if (shouldRetryWithoutThinking(first.code, first.errorBody)) {
             Logger.printDebug(() -> "Retrying Gemini native request without thinkingConfig");
             result = executeGenerate(
-                    baseUrl, apiToken.trim(), cleanModel, userPrompt, cleanEffort, false);
+                    baseUrl, apiToken.trim(), cleanModel, userPrompt, imageJpegBase64, cleanEffort, false);
         }
 
         final GeminiResponse outcome = result;
@@ -92,11 +101,11 @@ public final class GeminiNativeClient {
         String cleanModel = normalizeModel(model);
         String cleanEffort = sanitizeEffort(effort, cleanModel);
         GeminiResponse first = executeGenerate(
-                baseUrl, apiToken.trim(), cleanModel, "hi", cleanEffort, true, 20_000);
+                baseUrl, apiToken.trim(), cleanModel, "hi", null, cleanEffort, true, 20_000);
         GeminiResponse result = first;
         if (shouldRetryWithoutThinking(first.code, first.errorBody)) {
             result = executeGenerate(
-                    baseUrl, apiToken.trim(), cleanModel, "hi", cleanEffort, false, 20_000);
+                    baseUrl, apiToken.trim(), cleanModel, "hi", null, cleanEffort, false, 20_000);
         }
         if (result.code == 200) {
             try {
@@ -130,7 +139,7 @@ public final class GeminiNativeClient {
             if (conn.getResponseCode() != 200) {
                 return ids;
             }
-            String raw = readStream(conn.getInputStream());
+            String raw = OpenAIClient.readResponse(conn);
             JSONArray models = new JSONObject(raw).optJSONArray("models");
             if (models == null) {
                 return ids;
@@ -199,21 +208,24 @@ public final class GeminiNativeClient {
                                                   String apiToken,
                                                   String cleanModel,
                                                   String prompt,
+                                                  @Nullable String imageJpegBase64,
                                                   String effort,
                                                   boolean includeThinking) {
-        return executeGenerate(baseUrl, apiToken, cleanModel, prompt, effort, includeThinking, READ_TIMEOUT_MS);
+        return executeGenerate(baseUrl, apiToken, cleanModel, prompt, imageJpegBase64, effort,
+                includeThinking, READ_TIMEOUT_MS);
     }
 
     private static GeminiResponse executeGenerate(@Nullable String baseUrl,
                                                   String apiToken,
                                                   String cleanModel,
                                                   String prompt,
+                                                  @Nullable String imageJpegBase64,
                                                   String effort,
                                                   boolean includeThinking,
                                                   int readTimeoutMs) {
         HttpURLConnection conn = null;
         try {
-            JSONObject body = buildRequestBody(cleanModel, prompt, effort, includeThinking);
+            JSONObject body = buildRequestBody(cleanModel, prompt, imageJpegBase64, effort, includeThinking);
             byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
 
             conn = (HttpURLConnection) new URL(generateContentUrl(baseUrl, cleanModel)).openConnection();
@@ -223,17 +235,13 @@ public final class GeminiNativeClient {
             conn.setRequestProperty("Content-Type", "application/json");
             conn.setRequestProperty("x-goog-api-key", apiToken);
             conn.setDoOutput(true);
-            conn.setFixedLengthStreamingMode(payload.length);
-
-            try (OutputStream os = conn.getOutputStream()) {
-                os.write(payload);
-            }
+            Requester.writeBody(conn, payload);
 
             int code = conn.getResponseCode();
             if (code == 200) {
-                return new GeminiResponse(200, readStream(conn.getInputStream()), "");
+                return new GeminiResponse(200, OpenAIClient.readResponse(conn), "");
             }
-            String error = readErrorBody(conn);
+            String error = OpenAIClient.readErrorBody(conn);
             return new GeminiResponse(code, null, error);
         } catch (Exception ex) {
             Logger.printDebug(() -> "Gemini native connection error", ex);
@@ -247,14 +255,22 @@ public final class GeminiNativeClient {
 
     private static JSONObject buildRequestBody(String cleanModel,
                                                String userPrompt,
+                                               @Nullable String imageJpegBase64,
                                                String effort,
                                                boolean includeThinking) throws JSONException {
+        JSONArray parts = new JSONArray();
+        if (imageJpegBase64 != null) {
+            parts.put(new JSONObject().put("inline_data", new JSONObject()
+                    .put("mime_type", "image/jpeg")
+                    .put("data", imageJpegBase64)));
+        }
+        parts.put(new JSONObject().put("text", userPrompt));
+
         JSONObject body = new JSONObject();
         body.put("contents", new JSONArray()
                 .put(new JSONObject()
                         .put("role", "user")
-                        .put("parts", new JSONArray()
-                                .put(new JSONObject().put("text", userPrompt)))));
+                        .put("parts", parts)));
 
         if (includeThinking) {
             JSONObject thinkingConfig = buildThinkingConfig(cleanModel, effort);
@@ -352,7 +368,7 @@ public final class GeminiNativeClient {
     }
 
     static String generateContentUrl(@Nullable String baseUrl, String cleanModel) {
-        String base = trimBase(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
+        String base = AiProtocolDetector.trimBaseUrl(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
         if (base.endsWith(":generateContent")) {
             return base;
         }
@@ -360,46 +376,11 @@ public final class GeminiNativeClient {
     }
 
     private static String modelsUrl(@Nullable String baseUrl) {
-        String base = trimBase(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
+        String base = AiProtocolDetector.trimBaseUrl(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
         if (base.endsWith("/models")) {
             return base + "?pageSize=100";
         }
         return base + "/models?pageSize=100";
-    }
-
-    private static String trimBase(String base) {
-        String result = base.trim();
-        int q = result.indexOf('?');
-        if (q >= 0) result = result.substring(0, q);
-        int f = result.indexOf('#');
-        if (f >= 0) result = result.substring(0, f);
-        while (result.endsWith("/")) {
-            result = result.substring(0, result.length() - 1);
-        }
-        return result;
-    }
-
-    private static String readErrorBody(HttpURLConnection conn) {
-        InputStream stream = conn.getErrorStream();
-        if (stream == null) {
-            return "";
-        }
-        try {
-            return readStream(stream);
-        } catch (IOException ex) {
-            return "";
-        }
-    }
-
-    private static String readStream(InputStream stream) throws IOException {
-        StringBuilder sb = new StringBuilder(512);
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                sb.append(line);
-            }
-        }
-        return sb.toString();
     }
 
     private record GeminiResponse(int code, @Nullable String body, String errorBody) {

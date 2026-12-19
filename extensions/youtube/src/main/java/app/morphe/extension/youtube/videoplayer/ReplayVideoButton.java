@@ -97,6 +97,7 @@ public final class ReplayVideoButton {
             if (button != null) {
                 setAccessibility(button);
             }
+            updateButtonIcon();
         } catch (Exception ex) {
             Logger.printException(() -> "initializeButton failure", ex);
         }
@@ -240,6 +241,7 @@ public final class ReplayVideoButton {
             ImageView overlayButton = overlayButtonRef.get();
             if (overlayButton != null) {
                 overlayButton.setImageResource(icon);
+                PlayerOverlayButton.setToggleState(overlayButton, controller.isActive());
             }
         } catch (Exception ex) {
             Logger.printException(() -> "updateButtonIcon failure", ex);

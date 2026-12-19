@@ -18,7 +18,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InterruptedIOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -33,6 +32,7 @@ import java.util.Set;
 import java.util.function.LongSupplier;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.requests.Requester;
 
 /** Bounded unauthenticated browse adapter. Only complete recognized catalogs are returned. */
 @SuppressWarnings("unused")
@@ -201,10 +201,7 @@ public final class CatalogClient {
                             + " (Linux; U; Android 11) gzip");
             connection.setRequestProperty("Accept-Encoding", "identity");
             byte[] payload = body.getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(payload.length);
-            try (OutputStream stream = connection.getOutputStream()) {
-                stream.write(payload);
-            }
+            Requester.writeBody(connection, payload);
             int status = connection.getResponseCode();
             long retry =
                     retryDelay(

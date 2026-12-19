@@ -1,10 +1,12 @@
 package app.morphe.patches.youtube.video.audio
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patches.shared.misc.audio.tracks.VideoFormatsMaxFrameRateFlagFingerprint
 import app.morphe.patches.shared.misc.audio.tracks.forceOriginalAudioPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.fix.mediasession.MainActivityOnStopFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_26_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
@@ -35,14 +37,21 @@ val forceOriginalAudioPatch = forceOriginalAudioPatch(
     fixUseLocalizedAudioTrackFlag = { !is_21_26_or_greater },
     executeBlock = {
         // Disable the feature flag that sets the decoder operating rate for the frame rate of the video
-        // (30 fps without it), up to 1x playback speed. The frame rate can be overridden when the app
+        // (30 fps without it) until playback runs above 1x. The frame rate can be overridden when the app
         // returns from the background, and that limits the available video qualities to 480p.
-        // Faster playback of 60 fps videos needs the frame rate, otherwise the decoder drops most frames.
+        // Faster playback of 60 fps videos needs the frame rate, otherwise the decoder drops most frames;
+        // once an operating rate has been set, returning to 1x must keep using the frame rate so the
+        // player does not lower operating-rate to 30 fps.
         // The flag is overridden where the getter of the frame rate reads it, which the player calls
         // again when the playback speed changes.
         // Removed in 21.45+, where the frame rate is always used.
         if (!is_21_45_or_greater) {
             val override = "$EXTENSION_CLASS->disableVideoFormatsMaxFrameRate(Z)Z"
+
+            MainActivityOnStopFingerprint.method.addInstruction(
+                0,
+                "invoke-static { }, $EXTENSION_CLASS->onAppBackgrounded()V"
+            )
 
             if (is_20_51_or_greater) {
                 VideoFormatsMaxFrameRateGetterFingerprint.let {

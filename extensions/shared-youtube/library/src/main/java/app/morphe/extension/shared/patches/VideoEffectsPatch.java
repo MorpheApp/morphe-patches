@@ -136,30 +136,36 @@ public final class VideoEffectsPatch {
                 return 10000.0 * pow(max(p - 0.8359375, 0.0) / (18.8515625 - 18.6875 * p), vec3(6.2773946));
             }
 
+            // Effects get BT.709 colors, as for SDR videos. In BT.2020 colors all colors are less saturated,
+            // so effects that change the saturation change it much more than for SDR videos.
+            // Colors outside of BT.709 have negative values, which are kept so the colors do not change
+            // if the effect does not change them.
             vec3 hdrNitsToEffect(vec3 nits) {
-                vec3 x = nits / HDR_WHITE_NITS;
-                return mix(HDR_WHITE * pow(x, vec3(1.0 / 2.2)),
+                vec3 x = mat3(
+                        1.660491, -0.124550, -0.018151,
+                        -0.587641, 1.132900, -0.100579,
+                        -0.072850, -0.008349, 1.118730) * nits / HDR_WHITE_NITS;
+                return mix(HDR_WHITE * sign(x) * pow(abs(x), vec3(1.0 / 2.2)),
                         HDR_WHITE + (1.0 - HDR_WHITE) * log(max(x, 1.0)) / HDR_LOG_RANGE, step(1.0, x));
             }
 
             vec3 hdrEffectToNits(vec3 c) {
-                return HDR_WHITE_NITS * mix(pow(c / HDR_WHITE, vec3(2.2)),
+                // BT.709 to BT.2020 colors.
+                return mat3(
+                        0.627404, 0.069097, 0.016391,
+                        0.329283, 0.919540, 0.088013,
+                        0.043313, 0.011362, 0.895595) * HDR_WHITE_NITS * mix(sign(c) * pow(abs(c) / HDR_WHITE, vec3(2.2)),
                         exp(max(c - HDR_WHITE, 0.0) * HDR_LOG_RANGE / (1.0 - HDR_WHITE)), step(HDR_WHITE, c));
             }
 
             vec3 hdrEffectToOutput(vec3 c) {
                 // Effects can make any part of the picture white, which must not become a bright HDR highlight.
-                c = clamp(c, 0.0, max(hdrBrightest, HDR_WHITE));
+                c = min(c, max(hdrBrightest, HDR_WHITE));
                 if (uHdrOutput == 1) {
-                    vec3 p = pow(hdrEffectToNits(c) / 10000.0, vec3(0.1593017578125));
+                    vec3 p = pow(max(hdrEffectToNits(c), 0.0) / 10000.0, vec3(0.1593017578125));
                     return pow((0.8359375 + 18.8515625 * p) / (1.0 + 18.6875 * p), vec3(78.84375));
                 }
-                // BT.2020 to BT.709 colors.
-                vec3 light = mat3(
-                        1.6605, -0.1246, -0.0182,
-                        -0.5876, 1.1329, -0.1006,
-                        -0.0728, -0.0083, 1.1187) * pow(c, vec3(2.2));
-                return pow(clamp(light, 0.0, 1.0), vec3(1.0 / 2.2));
+                return clamp(c, 0.0, 1.0);
             }
 
             const float PI = 3.14159265;

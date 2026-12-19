@@ -49,6 +49,8 @@ import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPrefere
 import app.morphe.patches.youtube.layout.seekbar.seekbarColorPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextImageDraw
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
@@ -72,6 +74,7 @@ import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/theme/ThemePatch;"
 
@@ -400,6 +403,8 @@ val themePatch = baseThemePatch(
             versionCheckPatch,
             // The colors of the gradients are changed only in the description panel.
             engagementPanelHookPatch,
+            // RenderNext draws the fade of a description as an image of the view that draws the text.
+            renderNextHookPatch,
             // The system bars of the Shorts player get the dark theme color.
             navigationBarHookPatch,
             playerTypeHookPatch,
@@ -475,6 +480,10 @@ val themePatch = baseThemePatch(
             }
         }
 
+        // RenderNext draws the fade at the end of the collapsed description as an image of the view that
+        // draws the text, so it is composited as an eraser when it is drawn.
+        hookRenderNextImageDraw("$EXTENSION_CLASS->drawRenderNextImage(Ljava/lang/Object;Landroid/graphics/Canvas;)Z")
+
         // The view below the ambient mode image is always black, and 21.47+ shows it behind the whole watch page.
         // The extension also screens the ambient mode image and its scrim, which fade to black, with the same color.
         CinematicBackgroundPropertyFingerprint.let {
@@ -511,19 +520,9 @@ val themePatch = baseThemePatch(
                         "morphe_theme_color_dark",
                         tag = "app.morphe.extension.shared.theme.ThemeColorListPreference"
                     ),
-                    TextPreference(
-                        "morphe_theme_color_dark_custom",
-                        tag = "app.morphe.extension.shared.settings.preference.ColorPickerPreference",
-                        inputType = InputType.TEXT_CAP_CHARACTERS
-                    ),
                     ListPreference(
                         "morphe_theme_color_light",
                         tag = "app.morphe.extension.shared.theme.ThemeColorListPreference"
-                    ),
-                    TextPreference(
-                        "morphe_theme_color_light_custom",
-                        tag = "app.morphe.extension.shared.settings.preference.ColorPickerPreference",
-                        inputType = InputType.TEXT_CAP_CHARACTERS
                     ),
                     SwitchPreference("morphe_theme_color_change_foreground", summary = true)
                 )
@@ -723,8 +722,30 @@ val themePatch = baseThemePatch(
 
             // The tabs bar of a page is left without a background while the transparent top bar is on.
             if (is_21_39_or_greater) {
+                TabsBarTransparentTopBarFeatureFlagFingerprint.clearMatch()
                 TabsBarTransparentTopBarFeatureFlagFingerprint.let {
-                    it.method.insertLiteralOverride(it.instructionMatches.last().index, transparentTopBar)
+                    val flagIndex = it.instructionMatches[1].index
+                    val maskIndex = it.instructionMatches[2].index
+                    val orIndex = it.instructionMatches[3].index
+
+                    val maskRegister = it.method.getInstruction<OneRegisterInstruction>(maskIndex).registerA
+                    val orInstruction = it.method.getInstruction<TwoRegisterInstruction>(orIndex)
+                    val colorRegister = if (orInstruction.registerA == maskRegister) {
+                        orInstruction.registerB
+                    } else {
+                        orInstruction.registerA
+                    }
+
+                    // A transparent background color (0) falls through to `color | 0xFF000000` (opaque black)
+                    // when the flags above are forced off, so replace it with the theme background color.
+                    it.method.addInstructions(
+                        orIndex,
+                        """
+                            invoke-static { v$colorRegister }, $EXTENSION_CLASS->getTabsBarColor(I)I
+                            move-result v$colorRegister
+                        """
+                    )
+                    it.method.insertLiteralOverride(flagIndex, transparentTopBar)
                 }
             }
         }

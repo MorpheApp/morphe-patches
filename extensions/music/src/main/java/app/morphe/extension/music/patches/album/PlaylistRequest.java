@@ -190,8 +190,7 @@ public final class PlaylistRequest {
         try {
             HttpURLConnection connection = openInnerTubeConnection();
             byte[] body = buildRequestBody(videoId, playlistId);
-            connection.setFixedLengthStreamingMode(body.length);
-            connection.getOutputStream().write(body);
+            Requester.writeBody(connection, body);
 
             final int responseCode = connection.getResponseCode();
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {

@@ -41,6 +41,7 @@ import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.patches.shared.misc.announcements.patchesUpdateNoticePatch
 import app.morphe.patches.shared.misc.checks.experimentalAppNoticePatch
+import app.morphe.patches.shared.misc.settings.autoExportPatch
 import app.morphe.patches.shared.misc.settings.settingsSearchResources
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
@@ -100,6 +101,7 @@ val settingsPatch = patch(
             mainActivityFingerprint = redditActivityOnCreateHook.fingerprint,
             changelogScope = "Reddit"
         ),
+        autoExportPatch(redditActivityOnCreateHook.fingerprint),
         patch {
             execute {
                 copyResources(

@@ -16,6 +16,7 @@ import static app.morphe.extension.music.shared.WebRequests.requestWebRemix;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.SearchManager;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.provider.MediaStore;
@@ -48,7 +49,7 @@ import app.morphe.extension.shared.requests.Requester;
  * are then searched on YouTube Music, and the top result is the match. The songs of a playlist
  * are each searched as a song, and play as the queue.
  */
-final class MusicLinks {
+public final class MusicLinks {
 
     /** Any link of a supported service, to find one in shared text. */
     private static final Pattern ANY_LINK = Pattern.compile(
@@ -88,6 +89,8 @@ final class MusicLinks {
      * playlist of all of them.
      */
     private static final String TEMPORARY_PLAYLIST_URL = "https://www.youtube.com/watch_videos?video_ids=";
+    /** Videos a temporary YouTube playlist holds at most. */
+    private static final int MAX_TEMPORARY_PLAYLIST_VIDEOS = 50;
 
     /**
      * Type of a link, and how to find it in YouTube Music.
@@ -312,20 +315,29 @@ final class MusicLinks {
             Utils.showToastLong(str("morphe_music_open_music_links_playlist_partial", songs.size(), playlist.songs()));
         }
         List<String> firstSongs = songs.subList(0, Math.min(songs.size(), QUEUE_PART_SIZE));
-        List<String> ids = searchAll(firstSongs);
+        return queueTarget(searchAll(firstSongs), songs.subList(firstSongs.size(), songs.size()), playlist.songs());
+    }
+
+    /**
+     * @param ids        IDs of the first songs, at most {@link #MAX_TEMPORARY_PLAYLIST_VIDEOS}.
+     * @param laterSongs Searches of the songs to add to the queue after them.
+     * @param songs      Songs of the playlist, for the toasts.
+     * @return Target that plays the songs in this order as the queue, or null if there are none.
+     */
+    @Nullable
+    private static Target queueTarget(List<String> ids, List<String> laterSongs, int songs) throws Exception {
         if (ids.isEmpty()) return null;
 
-        List<String> laterSongs = songs.subList(firstSongs.size(), songs.size());
         Uri firstSong = Uri.parse(ItemType.TRACK.youTubeMusicUrl + ids.get(0));
         String playlistId = createTemporaryPlaylist(ids);
         if (playlistId == null) {
             // The first song plays on its own, and the others are added after it.
             return new Target(new Intent(Intent.ACTION_VIEW, firstSong),
-                    laterSongs, ids.subList(1, ids.size()), ids.size(), playlist.songs());
+                    laterSongs, ids.subList(1, ids.size()), ids.size(), songs);
         }
 
         Uri queue = firstSong.buildUpon().appendQueryParameter("list", playlistId).build();
-        return new Target(new Intent(Intent.ACTION_VIEW, queue), laterSongs, List.of(), ids.size(), playlist.songs());
+        return new Target(new Intent(Intent.ACTION_VIEW, queue), laterSongs, List.of(), ids.size(), songs);
     }
 
     /**
@@ -446,6 +458,39 @@ final class MusicLinks {
         String playlistId = Uri.parse(location).getQueryParameter("list");
         if (playlistId == null) Logger.printInfo(() -> "No temporary playlist, redirected to: " + location);
         return playlistId;
+    }
+
+    /**
+     * @return Video ID of the top song result, or null if there is none.
+     */
+    @Nullable
+    public static String searchSong(String query) {
+        return search(query, ItemType.TRACK);
+    }
+
+    /**
+     * Plays songs that are already found in this order as the queue of YouTube Music.
+     * Called on a background thread.
+     *
+     * @param ids   Video IDs of the songs. Only the first {@link #MAX_TEMPORARY_PLAYLIST_VIDEOS} play.
+     * @param songs Songs that were looked for, including those not found, for the toasts.
+     */
+    public static void playVideos(Context context, List<String> ids, int songs) throws Exception {
+        Target target = queueTarget(ids.subList(0, Math.min(ids.size(), MAX_TEMPORARY_PLAYLIST_VIDEOS)),
+                List.of(), songs);
+        if (target != null) Utils.runOnMainThread(() -> open(context, target));
+    }
+
+    /**
+     * Opens a target in YouTube Music. Called on the main thread.
+     */
+    static void open(Context context, Target target) {
+        Intent intent = target.intent();
+        intent.setPackage(context.getPackageName());
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        // Only now, as the queue is not opened if the search was cancelled.
+        addToQueueLater(target);
+        context.startActivity(intent);
     }
 
     /**

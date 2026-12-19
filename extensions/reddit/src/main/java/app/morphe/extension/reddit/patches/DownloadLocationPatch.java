@@ -36,7 +36,6 @@ import java.util.Locale;
 import java.util.Map;
 
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.reddit.utils.DocumentTree;
 import app.morphe.extension.reddit.utils.DownloadPathPattern;
 import app.morphe.extension.reddit.utils.PickedFolderVideos;
 import app.morphe.extension.reddit.utils.PostMedia;
@@ -44,6 +43,7 @@ import app.morphe.extension.reddit.utils.RedditAccounts;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.utils.DocumentTree;
 
 /**
  * Reddit saves videos with the download manager to the downloads folder,

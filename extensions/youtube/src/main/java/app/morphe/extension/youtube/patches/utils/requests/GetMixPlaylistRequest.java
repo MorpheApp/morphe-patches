@@ -28,14 +28,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 
 public class GetMixPlaylistRequest {
-    /**
-     * Maximum amount of time to block the UI from updates while waiting for network call to complete.
-     * <p>
-     * Must be less than 5 seconds, as per:
-     * <a href="https://developer.android.com/topic/performance/vitals/anr">...</a>
-     */
-    private static final long MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH = 4500;
-
     private static final long MAX_MILLISECONDS_TO_WAIT_FOR_FETCH = 10 * 1000; // 10 seconds
 
     private static final Map<String, GetMixPlaylistRequest> cache = Collections.synchronizedMap(
@@ -49,17 +41,23 @@ public class GetMixPlaylistRequest {
         this.future = Utils.submitOnBackgroundThread(() -> fetch(videoId, requestHeader));
     }
 
+    /**
+     * @return The result, or null if the fetch failed, or if it is not done and this is the main thread.
+     */
+    @Nullable
     public Boolean getResult() {
         try {
-            // Speed override can be called concurrently while prefetch is still running.
-            // If on main thread then must use shorter max wait otherwise Android can show ANR warning.
-            final long maxWaitTime = Utils.isCurrentlyOnMainThread()
-                    ? MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH
-                    : MAX_MILLISECONDS_TO_WAIT_FOR_FETCH;
-            Logger.printDebug(() -> future.isDone()
-                    ? null
-                    : "Waiting until fetch is complete: " + videoId + " maxWait: " + maxWaitTime);
-            return future.get(maxWaitTime, TimeUnit.MILLISECONDS);
+            if (!future.isDone()) {
+                // Speed override can be called concurrently while prefetch is still running.
+                // The main thread never waits, because the pitch and the speed overrides
+                // of one video can each wait in turn, and Android shows an ANR after 5 seconds.
+                if (Utils.isCurrentlyOnMainThread()) {
+                    Logger.printDebug(() -> "Fetch is not complete: " + videoId);
+                    return null;
+                }
+                Logger.printDebug(() -> "Waiting until fetch is complete: " + videoId);
+            }
+            return future.get(MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, TimeUnit.MILLISECONDS);
         } catch (TimeoutException ex) {
             Logger.printInfo(() -> "getResult timed out: " + videoId, ex);
         } catch (InterruptedException ex) {
@@ -85,10 +83,6 @@ public class GetMixPlaylistRequest {
         return cache.get(videoId);
     }
 
-    private static void handleConnectionError(String toastMessage, @Nullable Exception ex) {
-        Logger.printInfo(() -> toastMessage, ex);
-    }
-
     @Nullable
     private static JSONObject sendRequest(String videoId, Map<String, String> requestHeader) {
         Objects.requireNonNull(videoId);
@@ -100,17 +94,16 @@ public class GetMixPlaylistRequest {
         try {
             byte[] requestBody = PlaylistRoutes.getMixPlaylistBody(videoId);
             HttpURLConnection connection = PlaylistRoutes.getConnection(PlaylistRoutes.GET_MIX_PLAYLIST, requestHeader);
-            connection.setFixedLengthStreamingMode(requestBody.length);
-            connection.getOutputStream().write(requestBody);
+            Requester.writeBody(connection, requestBody);
             final int responseCode = connection.getResponseCode();
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
                 return Requester.parseJSONObject(connection);
             }
-            handleConnectionError("Get mix playlist failed with code: " + responseCode, null);
+            Logger.printInfo(() -> "Get mix playlist failed with code: " + responseCode);
         } catch (SocketTimeoutException ex) {
-            handleConnectionError("Connection timeout", ex);
+            Logger.printInfo(() -> "Connection timeout", ex);
         } catch (IOException ex) {
-            handleConnectionError("Network error", ex);
+            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
             Logger.printException(() -> "send failed", ex);
         } finally {

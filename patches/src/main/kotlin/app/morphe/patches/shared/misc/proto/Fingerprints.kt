@@ -59,7 +59,8 @@ internal fun resourceBytesFingerprint(elementProtoParser: MethodReference) = Fin
 )
 
 /**
- * Checks if an element is rendered with RenderNext, from the bytes of the element.
+ * Reads the bytes of an element of a list, such as the feed, and returns if RenderNext draws the element
+ * instead of Litho. An element without bytes is drawn with Litho.
  */
 internal object RenderNextEnablementCheckFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),

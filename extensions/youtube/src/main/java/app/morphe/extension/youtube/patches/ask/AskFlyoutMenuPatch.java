@@ -205,11 +205,6 @@ public final class AskFlyoutMenuPatch {
     private AskFlyoutMenuPatch() {
     }
 
-    @SuppressWarnings("SameReturnValue")
-    public static boolean isPatchIncluded() {
-        return false; // Modified during patching.
-    }
-
     /**
      * Injection point.
      * Called before the app executes the command of a tapped button.
@@ -718,6 +713,11 @@ final class AskPanelKeyboard {
      */
     private static int panelPaddingBottom;
 
+    /**
+     * The id of the panel footer, which holds the text field.
+     */
+    private static int footerId;
+
     private AskPanelKeyboard() {
     }
 
@@ -743,6 +743,7 @@ final class AskPanelKeyboard {
 
         panelRef = new WeakReference<>(panel);
         panelPaddingBottom = panel.getPaddingBottom();
+        footerId = ResourceUtils.getIdIdentifier("footer");
         // A layout pass follows every change of the window insets, such as the keyboard showing or hiding.
         panel.getViewTreeObserver().addOnGlobalLayoutListener(() -> updatePadding(panel));
     }
@@ -755,10 +756,21 @@ final class AskPanelKeyboard {
                 return;
             }
 
-            // The panel already keeps its content above the navigation bar, which the keyboard covers.
-            final int keyboardHeight = Math.max(0, insets.getInsets(WindowInsets.Type.ime()).bottom
-                    - insets.getInsets(WindowInsets.Type.navigationBars()).bottom);
-            final int paddingBottom = panelPaddingBottom + keyboardHeight;
+            // The keyboard covers the window below its top, navigation bar included. The panel can end above
+            // the navigation bar or behind it, and it can already be above the keyboard, such as the floating
+            // panel of tablets. The footer of the panel, with the text field, keeps its content above
+            // the navigation bar with its own bottom padding. Only the part of the content covered by the keyboard
+            // is padded, measured without the padding already added for the keyboard.
+            final int keyboardTop = panel.getRootView().getHeight() - insets.getInsets(WindowInsets.Type.ime()).bottom;
+            View footer = panel.findViewById(footerId);
+            View content = footer != null && footer.isShown() && footer.getHeight() > 0
+                    ? footer
+                    : panel;
+            final int[] location = new int[2];
+            content.getLocationInWindow(location);
+            final int contentBottom = location[1] + content.getHeight() - content.getPaddingBottom()
+                    + panel.getPaddingBottom() - panelPaddingBottom;
+            final int paddingBottom = panelPaddingBottom + Math.max(0, contentBottom - keyboardTop);
             if (panel.getPaddingBottom() != paddingBottom) {
                 panel.setPadding(panel.getPaddingLeft(), panel.getPaddingTop(),
                         panel.getPaddingRight(), paddingBottom);

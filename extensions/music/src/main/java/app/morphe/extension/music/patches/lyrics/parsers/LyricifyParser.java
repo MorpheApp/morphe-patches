@@ -18,6 +18,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 
 public final class LyricifyParser {
 
@@ -53,7 +54,7 @@ public final class LyricifyParser {
 
             final long startMs = Long.parseLong(Objects.requireNonNull(m.group(1))) + offsetMs;
             final long endMs = Long.parseLong(Objects.requireNonNull(m.group(2))) + offsetMs;
-            final String body = Objects.requireNonNull(m.group(3)).trim();
+            final String body = HtmlEntities.decode(Objects.requireNonNull(m.group(3)).trim());
             if (body.isEmpty()) {
                 continue;
             }
@@ -114,7 +115,7 @@ public final class LyricifyParser {
         final Matcher m = WORD_TIMING.matcher(body);
 
         while (m.find()) {
-            final String wordText = Objects.requireNonNull(m.group(1));
+            final String wordText = HtmlEntities.decode(Objects.requireNonNull(m.group(1)));
             final long startMs = Long.parseLong(Objects.requireNonNull(m.group(2))) + offsetMs;
             final long durMs = Long.parseLong(Objects.requireNonNull(m.group(3)));
             final long endMs = startMs + durMs;
@@ -159,7 +160,7 @@ public final class LyricifyParser {
 
             final long min = Long.parseLong(Objects.requireNonNull(m.group(1)));
             final String secPart = Objects.requireNonNull(m.group(2));
-            final String text = Objects.requireNonNull(m.group(3)).trim();
+            final String text = HtmlEntities.decode(Objects.requireNonNull(m.group(3)).trim());
             if (text.isEmpty()) {
                 continue;
             }

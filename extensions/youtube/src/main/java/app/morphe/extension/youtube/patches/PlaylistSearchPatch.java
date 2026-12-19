@@ -13,21 +13,19 @@ import android.app.Activity;
 import android.graphics.drawable.Drawable;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
 
 import androidx.annotation.Nullable;
-
-import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
-import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.youtube.patches.utils.PlaylistPageMenuItem;
 import app.morphe.extension.youtube.patches.utils.SearchDialog;
 import app.morphe.extension.youtube.patches.utils.SearchResultsSheet;
 import app.morphe.extension.youtube.patches.utils.requests.PlaylistSearchRequest;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ActionBarMenu;
 
 /**
  * Adds a search button to the action bar of a playlist page, which searches only that playlist.
@@ -36,24 +34,13 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public final class PlaylistSearchPatch {
 
-    /**
-     * Playlist pages use the playlist id with this prefix as their browse id.
-     */
-    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
-
     private static final int MENU_SEARCH_ID = ResourceUtils.getIdIdentifier("menu_search");
 
-    private static final int MENU_ITEM_ID = View.generateViewId();
-
     /**
-     * Browse id of the page the user is on.
+     * Playlist search item of the action bar menu.
      */
-    private static String currentBrowseId = "";
-
-    /**
-     * Playlist search item of the action bar menu that was created last.
-     */
-    private static WeakReference<MenuItem> menuItemRef = new WeakReference<>(null);
+    private static final PlaylistPageMenuItem MENU_ITEM = new PlaylistPageMenuItem(
+            (menuItem, playlistId) -> menuItem.setVisible(playlistId != null));
 
     /**
      * Injection point.
@@ -65,8 +52,7 @@ public final class PlaylistSearchPatch {
                 return;
             }
 
-            currentBrowseId = browseId == null ? "" : browseId;
-            updateMenuItem();
+            MENU_ITEM.setBrowseId(browseId);
         } catch (Exception ex) {
             Logger.printException(() -> "setBrowseId failure", ex);
         }
@@ -92,7 +78,7 @@ public final class PlaylistSearchPatch {
             }
 
             MenuItem searchItem = menu.findItem(MENU_SEARCH_ID);
-            if (searchItem == null || menu.findItem(MENU_ITEM_ID) != null) {
+            if (searchItem == null || MENU_ITEM.isAdded(menu)) {
                 return;
             }
 
@@ -101,38 +87,24 @@ public final class PlaylistSearchPatch {
                 Logger.printException(() -> "addSearchMenuItem drawable not found");
                 return;
             }
-            icon.mutate().setTint(ThemeUtils.getAppForegroundColor());
+            icon.mutate().setTint(ActionBarMenu.getIconColor());
 
             // Placed before the search item of YouTube.
-            MenuItem menuItem = menu.add(Menu.NONE, MENU_ITEM_ID, searchItem.getOrder() - 1,
-                    str("morphe_playlist_search_hint"));
+            MenuItem menuItem = MENU_ITEM.add(menu, searchItem.getOrder() - 1,
+                    str("morphe_playlist_search_hint"), PlaylistSearchPatch::showSearchDialog);
             menuItem.setIcon(icon);
             menuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
-            menuItem.setOnMenuItemClickListener(item -> {
-                showSearchDialog();
-                return true;
-            });
-            menuItemRef = new WeakReference<>(menuItem);
-            updateMenuItem();
         } catch (Exception ex) {
             Logger.printException(() -> "addSearchMenuItem failure", ex);
         }
     }
 
-    private static void updateMenuItem() {
-        MenuItem menuItem = menuItemRef.get();
-        if (menuItem != null) {
-            menuItem.setVisible(isPlaylistBrowseId(currentBrowseId));
-        }
-    }
-
     private static void showSearchDialog() {
-        String browseId = currentBrowseId;
+        String playlistId = MENU_ITEM.getPlaylistId();
         Activity activity = Utils.getActivity();
-        if (!isPlaylistBrowseId(browseId) || activity == null) {
+        if (playlistId == null || activity == null) {
             return;
         }
-        String playlistId = browseId.substring(PLAYLIST_BROWSE_ID_PREFIX.length());
 
         SearchDialog.show(activity, str("morphe_playlist_search_hint"),
                 query -> search(activity, playlistId, query));
@@ -186,10 +158,5 @@ public final class PlaylistSearchPatch {
                 sheet.showVideos(results.matches, playlistId, !isComplete);
             });
         }
-    }
-
-    private static boolean isPlaylistBrowseId(String browseId) {
-        return browseId.length() > PLAYLIST_BROWSE_ID_PREFIX.length()
-                && browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX);
     }
 }

@@ -16,6 +16,7 @@ import app.morphe.patches.youtube.layout.hide.player.flyoutmenu.playerFlyoutPref
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -54,6 +55,7 @@ val videoEffectsPatch = videoEffectsPatch(
     },
     // 20.26 has an older video renderer without the passthrough shader.
     targetCompatible = { is_20_51_or_greater },
+    hasGlSurfaceViewType = { !is_21_51_or_greater },
     preferenceScreen = PreferenceScreen.VIDEO_PICTURE,
     hookVideoId = ::hookVideoId,
     executeBlock = {

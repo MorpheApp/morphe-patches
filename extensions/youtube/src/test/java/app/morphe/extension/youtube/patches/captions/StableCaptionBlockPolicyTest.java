@@ -17,6 +17,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.text.BreakIterator;
 import java.util.List;
@@ -24,6 +25,256 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 
 public class StableCaptionBlockPolicyTest {
+    @Test
+    public void completePrefixDoesNotDisablePlanningForLaterRevealsOrLinkedRows() {
+        String start = p(100, 5000, "Opening\nwords");
+        for (String tail : List.of(
+                p(2000, 4000, s(0, "we") + s(500, " continue")),
+                p(2000, 4000, s(20, "later")),
+                p(2000, 4000, s(0, "today") + s(700, " ")),
+                p(2000, 4000, "<s p='1'>pen</s>"),
+                p(2000, 4000, "."),
+                p(2000, 4000, " "),
+                p(2000, 200, "nested"),
+                "<p t='2000' d='1000' w='1' a='1'>\n</p>")) {
+            var mixed = automatic(start + tail);
+            assertNotNull(tail, mixed);
+            assertFalse(tail, mixed.nativeTiming);
+            assertFalse(tail, display(mixed, 80).isEmpty());
+        }
+    }
+
+    @Test
+    public void nativeWrapsProtectSpeakersAndOnlyRepairBadBreaks() {
+        var policy = automatic(p(100, 3000, "with the\nteam"));
+        assertEquals("with the team", policy.reflow("with the\nteam", false));
+        assertNull(policy.reflow("we came\nback home", false));
+        assertEquals("we came back home", policy.reflow("we came\nback home", true));
+        assertEquals("come home.", policy.reflow("come home\n.", false));
+        for (String protectedText : List.of("first\n>> next", "first\n  >> next", ">> A\n>> B",
+                "- One\n- Two", "Hello\n— Other", "with the\n[music]", "Name:\nYes", ">>   \nHi",
+                ",\n>> new turn", "first.\nSecond.", "extra\n\nspace", "a\nb\nc", "a\n", "\nb")) {
+            assertNull(protectedText, policy.reflow(protectedText, true));
+        }
+    }
+
+    private static StableCaptionBlockPolicy automatic(String paragraphs) {
+        return StableCaptionBlockPolicy.parseForStableBlocks(automaticDocument(paragraphs), CaptionPhrasing.EN);
+    }
+
+    static org.w3c.dom.Document automaticDocument(String paragraphs) {
+        var input = ("<timedtext format='3'><head><ws id='1' mh='2' ju='0' sd='3'/>"
+                + "<wp id='1' ap='6' ah='20' av='100' rc='2' cc='40'/></head>"
+                + "<body><w id='1' t='0' wp='1' ws='1'/>" + paragraphs + "</body></timedtext>")
+                .getBytes(StandardCharsets.UTF_8);
+        return CaptionXml.read(input);
+    }
+
+    @Test
+    public void completeAutomaticRowsBypassPlanningEvenWithOverlappingExpiries() {
+        var rows = p(100, 5999, "Okay uncle, look. The thing is.\nWe're gathering.")
+                + p(4050, 4161, "<s ac='240'>Is Şahin coming</s><s t='0'> with us?</s>");
+        var complete = automatic(rows);
+        assertNotNull(complete);
+        assertTrue(complete.nativeTiming);
+        assertTrue(complete.planDisplay(80, 60, true, (text, width) -> {
+            throw new AssertionError("Native-complete rows must bypass temporal planning");
+        }).isEmpty());
+        var requests = complete.sourceBlocks("en", true);
+        assertEquals(2, requests.size());
+        assertEquals(100, requests.getFirst().start);
+        assertEquals(4050, requests.getFirst().end);
+        assertEquals("Is Şahin coming with us?", requests.getLast().text);
+        assertEquals(8211, requests.getLast().end);
+    }
+
+    @Test public void bilingualSourceCanUseTwoCompleteTimedRepliesInsteadOfOneLongPair() {
+        var source = StableCaptionBlockPolicy.parseSource(CaptionXml.read(xml(
+                p(15000, 2299, ">> Şahin mi bize geliyor? >> Aynen.")
+                + p(17000, 2200, ">> He. >> Tamam, gel."))));
+        assertNotNull(source);
+        var single = source.sourceBlocks("tr", false);
+        assertEquals(1, single.size());
+        var pair = source.sourceBlocks("tr", true);
+        assertEquals(2, pair.size());
+        assertEquals(">> Şahin mi bize geliyor? >> Aynen.", pair.getFirst().text);
+        assertEquals(15000, pair.getFirst().start);
+        assertEquals(17000, pair.getFirst().end);
+        assertEquals(17000, pair.getLast().start);
+        assertEquals(19200, pair.getLast().end);
+        assertEquals(">> He. >> Tamam, gel.", pair.getLast().text);
+        assertSame(pair, source.sourceBlocks("tr", true));
+        assertEquals(single.getFirst().text, source.sourceBlocks("tr", false).getFirst().text);
+    }
+
+    @Test public void bilingualSentenceChangeRequiresBothTimingAndReadingRoom() {
+        String first = "We found a quiet path through the woods.";
+        String second = "The bridge is still closed.";
+        var timed = policy(p(0, 5600, s(0, first) + s(2800, " " + second)));
+        assertEquals(1, timed.sourceBlocks("en", false).size());
+        var pair = timed.sourceBlocks("en", true);
+        assertEquals(2, pair.size());
+        assertEquals(first, pair.getFirst().text);
+        assertEquals(second, pair.getLast().text);
+        assertEquals(2800, pair.getFirst().end);
+        assertEquals(2800, pair.getLast().start);
+
+        var tight = policy(p(0, 3200, s(0, first) + s(1600, " " + second)));
+        var coarse = policy(p(0, 5600, s(0, first + " " + second)));
+        for (var source : List.of(tight, coarse)) {
+            var held = source.sourceBlocks("en", true);
+            assertEquals(1, held.size());
+            assertEquals(first + " " + second, held.getFirst().text);
+        }
+    }
+
+    @Test public void aWideSourceAloneDoesNotJustifySplittingAnUnfinishedPhrase() {
+        var source = policy(p(0, 5200, s(0, "Everyone in the village makes")
+                + s(2600, " the same decision independently.")));
+        assertEquals(1, source.sourceBlocks("en", true).size());
+    }
+
+    @Test public void aSplitCannotLeaveTwoRushedChangesAcrossTheNextGroup() {
+        var source = policy(p(0, 6599, s(0, "ceviz, yabani tohum, ot falan topluyordu.")
+                + s(2680, " Ayrıca avlanarak proteince daha zengin")
+                + s(4640, " bir beslenme tarzı yakalayabiliyorlardı.")));
+        var blocks = source.sourceBlocks("tr", true);
+        assertEquals(2, blocks.size());
+        assertEquals(4640, blocks.getFirst().end);
+        assertEquals(4640, blocks.getLast().start);
+    }
+
+    @Test public void aLaterSentenceCanOnlySubdivideItsOwnTranslationContext() {
+        var source = policy(p(0, 10980, s(0, "hier Bergen auf")
+                + s(801, " Rügen. Ähm und eine Fahrt ist also die Sequenz aller")
+                + s(4280, " Stopps, die der Zug von")
+                + s(5641, " Anfang bis Ende macht.")
+                + s(6560, " Danach ist das eine neue Fahrt.")
+                + s(8761, " Hier sind die Verspätungen pro Stopp.")));
+        var single = source.sourceBlocks("de", false);
+        var pair = source.sourceBlocks("de", true);
+        for (var block : single) {
+            assertTrue(pair.stream().anyMatch(b -> b.start == block.start));
+            assertTrue(pair.stream().anyMatch(b -> b.end == block.end));
+        }
+        assertTrue(pair.getFirst().text.contains("Bergen auf Rügen"));
+        assertTrue(pair.stream().anyMatch(b -> b.start == 8761));
+    }
+
+    @Test public void providerDoesNotForceAShortFlashToSeparateSpeakers() {
+        var document = CaptionXml.read(xml(p(0, 3600, s(0, "Yes.") + s(1100, " &gt;&gt;") + s(1350, " Really?"))));
+        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, CaptionPhrasing.EN);
+        var turns = policy.sourceBlocks("en");
+        assertEquals(1, turns.size());
+        assertEquals("Yes. >> Really?", turns.getFirst().text);
+    }
+
+    @Test public void providerKeepsBothTimedTurnsWhenThereIsTimeToReadThem() {
+        var document = CaptionXml.read(xml(p(0, 3600, s(0, "Yes.") + s(1700, " &gt;&gt;") + s(1950, " Really?"))));
+        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, CaptionPhrasing.EN);
+        var turns = policy.sourceBlocks("en");
+        assertEquals(2, turns.size());
+        assertEquals("Yes.", turns.get(0).text);
+        assertEquals(1700, turns.get(0).end);
+        assertEquals(1700, turns.get(1).start);
+        assertEquals(">> Really?", turns.get(1).text);
+    }
+
+    @Test public void aLaterTurnDoesNotRewardRevealingTheNextPhraseFourSecondsEarly() {
+        var document = CaptionXml.read(xml(p(0, 7501, s(0, ">> Vezirci doymadın mı daha? >> Kanka mide gel de mide oynayalım")
+                + s(4001, " seninle. >> Oy.") + s(5601, " >> Kanka mide çar var. >> Sen ki ama."))));
+        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, CaptionPhrasing.forLanguage("tr"));
+        var turns = policy.sourceBlocks("tr");
+        assertEquals(2, turns.size());
+        assertEquals(4001, turns.getFirst().end);
+    }
+
+    @Test public void providerCannotDetachAnIndividuallyTimedSpeakerMarker() {
+        var document = CaptionXml.read(xml(p(0, 4800, s(0, "&gt;&gt;") + s(1800, " Hold on."))));
+        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, CaptionPhrasing.EN);
+        var turns = policy.plan(text -> !text.contains(">> "));
+        assertEquals(1, turns.size());
+        assertEquals(">> Hold on.", turns.getFirst().text);
+        assertFalse(turns.getFirst().fits);
+    }
+
+    @Test
+    public void aRecordedReplyStartsItsOwnBlockWhenBothTurnsHaveEnoughExposure() {
+        var document = CaptionXml.read(xml(p(0, 4900, s(0, "Are you ready?") + s(2200, " &gt;&gt; Yes."))));
+        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, CaptionPhrasing.EN);
+        var blocks = display(policy, 100);
+        assertEquals(2, blocks.size());
+        assertEquals("Are you ready?", blocks.get(0).text);
+        assertEquals(2200, blocks.get(0).end);
+        assertEquals(2200, blocks.get(1).start);
+        assertEquals(">> Yes.", blocks.get(1).text);
+    }
+
+    @Test
+    public void aSpeakerMarkerAloneDoesNotForceAFlash() {
+        var document = CaptionXml.read(xml(p(0, 2500, s(0, "Yes.") + s(100, " &gt;&gt; Really?"))));
+        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, CaptionPhrasing.EN);
+        var blocks = display(policy, 100);
+        assertEquals(1, blocks.size());
+        assertTrue(blocks.getFirst().fits);
+        assertEquals("Yes. >> Really?", blocks.getFirst().text);
+        assertEquals(2500, blocks.getFirst().end);
+    }
+
+    @Test
+    public void onlyUnspacedJapaneseScriptNeighborsLoseTheInferredSeparator() {
+        assertTrue(CaptionPhrasing.forLanguage("ja-JP").unspacedJoin("本日", "の"));
+        assertFalse(CaptionPhrasing.CJK.unspacedJoin("本日 ", "の"));
+        assertFalse(CaptionPhrasing.CJK.unspacedJoin("AI", "の"));
+        assertFalse(CaptionPhrasing.forLanguage("ko").unspacedJoin("漢", "字"));
+        var doc = CaptionXml.read(xml(p(0, 3000, s(0, "本日")) + p(1800, 3000, s(0, "の研究"))));
+        var result = display(StableCaptionBlockPolicy.parseForStableBlocks(doc, CaptionPhrasing.CJK), 100);
+        assertEquals("本日の研究", result.stream().map(b -> b.text).collect(Collectors.joining()));
+    }
+
+    @Test
+    public void weakBoundariesUseTheRenditionLanguageAndWholeWords() {
+        assertTrue(CaptionPhrasing.forLanguage("de-DE").binds("mit ihnen", 4));
+        assertTrue(CaptionPhrasing.TR.binds("onun GİBİ düşün", 5));
+        assertFalse(CaptionPhrasing.EN.binds("onun gibi düşün", 5));
+        assertFalse(CaptionPhrasing.TR.binds("onun gibisi", 5));
+        assertFalse(CaptionPhrasing.TR.binds("test mi2", 5));
+        assertTrue(CaptionPhrasing.HI.binds("सहायता से", 7));
+        assertTrue(CaptionPhrasing.AR.binds("في العالم", 3));
+        assertFalse(CaptionPhrasing.UNKNOWN.binds("the answer", 4));
+        assertTrue(CaptionPhrasing.UNKNOWN.binds(">> hello", 3));
+    }
+
+    @Test
+    public void cachedTimelineFramesKeepTheirSampledRequestWhenRebound() {
+        var state = new StableCaptionBlocks.State(false);
+        state.nativeRequest = new CaptionTracks.NativeRequest(null, new WeakReference<>(new Object()));
+        var first = new StableCaptionBlocks.Frame(state, 120100, 8);
+        assertEquals(first, new StableCaptionBlocks.Frame(state, 120150, 8));
+
+        state.nativeRequest = new CaptionTracks.NativeRequest(null, new WeakReference<>(new Object()));
+        var rebound = new StableCaptionBlocks.Frame(state, 100, 8);
+        assertFalse(first.equals(rebound));
+        assertFalse(first.usesBlockLayout());
+        assertSame(state.nativeRequest, rebound.origin);
+    }
+
+    @Test
+    public void oversizedWordsStayNativeAndLeaveTheFollowingRowEligible() {
+        StringBuilder text = new StringBuilder();
+        for (int i = 0; i < 50; i++) text.append(s(100 * i, "x".repeat(86) + " "));
+        var policy = StableCaptionBlockPolicy.parseForStableBlocks(CaptionXml.read(xml(
+                p(0, 5000, text.toString()) + p(9000, 1500, "last"))));
+        var pages = policy.planDisplay(60, 60, false, (value, width) -> {
+            assertTrue(value.length() <= StableCaptionBlockPolicy.MAX_BLOCK_CHARS);
+            return measureDisplayText(value, width);
+        });
+        for (int i = 0; i < 50; i++) assertFalse(StableCaptionBlockPolicy.at(pages, i * 100).fits);
+        assertNull(StableCaptionBlockPolicy.at(pages, 5000));
+        assertEquals("last", StableCaptionBlockPolicy.at(pages, 9000).text);
+        assertTrue(StableCaptionBlockPolicy.at(pages, 9000).fits);
+    }
+
     static byte[] xml(String body) {
         return ("<timedtext format='3'><head><ws id='1' sd='3'/></head><body><w t='0' id='1'/>"
                         + body
@@ -40,50 +291,13 @@ public class StableCaptionBlockPolicyTest {
     }
 
     private static StableCaptionBlockPolicy parse(byte[] input) {
-        return StableCaptionBlockPolicy.parse(CaptionXml.read(input));
+        return StableCaptionBlockPolicy.parseSource(CaptionXml.read(input));
     }
 
     static StableCaptionBlockPolicy policy(String body) {
         StableCaptionBlockPolicy p = parse(xml(body));
         assertNotNull(p);
         return p;
-    }
-
-    @Test
-    public void fitRejectionReportsTimingAndOverflowWithoutCueText() {
-        var document = CaptionXml.read(xml(p(1000, 3500, "<s>Private</s>" + s(0, " sample"))));
-        var traced = StableCaptionBlockPolicy.parseForStableBlocks(document, true);
-        var normal = StableCaptionBlockPolicy.parseForStableBlocks(document);
-        StableCaptionBlockPolicy.Measure measure = (text, width, source) ->
-                new StableCaptionBlockPolicy.Lines(4, 52);
-        var block = traced.planDisplay(50, measure).get(0);
-        var normalBlock = normal.planDisplay(50, measure).get(0);
-        assertFalse(block.fits);
-        assertEquals(normalBlock.text, block.text);
-        assertEquals(normalBlock.start, block.start);
-        assertEquals(normalBlock.end, block.end);
-        assertNull(normalBlock.rejection);
-
-        String details = traced.describeFitRejection(block, 50, measure);
-        assertTrue(details, details.contains("reason=noMeasuredFit"));
-        assertTrue(details, details.contains("lines=4 widestPx=52 exceedsLines=true exceedsWidth=true"));
-        assertTrue(details, details.contains("boundaryCount=1"));
-        assertTrue(details, details.contains("startMs=1000 durationMs=3500 segments=2 timedSegments=1 "
-                + "distinctSegmentStarts=1 atoms=1 newAtoms=1"));
-        assertFalse(details, details.contains("Private"));
-    }
-
-    @Test
-    public void fitRejectionDistinguishesShapedTextFromMissingSplitBoundary() {
-        var document = CaptionXml.read(xml(p(1000, 3500, s(0, "un") + s(1000, "split"))));
-        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, true);
-        StableCaptionBlockPolicy.Measure measure = (text, width, source) ->
-                new StableCaptionBlockPolicy.Lines(text.length() <= 2 ? 1 : 3, 40);
-        var block = policy.planDisplay(50, measure).get(0);
-        String details = policy.describeFitRejection(block, 50, measure);
-        assertTrue(details, details.contains("reason=noValidBoundaryInFittingPrefix"));
-        assertTrue(details, details.contains("fittingPrefixAtoms=1"));
-        assertTrue(details, details.contains("distinctSegmentStarts=2 atoms=2"));
     }
 
     @Test
@@ -96,15 +310,9 @@ public class StableCaptionBlockPolicyTest {
         var policy = StableCaptionBlockPolicy.parseForStableBlocks(document);
         assertNotNull(policy);
         assertEquals("One line today.", policy.sourceBlocks("en").get(0).text);
-        var blocks = policy.planDisplay(30, (text, limit, source) -> {
-            if (source) {
-                assertEquals("One\n line today.", text);
-                return new StableCaptionBlockPolicy.Lines(2, 12);
-            }
-            return new StableCaptionBlockPolicy.Lines(text.length() > limit ? 2 : 1,
-                    Math.min(text.length(), limit));
-        });
-        assertEquals(12, blocks.get(0).sourceTarget);
+        var blocks = display(policy, 30);
+        assertEquals("One line today.", blocks.getFirst().text);
+        assertEquals(1000, blocks.getFirst().start);
     }
 
     @Test
@@ -136,7 +344,9 @@ public class StableCaptionBlockPolicyTest {
             var stable = StableCaptionBlockPolicy.parseForStableBlocks(document);
             var source = StableCaptionBlockPolicy.parseSource(document);
             assertNotNull(stable);
-            assertTrue(stable.preserveNativeWindow);
+            assertTrue(stable.nativeTiming);
+            assertTrue(display(stable, 40).isEmpty());
+            assertEquals(40L + 6000L * (atomLimit - 1), stable.sourceBlocks("en", false).getLast().start);
             assertNotNull(source);
             assertTrue(stable.traceSource().startsWith("atoms=" + atomLimit + " "));
             assertTrue(source.traceSource().startsWith("atoms=" + atomLimit + " "));
@@ -151,26 +361,52 @@ public class StableCaptionBlockPolicyTest {
             var document = CaptionXml.read(input);
             String original = document.getElementsByTagName("s").item(0).getTextContent();
             assertTrue(original.contains("\n"));
-            assertNull(StableCaptionBlockPolicy.parse(document));
+            assertEquals(original.replace('\n', ' '),
+                    StableCaptionBlockPolicy.parseSource(document).sourceBlocks("en", false).getFirst().text);
             var policy = StableCaptionBlockPolicy.parseForStableBlocks(document);
             assertNotNull("Safe native ASR window must produce a Stable policy", policy);
-            assertTrue(policy.preserveNativeWindow);
-            var plan = policy.planDisplay(50, (text, limit, source) -> {
-                if (source) {
-                    assertEquals(original, text);
-                    return new StableCaptionBlockPolicy.Lines(2, 39);
-                }
-                return measureDisplayText(text, limit, false);
-            });
-            assertEquals(1, plan.size());
-            var block = plan.getFirst();
-            assertTrue(block.fits);
+            assertTrue(policy.nativeTiming);
+            assertTrue(display(policy, 40).isEmpty());
+            var block = policy.sourceBlocks("en", false).getFirst();
             assertEquals(40L, block.start);
             assertEquals(5879L, block.end);
             assertEquals(original.replace('\n', ' '), block.text);
-            assertEquals(39, block.sourceTarget);
-            assertTrue(block.layoutWidth > 0);
             assertEquals(original, document.getElementsByTagName("s").item(0).getTextContent());
+        }
+    }
+
+    @Test
+    public void automaticRightJustificationWorksForRollingAndCompleteTracksOnlyInTheAsrGrid() {
+        String header = "<timedtext format='3'><head><ws id='1' mh='2' ju='1' sd='3'/>"
+                + "<wp id='1' ap='6' ah='20' av='100' rc='2' cc='40'/></head>"
+                + "<body><w id='1' t='0' wp='1' ws='1'/>";
+        String end = "</body></timedtext>";
+        String text = "في عام 1988";
+        var complete = CaptionXml.read((header + p(40, 2600, text) + end).getBytes(StandardCharsets.UTF_8));
+        var direct = StableCaptionBlockPolicy.parseForStableBlocks(complete);
+        assertNotNull(direct);
+        assertTrue(direct.nativeTiming);
+        assertTrue(display(direct, 40).isEmpty());
+        assertNull(StableCaptionBlockPolicy.parseManual(complete));
+
+        String timed = p(40, 2600, s(0, "في عام") + s(1100, " 1988")) + end;
+        var document = CaptionXml.read((header + timed).getBytes(StandardCharsets.UTF_8));
+        var rolling = StableCaptionBlockPolicy.parseForStableBlocks(document, CaptionPhrasing.AR);
+        assertNotNull(rolling);
+        var page = display(rolling, 800).getFirst();
+        assertEquals(text, page.text);
+        assertEquals(40, page.start);
+        assertEquals(2640, page.end);
+        assertEquals("1", document.getElementsByTagName("ws").item(0).getAttributes()
+                .getNamedItem("ju").getNodeValue());
+
+        for (String other : List.of(header.replace("ap='6' ah='20'", "ap='7' ah='50'"),
+                header.replace(" rc='2'", ""), header.replace("cc='40'", "cc='29'"),
+                header.replace("mh='2'", "mh='0'"), header.replace("sd='3'", "pd='2'"),
+                header.replace("sd='3'", "wfc='1'"), header.replace("wp='1' ", ""))) {
+            var protectedWindow = CaptionXml.read((other + timed).getBytes(StandardCharsets.UTF_8));
+            assertNotNull(protectedWindow);
+            assertNull(other, StableCaptionBlockPolicy.parseForStableBlocks(protectedWindow));
         }
     }
 
@@ -200,7 +436,7 @@ public class StableCaptionBlockPolicyTest {
         }
         var standard = CaptionXml.read(("<timedtext format='3'><head>" + header + "</head>" + body)
                 .getBytes(StandardCharsets.UTF_8));
-        assertTrue(StableCaptionBlockPolicy.parseForStableBlocks(standard).preserveNativeWindow);
+        assertNotNull(StableCaptionBlockPolicy.parseForStableBlocks(standard));
     }
 
     @Test public void sharedSourceFallbackDoesNotJoinPunctuationAcrossClear() {
@@ -247,8 +483,10 @@ public class StableCaptionBlockPolicyTest {
     @Test public void sharedSourceAcceptsNativeGroupedAsrWithoutInventingWordTimes() {
         byte[] input = xml(p(0, 5880, "Everyone's final straw with Windows is a\nlittle bit different. Maybe it's a")
                 + p(4080, 6840, "headline about yet another privacy\nissue. Maybe it's an update at a really"));
-        assertNull(parse(input)); // Existing native/translated policy remains conservative.
-        var source = StableCaptionBlockPolicy.parseSource(CaptionXml.read(input));
+        var source = parse(input);
+        var display = StableCaptionBlockPolicy.parseForStableBlocks(CaptionXml.read(input));
+        assertNotNull(display);
+        assertEquals(4080, display.sourceBlocks("en", false).getFirst().end);
         assertNotNull(source);
         var blocks = source.sourceBlocks("en");
         assertEquals(2, blocks.size());
@@ -258,6 +496,19 @@ public class StableCaptionBlockPolicyTest {
         assertEquals(10920, blocks.get(1).end);
         assertFalse(blocks.get(0).text.contains("\n"));
         assertTrue(blocks.get(0).text.contains("a little"));
+    }
+
+    @Test public void providerLimitCountsWordsAfterHostWrapsAndPreservesAnOversizedAtom() {
+        for (String space : List.of(" ", "   ", "\t", "\r\n", " \n\n ")) {
+            String exact = String.join(space, java.util.Collections.nCopies(15, "word"));
+            var blocks = policy(p(0, 4000, s(0, exact)) + p(4100, 4000, s(0, exact + " extra")))
+                    .sourceBlocks("en", false);
+            assertEquals(2, blocks.size());
+            assertTrue(blocks.getFirst().fits);
+            assertFalse(blocks.getLast().fits);
+            assertEquals("word ".repeat(15) + "extra", blocks.getLast().text);
+            assertEquals(4100, blocks.getLast().start);
+        }
     }
 
     @Test
@@ -339,7 +590,7 @@ public class StableCaptionBlockPolicyTest {
                         .getBytes(StandardCharsets.UTF_8);
         var document = CaptionXml.read(source);
         assertNotNull(document);
-        var policy = StableCaptionBlockPolicy.parse(document);
+        var policy = StableCaptionBlockPolicy.parseSource(document);
         assertNotNull(policy);
         var before = policy.plan(text -> true);
         byte[] repaired = TranslatedRollingCaptionPolicy.repair(source, document);
@@ -379,20 +630,11 @@ public class StableCaptionBlockPolicyTest {
         assertEquals(7000, b.get(0).end);
     }
 
-    @Test
-    public void measuresCenteredRollingSourceWithLeftAlignedText() {
-        var document = CaptionXml.read(("<timedtext format='3'><head>"
-                + "<wp id='1' ap='7' ah='50' av='100'/><ws id='1' mh='2' ju='0'/></head>"
-                + "<body><w t='0' id='1' wp='1' ws='1'/>"
-                + p(0, 4000, "one two.") + p(2000, 5000, "three four.")
-                + "</body></timedtext>").getBytes(StandardCharsets.UTF_8));
-        var policy = StableCaptionBlockPolicy.parse(document);
-        assertNotNull(policy);
-        assertEquals(11, policy.planDisplay(40, StableCaptionBlockPolicyTest::measureDisplayText)
-                .getFirst().layoutWidth);
+    private static List<StableCaptionBlockPolicy.Block> display(StableCaptionBlockPolicy policy, int width) {
+        return policy.planDisplay(width, width, true, StableCaptionBlockPolicyTest::measureDisplayText);
     }
 
-    private static StableCaptionBlockPolicy.Lines measureDisplayText(String text, int limit, boolean source) {
+    private static StableCaptionBlockPolicy.Lines measureDisplayText(String text, int limit) {
         BreakIterator boundaries = BreakIterator.getLineInstance(Locale.ROOT);
         boundaries.setText(text);
         int lines = 1, widest = 0, start = boundaries.first(), lineStart = start;
@@ -411,215 +653,12 @@ public class StableCaptionBlockPolicyTest {
     }
 
     @Test
-    public void restoresNaturalLineWidthWithoutChangingTheBlockOrClock() {
-        String first = "one two.", second = "three four.";
-        var policy = policy(p(0, 4000, first) + p(2000, 5000, second));
-        int capacity = 40;
-        var original = policy.plan(text -> measureDisplayText(text, capacity, false).count() <= 2);
-        var compact = policy.planDisplay(capacity, StableCaptionBlockPolicyTest::measureDisplayText);
-        assertEquals(1, original.size());
-        assertEquals(1, compact.size());
-        var block = compact.getFirst();
-        assertEquals(original.getFirst().text, block.text);
-        assertEquals(original.getFirst().start, block.start);
-        assertEquals(original.getFirst().end, block.end);
-        var before = measureDisplayText(block.text, capacity, false);
-        var after = measureDisplayText(block.text, block.layoutWidth, false);
-        assertEquals(1, before.count());
-        assertEquals(2, after.count());
-        int naturalWidth = Math.max(measureDisplayText(first, capacity, true).widest(),
-                measureDisplayText(second, capacity, true).widest());
-        assertEquals(naturalWidth, block.layoutWidth);
-        assertTrue(after.widest() <= naturalWidth);
-        assertTrue(after.widest() < before.widest());
-    }
-
-    @Test
-    public void onlyWidensEnoughForTwoLinesWithinTheUsersLimit() {
-        var source = policy(p(0, 3000, "first") + p(1000, 3000, "next") + p(2000, 3000, "last."));
-        int capacity = 18;
-        var plan = source.planDisplay(capacity, (text, width, isSource) -> {
-            int lines = (text.length() + width - 1) / width;
-            return new StableCaptionBlockPolicy.Lines(lines, Math.min(width, text.length()));
-        });
-        assertEquals(1, plan.size());
-        var block = plan.getFirst();
-        assertEquals("first next last.", block.text);
-        assertEquals(8, block.layoutWidth);
-        assertEquals(0, block.start);
-        assertEquals(5000, block.end);
-    }
-
-    @Test
-    public void nativeFallbackKeepsOverwideGlyphsOutsideTheBlockPlan() {
-        var source = policy(p(0, 3000, "Wide"));
-        var block = source.planDisplay(10, (text, width, isSource) ->
-                new StableCaptionBlockPolicy.Lines(1, 11)).getFirst();
-        assertFalse(block.fits);
-        assertEquals("Wide", block.text);
-    }
-
-    @Test
-    public void measuresEachSourceParagraphOnceWhenItSpansSeveralBlocks() {
-        String words = s(0, "aaa ") + s(1500, "bbb ") + s(3000, "ccc ") + s(4500, "ddd");
-        var source = policy(p(0, 6000, words));
-        int[] sourceMeasurements = {0};
-        var blocks = source.planDisplay(5, (text, width, isSource) -> {
-            if (isSource) sourceMeasurements[0]++;
-            return new StableCaptionBlockPolicy.Lines((text.length() + width - 1) / width,
-                    Math.min(width, text.length()));
-        });
-        assertTrue(blocks.size() > 1);
-        assertEquals(1, sourceMeasurements[0]);
-    }
-
-    @Test
-    public void preservesCjkAndRtlTextWhenSelectingTheDisplayWidth() {
-        for (var rows : List.of(List.of("今日はいい天気です。", "散歩に行きましょう。"),
-                List.of("هذا سطر قصير.", "وهذا السطر التالي."))) {
-            var source = policy(p(0, 4000, rows.get(0)) + p(2000, 5000, rows.get(1)));
-            int limit = 40;
-            var original = source.plan(text -> measureDisplayText(text, limit, false).fits(limit));
-            var displayed = source.planDisplay(limit, StableCaptionBlockPolicyTest::measureDisplayText);
-            assertEquals(original.size(), displayed.size());
-            for (int i = 0; i < displayed.size(); i++) {
-                var block = displayed.get(i);
-                assertEquals(original.get(i).text, block.text);
-                assertEquals(original.get(i).start, block.start);
-                assertEquals(original.get(i).end, block.end);
-                assertTrue(block.layoutWidth > 0 && block.layoutWidth <= limit);
-                assertTrue(measureDisplayText(block.text, block.layoutWidth, false).fits(block.layoutWidth));
-            }
-        }
-    }
-
-    @Test
-    public void recordsCompactWidthWithoutMeasuringNonCenteredSourceRows() {
-        var document = CaptionXml.read(("<timedtext format='3'><head>"
-                + "<wp id='1' ap='6' ah='12'/></head>"
-                + "<body><w t='0' id='1' wp='1'/>"
-                + p(0, 3000, "first") + "</body></timedtext>").getBytes(StandardCharsets.UTF_8));
-        var source = StableCaptionBlockPolicy.parse(document);
-        assertNotNull(source);
-        var block = source.planDisplay(600, (text, width, isSource) -> {
-            assertFalse(isSource);
-            return measureDisplayText(text, width, false);
-        }).getFirst();
-        assertEquals(5, block.layoutWidth);
-        assertEquals("first", block.text);
-    }
-
-    @Test
-    public void replansTimedWordsAcrossWidthAndMetricChangesWithoutChangingSourceClock() {
-        String[] words = {"alpha ", "bravo ", "charlie ", "delta ", "echo ", "foxtrot."};
-        StringBuilder segments = new StringBuilder();
-        for (int i = 0; i < words.length; i++) segments.append(s(i * 1200, words[i]));
-        var source = policy(p(0, 8400, segments.toString()));
-        var providerSource = source.sourceBlocks("en");
-        for (int glyphWidth : new int[]{1, 2, 3}) {
-            int widestBlockCount = 0;
-            for (int percent : new int[]{100, 80, 65, 50, 100}) {
-                int limit = CaptionViewportPolicy.limitWindowWidth(68, 68, 8, percent) - 8;
-                StableCaptionBlockPolicy.Measure metrics = (text, width, isSource) -> {
-                    int capacity = Math.max(1, width / glyphWidth);
-                    return new StableCaptionBlockPolicy.Lines(
-                            (text.length() + capacity - 1) / capacity,
-                            Math.min(capacity, text.length()) * glyphWidth);
-                };
-                var blocks = source.planDisplay(limit, metrics);
-                assertEquals(String.join("", words), String.join(" ", blocks.stream().map(b -> b.text).toList()));
-                if (percent == 100) {
-                    if (widestBlockCount == 0) widestBlockCount = blocks.size();
-                    else assertEquals(widestBlockCount, blocks.size());
-                } else if (percent == 50 && glyphWidth == 3) {
-                    assertTrue(blocks.size() > widestBlockCount);
-                }
-                long end = 0;
-                for (var block : blocks) {
-                    assertTrue(block.fits);
-                    assertTrue(block.layoutWidth > 0 && block.layoutWidth <= limit);
-                    assertTrue(metrics.measure(block.text, block.layoutWidth, false).fits(block.layoutWidth));
-                    assertEquals(0, block.start % 1200);
-                    assertEquals(end, block.start);
-                    end = block.end;
-                }
-                assertEquals(8400, end);
-                for (var block : blocks.reversed()) {
-                    assertSame(block, StableCaptionBlockPolicy.at(blocks, block.start));
-                }
-                assertSame(providerSource, source.sourceBlocks("en"));
-            }
-        }
-    }
-
-    @Test
-    public void displayPlanPrefersCompletePhrasesAtRealSegmentBoundaries() {
-        String sentence = "One short example is enough. Then we can compare the next result carefully.";
-        String[] words = sentence.split("(?= )");
-        StringBuilder segments = new StringBuilder();
-        for (int i = 0; i < words.length; i++) segments.append(s(i * 360, words[i]));
-        int duration = words.length * 360 + 280;
-        int secondStart = 1000 + words.length * 360 + 650;
-        var policy = policy(p(1000, duration, segments.toString())
-                + p(secondStart, duration, segments.toString()));
-        var providerPlan = policy.sourceBlocks("en");
-        var display = policy.planDisplay(60, 33, true, StableCaptionBlockPolicyTest::measureDisplayText);
-        assertEquals(List.of("One short example is enough.", "Then we can compare the next result carefully.",
-                        "One short example is enough.", "Then we can compare the next result carefully."),
-                display.stream().map(block -> block.text).toList());
-        assertEquals(List.of(1000L, 2800L, (long) secondStart, secondStart + 1800L),
-                display.stream().map(block -> block.start).toList());
-        for (var block : display) {
-            assertTrue(block.fits);
-            assertTrue(block.end - block.start >= 1500);
-            assertTrue(measureDisplayText(block.text, block.layoutWidth, false).fits(block.layoutWidth));
-        }
-        assertSame(providerPlan, policy.sourceBlocks("en"));
-    }
-
-    @Test
-    public void displayPlanDistributesReadingTimeWhenNoAllLongPlanFits() {
-        var policy = policy(p(0, 6400, s(0, "one") + s(511, " makes") + s(920, " a")
-                + s(1059, " second") + s(1309, " example") + s(1768, " for") + s(2308, " testing")
-                + s(2576, " the") + s(2770, " caption") + s(2886, " line") + s(3052, " timing.")));
-        var blocks = policy.planDisplay(16, 16, true, StableCaptionBlockPolicyTest::measureDisplayText);
-        assertEquals(List.of(0L, 1309L, 2770L), blocks.stream().map(block -> block.start).toList());
-        assertEquals("one makes a second example for testing the caption line timing.",
-                String.join(" ", blocks.stream().map(block -> block.text).toList()));
-        assertEquals(6400L, blocks.getLast().end);
-        assertTrue(blocks.stream().allMatch(block -> block.fits));
-    }
-
-    @Test
-    public void automaticWidthExpandsForTheWrappedAsrRowWithoutRetiming() throws Exception {
-        try (var fixture = getClass().getResourceAsStream("/captions/asr-native-wrap.srv3")) {
-            assertNotNull(fixture);
-            var source = StableCaptionBlockPolicy.parseForStableBlocks(CaptionXml.read(fixture.readAllBytes()));
-            assertNotNull(source);
-            var manual = source.planDisplay(25, StableCaptionBlockPolicyTest::measureDisplayText);
-            var automatic = source.planDisplay(50, 32, true, StableCaptionBlockPolicyTest::measureDisplayText);
-            assertEquals(1, manual.stream().filter(block -> !block.fits).count());
-            assertEquals(0, automatic.stream().filter(block -> !block.fits).count());
-            var before = manual.getFirst();
-            var after = automatic.getFirst();
-            assertEquals(before.start, after.start);
-            assertEquals(before.end, after.end);
-            assertEquals(before.text, after.text);
-            assertEquals(40, after.layoutWidth);
-            assertTrue(measureDisplayText(after.text, after.layoutWidth, false).fits(after.layoutWidth));
-            assertSame(after, StableCaptionBlockPolicy.at(automatic, 40));
-            assertNull(StableCaptionBlockPolicy.at(automatic, after.end));
-        }
-    }
-
-    @Test
     public void automaticWidthPreservesTimedUnicodeAcrossGeometryChanges() {
         var policy = policy(p(0, 6800, s(0, "النص ") + s(1600, "التجريبي. ")
                 + s(3200, "今日は晴れ。 ") + s(4900, "emoji 👩‍💻.")));
         var provider = policy.sourceBlocks("ar");
         for (int cap : new int[]{32, 16, 32}) {
-            var blocks = policy.planDisplay(cap, Math.min(20, cap), true,
-                    StableCaptionBlockPolicyTest::measureDisplayText);
+            var blocks = display(policy, cap);
             assertEquals("النص التجريبي. 今日は晴れ。 emoji 👩‍💻.",
                     String.join(" ", blocks.stream().map(block -> block.text).toList()));
             long end = 0;
@@ -627,7 +666,7 @@ public class StableCaptionBlockPolicyTest {
                 assertEquals(end, block.start);
                 assertTrue(block.fits);
                 assertTrue(block.layoutWidth <= cap);
-                assertTrue(measureDisplayText(block.text, block.layoutWidth, false).fits(block.layoutWidth));
+                assertTrue(measureDisplayText(block.text, block.layoutWidth).fits(block.layoutWidth));
                 assertSame(block, StableCaptionBlockPolicy.at(blocks, block.start));
                 end = block.end;
             }
@@ -639,7 +678,7 @@ public class StableCaptionBlockPolicyTest {
     @Test
     public void automaticWidthKeepsShortTextOnOneLineAndUsesBoundedWidthBands() {
         assertEquals(20, StableCaptionBlockPolicy.automaticDisplayWidth(40, 80,
-                width -> measureDisplayText("short", width, false)));
+                width -> measureDisplayText("short", width)));
         assertEquals(40, StableCaptionBlockPolicy.automaticDisplayWidth(40, 80,
                 width -> new StableCaptionBlockPolicy.Lines(2, 35)));
         assertEquals(50, StableCaptionBlockPolicy.automaticDisplayWidth(40, 80,
@@ -683,12 +722,12 @@ public class StableCaptionBlockPolicyTest {
     public void keepsAnIndivisibleLongDisplayBlockWholeOnNativeFallback() {
         String phrase = "several words but only one trustworthy timestamp";
         var source = policy(p(1000, 3000, s(0, phrase)));
-        var blocks = source.planDisplay(10, (text, width, sourceRow) ->
-                new StableCaptionBlockPolicy.Lines((text.length() + width - 1) / width, width));
+        var blocks = display(source, 10);
         assertEquals(1, blocks.size());
         var block = blocks.getFirst();
         assertFalse(block.fits);
-        assertEquals(phrase, block.text);
+        assertTrue(block.text.isEmpty());
+        assertEquals(phrase, source.sourceBlocks("en").getFirst().text);
         assertEquals(1000, block.start);
         assertEquals(4000, block.end);
     }
@@ -866,10 +905,14 @@ public class StableCaptionBlockPolicyTest {
                         p(505359, 4400, first)
                                 + p(507440, 4959, s(0, "ve ") + s(2159, "Linux,"))
                                 + p(514159, 3281, dense.toString()));
-        var blocks = p.plan(text -> text.length() <= 110);
-        double worst = 0;
-        for (var b : blocks) worst = Math.max(worst, b.text.length() * 1000.0 / (b.end - b.start));
-        assertTrue("dense translation must borrow reading time, worst=" + worst, worst < 40);
+        for (var blocks : List.of(p.plan(text -> text.length() <= 110), display(p, 55))) {
+            double worst = 0;
+            for (var b : blocks) {
+                assertTrue(b.fits);
+                worst = Math.max(worst, b.text.length() * 1000.0 / (b.end - b.start));
+            }
+            assertTrue("dense translation must borrow reading time, worst=" + worst, worst < 40);
+        }
     }
 
     @Test
@@ -938,7 +981,7 @@ public class StableCaptionBlockPolicyTest {
 
     @Test public void sourceSnapshotIsImmutable() {
         var document = doc(p(0, 4000, "original"));
-        var source = StableCaptionBlockPolicy.parse(document);
+        var source = StableCaptionBlockPolicy.parseSource(document);
         document.getElementsByTagName("p").item(0).setTextContent("changed");
         assertEquals("original", source.sourceBlocks("en").get(0).text);
     }
@@ -951,7 +994,7 @@ public class StableCaptionBlockPolicyTest {
         position.setAttribute("ah", "10");
         position.setAttribute("av", "10");
         head.appendChild(position);
-        assertNotNull(StableCaptionBlockPolicy.parse(positioned));
+        assertNotNull(StableCaptionBlockPolicy.parseSource(positioned));
         assertNull(StableCaptionBlockPolicy.parseManual(positioned));
         var inline = doc(p(0, 4000, "hello"));
         ((org.w3c.dom.Element) inline.getElementsByTagName("w").item(0)).setAttribute("wp", "1");
@@ -963,7 +1006,7 @@ public class StableCaptionBlockPolicyTest {
         assertNotNull(StableCaptionBlockPolicy.parseManual(doc(p(0, 4000, "hello"))));
         var automatic = doc(p(0, 4000, "hello"));
         automatic.getElementsByTagName("head").item(0).appendChild(automatic.createElement("ws"));
-        assertNotNull(StableCaptionBlockPolicy.parse(automatic));
+        assertNotNull(StableCaptionBlockPolicy.parseSource(automatic));
         assertNotNull(StableCaptionBlockPolicy.parseManual(automatic));
     }
     @Test public void manualCuesKeepTheirOwnClockAndDoNotMergeAcrossShortGaps() {
@@ -1049,4 +1092,404 @@ public class StableCaptionBlockPolicyTest {
         assertNull(StableCaptionBlockPolicy.parseSource(doc(body)));
     }
 
+
+    @Test
+    public void replansTimedWordsAcrossWidthAndMetricChangesWithoutChangingSourceClock() {
+        String[] words = {"alpha ", "bravo ", "charlie ", "delta ", "echo ", "foxtrot."};
+        StringBuilder segments = new StringBuilder();
+        for (int i = 0; i < words.length; i++) segments.append(s(i * 1200, words[i]));
+        var source = policy(p(0, 8400, segments.toString()));
+        var providerSource = source.sourceBlocks("en");
+        for (int glyphWidth : new int[]{1, 2, 3}) {
+            int widestBlockCount = 0;
+            for (int percent : new int[]{100, 80, 65, 50, 100}) {
+                int limit = CaptionViewportPolicy.limitWindowWidth(68, 68, 8, percent) - 8;
+                StableCaptionBlockPolicy.Measure metrics = (text, width) -> {
+                    int capacity = Math.max(1, width / glyphWidth);
+                    return new StableCaptionBlockPolicy.Lines(
+                            (text.length() + capacity - 1) / capacity,
+                            Math.min(capacity, text.length()) * glyphWidth);
+                };
+                var blocks = source.planDisplay(limit, limit, false, metrics);
+                assertEquals(String.join("", words), String.join(" ", blocks.stream().map(b -> b.text).toList()));
+                if (percent == 100) {
+                    if (widestBlockCount == 0) widestBlockCount = blocks.size();
+                    else assertEquals(widestBlockCount, blocks.size());
+                } else if (percent == 50 && glyphWidth == 3) {
+                    assertTrue(blocks.size() > widestBlockCount);
+                }
+                long end = 0;
+                for (var block : blocks) {
+                    assertTrue(block.fits);
+                    assertTrue(block.layoutWidth > 0 && block.layoutWidth <= limit);
+                    assertTrue(metrics.measure(block.text, block.layoutWidth).fits(block.layoutWidth));
+                    assertEquals(0, block.start % 1200);
+                    assertEquals(end, block.start);
+                    end = block.end;
+                }
+                assertEquals(8400, end);
+                for (var block : blocks.reversed()) {
+                    assertSame(block, StableCaptionBlockPolicy.at(blocks, block.start));
+                }
+                assertSame(providerSource, source.sourceBlocks("en"));
+            }
+        }
+    }
+
+    @Test
+    public void displayPlanPrefersCompletePhrasesAtRealSegmentBoundaries() {
+        String sentence = "One short example is enough. Then we can compare the next result carefully.";
+        String[] words = sentence.split("(?= )");
+        StringBuilder segments = new StringBuilder();
+        for (int i = 0; i < words.length; i++) segments.append(s(i * 360, words[i]));
+        int duration = words.length * 360 + 280;
+        int secondStart = 1000 + words.length * 360 + 650;
+        var policy = policy(p(1000, duration, segments.toString())
+                + p(secondStart, duration, segments.toString()));
+        var providerPlan = policy.sourceBlocks("en");
+        var display = policy.planDisplay(60, 33, true, StableCaptionBlockPolicyTest::measureDisplayText);
+        assertEquals(List.of("One short example is enough.", "Then we can compare the next result carefully.",
+                        "One short example is enough.", "Then we can compare the next result carefully."),
+                display.stream().map(block -> block.text).toList());
+        assertEquals(List.of(1000L, 2800L, (long) secondStart, secondStart + 1800L),
+                display.stream().map(block -> block.start).toList());
+        for (var block : display) {
+            assertTrue(block.fits);
+            assertTrue(block.end - block.start >= 1500);
+            assertTrue(measureDisplayText(block.text, block.layoutWidth).fits(block.layoutWidth));
+        }
+        assertSame(providerPlan, policy.sourceBlocks("en"));
+    }
+
+    @Test
+    public void displayPlanDistributesReadingTimeWhenNoAllLongPlanFits() {
+        var policy = policy(p(0, 6400, s(0, "one") + s(511, " makes") + s(920, " a")
+                + s(1059, " second") + s(1309, " example") + s(1768, " for") + s(2308, " testing")
+                + s(2576, " the") + s(2770, " caption") + s(2886, " line") + s(3052, " timing.")));
+        var blocks = policy.planDisplay(16, 16, true, StableCaptionBlockPolicyTest::measureDisplayText);
+        assertEquals(List.of(0L, 1309L, 2770L), blocks.stream().map(block -> block.start).toList());
+        assertEquals("one makes a second example for testing the caption line timing.",
+                String.join(" ", blocks.stream().map(block -> block.text).toList()));
+        assertEquals(6400L, blocks.getLast().end);
+        assertTrue(blocks.stream().allMatch(block -> block.fits));
+    }
+
+    @Test
+    public void denseTranslatedRowCanBorrowTimeFromItsNeighbors() {
+        // A sparse row followed by 19 tokens in 1.8 s, then another sparse row.
+        StringBuilder dense = new StringBuilder();
+        for (int i = 0; i < 19; i++) dense.append(s(i * 100, " token" + i));
+        var input = xml(p(6800, 4520, s(0, "One") + s(920, " more") + s(1840, " thought"))
+                + p(9080, 4320, dense.toString())
+                + p(11320, 5120, s(0, " near") + s(800, " the") + s(1600, " end.")));
+        var policy = StableCaptionBlockPolicy.parseForStableBlocks(CaptionXml.read(input));
+        var blocks = display(policy, 50);
+        assertEquals("One more thought " + String.join(" ", java.util.stream.IntStream.range(0, 19)
+                        .mapToObj(i -> "token" + i).toList()) + " near the end.",
+                String.join(" ", blocks.stream().map(block -> block.text).toList()));
+        assertEquals(6800, blocks.getFirst().start);
+        assertEquals(16440, blocks.getLast().end);
+        assertTrue(blocks.getFirst().text.contains("token0"));
+        for (var block : blocks) {
+            assertTrue(block.fits);
+            assertTrue(block.end - block.start >= 1500);
+            assertTrue(block.text.length() * 1000.0 / (block.end - block.start) < 40);
+        }
+    }
+
+    @Test
+    public void previewBoundsSourceOnsetsWithoutTruncatingExposure() {
+        for (int onset : List.of(8000, 8001)) {
+            var pages = display(policy(p(0, 12000, s(0, "first") + s(onset, " second"))), 60);
+            assertEquals(onset == 8000 ? 1 : 2, pages.size());
+            assertEquals(12000, pages.getLast().end);
+            assertEquals("first second", String.join(" ", pages.stream().map(b -> b.text).toList()));
+        }
+    }
+
+    @Test
+    public void adjacentFragmentsAndShortEndingsSurviveSeeks() {
+        var policy = policy(p(6099, 2112, "Er")
+                + p(6370, 2378, s(0, " hat") + s(208, " da") + s(416, " eine") + s(624, " dumme")
+                        + s(832, " Idee") + s(1040, " im") + s(1248, " Kopf,") + s(1456, " Onkel.")
+                        + s(1664, " Lass"))
+                + p(8211, 2879, s(0, " ihn") + s(446, " kommen."))
+                + p(8748, 2342, " Er soll zu mir kommen."));
+        var pages = display(policy, 23);
+        assertEquals("Er hat da eine dumme Idee im Kopf, Onkel. Lass ihn kommen. Er soll zu mir kommen.",
+                String.join(" ", pages.stream().map(b -> b.text).toList()));
+        for (long time : List.of(8657L, 6099L, 6410L, 8211L, 8747L)) {
+            var active = StableCaptionBlockPolicy.at(pages, time);
+            assertTrue(active.fits);
+            assertTrue(active.start <= time && time < active.end);
+        }
+        assertNull(StableCaptionBlockPolicy.at(pages, 11090));
+    }
+
+    @Test
+    public void adjacentThoughtsCanUseTheRecordedTimeAcrossSourceRows() {
+        var policy = policy(p(0, 1079, "Okay.")
+                + p(770, 1510, s(0, " Ich") + s(29, " sage,") + s(58, " ich")
+                        + s(87, " gehe") + s(116, " in") + s(145, " den"))
+                + p(1079, 2472, " Dschungel.")
+                + p(2280, 1600, " Okay."));
+        var pages = display(policy, 40);
+        assertEquals("Okay. Ich sage, ich gehe in den Dschungel. Okay.", pages.getFirst().text);
+        for (long time : List.of(1079L, 770L, 2279L, 1078L, 800L)) {
+            assertSame(pages.getFirst(), StableCaptionBlockPolicy.at(pages, time));
+        }
+    }
+
+    @Test
+    public void aShortAnswerCanContinueAtItsOwnRecordedOnset() {
+        var answer = policy(p(0, 1453, "Ja,")
+                + p(714, 2078, s(0, " ich") + s(145, " habe") + s(290, " es") + s(435, " geschrieben."))
+                + p(1453, 2242, " Was sollten wir verbieten?"));
+        var result = display(answer, 15);
+        assertEquals(List.of("Ja, ich habe es geschrieben.", "Was sollten wir verbieten?"),
+                result.stream().map(b -> b.text).toList());
+        assertEquals(1453, result.getLast().start);
+        assertSame(result.getLast(), StableCaptionBlockPolicy.at(result, 1453));
+    }
+
+    @Test
+    public void narrowLayoutCanEndInsideAnOverlappingRow() {
+        var policy = policy(p(0, 1000, s(0, "Look") + s(500, " over"))
+                + p(700, 2100, s(0, " here.") + s(500, " Now") + s(1100, " listen.")));
+        assertEquals("Look over here. Now listen.", display(policy, 32).getFirst().text);
+        var blocks = display(policy, 9);
+        assertEquals(List.of("Look over here.", "Now listen."), blocks.stream().map(b -> b.text).toList());
+        assertEquals(1200, blocks.getLast().start);
+        assertEquals(2800, blocks.getLast().end);
+        assertNull(StableCaptionBlockPolicy.at(blocks, 2800));
+    }
+
+    @Test
+    public void aSentenceInsideOneTransportRowCanLeaveTwoFullPagesOnItsOtherSide() {
+        var policy = policy(p(0, 6200, s(0, "One") + s(700, " sentence.") + s(1400, " Start") + s(2200, " again"))
+                + p(2800, 2600, s(0, " from") + s(700, " here") + s(1800, " tomorrow.")));
+        var blocks = policy.planDisplay(16, 16, true, (text, width) ->
+                new StableCaptionBlockPolicy.Lines(1, text.length()));
+        assertEquals(3, blocks.size());
+        assertEquals("One sentence.", blocks.getFirst().text);
+        assertEquals(1400, blocks.get(1).start);
+        for (var block : blocks) {
+            assertTrue(block.fits);
+            assertTrue(block.end - block.start >= 1000);
+        }
+    }
+
+    @Test
+    public void anIsolatedSpeakerMarkerCannotEndAGeneratedPage() {
+        var blocks = display(policy(p(0, 4200, s(0, "Ready?") + s(1600, " &gt;&gt;") + s(3200, " Absolutely."))), 80);
+        assertEquals(List.of("Ready?", ">> Absolutely."), blocks.stream().map(b -> b.text).toList());
+        var narrow = display(policy(p(0, 3200, s(0, "&gt;&gt;") + s(1400, " long reply"))), 5);
+        assertFalse(narrow.getFirst().fits);
+    }
+
+    @Test
+    public void onlyShortUnclearedGapsCanExtendExposure() {
+        var policy = policy(p(0, 1400, "Yes.") + p(2500, 3000, "Next") + p(4000, 900, " ")
+                + p(4900, 1200, "Last.") + p(8101, 1000, "Later."));
+        for (int cap : List.of(20, 200, 20)) {
+            var pages = display(policy, cap);
+            assertNotNull(StableCaptionBlockPolicy.at(pages, 1500));
+            assertNull(StableCaptionBlockPolicy.at(pages, 4000));
+            assertEquals("Last.", StableCaptionBlockPolicy.at(pages, 5000).text);
+            assertNull(StableCaptionBlockPolicy.at(pages, 6100));
+        }
+    }
+
+    @Test
+    public void aRejectedLayoutCanBackUpToAShorterMeasuredPrefix() {
+        var policy = policy(p(0, 4000, s(0, "aaa") + s(1000, " b") + s(2000, " ccc") + s(3000, " d")));
+        var pages = policy.planDisplay(90, 90, true, (text, width) ->
+                new StableCaptionBlockPolicy.Lines(text.contains("aaa b") ? 3 : 1, text.length()));
+        assertEquals(List.of("aaa", "b ccc d"), pages.stream().map(b -> b.text).toList());
+        assertEquals(1000, pages.getLast().start);
+        assertTrue(pages.stream().allMatch(b -> b.fits));
+    }
+
+    @Test
+    public void rapidFragmentsRetainEveryWordOnSeeksAndWhenTheLayoutFails() {
+        var policy = policy(p(0, 490, "one") + p(490, 530, " two") + p(1020, 610, " three")
+                + p(1630, 640, " four") + p(2270, 640, " five") + p(2910, 1220, " six."));
+        var at = List.of(0L, 490L, 1020L, 1630L, 2270L, 2910L, 4130L);
+        var words = List.of("one", "two", "three", "four", "five", "six.");
+        for (int cap : List.of(1, 10, 30)) {
+            var pages = display(policy, cap);
+            for (int row : List.of(5, 0, 4, 2, 1, 3)) {
+                long start = at.get(row), end = at.get(row + 1);
+                var active = StableCaptionBlockPolicy.at(pages, end - 1);
+                assertNotNull(active);
+                assertSame(active, StableCaptionBlockPolicy.at(pages, start));
+                assertEquals(cap > 1, active.fits);
+                if (active.fits) {
+                    assertEquals(String.join(" ", words.subList(at.indexOf(active.start),
+                            at.indexOf(active.end))), active.text);
+                } else {
+                    assertTrue(active.text.isEmpty());
+                    assertEquals(start, policy.templateTime(end - 1));
+                }
+            }
+        }
+    }
+
+    @Test
+    public void rejectingEveryLayoutLeavesContinuousNativeCoverage() {
+        StringBuilder row = new StringBuilder();
+        for (int i = 0; i < 16; i++) row.append(s(i * 225, " w" + i));
+        var policy = policy(p(0, 3600, row.toString()) + p(3600, 3600, row.toString()));
+        var pages = policy.planDisplay(30, 30, true, (text, width) ->
+                new StableCaptionBlockPolicy.Lines(3, width));
+        long end = 0;
+        for (var page : pages) {
+            assertFalse(page.fits);
+            assertEquals(end, page.start);
+            end = page.end;
+        }
+        assertEquals(7200, end);
+    }
+
+    @Test
+    public void displayPlanMinimizesExposureShortfallAcrossAllSmallPartitions() {
+        String[] words = {"I", "know", "the", "way", "home"};
+        for (int spacing : List.of(575, 800, 1150)) {
+            StringBuilder row = new StringBuilder();
+            for (int i = 0; i < words.length; i++) row.append(s(i * spacing, " " + words[i]));
+            var source = policy(p(0, words.length * spacing, row.toString()));
+            for (int cap = 4; cap <= 15; cap++) {
+                long best = Long.MAX_VALUE;
+                for (int mask = 0; mask < 1 << (words.length - 1); mask++) {
+                    int from = 0;
+                    long total = 0;
+                    for (int j = 1; j <= words.length; j++) {
+                        if (j != words.length && (mask & 1 << (j - 1)) == 0) continue;
+                        String text = String.join(" ", java.util.Arrays.copyOfRange(words, from, j));
+                        if (text.length() > cap) { total = Long.MAX_VALUE; break; }
+                        long deficit = Math.max(0, 1500 - (j - from) * spacing);
+                        total += deficit * deficit;
+                        from = j;
+                    }
+                    best = Math.min(best, total);
+                }
+                var result = source.planDisplay(cap, cap, true, (text, width) ->
+                        new StableCaptionBlockPolicy.Lines(1, text.length()));
+                assertTrue(result.stream().allMatch(b -> b.fits));
+                assertEquals(String.join(" ", words),
+                        result.stream().map(b -> b.text).collect(Collectors.joining(" ")));
+                long actual = 0;
+                for (var page : result) {
+                    long deficit = Math.max(0, 1500 - (page.end - page.start));
+                    actual += deficit * deficit;
+                }
+                assertEquals(best, actual);
+            }
+        }
+    }
+
+    @Test
+    public void automaticStableWidthIsLimitedByTheVisiblePicturePaintAndHost() {
+        assertEquals(734, CaptionViewportPolicy.stableReadingWidth(1010, 1080, 790));
+        assertEquals(600, CaptionViewportPolicy.stableReadingWidth(1010, 1080, 600));
+        assertEquals(350, CaptionViewportPolicy.stableReadingWidth(350, 1080, 600));
+        assertEquals(340, CaptionViewportPolicy.stableReadingWidth(500, 0, 450));
+    }
+
+    @Test
+    public void timedClosingMarksStayWithTheirWordsRegardlessOfSeekDirection() {
+        var policy = policy(p(0, 3000, "Previous.") + p(1800, 3000, "Wait")
+                + p(2800, 3500, s(0, ", ") + s(500, "let's go")) + p(4600, 2000, ".")
+                + p(5800, 2500, "Next."));
+        var source = policy.sourceBlocks("en", true);
+        var blocks = policy.planDisplay(9, 9, true, (text, width) ->
+                new StableCaptionBlockPolicy.Lines(1, text.length()));
+        assertEquals(List.of("Previous.", "Wait,", "let's go.", "Next."),
+                blocks.stream().map(b -> b.text).toList());
+        for (long at : List.of(2800L, 5799L, 1800L, 3300L, 4599L)) {
+            assertEquals(at < 3300 ? "Wait," : "let's go.", StableCaptionBlockPolicy.at(blocks, at).text);
+        }
+        assertSame(source, policy.sourceBlocks("en", true));
+        assertEquals(4600, policy.templateTime(4650));
+        assertEquals("Previous.", StableCaptionBlockPolicy.at(blocks, 1799).text);
+        assertEquals("Next.", StableCaptionBlockPolicy.at(blocks, 5800).text);
+    }
+
+    @Test
+    public void punctuationDoesNotBridgeClearGapOrTimedSpeaker() {
+        var clear = policy(p(0, 2000, "Before") + p(1200, 200, " ") + p(1500, 1800, "."));
+        assertNull(StableCaptionBlockPolicy.at(display(clear, 100), 1300));
+        var gap = policy(p(0, 1000, "Before") + p(3500, 1800, "."));
+        assertEquals(-1, gap.templateTime(1300));
+        assertNull(StableCaptionBlockPolicy.at(display(gap, 100), 1300));
+        var speaker = policy(p(0, 2500, "Ready") + p(1100, 3200,
+                s(0, "? ") + s(500, "&gt;&gt; Yes.")));
+        var blocks = display(speaker, 100);
+        assertEquals(List.of("Ready?", ">> Yes."), blocks.stream().map(b -> b.text).toList());
+        assertEquals(1600, blocks.getLast().start);
+    }
+
+    @Test
+    public void oneUnmeasurableWordCannotHandBackAPartlyRetiredRow() {
+        var policy = policy(p(0, 4700, s(0, "Start ") + s(1500, "overflow ") + s(3100, "end"))
+                + p(4700, 2400, "Next."));
+        var pages = policy.planDisplay(60, 60, true, (text, width) ->
+                new StableCaptionBlockPolicy.Lines(text.contains("overflow") ? 3 : 1, text.length()));
+        assertEquals(2, pages.size());
+        for (long time : List.of(4699L, 0L, 3100L, 1499L, 1500L)) {
+            assertFalse(StableCaptionBlockPolicy.at(pages, time).fits);
+        }
+        assertEquals("Next.", StableCaptionBlockPolicy.at(pages, 4700).text);
+    }
+
+    @Test
+    public void nativeHandoffDoesNotRestoreARetiredPeriod() {
+        var policy = policy(p(366335, 3680, "kullanır")
+                + p(367815, 4280, s(0, ".  ") + s(960, "Aşağıdaki ") + s(1920, "bağlantıdan"))
+                + p(370015, 3880, s(0, "gelişmiş ") + s(1638, "başlatın"))
+                + p(372095, 3640, s(0, ".  ") + s(1680, "Bu,"))
+                + p(373895, 5120, "Kod Raporu'ydu."));
+        // Reject both timed pieces in the following row so handback must survive
+        // a native update at 371653, even when it is a separate fallback step.
+        var pages = policy.planDisplay(22, 22, true, (text, width) ->
+                new StableCaptionBlockPolicy.Lines(
+                        text.contains("gelişmiş") || text.contains("başlatın") ? 3 : 1, text.length()));
+        var previous = pages.subList(0, 2);
+        assertEquals(List.of("kullanır.", "Aşağıdaki bağlantıdan"), previous.stream().map(b -> b.text).toList());
+        var fallback = StableCaptionBlockPolicy.at(pages, 370015);
+        assertFalse(fallback.fits);
+        String line = ".  Aşağıdaki bağlantıdan";
+        var last = previous.getLast();
+        for (long time : List.of(370015L, 371653L, 372094L, 370249L)) {
+            var current = StableCaptionBlockPolicy.at(pages, time);
+            assertFalse(current.fits);
+            int keep = policy.nativeSuffix(last, current, time, line);
+            assertEquals("at " + time, last.text, line.substring(keep));
+        }
+        // Earlier pages, stale native windows and modified source rows cannot claim this prefix.
+        assertEquals(0, policy.nativeSuffix(previous.getFirst(), fallback, 370015, line));
+        assertEquals(0, policy.nativeSuffix(last, fallback, 370014, line));
+        assertEquals(0, policy.nativeSuffix(last, StableCaptionBlockPolicy.at(pages, 372095), 372095, line));
+        assertEquals(0, policy.nativeSuffix(last, fallback, 370015, last.text));
+        assertEquals(0, policy.nativeSuffix(last, fallback, 370015, ",  " + last.text));
+        assertEquals(0, policy.nativeSuffix(last, fallback, 370015, line + " devam"));
+    }
+
+    @Test
+    public void nativeHandoffRetainsTheSecondOccurrenceOfRepeatedWords() {
+        var source = policy(p(0, 6200, s(0, "Go ") + s(1500, "Go"))
+                + p(3000, 4200, "Continuation"));
+        var pages = source.planDisplay(2, 2, true, (text, width) ->
+                new StableCaptionBlockPolicy.Lines(1, text.length()));
+        assertEquals(3, pages.size());
+        var last = pages.get(1);
+        var fallback = pages.getLast();
+        assertTrue(last.fits);
+        assertFalse(fallback.fits);
+        String row = " Go Go ";
+        assertEquals("Go ", row.substring(source.nativeSuffix(last, fallback, 3000, row)));
+        assertEquals(0, source.nativeSuffix(last, fallback, 6200, row));
+        assertEquals(0, source.nativeSuffix(fallback, last, 3000, row));
+        assertEquals(0, source.nativeSuffix(last, fallback, 3000, "Go! Go"));
+    }
 }

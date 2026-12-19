@@ -15,6 +15,7 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 
 public final class KRCParser {
 
@@ -64,7 +65,7 @@ public final class KRCParser {
                     continue;
                 }
                 offsets.add(Long.parseLong(offsetText));
-                texts.add(wordText);
+                texts.add(HtmlEntities.decode(wordText));
             }
 
             List<Word> words = new ArrayList<>();
@@ -77,7 +78,7 @@ public final class KRCParser {
                 full.append(text);
             }
             if (words.isEmpty() && !content.isEmpty()) {
-                full.append(content);
+                full.append(HtmlEntities.decode(content));
             }
 
             String text = full.toString().trim();

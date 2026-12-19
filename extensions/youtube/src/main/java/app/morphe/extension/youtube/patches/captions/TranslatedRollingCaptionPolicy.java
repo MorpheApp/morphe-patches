@@ -7,148 +7,133 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import static app.morphe.extension.youtube.patches.captions.CaptionXml.children;
+import androidx.annotation.Nullable;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
-import org.w3c.dom.NamedNodeMap;
+import org.w3c.dom.Node;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 
-/** Remove orphan ASR append events, never normalize sampled caption strings. */
+/** Remove orphan ASR append events from unambiguous rolling windows. */
 final class TranslatedRollingCaptionPolicy {
+    private static final Set<String> APPEND_ATTRIBUTES = Set.of("t", "d", "w", "a");
+
     private TranslatedRollingCaptionPolicy() {}
 
-    static byte[] repair(byte[] input, Document doc) {
+    static byte[] repair(byte[] input, @Nullable Document doc) {
+        if (doc == null) return input;
         try {
-            if (doc == null) return input;
-            Element root = doc.getDocumentElement();
-            Element head = onlyChild(root, "head"), body = onlyChild(root, "body");
+            Element head = null, body = null;
+            for (Element child : CaptionXml.children(doc.getDocumentElement())) {
+                if (child.getTagName().equals("head")) {
+                    if (head != null) return input;
+                    head = child;
+                } else if (child.getTagName().equals("body")) {
+                    if (body != null) return input;
+                    body = child;
+                }
+            }
             if (head == null || body == null) return input;
-            Map<String, Boolean> styles = new HashMap<>();
-            Set<String> duplicateStyles = new HashSet<>();
-            for (Element e : children(head))
-                if (e.getTagName().equals("ws")) {
-                    String id = e.getAttribute("id");
-                    if (id.trim().isEmpty()) continue;
-                    if (styles.put(id, "2".equals(e.getAttribute("mh"))) != null)
-                        duplicateStyles.add(id);
-                }
-            Map<String, String> windows = new HashMap<>();
-            Set<String> duplicateWindows = new HashSet<>();
-            Map<String, List<Event>> events = new HashMap<>();
-            for (Element e : children(body)) {
-                if (e.getTagName().equals("w")) {
-                    String id = e.getAttribute("id");
-                    if (id.trim().isEmpty()) continue;
-                    if (windows.put(id, e.getAttribute("ws")) != null) duplicateWindows.add(id);
-                } else if (e.getTagName().equals("p")) {
-                    String id = e.getAttribute("w");
-                    if (!id.isEmpty())
-                        events.computeIfAbsent(id, k -> new ArrayList<>()).add(new Event(e));
+            Map<String, String> styles = definitions(head, "ws", "mh");
+            if (!styles.containsValue("2")) return input;
+            Map<String, Window> windows = new HashMap<>();
+            definitions(body, "w", "ws").forEach((id, style) -> {
+                if ("2".equals(styles.get(style))) windows.put(id, new Window());
+            });
+            if (windows.isEmpty()) return input;
+
+            for (Node node = body.getFirstChild(); node != null; node = node.getNextSibling()) {
+                if (!(node instanceof Element paragraph) || !paragraph.getTagName().equals("p")) continue;
+                String id = paragraph.getAttribute("w");
+                Window window = windows.get(id);
+                // A late timestamp regression discards all proposals from just this window.
+                if (window != null && !window.accept(Event.read(paragraph))) windows.remove(id);
+            }
+
+            boolean changed = false;
+            for (Window window : windows.values()) {
+                for (Element paragraph : window.removals) {
+                    body.removeChild(paragraph);
+                    changed = true;
                 }
             }
-            List<Element> remove = new ArrayList<>();
-            for (Map.Entry<String, List<Event>> entry : events.entrySet()) {
-                String window = entry.getKey(), style = windows.get(window);
-                if (style == null || style.trim().isEmpty()) continue;
-                if (duplicateWindows.contains(window)
-                        || duplicateStyles.contains(style)
-                        || !Boolean.TRUE.equals(styles.get(style))) continue;
-                List<Event> list = entry.getValue();
-                boolean valid = true;
-                long previous = -1;
-                // Untimed/unknown events are local barriers, not grounds to disable unrelated valid
-                // runs.
-                for (Event e : list)
-                    if (e.valid) {
-                        if (e.start < previous) {
-                            valid = false;
-                            break;
-                        }
-                        previous = e.start;
-                    }
-                if (!valid) continue;
-                int i = 1;
-                while (i < list.size()) {
-                    Event prior = list.get(i - 1);
-                    if (!prior.text || !list.get(i).newline) {
-                        i++;
-                        continue;
-                    }
-                    int end = i;
-                    while (end < list.size() && list.get(end).newline) end++;
-                    if (end - i >= 2 && end < list.size()) {
-                        Event next = list.get(end), first = list.get(i), last = list.get(end - 1);
-                        if (next.text
-                                && prior.end <= next.start
-                                && first.end == prior.end
-                                && prior.start < first.start
-                                && last.start < next.start
-                                && last.end > next.start) {
-                            for (int n = i; n < end; n++) remove.add(list.get(n).element);
-                        }
-                    }
-                    i = end;
-                }
-            }
-            if (remove.isEmpty()) return input;
-            for (Element e : remove) body.removeChild(e);
-            return CaptionXml.write(doc);
+            return changed ? CaptionXml.write(doc) : input;
         } catch (Exception ex) {
             Logger.printException(() -> "repair failure", ex);
             return input;
         }
     }
 
-    private static Element onlyChild(Element parent, String tag) {
-        Element result = null;
-        for (Element e : children(parent))
-            if (e.getTagName().equals(tag)) {
-                if (result != null) return null;
-                result = e;
-            }
+    /** Empty values disqualify missing attributes and duplicate IDs, even when both definitions agree. */
+    private static Map<String, String> definitions(Element parent, String tag, String attribute) {
+        Map<String, String> result = new HashMap<>();
+        for (Node node = parent.getFirstChild(); node != null; node = node.getNextSibling()) {
+            if (!(node instanceof Element item) || !item.getTagName().equals(tag)) continue;
+            String id = item.getAttribute("id");
+            if (!id.trim().isEmpty()) result.merge(id, item.getAttribute(attribute), (old, next) -> "");
+        }
         return result;
     }
 
-    private static final Pattern TIME_PATTERN = Pattern.compile("[0-9]{1,15}");
+    private record Event(Element element, long start, long end, boolean anchor, boolean newline) {
+        @Nullable
+        static Event read(Element element) {
+            final long start = milliseconds(element.getAttribute("t"));
+            final long duration = milliseconds(element.getAttribute("d"));
+            if (start < 0 || duration <= 0) return null;
+            String append = element.getAttribute("a");
+            String text = element.getTextContent();
+            final boolean anchor = (append.isEmpty() || append.equals("0")) && !text.trim().isEmpty();
+            final boolean newline = append.equals("1") && text.equals("\n") && CaptionXml.attributes(element, APPEND_ATTRIBUTES)
+                    && element.getElementsByTagName("*").getLength() == 0;
+            return new Event(element, start, start + duration, anchor, newline);
+        }
 
-    private static final class Event {
-        final Element element;
-        long start, end;
-        boolean valid, text, newline;
+        private static long milliseconds(String digits) {
+            if (digits.isEmpty() || digits.length() > 15) return -1;
+            long time = 0;
+            for (int i = 0; i < digits.length(); i++) {
+                final int digit = digits.charAt(i) - '0';
+                if (digit < 0 || digit > 9) return -1;
+                time = time * 10 + digit;
+            }
+            return time;
+        }
+    }
 
-        Event(Element element) {
-            this.element = element;
-            String time = element.getAttribute("t"), durationText = element.getAttribute("d");
-            // Untimed events are not valid.
-            if (!TIME_PATTERN.matcher(time).matches() || !TIME_PATTERN.matcher(durationText).matches()) {
-                return;
+    private static final class Window {
+        private long previousStart = -1;
+        @Nullable private Event anchor;
+        private final List<Event> run = new ArrayList<>();
+        private final List<Element> removals = new ArrayList<>();
+
+        /** Untimed events terminate a run. Only a valid time can invalidate the window's chronology. */
+        boolean accept(@Nullable Event event) {
+            if (event != null) {
+                if (event.start < previousStart) return false;
+                previousStart = event.start;
+                if (event.newline && anchor != null) {
+                    run.add(event);
+                    return true;
+                }
+                if (event.anchor && run.size() >= 2) {
+                    Event first = run.get(0), last = run.get(run.size() - 1);
+                    if (anchor.start < first.start && first.end == anchor.end && anchor.end <= event.start
+                            && last.start < event.start && last.end > event.start) {
+                        for (Event newline : run) removals.add(newline.element);
+                    }
+                }
             }
-            start = Long.parseLong(time);
-            long duration = Long.parseLong(durationText);
-            if (duration <= 0) return;
-            end = start + duration;
-            valid = true;
-            String content = element.getTextContent(), append = element.getAttribute("a");
-            text = (append.isEmpty() || append.equals("0")) && !content.trim().isEmpty();
-            newline = append.equals("1") && content.equals("\n") && children(element).isEmpty();
-            NamedNodeMap attrs = element.getAttributes();
-            for (int i = 0; i < attrs.getLength(); i++) {
-                String name = attrs.item(i).getNodeName();
-                if (!name.equals("t")
-                        && !name.equals("d")
-                        && !name.equals("w")
-                        && !name.equals("a")) newline = false;
-            }
+            run.clear();
+            anchor = event != null && event.anchor ? event : null;
+            return true;
         }
     }
 }

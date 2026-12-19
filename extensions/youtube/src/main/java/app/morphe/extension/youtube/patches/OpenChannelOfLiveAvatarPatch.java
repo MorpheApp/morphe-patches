@@ -20,13 +20,13 @@ import java.util.Map;
 
 import com.google.protobuf.ByteString;
 import com.google.protobuf.InvalidProtocolBufferException;
+import com.google.protobuf.MessageLite;
 
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AccessibilityContext;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.BrowseEndpoint;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ChannelAvatar;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ChannelBarHeaderViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarViewModel;
@@ -61,6 +61,7 @@ public final class OpenChannelOfLiveAvatarPatch {
      * Invisible character at the end of the accessibility label of the live ring of the feed videos
      * and of the channel bar of the watch page.
      * The live ring of the channel header opens the live video too, and its label has no marker.
+     * RenderNext keeps the label in its native code, so the command of the live ring is marked too.
      */
     private static final char LIVE_AVATAR_LABEL_MARKER = '\u180E';
     /**
@@ -78,7 +79,8 @@ public final class OpenChannelOfLiveAvatarPatch {
      * The live ring of the avatar of the feed videos and of the channel bar of the watch page
      * opens the live video or the live tab of the channel.
      * The live tab is changed to the home of the channel. The label of the live ring that opens the live video
-     * ends with the marker, so a tap on it is told apart from the other views that open the live video,
+     * ends with the marker and its command is marked, so a tap on it is told apart from the other views
+     * that open the live video,
      * and the channel of the live video is fetched at once, so the tap does not wait for it.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
@@ -145,29 +147,13 @@ public final class OpenChannelOfLiveAvatarPatch {
             VideoWithContextModel classic = model.getVideoWithContextModel();
             VideoWithContextData classicData = classic.getData();
             VideoData videoData = classicData.getVideoData();
-            VideoData.Builder markedVideoData = null;
+            // The cards changed to the classic layout by the feed card layout patch
+            // have the avatar of the live channels in the same field.
             LockupImage classicAvatar = markLiveAvatar(videoData.getDecoratedAvatar());
             if (classicAvatar != null) {
-                markedVideoData = videoData.toBuilder().setDecoratedAvatar(classicAvatar);
-            } else if (videoData.hasAvatar()) {
-                // The cards changed to the classic layout by the feed card layout patch have the avatar
-                // of the live channels without the live ring, and the avatar still opens the live video
-                // or the live tab of the channel. The other avatars open the home of the channel.
-                ChannelAvatar avatar = videoData.getAvatar();
-                InnertubeCommandHolder onTap = InnertubeCommandHolder.parseFrom(avatar.getEndpoint());
-                InnertubeCommand command = onTap.getInnertubeCommand();
-                if (!command.getBrowseEndpoint().getParams().isEmpty()) {
-                    markedVideoData = videoData.toBuilder().setAvatar(avatar.toBuilder()
-                            .setEndpoint(openChannelHome(onTap)));
-                } else if (command.hasWatchEndpoint() || command.hasReelWatchEndpoint()) {
-                    fetchChannelId(command);
-                    markedVideoData = videoData.toBuilder().setAvatar(avatar.toBuilder()
-                            .setAccessibilityText(avatar.getAccessibilityText() + LIVE_AVATAR_LABEL_MARKER));
-                }
-            }
-            if (markedVideoData != null) {
                 markedModel = model.toBuilder().setVideoWithContextModel(classic.toBuilder()
-                        .setData(classicData.toBuilder().setVideoData(markedVideoData)));
+                        .setData(classicData.toBuilder().setVideoData(videoData.toBuilder()
+                                .setDecoratedAvatar(classicAvatar))));
             }
 
             if (markedModel != null) {
@@ -182,8 +168,8 @@ public final class OpenChannelOfLiveAvatarPatch {
     }
 
     /**
-     * @return The avatar that opens the home of the channel or with the marker at the end of its labels,
-     * or null if it is not the avatar of a live channel.
+     * @return The avatar that opens the home of the channel, or with the marker at the end of its labels
+     * and its command marked, or null if it is not the avatar of a live channel.
      * The feed card layout patch can change the card to the classic layout after this hook,
      * and the avatar of the classic layout has the command and the accessibility label of the avatar of the card.
      */
@@ -208,6 +194,8 @@ public final class OpenChannelOfLiveAvatarPatch {
         AccessibilityContext accessibility = context.getAccessibilityContext();
         DecoratedAvatarViewModel.Builder markedAvatar = avatar.toBuilder()
                 .setRendererContext(context.toBuilder()
+                        .setCommandContext(context.getCommandContext().toBuilder()
+                                .setOnTap(markLiveAvatarCommand(onTap)))
                         .setAccessibilityContext(accessibility.toBuilder()
                                 .setLabel(accessibility.getLabel() + LIVE_AVATAR_LABEL_MARKER)));
         // The avatar of the channel bar of the watch page has only the label of the accessibility context.
@@ -279,6 +267,14 @@ public final class OpenChannelOfLiveAvatarPatch {
     }
 
     /**
+     * @return The command of the live ring that opens the live video, with the mark of {@link #onWatchCommand}.
+     */
+    private static ByteString markLiveAvatarCommand(InnertubeCommandHolder onTap) {
+        return onTap.toBuilder().setInnertubeCommand(onTap.getInnertubeCommand().toBuilder()
+                .setOpenChannelOfLiveAvatar(true)).build().toByteString();
+    }
+
+    /**
      * Starts the request of the channel of the live video opened by the avatar, if it was not started yet.
      */
     private static void fetchChannelId(InnertubeCommand command) {
@@ -292,6 +288,30 @@ public final class OpenChannelOfLiveAvatarPatch {
 
     /**
      * Injection point.
+     * <p>
+     * The tap on the live ring with the marked command, with any renderer.
+     */
+    public static boolean onWatchCommand(@Nullable MessageLite endpoint, @Nullable Map<?, ?> context) {
+        if (!Settings.OPEN_CHANNEL_OF_LIVE_AVATAR.get() || endpoint == null) {
+            return false;
+        }
+        try {
+            InnertubeCommand command = InnertubeCommand.parseFrom(endpoint.toByteArray());
+            String videoId = command.getWatchEndpoint().getVideoId();
+            if (!command.getOpenChannelOfLiveAvatar() || videoId.isEmpty()) {
+                return false;
+            }
+            return openChannel(videoId);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onWatchCommand failure", ex);
+        }
+        return false;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The tap on the live ring with the marker at the end of its label.
      */
     public static boolean onVideoIntentLoaded(Map<Object, Object> playbackStartDescriptorMap, String videoId) {
         if (!Settings.OPEN_CHANNEL_OF_LIVE_AVATAR.get()) {
@@ -305,48 +325,55 @@ public final class OpenChannelOfLiveAvatarPatch {
             if (description == null || description.toString().indexOf(LIVE_AVATAR_LABEL_MARKER) < 0) {
                 return false;
             }
-            // The channel of a previous tap is still being fetched, and opens when it is done.
-            if (channelIdRequest != null && !channelIdRequest.fetchIsDone()) {
-                return true;
-            }
-
-            // Fetched when the avatar was loaded: the tap waits for the request only if it is not done yet.
-            ChannelIdRequest request = ChannelIdRequest.fetchRequestIfNeeded(videoId);
-            channelIdRequest = request;
-            Utils.runOnBackgroundThread(() -> {
-                Pair<String, String> channelInfo;
-                try {
-                    channelInfo = request.getFuture().get();
-                } catch (Exception ex) {
-                    Logger.printInfo(() -> "Could not get channel ID of video: " + videoId, ex);
-                    return;
-                }
-                if (channelInfo != null) {
-                    String channelId = channelInfo.second;
-                    if (Utils.isNotEmpty(channelId)) {
-                        Logger.printDebug(() -> "channel ID response: " + channelId);
-
-                        Utils.runOnMainThread(() -> {
-                            var context = Utils.getActivity();
-                            if (context != null) {
-                                Intent videoChannelIntent = new Intent(Intent.ACTION_VIEW);
-                                videoChannelIntent.setData(Uri.parse("https://www.youtube.com/channel/" + channelId));
-                                videoChannelIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                videoChannelIntent.setPackage(context.getPackageName());
-                                context.startActivity(videoChannelIntent);
-                            }
-                        });
-
-                        return;
-                    }
-                }
-
-                Logger.printDebug(() -> "Could not get channel ID, string parameter is null: " + videoId);
-            });
-            return true;
+            return openChannel(videoId);
         } catch (Exception ex) {
             Logger.printException(() -> "openChannel failure", ex);
         }
         return false;
+    }
+
+    /**
+     * Opens the channel of the live video, when its ID is fetched.
+     */
+    private static boolean openChannel(String videoId) {
+        // The channel of a previous tap is still being fetched, and opens when it is done.
+        if (channelIdRequest != null && !channelIdRequest.fetchIsDone()) {
+            return true;
+        }
+
+        // Fetched when the avatar was loaded: the tap waits for the request only if it is not done yet.
+        ChannelIdRequest request = ChannelIdRequest.fetchRequestIfNeeded(videoId);
+        channelIdRequest = request;
+        Utils.runOnBackgroundThread(() -> {
+            Pair<String, String> channelInfo;
+            try {
+                channelInfo = request.getFuture().get();
+            } catch (Exception ex) {
+                Logger.printInfo(() -> "Could not get channel ID of video: " + videoId, ex);
+                return;
+            }
+            if (channelInfo != null) {
+                String channelId = channelInfo.second;
+                if (Utils.isNotEmpty(channelId)) {
+                    Logger.printDebug(() -> "channel ID response: " + channelId);
+
+                    Utils.runOnMainThread(() -> {
+                        var context = Utils.getActivity();
+                        if (context != null) {
+                            Intent videoChannelIntent = new Intent(Intent.ACTION_VIEW);
+                            videoChannelIntent.setData(Uri.parse("https://www.youtube.com/channel/" + channelId));
+                            videoChannelIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            videoChannelIntent.setPackage(context.getPackageName());
+                            context.startActivity(videoChannelIntent);
+                        }
+                    });
+
+                    return;
+                }
+            }
+
+            Logger.printDebug(() -> "Could not get channel ID, string parameter is null: " + videoId);
+        });
+        return true;
     }
 }

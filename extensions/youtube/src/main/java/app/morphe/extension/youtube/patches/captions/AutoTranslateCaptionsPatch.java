@@ -9,6 +9,8 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId;
+
 import androidx.annotation.Nullable;
 
 import java.io.UnsupportedEncodingException;
@@ -21,13 +23,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
-import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -48,91 +50,98 @@ public final class AutoTranslateCaptionsPatch {
                                                     String vssId, CharSequence label);
     }
 
-    private static final Pattern LANGUAGE_CODE_PATTERN = Pattern.compile("[a-z]{2,8}(-[A-Za-z0-9]{2,8})*");
+    private static final Pattern SOURCE_LANGUAGE = Pattern.compile("[A-Za-z]{2,8}(-[A-Za-z0-9]{2,8})*");
+    private static final Pattern SOURCE_VSS = Pattern.compile("a?\\.[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*");
     private static final Pattern VSS_ID_SUFFIX_PATTERN = Pattern.compile("[A-Za-z0-9_-]{1,128}");
 
-    /**
-     * Translation languages added if YouTube does not offer them.
-     * Language codes are the codes YouTube uses for translations
-     * (player translation languages of video FlcePQVkmM4, 2026-10-16).
-     * Not all languages may be available for all videos.
-     */
-    private static final String[] TRANSLATION_LANGUAGES = {
-            "aa", "ab", "af", "ak", "am", "ar", "as", "ay", "az", "ba", "be", "bg", "bho", "bn",
-            "bo", "br", "bs", "ca", "ceb", "co", "crs", "cs", "cy", "da", "de", "dv", "dz", "ee",
-            "el", "en", "eo", "es", "et", "eu", "fa", "fi", "fil", "fj", "fo", "fr", "fy", "ga",
-            "gaa", "gd", "gl", "gn", "gu", "gv", "ha", "haw", "hi", "hmn", "hr", "ht", "hu", "hy",
-            "id", "ig", "is", "it", "iu", "iw", "ja", "jv", "ka", "kha", "kk", "kl", "km", "kn",
-            "ko", "kri", "ku", "ky", "la", "lb", "lg", "ln", "lo", "lt", "lua", "luo", "lv", "mfe",
-            "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "new", "nl", "no", "nso",
-            "ny", "oc", "om", "or", "os", "pa", "pam", "pl", "ps", "pt", "pt-PT", "qu", "rn", "ro",
-            "ru", "rw", "sa", "sd", "sg", "si", "sk", "sl", "sm", "sn", "so", "sq", "sr", "ss",
-            "st", "su", "sv", "sw", "ta", "te", "tg", "th", "ti", "tk", "tn", "to", "tr", "ts",
-            "tt", "tum", "ug", "uk", "ur", "uz", "ve", "vi", "war", "wo", "xh", "yi", "yo",
-            "zh-Hans", "zh-Hant", "zu"
-    };
-
-    /**
-     * Injection point: Called after the auto-translated caption tracks are created.
-     */
-    public static List<CaptionTrackInterface> addTranslationLanguages(List<CaptionTrackInterface> tracks) {
-        if (!Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES.get()) {
-            return tracks;
-        }
-
-        try {
-            return addTranslationLanguages(tracks, Requester.getAppLocale());
-        } catch (Exception ex) {
-            Logger.printException(() -> "addTranslationLanguages failure", ex);
-            return tracks;
-        }
+    /** Gate the repair before native lookups, including count-only calls. */
+    public static boolean expandTranslations() {
+        return CaptionsActive.captions() && Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES.get();
     }
 
     static List<CaptionTrackInterface> addTranslationLanguages(List<CaptionTrackInterface> tracks,
-                                                               Locale locale) {
-        if (tracks.isEmpty()) {
-            // Video has no auto-translation.
-            return tracks;
-        }
+            @Nullable PreferredCaptionLanguagePatch.CaptionTrackInterface source, Locale locale, String suffix) {
+        if (tracks.isEmpty()) return tracks;
 
-        // Keep YouTube's first translation as the template for missing targets. Other native
-        // targets may use another original, but every track must be valid and from the same video.
+        // Native targets can come from different audio tracks. Never choose an edition by list order.
         CaptionTrackInterface template = tracks.get(0);
-        String identity = translationSourceIdentity(template);
-        if (identity == null) return tracks;
-        String video = Objects.requireNonNull(captionParameters(template.patch_getUrl())).get("v");
-        for (CaptionTrackInterface track : tracks) {
-            String otherIdentity = translationSourceIdentity(track);
-            if (otherIdentity == null || !identity.equals(otherIdentity)
-                    && (video == null || !video.equals(Objects.requireNonNull(captionParameters(track.patch_getUrl())).get("v")))) {
-                return tracks;
+        TranslationTarget first = translationTarget(template);
+        if (first == null) return tracks;
+        Set<String> existingLanguages = new HashSet<>();
+        existingLanguages.add(CaptionLanguage.getLanguageKey(template.patch_getLanguageCode()));
+        String preferred = null;
+        boolean mixed = false;
+        for (int i = 1; i < tracks.size(); i++) {
+            CaptionTrackInterface track = tracks.get(i);
+            TranslationTarget next = translationTarget(track);
+            if (next == null || !first.sameVideoOrTemplate(next)) return tracks;
+            if (first.video != null && !first.sameSource(next)) {
+                if (!mixed) {
+                    if (!(source instanceof CaptionTrackInterface input) || isTranslationTrack(input)) return tracks;
+                    preferred = sourceIdentity(input);
+                    if (preferred == null) return tracks;
+                    mixed = true;
+                }
+                if (preferred.equals(next.source)) {
+                    template = track;
+                    first = next;
+                }
             }
+            existingLanguages.add(CaptionLanguage.getLanguageKey(track.patch_getLanguageCode()));
         }
+        if (mixed && !preferred.equals(first.source)) return tracks;
         String templateCode = template.patch_getLanguageCode();
         String templateUrl = template.patch_getUrl();
-        int targetAt = targetValueOffset(templateUrl, templateCode);
+        final int targetAt = first.targetOffset;
         String vssId = template.patch_getVssId();
         String vssIdPrefix = vssId.substring(0, vssId.length() - templateCode.length());
         String urlPrefix = templateUrl.substring(0, targetAt);
         String urlSuffix = templateUrl.substring(targetAt + templateCode.length());
-        String sourceLanguage = Objects.requireNonNull(captionParameters(templateUrl)).get("lang");
-
-        Set<String> existingLanguages = new HashSet<>();
-        for (CaptionTrackInterface track : tracks) {
-            existingLanguages.add(getLanguageKey(track.patch_getLanguageCode()));
-        }
+        String sourceKey = CaptionLanguage.getLanguageKey(first.sourceLanguage);
 
         List<CaptionTrackInterface> result = new ArrayList<>(tracks);
-        for (String code : TRANSLATION_LANGUAGES) {
+        for (String code : CaptionLanguage.TRANSLATION_LANGUAGES) {
             // Never ask YouTube to auto-translate a source into itself.
-            if (getLanguageKey(code).equals(getLanguageKey(sourceLanguage))) continue;
-            if (existingLanguages.add(getLanguageKey(code))) {
-                String name = translationLanguageName(code, locale);
+            String key = CaptionLanguage.getLanguageKey(code);
+            if (key.equals(sourceKey)) continue;
+            if (existingLanguages.add(key)) {
+                String name = CaptionLanguage.translationLanguageName(code, locale) + suffix;
                 result.add(template.patch_copyTranslation(
                         code, urlPrefix + code + urlSuffix, vssIdPrefix + code, name));
             }
         }
         return result.size() == tracks.size() ? tracks : sortTranslationTracks(result, locale);
+    }
+
+    static List<CaptionTrackInterface> prioritize(List<CaptionTrackInterface> tracks,
+            List<String> favorites, String recent) {
+        Set<String> priorities = CaptionLanguageChoices.menuPriorities(favorites, recent);
+        if (priorities.isEmpty() || tracks.size() < 2) return tracks;
+
+        List<CaptionTrackInterface> result = new ArrayList<>(tracks.size());
+        boolean[] promoted = new boolean[tracks.size()];
+        for (String priority : priorities) {
+            int best = -1;
+            int bestRank = 1;
+            for (int i = 0; i < tracks.size(); i++) {
+                CaptionTrackInterface track = tracks.get(i);
+                if (track == null) continue;
+                final int rank = CaptionLanguage.matchRank(track.patch_getLanguageCode(), priority);
+                if (rank > bestRank) {
+                    best = i;
+                    bestRank = rank;
+                }
+            }
+            if (best >= 0 && !promoted[best]) {
+                promoted[best] = true;
+                result.add(tracks.get(best));
+            }
+        }
+        if (result.isEmpty()) return tracks;
+        for (int i = 0; i < tracks.size(); i++) {
+            if (!promoted[i]) result.add(tracks.get(i));
+        }
+        return result;
     }
 
     private static List<CaptionTrackInterface> sortTranslationTracks(List<CaptionTrackInterface> result, Locale locale) {
@@ -147,11 +156,10 @@ public final class AutoTranslateCaptionsPatch {
 
     /** Keep YouTube's native menu construction and its other availability checks. */
     public static int getTranslationCount(int nativeCount,
-            List<? extends PreferredCaptionLanguagePatch.CaptionTrackInterface> directTracks,
-            PreferredCaptionLanguagePatch.CaptionTrackInterface defaultSource) {
+            @Nullable List<? extends PreferredCaptionLanguagePatch.CaptionTrackInterface> directTracks,
+            @Nullable PreferredCaptionLanguagePatch.CaptionTrackInterface defaultSource) {
         try {
-            return nativeCount > 0 || !Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES.get()
-                    || findFallbackSource(directTracks, defaultSource) == null ? nativeCount : 1;
+            return findFallbackSource(directTracks, defaultSource) == null ? nativeCount : 1;
         } catch (Exception ex) {
             Logger.printException(() -> "getTranslationCount failure", ex);
             return nativeCount;
@@ -159,28 +167,42 @@ public final class AutoTranslateCaptionsPatch {
     }
 
     /** Called by the manager adapter, not recursively from either native list getter. */
-    public static List<CaptionTrackInterface> restoreTranslationTracks(List<CaptionTrackInterface> tracks,
-            List<? extends PreferredCaptionLanguagePatch.CaptionTrackInterface> directTracks,
-            PreferredCaptionLanguagePatch.CaptionTrackInterface defaultSource) {
-        if (!Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES.get()) return tracks;
+    @Nullable
+    public static List<CaptionTrackInterface> restoreTranslationTracks(@Nullable List<CaptionTrackInterface> tracks,
+            @Nullable List<? extends PreferredCaptionLanguagePatch.CaptionTrackInterface> directTracks,
+            @Nullable PreferredCaptionLanguagePatch.CaptionTrackInterface defaultSource) {
+        if (tracks == null) return null;
         try {
-            return restoreTranslationTracks(tracks, directTracks, defaultSource, Requester.getAppLocale());
+            if (!tracks.isEmpty()) {
+                return addTranslationLanguages(tracks, defaultSource, Requester.getAppLocale(), additionalLabelSuffix());
+            }
+            return restoreTranslationTracks(tracks, directTracks, defaultSource, Requester.getAppLocale(), additionalLabelSuffix());
         } catch (Exception ex) {
             Logger.printException(() -> "restoreTranslationTracks failure", ex);
             return tracks;
         }
     }
 
-    static List<CaptionTrackInterface> restoreTranslationTracks(List<CaptionTrackInterface> tracks,
-            List<? extends PreferredCaptionLanguagePatch.CaptionTrackInterface> directTracks,
-            PreferredCaptionLanguagePatch.CaptionTrackInterface defaultSource, Locale locale) {
+    @Nullable
+    static List<CaptionTrackInterface> restoreTranslationTracks(@Nullable List<CaptionTrackInterface> tracks,
+            @Nullable List<? extends PreferredCaptionLanguagePatch.CaptionTrackInterface> directTracks,
+            @Nullable PreferredCaptionLanguagePatch.CaptionTrackInterface defaultSource, Locale locale, String suffix) {
         if (tracks == null || !tracks.isEmpty()) return tracks;
         CaptionTrackInterface source = findFallbackSource(directTracks, defaultSource);
         if (source == null) return tracks;
-        List<CaptionTrackInterface> result = new ArrayList<>();
-        for (String language : TRANSLATION_LANGUAGES) {
-            CaptionTrackInterface translated = createTranslation(source, language, locale);
-            if (translated != null) result.add(translated);
+        String url = source.patch_getUrl();
+        int fragment = url.indexOf('#');
+        if (fragment < 0) fragment = url.length();
+        String prefix = url.substring(0, fragment) + "&tlang=";
+        String tail = url.substring(fragment);
+        String vss = "t" + source.patch_getVssId() + ".";
+        String key = CaptionLanguage.getLanguageKey(source.patch_getLanguageCode());
+        List<CaptionTrackInterface> result = new ArrayList<>(CaptionLanguage.TRANSLATION_LANGUAGES.size());
+        for (String language : CaptionLanguage.TRANSLATION_LANGUAGES) {
+            if (key.equals(CaptionLanguage.getLanguageKey(language))) continue;
+            String name = CaptionLanguage.translationLanguageName(language, locale);
+            result.add(source.patch_copyTranslation(language, prefix + language + tail, vss + language,
+                    (name.isEmpty() ? language : name) + suffix));
         }
         return result.isEmpty() ? tracks : sortTranslationTracks(result, locale);
     }
@@ -188,12 +210,13 @@ public final class AutoTranslateCaptionsPatch {
     /** Injection point for the Auto-translate menu. */
     @Nullable
     public static List<CaptionTrackInterface> prioritizeMenuTracks(@Nullable List<CaptionTrackInterface> tracks) {
+        if (!CaptionsActive.captions()) return tracks;
         if (tracks == null || tracks.size() < 2) return tracks;
         try {
-            List<String> favorites = CaptionLanguage.favorites();
+            List<String> favorites = CaptionLanguageChoices.favorites();
             String recent = Settings.CAPTION_SHOW_RECENT_LANGUAGES.get() ? Settings.CAPTION_RECENT_LANGUAGES.get() : "";
             if (favorites.isEmpty() && recent.isEmpty()) return tracks;
-            return CaptionLanguageMenu.prioritize(tracks, favorites, recent);
+            return prioritize(tracks, favorites, recent);
         } catch (Exception ex) {
             Logger.printException(() -> "prioritizeMenuTracks failure", ex);
             return tracks;
@@ -204,9 +227,10 @@ public final class AutoTranslateCaptionsPatch {
      * Prefer the original track YouTube uses for translations (or its default
      * caption track) when available; otherwise, preserve the original order.
      */
+    @Nullable
     static CaptionTrackInterface findFallbackSource(
-            List<? extends PreferredCaptionLanguagePatch.CaptionTrackInterface> tracks,
-            PreferredCaptionLanguagePatch.CaptionTrackInterface defaultSource) {
+            @Nullable List<? extends PreferredCaptionLanguagePatch.CaptionTrackInterface> tracks,
+            @Nullable PreferredCaptionLanguagePatch.CaptionTrackInterface defaultSource) {
         if (tracks == null) return null;
         CaptionTrackInterface first = null, preferred = null;
         String video = null;
@@ -230,66 +254,101 @@ public final class AutoTranslateCaptionsPatch {
         return preferred != null ? preferred : mixedSources ? null : first;
     }
 
-    /**
-     * @return Translation languages. If the selected language is an alias of a language
-     *         then the alias is used instead, so the selection is kept.
-     */
+    /** Shared language list used by the download-audio preference. */
     public static String[] translationLanguages(String selected) {
-        String[] codes = TRANSLATION_LANGUAGES.clone();
-        String canonical = translationLanguage(selected);
-        for (int i = 0; i < codes.length; i++) {
-            if (codes[i].equals(canonical)) {
-                codes[i] = selected;
-                break;
-            }
-        }
-        return codes;
+        return CaptionLanguage.translationLanguages(selected);
     }
 
-    public static String translationLanguageName(String language, Locale locale) {
-        String code = translationLanguage(language);
-        if (code == null) code = language;
-        // YouTube's generic pt target is Brazilian Portuguese.
-        return Locale.forLanguageTag("pt".equals(code) ? "pt-BR" : code).getDisplayName(locale);
+    private static String additionalLabelSuffix() {
+        return " · " + str("morphe_caption_additional_target");
     }
 
     @Nullable
-    static String translationLanguage(@Nullable String language) {
-        if (language == null || !LANGUAGE_CODE_PATTERN.matcher(language).matches()) return null;
-        for (String code : TRANSLATION_LANGUAGES) {
-            if (code.equalsIgnoreCase(language)) return code;
-        }
-        for (String code : TRANSLATION_LANGUAGES) {
-            if (getLanguageKey(code).equals(getLanguageKey(language))) return code;
-        }
-        return null;
-    }
-
-    static CaptionTrackInterface createTranslation(CaptionTrackInterface source, String language, Locale locale) {
-        if (source == null || language == null || !LANGUAGE_CODE_PATTERN.matcher(language).matches()
+    static CaptionTrackInterface createTranslation(@Nullable CaptionTrackInterface source, @Nullable String language, Locale locale) {
+        if (source == null || language == null || !CaptionLanguage.isLanguageCode(language)
                 || originalVideoId(source) == null
-                || getLanguageKey(language).equals(getLanguageKey(source.patch_getLanguageCode()))) return null;
+                || CaptionLanguage.getLanguageKey(language).equals(CaptionLanguage.getLanguageKey(source.patch_getLanguageCode()))) return null;
         String url = source.patch_getUrl();
         int fragment = url.indexOf('#');
         if (fragment < 0) fragment = url.length();
-        String name = translationLanguageName(language, locale);
+        String name = CaptionLanguage.translationLanguageName(language, locale);
         return source.patch_copyTranslation(language,
                 url.substring(0, fragment) + "&tlang=" + language + url.substring(fragment),
                 "t" + source.patch_getVssId() + "." + language, name.isEmpty() ? language : name);
     }
 
     /** ASR processing shares the same canonical URL validation as native translation tracks. */
-    static boolean isAutomaticCaption(String vss, String url) {
+    static boolean isAutomaticCaption(@Nullable String vss, @Nullable String url) {
         if (vss == null) return false;
-        boolean translated = vss.startsWith("ta.");
-        if (!translated && !vss.matches("a\\.[A-Za-z0-9_-]+")) return false;
         Map<String, String> fields = captionParameters(url);
         if (fields == null || !"asr".equals(fields.get("kind"))) return false;
         String target = fields.get("tlang");
-        return translated
-                ? target != null && LANGUAGE_CODE_PATTERN.matcher(target).matches()
-                        && vss.endsWith("." + target)
-                : !fields.containsKey("tlang");
+        if (target != null) {
+            if (!CaptionLanguage.isLanguageCode(target) || !vss.startsWith("ta.")
+                    || !vss.endsWith("." + target)) return false;
+            vss = vss.substring(1, vss.length() - target.length() - 1);
+        }
+        return vss.startsWith("a.") && matchesVss(vss, fields.get("lang"));
+    }
+
+    /**
+     * @return Validated identity shared by the original and the translated forms of a source.
+     */
+    @Nullable
+    static String sourceIdentity(@Nullable CaptionTrackInterface track) {
+        if (track == null) return null;
+        return sourceIdentity(track, captionParameters(track.patch_getUrl()));
+    }
+
+    @Nullable
+    static String sourceIdentity(CaptionTrackInterface track,
+            @Nullable Map<String, String> fields) {
+        String lang = fields == null ? null : fields.get("lang");
+        if (fields == null
+                || !isVideoId(fields.get("v"))
+                || lang == null
+                || !SOURCE_LANGUAGE.matcher(lang).matches()) {
+            return null;
+        }
+
+        String vss = track.patch_getVssId();
+        if (vss == null) return null;
+
+        String translated = fields.get("tlang");
+        if (translated != null) {
+            if (CaptionLanguage.translationLanguage(translated) == null
+                    || !translated.equals(track.patch_getLanguageCode())
+                    || !vss.startsWith("t")
+                    || !vss.endsWith("." + translated)) {
+                return null;
+            }
+            vss = vss.substring(1, vss.length() - translated.length() - 1);
+        } else if (!CaptionLanguage.matchesSourceLanguage(lang, track.patch_getLanguageCode())) {
+            return null;
+        }
+        if (!matchesVss(vss, lang)) return null;
+        final boolean asr = vss.startsWith("a.");
+        String kind = fields.get("kind");
+        if (asr ? !"asr".equals(kind) : kind != null && !kind.isEmpty()) return null;
+
+        String name = fields.get("name");
+        String variant = fields.get("variant");
+        return fields.get("v") + "|" + vss + "|" + nativeTag(lang)
+                + "|" + (name == null ? "-1:" : name.length() + ":" + name)
+                + "|" + (variant == null ? "-1:" : variant.length() + ":" + variant);
+    }
+
+    static String nativeTag(String language) {
+        return language.replace('_', '-').toLowerCase(Locale.ROOT);
+    }
+
+    /** The parser can lack a language parameter. Source acquisition additionally requires it. */
+    static boolean matchesVss(String vss, @Nullable String language) {
+        if (!SOURCE_VSS.matcher(vss).matches()) return false;
+        final int begin = vss.startsWith("a.") ? 2 : 1;
+        final int end = vss.indexOf('.', begin);
+        return language == null || CaptionLanguage.matchesSourceLanguage(language,
+                vss.substring(begin, end < 0 ? vss.length() : end));
     }
 
     /**
@@ -313,7 +372,7 @@ public final class AutoTranslateCaptionsPatch {
                     || !"/api/timedtext".equals(uri.getRawPath())) return null;
             return uri;
         } catch (IllegalArgumentException ex) {
-            Logger.printDebug(() -> "Invalid timed text URL", ex);
+            Logger.printDebug(() -> "Invalid timed text URL");
             return null;
         }
     }
@@ -341,34 +400,50 @@ public final class AutoTranslateCaptionsPatch {
             }
             return fields;
         } catch (IllegalArgumentException | UnsupportedEncodingException ex) {
-            Logger.printDebug(() -> "Invalid caption url" + ": " + ex.getClass().getSimpleName());
+            Logger.printDebug(() -> "Invalid caption url: " + ex.getClass().getSimpleName());
             return null;
         }
     }
 
-    /** Native target-specific source identity, ignoring only the target value itself. */
-    private static String translationSourceIdentity(CaptionTrackInterface track) {
+    private record TranslationTarget(@Nullable String video, String sourceLanguage, int targetOffset,
+                                     @Nullable String unboundTemplate, @Nullable String source) {
+        boolean sameSource(TranslationTarget other) {
+            return source != null ? source.equals(other.source)
+                    : other.source == null && unboundTemplate.equals(other.unboundTemplate);
+        }
+
+        boolean sameVideoOrTemplate(TranslationTarget other) {
+            return video != null ? video.equals(other.video)
+                    : other.video == null && unboundTemplate.equals(other.unboundTemplate);
+        }
+    }
+
+    /** A catalog without video IDs may expand only when every signed template differs solely by target. */
+    @Nullable private static TranslationTarget translationTarget(@Nullable CaptionTrackInterface track) {
         if (track == null) return null;
         String code = track.patch_getLanguageCode();
         String vss = track.patch_getVssId();
-        if (code == null || !LANGUAGE_CODE_PATTERN.matcher(code).matches()
+        if (code == null || !CaptionLanguage.isLanguageCode(code)
                 || vss == null || !vss.startsWith("t") || !vss.endsWith("." + code)) return null;
         String url = track.patch_getUrl();
         Map<String, String> fields = captionParameters(url);
         if (fields == null || !code.equals(fields.get("tlang"))) return null;
         String sourceLanguage = fields.get("lang"), video = fields.get("v");
-        if (sourceLanguage == null || !LANGUAGE_CODE_PATTERN.matcher(sourceLanguage).matches()
-                || video != null && !video.matches("[A-Za-z0-9_-]{1,128}")) return null;
+        if (sourceLanguage == null || !CaptionLanguage.isLanguageCode(sourceLanguage)
+                || video != null && !VSS_ID_SUFFIX_PATTERN.matcher(video).matches()) return null;
         String sourceVss = vss.substring(1, vss.length() - code.length() - 1);
         if (!originalVss(sourceVss, "a." + sourceLanguage)
                 && !originalVss(sourceVss, "." + sourceLanguage)) return null;
         int target = targetValueOffset(url, code);
-        return target < 0 ? null : sourceVss + "|" + url.substring(0, target)
-                + '\0' + url.substring(target + code.length());
+        if (target < 0) return null;
+        String source = video == null ? null : sourceIdentity(track, fields);
+        String unbound = source == null ? sourceVss + "|" + url.substring(0, target) + '\0'
+                + url.substring(target + code.length()) : null;
+        return new TranslationTarget(video, sourceLanguage, target, unbound, source);
     }
 
     /** Reject duplicate, encoded or fragment-only target fields before replacing signed URLs. */
-    private static int targetValueOffset(String url, String language) {
+    private static int targetValueOffset(@Nullable String url, @Nullable String language) {
         if (url == null || language == null) return -1;
         int question = url.indexOf('?');
         if (question < 0) return -1;
@@ -388,7 +463,7 @@ public final class AutoTranslateCaptionsPatch {
                     found = offset + "tlang=".length();
                 }
             } catch (IllegalArgumentException | UnsupportedEncodingException ex) {
-                Logger.printDebug(() -> "Invalid caption url parameter" + ": " + ex.getClass().getSimpleName());
+                Logger.printDebug(() -> "Invalid caption url parameter: " + ex.getClass().getSimpleName());
                 return -1;
             }
             offset = next + 1;
@@ -397,10 +472,11 @@ public final class AutoTranslateCaptionsPatch {
     }
 
     /** Validate identity without decoding or re-encoding signed URL bytes. */
-    private static String originalVideoId(CaptionTrackInterface source) {
+    @Nullable
+    private static String originalVideoId(@Nullable CaptionTrackInterface source) {
         if (source == null) return null;
         String language = source.patch_getLanguageCode();
-        if (language == null || !LANGUAGE_CODE_PATTERN.matcher(language).matches()) return null;
+        if (language == null || !CaptionLanguage.isLanguageCode(language)) return null;
         String vss = source.patch_getVssId();
         boolean asr = originalVss(vss, "a." + language);
         if (!asr && !originalVss(vss, "." + language)) return null;
@@ -408,55 +484,16 @@ public final class AutoTranslateCaptionsPatch {
         if (parameters == null || parameters.containsKey("tlang")) return null;
         String video = parameters.get("v"), sourceLanguage = parameters.get("lang");
         String kind = parameters.get("kind");
-        return VideoInformation.isVideoId(video)
-                && sourceLanguage != null && LANGUAGE_CODE_PATTERN.matcher(sourceLanguage).matches()
-                && getLanguageKey(language).equals(getLanguageKey(sourceLanguage))
+        return isVideoId(video)
+                && sourceLanguage != null && CaptionLanguage.isLanguageCode(sourceLanguage)
+                && CaptionLanguage.getLanguageKey(language).equals(CaptionLanguage.getLanguageKey(sourceLanguage))
+                && CaptionLanguage.matchesSourceLanguage(language, sourceLanguage)
                 && (asr ? "asr".equals(kind) : kind == null || kind.isEmpty())
                 ? video : null;
     }
 
-    private static boolean originalVss(String value, String prefix) {
+    private static boolean originalVss(@Nullable String value, String prefix) {
         return value != null && (value.equals(prefix) || value.startsWith(prefix + ".")
                 && VSS_ID_SUFFIX_PATTERN.matcher(value.substring(prefix.length() + 1)).matches());
-    }
-
-    /** Canonical aliases while retaining the region/script for exact track selection. */
-    static String normalizeLanguageCode(String languageCode) {
-        if (languageCode == null) return "";
-        String code = languageCode.trim().replace('_', '-').toLowerCase(Locale.ROOT);
-        int dash = code.indexOf('-');
-        String primary = dash < 0 ? code : code.substring(0, dash);
-        String canonical = switch (primary) {
-            case "iw" -> "he";
-            case "in" -> "id";
-            case "ji" -> "yi";
-            case "tl" -> "fil";
-            case "nb" -> "no";
-            default -> primary;
-        };
-        return canonical + code.substring(primary.length());
-    }
-
-    /**
-     * @return Key that is the same for all codes of a language.
-     */
-    public static String getLanguageKey(String languageCode) {
-        String code = normalizeLanguageCode(languageCode);
-        String primary = code.split("-")[0];
-        switch (primary) {
-            // Traditional and Simplified Chinese are different translations.
-            case "zh":
-                // Script takes priority over region.
-                if (code.contains("-hant")) return "zh-hant";
-                if (code.contains("-hans")) return "zh-hans";
-                if (code.endsWith("-tw") || code.endsWith("-hk")) return "zh-hant";
-                if (code.endsWith("-cn") || code.endsWith("-sg")) return "zh-hans";
-                return code;
-            // YouTube translates to Brazilian (pt) and European (pt-PT) Portuguese.
-            case "pt":
-                return code.endsWith("-pt") ? "pt-pt" : "pt";
-            default:
-                return primary;
-        }
     }
 }

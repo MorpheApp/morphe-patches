@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
 import app.morphe.patches.youtube.layout.player.fullscreen.hookWatchPlayerViewLayout
@@ -45,7 +46,6 @@ internal val captionViewportPatch = patch(
         settingsMenuCaptionGroup.add(
             NonInteractivePreference(
                 "morphe_caption_appearance_editor",
-                summaryKey = null,
                 tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionAppearancePreference",
                 selectable = true,
             )
@@ -54,7 +54,7 @@ internal val captionViewportPatch = patch(
             hookWatchPlayerViewLayout(EXTENSION_CLASS)
             setExtensionIsPatchIncluded("Lapp/morphe/extension/youtube/patches/captions/NekoCapPlayback;")
             setExtensionIsPatchIncluded(
-                "Lapp/morphe/extension/youtube/settings/preference/captions/CaptionAppearancePreference;"
+                "Lapp/morphe/extension/youtube/settings/preference/captions/CaptionAppearanceEditor;"
             )
         }
 
@@ -67,13 +67,16 @@ internal val captionViewportPatch = patch(
             """
         )
 
-        // All native font paths end at this setter, including overrides of the base formula.
-        CaptionWindowFontSizeFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { p0, p1 }, $EXTENSION_CLASS->scaleFontSize(Landroid/view/View;F)F
-                move-result p1
-            """
-        )
+        CaptionWindowFontSizeFingerprint.method.hookWindowFontSize()
     }
+}
+
+internal fun MutableMethod.hookWindowFontSize() {
+    addInstructions(
+        0,
+        """
+            invoke-static { p0, p1 }, $EXTENSION_CLASS->scaleFontSize(Landroid/view/View;F)F
+            move-result p1
+        """
+    )
 }

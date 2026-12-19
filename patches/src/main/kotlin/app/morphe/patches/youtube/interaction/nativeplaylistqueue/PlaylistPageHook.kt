@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -45,7 +46,9 @@ internal fun installPlaylistPages() {
     val factory = PlaylistPageFactoryFingerprint.originalMethod
     val entryId = playlistPagePreparationFingerprint(requestType, factory, paramsSetter)
         .instructionMatches[3].fieldReference
-    check(entryId != playlist) { "Native playlist entry ID must be distinct from playlist ID" }
+    if (validate) {
+        check(entryId != playlist) { "Native playlist entry ID must be distinct from playlist ID" }
+    }
 
     // The same watch response model the native queue engine receives.
     val receive = NativeQueueReceiveFingerprint
@@ -86,9 +89,11 @@ internal fun installPlaylistPages() {
     }
     val dispatchRead = playlistPageDispatchOwnerFingerprint(blocking, dispatch).instructionMatches
     val dispatchOwner = dispatchRead.first().fieldReference
-    check(dispatchRead.first().getInstruction<TwoRegisterInstruction>().registerA ==
-            dispatchRead.last().getInstruction<FiveRegisterInstruction>().registerC) {
-        "Native playlist dispatcher must receive the loaded owner"
+    if (validate) {
+        check(dispatchRead.first().getInstruction<TwoRegisterInstruction>().registerA ==
+                dispatchRead.last().getInstruction<FiveRegisterInstruction>().registerC) {
+            "Native playlist dispatcher must receive the loaded owner"
+        }
     }
 
     // Reuse the account identity contract also used by Series tracker privacy.

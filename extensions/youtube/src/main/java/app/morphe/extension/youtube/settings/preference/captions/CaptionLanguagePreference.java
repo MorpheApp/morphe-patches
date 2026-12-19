@@ -8,6 +8,9 @@
 
 package app.morphe.extension.youtube.settings.preference.captions;
 
+import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
+import app.morphe.extension.youtube.patches.captions.CaptionLanguage;
+
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
@@ -15,7 +18,6 @@ import android.os.Bundle;
 import android.util.AttributeSet;
 
 
-import java.text.Collator;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -23,7 +25,6 @@ import java.util.Locale;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
-import app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch;
 import app.morphe.extension.youtube.patches.captions.CaptionOriginalLanguage;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -55,23 +56,15 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         if (!concreteOnly) {
             choices.add(new Choice("default", label(context, "default")));
             if (CaptionOriginalLanguage.isPatchIncluded()) {
-                choices.add(new Choice(CaptionOriginalLanguage.VIDEO_LANGUAGE,
-                        label(context, CaptionOriginalLanguage.VIDEO_LANGUAGE)));
+                choices.add(new Choice(CaptionLanguage.VIDEO_LANGUAGE,
+                        label(context, CaptionLanguage.VIDEO_LANGUAGE)));
             }
         }
         List<Choice> languages = new ArrayList<>();
-        for (String code : AutoTranslateCaptionsPatch.translationLanguages("")) {
+        for (String code : CaptionLanguage.pickerValues(selected)) {
             languages.add(new Choice(code, languageLabel(code, locale)));
         }
-        for (String code : selected) {
-            if (!"off".equals(code) && !"default".equals(code)
-                    && !CaptionOriginalLanguage.VIDEO_LANGUAGE.equals(code)
-                    && languages.stream().noneMatch(choice -> choice.value().equals(code))) {
-                languages.add(new Choice(code, languageLabel(code, locale)));
-            }
-        }
-        Collator collator = Collator.getInstance(locale);
-        languages.sort((first, second) -> collator.compare(first.label().toString(), second.label().toString()));
+        Choice.sortByLabel(languages, locale);
         choices.addAll(languages);
         return choices;
     }
@@ -79,7 +72,7 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
     static String label(Context context, String code) {
         return switch (code) {
             case "default" -> str("morphe_caption_language_app");
-            case CaptionOriginalLanguage.VIDEO_LANGUAGE -> str("morphe_caption_original_language");
+            case CaptionLanguage.VIDEO_LANGUAGE -> str("morphe_caption_original_language");
             default -> languageLabel(code, context.getResources().getConfiguration().getLocales().get(0));
         };
     }
@@ -89,7 +82,7 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         if (!language.getCountry().isEmpty() || !language.getScript().isEmpty()) {
             return language.getDisplayName(locale);
         }
-        String name = AutoTranslateCaptionsPatch.translationLanguageName(code, locale);
+        String name = CaptionLanguage.translationLanguageName(code, locale);
         return name.isEmpty() ? code : name;
     }
 
@@ -103,23 +96,32 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         }
         clearHighlightedEntriesForDialog();
         String selected = findIndexOfValue(getValue()) >= 0 ? getValue() : "off";
-        new MultiChoiceDialog.Builder(getContext(), getTitle(), choices, List.of(selected))
+        String message = str("morphe_caption_provider_disclosure");
+        if (Settings.DUAL_CAPTIONS_ENABLED.get()) {
+            message = str("morphe_caption_secondary_menu_on") + "\n" + message;
+        }
+        CaptionDialogs.show(new MultiChoiceDialog.Builder(getContext(), getTitle(), choices, List.of(selected))
+                .setMessage(message)
                 .setSearch(str("morphe_caption_language_search"), str("morphe_caption_language_no_matches"))
                 .setSingleChoice()
                 .setOnSave(picked -> {
                     String value = picked.get(0);
                     if (!value.equals(getValue()) && callChangeListener(value)) setValue(value);
                     notifyChanged();
-                })
-                .show();
+                }));
     }
 
     @Override
     public CharSequence getSummary() {
         CharSequence selected = getEntry();
-        if (selected == null || "off".equalsIgnoreCase(getValue())) {
-            selected = str("morphe_preferred_caption_language_entry_off");
+        final boolean configured = selected != null && !"off".equalsIgnoreCase(getValue());
+        if (!configured) {
+            return str("morphe_preferred_caption_language_entry_off") + "\n" + str("morphe_caption_secondary_choose");
         }
-        return selected + "\n" + str("morphe_caption_secondary_menu_hint");
+        if (!Settings.DUAL_CAPTIONS_ENABLED.get()) {
+            return selected + "\n" + str("morphe_caption_secondary_menu_hint");
+        }
+        return selected + "\n" + str("morphe_caption_secondary_menu_on")
+                + "\n" + str("morphe_caption_provider_disclosure");
     }
 }

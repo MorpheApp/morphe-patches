@@ -10,7 +10,6 @@ package app.morphe.extension.reddit.patches;
 import android.app.Activity;
 import android.app.Application;
 import android.app.PictureInPictureParams;
-import android.os.Bundle;
 import android.util.Rational;
 
 import androidx.annotation.NonNull;
@@ -20,6 +19,7 @@ import java.lang.ref.WeakReference;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 /**
  * Continues a playing full screen video in picture-in-picture or in the background when leaving the app.
@@ -356,11 +356,7 @@ public final class VideoPipPatch {
         }
     }
 
-    private static final class LifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
-        @Override
-        public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
-        }
-
+    private static final class LifecycleCallbacks extends ActivityLifecycleAdapter {
         @Override
         public void onActivityStarted(@NonNull Activity activity) {
             if (playbackActivity.get() == activity) {
@@ -390,10 +386,6 @@ public final class VideoPipPatch {
         }
 
         @Override
-        public void onActivityPaused(@NonNull Activity activity) {
-        }
-
-        @Override
         public void onActivityStopped(@NonNull Activity activity) {
             try {
                 if (playbackActivity.get() != activity) {
@@ -406,10 +398,6 @@ public final class VideoPipPatch {
             } catch (Exception ex) {
                 Logger.printException(() -> "onActivityStopped failure", ex);
             }
-        }
-
-        @Override
-        public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle outState) {
         }
 
         @Override

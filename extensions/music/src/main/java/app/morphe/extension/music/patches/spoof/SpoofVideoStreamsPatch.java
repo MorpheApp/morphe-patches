@@ -35,11 +35,4 @@ public class SpoofVideoStreamsPatch {
         app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.setClientsToUse(
                 AVAILABLE_CLIENTS, Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get());
     }
-
-    /**
-     * @return The clients a download may resolve its stream with, whether spoofing is on.
-     */
-    public static List<ClientType> getAvailableClients() {
-        return AVAILABLE_CLIENTS;
-    }
 }

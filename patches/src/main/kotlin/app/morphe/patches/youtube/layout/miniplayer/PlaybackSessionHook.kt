@@ -11,11 +11,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.p0Register
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.hookUserMiniplayerDismissal
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.installPlaybackSessionPlaylistReader
 import app.morphe.patches.youtube.layout.captions.CaptionTrackIsDisableOptionFingerprint
-import app.morphe.patches.youtube.layout.captions.DefaultCaptionTrackFingerprint
 import app.morphe.patches.youtube.layout.captions.SubtitleManagerDefaultTrackGateFingerprint
 import app.morphe.patches.youtube.layout.captions.SubtitleManagerManifestTrackGateFingerprint
 import app.morphe.patches.youtube.layout.captions.SubtitleManagerSelectedTrackFingerprint
@@ -148,8 +146,7 @@ internal fun installPlaybackSessionHooks() {
  * unless the caption settings hide the captions.
  */
 private fun installPlaybackSessionCaptionHooks() {
-    val trackType = DefaultCaptionTrackFingerprint.originalMethod.returnType
-    val selectedTrack = SubtitleManagerSelectedTrackFingerprint(trackType).instructionMatches.last().fieldReference
+    val selectedTrack = SubtitleManagerSelectedTrackFingerprint.instructionMatches.last().fieldReference
 
     SubtitleManagerSelectionVideoIdFingerprint.let {
         it.classDef.apply {

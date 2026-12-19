@@ -1,13 +1,13 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3966
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.patches.youtube.interaction.postimages
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.proto.hookElement
@@ -16,6 +16,8 @@ import app.morphe.patches.youtube.interaction.feedactions.FeedComponentHostTouch
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.feedcards.feedVideoCardsHookPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookTouch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -52,17 +54,10 @@ val postImageDownloadPatch = patch(
 
         // The download button is drawn on the overlay of the root host of the post,
         // so the touches of the root host decide if it was tapped.
-        FeedComponentHostTouchFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Lcom/facebook/litho/ComponentHost;Landroid/view/MotionEvent;)Z
-                move-result v0
-                if-eqz v0, :original
-                return v0
-                :original
-                nop
-            """
-        )
+        // RenderNext draws posts too, with a root view for each post.
+        val touchHook = "$EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z"
+        FeedComponentHostTouchFingerprint.method.hookTouch(touchHook)
+        hookRenderNextTouch(touchHook)
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

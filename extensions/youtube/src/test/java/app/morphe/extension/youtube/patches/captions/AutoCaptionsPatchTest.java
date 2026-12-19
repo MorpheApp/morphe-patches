@@ -11,29 +11,46 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.BOTH_DISABLED;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.BOTH_ENABLED;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.DEFAULT;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.INHERIT;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.WITHOUT_VOLUME_ONLY;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle.WITH_VOLUME_ONLY;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.OFF;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.ON;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.UNSET;
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.migrateShorts;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.BOTH_DISABLED;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.BOTH_ENABLED;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.DEFAULT;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.INHERIT;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.WITHOUT_VOLUME_ONLY;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle.WITH_VOLUME_ONLY;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility.OFF;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility.ON;
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility.UNSET;
 
 import org.junit.Test;
 
-public class AutoCaptionsPatchTest {
+public class AutoCaptionsPatchTest extends CaptionsEnabledTest {
+    @Test
+    public void readyClosesOnlyItsOwnStartupWindowAndCannotRearmIt() {
+        class Player implements AutoCaptionsPatch.CaptionStartup {
+            long deadline;
+
+            public long patch_getCaptionStartupDeadline() { return deadline; }
+            public void patch_setCaptionStartupDeadline(long value) { deadline = value; }
+        }
+        Player first = new Player();
+        Player second = new Player();
+        assertTrue(AutoCaptionsPatch.inStartup(first, 1_000));
+        AutoCaptionsPatch.videoInformationLoaded(first);
+        assertTrue(first.deadline > 0);
+        assertTrue(AutoCaptionsPatch.inStartup(first, first.deadline - 1));
+        assertFalse(AutoCaptionsPatch.inStartup(first, first.deadline));
+        assertTrue(AutoCaptionsPatch.inStartup(second, first.deadline));
+        AutoCaptionsPatch.videoInformationLoaded(second);
+        assertFalse(AutoCaptionsPatch.inStartup(first, first.deadline + 1));
+        first.deadline = 42;
+        AutoCaptionsPatch.videoInformationLoaded(first);
+        AutoCaptionsPatch.videoInformationLoaded(new Object());
+        assertFalse(AutoCaptionsPatch.inStartup(first, 42));
+    }
+
     @Test
     public void nativeClearEventLeavesTheTrackEmpty() {
-        int previousReason = AutoCaptionsPatch.selectionReason();
-        try {
-            AutoCaptionsPatch.setCaptionSelectionReason(0);
-            assertNull(PreferredCaptionLanguagePatch.restoreRememberedTrack(null, null));
-        } finally {
-            AutoCaptionsPatch.setCaptionSelectionReason(previousReason);
-        }
+        assertNull(PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(null, null, () -> 0));
     }
 
     @Test
@@ -46,31 +63,65 @@ public class AutoCaptionsPatchTest {
             @Override public String patch_getLanguageCode() { return "en"; }
             @Override public String patch_getVssId() { return ".en"; }
         };
-        int previous = AutoCaptionsPatch.selectionReason();
         try {
             replay.set(true);
-            AutoCaptionsPatch.setCaptionSelectionReason(1);
-            assertSame(track, PreferredCaptionLanguagePatch.restoreRememberedTrack(null, track));
-            assertNull(PreferredCaptionLanguagePatch.restoreRememberedTrack(null, null));
+            assertSame(track, PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(null, track, () -> 1));
+            assertNull(PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(null, null, () -> 1));
         } finally {
             replay.remove();
-            AutoCaptionsPatch.setCaptionSelectionReason(previous);
         }
     }
 
     @Test
-    public void onlyUnconditionalShortsModesSeedTheRememberedChoice() {
-        assertSame(ON, migrateShorts(BOTH_ENABLED));
-        assertSame(OFF, migrateShorts(BOTH_DISABLED));
-        assertSame(UNSET, migrateShorts(WITH_VOLUME_ONLY));
-        assertSame(UNSET, migrateShorts(WITHOUT_VOLUME_ONLY));
-        assertSame(UNSET, migrateShorts(DEFAULT));
-        assertSame(UNSET, migrateShorts(INHERIT));
+    public void shortsCanFollowRegularVideosOrChooseAnyModeIndependently() {
+        for (var regular : CaptionVisibility.AutoCaptionsStyle.values()) {
+            if (regular == INHERIT) continue;
+            assertSame(regular, INHERIT.resolve(regular));
+            for (var shorts : CaptionVisibility.AutoCaptionsStyle.values()) {
+                if (shorts != INHERIT) assertSame(shorts, shorts.resolve(regular));
+            }
+        }
+        assertFalse(BOTH_DISABLED.resolve(BOTH_ENABLED).allowsForcedCaptions());
+        assertTrue(BOTH_ENABLED.resolve(BOTH_DISABLED).allowsForcedCaptions());
+        assertTrue(UNSET.useMuteAutoCaptions(WITHOUT_VOLUME_ONLY.resolve(BOTH_DISABLED), false));
+        assertFalse(UNSET.useMuteAutoCaptions(WITH_VOLUME_ONLY.resolve(WITHOUT_VOLUME_ONLY), true));
+    }
+
+    private enum SelectType { DEFAULT, PREFERRED_TRACK }
+
+    @Test
+    public void captionButtonUsesLanguageOrderUntilTheViewerChoosesATrack() {
+        assertTrue(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                SelectType.DEFAULT, ON, false));
+        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                SelectType.DEFAULT, ON, true));
+        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                SelectType.PREFERRED_TRACK, ON, false));
     }
 
     @Test
-    public void rememberedChoicesOverrideEveryAutomaticModeAndMuteTransition() {
-        for (var mode : AutoCaptionsPatch.AutoCaptionsStyle.values()) {
+    public void unconfirmedOrDisabledButtonsLeaveTheNativeTrackAlone() {
+        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                SelectType.DEFAULT, UNSET, false));
+        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                SelectType.DEFAULT, OFF, false));
+        assertFalse(PreferredCaptionLanguagePatch.usePreferredLanguageOnToggle(
+                null, ON, false));
+    }
+
+    @Test
+    public void onlyThisPlaybackOverridesTheNativeDefaultTrackGate() {
+        assertTrue(ON.enableDefaultSelection(BOTH_DISABLED, false));
+        assertFalse(UNSET.enableDefaultSelection(BOTH_DISABLED, false));
+        assertFalse(OFF.enableDefaultSelection(BOTH_ENABLED, true));
+        assertTrue(UNSET.enableDefaultSelection(BOTH_ENABLED, false));
+        assertTrue(UNSET.enableDefaultSelection(DEFAULT, true));
+        assertFalse(UNSET.enableDefaultSelection(DEFAULT, false));
+    }
+
+    @Test
+    public void currentPlaybackOverridesEveryAutomaticModeAndMuteTransition() {
+        for (var mode : CaptionVisibility.AutoCaptionsStyle.values()) {
             assertFalse(ON.disableCaptions(mode, true, true));
             assertFalse(ON.disableCaptions(mode, true, false));
             assertTrue(OFF.disableCaptions(mode, false, true));
@@ -81,8 +132,8 @@ public class AutoCaptionsPatchTest {
     }
 
     @Test
-    public void nativeCcButtonWinsOverPreviouslyRememberedChoiceEvenDuringStartup() {
-        for (var mode : AutoCaptionsPatch.AutoCaptionsStyle.values()) {
+    public void nativeCcButtonWinsOverPriorChoiceEvenDuringStartup() {
+        for (var mode : CaptionVisibility.AutoCaptionsStyle.values()) {
             assertTrue(ON.disableCaptionsForReason(mode, true, true, 1));
             assertFalse(OFF.disableCaptionsForReason(mode, false, true, 1));
             assertFalse(ON.disableCaptionsForReason(mode, true, true, 2));

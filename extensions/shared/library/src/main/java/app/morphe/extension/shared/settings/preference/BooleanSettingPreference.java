@@ -65,11 +65,7 @@ public class BooleanSettingPreference extends SwitchPreference implements Settin
         if (setting == null) {
             setting = SettingChange.findSetting(this, BooleanSetting.class);
         }
-        savesSetting = setting != null && isPersistent();
-        if (savesSetting) {
-            // Before attaching, which would read the value from the shared preferences.
-            setPersistent(false);
-        }
+        savesSetting = SettingChange.takeOverPersisting(this, setting);
 
         super.onAttachedToHierarchy(preferenceManager);
         updateFromSetting();

@@ -2,6 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3384
  * https://github.com/MorpheApp/morphe-patches/pull/3447
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -10,14 +11,14 @@ package app.morphe.extension.shared.patches;
 
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
+import android.text.Layout;
+import android.text.SpannableString;
 import android.text.Spanned;
 import android.view.Choreographer;
 import android.view.View;
 import android.view.ViewTreeObserver;
 
 import androidx.annotation.Nullable;
-
-import com.facebook.litho.TextContent;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -34,6 +35,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch.TextContentInterface;
 
 /**
  * Forces Litho views to calculate their layout again, which reloads the view.
@@ -57,6 +59,12 @@ import app.morphe.extension.shared.Utils;
  * already show what was fetched, and the texts unmounted meanwhile are not laid out again.
  * A fast scroll, such as a fling, is waited for longer than a slow scroll, and the views are laid out
  * again or mounted again one per frame, so a single frame does not mount all the views.
+ * <p>
+ * RenderNext lays out its elements in its native code, and does not lay out a text again when only
+ * the text hook would change it. If the span gives an updated text, an outdated text of RenderNext is measured
+ * again, so its element fits the updated text. If the size did not change, the updated text is drawn
+ * in the bounds that RenderNext laid out. A text can also be drawn
+ * with a placeholder until it is updated, such as a loading text, in the bounds laid out for the text.
  */
 @SuppressWarnings("unused")
 public final class LithoRelayoutPatch {
@@ -113,6 +121,40 @@ public final class LithoRelayoutPatch {
          */
         default boolean canRelayoutHost(View host) {
             return true;
+        }
+
+        /**
+         * Called on the main thread for an outdated text that RenderNext laid out. RenderNext does not
+         * lay out its texts again, so the new text is drawn in place of the text, in the same bounds.
+         *
+         * @param text The outdated text, which has this span.
+         * @return The new text, or null to show the text until RenderNext lays it out again.
+         *         The text is shown again in place of its placeholder, see {@link #getPlaceholderText()}.
+         */
+        @Nullable
+        default CharSequence getUpdatedText(Spanned text) {
+            return null;
+        }
+
+        /**
+         * Called on the main thread for an outdated text that RenderNext laid out.
+         *
+         * @return If the updated text can replace the text even if it is cut with an ellipsis
+         *         in the bounds of the text, instead of showing the text until RenderNext lays it out again.
+         */
+        default boolean allowsEllipsizedReplacement() {
+            return false;
+        }
+
+        /**
+         * Called on any thread when RenderNext sets the layout of a text with this span.
+         *
+         * @return The text drawn in place of the text until it is updated, in the bounds that RenderNext
+         *         laid out for the text, such as a loading text shorter than the text. Null to draw the text.
+         */
+        @Nullable
+        default CharSequence getPlaceholderText() {
+            return null;
         }
     }
 
@@ -326,7 +368,7 @@ public final class LithoRelayoutPatch {
     /**
      * Must be called on the main thread.
      *
-     * @return The {@link RelayoutSpan} of the class of the shown Litho texts,
+     * @return The {@link RelayoutSpan} of the class of the shown Litho and RenderNext texts,
      *         such as the texts that are on screen and not scrolled off-screen.
      */
     public static <T extends RelayoutSpan> Set<T> findShownSpans(Class<T> spanClass) {
@@ -334,15 +376,20 @@ public final class LithoRelayoutPatch {
         for (Drawable textDrawable : new ArrayList<>(relayoutTextDrawables)) {
             // The callback is the host, or null if the text was unmounted.
             if (!(textDrawable.getCallback() instanceof View host) || !host.isShown()
-                    || !(textDrawable instanceof TextContent textContent)) {
+                    || !(textDrawable instanceof TextContentInterface textContent)) {
                 continue;
             }
-            for (CharSequence text : textContent.getTextItems()) {
+            for (CharSequence text : textContent.patch_getTextItems()) {
                 if (text instanceof Spanned spanned) {
                     Collections.addAll(shownSpans, spanned.getSpans(0, spanned.length(), spanClass));
                 }
             }
         }
+        ElementHostsPatch.forEachRenderNextDrawnText((view, text) -> {
+            if (view.isShown() && text.text() instanceof Spanned spanned) {
+                Collections.addAll(shownSpans, spanned.getSpans(0, spanned.length(), spanClass));
+            }
+        });
         return shownSpans;
     }
 
@@ -403,6 +450,68 @@ public final class LithoRelayoutPatch {
         }
     }
 
+    /**
+     * Injection point.
+     * <p>
+     * Called when RenderNext sets the layout of a text, on its layout thread or on the main thread.
+     *
+     * @return A layout of the placeholder of the text, see {@link RelayoutSpan#getPlaceholderText()},
+     *         or the same layout if the text has no placeholder.
+     */
+    public static Layout onRenderNextTextLayoutSet(Layout layout) {
+        try {
+            // A layout copied from another text can already be a placeholder.
+            if (layout == null || !(layout.getText() instanceof Spanned spanned)
+                    || ElementHostsPatch.isPlaceholderLayout(layout)) {
+                return layout;
+            }
+            RelayoutSpan[] spans = spanned.getSpans(0, spanned.length(), RelayoutSpan.class);
+            for (RelayoutSpan span : spans) {
+                CharSequence placeholder = span.getPlaceholderText();
+                if (placeholder == null) {
+                    continue;
+                }
+                // The placeholder has the spans of the text, so it's updated as the text.
+                SpannableString placeholderText = new SpannableString(placeholder);
+                for (RelayoutSpan textSpan : spans) {
+                    placeholderText.setSpan(textSpan, 0, placeholderText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                }
+                // The text can be outdated before its layout is set, such as a title fetched meanwhile.
+                Utils.runOnMainThread(() -> {
+                    if (Boolean.TRUE.equals(isOutdated(placeholderText, null))) {
+                        scheduleRelayout();
+                    }
+                });
+                return ElementHostsPatch.createPlaceholderLayout(layout, placeholderText);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRenderNextTextLayoutSet failure", ex);
+        }
+        return layout;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called on the main thread when a RenderNext text paint unit is drawn. An element can be laid out
+     * before it's shown, such as the next elements of a list, and the text of its placeholder fetched
+     * before its paint units are drawn by a view, so the relayout requested then did not find it.
+     */
+    public static void onRenderNextTextDrawn(Object unit) {
+        try {
+            if (relayoutScheduled.get()) {
+                return;
+            }
+            Layout layout = ElementHostsPatch.getTextLayout(unit);
+            if (layout != null && ElementHostsPatch.isPlaceholderLayout(layout)
+                    && Boolean.TRUE.equals(isOutdated(layout.getText(), null))) {
+                scheduleRelayout();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRenderNextTextDrawn failure", ex);
+        }
+    }
+
     private static void relayoutOutdatedViews() {
         final long now = SystemClock.uptimeMillis();
         final long scrollIdleTime = lastScrollTime + SCROLL_IDLE_MILLISECONDS;
@@ -435,7 +544,7 @@ public final class LithoRelayoutPatch {
             for (Drawable textDrawable : new ArrayList<>(relayoutTextDrawables)) {
                 // The callback is the host, or null if the text was unmounted.
                 if (!(textDrawable.getCallback() instanceof View host)
-                        || !(textDrawable instanceof TextContent textContent)) {
+                        || !(textDrawable instanceof TextContentInterface textContent)) {
                     relayoutTextDrawables.remove(textDrawable);
                     continue;
                 }
@@ -443,7 +552,7 @@ public final class LithoRelayoutPatch {
                 // Drawables are reused for other texts, so the current texts are checked.
                 boolean showsRelayoutText = false;
                 boolean showsOutdatedText = false;
-                for (CharSequence text : textContent.getTextItems()) {
+                for (CharSequence text : textContent.patch_getTextItems()) {
                     Boolean outdated = isOutdated(text, host);
                     if (outdated != null) {
                         showsRelayoutText = true;
@@ -464,6 +573,8 @@ public final class LithoRelayoutPatch {
                     }
                 }
             }
+
+            updateRenderNextTexts();
 
             // Unmounting a Litho view also unmounts its nested Litho views,
             // so the views are found before any is unmounted.
@@ -500,6 +611,34 @@ public final class LithoRelayoutPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "relayoutOutdatedViews failure", ex);
         }
+    }
+
+    /**
+     * Draws the updated texts of the outdated texts that RenderNext laid out, see {@link RelayoutSpan#getUpdatedText(Spanned)}.
+     */
+    private static void updateRenderNextTexts() {
+        ElementHostsPatch.forEachRenderNextDrawnText((view, text) -> {
+            Object unit = text.unit();
+            Layout layout = ElementHostsPatch.getTextLayout(unit);
+            if (layout == null || !(layout.getText() instanceof Spanned spanned)) {
+                return;
+            }
+            for (RelayoutSpan span : spanned.getSpans(0, spanned.length(), RelayoutSpan.class)) {
+                if (span.isOutdated() && span.canRelayoutHost(view)) {
+                    CharSequence updatedText = span.getUpdatedText(spanned);
+                    if (updatedText != null) {
+                        ElementHostsPatch.relayoutText(view, unit);
+                        final boolean replaced = ElementHostsPatch.replaceText(view, unit, layout, updatedText,
+                                span.allowsEllipsizedReplacement());
+                        Logger.printDebug(() -> (replaced ? "Updated RenderNext text: " : "RenderNext text does not fit: ")
+                                + updatedText);
+                    } else if (ElementHostsPatch.restorePlaceholderText(view, unit, layout)) {
+                        Logger.printDebug(() -> "Restored RenderNext text: " + ElementHostsPatch.getTextLayout(unit).getText());
+                    }
+                    break;
+                }
+            }
+        });
     }
 
     /**

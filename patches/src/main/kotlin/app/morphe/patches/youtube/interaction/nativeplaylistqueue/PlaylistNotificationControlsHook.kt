@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
@@ -23,8 +24,10 @@ internal fun installPlaylistNotificationControls(ownerType: String) {
 
     // The original adapter returns V. The newer adapter returns its change flags.
     val adapters = notificationCapabilitiesFingerprint(setter).matchAll()
-    check(adapters.map { it.originalMethod.returnType }.sorted() == listOf("I", "V")) {
-        "Native playlist queue: expected both native notification capability adapters"
+    if (validate) {
+        check(adapters.map { it.originalMethod.returnType }.sorted() == listOf("I", "V")) {
+            "Native playlist queue: expected both native notification capability adapters"
+        }
     }
 
     val playbackState = notificationPlaybackStateFingerprint(

@@ -10,9 +10,12 @@ package app.morphe.patches.youtube.layout.captions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.util.cloneMutable
+import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/CaptionsAfterSeekPatch;"
@@ -37,26 +40,38 @@ internal val captionsAfterSeekPatch = patch(
             .fieldReference
 
         CaptionChunkLoaderFingerprint.let {
-            val loadChunkMethod = it.method.cloneMutable(name = "patch_loadCaptionChunk")
-            it.classDef.methods.add(loadChunkMethod)
-
-            // Preserve the seek time until the previous cue time has been compared.
-            it.method.addInstructions(
+            val original = it.method
+            val loadChunkMethod = original.cloneMutable(name = "patch_loadCaptionChunk")
+            // Three locals for the predecessor and comparison, plus receiver and long time.
+            val wrapper = with(original) {
+                ImmutableMethod(
+                    definingClass, name, parameters, returnType, accessFlags, annotations,
+                    hiddenApiRestrictions, MutableMethodImplementation(6)
+                ).toMutable()
+            }
+            wrapper.addInstructions(
                 0,
                 """
                     invoke-virtual { p0, p1, p2 }, $loadChunkMethod
-                    iget-object t0, p0, $captionWindowsField
-                    iget-object t0, t0, $captionTimesField
-                    invoke-static { t0, p1, p2 }, $EXTENSION_CLASS->getCaptionStartTime(Ljava/util/List;J)J
-                    move-result-wide t0
-                    cmp-long t2, p1, t0
-                    if-eqz t2, :done
-                    move-wide p1, t0
+                    sget-boolean v0, $CAPTIONS_ACTIVE
+                    if-eqz v0, :done
+                    iget-object v0, p0, $captionWindowsField
+                    iget-object v0, v0, $captionTimesField
+                    invoke-static { v0, p1, p2 }, $EXTENSION_CLASS->getCaptionStartTime(Ljava/util/List;J)J
+                    move-result-wide v0
+                    cmp-long v2, p1, v0
+                    if-eqz v2, :done
+                    move-wide p1, v0
                     invoke-virtual { p0, p1, p2 }, $loadChunkMethod
                     :done
                     return-void
                 """
             )
+            it.classDef.methods.apply {
+                check(remove(original))
+                add(loadChunkMethod)
+                add(wrapper)
+            }
         }
 
         AddCueRangesFingerprint.let {
@@ -71,6 +86,8 @@ internal val captionsAfterSeekPatch = patch(
                     flagResultIndex + 1,
                     """
                         if-nez v$flagRegister, :enabled
+                        sget-boolean v$flagRegister, $CAPTIONS_ACTIVE
+                        if-eqz v$flagRegister, :enabled
                         instance-of v$flagRegister, v${castInstruction.registerA}, $captionCueType
                         :enabled
                         nop

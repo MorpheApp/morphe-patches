@@ -45,10 +45,7 @@ final class PlaylistMetadataRequest {
                     ? "https://www.youtube.com/watch?v=" + videoId : title;
             byte[] body = ChannelIdRoutes.createSearchBody(query, locale);
             connection = ChannelIdRoutes.getConnection(SEARCH);
-            connection.setFixedLengthStreamingMode(body.length);
-            try (var output = connection.getOutputStream()) {
-                output.write(body);
-            }
+            Requester.writeBody(connection, body);
 
             if (connection.getResponseCode() == Requester.HTTP_STATUS_CODE_SUCCESS) {
                 VideoMetadata result = VideoMetadata.fromSearch(Requester.parseJSONObject(connection), videoId);

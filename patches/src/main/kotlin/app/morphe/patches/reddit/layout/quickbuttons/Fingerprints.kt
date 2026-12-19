@@ -361,6 +361,18 @@ internal object ShowActionSheetFingerprint : Fingerprint(
     )
 )
 
+internal object ShowActionSheetLinkFingerprint : Fingerprint(
+    classFingerprint = ShowActionSheetFingerprint,
+    name = "invokeSuspend",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Lcom/reddit/domain/model/Link;"
+        )
+    )
+)
+
 /**
  * Runs the post menu item of an id.
  */

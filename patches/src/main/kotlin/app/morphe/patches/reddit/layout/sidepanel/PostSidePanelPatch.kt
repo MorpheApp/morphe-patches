@@ -14,7 +14,6 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
-import app.morphe.patches.reddit.misc.version.is_2026_48_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
@@ -36,8 +35,7 @@ val postSidePanelPatch = patch(
     execute {
         // Show the post screen as a dialog or bottom sheet, which keeps the feed visible behind it.
         val dialogConstructor =
-            (if (is_2026_48_0_or_greater) DialogPresentationFingerprint else DialogPresentationLegacyFingerprint)
-                .instructionMatches.first().methodReference
+            DialogPresentationFingerprint.instructionMatches.first().methodReference
         val sheetConstructor = BottomSheetPresentationFingerprint.instructionMatches.first().methodReference
 
         val (createPanelPresentation, createSheetPresentation) = PostDetailPresentationFingerprint.let {

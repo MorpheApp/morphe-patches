@@ -450,6 +450,7 @@ final class LyricsProviderConfigDialog {
             case ROMANIZATION -> str("morphe_music_lyrics_romanization_provider_title");
             case SECTION -> str("morphe_music_lyrics_use_ai_section_title");
             case SHARE -> str("morphe_music_lyrics_share_use_ai_title");
+            case ASK_MUSIC -> str("morphe_music_ask_music_screen_title");
         };
     }
 
@@ -726,7 +727,7 @@ final class LyricsProviderConfigDialog {
         return () -> value.setText(reasoningEffortLabel(effort[0]));
     }
 
-    private static String reasoningEffortLabel(String effort) {
+    static String reasoningEffortLabel(String effort) {
         if (effort.isEmpty()) {
             return str("morphe_music_lyrics_ai_config_reasoning_effort_default");
         }
@@ -842,12 +843,12 @@ final class LyricsProviderConfigDialog {
             return;
         }
         String[] items = models.toArray(new String[0]);
-        CustomDialogListPreference.createListDialog(context,
+        CustomDialogListPreference.createSearchableListDialog(context,
                 str("morphe_music_lyrics_ai_config_fetch_models_success"), items, items,
                 target.getText().toString().trim(), index -> {
                     target.setText(items[index]);
                     target.setSelection(items[index].length());
-                }).show();
+                }, str("morphe_music_lyrics_ai_config_search_models_hint")).show();
     }
 
     private static void addTestButton(Context context, LinearLayout section, Runnable onTest) {

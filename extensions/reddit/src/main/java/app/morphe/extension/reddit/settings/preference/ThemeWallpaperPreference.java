@@ -10,18 +10,14 @@ package app.morphe.extension.reddit.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 
-import app.morphe.extension.reddit.patches.ThemePatch;
-import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
-import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
-import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.patches.ThemeColorPreset;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 
 /**
  * Sets the theme background and accent settings to Material You colors from the wallpaper.
@@ -31,8 +27,7 @@ public final class ThemeWallpaperPreference extends Preference {
 
     private static final String KEY = "morphe_theme_wallpaper";
 
-    private final SharedPreferences.OnSharedPreferenceChangeListener listener =
-            (sharedPreferences, key) -> updateSummary();
+    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateSummary);
 
     public ThemeWallpaperPreference(Context context) {
         super(context);
@@ -46,26 +41,20 @@ public final class ThemeWallpaperPreference extends Preference {
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);
         updateSummary();
-        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(listener);
+        listener.register();
     }
 
     @Override
     protected void onPrepareForRemoval() {
         super.onPrepareForRemoval();
-        Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener);
+        listener.unregister();
     }
 
     @Override
     protected void onClick() {
         try {
-            if (!matches()) {
-                Settings.THEME_DARK.save(ThemeBackground.MATERIAL_YOU_NEUTRAL);
-                Settings.THEME_DARK_SECONDARY.save(ThemeBackground.MATERIAL_YOU_SECONDARY);
-                Settings.THEME_LIGHT.save(ThemeBackground.MATERIAL_YOU_NEUTRAL);
-                Settings.THEME_LIGHT_SECONDARY.save(ThemeBackground.MATERIAL_YOU_SECONDARY);
-                if (ThemePatch.isAccentSupported()) {
-                    Settings.THEME_ACCENT.save(ThemeAccent.MATERIAL_YOU_PRIMARY);
-                }
+            if (!ThemeColorPreset.WALLPAPER.matches()) {
+                ThemeColorPreset.WALLPAPER.apply();
                 AbstractPreferenceFragment.setRestartNeeded();
             }
             Utils.showToastShort(str(KEY + "_applied"));
@@ -74,16 +63,7 @@ public final class ThemeWallpaperPreference extends Preference {
         }
     }
 
-    private static boolean matches() {
-        return Settings.THEME_DARK.get() == ThemeBackground.MATERIAL_YOU_NEUTRAL
-                && Settings.THEME_DARK_SECONDARY.get() == ThemeBackground.MATERIAL_YOU_SECONDARY
-                && Settings.THEME_LIGHT.get() == ThemeBackground.MATERIAL_YOU_NEUTRAL
-                && Settings.THEME_LIGHT_SECONDARY.get() == ThemeBackground.MATERIAL_YOU_SECONDARY
-                && (!ThemePatch.isAccentSupported()
-                || Settings.THEME_ACCENT.get() == ThemeAccent.MATERIAL_YOU_PRIMARY);
-    }
-
     private void updateSummary() {
-        setSummary(str(matches() ? KEY + "_summary_on" : KEY + "_summary_off"));
+        setSummary(str(ThemeColorPreset.WALLPAPER.matches() ? KEY + "_summary_on" : KEY + "_summary_off"));
     }
 }

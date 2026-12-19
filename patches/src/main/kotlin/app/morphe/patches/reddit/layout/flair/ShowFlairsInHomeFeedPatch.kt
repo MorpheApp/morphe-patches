@@ -17,15 +17,19 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_51_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import app.morphe.util.removeFlags
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/ShowFlairsInHomeFeedPatch;"
@@ -118,34 +122,138 @@ val showFlairsInHomeFeedPatch = patch(
                 listOf(matches[0], matches[1], matches[3], matches[6]).map { it.fieldReference }
             }
 
-        val previewCopyFingerprint = PostPreviewFeedElementCopyFingerprint
-        val previewCopyMethod = previewCopyFingerprint.method
-        val previewFlairsField = previewCopyFingerprint.instructionMatches.last().fieldReference
-        val previewClassicElementField =
-            PostPreviewFeedElementClassicPostFingerprint.instructionMatches.first().fieldReference
-        // Copy method bit mask where all values except the flairs element are copied from the original.
-        val previewCopyMask = previewCopyFingerprint.instructionMatches.first()
-            .getInstruction<NarrowLiteralInstruction>().narrowLiteral.inv()
+        // Helper that copies the post preview element with one replaced parameter.
+        fun copyCallSmali(
+            copyMethod: MethodReference,
+            copyMask: Int,
+            replacementType: String,
+            replacementRegister: String
+        ): String {
+            // Copy method arguments start at v15.
+            var register = 15
+            val argumentsSmali = copyMethod.parameterTypes.mapIndexed { index, type ->
+                val argumentRegister = register
+                val isWide = type == "J" || type == "D"
+                register += if (isWide) 2 else 1
 
-        // Copy method arguments start at v15.
-        var copyArgumentRegister = 15
-        val copyArgumentsSmali = previewCopyMethod.parameterTypes.mapIndexed { index, type ->
-            val register = copyArgumentRegister
-            val isWide = type == "J" || type == "D"
-            copyArgumentRegister += if (isWide) 2 else 1
+                when {
+                    index == 0 -> "move-object/from16 v$argumentRegister, p0"
+                    index == copyMethod.parameterTypes.lastIndex -> "const v$argumentRegister, $copyMask"
+                    type == replacementType -> "move-object/from16 v$argumentRegister, $replacementRegister"
+                    isWide -> "const-wide/16 v$argumentRegister, 0x0"
+                    else -> "const/16 v$argumentRegister, 0x0"
+                }
+            }.joinToString("\n")
 
-            when {
-                index == 0 -> "move-object/from16 v$register, p0"
-                index == previewCopyMethod.parameterTypes.lastIndex -> "const v$register, $previewCopyMask"
-                type == flairsElementType -> "move-object/from16 v$register, v14"
-                isWide -> "const-wide/16 v$register, 0x0"
-                else -> "const/16 v$register, 0x0"
-            }
-        }.joinToString("\n")
+            return """
+                $argumentsSmali
+                invoke-static/range { v15 .. v${register - 1} }, $copyMethod
+            """.trimIndent()
+        }
 
-        PostPreviewFeedElementToStringFingerprint.classDef.addCachedPostMethods(
-            linkIdField = previewLinkIdField,
-            addHomeFlairSmali = """
+        val previewAddHomeFlairSmali = if (is_2026_51_0_or_greater) {
+            val cardClassDef = PostPreviewCardLayoutToStringFingerprint.originalClassDef
+            val cardType = cardClassDef.type
+            val layoutInterfaceType = cardClassDef.interfaces.first()
+            val (cardHeaderField, cardFlairsField, cardBodyField) =
+                PostPreviewCardLayoutToStringFingerprint.instructionMatches.let { matches ->
+                    listOf(matches[1], matches[3], matches[5]).map { it.fieldReference }
+                }
+            val classicType = PostPreviewClassicLayoutToStringFingerprint.originalClassDef.type
+            val classicLayoutElementField =
+                PostPreviewClassicLayoutToStringFingerprint.instructionMatches[1].fieldReference
+            // The flairs element of a classic post is set in place, from the post preview class.
+            ClassicPostElementConstructorFingerprint.instructionMatches.first().getFieldAccessed()
+                .removeFlags(AccessFlags.FINAL)
+
+            val previewCopyFingerprint = PostPreviewFeedElementCopyLayoutFingerprint
+            val previewCopyMethod = previewCopyFingerprint.method
+            val previewLayoutField = previewCopyFingerprint.instructionMatches.last().fieldReference
+            // Copy method bit mask where all values except the layout are copied from the original.
+            val previewCopyMask = previewCopyFingerprint.instructionMatches.first()
+                .getInstruction<NarrowLiteralInstruction>().narrowLiteral.inv()
+            val copyInvokeSmali = copyCallSmali(
+                copyMethod = previewCopyMethod,
+                copyMask = previewCopyMask,
+                replacementType = layoutInterfaceType,
+                replacementRegister = "v4"
+            )
+
+            """
+                move-object/from16 v0, p0
+                iget-object v1, v0, $previewLayoutField
+                instance-of v2, v1, $cardType
+                if-eqz v2, :classic
+
+                # Card layout.
+                check-cast v1, $cardType
+                iget-object v2, v1, $cardFlairsField
+                if-nez v2, :return
+                iget-object v11, v0, $previewLinkIdField
+                iget-object v12, v0, $previewUniqueIdField
+                iget-object v13, v0, $previewIdentifierField
+                $createFlairsElementSmali
+                iget-object v1, v0, $previewLayoutField
+                check-cast v1, $cardType
+                iget-object v2, v1, $cardHeaderField
+                iget-object v3, v1, $cardBodyField
+                new-instance v4, $cardType
+                invoke-direct { v4, v2, v14, v3 }, $cardType-><init>(${cardHeaderField.type}${cardFlairsField.type}${cardBodyField.type})V
+
+                # Use the copy method to create the child elements with the new card layout.
+                $copyInvokeSmali
+                move-result-object v1
+                iget-object v2, v1, $previewLayoutField
+                iget-object v3, v1, $previewChildrenField
+                iput-object v2, v0, $previewLayoutField
+                iput-object v3, v0, $previewChildrenField
+                const/4 v1, 0x1
+                return v1
+
+                # Classic layout.
+                :classic
+                instance-of v2, v1, $classicType
+                if-eqz v2, :return
+                check-cast v1, $classicType
+                iget-object v1, v1, $classicLayoutElementField
+                iget-object v2, v1, $classicElementFlairsField
+                iget-object v2, v2, $flairsElementFlairsField
+                invoke-interface { v2 }, Ljava/util/Collection;->isEmpty()Z
+                move-result v2
+                if-eqz v2, :return
+                iget-object v11, v0, $previewLinkIdField
+                iget-object v12, v0, $previewUniqueIdField
+                iget-object v13, v0, $previewIdentifierField
+                $createFlairsElementSmali
+                iget-object v1, v0, $previewLayoutField
+                check-cast v1, $classicType
+                iget-object v1, v1, $classicLayoutElementField
+                iput-object v14, v1, $classicElementFlairsField
+                const/4 v1, 0x1
+                return v1
+
+                # The post already has flairs or uses an unknown layout.
+                :return
+                const/4 v1, 0x0
+                return v1
+            """
+        } else {
+            val previewCopyFingerprint = PostPreviewFeedElementCopyFingerprint
+            val previewCopyMethod = previewCopyFingerprint.method
+            val previewFlairsField = previewCopyFingerprint.instructionMatches.last().fieldReference
+            val previewClassicElementField =
+                PostPreviewFeedElementClassicPostFingerprint.instructionMatches.first().fieldReference
+            // Copy method bit mask where all values except the flairs element are copied from the original.
+            val previewCopyMask = previewCopyFingerprint.instructionMatches.first()
+                .getInstruction<NarrowLiteralInstruction>().narrowLiteral.inv()
+            val copyInvokeSmali = copyCallSmali(
+                copyMethod = previewCopyMethod,
+                copyMask = previewCopyMask,
+                replacementType = flairsElementType,
+                replacementRegister = "v14"
+            )
+
+            """
                 move-object/from16 v0, p0
                 iget-object v1, v0, $previewFlairsField
                 if-nez v1, :return
@@ -166,8 +274,7 @@ val showFlairsInHomeFeedPatch = patch(
                 $createFlairsElementSmali
 
                 # Use the copy method to create the child elements with the flairs element included.
-                $copyArgumentsSmali
-                invoke-static/range { v15 .. v${copyArgumentRegister - 1} }, $previewCopyMethod
+                $copyInvokeSmali
                 move-result-object v1
                 iget-object v1, v1, $previewChildrenField
                 iput-object v14, v0, $previewFlairsField
@@ -180,6 +287,11 @@ val showFlairsInHomeFeedPatch = patch(
                 const/4 v1, 0x0
                 return v1
             """
+        }
+
+        PostPreviewFeedElementToStringFingerprint.classDef.addCachedPostMethods(
+            linkIdField = previewLinkIdField,
+            addHomeFlairSmali = previewAddHomeFlairSmali
         )
 
         //
@@ -295,26 +407,34 @@ val showFlairsInHomeFeedPatch = patch(
         // After a feed page is shown, Reddit loads the full posts of the page in the background,
         // and the full posts include the flairs. This secondary fetch is removed for post previews,
         // by a feature flag before 2026.45.0. Keep the fetch, so their flairs are available.
-        val postsToLoadFingerprint = if (is_2026_45_0_or_greater) {
-            PostsToLoadFingerprint
-        } else {
-            PostsToLoadLegacyFingerprint
-        }
-
-        postsToLoadFingerprint.let {
-            val flagMatch = it.instructionMatches.last()
-            val flagRegister = flagMatch.getInstruction<OneRegisterInstruction>().registerA
-
-            it.method.addInstructionsAtControlFlowLabel(
-                flagMatch.index,
-                """
-                    invoke-static { v$flagRegister }, $EXTENSION_CLASS->isPostPreviewSecondaryFetchRemoved(Z)Z
-                    move-result v$flagRegister
-                """
-            )
-        }
+        hookPostPreviewSecondaryFetch(EXTENSION_CLASS)
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
+    }
+}
+
+/**
+ * Lets [extensionClass] keep the secondary fetch of the full posts of a feed page,
+ * which Reddit removes for post previews. More patches hook it, and each hook passes the value on.
+ */
+internal fun hookPostPreviewSecondaryFetch(extensionClass: String) {
+    val postsToLoadFingerprint = if (is_2026_45_0_or_greater) {
+        PostsToLoadFingerprint
+    } else {
+        PostsToLoadLegacyFingerprint
+    }
+
+    postsToLoadFingerprint.let {
+        val flagMatch = it.instructionMatches.last()
+        val flagRegister = flagMatch.getInstruction<OneRegisterInstruction>().registerA
+
+        it.method.addInstructionsAtControlFlowLabel(
+            flagMatch.index,
+            """
+                invoke-static { v$flagRegister }, $extensionClass->isPostPreviewSecondaryFetchRemoved(Z)Z
+                move-result v$flagRegister
+            """
+        )
     }
 }
 

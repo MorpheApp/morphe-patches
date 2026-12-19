@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
@@ -97,7 +98,9 @@ val addToQueuePatch = patch(
                 val replacement = if (is_21_15_or_greater) {
                     // The original item register may now hold its Runnable. Reload
                     // the same source from the factory parameter instead of guessing its lifetime.
-                    check(AccessFlags.STATIC.isSet(accessFlags)) { "Queue item factory must be static" }
+                    if (validate) {
+                        check(AccessFlags.STATIC.isSet(accessFlags)) { "Queue item factory must be static" }
+                    }
                     val itemType = (getCharSequenceReference as MethodReference).parameterTypes.single().toString()
                     val ownerType = parameterTypes.single().toString()
                     val itemField = classDefBy(ownerType).fields.single { it.type == itemType }

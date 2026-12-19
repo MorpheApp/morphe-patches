@@ -4,6 +4,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/654
  * https://github.com/MorpheApp/morphe-patches/pull/4696
  * https://github.com/MorpheApp/morphe-patches/pull/4422
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -22,8 +23,6 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
-import com.facebook.litho.TextContent;
 import com.google.android.libraries.youtube.rendering.ui.pivotbar.PivotBar;
 import com.google.protobuf.MessageLite;
 
@@ -40,6 +39,7 @@ import java.util.Map;
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -107,6 +107,11 @@ public final class ShortsFilter extends Filter {
      * Videos of the modern home feed layout. The Shorts tab of a channel uses the same element.
      */
     private static final String MODERN_FEED_LOCKUP_PATH = "lockup.e";
+    /**
+     * Shorts of a channel, on its Home and Shorts tabs, whose Shorts lockup is also a match of
+     * {@link #MODERN_FEED_LOCKUP_PATH}. The Shorts of the search results can use it too.
+     */
+    private static final String CHANNEL_SHORTS_IDENTIFIER = "shorts_pivot_item";
     /**
      * Path from the ReelWatchEndpoint to the command that only promotions of YouTube itself have,
      * such as the 'Get Premium' page of the YouTube channel. The Shorts player runs the command
@@ -212,7 +217,7 @@ public final class ShortsFilter extends Filter {
 
         channelProfile = new StringFilterGroup(
                 Settings.HIDE_SHORTS_CHANNEL,
-                "shorts_pivot_item"
+                CHANNEL_SHORTS_IDENTIFIER
         );
 
         channelProfileShelfHeader = new ByteArrayFilterGroup(
@@ -646,6 +651,12 @@ public final class ShortsFilter extends Filter {
                 if (Utils.contains(path, MODERN_FEED_LOCKUP_PATH) && !contextInterface.isHomeFeedOrRelatedVideo()) {
                     return false;
                 }
+                // The Shorts of a channel have their own setting, as checked by the identifier. The Shorts of
+                // the Home tab of a channel are not in a horizontal collection, so the check above takes them
+                // for the Home feed.
+                if (Utils.startsWith(path, CHANNEL_SHORTS_IDENTIFIER) && !NavigationBar.isSearchBarActive()) {
+                    return false;
+                }
                 // When a video is autoplaying in the feed, no new components are drawn on the screen.
                 // Therefore, filtering is skipped when the current PlayerType is [INLINE_MINIMAL].
                 return PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL
@@ -839,7 +850,7 @@ public final class ShortsFilter extends Filter {
      * Injection point.
      *
      * @param originalValue If the layout manager of the Shorts pager can scroll vertically.
-     * @return If a touch can drag or fling the Shorts pager vertically.
+     * @return If a touch or a mouse wheel can scroll the Shorts pager vertically.
      */
     public static boolean allowVerticalSwiping(boolean originalValue) {
         return originalValue && !Settings.DISABLE_SHORTS_VERTICAL_SWIPING.get();
@@ -1057,6 +1068,8 @@ public final class ShortsFilter extends Filter {
                     }
                     // A text or a view other than an empty Litho host, such as the bar of another feature.
                     // A Litho host without children or texts is what is left of a hidden bar.
+                    // RenderNext draws the texts and images of its views, and a RenderNext view
+                    // that draws neither, such as a background, is empty too.
                     ArrayDeque<View> views = new ArrayDeque<>();
                     views.add(container);
                     while (!views.isEmpty()) {
@@ -1064,15 +1077,17 @@ public final class ShortsFilter extends Filter {
                         if (view.getVisibility() != View.VISIBLE) {
                             continue;
                         }
-                        if (view instanceof ComponentHost host) {
-                            TextContent textContent = host.getTextContent();
-                            if (textContent != null && !textContent.getTextItems().isEmpty()) {
+                        if (ElementHostsPatch.isRenderNextView(view)) {
+                            if (!ElementHostsPatch.getTexts(view).isEmpty()
+                                    || !ElementHostsPatch.getDrawnImages(view).isEmpty()) {
                                 return true;
                             }
-                        } else if (!(view instanceof ViewGroup)) {
+                        } else if (!(view instanceof ViewGroup) || !ElementHostsPatch.getTexts(view).isEmpty()) {
                             return true;
                         }
-                        ViewGroup group = (ViewGroup) view;
+                        if (!(view instanceof ViewGroup group)) {
+                            continue;
+                        }
                         for (int i = 0, count = group.getChildCount(); i < count; i++) {
                             views.add(group.getChildAt(i));
                         }
@@ -1102,6 +1117,23 @@ public final class ShortsFilter extends Filter {
         } catch (Exception ex) {
             Logger.printException(() -> "hideEmptyBottomActionBar failure", ex);
         }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The header with the back button, title, search and menu buttons is hidden in the layout
+     * until the app shows it. Without the header view the app does not set it up or show it.
+     *
+     * @return The header, or null if it's hidden.
+     */
+    @Nullable
+    public static View hideShortsHeader(@Nullable View header) {
+        if (header != null && Settings.HIDE_SHORTS_HEADER.get()) {
+            header.setVisibility(View.GONE);
+            return null;
+        }
+        return header;
     }
 
     /**

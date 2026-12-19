@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3075
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -12,18 +13,33 @@ package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike.Vote;
 
+import android.net.Uri;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.util.Base64;
+import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike;
 import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislikeButtons;
+import app.morphe.extension.shared.returnyoutubedislike.requests.RYDVoteData;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeStatusEntityKey;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -110,9 +126,283 @@ public class ReturnYouTubeDislikePatch {
      * Injection point.
      */
     @Nullable
-    public static CharSequence onComponentHostContentDescription(ComponentHost host,
+    public static CharSequence onComponentHostContentDescription(ViewGroup host,
                                                                  @Nullable CharSequence description) {
         return ReturnYouTubeDislikeButtons.onComponentHostContentDescription(host, description);
+    }
+
+    //
+    // Like and dislike buttons of the compact action bar drawn by RenderNext.
+    //
+
+    /**
+     * Start of the element key path of a button of the action bar, followed by the index of the button.
+     */
+    private static final String ACTION_BUTTON_KEY_PATH_PREFIX = "Key_VideoActionButtonWithVmInputController,";
+    private static final int LIKE_BUTTON_INDEX = 0;
+    private static final int DISLIKE_BUTTON_INDEX = 1;
+
+    private static final String LIKE_BUTTON_ID = "id.video.like.button";
+    private static final String DISLIKE_BUTTON_ID = "id.video.dislike.button";
+    private static final String BUTTON_ID_PREFIX = "id.video.";
+
+    /**
+     * Fields of the accessibility of a button of the action bar element.
+     */
+    private static final int ACCESSIBILITY_LABEL_FIELD = 5;
+    private static final int ACCESSIBILITY_ID_FIELD = 17;
+
+    private static final ByteTrieSearch dislikeButtonSearch = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes(DISLIKE_BUTTON_ID));
+
+    /**
+     * Accessibility labels of the like and dislike buttons of an action bar element.
+     */
+    private record ActionBarLabels(String like, String dislike) {
+    }
+
+    private static final ActionBarLabels NOT_ACTION_BAR = new ActionBarLabels("", "");
+
+    /**
+     * Element of a RenderNext root view -> the labels of its like and dislike buttons, or {@link #NOT_ACTION_BAR}.
+     * The arrays are compared by identity. Main thread only.
+     */
+    private static final Map<byte[], ActionBarLabels> actionBarLabels = new WeakHashMap<>();
+
+    /**
+     * Root views whose buttons are updated once the current layout pass is done. Main thread only.
+     */
+    private static final Set<View> pendingRootViews = Collections.newSetFromMap(new WeakHashMap<>());
+
+    /**
+     * @return The labels of the like and dislike buttons of the element, if it is an action bar whose first buttons
+     *         are the like and dislike buttons, in the order of the buttons of its views. Otherwise {@link #NOT_ACTION_BAR}.
+     */
+    private static ActionBarLabels parseActionBarLabels(byte[] element) {
+        if (!dislikeButtonSearch.matches(element)) {
+            return NOT_ACTION_BAR;
+        }
+        List<ProtoNode> message = ProtoNode.parse(element);
+        if (message == null) {
+            return NOT_ACTION_BAR;
+        }
+        List<ProtoNode> buttonIds = new ArrayList<>();
+        addButtonIds(message, buttonIds);
+
+        // The element has a compact and a wide action bar, each with its buttons in order.
+        ProtoNode likeButton = null;
+        for (ProtoNode node : buttonIds) {
+            String id = node.getText();
+            if (likeButton == null) {
+                if (!id.equals(LIKE_BUTTON_ID)) {
+                    return NOT_ACTION_BAR;
+                }
+                likeButton = node;
+            } else if (!id.equals(LIKE_BUTTON_ID)) {
+                // The like button is in the element once for each of its states.
+                return id.equals(DISLIKE_BUTTON_ID)
+                        ? new ActionBarLabels(accessibilityLabelOf(likeButton), accessibilityLabelOf(node))
+                        : NOT_ACTION_BAR;
+            }
+        }
+        return NOT_ACTION_BAR;
+    }
+
+    /**
+     * Adds the accessibility ids of the buttons, in order. A short text such as an id can also be read
+     * as a message, so the texts are checked before the messages.
+     */
+    private static void addButtonIds(List<ProtoNode> message, List<ProtoNode> buttonIds) {
+        for (ProtoNode node : message) {
+            if (node.isText()) {
+                if (node.getFieldNumber() == ACCESSIBILITY_ID_FIELD && node.getText().startsWith(BUTTON_ID_PREFIX)) {
+                    buttonIds.add(node);
+                }
+            } else if (node.children != null) {
+                addButtonIds(node.children, buttonIds);
+            }
+        }
+    }
+
+    private static String accessibilityLabelOf(ProtoNode accessibilityId) {
+        ProtoNode accessibility = accessibilityId.getParent();
+        ProtoNode label = accessibility == null ? null : ProtoNode.field(accessibility.children, ACCESSIBILITY_LABEL_FIELD);
+        return label != null && label.isText() ? label.getText() : "";
+    }
+
+    /**
+     * Depth of the node views of the buttons below the root view of the action bar.
+     */
+    private static final int MAX_ACTION_BUTTON_DEPTH = 4;
+
+    /**
+     * Injection point.
+     * Called on the main thread after a RenderNext view group laid out its children.
+     * RenderNext moves its node views without laying them out, so the buttons are found from the root view.
+     */
+    public static void onRenderNextLayout(ViewGroup view) {
+        if (!RYD_ENABLED) {
+            return;
+        }
+        try {
+            // The root view can be laid out before RenderNext adds the node views of the buttons.
+            View rootView = ElementHostsPatch.getRootView(view);
+            if (!(rootView instanceof ViewGroup root)) {
+                return;
+            }
+
+            byte[] element = ElementHostsPatch.getRootViewElement(root);
+            ActionBarLabels labels = NOT_ACTION_BAR;
+            if (element != null) {
+                labels = actionBarLabels.get(element);
+                if (labels == null) {
+                    labels = parseActionBarLabels(element);
+                    actionBarLabels.put(element, labels);
+                }
+            }
+            // The node views can be used again for another element, which lays out its root view.
+            if ((labels != NOT_ACTION_BAR || (root == view && ReturnYouTubeDislikeButtons.hasElementButtons()))
+                    && pendingRootViews.add(root)) {
+                final ActionBarLabels rootLabels = labels;
+                // The node views of the element are laid out after the root view.
+                root.post(() -> {
+                    try {
+                        pendingRootViews.remove(root);
+                        updateActionButtons(root, rootLabels, 0);
+                    } catch (Exception ex) {
+                        Logger.printException(() -> "updateActionButtons failure", ex);
+                    }
+                });
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRenderNextLayout failure", ex);
+        }
+    }
+
+    private static void updateActionButtons(ViewGroup group, ActionBarLabels labels, int depth) {
+        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+            if (!(group.getChildAt(i) instanceof ViewGroup child) || !ElementHostsPatch.isElementHost(child)) {
+                continue;
+            }
+            final int index = labels == NOT_ACTION_BAR
+                    ? -1
+                    : actionButtonIndexOf(ElementHostsPatch.getElementKeyPath(child));
+            if (index == LIKE_BUTTON_INDEX || index == DISLIKE_BUTTON_INDEX) {
+                final boolean isLike = index == LIKE_BUTTON_INDEX;
+                ReturnYouTubeDislikeButtons.setElementButton(child, isLike, isLike ? labels.like() : labels.dislike());
+                continue;
+            }
+            ReturnYouTubeDislikeButtons.clearElementButton(child);
+            if (depth < MAX_ACTION_BUTTON_DEPTH) {
+                updateActionButtons(child, labels, depth + 1);
+            }
+        }
+    }
+
+    /**
+     * @return The index of the button of the action bar, or -1 if the key path is not of a button of the action bar.
+     */
+    private static int actionButtonIndexOf(@Nullable String keyPath) {
+        if (keyPath == null || !keyPath.startsWith(ACTION_BUTTON_KEY_PATH_PREFIX)) {
+            return -1;
+        }
+        final int start = ACTION_BUTTON_KEY_PATH_PREFIX.length();
+        int end = keyPath.indexOf(',', start);
+        if (end < 0) {
+            end = keyPath.length();
+        }
+        try {
+            return Integer.parseInt(keyPath.substring(start, end));
+        } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "Unknown action button key path: " + keyPath, ex);
+            return -1;
+        }
+    }
+
+    //
+    // Like and dislike buttons of the player drawn by RenderNext with Force RenderNext.
+    //
+
+    private static final boolean FORCE_RENDERNEXT = Settings.FORCE_RENDERNEXT.get();
+
+    /**
+     * The like count entity of a video, and its key, a {@link LikeStatusEntityKey} encoded with URL safe Base64.
+     */
+    private static final int LIKE_COUNT_ENTITY_TYPE = 445;
+    private static final int LIKE_COUNT_KEY_FIELD = 1;
+
+    /**
+     * Fields of the like count shown with each vote of the user, compact (26K) and full (26,634).
+     */
+    private static final int[] LIKE_COUNT_FIELDS = {4, 5, 6, 7, 8, 9};
+    private static final Vote[] LIKE_COUNT_VOTES = {Vote.LIKE, Vote.DISLIKE, Vote.LIKE_REMOVE,
+            Vote.LIKE, Vote.DISLIKE, Vote.LIKE_REMOVE};
+    private static final int LIKE_COUNT_TEXT_FIELD = 1;
+
+    /**
+     * @param likeStatusKey The key of the like status or like count entity of a video,
+     *                      a {@link LikeStatusEntityKey} encoded with URL safe Base64.
+     * @return The RYD data of the video, or null if not available, such as for a Short, which is not fetched.
+     */
+    @Nullable
+    private static RYDVoteData getVoteData(String likeStatusKey) throws IOException {
+        String videoId = LikeStatusEntityKey.parseFrom(
+                Base64.decode(Uri.decode(likeStatusKey), Base64.URL_SAFE)).getVideoId();
+        ReturnYouTubeDislike videoData = ReturnYouTubeDislike.getFetchForVideoIdOrNull(videoId);
+        RYDVoteData voteData = videoData == null ? null : videoData.getFetchData(Utils.isCurrentlyOnMainThread()
+                ? 0
+                : ReturnYouTubeDislike.MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH);
+        if (voteData == null) {
+            Logger.printDebug(() -> "RYD data not available for the RenderNext buttons: " + videoId);
+        }
+        return voteData;
+    }
+
+    /**
+     * Injection point.
+     * Called for each entity sent by the server, see {@link #LIKE_COUNT_ENTITY_TYPE}.
+     * <p>
+     * Litho draws the dislikes in the dislike button, but RenderNext lays out the like and dislike buttons
+     * of the player in its native code, and shows the like count of the like count entity of the video
+     * for the vote of the user. When Force RenderNext draws them, the dislikes are added to each like count
+     * of the entity, such as 26K - 1.2K, so the count changes with the vote as the like count does.
+     * With Force RenderNext the action bar is drawn with Litho only if a filter hides it.
+     */
+    public static byte[] addDislikesToLikeCount(int entityType, byte[] payload) {
+        if (entityType != LIKE_COUNT_ENTITY_TYPE || !RYD_ENABLED || !FORCE_RENDERNEXT || payload == null) {
+            return payload;
+        }
+
+        try {
+            List<ProtoNode> root = ProtoNode.parse(payload);
+            ProtoNode key = ProtoNode.field(root, LIKE_COUNT_KEY_FIELD);
+            if (key == null || !key.isText()) {
+                return payload;
+            }
+            RYDVoteData voteData = getVoteData(key.getText());
+            if (voteData == null) {
+                return payload;
+            }
+
+            boolean modified = false;
+            for (int i = 0; i < LIKE_COUNT_FIELDS.length; i++) {
+                ProtoNode text = ProtoNode.field(ProtoNode.message(root, LIKE_COUNT_FIELDS[i]), LIKE_COUNT_TEXT_FIELD);
+                if (text == null || !text.isText()) {
+                    continue;
+                }
+                String likes = text.getText();
+                String likesWithDislikes = ReturnYouTubeDislike.formatLikesWithDislikes(voteData, likes, LIKE_COUNT_VOTES[i]);
+                Logger.printDebug(() -> "Like count " + likes + " replaced with: " + likesWithDislikes);
+                text.setText(likesWithDislikes);
+                modified = true;
+            }
+
+            return modified ? ProtoNode.write(root) : payload;
+        } catch (Exception ex) {
+            Logger.printException(() -> "addDislikesToLikeCount failure", ex);
+        }
+
+        return payload;
     }
 
     //

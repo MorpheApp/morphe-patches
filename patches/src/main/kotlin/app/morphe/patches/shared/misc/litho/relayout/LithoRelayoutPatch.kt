@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -37,12 +38,12 @@ private const val EXTENSION_COMPONENT_TREE_INTERFACE =
 val lithoRelayoutPatch = patch(
     description = "Adds support to force Litho views to calculate their layout again."
 ) {
-    execute {
-        // Verify stubbed classes are not obfuscated.
-        classDefBy(COMPONENT_HOST_CLASS)
-        classDefBy(COMPONENT_TEXT_CONTENT)
+    dependsOn(lithoHostsPatch)
 
+    execute {
         LithoViewOnMeasureFingerprint.let {
+            // Other patches can add code to the start of this method before this patch.
+            it.clearMatch()
             val (readFlag, clearFlag) = it.instructionMatches.take(2).map { match ->
                 match.fieldReference
             }

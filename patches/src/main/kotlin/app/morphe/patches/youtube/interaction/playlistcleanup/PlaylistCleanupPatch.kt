@@ -8,11 +8,9 @@
 package app.morphe.patches.youtube.interaction.playlistcleanup
 
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.youtube.interaction.playlistsearch.ActionBarCreateMenuFingerprint
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -21,6 +19,8 @@ import app.morphe.patches.youtube.misc.navigation.addSearchResultsHook
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.toolbar.actionBarMenuHookPatch
+import app.morphe.patches.youtube.misc.toolbar.addActionBarMenuHook
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
@@ -44,10 +44,11 @@ val playlistCleanupPatch = patch(
         authHookPatch,
         flyoutPatch,
         browseIdHookPatch,
+        actionBarMenuHookPatch,
     )
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.GENERAL_PLAYLISTS.addPreferences(
             SwitchPreference("morphe_playlist_cleanup", summary = true),
             NonInteractivePreference(
                 key = "morphe_playlist_cleanup_open",
@@ -70,14 +71,7 @@ val playlistCleanupPatch = patch(
         addSearchResultsHook("$EXTENSION_CLASS->clearBrowseId()V")
 
         // The overflow menu of a playlist page belongs to an action bar of its own.
-        // Playlist search hooks the same return, so the match is redone after its instructions.
-        ActionBarCreateMenuFingerprint.let {
-            it.clearMatch()
-            it.method.addInstructionsAtControlFlowLabel(
-                it.instructionMatches.last().index,
-                "invoke-static { p0 }, $EXTENSION_CLASS->addMenuItem(Landroid/view/Menu;)V"
-            )
-        }
+        addActionBarMenuHook("$EXTENSION_CLASS->addMenuItem(Landroid/view/Menu;)V")
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

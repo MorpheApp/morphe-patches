@@ -17,16 +17,16 @@ import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Shader;
 import android.text.TextPaint;
-import android.util.TypedValue;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.CaptioningManager;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.VerticalBounds;
 import app.morphe.extension.youtube.settings.Settings;
@@ -34,9 +34,8 @@ import app.morphe.extension.youtube.settings.Settings;
 /** Sample uses the same paragraph views and placement limits as the player. */
 public final class CaptionAppearancePreview extends FrameLayout {
     private static final int DEFAULT_SAFE_MARGIN_PERCENT = 15;
-    private final LinearLayout captions;
-    private final DualCaptionOverlay.Part primary;
-    private final DualCaptionOverlay.Part secondary;
+    private final DualCaptionOverlay captions;
+    @Nullable private final CaptioningManager captioning;
     private final Paint backdrop = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint widthOutline = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float density;
@@ -44,8 +43,8 @@ public final class CaptionAppearancePreview extends FrameLayout {
     private final int windowPadding;
     private final int rowPadding;
     private final TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    private final String first = str("morphe_caption_preview_primary");
-    private final String second = str("morphe_caption_preview_secondary");
+    private final String primaryText = str("morphe_caption_preview_primary");
+    private final String companionText;
     private int size = 100;
     private int width = 100;
     private int position = Settings.CAPTION_POSITION.defaultValue;
@@ -58,26 +57,57 @@ public final class CaptionAppearancePreview extends FrameLayout {
     private boolean dirty = true;
     private boolean showWidthOutline;
     private int lastWidth = -1;
-    private Bounds videoBounds;
+    @Nullable private Bounds videoBounds;
     private VerticalBounds safeBounds;
 
-    public CaptionAppearancePreview(Context context) {
+    public CaptionAppearancePreview(Context context, boolean androidStyle) {
         super(context);
+        captioning = androidStyle ? context.getSystemService(CaptioningManager.class) : null;
         setWillNotDraw(false);
+        setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
+        // Keep the localized sample and show the same thought in a longer second language.
+        final boolean english = "en".equals(getResources().getConfiguration().getLocales().get(0).getLanguage());
+        companionText = str(english ? "morphe_caption_preview_spanish" : "morphe_caption_preview_english");
         density = getResources().getDisplayMetrics().density;
         widthOutline.setStyle(Paint.Style.STROKE);
         int windowPaddingId = ResourceUtils.getIdentifier(context, ResourceType.DIMEN, "subtitles_overlay_padding");
         windowPadding = windowPaddingId == 0 ? 0 : getResources().getDimensionPixelSize(windowPaddingId);
         int rowPaddingId = ResourceUtils.getIdentifier(context, ResourceType.DIMEN, "subtitle_window_padding");
         rowPadding = rowPaddingId == 0 ? 0 : (int) getResources().getDimension(rowPaddingId);
-        captions = new LinearLayout(context);
-        captions.setOrientation(LinearLayout.VERTICAL);
-        captions.setBackgroundColor(CaptionBaseStyle.windowColor());
-        primary = new DualCaptionOverlay.Part(context, true);
-        secondary = new DualCaptionOverlay.Part(context, false);
-        captions.addView(primary, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
-        captions.addView(secondary, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+        captions = new DualCaptionOverlay(context);
+        // This preview already describes the visible roles as one accessibility node.
+        captions.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         addView(captions, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+    }
+
+    @Override protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        refresh();
+    }
+
+    @Override public void onWindowFocusChanged(boolean hasWindowFocus) {
+        super.onWindowFocusChanged(hasWindowFocus);
+        // Android settings can change while this editor stays open.
+        if (hasWindowFocus && captioning != null) refresh();
+    }
+
+    private void refresh() {
+        dirty = true;
+        requestLayout();
+        invalidate();
+    }
+
+    @Override public void onInitializeAccessibilityNodeInfo(@NonNull AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(info);
+        String description = str("morphe_caption_primary_rendition", primaryText);
+        if (dual) description += "\n" + (captions.companionHiddenForSpace()
+                ? str("morphe_caption_companion_hidden_for_space")
+                : str("morphe_caption_companion_rendition", companionText));
+        info.setContentDescription(description);
+    }
+
+    public boolean companionHiddenForSpace() {
+        return dual && captions.companionHiddenForSpace();
     }
 
     public void showWidthOutline(boolean show) {
@@ -100,15 +130,13 @@ public final class CaptionAppearancePreview extends FrameLayout {
         this.dual = dual;
         this.primaryBelow = primaryBelow;
         this.gap = gap;
-        dirty = true;
-        requestLayout();
-        invalidate();
+        refresh();
     }
 
     @Override
     protected void onMeasure(int widthSpec, int heightSpec) {
         int totalWidth = MeasureSpec.getSize(widthSpec);
-        int frameHeight = Math.round(totalWidth * 9f / 16);
+        final int frameHeight = resolveSize(Math.round(totalWidth * 9f / 16), heightSpec);
         // Model the centered cue and padded native row. The bilingual renderer
         // adds its own paragraph padding to the native text area.
         int nativeWidth = (totalWidth / 2) * 2;
@@ -117,53 +145,48 @@ public final class CaptionAppearancePreview extends FrameLayout {
         int reference = video == null ? 0 : video.pixelWidth();
         int windowWidth = CaptionViewportPolicy.limitWindowWidth(nativeWidth, reference, padding, automaticWidth ? 100 : width);
         int panelWidth = Math.max(1, CaptionViewportPolicy.overlayWidth(windowWidth - padding,
-                windowWidth - windowPadding * 2, DualCaptionOverlay.PART_PADDING * 2));
-        float minimumTextSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 13,
-                getResources().getDisplayMetrics());
-        float nativeTextSize = Math.max(minimumTextSize, Math.min(totalWidth, frameHeight) / 16f) * CaptionBaseStyle.fontScale();
-        float textSize = CaptionViewportPolicy.scaleFontSize(nativeTextSize, size);
-        if (dirty || panelWidth != lastWidth || textSize != paint.getTextSize()) {
+                windowWidth - windowPadding * 2, CaptionTextRow.PADDING * 2));
+        var metrics = getResources().getDisplayMetrics();
+        final float textSize = captioning == null
+                ? CaptionBaseStyle.fontPixels(metrics, totalWidth, frameHeight, size)
+                : CaptionBaseStyle.androidFontPixels(metrics, captioning.getFontScale());
+        if (dirty || panelWidth != lastWidth || textSize != paint.getTextSize()
+                || frameHeight != getMeasuredHeight()) {
             dirty = false;
             lastWidth = panelWidth;
+            // Preview the selected style even before the playback process restarts.
+            var style = captioning == null ? null : captioning.getUserStyle();
             paint.setTextSize(textSize);
-            paint.setTypeface(CaptionBaseStyle.typeface());
-            int background = appearance.lineColor(CaptionBaseStyle.backgroundColor());
-            captions.setBackgroundColor(appearance.windowColor(CaptionBaseStyle.windowColor()));
-            primary.useBalancedWrapping(automaticWidth || dual || Settings.STABLE_CAPTION_BLOCKS.get());
-            primary.configure(first, paint, appearance, background, true, false);
-            secondary.configure(second, paint, secondaryAppearance,
-                    secondaryAppearance.lineColor(CaptionBaseStyle.backgroundColor()), true, false);
-            secondary.setVisibility(dual ? VISIBLE : GONE);
-            int autoGap = Math.max(Dim.dp4, Math.round(textSize * DualCaptionOverlay.LANGUAGE_MARGIN_TEXT_SIZE));
-            DualCaptionOverlay.arrange(captions, primary, secondary, dual && primaryBelow, dual
-                    ? BilingualCaptionAppearance.gapPixels(gap, getResources().getDisplayMetrics().density, autoGap)
-                    : 0);
-            // A size-only change keeps the same parent measure specs. Invalidate its cache as well.
+            paint.setTypeface(style == null ? CaptionBaseStyle.typeface() : style.getTypeface());
+            captions.useBalancedPrimary(automaticWidth || dual || Settings.STABLE_CAPTION_BLOCKS.get());
+            // Preview has no native caption window behind the rows.
+            captions.setBackgroundColor(style == null
+                    ? appearance.windowColor(CaptionBaseStyle.windowColor()) : style.windowColor);
+            captions.bind(primaryText, dual ? companionText : "", paint, appearance, secondaryAppearance, style,
+                    style == null ? CaptionBaseStyle.backgroundColor() : style.backgroundColor, true, true);
+            captions.arrange(dual && primaryBelow, gap, textSize);
             captions.forceLayout();
-            primary.invalidate();
-            secondary.invalidate();
         }
-        int sampleWidth = DualCaptionOverlay.automaticGroupWidth(primary, secondary, panelWidth, automaticWidth, true);
-        captions.measure(MeasureSpec.makeMeasureSpec(sampleWidth, MeasureSpec.EXACTLY),
-                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+        final int height = safeHeight(frameHeight) - windowPadding * 2;
+        final int sampleWidth = automaticWidth && !dual ? captions.singlePreviewWidth(panelWidth, height)
+                : captions.groupWidth(panelWidth, automaticWidth, true, reference);
+        captions.measureLanes(sampleWidth, height);
         setMeasuredDimension(resolveSize(totalWidth, widthSpec), resolveSize(frameHeight, heightSpec));
+    }
+
+    private static int safeHeight(int height) {
+        return height * (100 - DEFAULT_SAFE_MARGIN_PERCENT) / 100;
     }
 
     @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         int frameWidth = right - left, frameHeight = bottom - top;
         // The player uses the viewport's live insets. The sample uses YouTube's defaults.
-        int nativeSize = frameHeight * (100 - DEFAULT_SAFE_MARGIN_PERCENT) / 100;
+        final int nativeSize = safeHeight(frameHeight);
         int nativeTop = frameHeight * DEFAULT_SAFE_MARGIN_PERCENT / 100 / 2;
         safeBounds = CaptionViewportPolicy.verticalBounds(frameHeight, 0, 0, nativeTop, nativeSize);
         int textHeight = captions.getMeasuredHeight();
-        int available = Math.max(1, nativeSize - windowPadding * 2);
-        float scale = Math.min(1f, available / (float) Math.max(1, textHeight));
-        captions.setPivotX(captions.getMeasuredWidth() / 2f);
-        captions.setPivotY(0);
-        captions.setScaleX(scale);
-        captions.setScaleY(scale);
-        int groupHeight = Math.round(textHeight * scale) + windowPadding * 2;
+        final int groupHeight = textHeight + windowPadding * 2;
         int base = Math.max(nativeTop, nativeTop + nativeSize * 95 / 100 - groupHeight);
         int y = base + windowPadding + Math.round(CaptionViewportPolicy.positionOffset(position, base,
                 base + groupHeight, safeBounds.top(), safeBounds.bottom()));
@@ -194,20 +217,34 @@ public final class CaptionAppearancePreview extends FrameLayout {
         }
     }
 
+    private float outlineWidth(float clearance) {
+        if (!automaticWidth) return captions.getWidth() - 2 * CaptionTextRow.PADDING;
+
+        // A centered paragraph can use only a fraction of its layout width.
+        float widest = 0;
+        for (int i = 0; i < captions.getChildCount(); i++) {
+            if (!(captions.getChildAt(i) instanceof CaptionTextRow row)
+                    || row.getVisibility() != VISIBLE || row.layout == null) continue;
+            for (int line = 0; line < row.layout.getLineCount(); line++) {
+                widest = Math.max(widest, row.layout.getLineMax(line));
+            }
+        }
+        return widest + 2 * (CaptionTextRow.PADDING + clearance);
+    }
+
     @Override
     protected void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (!showWidthOutline || videoBounds == null) return;
 
-        // Use the actual paragraph line width, including any scaling to fit the preview.
-        float scale = captions.getScaleX();
-        float center = captions.getLeft() + captions.getWidth() / 2f;
-        float halfWidth = Math.max(.5f, captions.getWidth() / 2f - DualCaptionOverlay.PART_PADDING) * scale;
+        final float center = captions.getLeft() + captions.getWidth() / 2f;
+        final float clearance = 4 * density;
+        final float halfWidth = Math.max(.5f, outlineWidth(clearance) / 2f) * captions.getScaleX();
         float left = Math.max(videoBounds.left() + 2 * density, center - halfWidth);
         float right = Math.min(videoBounds.right() - 2 * density, center + halfWidth);
-        float top = Math.max(videoBounds.top() + 2 * density, captions.getTop() - 4 * density);
+        final float top = Math.max(videoBounds.top() + 2 * density, captions.getTop() - clearance);
         float bottom = Math.min(videoBounds.bottom() - 2 * density,
-                captions.getTop() + captions.getHeight() * captions.getScaleY() + 4 * density);
+                captions.getTop() + captions.getHeight() * captions.getScaleY() + clearance);
         if (right <= left || bottom <= top) return;
 
         // A thin dark underlay keeps the outline visible against the preview background.

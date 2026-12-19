@@ -62,11 +62,20 @@ public final class SkipSilencePatch {
     private static final float NOISE_FLOOR_RISE_PER_BLOCK = (float) Math.pow(10, 1.0 / 20 * 0.02);
 
     /**
+     * Silence is only searched after sound, which is a sample louder than the minimum threshold.
+     * Some videos and livestreams have a soundtrack of only digital silence, which would be cut
+     * as one long pause, so the whole video played in a few seconds. Every sample is louder than
+     * this threshold.
+     */
+    private static final short NO_SILENCE_THRESHOLD_LEVEL = -1;
+
+    /**
      * Fields are only used by the audio playback thread.
      */
     private static float audioPeak;
     private static float noiseFloor = Float.MAX_VALUE;
-    private static short currentSilenceThresholdLevel = SILENCE_THRESHOLD_LEVEL;
+    private static boolean soundHeard;
+    private static short currentSilenceThresholdLevel = NO_SILENCE_THRESHOLD_LEVEL;
     @Nullable
     private static ByteBuffer lastAudioInput;
     private static int lastAudioInputPosition;
@@ -126,8 +135,15 @@ public final class SkipSilencePatch {
 
             audioPeak = Math.max(blockPeak, audioPeak * AUDIO_PEAK_DECAY_PER_BLOCK);
             noiseFloor = Math.min(blockPeak, noiseFloor * NOISE_FLOOR_RISE_PER_BLOCK);
+            if (blockPeak > MINIMUM_SILENCE_THRESHOLD_LEVEL) {
+                soundHeard = true;
+            }
         }
 
+        if (!soundHeard) {
+            currentSilenceThresholdLevel = NO_SILENCE_THRESHOLD_LEVEL;
+            return;
+        }
         final float threshold = Math.max(audioPeak / AUDIO_PEAK_TO_THRESHOLD_RATIO,
                 noiseFloor * NOISE_FLOOR_TO_THRESHOLD_RATIO);
         currentSilenceThresholdLevel = (short) Utils.clamp((int) threshold,
@@ -141,7 +157,8 @@ public final class SkipSilencePatch {
     public static void resetSilenceThresholdLevel() {
         audioPeak = 0;
         noiseFloor = Float.MAX_VALUE;
-        currentSilenceThresholdLevel = MINIMUM_SILENCE_THRESHOLD_LEVEL;
+        soundHeard = false;
+        currentSilenceThresholdLevel = NO_SILENCE_THRESHOLD_LEVEL;
         lastAudioInput = null;
     }
 

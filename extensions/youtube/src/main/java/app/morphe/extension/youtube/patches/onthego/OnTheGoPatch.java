@@ -46,11 +46,6 @@ public final class OnTheGoPatch {
     private static final byte BROWSE_ID_TAG = 0x12;
     private static final byte BROWSE_PARAMS_TAG = 0x1A;
 
-    /**
-     * Largest length that is a single byte varint.
-     */
-    private static final int MAX_SINGLE_BYTE_LENGTH = 127;
-
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
 

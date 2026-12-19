@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.graphics.Color;
-import android.graphics.PorterDuff;
 import android.graphics.Typeface;
 import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
@@ -37,10 +36,11 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.settings.preference.ToolbarButtons;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ActionBarMenu;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
@@ -83,9 +83,24 @@ public final class GhostPlayToolbarButton {
         try {
             NavigationBar.addOnNavigationButtonChangedListener(activeButton -> {
                 isOnShortsTab = (activeButton == NavigationBar.NavigationButton.SHORTS);
+                // The Shorts player colors the action bar icons white. The toolbar of the page shown after it
+                // can keep its menu, which is not created again, so the color of the Shorts player stays.
+                if (!isOnShortsTab) {
+                    Utils.runOnMainThread(ActionBarMenu::resetIconColor);
+                }
                 refreshAll();
             });
-            ShortsPlayerState.getOnChange().addObserver((Boolean open) -> refreshAll());
+            ShortsPlayerState.getOnChange().addObserver((Boolean open) -> {
+                if (!open) {
+                    Utils.runOnMainThread(ActionBarMenu::resetIconColor);
+                }
+                refreshAll();
+            });
+            ActionBarMenu.getOnIconColorChange().addObserver(color -> {
+                for (LinearLayout pill : attachedButtons.keySet()) {
+                    updateButtonVisual(pill, false);
+                }
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "GhostPlayToolbarButton listener setup failure", ex);
         }
@@ -120,8 +135,7 @@ public final class GhostPlayToolbarButton {
                 pill.setMinimumHeight(Dim.dp(34));
 
                 ImageView icon = new ImageView(ctx);
-                int iconSize = Dim.dp(22);
-                icon.setLayoutParams(new LinearLayout.LayoutParams(iconSize, iconSize));
+                icon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp24, Dim.dp24));
                 icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 pill.addView(icon);
 
@@ -271,31 +285,22 @@ public final class GhostPlayToolbarButton {
         lastRenderedStates.put(pill, active + ":" + rem);
 
         String resName = active ? "morphe_ghost_play_button_on" : "morphe_ghost_play_button_off";
-        int iconId = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, resName);
-        if (iconId != 0) {
-            icon.setImageResource(iconId);
-        }
+        final int color = ActionBarMenu.getIconColor();
+        Drawable drawable = ToolbarButtons.getToolbarIconDrawable(resName);
+        drawable.setTint(color);
+        icon.setImageDrawable(drawable);
 
         pill.setPadding(Dim.dp(6), Dim.dp(4), Dim.dp(6), Dim.dp(4));
         pill.setBackground(null);
-        if (active) {
-            icon.setColorFilter(ThemeUtils.getAppForegroundColor(), PorterDuff.Mode.SRC_IN);
-            if (rem > 0) {
-                timerLabel.setVisibility(View.VISIBLE);
-                timerLabel.setText(str("morphe_ghost_play_toolbar_timed_badge", rem));
-                timerLabel.setTextColor(ThemeUtils.getAppForegroundColor());
-            } else {
-                timerLabel.setVisibility(View.GONE);
-            }
-            pill.setContentDescription(str("morphe_ghost_play_session_on_toast"));
-        } else {
-            icon.setColorFilter(
-                    Utils.withAlpha(ThemeUtils.getAppForegroundColor(), 0xB3),
-                    PorterDuff.Mode.SRC_IN
-            );
-            timerLabel.setVisibility(View.GONE);
-            pill.setContentDescription(str("morphe_ghost_play_screen_title"));
+        final boolean timed = active && rem > 0;
+        timerLabel.setVisibility(timed ? View.VISIBLE : View.GONE);
+        if (timed) {
+            timerLabel.setText(str("morphe_ghost_play_toolbar_timed_badge", rem));
+            timerLabel.setTextColor(color);
         }
+        pill.setContentDescription(str(active
+                ? "morphe_ghost_play_session_on_toast"
+                : "morphe_ghost_play_screen_title"));
 
         if (animate && GhostTheme.areAnimationsEnabled(pill.getContext())) {
             Drawable d = icon.getDrawable();

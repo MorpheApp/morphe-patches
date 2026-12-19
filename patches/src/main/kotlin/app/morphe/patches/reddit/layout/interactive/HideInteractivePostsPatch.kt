@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.reddit.ad.ListingFingerprint
+import app.morphe.patches.reddit.ad.filterListingChildren
 import app.morphe.patches.reddit.layout.flair.FeedElementProcessorFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
@@ -21,7 +22,6 @@ import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HideInteractivePostsPatch;"
@@ -49,18 +49,7 @@ val hideInteractivePostsPatch = patch(
             )
         }
 
-        ListingFingerprint.let {
-            val childrenMatch = it.instructionMatches.first()
-            val childrenRegister = childrenMatch.getInstruction<TwoRegisterInstruction>().registerA
-
-            it.method.addInstructions(
-                childrenMatch.index,
-                """
-                    invoke-static { v$childrenRegister }, $EXTENSION_CLASS->filterLinks(Ljava/util/List;)Ljava/util/List;
-                    move-result-object v$childrenRegister
-                """
-            )
-        }
+        ListingFingerprint.filterListingChildren("$EXTENSION_CLASS->filterLinks(Ljava/util/List;)Ljava/util/List;")
 
         // Modern feeds. Before 2026.24.0 the custom post feed element is not found,
         // and only old feeds are filtered.

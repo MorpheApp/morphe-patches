@@ -14,9 +14,9 @@ import android.text.style.ForegroundColorSpan;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.patches.spans.SpanFilter;
 import app.morphe.extension.shared.patches.spans.SpanType;
-import app.morphe.extension.shared.patches.spans.StringSpanFilterGroup;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 
 /**
@@ -37,7 +37,7 @@ public final class MetapanelTextColorFilter extends SpanFilter {
 
     public MetapanelTextColorFilter() {
         addCallbacks(
-                new StringSpanFilterGroup(
+                new StringFilterGroup(
                         null,
                         METAPANEL_IDENTIFIERS
                 )
@@ -46,7 +46,7 @@ public final class MetapanelTextColorFilter extends SpanFilter {
 
     @Override
     public boolean skip(String identifier, CharSequence path, SpannableString spannableString, Object span,
-                        int start, int end, int flags, boolean isWord, SpanType spanType, StringSpanFilterGroup matchedGroup) {
+                        int start, int end, int flags, boolean isWord, SpanType spanType, StringFilterGroup matchedGroup) {
         if (spanType != SpanType.FOREGROUND_COLOR || !isMetapanelText(identifier, path)
                 || !LegacyPlayerControlsPatch.fixMetapanelTextColors()) {
             return false;

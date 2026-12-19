@@ -13,7 +13,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -221,9 +220,7 @@ public final class QuickLRCClient {
             conn.setInstanceFollowRedirects(false);
 
             final byte[] payload = json.getBytes(StandardCharsets.UTF_8);
-            try (OutputStream out = conn.getOutputStream()) {
-                out.write(payload);
-            }
+            Requester.writeBody(conn, payload);
 
             final int code = conn.getResponseCode();
             final String location = conn.getHeaderField("Location");

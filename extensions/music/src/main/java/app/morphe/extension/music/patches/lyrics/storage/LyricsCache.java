@@ -54,7 +54,6 @@ import app.morphe.extension.shared.Utils;
 public final class LyricsCache {
 
     private static final String TTML_FORMAT_TYPE = "ttml";
-    private static final int MEMORY_INITIAL_CAPACITY = 200;
     private static final int MEMORY_MAX_ENTRIES = 500;
 
     private static final int DISK_ENTRIES = 5000;

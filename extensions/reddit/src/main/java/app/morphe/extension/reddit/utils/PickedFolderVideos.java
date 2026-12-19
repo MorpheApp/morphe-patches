@@ -37,6 +37,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.DocumentTree;
 
 /**
  * The download manager can only save to shared folders, so videos for a picked folder are downloaded to app storage,

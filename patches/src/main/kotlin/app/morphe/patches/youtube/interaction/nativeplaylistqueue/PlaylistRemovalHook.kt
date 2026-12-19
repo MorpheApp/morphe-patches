@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -47,13 +48,15 @@ internal fun installPlaylistRemoval() {
 internal fun installPlaylistSwipeBackground(listener: FieldReference) {
     val attached = PlaylistSwipeAttachedFingerprint
     val foregroundStore = attached.instructionMatches.first()
-    val backgroundRead = attached.instructionMatches[1].instruction as FiveRegisterInstruction
     val backgroundStore = attached.instructionMatches.last()
-    val foregroundRegisters = foregroundStore.instruction as TwoRegisterInstruction
-    val backgroundRegisters = backgroundStore.instruction as TwoRegisterInstruction
-    check(foregroundRegisters.registerA == backgroundRead.registerC &&
-            foregroundRegisters.registerB == backgroundRegisters.registerB) {
-        "Native playlist queue: swipe drawable must belong to the attached foreground"
+    if (validate) {
+        val backgroundRead = attached.instructionMatches[1].instruction as FiveRegisterInstruction
+        val foregroundRegisters = foregroundStore.instruction as TwoRegisterInstruction
+        val backgroundRegisters = backgroundStore.instruction as TwoRegisterInstruction
+        check(foregroundRegisters.registerA == backgroundRead.registerC &&
+                foregroundRegisters.registerB == backgroundRegisters.registerB) {
+            "Native playlist queue: swipe drawable must belong to the attached foreground"
+        }
     }
 
     val foreground = foregroundStore.fieldReference

@@ -230,4 +230,40 @@ public class ShortsAndPageAmbientColorsTest {
                 0xFF272727, 0xFF000000, AmbientLightMath.APP_DARK_PAGE_COLOR);
         assertTrue((raisedOnPureBlack >>> 24) > 0 && (raisedOnPureBlack >>> 24) < 0xFF);
     }
+
+    @Test
+    public void renderNextCardBlurFilterHidesMetadataBlurAndPreservesBannersAndThumbnails() {
+        // 1. Full card background [0, 0, 1080, 934] at rowOffsetY = 0:
+        //    - 16:9 thumbnail [0, 0, 1080, 607] is NOT a blur band.
+        assertFalse(AmbientColorMath.isCardBlurImage(0, 0, 1080, 934, 0, 0, 1080, 607, 0));
+        //    - Avatar glow / metadata blur [0, 607, 1080, 900] below thumbnail slot IS hidden.
+        assertTrue(AmbientColorMath.isCardBlurImage(0, 0, 1080, 934, 0, 607, 1080, 900, 0));
+        //    - Short blur strip right below thumbnail [0, 607, 1080, 720] IS hidden.
+        assertTrue(AmbientColorMath.isCardBlurImage(0, 0, 1080, 934, 0, 607, 1080, 720, 0));
+
+        // 2. Child metadata NodeView at rowOffsetY = 607 drawing local background [0, 0, 1080, 327]
+        //    and local blur image [0, 0, 1080, 293] IS hidden.
+        assertTrue(AmbientColorMath.isCardBlurImage(0, 0, 1080, 327, 0, 0, 1080, 293, 607));
+
+        // 3. Channel banner [0, 0, 1080, 270] at top of channel header (rowOffsetY = 0 in list or -1 outside list)
+        //    has height <= 0.3 * width, but has no thumbnail slot above it -> NEVER hidden.
+        assertFalse(AmbientColorMath.isCardBlurImage(0, 0, 1080, 620, 0, 0, 1080, 270, 0));
+        assertFalse(AmbientColorMath.isCardBlurImage(0, 0, 1080, 620, 0, 0, 1080, 270, -1));
+
+        // 4. Small icons / avatars inside metadata [24, 640, 132, 748] -> NEVER hidden.
+        assertFalse(AmbientColorMath.isCardBlurImage(0, 0, 1080, 934, 24, 640, 132, 748, 0));
+    }
+
+    @Test
+    public void renderNextChannelBannerAndAvatarBoundsMatchHeaderGeometry() {
+        assertTrue(AmbientColorMath.isChannelBanner(1080, 270, 1080));
+        assertFalse(AmbientColorMath.isChannelBanner(540, 270, 1080)); // too narrow
+        assertFalse(AmbientColorMath.isChannelBanner(1080, 607, 1080)); // 16:9 video thumbnail, not a banner
+
+        // 72dp avatar at density 3.0 = 216px, within [44dp..140dp] = [132..420] and header Y band [200..750].
+        assertTrue(AmbientColorMath.isChannelAvatar(216, 216, 290, 200, 750, 132, 420));
+        assertFalse(AmbientColorMath.isChannelAvatar(216, 120, 290, 200, 750, 132, 420)); // non-square
+        assertFalse(AmbientColorMath.isChannelAvatar(72, 72, 290, 200, 750, 132, 420)); // small comment/card avatar
+        assertFalse(AmbientColorMath.isChannelAvatar(216, 216, 800, 200, 750, 132, 420)); // below header band
+    }
 }

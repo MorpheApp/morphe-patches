@@ -19,6 +19,7 @@ import app.morphe.patches.youtube.interaction.nativeplaylistqueue.QueueSaveEditE
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.parseProtoInstructions
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.queueSaveEditSuccessFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.navigation.addBrowseIdHook
 import app.morphe.patches.youtube.misc.navigation.addSearchResultsHook
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
@@ -50,6 +51,8 @@ val playlistPatch = patch(
         // Finds if the player covers the playlist.
         playerTypeHookPatch,
         versionCheckPatch,
+        // Recognizes the hosts of the rows of the playlist.
+        renderNextHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -79,7 +82,7 @@ val playlistPatch = patch(
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                     addInstructionsAtControlFlowLabel(
                         index,
-                        "invoke-static { p0 }, $EXTENSION_CLASS->onComponentHostLayout(Lcom/facebook/litho/ComponentHost;)V"
+                        "invoke-static { p0 }, $EXTENSION_CLASS->onComponentHostLayout(Landroid/view/ViewGroup;)V"
                     )
                 }
             }
@@ -87,7 +90,7 @@ val playlistPatch = patch(
             ComponentHostInterceptTouchFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostInterceptTouch(Lcom/facebook/litho/ComponentHost;Landroid/view/MotionEvent;)Z
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostInterceptTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z
                     move-result v0
                     if-eqz v0, :original
                     return v0
@@ -109,7 +112,7 @@ val playlistPatch = patch(
             FeedComponentHostTouchFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Lcom/facebook/litho/ComponentHost;Landroid/view/MotionEvent;)Z
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z
                     move-result v0
                     if-eqz v0, :original
                     return v0

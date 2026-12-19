@@ -14,7 +14,6 @@ import android.app.Application;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
-import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -26,6 +25,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 /** Small native-view sheet using the host palette and standard Android accessibility. */
 final class NativeSheet {
@@ -50,29 +50,9 @@ final class NativeSheet {
         Activity owner = Utils.findActivity(context);
         if (owner != null) {
             dialog.setOwnerActivity(owner);
-            Application.ActivityLifecycleCallbacks lifecycle = new Application.ActivityLifecycleCallbacks() {
+            Application.ActivityLifecycleCallbacks lifecycle = new ActivityLifecycleAdapter() {
                 public void onActivityDestroyed(@NonNull Activity a) {
                     if (a == owner) dialog.dismiss();
-                }
-
-                public void onActivityCreated(
-                        @NonNull Activity a, Bundle b) {
-                }
-
-                public void onActivityStarted(@NonNull Activity a) {
-                }
-
-                public void onActivityResumed(@NonNull Activity a) {
-                }
-
-                public void onActivityPaused(@NonNull Activity a) {
-                }
-
-                public void onActivityStopped(@NonNull Activity a) {
-                }
-
-                public void onActivitySaveInstanceState(
-                        @NonNull Activity a, @NonNull Bundle b) {
                 }
             };
             dialog.setOnShowListener(d ->

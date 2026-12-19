@@ -71,6 +71,12 @@ public final class YouTubeGlassNavigationBar {
     private static final Map<NavigationButton, WeakReference<View>> tabViews =
             new EnumMap<>(NavigationButton.class);
 
+    /**
+     * Without the You button, the Settings button can be the only way to the Morphe settings,
+     * so it is not hidden if the buttons do not fit.
+     */
+    private static final boolean KEEP_SETTINGS_BUTTON = Settings.HIDE_YOU_BUTTON.get();
+
     @Nullable
     private static volatile NavigationButton selectedButton;
 
@@ -499,8 +505,11 @@ public final class YouTubeGlassNavigationBar {
     @Nullable
     private static View getSelectedTabView() {
         NavigationButton button = selectedButton;
-        if (button == null) return null;
+        return button == null ? null : getTabView(button);
+    }
 
+    @Nullable
+    private static View getTabView(NavigationButton button) {
         WeakReference<View> reference;
         synchronized (tabViews) {
             reference = tabViews.get(button);
@@ -644,14 +653,16 @@ public final class YouTubeGlassNavigationBar {
                         final int contentTop = buttons.contentTop;
 
                         if (buttons.isValid()) {
+                            final int selected = buttons.views.indexOf(getSelectedTabView());
+                            final int kept = KEEP_SETTINGS_BUTTON
+                                    ? buttons.views.indexOf(getTabView(NavigationButton.SETTINGS)) : -1;
                             final int[] layout = GlassNavigationBarLayout.getButtonsLayout(pivotBar.getWidth(),
-                                    buttons.views.size(), contentWidth, buttons.minWidth, WIDTH_PERCENT, BUTTON_SPACING,
-                                    MARGIN_HORIZONTAL);
+                                    buttons.views.size(), selected, kept, contentWidth, buttons.minWidth,
+                                    WIDTH_PERCENT, BUTTON_SPACING, MARGIN_HORIZONTAL, false);
                             final int shown = layout[0];
 
-                            // The buttons that do not fit are hidden from the end, but never the selected one.
-                            if (GlassNavigationBarLayout.fitButtons(buttons.views, shown,
-                                    getSelectedTabView(), hiddenButtons)) {
+                            if (GlassNavigationBarLayout.fitButtons(buttons.views, shown, selected, kept,
+                                    hiddenButtons)) {
                                 layoutChanged = true;
                             }
                             if (buttons.views.size() > shown && !logged[1]) {
@@ -691,7 +702,7 @@ public final class YouTubeGlassNavigationBar {
                             GlassNavigationBarLayout.lastMinButtonWidth = buttons.minWidth;
                             GlassNavigationBarLayout.lastContentHeight = contentHeight;
                             GlassNavigationBarLayout.lastBaseHeight = baseHeight;
-                            GlassNavigationBarLayout.setLastButtons(buttons.views);
+                            GlassNavigationBarLayout.setLastButtons(buttons.views, kept);
 
                             setButtonRipples(buttons.views, glass);
                         }

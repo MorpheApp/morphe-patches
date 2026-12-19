@@ -1,13 +1,13 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/1856
+ * https://github.com/MorpheApp/morphe-patches/pull/6591
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.music.patches.scrobbling;
 
-import android.graphics.Bitmap;
 import android.media.MediaMetadata;
 import android.media.session.PlaybackState;
 import android.os.Handler;
@@ -53,13 +53,6 @@ public class ScrobbleManager {
     private String currentAlbum;
     private String currentSongId;
     private int currentDurationSeconds;
-    private Bitmap currentArtwork;
-
-    public String getCurrentTitle() { return currentTitle; }
-    public String getCurrentArtist() { return currentArtist; }
-    public String getCurrentAlbum() { return currentAlbum; }
-    public int getCurrentDurationSeconds() { return currentDurationSeconds; }
-    public Bitmap getCurrentArtwork() { return currentArtwork; }
 
     private long songStartedAtSeconds;
     private boolean songStarted;
@@ -169,8 +162,6 @@ public class ScrobbleManager {
             String title = resolved.first;
             String artist = resolved.second;
             final int duration = (int) (metadata.getLong(MediaMetadata.METADATA_KEY_DURATION) / 1000);
-            Bitmap artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
-            if (artwork == null) artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
             if (title == null || title.isBlank() || artist == null || artist.isBlank()) {
                 return;
             }
@@ -188,7 +179,6 @@ public class ScrobbleManager {
                 currentAlbum = album;
                 currentSongId = songId;
                 currentDurationSeconds = duration;
-                currentArtwork = artwork;
 
                 if (isPlayerPlaying) {
                     onSongStart();
@@ -220,7 +210,7 @@ public class ScrobbleManager {
                             if (!lbScrobbled && lbRunnable == null && lbScrobbleTimerStartedAt == 0L) {
                                 startListenBrainzTimer();
                             }
-                            if (Settings.LISTENBRAINZ_NOW_PLAYING.get()) {
+                            if (Settings.SCROBBLING_NOW_PLAYING.get()) {
                                 ListenBrainz.updateNowPlayingAsync(currentArtist, currentTitle, currentSongId, currentAlbum, currentDurationSeconds);
                             }
                         }
@@ -230,7 +220,7 @@ public class ScrobbleManager {
                                 if (!lfScrobbled && lfRunnable == null && lfScrobbleTimerStartedAt == 0L) {
                                     startLastFMTimer();
                                 }
-                                if (Settings.LASTFM_NOW_PLAYING.get()) {
+                                if (Settings.SCROBBLING_NOW_PLAYING.get()) {
                                     LastFM.updateNowPlaying(sk, currentArtist, currentTitle, currentAlbum, currentDurationSeconds);
                                 }
                             }
@@ -305,7 +295,7 @@ public class ScrobbleManager {
         // ListenBrainz
         if (Settings.LISTENBRAINZ_SCROBBLING.get()) {
             startListenBrainzTimer();
-            if (Settings.LISTENBRAINZ_NOW_PLAYING.get()) {
+            if (Settings.SCROBBLING_NOW_PLAYING.get()) {
                 ListenBrainz.updateNowPlayingAsync(currentArtist, currentTitle, currentSongId, currentAlbum, currentDurationSeconds);
             }
         }
@@ -315,7 +305,7 @@ public class ScrobbleManager {
             String sk = Settings.LASTFM_SESSION_KEY.get();
             if (!sk.isBlank()) {
                 startLastFMTimer();
-                if (Settings.LASTFM_NOW_PLAYING.get()) {
+                if (Settings.SCROBBLING_NOW_PLAYING.get()) {
                     LastFM.updateNowPlaying(sk, currentArtist, currentTitle, currentAlbum, currentDurationSeconds);
                 }
             }
@@ -346,25 +336,31 @@ public class ScrobbleManager {
         pauseTimers();
     }
 
+    /**
+     * @return Milliseconds of playing until the song is scrobbled, 0 or less if it is due now,
+     *         or {@link Long#MAX_VALUE} if the song is too short to be scrobbled.
+     */
+    private long scrobbleRemainingMillis() {
+        final int minSongDuration = Settings.SCROBBLING_MIN_SONG_DURATION.get();
+        if (currentDurationSeconds <= minSongDuration) {
+            Logger.printDebug(() -> "Duration " + currentDurationSeconds
+                    + "s <= minimum " + minSongDuration + "s, skipping scrobble");
+            return Long.MAX_VALUE;
+        }
+
+        final float delayPercent = Settings.SCROBBLING_DELAY_PERCENT.get() / 100.0f;
+        final long thresholdMs = (long) (currentDurationSeconds * 1000L * delayPercent);
+        final long totalDelayMs = Math.min(thresholdMs, Settings.SCROBBLING_DELAY_SECONDS.get() * 1000L);
+        final long elapsedMs = Math.max(0, System.currentTimeMillis() - (songStartedAtSeconds * 1000L));
+        return totalDelayMs - elapsedMs;
+    }
+
     private void startListenBrainzTimer() {
         cancelListenBrainzRunnable();
 
-        final int minSongDuration = Settings.LISTENBRAINZ_MIN_SONG_DURATION.get();
-        if (currentDurationSeconds <= minSongDuration) {
-            Logger.printDebug(() -> "DurationL " + currentDurationSeconds
-                    + "s <= minimum: " + minSongDuration + "s, skipping scrobble");
-            return;
-        }
-
-        final float delayPercent = Settings.LISTENBRAINZ_DELAY_PERCENT.get() / 100.0f;
-        final int delaySeconds = Settings.LISTENBRAINZ_DELAY_SECONDS.get();
-
-        final long thresholdMs = (long) (currentDurationSeconds * 1000L * delayPercent);
-        final long totalDelayMs = Math.min(thresholdMs, (long) delaySeconds * 1000L);
-
-        final long elapsedMs = Math.max(0, System.currentTimeMillis() - (songStartedAtSeconds * 1000L));
-
-        lbScrobbleRemainingMillis = totalDelayMs - elapsedMs;
+        final long remainingMs = scrobbleRemainingMillis();
+        if (remainingMs == Long.MAX_VALUE) return;
+        lbScrobbleRemainingMillis = remainingMs;
 
         if (lbScrobbleRemainingMillis <= 0) {
             scrobbleListenBrainz();
@@ -382,22 +378,9 @@ public class ScrobbleManager {
     private void startLastFMTimer() {
         cancelLastFMRunnable();
 
-        final int minSongDuration = Settings.LASTFM_MIN_SONG_DURATION.get();
-        if (currentDurationSeconds <= minSongDuration) {
-            Logger.printDebug(() -> "Last.fm: duration " + currentDurationSeconds
-                    + "s <= minimum " + minSongDuration + "s, skipping scrobble");
-            return;
-        }
-
-        final float delayPercent = Settings.LASTFM_DELAY_PERCENT.get() / 100.0f;
-        final int delaySeconds = Settings.LASTFM_DELAY_SECONDS.get();
-
-        final long thresholdMs = (long) (currentDurationSeconds * 1000L * delayPercent);
-        final long totalDelayMs = Math.min(thresholdMs, (long) delaySeconds * 1000L);
-
-        final long elapsedMs = Math.max(0, System.currentTimeMillis() - (songStartedAtSeconds * 1000L));
-
-        lfScrobbleRemainingMillis = totalDelayMs - elapsedMs;
+        final long remainingMs = scrobbleRemainingMillis();
+        if (remainingMs == Long.MAX_VALUE) return;
+        lfScrobbleRemainingMillis = remainingMs;
 
         if (lfScrobbleRemainingMillis <= 0) {
             scrobbleLastFM();

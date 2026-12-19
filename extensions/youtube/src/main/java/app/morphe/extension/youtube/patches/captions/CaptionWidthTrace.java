@@ -12,6 +12,8 @@ import android.os.Build;
 import android.text.StaticLayout;
 import android.text.TextPaint;
 
+import androidx.annotation.Nullable;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -24,18 +26,19 @@ public final class CaptionWidthTrace {
     private static final boolean ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && Logger.isDebugEnabled();
     private static final Map<String, Set<String>> samples = ENABLED ? new HashMap<>() : Map.of();
 
+    @Nullable
     private static final ThreadLocal<String> parseRequest = ENABLED ? new ThreadLocal<>() : null;
 
     private CaptionWidthTrace() {}
 
-    static void parser(Object request, String path,
-                       PreferredCaptionLanguagePatch.CaptionTrackInterface track) {
-        if (!(request instanceof TranslatedCaptionPensPatch.CaptionRequestInterface)) {
+    static void parser(@Nullable Object request, String path, @Nullable Object track) {
+        if (request == null) {
             parseRequest.remove();
             return;
         }
-        parseRequest.set(id(request));
-        log("diag-parser", "request=" + id(request) + " path=" + path + " " + track(track));
+        String id = id(request);
+        parseRequest.set(id);
+        log("diag-parser", "request=" + id + " path=" + path + " track=" + id(track));
     }
 
     static String parserRequest() {
@@ -43,36 +46,36 @@ public final class CaptionWidthTrace {
         return request == null ? "none" : request;
     }
 
-    static void timeline(Object timeline, StableCaptionBlocks.State state, boolean transferred) {
+    static void timeline(Object timeline, @Nullable Object state, boolean transferred, boolean policy, boolean captured) {
         log("diag-timeline", "request=" + parserRequest() + " timeline=" + id(timeline)
-                + " state=" + id(state) + " transferred=" + transferred
-                + " policy=" + (state != null && state.policy != null)
-                + " captured=" + (state != null && state.captured != null));
+                + " state=" + id(state) + " transferred=" + transferred + " policy=" + policy + " captured=" + captured);
         parseRequest.remove();
     }
 
-    static String track(PreferredCaptionLanguagePatch.CaptionTrackInterface track) {
-        try {
-            return "track=" + CaptionPlaybackTrace.token(track == null ? null : track.patch_getVssId())
-                    + " language=" + CaptionPlaybackTrace.token(track == null ? null : track.patch_getLanguageCode());
-        } catch (RuntimeException | LinkageError ex) {
-            Logger.printDebug(() -> "Could not read caption track: " + ex);
-            return "track=?";
+    static synchronized void beginVideo() {
+        samples.clear();
+    }
+
+    static void route(Object owner, String path, String target, Object track) {
+        if (ENABLED) log("diag-route", "owner=" + id(owner) + " path=" + path
+                + " target=" + token(target) + " track=" + id(track));
+    }
+
+    static String token(@Nullable String value) {
+        if (value == null || value.isEmpty() || value.length() > 64) return "?";
+        for (int i = 0; i < value.length(); i++) {
+            final char ch = value.charAt(i);
+            if (!(ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9'
+                    || ch == '.' || ch == '_' || ch == '-')) return "?";
         }
+        return value;
     }
-
-    static void route(Object context, String path, String target,
-                      PreferredCaptionLanguagePatch.CaptionTrackInterface track) {
-        if (ENABLED) log("diag-route", "owner=" + id(context) + " path=" + path
-                + " target=" + CaptionPlaybackTrace.token(target) + " " + track(track));
-    }
-
 
     static boolean enabled() {
         return ENABLED;
     }
 
-    static String id(Object object) {
+    static String id(@Nullable Object object) {
         return Integer.toHexString(System.identityHashCode(object));
     }
 
@@ -95,7 +98,7 @@ public final class CaptionWidthTrace {
                 + "/spacing:" + paint.getLetterSpacing() + "/shift:" + paint.baselineShift;
     }
 
-    static String lines(StaticLayout layout) {
+    static String lines(@Nullable StaticLayout layout) {
         if (layout == null) return "layout=null";
         StringBuilder result = new StringBuilder("layout=").append(layout.getWidth())
                 .append(" lines=").append(layout.getLineCount()).append(" extents=");

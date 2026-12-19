@@ -22,8 +22,6 @@ import android.view.PixelCopy;
 import android.view.SurfaceView;
 import android.view.TextureView;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -56,18 +54,18 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
-import app.morphe.extension.youtube.ambientlight.LightSurface;
+import app.morphe.extension.shared.ui.ThumbnailLoader;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowVoteRequest.Branding;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowVoteRequest.ThumbnailSubmission;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowVoteRequest.TitleSubmission;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
 import app.morphe.extension.youtube.patches.utils.SearchResultsSheet;
-import app.morphe.extension.youtube.patches.utils.ThumbnailLoader;
 import app.morphe.extension.youtube.patches.utils.VoteRow;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
 import app.morphe.extension.youtube.shared.VideoState;
+import app.morphe.extension.youtube.shared.VideoSurfaces;
 
 /**
  * Sheet of the DeArrow titles and thumbnails of the video in the player, to vote on them
@@ -90,10 +88,6 @@ final class DeArrowVoteDialog {
      */
     private static final int FRAME_PREVIEW_MAX_WIDTH = 640;
     private static final int FRAME_PREVIEW_MAX_HEIGHT = Dim.dp(180);
-    /**
-     * Number of layouts above the player button that are searched for the video surface.
-     */
-    private static final int MAX_PLAYER_ANCESTORS = 8;
 
     /**
      * Step of the outer buttons that move the video to a nearby frame to submit.
@@ -642,7 +636,7 @@ final class DeArrowVoteDialog {
      * @param onCaptured Called on the main thread with the frame, or with null if it could not be copied.
      */
     private static void captureCurrentFrame(View playerButton, Consumer<Bitmap> onCaptured) {
-        View video = findVideoSurface(playerButton);
+        View video = VideoSurfaces.findVideoSurface(playerButton);
         if (video == null) {
             Logger.printDebug(() -> "Video surface not found");
             onCaptured.accept(null);
@@ -667,57 +661,23 @@ final class DeArrowVoteDialog {
             onCaptured.accept(null);
             return;
         }
-        try {
-            PixelCopy.request(surfaceView, bitmap, result -> {
-                if (result == PixelCopy.SUCCESS) {
-                    onCaptured.accept(bitmap);
-                } else {
-                    Logger.printDebug(() -> "Could not copy the video frame: " + result);
-                    onCaptured.accept(null);
-                }
-            }, new Handler(Looper.getMainLooper()));
-        } catch (IllegalArgumentException ex) {
-            Logger.printInfo(() -> "Video surface went away during the copy", ex);
-            onCaptured.accept(null);
-        }
-    }
-
-    /**
-     * @return The largest shown video surface in the closest player layout above the button,
-     *         or null if none is found.
-     */
-    @Nullable
-    private static View findVideoSurface(View playerButton) {
-        ViewParent parent = playerButton.getParent();
-        for (int i = 0; i < MAX_PLAYER_ANCESTORS && parent instanceof ViewGroup group;
-             i++, parent = parent.getParent()) {
-            View surface = findLargestSurface(group, null);
-            if (surface != null) {
-                return surface;
+        final Handler mainThread = new Handler(Looper.getMainLooper());
+        // Before Android 14 the request blocks until the copy is finished.
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                PixelCopy.request(surfaceView, bitmap, result -> {
+                    if (result == PixelCopy.SUCCESS) {
+                        onCaptured.accept(bitmap);
+                    } else {
+                        Logger.printDebug(() -> "Could not copy the video frame: " + result);
+                        onCaptured.accept(null);
+                    }
+                }, mainThread);
+            } catch (IllegalArgumentException ex) {
+                Logger.printInfo(() -> "Video surface went away during the copy", ex);
+                mainThread.post(() -> onCaptured.accept(null));
             }
-        }
-        return null;
-    }
-
-    @Nullable
-    private static View findLargestSurface(View view, @Nullable View best) {
-        // YouTube can hide a video surface that is being replaced by setting its alpha to 0.
-        if (view.getVisibility() != View.VISIBLE || view.getAlpha() == 0) {
-            return best;
-        }
-        // Ambient light draws on surfaces around the video.
-        if ((view instanceof SurfaceView && !(view instanceof LightSurface)) || view instanceof TextureView) {
-            final long area = (long) view.getWidth() * view.getHeight();
-            if (area > 0 && (best == null || area > (long) best.getWidth() * best.getHeight())) {
-                best = view;
-            }
-        }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                best = findLargestSurface(group.getChildAt(i), best);
-            }
-        }
-        return best;
+        });
     }
 
     /**

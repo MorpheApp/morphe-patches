@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.Application;
 import android.app.Dialog;
 import android.app.DialogFragment;
 import android.app.FragmentManager;
@@ -61,6 +60,7 @@ import app.morphe.extension.shared.settings.search.AiSearchIconDrawable;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
@@ -329,34 +329,10 @@ public class RedditActivityHook {
     private static WeakReference<Activity> frontActivityRef = new WeakReference<>(null);
     private static boolean isTrackingActivities;
 
-    private static final class FrontActivityTracker implements Application.ActivityLifecycleCallbacks {
+    private static final class FrontActivityTracker extends ActivityLifecycleAdapter {
         @Override
         public void onActivityResumed(@NonNull Activity activity) {
             frontActivityRef = new WeakReference<>(activity);
-        }
-
-        @Override
-        public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {
-        }
-
-        @Override
-        public void onActivityStarted(@NonNull Activity activity) {
-        }
-
-        @Override
-        public void onActivityPaused(@NonNull Activity activity) {
-        }
-
-        @Override
-        public void onActivityStopped(@NonNull Activity activity) {
-        }
-
-        @Override
-        public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {
-        }
-
-        @Override
-        public void onActivityDestroyed(@NonNull Activity activity) {
         }
     }
 

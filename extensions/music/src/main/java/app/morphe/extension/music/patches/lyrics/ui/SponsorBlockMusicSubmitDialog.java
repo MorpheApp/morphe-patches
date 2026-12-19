@@ -12,12 +12,9 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -198,12 +195,12 @@ final class SponsorBlockMusicSubmitDialog {
         dialog.setOnCancelListener(d -> cleanup.run());
         dialog.setOnDismissListener(d -> cleanup.run());
 
-        Button copyButton = pillButton(context,
+        Button copyButton = LyricsViewSupport.pillButton(context,
                 str("morphe_settings_copy"),
                 ThemeUtils.getCancelOrNeutralButtonTextColor(),
                 ThemeUtils.getCancelOrNeutralButtonBackgroundColor(),
                 () -> copySpan(videoId, times));
-        Button submitButton = pillButton(context,
+        Button submitButton = LyricsViewSupport.pillButton(context,
                 str("morphe_submit"),
                 ThemeUtils.getOkButtonTextColor(), ThemeUtils.getOkButtonBackgroundColor(),
                 () -> {
@@ -472,27 +469,5 @@ final class SponsorBlockMusicSubmitDialog {
                     getWidth() / 2f,
                     getHeight() / 2f - (metrics.ascent + metrics.descent) / 2f, textPaint);
         }
-    }
-
-    /** A 48dp pill action button styled like the playback speed sheet actions. */
-    private static Button pillButton(Context context, String label, int textColor,
-                                     int background, Runnable action) {
-        Button button = new Button(context);
-        button.setText(label);
-        button.setAllCaps(false);
-        button.setTextColor(textColor);
-        button.setMinWidth(0);
-        button.setMinimumWidth(0);
-        button.setMinHeight(0);
-        button.setMinimumHeight(0);
-        button.setPaddingRelative(Dim.dp(8), 0, Dim.dp(8), 0);
-        button.setStateListAnimator(null);
-        GradientDrawable shape = new GradientDrawable();
-        shape.setCornerRadius(Dim.dp(24));
-        shape.setColor(background);
-        int ripple = (textColor & 0x00FFFFFF) | 0x29000000;
-        button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), shape, null));
-        button.setOnClickListener(view -> action.run());
-        return button;
     }
 }

@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -28,6 +27,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
@@ -46,9 +46,6 @@ public final class SimpMusicProvider implements LyricsProvider {
     private static final String NAME = "SimpMusic";
 
     private static final int SEARCH_LIMIT = 10;
-
-    private static final Pattern HTML_ENTITY =
-            Pattern.compile("&#x([0-9a-fA-F]+);|&#(\\d+);");
 
     /** Several space kinds arrive in a body; only one is drawn, so they all fold to it. */
     private static final Pattern WHITESPACE =
@@ -79,39 +76,11 @@ public final class SimpMusicProvider implements LyricsProvider {
             sb.append(rawLine).append('\n');
         }
 
-        String result = decodeHtmlEntities(sb.toString());
+        String result = HtmlEntities.decode(sb.toString());
         // The whitespace next to a tag marks a word boundary, so it is left for the parser
         // to read; only runs of spaces inside the text are folded here.
         result = result.replaceAll("[ \t]{2,}", " ");
         return result.trim();
-    }
-
-    static String decodeHtmlEntities(String text) {
-        Matcher matcher = HTML_ENTITY.matcher(text);
-        StringBuilder builder = new StringBuilder();
-        int last = 0;
-        while (matcher.find()) {
-            builder.append(text, last, matcher.start());
-            try {
-                if (matcher.group(1) != null) {
-                    builder.append((char) Integer.parseInt(Objects.requireNonNull(matcher.group(1)), 16));
-                } else {
-                    builder.append((char) Integer.parseInt(Objects.requireNonNull(matcher.group(2))));
-                }
-            } catch (NumberFormatException ex) {
-                Logger.printDebug(() -> "Could not parse HTML entity in SimpMusic", ex);
-                builder.append(matcher.group(0));
-            }
-            last = matcher.end();
-        }
-        builder.append(text, last, text.length());
-        return builder.toString()
-                .replace("&nbsp;", "\u00A0")
-                .replace("&amp;", "&")
-                .replace("&lt;", "<")
-                .replace("&gt;", ">")
-                .replace("&quot;", "\"")
-                .replace("&apos;", "'");
     }
 
     /** A CJK word boundary is carried by the timings, so the spaces its richSync writes between words are noise in the drawn text. */
@@ -199,33 +168,14 @@ public final class SimpMusicProvider implements LyricsProvider {
     @Nullable
     @Override
     public FetchResult fetchBySearch(TrackInfo track) {
-        for (SearchHit hit : searchHits(track)) {
-            final Lyrics lyrics = fetchByVideoId(hit.videoId());
-            if (lyrics != null && !lyrics.isEmpty()) {
-                return FetchResult.of(lyrics, hit.title(), hit.artist(),
-                        hit.durationSec(), track);
-            }
-        }
-        return null;
+        return LyricsRequests.firstSearchHitLyrics(searchHits(track),
+                hit -> fetchByVideoId(hit.videoId()), track);
     }
 
     @Override
     public List<Lyrics.ScoredLyrics> fetchCandidatesBySearch(TrackInfo track) {
-        final List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
-        for (SearchHit hit : searchHits(track)) {
-            final Lyrics lyrics = fetchByVideoId(hit.videoId());
-            if (lyrics == null || lyrics.isEmpty()) {
-                continue;
-            }
-            int score = LyricsRequests.scoreLyricsCandidate(
-                    hit.title(), hit.artist(), hit.durationSec(), lyrics, track);
-            if (score < 0) {
-                // A search hit kept only as a fallback has no passing metadata score.
-                score = hit.score() + LyricsRequests.syncRank(lyrics);
-            }
-            scored.add(new Lyrics.ScoredLyrics(score, lyrics));
-        }
-        return Lyrics.sortScoredByScore(scored);
+        return LyricsRequests.scoreSearchHitLyrics(searchHits(track),
+                hit -> fetchByVideoId(hit.videoId()), track);
     }
 
     /** The search hits worth asking for lyrics, the best first. */
@@ -275,22 +225,7 @@ public final class SimpMusicProvider implements LyricsProvider {
                 }
             }
         }
-        gated.sort((a, b) -> {
-            if (a.score != b.score) {
-                return b.score - a.score;
-            }
-            if (track.durationSeconds() <= 0) {
-                return 0;
-            }
-            return Long.compare(Math.abs(a.durationSec - track.durationSeconds()),
-                    Math.abs(b.durationSec - track.durationSeconds()));
-        });
-        if (!gated.isEmpty()) {
-            return gated.size() > LyricsRequests.MAX_CANDIDATES
-                    ? new ArrayList<>(gated.subList(0, LyricsRequests.MAX_CANDIDATES))
-                    : gated;
-        }
-        return fallback == null ? Collections.emptyList() : List.of(fallback);
+        return LyricsRequests.bestSearchHits(gated, fallback, track);
     }
 
     /** Metadata-only search; each hit's lyric is fetched by its video id. */
@@ -329,7 +264,8 @@ public final class SimpMusicProvider implements LyricsProvider {
     }
 
     /** One metadata-only search hit, before its lyric is fetched. */
-    record SearchHit(String videoId, String title, String artist, long durationSec, int score) {
+    record SearchHit(String videoId, String title, String artist, long durationSec, int score)
+            implements LyricsRequests.ScoredSearchHit {
     }
 
     @Nullable
@@ -421,7 +357,7 @@ public final class SimpMusicProvider implements LyricsProvider {
     static Lyrics parseLrc(String lrc, String videoId) {
         final long[] offsetHolder = {0};
         final String sanitized = sanitizeLrc(lrc, offsetHolder);
-        final LRCParser.LrcParseResult result = LRCParser.parseSyncedWithCreditLines(sanitized);
+        final LRCParser.LrcParseResult result = LRCParser.parseSyncedWithCreditLines(sanitized, false);
         if (result.lines.isEmpty()) {
             return null;
         }

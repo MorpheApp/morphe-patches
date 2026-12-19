@@ -35,18 +35,15 @@ import app.morphe.patches.shared.misc.checks.experimentalAppNoticePatch
 import app.morphe.patches.shared.misc.initialization.initializationPatch
 import app.morphe.patches.shared.misc.settings.MORPHE_SETTINGS_INTENT
 import app.morphe.patches.shared.misc.settings.SETTINGS_NAME_PREFERENCE_KEY
+import app.morphe.patches.shared.misc.settings.autoExportPatch
 import app.morphe.patches.shared.misc.settings.customSettingsNameInstructions
-import app.morphe.patches.shared.misc.settings.customSettingsNamePreference
+import app.morphe.patches.shared.misc.settings.morpheSettingsPreferences
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
-import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.IntentPreference
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.shared.misc.settings.preference.TextPreference
-import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.settings.settingsPatch
 import app.morphe.patches.youtube.misc.settings.modifyActivityForSettingsInjection
 import app.morphe.util.ResourceGroup
@@ -131,6 +128,7 @@ val settingsPatch = patch(
             mainActivityFingerprint = youTubeMusicApplicationInitOnCreateHook.fingerprint,
             changelogScope = "YouTube Music"
         ),
+        autoExportPatch(youTubeMusicApplicationInitOnCreateHook.fingerprint),
         initializationPatch(
             extensionPatch = sharedExtensionPatch
         )
@@ -145,31 +143,7 @@ val settingsPatch = patch(
             SwitchPreference("morphe_settings_search_bar", summary = true),
             SwitchPreference("morphe_settings_search_history"),
             SwitchPreference("morphe_show_menu_icons"),
-            customSettingsNamePreference(),
-            noTitleUnsortedPreferenceCategory(
-                NonInteractivePreference(
-                    key = "morphe_settings_new_indicator_days",
-                    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                    selectable = true
-                ),
-                NonInteractivePreference(
-                    key = "morphe_settings_new_indicator_clear",
-                    tag = "app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference",
-                    selectable = true
-                )
-            ),
-            TextPreference(
-                key = null,
-                titleKey = "morphe_pref_import_export_title",
-                summaryKey = "morphe_pref_import_export_summary",
-                inputType = InputType.TEXT_MULTI_LINE,
-                tag = "app.morphe.extension.shared.settings.preference.ImportExportPreference"
-            ),
-            ListPreference(
-                key = "morphe_language",
-                tag = "app.morphe.extension.shared.settings.preference.SortedListPreference"
-            ),
-            ListPreference("morphe_patches_update_notice")
+            *morpheSettingsPreferences()
         )
 
         PreferenceScreen.addAboutPreference(PreferenceScreen.MISCELLANEOUS)
@@ -375,6 +349,20 @@ object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morph
         titleKey = "morphe_miniplayer_screen_title",
         sorting = Sorting.UNSORTED,
         parent = PLAYER
+    )
+
+    val MINIPLAYER_GLASS = MINIPLAYER.Category(
+        key = "morphe_music_miniplayer_glass_category",
+        titleKey = "morphe_glass_category_title"
+    )
+
+    val PLAYER_BUTTONS = PLAYER.Category(
+        key = "morphe_music_player_buttons_category",
+        titleKey = "morphe_buttons_category_title"
+    )
+    val PLAYER_PLAYBACK = PLAYER.Category(
+        key = "morphe_music_player_playback_category",
+        titleKey = "morphe_settings_group_playback_title"
     )
 
     val VIDEO_QUALITY = VIDEO.Category(

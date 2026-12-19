@@ -8,6 +8,8 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId;
+
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -18,7 +20,7 @@ import java.util.Objects;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.CaptionTrackInterface;
 import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.SubtitleManagerInterface;
 import app.morphe.extension.youtube.settings.Settings;
@@ -31,7 +33,9 @@ public final class KnownCaptionLanguages {
     }
 
     public interface Event {
-        String patch_captionPlaybackNonce();
+        /** Legacy selection events expose the reason only. */
+        @Nullable
+        default String patch_captionPlaybackNonce() { return null; }
         int patch_captionSelectionReason();
     }
 
@@ -57,23 +61,19 @@ public final class KnownCaptionLanguages {
     }
     private record Selection(WeakReference<Dispatcher> dispatcher, WeakReference<Object> catalog,
                              Event event, CaptionTrackInterface track, String video,
-                             @Nullable Boolean shorts, boolean suppressed) {
-        AutoCaptionsPatch.ManualVisibility memory() {
-            return shorts == null ? AutoCaptionsPatch.ManualVisibility.UNSET
-                    : AutoCaptionsPatch.rememberedVisibility(shorts);
-        }
-    }
+                             boolean shorts, boolean suppressed) {}
 
     private static final int MAX_SESSIONS = 8;
     private static final LinkedHashMap<String, Session> sessions = new LinkedHashMap<>(MAX_SESSIONS, 0.75f, true);
-    private static volatile Buffer lastBuffer;
+    @Nullable private static volatile Object account;
+    @Nullable private static volatile Buffer lastBuffer;
     private static volatile boolean hasSessionEvidence;
 
     private static final class Session {
-        Audio format;
-        Audio confirmed;
-        Buffer buffer;
-        Selection selection;
+        @Nullable Audio format;
+        @Nullable Audio confirmed;
+        @Nullable Buffer buffer;
+        @Nullable Selection selection;
         boolean updateQueued;
 
         boolean updateConfirmed() {
@@ -87,8 +87,20 @@ public final class KnownCaptionLanguages {
 
     private KnownCaptionLanguages() {}
 
+    // Called under the class monitor. Audio and deferred selection evidence expire together.
+    private static Session currentSession(String nonce) {
+        Object current = AuthUtils.getAccountEpoch();
+        if (account != current) {
+            sessions.clear();
+            lastBuffer = null;
+            hasSessionEvidence = false;
+            account = current;
+        }
+        return sessions.get(nonce);
+    }
+
     private static Session session(String nonce) {
-        Session current = sessions.get(nonce);
+        Session current = currentSession(nonce);
         if (current != null) return current;
         if (sessions.size() == MAX_SESSIONS) sessions.remove(sessions.keySet().iterator().next());
         current = new Session();
@@ -97,15 +109,8 @@ public final class KnownCaptionLanguages {
         return current;
     }
 
-    /**
-     * Injection point.
-     * The playback that owns the audio could not be resolved from the timeline of the audio sink.
-     */
-    public static void audioOwnerLookupFailure(RuntimeException ex) {
-        Logger.printInfo(() -> "audioOwnerLookupFailure", ex);
-    }
-
     public static boolean observeAudio() {
+        if (!CaptionsActive.captions()) return false;
         if (!Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get().isEmpty()) return true;
         if (hasSessionEvidence || lastBuffer != null && !CaptionPlaybackTrace.enabled()) clearEvidence();
         return CaptionPlaybackTrace.enabled();
@@ -132,7 +137,7 @@ public final class KnownCaptionLanguages {
     private static void onAudioBuffer(Object sink, @Nullable String nonce, @Nullable String rawTrack,
                                       @Nullable SabrAudioFormat sabr, @Nullable List<?> catalog) {
         Buffer previous = lastBuffer;
-        if (previous != null && previous.matches(sink, nonce, rawTrack, sabr, catalog)
+        if (previous != null && account == AuthUtils.getAccountEpoch() && previous.matches(sink, nonce, rawTrack, sabr, catalog)
                 && (hasSessionEvidence || Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get().isEmpty())) return;
         acceptBuffer(sink, nonce, rawTrack, sabr, catalog);
     }
@@ -187,18 +192,24 @@ public final class KnownCaptionLanguages {
     }
 
     /** Injection point for the playback statistics audio format. */
-    public static synchronized void onPlaybackAudioFormat(String video, @Nullable String nonce,
+    public static void onPlaybackAudioFormat(String video, @Nullable String nonce,
                                                            @Nullable String rawTrack) {
-        boolean owned = nonce != null && !nonce.isEmpty();
-        if (CaptionPlaybackTrace.enabled()) CaptionPlaybackTrace.audioFormat(owned, rawTrack);
-        // No format is different from a real format whose track ID is empty.
-        if (!owned || !VideoInformation.isVideoId(video) || rawTrack == null
-                || Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get().isEmpty()) return;
-        Session current = session(nonce);
-        Audio next = new Audio(nonce, video, observedTrackId(rawTrack));
-        if (next.equals(current.format)) return;
-        current.format = next;
-        if (current.updateConfirmed()) scheduleUpdate(current);
+        if (Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get().isEmpty()) return;
+        try {
+            final boolean owned = nonce != null && !nonce.isEmpty();
+            if (CaptionPlaybackTrace.enabled()) CaptionPlaybackTrace.audioFormat(owned, rawTrack);
+            // No format is different from a real format whose track ID is empty.
+            if (!owned || !isVideoId(video) || rawTrack == null) return;
+            Audio next = new Audio(nonce, video, observedTrackId(rawTrack));
+            synchronized (KnownCaptionLanguages.class) {
+                Session current = session(nonce);
+                if (next.equals(current.format)) return;
+                current.format = next;
+                if (current.updateConfirmed()) scheduleUpdate(current);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onPlaybackAudioFormat failure", ex);
+        }
     }
 
     static synchronized void onAudioCatalogChanged(String video) {
@@ -236,7 +247,11 @@ public final class KnownCaptionLanguages {
         }
         String tag = rawTrack.substring(0, separator).replace('_', '-').toLowerCase(Locale.ROOT);
         Locale locale = Locale.forLanguageTag(tag);
-        if (locale.getLanguage().isEmpty() || !locale.toLanguageTag().equalsIgnoreCase(tag)) return null;
+        String parsed = locale.toLanguageTag();
+        // Locale can rewrite a legacy language (e.g. iw -> he). Keep the original audio ID
+        // for exact buffer/format agreement and still reject any truncated or malformed tag.
+        if (locale.getLanguage().isEmpty() || !parsed.equalsIgnoreCase(tag)
+                && !parsed.equalsIgnoreCase(CaptionLanguage.normalizeLanguageCode(tag))) return null;
         return tag + rawTrack.substring(separator);
     }
 
@@ -252,11 +267,11 @@ public final class KnownCaptionLanguages {
         } else {
             tag = audio.track.substring(0, audio.track.lastIndexOf('.'));
         }
-        tag = AutoTranslateCaptionsPatch.normalizeLanguageCode(tag);
+        tag = CaptionLanguage.normalizeLanguageCode(tag);
         int variant = tag.indexOf('-');
         String base = variant < 0 ? tag : tag.substring(0, variant);
         for (String preferred : languages.split(",")) {
-            String choice = AutoTranslateCaptionsPatch.normalizeLanguageCode(preferred);
+            String choice = CaptionLanguage.normalizeLanguageCode(preferred);
             if (tag.equals(choice) || base.equals(choice)) return true;
             // A script-only choice also covers equivalent regional tags of that script.
             // An explicit region remains an exact preference.
@@ -279,51 +294,34 @@ public final class KnownCaptionLanguages {
                 dispatcher instanceof SubtitleManagerInterface manager ? manager : null);
     }
 
-    @Nullable
-    static synchronized Boolean selectionUsesShorts(Dispatcher dispatcher, Event event, @Nullable Boolean currentScope) {
+    static synchronized boolean selectionUsesShorts(Dispatcher dispatcher, Event event, boolean currentScope) {
         // A replay keeps the scope of that exact native event, even if another player has moved in front.
         if (!hasSessionEvidence || Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get().isEmpty()) return currentScope;
         String nonce = selectionNonce(event.patch_captionPlaybackNonce(), dispatcher.patch_captionPlaybackNonce());
-        Session current = nonce == null ? null : sessions.get(nonce);
+        Session current = nonce == null ? null : currentSession(nonce);
         Selection selection = current == null ? null : current.selection;
         return selection != null && selection.event == event && selection.dispatcher.get() == dispatcher
-                && selection.shorts != null ? selection.shorts : currentScope;
+                ? selection.shorts : currentScope;
     }
 
     static synchronized boolean filter(boolean baselineDisabled, Dispatcher dispatcher, Event event,
-            CaptionTrackInterface track, boolean forced, int reason, @Nullable Boolean shorts,
-            AutoCaptionsPatch.ManualVisibility memory) {
+            CaptionTrackInterface track, boolean forced, int reason, boolean shorts,
+            CaptionVisibility.ManualVisibility memory) {
         String languages = Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get();
         if (languages.isEmpty()) return baselineDisabled;
 
         String nonce = selectionNonce(event.patch_captionPlaybackNonce(), dispatcher.patch_captionPlaybackNonce());
-        if (nonce != null && AutoCaptionsPatch.isManualSelection(reason)) {
+        if (nonce != null && CaptionVisibility.isManualSelection(reason)) {
             onNativeTrackCleared(dispatcher, nonce);
         }
         String video = track.patch_getCaptionTrackVideoId();
         Object catalog = dispatcher instanceof SubtitleManagerInterface manager
                 ? manager.patch_getCaptionCatalogIdentity() : null;
-        if (nonce == null || catalog == null || !VideoInformation.isVideoId(video)) {
+        if (nonce == null || catalog == null || !isVideoId(video)) {
             traceDecision("session-unavailable", reason, memory, baselineDisabled, baselineDisabled);
             return baselineDisabled;
         }
-        if (AutoCaptionsPatch.isManualSelection(reason) && !baselineDisabled
-                && PreferredCaptionLanguagePatch.canDisplayTrack(track)) {
-            session(nonce).selection = new Selection(new WeakReference<>(dispatcher), new WeakReference<>(catalog),
-                    event, track, video, shorts, false);
-            traceDecision("manual-selection", reason, memory, baselineDisabled, baselineDisabled);
-            return baselineDisabled;
-        }
-        Session previous = sessions.get(nonce);
-        Selection previousSelection = previous == null ? null : previous.selection;
-        // A manual choice belongs to the playback, and stays when its audio and caption tracks change.
-        if (previousSelection != null
-                && AutoCaptionsPatch.isManualSelection(previousSelection.event.patch_captionSelectionReason())
-                && previousSelection.dispatcher.get() == dispatcher && previousSelection.video.equals(video)
-                && selectionNonce(previousSelection.event.patch_captionPlaybackNonce(), nonce) != null) {
-            traceDecision("manual-playback", reason, memory, baselineDisabled, baselineDisabled);
-            return baselineDisabled;
-        }
+        Session previous = currentSession(nonce);
         if (!eligible(baselineDisabled, forced, reason, memory)
                 || !PreferredCaptionLanguagePatch.canDisplayTrack(track)) {
             if (previous != null) previous.selection = null;
@@ -342,7 +340,7 @@ public final class KnownCaptionLanguages {
         return suppressed;
     }
 
-    private static void traceDecision(String stage, int reason, AutoCaptionsPatch.ManualVisibility memory,
+    private static void traceDecision(String stage, int reason, CaptionVisibility.ManualVisibility memory,
                                       boolean nativeDisabled, boolean disabled) {
         if (CaptionPlaybackTrace.enabled()) {
             CaptionPlaybackTrace.ccDecision("cc-known-audio",
@@ -351,9 +349,8 @@ public final class KnownCaptionLanguages {
     }
 
     static synchronized void onNativeTrackCleared(Object dispatcher, String nonce) {
-        Session current = sessions.get(nonce);
-        if (current != null && current.selection != null && current.selection.dispatcher.get() == dispatcher
-                && !AutoCaptionsPatch.isManualSelection(current.selection.event.patch_captionSelectionReason())) {
+        Session current = currentSession(nonce);
+        if (current != null && current.selection != null && current.selection.dispatcher.get() == dispatcher) {
             // A clear discards automatic replay, but does not forget a manual choice for this playback.
             current.selection = null;
             CaptionPlaybackTrace.ccNativeClear(dispatcher);
@@ -363,6 +360,18 @@ public final class KnownCaptionLanguages {
     /** Restores the lookup key for native audio changes while the automatic track is hidden. */
     @Nullable
     public static synchronized CaptionTrackInterface restoreSuppressedTrackForAudioChange(
+            Dispatcher dispatcher, @Nullable CaptionTrackInterface track) {
+        if (!CaptionsActive.captions()) return track;
+        try {
+            return suppressedTrack(dispatcher, track);
+        } catch (Exception ex) {
+            Logger.printException(() -> "restoreSuppressedTrackForAudioChange failure", ex);
+            return track;
+        }
+    }
+
+    @Nullable
+    private static CaptionTrackInterface suppressedTrack(
             Dispatcher dispatcher, @Nullable CaptionTrackInterface track) {
         if (track != null) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "native-track");
@@ -375,7 +384,7 @@ public final class KnownCaptionLanguages {
         }
 
         String nonce = dispatcher.patch_captionPlaybackNonce();
-        Session current = nonce == null ? null : sessions.get(nonce);
+        Session current = nonce == null ? null : currentSession(nonce);
         Selection selection = current == null ? null : current.selection;
         if (selection == null) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, current == null ? "no-session" : "no-selection");
@@ -387,7 +396,7 @@ public final class KnownCaptionLanguages {
         }
         if (selection.dispatcher.get() != dispatcher
                 || selectionNonce(selection.event.patch_captionPlaybackNonce(), nonce) == null
-                || AutoCaptionsPatch.captionScope(manager) == AutoCaptionsPatch.CaptionScope.NOT_OWNED) {
+                || !AutoCaptionsPatch.captionScope(manager).isKnown()) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "selection-owner-mismatch");
             return null;
         }
@@ -397,7 +406,7 @@ public final class KnownCaptionLanguages {
             return null;
         }
         if (!eligible(false, false, selection.event.patch_captionSelectionReason(),
-                selection.memory())) {
+                PreferredCaptionLanguagePatch.manualVisibility(manager))) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "selection-ineligible");
             return null;
         }
@@ -435,9 +444,9 @@ public final class KnownCaptionLanguages {
     }
 
     static boolean eligible(boolean baselineDisabled, boolean forced, int reason,
-                            AutoCaptionsPatch.ManualVisibility memory) {
+                            CaptionVisibility.ManualVisibility memory) {
         return !baselineDisabled && !forced && (reason == 0 || reason == 2)
-                && memory != AutoCaptionsPatch.ManualVisibility.OFF;
+                && memory == CaptionVisibility.ManualVisibility.UNSET;
     }
 
     /** Called with the session lock held. Native dispatch always runs outside it. */
@@ -455,19 +464,20 @@ public final class KnownCaptionLanguages {
             selection = current.selection;
             audio = current.confirmed;
         }
-        if (selection == null || !eligible(false, false, selection.event.patch_captionSelectionReason(),
-                selection.memory())) return;
+        if (selection == null) return;
         Dispatcher dispatcher = selection.dispatcher.get();
         Object catalog = selection.catalog.get();
         if (!(dispatcher instanceof SubtitleManagerInterface manager) || catalog == null
                 || catalog != manager.patch_getCaptionCatalogIdentity()) return;
         String nonce = selectionNonce(selection.event.patch_captionPlaybackNonce(), dispatcher.patch_captionPlaybackNonce());
-        if (nonce == null) return;
+        if (nonce == null || !AutoCaptionsPatch.captionScope(manager).isKnown()
+                || !eligible(false, false, selection.event.patch_captionSelectionReason(),
+                        PreferredCaptionLanguagePatch.manualVisibility(manager))) return;
         try {
             if (selection.suppressed == shouldHide(audio, nonce, selection.video,
                     Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get(), dispatcher)) return;
             synchronized (KnownCaptionLanguages.class) {
-                if (sessions.get(nonce) != current || current.selection != selection) return;
+                if (currentSession(nonce) != current || current.selection != selection) return;
             }
             // Keep the original automatic event, including its native owner and reason.
             dispatcher.patch_dispatchCaptionEvent(selection.event);

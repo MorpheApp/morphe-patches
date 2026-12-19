@@ -48,7 +48,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_14">Tünd narıncı</string>
   <string name="morphe_theme_color_dark_entry_15">Tünd qırmızı</string>
   <string name="morphe_theme_color_dark_custom_title">Fərdi qaranlıq fon</string>
-  <string name="morphe_theme_color_dark_custom_summary">Qaranlıq koloritin fon rəngini təyin et</string>
   <string name="morphe_theme_color_entry_1">Tətbiq standartı</string>
   <string name="morphe_theme_color_entry_4">Material You (Neytral)</string>
   <string name="morphe_theme_color_entry_5">Material You (Əsas)</string>
@@ -283,7 +282,7 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_video_effect_entry_none">Qapalı</string>
   <string name="morphe_video_effects_custom_title">Video effektlərinə düzəliş et</string>
   <string name="morphe_video_effects_custom_summary">Video effektlərini dəyişdir, adını dəyiş, sil və ya əlavə et. Effektlər shader kodudur, ona görə də Sİ söhbət botu yenilərini yaza bilər</string>
-  <string name="morphe_video_effects_custom_empty">Video effekti yoxdur. Effekt yaratmaq üçün Effekt əlavə etə toxunun.</string>
+  <string name="morphe_video_effects_custom_empty">Video effekti yoxdur. Effekt yaratmaq üçün Effekt əlavə etə toxunun</string>
   <string name="morphe_video_effects_custom_add">Effekt əlavə et</string>
   <string name="morphe_video_effects_custom_restore">Standartları bərpa et</string>
   <string name="morphe_video_effects_custom_add_title">Yeni effekt</string>
@@ -300,7 +299,7 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_video_effects_custom_copy_error">Xətanı köçür</string>
   <string name="morphe_video_effects_custom_save_anyway">Yenə də saxla</string>
   <string name="morphe_video_effects_custom_delete_title">Effekti silsin?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s silinəcək.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s silinəcək</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Şəbəkə proksisi</string>
   <string name="morphe_proxy_screen_summary">Dəstəklənən şəbəkə sorğularını proksi vasitəsilə yönləndir</string>
@@ -473,7 +472,7 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_general_title">Ümumi</string>
   <string name="morphe_navigation_screen_title">Naviqasiya</string>
   <string name="morphe_privacy_screen_title">Məxfilik &amp; keçidlər</string>
-  <string name="morphe_morphe_settings_screen_title">Ayarlar &amp; nüsxələmə</string>
+  <string name="morphe_morphe_settings_screen_title">Tənzimləmələr &amp; nüsxələmə</string>
   <string name="morphe_video_quality_category_title">Keyfiyyət</string>
   <string name="morphe_video_audio_category_title">Səs</string>
   <string name="morphe_video_picture_category_title">Şəkil</string>
@@ -501,6 +500,8 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_flyout_menu_screen_title">Açılan pəncərə menyusu</string>
   <string name="morphe_miniplayer_screen_title">Kiçik oynadıcı</string>
   <string name="morphe_appearance_title">Görünüş</string>
+  <string name="morphe_buttons_category_title">Düymәlәr</string>
+  <string name="morphe_glass_category_title">Şüşə</string>
   <string name="morphe_cancel">Ləğv et</string>
   <string name="morphe_comments_screen_summary">Şərhlər bölməsində hansı elementlər görünür seç</string>
   <string name="morphe_copy_code">Kodu köçür</string>
@@ -571,7 +572,9 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_discord_rpc_account_log_out">Çıxış et</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Çıxış edildi</string>
   <string name="morphe_discord_rpc_activity_name_title">Fəaliyyət adı</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Fərdi</string>
   <string name="morphe_discord_rpc_button_label_title">Düymə etiketi</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Xüsusi fəaliyyət adı</string>
   <string name="morphe_discord_rpc_details_template_title">Birinci sətir</string>
   <string name="morphe_discord_rpc_display_category_title">Görüntü</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Dayandırıldıqda gizlət</string>

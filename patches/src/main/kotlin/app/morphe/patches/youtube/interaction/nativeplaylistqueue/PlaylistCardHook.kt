@@ -8,6 +8,7 @@
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -36,7 +37,9 @@ internal fun installPlaylistCardSource() {
     val decode = tap.instructionMatches.single().methodReference
     val future = playlistTapFutureFingerprint(tap.originalMethod, decode.definingClass, decode)
         .instructionMatches.first().fieldReference
-    check(owner.definingClass == nodeClick.type) { "Native click owner must belong to its mounted handler" }
+    if (validate) {
+        check(owner.definingClass == nodeClick.type) { "Native click owner must belong to its mounted handler" }
+    }
 
     mutableClassDefBy(nodeType).apply {
         addPatchInterface(

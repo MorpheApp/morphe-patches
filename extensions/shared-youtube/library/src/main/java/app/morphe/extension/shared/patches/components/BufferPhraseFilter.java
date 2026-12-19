@@ -132,30 +132,34 @@ public abstract class BufferPhraseFilter extends Filter {
     protected abstract void reparseIfNeeded();
 
     /**
-     * @param contextInterface Context of the Litho element that is filtered.
+     * @param contextInterface Context of the Litho element that is filtered,
+     *                         or {@code null} when the element is filtered from an element hook.
      * @return whether filtering is active for the current feed / search context.
      * Only consulted when the matched group is {@link #isFeedGroup(StringFilterGroup)}.
      * Other path callbacks are assumed to be self-gated by their own {@link app.morphe.extension.shared.settings.BooleanSetting}.
      */
-    protected abstract boolean isActiveForFeedContext(ContextInterface contextInterface);
+    protected abstract boolean isActiveForFeedContext(@Nullable ContextInterface contextInterface);
 
     /**
+     * @param contextInterface Context of the Litho element that is filtered.
      * @return whether the buffer of the path is searched. Paths that are not searched do not change the
      * statistics used to detect excessively broad phrases.
      */
-    protected boolean isSearchedPath(CharSequence path, StringFilterGroup matchedGroup) {
+    protected boolean isSearchedPath(ContextInterface contextInterface, CharSequence path,
+                                     StringFilterGroup matchedGroup) {
         return true;
     }
 
     /**
      * @param path             Path of the Litho element that is filtered.
-     * @param contextInterface Context of the Litho element that is filtered.
+     * @param contextInterface Context of the Litho element that is filtered,
+     *                         or {@code null} when the element is filtered from an element hook.
      * @return the matched phrase if the buffer contains a match, or {@code null} otherwise.
      * Called after the path-exception check has passed.
      */
     @Nullable
     protected abstract String matchBuffer(byte[] buffer, CharSequence path, StringFilterGroup matchedGroup,
-                                          ContextInterface contextInterface);
+                                          @Nullable ContextInterface contextInterface);
 
     /**
      * Optional hook invoked when a hide is confirmed. Subclasses can override to record stats.
@@ -179,7 +183,7 @@ public abstract class BufferPhraseFilter extends Filter {
             return false;
         }
 
-        if (!isSearchedPath(path, matchedGroup)) {
+        if (!isSearchedPath(contextInterface, path, matchedGroup)) {
             return false;
         }
 
@@ -193,6 +197,22 @@ public abstract class BufferPhraseFilter extends Filter {
             return false; // Do not update statistics.
         }
 
+        return filterBuffer(buffer, path, matchedGroup, contextInterface);
+    }
+
+    /**
+     * Filters an element from an element hook, before Litho draws it. The element has no context,
+     * so the caller checks the feed context.
+     *
+     * @return whether the element is hidden.
+     */
+    protected final boolean isElementFiltered(byte[] buffer, CharSequence path, StringFilterGroup matchedGroup) {
+        reparseIfNeeded();
+        return !isFilteringPaused() && filterBuffer(buffer, path, matchedGroup, null);
+    }
+
+    private boolean filterBuffer(byte[] buffer, CharSequence path, StringFilterGroup matchedGroup,
+                                 @Nullable ContextInterface contextInterface) {
         String matched = matchBuffer(buffer, path, matchedGroup, contextInterface);
         if (matched != null) {
             updateStats(true, matched);
@@ -217,15 +237,23 @@ public abstract class BufferPhraseFilter extends Filter {
      * broad-filter detection.
      */
     private boolean isActiveForFeedContextGuarded(ContextInterface contextInterface) {
+        return !isFilteringPaused() && isActiveForFeedContext(contextInterface);
+    }
+
+    /**
+     * @return whether filtering is paused because an excessively broad phrase hid almost every video.
+     * Resumes filtering when the pause is over.
+     */
+    private boolean isFilteringPaused() {
         if (timeToResumeFiltering != 0) {
             if (System.currentTimeMillis() < timeToResumeFiltering) {
-                return false;
+                return true;
             }
             timeToResumeFiltering = 0;
             filteredVideosPercentage = 0;
             Logger.printDebug(() -> "Resuming filtering: " + getClass().getSimpleName());
         }
-        return isActiveForFeedContext(contextInterface);
+        return false;
     }
 
     private void updateStats(boolean videoWasHidden, @Nullable String matched) {
@@ -353,9 +381,7 @@ public abstract class BufferPhraseFilter extends Filter {
      * then pass it to their own tracker.
      */
     public enum Source {
-        HOME, SUBSCRIPTIONS, SEARCH, COMMENTS;
-
-        public static final Source[] VALUES = values();
+        HOME, SUBSCRIPTIONS, SEARCH, COMMENTS
     }
 
     /** Byte sequence that precedes the video ID inside the buffer's thumbnail URL. */

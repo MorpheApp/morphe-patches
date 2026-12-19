@@ -400,15 +400,6 @@ private fun verifyNativeRowMenuPaths(directory: File, selected: Boolean) {
             "Normalize and restore the native command type before context hooks or descriptor construction"
         }
     }
-    val cardObserverIndex = watch.indexOfFirst {
-        (it as? ReferenceInstruction)?.reference?.toString()?.startsWith(
-            "Lapp/morphe/extension/youtube/patches/FeedCardLayoutPatch;->onWatchCommand(") == true
-    }
-    if (selected && cardObserverIndex >= 0) {
-        check(queueContextIndex in 0 until cardObserverIndex) {
-            "Queue context must be transformed before the existing feed-card watch observer"
-        }
-    }
     watch.forEachIndexed { index, instruction ->
         val call = (instruction as? ReferenceInstruction)?.reference as? MethodReference
         if (call?.name != "onVideoIntentLoaded" || call.definingClass !in setOf(

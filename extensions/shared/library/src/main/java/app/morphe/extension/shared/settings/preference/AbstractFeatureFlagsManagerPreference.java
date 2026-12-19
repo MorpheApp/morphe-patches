@@ -80,10 +80,6 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
             ResourceUtils.getIdentifierOrThrow(ResourceType.DRAWABLE, "morphe_settings_import_export");
     private static final int DRAWABLE_MORPHE_SETTINGS_BISECT =
             ResourceUtils.getIdentifierOrThrow(ResourceType.DRAWABLE, "morphe_settings_bisect");
-    private static final int DRAWABLE_MORPHE_SETTINGS_SEARCH =
-            ResourceUtils.getIdentifierOrThrow(ResourceType.DRAWABLE, "morphe_settings_search_icon_bold");
-    private static final int DRAWABLE_MORPHE_SETTINGS_SEARCH_REMOVE =
-            ResourceUtils.getIdentifierOrThrow(ResourceType.DRAWABLE, "morphe_settings_search_remove_bold");
 
     /**
      * Alpha of the text below a flag.

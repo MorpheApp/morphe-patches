@@ -343,25 +343,6 @@ public class OpenAIClientTest {
     }
 
     @Test
-    public void parseKeywordListExtractsNumberedItems() {
-        List<String> keywords = OpenAIClient.parseKeywordList(
-                "1. love\n2. dream\n3. night\n4. autumn\n5. SKIP\n6. city", 5);
-        assertNotNull(keywords);
-        assertEquals(5, keywords.size());
-        assertEquals("love", keywords.get(0));
-        assertEquals("city", keywords.get(4));
-
-        List<String> capped = OpenAIClient.parseKeywordList("1. a\n2. b\n3. c", 2);
-        assertNotNull(capped);
-        assertEquals(2, capped.size());
-
-        List<String> plain = OpenAIClient.parseKeywordList("love\ndream\nnight", 5);
-        assertNotNull(plain);
-        assertEquals(3, plain.size());
-        assertNull(OpenAIClient.parseKeywordList("SKIP\n\nSKIP", 5));
-    }
-
-    @Test
     public void parseStoryJsonStrictAndFallback() {
         String json = """
                 ```json

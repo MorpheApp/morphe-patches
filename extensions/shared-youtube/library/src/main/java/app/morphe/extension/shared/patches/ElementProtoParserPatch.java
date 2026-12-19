@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5096
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -64,6 +65,23 @@ public final class ElementProtoParserPatch {
         }
         hookedElement = null;
         return element.bytes == bytes ? element.hookedBytes : null;
+    }
+
+    /**
+     * Removes the bytes of the element that is checked now, so the element hooked again by the converted element
+     * is empty, as an element that an element hook hides. Its item is then removed from its list.
+     *
+     * @param hookedBytes The hooked bytes of the element, which the RenderNext check reads.
+     * @return If the element is hidden. Not hidden if it is not checked by the element converter,
+     *         such as an element that is not in a list.
+     */
+    public static boolean hideCheckedElement(byte[] hookedBytes) {
+        HookedElement element = hookedElement;
+        if (element == null || element.thread != Thread.currentThread() || element.hookedBytes != hookedBytes) {
+            return false;
+        }
+        hookedElement = new HookedElement(element.thread, element.bytes, new byte[0]);
+        return true;
     }
 
     /**
