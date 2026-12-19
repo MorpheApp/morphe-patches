@@ -301,6 +301,47 @@ public final class PlayAlbumSongsPatch {
         return page[0];
     }
 
+    /**
+     * Reads all video IDs from a playlist or album watch-next panel without mutating
+     * album-song caches. Matches {@code expectedPlaylistId} when non-empty.
+     */
+    static AlbumQueuePage readPlaylistPage(byte[] response, String expectedPlaylistId) {
+        AlbumQueuePage[] page = {NO_ALBUM_QUEUE_PAGE};
+        AlbumProto.rewritePath(response, PLAYLIST_PANEL_PATH, panel -> {
+            String playlistId = AlbumProto.stringField(panel, PLAYLIST_PANEL_PLAYLIST_ID_FIELD);
+            if (expectedPlaylistId.isEmpty() || expectedPlaylistId.equals(playlistId)) {
+                List<AlbumProto.Field> fields = AlbumProto.parse(panel);
+                boolean hasMore = false;
+                for (AlbumProto.Field field : fields) {
+                    if (field.number == PLAYLIST_PANEL_CONTINUATIONS_FIELD) {
+                        hasMore = true;
+                        break;
+                    }
+                }
+                List<String> videoIds = new ArrayList<>();
+                QueueTrack lastTrack = null;
+                for (QueueEntry entry : readEntries(panel, fields)) {
+                    byte[] watchEndpoint = entry.watchEndpoint();
+                    if (watchEndpoint == null) {
+                        continue;
+                    }
+                    String videoId = AlbumProto.stringField(
+                            watchEndpoint, WATCH_ENDPOINT_VIDEO_ID_FIELD);
+                    if (!videoId.isEmpty()) {
+                        videoIds.add(videoId);
+                    }
+                    lastTrack = new QueueTrack(videoId,
+                            AlbumProto.varintField(watchEndpoint, WATCH_ENDPOINT_INDEX_FIELD),
+                            entry.entryId());
+                }
+                page[0] = new AlbumQueuePage(videoIds, hasMore ? lastTrack : null);
+            }
+            // Only read.
+            return null;
+        });
+        return page[0];
+    }
+
     @Nullable
     private static byte[] rewriteResponse(byte[] response) {
         // The response names the track that is about to play, by its entry in the album queue.

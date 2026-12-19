@@ -16,9 +16,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.BooleanSupplier;
 
+import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.patches.lyrics.storage.DownloadedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -67,6 +69,7 @@ public final class SectionDetector {
             texts.add(line.text());
         }
         final String source = lyrics.providerName();
+        final String videoId = LyricsManager.getInstance().getActiveVideoId();
 
         executor.execute(() -> {
             try {
@@ -107,6 +110,9 @@ public final class SectionDetector {
                 }
                 if (hasAnySection(detected)) {
                     LyricsCache.putSectionAI(track, source, texts, detected);
+                    if (DownloadedLyricsStore.matchesLines(videoId, texts)) {
+                        DownloadedLyricsStore.saveSections(videoId, detected);
+                    }
                 } else {
                     detected = null;
                 }

@@ -16,11 +16,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
+import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
+import app.morphe.extension.music.patches.lyrics.storage.DownloadedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -143,6 +145,7 @@ public final class LyricsTranslator {
             return;
         }
 
+        final String videoId = LyricsManager.getInstance().getActiveVideoId();
         executor.execute(() -> {
             try {
                 // A later provider may still have a translation, so keep asking.
@@ -160,6 +163,11 @@ public final class LyricsTranslator {
                             continue;
                         }
                         if (result != null) {
+                            if (!ProcessingProviders.EMBEDDED.equals(provider)
+                                    && DownloadedLyricsStore.matchesLines(videoId, lines)) {
+                                DownloadedLyricsStore.saveTranslation(
+                                        videoId, language, result.lines());
+                            }
                             Utils.runOnMainThread(() -> callback.onTranslated(
                                     result.lines(), result.fromGoogle(), result.fromAI(),
                                     result.model(), false, null));
@@ -183,6 +191,20 @@ public final class LyricsTranslator {
                         () -> callback.onTranslated(null, false, false, null, false, null));
             }
         });
+    }
+
+    /**
+     * Translates lyrics synchronously using one provider for background download prefetching.
+     * Reuses the same cache and validation rules as playback translation.
+     */
+    @Nullable
+    public static List<String> translateWithProviderForDownload(
+            String provider, TrackInfo track, String source, String language, List<String> lines) {
+        ProviderTranslation result = translateWithProvider(provider, track, source, language, lines);
+        if (result == null || result == UNCHANGED || !hasTranslation(result.lines(), lines)) {
+            return null;
+        }
+        return result.lines();
     }
 
     @Nullable

@@ -283,6 +283,69 @@ public final class AlbumRequests {
         return songs.containsKey(videoId);
     }
 
+    private static final int MAX_PLAYLIST_QUEUE_PAGES = 50;
+
+    @Nullable
+    private static PlayAlbumSongsPatch.AlbumQueuePage requestPlaylistQueue(
+            String playlistId, @Nullable PlayAlbumSongsPatch.QueueTrack track) throws JSONException {
+        JSONObject body = createAppRequestBody();
+        body.put("playlistId", playlistId);
+        if (track != null) {
+            body.put("videoId", track.videoId());
+            body.put("index", track.index());
+            body.put("playlistSetVideoId", track.entryId());
+        }
+        final boolean isFirstPage = track == null;
+        byte[] response = post(YT_API_URL, isFirstPage ? ALBUM_QUEUE_ROUTE : FULL_ALBUM_QUEUE_ROUTE, body, true);
+        return response == null ? null : PlayAlbumSongsPatch.readPlaylistPage(response, playlistId);
+    }
+
+    /**
+     * Fetches the video IDs of a playlist or album (with or without the {@code VL} prefix,
+     * or an {@code MPRE} album browse ID). Must not be called on the main thread.
+     *
+     * @return Unique video IDs in queue order, or an empty list if unavailable.
+     */
+    public static List<String> getPlaylistVideoIds(String playlistOrBrowseId) {
+        if (playlistOrBrowseId == null || playlistOrBrowseId.isEmpty()) {
+            return List.of();
+        }
+        String id = playlistOrBrowseId.startsWith("VL")
+                ? playlistOrBrowseId.substring(2)
+                : playlistOrBrowseId;
+        String playlistId = id.startsWith("MPRE") ? fetchAlbumPagePlaylistId(id) : id;
+        if (playlistId == null || playlistId.isEmpty()) {
+            return List.of();
+        }
+        Set<String> result = new LinkedHashSet<>();
+        try {
+            PlayAlbumSongsPatch.AlbumQueuePage page = requestPlaylistQueue(playlistId, null);
+            if (page == null) {
+                return List.of();
+            }
+            result.addAll(page.songVideoIds());
+
+            int pages = 1;
+            while (pages < MAX_PLAYLIST_QUEUE_PAGES && page.next() != null) {
+                final long requestedIndex = page.next().index();
+                final int beforeCount = result.size();
+                page = requestPlaylistQueue(playlistId, page.next());
+                if (page == null) {
+                    break;
+                }
+                pages++;
+                result.addAll(page.songVideoIds());
+                if (result.size() == beforeCount
+                        || (page.next() != null && page.next().index() <= requestedIndex)) {
+                    break;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "getPlaylistVideoIds failure for " + playlistId, ex);
+        }
+        return new ArrayList<>(result);
+    }
+
     /**
      * Fetches the songs that are not cached, and waits for them up to the given time.
      * Must not wait on the main thread.

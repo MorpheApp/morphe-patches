@@ -83,7 +83,7 @@ public final class LyricsCache {
     /** Story background facts go stale; expire them after seven days. */
     private static final long STORY_TTL_MS = 7L * 24 * 60 * 60 * 1000;
     /** Community lyrics licences require cached responses to be refetched or dropped in 30 days. */
-    private static final long PROVIDER_TTL_MS = 30L * 24 * 60 * 60 * 1000;
+    static final long PROVIDER_TTL_MS = 30L * 24 * 60 * 60 * 1000;
     private static final Map<String, Lyrics> memoryCache = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(MEMORY_MAX_ENTRIES, true));
     /**
@@ -141,7 +141,7 @@ public final class LyricsCache {
     }
 
     /** Only SpicyLyrics' terms cap how long a fetched response may be kept (30 days). */
-    private static boolean needsProviderTtl(@Nullable String provider) {
+    static boolean needsProviderTtl(@Nullable String provider) {
         return LyricsMatch.isSpicyLyricsName(provider);
     }
 
@@ -373,8 +373,8 @@ public final class LyricsCache {
     }
 
     /** Appends the lyrics of a track to a cache file, provider headers first. */
-    private static void appendLyrics(List<String> fileLines, Lyrics lyrics,
-                                     @Nullable String videoId) {
+    static void appendLyrics(List<String> fileLines, Lyrics lyrics,
+                             @Nullable String videoId) {
         appendVideoId(fileLines, videoId);
         fileLines.add(HEADER_PROVIDER + lyrics.providerName());
         fileLines.add(HEADER_FETCHED + System.currentTimeMillis());
@@ -743,7 +743,7 @@ public final class LyricsCache {
         }
     }
 
-    private static void writeLyricsLineList(@Nullable File file, List<LyricsLine> lines) {
+    static void writeLyricsLineList(@Nullable File file, List<LyricsLine> lines) {
         if (file == null) {
             return;
         }
@@ -893,7 +893,7 @@ public final class LyricsCache {
                 + ".trans." + sanitizeFileComponent(language) + ".txt");
     }
 
-    private static String sanitizeFileComponent(String value) {
+    static String sanitizeFileComponent(String value) {
         StringBuilder sb = new StringBuilder(value.length());
         for (int i = 0; i < value.length(); i++) {
             char c = value.charAt(i);
@@ -987,7 +987,7 @@ public final class LyricsCache {
      * the source (for example to QQ or NetEase) forces a fresh fetch instead of
      * returning lyrics cached under a different source.
      */
-    private static String key(TrackInfo track, String source) {
+    static String key(TrackInfo track, String source) {
         // Retry YouTube Music lookups that failed when the request included account headers.
         String revision = "YTMusic".equals(source) ? "|2" : "";
         return track.cacheKey() + "|" + source + revision;
@@ -1077,7 +1077,7 @@ public final class LyricsCache {
                 sidecarKey, header.about(), header.agentNames());
     }
 
-    private static Header parseHeaders(List<String> lines, int from) {
+    static Header parseHeaders(List<String> lines, int from) {
         String provider = "";
         boolean synced = false;
         String sourceUrl = null;
@@ -1201,14 +1201,14 @@ public final class LyricsCache {
     }
 
     @Nullable
-    private static Lyrics parseContentLines(String content, boolean synced, String provider,
-                                            @Nullable List<String> songwriters,
-                                            @Nullable List<String> credits,
-                                            @Nullable String sourceUrl,
-                                            @Nullable String formatType,
-                                            @Nullable String rawFormat, String key,
-                                            @Nullable String about,
-                                            @Nullable Map<String, String> agentNames) {
+    static Lyrics parseContentLines(String content, boolean synced, String provider,
+                                    @Nullable List<String> songwriters,
+                                    @Nullable List<String> credits,
+                                    @Nullable String sourceUrl,
+                                    @Nullable String formatType,
+                                    @Nullable String rawFormat, String key,
+                                    @Nullable String about,
+                                    @Nullable Map<String, String> agentNames) {
         // An LRC line cannot hold a reading on the word or the reading keyed by language, and
         // both are gone for good once written as one. Reading the file back brings them.
         if (TTML_FORMAT_TYPE.equals(formatType) && rawFormat != null && !rawFormat.isEmpty()) {
@@ -1312,7 +1312,7 @@ public final class LyricsCache {
         return new File(file.getParentFile(), file.getName() + RAW_SUFFIX);
     }
 
-    private static void writeRaw(@Nullable File file, @Nullable String raw) {
+    static void writeRaw(@Nullable File file, @Nullable String raw) {
         if (file == null) {
             return;
         }
@@ -1330,7 +1330,7 @@ public final class LyricsCache {
     }
 
     @Nullable
-    private static String readRaw(File file) {
+    static String readRaw(File file) {
         File sidecar = rawFile(file);
         if (!sidecar.exists()) {
             return null;
@@ -1716,10 +1716,115 @@ public final class LyricsCache {
     }
 
     /** The header lines of a cached lyrics file and the index its content starts at. */
-    private record Header(boolean notFound, String provider, boolean synced,
-                          @Nullable String sourceUrl, @Nullable String formatType,
-                          @Nullable List<String> songwriters, @Nullable List<String> credits,
-                          @Nullable String about, @Nullable Map<String, String> agentNames,
-                          @Nullable String videoId, long fetchedAt, int contentStart) {
+    record Header(boolean notFound, String provider, boolean synced,
+                  @Nullable String sourceUrl, @Nullable String formatType,
+                  @Nullable List<String> songwriters, @Nullable List<String> credits,
+                  @Nullable String about, @Nullable Map<String, String> agentNames,
+                  @Nullable String videoId, long fetchedAt, int contentStart) {
+    }
+
+    /** Result of locating the best already-cached entry for promotion into downloaded storage. */
+    public record CachedEntry(String cacheKey, String providerName, Lyrics lyrics) {
+    }
+
+    /**
+     * Finds the best valid cached lyrics matching {@code track}/{@code videoId} across the given
+     * providers, preferring word-synced lyrics when {@code wantWordSync} is true.
+     */
+    @Nullable
+    public static CachedEntry findBestCached(TrackInfo track, @Nullable String videoId,
+                                             List<String> providerNames, boolean wantWordSync) {
+        CachedEntry fallback = null;
+        for (String providerName : providerNames) {
+            Lyrics cached = get(track, providerName, videoId);
+            if (cached == null || cached == Lyrics.NOT_FOUND || cached.isEmpty()) {
+                continue;
+            }
+            if (!wantWordSync || LyricsRequests.syncRank(cached) == 2) {
+                return new CachedEntry(key(track, providerName), providerName, cached);
+            }
+            if (fallback == null) {
+                fallback = new CachedEntry(key(track, providerName), providerName, cached);
+            }
+        }
+        return fallback;
+    }
+
+    /**
+     * Finds any already-cached derived translation for {@code track}/{@code language} across
+     * Google Translate, DeepL, Gemini Nano, and Cloud AI without making network calls.
+     */
+    @Nullable
+    public static List<String> findCachedTranslation(TrackInfo track, String source,
+                                                     String language, List<String> sourceLines) {
+        List<String> google = getTranslation(track, source, language, sourceLines);
+        if (hasDifferentText(google, sourceLines)) {
+            return google;
+        }
+        String[] aiProviders = {
+                ProcessingProviders.DEEPL,
+                ProcessingProviders.GEMINI_NANO,
+                ProcessingProviders.OPENAI_COMPATIBLE
+        };
+        for (String provider : aiProviders) {
+            List<String> cached = getTranslationAI(track, source, language, sourceLines, provider);
+            if (hasDifferentText(cached, sourceLines)) {
+                return cached;
+            }
+        }
+        return null;
+    }
+
+    private static boolean hasDifferentText(@Nullable List<String> candidate,
+                                            List<String> sourceLines) {
+        if (candidate == null || candidate.size() != sourceLines.size()) {
+            return false;
+        }
+        for (int i = 0; i < candidate.size(); i++) {
+            String t = candidate.get(i);
+            String s = sourceLines.get(i);
+            if (t != null && !t.isEmpty() && !t.equals(s)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Copies any existing embedded or cached romanization and translation sidecars for
+     * {@code sourceCacheKey} into {@code targetDirectory} using {@code targetPrefix}, without
+     * issuing network requests.
+     */
+    static void copySidecarsForKey(String sourceCacheKey, File targetDirectory,
+                                   String targetPrefix) {
+        File sourceDir = offlineDirectory();
+        if (sourceDir == null) {
+            return;
+        }
+        String sourceHex = Integer.toHexString(sourceCacheKey.hashCode());
+        File rombed = new File(sourceDir, sourceHex + ".rombed.txt");
+        copyIfExists(rombed, new File(targetDirectory, targetPrefix + ".rombed.txt"));
+
+        String transPrefix = sourceHex + ".trans.";
+        File[] transFiles = sourceDir.listFiles((dir, name) ->
+                name.startsWith(transPrefix) && name.endsWith(".txt"));
+        if (transFiles != null) {
+            for (File transFile : transFiles) {
+                String suffix = transFile.getName().substring(sourceHex.length());
+                copyIfExists(transFile, new File(targetDirectory, targetPrefix + suffix));
+            }
+        }
+    }
+
+    private static void copyIfExists(File source, File target) {
+        if (!source.isFile()) {
+            return;
+        }
+        try {
+            byte[] data = Files.readAllBytes(source.toPath());
+            Files.write(target.toPath(), data);
+        } catch (IOException ex) {
+            Logger.printDebug(() -> "Could not promote lyrics sidecar: " + source.getName(), ex);
+        }
     }
 }
