@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.patches.components;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
@@ -206,7 +207,7 @@ public class CommentsElementsTest {
     public void removesTopicPreviews() {
         var element = carousel(new String[]{"Comments"}, teaser(true), teaser(false), teaser(true));
 
-        var result = CommentsElements.filterCarousel(element, true, Collections.emptyList(), null);
+        var result = CommentsElements.filterCarousel(element, true, false, Collections.emptyList(), null);
 
         assertNotNull(result);
         assertEquals(2, dataOf(result).getCarouselItemDatas(0).getCarouselItemViewModel()
@@ -217,14 +218,14 @@ public class CommentsElementsTest {
     public void keepsPreviewsWithoutAnyAuthor() {
         var element = carousel(new String[]{"Comments"}, teaser(false));
 
-        assertNull(CommentsElements.filterCarousel(element, true, Collections.emptyList(), null));
+        assertNull(CommentsElements.filterCarousel(element, true, false, Collections.emptyList(), null));
     }
 
     @Test
     public void filtersTitlesAndTopicPreviews() {
         var element = carousel(new String[]{"Comments", "Ask"}, teaser(true), teaser(false));
 
-        var result = CommentsElements.filterCarousel(element, true, List.of("Ask"), null);
+        var result = CommentsElements.filterCarousel(element, true, false, List.of("Ask"), null);
 
         assertNotNull(result);
         var data = dataOf(result);
@@ -239,6 +240,19 @@ public class CommentsElementsTest {
     public void keepsTopicPreviewsWhenSettingIsOff() {
         var element = carousel(new String[]{"Comments"}, teaser(true), teaser(false));
 
-        assertNull(CommentsElements.filterCarousel(element, false, List.of("Ask"), null));
+        assertNull(CommentsElements.filterCarousel(element, false, false, List.of("Ask"), null));
+    }
+
+    @Test
+    public void removesPreviewCommentAndKeepsPage() {
+        var element = carousel(new String[]{"Comments"}, teaser(true), teaser(false));
+
+        var result = CommentsElements.filterCarousel(element, true, true, Collections.emptyList(), null);
+
+        assertNotNull(result);
+        var data = dataOf(result);
+        assertEquals(1, data.getCarouselTitleDatasCount());
+        assertEquals(1, data.getCarouselItemDatasCount());
+        assertFalse(data.getCarouselItemDatas(0).hasCarouselItemViewModel());
     }
 }
