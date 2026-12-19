@@ -3,13 +3,17 @@ package app.morphe.extension.music.patches;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.graphics.drawable.ClipDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
@@ -621,8 +625,28 @@ public final class SoundFxDialog {
 
         SeekBar sb = new SeekBar(context);
         sb.setMax(max - min);
-        sb.setProgressTintList(ColorStateList.valueOf(ACCENT_ORANGE));
-        sb.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
+        sb.setSplitTrack(false);
+        sb.setPadding(dp(14), dp(6), dp(14), dp(6));
+
+        GradientDrawable thumb = new GradientDrawable();
+        thumb.setColor(Color.WHITE);
+        thumb.setSize(dp(28), dp(18));
+        thumb.setCornerRadius(dp(9));
+        sb.setThumb(thumb);
+        sb.setThumbOffset(dp(14));
+
+        GradientDrawable trackBg = pillBg("#38FFFFFF", 3, null);
+        ClipDrawable trackProg = new ClipDrawable(pillBg("#FF7A1A", 3, null),
+                Gravity.START, ClipDrawable.HORIZONTAL);
+        LayerDrawable layers = new LayerDrawable(new Drawable[]{trackBg, trackProg});
+        layers.setId(0, android.R.id.background);
+        layers.setId(1, android.R.id.progress);
+        layers.setLayerHeight(0, dp(5));
+        layers.setLayerHeight(1, dp(5));
+        layers.setLayerGravity(0, Gravity.CENTER_VERTICAL);
+        layers.setLayerGravity(1, Gravity.CENTER_VERTICAL);
+        sb.setProgressDrawable(layers);
+
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar bar, int p, boolean fromUser) {
@@ -660,9 +684,23 @@ public final class SoundFxDialog {
 
     private Switch makeOrangeSwitch() {
         Switch sw = new Switch(context);
-        int[][] states = {{android.R.attr.state_checked}, {}};
-        sw.setTrackTintList(new ColorStateList(states, new int[]{ACCENT_ORANGE, Color.parseColor("#44FFFFFF")}));
-        sw.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
+        sw.setShowText(false);
+        sw.setSwitchMinWidth(dp(50));
+
+        GradientDrawable onTrack = pillBg("#FF7A1A", 14, null);
+        onTrack.setSize(dp(50), dp(28));
+        GradientDrawable offTrack = pillBg("#3DFFFFFF", 14, null);
+        offTrack.setSize(dp(50), dp(28));
+        StateListDrawable track = new StateListDrawable();
+        track.addState(new int[]{android.R.attr.state_checked}, onTrack);
+        track.addState(new int[]{}, offTrack);
+        sw.setTrackDrawable(track);
+
+        GradientDrawable pillThumb = new GradientDrawable();
+        pillThumb.setColor(Color.WHITE);
+        pillThumb.setSize(dp(26), dp(22));
+        pillThumb.setCornerRadius(dp(11));
+        sw.setThumbDrawable(new InsetDrawable(pillThumb, dp(3), dp(3), dp(3), dp(3)));
         return sw;
     }
 
