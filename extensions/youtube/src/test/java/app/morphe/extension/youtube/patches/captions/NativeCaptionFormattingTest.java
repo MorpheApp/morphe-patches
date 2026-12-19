@@ -467,13 +467,18 @@ public class NativeCaptionFormattingTest {
     }
 
     @Test
-    public void legacyOutlineLeavesLeadingZeroWidthBreakOutsideTheSpan() {
-        String text = " \u200bhello world";
-        int start = legacyOutlineWordStart(text, 1, 7);
-        assertEquals(2, start);
-        assertTrue(isWholeLegacyOutlineWord(text, start, 7, BreakIterator.getLineInstance(Locale.ROOT)));
-        assertEquals(3, legacyOutlineWordStart("\u200b\u200b\u200b", 0, 3));
-        assertEquals(0, legacyOutlineWordStart("a\u200bb", 0, 3));
+    public void legacyOutlineKeepsZeroWidthBreaksOutsideTheWords() {
+        String text = " \u200bhello\u200bworld\u200b \u200b";
+        var breaks = BreakIterator.getLineInstance(Locale.ROOT);
+        assertTrue(isWholeLegacyOutlineWord("like Minecraft,\u200b \u200b", 5, 15, breaks));
+        assertFalse(isWholeLegacyOutlineWord("like Minecraft,\u200b \u200b", 5, 14, breaks));
+        var words = OUTLINE_WORDS.matcher(text);
+        for (String word : new String[]{"hello", "world"}) {
+            assertTrue(words.find());
+            assertEquals(word, words.group());
+            assertTrue(isWholeLegacyOutlineWord(text, words.start(), words.end(), breaks));
+        }
+        assertFalse(words.find());
         assertFalse(isWholeLegacyOutlineWord("x \u200bA東京\ny", 3, 6,
                 BreakIterator.getLineInstance(Locale.ROOT)));
     }

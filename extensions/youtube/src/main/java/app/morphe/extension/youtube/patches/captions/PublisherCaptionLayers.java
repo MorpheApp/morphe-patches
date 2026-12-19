@@ -28,11 +28,12 @@ final class PublisherCaptionLayers {
     private static final Set<String> POSITION = Set.of("id", "ap", "ah", "av");
     private static final Set<String> PARAGRAPH = Set.of("t", "d", "wp", "ws", "p");
     private static final Set<String> SECTION = Set.of("p");
+    private static final Set<String> TIMED_SECTION = Set.of("p", "t");
     private static final int MAX_EXTRA_WINDOWS = 256;
     private static final int MAX_LAYERS = 4;
     private static final int MAX_ANIMATION_LANES = 32;
-    private static final Set<String> ANIMATION_STYLE = Set.of("id", "ju", "pd", "sd", "wfo");
-    private static final Set<String> ANIMATION_PEN = Set.of("id", "fc", "fo", "bc", "bo", "ec", "et",
+    private static final Set<String> PLAIN_WINDOW = Set.of("id", "ju", "pd", "sd", "wfo");
+    private static final Set<String> LAYER_PEN = Set.of("id", "fc", "fo", "bc", "bo", "ec", "et",
             "fs", "sz", "of", "b", "i", "u");
 
     private PublisherCaptionLayers() {}
@@ -171,13 +172,17 @@ final class PublisherCaptionLayers {
         return ap >= 0 && ap <= 8 && ah >= 0 && ah <= 100 && av >= 0 && av <= 100;
     }
 
+    private static boolean isPlainWindow(Element style) {
+        return style != null && attributes(style, PLAIN_WINDOW)
+                && (!style.hasAttribute("wfo") || number(style, "wfo") == 0)
+                && number(style, "pd") == 0 && number(style, "sd") == 0
+                && number(style, "ju") >= 0 && number(style, "ju") <= 2;
+    }
+
     /** Null denotes an unsupported event; an empty string is a valid transparent layer. */
     private static String animationText(Element event, Map<Integer, Element> pens, Map<Integer, Element> styles) {
         Element style = styles.get(number(event, "ws"));
-        if (style == null || !attributes(style, ANIMATION_STYLE) || event.hasAttribute("p")
-                || (style.hasAttribute("wfo") && number(style, "wfo") != 0)
-                || number(style, "pd") != 0 || number(style, "sd") != 0
-                || number(style, "ju") < 0 || number(style, "ju") > 2) return null;
+        if (!isPlainWindow(style) || event.hasAttribute("p")) return null;
         List<Element> sections = CaptionXml.children(event);
         if (sections.size() < 3) return null;
         Element first = sections.get(0), last = sections.get(sections.size() - 1);
@@ -214,6 +219,8 @@ final class PublisherCaptionLayers {
         Element first = group.get(0).element;
         String text = first.getTextContent(), styleId = first.getAttribute("ws");
         Element style = styles.get(number(first, "ws"));
+        if (group.size() == 2 && isPlainWindow(style)
+                && isShadowOutlinePair(first, group.get(1).element, pens)) return true;
         // No roll-up style or window decoration repeated behind every layer.
         if (style == null || style.hasAttribute("mh") || style.hasAttribute("ws")
                 || (style.hasAttribute("wbt") && !"0".equals(style.getAttribute("wbt")))
@@ -227,6 +234,41 @@ final class PublisherCaptionLayers {
                 if (event.isEqualNode(group.get(previous).element)) return false;
         }
         return true;
+    }
+
+    // Sharing a native window lets one effect replace the other on each word reveal.
+    // Only separate matching runs. Equal final text alone doesn't imply equal timing.
+    private static boolean isShadowOutlinePair(Element shadow, Element outline, Map<Integer, Element> pens) {
+        if (!shadow.getAttribute("ws").equals(outline.getAttribute("ws"))
+                || shadow.hasAttribute("p") || outline.hasAttribute("p")) return false;
+        int duration = number(shadow, "d"), offset = 0;
+        boolean painted = false;
+        Node other = outline.getFirstChild();
+        for (Node node = shadow.getFirstChild(); node != null; node = node.getNextSibling()) {
+            if (!(node instanceof Element a) || !(other instanceof Element b)
+                    || !"s".equals(a.getTagName()) || !"s".equals(b.getTagName())
+                    || !attributes(a, TIMED_SECTION) || !attributes(b, TIMED_SECTION)
+                    || a.hasAttribute("t") != b.hasAttribute("t") || !a.getAttribute("t").equals(b.getAttribute("t"))
+                    || !a.getTextContent().equals(b.getTextContent())
+                    || !CaptionXml.children(a).isEmpty() || !CaptionXml.children(b).isEmpty()) return false;
+            other = other.getNextSibling();
+            int time = a.hasAttribute("t") ? number(a, "t") : 0;
+            if (time < offset || time >= duration) return false;
+            offset = time;
+            if (!a.hasAttribute("p") && !b.hasAttribute("p") && "\u200b".equals(a.getTextContent())) continue;
+            Element lower = pens.get(number(a, "p")), upper = pens.get(number(b, "p"));
+            int opacity = visible(lower, true);
+            if (opacity < 0 || visible(upper, true) != opacity) return false;
+            if (opacity == 0 && lower == upper) continue;
+            if (opacity == 0 || number(lower, "et") != 4 || number(upper, "et") != 3
+                    || !attributes(lower, LAYER_PEN) || !attributes(upper, LAYER_PEN)) return false;
+            for (String key : LAYER_PEN) {
+                if (!key.equals("id") && !key.equals("et")
+                        && !lower.getAttribute(key).equals(upper.getAttribute(key))) return false;
+            }
+            painted = true;
+        }
+        return painted && offset > 0 && other == null;
     }
 
     private static boolean hasVisiblePen(Element event, Map<Integer, Element> pens, boolean upper) {
@@ -251,7 +293,7 @@ final class PublisherCaptionLayers {
             if (!section.hasAttribute("p") && "\u200b".equals(section.getTextContent())) continue;
             Element pen = pens.get(number(section, "p"));
             int opacity = visible(pen, upper);
-            if (opacity < 0 || (text != null && !attributes(pen, ANIMATION_PEN))) return -1;
+            if (opacity < 0 || (text != null && !attributes(pen, LAYER_PEN))) return -1;
             if (opacity > 0) {
                 visible = 1;
                 if (text != null) text.append(section.getTextContent());
