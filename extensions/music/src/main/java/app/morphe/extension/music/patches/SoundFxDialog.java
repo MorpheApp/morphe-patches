@@ -539,7 +539,7 @@ public final class SoundFxDialog {
         refreshModeSeg();
         amtSeek.setProgress(profile.eightDAmountPct);
         amtVal.setText(profile.eightDAmountPct + "%");
-        turnsSeek.setProgress(Math.max(10, Math.round(profile.eightDTurnsPerMin * 10f)));
+        turnsSeek.setProgress(Math.max(0, Math.min(190, Math.round(profile.eightDTurnsPerMin * 10f) - 10)));
         turnsVal.setText(String.format(Locale.US, "%.1f", profile.eightDTurnsPerMin));
         heightSeek.setProgress(profile.eightDHeightPct);
         heightVal.setText(profile.eightDHeightPct + "%");
