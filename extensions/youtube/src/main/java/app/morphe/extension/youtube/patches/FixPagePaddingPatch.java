@@ -12,7 +12,12 @@ import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
+
+import java.lang.ref.WeakReference;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -26,6 +31,12 @@ public final class FixPagePaddingPatch {
      * The panel container shown above the page instead of on the watch page.
      */
     private static final int APP_ENGAGEMENT_PANEL_ID = ResourceUtils.getIdIdentifier("app_engagement_panel");
+
+    /**
+     * Padding compensations deferred until the list of a starting activity is shown.
+     * Accessed on the main thread only.
+     */
+    private static final Map<View, PendingFeedScroll> pendingFeedScrolls = new WeakHashMap<>();
 
     private static volatile boolean keyboardMarginRemoved;
 
@@ -153,16 +164,149 @@ public final class FixPagePaddingPatch {
      * @param view The RecyclerView of the feed/browse list.
      */
     public static void setFeedListPadding(View view, int left, int top, int right, int bottom) {
-        final int topPaddingGrowth = top - view.getPaddingTop();
-        // A list of a tab that is not on screen keeps its padding, and scrolling it moves the
-        // first row of that other feed, so only the feed on screen is scrolled.
-        final boolean scrollToTop = topPaddingGrowth > 0 && !view.canScrollVertically(-1)
-                && view.isShown() && view.getWindowVisibility() == View.VISIBLE;
+        final int previousTop = view.getPaddingTop();
+        final int topPaddingGrowth = top - previousTop;
+        final boolean onScreen = view.isShown() && view.getWindowVisibility() == View.VISIBLE;
+
+        PendingFeedScroll pending = pendingFeedScrolls.get(view);
+        if (pending != null && (pending.expectedTopPadding != previousTop || topPaddingGrowth <= 0)) {
+            // The padding changed on another path, or shrank, so forget the earlier compensation.
+            pending.cancel();
+            pending = null;
+        }
+
+        final boolean scrollToTop = topPaddingGrowth > 0 && !view.canScrollVertically(-1);
 
         view.setPadding(left, top, right, bottom);
 
-        if (scrollToTop) {
-            view.scrollBy(0, -topPaddingGrowth);
+        if (!scrollToTop) {
+            if (pending != null) {
+                pending.cancel();
+            }
+            return;
+        }
+
+        if (onScreen) {
+            // A list of a tab that is not on screen keeps its padding, and scrolling it moves the
+            // first row of that other feed, so only the feed on screen is scrolled.
+            final int scrollPixels = pending == null
+                    ? topPaddingGrowth
+                    : pending.scrollPixels + topPaddingGrowth;
+            if (pending != null) {
+                pending.cancel();
+            }
+            view.scrollBy(0, -scrollPixels);
+            return;
+        }
+
+        if (pending != null) {
+            pending.expectedTopPadding = top;
+            pending.scrollPixels += topPaddingGrowth;
+            return;
+        }
+
+        if (view.isAttachedToWindow() && view.getWindowVisibility() == View.VISIBLE) {
+            // The window is already visible but this list is hidden, such as a list of another
+            // tab, so do not scroll it now or when that tab is opened.
+            return;
+        }
+
+        // On cold start the list gets its padding before it is shown or the window is visible.
+        // Defer the same scroll until the list is shown, then verify it is still at the top.
+        pending = new PendingFeedScroll(view, top, topPaddingGrowth);
+        pendingFeedScrolls.put(view, pending);
+        view.addOnAttachStateChangeListener(pending);
+        if (view.isAttachedToWindow()) {
+            pending.attachPreDraw();
+        }
+    }
+
+    /**
+     * Applies a feed list scroll compensation deferred from before the list was shown.
+     */
+    private static final class PendingFeedScroll implements ViewTreeObserver.OnPreDrawListener,
+            View.OnAttachStateChangeListener {
+
+        private final WeakReference<View> viewRef;
+        private ViewTreeObserver observer;
+        private int expectedTopPadding;
+        private int scrollPixels;
+        private boolean cancelled;
+
+        PendingFeedScroll(View view, int expectedTopPadding, int scrollPixels) {
+            this.viewRef = new WeakReference<>(view);
+            this.expectedTopPadding = expectedTopPadding;
+            this.scrollPixels = scrollPixels;
+        }
+
+        void attachPreDraw() {
+            View view = viewRef.get();
+            if (view == null || cancelled) {
+                cancel();
+                return;
+            }
+            observer = view.getViewTreeObserver();
+            observer.addOnPreDrawListener(this);
+        }
+
+        @Override
+        public boolean onPreDraw() {
+            final View view = viewRef.get();
+            if (view == null) {
+                cancel();
+                return true;
+            }
+            if (view.getPaddingTop() != expectedTopPadding) {
+                cancel();
+                return true;
+            }
+            if (view.getWindowVisibility() != View.VISIBLE) {
+                // The window is not visible yet. Try again before the next draw.
+                return true;
+            }
+            if (!view.isShown() || !view.isAttachedToWindow()) {
+                // The window is visible but this list is not, such as a list of another tab.
+                cancel();
+                return true;
+            }
+            if (view.canScrollVertically(-1)) {
+                // The list is no longer at the top.
+                cancel();
+                return true;
+            }
+
+            final int pixels = scrollPixels;
+            cancel();
+            view.scrollBy(0, -pixels);
+            return true;
+        }
+
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            attachPreDraw();
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            cancel();
+        }
+
+        void cancel() {
+            if (cancelled) {
+                return;
+            }
+            cancelled = true;
+
+            final View view = viewRef.get();
+            if (view != null) {
+                view.removeOnAttachStateChangeListener(this);
+                if (pendingFeedScrolls.get(view) == this) {
+                    pendingFeedScrolls.remove(view);
+                }
+            }
+            if (observer != null && observer.isAlive()) {
+                observer.removeOnPreDrawListener(this);
+            }
         }
     }
 
