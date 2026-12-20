@@ -273,7 +273,7 @@ public final class NativeCaptionFormatting {
                 frame = nativeCue.patch_getBlockFrame();
             if (isNativePairFrame(frame)) return frame.secondaryNativeCaption() ? CaptionProfiles.bilingualSecondary() : CaptionProfiles.bilingualPrimary();
         }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !CaptionAppearanceStyle.isPatchIncluded()
+        if (!CaptionProfiles.stylingAvailable()
                 || (Settings.CAPTION_STYLE.get().isEmpty() && Settings.BILINGUAL_CAPTION_STYLE.get().isEmpty())) {
             return CaptionAppearanceStyle.DEFAULT;
         }
@@ -672,7 +672,11 @@ public final class NativeCaptionFormatting {
     private interface LegacyEffect {}
 
     private record DeferredLegacyOutline(int color, int opacity, CaptionAppearanceStyle appearance)
-            implements LegacyEffect {}
+            implements LegacyEffect {
+        DeferredLegacyOutline withAppearance(CaptionAppearanceStyle appearance) {
+            return appearance == this.appearance ? this : new DeferredLegacyOutline(color, opacity, appearance);
+        }
+    }
 
     static final class LegacyOutline extends ReplacementSpan implements LegacyEffect, CaptionAppearanceStyle.OutlineSpan {
         private final ReplacementSpan nativeOutline;
@@ -1239,22 +1243,24 @@ public final class NativeCaptionFormatting {
             }
             if (overrideEdge || (effects.length != 0 && appearance.changesText())) {
                 SpannableString adjusted = new SpannableString(text);
+                // Publisher outlines are kept and only follow a text color or opacity override.
+                final boolean recolorOutlines = publisher
+                        && appearance.overridesColor(Field.TEXT_COLOR, Field.TEXT_OPACITY);
                 for (LegacyEffect effect : effects) {
-                    if (overrideEdge || (!publisher && (effect instanceof LegacyOutline
-                            || effect instanceof DeferredLegacyOutline))) {
+                    final boolean outline = effect instanceof LegacyOutline || effect instanceof DeferredLegacyOutline;
+                    if (overrideEdge || (outline && !publisher)) {
                         adjusted.removeSpan(effect);
-                    } else if (appearance.overridesColor(Field.TEXT_COLOR, Field.TEXT_OPACITY)) {
+                    } else if (outline && recolorOutlines) {
                         // Ruby and vertical cells can materialize their outline after the row is styled.
-                        LegacyEffect replacement;
-                        if (effect instanceof LegacyOutline outline) {
-                            replacement = outline.withAppearance(appearance);
-                        } else if (effect instanceof DeferredLegacyOutline deferred) {
-                            replacement = new DeferredLegacyOutline(deferred.color, deferred.opacity, appearance);
-                        } else continue;
+                        LegacyEffect replacement = effect instanceof LegacyOutline legacy
+                                ? legacy.withAppearance(appearance)
+                                : ((DeferredLegacyOutline) effect).withAppearance(appearance);
                         if (replacement == effect) continue;
+                        final int start = adjusted.getSpanStart(effect);
+                        final int end = adjusted.getSpanEnd(effect);
+                        final int flags = adjusted.getSpanFlags(effect);
                         adjusted.removeSpan(effect);
-                        adjusted.setSpan(replacement, styled.getSpanStart(effect), styled.getSpanEnd(effect),
-                                styled.getSpanFlags(effect));
+                        adjusted.setSpan(replacement, start, end, flags);
                     }
                 }
                 if (overrideEdge) {

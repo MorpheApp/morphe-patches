@@ -619,11 +619,11 @@ public final class CaptionAppearanceEditor {
         }
         if (styling) {
             divider(controls);
-            toggle("override_publisher_styles", Settings.OVERRIDE_PUBLISHER_STYLES.get(), checked -> {
-                Settings.OVERRIDE_PUBLISHER_STYLES.save(checked);
+            toggle("override_publisher_styles", Settings.OVERRIDE_PUBLISHER_CAPTION_STYLES.get(), checked -> {
+                Settings.OVERRIDE_PUBLISHER_CAPTION_STYLES.save(checked);
                 appearanceChanged = true;
             });
-            controls.addView(secondaryLabel(context, str(PREFIX + "override_publisher_summary")));
+            controls.addView(secondaryLabel(context, str(PREFIX + "override_publisher_styles_summary")));
         }
     }
 
