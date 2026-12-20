@@ -81,6 +81,7 @@ import app.morphe.extension.shared.innertube.GuideResponseOuterClass.CreationMod
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.CreationModesControlsRendererHolder;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.CreationModesSwitcherRenderer;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.CreationModesSwitcherRendererHolder;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.DownloadsEndpoint;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationEndpoint;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationType;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.PivotBarIconOnlyItemRendererBytes;
@@ -1714,6 +1715,20 @@ public final class NavigationBarPatch {
     @Nullable
     private static Object pivotBarWatchLaterRenderer = null;
 
+    private static NavigationEndpoint browseEndpoint(String browseId) {
+        return NavigationEndpoint.newBuilder()
+                .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(browseId))
+                .build();
+    }
+
+    private static NavigationEndpoint downloadsEndpoint() {
+        // A plain FEdownloads browse request goes to the server and fails offline.
+        // Use the same local library command as the You tab.
+        return NavigationEndpoint.newBuilder()
+                .setDownloadsEndpoint(DownloadsEndpoint.getDefaultInstance())
+                .build();
+    }
+
     private static final boolean SHOW_DOWNLOADS_BUTTON = Settings.SHOW_DOWNLOADS_BUTTON.get();
     public static final String DOWNLOADS_PIVOT_IDENTIFIER = "morphe_downloads";
 
@@ -1727,13 +1742,12 @@ public final class NavigationBarPatch {
     private static Object pivotBarHistoryRenderer = null;
 
     @Nullable
-    private static Object createBrowseButton(PivotBarItemRenderer renderer, String id,
-                                             String browseId, String label, YTIconType icon)
+    private static Object createNavigationButton(PivotBarItemRenderer renderer, String id,
+                                             NavigationEndpoint endpoint, String label, YTIconType icon)
             throws InvalidProtocolBufferException {
         byte[] item = renderer.toBuilder()
                 .setPivotIdentifier(id)
-                .setNavigationEndpoint(NavigationEndpoint.newBuilder()
-                        .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(browseId)))
+                .setNavigationEndpoint(endpoint)
                 .setAccessibility(Accessibility.newBuilder()
                         .setAccessibilityData(AccessibilityData.newBuilder().setLabel(label)))
                 .setTitle(Title.newBuilder().setRuns(Runs.newBuilder().setText(label)))
@@ -1754,15 +1768,13 @@ public final class NavigationBarPatch {
     }
 
     @Nullable
-    private static Object createBrowseButton(PivotBarIconOnlyItemRendererBytes renderer, String id,
-                                             String browseId, String label, YTIconType icon) {
+    private static Object createNavigationButton(PivotBarIconOnlyItemRendererBytes renderer, String id,
+                                             NavigationEndpoint endpoint, String label, YTIconType icon) {
         // The tracking params and thumbnail belong to the home button.
         return buildPivotBarItem(PivotBarItemBytes.newBuilder()
                 .setPivotBarIconOnlyItemRenderer(renderer.toBuilder()
                         .setPivotIdentifier(id)
-                        .setNavigationEndpoint(NavigationEndpoint.newBuilder()
-                                .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(browseId))
-                                .build().toByteString())
+                        .setNavigationEndpoint(endpoint.toByteString())
                         .setAccessibility(Title.newBuilder()
                                 .setRuns(Runs.newBuilder().setText(label)))
                         .setIcon(Icon.newBuilder().setYtIconType(icon)
@@ -1931,16 +1943,16 @@ public final class NavigationBarPatch {
 
             if (SHOW_WATCH_LATER_BUTTON) {
                 // The Cairo icon has no drawable in some app versions.
-                pivotBarWatchLaterRenderer = createBrowseButton(renderer, WATCH_LATER_PIVOT_IDENTIFIER,
-                        WATCH_LATER_BROWSE_ID, str("morphe_watch_later"), YTIconType.WATCH_LATER);
+                pivotBarWatchLaterRenderer = createNavigationButton(renderer, WATCH_LATER_PIVOT_IDENTIFIER,
+                        browseEndpoint(WATCH_LATER_BROWSE_ID), str("morphe_watch_later"), YTIconType.WATCH_LATER);
             }
             if (SHOW_DOWNLOADS_BUTTON) {
-                pivotBarDownloadsRenderer = createBrowseButton(renderer, DOWNLOADS_PIVOT_IDENTIFIER,
-                        "FEdownloads", str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
+                pivotBarDownloadsRenderer = createNavigationButton(renderer, DOWNLOADS_PIVOT_IDENTIFIER,
+                        downloadsEndpoint(), str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
             }
             if (SHOW_HISTORY_BUTTON) {
-                pivotBarHistoryRenderer = createBrowseButton(renderer, HISTORY_PIVOT_IDENTIFIER,
-                        "FEhistory", str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
+                pivotBarHistoryRenderer = createNavigationButton(renderer, HISTORY_PIVOT_IDENTIFIER,
+                        browseEndpoint("FEhistory"), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "createPivotBarItems failure", ex);
@@ -1990,16 +2002,16 @@ public final class NavigationBarPatch {
 
             if (SHOW_WATCH_LATER_BUTTON) {
                 // The Cairo icon has no drawable in some app versions.
-                pivotBarWatchLaterRenderer = createBrowseButton(renderer, WATCH_LATER_PIVOT_IDENTIFIER,
-                        WATCH_LATER_BROWSE_ID, str("morphe_watch_later"), YTIconType.WATCH_LATER);
+                pivotBarWatchLaterRenderer = createNavigationButton(renderer, WATCH_LATER_PIVOT_IDENTIFIER,
+                        browseEndpoint(WATCH_LATER_BROWSE_ID), str("morphe_watch_later"), YTIconType.WATCH_LATER);
             }
             if (SHOW_DOWNLOADS_BUTTON) {
-                pivotBarDownloadsRenderer = createBrowseButton(renderer, DOWNLOADS_PIVOT_IDENTIFIER,
-                        "FEdownloads", str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
+                pivotBarDownloadsRenderer = createNavigationButton(renderer, DOWNLOADS_PIVOT_IDENTIFIER,
+                        downloadsEndpoint(), str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
             }
             if (SHOW_HISTORY_BUTTON) {
-                pivotBarHistoryRenderer = createBrowseButton(renderer, HISTORY_PIVOT_IDENTIFIER,
-                        "FEhistory", str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
+                pivotBarHistoryRenderer = createNavigationButton(renderer, HISTORY_PIVOT_IDENTIFIER,
+                        browseEndpoint("FEhistory"), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "createIconOnlyPivotBarItems failure", ex);
