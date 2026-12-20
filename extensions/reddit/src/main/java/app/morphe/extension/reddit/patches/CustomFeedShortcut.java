@@ -60,8 +60,6 @@ public final class CustomFeedShortcut {
     }
 
     private static final int MAX_KNOWN_FEEDS = 50;
-    // Versions without navigation shortcuts can still offer the list Reddit just loaded.
-    private static List<FeedEntry> sessionFeeds = new ArrayList<>();
     private static final char ENTRY_SEPARATOR = '\n';
     private static final char NAME_SEPARATOR = '\t';
 
@@ -71,6 +69,12 @@ public final class CustomFeedShortcut {
     private static final Pattern PATH_PATTERN = Pattern.compile(
             "^(?:(?:https?://)?(?:(?:www|old|new|sh)\\.)?reddit\\.com/+|/*)(?:(?:u|user)/([A-Za-z0-9_-]{3,20})|(me))/m/([A-Za-z0-9_]{1,50})/*(?:[?#].*)?$",
             Pattern.CASE_INSENSITIVE);
+
+    /**
+     * Feeds the app loaded in this session, offered by the start page picker
+     * while the Custom feed navigation bar button is not included.
+     */
+    private static List<FeedEntry> sessionFeeds = new ArrayList<>();
 
     private CustomFeedShortcut() {
     }
@@ -111,8 +115,8 @@ public final class CustomFeedShortcut {
                 return;
             }
             List<FeedEntry> entries = getEntries(feeds);
-            if (startPage && !Settings.CHANGE_START_PAGE.isSetToDefault()) {
-                updateStartFeedAvailability(entries);
+            if (startPage) {
+                ChangeStartPagePatch.onAllFeedsLoaded(entries);
             }
             if (isShortcutIncluded()) {
                 addKnownFeeds(entries);
@@ -127,28 +131,6 @@ public final class CustomFeedShortcut {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "rememberAllFeeds failure", ex);
-        }
-    }
-
-    /**
-     * Only the complete list can tell us a previously listed feed disappeared. A pasted link
-     * can point to a public feed the user never followed, so absence alone is not enough.
-     */
-    private static void updateStartFeedAvailability(List<FeedEntry> entries) {
-        String path = normalizePath(Settings.CHANGE_START_PAGE.get());
-        if (path == null) {
-            return;
-        }
-        if (entries.stream().anyMatch(feed -> path.equalsIgnoreCase(feed.path))) {
-            if (!path.equalsIgnoreCase(Settings.LISTED_START_FEED.get())) {
-                Settings.LISTED_START_FEED.save(path);
-            }
-            if (!Settings.UNAVAILABLE_START_FEED.isSetToDefault()) {
-                Settings.UNAVAILABLE_START_FEED.resetToDefault();
-            }
-        } else if (!path.equalsIgnoreCase(Settings.UNAVAILABLE_START_FEED.get())
-                && (path.equalsIgnoreCase(Settings.LISTED_START_FEED.get()) || isKnownFeed(path))) {
-            Settings.UNAVAILABLE_START_FEED.save(path);
         }
     }
 
@@ -184,8 +166,20 @@ public final class CustomFeedShortcut {
                 : new ArrayList<>(sessionFeeds);
     }
 
+    static boolean containsFeed(List<FeedEntry> feeds, String path) {
+        for (FeedEntry feed : feeds) {
+            if (path.equalsIgnoreCase(feed.path)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @param path Normalized feed path.
+     */
     public static boolean isKnownFeed(String path) {
-        return getKnownFeeds().stream().anyMatch(feed -> path.equalsIgnoreCase(feed.path));
+        return containsFeed(getKnownFeeds(), path);
     }
 
     /**

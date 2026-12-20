@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6744
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -30,16 +30,16 @@ public final class StartPagePreference extends CustomDialogListPreference {
         setTitle(str(getKey() + "_title"));
         setOnPreferenceChangeListener((preference, value) -> {
             if (!ChangeStartPagePatch.CUSTOM_FEED.equals(value)) {
-                Settings.LISTED_START_FEED.resetToDefault();
-                Settings.UNAVAILABLE_START_FEED.resetToDefault();
+                Settings.CHANGE_START_PAGE_LISTED_FEED.resetToDefault();
+                Settings.CHANGE_START_PAGE_UNAVAILABLE_FEED.resetToDefault();
                 return true;
             }
             // Save the path only after a selection. Cancel keeps the previous start page.
             NavigationBarCustomFeedDialog.show(context, CustomFeedShortcut.normalizePath(super.getValue()),
                     (path, name) -> {
-                        // Older versions keep the feed list only for the current session.
-                        Settings.LISTED_START_FEED.save(CustomFeedShortcut.isKnownFeed(path) ? path : "");
-                        Settings.UNAVAILABLE_START_FEED.resetToDefault();
+                        // Without the Custom feed button, the feed list is only kept for the current session.
+                        Settings.CHANGE_START_PAGE_LISTED_FEED.save(CustomFeedShortcut.isKnownFeed(path) ? path : "");
+                        Settings.CHANGE_START_PAGE_UNAVAILABLE_FEED.resetToDefault();
                         setValue(path);
                         updateFromSetting();
                     });
@@ -65,7 +65,7 @@ public final class StartPagePreference extends CustomDialogListPreference {
     public CharSequence getSummary() {
         // ListPreference formats the summary, but a feed name can contain a literal percent sign.
         if (ChangeStartPagePatch.CUSTOM_FEED.equals(getValue())) {
-            String path = super.getValue();
+            String path = CustomFeedShortcut.normalizePath(super.getValue());
             for (CustomFeedShortcut.FeedEntry feed : CustomFeedShortcut.getKnownFeeds()) {
                 if (path.equalsIgnoreCase(feed.path)) {
                     return feed.displayName;
@@ -80,7 +80,7 @@ public final class StartPagePreference extends CustomDialogListPreference {
     @Override
     public String getValue() {
         String value = super.getValue();
-        if (Settings.UNAVAILABLE_START_FEED.get().equalsIgnoreCase(value)) {
+        if (ChangeStartPagePatch.isUnavailableFeed(value)) {
             return TAB_HOME;
         }
         if (CustomFeedShortcut.normalizePath(value) != null) {

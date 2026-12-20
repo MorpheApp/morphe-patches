@@ -22,6 +22,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch.ShortcutIconInterface;
@@ -370,12 +371,9 @@ public final class NavigationShortcuts {
             return true;
         }
         if (SAVED_ID.equals(shortcut.id)) {
-            // Expected before the screen is pushed, because pushing can attach it right away.
-            NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.opensTab, shortcut.screenClasses);
-            if (!HideNavigationButtonsPatch.openProfileScreen(HideNavigationButtonsPatch.PROFILE_DESTINATION_SAVED)) {
-                // Signed out, the Profile tab opens instead and the button is not selected for it.
-                NavigationShortcutHighlight.expectPage(shortcut.labelId, false, new String[0]);
-            }
+            // Signed out, the Profile tab opens instead and the button is not selected for it.
+            openShortcutPage(shortcut, () -> HideNavigationButtonsPatch.openProfileScreen(
+                    HideNavigationButtonsPatch.PROFILE_DESTINATION_SAVED));
             return true;
         }
 
@@ -408,28 +406,27 @@ public final class NavigationShortcuts {
         return true;
     }
 
-    static void openStartFeed(Activity activity, String path, @Nullable Object model) {
-        if (!(activity instanceof ChangeStartPagePatch.FeedHost host)) {
-            return;
-        }
-        Intent feed = ChangeStartPagePatch.createFeedIntent(activity, path);
-        if (feed == null) {
-            return;
-        }
-        if (model == null) {
-            host.patch_openStartFeed(feed);
-            return;
-        }
-
-        // As with Saved, the screen can attach before the handler returns.
-        Shortcut shortcut = modelToShortcut.get(model);
+    /**
+     * Opens the page of a shortcut, and selects the shortcut while the page is shown.
+     *
+     * @param tabModel Tab UI model of the shortcut, or null to only open the page.
+     * @param open     Opens the page, and returns if it was opened.
+     */
+    static void openShortcutPage(@Nullable Object tabModel, BooleanSupplier open) {
+        Shortcut shortcut = modelToShortcut.get(tabModel);
         if (shortcut == null) {
+            open.getAsBoolean();
             return;
         }
+        openShortcutPage(shortcut, open);
+    }
+
+    private static void openShortcutPage(Shortcut shortcut, BooleanSupplier open) {
+        // Expected before the screen is pushed, because pushing can attach it right away.
         NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.opensTab, shortcut.screenClasses);
         boolean opened = false;
         try {
-            opened = host.patch_openStartFeed(feed);
+            opened = open.getAsBoolean();
         } finally {
             if (!opened) {
                 NavigationShortcutHighlight.expectPage(shortcut.labelId, false, new String[0]);
