@@ -168,8 +168,7 @@ public class SwipeControlsHostActivity extends Activity {
      */
     private boolean submitReplayTouchEvent(MotionEvent ev) {
         try {
-            if (ReplayVideoButton.isPatchIncluded() && Settings.REPLAY_VIDEO_BUTTON.get()
-                    && Settings.REPLAY_VIDEO_SWIPE.get()) {
+            if (ReplayVideoButton.isPatchIncluded() && Settings.REPLAY_VIDEO_SWIPE.get()) {
                 if (replayGesture == null) {
                     replayGesture = new ReplaySwipeController(this);
                 }

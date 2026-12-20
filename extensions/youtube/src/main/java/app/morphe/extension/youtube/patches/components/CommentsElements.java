@@ -24,6 +24,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.Model;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SortOptions;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.YoutubeModel;
+import app.morphe.extension.youtube.settings.DiscoveredNames;
 
 /**
  * Changes the elements of the comments, such as the filter bar and the carousel below the video.
@@ -201,7 +202,11 @@ final class CommentsElements {
      * @return The changed element, or null if nothing is removed.
      */
     @Nullable
-    static NewElement filterCarousel(NewElement element, boolean hideTopicPreviews, List<String> hiddenTitles) {
+    /**
+     * @param titles Saves the titles of the carousel, or null to not save them.
+     */
+    static NewElement filterCarousel(NewElement element, boolean hideTopicPreviews, List<String> hiddenTitles,
+                                     @Nullable DiscoveredNames titles) {
         Model model = element.getType().getComponentType().getModel();
         if (!model.hasVideoMetadataCarouselModel()) {
             return null;
@@ -221,11 +226,14 @@ final class CommentsElements {
             }
         }
 
-        if (!hiddenTitles.isEmpty()) {
+        if (!hiddenTitles.isEmpty() || titles != null) {
             // The items and their titles have the same index.
             for (int i = data.getCarouselTitleDatasCount() - 1; i >= 0; i--) {
                 String title = data.getCarouselTitleDatas(i).getTitle();
                 Logger.printDebug(() -> "Comments carousel title: " + title);
+                if (titles != null) {
+                    titles.add(title);
+                }
 
                 for (String hiddenTitle : hiddenTitles) {
                     if (title.contains(hiddenTitle)) {

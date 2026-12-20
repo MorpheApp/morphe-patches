@@ -12,6 +12,8 @@ import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
+import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+
 @SuppressWarnings({"unused", "deprecation"})
 public final class CaptionAppearancePreference extends Preference {
     public CaptionAppearancePreference(Context context, AttributeSet attrs) {
@@ -20,6 +22,6 @@ public final class CaptionAppearancePreference extends Preference {
 
     @Override
     protected void onClick() {
-        CaptionAppearanceEditor.show(getContext());
+        CaptionAppearanceEditor.show(getContext(), AbstractPreferenceFragment::setRestartNeeded);
     }
 }

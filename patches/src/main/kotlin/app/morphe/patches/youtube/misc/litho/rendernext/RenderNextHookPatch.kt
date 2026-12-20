@@ -62,6 +62,9 @@ private const val EXTENSION_BACKGROUND_PAINT_UNIT_INTERFACE =
 private const val EXTENSION_PAINT_UNIT_LAYER_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$PaintUnitLayerInterface;"
 
+private const val EXTENSION_NODE_TREE_PROCESSOR_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$NodeTreeProcessorInterface;"
+
 private const val EXTENSION_TEXT_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$TextPaintUnitInterface;"
 
@@ -126,6 +129,11 @@ val renderNextHookPatch = patch(
                 EXTENSION_PAINT_UNIT_INTERFACE,
                 "patch_draw",
                 it.method
+            )
+            it.classDef.addPatchInterface(
+                EXTENSION_PAINT_UNIT_INTERFACE,
+                "patch_getNodeId",
+                PaintUnitGetNodeIdFingerprint.method
             )
         }
         // 20.26 has no bounds.
@@ -340,11 +348,13 @@ val renderNextHookPatch = patch(
             val getKeyPath = NodeViewGetKeyPathFingerprint.method
             NodeViewOnLayoutFingerprint.matchAll().forEach {
                 // The node view of a leaf node (a View and not a ViewGroup) has no key path:
-                // its implementation only throws.
+                // its implementation only throws, or newer versions don't implement it at all.
                 val keyPathImplementation = it.classDef.methods.firstOrNull { method ->
                     method.name == getKeyPath.name && method.parameters.map { p -> p.type } == getKeyPath.parameters.map { p -> p.type }
                 }?.implementation
-                if (keyPathImplementation?.instructions?.any { instruction -> instruction.opcode == Opcode.THROW } == true) {
+                if (keyPathImplementation == null ||
+                    keyPathImplementation.instructions.any { instruction -> instruction.opcode == Opcode.THROW }
+                ) {
                     return@forEach
                 }
 
@@ -378,6 +388,18 @@ val renderNextHookPatch = patch(
                     0,
                     "invoke-static/range { p0 .. p1 }, " +
                             "$EXTENSION_CLASS->setProcessorElement(Ljava/lang/Object;[B)V"
+                )
+            }
+
+            NodeTreeProcessorRelayoutNodeFingerprint.let {
+                it.classDef.addPatchInterface(
+                    EXTENSION_NODE_TREE_PROCESSOR_INTERFACE,
+                    "patch_relayoutNode",
+                    """
+                        const/4 v0, 0x0
+                        invoke-virtual { p0, p1, v0 }, ${it.method}
+                        return-void
+                    """
                 )
             }
 

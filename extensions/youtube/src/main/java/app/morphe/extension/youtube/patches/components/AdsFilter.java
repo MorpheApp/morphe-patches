@@ -22,6 +22,7 @@ import java.util.List;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ContextInterface;
@@ -115,7 +116,9 @@ public final class AdsFilter extends Filter {
 
         buyMovieAdBuffer = new ByteArrayFilterGroup(
                 null,
-                "FEstorefront"
+                "FEstorefront",
+                // Movies of the Primetime channels, such as 'Watch with MUBI', shown as videos in the search results.
+                "tvfilm_attachment.e"
         );
 
         final var generalAds = new StringFilterGroup(
@@ -289,6 +292,13 @@ public final class AdsFilter extends Filter {
             // The Premium page is not a promotion. Only the root of the shelf is checked: it holds
             // the whole shelf, including the header that marks the exceptions. The parts below it,
             // such as the list of videos, can hold the Premium browse id without the header.
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole shelf. The element is then
+                // drawn with Litho, and hidden there.
+                return !PREMIUM_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
+                        && premiumShelfBuffer.check(buffer).isFiltered()
+                        && !premiumShelfExceptionsBuffer.check(buffer).isFiltered();
+            }
             return contentIndex == 0 && isRootPath(identifier, path)
                     && !PREMIUM_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
                     && premiumShelfBuffer.check(buffer).isFiltered()

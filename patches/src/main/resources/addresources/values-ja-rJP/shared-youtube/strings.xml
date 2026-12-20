@@ -48,7 +48,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_14">ダークオレンジ</string>
   <string name="morphe_theme_color_dark_entry_15">ダークレッド</string>
   <string name="morphe_theme_color_dark_custom_title">ダークモードのカスタムテーマ</string>
-  <string name="morphe_theme_color_dark_custom_summary">ダークモードのカスタムテーマの色の値を設定します</string>
   <string name="morphe_theme_color_entry_1">アプリのデフォルト</string>
   <string name="morphe_theme_color_entry_4">Material You（中間色）</string>
   <string name="morphe_theme_color_entry_5">Material You（主要色）</string>
@@ -438,9 +437,9 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_ryd_estimated_like_title">高評価の推定値を表示</string>
   <string name="morphe_ryd_estimated_like_summary">動画投稿者が高評価数を非公開に設定している動画で、高評価の推定値を表示します</string>
   <string name="morphe_ryd_toast_on_connection_error_summary">Return YouTube Dislike サーバーが利用できない場合に通知を表示します</string>
-  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike は、2021年にYouTubeが非表示にした低評価の数を復元します。カウントは削除前にアーカイブされたデータから取得され、新しい動画についてはユーザーの投票から推定されるため、おおよその値であり、数日ごとに更新されます
+  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike は、2021 年に YouTube が非表示にした低評価数を復元します。数値は非表示化前にアーカイブされたデータに基づいており、新しい動画についてはユーザーの投票から推定されているため、おおよその数値であり、数日ごとに更新されます
 
-視聴している動画のIDはReturn YouTube Dislike APIに送信され、あなたの高評価と低評価は匿名で送信され、推定の精度向上に役立てられます"</string>
+視聴した動画の ID は Return YouTube Dislike API に送信され、推定精度を向上させるため、高評価・低評価が匿名で送信されます"</string>
   <!-- Statistic strings are shown in the settings only when Morphe debug mode is enabled. Typical users will never see these. -->
   <string name="morphe_ryd_statistics_category_title">このデバイスの Return YouTube Dislike API 統計情報</string>
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeAverage_title">API 応答時間 (平均)</string>
@@ -470,7 +469,7 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_feed_screen_title">フィード</string>
   <string name="morphe_player_screen_title">プレーヤー</string>
   <string name="morphe_video_screen_title">動画</string>
-  <string name="morphe_general_title">その他</string>
+  <string name="morphe_general_title">一般</string>
   <string name="morphe_navigation_screen_title">ナビゲーション</string>
   <string name="morphe_privacy_screen_title">プライバシー &amp; リンク</string>
   <string name="morphe_morphe_settings_screen_title">設定 &amp; バックアップ</string>
@@ -501,12 +500,14 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_flyout_menu_screen_title">フライアウト メニュー</string>
   <string name="morphe_miniplayer_screen_title">ミニプレーヤー</string>
   <string name="morphe_appearance_title">外観</string>
+  <string name="morphe_buttons_category_title">ボタン</string>
+  <string name="morphe_glass_category_title">ガラス</string>
   <string name="morphe_cancel">キャンセル</string>
   <string name="morphe_comments_screen_summary">コメント セクションに表示するコンポーネントを設定します</string>
   <string name="morphe_copy_code">コードをコピー</string>
   <string name="morphe_corner_radius_title">角丸</string>
   <string name="morphe_do_not_show_again">今後表示しない</string>
-  <string name="morphe_download_force_4k_title">4Kダウンロードの強制有効化</string>
+  <string name="morphe_download_force_4k_title">4K ダウンロードの提供を強制</string>
   <string name="morphe_glass_opacity_title">グラスの不透明度</string>
   <string name="morphe_header_logo_title">ヘッダーロゴ</string>
   <string name="morphe_header_logo_ai_hint">ホーム画面の左上隅にあるロゴ</string>
@@ -571,7 +572,9 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_discord_rpc_account_log_out">ログアウト</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">ログアウトしました</string>
   <string name="morphe_discord_rpc_activity_name_title">アクティビティ名</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">カスタム</string>
   <string name="morphe_discord_rpc_button_label_title">ボタンラベル</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">カスタムアクティビティ名</string>
   <string name="morphe_discord_rpc_details_template_title">1行目</string>
   <string name="morphe_discord_rpc_display_category_title">表示</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">一時停止時に非表示にする</string>

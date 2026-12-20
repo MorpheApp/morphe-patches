@@ -34,6 +34,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.youtube.layout.originaltitles.videoTitlesHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -110,11 +111,16 @@ val deArrowPatch = patch(
                 titleKey = "morphe_dearrow_titles_title",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference("morphe_dearrow_titles_home"),
-                    SwitchPreference("morphe_dearrow_titles_subscription"),
-                    SwitchPreference("morphe_dearrow_titles_library"),
-                    SwitchPreference("morphe_dearrow_titles_player"),
-                    SwitchPreference("morphe_dearrow_titles_search"),
+                    switchesDialogPreference(
+                        key = "morphe_dearrow_titles_where",
+                        preferences = setOf(
+                            SwitchPreference("morphe_dearrow_titles_home"),
+                            SwitchPreference("morphe_dearrow_titles_subscription"),
+                            SwitchPreference("morphe_dearrow_titles_library"),
+                            SwitchPreference("morphe_dearrow_titles_player"),
+                            SwitchPreference("morphe_dearrow_titles_search"),
+                        )
+                    ),
                     SwitchPreference("morphe_dearrow_titles_icon", summary = true),
                     SwitchPreference("morphe_dearrow_clean_up_titles", summary = true),
                     SwitchPreference(

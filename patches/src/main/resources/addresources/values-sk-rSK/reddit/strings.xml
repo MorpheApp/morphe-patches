@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Skryť nápovedu pri východe</string>
   <string name="morphe_hide_exit_hint_summary">Späť v hlavnom feede už nezobrazí nápovedu \"znova potiahnite na ukončenie\". Pre opustenie aplikácie stlačte späť dvakrát</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Úvodná stránka</string>
+  <string name="morphe_change_start_page_entry_default">Domov (predvolené)</string>
+  <string name="morphe_change_start_page_custom_feed">Vlastný feed…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Udržať lištu viditeľnú pri posúvaní</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Udržuje spodnú navigačnú lištu viditeľnú pri posúvaní</string>
@@ -265,6 +269,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Zúži priečinky Domov smerom k stredu</string>
   <string name="morphe_glass_navigation_bar_width_title">Šírka</string>
   <string name="morphe_glass_navigation_bar_width_summary">Šírka navigačnej lišty a jej tlačidiel v telefónoch</string>
+  <string name="morphe_navigation_bar_preview">Náhľad navigačnej lišty</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Vždy zobraziť Skryť</string>
   <string name="morphe_always_show_hide_summary">Zobrazuje Skryť v menu príspevkov vo feede, takisto keď Reddit zobrazuje možnosti odporúčaní, ako napríklad \"Zobrazovať menej podobných príspevkov\"</string>
@@ -521,6 +526,14 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <string name="morphe_tablet_grid_feed_summary_on">Feedy sa na tabletoch zobrazujú ako mriežka. Telefóny zostávajú beze zmien</string>
   <string name="morphe_tablet_grid_feed_summary_off">Feedy sa zobrazujú ako zoznam</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Náhľad témy. Ťuknite na časť, ktorú chcete zmeniť jej farbu</string>
+  <string name="morphe_theme_preview_light">Svetlý</string>
+  <string name="morphe_theme_preview_dark">Tmavý</string>
+  <string name="morphe_theme_preview_post_title">Farby Material You konečne pristali v mojich obľúbených aplikáciách</string>
+  <string name="morphe_theme_preview_indent_off">Vypnuté</string>
+  <string name="morphe_theme_preview_latest">Najnovšie</string>
+  <string name="morphe_theme_preview_join">Pridručiť sa</string>
+  <string name="morphe_theme_preview_share">Zdieľať</string>
   <string name="morphe_theme_entry_pure_black">Čistá čierna</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (neutrálna)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (primárna)</string>
@@ -552,23 +565,69 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <string name="morphe_theme_accent_color_summary">Farba odkazov, zvýraznení, oranžovej farby hlasovania nahor a vyplnených tlačidiel</string>
   <string name="morphe_theme_dark_title">Tmavá téma: hlavné pozadie</string>
   <string name="morphe_theme_dark_ai_hint">Zmeňte farbu stránky v tmavom režime, vrátane čistej čiernej AMOLED alebo Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Za feedmi, príspevmi a komentármi</string>
+  <string name="morphe_theme_dark_summary">List príspevkov, príspevky a komentáre</string>
   <string name="morphe_theme_dark_color_title">Vlastné tmavé pozadie</string>
   <string name="morphe_theme_dark_color_summary">Farba pozadia tmavej témy</string>
+  <string name="morphe_theme_dark_canvas_title">Tmavá téma: za denným prehľadom</string>
+  <string name="morphe_theme_dark_canvas_summary">Horná lišta, karty a oblasť okolo listu príspevkov. Predvolaná hodnota aplikácie nasleduje hlavné pozadie</string>
+  <string name="morphe_theme_dark_canvas_color_title">Vlastná tmavá farba za denným prehľadom</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Horná lišta, karty a oblasť okolo listu príspevkov tmavého motívu</string>
   <string name="morphe_theme_dark_secondary_title">Tmavá téma: polia a tlačidlá</string>
   <string name="morphe_theme_dark_secondary_summary">Vyhľadávacie pole, tlačidlá, karty a ďalšie vyvýšené polia</string>
   <string name="morphe_theme_dark_secondary_color_title">Vlastné tmavé sekundárne pozadie</string>
   <string name="morphe_theme_dark_secondary_color_summary">Vyhľadávacie pole, tlačidlá a vystupujúce boxy tmavého témy</string>
   <string name="morphe_theme_light_title">Svetlá téma: hlavné pozadie</string>
-  <string name="morphe_theme_light_summary">Za feedmi, príspevkami a komentármi</string>
+  <string name="morphe_theme_light_summary">List príspevkov, príspevky a komentáre</string>
   <string name="morphe_theme_light_color_title">Vlastné svetlé pozadie</string>
   <string name="morphe_theme_light_color_summary">Farba pozadia svetlej témy</string>
+  <string name="morphe_theme_light_canvas_title">Svetlý motív: za denným prehľadom</string>
+  <string name="morphe_theme_light_canvas_summary">Horná lišta, karty a oblasť okolo listu príspevkov. Predvolené nastavenie aplikácie sleduje hlavné pozadie</string>
+  <string name="morphe_theme_light_canvas_color_title">Vlastná svetlá farba za denným prehľadom</string>
+  <string name="morphe_theme_light_canvas_color_summary">Horná lišta, karty a oblasť okolo listu príspevkov svetlého motívu</string>
   <string name="morphe_theme_light_secondary_title">Svetlá téma: polia a tlačidlá</string>
   <string name="morphe_theme_light_secondary_summary">Vyhľadávacie pole, tlačidlá, karty a ďalšie vystupujúce polia</string>
   <string name="morphe_theme_light_secondary_color_title">Vlastné svetlé sekundárne pozadie</string>
   <string name="morphe_theme_light_secondary_color_summary">Vyhľadávacie pole, tlačidlá a vyvýšené boxy svetlej témy</string>
   <string name="morphe_theme_logo_title">Farebne upraviť logo Redditu</string>
   <string name="morphe_theme_logo_summary">Logo Redditu využíva akcentovú farbu namiesto oranžovej. Vo prípade vlastnej akcentovej farby využíva primárnu farbu vašej tapety</string>
+  <string name="morphe_theme_cards_title">Motívy</string>
+  <string name="morphe_theme_cards_hint">Jedným klepnutím nastavíte každú farbu</string>
+  <string name="morphe_theme_card_theme">Téma %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Tapeta</string>
+  <string name="morphe_theme_card_rose">Ružová</string>
+  <string name="morphe_theme_card_ocean">Oceán</string>
+  <string name="morphe_theme_card_forest">Les</string>
+  <string name="morphe_theme_preview_title">Náhľad</string>
+  <string name="morphe_theme_compare">Podržte pre porovnanie</string>
+  <string name="morphe_theme_compare_active">Zobrazuje sa Reddit</string>
+  <string name="morphe_theme_role_canvas">Za feedom</string>
+  <string name="morphe_theme_role_background">Hlavné pozadie</string>
+  <string name="morphe_theme_role_boxes">Polia a tlačidlá</string>
+  <string name="morphe_theme_role_accent">Akcent</string>
+  <string name="morphe_theme_role_canvas_hint">Horná lišta, karty a oblasť okolo príspevkov</string>
+  <string name="morphe_theme_role_background_hint">Vrstva príspevkov, príspevky a komentáre</string>
+  <string name="morphe_theme_role_boxes_hint">Obrázky, avatary, ikony komunity a vyplnené polia</string>
+  <string name="morphe_theme_role_accent_hint">Odkazy, Pridrobiť sa, hlasovať nahor a vybraná karta</string>
+  <string name="morphe_theme_picker_both">%s · svetlá a tmavá</string>
+  <string name="morphe_theme_picker_light">%s · svetlá</string>
+  <string name="morphe_theme_picker_dark">%s · tmavá</string>
+  <string name="morphe_theme_picker_reset">↺ Predvolená</string>
+  <string name="morphe_theme_picker_linked">Rovnaká voľba pre svetlú a tmavú}],</string>
+  <string name="morphe_theme_picker_wallpaper">Z vašej tapety</string>
+  <string name="morphe_theme_picker_colors">Farby</string>
+  <string name="morphe_theme_picker_custom_value">Vlastné %s</string>
+  <string name="morphe_theme_contrast_good">✓ Text zostáva ľahko čitateľný (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Text môže byť ťažko čitateľný (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Text môže byť ťažko čitateľný (%s:1). Aplikácia tam ponecháva farbu Redditu</string>
+  <string name="morphe_theme_reset_all">Resetovať všetky farby</string>
+  <string name="morphe_theme_reset_all_title">Resetovať všetky farby?</string>
+  <string name="morphe_theme_reset_all_message">Každá farba témy sa vráti k tej pôvodnej z Redditu. Nastavenia loga a fontu zostanú.</string>
+  <string name="morphe_theme_apply">Použiť</string>
+  <string name="morphe_theme_apply_hint">Na použitie nových farieb reštartujte Reddit</string>
+  <string name="morphe_theme_advanced_colors_title">Pokročilé farby</string>
+  <string name="morphe_theme_advanced_colors_summary">Každá farba samostatne, intenzita Material You a tlačidlo tapety.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Skryť populárne police</string>
   <string name="morphe_hide_trending_shelves_summary">Skryje Trending police z kanála a návrhov na vyhľadávanie</string>
@@ -607,6 +666,30 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <string name="morphe_viewed_posts_remove">Odstrániť</string>
   <string name="morphe_viewed_posts_clear">Vymazať všetko</string>
   <string name="morphe_viewed_posts_clear_confirm">Odstrániť všetky príspevky z tohto zoznamu? Môžu sa znova objaviť vo vašich feedoch</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Potiahnutie príspevkov</string>
+  <string name="morphe_swipe_posts_summary">Potiahnite príspevok v feede doľava alebo doprava, aby ste spustili akciu. Vyžaduje zapnutú možnosť Disable home feed swipe alebo vypnuté Home feed tabs. Príspevky, ktoré potiahnete, sa započítajú ako zobrazené pre Hide viewed posts</string>
+  <string name="morphe_swipe_posts_right_title">Potiahnuť doprava</string>
+  <string name="morphe_swipe_posts_right_summary">Čo sa stane, keď potiahnete príspevok doprava</string>
+  <string name="morphe_swipe_posts_left_title">Potiahnite doľava</string>
+  <string name="morphe_swipe_posts_left_summary">Čo sa stane, keď potiahnete príspevok doľava</string>
+  <string name="morphe_swipe_posts_action_entry_none">Nič</string>
+  <string name="morphe_swipe_posts_action_entry_save">Uložiť alebo zrušiť uloženie</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Skryť</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Označiť ako zobrazené</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Sledovať príspevok</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Zobraziť menej podobných príspevkov</string>
+  <string name="morphe_swipe_posts_action_entry_report">Nahlásiť</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Otvoriť menu ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Uložiť</string>
+  <string name="morphe_swipe_posts_label_hide">Skryť</string>
+  <string name="morphe_swipe_posts_label_viewed">Zobrazené</string>
+  <string name="morphe_swipe_posts_label_follow">Sledovať</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Zobraziť menej</string>
+  <string name="morphe_swipe_posts_label_report">Nahlásiť</string>
+  <string name="morphe_swipe_posts_label_menu">Viac</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Ak chcete použiť funkciu Označiť ako prečítané, zapnite si Skryť prečítané príspevky</string>
+  <string name="morphe_swipe_posts_action_unavailable">Táto akcia nie je pre tento príspevok dostupná</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigácia pomocou tlačidiel hlasnosti</string>
   <string name="morphe_volume_key_navigation_summary">V feedoch tlačidlo znižovania hlasnosti presunie na nasledujúci príspevok a tlačidlo zvyšovania hlasnosti na predchádzajúci. Na stránke príspevku tieto tlačidlá presunú medzi komentármi na najvyššej úrovni a zmenia hlasnosť počas prehrávania zvuku alebo videa</string>

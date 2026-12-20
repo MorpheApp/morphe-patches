@@ -23,6 +23,7 @@ import app.morphe.patches.youtube.misc.backgesture.backGesturePatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -85,7 +86,12 @@ internal val fixBackToExitGesturePatch = patch(
             }
         }
 
-        ScrollPositionFingerprint.instructionMatches[1].getMethodCalled().apply {
+        val scrollToTopMatch = if (is_21_51_or_greater) {
+            ScrollPositionFingerprint.instructionMatches.last()
+        } else {
+            ScrollPositionLegacyFingerprint.instructionMatches[1]
+        }
+        scrollToTopMatch.getMethodCalled().apply {
             val index = indexOfFirstInstructionOrThrow(
                 methodCall(
                     opcode = Opcode.INVOKE_VIRTUAL,

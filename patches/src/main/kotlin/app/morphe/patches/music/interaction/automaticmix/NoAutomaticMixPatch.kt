@@ -37,7 +37,7 @@ val noAutomaticMixPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_PLAYBACK.addPreferences(
             SwitchPreference("morphe_music_no_automatic_mix", summary = true)
         )
 

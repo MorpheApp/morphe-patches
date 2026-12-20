@@ -10,7 +10,6 @@ package app.morphe.patches.reddit.nsfw
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.InstructionLocation.MatchBeforeWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
@@ -134,13 +133,7 @@ internal object PostDetailPostStateToStringFingerprint : Fingerprint(
 internal object PostDetailStateProducerFingerprint : Fingerprint(
     filters = listOf(
         string("PostDetailStateProducer::updatePostViewState"),
-        methodCall(returnType = "Lcom/reddit/presentation/listing/model/LinkPresentationModel;"),
-        // Field of the link presentation model mapper.
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            definingClass = "this",
-            location = MatchBeforeWithin(6)
-        )
+        methodCall(returnType = "Lcom/reddit/presentation/listing/model/LinkPresentationModel;")
     )
 )
 

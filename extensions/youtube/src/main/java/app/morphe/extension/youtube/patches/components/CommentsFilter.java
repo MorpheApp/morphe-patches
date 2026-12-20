@@ -10,13 +10,9 @@
 
 package app.morphe.extension.youtube.patches.components;
 
-import static app.morphe.extension.shared.StringRef.str;
-import static app.morphe.extension.shared.patches.TextComponentPatch.newSpanUsingStylingOfAnotherSpan;
 
 import android.net.Uri;
 import android.support.v7.widget.RecyclerView;
-import android.text.SpannableString;
-import android.text.Spanned;
 import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
@@ -48,6 +44,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
+import app.morphe.extension.youtube.settings.DiscoveredNames;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -100,8 +97,8 @@ public class CommentsFilter extends Filter {
 
     private static final List<String> commentsCarouselFilterStrings =
             Utils.getFilterStrings(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS);
-    private static final CharSequence hiddenPreviewCommentCharSequence =
-            str("morphe_hide_comments_preview_comment_hidden");
+    private static final DiscoveredNames commentsCarouselNames =
+            new DiscoveredNames(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS_DISCOVERED);
 
     private final StringFilterGroup commentCardsIndicator;
     private final StringFilterGroup commentComposer;
@@ -325,14 +322,17 @@ public class CommentsFilter extends Filter {
             if (!VersionCheckPatch.IS_20_31_OR_GREATER) {
                 return false;
             }
+            // A comment has no composer buttons, and its buffer is large and laid out again while the comments scroll.
+            if (Utils.contains(path, COMMENT_PATH)) {
+                return false;
+            }
             return commentComposerButtonsGroupList.check(buffer).isFiltered();
         }
 
         if (matchedGroup == comments) {
             if (ElementHostsPatch.isRenderNextContext(contextInterface)
                     && Utils.startsWith(path, VIDEO_METADATA_CAROUSEL_PATH)
-                    && (Settings.HIDE_COMMENTS_PREVIEW_COMMENT.get()
-                    || Settings.HIDE_COMMENTS_PREVIEW_COMMENT_CARDS.get())) {
+                    && Settings.HIDE_COMMENTS_PREVIEW_COMMENT_CARDS.get()) {
                 return true;
             }
             if (Utils.startsWith(path, VIDEO_LOCKUP_WITH_ATTACHMENT_PATH)) {
@@ -606,8 +606,8 @@ public class CommentsFilter extends Filter {
     public static byte[] onCommentsLoaded(byte[] bytes) {
         try {
             final boolean hideTopics = Settings.HIDE_COMMENTS_TOPICS.get();
-            final boolean filterCarousel = Settings.HIDE_COMMENTS_CAROUSEL.get()
-                    && !commentsCarouselFilterStrings.isEmpty();
+            // The titles are also read while none is filtered, so the filter can list them.
+            final boolean filterCarousel = Settings.HIDE_COMMENTS_CAROUSEL.get();
             // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar,
             // the carousel and the replies button are also in the bytes of their element,
             // see FeedVideoCardsPatch.getElementText().
@@ -617,7 +617,8 @@ public class CommentsFilter extends Filter {
                 newElement = CommentsElements.removeTopicsFilter(NewElement.parseFrom(bytes));
             } else if ((hideTopics || filterCarousel) && elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
                 newElement = CommentsElements.filterCarousel(NewElement.parseFrom(bytes), hideTopics,
-                        filterCarousel ? commentsCarouselFilterStrings : Collections.emptyList());
+                        filterCarousel ? commentsCarouselFilterStrings : Collections.emptyList(),
+                        filterCarousel ? commentsCarouselNames : null);
             } else if (elementText.contains(VIEW_REPLIES_BUTTON_PATH)) {
                 newElement = CommentsElements.setRepliesCollapse(NewElement.parseFrom(bytes),
                         !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get());
@@ -633,38 +634,6 @@ public class CommentsFilter extends Filter {
         }
 
         return bytes;
-    }
-
-    /**
-     * Called when a litho text component is created, and also when a Span is later reused
-     * (such as scrolling off and back on screen). Usually called off the main thread, and
-     * can be called several times for the same element.
-     *
-     * @param original Original char sequence created or reused by Litho.
-     * @return The original char sequence, or a replacement that contains the dislikes.
-     */
-    public static CharSequence onLithoTextLoaded(ContextInterface contextInterface,
-                                                 CharSequence original) {
-        try {
-            if (!Settings.HIDE_COMMENTS_PREVIEW_COMMENT.get()) {
-                return original;
-            }
-            StringBuilder pathBuilder = contextInterface.patch_getPathBuilder();
-            if (pathBuilder.indexOf("comments_entry_point_teaser.e") == -1
-                    && pathBuilder.indexOf("comments_entry_point_simplebox.e") == -1) {
-                return original;
-            }
-            Spanned originalSpanned = original instanceof Spanned spanned
-                    ? spanned
-                    : new SpannableString(original);
-
-            // Only the style of the entire comment is used, otherwise a timestamp of the comment
-            // is applied to the entire hidden text and tapping it seeks instead of opening the comments.
-            return newSpanUsingStylingOfAnotherSpan(originalSpanned, hiddenPreviewCommentCharSequence, true);
-        } catch (Exception ex) {
-            Logger.printException(() -> "onLithoTextLoaded failure", ex);
-        }
-        return original;
     }
 
     /**

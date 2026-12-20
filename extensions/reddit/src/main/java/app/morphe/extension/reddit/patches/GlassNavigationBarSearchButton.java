@@ -42,6 +42,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassLook;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -74,7 +75,7 @@ final class GlassNavigationBarSearchButton extends View {
     /**
      * Space between the button under the side rail and the bottom of the screen.
      */
-    private static final int RAIL_BOTTOM_MARGIN = Dim.dp16;
+    static final int RAIL_BOTTOM_MARGIN = Dim.dp16;
 
     /**
      * Space around the circle for its shadow, in pixels.
@@ -258,15 +259,34 @@ final class GlassNavigationBarSearchButton extends View {
         return super.dispatchTouchEvent(event);
     }
 
+    /**
+     * Draws the glass circle and the search icon, without the shadow and the blurred page.
+     */
+    static void drawButtonFace(Canvas canvas, float size, boolean dark, GlassLook look,
+                               Paint circlePaint, @Nullable Drawable icon) {
+        final float radius = size / 2f;
+        circlePaint.setColor((int) (GlassNavigationBarPatch.getGlassColor(dark, look) >>> 32));
+        canvas.drawCircle(radius, radius, radius, circlePaint);
+
+        GlassNavigationBarEdge.drawEdges(canvas, 0, 0, size, size, radius, dark, look);
+
+        if (icon != null) {
+            final int iconStart = (int) ((size - ICON_SIZE) / 2f);
+            icon.setBounds(iconStart, iconStart, iconStart + ICON_SIZE, iconStart + ICON_SIZE);
+            icon.setTint(dark ? Color.WHITE : ICON_COLOR_LIGHT);
+            icon.draw(canvas);
+        }
+    }
+
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         try {
             final int size = getWidth() - 2 * SHADOW_MARGIN;
-            final float radius = size / 2f;
             final boolean dark = GlassNavigationBarPatch.isGlassDark();
 
             canvas.translate(SHADOW_MARGIN, SHADOW_MARGIN);
-            GlassNavigationBarEdge.drawShadow(canvas, 0, 0, size, size, radius);
+            GlassNavigationBarEdge.drawShadow(canvas, 0, 0, size, size, size / 2f,
+                    GlassNavigationBarPatch.LOOK.strength());
 
             if (GlassNavigationBarPatch.FROSTED_ENABLED && getParent() instanceof View parent) {
                 // The page behind the navigation bar fills the parent.
@@ -281,15 +301,7 @@ final class GlassNavigationBarSearchButton extends View {
                 );
             }
 
-            circlePaint.setColor((int) (GlassNavigationBarPatch.getGlassColor(dark) >>> 32));
-            canvas.drawCircle(radius, radius, radius, circlePaint);
-
-            GlassNavigationBarEdge.drawEdges(canvas, 0, 0, size, size, radius, dark);
-
-            final int iconStart = (size - ICON_SIZE) / 2;
-            icon.setBounds(iconStart, iconStart, iconStart + ICON_SIZE, iconStart + ICON_SIZE);
-            icon.setTint(dark ? Color.WHITE : ICON_COLOR_LIGHT);
-            icon.draw(canvas);
+            drawButtonFace(canvas, size, dark, GlassNavigationBarPatch.LOOK, circlePaint, icon);
         } catch (Exception ex) {
             Logger.printException(() -> "onDraw failure", ex);
         }

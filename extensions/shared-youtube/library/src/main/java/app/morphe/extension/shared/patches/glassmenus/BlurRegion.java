@@ -9,11 +9,14 @@ package app.morphe.extension.shared.patches.glassmenus;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.view.View;
+import android.view.WindowManager;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -35,7 +38,7 @@ import app.morphe.extension.shared.Logger;
  * it is not available, the menu has no blur and is nearly opaque instead.
  * <p>
  * Samsung devices report the cross-window blur of Android as off, but blur behind this drawable with the window blur
- * of One UI, which is what {@code View.semSetBlurInfo} of Samsung uses.
+ * of One UI, which is what {@code View.semSetBlurInfo} of Samsung uses, except in the power saving mode.
  */
 @RequiresApi(Build.VERSION_CODES.S)
 public final class BlurRegion {
@@ -107,11 +110,26 @@ public final class BlurRegion {
     }
 
     /**
+     * @return If the windows behind the window of the view are blurred now. Android can turn the blur off at any
+     *         time, such as with the battery saver.
+     */
+    public static boolean isWindowBlurEnabled(View view) {
+        if (isSamsungWindowBlurSupported()) {
+            // One UI turns its window blur off with the power saving mode, which it does not report as
+            // the cross-window blur of Android.
+            PowerManager power = view.getContext().getSystemService(PowerManager.class);
+            return power == null || !power.isPowerSaveMode();
+        }
+        WindowManager manager = view.getContext().getSystemService(WindowManager.class);
+        return manager != null && manager.isCrossWindowBlurEnabled();
+    }
+
+    /**
      * Logs the cross-window blur state when it changes, with the reasons Android may have turned it off.
      * Android does not report tunneled video playback, but if all the reasons here are fine and the blur is off
      * only while a video plays, that is the cause.
      */
-    static void logBlurEnabled(Context context, boolean enabled) {
+    public static void logBlurEnabled(Context context, boolean enabled) {
         if (!Logger.isDebugEnabled()) return;
         if (lastLoggedBlurEnabled != null && lastLoggedBlurEnabled == enabled) return;
         lastLoggedBlurEnabled = enabled;
@@ -149,6 +167,33 @@ public final class BlurRegion {
             Logger.printException(() -> "Could not create the background blur", ex);
             return null;
         }
+    }
+
+    /**
+     * @param radiusDp How much the windows behind are blurred.
+     * @return A drawable that blurs behind the window within its bounds, or null if it is not available.
+     */
+    @Nullable
+    public static Drawable create(View view, float radiusDp) {
+        Drawable blur = create(view);
+        if (blur != null) {
+            setBlurRadius(blur, Math.round(radiusDp * view.getResources().getDisplayMetrics().density));
+        }
+        return blur;
+    }
+
+    /**
+     * Draws the blur within the bounds.
+     *
+     * @param radii The corner radii, as of {@code Path.addRoundRect(RectF, float[], Path.Direction)}.
+     */
+    public static void draw(Canvas canvas, Drawable blur, RectF bounds, float[] radii, int alpha) {
+        // Top left, top right, bottom left and bottom right.
+        setCornerRadii(blur, radii[0], radii[2], radii[6], radii[4]);
+        blur.setBounds(Math.round(bounds.left), Math.round(bounds.top),
+                Math.round(bounds.right), Math.round(bounds.bottom));
+        blur.setAlpha(alpha);
+        blur.draw(canvas);
     }
 
     public static void setBlurRadius(Drawable blur, int radius) {

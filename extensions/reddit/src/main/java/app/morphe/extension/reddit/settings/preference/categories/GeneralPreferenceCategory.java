@@ -7,6 +7,8 @@
 
 package app.morphe.extension.reddit.settings.preference.categories;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.content.Context;
 import android.os.Build;
 import android.preference.PreferenceGroup;
@@ -25,14 +27,18 @@ import app.morphe.extension.reddit.patches.PermanentNsfwPatch;
 import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
 import app.morphe.extension.reddit.patches.SeeThroughStatusBarPatch;
 import app.morphe.extension.reddit.patches.ThemePatch;
+import app.morphe.extension.reddit.patches.ThemePatch.ThemeColorRole;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontFilePreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreference;
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
+import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.ThemeAccentPreference;
+import app.morphe.extension.reddit.settings.preference.ThemeCardsPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
+import app.morphe.extension.reddit.settings.preference.ThemePreviewPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeWallpaperPreference;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.StringSetting;
@@ -82,28 +88,51 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
         addIndentedPreference(group, new ColorPickerPreference(context, customColorSetting));
     }
 
+    private void addAdvancedThemeColorPreferences(Context context, PreferenceGroup group) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            group.addPreference(new ThemeWallpaperPreference(context));
+            group.addPreference(new CustomDialogListPreference(
+                    context,
+                    Settings.THEME_MATERIAL_YOU_STRENGTH
+            ));
+        }
+        for (boolean dark : new boolean[]{true, false}) {
+            for (ThemeColorRole role : ThemeColorRole.values()) {
+                addThemePresetPreferences(context, group, role.getSetting(dark), role.getColorSetting(dark), dark);
+            }
+        }
+        if (ThemePatch.isAccentSupported()) {
+            group.addPreference(new ThemeAccentPreference(context));
+            addIndentedPreference(group, new ColorPickerPreference(
+                    context,
+                    Settings.THEME_ACCENT_COLOR
+            ));
+        }
+    }
+
     private void addThemeAndFontsPreferences(Context context, PreferenceGroup group) {
         if (ThemePatch.isPatchIncluded()) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                group.addPreference(new ThemeWallpaperPreference(context));
-                group.addPreference(new CustomDialogListPreference(
+            ThemeCardsPreference cards = new ThemeCardsPreference(context);
+            ThemePreviewPreference preview = new ThemePreviewPreference(context);
+            cards.setDarkMode(preview.isDarkMode());
+            preview.setOnDarkModeChangeListener(cards::setDarkMode);
+            group.addPreference(cards);
+            group.addPreference(preview);
+
+            PreferenceGroup advancedTarget = group;
+            if (page != null) {
+                PreferenceScreen advancedPage = RedditSettingsStyle.createSubPage(
+                        getPreferenceManager(),
                         context,
-                        Settings.THEME_MATERIAL_YOU_STRENGTH
-                ));
+                        "morphe_theme_advanced_colors_screen",
+                        str("morphe_theme_advanced_colors_title"),
+                        str("morphe_theme_advanced_colors_summary")
+                );
+                group.addPreference(advancedPage);
+                advancedTarget = advancedPage;
             }
-            addThemePresetPreferences(context, group, Settings.THEME_DARK, Settings.THEME_DARK_COLOR, true);
-            addThemePresetPreferences(context, group,
-                    Settings.THEME_DARK_SECONDARY, Settings.THEME_DARK_SECONDARY_COLOR, true);
-            addThemePresetPreferences(context, group, Settings.THEME_LIGHT, Settings.THEME_LIGHT_COLOR, false);
-            addThemePresetPreferences(context, group,
-                    Settings.THEME_LIGHT_SECONDARY, Settings.THEME_LIGHT_SECONDARY_COLOR, false);
-            if (ThemePatch.isAccentSupported()) {
-                group.addPreference(new ThemeAccentPreference(context));
-                addIndentedPreference(group, new ColorPickerPreference(
-                        context,
-                        Settings.THEME_ACCENT_COLOR
-                ));
-            }
+            addAdvancedThemeColorPreferences(context, advancedTarget);
+
             // The accent color of the logo is a Material You color.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 group.addPreference(new BooleanSettingPreference(

@@ -669,7 +669,16 @@ internal fun MutableMethod.wrapCaptionMeasure(bodyName: String, body: (MutableMe
     val wrapper = ImmutableMethod(
         definingClass, name, parameters, returnType, accessFlags, annotations,
         hiddenApiRestrictions, MutableMethodImplementation(4),
-    ).toMutable().apply { addInstructions(0, body(nativeBody)) }
+    ).toMutable().apply {
+        addInstructions(0, """
+            sget-boolean v0, $CAPTIONS_ACTIVE
+            if-nez v0, :custom
+            invoke-direct { p0, p1, p2 }, $nativeBody
+            return-void
+            :custom
+            ${body(nativeBody)}
+        """)
+    }
     mutableClassDefBy(definingClass).methods.apply {
         remove(this@wrapCaptionMeasure)
         add(nativeBody)

@@ -7,8 +7,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -27,7 +27,7 @@ val disableHapticFeedbackPatch = patch(
 
     execute {
         PreferenceScreen.GESTURES.addPreferences(
-            PreferenceScreenPreference(
+            switchesDialogPreference(
                 "morphe_disable_haptic_feedback",
                 preferences = setOf(
                     SwitchPreference("morphe_disable_haptic_feedback_chapters"),

@@ -40,12 +40,14 @@ private const val EXTENSION_VIDEO_RENDERER_INTERFACE =
 
 /**
  * @param targetCompatible If the app version has the video renderer with the passthrough shader.
+ * @param hasGlSurfaceViewType If the app version can draw videos on a GL surface view.
  * @param hookVideoId Adds a call to a method with the id of the video that is playing.
  */
 internal fun videoEffectsPatch(
     description: String,
     block: PatchDefinition.() -> Unit,
     targetCompatible: PatchDefinition.() -> Boolean = { true },
+    hasGlSurfaceViewType: () -> Boolean = { true },
     preferenceScreen: BasePreferenceScreen.PreferenceContainer,
     hookVideoId: (methodDescriptor: String) -> Unit,
     executeBlock: PatchDefinition.() -> Unit = {},
@@ -215,9 +217,11 @@ internal fun videoEffectsPatch(
 
             // A/B tests can draw the videos of hardware decoders on a GL or dual surface view.
             // Software decoders pick their view in another method.
-            val enumMatches = VideoViewTypeEnumFingerprint.instructionMatches
-            listOf(enumMatches[1], enumMatches[3]).forEach { enumMatch ->
-                val viewType = enumMatch.fieldReference
+            buildList {
+                if (hasGlSurfaceViewType()) add(VideoViewTypeGlSurfaceFingerprint)
+                add(VideoViewTypeDualSurfaceFingerprint)
+            }.forEach { viewTypeFingerprint ->
+                val viewType = viewTypeFingerprint.instructionMatches.last().fieldReference
 
                 it.method.apply {
                     findInstructionIndicesReversedOrThrow(

@@ -63,11 +63,13 @@ final class ElementVideoParser {
     /**
      * @param videoId     The video of the element, or null if the element does not show a single video.
      * @param hasDuration If the video has a duration, and is not a live video or a Short.
+     * @param collection  If the element is known to be a mix, a playlist or a shelf.
      */
-    private record ElementVideo(@Nullable String videoId, boolean hasDuration) {
+    private record ElementVideo(@Nullable String videoId, boolean hasDuration, boolean collection) {
     }
 
-    private static final ElementVideo NO_VIDEO = new ElementVideo(null, false);
+    private static final ElementVideo NO_VIDEO = new ElementVideo(null, false, false);
+    private static final ElementVideo COLLECTION = new ElementVideo(null, false, true);
 
     /** Bytes of an element -> its video. The bytes are a buffer of the app that is not changed. */
     private static final Map<byte[], ElementVideo> elementVideos =
@@ -237,12 +239,30 @@ final class ElementVideoParser {
      */
     @Nullable
     static String findVideoId(byte[] element, boolean withDuration) {
+        ElementVideo video = getElementVideo(element);
+        return withDuration && !video.hasDuration() ? null : video.videoId();
+    }
+
+    /**
+     * @return If the element shows a mix, a playlist or a shelf (true), a single video (false),
+     *         or is not parsed yet (null).
+     */
+    @Nullable
+    static Boolean isCollection(byte[] element) {
+        ElementVideo video = getElementVideo(element);
+        if (video.collection) {
+            return Boolean.TRUE;
+        }
+        return video.videoId != null ? Boolean.FALSE : null;
+    }
+
+    private static ElementVideo getElementVideo(byte[] element) {
         ElementVideo video = elementVideos.get(element);
         if (video == null) {
             video = parseVideo(element);
             elementVideos.put(element, video);
         }
-        return withDuration && !video.hasDuration() ? null : video.videoId();
+        return video;
     }
 
     private static ElementVideo parseVideo(byte[] bytes) {
@@ -252,7 +272,7 @@ final class ElementVideoParser {
         try {
             ElementModel model = Element.parseFrom(bytes).getType().getComponentType().getModel();
             if (isCollection(model)) {
-                return NO_VIDEO;
+                return COLLECTION;
             }
             List<ProtoNode> root = ProtoNode.parse(bytes);
             if (root == null) {
@@ -271,7 +291,7 @@ final class ElementVideoParser {
             }
             final boolean isShort = model.hasShortsVideoCellModel() || model.hasShortsPivotItemModel()
                     || hasShortsItem(textNodes, videoId);
-            return new ElementVideo(videoId, !isShort && !hasLiveIcon(textNodes) && hasDuration(textNodes));
+            return new ElementVideo(videoId, !isShort && !hasLiveIcon(textNodes) && hasDuration(textNodes), false);
         } catch (Exception ex) {
             Logger.printException(() -> "parseVideo failure", ex);
             return NO_VIDEO;
@@ -290,9 +310,14 @@ final class ElementVideoParser {
         if (model.hasLockupModel()) {
             LockupViewModelHolder holder = model.getLockupModel().getViewModel();
             LockupViewModel lockup = holder.getLockupViewModel();
-            return holder.hasReelPlayerOverlayViewModel() || holder.hasReelActionBarViewModel()
-                    || holder.hasReelMetapanelViewModel() || holder.hasVideoActionBarViewModel()
-                    || lockup.getContentImage().hasCollectionThumbnailViewModel();
+            if (holder.hasReelPlayerOverlayViewModel() || holder.hasReelActionBarViewModel()
+                    || holder.hasReelMetapanelViewModel()
+                    || lockup.getContentImage().hasCollectionThumbnailViewModel()) {
+                return true;
+            }
+            // New-UI video cards (lockup_css) embed compactify_video_action_bar.e.
+            return holder.hasVideoActionBarViewModel()
+                    && !BaseVideoInformation.isVideoId(lockup.getContentId());
         }
         if (model.hasVideoWithContextModel()) {
             VideoWithContextData data = model.getVideoWithContextModel().getData();

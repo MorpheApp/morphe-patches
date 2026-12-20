@@ -28,6 +28,8 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import com.android.tools.smali.dexlib2.builder.BuilderInstruction
 
+internal const val CAPTIONS_ACTIVE = "Lapp/morphe/extension/youtube/settings/Settings;->CAPTIONS_ACTIVE:Z"
+
 /**
  * Caption settings. Used to organize all caption related settings together.
  */
@@ -37,7 +39,7 @@ val captionsPatch = patch(
     name = "Captions",
     description = "Adds options to disable captions from being automatically enabled, " +
             "select a preferred and a secondary caption language, add more auto-translate languages, " +
-            "show captions in stable blocks and in picture-in-picture, and copy the transcript. " +
+            "show captions in stable blocks and in picture-in-picture, and copy or search the transcript. " +
             "Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer.",
 ) {
     dependsOn(
@@ -58,6 +60,7 @@ val captionsPatch = patch(
         captionsInPipPatch,
         captionsAfterSeekPatch,
         copyTranscriptPatch,
+        transcriptSearchPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -78,15 +81,17 @@ val captionsPatch = patch(
                 summaryKey = if (summary) "${key}_summary" else null,
             )
 
+        // Turning off Morphe captions disables all caption settings, without changing their saved values.
+        val enabledKey = "morphe_captions_enabled"
         fun category(key: String, entries: Set<BasePreference>, titleKey: String = "${key}_title") = PreferenceCategory(
             key = key,
             titleKey = titleKey,
             sorting = PreferenceScreenPreference.Sorting.UNSORTED,
             preferences = entries,
+            dependency = enabledKey,
         )
 
-        val visibility = take("morphe_auto_captions_style", "morphe_caption_known_audio_languages") +
-                custom("morphe_caption_reset_cc", "CaptionVisibilityResetPreference", summary = true)
+        val visibility = take("morphe_auto_captions_style", "morphe_caption_known_audio_languages")
         val languages = setOf(custom("morphe_caption_language_order", "CaptionLanguageOrderPreference")) +
                 take("morphe_secondary_caption_language") +
                 custom("morphe_caption_translation_menu", "CaptionLanguageOrderPreference", summary = true) +
@@ -104,8 +109,12 @@ val captionsPatch = patch(
             "morphe_copy_transcript_chapters",
             "morphe_copy_transcript_shorts_flyout",
         )
+        val transcriptSearch = take(
+            "morphe_transcript_search",
+            "morphe_transcript_search_flyout",
+        )
 
-        val infoSections = linkedSetOf("visibility", "languages")
+        val infoSections = linkedSetOf("automatic_visibility", "languages")
         if (is_21_15_or_greater) infoSections += listOf("bilingual", "stable")
         if (is_21_10_or_greater) infoSections += listOf("appearance", "publisher")
         if (is_21_15_or_greater) {
@@ -125,6 +134,7 @@ val captionsPatch = patch(
                     )
                 },
             ),
+            SwitchPreference(enabledKey, summary = true),
             category("morphe_caption_visibility_group", visibility),
             category("morphe_captions_presentation", presentation),
             category("morphe_captions_languages", languages),
@@ -132,7 +142,9 @@ val captionsPatch = patch(
                 key = "morphe_captions_advanced",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = remaining.values.toSet() +
-                        category("morphe_copy_transcript_category", copyTranscript, "morphe_copy_transcript_title"),
+                        category("morphe_copy_transcript_category", copyTranscript, "morphe_copy_transcript_title") +
+                        category("morphe_transcript_search_category", transcriptSearch, "morphe_transcript_search_category_title"),
+                dependency = enabledKey,
             ),
         )
     }

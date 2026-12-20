@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.layout.glassmenus
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.layout.glassmenus.GLASS_MENUS_EXTENSION_CLASS
 import app.morphe.patches.shared.layout.glassmenus.glassMenusPatch
@@ -38,17 +39,22 @@ val glassMenusPatch = glassMenusPatch(
         compatibleWith(COMPATIBILITY_YOUTUBE)
     },
     executeBlock = {
-        // The sheet to save a video to a playlist, which is a dialog of its own.
-        AddToPlaylistCreateViewFingerprint.method.apply {
+        fun MutableMethod.passReturnedView(extensionMethod: String) {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
                 // A jump to the return must also reach the call.
                 addInstructionsAtControlFlowLabel(
                     index,
-                    "invoke-static { v$register }, $GLASS_MENUS_EXTENSION_CLASS->onAddToPlaylistView(Landroid/view/View;)V",
+                    "invoke-static { v$register }, $GLASS_MENUS_EXTENSION_CLASS->$extensionMethod(Landroid/view/View;)V",
                 )
             }
         }
+
+        // The sheet to save a video to a playlist, which is a dialog of its own.
+        AddToPlaylistCreateViewFingerprint.method.passReturnedView("onAddToPlaylistView")
+
+        // The account switcher, a dialog fragment whose window background is not the color of its panel.
+        AccountSwitcherCreateViewFingerprint.method.passReturnedView("onAccountSwitcherView")
 
         // The touch feedback drawable sets the callback of the background it wraps before it has a callback
         // itself, so the background has none, and the view that draws it cannot be found from it.

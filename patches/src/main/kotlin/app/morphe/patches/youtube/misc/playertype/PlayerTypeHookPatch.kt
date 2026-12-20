@@ -34,20 +34,19 @@ val playerTypeHookPatch = patch(
             }
         }
 
-        PlayPauseButtonControlsStateFingerprint.let {
-            it.method.apply {
-                val videoStateFieldName = getInstruction<ReferenceInstruction>(
-                    it.instructionMatches.first().index
-                ).reference
+        val videoStateFieldName = PlayPauseButtonControlsStateFingerprint.let {
+            it.method.getInstruction<ReferenceInstruction>(it.instructionMatches.first().index).reference
+        }
 
-                addInstructions(
-                    0,
-                    """
-                        iget-object v0, p1, $videoStateFieldName  # copy VideoState parameter field
-                        invoke-static {v0}, $EXTENSION_CLASS->setVideoState(Ljava/lang/Enum;)V
-                    """
-                )
-            }
+        // The overlay gets the state also while the controls were never shown, as after a cold start.
+        listOf(PlayPauseButtonControlsStateFingerprint, ControlsOverlayControlsStateFingerprint).forEach {
+            it.method.addInstructions(
+                0,
+                """
+                    iget-object v0, p1, $videoStateFieldName  # copy VideoState parameter field
+                    invoke-static {v0}, $EXTENSION_CLASS->setVideoState(Ljava/lang/Enum;)V
+                """
+            )
         }
     }
 }

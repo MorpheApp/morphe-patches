@@ -870,7 +870,7 @@ public final class PostTranslatePatch {
         Utils.showToastShort(str("morphe_translating"));
 
         final String original = postText.original();
-        final String language = TextTranslator.resolveLanguage(Settings.POST_TRANSLATE_LANGUAGE.get());
+        final String language = TextTranslator.resolveLanguage(Settings.TRANSLATE_LANGUAGE.get());
         Utils.runOnBackgroundThread(() -> {
             String result = null;
             try {

@@ -61,6 +61,12 @@ final class SpeakerManager {
     private static final int COVER_JPEG_QUALITY = 90;
     private static final String LOCK_TAG = "Morphe:Casting";
     /**
+     * Volume of the phone tracks while casting. Not 0, since some devices such as HyperOS
+     * PowerKeeper pause a track muted for 60 seconds even with the screen off, which stops
+     * the streamed audio (#5611). About -60 dB, inaudible on the phone.
+     */
+    private static final float CASTING_TRACK_VOLUME = 0.001f;
+    /**
      * How long the wake lock is held if it is not renewed. Every poll renews it, so it only times out
      * if polling stops without a disconnect.
      */
@@ -420,16 +426,16 @@ final class SpeakerManager {
         synchronized (playerVolumes) {
             playerVolumes.put(track, volume);
         }
-        return isConnected() ? 0 : volume;
+        return isConnected() ? CASTING_TRACK_VOLUME : volume;
     }
 
     /**
-     * Mutes all tracks, or restores the volume of the player.
+     * Silences all tracks for casting, or restores the volume of the player.
      */
     private static void applyPlayerVolumes(boolean mute) {
         synchronized (playerVolumes) {
             for (Map.Entry<AudioTrack, Float> entry : playerVolumes.entrySet()) {
-                entry.getKey().setVolume(mute ? 0 : entry.getValue());
+                entry.getKey().setVolume(mute ? CASTING_TRACK_VOLUME : entry.getValue());
             }
         }
     }

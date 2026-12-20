@@ -64,8 +64,6 @@ public final class RoundedPostCardsPatch {
      * Compose Modifier. Interface added during patching.
      */
     public interface CardModifier {
-        Object patch_graphicsLayer(Function1<?, ?> block);
-
         Object patch_onGloballyPositioned(Function1<?, ?> callback);
 
         /**
@@ -285,16 +283,16 @@ public final class RoundedPostCardsPatch {
             }
 
             if (!STACKED || !isStackFeed) {
-                return ((CardModifier) outer).patch_graphicsLayer(CardElevationBlock.INSTANCE);
+                return ((Modifier) outer).patch_graphicsLayer(CardElevationBlock.INSTANCE);
             }
 
             final StackedCard card = new StackedCard();
             // The position is measured outside the graphics layer, so the layer transform does not change it.
             outer = ((CardModifier) outer).patch_onGloballyPositioned(card);
-            outer = ((CardModifier) outer).patch_graphicsLayer(new StackLayerBlock(card));
+            outer = ((Modifier) outer).patch_graphicsLayer(new StackLayerBlock(card));
             outer = ((Modifier) outer).patch_drawWithContent(new StackCardDraw(card));
             if (STACK_BLUR_DP > 0) {
-                outer = ((CardModifier) outer).patch_graphicsLayer(new StackBlurBlock(card));
+                outer = ((Modifier) outer).patch_graphicsLayer(new StackBlurBlock(card));
             }
             return ((CardModifier) outer).patch_pointerInteropFilter(new StackCardTouch(card));
         } catch (Exception ex) {
@@ -343,9 +341,12 @@ public final class RoundedPostCardsPatch {
         final double luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255.0;
         isDarkTheme = luminance <= DARK_LUMINANCE;
         if (isDarkTheme) {
-            red = Math.round(red + (255 - red) * DARK_CARD_LIFT);
-            green = Math.round(green + (255 - green) * DARK_CARD_LIFT);
-            blue = Math.round(blue + (255 - blue) * DARK_CARD_LIFT);
+            // Pure black cards of the AMOLED theme stay black instead of becoming gray.
+            if (red != 0 || green != 0 || blue != 0) {
+                red = Math.round(red + (255 - red) * DARK_CARD_LIFT);
+                green = Math.round(green + (255 - green) * DARK_CARD_LIFT);
+                blue = Math.round(blue + (255 - blue) * DARK_CARD_LIFT);
+            }
         } else {
             red = Math.round(red * LIGHT_CARD_FACTOR);
             green = Math.round(green * LIGHT_CARD_FACTOR);

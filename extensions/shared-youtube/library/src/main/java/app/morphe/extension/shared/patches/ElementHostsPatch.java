@@ -102,6 +102,11 @@ public final class ElementHostsPatch {
          * Draws the paint unit where its bounds are, on a canvas of the view that draws it.
          */
         void patch_draw(Canvas canvas);
+
+        /**
+         * @return The id of the node that the paint unit draws.
+         */
+        int patch_getNodeId();
     }
 
     /**
@@ -149,6 +154,16 @@ public final class ElementHostsPatch {
          */
         @Nullable
         String patch_getElementKeyPath();
+    }
+
+    /**
+     * Interface added to the RenderNext node tree processor class during patching.
+     */
+    public interface NodeTreeProcessorInterface {
+        /**
+         * Measures the node again, and resizes its element if the size changed.
+         */
+        void patch_relayoutNode(int nodeId);
     }
 
     /**
@@ -698,6 +713,20 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * Measures a RenderNext text again, and resizes its element if the text size changed.
+     * Must be called on the main thread.
+     *
+     * @param view The view that draws the text paint unit.
+     */
+    public static void relayoutText(View view, Object unit) {
+        WeakReference<Object> reference = rootViewProcessors.get(getRootView(view));
+        Object processor = reference == null ? null : reference.get();
+        if (processor instanceof NodeTreeProcessorInterface tree && unit instanceof PaintUnitInterface paintUnit) {
+            tree.patch_relayoutNode(paintUnit.patch_getNodeId());
+        }
+    }
+
+    /**
      * Draws another text in place of the text of a RenderNext text paint unit, laid out with the same paint
      * and in the same width and number of lines, until RenderNext lays out the text again.
      * RenderNext lays out its elements in its native code, so a text can't be laid out bigger than it was.
@@ -827,6 +856,40 @@ public final class ElementHostsPatch {
                 forEachDrawnText(group.getChildAt(i), action);
             }
         }
+    }
+
+    /**
+     * @return The RenderNext view on screen that draws the paint unit itself, or null if there is none.
+     */
+    @Nullable
+    public static View findDrawingView(Object unit) {
+        List<View> rootViews;
+        synchronized (rootViewProcessors) {
+            rootViews = new ArrayList<>(rootViewProcessors.keySet());
+        }
+        for (View rootView : rootViews) {
+            View view = findDrawingView(rootView, unit);
+            if (view != null) {
+                return view;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private static View findDrawingView(View view, Object unit) {
+        if (isDrawnBy(view, unit)) {
+            return view;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View drawingView = findDrawingView(group.getChildAt(i), unit);
+                if (drawingView != null) {
+                    return drawingView;
+                }
+            }
+        }
+        return null;
     }
 
     /**

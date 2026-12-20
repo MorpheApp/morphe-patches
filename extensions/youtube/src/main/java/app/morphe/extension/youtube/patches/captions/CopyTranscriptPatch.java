@@ -48,6 +48,7 @@ import app.morphe.extension.youtube.patches.ChaptersHookPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
+import app.morphe.extension.youtube.videoplayer.CopyVideoLinkButton;
 
 /**
  * Copies the transcript of a video, from a button in the transcript panel
@@ -84,10 +85,6 @@ public final class CopyTranscriptPatch {
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
 
-    private static final String COPY_ICON = USE_EXPERIMENTAL_ICONS
-            ? "yt_outline_experimental_copy_vd_theme_24"
-            : "yt_outline_copy_black_24";
-
     /**
      * If the captions of the options sheet are loading, so pressing and holding again does not
      * open a second sheet. Only used on the main thread.
@@ -111,30 +108,38 @@ public final class CopyTranscriptPatch {
      *              Panels reuse their header, so this is called for every panel.
      */
     public static void onPanelHeaderSetUp(@Nullable View panel) {
-        if (panel == null || !Settings.COPY_TRANSCRIPT.get()) return;
+        if (!CaptionsActive.captions()) return;
+        if (panel == null) return;
+
+        final boolean showCopy = Settings.COPY_TRANSCRIPT.get();
+        final boolean showSearch = Settings.TRANSCRIPT_SEARCH.get();
+        if (!showCopy && !showSearch) return;
 
         // The panel is opened after its header is set up.
         panel.post(() -> {
             try {
-                updateCopyButton(panel);
+                ImageView closeButton = panel.findViewById(ID_CLOSE_BUTTON);
+                if (closeButton == null) {
+                    Logger.printDebug(() -> "Panel has no close button");
+                    return;
+                }
+                if (!(closeButton.getParent() instanceof ViewGroup headerRow)) {
+                    Logger.printDebug(() -> "Close button has no parent layout");
+                    return;
+                }
+                if (showCopy) {
+                    updateCopyButton(headerRow, closeButton);
+                }
+                if (showSearch) {
+                    TranscriptSearchPatch.updatePanelButton(headerRow, closeButton);
+                }
             } catch (Exception ex) {
-                Logger.printException(() -> "updateCopyButton failure", ex);
+                Logger.printException(() -> "onPanelHeaderSetUp failure", ex);
             }
         });
     }
 
-    private static void updateCopyButton(View panel) {
-        ImageView closeButton = panel.findViewById(ID_CLOSE_BUTTON);
-        if (closeButton == null) {
-            Logger.printDebug(() -> "Panel has no close button");
-            return;
-        }
-
-        if (!(closeButton.getParent() instanceof ViewGroup headerRow)) {
-            Logger.printDebug(() -> "Close button has no parent layout");
-            return;
-        }
-
+    private static void updateCopyButton(ViewGroup headerRow, ImageView closeButton) {
         int visibility = isTranscriptPanel(EngagementPanel.getLastOpenedPanelId()) ? View.VISIBLE : View.GONE;
         View copyButton = headerRow.findViewWithTag(COPY_BUTTON_TAG);
         View exportButton = headerRow.findViewWithTag(EXPORT_BUTTON_TAG);
@@ -150,7 +155,7 @@ public final class CopyTranscriptPatch {
         if (exportButton != null) exportButton.setVisibility(visibility);
     }
 
-    private static boolean isTranscriptPanel(@Nullable String panelId) {
+    static boolean isTranscriptPanel(@Nullable String panelId) {
         // Such as PAmodern_transcript_view.
         return panelId != null && (panelId.contains("transcript") || panelId.equals(TIMELINE_PANEL_ID));
     }
@@ -162,12 +167,12 @@ public final class CopyTranscriptPatch {
      */
     private static View createCopyButton(ViewGroup headerRow, ImageView closeButton) {
         return createHeaderButton(headerRow, closeButton, COPY_BUTTON_TAG,
-                ResourceUtils.getDrawable(COPY_ICON), "morphe_copy_transcript_title",
+                ResourceUtils.getDrawable(CopyVideoLinkButton.COPY_ICON), "morphe_copy_transcript_title",
                 view -> copyTranscript(), view -> { showOptionsSheet(view); return true; });
     }
 
-    private static View createHeaderButton(ViewGroup headerRow, ImageView closeButton, String tag,
-            Drawable icon, String title, View.OnClickListener click, View.OnLongClickListener longClick) {
+    static ImageView createHeaderButton(ViewGroup headerRow, ImageView closeButton, String tag,
+            Drawable icon, String title, View.OnClickListener click, @Nullable View.OnLongClickListener longClick) {
         View anchor = headerRow.findViewById(ID_ACTION_BUTTON);
         if (anchor == null) {
             anchor = closeButton;
@@ -202,6 +207,7 @@ public final class CopyTranscriptPatch {
      * Called by {@link FlyoutUtils} for the menus of Shorts.
      */
     public static int addFlyoutButton(Object flyoutPanel, int nextButtonIndex, String videoId) {
+        if (!CaptionsActive.captions()) return nextButtonIndex;
         if (!Settings.COPY_TRANSCRIPT.get() || !Settings.COPY_TRANSCRIPT_SHORTS_FLYOUT.get()
                 || videoId.isEmpty()) {
             return nextButtonIndex;
@@ -216,7 +222,7 @@ public final class CopyTranscriptPatch {
         var resource = new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions));
         nextButtonIndex = FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
-                ResourceUtils.getDrawable(COPY_ICON),
+                ResourceUtils.getDrawable(CopyVideoLinkButton.COPY_ICON),
                 str("morphe_copy_transcript_title"),
                 v -> {
                     FlyoutUtils.dismissFlyout();
@@ -235,7 +241,7 @@ public final class CopyTranscriptPatch {
 
     private static Drawable exportIcon() {
         int id = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, EXPORT_ICON);
-        return id == 0 ? ResourceUtils.getDrawable(COPY_ICON) : ResourceUtils.getDrawable(EXPORT_ICON);
+        return id == 0 ? ResourceUtils.getDrawable(CopyVideoLinkButton.COPY_ICON) : ResourceUtils.getDrawable(EXPORT_ICON);
     }
 
     private static void startExport(Context context, @Nullable String videoId) {
@@ -246,7 +252,7 @@ public final class CopyTranscriptPatch {
         TranscriptExportFragment.start(context, videoId, preferredLanguage(videoId));
     }
 
-    @Nullable private static String preferredLanguage(String videoId) {
+    @Nullable static String preferredLanguage(String videoId) {
         String language = CaptionTracks.transcriptLanguage(videoId);
         if (language == null) {
             String primary = CaptionLanguageChoices.primaryPreference();
