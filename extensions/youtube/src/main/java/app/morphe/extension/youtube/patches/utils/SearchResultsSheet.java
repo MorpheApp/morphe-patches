@@ -62,9 +62,9 @@ import app.morphe.extension.youtube.patches.utils.requests.ChannelSearchRequest.
 public final class SearchResultsSheet {
 
     /**
-     * Number of video rows shown at first and appended each time "Show more" is tapped.
-     * Every row creates views and loads a thumbnail, so very large result lists are paginated
-     * instead of adding thousands of rows to the non-virtualized list at once.
+     * Number of videos shown at first, and added each time "Show more" is tapped.
+     * Every row has its own views and thumbnail, and the list is not recycled,
+     * so thousands of results at once freeze the app.
      */
     private static final int VIDEO_BATCH_SIZE = 50;
 
@@ -94,10 +94,6 @@ public final class SearchResultsSheet {
     private boolean isScopeNameSet;
 
     private int visibleVideoCount = VIDEO_BATCH_SIZE;
-    private List<ChannelSearchResult> lastVideoResults = Collections.emptyList();
-    @Nullable
-    private String lastPlaylistId;
-    private boolean lastIsLoadingMore;
 
     /**
      * Shows the sheet.
@@ -185,26 +181,20 @@ public final class SearchResultsSheet {
     }
 
     /**
-     * Scrolls to the first result, such as when the results are sorted differently.
+     * Scrolls to the first result, and shows only the first videos again,
+     * such as when the results are sorted differently.
      */
     public void scrollToTop() {
         scrollView.scrollTo(0, 0);
+        visibleVideoCount = VIDEO_BATCH_SIZE;
     }
 
     /**
      * Removes the results and scrolls to the top, such as when other results are shown.
      */
     public void clear() {
-        scrollView.scrollTo(0, 0);
+        scrollToTop();
         listContainer.removeAllViews();
-        resetPagination();
-    }
-
-    /**
-     * Shows only the first batch of videos again, such as when the results are sorted differently.
-     */
-    public void resetPagination() {
-        visibleVideoCount = VIDEO_BATCH_SIZE;
     }
 
     /**
@@ -242,16 +232,14 @@ public final class SearchResultsSheet {
     }
 
     /**
-     * Shows the videos instead of the results that are shown.
+     * Shows the videos instead of the results that are shown. Only the first videos are shown,
+     * followed by a button that shows more of them.
      *
      * @param playlistId    Playlist the picked video plays in, or null to play the video alone.
      * @param isLoadingMore Whether more results are still searched for, which shows a loading
      *                      animation after the results.
      */
     public void showVideos(List<ChannelSearchResult> results, @Nullable String playlistId, boolean isLoadingMore) {
-        lastVideoResults = results;
-        lastPlaylistId = playlistId;
-        lastIsLoadingMore = isLoadingMore;
         final String listParameter = playlistId == null ? "" : "&list=" + playlistId;
         final int visibleCount = Math.min(visibleVideoCount, results.size());
         Map<String, View> existingRows = getRows();
@@ -270,15 +258,14 @@ public final class SearchResultsSheet {
         }
 
         if (visibleCount < results.size()) {
+            // Recreated with every update, so it always shows more of the latest results.
             LinearLayout footer = new LinearLayout(activity);
             footer.setGravity(Gravity.CENTER);
             footer.setPadding(0, Dim.dp8, 0, Dim.dp8);
-            Button showMore = CustomDialog.createButton(activity,
-                    str("morphe_channel_search_show_more"), () -> {
-                        visibleVideoCount = Math.min(lastVideoResults.size(),
-                                visibleVideoCount + VIDEO_BATCH_SIZE);
-                        showVideos(lastVideoResults, lastPlaylistId, lastIsLoadingMore);
-                    });
+            Button showMore = CustomDialog.createButton(activity, str("morphe_search_results_show_more"), () -> {
+                visibleVideoCount += VIDEO_BATCH_SIZE;
+                showVideos(results, playlistId, isLoadingMore);
+            });
             footer.addView(showMore);
             rows.add(footer);
         }
