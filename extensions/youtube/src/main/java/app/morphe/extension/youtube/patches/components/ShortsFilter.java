@@ -1116,6 +1116,8 @@ public final class ShortsFilter extends Filter {
 
     private static final int REEL_STATIC_HEADER_GROUP_ID =
             ResourceUtils.getIdIdentifier("reel_static_header_group");
+    private static final int ELEMENTS_TOP_BAR_CONTAINER_ID =
+            ResourceUtils.getIdIdentifier("elements_top_bar_container");
 
     /** Shorts headers kept hidden by a pre-draw check. Used only on the main thread. */
     private static final Map<View, Boolean> hiddenShortsHeaders = new WeakHashMap<>();
@@ -1140,7 +1142,8 @@ public final class ShortsFilter extends Filter {
      * Fallback for layouts that look up the header in another way, or add it later.
      */
     public static void hideShortsHeaderInLayout(@Nullable View layout) {
-        if (layout == null || !Settings.HIDE_SHORTS_HEADER.get() || REEL_STATIC_HEADER_GROUP_ID == 0
+        if (layout == null || !Settings.HIDE_SHORTS_HEADER.get()
+                || (REEL_STATIC_HEADER_GROUP_ID == 0 && ELEMENTS_TOP_BAR_CONTAINER_ID == 0)
                 || shortsHeaderLayouts.put(layout, Boolean.TRUE) != null) {
             return;
         }
@@ -1171,23 +1174,48 @@ public final class ShortsFilter extends Filter {
             if (!Settings.HIDE_SHORTS_HEADER.get()) {
                 return;
             }
-            View root = layout.isAttachedToWindow() ? layout.getRootView() : layout;
-            ArrayDeque<View> views = new ArrayDeque<>();
-            views.add(root);
-            while (!views.isEmpty()) {
-                View view = views.poll();
-                if (view == null) {
-                    continue;
-                }
-                if (view.getId() == REEL_STATIC_HEADER_GROUP_ID) {
-                    if (!hiddenShortsHeaders.containsKey(view)) {
-                        Logger.printDebug(() -> "Hidden Shorts header from layout");
+            if (REEL_STATIC_HEADER_GROUP_ID != 0) {
+                View root = layout.isAttachedToWindow() ? layout.getRootView() : layout;
+                ArrayDeque<View> views = new ArrayDeque<>();
+                views.add(root);
+                while (!views.isEmpty()) {
+                    View view = views.poll();
+                    if (view == null) {
+                        continue;
                     }
-                    hideShortsHeader(view);
+                    if (view.getId() == REEL_STATIC_HEADER_GROUP_ID) {
+                        if (!hiddenShortsHeaders.containsKey(view)) {
+                            Logger.printDebug(() -> "Hidden Shorts header from layout");
+                        }
+                        hideShortsHeader(view);
+                    }
+                    if (view instanceof ViewGroup group) {
+                        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                            views.add(group.getChildAt(i));
+                        }
+                    }
                 }
-                if (view instanceof ViewGroup group) {
-                    for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                        views.add(group.getChildAt(i));
+            }
+            if (ELEMENTS_TOP_BAR_CONTAINER_ID != 0) {
+                // Scoped to the Shorts layout, since the resource name is generic.
+                ArrayDeque<View> views = new ArrayDeque<>();
+                views.add(layout);
+                while (!views.isEmpty()) {
+                    View view = views.poll();
+                    if (view == null) {
+                        continue;
+                    }
+                    if (view.getId() == ELEMENTS_TOP_BAR_CONTAINER_ID) {
+                        boolean newlyHidden = !hiddenShortsHeaders.containsKey(view);
+                        hideShortsHeader(view);
+                        if (newlyHidden) {
+                            Logger.printDebug(() -> "Hidden Shorts elements top bar");
+                        }
+                    }
+                    if (view instanceof ViewGroup group) {
+                        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                            views.add(group.getChildAt(i));
+                        }
                     }
                 }
             }
