@@ -784,6 +784,8 @@ public class DisableAutoFeedRefreshPatch {
         for (HiddenPage hidden : hiddenPages) {
             if (hidden.pageRef.get() == page) {
                 Logger.printDebug(() -> "Hidden page is not the current page: " + getPageName(page));
+                // The page starting again can start the inline playback of its feed, so stop it again.
+                stopInlinePlayback();
                 return true;
             }
         }
