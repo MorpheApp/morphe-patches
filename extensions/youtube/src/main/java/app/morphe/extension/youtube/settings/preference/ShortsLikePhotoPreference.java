@@ -1,8 +1,8 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6768
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.settings.preference;
@@ -12,11 +12,13 @@ import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.liquidglass.ShortsLikePhotoSettings;
 import app.morphe.extension.youtube.patches.liquidglass.ShortsLikePhotoStudio;
 
 /**
- * Opens the interactive Shorts custom liked-heart photo picker from Shorts player settings.
+ * Opens the Shorts liked heart photo dialog.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public class ShortsLikePhotoPreference extends Preference {
@@ -42,16 +44,20 @@ public class ShortsLikePhotoPreference extends Preference {
     }
 
     private void initialize(Context context) {
-        ShortsLikePhotoSettings.ensureLoaded(context);
-        setSummary(ShortsLikePhotoSettings.buildSummary(context));
+        updateSummary();
+    }
+
+    private void updateSummary() {
+        setSummary(ShortsLikePhotoSettings.buildSummary());
     }
 
     @Override
     protected void onClick() {
-        Context context = getContext();
-        if (context instanceof Activity activity) {
-            ShortsLikePhotoSettings.ensureLoaded(activity);
-            ShortsLikePhotoStudio.show(activity, () -> setSummary(ShortsLikePhotoSettings.buildSummary(activity)));
+        Activity activity = Utils.findActivity(getContext());
+        if (activity == null) {
+            Logger.printException(() -> "No activity to show the dialog");
+            return;
         }
+        ShortsLikePhotoStudio.show(activity, this::updateSummary);
     }
 }

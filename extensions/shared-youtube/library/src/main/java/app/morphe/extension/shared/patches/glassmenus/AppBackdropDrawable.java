@@ -58,10 +58,12 @@ final class AppBackdropDrawable extends TranslucentDrawable {
     @Nullable
     private View app;
     private long shownTime;
+    private final GlassMenusPatch.GlassDrawable tint;
 
-    AppBackdropDrawable(View menu, float blurRadius) {
+    AppBackdropDrawable(View menu, float blurRadius, GlassMenusPatch.GlassDrawable tint) {
         this.menu = menu;
         this.blurRadius = blurRadius;
+        this.tint = tint;
         setRenderEffect();
         appDrawListener = menu::postInvalidateOnAnimation;
     }
@@ -88,6 +90,7 @@ final class AppBackdropDrawable extends TranslucentDrawable {
         if (app != null) {
             app.getViewTreeObserver().removeOnDrawListener(appDrawListener);
             app = null;
+            setDrawnByRenderer(false);
             return;
         }
 
@@ -126,6 +129,15 @@ final class AppBackdropDrawable extends TranslucentDrawable {
         Rect bounds = getBounds();
         menu.getLocationOnScreen(drawnLocation);
         app.getLocationOnScreen(appLocation);
+
+        GlassMenusPatch.BackdropRenderer renderer = GlassMenusPatch.backdropRenderer;
+        final boolean drawnByRenderer = renderer != null && renderer.isActive() && !GlassBackdrop.isRecording()
+                && renderer.drawBackdrop(canvas, bounds, menu, app,
+                appLocation[0] - drawnLocation[0], appLocation[1] - drawnLocation[1],
+                windowDimAmount(), tint.radius, tint.roundTop, tint.roundBottom);
+        setDrawnByRenderer(drawnByRenderer);
+        if (drawnByRenderer) return;
+
         node.setPosition(bounds);
         RecordingCanvas recording = node.beginRecording();
         try {
@@ -145,6 +157,16 @@ final class AppBackdropDrawable extends TranslucentDrawable {
         // The system blur includes the dim behind the window.
         canvas.drawColor(Color.argb(windowDimAmount(), 0f, 0f, 0f));
         canvas.restoreToCount(saveCount);
+    }
+
+    /**
+     * The tint of the menu is left out while the renderer draws the whole glass.
+     */
+    private void setDrawnByRenderer(boolean drawnByRenderer) {
+        if (tint.drawnByRenderer != drawnByRenderer) {
+            tint.drawnByRenderer = drawnByRenderer;
+            tint.invalidateSelf();
+        }
     }
 
     private float windowDimAmount() {

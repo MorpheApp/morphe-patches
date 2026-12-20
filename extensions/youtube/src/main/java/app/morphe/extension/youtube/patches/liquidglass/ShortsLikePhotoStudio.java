@@ -1,4 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6768
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.patches.liquidglass;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -31,8 +40,8 @@ import android.widget.Switch;
 import android.widget.TextView;
 
 /**
- * Interactive Studio for choosing a custom image/PNG photo that fills the red liked heart
- * ONLY on YouTube Shorts. Tap the heart in the live preview to toggle unliked vs liked!
+ * Dialog that picks the photo that fills the liked heart of the Shorts player.
+ * The heart in the preview can be tapped to show it liked and not liked.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public final class ShortsLikePhotoStudio {
@@ -44,7 +53,6 @@ public final class ShortsLikePhotoStudio {
         if (activity == null || activity.isFinishing()) {
             return;
         }
-        ShortsLikePhotoSettings.ensureLoaded(activity);
 
         MorpheSettingsHelper.ThemeColors theme = MorpheSettingsHelper.resolveTheme(activity);
         boolean uiDark = theme.isDark;
@@ -76,13 +84,13 @@ public final class ShortsLikePhotoStudio {
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
         TextView heading = new TextView(activity);
-        heading.setText("Shorts liked heart");
+        heading.setText(str("morphe_shorts_like_photo_studio_title"));
         heading.setTextColor(titleColor);
         heading.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
         heading.setTypeface(Typeface.DEFAULT_BOLD);
         header.addView(heading, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView hint = new TextView(activity);
-        hint.setText("Tap heart to test");
+        hint.setText(str("morphe_shorts_like_photo_studio_hint"));
         hint.setTextColor(subColor);
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         header.addView(hint);
@@ -112,7 +120,7 @@ public final class ShortsLikePhotoStudio {
         pbLp.topMargin = Math.round(dp(density, 12));
 
         TextView pickBtn = new TextView(activity);
-        pickBtn.setText(ShortsLikePhotoSettings.hasPhoto(activity) ? "Change photo / PNG" : "Pick photo / PNG");
+        pickBtn.setText(ShortsLikePhotoSettings.hasPhoto() ? str("morphe_shorts_like_photo_studio_change") : str("morphe_shorts_like_photo_studio_pick"));
         pickBtn.setGravity(Gravity.CENTER);
         pickBtn.setTextColor(onAccent);
         pickBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
@@ -125,7 +133,7 @@ public final class ShortsLikePhotoStudio {
         photoBtns.addView(pickBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.5f));
 
         TextView clearBtn = new TextView(activity);
-        clearBtn.setText("Remove");
+        clearBtn.setText(str("morphe_settings_remove"));
         clearBtn.setGravity(Gravity.CENTER);
         clearBtn.setTextColor(theme.secondaryText);
         clearBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
@@ -134,7 +142,7 @@ public final class ShortsLikePhotoStudio {
         clearBtn.setBackground(MorpheSettingsHelper.makeRoundedRect(
                 theme.secondaryBg, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
         ));
-        clearBtn.setVisibility(ShortsLikePhotoSettings.hasPhoto(activity) ? View.VISIBLE : View.GONE);
+        clearBtn.setVisibility(ShortsLikePhotoSettings.hasPhoto() ? View.VISIBLE : View.GONE);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.9f);
         clp.leftMargin = Math.round(dp(density, 8));
@@ -148,12 +156,12 @@ public final class ShortsLikePhotoStudio {
         controls.setOrientation(LinearLayout.VERTICAL);
 
         // Fill mode chips
-        TextView modeLbl = makeSectionLabel(activity, density, "FILL SHAPE", subColor);
+        TextView modeLbl = makeSectionLabel(activity, density, str("morphe_shorts_like_photo_studio_section_shape"), subColor);
         controls.addView(modeLbl);
         LinearLayout chipRow = new LinearLayout(activity);
         chipRow.setOrientation(LinearLayout.HORIZONTAL);
-        TextView chipHeart = makeChip(activity, density, "Heart fill");
-        TextView chipOrig = makeChip(activity, density, "Original PNG");
+        TextView chipHeart = makeChip(activity, density, str("morphe_shorts_like_photo_studio_heart_fill"));
+        TextView chipOrig = makeChip(activity, density, str("morphe_shorts_like_photo_studio_original"));
         Runnable syncChips = () -> {
             styleChip(chipHeart, density, ShortsLikePhotoSettings.heartMask, theme);
             styleChip(chipOrig, density, !ShortsLikePhotoSettings.heartMask, theme);
@@ -181,11 +189,11 @@ public final class ShortsLikePhotoStudio {
         controls.addView(chipRow);
 
         // Options card
-        controls.addView(makeSectionLabel(activity, density, "OPTIONS", subColor));
+        controls.addView(makeSectionLabel(activity, density, str("morphe_shorts_like_photo_studio_section_options"), subColor));
         LinearLayout card = makeCard(activity, density, cardBg, strokeColor);
 
         Switch enabledSw = addSwitchRow(activity, density, card,
-                "Show on Shorts", "Replaces the liked heart only on Shorts",
+                str("morphe_shorts_like_photo_studio_enabled_title"), str("morphe_shorts_like_photo_studio_enabled_summary"),
                 ShortsLikePhotoSettings.enabled, titleColor, subColor, accent, true,
                 checked -> {
                     ShortsLikePhotoSettings.enabled = checked;
@@ -195,7 +203,7 @@ public final class ShortsLikePhotoStudio {
                 });
 
         addSwitchRow(activity, density, card,
-                "Fill big heart too", "Also fills the big heart when you double-tap a Short",
+                str("morphe_shorts_like_photo_studio_big_heart_title"), str("morphe_shorts_like_photo_studio_big_heart_summary"),
                 ShortsLikePhotoSettings.bigHeartEnabled, titleColor, subColor, accent, true,
                 checked -> {
                     ShortsLikePhotoSettings.bigHeartEnabled = checked;
@@ -213,7 +221,7 @@ public final class ShortsLikePhotoStudio {
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
         TextView st = new TextView(activity);
-        st.setText("Photo size");
+        st.setText(str("morphe_shorts_like_photo_studio_size_title"));
         st.setTextColor(titleColor);
         st.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         st.setTypeface(Typeface.DEFAULT_BOLD);
@@ -226,19 +234,19 @@ public final class ShortsLikePhotoStudio {
         top.addView(sval);
         sizeBlock.addView(top);
         TextView sd = new TextView(activity);
-        sd.setText("Bigger covers the red edges completely");
+        sd.setText(str("morphe_shorts_like_photo_studio_size_summary"));
         sd.setTextColor(subColor);
         sd.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         sizeBlock.addView(sd);
         SeekBar sb = new SeekBar(activity);
-        sb.setMax(145 - 80);
-        sb.setProgress(ShortsLikePhotoSettings.sizePercent - 80);
+        sb.setMax(ShortsLikePhotoSettings.SIZE_MAX - ShortsLikePhotoSettings.SIZE_MIN);
+        sb.setProgress(ShortsLikePhotoSettings.sizePercent - ShortsLikePhotoSettings.SIZE_MIN);
         sb.setProgressTintList(ColorStateList.valueOf(accent));
         sb.setThumbTintList(ColorStateList.valueOf(accent));
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                int v = 80 + progress;
+                int v = ShortsLikePhotoSettings.SIZE_MIN + progress;
                 sval.setText(v + "%");
                 if (fromUser) {
                     ShortsLikePhotoSettings.sizePercent = v;
@@ -261,7 +269,7 @@ public final class ShortsLikePhotoStudio {
         card.addView(makeDivider(activity, density, titleColor));
 
         addSwitchRow(activity, density, card,
-                "Thin white rim", "Adds a subtle outline around Heart fill photos",
+                str("morphe_shorts_like_photo_studio_rim_title"), str("morphe_shorts_like_photo_studio_rim_summary"),
                 ShortsLikePhotoSettings.borderEnabled, titleColor, subColor, accent, false,
                 checked -> {
                     ShortsLikePhotoSettings.borderEnabled = checked;
@@ -277,23 +285,23 @@ public final class ShortsLikePhotoStudio {
         scrollLp.topMargin = Math.round(dp(density, 4));
         root.addView(scroll, scrollLp);
 
-        pickBtn.setOnClickListener(v -> ShortsLikePhotoSettings.launchPicker(activity, () -> {
-            pickBtn.setText("Change photo / PNG");
+        pickBtn.setOnClickListener(v -> ShortsLikePhotoSettings.launchPicker(() -> {
+            pickBtn.setText(str("morphe_shorts_like_photo_studio_change"));
             clearBtn.setVisibility(View.VISIBLE);
             enabledSw.setChecked(true);
             preview.liked = true;
             preview.invalidate();
         }));
         clearBtn.setOnClickListener(v -> {
-            ShortsLikePhotoSettings.clearPhoto(activity);
-            pickBtn.setText("Pick photo / PNG");
+            ShortsLikePhotoSettings.clearPhoto();
+            pickBtn.setText(str("morphe_shorts_like_photo_studio_pick"));
             clearBtn.setVisibility(View.GONE);
             preview.invalidate();
         });
 
         // Done button
         TextView doneBtn = new TextView(activity);
-        doneBtn.setText("Done");
+        doneBtn.setText(str("morphe_liquid_glass_studio_done"));
         doneBtn.setGravity(Gravity.CENTER);
         doneBtn.setTextColor(onAccent);
         doneBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
@@ -406,6 +414,7 @@ public final class ShortsLikePhotoStudio {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         tv.setTypeface(Typeface.DEFAULT_BOLD);
         tv.setLetterSpacing(0.06f);
+        tv.setAllCaps(true);
         tv.setPadding(Math.round(dp(density, 6)), Math.round(dp(density, 12)), 0, Math.round(dp(density, 6)));
         return tv;
     }
@@ -486,17 +495,17 @@ public final class ShortsLikePhotoStudio {
                 canvas.drawPath(p, paint);
                 canvas.restore();
                 paint.setStyle(Paint.Style.FILL);
-                canvas.drawText("Unliked • Tap to like", cx, h - dp(dm.density, 20), text);
+                canvas.drawText(str("morphe_shorts_like_photo_studio_preview_unliked"), cx, h - dp(dm.density, 20), text);
                 return;
             }
 
-            Bitmap bm = ShortsLikePhotoSettings.getRenderBitmap(getContext());
+            Bitmap bm = ShortsLikePhotoSettings.getRenderBitmap();
             if (bm != null && ShortsLikePhotoSettings.enabled) {
                 float scaled = heartBox * (ShortsLikePhotoSettings.sizePercent / 112f);
                 dst.set(cx - scaled * 0.5f, cy - scaled * 0.5f,
                         cx + scaled * 0.5f, cy + scaled * 0.5f);
                 canvas.drawBitmap(bm, null, dst, paint);
-                canvas.drawText("Liked (custom) • Tap to unlike", cx, h - dp(dm.density, 20), text);
+                canvas.drawText(str("morphe_shorts_like_photo_studio_preview_liked_custom"), cx, h - dp(dm.density, 20), text);
             } else {
                 Path p = ShortsLikePhotoSettings.createHeartPath(heartBox, heartBox * 0.04f);
                 canvas.save();
@@ -506,8 +515,8 @@ public final class ShortsLikePhotoStudio {
                 canvas.drawPath(p, paint);
                 canvas.restore();
                 String msg = bm == null
-                        ? "Liked (default) • Pick a photo below"
-                        : "Liked (default) • Turned off";
+                        ? str("morphe_shorts_like_photo_studio_preview_liked_no_photo")
+                        : str("morphe_shorts_like_photo_studio_preview_liked_off");
                 canvas.drawText(msg, cx, h - dp(dm.density, 20), text);
             }
         }

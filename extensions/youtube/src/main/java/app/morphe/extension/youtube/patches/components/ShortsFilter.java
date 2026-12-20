@@ -51,6 +51,7 @@ import app.morphe.extension.shared.innertube.PushNotification.PushNotificationSu
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.youtube.patches.LayoutReloadObserverPatch;
+import app.morphe.extension.youtube.patches.liquidglass.ShortsSeekbarPositionPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -1021,7 +1022,7 @@ public final class ShortsFilter extends Filter {
      * Injection point.
      */
     public static int getNavigationBarHeight(int original) {
-        return HIDE_SHORTS_NAVIGATION_BAR
+        return HIDE_SHORTS_NAVIGATION_BAR || ShortsSeekbarPositionPatch.isFullScreenShorts()
                 ? HIDDEN_NAVIGATION_BAR_VERTICAL_HEIGHT
                 : original;
     }

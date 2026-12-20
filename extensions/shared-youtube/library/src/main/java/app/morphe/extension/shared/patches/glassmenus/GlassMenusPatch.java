@@ -181,6 +181,34 @@ public final class GlassMenusPatch {
     }
 
     /**
+     * Draws the app behind a menu in another glass style, in place of the blur.
+     */
+    public interface BackdropRenderer {
+        /**
+         * @return If the menus are drawn by this renderer, so the system does not blur behind them.
+         */
+        boolean isActive();
+
+        /**
+         * Draws the window of the activity behind the menu.
+         *
+         * @param bounds     The bounds of the backdrop, in the menu.
+         * @param appOffsetX Where the window of the activity starts, relative to the menu.
+         * @param dimAmount  How much the window behind the menu is dimmed.
+         * @return If it was drawn. If not, the blurred window is drawn.
+         */
+        boolean drawBackdrop(Canvas canvas, Rect bounds, View menu, View app, int appOffsetX, int appOffsetY,
+                             float dimAmount, float cornerRadius, boolean roundTop, boolean roundBottom);
+    }
+
+    @Nullable
+    static volatile BackdropRenderer backdropRenderer;
+
+    public static void setBackdropRenderer(@Nullable BackdropRenderer renderer) {
+        backdropRenderer = renderer;
+    }
+
+    /**
      * The blur behind a menu needs Android 12.
      */
     public static final class GlassMenusAvailability implements Setting.Availability {
@@ -670,7 +698,7 @@ public final class GlassMenusPatch {
 
             originalBackground = background;
             tint = new GlassDrawable(corners == CORNERS_NONE ? 0 : cornerRadiusOf(originalBackground));
-            appBackdrop = new AppBackdropDrawable(view, blurRadiusPx());
+            appBackdrop = new AppBackdropDrawable(view, blurRadiusPx(), tint);
             updateOpacity();
 
             menuColors.addAll(menuColors(view.getContext()));
@@ -959,7 +987,8 @@ public final class GlassMenusPatch {
         }
 
         private boolean isSystemBlurred() {
-            return blurEnabled && blur != null;
+            BackdropRenderer renderer = backdropRenderer;
+            return blurEnabled && blur != null && (renderer == null || !renderer.isActive());
         }
 
         private void updateOpacity() {
@@ -1210,12 +1239,16 @@ public final class GlassMenusPatch {
     /**
      * A translucent tint of the app background with rounded corners and a light rim.
      */
-    private static final class GlassDrawable extends TranslucentDrawable {
+    static final class GlassDrawable extends TranslucentDrawable {
         private static final float RIM_WIDTH = Dim.dp(1);
 
         float radius;
-        private boolean roundTop = true;
-        private boolean roundBottom = true;
+        boolean roundTop = true;
+        boolean roundBottom = true;
+        /**
+         * If the backdrop renderer drew the glass of the menu, so the tint is not drawn over it.
+         */
+        boolean drawnByRenderer;
         private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path fillPath = new Path();
@@ -1283,6 +1316,7 @@ public final class GlassMenusPatch {
 
         @Override
         public void draw(@NonNull Canvas canvas) {
+            if (drawnByRenderer) return;
             canvas.drawPath(fillPath, fill);
             canvas.drawPath(rimPath, rim);
         }

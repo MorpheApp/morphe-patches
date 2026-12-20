@@ -1,113 +1,86 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6768
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.patches.liquidglass;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.util.DisplayMetrics;
-import android.util.Log;
-import android.util.TypedValue;
+import android.content.res.Resources;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.settings.Settings;
+
 /**
- * Repositions the YouTube Shorts default seekbar anywhere along the Y-axis (0% bottom to 100% top).
- *
- * <p>Uses an {@link ViewTreeObserver.OnPreDrawListener} across ALL active Shorts overlays and
- * {@code InlineTimeBarWrapper} instances so YouTube cannot snap {@code translationY} back to 0
- * during layout, swipe, or playback animations.
+ * Moves the seekbar of the Shorts player up, from where the app places it (0%) to near the top of the screen (100%),
+ * and changes its side margins.
+ * <p>
+ * The app sets the position of the seekbar again during layout, swipes and animations,
+ * so the position is set again before every draw.
  */
 @SuppressWarnings("unused")
 public final class ShortsSeekbarPositionPatch {
 
-    private static final String TAG = "ShortsSeekbar";
-
-    private static int reelTimeBarId;
-    private static int timeBarRefId;
-    private static int overlayContainerId;
-    private static int pageContainerId;
+    private static final int reelTimeBarId = ResourceUtils.getIdIdentifier("reel_time_bar");
+    private static final int timeBarReferenceId = ResourceUtils.getIdIdentifier("time_bar_reference_view");
+    private static final int overlayContainerId = ResourceUtils.getIdIdentifier("reel_player_overlay_container");
+    private static final int pageContainerId = ResourceUtils.getIdIdentifier("reel_player_page_container");
 
     private static final Map<ViewGroup, Boolean> trackedWrappers = new WeakHashMap<>();
-    private static final Map<ViewGroup, Boolean> trackedRoots = new WeakHashMap<>();
-    private static final Map<ViewGroup, WeakReference<View>> refViewByRoot = new WeakHashMap<>();
-    private static final int[] LOC = new int[2];
-    private static int lastLoggedPct = -1;
-    private static long lastLogMs;
+    private static final int[] LOCATION = new int[2];
 
     private ShortsSeekbarPositionPatch() {
     }
 
-    public static void setDefaultYOffsetDp(int offsetDp) {
-        ShortsSeekbarSettings.setDefaultPatchYOffsetDp(offsetDp);
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
     }
 
-    public static boolean shouldSkipShortsBottomInset(View shortsFragmentLayout) {
-        if (shortsFragmentLayout != null) {
-            ShortsSeekbarSettings.ensureLoaded(shortsFragmentLayout.getContext());
-        }
-        return ShortsSeekbarSettings.edgeToEdgeShorts
-                && ShortsSeekbarSettings.isAnyShortsNavigationBarHidden();
+    /**
+     * @return If the Shorts player fills the screen down to the bottom, with the navigation bar hidden.
+     */
+    public static boolean isFullScreenShorts() {
+        return isPatchIncluded() && ShortsSeekbarSettings.fullScreenShorts
+                && (Settings.HIDE_SHORTS_NAVIGATION_BAR.get() || Settings.HIDE_NAVIGATION_BAR.get());
     }
 
-    public static boolean shouldZeroShortsBottomRoom() {
-        return ShortsSeekbarSettings.edgeToEdgeShorts
-                && ShortsSeekbarSettings.isAnyShortsNavigationBarHidden();
-    }
-
-    /** Called from {@code ShortsCustomLikePatch.onShortsViewCreated} so we also track every Shorts root. */
-    public static void onShortsRootCreated(View view) {
-        if (!(view instanceof ViewGroup root) || trackedRoots.containsKey(root)) {
-            return;
-        }
-        Context ctx = root.getContext();
-        ShortsSeekbarSettings.ensureLoaded(ctx);
-        initIds(ctx);
-        trackedRoots.put(root, Boolean.TRUE);
-        root.addOnAttachStateChangeListener(new RootEnforcer(root));
-        Log.i(TAG, "Tracking Shorts root=" + root.getClass().getSimpleName()
-                + " reelTimeBarId=" + reelTimeBarId + " refId=" + timeBarRefId
-                + " pct=" + ShortsSeekbarSettings.yOffsetPercent);
-    }
-
-    /** Hooked at index 0 of {@code InlineTimeBarWrapper.onLayout(...)}. */
+    /**
+     * Injection point.
+     * Called when an InlineTimeBarWrapper is laid out.
+     */
     public static void onInlineTimeBarWrapperLayout(ViewGroup wrapper) {
-        if (wrapper == null) {
-            return;
-        }
-        Context context = wrapper.getContext();
-        ShortsSeekbarSettings.ensureLoaded(context);
-        initIds(context);
+        try {
+            if (trackedWrappers.containsKey(wrapper)) {
+                return;
+            }
+            if (!ShortsSeekbarSettings.isSeekbarChanged() || !isShortsWrapper(wrapper)) {
+                return;
+            }
 
-        if (!isShortsWrapper(wrapper)) {
-            return;
-        }
-        if (!trackedWrappers.containsKey(wrapper)) {
             trackedWrappers.put(wrapper, Boolean.TRUE);
+            // The seekbar is moved outside the bounds of its parents.
+            disableAncestorClipping(wrapper);
             wrapper.addOnAttachStateChangeListener(new WrapperEnforcer(wrapper));
-            Log.i(TAG, "Found Shorts InlineTimeBarWrapper id=" + safeResName(wrapper)
-                    + " parent=" + (wrapper.getParent() instanceof View p ? p.getClass().getSimpleName() + "(" + safeResName(p) + ")" : "null")
-                    + " pct=" + ShortsSeekbarSettings.yOffsetPercent);
+            applyShortsPositioning(wrapper);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onInlineTimeBarWrapperLayout failure", ex);
         }
-        applyShortsPositioning(wrapper, false);
     }
 
-    public static void refreshShortsSeekbar() {
-        lastLoggedPct = -1;
+    static void refreshShortsSeekbar() {
         for (ViewGroup wrapper : new ArrayList<>(trackedWrappers.keySet())) {
-            if (wrapper != null) {
-                wrapper.post(() -> applyShortsPositioning(wrapper, true));
-            }
-        }
-        for (ViewGroup root : new ArrayList<>(trackedRoots.keySet())) {
-            if (root != null) {
-                root.post(() -> enforceInRoot(root, true));
-            }
+            wrapper.post(() -> applyShortsPositioning(wrapper));
         }
     }
 
@@ -115,162 +88,79 @@ public final class ShortsSeekbarPositionPatch {
         if (reelTimeBarId != 0 && wrapper.getId() == reelTimeBarId) {
             return true;
         }
-        ViewParent p = wrapper.getParent();
-        for (int i = 0; i < 8 && p instanceof View pv; i++) {
-            int id = pv.getId();
+        ViewParent parent = wrapper.getParent();
+        for (int i = 0; i < 8 && parent instanceof View parentView; i++) {
+            final int id = parentView.getId();
             if ((overlayContainerId != 0 && id == overlayContainerId)
                     || (pageContainerId != 0 && id == pageContainerId)) {
                 return true;
             }
-            p = pv.getParent();
+            parent = parentView.getParent();
         }
         return false;
     }
 
-    private static void enforceInRoot(ViewGroup root, boolean forceLog) {
-        if (!root.isAttachedToWindow()) {
-            return;
-        }
-        if (reelTimeBarId != 0) {
-            List<ViewGroup> found = new ArrayList<>();
-            findViewsById(root, reelTimeBarId, found);
-            for (ViewGroup w : found) {
-                if (!trackedWrappers.containsKey(w)) {
-                    trackedWrappers.put(w, Boolean.TRUE);
-                    Log.i(TAG, "Found reel_time_bar in Shorts root=" + w.getClass().getSimpleName()
-                            + " parent=" + (w.getParent() instanceof View p ? p.getClass().getSimpleName() + "(" + safeResName(p) + ")" : "null"));
-                }
-                applyShortsPositioning(w, forceLog);
+    private static void applyShortsPositioning(ViewGroup wrapper) {
+        try {
+            if (!wrapper.isAttachedToWindow()) {
+                return;
             }
-        }
-    }
 
-    private static void findViewsById(ViewGroup group, int id, List<ViewGroup> out) {
-        for (int i = 0, c = group.getChildCount(); i < c; i++) {
-            View child = group.getChildAt(i);
-            if (child.getId() == id && child instanceof ViewGroup vg) {
-                out.add(vg);
-            } else if (child instanceof ViewGroup vg) {
-                findViewsById(vg, id, out);
+            View root = wrapper.getRootView();
+            Resources resources = wrapper.getResources();
+            final float screenHeight = root.getHeight() > 0
+                    ? root.getHeight()
+                    : resources.getDisplayMetrics().heightPixels;
+            final float topSafePx = getStatusBarHeight(resources) + Dim.dp(44);
+
+            // The wrapper can fill the screen. Then the seekbar in it is moved, which also keeps the touches
+            // of the seekbar working anywhere on the screen.
+            View child = wrapper.getChildCount() > 0 ? wrapper.getChildAt(0) : null;
+            final boolean wrapperIsFullScreen = wrapper.getHeight() > screenHeight * 0.5f;
+            View target = (wrapperIsFullScreen && child != null) ? child : wrapper;
+            if (wrapperIsFullScreen && wrapper.getTranslationY() != 0f) {
+                wrapper.setTranslationY(0f);
             }
-        }
-    }
 
-    private static void applyShortsPositioning(ViewGroup wrapper, boolean forceLog) {
-        if (wrapper == null || !wrapper.isAttachedToWindow()) {
-            return;
-        }
-        Context ctx = wrapper.getContext();
-        DisplayMetrics dm = ctx.getResources().getDisplayMetrics();
+            final int targetHeight = target.getHeight();
+            final float barHeight = (targetHeight > 0 && targetHeight < screenHeight * 0.3f)
+                    ? targetHeight
+                    : Dim.dp(44);
 
-        // Allow free vertical travel across the entire screen without clipping.
-        disableAncestorClipping(wrapper, 6);
+            target.getLocationOnScreen(LOCATION);
+            final float naturalBottomY = (LOCATION[1] - target.getTranslationY()) + targetHeight;
+            final float naturalBottomGap;
+            if (targetHeight > 0 && targetHeight < screenHeight * 0.5f
+                    && naturalBottomY > screenHeight * 0.45f && naturalBottomY <= screenHeight + barHeight) {
+                naturalBottomGap = Math.max(0f, screenHeight - naturalBottomY);
+            } else {
+                naturalBottomGap = Dim.dp(18);
+            }
 
-        View root = wrapper.getRootView();
-        float screenH = (root != null && root.getHeight() > 0) ? root.getHeight() : dm.heightPixels;
-        int statusBarPx = getStatusBarHeight(ctx, dm);
-        float topSafePx = statusBarPx + TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 44f, dm);
-        float wrapperH = Math.max(wrapper.getHeight(),
-                TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 28f, dm));
+            final float maxLiftPx = Math.max(0f, screenHeight - naturalBottomGap - topSafePx - barHeight);
+            final float targetTranslationY = -(maxLiftPx * (ShortsSeekbarSettings.yOffsetPercent / 100f));
+            if (Math.abs(target.getTranslationY() - targetTranslationY) > 0.5f) {
+                target.setTranslationY(targetTranslationY);
+            }
+            // The other view is not moved, so the seekbar is never moved twice.
+            if (target == wrapper && child != null && child.getTranslationY() != 0f) {
+                child.setTranslationY(0f);
+            }
 
-        // reel_time_bar (InlineTimeBarWrapper) is full-screen (wH == screenH)!
-        // Moving the child seekbar inside the full-screen wrapper gives full Y-axis travel
-        // AND keeps native touch hit-testing across the entire screen height.
-        View child = wrapper.getChildCount() > 0 ? wrapper.getChildAt(0) : null;
-        boolean wrapperIsFullScreen = wrapper.getHeight() > screenH * 0.5f;
-        View target = (wrapperIsFullScreen && child != null) ? child : wrapper;
-        if (wrapperIsFullScreen && wrapper.getTranslationY() != 0f) {
-            wrapper.setTranslationY(0f);
-        }
-
-        int targetH = target.getHeight();
-        float barH = (targetH > 0 && targetH < screenH * 0.3f)
-                ? targetH
-                : TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 44f, dm);
-
-        float curTY = target.getTranslationY();
-        target.getLocationOnScreen(LOC);
-        float naturalBottomY = (LOC[1] - curTY) + targetH;
-        float naturalBottomGap;
-        if (targetH > 0 && targetH < screenH * 0.5f && naturalBottomY > screenH * 0.45f && naturalBottomY <= screenH + barH) {
-            naturalBottomGap = Math.max(0f, screenH - naturalBottomY);
-        } else {
-            naturalBottomGap = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 18f, dm);
-        }
-
-        float maxLiftPx = Math.max(0f, screenH - naturalBottomGap - topSafePx - barH);
-        int pct = ShortsSeekbarSettings.yOffsetPercent;
-        float targetTY = -(maxLiftPx * (SeekbarRenderer.clamp(pct, 0f, 100f) / 100f));
-
-        if (Math.abs(target.getTranslationY() - targetTY) > 0.5f) {
-            target.setTranslationY(targetTY);
-        }
-        // Keep the sibling/other view unshifted so we never double-translate.
-        if (target == wrapper && child != null && child.getTranslationY() != 0f) {
-            child.setTranslationY(0f);
-        }
-
-        // Side margins on time_bar_reference_view.
-        if (timeBarRefId != 0 && root instanceof ViewGroup rootVg) {
-            WeakReference<View> refHolder = refViewByRoot.get(rootVg);
-            View refView = refHolder != null ? refHolder.get() : null;
-            if (refView == null || !refView.isAttachedToWindow()) {
-                refView = rootVg.findViewById(timeBarRefId);
-                if (refView != null) {
-                    refViewByRoot.put(rootVg, new WeakReference<>(refView));
+            final int sideMarginDp = ShortsSeekbarSettings.sideMarginDp;
+            if (sideMarginDp > 0 && timeBarReferenceId != 0) {
+                View reference = root.findViewById(timeBarReferenceId);
+                if (reference != null && reference.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params) {
+                    final int sidePx = Dim.dp(sideMarginDp);
+                    if (params.leftMargin != sidePx || params.rightMargin != sidePx) {
+                        params.leftMargin = sidePx;
+                        params.rightMargin = sidePx;
+                        reference.setLayoutParams(params);
+                    }
                 }
             }
-            if (refView != null && refView.getLayoutParams() instanceof ViewGroup.MarginLayoutParams lp) {
-                int sidePx = ShortsSeekbarSettings.sideMarginDp <= 0
-                        ? 0
-                        : Math.round(TypedValue.applyDimension(
-                                TypedValue.COMPLEX_UNIT_DIP, ShortsSeekbarSettings.sideMarginDp, dm));
-                if (lp.leftMargin != sidePx || lp.rightMargin != sidePx) {
-                    lp.leftMargin = sidePx;
-                    lp.rightMargin = sidePx;
-                    refView.setLayoutParams(lp);
-                }
-            }
-        }
-
-        long now = android.os.SystemClock.uptimeMillis();
-        if (forceLog || pct != lastLoggedPct || now - lastLogMs > 3000L) {
-            lastLoggedPct = pct;
-            lastLogMs = now;
-            Log.i(TAG, "apply pct=" + pct + "% target=" + target.getClass().getSimpleName()
-                    + " fullWrap=" + wrapperIsFullScreen + " tH=" + targetH + " barH=" + Math.round(barH)
-                    + " maxLift=" + Math.round(maxLiftPx) + " targetTY=" + Math.round(targetTY)
-                    + " actualTY=" + Math.round(target.getTranslationY())
-                    + " locY=" + LOC[1] + " screenH=" + Math.round(screenH)
-                    + " natGap=" + Math.round(naturalBottomGap));
-        }
-    }
-
-    private static final class RootEnforcer implements View.OnAttachStateChangeListener,
-            ViewTreeObserver.OnPreDrawListener {
-        private final ViewGroup root;
-
-        RootEnforcer(ViewGroup root) {
-            this.root = root;
-            if (root.isAttachedToWindow()) {
-                onViewAttachedToWindow(root);
-            }
-        }
-
-        @Override
-        public void onViewAttachedToWindow(View v) {
-            v.getViewTreeObserver().addOnPreDrawListener(this);
-        }
-
-        @Override
-        public void onViewDetachedFromWindow(View v) {
-            v.getViewTreeObserver().removeOnPreDrawListener(this);
-        }
-
-        @Override
-        public boolean onPreDraw() {
-            enforceInRoot(root, false);
-            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "applyShortsPositioning failure", ex);
         }
     }
 
@@ -286,71 +176,35 @@ public final class ShortsSeekbarPositionPatch {
         }
 
         @Override
-        public void onViewAttachedToWindow(View v) {
-            v.getViewTreeObserver().addOnPreDrawListener(this);
+        public void onViewAttachedToWindow(View view) {
+            view.getViewTreeObserver().addOnPreDrawListener(this);
         }
 
         @Override
-        public void onViewDetachedFromWindow(View v) {
-            v.getViewTreeObserver().removeOnPreDrawListener(this);
+        public void onViewDetachedFromWindow(View view) {
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
         }
 
         @Override
         public boolean onPreDraw() {
-            applyShortsPositioning(wrapper, false);
+            applyShortsPositioning(wrapper);
             return true;
         }
     }
 
-    private static void disableAncestorClipping(View view, int maxLevels) {
-        if (view instanceof ViewGroup self) {
-            if (self.getClipChildren()) self.setClipChildren(false);
-            if (self.getClipToPadding()) self.setClipToPadding(false);
-        }
+    private static void disableAncestorClipping(ViewGroup view) {
+        view.setClipChildren(false);
+        view.setClipToPadding(false);
         ViewParent parent = view.getParent();
-        for (int i = 0; i < maxLevels && parent instanceof ViewGroup vg; i++) {
-            if (vg.getClipChildren()) vg.setClipChildren(false);
-            if (vg.getClipToPadding()) vg.setClipToPadding(false);
-            parent = vg.getParent();
+        for (int i = 0; i < 6 && parent instanceof ViewGroup group; i++) {
+            group.setClipChildren(false);
+            group.setClipToPadding(false);
+            parent = group.getParent();
         }
     }
 
-    private static int getStatusBarHeight(Context context, DisplayMetrics dm) {
-        int resId = context.getResources().getIdentifier("status_bar_height", "dimen", "android");
-        if (resId > 0) {
-            return context.getResources().getDimensionPixelSize(resId);
-        }
-        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 28f, dm));
-    }
-
-    private static String safeResName(View v) {
-        int id = v.getId();
-        if (id == View.NO_ID) return "NO_ID";
-        try {
-            return v.getResources().getResourceEntryName(id);
-        } catch (Throwable ignored) {
-            return String.valueOf(id);
-        }
-    }
-
-    /** Always returns false so YouTube draws its native default seekbar. */
-    public static boolean drawCustomSeekbar(View seekbarView, Canvas canvas) {
-        return false;
-    }
-
-    private static void initIds(Context context) {
-        String pkg = context.getPackageName();
-        if (reelTimeBarId == 0) {
-            reelTimeBarId = context.getResources().getIdentifier("reel_time_bar", "id", pkg);
-        }
-        if (timeBarRefId == 0) {
-            timeBarRefId = context.getResources().getIdentifier("time_bar_reference_view", "id", pkg);
-        }
-        if (overlayContainerId == 0) {
-            overlayContainerId = context.getResources().getIdentifier("reel_player_overlay_container", "id", pkg);
-        }
-        if (pageContainerId == 0) {
-            pageContainerId = context.getResources().getIdentifier("reel_player_page_container", "id", pkg);
-        }
+    private static int getStatusBarHeight(Resources resources) {
+        final int id = resources.getIdentifier("status_bar_height", "dimen", "android");
+        return id > 0 ? resources.getDimensionPixelSize(id) : Dim.dp(28);
     }
 }

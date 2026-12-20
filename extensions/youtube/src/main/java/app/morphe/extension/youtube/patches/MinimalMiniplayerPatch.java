@@ -68,6 +68,7 @@ import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
 import app.morphe.extension.youtube.patches.playback.PlaybackSessionPatch;
 import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerLabel;
@@ -1923,6 +1924,11 @@ public final class MinimalMiniplayerPatch {
      * The glass is the bar, which is where the player is in the bar container.
      */
     private static final GlassCapsuleDrawable.Host GLASS_HOST = new GlassCapsuleDrawable.Host() {
+        @Override
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas) {
+            return LiquidGlassNavBar.drawCapsule(drawable, this, canvas, false);
+        }
+
         @Override
         public void getCapsule(Rect bounds, RectF capsule) {
             View container = glassContainerRef.get();

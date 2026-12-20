@@ -1,8 +1,8 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6768
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.settings.preference;
@@ -12,11 +12,13 @@ import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassStudio;
 
 /**
- * Opens the interactive Liquid Glass live preview studio from Navigation bar settings.
+ * Opens the liquid glass dialog.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public class LiquidGlassPreference extends Preference {
@@ -42,16 +44,20 @@ public class LiquidGlassPreference extends Preference {
     }
 
     private void initialize(Context context) {
-        LiquidGlassSettings.ensureLoaded(context);
+        updateSummary();
+    }
+
+    private void updateSummary() {
         setSummary(LiquidGlassSettings.buildSummary());
     }
 
     @Override
     protected void onClick() {
-        Context context = getContext();
-        if (context instanceof Activity activity) {
-            LiquidGlassSettings.ensureLoaded(activity);
-            LiquidGlassStudio.show(activity, () -> setSummary(LiquidGlassSettings.buildSummary()));
+        Activity activity = Utils.findActivity(getContext());
+        if (activity == null) {
+            Logger.printException(() -> "No activity to show the dialog");
+            return;
         }
+        LiquidGlassStudio.show(activity, this::updateSummary);
     }
 }

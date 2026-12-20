@@ -1,6 +1,12 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6768
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.patches.liquidglass;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
@@ -14,11 +20,14 @@ import android.graphics.RenderNode;
 import android.graphics.RuntimeShader;
 import android.graphics.Shader;
 import android.os.Build;
-import android.util.Log;
-import android.util.TypedValue;
+
+import androidx.annotation.RequiresApi;
+
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
- * Shared Apple Liquid Glass GPU renderer (Android 13+ AGSL RuntimeShader) used by:
+ * Liquid glass renderer (Android 13+ AGSL RuntimeShader), used by:
  * - Bottom navigation bar (capsule + magnifying active tab bubble)
  * - Floating minimal miniplayer
  * - Glass menus, bottom sheets, popups & dialogs (supports separate top/bottom corner radii)
@@ -26,8 +35,6 @@ import android.util.TypedValue;
  * - Interactive live preview studio in Settings
  */
 public final class LiquidGlassEngine {
-
-    private static final String TAG = "LiquidGlassNavBar";
 
     private static final String LIQUID_GLASS_AGSL = """
             uniform shader content;
@@ -390,6 +397,7 @@ public final class LiquidGlassEngine {
         boolean record(Canvas rec);
     }
 
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private static final class Api33 {
         static boolean render(
                 Surface s,
@@ -502,9 +510,9 @@ public final class LiquidGlassEngine {
                 canvas.drawRenderNode(s.effectNode);
                 canvas.restoreToCount(save);
                 return true;
-            } catch (Throwable t) {
+            } catch (Exception ex) {
                 s.failed = true;
-                Log.e(TAG, "AGSL render failed for " + s.name, t);
+                Logger.printException(() -> "Liquid glass render failed for " + s.name, ex);
                 return false;
             }
         }
@@ -591,17 +599,11 @@ public final class LiquidGlassEngine {
         canvas.restoreToCount(save);
     }
 
-    public static int resolvePageBackground(Context context, boolean isDark) {
-        try {
-            TypedValue tv = new TypedValue();
-            if (context.getTheme().resolveAttribute(android.R.attr.colorBackground, tv, true)
-                    && tv.type >= TypedValue.TYPE_FIRST_COLOR_INT
-                    && tv.type <= TypedValue.TYPE_LAST_COLOR_INT) {
-                return tv.data | 0xFF000000;
-            }
-        } catch (Throwable ignored) {
-        }
-        return isDark ? 0xFF0F0F0F : 0xFFFFFFFF;
+    /**
+     * @return The color below the content drawn into the glass, so it is never see-through.
+     */
+    public static int resolvePageBackground() {
+        return ThemeUtils.getAppBackgroundColor();
     }
 
     public static int withAlpha(int color, float alpha) {

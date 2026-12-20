@@ -100,6 +100,9 @@ import app.morphe.extension.shared.innertube.IconOuterClass.Icon;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.patches.ButtonsOrder;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
+import app.morphe.extension.youtube.patches.liquidglass.ShortsSeekbarPositionPatch;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -1250,6 +1253,10 @@ public final class NavigationBarPatch {
      * when they change ({@link BlurSourceWatcher}).
      */
     public static void drawNavigationBarBlurSource(View source, Canvas canvas) {
+        if (LiquidGlassSettings.isNavbarActive()) {
+            LiquidGlassNavBar.onBlurSourceSeen(source);
+        }
+
         // The app places the copy for the laid out bar, so while the bar slides on scroll the copy is
         // moved back by the slide. Otherwise, the player surface drawn in the copy is moved with the bar.
         View container = bottomBarContainerRef.get();
@@ -1501,7 +1508,7 @@ public final class NavigationBarPatch {
      * @param shortsFragmentLayout The layout of the Shorts player fragment.
      */
     public static void setShortsPlayerBottomInset(View shortsFragmentLayout) {
-        if (!SETS_SHORTS_PLAYER_BOTTOM_ROOM) {
+        if (!SETS_SHORTS_PLAYER_BOTTOM_ROOM || ShortsSeekbarPositionPatch.isFullScreenShorts()) {
             return;
         }
 
@@ -1551,7 +1558,7 @@ public final class NavigationBarPatch {
      * @param original The room the Shorts player reserves below itself for the navigation bar.
      */
     public static int getShortsPlayerBottomRoom(int original) {
-        return SETS_SHORTS_PLAYER_BOTTOM_ROOM ? 0 : original;
+        return SETS_SHORTS_PLAYER_BOTTOM_ROOM || ShortsSeekbarPositionPatch.isFullScreenShorts() ? 0 : original;
     }
 
     /**
@@ -1776,9 +1783,17 @@ public final class NavigationBarPatch {
      * turned off with a feature flag, and then a long press ends as a tap. The long press of the buttons
      * is found here instead, and the touch that ends it is changed to a cancel, so the button is not tapped.
      *
-     * @return The touch the navigation bar handles.
+     * @return The touch the navigation bar handles, or null if the touch is handled and the navigation bar
+     *         does not get it.
      */
+    @Nullable
     public static MotionEvent navigationBarTouched(View navigationBar, MotionEvent event) {
+        if (LiquidGlassSettings.isNavbarActive()) {
+            // The touches of the liquid glass search button and tab lens.
+            MotionEvent filtered = LiquidGlassNavBar.filterPivotBarTouch(navigationBar, event);
+            if (filtered != event) return filtered;
+        }
+
         if (!SHOW_SETTINGS_BUTTON && !YOU_BUTTON_ACCOUNT_SWITCHER) return event;
 
         try {
@@ -1986,6 +2001,14 @@ public final class NavigationBarPatch {
         }
     };
 
+    /**
+     * Opens the search, as the search button of the navigation bar does.
+     */
+    public static void openSearch(View view) {
+        openSearchBarOnClickListener.onClick(view);
+    }
+
+    private static final int searchEditTextId = ResourceUtils.getIdIdentifier("search_edit_text");
     static final int SEARCH_EDIT_TEXT = ResourceUtils.getIdIdentifier("search_edit_text");
 
     /**
@@ -2024,7 +2047,7 @@ public final class NavigationBarPatch {
      * @param searchQuery The text view of the search query shown in the search results.
      */
     public static void searchQueryViewLoaded(TextView searchQuery) {
-        if (SHOW_SEARCH_BUTTON) {
+        if (SHOW_SEARCH_BUTTON || LiquidGlassSettings.isDetachedSearchActive()) {
             searchQueryRef = new WeakReference<>(searchQuery);
         }
     }
@@ -2036,7 +2059,7 @@ public final class NavigationBarPatch {
      * @param listener    OnClickListener for topBar buttons (Create, Notification, Search, Settings).
      */
     public static void setSearchBarOnClickListener(MessageLite messageLite, View.OnClickListener listener) {
-        if (SHOW_SEARCH_BUTTON) {
+        if (SHOW_SEARCH_BUTTON || LiquidGlassSettings.isDetachedSearchActive()) {
             try {
                 var buttonRenderer = ButtonRenderer.parseFrom(messageLite.toByteArray());
                 if (buttonRenderer.hasIcon()) {

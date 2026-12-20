@@ -136,6 +136,15 @@ public final class GlassCapsuleDrawable extends Drawable {
         default boolean getTabLabelBounds(View tab, RectF out) {
             return false;
         }
+
+        /**
+         * Draws the whole capsule in place of the drawable, such as with another glass style.
+         *
+         * @return If the capsule was drawn. If not, the drawable draws it.
+         */
+        default boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas) {
+            return false;
+        }
     }
 
     private static final int STYLE_UNKNOWN = -1;
@@ -547,9 +556,51 @@ public final class GlassCapsuleDrawable extends Drawable {
         fillPaint.setColor(fillOverBlur && tintColor == 0 ? Color.TRANSPARENT : fillColor);
     }
 
+    public View getView() {
+        return view;
+    }
+
+    @Nullable
+    public Drawable getAppBackground() {
+        return appBackground;
+    }
+
+    /**
+     * @return If the glass has the dark style, over the dark theme.
+     */
+    public boolean isDarkStyle() {
+        return style == STYLE_DARK;
+    }
+
+    /**
+     * @return If the glass has the style over a dark player, such as the Shorts player.
+     */
+    public boolean isDarkPlayerStyle() {
+        return style == STYLE_DARK_PLAYER;
+    }
+
+    public int getDarkPlayerBarColor() {
+        return darkPlayerBarColor;
+    }
+
+    public float getOpacityScale() {
+        return opacityScale;
+    }
+
+    public float getRimScale() {
+        return rimScale;
+    }
+
+    @ColorInt
+    public int getTintColor() {
+        return tintColor;
+    }
+
     @Override
     public void draw(@NonNull Canvas canvas) {
         try {
+            if (host.drawCapsule(this, canvas)) return;
+
             host.getCapsule(getBounds(), capsule);
             if (capsule.width() <= 0 || capsule.height() <= 0) return;
 

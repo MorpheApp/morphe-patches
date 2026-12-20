@@ -1,4 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6768
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.patches.liquidglass;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -58,7 +67,6 @@ public final class LiquidGlassStudio {
         if (activity == null || activity.isFinishing()) {
             return;
         }
-        LiquidGlassSettings.ensureLoaded(activity);
 
         MorpheSettingsHelper.ThemeColors theme = MorpheSettingsHelper.resolveTheme(activity);
         boolean uiDark = theme.isDark;
@@ -90,7 +98,7 @@ public final class LiquidGlassStudio {
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
         TextView heading = new TextView(activity);
-        heading.setText("Liquid glass");
+        heading.setText(str("morphe_liquid_glass_studio_title"));
         heading.setTextColor(titleColor);
         heading.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
         heading.setTypeface(Typeface.DEFAULT_BOLD);
@@ -99,7 +107,7 @@ public final class LiquidGlassStudio {
         header.addView(heading, headingLp);
 
         TextView hint = new TextView(activity);
-        hint.setText("Drag preview • tap tabs");
+        hint.setText(str("morphe_liquid_glass_studio_hint"));
         hint.setTextColor(subColor);
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         header.addView(hint);
@@ -129,21 +137,21 @@ public final class LiquidGlassStudio {
         int chipMargin = Math.round(dp(density, 10));
         chipBarLp.setMargins(chipMargin, chipMargin, chipMargin, chipMargin);
 
-        TextView themeChip = makeOverlayChip(activity, density, previewView.previewDark ? "Dark" : "Light");
+        TextView themeChip = makeOverlayChip(activity, density, previewView.previewDark ? str("morphe_liquid_glass_studio_preview_dark") : str("morphe_liquid_glass_studio_preview_light"));
         themeChip.setOnClickListener(v -> {
             previewView.previewDark = !previewView.previewDark;
-            themeChip.setText(previewView.previewDark ? "Dark" : "Light");
+            themeChip.setText(previewView.previewDark ? str("morphe_liquid_glass_studio_preview_dark") : str("morphe_liquid_glass_studio_preview_light"));
             previewView.invalidate();
         });
         chipBar.addView(themeChip);
 
-        TextView panChip = makeOverlayChip(activity, density, "Pause");
+        TextView panChip = makeOverlayChip(activity, density, str("morphe_liquid_glass_studio_preview_pause"));
         LinearLayout.LayoutParams panLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         panLp.leftMargin = Math.round(dp(density, 6));
         panChip.setOnClickListener(v -> {
             previewView.autoPan = !previewView.autoPan;
-            panChip.setText(previewView.autoPan ? "Pause" : "Move");
+            panChip.setText(previewView.autoPan ? str("morphe_liquid_glass_studio_preview_pause") : str("morphe_liquid_glass_studio_preview_move"));
             if (previewView.autoPan) {
                 previewView.lastTickMs = SystemClock.uptimeMillis();
                 previewView.postInvalidateOnAnimation();
@@ -169,7 +177,12 @@ public final class LiquidGlassStudio {
         LinearLayout.LayoutParams presetRowLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         presetRowLp.topMargin = scrollGap;
-        String[] presetNames = {"Clear", "Lens", "Pastel", "Frosted"};
+        String[] presetNames = {
+                str("morphe_liquid_glass_studio_preset_clear"),
+                str("morphe_liquid_glass_studio_preset_lens"),
+                str("morphe_liquid_glass_studio_preset_pastel"),
+                str("morphe_liquid_glass_studio_preset_frosted")
+        };
         TextView[] presetButtons = new TextView[presetNames.length];
         for (int i = 0; i < presetNames.length; i++) {
             final int idx = i;
@@ -198,97 +211,97 @@ public final class LiquidGlassStudio {
         controls.addView(presetRow, presetRowLp);
 
         // Card 1: Where to apply
-        controls.addView(makeSectionLabel(activity, density, "WHERE TO USE IT", subColor));
+        controls.addView(makeSectionLabel(activity, density, str("morphe_liquid_glass_studio_section_where"), subColor));
         LinearLayout whereCard = makeCard(activity, density, cardBg, strokeColor);
         Runnable syncMaster = addSwitchRow(activity, density, whereCard,
-                "Liquid glass", "Turns the liquid glass effect on or off everywhere",
+                str("morphe_liquid_glass_studio_title"), str("morphe_liquid_glass_studio_enabled_summary"),
                 () -> LiquidGlassSettings.enabled,
                 v -> LiquidGlassSettings.enabled = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncNav = addSwitchRow(activity, density, whereCard,
-                "Bottom bar", "Applies liquid glass to the main navigation bar",
+                str("morphe_liquid_glass_navigation_bar_title"), str("morphe_liquid_glass_navigation_bar_summary"),
                 () -> LiquidGlassSettings.applyNavbar,
                 v -> LiquidGlassSettings.applyNavbar = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncMini = addSwitchRow(activity, density, whereCard,
-                "Miniplayer", "Applies liquid glass to the floating miniplayer",
+                str("morphe_liquid_glass_miniplayer_title"), str("morphe_liquid_glass_miniplayer_summary"),
                 () -> LiquidGlassSettings.applyMiniplayer,
                 v -> LiquidGlassSettings.applyMiniplayer = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncMenus = addSwitchRow(activity, density, whereCard,
-                "Menus & popups", "Applies liquid glass to sheets, menus, and popups",
+                str("morphe_liquid_glass_menus_title"), str("morphe_liquid_glass_menus_summary"),
                 () -> LiquidGlassSettings.applyMenus,
                 v -> LiquidGlassSettings.applyMenus = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncBadges = addSwitchRow(activity, density, whereCard,
-                "Thumbnail badges", "Applies liquid glass to time, view, and like badges",
+                str("morphe_liquid_glass_badges_title"), str("morphe_liquid_glass_badges_summary"),
                 () -> LiquidGlassSettings.applyBadges,
                 v -> LiquidGlassSettings.applyBadges = v,
                 titleColor, subColor, accent, previewView, false);
         controls.addView(whereCard);
 
-        // Card 2: Look sliders (plain English!)
-        controls.addView(makeSectionLabel(activity, density, "GLASS LOOK", subColor));
+        // Card 2: Look sliders (plain English.)
+        controls.addView(makeSectionLabel(activity, density, str("morphe_liquid_glass_studio_section_look"), subColor));
         LinearLayout lookCard = makeCard(activity, density, cardBg, strokeColor);
         Runnable syncBend = addSliderRow(activity, density, lookCard,
-                "Edge bend", "Curves the picture near the rounded edges",
-                0, 100, "%", () -> LiquidGlassSettings.refractionPercent,
+                str("morphe_liquid_glass_studio_refraction_title"), str("morphe_liquid_glass_studio_refraction_summary"),
+                0, LiquidGlassSettings.REFRACTION_MAX, "%", () -> LiquidGlassSettings.refractionPercent,
                 v -> LiquidGlassSettings.refractionPercent = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncPrism = addSliderRow(activity, density, lookCard,
-                "Rainbow edge", "Soft color shimmer along the glass border",
-                0, 100, "%", () -> LiquidGlassSettings.dispersionPercent,
+                str("morphe_liquid_glass_studio_dispersion_title"), str("morphe_liquid_glass_studio_dispersion_summary"),
+                0, LiquidGlassSettings.DISPERSION_MAX, "%", () -> LiquidGlassSettings.dispersionPercent,
                 v -> LiquidGlassSettings.dispersionPercent = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncBlur = addSliderRow(activity, density, lookCard,
-                "Blur", "How soft the background looks behind the glass",
-                0, 12, " dp", () -> LiquidGlassSettings.blurDp,
+                str("morphe_liquid_glass_studio_blur_title"), str("morphe_liquid_glass_studio_blur_summary"),
+                0, LiquidGlassSettings.BLUR_MAX_DP, " dp", () -> LiquidGlassSettings.blurDp,
                 v -> LiquidGlassSettings.blurDp = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncShine = addSliderRow(activity, density, lookCard,
-                "Top shine", "Brightness of the glossy top strip and glowing edge",
-                0, 100, "%", () -> LiquidGlassSettings.glossPercent,
+                str("morphe_liquid_glass_studio_gloss_title"), str("morphe_liquid_glass_studio_gloss_summary"),
+                0, LiquidGlassSettings.GLOSS_MAX, "%", () -> LiquidGlassSettings.glossPercent,
                 v -> LiquidGlassSettings.glossPercent = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncTint = addSliderRow(activity, density, lookCard,
-                "Tint", "Adds a soft layer so icons and text stay easy to read",
-                0, 80, "%", () -> LiquidGlassSettings.tintOpacityPercent,
+                str("morphe_liquid_glass_studio_tint_title"), str("morphe_liquid_glass_studio_tint_summary"),
+                0, LiquidGlassSettings.TINT_OPACITY_MAX, "%", () -> LiquidGlassSettings.tintOpacityPercent,
                 v -> LiquidGlassSettings.tintOpacityPercent = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncPop = addSliderRow(activity, density, lookCard,
-                "Color pop", "Makes colors behind the glass look brighter",
-                100, 180, "%", () -> LiquidGlassSettings.vibrancePercent,
+                str("morphe_liquid_glass_studio_vibrance_title"), str("morphe_liquid_glass_studio_vibrance_summary"),
+                LiquidGlassSettings.VIBRANCE_MIN, LiquidGlassSettings.VIBRANCE_MAX, "%", () -> LiquidGlassSettings.vibrancePercent,
                 v -> LiquidGlassSettings.vibrancePercent = v,
                 titleColor, subColor, accent, previewView, false);
         controls.addView(lookCard);
 
-        // Card 3: Apple navbar features
-        controls.addView(makeSectionLabel(activity, density, "APPLE NAVBAR", subColor));
+        // Card 3: Navigation bar features
+        controls.addView(makeSectionLabel(activity, density, str("morphe_liquid_glass_studio_section_navigation_bar"), subColor));
         LinearLayout tabCard = makeCard(activity, density, cardBg, strokeColor);
         Runnable syncSearch = addSwitchRow(activity, density, tabCard,
-                "Detached Search button", "Puts Search in its own floating glass circle",
+                str("morphe_liquid_glass_studio_detached_search_title"), str("morphe_liquid_glass_studio_detached_search_summary"),
                 () -> LiquidGlassSettings.detachedSearch,
                 v -> LiquidGlassSettings.detachedSearch = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncHoldDrag = addSwitchRow(activity, density, tabCard,
-                "Hold & slide tabs", "Hold and drag across tabs with a lifted glass lens",
+                str("morphe_liquid_glass_studio_hold_drag_title"), str("morphe_liquid_glass_studio_hold_drag_summary"),
                 () -> LiquidGlassSettings.holdDragTabs,
                 v -> LiquidGlassSettings.holdDragTabs = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncBubble = addSwitchRow(activity, density, tabCard,
-                "Tab bubble", "Shows a floating glass pill behind the active tab",
+                str("morphe_liquid_glass_studio_tab_bubble_title"), str("morphe_liquid_glass_studio_tab_bubble_summary"),
                 () -> LiquidGlassSettings.bubbleIndicator,
                 v -> LiquidGlassSettings.bubbleIndicator = v,
                 titleColor, subColor, accent, previewView, true);
         Runnable syncZoom = addSwitchRow(activity, density, tabCard,
-                "Zoom inside bubble", "Slightly zooms the picture under the active tab",
+                str("morphe_liquid_glass_studio_tab_bubble_zoom_title"), str("morphe_liquid_glass_studio_tab_bubble_zoom_summary"),
                 () -> LiquidGlassSettings.bubbleZoom,
                 v -> LiquidGlassSettings.bubbleZoom = v,
                 titleColor, subColor, accent, previewView, false);
         controls.addView(tabCard);
 
         TextView note = new TextView(activity);
-        note.setText("Tip: Turn on Glass navigation bar above in Navigation bar for the bottom bar.");
+        note.setText(str("morphe_liquid_glass_studio_note"));
         note.setTextColor(subColor);
         note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         note.setPadding(Math.round(dp(density, 6)), Math.round(dp(density, 10)),
@@ -328,7 +341,7 @@ public final class LiquidGlassStudio {
         footerLp.topMargin = Math.round(dp(density, 10));
 
         TextView resetBtn = new TextView(activity);
-        resetBtn.setText("Reset");
+        resetBtn.setText(str("morphe_settings_reset"));
         resetBtn.setGravity(Gravity.CENTER);
         resetBtn.setTextColor(theme.secondaryText);
         resetBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
@@ -349,7 +362,7 @@ public final class LiquidGlassStudio {
         footer.addView(resetBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView doneBtn = new TextView(activity);
-        doneBtn.setText("Done");
+        doneBtn.setText(str("morphe_liquid_glass_studio_done"));
         doneBtn.setGravity(Gravity.CENTER);
         doneBtn.setTextColor(onAccent);
         doneBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
@@ -430,6 +443,7 @@ public final class LiquidGlassStudio {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         tv.setTypeface(Typeface.DEFAULT_BOLD);
         tv.setLetterSpacing(0.06f);
+        tv.setAllCaps(true);
         tv.setPadding(Math.round(dp(density, 6)), Math.round(dp(density, 14)), 0, Math.round(dp(density, 6)));
         return tv;
     }
@@ -611,7 +625,7 @@ public final class LiquidGlassStudio {
 
     /**
      * Live interactive preview rendering the exact same {@link LiquidGlassEngine} AGSL shader
-     * over a vibrant draggable autumn + pastel card scene, with tappable navbar tabs and badge.
+     * over a vibrant draggable autumnand pastel card scene, with tappable navbar tabs and badge.
      */
     private static final class LivePreviewView extends View {
         boolean previewDark;
@@ -657,7 +671,12 @@ public final class LiquidGlassStudio {
         private float indStretch;
         private long lastSpringMs;
 
-        private static final String[] TAB_LABELS = {"Home", "Shorts", "Subs", "You"};
+        private static final String[] TAB_LABELS = {
+                str("morphe_liquid_glass_studio_preview_tab_home"),
+                str("morphe_liquid_glass_studio_preview_tab_shorts"),
+                str("morphe_liquid_glass_studio_preview_tab_subscriptions"),
+                str("morphe_liquid_glass_studio_preview_tab_you")
+        };
 
         LivePreviewView(Context context, boolean dark) {
             super(context);
@@ -742,7 +761,7 @@ public final class LiquidGlassStudio {
             // 1) Draw vibrant background scene.
             drawScene(canvas, w, h);
 
-            // 2) Position live bottom navbar capsule (+ optional detached Apple Search circle!).
+            // 2) Position live bottom navbar capsule (+ optional detached search circle!).
             float marginH = dp(density, 14);
             float navH = dp(density, 60);
             float navBottom = h - dp(density, 20);
@@ -881,7 +900,7 @@ public final class LiquidGlassStudio {
             // 5) Draw crisp icons & labels inside the preview capsule.
             drawTabIcons(canvas);
 
-            // 6) Draw detached Apple circular Search button (Image 2!).
+            // 6) Draw detached round search button.
             if (!searchRect.isEmpty()) {
                 float sr = searchRect.height() * 0.5f;
                 if (useGlass) {
@@ -921,7 +940,7 @@ public final class LiquidGlassStudio {
                         ocx + gr * 1.48f, ocy + gr * 1.48f, iconPaint);
             }
 
-            // 7) Draw lifted floating magnifying lens while dragging across preview tabs (Image 1!).
+            // 7) Draw lifted floating magnifying lens while dragging across preview tabs.
             if (dragLensLift > 0.02f && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 float lw = dp(density, 86) * (0.9f + 0.16f * dragLensLift);
                 float lh = navH * (0.95f + 0.42f * dragLensLift);
@@ -953,7 +972,7 @@ public final class LiquidGlassStudio {
                     drawScene(rec, w, h);
                     return true;
                 });
-                // Draw magnified icon + label inside lifted lens (Image 1!).
+                // Draw magnified icon + label inside lifted lens.
                 float iconY = lensRect.centerY() - dp(density, 8);
                 int fg = previewDark ? Color.WHITE : 0xFF0F172A;
                 drawSingleTabIcon(canvas, selectedTab, lensRect.centerX(), iconY, dp(density, 10.5f), fg, true);
@@ -1009,7 +1028,7 @@ public final class LiquidGlassStudio {
             paint.setColor(previewDark ? 0xFF2B7A4B : 0xFF7AD659);
             canvas.drawCircle(w * 0.56f, h * 1.24f, dp(density, 145), paint);
 
-            // Vibrant autumn tree canopy on the right (echoing the uploaded reference photo!).
+            // Vibrant autumn tree canopy on the right.
             paint.setColor(previewDark ? 0xFF4A2E1B : 0xFF5E3A22);
             canvas.drawRoundRect(new RectF(w * 0.72f, h * 0.44f, w * 0.76f, h * 0.98f), dp(density, 6), dp(density, 6), paint);
             int[] foliage = previewDark
@@ -1024,7 +1043,7 @@ public final class LiquidGlassStudio {
                 paint.setColor(foliage[i % foliage.length]);
                 canvas.drawCircle(w * blobs[i][0], h * blobs[i][1], dp(density, blobs[i][2]), paint);
             }
-            // Extra bold vertical stripes behind the bottom edge so refraction warping is instantly unmistakable!
+            // Extra bold vertical stripes behind the bottom edge so refraction warping is instantly unmistakable.
             paint.setColor(previewDark ? 0xFF5CE1E6 : 0xFF0EA5E9);
             canvas.drawRoundRect(new RectF(w * 0.42f, h * 0.55f, w * 0.46f, h * 1.05f), dp(density, 6), dp(density, 6), paint);
             paint.setColor(previewDark ? 0xFFF472B6 : 0xFFEC4899);

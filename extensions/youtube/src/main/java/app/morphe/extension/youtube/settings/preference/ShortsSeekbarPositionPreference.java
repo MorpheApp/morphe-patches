@@ -1,8 +1,8 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6768
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.settings.preference;
@@ -12,11 +12,13 @@ import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.liquidglass.SeekbarStudio;
 import app.morphe.extension.youtube.patches.liquidglass.ShortsSeekbarSettings;
 
 /**
- * Opens the interactive Shorts seekbar Y-axis positioner from Shorts player settings.
+ * Opens the Shorts seekbar position dialog.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public class ShortsSeekbarPositionPreference extends Preference {
@@ -42,16 +44,20 @@ public class ShortsSeekbarPositionPreference extends Preference {
     }
 
     private void initialize(Context context) {
-        ShortsSeekbarSettings.ensureLoaded(context);
+        updateSummary();
+    }
+
+    private void updateSummary() {
         setSummary(ShortsSeekbarSettings.buildSummary());
     }
 
     @Override
     protected void onClick() {
-        Context context = getContext();
-        if (context instanceof Activity activity) {
-            ShortsSeekbarSettings.ensureLoaded(activity);
-            SeekbarStudio.show(activity, () -> setSummary(ShortsSeekbarSettings.buildSummary()));
+        Activity activity = Utils.findActivity(getContext());
+        if (activity == null) {
+            Logger.printException(() -> "No activity to show the dialog");
+            return;
         }
+        SeekbarStudio.show(activity, this::updateSummary);
     }
 }

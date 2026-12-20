@@ -1,12 +1,17 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6768
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.patches.liquidglass;
 
-import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,28 +24,47 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import androidx.annotation.Nullable;
+
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
+
 /**
- * Replaces the red liked heart icon with the user's custom image/PNG photo ONLY inside
- * YouTube Shorts ({@code reel_player_overlay_container}). Regular videos, posts, and comments
- * are never touched.
- *
- * <p>Also forwards Shorts root views to {@link ShortsSeekbarPositionPatch#onShortsRootCreated(View)}
- * so the Shorts seekbar positioner is always enforced every frame.
+ * Replaces the liked heart of the Shorts player ({@code reel_player_overlay_container}) with a picked photo.
+ * Regular videos, posts and comments are not changed.
+ * <p>
+ * The like button is the topmost action button of the Shorts player, and it is liked when its icon
+ * is red, a filled heart, or selected.
  */
 @SuppressWarnings("unused")
 public final class ShortsCustomLikePatch {
 
-    private static final String TAG = "ShortsCustomLike";
     private static final int SAMPLE_SIZE = 48;
     private static final long SCAN_INTERVAL_MS = 140L;
 
-    private static int overlayContainerId;
-    private static int[] bigHeartIds = new int[0];
-    private static int[] bigHeartContainerIds = new int[0];
+    private static final int overlayContainerId = ResourceUtils.getIdIdentifier("reel_player_overlay_container");
+    /**
+     * The views that only show the big heart of a double tap.
+     */
+    private static final int[] bigHeartIds = getIds(
+            "like_tap_feedback_shorts_heart",
+            "like_tap_feedback",
+            "like_tap_feedback_cairo",
+            "reel_player_overlay_tap_feedback_shorts_heart",
+            "reel_player_overlay_tap_feedback_shorts_heart_with_lens"
+    );
+    /**
+     * The views of any tap feedback. Only a red heart in them is replaced, so play and pause stay.
+     */
+    private static final int[] bigHeartContainerIds = getIds(
+            "reel_player_overlay_tap_feedback",
+            "reel_player_overlay_tap_feedback_with_lens",
+            "reel_player_overlay_tap_feedback_container",
+            "reel_player_overlay_tap_feedback_stub"
+    );
     private static final Map<ViewGroup, Boolean> trackedRoots = new WeakHashMap<>();
     private static final List<OverlayTracker> activeTrackers = new ArrayList<>();
     private static final int[] BIG_LOC = new int[2];
@@ -54,26 +78,37 @@ public final class ShortsCustomLikePatch {
     private ShortsCustomLikePatch() {
     }
 
-    /** Hooked at index 0 of {@code ShortsActionButtonsPatch.onShortsViewCreated(View)}. */
-    public static void onShortsViewCreated(View view) {
-        if (!(view instanceof ViewGroup root) || trackedRoots.containsKey(root)) {
-            return;
-        }
-        // Always wire Shorts seekbar root enforcer even if no custom like photo is picked yet.
-        ShortsSeekbarPositionPatch.onShortsRootCreated(root);
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
 
-        Context ctx = root.getContext();
-        ShortsLikePhotoSettings.ensureLoaded(ctx);
-        initIds(ctx);
-        Log.i(TAG, "onShortsViewCreated root=" + root.getClass().getSimpleName()
-                + " overlayId=" + overlayContainerId
-                + " hasPhoto=" + ShortsLikePhotoSettings.hasPhoto(ctx)
-                + " enabled=" + ShortsLikePhotoSettings.enabled);
-        if (overlayContainerId == 0) {
-            return;
+    /**
+     * Called when a Shorts player view is created.
+     */
+    public static void onShortsViewCreated(View view) {
+        try {
+            if (!isPatchIncluded() || !(view instanceof ViewGroup root) || trackedRoots.containsKey(root)) {
+                return;
+            }
+            if (overlayContainerId == 0 || !ShortsLikePhotoSettings.isActive()) {
+                return;
+            }
+            trackedRoots.put(root, Boolean.TRUE);
+            root.addOnAttachStateChangeListener(new RootListener(root));
+        } catch (Exception ex) {
+            Logger.printException(() -> "onShortsViewCreated failure", ex);
         }
-        trackedRoots.put(root, Boolean.TRUE);
-        root.addOnAttachStateChangeListener(new RootListener(root));
+    }
+
+    private static int[] getIds(String... names) {
+        List<Integer> list = new ArrayList<>();
+        for (String name : names) {
+            final int id = ResourceUtils.getIdIdentifier(name);
+            if (id != 0) list.add(id);
+        }
+        int[] ids = new int[list.size()];
+        for (int i = 0; i < ids.length; i++) ids[i] = list.get(i);
+        return ids;
     }
 
     public static void invalidateAll() {
@@ -86,49 +121,6 @@ public final class ShortsCustomLikePatch {
                 t.forceRescan = true;
                 ov.postInvalidate();
             }
-        }
-    }
-
-    private static void initIds(Context ctx) {
-        String pkg = ctx.getPackageName();
-        if (overlayContainerId == 0) {
-            overlayContainerId = ctx.getResources().getIdentifier(
-                    "reel_player_overlay_container", "id", pkg);
-        }
-        if (bigHeartIds.length == 0) {
-            // Exact heart-only IDs (safe to replace immediately).
-            String[] heartNames = {
-                    "like_tap_feedback_shorts_heart",
-                    "like_tap_feedback",
-                    "like_tap_feedback_cairo",
-                    "reel_player_overlay_tap_feedback_shorts_heart",
-                    "reel_player_overlay_tap_feedback_shorts_heart_with_lens"
-            };
-            List<Integer> list = new ArrayList<>();
-            for (String n : heartNames) {
-                int id = ctx.getResources().getIdentifier(n, "id", pkg);
-                if (id != 0) list.add(id);
-            }
-            bigHeartIds = new int[list.size()];
-            for (int i = 0; i < list.size(); i++) bigHeartIds[i] = list.get(i);
-            Log.i(TAG, "bigHeartIds count=" + bigHeartIds.length);
-        }
-        if (bigHeartContainerIds.length == 0) {
-            // Generic tap-feedback containers/views (guarded by red/pink heart pixel check so play/pause stays untouched).
-            String[] names = {
-                    "reel_player_overlay_tap_feedback",
-                    "reel_player_overlay_tap_feedback_with_lens",
-                    "reel_player_overlay_tap_feedback_container",
-                    "reel_player_overlay_tap_feedback_stub"
-            };
-            List<Integer> list = new ArrayList<>();
-            for (String n : names) {
-                int id = ctx.getResources().getIdentifier(n, "id", pkg);
-                if (id != 0) list.add(id);
-            }
-            bigHeartContainerIds = new int[list.size()];
-            for (int i = 0; i < list.size(); i++) bigHeartContainerIds[i] = list.get(i);
-            Log.i(TAG, "bigHeartContainerIds count=" + bigHeartContainerIds.length);
         }
     }
 
@@ -146,10 +138,8 @@ public final class ShortsCustomLikePatch {
         private float lockedBigCyFrac = 0.5f;
         private float lockedBigSizeFrac = 0.85f;
         private long lastBigScanMs;
-        private long lastBigDiagMs;
         private boolean layoutDirty = true;
         private long lastOverlayFindMs;
-        private long lastInactiveLogMs;
 
         RootListener(ViewGroup root) {
             this.root = root;
@@ -194,7 +184,7 @@ public final class ShortsCustomLikePatch {
                 hideBigHeart();
                 return;
             }
-            Bitmap custom = ShortsLikePhotoSettings.getRenderBitmap(root.getContext());
+            Bitmap custom = ShortsLikePhotoSettings.getRenderBitmap();
             if (custom == null) {
                 hideBigHeart();
                 return;
@@ -231,22 +221,14 @@ public final class ShortsCustomLikePatch {
                         break;
                     }
                 }
-                // 3) Generic tap_feedback views/containers — verified via red/pink heart pixel check
-                //    so play/pause (white) icons are NEVER replaced!
+                // 3) Any tap feedback view, only with a red heart in it, so the white play and pause icons
+                //    are not replaced.
                 if (activeTarget == null) {
                     for (int i = 0, c = genericTapTargets.size(); i < c; i++) {
                         View candidate = genericTapTargets.get(i);
                         if (isVisibleLarge(candidate)) {
                             View img = findBigInnerImage(candidate);
                             SampleResult sr = sampleViewOrDrawable(img);
-                            if (now - lastBigDiagMs > 1200L) {
-                                lastBigDiagMs = now;
-                                Log.i(TAG, "TapFeedback visible=" + safeResName(candidate)
-                                        + " inner=" + img.getClass().getSimpleName()
-                                        + "(" + img.getWidth() + "x" + img.getHeight() + ")"
-                                        + " red=" + sr.redCount + " opaque=" + sr.opaqueCount
-                                        + " maxR=" + sr.maxR + "(" + sr.gAtMaxR + "," + sr.bAtMaxR + ")");
-                            }
                             if (sr.redCount >= 14) {
                                 activeTarget = candidate;
                                 inner = img;
@@ -273,10 +255,6 @@ public final class ShortsCustomLikePatch {
                     lockedBigCyFrac = 0.5f;
                     lockedBigSizeFrac = 0.85f;
                 }
-                Log.i(TAG, "BIG HEART LOCKED=" + safeResName(activeTarget)
-                        + " inner=" + inner.getClass().getSimpleName()
-                        + "(" + inner.getWidth() + "x" + inner.getHeight() + ")"
-                        + " red=" + sr.redCount + " szFrac=" + lockedBigSizeFrac);
             }
             lockedBigViewRef = new WeakReference<>(inner);
 
@@ -319,7 +297,7 @@ public final class ShortsCustomLikePatch {
                 bigHeartOverlay.setLayoutParams(lp);
             }
 
-            // Mirror exact screen center, scale, rotation, and alpha animation!
+            // Mirror exact screen center, scale, rotation, and alpha animation.
             root.getLocationOnScreen(ROOT_LOC);
             inner.getLocationOnScreen(BIG_LOC);
             float sx = inner.getScaleX();
@@ -345,7 +323,7 @@ public final class ShortsCustomLikePatch {
                 bigHeartOverlay.setVisibility(View.VISIBLE);
             }
 
-            // Mute YouTube's underlying heart pixels via setImageAlpha(0) so View.getAlpha() keeps animating!
+            // Mute YouTube's underlying heart pixels via setImageAlpha(0) so View.getAlpha() keeps animating.
             if (inner instanceof ImageView targetIv) {
                 if (mutedBigTargetRef.get() != targetIv) {
                     ImageView prev = mutedBigTargetRef.get();
@@ -405,18 +383,22 @@ public final class ShortsCustomLikePatch {
 
         @Override
         public boolean onPreDraw() {
-            long now = SystemClock.uptimeMillis();
+            try {
+                updateHearts();
+            } catch (Exception ex) {
+                Logger.printException(() -> "onPreDraw failure", ex);
+            }
+            return true;
+        }
+
+        private void updateHearts() {
+            final long now = SystemClock.uptimeMillis();
             if (!ShortsLikePhotoSettings.isActive()) {
-                if (now - lastInactiveLogMs > 5000L) {
-                    lastInactiveLogMs = now;
-                    Log.i(TAG, "Inactive: enabled=" + ShortsLikePhotoSettings.enabled
-                            + " hasPhoto=" + ShortsLikePhotoSettings.hasPhoto(root.getContext()));
-                }
                 for (OverlayTracker t : trackers.values()) {
                     t.restoreAndHide();
                 }
                 hideBigHeart();
-                return true;
+                return;
             }
             if (layoutDirty || now - lastOverlayFindMs >= 260L) {
                 layoutDirty = false;
@@ -428,8 +410,6 @@ public final class ShortsCustomLikePatch {
                         OverlayTracker t = new OverlayTracker(ov);
                         trackers.put(ov, t);
                         activeTrackers.add(t);
-                        Log.i(TAG, "Attached tracker to overlay " + ov.getClass().getSimpleName()
-                                + " size=" + ov.getWidth() + "x" + ov.getHeight());
                     }
                 }
             }
@@ -437,7 +417,6 @@ public final class ShortsCustomLikePatch {
                 t.update(now);
             }
             updateBigHeart(now);
-            return true;
         }
     }
 
@@ -479,16 +458,6 @@ public final class ShortsCustomLikePatch {
         return false;
     }
 
-    private static String safeResName(View v) {
-        int id = v.getId();
-        if (id == View.NO_ID) return "NO_ID";
-        try {
-            return v.getResources().getResourceEntryName(id);
-        } catch (Throwable ignored) {
-            return String.valueOf(id);
-        }
-    }
-
     private static final class OverlayTracker {
         final WeakReference<ViewGroup> overlayRef;
         private ImageView heartOverlayView;
@@ -497,8 +466,6 @@ public final class ShortsCustomLikePatch {
         private WeakReference<View> fadedIconRef = new WeakReference<>(null);
         private Bitmap lastBoundBitmap;
         private long lastScanMs;
-        private long lastDiagLogMs;
-        private boolean lastLoggedLiked;
         boolean forceRescan = true;
 
         private boolean liked;
@@ -527,7 +494,7 @@ public final class ShortsCustomLikePatch {
             if (overlay == null || !overlay.isAttachedToWindow()) {
                 return;
             }
-            Bitmap custom = ShortsLikePhotoSettings.getRenderBitmap(overlay.getContext());
+            Bitmap custom = ShortsLikePhotoSettings.getRenderBitmap();
             if (custom == null) {
                 restoreAndHide();
                 return;
@@ -543,18 +510,14 @@ public final class ShortsCustomLikePatch {
             if (needRescan) {
                 forceRescan = false;
                 lastScanMs = now;
-                likeBtn = findLikeButton(overlay, heartOverlayView, now - lastDiagLogMs > 3000L);
+                likeBtn = findLikeButton(overlay, heartOverlayView);
                 likeButtonRef = new WeakReference<>(likeBtn);
                 if (likeBtn != null) {
                     View iconView = findBestIconView(likeBtn);
                     iconViewRef = new WeakReference<>(iconView);
-                    detectLikedHeart(likeBtn, iconView, now);
+                    detectLikedHeart(likeBtn, iconView);
                 } else {
                     liked = false;
-                    if (now - lastDiagLogMs > 3000L) {
-                        lastDiagLogMs = now;
-                        Log.i(TAG, "No Like button found in overlay " + overlay.getWidth() + "x" + overlay.getHeight());
-                    }
                 }
             }
 
@@ -588,7 +551,7 @@ public final class ShortsCustomLikePatch {
             heartOverlayView.setX(targetX);
             heartOverlayView.setY(targetY);
             heartOverlayView.setAlpha(visibleAlpha);
-            // Only reorder when needed so we never trigger requestLayout() every frame!
+            // Only reorder when needed so we never trigger requestLayout() every frame.
             int lastIdx = overlay.getChildCount() - 1;
             if (lastIdx >= 0 && overlay.getChildAt(lastIdx) != heartOverlayView) {
                 heartOverlayView.bringToFront();
@@ -597,7 +560,7 @@ public final class ShortsCustomLikePatch {
                 heartOverlayView.setVisibility(View.VISIBLE);
             }
 
-            // Hide underlying red icon strictly when it's a separate child icon (no count TextView inside!)
+            // Hide underlying red icon strictly when it's a separate child icon (no count TextView inside.)
             // so transparent PNG stickers show cleanly with zero red peeking through.
             View iconView = iconViewRef.get();
             boolean hideIconUnderlay = iconView != null
@@ -641,7 +604,7 @@ public final class ShortsCustomLikePatch {
             }
         }
 
-        private void detectLikedHeart(View likeBtn, View iconView, long now) {
+        private void detectLikedHeart(View likeBtn, View iconView) {
             int bw = likeBtn.getWidth();
             int bh = likeBtn.getHeight();
             if (bw <= 0 || bh <= 0) {
@@ -671,8 +634,8 @@ public final class ShortsCustomLikePatch {
             }
 
             boolean stateLiked = isSelectedOrLikedTree(likeBtn);
-            // Modern YouTube Shorts uses a SOLID filled WHITE heart (~1097 opaque px & solid center)
-            // when liked vs hollow white outline (~527 opaque px & transparent center) when unliked!
+            // Some versions show a filled white heart (about 1100 opaque pixels and a filled center) when liked,
+            // and a white outline (about 530 opaque pixels and an empty center) when not liked.
             boolean solidHeartLiked = res.opaqueCount >= 760 && res.centerOpaque >= 16;
             boolean redHeartLiked = res.redCount >= 8;
 
@@ -707,19 +670,6 @@ public final class ShortsCustomLikePatch {
             } else {
                 liked = false;
             }
-
-            if (liked != lastLoggedLiked || now - lastDiagLogMs > 3000L) {
-                lastLoggedLiked = liked;
-                lastDiagLogMs = now;
-                Log.i(TAG, "likeBtn=" + likeBtn.getClass().getSimpleName()
-                        + "(" + bw + "x" + bh + ") cd=" + safeCd(likeBtn)
-                        + " target=" + target.getClass().getSimpleName()
-                        + " liked=" + liked + " solid=" + solidHeartLiked
-                        + " red=" + res.redCount + " opaque=" + res.opaqueCount
-                        + " ctrOp=" + res.centerOpaque + " state=" + stateLiked
-                        + " heart=(" + Math.round(heartCenterInBtnX) + "," + Math.round(heartCenterInBtnY)
-                        + " sz=" + Math.round(heartSizePx) + ")");
-            }
         }
     }
 
@@ -727,7 +677,6 @@ public final class ShortsCustomLikePatch {
         int redCount;
         int opaqueCount;
         int centerOpaque;
-        int maxR, gAtMaxR, bAtMaxR;
         int minX = SAMPLE_SIZE, minY = SAMPLE_SIZE, maxX = -1, maxY = -1;
         long sumX, sumY;
         int opMinX = SAMPLE_SIZE, opMinY = SAMPLE_SIZE, opMaxX = -1, opMaxY = -1;
@@ -745,11 +694,9 @@ public final class ShortsCustomLikePatch {
         SAMPLE_CANVAS.scale((float) SAMPLE_SIZE / tw, (float) SAMPLE_SIZE / sampleHeight);
         try {
             target.draw(SAMPLE_CANVAS);
-        } catch (Throwable ignored) {
+        } finally {
             SAMPLE_CANVAS.restoreToCount(save);
-            return out;
         }
-        SAMPLE_CANVAS.restoreToCount(save);
         analyzeSamplePixels(out);
         return out;
     }
@@ -761,11 +708,9 @@ public final class ShortsCustomLikePatch {
         drawable.setBounds(0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
         try {
             drawable.draw(SAMPLE_CANVAS);
-        } catch (Throwable ignored) {
+        } finally {
             drawable.setBounds(saved);
-            return out;
         }
-        drawable.setBounds(saved);
         analyzeSamplePixels(out);
         return out;
     }
@@ -795,11 +740,6 @@ public final class ShortsCustomLikePatch {
                 int r = (c >>> 16) & 0xFF;
                 int g = (c >>> 8) & 0xFF;
                 int b = c & 0xFF;
-                if (r > out.maxR) {
-                    out.maxR = r;
-                    out.gAtMaxR = g;
-                    out.bAtMaxR = b;
-                }
                 // Matches YouTube red/pink/rose filled hearts (#FF0033, #FF0000, #FE2C55, #FF2D55, #E62117).
                 if (r > 155 && (r - g) > 65 && (r - b) > 40) {
                     out.redCount++;
@@ -814,38 +754,25 @@ public final class ShortsCustomLikePatch {
         }
     }
 
-    private static View findLikeButton(ViewGroup overlay, View ignore, boolean logMiss) {
-        int ow = overlay.getWidth();
-        int oh = overlay.getHeight();
+    @Nullable
+    private static View findLikeButton(ViewGroup overlay, View ignore) {
+        final int ow = overlay.getWidth();
+        final int oh = overlay.getHeight();
         if (ow <= 0 || oh <= 0) return null;
 
-        float minX = ow * 0.48f;
-        float minY = oh * 0.16f;
-        float maxW = dp(overlay, 132f);
-        float minH = dp(overlay, 20f);
-        float maxH = dp(overlay, 180f);
+        final float minX = ow * 0.48f;
+        final float minY = oh * 0.16f;
+        final float maxW = dp(overlay, 132f);
+        final float minH = dp(overlay, 20f);
+        final float maxH = dp(overlay, 180f);
 
         List<View> candidates = new ArrayList<>();
         collectActionCandidates(overlay, ignore, 0, 0, ow, oh, minX, minY, maxW, minH, maxH, candidates);
-        if (candidates.isEmpty()) return null;
-
-        // 1) Prefer explicit Like/Unlike accessibility label on view or descendants (ignoring Dislike).
-        for (View v : candidates) {
-            if (treeHasLikeLabel(v)) {
-                return v;
-            }
-        }
-        // 2) Fallback: topmost right-side Shorts action button (Like sits above Dislike/Comment/Share).
+        // The like button is the topmost of the action buttons at the right side,
+        // above the dislike, comment and share buttons.
+        if (candidates.size() < 3) return null;
         candidates.sort(Comparator.comparingDouble(v -> getPositionInOverlay(overlay, v)[1]));
-        if (logMiss && candidates.size() < 3) {
-            StringBuilder sb = new StringBuilder("candidates(" + candidates.size() + "): ");
-            for (View v : candidates) {
-                sb.append(v.getClass().getSimpleName()).append("[cd=").append(safeCd(v))
-                        .append(",sz=").append(v.getWidth()).append("x").append(v.getHeight()).append("] ");
-            }
-            Log.i(TAG, sb.toString());
-        }
-        return candidates.size() >= 3 ? candidates.get(0) : null;
+        return candidates.get(0);
     }
 
     private static void collectActionCandidates(
@@ -874,49 +801,14 @@ public final class ShortsCustomLikePatch {
         }
     }
 
-    private static boolean treeHasLikeLabel(View v) {
-        if (descSaysLikeButton(v)) return true;
-        if (v instanceof ViewGroup vg) {
-            for (int i = 0, c = vg.getChildCount(); i < c; i++) {
-                if (treeHasLikeLabel(vg.getChildAt(i))) return true;
-            }
-        }
-        return false;
-    }
-
     private static boolean isSelectedOrLikedTree(View v) {
-        if (v.isSelected() || v.isActivated() || descSaysLiked(v)) return true;
+        if (v.isSelected() || v.isActivated()) return true;
         if (v instanceof ViewGroup vg) {
             for (int i = 0, c = vg.getChildCount(); i < c; i++) {
                 if (isSelectedOrLikedTree(vg.getChildAt(i))) return true;
             }
         }
         return false;
-    }
-
-    private static boolean descSaysLikeButton(View v) {
-        CharSequence cd = v.getContentDescription();
-        if (cd == null) return false;
-        String s = cd.toString().toLowerCase(Locale.ROOT);
-        if (s.contains("dislike") || s.contains("comment") || s.contains("share")
-                || s.contains("remix") || s.contains("sound") || s.contains("download")) {
-            return false;
-        }
-        return s.contains("like") || s.contains("unlike");
-    }
-
-    private static boolean descSaysLiked(View v) {
-        CharSequence cd = v.getContentDescription();
-        if (cd == null) return false;
-        String s = cd.toString().toLowerCase(Locale.ROOT);
-        return s.contains("unlike") || s.contains("remove like") || s.contains("you liked");
-    }
-
-    private static String safeCd(View v) {
-        CharSequence cd = v.getContentDescription();
-        if (cd == null) return "null";
-        String s = cd.toString();
-        return s.length() > 36 ? s.substring(0, 36) + "..." : s;
     }
 
     private static View findBestIconView(View button) {

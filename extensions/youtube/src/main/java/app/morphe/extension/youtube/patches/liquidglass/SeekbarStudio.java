@@ -1,4 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6768
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.patches.liquidglass;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -33,8 +42,8 @@ import android.widget.Switch;
 import android.widget.TextView;
 
 /**
- * Simple Shorts Seekbar positioner using the default YouTube seekbar.
- * Drag the bar directly anywhere along the Y-axis (bottom 0% to top 100%).
+ * Dialog that places the seekbar of the Shorts player.
+ * The seekbar in the preview can be dragged up and down, from the bottom (0%) to the top (100%).
  */
 @SuppressWarnings({"unused", "deprecation"})
 public final class SeekbarStudio {
@@ -54,7 +63,6 @@ public final class SeekbarStudio {
         if (activity == null || activity.isFinishing()) {
             return;
         }
-        ShortsSeekbarSettings.ensureLoaded(activity);
 
         MorpheSettingsHelper.ThemeColors theme = MorpheSettingsHelper.resolveTheme(activity);
         boolean uiDark = theme.isDark;
@@ -86,13 +94,13 @@ public final class SeekbarStudio {
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
         TextView heading = new TextView(activity);
-        heading.setText("Shorts seekbar");
+        heading.setText(str("morphe_shorts_seekbar_studio_title"));
         heading.setTextColor(titleColor);
         heading.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
         heading.setTypeface(Typeface.DEFAULT_BOLD);
         header.addView(heading, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView hint = new TextView(activity);
-        hint.setText("Drag bar up or down");
+        hint.setText(str("morphe_shorts_seekbar_studio_hint"));
         hint.setTextColor(subColor);
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         header.addView(hint);
@@ -133,11 +141,11 @@ public final class SeekbarStudio {
         LinearLayout controls = new LinearLayout(activity);
         controls.setOrientation(LinearLayout.VERTICAL);
 
-        controls.addView(makeSectionLabel(activity, density, "POSITION", subColor));
+        controls.addView(makeSectionLabel(activity, density, str("morphe_shorts_seekbar_studio_section_position"), subColor));
         LinearLayout posCard = makeCard(activity, density, cardBg, strokeColor);
 
         Runnable syncY = addSliderRow(activity, density, posCard,
-                "Height (Y-axis)", "Move the bar anywhere from bottom (0%) to top (100%)",
+                str("morphe_shorts_seekbar_studio_height_title"), str("morphe_shorts_seekbar_studio_height_summary"),
                 0, 100, "%", () -> ShortsSeekbarSettings.yOffsetPercent,
                 v -> {
                     ShortsSeekbarSettings.yOffsetPercent = v;
@@ -146,8 +154,8 @@ public final class SeekbarStudio {
         syncYHolder[0] = syncY;
 
         Runnable syncMargin = addSliderRow(activity, density, posCard,
-                "Side space", "Keeps ends away from rounded phone corners",
-                0, 48, " dp", () -> ShortsSeekbarSettings.sideMarginDp,
+                str("morphe_shorts_seekbar_studio_side_margin_title"), str("morphe_shorts_seekbar_studio_side_margin_summary"),
+                0, ShortsSeekbarSettings.SIDE_MARGIN_MAX_DP, " dp", () -> ShortsSeekbarSettings.sideMarginDp,
                 v -> {
                     ShortsSeekbarSettings.sideMarginDp = v;
                     ShortsSeekbarPositionPatch.refreshShortsSeekbar();
@@ -163,22 +171,22 @@ public final class SeekbarStudio {
         LinearLayout edgeTexts = new LinearLayout(activity);
         edgeTexts.setOrientation(LinearLayout.VERTICAL);
         TextView et = new TextView(activity);
-        et.setText("Full-screen Shorts");
+        et.setText(str("morphe_shorts_seekbar_studio_full_screen_title"));
         et.setTextColor(titleColor);
         et.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         et.setTypeface(Typeface.DEFAULT_BOLD);
         edgeTexts.addView(et);
         TextView ed = new TextView(activity);
-        ed.setText("Removes the black gap at the bottom of Shorts");
+        ed.setText(str("morphe_shorts_seekbar_studio_full_screen_summary"));
         ed.setTextColor(subColor);
         ed.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         edgeTexts.addView(ed);
         edgeRow.addView(edgeTexts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         Switch edgeSw = new Switch(activity);
-        edgeSw.setChecked(ShortsSeekbarSettings.edgeToEdgeShorts);
+        edgeSw.setChecked(ShortsSeekbarSettings.fullScreenShorts);
         MorpheSettingsHelper.applySwitchTheme(edgeSw, theme);
         edgeSw.setOnCheckedChangeListener((b, c) -> {
-            ShortsSeekbarSettings.edgeToEdgeShorts = c;
+            ShortsSeekbarSettings.fullScreenShorts = c;
             ShortsSeekbarSettings.saveAll();
             ShortsSeekbarPositionPatch.refreshShortsSeekbar();
         });
@@ -188,7 +196,7 @@ public final class SeekbarStudio {
         controls.addView(posCard);
 
         TextView note = new TextView(activity);
-        note.setText("Uses the default YouTube seekbar style. Tip: touch and slide anywhere inside the phone screen above to place the bar at that height.");
+        note.setText(str("morphe_shorts_seekbar_studio_note"));
         note.setTextColor(subColor);
         note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         LinearLayout.LayoutParams noteLp = new LinearLayout.LayoutParams(
@@ -213,7 +221,7 @@ public final class SeekbarStudio {
         int bp = Math.round(dp(density, 12));
 
         TextView resetBtn = new TextView(activity);
-        resetBtn.setText("Reset");
+        resetBtn.setText(str("morphe_settings_reset"));
         resetBtn.setGravity(Gravity.CENTER);
         resetBtn.setTextColor(theme.secondaryText);
         resetBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
@@ -226,13 +234,13 @@ public final class SeekbarStudio {
             ShortsSeekbarSettings.resetDefaults();
             syncY.run();
             syncMargin.run();
-            edgeSw.setChecked(ShortsSeekbarSettings.edgeToEdgeShorts);
+            edgeSw.setChecked(ShortsSeekbarSettings.fullScreenShorts);
             preview.invalidate();
         });
         footer.addView(resetBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView doneBtn = new TextView(activity);
-        doneBtn.setText("Done");
+        doneBtn.setText(str("morphe_liquid_glass_studio_done"));
         doneBtn.setGravity(Gravity.CENTER);
         doneBtn.setTextColor(onAccent);
         doneBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
@@ -277,6 +285,7 @@ public final class SeekbarStudio {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         tv.setTypeface(Typeface.DEFAULT_BOLD);
         tv.setLetterSpacing(0.06f);
+        tv.setAllCaps(true);
         tv.setPadding(Math.round(dp(density, 6)), Math.round(dp(density, 12)), 0, Math.round(dp(density, 6)));
         return tv;
     }
@@ -436,7 +445,7 @@ public final class SeekbarStudio {
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
                     draggingY = true;
-                    float y = SeekbarRenderer.clamp(event.getY(), top, bottom);
+                    float y = Math.max(top, Math.min(bottom, event.getY()));
                     int pct = Math.round(((bottom - y) / span) * 100f);
                     ShortsSeekbarSettings.yOffsetPercent = Math.max(0, Math.min(100, pct));
                     getParent().requestDisallowInterceptTouchEvent(true);
@@ -487,7 +496,7 @@ public final class SeekbarStudio {
             canvas.drawRect(0, 0, w, h, paint);
             paint.setShader(null);
 
-            // Subtle right-hand Shorts action button silhouettes (heart, comment, share).
+            // Subtle Shorts action button silhouettes at the right side.
             float bx = w - dp(dm.density, 20);
             paint.setColor(0x38FFFFFF);
             for (int i = 0; i < 4; i++) {
@@ -519,7 +528,8 @@ public final class SeekbarStudio {
 
             // Height readout pill at top of phone mockup.
             int approxDp = ShortsSeekbarSettings.currentOffsetDp(getContext());
-            String label = ShortsSeekbarSettings.yOffsetPercent + "% • ≈" + approxDp + " dp";
+            String label = str("morphe_shorts_seekbar_studio_preview_label",
+                    ShortsSeekbarSettings.yOffsetPercent, approxDp);
             float pw = text.measureText(label) + dp(dm.density, 18);
             float ph = dp(dm.density, 20);
             pill.set((w - pw) * 0.5f, dp(dm.density, 8), (w + pw) * 0.5f, dp(dm.density, 8) + ph);

@@ -233,7 +233,10 @@ internal val translucentNavigationBarFeatureFlagsPatch = patch {
     }
 }
 
-internal val navigationBarGlassPreferences = mutableSetOf<app.morphe.patches.shared.misc.settings.preference.BasePreference>()
+/**
+ * The glass settings of the navigation bar, which other patches can add to.
+ */
+internal val navigationBarGlassPreferences = mutableSetOf<BasePreference>()
 
 val navigationBarPatch = patch(
     name = "Navigation bar",
@@ -919,11 +922,18 @@ val navigationBarPatch = patch(
         // of the Settings and 'You' buttons is found from the touches of the navigation bar.
         // The touch that ends a long press is replaced, so the button is not tapped.
         // This runs before the touch hook of the navigation bar hook patch, so it is not seen as a tap either.
+        // A touch the extension handles itself, such as the search button of the liquid glass navigation bar,
+        // is not passed on.
         PivotBarDispatchTouchEventFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->navigationBarTouched(Landroid/view/View;Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
                 move-result-object p1
+                if-nez p1, :touch
+                const/4 t0, 0x1
+                return t0
+                :touch
+                nop
             """
         )
 

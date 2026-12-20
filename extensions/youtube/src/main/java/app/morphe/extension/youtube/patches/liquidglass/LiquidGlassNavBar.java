@@ -1,8 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6768
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.patches.liquidglass;
 
 import android.content.Context;
-import android.content.Intent;
-import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
@@ -19,7 +24,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.util.DisplayMetrics;
-import android.util.Log;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.SurfaceView;
@@ -36,91 +40,28 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import androidx.annotation.Nullable;
+
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.youtube.patches.NavigationBarPatch;
+
 /**
- * Apple Liquid Glass renderer for Morphe YouTube's {@code GlassCapsuleDrawable} surfaces:
- * - Official Apple-style bottom navbar with detached circular Search button
- * - Hold & drag across tabs with a lifted magnifying squircle glass lens breaking outside the capsule
- * - Floating minimal miniplayer (Type 1 over feed and Type 2 over video)
+ * Draws the glass navigation bar and the glass miniplayer ({@link GlassCapsuleDrawable}) as liquid glass:
+ * - The navigation bar, with an optional detached round search button
+ * - Hold and drag across the tabs with a lifted magnifying lens that extends past the capsule
+ * - The minimal miniplayer, over the feed and over the video
  */
 @SuppressWarnings("unused")
 public final class LiquidGlassNavBar {
-
-    private static final String TAG = "LiquidGlassNavBar";
-
-    private static final int STYLE_DARK = 1;
-    private static final int STYLE_DARK_PLAYER = 2;
 
     private static final float INDICATOR_INSET_DP = 4f;
     private static final float INDICATOR_MAX_WIDTH_DP = 96f;
     private static final float SEARCH_GAP_DP = 9f;
     private static final float OUTER_MARGIN_DP = 12f;
     private static final long HOLD_ACTIVATE_MS = 160L;
-
-    public interface CapsuleAccess {
-        void patch_lg_prepareCapsule(Rect bounds, RectF out);
-
-        float patch_lg_getCornerRadius(RectF capsule);
-
-        View patch_lg_getView();
-
-        String patch_lg_getHostClassName();
-
-        Drawable patch_lg_getAppBackground();
-
-        int patch_lg_getStyle();
-
-        int patch_lg_getDarkPlayerBarColor();
-
-        float patch_lg_getOpacityScale();
-
-        float patch_lg_getRimScale();
-
-        int patch_lg_getTintColor();
-
-        boolean patch_lg_isOverVideo();
-
-        boolean patch_lg_isOverDarkPlayer();
-
-        View patch_lg_getSelectedTabView();
-
-        View patch_lg_getTabCoordinateRoot();
-
-        float patch_lg_getIndicatorTop(RectF capsule);
-
-        boolean patch_lg_getTabLabelBounds(View tab, RectF out);
-
-        void patch_lg_drawDarkPlayerBar(Canvas canvas, Rect bounds, int color);
-
-        boolean patch_lg_isExternalRecording();
-    }
-
-    public interface SearchTrigger {
-        boolean trigger(View anchor);
-    }
-
-    private static volatile SearchTrigger searchTrigger;
-
-    public static void setSearchTrigger(SearchTrigger trigger) {
-        searchTrigger = trigger;
-    }
-
-    /**
-     * Helper called by smali hook on NavigationBarPatch to fire Morphe's captured Search listener if present.
-     */
-    private static volatile View.OnClickListener capturedSearchListener;
-    private static volatile View.OnClickListener capturedRawSearchListener;
-
-    public static void onSearchClickListenerCaptured(View.OnClickListener listener) {
-        if (listener != null) {
-            capturedSearchListener = listener;
-        }
-    }
-
-    public static void onRawSearchListenerCaptured(View.OnClickListener listener) {
-        if (listener != null) {
-            capturedRawSearchListener = listener;
-        }
-    }
 
     private static final class GlassState {
         final WeakReference<View> viewRef;
@@ -129,11 +70,9 @@ public final class LiquidGlassNavBar {
         final LiquidGlassEngine.Surface surface;
         final LiquidGlassEngine.Surface searchSurface;
         boolean listenerAttached;
-        boolean backdropDirty = true;
         int lastSourceScrollHash;
         int lastBarWinX = Integer.MIN_VALUE;
         int lastBarWinY = Integer.MIN_VALUE;
-        boolean loggedMode;
 
         // Damped spring physics for the sliding Liquid Glass bubble indicator.
         float indLeft = Float.NaN;
@@ -166,9 +105,8 @@ public final class LiquidGlassNavBar {
     private static WeakReference<View> activeMiniRef = new WeakReference<>(null);
     private static GlassState activeBarState;
     private static boolean recordingOwnBackdrop;
-    private static boolean errorLogged;
 
-    // Hold-and-drag state (Image 1: lifted floating magnifying squircle lens).
+    // Hold and drag state, with a lifted magnifying lens.
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
     private static boolean touchActive;
     private static boolean touchInSearch;
@@ -237,20 +175,8 @@ public final class LiquidGlassNavBar {
         }
     }
 
-    public static void onSelectedTabChanged(Object drawableObj) {
-        GlassState state = STATES.get(drawableObj);
-        if (state != null) {
-            state.backdropDirty = true;
-            View v = state.viewRef.get();
-            if (v != null) {
-                v.invalidate();
-            }
-        }
-    }
-
     public static void invalidateActive() {
         for (GlassState s : STATES.values()) {
-            s.backdropDirty = true;
             View v = s.viewRef.get();
             if (v != null) {
                 // Reset translation if detached Search was toggled off.
@@ -274,12 +200,13 @@ public final class LiquidGlassNavBar {
      *
      * <p>Return contract:
      * <ul>
-     *   <li>{@code null}: event was fully handled — {@code dispatchTouchEvent} MUST return {@code true}
+     *   <li>{@code null}: event was fully handled - {@code dispatchTouchEvent} MUST return {@code true}
      *       so Android continues delivering {@code ACTION_MOVE} and {@code ACTION_UP} to this bar.</li>
      *   <li>{@code cancelCopy}: cancels the in-progress tab press inside YouTube once when hold-drag starts.</li>
      *   <li>{@code event}: untouched normal tab interaction.</li>
      * </ul>
      */
+    @Nullable
     public static MotionEvent filterPivotBarTouch(View bar, MotionEvent event) {
         if (event == null) {
             return null;
@@ -306,7 +233,7 @@ public final class LiquidGlassNavBar {
                     draggingLens = false;
                     sentCancelToBar = false;
 
-                    // 1) Detached circular Search button tap: return null so dispatchTouchEvent returns true!
+                    // 1) Detached circular Search button tap: return null so dispatchTouchEvent returns true.
                     if (state.hasDetachedSearch && LiquidGlassSettings.detachedSearch
                             && expandContains(state.lastSearchCircle, lx, ly, 6f * density)) {
                         touchActive = true;
@@ -315,7 +242,6 @@ public final class LiquidGlassNavBar {
                         state.searchPressScale = 0.90f;
                         bar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
                         bar.invalidate();
-                        Log.i(TAG, "Detached Search ACTION_DOWN accepted");
                         return null;
                     }
 
@@ -371,7 +297,7 @@ public final class LiquidGlassNavBar {
                         touchInSearch = false;
                         bar.invalidate();
                         if (trigger) {
-                            openYouTubeSearch(bar);
+                            NavigationBarPatch.openSearch(bar);
                         }
                         return null;
                     }
@@ -407,16 +333,9 @@ public final class LiquidGlassNavBar {
                     sentCancelToBar = false;
                 }
             }
-        } catch (Throwable t) {
-            Log.e(TAG, "filterPivotBarTouch error", t);
+        } catch (Exception ex) {
+            Logger.printException(() -> "filterPivotBarTouch failure", ex);
         }
-        return event;
-    }
-
-    /**
-     * Legacy entry kept for compatibility if anything still calls it directly.
-     */
-    public static MotionEvent onPivotBarTouch(MotionEvent event) {
         return event;
     }
 
@@ -489,11 +408,8 @@ public final class LiquidGlassNavBar {
         MAIN_HANDLER.removeCallbacks(LENS_SAFETY_REMOVE);
         View prevRoot = lensOverlayRootRef.get();
         if (prevRoot != null && lensOverlay != null) {
-            try {
-                prevRoot.getOverlay().remove(lensOverlay);
-                prevRoot.invalidate();
-            } catch (Throwable ignored) {
-            }
+            prevRoot.getOverlay().remove(lensOverlay);
+            prevRoot.invalidate();
         }
         lensOverlay = null;
         lensOverlayRootRef = new WeakReference<>(null);
@@ -533,92 +449,14 @@ public final class LiquidGlassNavBar {
         }
     }
 
-    private static void openYouTubeSearch(View bar) {
-        try {
-            // 1) Raw captured top-bar Search listener (captured even when Morphe's Search tab is off).
-            View.OnClickListener rawListener = capturedRawSearchListener;
-            if (rawListener != null) {
-                Log.i(TAG, "Opening Search via raw listener");
-                rawListener.onClick(bar);
-                return;
-            }
-            // 2) Walk the window for YouTube's visible native Search button.
-            View root = bar.getRootView();
-            if (root != null) {
-                View searchBtn = findSearchButton(root, bar);
-                if (searchBtn != null) {
-                    Log.i(TAG, "Opening Search via toolbar Search button");
-                    searchBtn.performClick();
-                    return;
-                }
-            }
-            // 3) Morphe's openSearchBarOnClickListener (handles active search bar + intent shortcut).
-            View.OnClickListener wrapperListener = capturedSearchListener;
-            if (wrapperListener != null) {
-                Log.i(TAG, "Opening Search via Morphe search listener");
-                wrapperListener.onClick(bar);
-                return;
-            }
-            // 4) Direct YouTube shortcut intent (exact action used by Morphe).
-            Log.i(TAG, "Opening Search via open.search intent");
-            launchSearchIntent(bar.getContext(), "com.google.android.youtube.action.open.search");
-        } catch (Throwable t) {
-            Log.w(TAG, "Primary Search trigger failed, trying shortcut intent", t);
-            try {
-                launchSearchIntent(bar.getContext(), "com.google.android.youtube.action.open.search");
-            } catch (Throwable t2) {
-                try {
-                    launchSearchIntent(bar.getContext(), Intent.ACTION_SEARCH);
-                } catch (Throwable t3) {
-                    Log.e(TAG, "Unable to open Search from detached circle", t3);
-                }
-            }
-        }
-    }
-
-    private static void launchSearchIntent(Context ctx, String action) {
-        Intent intent = new Intent(action);
-        intent.setPackage(ctx.getPackageName());
-        if (!(ctx instanceof android.app.Activity)) {
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        }
-        ctx.startActivity(intent);
-    }
-
-    private static View findSearchButton(View view, View exclude) {
-        if (view == exclude) return null;
-        if (view.isClickable() && view.isShown()) {
-            CharSequence cd = view.getContentDescription();
-            if (cd != null) {
-                String s = cd.toString().trim().toLowerCase(java.util.Locale.ROOT);
-                if (s.equals("search") || s.equals("search youtube") || s.contains("search youtube")) {
-                    return view;
-                }
-            }
-            int id = view.getId();
-            if (id != View.NO_ID) {
-                try {
-                    String name = view.getResources().getResourceEntryName(id);
-                    if ("menu_search".equals(name) || "search_button".equals(name)
-                            || "action_search".equals(name)) {
-                        return view;
-                    }
-                } catch (Throwable ignored) {
-                }
-            }
-        }
-        if (view instanceof ViewGroup g) {
-            for (int i = 0, c = g.getChildCount(); i < c; i++) {
-                View found = findSearchButton(g.getChildAt(i), exclude);
-                if (found != null) return found;
-            }
-        }
-        return null;
-    }
-
-    public static boolean drawCapsule(Object drawableObj, Canvas canvas) {
-        if (canvas == null || !(drawableObj instanceof Drawable drawable)
-                || !(drawableObj instanceof CapsuleAccess access)) {
+    /**
+     * Draws the capsule of the glass navigation bar or of the glass miniplayer.
+     *
+     * @return If the capsule was drawn. If not, the glass is drawn as usual.
+     */
+    public static boolean drawCapsule(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host,
+                                      Canvas canvas, boolean isNavbar) {
+        if (isNavbar ? !LiquidGlassSettings.isNavbarActive() : !LiquidGlassSettings.isMiniplayerActive()) {
             return false;
         }
         if (recordingOwnBackdrop) {
@@ -626,28 +464,9 @@ public final class LiquidGlassNavBar {
         }
 
         try {
-            View hostView = access.patch_lg_getView();
-            if (hostView == null) {
-                return false;
-            }
-
+            View hostView = drawable.getView();
             Context context = hostView.getContext();
-            LiquidGlassSettings.ensureLoaded(context);
-            if (!LiquidGlassSettings.enabled) {
-                return false;
-            }
-
-            GlassState state = getOrCreateState(drawableObj, hostView, access);
-            if (state.isNavbar && !LiquidGlassSettings.isNavbarActive()) {
-                return false;
-            }
-            if (state.isMiniplayer && !LiquidGlassSettings.isMiniplayerActive()) {
-                return false;
-            }
-            if (!state.isNavbar && !state.isMiniplayer) {
-                return false;
-            }
-
+            GlassState state = getOrCreateState(drawable, hostView, isNavbar);
             if (state.isNavbar) {
                 activeBarRef = new WeakReference<>(hostView);
                 activeBarState = state;
@@ -657,34 +476,33 @@ public final class LiquidGlassNavBar {
             ensureViewObservers(hostView, state);
 
             Rect bounds = drawable.getBounds();
-            if (bounds == null || bounds.isEmpty()) {
+            if (bounds.isEmpty()) {
                 return false;
             }
-            access.patch_lg_prepareCapsule(bounds, SCRATCH_CAPSULE);
+            host.getCapsule(bounds, SCRATCH_CAPSULE);
             if (SCRATCH_CAPSULE.width() <= 0f || SCRATCH_CAPSULE.height() <= 0f) {
                 return true;
             }
 
             final float radius = LiquidGlassEngine.clamp(
-                    access.patch_lg_getCornerRadius(SCRATCH_CAPSULE),
+                    host.getCornerRadius(SCRATCH_CAPSULE),
                     0f,
                     Math.min(SCRATCH_CAPSULE.width(), SCRATCH_CAPSULE.height()) * 0.5f
             );
-            final int style = access.patch_lg_getStyle();
-            final boolean overDarkPlayer = style == STYLE_DARK_PLAYER || access.patch_lg_isOverDarkPlayer();
-            final boolean overVideo = access.patch_lg_isOverVideo();
-            final boolean isDark = overDarkPlayer || overVideo || style == STYLE_DARK || isSystemDark(context);
+            final boolean overDarkPlayer = drawable.isDarkPlayerStyle() || host.isOverDarkPlayer();
+            final boolean overVideo = host.isOverVideo();
+            final boolean isDark = overDarkPlayer || overVideo || drawable.isDarkStyle() || Utils.isDarkModeEnabled();
             state.lastIsDark = isDark;
 
             if (overDarkPlayer && !overVideo) {
-                int barColor = access.patch_lg_getDarkPlayerBarColor();
-                access.patch_lg_drawDarkPlayerBar(canvas, bounds, barColor != 0 ? barColor : Color.BLACK);
+                int barColor = drawable.getDarkPlayerBarColor();
+                host.drawDarkPlayerBar(canvas, bounds, barColor != 0 ? barColor : Color.BLACK);
             }
 
             final DisplayMetrics dm = hostView.getResources().getDisplayMetrics();
             final float density = dm.density;
 
-            // Compute official Apple navbar layout: [mainCapsule] [gap] [searchCircle] (Image 2!).
+            // Compute navigation bar layout: [mainCapsule] [gap] [searchCircle].
             SCRATCH_MAIN.set(SCRATCH_CAPSULE);
             state.hasDetachedSearch = false;
             if (state.isNavbar && LiquidGlassSettings.detachedSearch && !overDarkPlayer) {
@@ -710,15 +528,15 @@ public final class LiquidGlassNavBar {
             state.lastMainCapsule.set(SCRATCH_MAIN);
 
             final boolean hasIndicator = state.isNavbar && computeSpringIndicator(
-                    access, state, hostView, SCRATCH_MAIN, radius, density);
+                    host, state, hostView, SCRATCH_MAIN, density);
             final float indRadius = hasIndicator
                     ? getIndicatorRadius(radius, SCRATCH_INDICATOR.height(), density)
                     : 0f;
 
-            final int customTint = access.patch_lg_getTintColor();
-            final float rimScale = Math.max(0f, access.patch_lg_getRimScale());
-            final float opacityScale = Math.max(0f, access.patch_lg_getOpacityScale());
-            final Drawable appBackground = access.patch_lg_getAppBackground();
+            final int customTint = drawable.getTintColor();
+            final float rimScale = Math.max(0f, drawable.getRimScale());
+            final float opacityScale = Math.max(0f, drawable.getOpacityScale());
+            final Drawable appBackground = drawable.getAppBackground();
 
             // Type 2 miniplayer sits directly over playing video surface.
             if (state.isMiniplayer && overVideo) {
@@ -734,7 +552,7 @@ public final class LiquidGlassNavBar {
 
             final boolean canUseShader = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                     && canvas.isHardwareAccelerated()
-                    && !access.patch_lg_isExternalRecording();
+                    && !GlassBackdrop.isRecording();
 
             View source = (canUseShader && !overDarkPlayer) ? resolveBackdropSource(hostView) : null;
             boolean drawnByShader = false;
@@ -756,7 +574,7 @@ public final class LiquidGlassNavBar {
                 );
             }
 
-            // Draw the detached circular Search Liquid Glass button (Image 2!).
+            // Draw the detached circular Search Liquid Glass button.
             if (state.hasDetachedSearch) {
                 drawDetachedSearchCircle(
                         canvas, hostView, source, appBackground, SCRATCH_SEARCH,
@@ -768,11 +586,8 @@ public final class LiquidGlassNavBar {
                 hostView.postInvalidateOnAnimation();
             }
             return true;
-        } catch (Throwable t) {
-            if (!errorLogged) {
-                errorLogged = true;
-                Log.e(TAG, "LiquidGlassNavBar draw error", t);
-            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "drawCapsule failure", ex);
             return false;
         }
     }
@@ -842,7 +657,7 @@ public final class LiquidGlassNavBar {
                     isDark, false, customTint, opacityScale, Math.max(0.85f, rimScale), density);
         }
 
-        // Crisp vector magnifying glass icon matching Image 2.
+        // Crisp vector magnifying glass icon.
         float cx = circle.centerX();
         float cy = circle.centerY();
         float glassR = Math.min(circle.width(), circle.height()) * 0.165f;
@@ -932,7 +747,7 @@ public final class LiquidGlassNavBar {
         PARAMS.indZoom = LiquidGlassSettings.bubbleZoom;
         PARAMS.stretchHint = state.indStretch;
 
-        int pageBg = LiquidGlassEngine.resolvePageBackground(context, isDark);
+        int pageBg = LiquidGlassEngine.resolvePageBackground();
 
         boolean ok = surface.render(
                 canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, PARAMS,
@@ -961,19 +776,12 @@ public final class LiquidGlassNavBar {
                 }
         );
 
-        if (ok && !state.loggedMode) {
-            state.loggedMode = true;
-            Log.d(TAG, "LiquidGlass AGSL ACTIVE! miniplayer=" + state.isMiniplayer
-                    + " detachedSearch=" + state.hasDetachedSearch
-                    + " source=" + (source != null ? source.getClass().getSimpleName() : "none"));
-        }
-        state.backdropDirty = false;
         return ok;
     }
 
     /**
      * Lifted floating magnifying squircle lens overlay drawn onto {@code rootView.getOverlay()}
-     * so it breaks freely above and below the capsule while dragging across tabs (Image 1!).
+     * so it breaks freely above and below the capsule while dragging across tabs.
      */
     private static final class FloatingLensOverlay extends Drawable {
         private WeakReference<View> barRef;
@@ -999,6 +807,14 @@ public final class LiquidGlassNavBar {
 
         @Override
         public void draw(Canvas canvas) {
+            try {
+                drawLens(canvas);
+            } catch (Exception ex) {
+                Logger.printException(() -> "FloatingLensOverlay draw failure", ex);
+            }
+        }
+
+        private void drawLens(Canvas canvas) {
             View bar = barRef.get();
             if (bar == null || state == null || !bar.isAttachedToWindow() || (!draggingLens && !lensDismissing)) {
                 MAIN_HANDLER.post(LiquidGlassNavBar::removeLensOverlay);
@@ -1037,13 +853,13 @@ public final class LiquidGlassNavBar {
             float baseH = main.height();
             float lift = easeOutBack(lensLiftProgress);
             float lensW = baseW * (0.86f + 0.24f * lift);
-            float lensH = baseH * (0.90f + 0.48f * lift); // breaks ~12-16dp above & below capsule!
+            float lensH = baseH * (0.90f + 0.48f * lift); // breaks ~12-16dp above & below capsule.
 
             float cx = barOffX + LiquidGlassEngine.clamp(
                     lensCurrentX, main.left + lensW * 0.38f, main.right - lensW * 0.38f);
             float cy = barOffY + main.centerY();
             lensRect.set(cx - lensW * 0.5f, cy - lensH * 0.5f, cx + lensW * 0.5f, cy + lensH * 0.5f);
-            float radius = lensH * 0.40f; // smooth squircle lens matching Image 1!
+            float radius = lensH * 0.40f; // smooth squircle lens
 
             boolean isDark = state.lastIsDark;
             float alpha = LiquidGlassEngine.clamp(lensLiftProgress * 1.15f, 0f, 1f);
@@ -1080,7 +896,7 @@ public final class LiquidGlassNavBar {
                 lp.indicator = null;
 
                 View src = resolveBackdropSource(bar);
-                int pageBg = LiquidGlassEngine.resolvePageBackground(bar.getContext(), isDark);
+                int pageBg = LiquidGlassEngine.resolvePageBackground();
                 lensSurface.render(canvas, lensRect, nl, nt, nw, nh, density, lp, rec -> {
                     recordingOwnBackdrop = true;
                     try {
@@ -1092,21 +908,19 @@ public final class LiquidGlassNavBar {
                             drawSkippingBarAndSurfaces(rec, src, resolveExcludedBranch(bar, src));
                         }
                         rec.restoreToCount(saveSrc);
-                        // Also capture the bar itself behind the lifted lens so tabs refract underneath!
+                        // Also capture the bar itself behind the lifted lens so tabs refract underneath.
                         int saveBar = rec.save();
                         rec.translate(barOffX - nl, barOffY - nt);
                         bar.draw(rec);
                         rec.restoreToCount(saveBar);
                         return true;
-                    } catch (Throwable ignored) {
-                        return false;
                     } finally {
                         recordingOwnBackdrop = false;
                     }
                 });
             }
 
-            // Thick curved top AND bottom specular glass caps (signature of Image 1!).
+            // Thick curved top AND bottom specular glass caps.
             clip.reset();
             clip.addRoundRect(lensRect, radius, radius, Path.Direction.CW);
             int save = canvas.save();
@@ -1130,7 +944,7 @@ public final class LiquidGlassNavBar {
             canvas.drawRect(lensRect.left, lensRect.bottom - capH, lensRect.right, lensRect.bottom, capGlow);
             capGlow.setShader(null);
 
-            // Magnified active tab icon + label floating inside the lifted crystal lens!
+            // Magnified active tab icon + label floating inside the lifted crystal lens.
             if (hoveredTabIndex >= 0 && hoveredTabIndex < dragTabs.size()) {
                 View tab = dragTabs.get(hoveredTabIndex);
                 float tabScale = 1.12f;
@@ -1141,7 +955,6 @@ public final class LiquidGlassNavBar {
                 recordingOwnBackdrop = true;
                 try {
                     tab.draw(canvas);
-                } catch (Throwable ignored) {
                 } finally {
                     recordingOwnBackdrop = false;
                 }
@@ -1175,17 +988,10 @@ public final class LiquidGlassNavBar {
         }
     }
 
-    private static GlassState getOrCreateState(Object key, View hostView, CapsuleAccess access) {
+    private static GlassState getOrCreateState(GlassCapsuleDrawable key, View hostView, boolean isNavbar) {
         GlassState state = STATES.get(key);
         if (state == null) {
-            String hostName = "";
-            try {
-                hostName = access.patch_lg_getHostClassName();
-            } catch (Throwable ignored) {
-            }
-            boolean isNav = hostName != null && hostName.contains("YouTubeGlassNavigationBar");
-            boolean isMini = hostName != null && hostName.contains("MinimalMiniplayerPatch");
-            state = new GlassState(hostView, isNav, isMini);
+            state = new GlassState(hostView, isNavbar, !isNavbar);
             STATES.put(key, state);
         }
         return state;
@@ -1203,7 +1009,6 @@ public final class LiquidGlassNavBar {
         vto.addOnScrollChangedListener(() -> {
             View v = state.viewRef.get();
             if (v != null && v.isShown() && v.getVisibility() == View.VISIBLE) {
-                state.backdropDirty = true;
                 v.invalidate();
             }
         });
@@ -1221,10 +1026,10 @@ public final class LiquidGlassNavBar {
                     state.lastBarWinX = BAR_LOC[0];
                     state.lastBarWinY = BAR_LOC[1];
                     state.lastSourceScrollHash = hash;
-                    state.backdropDirty = true;
                     v.invalidate();
                 }
-            } catch (Throwable ignored) {
+            } catch (Exception ex) {
+                Logger.printException(() -> "onPreDraw failure", ex);
             }
             return true;
         });
@@ -1373,22 +1178,21 @@ public final class LiquidGlassNavBar {
     }
 
     private static boolean computeSpringIndicator(
-            CapsuleAccess access,
+            GlassCapsuleDrawable.Host host,
             GlassState state,
             View pivotBar,
             RectF capsule,
-            float capsuleRadius,
             float density
     ) {
         if (!LiquidGlassSettings.bubbleIndicator || draggingLens) {
             return false;
         }
-        View tab = access.patch_lg_getSelectedTabView();
+        View tab = host.getSelectedTabView();
         if (tab == null || tab.getVisibility() != View.VISIBLE || tab.getWidth() <= 0) {
             return false;
         }
 
-        // Convert tab center into pivotBar space so detached-search translation/scale stays aligned!
+        // Convert tab center into pivotBar space so detached-search translation/scale stays aligned.
         float tabLeft = getLeftIn(tab, pivotBar);
         if (Float.isNaN(tabLeft)) return false;
         float tabW = tab.getWidth();
@@ -1398,7 +1202,7 @@ public final class LiquidGlassNavBar {
 
         float inset = INDICATOR_INSET_DP * density;
         float maxWidth = INDICATOR_MAX_WIDTH_DP * density;
-        float top = Math.max(capsule.top, access.patch_lg_getIndicatorTop(capsule));
+        float top = Math.max(capsule.top, host.getIndicatorTop(capsule));
         float targetLeft = tabLeft + inset;
         float targetRight = tabLeft + tabW - inset;
         if (targetRight - targetLeft > maxWidth) {
@@ -1477,11 +1281,6 @@ public final class LiquidGlassNavBar {
         return x;
     }
 
-    private static boolean isSystemDark(Context context) {
-        return (context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
-    }
-
     private static void drawFallbackGlass(
             Canvas canvas,
             RectF capsule,
@@ -1516,7 +1315,6 @@ public final class LiquidGlassNavBar {
                 CLIP_PATH.addRoundRect(capsule, radius, radius, Path.Direction.CW);
                 canvas.clipPath(CLIP_PATH);
                 appBackground.draw(canvas);
-            } catch (Throwable ignored) {
             } finally {
                 canvas.restoreToCount(save);
             }

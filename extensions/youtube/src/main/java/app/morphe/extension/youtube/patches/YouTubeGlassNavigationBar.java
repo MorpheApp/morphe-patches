@@ -38,6 +38,7 @@ import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
 import app.morphe.extension.youtube.ambientlight.ShortsAmbientColors;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.NavigationBar.NavigationButton;
@@ -744,6 +745,11 @@ public final class YouTubeGlassNavigationBar {
      * Where the capsule is drawn in the navigation bar.
      */
     private static final class CapsuleHost implements GlassCapsuleDrawable.Host {
+        @Override
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas) {
+            return LiquidGlassNavBar.drawCapsule(drawable, this, canvas, true);
+        }
+
         /**
          * How far the capsule reaches into the room below the buttons.
          */

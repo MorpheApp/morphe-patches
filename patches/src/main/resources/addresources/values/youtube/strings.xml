@@ -1919,6 +1919,61 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <!-- layout.hide.time.hideTimestampPatch -->
     <string name="morphe_hide_timestamp_title">Hide video timestamp</string>
 
+    <!-- layout.liquidglass.liquidGlassPatch -->
+    <string name="morphe_liquid_glass_settings_title">Liquid glass</string>
+    <string name="morphe_liquid_glass_settings_summary">Draws the glass navigation bar, miniplayer, menus and thumbnail badges as liquid glass</string>
+    <string name="morphe_liquid_glass_badges_summary">Applies liquid glass to the glass thumbnail badges</string>
+    <string name="morphe_liquid_glass_badges_title">Thumbnail badges</string>
+    <string name="morphe_liquid_glass_menus_summary">Applies liquid glass to the glass sheets, menus and popups</string>
+    <string name="morphe_liquid_glass_menus_title">Menus and popups</string>
+    <string name="morphe_liquid_glass_miniplayer_summary">Applies liquid glass to the glass minimal miniplayer</string>
+    <string name="morphe_liquid_glass_miniplayer_title">Miniplayer</string>
+    <string name="morphe_liquid_glass_navigation_bar_summary">Applies liquid glass to the glass navigation bar</string>
+    <string name="morphe_liquid_glass_navigation_bar_title">Navigation bar</string>
+    <string name="morphe_liquid_glass_settings_summary_none">On, but not applied anywhere</string>
+    <string name="morphe_liquid_glass_settings_summary_off">Off</string>
+    <string name="morphe_liquid_glass_settings_summary_on">On: %s</string>
+    <string name="morphe_liquid_glass_studio_blur_summary">How soft the background looks behind the glass</string>
+    <string name="morphe_liquid_glass_studio_blur_title">Blur</string>
+    <string name="morphe_liquid_glass_studio_detached_search_summary">Shows a search button in its own glass circle</string>
+    <string name="morphe_liquid_glass_studio_detached_search_title">Detached search button</string>
+    <string name="morphe_liquid_glass_studio_dispersion_summary">Soft color shimmer along the glass border</string>
+    <string name="morphe_liquid_glass_studio_dispersion_title">Rainbow edge</string>
+    <string name="morphe_liquid_glass_studio_done">Done</string>
+    <string name="morphe_liquid_glass_studio_enabled_summary">Turns the liquid glass effect on or off everywhere</string>
+    <string name="morphe_liquid_glass_studio_gloss_summary">Brightness of the glossy top strip and glowing edge</string>
+    <string name="morphe_liquid_glass_studio_gloss_title">Top shine</string>
+    <string name="morphe_liquid_glass_studio_hint">Drag the preview or tap the tabs</string>
+    <string name="morphe_liquid_glass_studio_hold_drag_summary">Hold and drag across the tabs with a lifted glass lens</string>
+    <string name="morphe_liquid_glass_studio_hold_drag_title">Hold and slide tabs</string>
+    <string name="morphe_liquid_glass_studio_note">Liquid glass is drawn over the glass navigation bar, glass miniplayer, glass menus and glass thumbnail badges. Turn those on in their own settings</string>
+    <string name="morphe_liquid_glass_studio_preset_clear">Clear</string>
+    <string name="morphe_liquid_glass_studio_preset_frosted">Frosted</string>
+    <string name="morphe_liquid_glass_studio_preset_lens">Lens</string>
+    <string name="morphe_liquid_glass_studio_preset_pastel">Pastel</string>
+    <string name="morphe_liquid_glass_studio_preview_dark">Dark</string>
+    <string name="morphe_liquid_glass_studio_preview_light">Light</string>
+    <string name="morphe_liquid_glass_studio_preview_move">Move</string>
+    <string name="morphe_liquid_glass_studio_preview_pause">Pause</string>
+    <string name="morphe_liquid_glass_studio_preview_tab_home">Home</string>
+    <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+    <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Subs</string>
+    <string name="morphe_liquid_glass_studio_preview_tab_you">You</string>
+    <string name="morphe_liquid_glass_studio_refraction_summary">Curves the picture near the rounded edges</string>
+    <string name="morphe_liquid_glass_studio_refraction_title">Edge bend</string>
+    <string name="morphe_liquid_glass_studio_section_look">Glass look</string>
+    <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigation bar</string>
+    <string name="morphe_liquid_glass_studio_section_where">Where to use it</string>
+    <string name="morphe_liquid_glass_studio_tab_bubble_summary">Shows a glass pill behind the selected tab</string>
+    <string name="morphe_liquid_glass_studio_tab_bubble_title">Tab bubble</string>
+    <string name="morphe_liquid_glass_studio_tab_bubble_zoom_summary">Slightly zooms the picture under the selected tab</string>
+    <string name="morphe_liquid_glass_studio_tab_bubble_zoom_title">Zoom inside the bubble</string>
+    <string name="morphe_liquid_glass_studio_tint_summary">Adds a soft layer so icons and text stay easy to read</string>
+    <string name="morphe_liquid_glass_studio_tint_title">Tint</string>
+    <string name="morphe_liquid_glass_studio_title">Liquid glass</string>
+    <string name="morphe_liquid_glass_studio_vibrance_summary">Makes colors behind the glass look brighter</string>
+    <string name="morphe_liquid_glass_studio_vibrance_title">Color pop</string>
+
     <!-- layout.livechat.liveChatTranslatePatch -->
     <string name="morphe_live_chat_translate_screen_title">Live chat translation</string>
     <string name="morphe_live_chat_translate_screen_summary">Translate live chat and live chat replay messages</string>
@@ -2205,6 +2260,36 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Watch Shorts without adding them to your watch history</string>
     <string name="morphe_enable_shorts_incognito_scrolling_summary">Shows recommended Shorts while incognito, without using your watch history</string>
 
+    <!-- layout.shortslike.shortsLikePhotoPatch -->
+    <string name="morphe_shorts_like_photo_title">Shorts liked heart</string>
+    <string name="morphe_shorts_like_photo_summary">Pick a PNG or photo to fill the liked heart on Shorts</string>
+    <string name="morphe_shorts_like_photo_studio_big_heart_summary">Also fills the big heart shown when a Short is double tapped</string>
+    <string name="morphe_shorts_like_photo_studio_big_heart_title">Fill the big heart too</string>
+    <string name="morphe_shorts_like_photo_studio_change">Change photo</string>
+    <string name="morphe_shorts_like_photo_studio_enabled_summary">Replaces the liked heart only on Shorts</string>
+    <string name="morphe_shorts_like_photo_studio_enabled_title">Show on Shorts</string>
+    <string name="morphe_shorts_like_photo_studio_heart_fill">Heart fill</string>
+    <string name="morphe_shorts_like_photo_studio_hint">Tap the heart to test</string>
+    <string name="morphe_shorts_like_photo_studio_original">Original PNG</string>
+    <string name="morphe_shorts_like_photo_studio_pick">Pick photo or PNG</string>
+    <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Liked with the photo. Tap to unlike</string>
+    <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Liked. Pick a photo below</string>
+    <string name="morphe_shorts_like_photo_studio_preview_liked_off">Liked. The photo is turned off</string>
+    <string name="morphe_shorts_like_photo_studio_preview_unliked">Not liked. Tap to like</string>
+    <string name="morphe_shorts_like_photo_studio_rim_summary">Adds a thin outline around heart fill photos</string>
+    <string name="morphe_shorts_like_photo_studio_rim_title">Thin white rim</string>
+    <string name="morphe_shorts_like_photo_studio_section_options">Options</string>
+    <string name="morphe_shorts_like_photo_studio_section_shape">Fill shape</string>
+    <string name="morphe_shorts_like_photo_studio_size_summary">A bigger photo covers the red edges completely</string>
+    <string name="morphe_shorts_like_photo_studio_size_title">Photo size</string>
+    <string name="morphe_shorts_like_photo_studio_title">Shorts liked heart</string>
+    <string name="morphe_shorts_like_photo_summary_heart_fill">Heart fill, only on Shorts</string>
+    <string name="morphe_shorts_like_photo_summary_no_photo">Pick a PNG or photo to fill the liked heart on Shorts</string>
+    <string name="morphe_shorts_like_photo_summary_off">Off. Photo saved</string>
+    <string name="morphe_shorts_like_photo_summary_original">Original PNG, only on Shorts</string>
+    <string name="morphe_shorts_like_photo_toast_invalid">Could not load that image</string>
+    <string name="morphe_shorts_like_photo_toast_updated">Shorts liked heart updated</string>
+
     <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
     <string name="morphe_disable_shorts_resuming_on_startup_title">Disable resuming on startup</string>
 
@@ -2213,6 +2298,23 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_shorts_player_type_regular_player">Regular player</string>
     <string name="morphe_shorts_player_type_regular_player_fullscreen">Regular player fullscreen</string>
     <string name="morphe_shorts_player_type_shorts">Shorts player</string>
+
+    <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+    <string name="morphe_shorts_seekbar_position_title">Shorts seekbar</string>
+    <string name="morphe_shorts_seekbar_position_summary">Move the seekbar of the Shorts player and change its side margins</string>
+    <string name="morphe_shorts_seekbar_position_summary_default">Default position</string>
+    <string name="morphe_shorts_seekbar_position_summary_height">Height %d%%</string>
+    <string name="morphe_shorts_seekbar_studio_full_screen_summary">Removes the black space at the bottom of Shorts when the navigation bar is hidden</string>
+    <string name="morphe_shorts_seekbar_studio_full_screen_title">Full screen Shorts</string>
+    <string name="morphe_shorts_seekbar_studio_height_summary">Move the seekbar from the bottom (0%) to the top (100%)</string>
+    <string name="morphe_shorts_seekbar_studio_height_title">Height</string>
+    <string name="morphe_shorts_seekbar_studio_hint">Drag bar up or down</string>
+    <string name="morphe_shorts_seekbar_studio_note">Touch and slide in the preview above to place the seekbar at that height</string>
+    <string name="morphe_shorts_seekbar_studio_preview_label">%1$d%% (about %2$d dp)</string>
+    <string name="morphe_shorts_seekbar_studio_section_position">Position</string>
+    <string name="morphe_shorts_seekbar_studio_side_margin_summary">Keeps the ends of the seekbar away from rounded screen corners. 0 keeps the default margin</string>
+    <string name="morphe_shorts_seekbar_studio_side_margin_title">Side space</string>
+    <string name="morphe_shorts_seekbar_studio_title">Shorts seekbar</string>
 
     <!-- layout.snackbar.snackbarPatch -->
     <string name="morphe_snackbar_screen_title">Snackbar</string>
@@ -3091,11 +3193,4 @@ Tap here to open OpenRouter.ai"</string>
     <string name="morphe_youtube_builtin_search_history_title">Search history</string>
     <string name="morphe_youtube_builtin_search_history_path">Settings > History &amp; privacy > Pause / Clear search history</string>
     <string name="morphe_youtube_builtin_search_history_does">Pauses or clears your search history</string>
-    <!-- layout.liquidglass -->
-    <string name="morphe_liquid_glass_settings_title">Liquid glass</string>
-    <string name="morphe_liquid_glass_settings_summary">Curved refraction glass across the bottom bar, miniplayer, menus, and thumbnail badges, with detached Search and hold-to-drag lens</string>
-    <string name="morphe_shorts_seekbar_position_title">Shorts seekbar</string>
-    <string name="morphe_shorts_seekbar_position_summary">Adjust the default Shorts seekbar height along the Y-axis with side margins and full-screen Shorts</string>
-    <string name="morphe_shorts_like_photo_title">Shorts liked heart</string>
-    <string name="morphe_shorts_like_photo_summary">Pick a PNG or photo to fill the liked heart on Shorts</string>
 </resources>

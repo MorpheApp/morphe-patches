@@ -53,6 +53,7 @@ import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassBadges;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.shared.GlassFinish;
@@ -443,6 +444,26 @@ public final class GlassThumbnailBadgesPatch {
                 }
                 Object sourceUnit = sourceUnitRef.get();
                 getSourceRect(owner, source, sourceUnit, sourceRect);
+
+                if (LiquidGlassBadges.isActive(canvas)) {
+                    if (cover) {
+                        final int coverSaveCount = canvas.save();
+                        canvas.clipRect(bounds);
+                        canvas.translate(sourceViewRect.left - originX, sourceViewRect.top - originY);
+                        drawSource(canvas, source, sourceUnit);
+                        canvas.restoreToCount(coverSaveCount);
+                    }
+                    if (LiquidGlassBadges.drawBadge(this, canvas, bounds, radii, ownerBounds, sourceRect,
+                            originX, originY, alpha, density, recording -> {
+                                recording.translate(sourceViewRect.left, sourceViewRect.top);
+                                drawSource(recording, source, sourceUnit);
+                                return true;
+                            })) {
+                        watch(source, owner);
+                        return true;
+                    }
+                }
+
                 final float blurRadius = BLUR_RADIUS_DP * density;
                 // The blur near the edges of the badge also uses the thumbnail around it.
                 final int margin = Math.round(blurRadius * 2);
@@ -601,6 +622,10 @@ public final class GlassThumbnailBadgesPatch {
          * Draws the tint, the sheen at the top and the rim, inside the badge the canvas is clipped to.
          */
         private void drawFinish(Canvas canvas, RectF bounds, int alpha, float density) {
+            if (LiquidGlassBadges.isActive(canvas)) {
+                LiquidGlassBadges.drawBadgeFinish(canvas, bounds, alpha, density);
+                return;
+            }
             tintPaint.setAlpha(Color.alpha(TINT_COLOR) * alpha / 255);
             canvas.drawPath(path, tintPaint);
             finish.draw(canvas, path, bounds, alpha, density);
