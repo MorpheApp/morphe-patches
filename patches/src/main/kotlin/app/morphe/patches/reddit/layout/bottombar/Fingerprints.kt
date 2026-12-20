@@ -187,3 +187,32 @@ internal object BottomNavRowHeightLegacyFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.SPUT, type = "F", location = MatchAfterImmediately())
     )
 )
+
+/**
+ * Button of the bottom navigation bar, with the 24dp size of its icon box and the 24dp icon size
+ * given to its icon. Some app versions have two of these methods, chosen by a server flag.
+ */
+internal object BottomNavButtonIconSizeFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        string("bottom_nav_button"),
+        // Modifier.size() of the icon box.
+        literal(24f),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "F"),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(definingClass = "Lcom/reddit/ui/compose/icons/IconStyle;", name = "Filled"),
+        // Icon size provided to the icon.
+        literal(24f),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("F", "L"),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        )
+    )
+)

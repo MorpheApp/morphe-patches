@@ -59,6 +59,7 @@ final class GlassNavigationBarSearchButton extends View {
 
     private static final int SEARCH_ICON = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "icon_search");
     private static final int ICON_SIZE = Dim.dp24;
+    private static final int SCALED_ICON_SIZE = NavigationIconSizePatch.getSearchIconSize(ICON_SIZE);
 
     private static final String BUTTON_TAG = "morphe_glass_navigation_bar_search_button";
 
@@ -263,7 +264,7 @@ final class GlassNavigationBarSearchButton extends View {
      * Draws the glass circle and the search icon, without the shadow and the blurred page.
      */
     static void drawButtonFace(Canvas canvas, float size, boolean dark, GlassLook look,
-                               Paint circlePaint, @Nullable Drawable icon) {
+                               Paint circlePaint, @Nullable Drawable icon, int iconSize) {
         final float radius = size / 2f;
         circlePaint.setColor((int) (GlassNavigationBarPatch.getGlassColor(dark, look) >>> 32));
         canvas.drawCircle(radius, radius, radius, circlePaint);
@@ -271,8 +272,8 @@ final class GlassNavigationBarSearchButton extends View {
         GlassNavigationBarEdge.drawEdges(canvas, 0, 0, size, size, radius, dark, look);
 
         if (icon != null) {
-            final int iconStart = (int) ((size - ICON_SIZE) / 2f);
-            icon.setBounds(iconStart, iconStart, iconStart + ICON_SIZE, iconStart + ICON_SIZE);
+            final int iconStart = (int) ((size - iconSize) / 2f);
+            icon.setBounds(iconStart, iconStart, iconStart + iconSize, iconStart + iconSize);
             icon.setTint(dark ? Color.WHITE : ICON_COLOR_LIGHT);
             icon.draw(canvas);
         }
@@ -301,7 +302,8 @@ final class GlassNavigationBarSearchButton extends View {
                 );
             }
 
-            drawButtonFace(canvas, size, dark, GlassNavigationBarPatch.LOOK, circlePaint, icon);
+            drawButtonFace(canvas, size, dark, GlassNavigationBarPatch.LOOK, circlePaint, icon,
+                    SCALED_ICON_SIZE);
         } catch (Exception ex) {
             Logger.printException(() -> "onDraw failure", ex);
         }
