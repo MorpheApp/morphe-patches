@@ -314,18 +314,20 @@ public final class ShortsCustomLikePatch {
                 bigHeartOverlay.setLayoutParams(lp);
             }
 
-            // Mirror exact screen center, scale, rotation, and ancestor-aware alpha animation.
+            // Mirror exact screen center, scale, rotation, and alpha without double-multiplying hostParent's fade.
             root.getLocationOnScreen(ROOT_LOC);
             inner.getLocationOnScreen(BIG_LOC);
             float sx = inner.getScaleX();
             float sy = inner.getScaleY();
             float cx = (BIG_LOC[0] - ROOT_LOC[0]) + tw * sx * lockedBigCxFrac;
             float cy = (BIG_LOC[1] - ROOT_LOC[1]) + th * sy * lockedBigCyFrac;
-            float effAlpha = getEffectiveAlphaUpToRoot(inner);
-            if (effAlpha <= 0.02f) {
+            if (getEffectiveAlphaUpToRoot(inner) <= 0.02f) {
                 hideBigHeart(false);
                 return;
             }
+            float overlayAlpha = isDescendantOf(inner, hostParent)
+                    ? getEffectiveAlphaRelativeTo(inner, hostParent)
+                    : getEffectiveAlphaUpToRoot(inner);
 
             bigHeartOverlay.setPivotX(drawSize * 0.5f);
             bigHeartOverlay.setPivotY(drawSize * 0.5f);
@@ -334,7 +336,7 @@ public final class ShortsCustomLikePatch {
             bigHeartOverlay.setScaleX(sx);
             bigHeartOverlay.setScaleY(sy);
             bigHeartOverlay.setRotation(inner.getRotation());
-            bigHeartOverlay.setAlpha(effAlpha);
+            bigHeartOverlay.setAlpha(overlayAlpha);
 
             int lastIdx = hostParent.getChildCount() - 1;
             if (lastIdx >= 0 && hostParent.getChildAt(lastIdx) != bigHeartOverlay) {
@@ -379,9 +381,13 @@ public final class ShortsCustomLikePatch {
         }
 
         private static float getEffectiveAlphaUpToRoot(View v) {
+            return getEffectiveAlphaRelativeTo(v, null);
+        }
+
+        private static float getEffectiveAlphaRelativeTo(View v, @Nullable View stopAncestor) {
             float alpha = 1f;
             View cur = v;
-            while (cur != null) {
+            while (cur != null && cur != stopAncestor) {
                 if (cur.getVisibility() != View.VISIBLE) {
                     return 0f;
                 }
@@ -396,6 +402,16 @@ public final class ShortsCustomLikePatch {
                 }
             }
             return alpha;
+        }
+
+        private static boolean isDescendantOf(View view, View ancestor) {
+            if (view == null || ancestor == null) return false;
+            android.view.ViewParent p = view.getParent();
+            while (p instanceof View pv) {
+                if (pv == ancestor) return true;
+                p = pv.getParent();
+            }
+            return false;
         }
 
         private View findBigInnerImage(View candidate) {

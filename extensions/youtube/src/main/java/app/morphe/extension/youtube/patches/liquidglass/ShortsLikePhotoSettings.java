@@ -142,16 +142,20 @@ public final class ShortsLikePhotoSettings {
     }
 
     public static void clearPhoto() {
-        PHOTO_GENERATION.incrementAndGet();
-        File file = photoFile();
-        if (file.exists() && !file.delete()) {
-            Logger.printException(() -> "Could not delete the Shorts like photo");
-        }
-        File tmp = tempPhotoFile();
-        if (tmp.exists() && !tmp.delete()) {
-            Logger.printException(() -> "Could not delete temporary Shorts like photo");
-        }
         synchronized (ShortsLikePhotoSettings.class) {
+            PHOTO_GENERATION.incrementAndGet();
+            File file = photoFile();
+            if (file.exists() && !file.delete()) {
+                Logger.printException(() -> "Could not delete the Shorts like photo");
+            }
+            File tmp = tempPhotoFile();
+            if (tmp.exists() && !tmp.delete()) {
+                Logger.printException(() -> "Could not delete temporary Shorts like photo");
+            }
+            File backup = new File(Utils.getContext().getFilesDir(), FILE_NAME + ".bak");
+            if (backup.exists() && !backup.delete()) {
+                Logger.printException(() -> "Could not delete backup Shorts like photo");
+            }
             rawBitmap = null;
             renderBitmap = null;
             bitmapLoaded = true;
