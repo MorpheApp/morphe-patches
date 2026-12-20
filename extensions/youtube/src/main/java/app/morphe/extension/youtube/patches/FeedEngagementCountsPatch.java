@@ -319,6 +319,15 @@ public final class FeedEngagementCountsPatch {
     }
 
     /**
+     * What a like count badge draws.
+     */
+    private record Drawn(boolean loading, @Nullable String countText, @Nullable String ratioText, float likeFraction,
+                         boolean compact, boolean row, boolean joined, boolean joinedAtRight,
+                         float rowContentLeft, float rowDividerX, float rowTextSize,
+                         int left, int top, int right, int bottom) {
+    }
+
+    /**
      * Dark rounded badge with the like count and the like ratio, drawn on the overlay of the card.
      */
     private static final class CountsBadge extends FeedVideoCardsPatch.FadeInBadge implements View.OnAttachStateChangeListener {
@@ -391,6 +400,12 @@ public final class FeedEngagementCountsPatch {
         /** Where the content of the row starts, and the divider is, relative to the left of the row. */
         private float rowContentLeft;
         private float rowDividerX;
+        /**
+         * What the badge drew the last time the card was drawn, or null if it drew nothing.
+         * The card is drawn again only if the badge would draw something else.
+         */
+        @Nullable
+        private Drawn drawn;
 
         CountsBadge(View host) {
             hostRef = new WeakReference<>(host);
@@ -760,7 +775,27 @@ public final class FeedEngagementCountsPatch {
                 host.getOverlay().add(this);
                 added = true;
             }
-            invalidateSelf();
+            invalidateIfChanged();
+        }
+
+        /**
+         * Draws the card again if the badge would draw something else than it drew last.
+         */
+        private void invalidateIfChanged() {
+            if (!getDrawn(isLoading()).equals(drawn)) {
+                invalidateSelf();
+            }
+        }
+
+        /**
+         * @return What the badge draws now, except its alpha and the turn of the spinner,
+         *         which draw it again when they change.
+         */
+        private Drawn getDrawn(boolean loading) {
+            Rect bounds = getBounds();
+            return new Drawn(loading, countText, ratioText, likeFraction, compact, row, joined, joinedAtRight,
+                    rowContentLeft, rowDividerX, rowPaint.getTextSize(),
+                    bounds.left, bounds.top, bounds.right, bounds.bottom);
         }
 
         /**
@@ -881,7 +916,7 @@ public final class FeedEngagementCountsPatch {
                 host.getOverlay().add(this);
                 added = true;
             }
-            invalidateSelf();
+            invalidateIfChanged();
             return true;
         }
 
@@ -986,10 +1021,15 @@ public final class FeedEngagementCountsPatch {
 
         @Override
         public void draw(@NonNull Canvas canvas) {
-            final boolean loading = isLoading();
-            if (!confirmed || (!hasContent() && !loading) || GlassThumbnailBadgesPatch.isDrawingCopy()) {
+            if (GlassThumbnailBadgesPatch.isDrawingCopy()) {
                 return;
             }
+            final boolean loading = isLoading();
+            if (!confirmed || (!hasContent() && !loading)) {
+                drawn = null;
+                return;
+            }
+            drawn = getDrawn(loading);
             if (row) {
                 drawRow(canvas, loading);
                 return;

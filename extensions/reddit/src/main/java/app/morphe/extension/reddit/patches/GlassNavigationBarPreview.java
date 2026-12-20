@@ -396,9 +396,7 @@ public final class GlassNavigationBarPreview extends View {
         final boolean slidingSelection = !isRail && glass
                 && GlassNavigationBarPatch.isLabelBesideIconSupported()
                 && Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION.get();
-        final boolean searchButton = glass
-                && GlassNavigationBarPatch.isSearchButtonSupported()
-                && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
+        final boolean searchButton = GlassNavigationBarPatch.isSearchButtonConfigured();
 
         final int blurPercent = getValue(Settings.GLASS_NAVIGATION_BAR_BLUR);
         final boolean frosted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && glass
@@ -469,18 +467,7 @@ public final class GlassNavigationBarPreview extends View {
 
     private void updateTabs(boolean searchButton) {
         final boolean pending = pendingTabs != null;
-        List<String> names = new ArrayList<>();
-        if (pending) {
-            names.addAll(pendingTabs);
-        } else {
-            HideNavigationButtonsPatch.computeTabLists(names, new ArrayList<>());
-        }
-        if (!searchButton) {
-            // The Search tab is only offered with the search button.
-            names.remove(HideNavigationButtonsPatch.TAB_SEARCH);
-        }
-        names = HideNavigationButtonsPatch.capVisibleTabs(names, HideNavigationButtonsPatch.getMaxVisibleTabs(
-                searchButton, names.contains(HideNavigationButtonsPatch.TAB_SEARCH)));
+        List<String> names = HideNavigationButtonsPatch.getConfiguredTabs(pendingTabs, searchButton);
 
         List<Tab> oldTabs = new ArrayList<>(tabs);
         String selectedName = selectedIndex >= 0 ? tabs.get(selectedIndex).name : null;

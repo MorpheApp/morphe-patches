@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import android.text.Spannable;
+import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import static org.junit.Assert.*;
 
-public class PublisherCaptionSizeTest {
+public class PublisherCaptionSizeTest extends CaptionsEnabledTest {
     private record Entry(Object span, int start, int end, int flags) {}
 
     private static Object pen(int size) {
@@ -49,6 +50,23 @@ public class PublisherCaptionSizeTest {
                     case "setSpan" -> { spans.add(new Entry(args[0], (int) args[1], (int) args[2], (int) args[3])); yield null; }
                     default -> throw new AssertionError(method.getName());
                 });
+    }
+
+    @Test public void disabledCaptionsKeepNativeSizeAndSkipPublisherPens() {
+        CaptionsActive.overrideForTest(false, false);
+        for (int size : new int[]{50, 80}) {
+            var nativeSize = new Entry(new RelativeSizeSpan(size / 100f), 0, 10, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            List<Entry> spans = new ArrayList<>(List.of(nativeSize));
+            NativeCaptionFormatting.applyPublisherSize(text(spans), pen(size));
+            assertEquals(1, spans.size());
+            assertSame(nativeSize, spans.get(0));
+        }
+        // No rich-text hook should inspect or modify the native segment when disabled.
+        var segment = new SpannableStringBuilder() {
+            @Override public int length() { throw new AssertionError("Unexpected segment access"); }
+        };
+        TranslatedCaptionPensPatch.applyScriptOffset(segment, 2);
+        NativeCaptionFormatting.applyPen(segment, pen(50));
     }
 
     @Test public void replacesOnePublisherSpanInsteadOfStackingAndPreservesOtherSpans() {

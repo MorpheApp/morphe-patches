@@ -19,7 +19,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class TranslatedCaptionPensPatchTest {
+public class TranslatedCaptionPensPatchTest extends CaptionsEnabledTest {
     private static final int DEFAULT_PEN = Integer.MIN_VALUE;
 
     @SuppressWarnings("ClassCanBeRecord")

@@ -409,7 +409,7 @@ public final class LocalQueuePatch {
             return advance();
         } catch (Exception ex) {
             Logger.printException(() -> "shouldCancelNavigation failure", ex);
-            return false;
+            return isEnabled();
         }
     }
 
@@ -616,10 +616,12 @@ public final class LocalQueuePatch {
                 return true;
             }
 
-            return advance();
+            advance();
+            // Stop YouTube from starting a suggested or mix video after the Local Queue ends.
+            return true;
         } catch (Exception ex) {
             Logger.printException(() -> "shouldCancelEndOfVideo failure", ex);
-            return false;
+            return isEnabled();
         }
     }
 
@@ -842,6 +844,8 @@ public final class LocalQueuePatch {
         } catch (Exception ex) {
             Logger.printException(() -> "onVideoChanged failure", ex);
         }
+        lastAdvanceTime = 0;
+        notifyChanged();
     }
 
     /**

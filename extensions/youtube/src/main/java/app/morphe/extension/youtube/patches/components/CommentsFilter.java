@@ -10,13 +10,9 @@
 
 package app.morphe.extension.youtube.patches.components;
 
-import static app.morphe.extension.shared.StringRef.str;
-import static app.morphe.extension.shared.patches.TextComponentPatch.newSpanUsingStylingOfAnotherSpan;
 
 import android.net.Uri;
 import android.support.v7.widget.RecyclerView;
-import android.text.SpannableString;
-import android.text.Spanned;
 import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
@@ -103,8 +99,6 @@ public class CommentsFilter extends Filter {
             Utils.getFilterStrings(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS);
     private static final DiscoveredNames commentsCarouselNames =
             new DiscoveredNames(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS_DISCOVERED);
-    private static final CharSequence hiddenPreviewCommentCharSequence =
-            str("morphe_hide_comments_preview_comment_hidden");
 
     private final StringFilterGroup commentCardsIndicator;
     private final StringFilterGroup commentComposer;
@@ -338,8 +332,7 @@ public class CommentsFilter extends Filter {
         if (matchedGroup == comments) {
             if (ElementHostsPatch.isRenderNextContext(contextInterface)
                     && Utils.startsWith(path, VIDEO_METADATA_CAROUSEL_PATH)
-                    && (Settings.HIDE_COMMENTS_PREVIEW_COMMENT.get()
-                    || Settings.HIDE_COMMENTS_PREVIEW_COMMENT_CARDS.get())) {
+                    && Settings.HIDE_COMMENTS_PREVIEW_COMMENT_CARDS.get()) {
                 return true;
             }
             if (Utils.startsWith(path, VIDEO_LOCKUP_WITH_ATTACHMENT_PATH)) {
@@ -641,38 +634,6 @@ public class CommentsFilter extends Filter {
         }
 
         return bytes;
-    }
-
-    /**
-     * Called when a litho text component is created, and also when a Span is later reused
-     * (such as scrolling off and back on screen). Usually called off the main thread, and
-     * can be called several times for the same element.
-     *
-     * @param original Original char sequence created or reused by Litho.
-     * @return The original char sequence, or a replacement that contains the dislikes.
-     */
-    public static CharSequence onLithoTextLoaded(ContextInterface contextInterface,
-                                                 CharSequence original) {
-        try {
-            if (!Settings.HIDE_COMMENTS_PREVIEW_COMMENT.get()) {
-                return original;
-            }
-            StringBuilder pathBuilder = contextInterface.patch_getPathBuilder();
-            if (pathBuilder.indexOf("comments_entry_point_teaser.e") == -1
-                    && pathBuilder.indexOf("comments_entry_point_simplebox.e") == -1) {
-                return original;
-            }
-            Spanned originalSpanned = original instanceof Spanned spanned
-                    ? spanned
-                    : new SpannableString(original);
-
-            // Only the style of the entire comment is used, otherwise a timestamp of the comment
-            // is applied to the entire hidden text and tapping it seeks instead of opening the comments.
-            return newSpanUsingStylingOfAnotherSpan(originalSpanned, hiddenPreviewCommentCharSequence, true);
-        } catch (Exception ex) {
-            Logger.printException(() -> "onLithoTextLoaded failure", ex);
-        }
-        return original;
     }
 
     /**

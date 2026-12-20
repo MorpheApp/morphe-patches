@@ -98,6 +98,10 @@ public final class TranscriptSearchPatch {
     private TranscriptSearchPatch() {
     }
 
+    public static boolean isEnabled() {
+        return CaptionsActive.captions() && Settings.TRANSCRIPT_SEARCH.get();
+    }
+
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
@@ -109,7 +113,7 @@ public final class TranscriptSearchPatch {
      * @param overlay Layout over the video of the regular player.
      */
     public static void initializeOverlay(ViewGroup overlay) {
-        if (!Settings.TRANSCRIPT_SEARCH.get()) return;
+        if (!isEnabled()) return;
 
         try {
             if (!initialized) {
@@ -146,7 +150,7 @@ public final class TranscriptSearchPatch {
      * @param barRect Bounds of the bar in the seekbar view.
      */
     public static void onSeekbarLayout(View seekbar, Rect barRect) {
-        if (!Settings.TRANSCRIPT_SEARCH.get()) return;
+        if (!isEnabled()) return;
 
         try {
             TranscriptSearchSeekbarOverlay.onSeekbarLayout(seekbar, barRect);
@@ -159,7 +163,7 @@ public final class TranscriptSearchPatch {
      * Injection point.
      */
     public static void onSeekbarTouchEvent(View seekbar, MotionEvent event) {
-        if (!Settings.TRANSCRIPT_SEARCH.get()) return;
+        if (!isEnabled()) return;
 
         try {
             TranscriptSearchSeekbarOverlay.onSeekbarTouchEvent(seekbar, event);
@@ -173,7 +177,7 @@ public final class TranscriptSearchPatch {
      */
     public static int addFlyoutButton(Object flyoutPanel, int nextButtonIndex,
                                       boolean isTopFlyout, boolean isShortFlyout) {
-        if (!Settings.TRANSCRIPT_SEARCH.get() || !Settings.TRANSCRIPT_SEARCH_FLYOUT.get()
+        if (!isEnabled() || !Settings.TRANSCRIPT_SEARCH_FLYOUT.get()
                 || !isTopFlyout || isShortFlyout || !isRegularPlayerOpen()) {
             return nextButtonIndex;
         }
@@ -236,6 +240,7 @@ public final class TranscriptSearchPatch {
      * Opens the search of the video in the regular player.
      */
     public static void openSearch() {
+        if (!CaptionsActive.captions()) return;
         try {
             String videoId = VideoInformation.getVideoId();
             Activity activity = Utils.getActivity();

@@ -120,9 +120,11 @@ public final class ReplayVideoButton {
         runAction(() -> controller.cancel(true));
     }
 
+    /**
+     * @return If a replay can run on this video, from the button or a swipe.
+     */
     private static boolean isAvailable() {
-        return Settings.REPLAY_VIDEO_BUTTON.get()
-                && !VideoInformation.lastVideoIdIsShort()
+        return !VideoInformation.lastVideoIdIsShort()
                 && !VideoInformation.isLiveStream();
     }
 

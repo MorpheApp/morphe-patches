@@ -319,7 +319,7 @@ public class PreferredCaptionRoutingTest {
             assertEquals(code, CaptionLanguage.translationLanguage(CaptionLanguage.getLanguageKey(code)));
         }
         assertNull(CaptionLanguage.translationLanguage("yue"));
-        assertNull(CaptionLanguage.translationLanguage("zh"));
+        assertEquals("zh-Hans", CaptionLanguage.translationLanguage("zh"));
         assertEquals("zh-Hant", CaptionLanguage.translationLanguage("zh-TW"));
         assertEquals("iw", CaptionLanguage.translationLanguage("he-IL"));
     }

@@ -18,6 +18,7 @@ import android.app.Activity;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
@@ -25,6 +26,7 @@ import android.graphics.PointF;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -62,6 +64,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.CustomBrandingPatch;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch.SplashScreenAnimationStyle;
 import app.morphe.extension.shared.settings.Setting;
@@ -589,6 +592,13 @@ public class ThemePatch extends BaseThemePatch {
         }
 
         try {
+            if (drawable.getCallback() instanceof ElementHostsPatch.ImagePaintUnitInterface unit) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !ThemeColorPatch.isAppDefaultColor()) {
+                    setRenderNextBackgroundFade(unit);
+                }
+                return false;
+            }
+
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
                     || ThemeColorPatch.isAppDefaultColor()
                     || !(drawable.getCallback() instanceof ImageView view)
@@ -628,6 +638,114 @@ public class ThemePatch extends BaseThemePatch {
             });
         } catch (Exception ex) {
             Logger.printException(() -> "onGradientDraw failure", ex);
+        }
+        return false;
+    }
+
+    /**
+     * The RenderNext image paint units that draw a fade into the background over a text of the same view,
+     * with that view, see {@link #drawRenderNextImage}. Used on the main thread.
+     */
+    private static final Map<Object, WeakReference<View>> renderNextBackgroundFades = new WeakHashMap<>();
+
+    /**
+     * If {@link #drawRenderNextImage} draws a paint unit itself.
+     */
+    private static boolean drawingRenderNextFade;
+
+    /**
+     * RenderNext draws the fade as an image of the view that draws the text, so the view gets a layer,
+     * inside which the fade is drawn as an eraser.
+     */
+    @RequiresApi(api = Build.VERSION_CODES.Q)
+    private static void setRenderNextBackgroundFade(Object unit) {
+        if (renderNextBackgroundFades.containsKey(unit)) {
+            return;
+        }
+        View view = ElementHostsPatch.findDrawingView(unit);
+        if (view == null || !isDrawnOverUnit(view, unit)) {
+            return;
+        }
+        renderNextBackgroundFades.put(unit, new WeakReference<>(view));
+
+        // The layer is not changed while the view draws.
+        view.post(() -> {
+            final boolean viewLayer = view.getLayerType() == View.LAYER_TYPE_NONE;
+            if (viewLayer) {
+                view.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+            }
+
+            // The view is used again for other elements.
+            ViewTreeObserver observer = view.getViewTreeObserver();
+            observer.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+                @Override
+                public boolean onPreDraw() {
+                    if (view.isAttachedToWindow() && ElementHostsPatch.isDrawnBy(view, unit)
+                            && view.getLayerType() != View.LAYER_TYPE_NONE) {
+                        return true;
+                    }
+
+                    if (viewLayer && view.getLayerType() == View.LAYER_TYPE_HARDWARE) {
+                        view.setLayerType(View.LAYER_TYPE_NONE, null);
+                    }
+                    renderNextBackgroundFades.remove(unit);
+                    (observer.isAlive() ? observer : view.getViewTreeObserver()).removeOnPreDrawListener(this);
+                    return true;
+                }
+            });
+        });
+    }
+
+    /**
+     * @return If a paint unit that the view draws before the unit overlaps it, such as the text that the fade of
+     *         a description is drawn over, see {@link #isDrawnOverSibling}.
+     */
+    private static boolean isDrawnOverUnit(View view, Object unit) {
+        Rect bounds = ElementHostsPatch.getBounds(view, unit);
+        for (Object drawnUnit : ElementHostsPatch.getDrawnUnits(view)) {
+            if (drawnUnit == unit) {
+                return false;
+            }
+            if (!ElementHostsPatch.isEmptyBackground(drawnUnit)
+                    && Rect.intersects(bounds, ElementHostsPatch.getBounds(view, drawnUnit))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Draws the fade at the end of the collapsed text of a description as an eraser inside the layer
+     * of the RenderNext view that draws it, as {@link #onGradientDraw} does for Litho.
+     *
+     * @return If the paint unit was drawn.
+     */
+    public static boolean drawRenderNextImage(Object unit, Canvas canvas) {
+        if (drawingRenderNextFade || renderNextBackgroundFades.isEmpty()) {
+            return false;
+        }
+
+        try {
+            WeakReference<View> viewRef = renderNextBackgroundFades.get(unit);
+            View view = viewRef == null ? null : viewRef.get();
+            if (view == null || view.getLayerType() == View.LAYER_TYPE_NONE) {
+                return false;
+            }
+
+            drawingRenderNextFade = true;
+            try {
+                final int saveCount = canvas.saveLayer(
+                        new RectF(ElementHostsPatch.getBounds(view, unit)), BACKGROUND_FADE_ERASER_PAINT);
+                ElementHostsPatch.drawUnit(unit, canvas);
+                canvas.restoreToCount(saveCount);
+            } finally {
+                drawingRenderNextFade = false;
+            }
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "drawRenderNextImage failure", ex);
         }
         return false;
     }

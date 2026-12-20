@@ -187,6 +187,51 @@ public final class RememberPlaybackSpeedPatch {
     }
 
     /**
+     * Called when the channel of the playing video is added to or removed from the playback
+     * speed whitelist, so the video plays at the speed the whitelist gives right away
+     * instead of from the next video.
+     */
+    public static void onCurrentChannelWhitelistChanged(boolean isWhitelisted) {
+        Utils.runOnMainThreadNowOrLater(() -> {
+            try {
+                if (ShortsPlayerState.isOpen()) {
+                    applyShortsPlaybackSpeed(false);
+                    return;
+                }
+
+                if (isWhitelisted) {
+                    Logger.printDebug(() -> "Channel whitelisted, changing video speed to 1.0x");
+                    VideoInformation.changePlaybackSpeed(1.0f);
+                    return;
+                }
+
+                // Restore the default speed, unless the user changed the speed
+                // after the channel was added.
+                final float defaultSpeed = Settings.PLAYBACK_SPEED_DEFAULT.get();
+                if (defaultSpeed > 0 && VideoInformation.getPlaybackSpeed() == 1.0f
+                        && !isMusicVideo(VideoInformation.getVideoId())) {
+                    Logger.printDebug(() -> "Channel removed from whitelist, restoring video speed " + defaultSpeed);
+                    VideoInformation.changePlaybackSpeed(defaultSpeed);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "onCurrentChannelWhitelistChanged failure", ex);
+            }
+        });
+    }
+
+    /**
+     * @return If music videos play at 1.0x and the video is known to be music.
+     *         Does not wait for a fetch that is not done.
+     */
+    private static boolean isMusicVideo(String videoId) {
+        if (!DISABLE_PLAYBACK_SPEED_MUSIC) {
+            return false;
+        }
+        GetMixPlaylistRequest request = GetMixPlaylistRequest.getRequestForVideoId(videoId);
+        return request != null && Boolean.TRUE.equals(request.getResult());
+    }
+
+    /**
      * Injection point.
      */
     public static void newVideoStarted(VideoInformation.PlaybackController ignoredPlayerController) {
@@ -429,16 +474,10 @@ public final class RememberPlaybackSpeedPatch {
                     Logger.printDebug(() -> "Overriding whitelisted channel audio pitch to 1.0x");
                     return 1.0f;
                 }
-                if (DISABLE_PLAYBACK_SPEED_MUSIC) {
-                    String videoId = VideoInformation.getVideoId();
-
-                    // duplicate request, needs refactor along with getPlaybackSpeedOverride
-                    GetMixPlaylistRequest request = GetMixPlaylistRequest.getRequestForVideoId(videoId);
-                    final boolean isMusic = request != null && Boolean.TRUE.equals(request.getResult());
-                    if (isMusic) {
-                        Logger.printDebug(() -> "Overriding music audio pitch to 1.0x: " + videoId);
-                        return 1.0f;
-                    }
+                String videoId = VideoInformation.getVideoId();
+                if (isMusicVideo(videoId)) {
+                    Logger.printDebug(() -> "Overriding music audio pitch to 1.0x: " + videoId);
+                    return 1.0f;
                 }
             }
 

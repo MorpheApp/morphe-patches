@@ -68,6 +68,7 @@ import app.morphe.extension.music.patches.lyrics.ui.WordSweepAnimator.EmphasisSa
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.Settings.WordHighlightMode;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
@@ -83,6 +84,8 @@ public final class PlayerLiveLyricsView extends View
     /** Attached views. Only accessed on the main thread. */
     private static final Set<PlayerLiveLyricsView> ACTIVE_VIEWS =
             Collections.newSetFromMap(new WeakHashMap<>());
+
+    private static final int ARTIST_ID = ResourceUtils.getIdentifier(ResourceType.ID, "artist");
 
     private static final Interpolator ELEV_EASE = new PathInterpolator(0.4f, 0f, 0.2f, 1f);
     private static final Interpolator REVEAL_EASE = new PathInterpolator(0.22f, 1.0f, 0.36f, 1.0f);
@@ -263,6 +266,9 @@ public final class PlayerLiveLyricsView extends View
     private int lastMeasuredHeight = -1;
 
     private int lastFrameKind = KIND_NONE;
+    /** Row with the artist and its badges, while hidden by the hide artist setting. */
+    @Nullable
+    private View hiddenArtistRow;
     private long lastCapturedNow;
     private long lastPositionMs;
     private float lastSweepX;
@@ -520,6 +526,7 @@ public final class PlayerLiveLyricsView extends View
             Logger.printException(() -> "PlayerLiveLyricsView detach failure", ex);
         }
         ACTIVE_VIEWS.remove(this);
+        restoreArtist();
         super.onDetachedFromWindow();
     }
 
@@ -946,9 +953,41 @@ public final class PlayerLiveLyricsView extends View
             }
         }
 
+        updateArtistVisibility();
         updateFrameLoop();
         if (getVisibility() == View.VISIBLE) {
             invalidate();
+        }
+    }
+
+    /**
+     * Hides the artist row below the title while the strip is shown or about to be shown.
+     */
+    private void updateArtistVisibility() {
+        final boolean hide = Settings.LYRICS_PLAYER_LIVE_HIDE_ARTIST.get()
+                && isLiveLyricsEnabled()
+                && (shouldShow() || pendingTrackTransition
+                        || currentState == LyricsManager.State.LOADING);
+        if (!hide) {
+            restoreArtist();
+            return;
+        }
+        if (hiddenArtistRow != null || !(getParent() instanceof View container)) {
+            return;
+        }
+        View artist = container.findViewById(ARTIST_ID);
+        if (artist == null) {
+            return;
+        }
+        // The artist shares an unnamed row with the subtitle badges. Hide the whole row.
+        hiddenArtistRow = (View) artist.getParent();
+        hiddenArtistRow.setVisibility(View.GONE);
+    }
+
+    private void restoreArtist() {
+        if (hiddenArtistRow != null) {
+            hiddenArtistRow.setVisibility(View.VISIBLE);
+            hiddenArtistRow = null;
         }
     }
 

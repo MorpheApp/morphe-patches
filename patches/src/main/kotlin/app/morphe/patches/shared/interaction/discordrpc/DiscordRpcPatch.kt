@@ -74,8 +74,18 @@ internal fun discordRpcPatch(
                 key = "morphe_discord_rpc_templates_category",
                 preferences = setOf(
                     ListPreference("morphe_discord_rpc_activity_name"),
-                    TextPreference("morphe_discord_rpc_details_template"),
-                    TextPreference("morphe_discord_rpc_state_template"),
+                    TextPreference(
+                        "morphe_discord_rpc_custom_activity_name",
+                        summaryKey = "morphe_discord_rpc_placeholders_summary"
+                    ),
+                    TextPreference(
+                        "morphe_discord_rpc_details_template",
+                        summaryKey = "morphe_discord_rpc_placeholders_summary"
+                    ),
+                    TextPreference(
+                        "morphe_discord_rpc_state_template",
+                        summaryKey = "morphe_discord_rpc_placeholders_summary"
+                    ),
                     TextPreference("morphe_discord_rpc_button_label")
                 ),
                 sorting = Sorting.UNSORTED
