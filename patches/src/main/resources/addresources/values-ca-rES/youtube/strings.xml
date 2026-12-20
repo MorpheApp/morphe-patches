@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Més antic</string>
   <string name="morphe_channel_search_sort_relevance">Relevància</string>
   <string name="morphe_channel_search_sort_shortest">Més curt</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Mostra\'n més</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Cerca comentaris</string>
   <string name="morphe_comment_search_summary">Toca el botó de cerca als comentaris per mostrar només els comentaris carregats que continguin totes les paraules cercades. Posa les paraules entre cometes per cercar una frase</string>
@@ -824,6 +826,8 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de:
 Cal proporcionar les 'cookies de subtítols'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Subtítols</string>
+  <string name="morphe_captions_enabled_title">Utilitza els subtítols de Morphe</string>
+  <string name="morphe_captions_enabled_summary">Desactiva l\'opció per utilitzar els subtítols i els controls de transcripció integrats de YouTube. Els teus ajustos s\'han desat</string>
   <string name="morphe_captions_advanced_title">Avançats</string>
   <string name="morphe_captions_advanced_summary">Opcions de cookies i transcripcions</string>
   <string name="morphe_captions_languages_title">Idioma i traducció</string>
@@ -871,11 +875,11 @@ Els missatges d'estat us informen quan el segon idioma s'està preparant o no es
 
 Allà on la sincronització ho permet, els blocs queden dins de dues línies sense eliminar text ni reduir la mida de la font triada. Els subtítols pujats mantenen el seu dissociat original."</string>
   <string name="morphe_captions_about_appearance_title">Aparença i disposició</string>
-  <string name="morphe_captions_about_appearance_summary">"Obriu Personalitzar subtítols, o Mida i estil al menú del reproductor. Els canvis s'enregistren automàticament. Els perfils senzils i bilingües són independents. En mode bilingüe, utilitzeu un estil compartit o personalitzeu el primari i el secundari per separat; l'espaiat i l'ordre d'exhibició segueixen sent compartits.
+  <string name="morphe_captions_about_appearance_summary">"Obre Personalitzar subtítols, o Mida i estil al menú del reproductor. Els canvis s'alten automàticament. Els perfils Unilingüe i Bilingüe són independents. En el mode Bilingüe, utilitza un estil compartit o personalitza el Primari i el Secundari per separat; l'espaiat i l'ordre de visualització segueixen sent compartits.
 
-Ajusteu la mida, la font, els colors, l'opacitat, els亢bordes del text i els fons. L'amplada automàtica tria una amplada llegible per als blocs estables compatibles; l'amplada manual estableix un màxim. La posició automàtica manté l'ubicació del reproductor. La posició manual mou els subtítols ordinaris dins de l'àrea segura del reproductor, incloes les barres negres de la pantalla completa. Desactivar un control automàtic restaura el seu últim valor manual.
+Ajusta la mida, la font, els colors, l'opacitat, els vores del text i els fons. L'amplada automàtica tria una amplada llegible per als blocs Stable compatibles; l'amplada manual defineix un màxim. La posició automàtica manté la ubicació del reproductor. La posició manual mou els subtítols oridinaris dins de l'àrea segura del reproductor, incloes les barres negres de la pantalla completa. Desactivar un control automàtic restaura el seu últim valor manual.
 
-Aquests perfils són independents de les preferències de subtítols d'Android. La ubicació de l'editor pot tenir prioritat. El botó de Restaurar us permet triar l'àmbit adequat per al vostre perfil"</string>
+Pots utilitzar l'estil de subtítols d'Android per a ambdós idiomes en lloc d'això. Els teus perfils de Morphe es mantenen desats. La ubicació del publicador pot tenir prioritat. L'opció de Restaurar et permet triar l'àmbit adequat per al teu perfil"</string>
   <string name="morphe_captions_about_publisher_title">Format de l\'editor</string>
   <string name="morphe_captions_about_publisher_summary">"Els subtítols pujades compatibles mantenen les seves fonts, mides de text relatives, colors, transparència, fons, vores de text i ubicació, incloses les diferències dins d'una mateixa línia. Les lectures ruby, el text vertical, els caràcters rotats i el text compactat es preserven per a les combinacions compatibles.
 
@@ -900,6 +904,10 @@ La descoberta envia l'ID del vídeo, no les cookies de YouTube ni les credencial
   <string name="morphe_caption_scale_title">Mida dels subtítols</string>
   <string name="morphe_caption_scale_summary">S\'aplica a subtítols d\'un idioma únic i bilingües</string>
   <string name="morphe_caption_appearance_group_title">Apariència i comportament</string>
+  <string name="morphe_caption_appearance_use_android_style">Utilitza l\'estil de subtítols d\'Android</string>
+  <string name="morphe_caption_appearance_android_summary">Tots dos idiomes utilitzen l\'estil de subtítols del teu dispositiu</string>
+  <string name="morphe_caption_appearance_android_settings">Configuració de subtítols d\'Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">No s\'ha pogut obrir la configuració de subtítols d\'Android</string>
   <string name="morphe_caption_appearance_editor_title">Personalitza els subtítols</string>
   <string name="morphe_caption_width_title">Amplada</string>
   <string name="morphe_caption_size_slider_title">Mida</string>
@@ -1503,10 +1511,8 @@ Configuració → Reproducció (o Reproducció automàtica) → Reproducció aut
   <string name="morphe_hide_comments_menu_button_summary">Amaga el botó del menú de 3 punts de cada comentari</string>
   <string name="morphe_hide_comments_none_yet_title">Oculta la vista prèvia de \"Aïnés sense comentaris\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Amagar la vista prèvia del comentari</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Amaga la vista prèvia del comentari sota el vídeo abans d\'obrir la secció de comentaris</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Amagar les targetes de vista prèvia dels comentaris</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Amaga les targetes lliscants i l\'indicador de pàgina que apareixen al botó de comentaris</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Comentari ocult per Morphe…</string>
   <string name="morphe_hide_comments_section_title">Amagar secció de comentaris</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ocultar la secció de comentaris al feed de l\'Inici</string>
   <string name="morphe_hide_comments_topics_title">Ocultar \"Temes\"</string>

@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Älteste</string>
   <string name="morphe_channel_search_sort_relevance">Relevanz</string>
   <string name="morphe_channel_search_sort_shortest">Kürzeste</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Mehr anzeigen</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Kommentare durchsuchen</string>
   <string name="morphe_comment_search_summary">Tippe auf die Suchschaltfläche in den Kommentaren, um nur die geladenen Kommentare anzuzeigen, die alle gesuchten Wörter enthalten. Setze Wörter in Anführungszeichen, um nach einer Phrase zu suchen</string>
@@ -824,6 +826,8 @@ Um auf die Einstellungen zuzugreifen, aktivieren Sie den Einstellungen-Button ü
 „Untertitel-Cookies“ müssen angegeben werden"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Untertitel</string>
+  <string name="morphe_captions_enabled_title">Morphe-Untertitel verwenden</string>
+  <string name="morphe_captions_enabled_summary">Deaktivieren, um die integrierten Untertitel- und Transkriptionssteuerungen von YouTube zu verwenden. Ihre Einstellungen werden gespeichert</string>
   <string name="morphe_captions_advanced_title">Erweitert</string>
   <string name="morphe_captions_advanced_summary">Cookie- und Transkriptoptionen</string>
   <string name="morphe_captions_languages_title">Sprache und Übersetzung</string>
@@ -873,11 +877,11 @@ Statusmeldungen informieren Sie darüber, wenn die zweite Sprache vorbereitet wi
 
 Sofern es das Timing zulässt, passen die Blöcke in zwei Zeilen, ohne Text zu entfernen oder die gewählte Schriftgröße zu reduzieren. Hochgeladene Untertitel behalten ihr ursprüngliches Layout bei."</string>
   <string name="morphe_captions_about_appearance_title">Aussehen und Layout</string>
-  <string name="morphe_captions_about_appearance_summary">"Öffnen Sie „Untertitel anpassen“ oder „Größe und Stil“ im Player-Menü. Änderungen werden automatisch gespeichert. Einzel- und zweisprachige Profile sind unabhängig. Verwenden Sie im zweisprachigen Modus einen gemeinsamen Stil oder passen Sie primäre und sekundäre Sprachen separat an; Abstände und Anzeige-Reihenfolge bleiben gemeinsam
+  <string name="morphe_captions_about_appearance_summary">"Öffnen Sie „Untertitel anpassen“ oder „Größe und Stil“ im Player-Menü. Änderungen werden automatisch gespeichert. Einzel- und zweisprachige Profile sind unabhängig. Verwenden Sie im zweisprachigen Modus einen gemeinsamen Stil oder passen Sie Primär- und Sekundärsprache separat an; Abstände und Anzeige-Reihenfolge bleiben gemeinsam.
 
-Passen Sie Größe, Schriftart, Farben, Deckkraft, Textkanten und Hintergründe an. Die automatische Breite wählt eine lesbare Breite für unterstützte stabile Blöcke; die manuelle Breite legt ein Maximum fest. Die automatische Position beibehält die Platzierung des Players. Die manuelle Position verschiebt gewöhnliche Untertitel innerhalb des sicheren Player-Bereichs, einschließlich der schwarzen Balken im Vollbildmodus. Durch Deaktivieren einer automatischen Steuerung wird ihr letzter manueller Wert wiederhergestellt
+Passen Sie Größe, Schriftart, Farben, Deckkraft, Textkanten und Hintergründe an. Die automatische Breite wählt eine lesbare Breite für unterstützte Stable-Blöcke; die manuelle Breite legt ein Maximum fest. Die automatische Position beibehält die Platzierung des Players. Die manuelle Position verschiebt gewöhnliche Untertitel innerhalb des sicheren Player-Bereichs, einschließlich der schwarzen Balken im Vollbildmodus. Durch das Deaktivieren einer automatischen Steuerung wird deren letzter manueller Wert wiederhergestellt.
 
-Diese Profile sind unabhängig von den Android-Untertitel-Einstellungen. Die Platzierung des Herausgebers kann Priorität haben. Mit „Zurücksetzen“ können Sie den entsprechenden Bereich für Ihr Profil wählen"</string>
+Alternativ können Sie den Android-Untertitelstil für beide Sprachen verwenden. Ihre Morphe-Profile bleiben gespeichert. Die Platzierung durch den Herausgeber kann Vorrang haben. Über „Zurücksetzen“ können Sie den entsprechenden Umfang für Ihr Profil wählen"</string>
   <string name="morphe_captions_about_publisher_title">Formatierung des Herausgebers</string>
   <string name="morphe_captions_about_publisher_summary">"Unterstützte hochgeladene Untertitel behalten ihre Schriftarten, relativen Textgrößen, Farben, Transparenz, Hintergründe, Textkanten und Platzierung bei, einschließlich Unterschieden innerhalb einer Zeile. Ruby-Lesungen, vertikaler Text, gedrehte Zeichen und gepackter Text werden für unterstützte Kombinationen beibehalten.
 
@@ -902,6 +906,10 @@ Die Suche sendet die Video-ID, nicht YouTube-Cookies oder Kontodaten. Untertitel
   <string name="morphe_caption_scale_title">Untertitelgröße</string>
   <string name="morphe_caption_scale_summary">Gilt für einsprachige und zweisprachige Untertitel</string>
   <string name="morphe_caption_appearance_group_title">Aussehen und Verhalten</string>
+  <string name="morphe_caption_appearance_use_android_style">Android-Untertitelstil verwenden</string>
+  <string name="morphe_caption_appearance_android_summary">Beide Sprachen verwenden den Untertitelstil Ihres Geräts</string>
+  <string name="morphe_caption_appearance_android_settings">Android-Untertitel-Einstellungen</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android-Untertitel-Einstellungen konnten nicht geöffnet werden</string>
   <string name="morphe_caption_appearance_editor_title">Untertitel anpassen</string>
   <string name="morphe_caption_width_title">Breite</string>
   <string name="morphe_caption_size_slider_title">Größe</string>
@@ -1505,10 +1513,8 @@ Einstellungen → Wiedergabe (oder Automatische Wiedergabe) → Nächstes Video 
   <string name="morphe_hide_comments_menu_button_summary">Blendet den Drei-Punkte-Menü-Button jedes Kommentars aus.</string>
   <string name="morphe_hide_comments_none_yet_title">Vorschau \"Noch keine Kommentare\" ausblenden</string>
   <string name="morphe_hide_comments_preview_comment_title">Vorschaukommentar ausblenden</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Blendet die Kommentarvorschau unter dem Video aus, bevor der Kommentarbereich geöffnet wird</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Vorschaukarten der Kommentare ausblenden</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Blendet die auf der Schaltfläche \"Kommentare\" angezeigten Gleitkarten und die Seitenanzeige aus</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Kommentar von Morphe ausgeblendet…</string>
   <string name="morphe_hide_comments_section_title">Kommentarbereich ausblenden</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Kommentarbereich im Starseiten-Feed ausblenden</string>
   <string name="morphe_hide_comments_topics_title">\"Themen\" ausblenden</string>

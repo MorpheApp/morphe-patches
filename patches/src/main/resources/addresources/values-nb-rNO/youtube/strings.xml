@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Eldste</string>
   <string name="morphe_channel_search_sort_relevance">Relevans</string>
   <string name="morphe_channel_search_sort_shortest">Korteste</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Vis mer</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Søk i kommentarer</string>
   <string name="morphe_comment_search_summary">Trykk på søkeknappen i kommentarene for å vise kun de lastede kommentarene som inneholder alle de søkte ordene. Sett ord i anførselstegn for å søke etter en frase</string>
@@ -824,6 +826,8 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via:
 «Undertekst-informasjonskapsler» må oppgis"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Teksting</string>
+  <string name="morphe_captions_enabled_title">Bruk Morphe-teksting</string>
+  <string name="morphe_captions_enabled_summary">Slå av for å bruke YouTubes innebygde tekstings- og transkripsjonskontroller. Innstillingene dine er lagret</string>
   <string name="morphe_captions_advanced_title">Avansert</string>
   <string name="morphe_captions_advanced_summary">Alternativer for informasjonskapsler og transkripsjon</string>
   <string name="morphe_captions_languages_title">Språk og oversettelse</string>
@@ -873,11 +877,11 @@ Statusmeldinger gir beskjed når det andre språket blir klargjort eller er util
 
 Der timingen tillater det, får blokkene plass på to linjer uten at tekst fjernes eller den valgte skriftstørrelsen reduseres. Opplastede undertekster beholder sitt opprinnelige oppsett."</string>
   <string name="morphe_captions_about_appearance_title">Utseende og oppsett</string>
-  <string name="morphe_captions_about_appearance_summary">"Åpne Tilpass teksting, eller Størrelse og stil i spiller-menyen. Endringer lagres automatisk. Enkelt- og tospråklige profiler er uavhengige. I tospråklig modus kan du bruke en delt stil eller tilpasse primær- og sekundærspråk separat; avstand og visningsrekkefølge forblir delt.
+  <string name="morphe_captions_about_appearance_summary">"Åpne Tilpass teksting, eller Størrelse og stil i spiller-menyen. Endringer lagres automatisk. Enspråklige og tospråklige profiler er uavhengige. I tospråklig modus kan du bruke en felles stil eller tilpasse primær og sekundær teksting hver for seg; avstand og visningsrekkefølge forblir felles.
 
-Juster størrelse, skrifttype, farger, opasitet, tekstkanter og bakgrunner. Automatisk bredde velger en lesbar bredde for støttede stabile blokker; manuell bredde angir en maksimum. Automatisk posisjon beholder spillerens plassering. Manuell posisjon flytter vanlige tekster innenfor spillerens trygge område, inkludert svarte felt i fullskjerm. Ved å slå av en automatisk kontroll gjenopprettes den siste manuelle verdien.
+Juster størrelse, skrifttype, farger, gjennomsiktighet, tekstkanter og bakgrunner. Automatisk bredde velger en lesbar bredde for støttede stabile blokker; manuell bredde angir en maksimumsbredde. Automatisk posisjon beholder spillerens plassering. Manuell posisjon flytter vanlige tekster innenfor spillerens trygge område, inkludert svarte stolper i fullskjerm. Ved å slå av en automatisk kontroll gjenopprettes den siste manuelle verdien.
 
-Disse profilene er uavhengige av Androids innstillinger for teksting. Utgiverens plassering kan ha prioritet. Tilbakestill lar deg velge riktig omfang for profilen din"</string>
+Du kan i stedet bruke Android-tekstingsstil for begge språk. Morphe-profilene dine forblir lagret. Utgiverens plassering kan ha prioritet. Tilbakestill lar deg velge riktig omfang for profilen din"</string>
   <string name="morphe_captions_about_publisher_title">Utgivers formatering</string>
   <string name="morphe_captions_about_publisher_summary">"Støttede opplastede undertekster beholder skrifttyper, relative tekststørrelser, farger, gjennomsiktighet, bakgrunner, tekstkanter og plassering, inkludert forskjeller innenfor en linje. Ruby-lesinger, vertikal tekst, roterte tegn og tettpakket tekst bevares for støttede kombinasjoner.
 
@@ -902,6 +906,10 @@ Oppdagingsfunksjonen sender video-ID-en, ikke YouTube-informasjonskapsler eller 
   <string name="morphe_caption_scale_title">Tekstingsstørrelse</string>
   <string name="morphe_caption_scale_summary">Gjelder for teksting på ett eller to språk</string>
   <string name="morphe_caption_appearance_group_title">Utseende og oppførsel</string>
+  <string name="morphe_caption_appearance_use_android_style">Bruk Android-tekstingsstil</string>
+  <string name="morphe_caption_appearance_android_summary">Begge språk bruker enhetens tekstingsstil</string>
+  <string name="morphe_caption_appearance_android_settings">Android-innstillinger for teksting</string>
+  <string name="morphe_caption_appearance_android_unavailable">Kunne ikke åpne Android-innstillinger for teksting</string>
   <string name="morphe_caption_appearance_editor_title">Tilpass undertekster</string>
   <string name="morphe_caption_width_title">Bredde</string>
   <string name="morphe_caption_size_slider_title">Størrelse</string>
@@ -1505,10 +1513,8 @@ Innstillinger → Avspilling (eller Autoplay) → Spill av neste video automatis
   <string name="morphe_hide_comments_menu_button_summary">Skjuler menyknappen med tre prikker for hver kommentar</string>
   <string name="morphe_hide_comments_none_yet_title">Skjul forhåndsvisning av \"Ingen kommentarer enn\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Skjul forhåndsvisningskommentar</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Skjuler forhåndsvisningen av kommentarer under videoen før kommentarfeltet åpnes</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Skjul forhåndsvisning av kommentarkort</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Skjuler de glidende kortene og sideindikatoren som vises på kommentarknappen</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Kommentar skjult av Morphe…</string>
   <string name="morphe_hide_comments_section_title">Skjul kommentarseksjon</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Skjul kommentarseksjonen i Hjem-feeden</string>
   <string name="morphe_hide_comments_topics_title">Skjul \"Emner\"</string>

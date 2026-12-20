@@ -201,6 +201,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_library_liked_music_summary">보관함 탭에서 \'좋아요 표시한 음악\'을 숨깁니다</string>
   <string name="morphe_music_hide_library_artists_title">아티스트 숨기기</string>
   <string name="morphe_music_hide_library_artists_summary">보관함 탭에서 아티스트를 숨깁니다</string>
+  <string name="morphe_music_hide_no_connection_bar_title">\'연결 없음\' 바 숨기기</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">화면 하단의 연결 상태 바와 오프라인 안내 문구를 숨깁니다</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">연결 없음, 연결 불안정 또는 다시 온라인 상태가 됨을 표시하는 하단 바와 다운로드로 연결되는 오프라인 안내 문구를 제거합니다</string>
   <string name="morphe_music_hide_list_shelves_title">리스트 선반 숨기기</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">홈 및 탐색 피드에서 세로형 곡 및 재생 목록 행을 제거합니다</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">가사 패널</string>
@@ -485,6 +488,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_library_button_title">보관함 버튼 숨기기</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">업그레이드 버튼 숨기기</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">샘플 탭 복구</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music에서 삭제한 홈과 검색 사이의 샘플 탭을 다시 가져옵니다</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">하단 바에 짧은 음악 클립 탭을 다시 가져옵니다</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">오프라인 저장 버튼 표시</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">활성화하면 버튼을 탭했을 경우에 Morphe 설정이 열리고, 길게 탭했을 경우에 YouTube Music 설정이 열립니다. 비활성화하면 작업이 반대로 바뀝니다</string>
@@ -782,6 +789,20 @@ Rime 단어 목록에서 읽어 올 단어 목록에 체크한 다음 '저장'�
   <string name="morphe_music_lyrics_cache_confirm_offset">기기에 저장된 %2$s개의 트랙 오프셋을 삭제하시겠습니까?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">임시 오프셋이 삭제되었습니다</string>
   <string name="morphe_music_lyrics_cache_confirm_all">이 기기에 저장된 모든 캐시 가사 데이터 %1$s MB (%2$s개 항목)를 삭제하시겠습니까?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">다운로드 시 가사 자동 가져오기</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">다운로드한 곡과 플레이리스트의 가사를 별도로 저장하고, 다운로드 항목을 삭제할 때 가사도 함께 삭제합니다</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">다운로드한 가사 자동 번역</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">곡 및 플레이리스트 다운로드 시 캐시된 번역을 사용하거나 번역을 가져옵니다</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">번역 소스 다운로드</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">번역 우선순위 따르기</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">다운로드된 가사</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">다운로드된 가사 지우기</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s곡)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">다운로드된 트랙에 대해 저장된 가사 %1$s MB (%2$s곡)를 삭제하시겠습니까? 오디오 다운로드 파일은 삭제되지 않습니다.</string>
+  <string name="morphe_music_lyrics_download_notif_title">오프라인 가사</string>
+  <string name="morphe_music_lyrics_download_notif_finding">오프라인 가사를 위한 곡을 찾는 중...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">오프라인 가사 저장 중 (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">오프라인 가사 저장 완료 (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">토큰 가져오기</string>
   <string name="morphe_music_token_dialog_log_in">로그인</string>
   <string name="morphe_music_cookie_login_continue">계속</string>

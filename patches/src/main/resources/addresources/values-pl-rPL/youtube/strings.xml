@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Najstarsze</string>
   <string name="morphe_channel_search_sort_relevance">Trafność</string>
   <string name="morphe_channel_search_sort_shortest">Najkrótsze</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Pokaż więcej</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Szukaj w komentarzach</string>
   <string name="morphe_comment_search_summary">Dotknij przycisku wyszukiwania w sekcji komentarzy, aby wyświetlić tylko te wczytane komentarze, które zawierają wszystkie szukane słowa. Ujmij słowa w cudzysłów, aby wyszukać dokładną frazę</string>
@@ -686,8 +688,8 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <string name="morphe_quick_actions_top_margin_title">Górny margines paska akcji</string>
   <string name="morphe_quick_actions_top_margin_summary">Ustaw górny margines paska akcji (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_clear_search_on_open_title">Wyczyść wyszukiwanie przy otwieraniu</string>
-  <string name="morphe_clear_search_on_open_summary">Wyczyszcza poprzednie zapytanie wyszukiwania podczas otwierania strony wyszukiwania</string>
+  <string name="morphe_clear_search_on_open_title">Wyczyść wyszukiwanie po otwarciu</string>
+  <string name="morphe_clear_search_on_open_summary">Czyści poprzednie zapytanie po otwarciu strony wyszukiwania</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Wyłącz automatyczne ukrywanie paska nawigacji</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Utrzymuje widoczność paska nawigacji podczas przewijania</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Wyłącz zakładki nawigacji na pasku narzędzi</string>
@@ -824,6 +826,8 @@ Aby uzyskać dostęp do Ustawień, włącz przycisk Ustawienia w:
 \"Ciasteczka napisów\" muszą zostać podane"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Napisy</string>
+  <string name="morphe_captions_enabled_title">Używaj napisów Morphe</string>
+  <string name="morphe_captions_enabled_summary">Wyłącz, aby używać wbudowanych napisów i opcji transkrypcji YouTube. Twoje ustawienia zostaną zachowane</string>
   <string name="morphe_captions_advanced_title">Zaawansowane</string>
   <string name="morphe_captions_advanced_summary">Opcje ciasteczek i transkrypcji</string>
   <string name="morphe_captions_languages_title">Język i tłumaczenie</string>
@@ -877,7 +881,7 @@ Tam, gdzie pozwala na to czas wyświetlania, bloki mieszczą się w dwóch wiers
 
 ​Dostosuj rozmiar, czcionkę, kolory, przezroczystość, krawędzie tekstu i tło. Automatyczna szerokość dobiera czytelną szerokość dla obsługiwanych stabilnych bloków, ręczna szerokość ustawia wartość maksymalną. Automatyczne położenie zachowuje ustawienie odtwarzacza. Ręczne położenie przesuwa zwykłe napisy w bezpiecznym obszarze odtwarzacza, w tym na czarnych paskach pełnego ekranu. Wyłączenie ustawienia automatycznego przywraca jego ostatnią wartość ręczną.
 ​
-Te profile są niezależne od ustawień napisów systemu Android. Położenie ustawione przez twórcę może mieć priorytet. Resetowanie pozwala wybrać odpowiedni zakres dla Twojego profilu"</string>
+Zamiast tego możesz użyć stylu napisów Androida dla obu języków. Twoje profile Morphe pozostają zapisane. Położenie określone przez twórcę może mieć pierwszeństwo. Opcja \"Resetuj\" pozwala wybrać odpowiedni zakres dla Twojego profilu"</string>
   <string name="morphe_captions_about_publisher_title">Formatowanie twórcy</string>
   <string name="morphe_captions_about_publisher_summary">"Obsługiwane przesłane napisy zachowują swoje czcionki, względne rozmiary tekstu, kolory, przezroczystość, tła, krawędzie tekstu i położenie, w tym różnice w obrębie jednego wiersza. Adnotacje ruby, tekst pionowy, obrócone znaki oraz tekst upakowany są zachowywane dla obsługiwanych kombinacji
 
@@ -902,6 +906,10 @@ Efekty karaoke i animacje podążają za czasem dostarczonym z napisami. Nieobs�
   <string name="morphe_caption_scale_title">Rozmiar napisów</string>
   <string name="morphe_caption_scale_summary">Dotyczy napisów jednojęzycznych i dwujęzycznych</string>
   <string name="morphe_caption_appearance_group_title">Wygląd i działanie</string>
+  <string name="morphe_caption_appearance_use_android_style">Użyj stylu napisów Androida</string>
+  <string name="morphe_caption_appearance_android_summary">Oba języki używają stylu napisów Twojego urządzenia</string>
+  <string name="morphe_caption_appearance_android_settings">Ustawienia napisów Androida</string>
+  <string name="morphe_caption_appearance_android_unavailable">Nie udało się otworzyć ustawień napisów Androida</string>
   <string name="morphe_caption_appearance_editor_title">Dostosuj napisy</string>
   <string name="morphe_caption_width_title">Szerokość</string>
   <string name="morphe_caption_size_slider_title">Rozmiar</string>
@@ -1341,9 +1349,9 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Ukryj stopkę \"Polityka prywatności\" i \"Warunki usługi\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">Ukryj \"Do obejrzenia\"</string>
   <string name="morphe_hide_album_cards_title">Ukryj karty albumów</string>
-  <string name="morphe_hide_album_cards_summary">Ukrywa karty albumów pod opisem artysty</string>
-  <string name="morphe_hide_artist_cards_title">Ukryj karty artystów</string>
-  <string name="morphe_hide_artist_cards_summary">Ukrywa karty artystów na górze wyników wyszukiwania</string>
+  <string name="morphe_hide_album_cards_summary">Ukrywa karty albumów pod opisem wykonawcy</string>
+  <string name="morphe_hide_artist_cards_title">Ukryj karty wykonawców</string>
+  <string name="morphe_hide_artist_cards_summary">Ukrywa karty wykonawców na górze wyników wyszukiwania</string>
   <string name="morphe_hide_ask_gemini_button_title">Ukryj przycisk \"Zapytaj Gemini\"</string>
   <string name="morphe_hide_ask_gemini_button_summary">Ukrywa przycisk \"Zapytaj Gemini\" na dole panelu \"Zapytaj o ten film\"</string>
   <string name="morphe_hide_auto_generated_chapters_title">Ukryj automatycznie generowane rozdziały</string>
@@ -1504,10 +1512,8 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
   <string name="morphe_hide_comments_menu_button_summary">Ukrywa przycisk menu z trzema kropkami przy każdym komentarzu</string>
   <string name="morphe_hide_comments_none_yet_title">Ukryj podgląd \"Nie ma jeszcze komentarzy\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Ukryj podgląd komentarza</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Ukrywa podgląd komentarza pod filmem przed otwarciem sekcji komentarzy</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ukryj karty podglądu komentarzy</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ukrywa przesuwane karty i wskaźnik strony wyświetlane na przycisku komentarzy</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komentarz ukryty przez Morphe…</string>
   <string name="morphe_hide_comments_section_title">Ukryj sekcję komentarzy</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ukryj sekcję komentarzy na stronie głównej</string>
   <string name="morphe_hide_comments_topics_title">Ukryj \"Tematy\"</string>
@@ -1771,7 +1777,7 @@ Ograniczenia:
   <string name="morphe_hide_shorts_green_screen_button_title">Ukryj przycisk \"Zielone tło\"</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Ukryj przycisk Hashtag</string>
   <string name="morphe_hide_shorts_header_title">Ukryj nagłówek</string>
-  <string name="morphe_hide_shorts_header_summary">Ukrywa przycisk wstecz, tytuł, wyszukiwanie i przyciski menu u góry odtwarzacza Shorts. Wyszukiwanie i menu są wtedy niedostępne w Shorts, a jedynie systemowy gest lub przycisk wstecz pozwala wrócić</string>
+  <string name="morphe_hide_shorts_header_summary">Ukrywa przycisk wstecz, tytuł oraz przyciski wyszukiwania i menu u góry odtwarzacza Shorts. Wyszukiwanie i menu nie są wtedy dostępne w Shorts, a powrót działa tylko za pomocą systemowego gestu lub przycisku wstecz</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ukryj na stronie głównej i w powiązanych filmach</string>
   <string name="morphe_hide_shorts_info_panel_title">Ukryj panel informacyjny</string>

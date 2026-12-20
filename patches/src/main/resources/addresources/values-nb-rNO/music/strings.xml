@@ -201,6 +201,9 @@ Eksportmappe: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Skjuler \"Likt musikk\" i Bibliotek-fanen</string>
   <string name="morphe_music_hide_library_artists_title">Skjul artister</string>
   <string name="morphe_music_hide_library_artists_summary">Skjuler artister i Bibliotek-fanen</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Skjul \"Ingen tilkobling\"-linje</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Skjuler linjen for tilkoblingsstatus og frakoblet-meldingen nederst på skjermen</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Fjerner den nederste linjen som viser Ingen tilkobling, Dårlig tilkobling eller Tilkoblet igjen, samt frakoblet-meldingen som lenker til nedlastinger</string>
   <string name="morphe_music_hide_list_shelves_title">Skjul listevisning hyller</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Fjerner vertikale rader med sanger og spillelister fra hjem- og utforsk-feedene</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Tekstpanel</string>
@@ -485,6 +488,10 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <string name="morphe_music_hide_navigation_bar_library_button_title">Skjul Library-knapp</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Skjul Upgrade-knapp</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Gjenopprett fanen Samples</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Tilbakefører fanen Samples som YouTube Music fjernet, mellom Hjem og Søk</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Tilbakefører fanen for korte musikklipp i den nederste linjen</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Vis knapp for Nedlastinger</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Når dette er aktivert, vil et trykk åpne Morphe-innstillinger og et langt trykk åpne YouTube Music-innstillinger; deaktiver for å bytte om</string>
@@ -782,6 +789,20 @@ Første kolonne er ordet, andre kolonne er uttalen; ekstra kolonner og linjer ut
   <string name="morphe_music_lyrics_cache_confirm_offset">Slett %2$s lagrede spor-forskyvninger lagret på denne enheten?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Midlertidige offsetter tømt</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Slett %1$s MB (%2$s elementer) med alle bufrede sangtekstdata lagret på denne enheten?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hent sangtekster automatisk ved nedlasting</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Lagre sangtekster separat for nedlastede sanger og spillelister, og slett dem når en nedlasting slettes</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Oversett nedlastede sangtekster automatisk</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Bruk bufrede oversettelser eller hent oversettelser ved nedlasting av sanger og spillelister</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Last ned oversettelseskilde</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Følg oversettelsesprioritet</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Nedlastede sangtekster</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Tøm nedlastede sangtekster</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s sanger)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Slette %1$s MB (%2$s sanger) med sangtekster lagret for nedlastede spor? Lydnedlastingene dine vil ikke bli fjernet.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Frakoblede sangtekster</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Finner sanger for frakoblede sangtekster...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Lagrer frakoblede sangtekster (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Lagret frakoblede sangtekster (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Hent token</string>
   <string name="morphe_music_token_dialog_log_in">Logg inn</string>
   <string name="morphe_music_cookie_login_continue">Fortsett</string>

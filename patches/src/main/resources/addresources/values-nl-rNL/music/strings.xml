@@ -201,6 +201,9 @@ Exportmap: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Verbergt \'Gelikte muziek\' in het tabblad Bibliotheek</string>
   <string name="morphe_music_hide_library_artists_title">Artiesten verbergen</string>
   <string name="morphe_music_hide_library_artists_summary">Verbergt artiesten in het tabblad Bibliotheek</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Verberg balk \'Geen verbinding\'</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Verbergt de statusbalk voor de verbinding en de offline-prompt onderaan het scherm</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Verwijdert de onderste balk die Geen verbinding, Slechte verbinding of Weer online weergeeft, en de offline-prompt die naar downloads linkt</string>
   <string name="morphe_music_hide_list_shelves_title">Lijstplanken verbergen</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Verwijder verticale rijen met nummers en afspeellijsten uit de home- en exploreer-feeds</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Songtekst paneel</string>
@@ -485,6 +488,10 @@ Crossfade pauzeren om een muziekvideo te bekijken kan sommige video's zwart acht
   <string name="morphe_music_hide_navigation_bar_library_button_title">Verberg de knop \"Bibliotheek\"</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Verberg de knop \"Upgraden\"</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Herstel tabblad Samples</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Brengt het tabblad Samples terug dat YouTube Music heeft verwijderd, tussen Home en Zoeken</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Brengt het tabblad met korte muziekfragmenten in de onderste balk terug</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Knop voor Downloads weergeven</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Wanneer ingeschakeld, opent tikken de Morphe-instellingen en opent een lange druk de YouTube Music-instellingen; schakel uit om te wisselen</string>
@@ -782,6 +789,18 @@ De eerste kolom is het woord, de tweede de uitspraak; extra kolommen en regels z
   <string name="morphe_music_lyrics_cache_confirm_offset">%2$s opgeslagen track-offsets op dit apparaat verwijderen?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Tijdelijke offsets gewist</string>
   <string name="morphe_music_lyrics_cache_confirm_all">%1$s MB (%2$s items) aan alle gecachte songtekstgegevens op dit apparaat verwijderen?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Songteksten automatisch ophalen bij downloaden</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Sla songteksten apart op voor gedownloade nummers en afspeellijsten, en verwijder deze wanneer een download wordt verwijderd</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Gedownloade songteksten automatisch vertalen</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Gebruik gecachte vertalingen of haal vertalingen op bij het downloaden van nummers en afspeellijsten</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Bron van vertaling downloaden</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Vertalingsprioriteit volgen</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Gedownloade songteksten</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Gedownloade songteksten wissen</string>
+  <string name="morphe_music_lyrics_download_notif_title">Offline songteksten</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Nummers zoeken voor offline songteksten...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Offline songteksten opslaan (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Offline songteksten opgeslagen (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Token ophalen</string>
   <string name="morphe_music_token_dialog_log_in">Inloggen</string>
   <string name="morphe_music_cookie_login_continue">Doorgaan</string>

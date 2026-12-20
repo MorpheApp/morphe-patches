@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Cũ nhất</string>
   <string name="morphe_channel_search_sort_relevance">Mức độ liên quan</string>
   <string name="morphe_channel_search_sort_shortest">Ngắn nhất</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Thêm</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Tìm kiếm bình luận</string>
   <string name="morphe_comment_search_summary">Nhấn nút tìm kiếm trong phần bình luận để chỉ hiển thị các bình luận đã tải có chứa tất cả các từ tìm kiếm. Đặt các từ trong dấu ngoặc kép để tìm kiếm một cụm từ</string>
@@ -824,6 +826,8 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
 Cần thiết lập \"Cookie phụ đề\""</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Phụ đề</string>
+  <string name="morphe_captions_enabled_title">Sử dụng các chú thích của Morphe</string>
+  <string name="morphe_captions_enabled_summary">Hãy tắt tính năng này để sử dụng các tùy chọn phụ đề và bản ghi có sẵn của YouTube. Các cài đặt của bạn đã được lưu</string>
   <string name="morphe_captions_advanced_title">Nâng cao</string>
   <string name="morphe_captions_advanced_summary">Tùy chọn cookie và bản ghi</string>
   <string name="morphe_captions_languages_title">Ngôn ngữ và dịch thuật</string>
@@ -873,11 +877,11 @@ Các thông báo trạng thái sẽ cho bạn biết khi ngôn ngữ thứ hai �
 
 Khi thời gian cho phép, các khối sẽ nằm gọn trong hai dòng mà không xóa văn bản hoặc giảm kích thước phông chữ bạn đã chọn. Phụ đề được tải lên sẽ giữ nguyên bố cục gốc."</string>
   <string name="morphe_captions_about_appearance_title">Diện mạo và bố cục</string>
-  <string name="morphe_captions_about_appearance_summary">"Mở Tùy chỉnh phụ đề, hoặc Kích thước và kiểu dáng trong menu trình phát. Các thay đổi sẽ được lưu tự động. Hồ sơ Đơn ngữ và Song ngữ là độc lập. Trong chế độ Song ngữ, hãy sử dụng kiểu dáng chung hoặc tùy chỉnh ngôn ngữ Chính và Phụ riêng biệt; khoảng cách và thứ tự hiển thị vẫn được dùng chung.
+  <string name="morphe_captions_about_appearance_summary">"Mở Tùy chỉnh phụ đề, hoặc Kích thước và kiểu trong menu trình phát. Các thay đổi sẽ được lưu tự động. Hồ sơ đơn ngữ và song ngữ hoạt động độc lập. Trong chế độ song ngữ, bạn có thể sử dụng kiểu chung hoặc tùy chỉnh Chính và Phụ riêng biệt; khoảng cách và thứ tự hiển thị vẫn được chia sẻ.
 
-Điều chỉnh kích thước, phông chữ, màu sắc, độ mờ, cạnh văn bản và nền. Chiều rộng tự động sẽ chọn chiều rộng dễ đọc cho các khối Stable được hỗ trợ; chiều rộng thủ công sẽ thiết lập mức tối đa. Vị trí tự động giữ nguyên vị trí của trình phát. Vị trí thủ công di chuyển các phụ đề thông thường trong vùng an toàn của trình phát, bao gồm cả các dải đen toàn màn hình. Tắt điều khiển tự động sẽ khôi phục giá trị thủ công cuối cùng của nó.
+Điều chỉnh kích thước, phông chữ, màu sắc, độ mờ, viền văn bản và nền. Chiều rộng tự động chọn chiều rộng dễ đọc cho các khối ổn định được hỗ trợ; chiều rộng thủ công đặt mức tối đa. Vị trí tự động giữ nguyên vị trí của trình phát. Vị trí thủ công di chuyển các phụ đề thông thường trong vùng an toàn của trình phát, bao gồm cả các thanh đen toàn màn hình. Tắt điều khiển tự động sẽ khôi phục giá trị thủ công cuối cùng.
 
-Các hồ sơ này độc lập với tùy chọn phụ đề của Android. Vị trí của nhà xuất bản có thể được ưu tiên. Đặt lại cho phép bạn chọn phạm vi phù hợp cho hồ sơ của mình"</string>
+Bạn có thể sử dụng kiểu phụ đề Android cho cả hai ngôn ngữ. Hồ sơ Morphe của bạn vẫn được lưu. Vị trí của nhà xuất bản có thể được ưu tiên. Đặt lại cho phép bạn chọn phạm vi phù hợp cho hồ sơ của mình"</string>
   <string name="morphe_captions_about_publisher_title">Định dạng của nhà xuất bản</string>
   <string name="morphe_captions_about_publisher_summary">"Các phụ đề được tải lên được hỗ trợ sẽ giữ nguyên phông chữ, kích thước văn bản tương đối, màu sắc, độ trong suốt, nền, cạnh văn bản và vị trí, bao gồm cả những khác biệt trong cùng một dòng. Chú thích Ruby, văn bản dọc, ký tự xoay và văn bản nén được bảo toàn cho các tổ hợp được hỗ trợ.
 
@@ -902,6 +906,10 @@ Tính năng khám phá gửi ID video, không gửi cookie hoặc thông tin xá
   <string name="morphe_caption_scale_title">Kích thước phụ đề</string>
   <string name="morphe_caption_scale_summary">Áp dụng cho phụ đề đơn ngôn ngữ và song ngữ</string>
   <string name="morphe_caption_appearance_group_title">Diện mạo và hành vi</string>
+  <string name="morphe_caption_appearance_use_android_style">Sử dụng kiểu phụ đề của Android</string>
+  <string name="morphe_caption_appearance_android_summary">Cả hai ngôn ngữ đều sử dụng kiểu phụ đề trên thiết bị của bạn</string>
+  <string name="morphe_caption_appearance_android_settings">Cài đặt phụ đề trên Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Không thể mở cài đặt phụ đề trên Android</string>
   <string name="morphe_caption_appearance_editor_title">Tùy chỉnh phụ đề</string>
   <string name="morphe_caption_width_title">Chiều rộng</string>
   <string name="morphe_caption_size_slider_title">Kích thước</string>
@@ -1505,10 +1513,8 @@ Cài đặt → Phát (hoặc Tự động phát) → tự động phát video t
   <string name="morphe_hide_comments_menu_button_summary">Ẩn nút menu 3 chấm của mỗi bình luận</string>
   <string name="morphe_hide_comments_none_yet_title">Ẩn bản xem trước \'Chưa có bình luận nào\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Ẩn xem trước bình luận</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Ẩn phần xem trước bình luận dưới video trước khi mở phần bình luận</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ẩn các thẻ xem trước bình luận</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ẩn các thẻ trượt và chỉ báo trang hiển thị trên nút bình luận</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Bình luận bị ẩn bởi Morphe…</string>
   <string name="morphe_hide_comments_section_title">Ẩn phần bình luận</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ẩn phần bình luận trong thẻ Trang chủ</string>
   <string name="morphe_hide_comments_topics_title">Ẩn \"Chủ đề\"</string>

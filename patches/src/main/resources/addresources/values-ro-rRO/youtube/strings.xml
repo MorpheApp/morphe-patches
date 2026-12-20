@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Cele mai vechi</string>
   <string name="morphe_channel_search_sort_relevance">Relevanță</string>
   <string name="morphe_channel_search_sort_shortest">Cele mai scurte</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Afișează mai multe</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Caută comentarii</string>
   <string name="morphe_comment_search_summary">Apasă butonul de căutare din comentarii pentru a afișa doar comentariile încărcate care conțin toate cuvintele căutate. Pune cuvintele între ghilimele pentru a căuta o frază</string>
@@ -824,6 +826,8 @@ Pentru a accesa Setările, activați butonul Setări prin:
 Trebuie furnizate „Cookie-uri pentru subtitrări”"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Subtitrări</string>
+  <string name="morphe_captions_enabled_title">Folosește subtitrările Morphe</string>
+  <string name="morphe_captions_enabled_summary">Dezactivează pentru a folosi subtitrările și controalele de transcriere integrate în YouTube. Setările tale sunt salvate</string>
   <string name="morphe_captions_advanced_title">Avansat</string>
   <string name="morphe_captions_advanced_summary">Opțiuni pentru cookie-uri și transcrieri</string>
   <string name="morphe_captions_languages_title">Limbă și traducere</string>
@@ -873,11 +877,11 @@ Traseele încărcate își păstrează sincronizarea și stilurile. Dacă un tra
 
 Acolo unde sincronizarea permite, blocurile se încadrează în două linii fără a elimina textul sau a reduce dimensiunea fontului ales. Subtitrările încărcate își păstrează layout-ul original."</string>
   <string name="morphe_captions_about_appearance_title">Aspect și aspect general</string>
-  <string name="morphe_captions_about_appearance_summary">"Deschide Personalizare subtitrări sau Dimensiune și stil din meniul playerului. Modificările se salvează automat. Profilurile Single și Bilingve sunt independente. În modul Bilingv, utilizează un stil partajat sau personalizează separat limba primară și cea secundară; spațierea și ordinea afișării rămân partajate.
+  <string name="morphe_captions_about_appearance_summary">"Deschide Personalizare subtitrări sau Dimensiune și stil în meniul playerului. Modificările se salvează automat. Profilurile Single și Bilingve sunt independente. În modul Bilingv, folosește un stil comun sau personalizează separat Primary și Secondary; spațierea și ordinea afișării rămân comune.
 
-Ajustează dimensiunea, fontul, culorile, opacitatea, marginile textului și fundalurile. Lățimea automată alege o lățime lizibilă pentru blocurile Stable suportate; lățimea manuală stabilește o limită maximă. Poziția automată păstrează plasarea playerului. Poziția manuală deplasează subtitrările obișnuite în zona sigură a playerului, inclusiv pe benzile negre din modul full-screen. Dezactivarea unui control automat restaurează ultima valoare manuală.
+Ajustează dimensiunea, fontul, culorile, opacitatea, marginile textului și fundalurile. Lățimea automată alege o lățime lizibilă pentru blocurile Stable suportate; lățimea manuală stabilește o valoare maximă. Poziția automată păstrează plasarea playerului. Poziția manuală deplasează subtitrările obișnuite în interiorul zonei sigure a playerului, inclusiv barele negre de fullscreen. Dezactivarea unui control automat restaurează ultima valoare manuală.
 
-Aceste profiluri sunt independente de preferințele de subtitrare Android. Plasarea publisherului poate avea prioritate. Resetarea îți permite să alegi domeniul corespunzător pentru profilul tău"</string>
+Poți folosi în schimb stilul de subtitrare Android pentru ambele limbi. Profilurile tale Morphe rămân salvate. Plasarea editorului poate avea prioritate. Resetarea îți permite să alegi domeniul corespunzător pentru profilul tău"</string>
   <string name="morphe_captions_about_publisher_title">Formatarea editorului</string>
   <string name="morphe_captions_about_publisher_summary">"Subtitrările încărcate suportate își păstrează fonturile, dimensiunile relative ale textului, culorile, transparența, fundalurile, marginile textului și plasarea, inclusiv diferențele din cadrul unei linii. Citirile Ruby, textul vertical, caracterele rotite și textul compactat sunt păstrate pentru combinațiile suportate.
 
@@ -902,6 +906,10 @@ Funcția de descoperire trimite ID-ul videoclipului, nu cookie-urile YouTube sau
   <string name="morphe_caption_scale_title">Dimensiunea subtitrărilor</string>
   <string name="morphe_caption_scale_summary">Se aplică subtitrărilor în limbă singură și celor bilingve</string>
   <string name="morphe_caption_appearance_group_title">Aspect și comportament</string>
+  <string name="morphe_caption_appearance_use_android_style">Folosește stilul de subtitrare Android</string>
+  <string name="morphe_caption_appearance_android_summary">Ambele limbi utilizează stilul de subtitrare al dispozitivului tău</string>
+  <string name="morphe_caption_appearance_android_settings">Setări subtitrări Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Nu s-au putut deschide setările de subtitrări Android</string>
   <string name="morphe_caption_appearance_editor_title">Personalizați subtitrările</string>
   <string name="morphe_caption_width_title">Lățime</string>
   <string name="morphe_caption_size_slider_title">Dimensiune</string>
@@ -1507,10 +1515,8 @@ Setări → Redare (sau Redare automată) → Redare automată următorul videoc
   <string name="morphe_hide_comments_menu_button_summary">Ascunde butonul de meniu cu 3 puncte al fiecărui comentariu</string>
   <string name="morphe_hide_comments_none_yet_title">Ascunde previzualizarea \"Nu există comentarii încă\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Ascunde previzualizarea comentariului</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Ascunde previzualizarea comentariului de sub videoclip înainte de deschiderea secțiunii de comentarii</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ascunde cardurile de previzualizare a comentariilor</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ascunde cardurile glisante și indicatorul de pagină afișate pe butonul de comentarii</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Comentariu ascuns de Morphe…</string>
   <string name="morphe_hide_comments_section_title">Ascunde secțiunea comentarii</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ascunde secțiunea comentarii în fluxul principal</string>
   <string name="morphe_hide_comments_topics_title">Ascunde \"Subiecte\"</string>

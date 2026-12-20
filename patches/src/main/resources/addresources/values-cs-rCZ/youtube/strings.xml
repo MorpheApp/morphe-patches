@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Nejstarší</string>
   <string name="morphe_channel_search_sort_relevance">Relevantnost</string>
   <string name="morphe_channel_search_sort_shortest">Nejkratší</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Zobrazit více</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Hledat v komentářích</string>
   <string name="morphe_comment_search_summary">Klepnutím na tlačítko vyhledávání v komentářích zobrazíte pouze načtené komentáře, které obsahují všechna vyhledávaná slova. Pro vyhledávání konkrétní fráze uveďte slova do uvozovek</string>
@@ -823,6 +825,8 @@ Chcete-li přistupovat do Nastavení, povolte tlačítko Nastavení pomocí:
 'Cookies pro titulky' musí být poskytnuty"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Titulky</string>
+  <string name="morphe_captions_enabled_title">Použít titulky Morphe</string>
+  <string name="morphe_captions_enabled_summary">Vypněte pro použití vestavěných titulků a ovládacích prvků transkripce YouTube. Vaše nastavení jsou uložena</string>
   <string name="morphe_captions_advanced_title">Pokročilé</string>
   <string name="morphe_captions_advanced_summary">Možnosti souborů cookie a přepisů</string>
   <string name="morphe_captions_languages_title">Jazyk a překlad</string>
@@ -872,11 +876,11 @@ Stavy vám informují o tom, zda se druhý jazyk připravuje, nebo zda není dos
 
 Pokud to načasování dovolí, bloky se vejdou do dvou řádků, aniž by došlo k odstranění textu nebo snížení zvolené velikosti písma. Nahrané titulky si zachovávají původní rozvržení."</string>
   <string name="morphe_captions_about_appearance_title">Vzhled a rozvržení</string>
-  <string name="morphe_captions_about_appearance_summary">"Otevřete Upravit titulky nebo Velikost a styl v menu přehrávače. Změny se ukládají automaticky. Jednojazyčné a bilingvní profily jsou nezávislé. V bilingvním režimu použijte sdílený styl nebo přizpůsobte primární a sekundární jazyk samostatně; rozestupy a pořadí zobrazení zůstávají sdílené.
+  <string name="morphe_captions_about_appearance_summary">"Otevřete Přizpůsobit titulky nebo Velikost a styl v menu přehrávače. Změny se ukládají automaticky. Jednojazyčné a dvoujazyčné profily jsou nezávislé. V dvoujazyčném režimu použijte společný styl nebo přizpůsobte Primární a Sekundární titulky samostatně; rozestupy a pořadí zobrazení zůstávají společné.
 
-Upravte velikost, písmo, barvy, průhlednost, okraje textu a pozadí. Automatická šířka zvolí čitelnou šířku pro podporované stabilní bloky; ruční šířka nastaví maximum. Automatická pozice zachovává umístění přehrávače. Ruční pozice přesouvá běžné titulky v rámci bezpečného prostoru přehrávače, včetně černých pruhů při plné obrazovce. Vypnutím automatického ovládání se obnoví poslední ručně nastavená hodnota.
+Upravte velikost, písmo, barvy, průhlednost, okraje textu a pozadí. Automatická šířka zvolí čitelnou šířku pro podporované stabilní bloky; manuální šířka nastaví maximum. Automatická pozice zachovává umístění přehrávače. Manuální pozice přesouvá běžné titulky v rámci bezpečného prostoru přehrávače, včetně černých pruhů při plné obrazovce. Vypnutí automatického ovládání obnoví poslední manuální hodnotu.
 
-Tyto profily jsou nezávislé na preferencích titulků systému Android. Umístění vydavatele může mít přednost. Reset vám umožní zvolit vhodný rozsah pro váš profil"</string>
+Místo toho můžete pro oba jazyky použít styl titulků Androidu. Vaše profily Morphe zůstanou uloženy. Umístění vydavatele může mít prioritu. Reset vám umožní vybrat vhodný rozsah pro váš profil"</string>
   <string name="morphe_captions_about_publisher_title">Formátování vydavatele</string>
   <string name="morphe_captions_about_publisher_summary">"Podporované nahrané titulky si zachovávají písma, relativní velikosti textu, barvy, průhlednost, pozadí, okraje textu a umístění, včetně rozdílů v rámci jednoho řádku. Ruby text, svislý text, otočené znaky a zhuštěný text jsou zachovány u podporovaných kombinací.
 
@@ -901,6 +905,10 @@ Vyhledávání odesílá ID videa, nikoli soubory cookie YouTube ani přihlašov
   <string name="morphe_caption_scale_title">Velikost titulků</string>
   <string name="morphe_caption_scale_summary">Platí pro jednojazyčné i dvojjazyčné titulky</string>
   <string name="morphe_caption_appearance_group_title">Vzhled a chování</string>
+  <string name="morphe_caption_appearance_use_android_style">Použít styl titulků Androidu</string>
+  <string name="morphe_caption_appearance_android_summary">Oba jazyky používají styl titulků vašeho zařízení</string>
+  <string name="morphe_caption_appearance_android_settings">Nastavení titulků Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Nepodařilo se otevřít nastavení titulků Android</string>
   <string name="morphe_caption_appearance_editor_title">Přizpůsobit titulky</string>
   <string name="morphe_caption_width_title">Šířka</string>
   <string name="morphe_caption_size_slider_title">Velikost</string>
@@ -1504,10 +1512,8 @@ Nastavení → Přehrávání (nebo Automatické přehrávání) → Automaticky
   <string name="morphe_hide_comments_menu_button_summary">Skryje tlačítko nabídky se třemi tečkami u každého komentáře</string>
   <string name="morphe_hide_comments_none_yet_title">Skrýt náhled „Zatím žádné komentáře“</string>
   <string name="morphe_hide_comments_preview_comment_title">Skrýt náhled komentáře</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Skryje náhled komentářů pod videem před otevřením sekce komentářů</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Skrýt náhledové karty komentářů</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Skryje posuvné karty a indikátor stran zobrazené na tlačítku komentářů</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komentář skrytý Morphe…</string>
   <string name="morphe_hide_comments_section_title">Skrýt sekci komentářů</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Skrýt sekci komentářů na domovské stránce</string>
   <string name="morphe_hide_comments_topics_title">Skrýt \"Témata\"</string>

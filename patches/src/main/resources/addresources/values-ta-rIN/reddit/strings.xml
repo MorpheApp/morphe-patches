@@ -79,6 +79,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">வெளியேறும் குறிப்பை மறைக்கவும்</string>
   <string name="morphe_hide_exit_hint_summary">முகப்பு ஃபீடில் பின்னோக்கிச் செல்லும்போது \"வெளியேற மீண்டும் ஸ்வைப் செய்யவும்\" என்ற குறிப்பு இனி தோன்றாது. செயலியை விட்டு வெளியேற பின்னோக்கி இரண்டு முறை அழுத்தவும்</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">தொடக்கப் பக்கம்</string>
+  <string name="morphe_change_start_page_entry_default">முகப்பு (இயல்பானது)</string>
+  <string name="morphe_change_start_page_custom_feed">தனிப்பயனாக்கப்பட்ட ஃபீட்…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">ஸ்க்ரோலிங் செய்யும்போது பாரைத் தெரியும்படி வைத்திருங்கள்</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ஸ்க்ரோல் செய்யும்போது கீழ் வழிசெலுத்தல் பட்டையைத் தெரியும்படி வைத்திருக்கும்</string>
@@ -478,6 +482,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">ஃபீட்கள் டேப்லெட்களில் கிரிட்டாகக் காட்டப்படும். போன்களில் மாற்றம் இல்லை</string>
   <string name="morphe_tablet_grid_feed_summary_off">ஃபீட்கள் ஒரு பட்டியலாகக் காட்டப்படுகின்றன</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">தீமின் முன்னோட்டம். அதன் நிறத்தை மாற்ற ஒரு பகுதியைத் தட்டவும்</string>
+  <string name="morphe_theme_preview_light">லைட்</string>
+  <string name="morphe_theme_preview_dark">டார்க்</string>
+  <string name="morphe_theme_preview_post_title">Material You நிறங்கள் இறுதியாக எனக்குப் பிடித்த செயலிகளில் வந்து சேர்ந்துள்ளன</string>
+  <string name="morphe_theme_preview_indent_off">ஆஃப்</string>
+  <string name="morphe_theme_preview_latest">சமீபத்தியவை</string>
+  <string name="morphe_theme_preview_join">சேர்</string>
+  <string name="morphe_theme_preview_share">பகிர்</string>
   <string name="morphe_theme_entry_pure_black">தூய கருப்பு</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (நடுநிலை)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (முதன்மை)</string>
@@ -509,23 +521,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">இணைப்புகள், சிறப்பம்சங்கள், upvote ஆரஞ்சு மற்றும் நிரப்பப்பட்ட பொத்தான்களின் நிறம்</string>
   <string name="morphe_theme_dark_title">இருண்ட தீம்: முதன்மைப் பின்னணி</string>
   <string name="morphe_theme_dark_ai_hint">தூய கருப்பு AMOLED அல்லது Catppuccin உட்பட, டார்க் மோட் பக்க நிறத்தை மாற்றவும்</string>
-  <string name="morphe_theme_dark_summary">ஃபீட்கள், பதிவுகள் மற்றும் கருத்துக்களுக்குப் பின்னால்</string>
+  <string name="morphe_theme_dark_summary">பதிவு தாள், பதிவுகள் மற்றும் கருத்துகள்</string>
   <string name="morphe_theme_dark_color_title">தனிப்பயன் இருண்ட பின்னணி</string>
   <string name="morphe_theme_dark_color_summary">இருண்ட தீமின் பின்னணி நிறம்</string>
+  <string name="morphe_theme_dark_canvas_title">டார்க் தீம்: ஃபீடிற்குப் பின்னால்</string>
+  <string name="morphe_theme_dark_canvas_summary">மேல் பட்டை, தாவல்கள் மற்றும் பதிவிடத் தாளைச் சுற்றியுள்ள பகுதி. செயலியின் இயல்புநிலை முதன்மை பின்னணியைப் பின்பற்றும்</string>
+  <string name="morphe_theme_dark_canvas_color_title">பீடிற்குப் பின்னால் உள்ள தனிப்பயன் இருண்ட நிறம்</string>
+  <string name="morphe_theme_dark_canvas_color_summary">இருண்ட கருப்பொருளின் மேல் பட்டை, தாவல்கள் மற்றும் பதிவிடத் தாளைச் சுற்றியுள்ள பகுதி</string>
   <string name="morphe_theme_dark_secondary_title">இருண்ட தீம்: பெட்டிகள் மற்றும் பொத்தான்கள்</string>
   <string name="morphe_theme_dark_secondary_summary">தேடல் புலம், பொத்தான்கள், கார்டுகள் மற்றும் பிற உயர்ந்த பெட்டிகள்</string>
   <string name="morphe_theme_dark_secondary_color_title">தனிப்பயன் இருண்ட இரண்டாம் நிலை பின்னணி</string>
   <string name="morphe_theme_dark_secondary_color_summary">இருண்ட தீமின் தேடல் புலம், பொத்தான்கள் மற்றும் உயர்த்தப்பட்ட பெட்டிகள்</string>
   <string name="morphe_theme_light_title">வெளிச்சமான தீம்: முதன்மைப் பின்னணி</string>
-  <string name="morphe_theme_light_summary">பீட்கள், பதிவுகள் மற்றும் கருத்துக்களுக்குப் பின்னால்</string>
+  <string name="morphe_theme_light_summary">பதிவிடத் தாள், பதிவுகள் மற்றும் கருத்துகள்</string>
   <string name="morphe_theme_light_color_title">தனிப்பயன் வெளிர் பின்னணி</string>
   <string name="morphe_theme_light_color_summary">வெளிர் தீமின் பின்னணி நிறம்</string>
+  <string name="morphe_theme_light_canvas_title">வெளிர் கருப்பொருள்: பீடிற்குப் பின்னால்</string>
+  <string name="morphe_theme_light_canvas_summary">மேல் பட்டை, தாவல்கள் மற்றும் பதிவிடத் தாளைச் சுற்றியுள்ள பகுதி. செயலியின் இயல்புநிலை முதன்மை பின்னணியைப் பின்பற்றும்</string>
+  <string name="morphe_theme_light_canvas_color_title">ஃபீடிற்குப் பின்னால் உள்ள தனிப்பயன் ஒளி நிறம்</string>
+  <string name="morphe_theme_light_canvas_color_summary">லைட் தீமின் மேல் பட்டை, டேப்கள் மற்றும் போஸ்ட் ஷீட்டைச் சுற்றியுள்ள பகுதி</string>
   <string name="morphe_theme_light_secondary_title">லைட் தீம்: பெட்டிகள் மற்றும் பொத்தான்கள்</string>
   <string name="morphe_theme_light_secondary_summary">தேடல் புலம், பொத்தான்கள், கார்டுகள் மற்றும் பிற உயர்த்தப்பட்ட பெட்டிகள்</string>
   <string name="morphe_theme_light_secondary_color_title">தனிப்பயன் வெளிச்சமான இரண்டாம் நிலை பின்னணி</string>
   <string name="morphe_theme_light_secondary_color_summary">லைட் தீமின் தேடல் புலம், பொத்தான்கள் மற்றும் உயர்த்தப்பட்ட பெட்டிகள்</string>
   <string name="morphe_theme_logo_title">Reddit லோகோவிற்கு வண்ணம் தீட்டுங்கள்</string>
   <string name="morphe_theme_logo_summary">Reddit லோகோ ஆரஞ்சுக்குப் பதிலாக accent நிறத்தைப் பயன்படுத்துகிறது. தனிப்பயன் accent நிறத்துடன், அது உங்கள் வால்பேப்பரின் முதன்மை நிறத்தைப் பயன்படுத்தும்</string>
+  <string name="morphe_theme_cards_title">தீம்கள்</string>
+  <string name="morphe_theme_cards_hint">ஒரே ஒரு தட்டலில் அனைத்து நிறங்களும் அமைக்கப்படும்</string>
+  <string name="morphe_theme_card_theme">%s தீம்</string>
+  <string name="morphe_theme_card_reddit">ரெடிட்</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">வால்பேப்பர்</string>
+  <string name="morphe_theme_card_rose">ரோஸ்</string>
+  <string name="morphe_theme_card_ocean">ஓஷன்</string>
+  <string name="morphe_theme_card_forest">காடு</string>
+  <string name="morphe_theme_preview_title">முன்னோட்டம்</string>
+  <string name="morphe_theme_compare">ஒப்பிட அழுத்தவும்</string>
+  <string name="morphe_theme_compare_active">Reddit காட்டப்படுகிறது</string>
+  <string name="morphe_theme_role_canvas">பீடிற்குப் பின்னால்</string>
+  <string name="morphe_theme_role_background">முக்கிய பின்னணி</string>
+  <string name="morphe_theme_role_boxes">பெட்டிகள் மற்றும் பொத்தான்கள்</string>
+  <string name="morphe_theme_role_accent">முக்கிய நிறம்</string>
+  <string name="morphe_theme_role_canvas_hint">மேல் பட்டை, தாவல்கள் மற்றும் பதிவுகளைச் சுற்றியுள்ள பகுதி</string>
+  <string name="morphe_theme_role_background_hint">பதிவுத் தாள், பதிவுகள் மற்றும் கருத்துகள்</string>
+  <string name="morphe_theme_role_boxes_hint">படங்கள், அவதார்கள், சமூக ஐகான்கள் மற்றும் நிரப்பப்பட்ட புலங்கள்</string>
+  <string name="morphe_theme_role_accent_hint">இணைப்புகள், சேரு, வாக்களிப்பு மற்றும் தேர்ந்தெடுக்கப்பட்ட தாவல்</string>
+  <string name="morphe_theme_picker_both">%s · வெளிச்சம் மற்றும் இருட்டு</string>
+  <string name="morphe_theme_picker_light">%s · வெளிச்சம்</string>
+  <string name="morphe_theme_picker_dark">%s · இருட்டு</string>
+  <string name="morphe_theme_picker_reset">↺ இயல்பானது</string>
+  <string name="morphe_theme_picker_linked">வெளிச்சம் மற்றும் இருட்டுக்கு ஒரே தேர்வு</string>
+  <string name="morphe_theme_picker_wallpaper">உங்கள் வால்பேப்பரிலிருந்து</string>
+  <string name="morphe_theme_picker_colors">நிறங்கள்</string>
+  <string name="morphe_theme_picker_custom_value">தனிப்பயனாக்கப்பட்ட %s</string>
+  <string name="morphe_theme_contrast_good">✓ உரை எளிதாக வாசிக்கக்கூடியதாக உள்ளது (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! உரையைப் படிப்பது கடினமாக இருக்கலாம் (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! உரையைப் படிப்பது கடினமாக இருக்கலாம் (%s:1). ஆப் அங்கு Reddit-ன் நிறத்தை அப்படியே வைத்திருக்கிறது</string>
+  <string name="morphe_theme_reset_all">அனைத்து நிறங்களையும் மீட்டமைக்கவும்</string>
+  <string name="morphe_theme_reset_all_title">அனைத்து நிறங்களையும் மீட்டமைக்கவா?</string>
+  <string name="morphe_theme_reset_all_message">ஒவ்வொரு தீம் நிறமும் மீண்டும் Reddit-ன் சொந்த நிறத்திற்கு மாறும். லோகோ மற்றும் எழுத்துரு அமைப்புகள் அப்படியே இருக்கும்.</string>
+  <string name="morphe_theme_apply">பயன்படுத்து</string>
+  <string name="morphe_theme_apply_hint">புதிய நிறங்களைப் பயன்படுத்த Reddit-ஐ மீண்டும் தொடங்கவும்</string>
+  <string name="morphe_theme_advanced_colors_title">மேம்படுத்தப்பட்ட நிறங்கள்</string>
+  <string name="morphe_theme_advanced_colors_summary">தனித்தனி நிறங்கள், Material You வலிமை மற்றும் வால்பேப்பப் பொத்தான்.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <!-- layout.videopip.videoPipPatch -->
   <string name="morphe_video_pip_title">பிக்சர்-இன்-பிக்சர்</string>

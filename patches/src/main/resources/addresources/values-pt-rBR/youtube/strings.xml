@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Mais antigos</string>
   <string name="morphe_channel_search_sort_relevance">Relevância</string>
   <string name="morphe_channel_search_sort_shortest">Mais curtos</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Mostrar mais</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Pesquisar comentários</string>
   <string name="morphe_comment_search_summary">Toque no botão de busca nos comentários para mostrar apenas os comentários carregados que contenham todas as palavras pesquisadas. Coloque as palavras entre aspas para pesquisar por uma frase</string>
@@ -822,6 +824,8 @@ Para acessar as Configurações, ative o botão de Configurações via:
 Os 'cookies de legenda' devem ser fornecidos"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Legendas</string>
+  <string name="morphe_captions_enabled_title">Usar legendas do Morphe</string>
+  <string name="morphe_captions_enabled_summary">Desative para usar as legendas integradas e os controles de transcrição do YouTube. Suas configurações foram salvas</string>
   <string name="morphe_captions_advanced_title">Avançado</string>
   <string name="morphe_captions_advanced_summary">Opções de cookies e transcrição</string>
   <string name="morphe_captions_languages_title">Idioma e tradução</string>
@@ -872,11 +876,11 @@ As mensagens de status informam quando o segundo idioma está sendo preparado ou
 Quando o tempo permitir, os blocos se ajustam a até duas linhas sem remover texto nem reduzir o tamanho da fonte escolhido. As legendas enviadas mantêm seu layout original.
 "</string>
   <string name="morphe_captions_about_appearance_title">Aparência e disposição</string>
-  <string name="morphe_captions_about_appearance_summary">"Abra Personalizar legendas ou Tamanho e estilo no menu do player. As alterações são salvas automaticamente. Os perfis Único e Bilíngue são independentes. No modo Bilíngue, use um estilo compartilhado ou personalize o Primário e o Secundário separadamente; o espaçamento e a ordem de exibição continuam compartilhados.
+  <string name="morphe_captions_about_appearance_summary">"Abra Personalizar legendas ou Tamanho e estilo no menu do player. As alterações são salvas automaticamente. Os perfis Simples e Bilíngue são independentes. No Bilíngue, use um estilo compartilhado ou personalize o Primário e o Secundário separadamente; o espaçamento e a ordem de exibição permanecem compartilhados.
 
-Ajuste o tamanho, a fonte, as cores, a opacidade, as bordas do texto e os planos de fundo. A largura automática escolhe uma largura legível para os blocos Estáveis compatíveis; a largura manual define um valor máximo. A posição automática mantém o posicionamento do player. A posição manual move as legendas comuns dentro da área segura do player, incluindo as barras pretas em tela cheia. Desativar um controle automático restaura o último valor manual utilizado.
+Ajuste o tamanho, a fonte, as cores, a opacidade, as bordas do texto e os fundos. A largura automática escolhe uma largura legível para blocos Stable suportados; a largura manual define um máximo. A posição automática mantém o posicionamento do player. A posição manual move legendas comuns dentro da área segura do player, incluindo as barras pretas em tela cheia. Desativar um controle automático restaura seu último valor manual.
 
-Esses perfis são independentes das preferências de legenda do Android. O posicionamento definido pelo publicador pode ter prioridade. A opção Redefinir permite escolher o escopo adequado para o seu perfil."</string>
+Você pode usar o estilo de legenda do Android para ambos os idiomas. Seus perfis do Morphe permanecem salvos. O posicionamento do editor pode ter prioridade. Redefinir permite escolher o escopo apropriado para seu perfil"</string>
   <string name="morphe_captions_about_publisher_title">Formatação do criador</string>
   <string name="morphe_captions_about_publisher_summary">"As legendas enviadas compatíveis mantêm suas fontes, tamanhos relativos de texto, cores, transparência, fundos, bordas de texto e posicionamento, incluindo diferenças dentro de uma mesma linha. Leituras ruby, texto vertical, caracteres rotacionados e texto compactado são preservados para combinações compatíveis.
 
@@ -901,6 +905,10 @@ Descoberta envia o ID do vídeo, sem cookies do YouTube ou credenciais da conta.
   <string name="morphe_caption_scale_title">Tamanho da legenda</string>
   <string name="morphe_caption_scale_summary">Aplica-se a legendas de idioma único e bilíngues</string>
   <string name="morphe_caption_appearance_group_title">Aparência e comportamento</string>
+  <string name="morphe_caption_appearance_use_android_style">Usar estilo de legenda do Android</string>
+  <string name="morphe_caption_appearance_android_summary">Ambos os idiomas usam o estilo de legenda do seu dispositivo</string>
+  <string name="morphe_caption_appearance_android_settings">Configurações de legenda do Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Não foi possível abrir as configurações de legenda do Android</string>
   <string name="morphe_caption_appearance_editor_title">Customizar legendas</string>
   <string name="morphe_caption_width_title">Largura</string>
   <string name="morphe_caption_size_slider_title">Tamanho</string>
@@ -1503,10 +1511,8 @@ Configurações → Reprodução (ou Reprodução automática) → Reproduzir o 
   <string name="morphe_hide_comments_menu_button_summary">Oculta o botão de menu de 3 pontos de cada comentário</string>
   <string name="morphe_hide_comments_none_yet_title">Ocultar prévia de \"Ainda não há comentários\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Ocultar prévia de comentário</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Oculta a pré-visualização do comentário abaixo do vídeo antes de abrir a seção de comentários</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ocultar cartões de pré-visualização de comentários</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Oculta os cartões deslizantes e o indicador de página exibidos no botão de comentários</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Comentário oculto por Morphe…</string>
   <string name="morphe_hide_comments_section_title">Ocultar seção de comentários</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ocultar seção de comentários no feed Início</string>
   <string name="morphe_hide_comments_topics_title">Ocultar \"Tópicos\"</string>

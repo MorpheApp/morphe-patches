@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Elstu</string>
   <string name="morphe_channel_search_sort_relevance">Mikilvægi</string>
   <string name="morphe_channel_search_sort_shortest">Styst</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Sýna meira</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Leita í athugasmdum</string>
   <string name="morphe_comment_search_summary">Snertu leitarhnappinn í athugasemdunum til að sýna aðeins hlaðnar athugasemdir sem innihalda öll leitarorðin. Settu orð í gæsalappir til að leita að setningu</string>
@@ -824,6 +826,8 @@ Til að aðganga stillingar, virkja stillingjarhnapp í gegnum:
 'Vafrakökur fyrir texta' verða að vera gefnar upp"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Textar</string>
+  <string name="morphe_captions_enabled_title">Nota Morphe sottitla</string>
+  <string name="morphe_captions_enabled_summary">Slökkviðu til að nota innbyggðar sottitlar og stýringar á textum YouTube. Stillingarnar þínar eru vistaðar</string>
   <string name="morphe_captions_advanced_title">Ítarlegar stillingar</string>
   <string name="morphe_captions_advanced_summary">Vafrakökur og valkostir fyrir afrit</string>
   <string name="morphe_captions_languages_title">Mál og þýðing</string>
@@ -873,11 +877,11 @@ Staðu skilaboð láta þig vita þegar aukatungumálið er í undirbúningi eð
 
 Þar sem tísetning leyfir, passa blokkir innan tveggja línna án þess að fjarlægja texta eða minnka valinn letstærð. Upphafnir textar halda upprunalegu útliti sínu."</string>
   <string name="morphe_captions_about_appearance_title">Útlit og uppsetning</string>
-  <string name="morphe_captions_about_appearance_summary">"Opnaðu Snoða undirrituðra rása eða Stærð og stíl í valmynd spilara. Breytingar vistast sjálfkrafa. Einfaldar og tvítyngslarásir eru óháðar. Í tvítyngslarásum getur verið notaður sameiginlegur stíll eða primary og secondary stillt sérstaklega; fjöralag og sýningarröð eru samt sameiginleg.
+  <string name="morphe_captions_about_appearance_summary">"Opnið Snoðmat sottitla, eða Stærð og stíl í valmynd spilara. Breytingar vistast sjálfkrafa. Einfaldar og tvítyngsl prófílar eru óháðir. Í tvítyngsl, notið sameiginlegan stíl eða sérsniðið Aðal- og Undirstíl aðskiltan; fjarlægð og sýningarröð helst sameiginleg.
 
-Stilltu stærð, letur, liti, gagnsæi, textabrémsur og bakgrun. Sjálfvirk breidd velur lestranlega breidd fyrir studda Stable-blokkir; handvirk breidd setur hámark. Sjálfvirk staðsetning heldur staðsetningu spilarans. Handvirk staðsetning færir venjulegar undirrituðnar rásir innan öruggs svæðis spilarans, þar á meðal svarta ramma í fullskjá. Með því að slökkva á sjálfvirkri stýringu er síðasta handvirka gildið endurkallað.
+Stillið stærð, letur, liti, gagnsæi, brúnir texta og bakgrunn. Sjálfvirk breidd velur lesanlega breidd fyrir studda Stable-blokkir; handvirk breidd setur hámark. Sjálfvirk staða heldur staðsetningu spilara. Handvirk staða færir venjulega sottitla innan öruggs svæðis spilara, þar meðal svarta ramma í fullskjá. Þegar sjálfvirk stýring er slökkuð verður síðasta handvirka gildið endurkallað.
 
-Þessar stillingar eru óháð Android-stillingum fyrir undirrituðnar rásir. Staðsetning útgefandans gæti hafð forgang. Endurstilling leyfir þér að velja viðeigandi umfang fyrir stillinguna þína"</string>
+Þú getur notað Android sottilstíl fyrir bæði tungumálin í staðinn. Morphe prófílar þínir haldast vistaðir. Staðsetning útgjafar gæti ráðandi verið. Endurstilling leyfir þér að velja viðeigandi umfang fyrir prófíln þinn"</string>
   <string name="morphe_captions_about_publisher_title">Uppsetning útgefanda</string>
   <string name="morphe_captions_about_publisher_summary">"Studdir upphlaðnir textar halda letursýni, hlutfallslegri stærð texta, litum, gagnsæi, bakgrunni, jaðar texta og staðsetningu, þar á meðal munmiðlar innan línu. Ruby-lesningar, lóðréttur texti, snúin stafa og þéttur texti varðveast fyrir studdar samsetningar.
 
@@ -902,6 +906,10 @@ Leit sendir myndbands-ID, ekki YouTube cookies eða aðgangsupplýsingar. Efni b
   <string name="morphe_caption_scale_title">Stærð texta</string>
   <string name="morphe_caption_scale_summary">Gildir fyrir texta á einu máli og tvíliðu-texta</string>
   <string name="morphe_caption_appearance_group_title">Útlit og hegðun</string>
+  <string name="morphe_caption_appearance_use_android_style">Nota Android sottilstíl</string>
+  <string name="morphe_caption_appearance_android_summary">Bæði tungumál nota sottilstíl tækisins þíns</string>
+  <string name="morphe_caption_appearance_android_settings">Stillingar á textabreytingum í Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Gat ekki opnað stillingar á textabreytingum í Android</string>
   <string name="morphe_caption_appearance_editor_title">Sérsniða undirbæti</string>
   <string name="morphe_caption_width_title">Breidd</string>
   <string name="morphe_caption_size_slider_title">Stærð</string>
@@ -1505,10 +1513,8 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_comments_menu_button_summary">Felur þriggja punkta valmyndarhnappinn á hverri athugasemd</string>
   <string name="morphe_hide_comments_none_yet_title">Fela forsýn fyrir \"Engar athugasemdir ennþá\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Fela forsýningu athugasemda</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Felur forskoðun athugasemda undir myndskeiði áður en athugasemdahlutinn opnast</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Fela forskoðunarkort fyrir athugasemdir</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Felur rennandi kort og síðutölvunareinkenni sem birtast á athugasemdbuttanum</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Athugasemd falin af Morphe…</string>
   <string name="morphe_hide_comments_section_title">Fela athugasemdadeild</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Fela athugasemdahlutann á forsíðu</string>
   <string name="morphe_hide_comments_topics_title">Fela \"Efni\"</string>

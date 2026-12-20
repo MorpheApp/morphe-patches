@@ -201,6 +201,9 @@ Exportmapp: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Döljer \"Musik jag gillar\" i fliken Bibliotek</string>
   <string name="morphe_music_hide_library_artists_title">Dölj artister</string>
   <string name="morphe_music_hide_library_artists_summary">Döljer artister i fliken Bibliotek</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Dölj fältet \"Ingen anslutning\"</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Döljer fältet för anslutningsstatus och offline-meddelandet längst ner på skärmen</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Tar bort det nedre fältet som visar Ingen anslutning, Dålig anslutning eller Online igen, samt offline-meddelandet som länkar till nedladdningar</string>
   <string name="morphe_music_hide_list_shelves_title">Dölj listhyllor</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Tar bort vertikala rader med låtar och spellistor från hem- och utforskaflödena</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Sångtextpanel</string>
@@ -485,6 +488,10 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_hide_navigation_bar_library_button_title">Dölj knappen Bibliotek</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Dölj knappen Uppgradera</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Återställ fliken Samplingar</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Återställer fliken Samplingar som YouTube Music tog bort, mellan Hem och Sök</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Återställer fliken med korta musikclips i menyraden längst ner</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Visa knappen Nedladdningar</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">När det här alternativet är aktiverat öppnar ett tryck Morphe-inställningarna och ett långt tryck YouTube Music-inställningarna. Inaktivera för att byta</string>
@@ -782,6 +789,20 @@ Den första kolumnen är ordet, den andra dess läsning; extra kolumner och rade
   <string name="morphe_music_lyrics_cache_confirm_offset">Radera %2$s sparade spårförskjutningar som sparas på den här enheten?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Temporära offset har rensats</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Radera %1$s MB (%2$s objekt) av all cachad textdata som sparas på den här enheten?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hämta texter automatiskt vid nedladdning</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Spara texter separat för nedladdade låtar och spellistor, och ta bort dem när en nedladdning tas bort</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Översätt nedladdade texter automatiskt</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Använd cachade översättningar eller hämta översättningar vid nedladdning av låtar och spellistor</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Ladda ner översättningskälla</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Följ översättningsprioritet</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Nedladdade texter</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Rensa nedladdade texter</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s låtar)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Ta bort %1$s MB (%2$s låtar) av sparade texter för nedladdade spår? Dina ljudnedladdningar tas inte bort.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Offline-texter</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Letar efter låtar för offline-texter...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Sparar offline-texter (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Sparade offline-texter (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Hämta token</string>
   <string name="morphe_music_token_dialog_log_in">Logga in</string>
   <string name="morphe_music_cookie_login_continue">Fortsätt</string>

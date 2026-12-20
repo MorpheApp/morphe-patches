@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Ən köhnə</string>
   <string name="morphe_channel_search_sort_relevance">Uyğunluq</string>
   <string name="morphe_channel_search_sort_shortest">Ən qısa</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Daha çox göstər</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Şərhləri axtar</string>
   <string name="morphe_comment_search_summary">Yalnız bütün axtarılan sözləri ehtiva edən yüklənilmiş şərhləri göstərmək üçün şərhlərdəki axtarış düyməsinə toxun. İfadəni axtarmaq üçün sözləri dırnaq arasında yaz</string>
@@ -824,6 +826,8 @@ Ayarlara daxil olmaq üçün Ayarlar düyməsini aşağıdakı vasitələrlə ak
 \"Titr kukiləri\" təmin edilməlidir"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Titrlər</string>
+  <string name="morphe_captions_enabled_title">Morphe altyazılarından istifadə et</string>
+  <string name="morphe_captions_enabled_summary">YouTube’un daxili altyazı və transkript idarəetmə vasitələrini istifadə etmək üçün söndürün. Parametrləriniz yadda saxlanıldı</string>
   <string name="morphe_captions_advanced_title">Qabaqcıl</string>
   <string name="morphe_captions_advanced_summary">Kuki və transkript seçimləri</string>
   <string name="morphe_captions_languages_title">Dil və tərcümə</string>
@@ -873,11 +877,11 @@ Status mesajları ikinci dilin hazırlandığı və ya mövcud olmadığı barə
 
 Vaxtlama imkan verdikdə, bloklar mətnləri silmədən və ya seçdiyiniz şrift ölçüsünü azaltmadan iki sətirə yerləşir. Yüklənmiş altyazılar orijinal tərtibatını saxlayır."</string>
   <string name="morphe_captions_about_appearance_title">Görünüş və tərtibat</string>
-  <string name="morphe_captions_about_appearance_summary">"Pleyer menyusunda Altyazıları fərdiləşdir və ya Ölçü və üslub bölməsini açın. Dəyişikliklər avtomatik yadda saxlanılır. Təkdilli və İkidilli profillər müstəqildir. İkidilli rejimində ortaq üslubdan istifadə edin və ya Əsas və Köməkçi üslubları ayrı-ayrılıqda fərdiləşdirin; boşluqlar və göstərilmə sırası ortaq qalır
+  <string name="morphe_captions_about_appearance_summary">"Pleyer menyusunda Altyazıları fərdiləşdir və ya Ölçü və üslub bölməsini açın. Dəyişikliklər avtomatik yadda saxlanılır. Tək və İkitilləyimli profillər müstəqildir. İkitilləyimli rejimdə ortaq üslubdan istifadə edin və ya Əsas və Köməkçi dilləri ayrı-ayrılıqda fərdiləşdirin; boşluqlar və göstərilmə sırası ortaq qalır
 
-Ölçünü, şrifti, rəngləri, şəffaflığı, mətn kənarlarını və fonları tənzimləyin. Avtomatik en, dəstəklənən Sabit bloklar üçün oxunaqlı en seçir; əllə təyin edilmiş en isə maksimumu müəyyən edir. Avtomatik mövqe pleyerin yerləşməsini qoruyur. Əllə təyin edilmiş mövqe adi altyazıları tam ekran qara zolaqlar da daxil olmaqla, pleyerin təhlükəsiz sahəsi daxilində hərəkət etdirir. Avtomatik idarəetməni söndürmək onun sonuncu əllə təyin edilmiş dəyərini bərpa edir
+Ölçünü, şrifti, rəngləri, şəffaflığı, mətn kənarlarını və fonları tənzimləyin. Avtomatik en, dəstəklənən Sabit bloklar üçün oxunaqlı eni seçir; əllə təyin edilmiş en isə maksimumu müəyyən edir. Avtomatik mövqe pleyerin yerləşməsini qoruyub saxlayır. Əllə təyin edilmiş mövqe adi altyazıları tam ekran qara zolaqlar da daxil olmaqla pleyerin təhlükəsiz sahəsi daxilində hərəkət etdirir. Avtomatik idarəetməni söndürmək onun sonuncu əllə təyin edilmiş dəyərini bərpa edir
 
-Bu profillər Android altyazı üstünlüklərindən müstəqildir. Nəşrcinin təyin etdiyi yer üstünlük təşkil edə bilər. Sıfırlama düyməsi profiliniz üçün müvafiq əhatə dairəsini seçməyə imkan verir"</string>
+Hər iki dil üçün Android altyazı üslubundan istifadə edə bilərsiniz. Morphe profilləriniz yadda saxlanılır. Nəşriyyatçının yerləşdirməsi üstünlük təşkil edə bilər. Sıfırlama profilliniz üçün uyğun əhatə dairəsini seçməyə imkan verir"</string>
   <string name="morphe_captions_about_publisher_title">Naşirin formatlaması</string>
   <string name="morphe_captions_about_publisher_summary">"Dəstəklənən yüklənmiş altyazılar şriftlərini, nisbi mətn ölçülərini, rəngləri, şəffaflığı, fonları, mətn kənarlarını və yerləşməsini, o cümlədən sətir daxilindəki fərqləri qoruyub saxlayır. Dəstəklənən kombinasiyalar üçün Ruby oxunuşları, şaquli mətn, fırlanmış simvollar və sıxılmış mətnlər qorunur.
 
@@ -902,6 +906,10 @@ Kəşf funksiyası YouTube kukilərini və ya hesab məlumatlarını yox, yalnı
   <string name="morphe_caption_scale_title">Titr ölçüsü</string>
   <string name="morphe_caption_scale_summary">Tək dilli və ikidilli titrlərə tətbiq olunur</string>
   <string name="morphe_caption_appearance_group_title">Görünüş və davranış</string>
+  <string name="morphe_caption_appearance_use_android_style">Android altyazı üslubundan istifadə et</string>
+  <string name="morphe_caption_appearance_android_summary">Hər iki dil cihazınızın altyazı üslubundan istifadə edir</string>
+  <string name="morphe_caption_appearance_android_settings">Android alt yazı parametrləri</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android alt yazı parametrləri açıla bilmədi</string>
   <string name="morphe_caption_appearance_editor_title">Altyazıları fərdiləşdir</string>
   <string name="morphe_caption_width_title">Genişlik</string>
   <string name="morphe_caption_size_slider_title">Həcm</string>
@@ -1505,10 +1513,8 @@ Ayarlar→ Oxunuş (və ya Avtomatik oxunuş) → Növbəti videonu avtomatik ox
   <string name="morphe_hide_comments_menu_button_summary">Hər şərhin 3 nöqtəli menyu düyməsini gizlədir</string>
   <string name="morphe_hide_comments_none_yet_title">​\'Hələ ki şərh yoxdur\' önizləməsini gizlət</string>
   <string name="morphe_hide_comments_preview_comment_title">Önbaxış şərhin gizlət</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Şərhlər bölməsin açmazdan əvvəl videonun aşağısında şərh önizləməsini gizlədir</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Önizləmə şərh kartlarını gizlət</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Şərhlər düyməsində göstərilən sürüşən kartları və səhifə göstəricini gizlədir</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe tərəfindən gizlədilən şərh…</string>
   <string name="morphe_hide_comments_section_title">Şərhlər bölməsini gizlət</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ev axınında şərhlər bölməsini gizlət</string>
   <string name="morphe_hide_comments_topics_title">\'Mövzuları\' Gizlət</string>

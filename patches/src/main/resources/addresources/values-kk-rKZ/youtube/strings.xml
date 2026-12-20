@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Ең ескілері</string>
   <string name="morphe_channel_search_sort_relevance">Сәйкестік</string>
   <string name="morphe_channel_search_sort_shortest">Ең қысқа</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Көбірек көрсету</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Пікірлерді іздеу</string>
   <string name="morphe_comment_search_summary">Пікірлердегі іздеу батырмасын басып, жүктелген пікірлердің ішінен барлық ізделген сөздері бар пікірлерді ғана көрсетіңіз. Фразаны іздеу үшін сөздерді тырнақшаға алыңыз</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 «Субтитр cookie-лері» көрсетілуі тиіс"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Субтитрлер</string>
+  <string name="morphe_captions_enabled_title">Morphe субтитрлерін қолдану</string>
+  <string name="morphe_captions_enabled_summary">YouTube-тің ішкі субтитрлері мен транскрипт басқару құралдарын қолдану үшін өшіріңіз. Параметрлеріңіз сақталды</string>
   <string name="morphe_captions_advanced_title">Кеңейтілген</string>
   <string name="morphe_captions_advanced_summary">Cookie және транскрипт параметрлері</string>
   <string name="morphe_captions_languages_title">Тіл және аударма</string>
@@ -873,11 +877,11 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
 
 Уақыты мүмкіндік берген жағдайда, блоктар мәтінді жоймай немесе таңдалған қаріп өлшемін азайтпай, екі жолға сыяды. Жүктелген субтитрлер өз макетін сақтайды."</string>
   <string name="morphe_captions_about_appearance_title">Сыртқы түрі және макеті</string>
-  <string name="morphe_captions_about_appearance_summary">"Плеер мәзіріндегі Субтитрлерді баптау немесе Өлшемі мен стилі бөлімін ашыңыз. Өзгерістер автоматты түрде сақталады. Бір тілді және екі тілді профильдер тәуелсіз. Екі тілді режимде ортақ стильді қолданыңыз немесе Негізгі және Екінші тілдерді бөлек баптаңыз; арақашықтық пен көрсету реті ортақ болып қалады.
+  <string name="morphe_captions_about_appearance_summary">"Плеер мәзіріндегі «Субтитрлерді баптау» немесе «Көлемі мен стилі» бөлімін ашыңыз. Өзгерістер автоматты түрде сақталады. Біртілді және екітілді профильдер тәуелсіз жұмыс істейді. Екітілді режимде ортақ стильді қолданыңыз немесе Негізгі және Қосалқы стильдерді бөлек баптаңыз; арақашықтық пен көрсету реті ортақ болып қалады.
 
-Өлшемін, қаріпті, түстерді, мөлдірлікті, мәтін жиектерін және фондарды реттеңіз. Автоматты ені қолдау көрсетілетін тұрақты блоктар үшін оқылымды ені таңдайды; қолмен реттеу максималды мәнді белгілейді. Автоматты позиция плеердің орналасуын сақтайды. Қолмен реттеу кәдімгі субтитрлерді плеердің қауіпсіз аймағына, соның ішінде толық экранды қара жолақтарға жылжытады. Автоматты басқаруды өшіру оның соңғы қолмен белгіленген мәнін қалпына келтіреді.
+Көллемді, қаріпті, түстерді, мөлдірлік деңгейін, мәтін жиектерін және фонды реттеңіз. Автоматты ені қолдау көрсетілетін тұрақты блоктар үшін оқылатын ені таңдайды; қолмен баптау максималды ені белгілейді. Автоматты позиция плеердің орналасуын сақтайды. Қолмен баптау кәдімгі субтитрлерді плеердің қауіпсіз аймағына, соның ішінде толық экранды қара жолақтарға ауыстырады. Автоматты басқаруды өшіру оның соңғы қолмен белгіленген мәнін қалпына келтіреді.
 
-Бұл профильдер Android субтитрлерінің баптауларына тәуелсіз. Жариялаушының орналасу баптаулары басым болуы мүмкін. Қайта sıғарту профиліңіз үшін тиісті ауқымды таңдауға мүмкіндік береді"</string>
+Оның орнына екі тіл үшін де Android субтитр стилін қолдана аласыз. Morphe профильдері сақталады. Жариялаушының орналасу параметрлері басым болуы мүмкін. «Қалпына келтіру» профиліңіз үшін тиісті ауқымды таңдауға мүмкіндік береді"</string>
   <string name="morphe_captions_about_publisher_title">Жариялаушының форматтауы</string>
   <string name="morphe_captions_about_publisher_summary">"Қолдау көрсетілетін жүктелген субтитрлер өз қаріптерін, мәтіннің салыстырмалы өлшемдерін, түстерін, мөлдірлігін, фондарын, мәтін жиектері мен орналасуын, соның ішінде бір жол ішіндегі айырмашылықтарды сақтайды. Қолдау көрсетілетін комбинациялар үшін Ruby оқылымдары, тік мәтін, бұрылған таңбалар және жинақталған мәтін сақталады.
 
@@ -902,6 +906,10 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_caption_scale_title">Субтитр өлшемі</string>
   <string name="morphe_caption_scale_summary">Бір тілді және екі тілді субтитрлерге қолданылады</string>
   <string name="morphe_caption_appearance_group_title">Сыртқы түрі және мінез-құлқы</string>
+  <string name="morphe_caption_appearance_use_android_style">Android субтитр стилін қолдану</string>
+  <string name="morphe_caption_appearance_android_summary">Екі тіл үшін де құрылғыңыздың субтитр стилі қолданылады</string>
+  <string name="morphe_caption_appearance_android_settings">Android субтитрлерінің баптаулары</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android субтитрлерінің баптауларын ашу мүмкін болмады</string>
   <string name="morphe_caption_appearance_editor_title">Субтитрлерді баптау</string>
   <string name="morphe_caption_width_title">Ені</string>
   <string name="morphe_caption_size_slider_title">Көлемі</string>
@@ -1505,10 +1513,8 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_hide_comments_menu_button_summary">Әр пікірдің 3-нүктелі мәзір түймесін жасырады</string>
   <string name="morphe_hide_comments_none_yet_title">\"Әлі пікірлер жоқ\" алдын ала қарауын жасыру</string>
   <string name="morphe_hide_comments_preview_comment_title">Пікір алдын ала қарауын жасыру</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Пікірлер бөлімін ашқанға дейін бейнебаян астындағы пікірлердің алдын ала қарауын жасырады</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Пікірлердің алдын ала қарау карталарын жасыру</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Пікірлер батырмасында көрсетілетін жылжитын карталар мен бет индикаторын жасырады</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Пікір Morphe арқылы жасырылды…</string>
   <string name="morphe_hide_comments_section_title">Пікірлер бөлімін жасыру</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Басты лентадағы пікірлер бөлімін жасыру</string>
   <string name="morphe_hide_comments_topics_title">\"Тақырыптар\"ды жасыру</string>

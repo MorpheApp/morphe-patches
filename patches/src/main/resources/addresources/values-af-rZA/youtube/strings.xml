@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Oudste</string>
   <string name="morphe_channel_search_sort_relevance">Relevansie</string>
   <string name="morphe_channel_search_sort_shortest">Kortste</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Wys meer</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Soek kommentaar</string>
   <string name="morphe_comment_search_summary">Tik op die soekknoppie in die kommentaar om slegs die gelaaide kommentaar te wys wat al die gesoekte woorde bevat. Plaas woorde in aanhalingstekens om vir \'n frase te soek</string>
@@ -824,6 +826,8 @@ Om Instellings te open, aktiveer die Instellings-knoppie via:
 'Onderskrif-koekies' moet verskaf word"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Ondertitels</string>
+  <string name="morphe_captions_enabled_title">Gebruik Morphe-onderskrifte</string>
+  <string name="morphe_captions_enabled_summary">Skakel af om YouTube se ingeboude onderskrifte en transkripsiebeheer te gebruik. Jou instellings word gestoor</string>
   <string name="morphe_captions_advanced_title">Gevorderd</string>
   <string name="morphe_captions_advanced_summary">Koekie- en transkripsieopsies</string>
   <string name="morphe_captions_languages_title">Taal en vertaling</string>
@@ -873,11 +877,11 @@ Statusboodskappe laat jou weet wanneer die tweede taal voorberei word of onbeski
 
 Waar tydsberekening dit toelaat, pas blokke binne twee lyne sonder om teks te verwyder of jou gekose lettergrootte te verminder. Opgelaaide onderskrifte behou hul oorspronklike uitleg."</string>
   <string name="morphe_captions_about_appearance_title">Voorkoms en uitleg</string>
-  <string name="morphe_captions_about_appearance_summary">"Maak Pas onderskrifte aan, of Grootte en styl in die speler-kieslys oop. Veranderings word outomaties gestoor. Enkelvoudige en tweetalige profiele is onafhanklik. In Tweetalig, gebruik 'n gedeelde styl of pas Primêre en Sekondêre apart aan; spasiëring en vertoonvolgorde bly gedeel.
+  <string name="morphe_captions_about_appearance_summary">"Maak Pas onderskrifte aan, of Grootte en styl in die speler-kieslys oop. Veranderings word outomaties gestoor. Enkelvoudige en Tweetalige profiele is onafhanklik. In Tweetalige, gebruik 'n gedeelde styl of pas Primêre en Sekondêre apart aan; spasiëring en vertoonorde bly gedeel.
 
-Pas grootte, lettertipe, kleure, opasiteit, teksrande en agtergronde aan. Outomatiese breedte kies 'n leesbare breedte vir ondersteunde Stable-blokke; handmatige breedte stel 'n maksimum. Outomatiese posisie behou die speler se plasing. Handmatige posisie skuif gewone onderskrifte binne die veilige spelerarea, insluitend volle-skerm swart bande. Deur 'n outomatiese beheer af te skakel, word die laaste handmatige waarde herstel.
+Pas grootte, lettertipe, kleure, opasiteit, teksrante en agtergronde aan. Outomatiese breedte kies 'n leesbare breedte vir ondersteunde Stable-blokke; handmatige breedte stel 'n maksimum. Outomatiese posisie behou die speler se plasing. Handmatige posisie skuif gewone onderskrifte binne die veilige spelerarea, insluitend volle-skerm swart stroke. Deur 'n outomatiese beheer af te skakel, word die laaste handmatige waarde herstel.
 
-Hierdie profiele is onafhanklik van Android-onderskrifvoorkeure. Uitgewersplasing mag prioriteit geniet. Herstel laat jou toe om die toepaslike omvang vir jou profiel te kies"</string>
+Jy kan in plaas daarvan die Android-onderskrifstyl vir beide tale gebruik. Jou Morphe-profiele bly gestoor. Uitgewersplasing mag dalk prioriteit kry. Herstel laat jou toe om die toepaslike omvang vir jou profiel te kies"</string>
   <string name="morphe_captions_about_publisher_title">Uitgewer-formatering</string>
   <string name="morphe_captions_about_publisher_summary">"Ondersteunde opgelaaide onderskrifte behou hul fonte, relatiewe teksgroottes, kleure, deursigtigheid, agtergronde, teksrande en plasing, insluitend verskille binne 'n reël. Ruby-leesings, vertikale teks, gedraaide karakters en gepakte teks word behou vir ondersteunde kombinasies.
 
@@ -902,6 +906,10 @@ Ontdekking stuur die video-ID, nie YouTube-koekies of rekeningbesonderhede nie. 
   <string name="morphe_caption_scale_title">Ondertitelgrootte</string>
   <string name="morphe_caption_scale_summary">Geld vir enkeltalige en tweetalige ondertitels</string>
   <string name="morphe_caption_appearance_group_title">Voorkoms en gedrag</string>
+  <string name="morphe_caption_appearance_use_android_style">Gebruik Android-onderskrifstyl</string>
+  <string name="morphe_caption_appearance_android_summary">Beide tale gebruik jou toestel se onderskrifstyl</string>
+  <string name="morphe_caption_appearance_android_settings">Android-onderskrifinstellings</string>
+  <string name="morphe_caption_appearance_android_unavailable">Kon nie Android-onderskrifinstellings oopmaak nie</string>
   <string name="morphe_caption_appearance_editor_title">Pas onderskrifte aan</string>
   <string name="morphe_caption_width_title">Breedte</string>
   <string name="morphe_caption_size_slider_title">Grootte</string>
@@ -1505,10 +1513,8 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_comments_menu_button_summary">Versteek die 3-kolletjie-menu-knoppie van elke kommentaar</string>
   <string name="morphe_hide_comments_none_yet_title">Verberg \'Nog geen kommentaar nie\' voorskou</string>
   <string name="morphe_hide_comments_preview_comment_title">Verberg voorskoukommentaar</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Verberg die kommentaarvoorskou onder die video voordat die kommentaarafdeling oopgemaak word</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Verberg voorskou-kommentaarkaarte</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Verberg die skuifkaarte en bladsy-aanduider wat op die kommentaarknoppie vertoon word</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Kommentaar verberg deur Morphe…</string>
   <string name="morphe_hide_comments_section_title">Verberg kommentaarafdeling</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Versteek kommentaar-afdeling in Tuisvoedsel</string>
   <string name="morphe_hide_comments_topics_title">Steek \'Onderwerpe\' weg</string>

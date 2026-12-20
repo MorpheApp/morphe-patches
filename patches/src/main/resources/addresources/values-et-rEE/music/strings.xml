@@ -201,6 +201,9 @@ Ekspordikaust: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Peidab teegivahekaardil jaotuse \"Lemmikmuusika\"</string>
   <string name="morphe_music_hide_library_artists_title">Peida artistid</string>
   <string name="morphe_music_hide_library_artists_summary">Peidab teegivahekaardil artistid</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Peida \"Puudub ühendus\" riba</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Peidab ühenduse oleku riba ja ekraani allosaas olevi offline-teavituse</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Eemaldab allriba, mis kuvab teated \"Puudub ühendus\", \"Halv ühendus\" või \"Uuesti võrgus\", ning offline-teavituse, mis viitab allalaadimistele</string>
   <string name="morphe_music_hide_list_shelves_title">Peida loendiriiulid</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Eemaldab vertikaalsed laulude ja loendite read avalehe ja sirvimise voogudest</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Laulusõnade paneel</string>
@@ -485,6 +488,10 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_hide_navigation_bar_library_button_title">Peida nupp Raamatukogu</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Peida nupp Uuenda</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Taasta sakk \"Proovid\"</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Too tagasi sakke \"Proovid\", mille YouTube Music eemaldas Avalehe ja Otsingu vahelt</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Too allriba lühikeste muusikaklippide sakke tagasi</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Kuva allalaadimisnupp</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Kui see on sisse lülitatud, avab lühike puudutus Morphe seaded ja pikk vajutus YouTube Musici seaded. Funktsioonide vastupidiseks muutmiseks lülita see välja</string>
@@ -783,6 +790,20 @@ Esimeses veerus on sõna ja teises selle hääldus. Täiendavaid veerge ja ridu,
   <string name="morphe_music_lyrics_cache_confirm_offset">Kustutada selle seadmesse salvestatud %2$s jälgimise nihikuid?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Ajutised nihked tühistatud</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Kustutada selle seadmesse salvestatud kogu vahemälule kirjutatud laulusõnade andmed (%1$s MB, %2$s üksust)?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Laulusõnade automaatne allalaadimine</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvesta allalaaditud lugude ja loendite laulusõnad eraldi ning kustuta need, kui allalaaditud fail kustutatakse</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Allalaaditud laulusõnade automaatne tõlgimine</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Kasuta vahemälu tõlkeid või laadi tõlked alla koos lugude ja loendite allalaadimisega</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Laadi alla tõlke allikas</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Järgi tõlke prioriteeti</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Allalaaditud laulusõnad</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Kustuta allalaaditud laulusõnad</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s laulu)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Kustutada %1$s MB (%2$s laulu) allalaaditudad lugude jaoks salvestatud tekste? Audiofailid ei kustutata.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Võrguühenduseta tekstid</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Otsitakse lugusid võrguühenduseta tekstide jaoks...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Salvestatakse võrguühenduseta tekste (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Võrguühenduseta tekstid salvestatud (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Hangi token</string>
   <string name="morphe_music_token_dialog_log_in">Logi sisse</string>
   <string name="morphe_music_cookie_login_continue">Jätka</string>

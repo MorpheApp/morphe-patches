@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Herî kevin</string>
   <string name="morphe_channel_search_sort_relevance">Têkilî</string>
   <string name="morphe_channel_search_sort_shortest">Herî kurt</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Zêdetir nîşan bide</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Li şîroveyan bigere</string>
   <string name="morphe_comment_search_summary">Li bişkokeya lêgeran a di şîroveyan de bitikîne da ku tenê şîroveyên barkirî yên ku hemû peyvên lêgeran tê de hene nîşan bidin. Peyvan di nav qotikan de bixe da ku ji bo hevokekê bigere</string>
@@ -824,6 +826,8 @@ Ji bo gihîştina Settings, bişka Settings bi vî rengî çalak bike:
 Divê 'Caption cookies' bêne dayîn."</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Binnivîs</string>
+  <string name="morphe_captions_enabled_title">Captionsên Morphe bikar bîne</string>
+  <string name="morphe_captions_enabled_summary">Ji bo bikaranîna kontrolên captions û transcriptên YouTube-ê yên ava kirî, vegire. Mîhengên te hatin savekirin</string>
   <string name="morphe_captions_advanced_title">Pêşketî</string>
   <string name="morphe_captions_advanced_summary">Veçarkên kuşkî û nivîsên axaftinê</string>
   <string name="morphe_captions_languages_title">Ziman û werger</string>
@@ -873,11 +877,9 @@ Payamên statusê agahdar dikin gava zimanê duyem tê amadekirin an nedestgeh e
 
 Gava timing rê dide, blok di nav du xetan de difitin bêyî ku tekstan rakejin an qebareya fonta we ya hilbijartî kêm bikin. Captionsên uploadkirî layouta xwe ya orîjînal diparêzin."</string>
   <string name="morphe_captions_about_appearance_title">Dersxistin û layout</string>
-  <string name="morphe_captions_about_appearance_summary">"Customize captions, an Size and style di menuyê ya playerê de veke. Guherîn otomatikî tên savekirin. Profîlên Single û Bilingual ji hev cuda ne. Di Bilingual de, şêwazek shared bikar bîne an Primary û Secondary bi cîdayî customize bike; spacing û rêza nîşandan shared dimînin.
+  <string name="morphe_captions_about_appearance_summary">"Customize captions, an jî Size and style di menyuya playerê de veke. Guherîn bi xwe ve têne savekirin. Profîlên Single û Bilingual serbixwe ne. Di Bilingual de, şêweyekî hevpar bikar bîne an jî Primary û Secondary bi cuda customize bike; spacing û rêza nîşandan hevpar dimînin.
 
-Mezinahî, font, reng, opacity, têrên nivîsê û backgroundan rêsit bike. Widthê otomatikî widthek xwendinê ji bo blokên Stable yên destekkirî hiltîbêre; widthê manual maximumekê diyar dike. Pozîsyona otomatikî cihê playerê diparêze. Pozîsyona manual captionên asayî di nav herêma ewle ya playerê de dimevaşîne, her wiha şirîtên reş ên fullscreen jî di nav de ne. Girtina kontrola otomatikî nirxê manual ê dawî vedigere.
-
-Ev profîl ji tercîhên captionên Android cuda ne. Cihê publisher dikare pêşîn be. Reset rê dide ku tu scopeya guncav ji bo profîla xwe hilbijêrî"</string>
+Size, font, reng, opacity, edgesên nivîsê û backgroundan rênîs bike. Automatic width ji bo blokên Stable yên pişgirîkirî width’ekî xwendbar dibijêre; manual width maximumekê diyar dike. Automatic position cihê playerê diparêze. Manual position captionsên asayî di nav herêma ewle ya playerê de, bi tevba barên reş ên fullscreen, li her derê dibe. Vegerandina kontrola automatic bi manual valueya wê ya dawî ve"</string>
   <string name="morphe_captions_about_publisher_title">Formatkirina weşander</string>
   <string name="morphe_captions_about_publisher_summary">"Captionên uploadkirî yên piştgirîkirî fônt, mezinahiyên nivîsê yên relatîf, reng, şefafî, background, kenarên nivîsê û cihê xwe diparêzin, bi tevba cudahiyên di nav xetê de. Xwendinên Ruby, nivîsên vertîkal, karakterên rotatekirî û nivîsên packed ji bo kombinasyonên piştgirîkirî tên parastin.
 
@@ -902,6 +904,10 @@ Discovery tenê ID-ya vîdyoyê dişîne, ne kûkiyên YouTube an agahiyên hesa
   <string name="morphe_caption_scale_title">Mezinahiya nivîsên jêrîn</string>
   <string name="morphe_caption_scale_summary">Ji bo nivîsên jêrîn ên bi yek ziman û du zimanan tê sepandin</string>
   <string name="morphe_caption_appearance_group_title">Dexarûn û tevger</string>
+  <string name="morphe_caption_appearance_use_android_style">Şêwazê captionê yê Android bikar bîne</string>
+  <string name="morphe_caption_appearance_android_summary">Her du ziman jî şêwazê captionê yê amûrê te bikar tînin</string>
+  <string name="morphe_caption_appearance_android_settings">Mîhengên nivîsên Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Nekarî mîhengên nivîsên Android veke</string>
   <string name="morphe_caption_appearance_editor_title">Kaptîyonan kesane bike</string>
   <string name="morphe_caption_width_title">Berfirehî</string>
   <string name="morphe_caption_size_slider_title">Mezinahî</string>
@@ -1505,10 +1511,8 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_menu_button_summary">Bişkoja menuya 3-xalan a her şîroveyê veşêre</string>
   <string name="morphe_hide_comments_none_yet_title">Pêşbervanya \'Hîşta tu koment nîn in\' veşêre</string>
   <string name="morphe_hide_comments_preview_comment_title">Pêşbîna şîroveyê veşêrin</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Pêşdîtina şîroveyê di binê vîdyoyê de berî vekirina beşa şîroveyan veşêre</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Kartên şîroveyên pêşdîtinê veşêre</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Kartên xişandinê û nîşandera rûpelê ku li ser bişkoja şîroveyan tê nîşandan veşêre</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Şîrove ji aliyê Morphe ve hate veşartin…</string>
   <string name="morphe_hide_comments_section_title">Beşa şirove veşêrin</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Beşa şîroveyan di feeda seretayî de veşêre</string>
   <string name="morphe_hide_comments_topics_title">\'Mijar\' veşire</string>

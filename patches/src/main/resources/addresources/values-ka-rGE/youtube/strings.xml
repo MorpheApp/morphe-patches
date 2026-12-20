@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">უძველესი</string>
   <string name="morphe_channel_search_sort_relevance">რელევანტურობა</string>
   <string name="morphe_channel_search_sort_shortest">ყველაზე მოკლე</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">გვიჩვენე მეტი</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">კომენტარების ძიება</string>
   <string name="morphe_comment_search_summary">დააჭირეთ ძებნის ღილაკს კომენტარებში, რათა მხოლოდ تلك ჩატვირთული კომენტარები გამოჩნდეს, რომლებიც შეიცავს ყველა საძიებო სიტყვას. ფრაზის მოსაძებნად სიტყვები ჩასვით ბრჭყალებში</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 უნდა მიუთითოთ \"Caption cookies\""</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">სუბტიტრები</string>
+  <string name="morphe_captions_enabled_title">გამოიყენეთ Morphe-ის სუბტიტრები</string>
+  <string name="morphe_captions_enabled_summary">გამორთეთ, რათა გამოიყენოთ YouTube-ის ჩაშენებული სუბტიტრებისა და ტრანსკრიპტის მართვის პანელი. თქვენი პარამეტრები შენახულია</string>
   <string name="morphe_captions_advanced_title">გაფართოებული</string>
   <string name="morphe_captions_advanced_summary">ქუქი-ფაილების და ტრანსკრიპტის პარამეტრები</string>
   <string name="morphe_captions_languages_title">ენა და თარგმნა</string>
@@ -873,11 +877,11 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
 
 იქ, სადაც ტაიმინგი ამის საშუალებას იძლევა, ბლოკები თავსდება ორ ხაზში ტექსტის ამოღების ან თქვენ მიერ არჩეული ფონტის ზომის შემცირების გარეშე. ატვირთული სუბტიტრები ინარჩუნებენ თავიანთ ორიგინალ განლაგებას."</string>
   <string name="morphe_captions_about_appearance_title">გარეგნობა და განლაგება</string>
-  <string name="morphe_captions_about_appearance_summary">"გახსენით სუბტიტრების პერსონალიზაცია, ან ზომა და სტილი მოთამაშის მენიუში. ცვლილებები ინახება ავტომატურად. ერთენოვანი და ორენოვანი პროფილები დამოუკიდებელია. ორენოვან რეჟიმში გამოიყენეთ საერთო სტილი ან მოახდინეთ პირველადი და მეორადი სტილების ცალკე პერსონალიზაცია; დაშორებები და განლაგების რიგითობა რჩება საერთო.
+  <string name="morphe_captions_about_appearance_summary">"გახსენით სუბტიტრების პერსონალიზაცია, ან ზომა და სტილი პლეიერის მენიუში. ცვლილებები ინახება ავტომატურად. ერთენოვანი და ორენოვანი პროფილები დამოუკიდებელია. ორენოვან რეჟიმში გამოიყენეთ საერთო სტილი ან მოახდინეთ პირველადი და მეორადი სტილების ცალკე პერსონალიზაცია; დაშორებები და განლაგების რიგითობა რჩება საერთო.
 
-მოარგეთ ზომა, ფონტი, ფერები, გამჭვირვალობა, ტექსტის კიდეები და ფონები. ავტომატური სიგანე ურჩევს წაკითხვად სიგანეს მხარდაჭერილ სტაბილურ ბლოკებს; მანუალური სიგანე განსაზღვრავს მაქსიმუმს. ავტომატური პოზიცია ინარჩუნებს მოთამაშის განლაგებას. მანუალური პოზიცია გადააადგილებს ჩვეულებრივ სუბტიტრებს მოთამაშის უსაფრთხო არეალში, მათ შორის სრული ეკრანის შავ ზოლებში. ავტომატური კონტროლის გამორთვა აღადგენს მის ბოლო მანუალურ მნიშვნელობას.
+მოარგეთ ზომა, შრიფტი, ფერები, გამჭვირვალობა, ტექსტის კიდეები და ფონი. ავტომატური სიგანე შეარჩევს კითხვად სიგანეს მხარდაჭერილ სტაბილურ ბლოკებში; მანუალური სიგანე განსაზღვრავს მაქსიმუმს. ავტომატური პოზიციონირება ინარჩუნებს პლეიერის განლაგებას. მანუალური პოზიციონირებით ჩვეულებრივი სუბტიტრები გადაინაცვლებს პლეიერის უსაფრთხო ზონაში, სრულეკრანიან შავ ზოლების ჩათვლით. ავტომატური მართვის გამორთვა აღადგენს მის ბოლო მანუალურ მნიშვნელობას.
 
-ეს პროფილები დამოუკიდებელია Android-ის სუბტიტრების პარამეტრებისგან. გამომცემლის განლაგებამ შესაძლოა პრიორიტეტი მიიღოს. განის resetting გაძლევთ საშუალებას აირჩიოთ შესაბამისი მასშტაბი თქვენი პროფილისთვის"</string>
+ამის ნაცვლად, ორივე ენისთვის შეგიძლიათ გამოიყენოთ Android-ის სუბტიტრების სტილი. თქვენი Morphe-ის პროფილები შენახული დარჩება. პუბლიკატორის განლაგებამ შესაძლოა პრიორიტეტი მიიღოს. განახლებით შეგიძლიათ აირჩიოთ თქვენი პროფილისთვის შესაბამისი მასშტაბი"</string>
   <string name="morphe_captions_about_publisher_title">გამომცემლის ფორმატირება</string>
   <string name="morphe_captions_about_publisher_summary">"მხარდაჭერილი ატვირთული სუბტიტრები ინარჩუნებენ თავიანთ ფონტებს, ტექსტის ფარდობით ზომებს, ფერებს, გამჭვირვალობას, ფონებს, ტექსტის კიდეებსა და განლაგებას, მათ შორის განსხვავებებს ერთი ხაზის ფარგლებში. რუბის (Ruby) ჩანაწერები, ვერტიკალური ტექსტი, შეტრიალებული სიმბოლოები და შეკუმშული ტექსტი დაცულია მხარდაჭერილ კომბინაციებში.
 
@@ -902,6 +906,10 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_caption_scale_title">სუბტიტრების ზომა</string>
   <string name="morphe_caption_scale_summary">ვრცელდება როგორც ერთენოვან, ისე ორენოვან სუბტიტრებზე</string>
   <string name="morphe_caption_appearance_group_title">გარეგნობა და ქცევა</string>
+  <string name="morphe_caption_appearance_use_android_style">გამოიყენეთ Android-ის სუბტიტრების სტილი</string>
+  <string name="morphe_caption_appearance_android_summary">ორივე ენა იყენებს თქვენი მოწყობილობის სუბტიტრების სტილს</string>
+  <string name="morphe_caption_appearance_android_settings">Android-ის სუბტიტრების პარამეტრები</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android-ის სუბტიტრების პარამეტრების გახსნა ვერ მოხერხდა</string>
   <string name="morphe_caption_appearance_editor_title">სუბტიტრების პერსონალიზაცია</string>
   <string name="morphe_caption_width_title">სიგანე</string>
   <string name="morphe_caption_size_slider_title">ზომა</string>
@@ -1505,10 +1513,8 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_hide_comments_menu_button_summary">მალავს თითოეული კომენტარის 3-წერტილიან მენიუს ღილაკს</string>
   <string name="morphe_hide_comments_none_yet_title">დამალეთ \"კომენტარები ჯერ არ არის\" წინასწარი ნახვა</string>
   <string name="morphe_hide_comments_preview_comment_title">კომენტარის პრევიზის დამალვა</string>
-  <string name="morphe_hide_comments_preview_comment_summary">მალავს კომენტარების წინსწრებადნახვას ვიდეოს ქვემოთ, კომენტარების სექციის გახსნამდე</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">კომენტარების წინსწრებადნახვის ბარათების დამალვა</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">მალავს მოძრავ ბარათებსა და გვერდის ინდიკატორს, რომლებიც ჩანს კომენტარების ღილაკზე</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">კომენტარი დამალულია Morphe-ის მიერ…</string>
   <string name="morphe_hide_comments_section_title">კომენტარების სექციის დამალვა</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">კომენტარების სექციის დამალვა მთავარ ფიდზე</string>
   <string name="morphe_hide_comments_topics_title">დამალეთ \"თემები\"</string>
