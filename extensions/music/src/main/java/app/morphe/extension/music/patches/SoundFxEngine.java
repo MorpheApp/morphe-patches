@@ -34,6 +34,7 @@ public final class SoundFxEngine {
     private static final int DEVICE_CHECK_SECONDS = 2;
 
     private static final int MIN_SAMPLE_RATE = 8000;
+    private static final float SPEED_EPSILON = 0.001f;
 
     @Nullable
     private static volatile SoundFxProfile activeProfile;
@@ -148,12 +149,29 @@ public final class SoundFxEngine {
             Logger.printException(() -> "Could not save the Sound Studio settings", ex);
         }
 
-        // Only when the speed of the effects changes, so a speed set elsewhere is kept.
+        // Only change PlaybackSpeedPatch when Sound Studio actually owns a non-default speed,
+        // and only reset it to 1.0x if PlaybackSpeedPatch still holds the values we wrote.
+        final float oldSpeed = old.effectiveSpeed();
+        final boolean oldPitchFollows = old.effectivePitchFollows();
         final float speed = clean.effectiveSpeed();
         final boolean pitchFollows = clean.effectivePitchFollows();
+        final boolean oldCustomSpeed = oldSpeed != PlaybackSpeedPatch.DEFAULT_FACTOR;
+        final boolean newCustomSpeed = speed != PlaybackSpeedPatch.DEFAULT_FACTOR;
+        final boolean newPitchFollows = newCustomSpeed && pitchFollows;
         if (PlaybackSpeedPatch.isPatchIncluded()
-                && (speed != old.effectiveSpeed() || pitchFollows != old.effectivePitchFollows())) {
-            PlaybackSpeedPatch.saveSettings(speed, pitchFollows ? speed : PlaybackSpeedPatch.DEFAULT_FACTOR, pitchFollows);
+                && (newCustomSpeed || oldCustomSpeed)
+                && (speed != oldSpeed || newPitchFollows != oldPitchFollows)) {
+            final float oldPitch = oldPitchFollows ? oldSpeed : PlaybackSpeedPatch.DEFAULT_FACTOR;
+            final boolean stillOwned = Math.abs(Settings.PLAYBACK_SPEED.get() - oldSpeed) < SPEED_EPSILON
+                    && Math.abs(Settings.PLAYBACK_PITCH.get() - oldPitch) < SPEED_EPSILON
+                    && Settings.PLAYBACK_SPEED_CHANGE_PITCH.get() == oldPitchFollows;
+            if (newCustomSpeed || stillOwned) {
+                PlaybackSpeedPatch.saveSettings(
+                        speed,
+                        newPitchFollows ? speed : PlaybackSpeedPatch.DEFAULT_FACTOR,
+                        newPitchFollows
+                );
+            }
         }
     }
 
