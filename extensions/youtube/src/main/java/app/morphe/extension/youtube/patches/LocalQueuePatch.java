@@ -529,6 +529,13 @@ public final class LocalQueuePatch {
                 return false;
             }
 
+            // Let YouTube show its normal Replay action when there is nothing left to play.
+            // The player Next button remains visible and is consumed separately by
+            // onPlayerControlPressed(), so it cannot fall through to a suggested video.
+            if (size() == 0) {
+                return false;
+            }
+
             if (isAdvanceGuardActive()) {
                 return true;
             }
@@ -538,7 +545,7 @@ public final class LocalQueuePatch {
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "shouldCancelEndOfVideo failure", ex);
-            return isEnabled();
+            return false;
         }
     }
 
