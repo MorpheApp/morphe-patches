@@ -35,6 +35,9 @@ final class PublisherCaptionLayers {
     private static final Set<String> PLAIN_WINDOW = Set.of("id", "ju", "pd", "sd", "wfo");
     private static final Set<String> LAYER_PEN = Set.of("id", "fc", "fo", "bc", "bo", "ec", "et",
             "fs", "sz", "of", "b", "i", "u");
+    /** YTT pen edge types. */
+    private static final int EDGE_UNIFORM = 3;
+    private static final int EDGE_DROP_SHADOW = 4;
 
     private PublisherCaptionLayers() {}
 
@@ -236,39 +239,60 @@ final class PublisherCaptionLayers {
         return true;
     }
 
-    // Sharing a native window lets one effect replace the other on each word reveal.
-    // Only separate matching runs. Equal final text alone doesn't imply equal timing.
+    /**
+     * A progressive caption can paint the drop shadow and the outline of the same text as two
+     * events. Sharing a native window lets one effect replace the other on each word reveal.
+     * Equal final text alone does not imply equal timing, so every section must match.
+     */
     private static boolean isShadowOutlinePair(Element shadow, Element outline, Map<Integer, Element> pens) {
         if (!shadow.getAttribute("ws").equals(outline.getAttribute("ws"))
                 || shadow.hasAttribute("p") || outline.hasAttribute("p")) return false;
-        int duration = number(shadow, "d"), offset = 0;
+        int duration = number(shadow, "d"), previousTime = 0;
         boolean painted = false;
-        Node other = outline.getFirstChild();
-        for (Node node = shadow.getFirstChild(); node != null; node = node.getNextSibling()) {
-            if (!(node instanceof Element a) || !(other instanceof Element b)
-                    || !"s".equals(a.getTagName()) || !"s".equals(b.getTagName())
-                    || !attributes(a, TIMED_SECTION) || !attributes(b, TIMED_SECTION)
-                    || a.hasAttribute("t") != b.hasAttribute("t") || !a.getAttribute("t").equals(b.getAttribute("t"))
-                    || !a.getTextContent().equals(b.getTextContent())
-                    || !CaptionXml.children(a).isEmpty() || !CaptionXml.children(b).isEmpty()) return false;
-            other = other.getNextSibling();
-            int time = a.hasAttribute("t") ? number(a, "t") : 0;
-            if (time < offset || time >= duration) return false;
-            offset = time;
-            if (!a.hasAttribute("p") && !b.hasAttribute("p") && "\u200b".equals(a.getTextContent())) continue;
-            Element lower = pens.get(number(a, "p")), upper = pens.get(number(b, "p"));
+        Node outlineNode = outline.getFirstChild();
+        for (Node shadowNode = shadow.getFirstChild(); shadowNode != null; shadowNode = shadowNode.getNextSibling()) {
+            if (!(shadowNode instanceof Element lowerSection) || !(outlineNode instanceof Element upperSection)
+                    || !isMatchingTimedSection(lowerSection, upperSection)) return false;
+            outlineNode = outlineNode.getNextSibling();
+            int time = lowerSection.hasAttribute("t") ? number(lowerSection, "t") : 0;
+            if (time < previousTime || time >= duration) return false;
+            previousTime = time;
+            // Unstyled zero-width breaks carry no effect.
+            if (!lowerSection.hasAttribute("p") && !upperSection.hasAttribute("p")
+                    && "\u200b".equals(lowerSection.getTextContent())) continue;
+            Element lower = pens.get(number(lowerSection, "p")), upper = pens.get(number(upperSection, "p"));
             int opacity = visible(lower, true);
             if (opacity < 0 || visible(upper, true) != opacity) return false;
-            if (opacity == 0 && lower == upper) continue;
-            if (opacity == 0 || number(lower, "et") != 4 || number(upper, "et") != 3
-                    || !attributes(lower, LAYER_PEN) || !attributes(upper, LAYER_PEN)) return false;
-            for (String key : LAYER_PEN) {
-                if (!key.equals("id") && !key.equals("et")
-                        && !lower.getAttribute(key).equals(upper.getAttribute(key))) return false;
+            if (opacity == 0) {
+                // Transparent spacers must use the same pen in both layers.
+                if (lower != upper) return false;
+                continue;
             }
+            if (!isShadowOutlinePens(lower, upper)) return false;
             painted = true;
         }
-        return painted && offset > 0 && other == null;
+        // Only progressive reveals (a section after the start) need separate windows.
+        return painted && previousTime > 0 && outlineNode == null;
+    }
+
+    private static boolean isMatchingTimedSection(Element lower, Element upper) {
+        return "s".equals(lower.getTagName()) && "s".equals(upper.getTagName())
+                && attributes(lower, TIMED_SECTION) && attributes(upper, TIMED_SECTION)
+                && lower.hasAttribute("t") == upper.hasAttribute("t")
+                && lower.getAttribute("t").equals(upper.getAttribute("t"))
+                && lower.getTextContent().equals(upper.getTextContent())
+                && CaptionXml.children(lower).isEmpty() && CaptionXml.children(upper).isEmpty();
+    }
+
+    /** The pens may differ only in their id and edge type. */
+    private static boolean isShadowOutlinePens(Element shadow, Element outline) {
+        if (number(shadow, "et") != EDGE_DROP_SHADOW || number(outline, "et") != EDGE_UNIFORM
+                || !attributes(shadow, LAYER_PEN) || !attributes(outline, LAYER_PEN)) return false;
+        for (String key : LAYER_PEN) {
+            if (!key.equals("id") && !key.equals("et")
+                    && !shadow.getAttribute(key).equals(outline.getAttribute(key))) return false;
+        }
+        return true;
     }
 
     private static boolean hasVisiblePen(Element event, Map<Integer, Element> pens, boolean upper) {

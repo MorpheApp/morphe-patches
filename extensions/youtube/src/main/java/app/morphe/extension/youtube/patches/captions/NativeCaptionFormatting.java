@@ -489,7 +489,8 @@ public final class NativeCaptionFormatting {
         }
     }
 
-    // A timed zero-width break can have its own StyleSpan. Leave it outside either word.
+    // Zero-width spaces also separate words. A timed zero-width break can have its own
+    // StyleSpan, so it must stay outside the outline replacement of either word.
     static final Pattern OUTLINE_WORDS = Pattern.compile("[^\\s\u200b]+");
 
     static void applyLegacyPen(Spannable text, int start, int end, LegacyCaptionPen.Style style) {
@@ -587,14 +588,16 @@ public final class NativeCaptionFormatting {
     }
 
     static boolean isWholeLegacyOutlineWord(CharSequence text, int start, int end, BreakIterator lineBreaks) {
-        if (start > 0 && text.charAt(start - 1) != '\u200b'
-                && !Character.isWhitespace(text.charAt(start - 1))) return false;
-        if (end < text.length() && text.charAt(end) != '\u200b'
-                && !Character.isWhitespace(text.charAt(end))) return false;
+        if (start > 0 && !isLegacyOutlineWordBreak(text.charAt(start - 1))) return false;
+        if (end < text.length() && !isLegacyOutlineWordBreak(text.charAt(end))) return false;
         if (!isSafeLegacyOutlineRun(text, start, end)) return false;
         // A replacement must not hide ordinary break opportunities, such as between CJK glyphs.
         lineBreaks.setText(text.subSequence(start, end).toString());
         return lineBreaks.next() == end - start;
+    }
+
+    private static boolean isLegacyOutlineWordBreak(char c) {
+        return c == '\u200b' || Character.isWhitespace(c);
     }
 
     static boolean isSafeLegacyOutlineRun(CharSequence text, int start, int end) {
