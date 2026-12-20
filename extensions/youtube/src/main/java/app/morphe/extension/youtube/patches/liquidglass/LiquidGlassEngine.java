@@ -1,0 +1,617 @@
+package app.morphe.extension.youtube.patches.liquidglass;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import android.graphics.Shader;
+import android.os.Build;
+import android.util.Log;
+import android.util.TypedValue;
+
+/**
+ * Shared Apple Liquid Glass GPU renderer (Android 13+ AGSL RuntimeShader) used by:
+ * - Bottom navigation bar (capsule + magnifying active tab bubble)
+ * - Floating minimal miniplayer
+ * - Glass menus, bottom sheets, popups & dialogs (supports separate top/bottom corner radii)
+ * - Video thumbnail badges (duration, views, likes, Watch later)
+ * - Interactive live preview studio in Settings
+ */
+public final class LiquidGlassEngine {
+
+    private static final String TAG = "LiquidGlassNavBar";
+
+    private static final String LIQUID_GLASS_AGSL = """
+            uniform shader content;
+            uniform float2 nodeSize;
+            uniform float2 origin;
+            uniform float2 size;
+            uniform float2 topBotRadii;
+            uniform float dockedBottom;
+            uniform float shift;
+            uniform float band;
+            uniform float disp;
+            uniform float gloss;
+            uniform float isDark;
+            uniform float tintAlpha;
+            uniform float3 tintColor;
+            uniform float rimScale;
+            uniform float saturation;
+            uniform float4 indRect;
+            uniform float indRadius;
+            uniform float indAlpha;
+            uniform float indZoom;
+            uniform float shadowAlpha;
+            uniform float shadowBlur;
+            uniform float shadowOffsetY;
+            uniform float density;
+            uniform float hasBackdrop;
+            uniform float stretchHint;
+            uniform float dimAmount;
+            uniform float alphaMul;
+            uniform float badgeMode;
+
+            float sdRoundedBox(float2 p, float2 halfSize, float2 tb, float dockBot) {
+                float r = (p.y < 0.0) ? tb.x : tb.y;
+                float2 q = abs(p) - halfSize + float2(r);
+                float d = length(max(q, float2(0.0))) + min(max(q.x, q.y), 0.0) - r;
+                if (dockBot > 0.5 && p.y > 0.0) {
+                    float dSides = abs(p.x) - halfSize.x;
+                    d = max(dSides, -1000.0);
+                    float cornerZone = halfSize.y - tb.y;
+                    if (p.y <= cornerZone) {
+                        d = dSides;
+                    }
+                }
+                return d;
+            }
+
+            float2 boxNormal(float2 p, float2 halfSize, float2 tb, float dockBot) {
+                float eps = 1.0;
+                float dx = sdRoundedBox(p + float2(eps, 0.0), halfSize, tb, dockBot)
+                         - sdRoundedBox(p - float2(eps, 0.0), halfSize, tb, dockBot);
+                float dy = sdRoundedBox(p + float2(0.0, eps), halfSize, tb, dockBot)
+                         - sdRoundedBox(p - float2(0.0, eps), halfSize, tb, dockBot);
+                float2 g = float2(dx, dy);
+                float len = length(g);
+                return len > 1e-4 ? g / len : float2(0.0, -1.0);
+            }
+
+            float sdPill(float2 p, float2 halfSize, float r) {
+                float2 q = abs(p) - halfSize + float2(r);
+                return length(max(q, float2(0.0))) + min(max(q.x, q.y), 0.0) - r;
+            }
+
+            float2 pillNormal(float2 p, float2 halfSize, float r) {
+                float eps = 1.0;
+                float dx = sdPill(p + float2(eps, 0.0), halfSize, r)
+                         - sdPill(p - float2(eps, 0.0), halfSize, r);
+                float dy = sdPill(p + float2(0.0, eps), halfSize, r)
+                         - sdPill(p - float2(0.0, eps), halfSize, r);
+                float2 g = float2(dx, dy);
+                float len = length(g);
+                return len > 1e-4 ? g / len : float2(0.0, -1.0);
+            }
+
+            half3 boostSat(half3 c, float sat) {
+                half luma = dot(c, half3(0.2126, 0.7152, 0.0722));
+                return clamp(mix(half3(luma), c, half(sat)), half3(0.0), half3(1.0));
+            }
+
+            half3 sampleRgb(float2 uv) {
+                float2 c = clamp(uv, float2(0.5), nodeSize - float2(0.5));
+                half4 s = content.eval(c);
+                return s.a > 0.001 ? clamp(s.rgb / s.a, half3(0.0), half3(1.0)) : half3(0.0);
+            }
+
+            half4 main(float2 coord) {
+                float2 halfSize = size * 0.5;
+                float2 center = origin + halfSize;
+                float2 p = coord - center;
+                float d = sdRoundedBox(p, halfSize, topBotRadii, dockedBottom);
+
+                // Smooth outer drop shadow (disabled for menus & badges where shadowAlpha == 0).
+                if (d > 0.5) {
+                    if (shadowAlpha <= 0.001) {
+                        return half4(0.0);
+                    }
+                    float maxR = max(topBotRadii.x, topBotRadii.y);
+                    float sd = sdRoundedBox(
+                            p - float2(0.0, shadowOffsetY),
+                            halfSize + float2(0.5 * density),
+                            topBotRadii + float2(0.5 * density),
+                            dockedBottom
+                    );
+                    float sf = 1.0 - smoothstep(-1.0, shadowBlur, sd);
+                    float sa = sf * sf * shadowAlpha * alphaMul;
+                    return half4(half3(0.0), half(sa));
+                }
+
+                float cov = clamp(0.5 - d, 0.0, 1.0);
+                float2 n = boxNormal(p, halfSize, topBotRadii, dockedBottom);
+
+                float safeBand = max(band, 1.0);
+                float u = clamp(-d / safeBand, 0.0, 1.0);
+                float edgeFactor = 1.0 - u;
+                float curve = pow(max(edgeFactor, 0.0001), 2.15);
+
+                // Subtle overall convex lift on compact pills/capsules (zero warp on huge menus).
+                float centerPull = mix(0.012, 0.003, step(140.0 * density, size.y));
+                float2 baseUv = coord - p * centerPull;
+
+                float edgeRefract = shift * curve;
+                float dispAmt = disp * edgeFactor * edgeFactor;
+
+                half3 glassRgb;
+                if (hasBackdrop > 0.5) {
+                    float2 uvR = baseUv - n * (edgeRefract + dispAmt);
+                    float2 uvG = baseUv - n * edgeRefract;
+                    float2 uvB = baseUv - n * max(0.0, edgeRefract - dispAmt);
+
+                    half r = sampleRgb(uvR).r;
+                    half g = sampleRgb(uvG).g;
+                    half b = sampleRgb(uvB).b;
+                    glassRgb = boostSat(half3(r, g, b), saturation);
+                    if (dimAmount > 0.001) {
+                        glassRgb *= half(1.0 - clamp(dimAmount, 0.0, 0.85));
+                    }
+                } else {
+                    glassRgb = half3(tintColor);
+                }
+
+                float adaptiveTint = tintAlpha;
+                if (hasBackdrop < 0.5) {
+                    adaptiveTint = mix(0.68, 0.48, isDark);
+                }
+                glassRgb = mix(glassRgb, half3(tintColor), half(adaptiveTint));
+
+                // Keep light mode airy and bright instead of murky gray.
+                if (isDark < 0.5 && hasBackdrop > 0.5 && badgeMode < 0.5) {
+                    glassRgb = mix(glassRgb, half3(0.985, 0.992, 1.0), half(0.09 + 0.07 * edgeFactor));
+                }
+
+                // Subtle inner glass-wall depth shadow just inside the rim.
+                float rimWall = smoothstep(3.0 * density, 0.0, abs(d + 1.6 * density));
+                float wallDark = mix(0.06, 0.22, isDark) * rimWall * rimScale;
+                glassRgb = mix(glassRgb, half3(0.0), half(wallDark));
+
+                // Optional nested magnifying Liquid Glass bubble (used by navbar active tab).
+                if (indAlpha > 0.01) {
+                    float2 indSize = indRect.zw - indRect.xy;
+                    float2 indHalf = indSize * 0.5;
+                    float2 indCenter = indRect.xy + indHalf;
+                    float2 ip = coord - indCenter;
+                    float id = sdPill(ip, indHalf, indRadius);
+
+                    if (id > -1.0 && id < 9.0 * density) {
+                        float idS = sdPill(ip - float2(0.0, 1.8 * density), indHalf, indRadius);
+                        float bs = (1.0 - smoothstep(-1.0, 7.5 * density, idS)) * mix(0.09, 0.25, isDark) * indAlpha;
+                        glassRgb = mix(glassRgb, half3(0.0), half(bs));
+                    }
+
+                    if (id <= 0.5) {
+                        float icov = clamp(0.5 - id, 0.0, 1.0) * indAlpha;
+                        float2 inorm = pillNormal(ip, indHalf, indRadius);
+                        float indBand = max(min(indHalf.x, indHalf.y) * 0.72, 1.0);
+                        float iu = clamp(-id / indBand, 0.0, 1.0);
+                        float iEdge = 1.0 - iu;
+                        float iCurve = iEdge * iEdge;
+
+                        half3 bubbleRgb = glassRgb;
+                        if (hasBackdrop > 0.5 && indZoom > 0.5) {
+                            float zoomFactor = 0.095 + 0.03 * stretchHint;
+                            float2 magUv = indCenter + ip * (1.0 - zoomFactor) - inorm * (shift * 0.42 * iCurve);
+                            float iDisp = disp * 0.55 * iEdge;
+                            half br = sampleRgb(magUv - inorm * iDisp).r;
+                            half bg = sampleRgb(magUv).g;
+                            half bb = sampleRgb(magUv + inorm * iDisp).b;
+                            bubbleRgb = boostSat(half3(br, bg, bb), saturation * 1.06);
+                            bubbleRgb = mix(bubbleRgb, half3(tintColor), half(adaptiveTint * 0.55));
+                        }
+
+                        float bFill = mix(0.42, 0.18, isDark);
+                        half3 bTint = mix(half3(1.0), half3(0.95, 0.97, 1.0), isDark);
+                        bubbleRgb = mix(bubbleRgb, bTint, half(bFill));
+
+                        float indTopRel = (coord.y - indRect.y) / max(indSize.y, 1.0);
+                        float bGlossBase = clamp(1.0 - indTopRel * 2.1, 0.0, 1.0);
+                        float bGloss = pow(max(bGlossBase, 0.0001), 1.8) * bGlossBase * mix(0.44, 0.24, isDark) * gloss;
+                        bubbleRgb += half3(bGloss);
+
+                        float bRimMask = smoothstep(1.6 * density, 0.0, abs(id + 0.8 * density));
+                        float bTopL = clamp(dot(inorm, float2(-0.35, -0.94)) * 0.5 + 0.5, 0.0, 1.0);
+                        float bBotRBase = clamp(dot(inorm, float2(0.45, 0.89)), 0.0, 1.0);
+                        float bBotR = pow(max(bBotRBase, 0.0001), 2.2) * step(0.001, bBotRBase);
+                        float bRim = (0.16 + 0.62 * bTopL + 0.36 * bBotR) * mix(0.92, 0.70, isDark) * bRimMask * gloss;
+                        bubbleRgb = mix(bubbleRgb, half3(1.0), half(clamp(bRim, 0.0, 1.0)));
+
+                        glassRgb = mix(glassRgb, clamp(bubbleRgb, half3(0.0), half3(1.0)), half(icov));
+                    }
+                }
+
+                // Top specular caustic pill highlight (adapted cleanly for badges, bars, and tall menus).
+                float hInsetX = min(topBotRadii.x * 0.48, size.x * 0.14);
+                float hTopY = origin.y + mix(2.2, 1.2, badgeMode) * density;
+                float hMaxH = mix(15.0 * density, 7.0 * density, badgeMode);
+                float hHeight = min(size.y * mix(0.24, 0.34, badgeMode), hMaxH);
+                float2 hHalf = float2(max(1.0, halfSize.x - hInsetX), max(1.0, hHeight * 0.5));
+                float2 hCenter = float2(center.x, hTopY + hHalf.y);
+                float hd = sdPill(coord - hCenter, hHalf, hHalf.y);
+                float feather = mix(2.6, 1.4, badgeMode) * density;
+                float hPill = 1.0 - smoothstep(-feather, feather * 0.85, hd);
+                float hVertFade = clamp(1.0 - (coord.y - hTopY) / max(hHeight * 1.15, 1.0), 0.0, 1.0);
+                float causticBase = mix(mix(0.56, 0.24, isDark), 0.20, badgeMode);
+                float causticAlpha = hPill * (0.42 + 0.58 * hVertFade) * causticBase * gloss;
+                glassRgb = mix(glassRgb, half3(1.0), half(clamp(causticAlpha, 0.0, 0.85)));
+
+                // Soft internal bottom bounce light.
+                if (dockedBottom < 0.5) {
+                    float relY = (coord.y - origin.y) / max(size.y, 1.0);
+                    float botT = clamp((relY - 0.72) / 0.28, 0.0, 1.0);
+                    float botBounce = botT * botT * edgeFactor * mix(mix(0.32, 0.14, isDark), 0.08, badgeMode) * gloss;
+                    half3 bounceTint = mix(half3(1.0, 0.99, 0.97), half3(0.84, 0.92, 1.0), isDark);
+                    glassRgb += bounceTint * half(botBounce);
+                }
+
+                // Multi-angle Fresnel rim with subtle pastel iridescence + crisp contrast hairline.
+                if (rimScale > 0.01) {
+                    float rimWidth = mix(1.85, 1.15, badgeMode) * density;
+                    float rimMask = smoothstep(rimWidth, 0.0, abs(d + rimWidth * 0.48));
+                    float topSpecBase = clamp(dot(n, float2(-0.22, -0.97)) * 0.5 + 0.5, 0.0, 1.0);
+                    float topSpec = pow(max(topSpecBase, 0.0001), 1.4) * step(0.001, topSpecBase);
+                    float oppSpecBase = clamp(dot(n, float2(0.36, 0.93)), 0.0, 1.0);
+                    float oppSpec = pow(max(oppSpecBase, 0.0001), 2.4) * step(0.001, oppSpecBase);
+                    float endX = abs(n.x);
+                    float endSpec = pow(max(endX, 0.0001), 2.6) * step(0.001, endX) * 0.72;
+                    float rimBase = mix(mix(0.95, 0.65, isDark), 0.58, badgeMode);
+                    float rimInt = (0.14 + 0.72 * topSpec + 0.45 * oppSpec + endSpec) * rimBase * gloss * rimScale;
+
+                    float iridT = clamp((n.x * 0.5 + 0.5) * 0.6 + (n.y * 0.5 + 0.5) * 0.4, 0.0, 1.0);
+                    half3 iridColor = mix(half3(0.86, 0.96, 1.0), half3(1.0, 0.90, 0.86), half(iridT));
+                    half3 rimColor = mix(half3(1.0), iridColor, half(0.38));
+                    glassRgb = mix(glassRgb, rimColor, half(clamp(rimMask * rimInt, 0.0, 1.0)));
+
+                    float hairW = mix(1.0, 0.7, badgeMode) * density;
+                    float hairMask = smoothstep(hairW, 0.0, abs(d + hairW * 0.35));
+                    half3 hairColor = mix(half3(0.0), half3(1.0), isDark);
+                    float hairAlpha = mix(0.085, 0.14, isDark) * hairMask * rimScale;
+                    glassRgb = mix(glassRgb, hairColor, half(hairAlpha));
+                }
+
+                glassRgb = clamp(glassRgb, half3(0.0), half3(1.0));
+                float outAlpha = hasBackdrop > 0.5 ? 1.0 : clamp(adaptiveTint + 0.18, 0.0, 1.0);
+                float finalA = cov * outAlpha * alphaMul;
+
+                float bgShadowA = 0.0;
+                if (shadowAlpha > 0.001) {
+                    float sdEdge = sdRoundedBox(
+                            p - float2(0.0, shadowOffsetY),
+                            halfSize + float2(0.5 * density),
+                            topBotRadii + float2(0.5 * density),
+                            dockedBottom
+                    );
+                    float sfEdge = 1.0 - smoothstep(-1.0, shadowBlur, sdEdge);
+                    bgShadowA = sfEdge * sfEdge * shadowAlpha * alphaMul * (1.0 - finalA);
+                }
+
+                float totalA = clamp(finalA + bgShadowA, 0.0, 1.0);
+                return half4(glassRgb * half(finalA), half(totalA));
+            }
+            """;
+
+    /**
+     * Reusable parameters describing one glass surface draw.
+     */
+    public static final class Params {
+        public float topRadius;
+        public float bottomRadius;
+        public boolean dockedBottom;
+        public boolean isDark;
+        public boolean overDarkOverlay;
+        public boolean hasBackdrop;
+        public boolean badgeMode;
+        public int tintColor;
+        public float tintAlpha;
+        public float refractionScale;
+        public float dispersionScale;
+        public float frostPx;
+        public float glossScale;
+        public float rimScale = 1f;
+        public float vibrance = 1.35f;
+        public float shiftPx;
+        public float bandPx;
+        public float dispPx;
+        public float shadowAlpha;
+        public float shadowBlurPx;
+        public float shadowOffsetY;
+        public float dimAmount;
+        public float alphaMul = 1f;
+        public RectF indicator;
+        public float indRadius;
+        public boolean indZoom;
+        public float stretchHint;
+    }
+
+    /**
+     * Per-surface GPU shader instance (RenderNodes + RuntimeShader) isolated for API 33+.
+     */
+    public static final class Surface {
+        private final String name;
+        private RenderNode rawNode;
+        private RenderNode effectNode;
+        private RuntimeShader shader;
+        private boolean failed;
+
+        public Surface(String name) {
+            this.name = name;
+        }
+
+        public boolean isFailed() {
+            return failed;
+        }
+
+        /**
+         * Renders the recorded backdrop node through the Liquid Glass shader onto target canvas.
+         */
+        public boolean render(
+                Canvas canvas,
+                RectF shape,
+                int nodeLeft,
+                int nodeTop,
+                int nodeW,
+                int nodeH,
+                float density,
+                Params p,
+                BackdropRecorder recorder
+        ) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || failed || !canvas.isHardwareAccelerated()) {
+                return false;
+            }
+            if (nodeW <= 0 || nodeH <= 0 || shape.width() <= 0f || shape.height() <= 0f) {
+                return false;
+            }
+            return Api33.render(this, canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, p, recorder);
+        }
+    }
+
+    public interface BackdropRecorder {
+        /**
+         * Draw the unblurred backdrop into {@code rec} (already translated if desired).
+         * Return true if real backdrop pixels were drawn.
+         */
+        boolean record(Canvas rec);
+    }
+
+    private static final class Api33 {
+        static boolean render(
+                Surface s,
+                Canvas canvas,
+                RectF shape,
+                int nodeLeft,
+                int nodeTop,
+                int nodeW,
+                int nodeH,
+                float density,
+                Params p,
+                BackdropRecorder recorder
+        ) {
+            try {
+                if (s.shader == null) {
+                    s.shader = new RuntimeShader(LIQUID_GLASS_AGSL);
+                    s.rawNode = new RenderNode(s.name + "_raw");
+                    s.rawNode.setClipToBounds(true);
+                    s.effectNode = new RenderNode(s.name + "_out");
+                    s.effectNode.setClipToBounds(false);
+                }
+
+                boolean hasBackdrop = false;
+                if (recorder != null) {
+                    s.rawNode.setPosition(0, 0, nodeW, nodeH);
+                    RecordingCanvas rec = s.rawNode.beginRecording(nodeW, nodeH);
+                    try {
+                        hasBackdrop = recorder.record(rec);
+                    } finally {
+                        s.rawNode.endRecording();
+                    }
+                }
+
+                float maxHalf = Math.min(shape.width(), shape.height()) * 0.5f;
+                float topR = clamp(p.topRadius, 0f, maxHalf);
+                float botR = clamp(p.bottomRadius, 0f, maxHalf);
+
+                RuntimeShader sh = s.shader;
+                sh.setFloatUniform("nodeSize", (float) nodeW, (float) nodeH);
+                sh.setFloatUniform("origin", shape.left - nodeLeft, shape.top - nodeTop);
+                sh.setFloatUniform("size", shape.width(), shape.height());
+                sh.setFloatUniform("topBotRadii", topR, botR);
+                sh.setFloatUniform("dockedBottom", p.dockedBottom ? 1f : 0f);
+                sh.setFloatUniform("shift", p.shiftPx);
+                sh.setFloatUniform("band", p.bandPx);
+                sh.setFloatUniform("disp", p.dispPx);
+                sh.setFloatUniform("gloss", p.glossScale);
+                sh.setFloatUniform("isDark", p.isDark ? 1f : 0f);
+
+                sh.setFloatUniform("tintAlpha", p.tintAlpha);
+                sh.setFloatUniform(
+                        "tintColor",
+                        Color.red(p.tintColor) / 255f,
+                        Color.green(p.tintColor) / 255f,
+                        Color.blue(p.tintColor) / 255f
+                );
+                sh.setFloatUniform("rimScale", p.rimScale);
+                sh.setFloatUniform("saturation", p.vibrance);
+
+                if (p.indicator != null && p.indicator.width() > 0f && p.indicator.height() > 0f) {
+                    sh.setFloatUniform(
+                            "indRect",
+                            p.indicator.left - nodeLeft,
+                            p.indicator.top - nodeTop,
+                            p.indicator.right - nodeLeft,
+                            p.indicator.bottom - nodeTop
+                    );
+                    sh.setFloatUniform("indRadius", p.indRadius);
+                    sh.setFloatUniform("indAlpha", 1f);
+                    sh.setFloatUniform("indZoom", p.indZoom ? 1f : 0f);
+                } else {
+                    sh.setFloatUniform("indRect", 0f, 0f, 0f, 0f);
+                    sh.setFloatUniform("indRadius", 0f);
+                    sh.setFloatUniform("indAlpha", 0f);
+                    sh.setFloatUniform("indZoom", 0f);
+                }
+
+                sh.setFloatUniform("shadowAlpha", p.shadowAlpha);
+                sh.setFloatUniform("shadowBlur", p.shadowBlurPx);
+                sh.setFloatUniform("shadowOffsetY", p.shadowOffsetY);
+                sh.setFloatUniform("density", density);
+                sh.setFloatUniform("hasBackdrop", hasBackdrop ? 1f : 0f);
+                sh.setFloatUniform("stretchHint", p.stretchHint);
+                sh.setFloatUniform("dimAmount", p.dimAmount);
+                sh.setFloatUniform("alphaMul", clamp(p.alphaMul, 0f, 1f));
+                sh.setFloatUniform("badgeMode", p.badgeMode ? 1f : 0f);
+
+                RenderEffect liquid = RenderEffect.createRuntimeShaderEffect(sh, "content");
+                RenderEffect finalEffect = (p.frostPx > 0.35f && hasBackdrop)
+                        ? RenderEffect.createChainEffect(
+                                liquid,
+                                RenderEffect.createBlurEffect(p.frostPx, p.frostPx, Shader.TileMode.CLAMP))
+                        : liquid;
+
+                s.effectNode.setPosition(0, 0, nodeW, nodeH);
+                RecordingCanvas out = s.effectNode.beginRecording(nodeW, nodeH);
+                try {
+                    if (hasBackdrop) {
+                        out.drawRenderNode(s.rawNode);
+                    } else {
+                        out.drawColor(Color.argb(1, 0, 0, 0));
+                    }
+                } finally {
+                    s.effectNode.endRecording();
+                }
+                s.effectNode.setRenderEffect(finalEffect);
+
+                int save = canvas.save();
+                canvas.translate(nodeLeft, nodeTop);
+                canvas.drawRenderNode(s.effectNode);
+                canvas.restoreToCount(save);
+                return true;
+            } catch (Throwable t) {
+                s.failed = true;
+                Log.e(TAG, "AGSL render failed for " + s.name, t);
+                return false;
+            }
+        }
+    }
+
+    /**
+     * Draws a crisp glass sheen & Fresnel rim on top of an already-blurred/drawn shape
+     * (used as a fallback or on inline-video badges blurred by SurfaceFlinger).
+     */
+    private static final Paint FALLBACK_GLOSS = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final Paint FALLBACK_RIM = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final Paint FALLBACK_HAIR = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final RectF FALLBACK_RECT = new RectF();
+    private static final Path FALLBACK_PATH = new Path();
+
+    static {
+        FALLBACK_GLOSS.setStyle(Paint.Style.FILL);
+        FALLBACK_RIM.setStyle(Paint.Style.STROKE);
+        FALLBACK_HAIR.setStyle(Paint.Style.STROKE);
+    }
+
+    public static void drawGlassOverlayFinish(
+            Canvas canvas,
+            RectF bounds,
+            float topRadius,
+            float bottomRadius,
+            boolean isDark,
+            boolean badgeMode,
+            float glossScale,
+            float rimScale,
+            float alphaMul,
+            float density
+    ) {
+        if (bounds.width() <= 0f || bounds.height() <= 0f) {
+            return;
+        }
+        float[] radii = {
+                topRadius, topRadius, topRadius, topRadius,
+                bottomRadius, bottomRadius, bottomRadius, bottomRadius
+        };
+        FALLBACK_PATH.reset();
+        FALLBACK_PATH.addRoundRect(bounds, radii, Path.Direction.CW);
+        int save = canvas.save();
+        canvas.clipPath(FALLBACK_PATH);
+
+        if (glossScale > 0.01f) {
+            float insetX = Math.min(topRadius * 0.45f, bounds.width() * 0.14f);
+            float hTop = bounds.top + (badgeMode ? 1.2f : 2.2f) * density;
+            float hH = Math.min(bounds.height() * (badgeMode ? 0.34f : 0.24f), (badgeMode ? 7f : 15f) * density);
+            FALLBACK_RECT.set(bounds.left + insetX, hTop, bounds.right - insetX, hTop + hH);
+            float baseA = badgeMode ? 0.22f : (isDark ? 0.24f : 0.56f);
+            FALLBACK_GLOSS.setShader(new LinearGradient(
+                    0f, FALLBACK_RECT.top, 0f, FALLBACK_RECT.bottom,
+                    withAlpha(Color.WHITE, baseA * glossScale * alphaMul),
+                    Color.TRANSPARENT,
+                    Shader.TileMode.CLAMP
+            ));
+            canvas.drawRoundRect(FALLBACK_RECT, hH * 0.5f, hH * 0.5f, FALLBACK_GLOSS);
+        }
+
+        if (rimScale > 0.01f) {
+            float rimW = (badgeMode ? 1.0f : 1.4f) * density;
+            FALLBACK_RIM.setStrokeWidth(rimW);
+            FALLBACK_RIM.setShader(new LinearGradient(
+                    bounds.left, bounds.top, bounds.right, bounds.bottom,
+                    new int[]{
+                            withAlpha(Color.WHITE, (isDark ? 0.62f : 0.94f) * glossScale * rimScale * alphaMul),
+                            withAlpha(0xFFD8F0FF, (isDark ? 0.12f : 0.34f) * glossScale * rimScale * alphaMul),
+                            withAlpha(0xFFFFF1E6, (isDark ? 0.42f : 0.80f) * glossScale * rimScale * alphaMul)
+                    },
+                    new float[]{0f, 0.48f, 1f},
+                    Shader.TileMode.CLAMP
+            ));
+            FALLBACK_RECT.set(bounds);
+            FALLBACK_RECT.inset(rimW * 0.5f, rimW * 0.5f);
+            float tr = Math.max(0f, topRadius - rimW * 0.5f);
+            float br = Math.max(0f, bottomRadius - rimW * 0.5f);
+            float[] rRim = {tr, tr, tr, tr, br, br, br, br};
+            FALLBACK_PATH.reset();
+            FALLBACK_PATH.addRoundRect(FALLBACK_RECT, rRim, Path.Direction.CW);
+            canvas.drawPath(FALLBACK_PATH, FALLBACK_RIM);
+        }
+
+        canvas.restoreToCount(save);
+    }
+
+    public static int resolvePageBackground(Context context, boolean isDark) {
+        try {
+            TypedValue tv = new TypedValue();
+            if (context.getTheme().resolveAttribute(android.R.attr.colorBackground, tv, true)
+                    && tv.type >= TypedValue.TYPE_FIRST_COLOR_INT
+                    && tv.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+                return tv.data | 0xFF000000;
+            }
+        } catch (Throwable ignored) {
+        }
+        return isDark ? 0xFF0F0F0F : 0xFFFFFFFF;
+    }
+
+    public static int withAlpha(int color, float alpha) {
+        return (color & 0x00FFFFFF) | (Math.round(clamp(alpha, 0f, 1f) * 255f) << 24);
+    }
+
+    public static float clamp(float val, float min, float max) {
+        return Math.max(min, Math.min(max, val));
+    }
+
+    private LiquidGlassEngine() {
+    }
+}

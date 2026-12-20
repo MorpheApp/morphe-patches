@@ -233,6 +233,8 @@ internal val translucentNavigationBarFeatureFlagsPatch = patch {
     }
 }
 
+internal val navigationBarGlassPreferences = mutableSetOf<app.morphe.patches.shared.misc.settings.preference.BasePreference>()
+
 val navigationBarPatch = patch(
     name = "Navigation bar",
     description = "Adds options to hide and change the bottom navigation bar (such as the Shorts button) "
@@ -300,7 +302,8 @@ val navigationBarPatch = patch(
             appearancePreferences += SwitchPreference("morphe_disable_auto_hide_navigation_bar", summary = true)
         }
 
-        val glassPreferences = setOf(
+        navigationBarGlassPreferences.clear()
+        navigationBarGlassPreferences += setOf(
             SwitchPreference("morphe_navigation_bar_glass", summary = true),
             seekBarPreference("morphe_navigation_bar_glass_opacity", titleKey = "morphe_glass_opacity_title"),
             SwitchPreference("morphe_navigation_bar_glass_round", summary = true),
@@ -337,7 +340,7 @@ val navigationBarPatch = patch(
                         key = "morphe_navigation_bar_glass_category",
                         titleKey = "morphe_glass_category_title",
                         sorting = Sorting.UNSORTED,
-                        preferences = glassPreferences
+                        preferences = navigationBarGlassPreferences
                     )
                 )
             )
