@@ -123,7 +123,8 @@ public final class LyricsManager {
 
     private volatile boolean sectionDetecting;
 
-    private String currentVideoId = "";
+    /** Volatile so a provider fetch thread can compare its captured id to the binding. */
+    private volatile String currentVideoId = "";
 
     /** Metadata of the current track, kept so it can be read again as the song of an album. */
     @Nullable
@@ -207,6 +208,9 @@ public final class LyricsManager {
      */
     @Nullable
     private volatile String preferenceVideoId;
+    /** Captured binding of the running lookup, read by video-id providers instead of the global hook. */
+    @Nullable
+    private volatile LyricsProvider.RequestContext lookupContext;
     /**
      * The video id the running load belongs to, so {@link #ensureLoadedForCurrentVideo}
      * can tell that playback reached another video without one of the track events
@@ -527,7 +531,8 @@ public final class LyricsManager {
         }
 
         Uri mediaUri = LocalMedia.getMediaUri(metadata);
-        String videoId = VideoInformation.getVideoId();
+        String mediaId = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_ID);
+        String videoId = resolveBindingVideoId(mediaId, VideoInformation.getVideoId());
         if (Settings.LYRICS_SB_MATCHING.get()
                 && !LocalMedia.isLocalUri(mediaUri) && durationSeconds > 0) {
             SkipSegments.prefetch(videoId);
@@ -565,6 +570,21 @@ public final class LyricsManager {
             return;
         }
         setPendingTrack(track, rawTitle, rawArtist, mediaUri, videoId);
+    }
+
+    /**
+     * Picks the video id a metadata event binds the track to. Prefers the authoritative
+     * {@code METADATA_KEY_MEDIA_ID}, falling back to the player's id hook. Pure, for unit testing.
+     *
+     * @param mediaId  {@code METADATA_KEY_MEDIA_ID} of the metadata event, or null.
+     * @param globalId {@link VideoInformation#getVideoId()} at the time of the event.
+     * @return The id to bind this track to; never null (empty when neither is known).
+     */
+    static String resolveBindingVideoId(@Nullable String mediaId, String globalId) {
+        if (VideoInformation.isVideoId(mediaId)) {
+            return mediaId;
+        }
+        return globalId == null ? "" : globalId;
     }
 
     /**
@@ -870,7 +890,9 @@ public final class LyricsManager {
         searchQueryTitle = null;
         searchQueryArtist = null;
         LyricsRequests.setCustomMatchMode(false);
-        preferenceVideoId = VideoInformation.getVideoId();
+        final LyricsProvider.RequestContext context = captureLookupContext();
+        lookupContext = context;
+        preferenceVideoId = context.videoId() != null ? context.videoId() : "";
         loadedForVideoId = preferenceVideoId;
         displaySegs = null;
         sectionsPendingFor = null;
@@ -885,6 +907,22 @@ public final class LyricsManager {
         LyricsPrefetcher.prefetchSuccessorOf(preferenceVideoId);
 
         runOnLookupThread(() -> runProviderLookup(id, track));
+    }
+
+    /**
+     * Captures the video binding for a lookup on the main thread, before any background work.
+     * Prefers the committed media id and falls back to the player's hook only when needed.
+     */
+    private LyricsProvider.RequestContext captureLookupContext() {
+        String videoId = currentVideoId;
+        if (!VideoInformation.isVideoId(videoId)) {
+            videoId = VideoInformation.getVideoId();
+        }
+        if (!VideoInformation.isVideoId(videoId)) {
+            return LyricsProvider.RequestContext.none();
+        }
+        final long lengthMs = VideoInformation.getVideoLength();
+        return new LyricsProvider.RequestContext(videoId, lengthMs);
     }
 
     /**
@@ -1074,6 +1112,7 @@ public final class LyricsManager {
         }
         final TrackInfo candidateTrack = LyricsRequests.isCustomMatchMode()
                 ? new TrackInfo(track.title(), track.artist(), "", 0) : track;
+        final LyricsProvider.RequestContext context = lookupContext;
         Set<String> existing = new HashSet<>(shownFingerprints);
         synchronized (candidateQueue) {
             for (ScoredCandidate sc : candidateQueue) {
@@ -1096,7 +1135,7 @@ public final class LyricsManager {
                 try {
                     return search
                             ? provider.fetchCandidatesBySearch(candidateTrack)
-                            : provider.fetchCandidates(candidateTrack);
+                            : provider.fetchCandidates(candidateTrack, context);
                 } catch (Exception ex) {
                     Logger.printDebug(() -> "Phase 2 fetch failed: " + provider.name(), ex);
                     return null;
@@ -1454,6 +1493,19 @@ public final class LyricsManager {
         return videoId;
     }
 
+    /** Stable binding snapshot for a fetch thread; null until an id is committed. */
+    @Nullable
+    private String authoritativeVideoId() {
+        final String videoId = currentVideoId;
+        return videoId.isEmpty() ? null : videoId;
+    }
+
+    /** Whether a cache write pinned to {@code videoId} still belongs to the current playback. */
+    private boolean isCacheWriteCurrent(int id, String videoId) {
+        return id == requestId.get() && !videoId.isEmpty()
+                && videoId.equals(preferenceVideoId) && videoId.equals(currentVideoId);
+    }
+
     private void rememberPreference(Lyrics shown, @Nullable Lyrics rawSource) {
         final TrackInfo track = currentTrack;
         if (track == null || shown == null || shown == Lyrics.NOT_FOUND || shown.isEmpty()) {
@@ -1474,7 +1526,15 @@ public final class LyricsManager {
         final String fingerprint = LyricsMatch.fingerprint(shown);
         final List<String> queue = orderedQueueFingerprints();
         preferredFingerprint = fingerprint;
+        // Pin the write to this generation so a queued write cannot land on another video.
+        final int writeGeneration = rebindingGeneration;
+        final int writeRequest = requestId.get();
         runOnLookupThread(() -> {
+            if (writeGeneration != rebindingGeneration || writeRequest != requestId.get()
+                    || !videoId.equals(preferenceVideoId) || !videoId.equals(currentVideoId)) {
+                Logger.printDebug(() -> "Skipping stale preference write for videoId=" + videoId);
+                return;
+            }
             LyricsCache.putPreference(videoId, track,
                     queryTitle, queryArtist, shown, queue, fingerprint);
             if (writeBackSource != null
@@ -1635,7 +1695,9 @@ public final class LyricsManager {
 
         final int id = requestId.incrementAndGet();
         cancelPendingFetches();
-        preferenceVideoId = VideoInformation.getVideoId();
+        final LyricsProvider.RequestContext context = captureLookupContext();
+        lookupContext = context;
+        preferenceVideoId = context.videoId() != null ? context.videoId() : "";
         Lyrics current = currentLyrics;
         setState(State.LOADING, current);
         suppressForRequest = -1;
@@ -1703,7 +1765,8 @@ public final class LyricsManager {
                 return;
             }
             if (validResult) {
-                if (!LyricsRequests.isCustomMatchMode()) {
+                if (!LyricsRequests.isCustomMatchMode()
+                        && isCacheWriteCurrent(id, preferenceVideoId == null ? "" : preferenceVideoId)) {
                     LyricsCache.put(track, LyricsMatch.cacheSourceFor(result), result, preferenceVideoId);
                 }
                 publishFromLookup(id, result);
@@ -1832,7 +1895,8 @@ public final class LyricsManager {
 
         boolean validResult = LyricsMatch.isValidLyrics(result, track);
         if (validResult) {
-            if (!LyricsRequests.isCustomMatchMode()) {
+            if (!LyricsRequests.isCustomMatchMode()
+                    && isCacheWriteCurrent(id, preferenceVideoId == null ? "" : preferenceVideoId)) {
                 LyricsCache.put(track, LyricsMatch.cacheSourceFor(result), result, preferenceVideoId);
             }
             publishFromLookup(id, result);
@@ -1861,6 +1925,9 @@ public final class LyricsManager {
                 if (!fetchResult.providersAttempted.contains(provider.name())) {
                     continue;
                 }
+                if (!isCacheWriteCurrent(id, preferenceVideoId == null ? "" : preferenceVideoId)) {
+                    break;
+                }
                 LyricsCache.put(track, provider.name(), Lyrics.NOT_FOUND, preferenceVideoId);
             }
         }
@@ -1877,6 +1944,7 @@ public final class LyricsManager {
         if (id != requestId.get()) {
             return;
         }
+        final LyricsProvider.RequestContext context = lookupContext;
         List<LyricsProvider> nonBlind = new ArrayList<>();
         List<LyricsProvider> blind = new ArrayList<>();
         for (LyricsProvider p : providers) {
@@ -1917,7 +1985,7 @@ public final class LyricsManager {
                     continue;
                 }
                 futures.add(submitFetch(id, cs, () -> fetchOne(provider, vq, attempted, withResults,
-                        failedSet, threadFailed)));
+                        failedSet, threadFailed, context)));
             }
         }
 
@@ -2058,6 +2126,8 @@ public final class LyricsManager {
         final long stage2Deadline = start + 4_000;
         final long stage3Deadline = start + 9_000;
 
+        final LyricsProvider.RequestContext context = lookupContext;
+
         List<LyricsProvider> nonBlind = new ArrayList<>(providers.size());
         List<LyricsProvider> blind = new ArrayList<>();
         for (LyricsProvider p : providers) {
@@ -2085,7 +2155,7 @@ public final class LyricsManager {
         for (VariantQuery vq : originalTier) {
             for (LyricsProvider provider : stage1Providers) {
                 futures.add(submitFetch(id, cs, () -> fetchOne(provider, vq, providersAttempted,
-                        providersWithResults, providersFailed, threadFailed)));
+                        providersWithResults, providersFailed, threadFailed, context)));
             }
         }
 
@@ -2102,7 +2172,7 @@ public final class LyricsManager {
             for (VariantQuery vq : originalTier) {
                 for (LyricsProvider provider : stage2Providers) {
                     futures.add(submitFetch(id, cs, () -> fetchOne(provider, vq, providersAttempted,
-                            providersWithResults, providersFailed, threadFailed)));
+                            providersWithResults, providersFailed, threadFailed, context)));
                 }
             }
             completed = pollStage(id, cs, futures, completed, stage2Deadline, display,
@@ -2114,17 +2184,17 @@ public final class LyricsManager {
             for (VariantQuery vq : derivedTier) {
                 for (LyricsProvider provider : nonBlind) {
                     futures.add(submitFetch(id, cs, () -> fetchOne(provider, vq, providersAttempted,
-                            providersWithResults, providersFailed, threadFailed)));
+                            providersWithResults, providersFailed, threadFailed, context)));
                 }
                 for (LyricsProvider provider : blind) {
                     futures.add(submitFetch(id, cs, () -> fetchOne(provider, vq, providersAttempted,
-                            providersWithResults, providersFailed, threadFailed)));
+                            providersWithResults, providersFailed, threadFailed, context)));
                 }
             }
             for (VariantQuery vq : originalTier) {
                 for (LyricsProvider provider : blind) {
                     futures.add(submitFetch(id, cs, () -> fetchOne(provider, vq, providersAttempted,
-                            providersWithResults, providersFailed, threadFailed)));
+                            providersWithResults, providersFailed, threadFailed, context)));
                 }
             }
             completed = pollStage(id, cs, futures, completed, stage3Deadline, display,
@@ -2268,16 +2338,22 @@ public final class LyricsManager {
 
     private ProviderFetch fetchOne(LyricsProvider provider, VariantQuery vq,
                                    Set<String> attempted, Set<String> withResults,
-                                   Set<String> failedSet, AtomicBoolean threadFailed) {
+                                   Set<String> failedSet, AtomicBoolean threadFailed,
+                                   LyricsProvider.RequestContext context) {
         attempted.add(provider.name());
         try {
-            LyricsProvider.FetchResult fr = fetchWithRetry(provider, vq);
+            LyricsProvider.FetchResult fr = fetchWithRetry(provider, vq, context);
             if (fr == null) {
                 return null;
             }
             withResults.add(provider.name());
             TrackInfo query = vq.track();
-            return new ProviderFetch(fr.lyrics(), fr.matchScore(query), fr.isHighMatch(query),
+            // Trust a video-id-keyed result only if its id still matches the binding and its
+            // metadata agrees; other results keep the ordinary match verdict.
+            boolean highMatch = fr.isVideoIdKeyed()
+                    ? fr.grantsVideoIdTrust(context.videoId(), authoritativeVideoId(), query)
+                    : fr.isHighMatch(query);
+            return new ProviderFetch(fr.lyrics(), fr.matchScore(query), highMatch,
                     fr.isBlind(), vq.penalty());
         } catch (InterruptedException | CancellationException ex) {
             Thread.currentThread().interrupt();
@@ -2294,16 +2370,17 @@ public final class LyricsManager {
     }
 
     /**
-     * A result that stops far short of the track was most likely cut off in transit, so it is asked
-     * for once more. A failed fetch is not: most failures are a provider that is down or refusing
-     * the request, and the lookup already moves on to the next provider.
+     * Retries a result that looks cut off in transit. Passes the lookup's captured binding so
+     * video-id providers fetch for the right video rather than the current global hook value.
      */
     @Nullable
     private static LyricsProvider.FetchResult fetchWithRetry(LyricsProvider provider,
-                                                             VariantQuery vq) throws Exception {
+                                                             VariantQuery vq,
+                                                             LyricsProvider.RequestContext context)
+            throws Exception {
         final LyricsProvider.FetchResult result = vq.search()
                 ? provider.fetchBySearch(vq.track())
-                : provider.fetch(vq.track());
+                : provider.fetch(vq.track(), context);
         if (!hasLyrics(result)) {
             return null;
         }
@@ -2313,7 +2390,7 @@ public final class LyricsManager {
         try {
             final LyricsProvider.FetchResult retry = vq.search()
                     ? provider.fetchBySearch(vq.track())
-                    : provider.fetch(vq.track());
+                    : provider.fetch(vq.track(), context);
             return hasLyrics(retry) ? retry : result;
         } catch (InterruptedException | CancellationException ex) {
             throw ex;

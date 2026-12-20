@@ -23,7 +23,6 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 
@@ -329,10 +328,16 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     @Nullable
     @Override
     public FetchResult fetch(TrackInfo track) throws Exception {
-        final String videoId = VideoInformation.getVideoId();
-        if (videoId.isEmpty()) {
-            // Metadata can start a lookup before the video ID hook runs.
-            // Throw so LyricsManager does not cache this attempt as "no lyrics".
+        return fetch(track, RequestContext.none());
+    }
+
+    @Nullable
+    @Override
+    public FetchResult fetch(TrackInfo track, RequestContext context) throws Exception {
+        final String videoId = context.videoId();
+        if (videoId == null || videoId.isEmpty()) {
+            // The lookup started before an authoritative video id was bound. Throw so
+            // LyricsManager does not cache this attempt as "no lyrics" for the track.
             throw new IOException("YTMusic lyrics lookup requires a video ID");
         }
 

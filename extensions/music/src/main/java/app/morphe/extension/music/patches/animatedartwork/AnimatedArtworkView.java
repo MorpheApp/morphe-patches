@@ -209,6 +209,14 @@ final class AnimatedArtworkView extends TextureView
         }
     };
 
+    /**
+     * Whether hiding the controls would also fade the lyrics in the split layout, where the
+     * lyrics panel is a child of the player page.
+     */
+    private boolean isLyricsVisibleInSplitLayout() {
+        return fullscreenOverlay != null && LyricsPanelInstaller.isLyricsVisibleInSplitLayout();
+    }
+
     @Nullable
     private MediaPlayer player;
     @Nullable
@@ -491,7 +499,13 @@ final class AnimatedArtworkView extends TextureView
                     ArtworkOverlayCleaner.restore(this);
                 }
                 if (fullscreenOverlay != null) {
-                    if (!shown || !rendering) {
+                    // Keep the controls visible while they would also fade the lyrics.
+                    if (isLyricsVisibleInSplitLayout()) {
+                        cancelAutoHide();
+                        if (controlsHidden || controlsAnimator != null) {
+                            setControlsHidden(false);
+                        }
+                    } else if (!shown || !rendering) {
                         resetFullscreenState();
                     } else if (controlsHidden || controlsAnimator != null) {
                         // Keep the controls faded if the app changes them.
@@ -605,6 +619,11 @@ final class AnimatedArtworkView extends TextureView
     }
 
     private void scheduleAutoHide() {
+        // Auto-hide would fade the lyrics as well.
+        if (isLyricsVisibleInSplitLayout()) {
+            cancelAutoHide();
+            return;
+        }
         removeCallbacks(autoHideRunnable);
         autoHideScheduled = true;
         postDelayed(autoHideRunnable, FULLSCREEN_AUTO_HIDE_DELAY_MS);
@@ -627,6 +646,12 @@ final class AnimatedArtworkView extends TextureView
      * Fades the player controls out or back in.
      */
     private void setControlsHidden(boolean hidden) {
+        // Hiding the controls would also fade the lyrics.
+        if (hidden && isLyricsVisibleInSplitLayout()) {
+            cancelAutoHide();
+            cancelControlsAnimation();
+            return;
+        }
         cancelAutoHide();
         cancelControlsAnimation();
 

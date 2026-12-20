@@ -647,6 +647,17 @@ public final class LyricsRequests {
         return out;
     }
 
+    /** Whether a metadata verdict has no counter-evidence against the track. */
+    static boolean isMetadataConsistent(MatchVerdict v) {
+        if (v.artist() == Evidence.MISMATCH) {
+            return false;
+        }
+        if (v.title() == Evidence.NONE || v.title() == Evidence.MISMATCH) {
+            return false;
+        }
+        return v.duration() != Evidence.MISMATCH || v.artist() == Evidence.MATCH;
+    }
+
     /**
      * High-match gate for first display / fallback eligibility.
      * Channel A: aggregate score >= 7; Channel B: exact title with no counter-evidence.
