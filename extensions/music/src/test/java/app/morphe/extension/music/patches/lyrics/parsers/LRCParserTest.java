@@ -490,4 +490,81 @@ public class LRCParserTest {
         assertEquals(1, plain.size());
         assertEquals("It's true 'n' roll", plain.get(0).text());
     }
+
+    @Test
+    public void parseSyncedSrtTimestampsOnLineAndWordTags() {
+        List<LyricsLine> lines = LRCParser.parseSynced(
+                "[00:00:01,500]<00:00:01,500>Hello<00:00:02,250> world");
+        assertEquals(1, lines.size());
+        LyricsLine line = lines.get(0);
+        assertEquals(1500L, line.startTimeMs());
+        assertEquals("Hello world", line.text());
+        assertEquals(2, line.words().size());
+        assertEquals(1500L, line.words().get(0).startMs());
+        assertEquals(2250L, line.words().get(1).startMs());
+    }
+
+    @Test
+    public void parseSyncedSrtTimestampWithHoursAndWithoutHours() {
+        List<LyricsLine> lines = LRCParser.parseSynced(
+                "[01:02:03,400]Hours\n[00:23,450]Minutes and seconds");
+        assertEquals(2, lines.size());
+        assertEquals(23_450L, lines.get(0).startTimeMs());
+        assertEquals(3_723_400L, lines.get(1).startTimeMs());
+    }
+
+    @Test
+    public void parseSyncedSrtTimestampDotSpelling() {
+        List<LyricsLine> lines = LRCParser.parseSynced("[00.01,50]Hello");
+        assertEquals(1, lines.size());
+        assertEquals(1500L, lines.get(0).startTimeMs());
+    }
+
+    @Test
+    public void formatLineRoundTripsSrtTimestampAsStandardLrc() {
+        LyricsLine line = LRCParser.parseSynced("[00:01:23,450]Hello").get(0);
+        String written = LRCParser.formatLine(line);
+        assertEquals("[01:23.45]Hello", written);
+        assertEquals(83_450L, LRCParser.parseSynced(written).get(0).startTimeMs());
+    }
+
+    @Test
+    public void formatLineRoundTripsSrtWordTimestampAsStandardLrc() {
+        LyricsLine line = LRCParser.parseSynced(
+                "[00:00:01,500]<00:00:01,500>Hello<00:00:02,250> world").get(0);
+        String written = LRCParser.formatLine(line);
+        assertFalse(written.contains(","));
+        assertTrue(written.startsWith("[00:01.50]"));
+        LyricsLine reparsed = LRCParser.parseSynced(written).get(0);
+        assertEquals("Hello world", reparsed.text());
+        assertEquals(1500L, reparsed.words().get(0).startMs());
+        assertEquals(2250L, reparsed.words().get(1).startMs());
+    }
+
+    @Test
+    public void commaInSectionTagIsNotMisreadAsSrtTimestamp() {
+        List<LyricsLine> lines = LRCParser.parseSynced("[00:01.00][Hello, world]Line one");
+        assertEquals(1, lines.size());
+        assertEquals(1000L, lines.get(0).startTimeMs());
+        assertEquals("Hello, world", lines.get(0).songPart());
+        assertEquals("Line one", lines.get(0).text());
+    }
+
+    @Test
+    public void srtTimestampRespectsFileOffset() {
+        List<LyricsLine> lines = LRCParser.parseSynced("[offset:+500][00:00:01,500]Hello");
+        assertEquals(1, lines.size());
+        assertEquals(1000L, lines.get(0).startTimeMs());
+    }
+
+    @Test
+    public void cacheReadDoesNotDecodeEntitiesTwice() {
+        String cached = LRCParser.formatLine(LRCParser.parseSynced(
+                "[00:14.41]<00:14.41>It&apos;s &amp;apos;").get(0));
+        LyricsLine line = LRCParser.parseSynced(cached, false).get(0);
+        assertEquals("It's &apos;", line.text());
+        assertEquals("It's &apos;", line.words().get(0).text());
+        assertEquals(line.text(), LRCParser.parseSynced(LRCParser.formatLine(line), false).get(0).text());
+        assertEquals("It's '", LRCParser.parseSynced(cached).get(0).text());
+    }
 }

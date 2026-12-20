@@ -1220,8 +1220,8 @@ public final class LyricsCache {
         }
 
         List<LyricsLine> parsed = synced
-                ? LRCParser.parseSynced(content)
-                : LRCParser.parsePlain(content);
+                ? LRCParser.parseSynced(content, false)
+                : LRCParser.parsePlain(content, false);
         if (parsed.isEmpty()) {
             return null;
         }

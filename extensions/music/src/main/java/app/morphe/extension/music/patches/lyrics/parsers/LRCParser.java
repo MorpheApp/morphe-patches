@@ -669,7 +669,11 @@ public final class LRCParser {
      * Brackets only inside a line, such as {@code Hello [world]}, stay plain text.
      */
     public static List<LyricsLine> parsePlain(@Nullable String plain) {
-        return parsePlainWithSlots(plain).lines();
+        return parsePlain(plain, true);
+    }
+
+    public static List<LyricsLine> parsePlain(@Nullable String plain, boolean decodeEntities) {
+        return parsePlainWithSlots(plain, decodeEntities).lines();
     }
 
     /**
@@ -677,6 +681,10 @@ public final class LRCParser {
      * through one loop so the mapping can never drift from the parser that produced it.
      */
     public static PlainLyrics parsePlainWithSlots(@Nullable String plain) {
+        return parsePlainWithSlots(plain, true);
+    }
+
+    public static PlainLyrics parsePlainWithSlots(@Nullable String plain, boolean decodeEntities) {
         if (plain == null || plain.isEmpty()) {
             return new PlainLyrics(Collections.emptyList(), new int[0]);
         }
@@ -687,7 +695,7 @@ public final class LRCParser {
         Arrays.fill(slots, -1);
         String pendingPart = null;
         for (int i = 0; i < raw.length; i++) {
-            String trimmed = HtmlEntities.decode(raw[i].trim());
+            String trimmed = decodeEntities ? HtmlEntities.decode(raw[i].trim()) : raw[i].trim();
             if (isSectionHeader(trimmed)) {
                 // The heading text without its brackets, with runs of whitespace collapsed.
                 pendingPart = collapseSpaces(trimmed.substring(1, trimmed.length() - 1));
@@ -767,19 +775,28 @@ public final class LRCParser {
 
     /**
      * Parses {@code mm:ss.xx}, {@code mm:ss.xxx} or {@code mm:ss}.
+     * <p>
+     * Also accepts SRT timestamps written into LRC files by mistake, such as
+     * {@code hh:mm:ss,mmm} and {@code mm:ss,mmm}, plus the {@code mm.ss,mmm} spelling.
      *
      * @return Time in milliseconds, or {@link LyricsLine#NO_TIME} if the tag is not a timestamp.
      */
     private static long parseTimestamp(String tag) {
         try {
-            int colon = tag.indexOf(':');
+            final String text = tag.trim();
+            final int comma = text.indexOf(',');
+            if (comma >= 0) {
+                return parseSrtTimestamp(text, comma);
+            }
+
+            int colon = text.indexOf(':');
             if (colon <= 0) {
                 return LyricsLine.NO_TIME;
             }
 
-            long minutes = Long.parseLong(tag.substring(0, colon).trim());
+            long minutes = Long.parseLong(text.substring(0, colon).trim());
 
-            String rest = tag.substring(colon + 1).trim();
+            String rest = text.substring(colon + 1).trim();
             int dot = rest.indexOf('.');
             if (dot < 0) {
                 dot = rest.indexOf(':');
@@ -799,6 +816,39 @@ public final class LRCParser {
             Logger.printDebug(() -> "Failed to parse LRC timestamp: " + tag, ex);
             return LyricsLine.NO_TIME;
         }
+    }
+
+    private static long parseSrtTimestamp(String text, int comma) {
+        final String head = text.substring(0, comma);
+        final String fraction = text.substring(comma + 1).trim();
+        final long fractionMs = fraction.isEmpty() ? 0 : LyricsRequests.fractionToMs(fraction);
+        final int firstColon = head.indexOf(':');
+        if (firstColon < 0) {
+            final int dot = head.indexOf('.');
+            if (dot <= 0) {
+                return LyricsLine.NO_TIME;
+            }
+            final long minutes = Long.parseLong(head.substring(0, dot).trim());
+            final long seconds = Long.parseLong(head.substring(dot + 1).trim());
+            return (minutes * 60 + seconds) * 1000 + fractionMs;
+        }
+        if (firstColon == 0) {
+            return LyricsLine.NO_TIME;
+        }
+        final int lastColon = head.lastIndexOf(':');
+        long hours = 0;
+        long minutes;
+        String secondsPart;
+        if (lastColon == firstColon) {
+            minutes = Long.parseLong(head.substring(0, firstColon).trim());
+            secondsPart = head.substring(firstColon + 1).trim();
+        } else {
+            hours = Long.parseLong(head.substring(0, firstColon).trim());
+            minutes = Long.parseLong(head.substring(firstColon + 1, lastColon).trim());
+            secondsPart = head.substring(lastColon + 1).trim();
+        }
+        final long seconds = Long.parseLong(secondsPart);
+        return (hours * 3600 + minutes * 60 + seconds) * 1000 + fractionMs;
     }
 
     /**

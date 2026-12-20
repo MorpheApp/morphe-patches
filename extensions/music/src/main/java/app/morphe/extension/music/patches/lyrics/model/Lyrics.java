@@ -85,7 +85,7 @@ public record Lyrics(List<LyricsLine> lines, String providerName, boolean synced
     public Lyrics {
         lines = Collections.unmodifiableList(lines);
         romanization = (romanization == null) ? null : Collections.unmodifiableList(romanization);
-providerName = LyricsMatch.formatProviderName(providerName);
+        providerName = LyricsMatch.formatProviderName(providerName);
         translations = (translations == null) ? null : unmodifiableTranslations(translations);
         romanizations = (romanizations == null) ? null : unmodifiableTranslations(romanizations);
         credits = (credits == null) ? null : Collections.unmodifiableList(credits);

@@ -33,11 +33,13 @@ public final class LyricsMatch {
     }
 
     /** Whether a lyrics provider name refers to SpicyLyrics data, including "(via ...)" qualifiers. */
-        public static boolean isSpicyLyricsName(@Nullable String providerName) {
-        if (providerName == null) return false;
+    public static boolean isSpicyLyricsName(@Nullable String providerName) {
+        if (providerName == null) {
+            return false;
+        }
         return providerName.startsWith("SpicyLyrics")
-            || providerName.startsWith("Spicy Lyrics")
-            || providerName.contains("RMM Revival");
+                || providerName.startsWith("Spicy Lyrics")
+                || providerName.contains("RMM Revival");
     }
 
     public static String formatProviderName(@Nullable String providerName) {
@@ -47,7 +49,11 @@ public final class LyricsMatch {
         if (providerName.contains("RMM Revival")) {
             return "Spicy Lyrics (via RMM Revival)";
         }
-        if (providerName.startsWith("Spicy")) {
+        if (providerName.startsWith("SpicyLyrics") || providerName.startsWith("Spicy Lyrics")) {
+            final int via = providerName.indexOf("(via ");
+            if (via >= 0) {
+                return "Spicy Lyrics " + providerName.substring(via);
+            }
             return "Spicy Lyrics";
         }
         return providerName;
@@ -62,6 +68,9 @@ public final class LyricsMatch {
             return "";
         }
         final String providerName = lyrics.providerName();
+        if (isSpicyLyricsName(providerName)) {
+            return "SpicyLyrics";
+        }
         for (String id : LyricsProviders.PROVIDER_ORDER) {
             if (providerName.equals(id)) {
                 return id;
