@@ -34,6 +34,7 @@ import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.misc.toolbar.addToolbarButton
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
+import app.morphe.patches.shared.misc.fix.proto.addParseWithRegistryMethod
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
@@ -94,6 +95,7 @@ val navigationBarPatch = patch(
                             SwitchPreference("morphe_music_hide_navigation_bar_explore_button"),
                             SwitchPreference("morphe_music_hide_navigation_bar_library_button"),
                             SwitchPreference("morphe_music_hide_navigation_bar_upgrade_button"),
+                            SwitchPreference("morphe_music_restore_navigation_bar_samples_tab", summary = true),
                             SwitchPreference("morphe_music_show_navigation_bar_downloads_button"),
                             SwitchPreference("morphe_music_show_navigation_bar_settings_button", titleKey = "morphe_show_settings_button_title"),
                             SwitchPreference("morphe_music_show_navigation_bar_settings_button_type", titleKey = "morphe_show_settings_button_type_title", summary = true),
@@ -221,7 +223,7 @@ val navigationBarPatch = patch(
             }
         }
 
-        // Region for the Downloads and Settings buttons in the navigation bar.
+        // Region for the Samples, Downloads and Settings buttons in the navigation bar.
         // The buttons are created with the factory of the buttons shown before the guide response is loaded.
         val navigationButtonFactory = DefaultNavigationButtonsFingerprint.instructionMatches.last().getMethodCalled()
         val factoryType = navigationButtonFactory.definingClass
@@ -282,6 +284,9 @@ val navigationBarPatch = patch(
                 return-object p0
             """
         )
+
+        // The endpoint of the Samples button is an extension of its command, which is kept only with the registry.
+        addParseWithRegistryMethod(EXTENSION_CLASS)
 
         NavigationButtonsListFingerprint.let {
             it.method.apply {

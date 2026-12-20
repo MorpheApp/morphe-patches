@@ -34,6 +34,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
+import app.morphe.patches.shared.misc.fix.proto.addParseWithRegistryMethod
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.immutableMethodRef
 import app.morphe.patches.shared.misc.fix.proto.mutableCopyMethodRef
@@ -1344,27 +1345,7 @@ val navigationBarPatch = patch(
         //
 
         // The commands of the toolbar buttons are extensions, which are parsed only with the extension registry.
-        GetGeneratedRegistryFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { }, Lcom/google/protobuf/ExtensionRegistryLite;->getGeneratedRegistry()Lcom/google/protobuf/ExtensionRegistryLite;
-                move-result-object v0
-                return-object v0
-            """
-        )
-
-        parseByteArrayWithRegistryMethodRef.get()!!.let { parseMethod ->
-            ParseWithRegistryFingerprint.method.addInstructions(
-                0,
-                """
-                    check-cast p0, ${parseMethod.parameterTypes.first()}
-                    invoke-static { p0, p1, p2 }, $parseMethod
-                    move-result-object p0
-                    check-cast p0, Lcom/google/protobuf/MessageLite;
-                    return-object p0
-                """
-            )
-        }
+        addParseWithRegistryMethod(EXTENSION_CLASS)
 
         TopBarRendererSecondaryFilterFingerprint.let {
             it.method.apply {
