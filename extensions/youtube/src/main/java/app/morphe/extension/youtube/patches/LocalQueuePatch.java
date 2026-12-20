@@ -87,6 +87,8 @@ public final class LocalQueuePatch {
     @GuardedBy("LOCK")
     private static final Set<String> metadataLoading = new HashSet<>();
     private static volatile long lastAdvanceTime;
+    /** True while dispatching a Local Queue video through the playback service. */
+    private static volatile boolean internalNavigation;
     @Nullable
     private static volatile String pendingNotificationVideoId;
     private static volatile boolean notificationPlaybackDispatched;
@@ -116,6 +118,14 @@ public final class LocalQueuePatch {
         // Playback hooks are installed by Add to queue. A retained setting must not
         // enable this queue when that patch is not included.
         return AddToQueuePatch.isPatchIncluded() && Settings.QUEUE_TYPE.get() == AddToQueuePatch.QueueType.LOCAL;
+    }
+
+    public static boolean isInternalNavigation() {
+        return internalNavigation;
+    }
+
+    public static void setInternalNavigation(boolean internal) {
+        internalNavigation = internal;
     }
 
     public static void setListeners(Runnable onChange, Consumer<String> onMetadata) {
@@ -369,6 +379,9 @@ public final class LocalQueuePatch {
             if (!isEnabled()) {
                 return false;
             }
+            if (internalNavigation) {
+                return false;
+            }
 
             final String name = navigationIntent.name();
             Logger.printDebug(() -> "Navigation intent: " + name);
@@ -427,7 +440,9 @@ public final class LocalQueuePatch {
                     Utils.runOnMainThread(() -> startNotificationPlayback(videoId));
                 }
             } else {
-                registerNotificationPlaybackLifecycleCallbacks();
+                // Dispatch through the playback service so the video starts in
+                // the background; fall back to dispatching once shown again.
+                Utils.runOnMainThreadNowOrLater(() -> dispatchNotificationPlaybackInBackground(videoId));
             }
             // Do not let YouTube advance its unrelated native/mix queue while the target waits.
             return true;
@@ -505,6 +520,18 @@ public final class LocalQueuePatch {
             }
         }
         notifyChanged();
+    }
+
+    private static void dispatchNotificationPlaybackInBackground(String videoId) {
+        if (!startPlaybackInBackground(videoId)) {
+            registerNotificationPlaybackLifecycleCallbacks();
+            return;
+        }
+        synchronized (LOCK) {
+            if (videoId.equals(pendingNotificationVideoId)) {
+                notificationPlaybackDispatched = true;
+            }
+        }
     }
 
     /**
@@ -596,17 +623,40 @@ public final class LocalQueuePatch {
         }
 
         Logger.printDebug(() -> "Starting queued video: " + videoId);
-        if (!LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false)) {
+        // Activity commands only run once the app is shown again, which would
+        // leave playback stopped in the background until then.
+        final boolean startedInBackground = !LoadVideoPatch.isAppShown() && startPlaybackInBackground(videoId);
+        if (!startedInBackground
+                && !LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false)) {
             return false;
         }
 
         // Keep the queued item until the actual video ID changes. If this is already the
         // current video, the player may not emit another ID change, so move it now.
-        if (LoadVideoPatch.isAppShown() && videoId.equals(VideoInformation.getVideoId())) {
+        if ((LoadVideoPatch.isAppShown() || startedInBackground) && videoId.equals(VideoInformation.getVideoId())) {
             moveToPlayed(videoId);
             notifyChanged();
         }
         return true;
+    }
+
+    /**
+     * Starts the head queued video through the playback service while the watch
+     * screen is hidden, so playback continues in the background.
+     */
+    private static boolean startPlaybackInBackground(String videoId) {
+        final List<String> videoIds;
+        synchronized (LOCK) {
+            load();
+            if (items.isEmpty() || !items.get(0).videoId.equals(videoId)) {
+                return false;
+            }
+            videoIds = new ArrayList<>(items.size());
+            for (Item item : items) {
+                videoIds.add(item.videoId);
+            }
+        }
+        return NativePlaylistQueuePatch.startLocalQueueVideo(VideoInformation.getVideoId(), videoIds);
     }
 
     private static int previousPlayedIndex(String currentVideoId) {

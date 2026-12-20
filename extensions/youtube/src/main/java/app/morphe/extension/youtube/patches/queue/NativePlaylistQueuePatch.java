@@ -2183,7 +2183,8 @@ public final class NativePlaylistQueuePatch {
      * -1 retains the native watch-window policy for playback that we do not own.
      */
     public static int nativeQueueNavigationAvailability(DirectQueueNavigator navigator, Object request) {
-        if (!ownsNativePlayback(navigator) || !isQueuePlaybackIntent(navigator.patch_getQueueNavigationIntent(request))) {
+        if ((!ownsNativePlayback(navigator) && !LocalQueuePatch.isInternalNavigation())
+                || !isQueuePlaybackIntent(navigator.patch_getQueueNavigationIntent(request))) {
             return -1;
         }
         return navigator.patch_canNavigateNativeQueue(request) ? 1 : 0;
@@ -2195,7 +2196,8 @@ public final class NativePlaylistQueuePatch {
      * Called only after the native queue has committed a non-null target descriptor.
      */
     public static boolean retainCommittedQueueNavigation(DirectQueueNavigator navigator, Object request) {
-        return ownsNativePlayback(navigator) && isQueuePlaybackIntent(navigator.patch_getQueueNavigationIntent(request));
+        return (ownsNativePlayback(navigator) || LocalQueuePatch.isInternalNavigation())
+                && isQueuePlaybackIntent(navigator.patch_getQueueNavigationIntent(request));
     }
 
     private static boolean isQueuePlaybackIntent(@Nullable Enum<?> intent) {
@@ -2212,6 +2214,59 @@ public final class NativePlaylistQueuePatch {
         }
         service.patch_navigateQueue(next);
         return true;
+    }
+
+    /**
+     * Loads the next Local Queue video through the playback service while the watch
+     * screen is hidden, where an activity command would only run once shown again.
+     * Attaching the local rows like the native queue's makes the stock sequencer
+     * own the load, so playback continues in the background.
+     *
+     * @return If the next video was dispatched to the service.
+     */
+    public static boolean startLocalQueueVideo(String currentVideoId, List<String> videoIds) {
+        try {
+            if (queue != null || ShortsPlayerState.isOpen() || currentVideoId == null || currentVideoId.isEmpty()
+                    || videoIds.isEmpty()) {
+                return false;
+            }
+
+            ServiceNavigator service = null;
+            NativePlayback playback = null;
+            for (NotificationControls controls : new ArrayList<>(notificationControls)) {
+                ServiceNavigator candidate = controls.patch_getQueueMediaControls().patch_getQueueNavigator();
+                if (candidate != null && currentVideoId.equals(candidate.patch_getVideoId())) {
+                    playback = candidate.patch_getQueuePlayback();
+                    if (playback != null) {
+                        service = candidate;
+                        break;
+                    }
+                }
+            }
+            if (service == null) {
+                return false;
+            }
+
+            List<String> entries = new ArrayList<>(videoIds.size() + 1);
+            entries.add(currentVideoId);
+            entries.addAll(videoIds);
+            PlaylistQueue candidate = PlaylistQueue.fromSavedVideoIds(entries, 0, PlaylistQueue.REPEAT_OFF);
+            if (!playback.patch_attachQueue(renderer(candidate), currentQueueCommand(candidate))) {
+                return false;
+            }
+            playback.patch_restoreQueueRepeat(PlaylistQueue.REPEAT_OFF);
+
+            LocalQueuePatch.setInternalNavigation(true);
+            try {
+                service.patch_navigateQueue(true);
+            } finally {
+                LocalQueuePatch.setInternalNavigation(false);
+            }
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "startLocalQueueVideo failure", ex);
+            return false;
+        }
     }
 
     @Nullable
