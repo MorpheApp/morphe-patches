@@ -97,6 +97,8 @@ Second \"item\" text"</string>
     <string name="morphe_channel_search_sort_oldest">Oldest</string>
     <string name="morphe_channel_search_sort_relevance">Relevance</string>
     <string name="morphe_channel_search_sort_shortest">Shortest</string>
+    <!-- Results sheet of channel search and playlist search. -->
+    <string name="morphe_search_results_show_more">Show more</string>
 
     <!-- interaction.commentsearch.commentSearchPatch -->
     <string name="morphe_comment_search_title">Search comments</string>
@@ -897,6 +899,8 @@ To access Settings, enable the Settings button via:
 
     <!-- layout.captions.captionsPatch -->
     <string name="morphe_captions_screen_title">Captions</string>
+    <string name="morphe_captions_enabled_title">Use Morphe captions</string>
+    <string name="morphe_captions_enabled_summary">Turn off to use YouTube’s built-in captions and transcript controls. Your settings are saved</string>
     <string name="morphe_captions_advanced_title">Advanced</string>
     <string name="morphe_captions_advanced_summary">Cookie and transcript options</string>
     <string name="morphe_captions_languages_title">Language and translation</string>
@@ -950,7 +954,7 @@ Where timing allows, blocks fit within two lines without removing text or reduci
 
 Adjust size, font, colors, opacity, text edges and backgrounds. Automatic width chooses a readable width for supported Stable blocks; manual width sets a maximum. Automatic position keeps the player’s placement. Manual position moves ordinary captions within the safe player area, including fullscreen black bars. Turning an automatic control off restores its last manual value.
 
-These profiles are independent of Android caption preferences. Publisher placement may take priority. Reset lets you choose the appropriate scope for your profile"</string>
+You can use the Android caption style for both languages instead. Your Morphe profiles stay saved. Publisher placement may take priority. Reset lets you choose the appropriate scope for your profile"</string>
     <string name="morphe_captions_about_publisher_title">Publisher formatting</string>
     <string name="morphe_captions_about_publisher_summary">"Supported uploaded captions keep their fonts, relative text sizes, colors, transparency, backgrounds, text edges and placement, including differences within a line. Ruby readings, vertical text, rotated characters and packed text are preserved for supported combinations.
 
@@ -976,6 +980,10 @@ Discovery sends the video ID, not YouTube cookies or account credentials. Captio
     <string name="morphe_caption_scale_title">Caption size</string>
     <string name="morphe_caption_scale_summary">Applies to single-language and bilingual captions</string>
     <string name="morphe_caption_appearance_group_title">Appearance and behavior</string>
+    <string name="morphe_caption_appearance_use_android_style">Use Android caption style</string>
+    <string name="morphe_caption_appearance_android_summary">Both languages use your device’s caption style</string>
+    <string name="morphe_caption_appearance_android_settings">Android caption settings</string>
+    <string name="morphe_caption_appearance_android_unavailable">Could not open Android caption settings</string>
     <string name="morphe_caption_appearance_editor_title">Customize captions</string>
     <string name="morphe_caption_width_title">Width</string>
     <string name="morphe_caption_size_slider_title">Size</string>
@@ -1601,10 +1609,8 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_comments_menu_button_summary">Hides the 3-dot menu button of each comment</string>
     <string name="morphe_hide_comments_none_yet_title">Hide \'No comments yet\' preview</string>
     <string name="morphe_hide_comments_preview_comment_title">Hide preview comment</string>
-    <string name="morphe_hide_comments_preview_comment_summary">Hides the comment preview under the video before opening the comments section</string>
     <string name="morphe_hide_comments_preview_comment_cards_title">Hide preview comment cards</string>
     <string name="morphe_hide_comments_preview_comment_cards_summary">Hides the sliding cards and page indicator displayed on the comments button</string>
-    <string name="morphe_hide_comments_preview_comment_hidden">Comment hidden by Morphe…</string>
     <string name="morphe_hide_comments_section_title">Hide comments section</string>
     <string name="morphe_hide_comments_section_in_home_feed_title">Hide comments section in Home feed</string>
     <string name="morphe_hide_comments_topics_title">Hide \'Topics\'</string>

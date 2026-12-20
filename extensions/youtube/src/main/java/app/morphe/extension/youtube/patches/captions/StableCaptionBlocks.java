@@ -66,7 +66,7 @@ public final class StableCaptionBlocks {
     /**
      * Block rendering is supported on Android 10 and later. Both settings require a restart.
      */
-    private static final boolean ENABLED = isPatchIncluded()
+    private static final boolean ENABLED = isPatchIncluded() && CaptionsActive.captions()
             && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
             && (Settings.STABLE_CAPTION_BLOCKS.get()
             || CaptionLanguage.hasSecondaryPreference(Settings.SECONDARY_CAPTION_LANGUAGE.get()));

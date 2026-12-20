@@ -3157,6 +3157,7 @@ public final class PageAmbientColors {
          * top bar of the theme, it is filled as the top bar when the page scrolls, and is drawn
          * with the glow as the top bar. The app also fills it while a channel slides in, so the
          * page under it does not show in the status bar, and the fill is drawn as the page.
+         * It is drawn as the page while any lit page slides in.
          */
         boolean hiddenWhenLit;
 
@@ -3194,6 +3195,13 @@ public final class PageAmbientColors {
                         original.setBounds(getBounds());
                         original.draw(canvas);
                     }
+                    return;
+                }
+                // The app clears the fill while a page slides in, as a playlist opened from the You tab,
+                // so the page it leaves would show in the status bar.
+                View root = light.rootRef.get();
+                if (root != null && root.getAnimation() != null && handoverFragmentRef.get() != null) {
+                    drawOverlay(canvas, viewRef.get(), original, getBounds(), true, outsidePage);
                     return;
                 }
                 if (light.page != Page.FEED_COLORED) {

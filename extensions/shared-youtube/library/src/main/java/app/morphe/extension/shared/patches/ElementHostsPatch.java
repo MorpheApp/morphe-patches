@@ -859,6 +859,40 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * @return The RenderNext view on screen that draws the paint unit itself, or null if there is none.
+     */
+    @Nullable
+    public static View findDrawingView(Object unit) {
+        List<View> rootViews;
+        synchronized (rootViewProcessors) {
+            rootViews = new ArrayList<>(rootViewProcessors.keySet());
+        }
+        for (View rootView : rootViews) {
+            View view = findDrawingView(rootView, unit);
+            if (view != null) {
+                return view;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private static View findDrawingView(View view, Object unit) {
+        if (isDrawnBy(view, unit)) {
+            return view;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View drawingView = findDrawingView(group.getChildAt(i), unit);
+                if (drawingView != null) {
+                    return drawingView;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * @return The view that draws a RenderNext background paint unit,
      *         or null if the object is not such a paint unit or no view draws it.
      */

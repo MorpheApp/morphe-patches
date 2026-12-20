@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Terlama</string>
   <string name="morphe_channel_search_sort_relevance">Relevansi</string>
   <string name="morphe_channel_search_sort_shortest">Terpendek</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Tampilkan lebih banyak</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Cari komentar</string>
   <string name="morphe_comment_search_summary">Ketuk tombol cari di komentar untuk menampilkan hanya komentar yang dimuat yang berisi semua kata yang dicari. Gunakan tanda kutip pada kata untuk mencari frasa</string>
@@ -824,6 +826,8 @@ Untuk mengakses Pengaturan, aktifkan tombol Pengaturan melalui:
 'Cookie teks' harus disertakan"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Teks</string>
+  <string name="morphe_captions_enabled_title">Gunakan takarir Morphe</string>
+  <string name="morphe_captions_enabled_summary">Nonaktifkan untuk menggunakan kontrol takarir dan transkrip bawaan YouTube. Pengaturan Anda tersimpan</string>
   <string name="morphe_captions_advanced_title">Lanjutan</string>
   <string name="morphe_captions_advanced_summary">Setelan cookie dan transkrip</string>
   <string name="morphe_captions_languages_title">Bahasa dan terjemahan</string>
@@ -873,11 +877,11 @@ Pesan status memberi tahu Anda kapan bahasa kedua sedang disiapkan atau tidak te
 
 Jika waktu memungkinkan, blok akan pas dalam dua baris tanpa menghapus teks atau mengurangi ukuran font yang Anda pilih. Teks yang diunggah tetap mempertahankan tata letak aslinya."</string>
   <string name="morphe_captions_about_appearance_title">Penampilan dan tata letak</string>
-  <string name="morphe_captions_about_appearance_summary">"Buka Sesuaikan takarir, atau Ukuran dan gaya di menu pemutar. Perubahan disimpan secara otomatis. Profil Tunggal dan Bilingual bersifat independen. Dalam Bilingual, gunakan gaya bersama atau sesuaikan Utama dan Sekunder secara terpisah; spasi dan urutan tampilan tetap bersama.
+  <string name="morphe_captions_about_appearance_summary">"Buka Sesuaikan takarir, atau Ukuran dan gaya di menu pemutar. Perubahan tersimpan secara otomatis. Profil Tunggal dan Bilingual bersifat independen. Dalam Bilingual, gunakan gaya bersama atau sesuaikan Primer dan Sekunder secara terpisah; spasi dan urutan tampilan tetap bersama.
 
-Sesuaikan ukuran, font, warna, opasitas, tepi teks, dan latar belakang. Lebar otomatis memilih lebar yang mudah dibaca untuk blok Stable yang didukung; lebar manual menetapkan batas maksimum. Posisi otomatis mempertahankan penempatan pemutar. Posisi manual memindahkan takarir biasa di dalam area aman pemutar, termasuk bilah hitam layar penuh. Menonaktifkan kontrol otomatis akan mengembalikan nilai manual terakhirnya.
+Sesuaikan ukuran, font, warna, opasitas, tepi teks, dan latar belakang. Lebar otomatis memilih lebar yang mudah dibaca untuk blok Stabil yang didukung; lebar manual menetapkan batas maksimum. Posisi otomatis mempertahankan penempatan pemutar. Posisi manual memindahkan takarir biasa di dalam area aman pemutar, termasuk bilah hitam layar penuh. Menonaktifkan kontrol otomatis akan mengembalikan nilai manual terakhirnya.
 
-Profil ini independen dari preferensi takarir Android. Penempatan penerbit mungkin lebih diprioritaskan. Atur ulang memungkinkan Anda memilih cakupan yang tepat untuk profil Anda"</string>
+Anda dapat menggunakan gaya takarir Android untuk kedua bahasa sebagai gantinya. Profil Morphe Anda tetap tersimpan. Penempatan penerbit mungkin menjadi prioritas. Reset memungkinkan Anda memilih cakupan yang sesuai untuk profil Anda"</string>
   <string name="morphe_captions_about_publisher_title">Pemformatan penerbit</string>
   <string name="morphe_captions_about_publisher_summary">"Teks terjemahan yang diunggah dan didukung akan mempertahankan font, ukuran teks relatif, warna, transparansi, latar belakang, tepi teks, dan penempatannya, termasuk perbedaan dalam satu baris. Pembacaan Ruby, teks vertikal, karakter yang diputar, dan teks rapat dipertahankan untuk kombinasi yang didukung.
 
@@ -902,6 +906,10 @@ Penemuan mengirimkan ID video, bukan cookie atau kredensial akun YouTube. Konten
   <string name="morphe_caption_scale_title">Ukuran teks</string>
   <string name="morphe_caption_scale_summary">Berlaku untuk teks bahasa tunggal dan dwibahasa</string>
   <string name="morphe_caption_appearance_group_title">Penampilan dan perilaku</string>
+  <string name="morphe_caption_appearance_use_android_style">Gunakan gaya takarir Android</string>
+  <string name="morphe_caption_appearance_android_summary">Kedua bahasa menggunakan gaya takarir perangkat Anda</string>
+  <string name="morphe_caption_appearance_android_settings">Pengaturan takarir Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Tidak dapat membuka pengaturan takarir Android</string>
   <string name="morphe_caption_appearance_editor_title">Kustomisasi takarir</string>
   <string name="morphe_caption_width_title">Lebar</string>
   <string name="morphe_caption_size_slider_title">Ukuran</string>
@@ -1505,10 +1513,8 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
   <string name="morphe_hide_comments_menu_button_summary">Menyembunyikan tombol menu tiga titik pada setiap komentar</string>
   <string name="morphe_hide_comments_none_yet_title">Sembunyikan pratinjau \'Belum ada komentar\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Sembunyikan pratinjau komentar</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Menyembunyikan pratinjau komentar di bawah video sebelum membuka bagian komentar</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sembunyikan kartu pratinjau komentar</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Menyembunyikan kartu geser dan indikator halaman yang ditampilkan pada tombol komentar</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komentar disembunyikan oleh Morphe…</string>
   <string name="morphe_hide_comments_section_title">Sembunyikan bagian komentar</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Sembunyikan bagian komentar di feed Beranda</string>
   <string name="morphe_hide_comments_topics_title">Sembunyikan \'Topik\'</string>

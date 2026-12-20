@@ -8,6 +8,7 @@
 package app.morphe.patches.shared.misc.fix.proto
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
@@ -51,6 +52,27 @@ internal fun parseProtoWithRegistry(
     invoke-static { $defaultInstanceRegister, $bytesRegister, $registryRegister }, ${parseByteArrayWithRegistryMethodRef.get()!!}
     move-result-object $resultRegister
 """
+
+/**
+ * Implements the `parseWithRegistry(MessageLite, byte[])` stub method of [extensionClass]. It parses the bytes
+ * as a message of the class of the message parameter, with the generated registry so its extensions are kept.
+ */
+internal fun addParseWithRegistryMethod(extensionClass: String) {
+    val parseMethod = parseByteArrayWithRegistryMethodRef.get()!!
+
+    Fingerprint(definingClass = extensionClass, name = "parseWithRegistry").method.addInstructions(
+        0,
+        """
+            check-cast p0, ${parseMethod.parameterTypes.first()}
+            invoke-static { }, $GET_GENERATED_REGISTRY
+            move-result-object t0
+            invoke-static { p0, p1, t0 }, $parseMethod
+            move-result-object p0
+            check-cast p0, Lcom/google/protobuf/MessageLite;
+            return-object p0
+        """
+    )
+}
 
 /**
  * Implements [methodName] of [interfaceName] in the class of the matched command resolver method.

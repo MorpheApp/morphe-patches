@@ -11,6 +11,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.InstructionLocation.MatchBeforeWithin
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
@@ -21,10 +22,12 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.string
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.numberOfParameterRegisters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.layout.flair.PostsToLoadFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.PostActionBarSectionToStringFingerprint
+import app.morphe.patches.reddit.misc.version.is_2026_51_0_or_greater
 import app.morphe.patches.reddit.nsfw.PostUnitViewStateFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -45,6 +48,18 @@ private object GraphQlFeedPostLinkFingerprint : Fingerprint(
         methodCall(definingClass = { feedActionBarType }, name = "<init>"),
         methodCall(parameters = listOf("Ljava/lang/String;", "L", "L"), returnType = LINK_TYPE),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Builds the action bar and creates the Link of the same GraphQL post preview in place (2026.51.0+).
+ * The post preview is the last parameter.
+ */
+private object GraphQlFeedPostLinkInitFingerprint : Fingerprint(
+    parameters = { listOf("L", PostPreviewComponentToStringFingerprint.originalClassDef.type) },
+    filters = listOf(
+        methodCall(definingClass = { feedActionBarType }, name = "<init>"),
+        methodCall(definingClass = LINK_TYPE, name = "<init>")
     )
 )
 
@@ -147,24 +162,27 @@ private object BuildPostDetailActionBarSectionFingerprint : Fingerprint(
 )
 
 /** Updates the cached Link of the repository after a save or unsave succeeds. */
-private fun saveCompletionFingerprint(operation: String) = Fingerprint(
-    definingClass = "Lcom/reddit/link/impl/data/repository/RedditLinkRepository\$$operation\$2\$1;",
-    name = "invokeSuspend",
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            parameters = listOf("L", "Ljava/lang/String;", "Lkotlin/jvm/functions/Function1;"),
-            returnType = "V"
-        ),
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            definingClass = "this",
-            name = $$"$linkId",
-            type = "Ljava/lang/String;",
-            location = MatchBeforeWithin(8)
+private fun saveCompletionFingerprint(operation: String): Fingerprint {
+    val lambda = if (is_2026_51_0_or_greater) "3" else "2"
+    return Fingerprint(
+        definingClass = "Lcom/reddit/link/impl/data/repository/RedditLinkRepository\$$operation\$$lambda\$1;",
+        name = "invokeSuspend",
+        filters = listOf(
+            methodCall(
+                opcode = Opcode.INVOKE_STATIC,
+                parameters = listOf("L", "Ljava/lang/String;", "Lkotlin/jvm/functions/Function1;"),
+                returnType = "V"
+            ),
+            fieldAccess(
+                opcode = Opcode.IGET_OBJECT,
+                definingClass = "this",
+                name = $$"$linkId",
+                type = "Ljava/lang/String;",
+                location = MatchBeforeWithin(8)
+            )
         )
     )
-)
+}
 
 /** Reads the remote follow result before the repository updates the local post. */
 private fun followCompletionFingerprint(operation: String) = Fingerprint(
@@ -206,7 +224,7 @@ internal fun hookPostActionState() {
 
     LinkFeedActionBarFingerprint.method.apply {
         val link = if (AccessFlags.STATIC.isSet(accessFlags)) "p0" else "p1"
-        addInstructions(0, "invoke-static/range { $link .. $link }, $PUBLISH_LINK")
+        addInstructions(0, "invoke-static { $link }, $PUBLISH_LINK")
     }
 
     hookFeedLinkFetch()
@@ -218,9 +236,8 @@ internal fun hookPostActionState() {
             it.method.addInstructions(
                 linkId.index + 1,
                 """
-                    move-object/from16 t0, v$linkIdRegister
-                    const/16 t1, $saved
-                    invoke-static/range { t0 .. t1 }, $EXTENSION_CLASS->onLinkSaveCompleted(Ljava/lang/String;Z)V
+                    const/4 t0, $saved
+                    invoke-static { v$linkIdRegister, t0 }, $EXTENSION_CLASS->onLinkSaveCompleted(Ljava/lang/String;Z)V
                 """
             )
         }
@@ -234,34 +251,46 @@ internal fun hookPostActionState() {
             it.method.addInstructions(
                 result.index + 1,
                 """
-                    move-object/from16 t0, v$linkRegister
-                    move/from16 t1, v$resultRegister
-                    const/16 t2, $followed
-                    invoke-static/range { t0 .. t2 }, $EXTENSION_CLASS->onLinkFollowCompleted(${LINK_TYPE}ZZ)V
+                    const/4 t0, $followed
+                    invoke-static { v$linkRegister, v$resultRegister, t0 }, $EXTENSION_CLASS->onLinkFollowCompleted(${LINK_TYPE}ZZ)V
                 """
             )
         }
     }
 }
 
-private fun hookFeedPreviewState() = GraphQlFeedPostLinkFingerprint.let {
-    val (_, mapperCall, linkResult) = it.instructionMatches
-    val previewType = mapperCall.methodReference.parameterTypes.last().toString()
+private fun hookFeedPreviewState() {
+    val fingerprint: Fingerprint
+    val insertIndex: Int
+    val previewRegister: String
+    val linkRegister: String
+    if (is_2026_51_0_or_greater) {
+        // The preview mapper is inlined, and the Link is created in place.
+        fingerprint = GraphQlFeedPostLinkInitFingerprint
+        val linkInit = fingerprint.instructionMatches.last()
+        insertIndex = linkInit.index + 1
+        previewRegister = "p${fingerprint.method.numberOfParameterRegisters - 1}"
+        linkRegister = "v${linkInit.instruction.registersUsed.first()}"
+    } else {
+        fingerprint = GraphQlFeedPostLinkFingerprint
+        val (_, mapperCall, linkResult) = fingerprint.instructionMatches
+        insertIndex = linkResult.index + 1
+        previewRegister = "v${mapperCall.instruction.registersUsed.last()}"
+        linkRegister = "v${linkResult.getInstruction<OneRegisterInstruction>().registerA}"
+        if (previewRegister == linkRegister) {
+            throw PatchException("The preview mapper overwrites the post preview with its result")
+        }
+    }
+
     val postField = PostPreviewComponentToStringFingerprint.instructionMatches.last().fieldReference
     val actionInfoField = PostPreviewPostToStringFingerprint.instructionMatches.last().fieldReference
     val followedStatusField = PostPreviewFollowedStatusFingerprint.instructionMatches.last().fieldReference
 
-    val previewRegister = mapperCall.instruction.registersUsed.last()
-    val linkRegister = linkResult.getInstruction<OneRegisterInstruction>().registerA
-    if (previewRegister == linkRegister) {
-        throw PatchException("The preview mapper overwrites the post preview with its result")
-    }
-
     // The mapper defaults missing saved and subscription states to false.
-    val publish = it.classDef.addMethod(
+    val publish = fingerprint.classDef.addMethod(
         name = "patch_publishPreviewState",
         accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
-        parameters = listOf(previewType, LINK_TYPE),
+        parameters = listOf(PostPreviewComponentToStringFingerprint.originalClassDef.type, LINK_TYPE),
         smali = """
             iget-object v0, p0, $postField
             iget-object v0, v0, $actionInfoField
@@ -272,13 +301,9 @@ private fun hookFeedPreviewState() = GraphQlFeedPostLinkFingerprint.let {
             return-void
         """
     )
-    it.method.addInstructions(
-        linkResult.index + 1,
-        """
-            move-object/from16 t0, v$previewRegister
-            move-object/from16 t1, v$linkRegister
-            invoke-static/range { t0 .. t1 }, $publish
-        """
+    fingerprint.method.addInstructions(
+        insertIndex,
+        "invoke-static { $previewRegister, $linkRegister }, $publish"
     )
 }
 
@@ -299,10 +324,9 @@ private fun hookFeedLinkFetch() {
 
     FetchFeedLinksFingerprint.let {
         val postsRegister = it.instructionMatches.last().getInstruction<OneRegisterInstruction>().registerA
-        it.method.addInstructions(
+        it.method.addInstruction(
             it.instructionMatches.last().index + 1,
-            "invoke-static/range { v$postsRegister .. v$postsRegister }, " +
-                    "$EXTENSION_CLASS->onFeedPostLinks(Ljava/util/List;)V"
+            "invoke-static { v$postsRegister }, $EXTENSION_CLASS->onFeedPostLinks(Ljava/util/List;)V"
         )
     }
 }
@@ -317,7 +341,7 @@ internal fun hookPostDetailActionState(): FieldReference {
         val linkRegister = link.getInstruction<TwoRegisterInstruction>().registerA
         it.method.addInstructions(
             link.index + 1,
-            "invoke-static/range { v$linkRegister .. v$linkRegister }, $PUBLISH_LINK"
+            "invoke-static { v$linkRegister }, $PUBLISH_LINK"
         )
         it.clearMatch()
     }
@@ -336,11 +360,9 @@ internal fun hookPostDetailActionState(): FieldReference {
         addInstructions(
             constructor.index + 1,
             """
-                move-object/from16 t0, p1
-                iget-object t0, t0, $metadataField
+                iget-object t0, p1, $metadataField
                 iget-object t0, t0, $linkIdField
-                move-object/from16 t1, v$dataRegister
-                iput-object t0, t1, $idField
+                iput-object t0, v$dataRegister, $idField
             """
         )
     }

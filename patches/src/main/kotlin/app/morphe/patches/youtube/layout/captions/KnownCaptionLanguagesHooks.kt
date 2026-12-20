@@ -166,6 +166,10 @@ internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): Strin
         returnType = "Z",
         parameters = listOf(eventType, captionTrackType, "Z"),
         smali = """
+            sget-boolean v0, $CAPTIONS_ACTIVE
+            if-nez v0, :enabled
+            return p3
+            :enabled
             invoke-static { p2 }, $forcedTrack
             move-result v0
             invoke-static { p0, p1, p2, p3, v0 }, $AUTO_CAPTIONS->disableAutoCaptionsForTrack($DISPATCHER$EVENT${CAPTION_TRACK}ZZ)Z

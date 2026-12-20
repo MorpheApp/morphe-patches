@@ -178,6 +178,23 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
+     * Called when the bottom connection status bar ("No connection", "Back online") is inflated.
+     */
+    public static void hideNoConnectionBar(View view) {
+        Utils.hideViewUnderCondition(Settings.HIDE_NO_CONNECTION_BAR, view);
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the offline "No connection" prompt should not be shown.
+     */
+    public static boolean hideOfflineMealbar() {
+        return Settings.HIDE_NO_CONNECTION_BAR.get();
+    }
+
+    /**
+     * Injection point.
      */
     public static void hideNewButton(View view) {
         Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);

@@ -190,17 +190,20 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_filter_bar_title">Ukryj pasek filtrów</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Usuwa wiersz filtrów nastroju i aktywności u góry strony głównej</string>
   <string name="morphe_music_hide_floating_play_button_title">Ukryj pływający przycisk odtwarzania</string>
-  <string name="morphe_music_hide_floating_play_button_summary">Ukrywa pływający przycisk odtwarzania w Polubionych utworach i innych playlistach</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Ukrywa pływający przycisk odtwarzania w \"Muzyka, która Ci się podoba\" i na innych playlistach</string>
   <string name="morphe_music_hide_grid_shelves_title">Ukryj sekcje siatki</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Usuwa wielokolumnowe sekcje kart ze strony głównej i zakładki \"Odkrywaj\"</string>
   <string name="morphe_music_hide_new_button_title">Ukryj przycisk Nowa</string>
   <string name="morphe_music_hide_new_button_summary">Ukrywa przycisk Nowa w zakładce Biblioteka</string>
   <string name="morphe_music_hide_library_episodes_for_later_title">Ukryj \"Odcinki na później\"</string>
   <string name="morphe_music_hide_library_episodes_for_later_summary">Ukrywa \"Odcinki na później\" w zakładce Biblioteka</string>
-  <string name="morphe_music_hide_library_liked_music_title">Ukryj \"Polubioną muzykę\"</string>
-  <string name="morphe_music_hide_library_liked_music_summary">Ukrywa \"Polubioną muzykę\" w zakładce Biblioteka</string>
-  <string name="morphe_music_hide_library_artists_title">Ukryj artystów</string>
-  <string name="morphe_music_hide_library_artists_summary">Ukrywa artystów w zakładce Biblioteka</string>
+  <string name="morphe_music_hide_library_liked_music_title">Ukryj \"Muzyka, która Ci się podoba\"</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Ukrywa \"Muzyka, która Ci się podoba\" w zakładce Biblioteka</string>
+  <string name="morphe_music_hide_library_artists_title">Ukryj wykonawców</string>
+  <string name="morphe_music_hide_library_artists_summary">Ukrywa wykonawców w zakładce Biblioteka</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Ukryj pasek \"Brak połączenia\"</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Ukrywa pasek stanu połączenia i komunikat o trybie offline u dołu ekranu</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Usuwa dolny pasek wyświetlający \"Brak połączenia\", \"Słabe połączenie\" lub \"Jesteś teraz online\" oraz komunikat o trybie offline prowadzący do pobranych plików</string>
   <string name="morphe_music_hide_list_shelves_title">Ukryj sekcje listy</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Usuwa pionowe wiersze utworów i playlist ze strony głównej i zakładki \"Odkrywaj\"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel tekstu</string>
@@ -459,7 +462,7 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_change_miniplayer_color_title">Zmień kolor</string>
   <string name="morphe_music_change_miniplayer_color_summary">Dopasowuje kolor miniodtwarzacza do odtwarzacza pełnoekranowego</string>
   <string name="morphe_music_custom_miniplayer_color_title">Własny kolor</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Używa niestandardowego koloru zamiast kolorów okładki albumu</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Używa własnego koloru zamiast kolorów okładki albumu</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Kolor miniodtwarzacza</string>
   <string name="morphe_music_custom_miniplayer_color_value_summary">Kolor tła miniodtwarzacza</string>
   <string name="morphe_music_change_navigation_bar_color_title">Zmień kolor paska nawigacji</string>
@@ -485,6 +488,10 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_hide_navigation_bar_library_button_title">Ukryj przycisk Biblioteka</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Ukryj przycisk Zmień</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Przywróć zakładkę Próbki</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Przywraca zakładkę Próbki, którą YouTube Music usunął, pomiędzy stroną główną a wyszukiwaniem</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Przywraca zakładkę krótkich klipów muzycznych w dolnym pasku</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Pokaż przycisk Pobrane</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Gdy włączone, dotknięcie otwiera ustawienia Morphe, a przytrzymanie ustawienia YouTube Music. Wyłącz, aby odwrócić te akcje</string>
@@ -782,6 +789,19 @@ Pierwsza kolumna to słowo, a druga to jego transkrypcja. Dodatkowe kolumny oraz
   <string name="morphe_music_lyrics_cache_confirm_offset">Usunąć zapisane przesunięcia utworów (%2$s) przechowywane na tym urządzeniu?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Wyczyszczono tymczasowe przesunięcia</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Usunąć %1$s MB (elementy: %2$s) wszystkich danych tekstów utworów zapisanych w pamięci podręcznej na tym urządzeniu?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatyczne pobieranie tekstów podczas pobierania utworów</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Zapisuj teksty osobno dla pobranych utworów i playlist oraz usuwaj je po usunięciu pobranego utworu</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Automatyczne tłumaczenie pobranych tekstów</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Używaj zapisanych tłumaczeń lub pobieraj nowe podczas pobierania utworów i playlist</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Pobierz źródło tłumaczenia</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Postępuj zgodnie z priorytetami tłumaczenia</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Pobrane teksty</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Wyczyść pobrane teksty</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (utwory: %2$s)</string>
+  <string name="morphe_music_lyrics_download_notif_title">Teksty offline</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Szukanie utworów dla tekstów offline...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Zapisywanie tekstów offline (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Zapisano teksty offline (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Pobierz token</string>
   <string name="morphe_music_token_dialog_log_in">Zaloguj się</string>
   <string name="morphe_music_cookie_login_continue">Kontynuuj</string>
@@ -1076,8 +1096,8 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_miniplayer_summary">Wyświetla bieżący wers w miniodtwarzaczu, przenosząc nazwę utworu do podtytułu</string>
   <string name="morphe_music_lyrics_player_live_title">Pokaż tekst na żywo pod tytułem utworu</string>
   <string name="morphe_music_lyrics_player_live_summary">Wyświetla zsynchronizowany, jednowierszowy podgląd karaoke pod tytułem utworu i wykonawcą. Uwzględnia aktywny tryb samego tłumaczenia, samej romanizacji lub tryb podwójny</string>
-  <string name="morphe_music_lyrics_player_live_hide_artist_title">Ukryj nazwę artysty</string>
-  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Ukrywa linię z artystą poniżej tytułu utworu podczas wyświetlania tekstów na żywo</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Ukryj nazwę wykonawcy</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Ukrywa wiersz z wykonawcą pod tytułem utworu podczas wyświetlania tekstu na żywo</string>
   <string name="morphe_music_lyrics_player_live_fetching">Pobieranie tekstu</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Utwór się rozpoczyna</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Zaczyna się utwór</string>

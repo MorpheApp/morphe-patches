@@ -201,6 +201,9 @@ Eksportavimo aplankas: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Slėpia „Patikusią muziką“ bibliotekos skirtyvėje</string>
   <string name="morphe_music_hide_library_artists_title">Slėpti atlikėjus</string>
   <string name="morphe_music_hide_library_artists_summary">Slėpia atlikėjus „Biblioteka“ skirtyvėje</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Slėpti „Нет ryšio“ juostą</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Slėpia ryšio būsenos juostą ir pranešimą apie atjungimą ekrano apačioje</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Pašalina apačios juostą, kurioje rodoma „Нет ryšio“, „Blogas ryšys“ arba „Vėl prijungta“, bei pranešimą apie atjungimą su nuorodą į atsisiuntimus</string>
   <string name="morphe_music_hide_list_shelves_title">Slėpti sąrašo lentynas</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Pašalina vertikalias dainų ir grosčių eiles iš pagrindinės ir naršymo srautų</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Dainų tekstų skydelis</string>
@@ -485,6 +488,10 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_hide_navigation_bar_library_button_title">Paslepti Biblioteką mygtuką</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Paslėpti atnaujinimo mygtuką</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Atstatyti skirtą „Užnuostai“</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Grąžina „YouTube Music“ pašalintą skirtą „Užnuostai“ tarp „Pagrindo“ ir „Paieškos“</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Grąžina trumpų muzikos įrašų skirtą apačioje esančioje juostoje</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Rodyti Atsisiuntinimų mygtuką</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Kai šia funkcija yra įjungta, spustelėjant atsidaro \"Morphe\" nustatymai, o ilgiau laikant – \"YouTube Music\" nustatymai; išjunkite, kad pakeistumėte jų vietomis</string>
@@ -782,6 +789,20 @@ Pirmas stulpelis yra žodis, antras – jo tarimas; papildomi stulpeliai ir eilu
   <string name="morphe_music_lyrics_cache_confirm_offset">Ištrinti %2$s išsaugotų takelio poslinkių, saugomų šiame įrenginyje?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Laikini poslinkiai išvalyti</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ištrinti %1$s MB (%2$s elementų) visų talpinamųjų dainų tekstų duomenų, saugomų šiame įrenginyje?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatiškai gauti dainų tekstus atsisiunčiant</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Išsaugoti dainų tekstus atskirai atsisiuntusioms dainoms ir grosežiniams sąrašams bei ištrinti juos ištrinant atsisiuntimus</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Automatiškai versti atsisiuntus dainų tekstus</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Naudoti įrašytus vertimus arba gauti vertimus atsisiunčiant dainas ir grosežinius sąrašus</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Atsisiųsti vertimo šaltinį</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Laikytis vertimo prioriteto</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Atsisiuntus dainų tekstus</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Išvalyti atsisiuntus dainų tekstus</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s dainos)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Ištrinti %1$s MB (%2$s dainų) teksto, išsaugoto atsisiuntusioms takoms? Jūsų atsisiuntusi audio failai nebus pašalinti.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Tekstai offlain</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Ieškoma dainų offlain tekstams...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Išsaugoma offlain tekstai (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Išsaugoti offlain tekstai (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Gauti prieigos raktą</string>
   <string name="morphe_music_token_dialog_log_in">Prisijungti</string>
   <string name="morphe_music_cookie_login_continue">Tęsti</string>

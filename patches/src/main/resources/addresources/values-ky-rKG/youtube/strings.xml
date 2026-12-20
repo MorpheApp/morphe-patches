@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Эң эскилери</string>
   <string name="morphe_channel_search_sort_relevance">Тиешелүүлүгү</string>
   <string name="morphe_channel_search_sort_shortest">Эң кыска Short видеолор</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Көбүрөөк көрсөтүү</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Комментарларды издөө</string>
   <string name="morphe_comment_search_summary">Издөөлгөн сөздөрдүн баарын камтыган жүктөлгөн комментарийлерди гана көрсөтүү үчүн комментарийлердеги издөө баскычын басыңыз. Фразаны издөө үчүн сөздөрдү тырмакчага алыңыз</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 «Субтитр кукилери» берилиши керек"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Субтитрлер</string>
+  <string name="morphe_captions_enabled_title">Morphe субтитрлерин колдонуу</string>
+  <string name="morphe_captions_enabled_summary">YouTube\'дун орнотулган субтитрлерин жана транскрипт башкарууларын колдонуу үчүн өчүрүңүз. Сиздин жөндөөлөрүңүз сакталды</string>
   <string name="morphe_captions_advanced_title">Өркүндөтүлгөн</string>
   <string name="morphe_captions_advanced_summary">Cookie жана транскрипт опциялары</string>
   <string name="morphe_captions_languages_title">Тил жана котормо</string>
@@ -873,11 +877,11 @@ CC баскычы учурдагы видео үчүн көрүнүүнү өзг
 
 Убактысы мүмкүн болгон жерде, блоктор текстти алып салбастан же сиз тандаган шрифттин өлчөмүн кичирейтпей, эки сапка батыт."</string>
   <string name="morphe_captions_about_appearance_title">Сырткы көрүнүшү жана жайгашуусу</string>
-  <string name="morphe_captions_about_appearance_summary">"Плеер менюсунан Субтитрлерди ыңгайлаштыруу же Көлөмү жана стили бөлүмүн ачыңыз. Өзгөртүүлөр автоматтык түрдө сакталат. Жалгыз жана эки тилдүү профилдер өз алдынча иштейт. Эки тилдүү режимде жалпы стилди колдонуңуз же Негизги жана Экинчи тилдерди өзүнчө ыңгайлаштырыңыз; аралык жана көрсөтүү тартиби жалпы бойдон калат.
+  <string name="morphe_captions_about_appearance_summary">"Плеер менюсунан Субтитрлерди ыңгайлаштыруу же Өлчөмү жана стили бөлүмүн ачыңыз. Өзгөртүүлөр автоматтуу түрдө сакталат. Жалгыз жана Эки тилдүү профилдер өзүнчө иштейт. Эки тилдүү режиминде жалпы стилди колдонуңуз же Негизги жана Кошумча тилдерди өзүнчө ыңгайлаштырыңыз; аралык жана көрсөтүү тартиби жалпы бойдон калат.
 
-Көлөмүн, шрифтин, түстөрүн, шаффалдуулугун, тексттин четтерин жана фонун жөндөңүз. Автоматтык туурасы колдоого алынган туруктуу блоктор үчүн окууга ыңгайлуу туурасын тандайт; кол менен жөндөө maksimum өлчөмдү белгилейт. Автоматтык орун плеердин жайгашуусун сактайт. Кол менен жөндөө кадимки субтитрлерди плеердин коопсуз аймагында, анын ичинде толук экрандагы кара тилкелерде жылдырат. Автоматтык башкарууну өчүрүү анын акыркы кол менен берилген маанисин калыбына келтирет.
+Өлчөмүн, шрифтин, түстөрүн, шайпайыңдуулугун, тексттин четтерин жана фонун жөндөңүз. Автоматтык туурасы колдоого алынган Stable блоктору үчүн окууга ыңгайлуу туурасын тандайт; колдонуучунун туурасы maksimumду белгилейт. Автоматтык орун плеердин жайгашуусун сактайт. Колдонуучунун орну кадимки субтитрлерди плеердин коопсуз аймагына, анын ичинде толук экрандагы кара тилкелерге жылдырат. Автоматтык башкарууну өчүрүү анын акыркы колдонуучунун маанисин калыбына келтирет.
 
-Бул профилдер Android субтитр жөндөөлөрүнөн көз каранды эмес. Yayınдоочунун жайгашуусу артыкчылыктуу болушу мүмкүн. Калыбына келтирүү профилиңиз үчүн тиешелүү чөйрөнү тандоого мүмкүндүк берет"</string>
+Анын ордуна эки тил үчүн тең Android субтитр стилин колдонсоңуз болот. Сиздин Morphe профилдериңиз сакталып калат. Жарыялоочунун жайгашуусу артыкчылыкка ээ болушу мүмкүн. Калыбына келтирүү профилиңиз үчүн тиешелүү чөйрөнү тандоого мүмкүндүк берет"</string>
   <string name="morphe_captions_about_publisher_title">Баяпчынын форматтоосу</string>
   <string name="morphe_captions_about_publisher_summary">"Колдоого алынган жүктөлгөн субтитрлер өздөрүнүн шрифттерин, тексттин салыштырмалы көлөмүн, түстөрүн, тунуктугун, фонун, тексттин чектерин жана жайгашуусун, анын ичинде бир саптын ичиндеги айырмачылыктарын сактайт. Ruby окуулары, вертикалдуу текст, айландырылган белгилер жана тыгыз текст колдоого алынган комбинациялар үчүн сакталат.
 
@@ -902,6 +906,10 @@ CC баскычы учурдагы видео үчүн көрүнүүнү өзг
   <string name="morphe_caption_scale_title">Субтитрдин өлчөмү</string>
   <string name="morphe_caption_scale_summary">Бир тилдеги жана эки тилдеш субтитрлерге колдонулат</string>
   <string name="morphe_caption_appearance_group_title">Сырткы көрүнүшү жана жүрүм-туруму</string>
+  <string name="morphe_caption_appearance_use_android_style">Android субтитр стилин колдонуу</string>
+  <string name="morphe_caption_appearance_android_summary">Эки тил тең түзмөгүңүздүн субтитр стилин колдонот</string>
+  <string name="morphe_caption_appearance_android_settings">Android субтитрлөрүнүн жөндөөлөрү</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android субтитрлөрүнүн жөндөөлөрүн ачуу мүмкүн болбоду</string>
   <string name="morphe_caption_appearance_editor_title">Субтитрлерди ылайыкташтыруу</string>
   <string name="morphe_caption_width_title">Туратуулугу</string>
   <string name="morphe_caption_size_slider_title">Көлөмү</string>
@@ -1505,10 +1513,8 @@ CC баскычы учурдагы видео үчүн көрүнүүнү өзг
   <string name="morphe_hide_comments_menu_button_summary">Ар бир комментарийдин 3 чекиттик меню баскычын жашырат</string>
   <string name="morphe_hide_comments_none_yet_title">\"Азырынча комментарий жок\" алдын ала көрүүсүн жашыруу</string>
   <string name="morphe_hide_comments_preview_comment_title">Комментарийдин алдын көрүүнү жашыруу</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Комментарийлар бөлүмүн ачуудан мурун видеонун астындагы комментарийлердин алдын ала көрүнүшүн жашырат</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Комментарийлердин алдын ала көрүнүүчү карталарын жашыруу</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Комментарийлер баскычында көрсөтүлгөн сыргылчу карталарды жана бет индикаторун жашырат</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Комментарий Morphe тарабынан жашырылган…</string>
   <string name="morphe_hide_comments_section_title">Комментарийлер бөлүмүн жашыруу</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Башкы лентадагы комментарийлер бөлүмүн жашыруу</string>
   <string name="morphe_hide_comments_topics_title">\'Темаларды\' жашыруу</string>

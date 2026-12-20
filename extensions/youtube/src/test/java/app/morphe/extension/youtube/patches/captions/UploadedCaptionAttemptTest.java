@@ -18,7 +18,7 @@ import java.util.function.BiConsumer;
 import static app.morphe.extension.youtube.patches.captions.FakeTranslator.session;
 import static org.junit.Assert.*;
 
-public class UploadedCaptionAttemptTest {
+public class UploadedCaptionAttemptTest extends CaptionsEnabledTest {
     private static final String VIDEO = "26P1KyvrmjI";
     private final Map<Field, Object> saved = new LinkedHashMap<>();
     private final Object catalog = new Object();

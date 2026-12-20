@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">最舊</string>
   <string name="morphe_channel_search_sort_relevance">相關性</string>
   <string name="morphe_channel_search_sort_shortest">最短</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">顯示更多</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">搜尋評論</string>
   <string name="morphe_comment_search_summary">點擊評論區的搜尋按鈕，即可僅顯示包含所有搜尋關鍵字的已載入評論。若要搜尋精確短語，請將字詞加上雙引號。</string>
@@ -822,6 +824,8 @@ Second \"item\" text"</string>
 必須提供「字幕 cookies」"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">字幕</string>
+  <string name="morphe_captions_enabled_title">使用 Morphe 字幕</string>
+  <string name="morphe_captions_enabled_summary">關閉以使用 YouTube 內建的字幕與轉錄控制項。您的設定已儲存</string>
   <string name="morphe_captions_advanced_title">進階</string>
   <string name="morphe_captions_advanced_summary">Cookie與轉錄選項</string>
   <string name="morphe_captions_languages_title">語言與翻譯</string>
@@ -871,11 +875,11 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
 
 在時間允許的情況下，區塊會限制在兩行之內，且不會刪除文字或縮小您選擇的字型大小。上傳的字幕則保留其原始佈局。"</string>
   <string name="morphe_captions_about_appearance_title">外觀與版面配置</string>
-  <string name="morphe_captions_about_appearance_summary">"在播放器選單中開啟「自訂字幕」或「大小與樣式」。變更會自動儲存。單語和雙語設定檔是獨立的。在雙語模式下，可使用共用樣式，或分別自訂主語言和第二語言；間距和顯示順序則維持共用。
+  <string name="morphe_captions_about_appearance_summary">"在播放器選單中開啟「自訂字幕」或「大小與樣式」。變更將自動儲存。單語言與雙語言設定檔相互獨立。在雙語言模式下，可使用共用樣式，或分別自訂「主要」與「次要」語言；間距與顯示順序仍為共用。
 
-調整大小、字體、顏色、不透明度、文字邊緣和背景。自動寬度會為支援的 Stable 區塊選擇易讀的寬度；手動寬度則設定最大值。自動位置會保持播放器的配置。手動位置可在播放器的安全區域內移動普通字幕，包括全螢幕黑邊。關閉自動控制將恢復其最後的手動值。
+可調整大小、字體、顏色、不透明度、文字邊緣與背景。「自動寬度」會為支援的穩定區塊選擇易讀的寬度；「手動寬度」則設定最大值。「自動位置」會保持播放器的放置位置。「手動位置」可將普通字幕在播放器的安全區域內移動，包括全螢幕黑邊。關閉自動控制項將恢復其上次的手動值。
 
-這些設定檔獨立於 Android 字幕偏好設定。發行商的配置可能會優先。重設可讓您為設定檔選擇適當的範圍"</string>
+您也可以為兩種語言改用 Android 字幕樣式。您的 Morphe 設定檔將保持儲存。發行者的位置設定可能會優先。透過「重設」可為您的設定檔選擇適用的範圍"</string>
   <string name="morphe_captions_about_publisher_title">發行商格式設定</string>
   <string name="morphe_captions_about_publisher_summary">"支援的上傳字幕會保留其字體、相對文字大小、顏色、透明度、背景、文字邊緣和位置，包括同一行內的差異。對於支援的組合，會保留注音、垂直文字、旋轉字元和緊湊文字。
 
@@ -900,6 +904,10 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_caption_scale_title">字幕大小</string>
   <string name="morphe_caption_scale_summary">套用於單語言和雙語字幕</string>
   <string name="morphe_caption_appearance_group_title">外觀與行為</string>
+  <string name="morphe_caption_appearance_use_android_style">使用 Android 字幕樣式</string>
+  <string name="morphe_caption_appearance_android_summary">兩種語言均使用您裝置的字幕樣式</string>
+  <string name="morphe_caption_appearance_android_settings">Android 字幕設定</string>
+  <string name="morphe_caption_appearance_android_unavailable">無法開啟 Android 字幕設定</string>
   <string name="morphe_caption_appearance_editor_title">自訂字幕</string>
   <string name="morphe_caption_width_title">寬度</string>
   <string name="morphe_caption_size_slider_title">大小</string>
@@ -1503,10 +1511,8 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_hide_comments_menu_button_summary">隱藏每則留言的三點選單按鈕</string>
   <string name="morphe_hide_comments_none_yet_title">隱藏「尚無評論」預覽</string>
   <string name="morphe_hide_comments_preview_comment_title">隱藏留言預覽</string>
-  <string name="morphe_hide_comments_preview_comment_summary">在開啟留言區之前，隱藏影片下方的留言預覽</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">隱藏預覽留言卡片</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">隱藏顯示在留言按鈕上的滑動卡片和頁面指示器</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">評論已於 Morphe……隱藏</string>
   <string name="morphe_hide_comments_section_title">隱藏留言區</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">隱藏首頁推薦內容中的留言區</string>
   <string name="morphe_hide_comments_topics_title">隱藏 \"主題\"</string>

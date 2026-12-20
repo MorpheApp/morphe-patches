@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">เก่าที่สุด</string>
   <string name="morphe_channel_search_sort_relevance">ความเกี่ยวข้อง</string>
   <string name="morphe_channel_search_sort_shortest">สั้นที่สุด</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">แสดงเพิ่มเติม</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">ค้นหาความคิดเห็น</string>
   <string name="morphe_comment_search_summary">แตะปุ่มค้นหาในความคิดเห็นเพื่อแสดงเฉพาะความคิดเห็นที่โหลดแล้วซึ่งมีคำที่ค้นหาครบทุกคำ ใส่คำในเครื่องหมายคำพูดเพื่อค้นหาวลี</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 ต้องระบุ 'คุกกี้คำบรรยาย'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">คำบรรยาย</string>
+  <string name="morphe_captions_enabled_title">ใช้คำบรรยายของ Morphe</string>
+  <string name="morphe_captions_enabled_summary">ปิดเพื่อใช้การควบคุมคำบรรยายและคำถอดความในตัวของ YouTube การตั้งค่าของคุณจะถูกบันทึกไว้</string>
   <string name="morphe_captions_advanced_title">ขั้นสูง</string>
   <string name="morphe_captions_advanced_summary">ตัวเลือกคุกกี้และคำถอดความ</string>
   <string name="morphe_captions_languages_title">ภาษาและการแปล</string>
@@ -873,11 +877,11 @@ Second \"item\" text"</string>
 
 ในกรณีที่การกำหนดเวลาเอื้ออำนวย บล็อกจะแสดงผลภายในสองบรรทัดโดยไม่มีการลบข้อความหรือลดขนาดแบบอักษรที่คุณเลือก คำบรรยายที่อัปโหลดจะยังคงเลย์เอาต์เดิมไว้"</string>
   <string name="morphe_captions_about_appearance_title">ลักษณะปรากฏและเลย์เอาต์</string>
-  <string name="morphe_captions_about_appearance_summary">"เปิด ปรับแต่งคำบรรยาย หรือ ขนาดและรูปแบบ ในเมนูเครื่องเล่น การเปลี่ยนแปลงจะถูกบันทึกโดยอัตโนมัติ โปรไฟล์แบบภาษาเดียวและสองภาษานั้นแยกจากกัน ในโหมดสองภาษา ให้ใช้รูปแบบร่วมกันหรือปรับแต่งภาษาหลักและภาษารองแยกกัน โดยที่ระยะห่างและลำดับการแสดงผลจะยังคงใช้ร่วมกัน
+  <string name="morphe_captions_about_appearance_summary">"เปิด ปรับแต่งคำบรรยาย หรือ ขนาดและสไตล์ ในเมนูเครื่องเล่น การเปลี่ยนแปลงจะถูกบันทึกโดยอัตโนมัติ โปรไฟล์แบบภาษาเดียวและสองภาษาแยกจากกัน ในแบบสองภาษา ให้ใช้สไตล์ร่วมกันหรือปรับแต่งภาษาหลักและภาษารองแยกกัน โดยที่ระยะห่างและลำดับการแสดงผลยังคงใช้ร่วมกัน
 
-ปรับขนาด แบบอักษร สี ความทึบ ขอบข้อความ และพื้นหลัง ความกว้างอัตโนมัติจะเลือกความกว้างที่อ่านง่ายสำหรับบล็อก Stable ที่รองรับ ความกว้างแบบกำหนดเองจะกำหนดค่าสูงสุด ตำแหน่งอัตโนมัติจะคงการจัดวางของเครื่องเล่น ตำแหน่งแบบกำหนดเองจะย้ายคำบรรยายทั่วไปภายในพื้นที่ปลอดภัยของเครื่องเล่น รวมถึงแถบดำในโหมดเต็มจอ การปิดการควบคุมอัตโนมัติจะคืนค่าการกำหนดเองครั้งล่าสุด
+ปรับขนาด แบบอักษร สี ความทึบ ขอบข้อความและพื้นหลัง ความกว้างอัตโนมัติจะเลือกความกว้างที่อ่านง่ายสำหรับบล็อก Stable ที่รองรับ ส่วนความกว้างแบบกำหนดเองจะกำหนดค่าสูงสุด ตำแหน่งอัตโนมัติจะคงการจัดวางของเครื่องเล่นไว้ ตำแหน่งแบบกำหนดเองจะย้ายคำบรรยายปกติภายในพื้นที่ปลอดภัยของเครื่องเล่น รวมถึงแถบสีดำแบบเต็มจอ การปิดการควบคุมอัตโนมัติจะคืนค่าสุดท้ายที่กำหนดเอง
 
-โปรไฟล์เหล่านี้แยกจากค่ากำหนดคำบรรยายของ Android การจัดวางของผู้เผยแพร่อาจมีความสำคัญกว่า การรีเซ็ตช่วยให้คุณเลือกขอบเขตที่เหมาะสมสำหรับโปรไฟล์ของคุณ"</string>
+คุณสามารถใช้สไตล์คำบรรยายของ Android สำหรับทั้งสองภาษาแทนได้ โปรไฟล์ Morphe ของคุณจะยังคงถูกบันทึกไว้ การจัดวางของผู้เผยแพร่อาจมีความสำคัญกว่า การรีเซ็ตช่วยให้คุณเลือกขอบเขตที่เหมาะสมสำหรับโปรไฟล์ของคุณ"</string>
   <string name="morphe_captions_about_publisher_title">การจัดรูปแบบของผู้เผยแพร่</string>
   <string name="morphe_captions_about_publisher_summary">"คำบรรยายที่อัปโหลดซึ่งรองรับจะยังคงรักษาแบบอักษร ขนาดข้อความสัมพัทธ์ สี ความโปร่งใส พื้นหลัง ขอบข้อความ และการจัดวาง รวมถึงความแตกต่างภายในบรรทัดเดียว จะมีการรักษาการอ่านแบบ Ruby ข้อความแนวตั้ง ตัวอักษรที่หมุน และข้อความแบบอัดแน่นสำหรับชุดคำสั่งที่รองรับ
 
@@ -902,6 +906,10 @@ Second \"item\" text"</string>
   <string name="morphe_caption_scale_title">ขนาดคำบรรยาย</string>
   <string name="morphe_caption_scale_summary">ใช้กับคำบรรยายภาษาเดียวและสองภาษา</string>
   <string name="morphe_caption_appearance_group_title">รูปลักษณ์และพฤติกรรม</string>
+  <string name="morphe_caption_appearance_use_android_style">ใช้สไตล์คำบรรยายของ Android</string>
+  <string name="morphe_caption_appearance_android_summary">ทั้งสองภาษาใช้สไตล์คำบรรยายของอุปกรณ์ของคุณ</string>
+  <string name="morphe_caption_appearance_android_settings">การตั้งค่าคำบรรยายของ Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">ไม่สามารถเปิดการตั้งค่าคำบรรยายของ Android ได้</string>
   <string name="morphe_caption_appearance_editor_title">ปรับแต่งคำบรรยาย</string>
   <string name="morphe_caption_width_title">ความกว้าง</string>
   <string name="morphe_caption_size_slider_title">ขนาด</string>
@@ -1505,10 +1513,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">ซ่อนปุ่มเมนู 3 จุดของความคิดเห็นแต่ละรายการ</string>
   <string name="morphe_hide_comments_none_yet_title">ซ่อนตัวอย่าง \'ยังไม่มีความคิดเห็น\'</string>
   <string name="morphe_hide_comments_preview_comment_title">ซ่อนความคิดเห็นตัวอย่าง</string>
-  <string name="morphe_hide_comments_preview_comment_summary">ซ่อนตัวอย่างความคิดเห็นใต้วิดีโอก่อนที่จะเปิดส่วนความคิดเห็น</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">ซ่อนการ์ดความคิดเห็นตัวอย่าง</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">ซ่อนการ์ดแบบเลื่อนและตัวบ่งชี้หน้าซึ่งแสดงอยู่บนปุ่มความคิดเห็น</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">ความคิดเห็นซ่อนโดย Morphe…</string>
   <string name="morphe_hide_comments_section_title">ซ่อนส่วนความคิดเห็น</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">ซ่อนส่วนความคิดเห็นในฟีดหน้าแรก</string>
   <string name="morphe_hide_comments_topics_title">ซ่อน \'หัวข้อ\'</string>

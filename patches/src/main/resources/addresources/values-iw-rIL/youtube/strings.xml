@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">הוותיקים ביותר</string>
   <string name="morphe_channel_search_sort_relevance">רלוונטיות</string>
   <string name="morphe_channel_search_sort_shortest">הקצרים ביותר</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">הצג עוד</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">חיפוש תגובות</string>
   <string name="morphe_comment_search_summary">הקש על כפתור החיפוש בתגובות כדי להציג רק את התגובות שנטענו ומכילות את כל מילות החיפוש. הקף מילים במירכאות כדי לחפש ביטוי</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 יש לספק 'עוגיות כתוביות'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">כתוביות</string>
+  <string name="morphe_captions_enabled_title">השתמש בכתוביות של Morphe</string>
+  <string name="morphe_captions_enabled_summary">כבה כדי להשתמש בבקרות הכתוביות והתמלילים המובנות של YouTube. ההגדרות שלך נשמרות</string>
   <string name="morphe_captions_advanced_title">מתקדם</string>
   <string name="morphe_captions_advanced_summary">אפשרויות עוגיות ותמלילים</string>
   <string name="morphe_captions_languages_title">שפה ותרגום</string>
@@ -873,11 +877,11 @@ Second \"item\" text"</string>
 
 במידת האפשר מבחינת התזמון, הבלוקים ייכנסו בשני שורות מבלי להסיר טקסט או להקטין את גודל הגופן שבחרת. כתוביות שהועלו ישמרו על הפריסה המקורית שלהן."</string>
   <string name="morphe_captions_about_appearance_title">מראה ופריסה</string>
-  <string name="morphe_captions_about_appearance_summary">"פתח את 'התאמה אישית של כתוביות', או 'גודל וסגנון' בתפריט הנגן. שינויים נשמרים באופן אוטומטי. פרופילים של כתוביות בודדות ודו-לשוניות הם עצמאיים. במצב דו-לשוני, השתמש בסגנון משותף או התאם אישית את השפה הראשית והמשנית בנפרד; המרווחים וסדר התצוגה נשארים משותפים.
+  <string name="morphe_captions_about_appearance_summary">"פתח את 'התאמת כתוביות', או 'גודל וסגנון' בתפריט הנגן. שינויים נשמרים באופן אוטומטי. פרופילים של שפה אחת או דו-לשוניים הם עצמאיים. במצב דו-לשוני, השתמש בסגנון משותף או התאם אישית את השפה הראשית והשנייה בנפרד; המרווחים וסדר התצוגה נשארים משותפים.
 
-כוון גודל, גופן, צבעים, שקיפות, קצוות טקסט ורקעים. רוחב אוטומטי בוחר רוחב קריא עבור בלוקים יציבים נתמכים; רוחב ידני קובע מקסימום. מיקום אוטומטי שומר על המיקום של הנגן. מיקום ידני מזיז כתוביות רגילות בתוך האזור הבטוח של הנגן, כולל פסי השחור של מסך מלא. כיבוי של בקרת אוטומציה מחזיר את הערך הידני האחרון שלה.
+התאם גודל, גופן, צבעים, שקיפות, קצוות טקסט ורקעים. רוחב אוטומטי בוחר רוחב קריא עבור בלוקים יציבים נתמכים; רוחב ידני קובע מקסימום. מיקום אוטומטי שומר על המיקום של הנגן. מיקום ידני מזיז כתוביות רגילות בתוך האזור הבטוח של הנגן, כולל פסים שחורים במסך מלא. כיבוי של בקרת אוטומטית מחזיר את הערך הידני האחרון שלה.
 
-פרופילים אלו אינם תלויים בהעדפות הכתוביות של Android. מיקום של המפרס עשוי לקבל עדיפות. 'איפוס' מאפשר לך לבחור את ההיקף המתאים עבור הפרופיל שלך"</string>
+ניתן להשתמש בסגנון הכתוביות של Android עבור שתי השפות במקום זאת. פרופילי Morphe שלך נשמרים. מיקום המפרסם עשוי לקבל עדיפות. 'איפוס' מאפשר לבחור את ההיקף המתאים עבור הפרופיל שלך"</string>
   <string name="morphe_captions_about_publisher_title">עיצוב של המפרס</string>
   <string name="morphe_captions_about_publisher_summary">"כתוביות שהועלו ונתמכות שומרות על הגופנים, הגדלי הטקסט היחסיים, הצבעים, השקיפות, הרקעים, שולי הטקסט והמיקום שלהן, כולל הבדלים בתוך שורה אחת. קריאות Ruby, טקסט אנכי, תווים מסובבים וטקסט דחוס נשמרים עבור שילובים נתמכים.
 
@@ -902,6 +906,10 @@ Second \"item\" text"</string>
   <string name="morphe_caption_scale_title">גודל כתוביות</string>
   <string name="morphe_caption_scale_summary">חל על כתוביות בשפה אחת או דו-לשוניות</string>
   <string name="morphe_caption_appearance_group_title">מראה והתנהגות</string>
+  <string name="morphe_caption_appearance_use_android_style">השתמש בסגנון כתוביות של Android</string>
+  <string name="morphe_caption_appearance_android_summary">שתי השפות משתמשות בסגנון הכתוביות של המכשיר שלך</string>
+  <string name="morphe_caption_appearance_android_settings">הגדרות כתוביות של Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">לא ניתן היה לפתוח את הגדרות הכתוביות של Android</string>
   <string name="morphe_caption_appearance_editor_title">התאמה אישית של כתוביות</string>
   <string name="morphe_caption_width_title">רוחב</string>
   <string name="morphe_caption_size_slider_title">גודל</string>
@@ -1505,10 +1513,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">מסתיר את כפתור התפריט בעל שלוש הנקודות של כל תגובה</string>
   <string name="morphe_hide_comments_none_yet_title">הסתר תצוגה מקדימה של \'אין תגובות עדיין\'</string>
   <string name="morphe_hide_comments_preview_comment_title">הסתר תצוגה מקדימה של תגובה</string>
-  <string name="morphe_hide_comments_preview_comment_summary">מסתיר את התצוגה המקדימה של התגובה מתחת לסרטון לפני פתיחת סעיף התגובות</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">הסתר כרטיסי תצוגה מקדימה של תגובות</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">מסתיר את הכרטיסים הנחלקים ואת מחוון הדפים המוצגים על כפתור התגובות</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">התגובה הוסתרה על ידי Morphe…</string>
   <string name="morphe_hide_comments_section_title">הסתר מדור תגובות</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">הסתר את מדור התגובות בפיד</string>
   <string name="morphe_hide_comments_topics_title">הסתר \'נושאים\'</string>

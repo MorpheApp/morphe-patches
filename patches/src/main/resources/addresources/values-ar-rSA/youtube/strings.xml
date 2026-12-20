@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">الأقدَّم</string>
   <string name="morphe_channel_search_sort_relevance">مدى الصلة</string>
   <string name="morphe_channel_search_sort_shortest">الأقصَّر</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">عرض المزيد</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">البحث في التعليقات</string>
   <string name="morphe_comment_search_summary">انقر على زر البحث في التعليقات لعرض التعليقات المحمَّلة فقط التي تحتوي على كل الكلمات التي تم البحث عنها. ضع الكلمات بين علامات الاقتباس للبحث عن عبارة محددة</string>
@@ -825,6 +827,8 @@ Second \"item\" text"</string>
 'ملفات تعريف ارتباط الترجمة' يجب توفيرها"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">الترجمة</string>
+  <string name="morphe_captions_enabled_title">استخدام ترجمات Morphe التوضيحية</string>
+  <string name="morphe_captions_enabled_summary">قم بإيقاف التشغيل لاستخدام عناصر التحكم في الترجمات التوضيحية والنصوص المكتوبة المدمجة في YouTube. تم حفظ إعداداتك</string>
   <string name="morphe_captions_advanced_title">الإعدادات المتقدمة</string>
   <string name="morphe_captions_advanced_summary">خيارات ملفات تعريف الارتباط والنصوص</string>
   <string name="morphe_captions_languages_title">اللغة والترجمة</string>
@@ -874,11 +878,11 @@ Second \"item\" text"</string>
 
 عندما يسمح التوقيت، تتناسب الكتل ضمن سطرين دون إزالة نص أو تقليل حجم الخط الذي اخترته. تحافظ الترجمات التوضيحية المرفوعة على تخطيطها الأصلي."</string>
   <string name="morphe_captions_about_appearance_title">المظهر والتخطيط</string>
-  <string name="morphe_captions_about_appearance_summary">"افتح تخصيص الترجمة، أو الحجم والنمط في قائمة المشغل. تُحفظ التغييرات تلقائيًا. الملفات الشخصية الأحادية وثنائية اللغة مستقلة. في الوضع ثنائي اللغة، استخدم نمطًا مشتركًا أو خصص الأساسي والثانوي بشكل منفصل؛ يظل التباعد وترتيب العرض مشتركين.
+  <string name="morphe_captions_about_appearance_summary">"افتح تخصيص الترجمات أو الحجم والنمط في قائمة المشغل. يتم حفظ التغييرات تلقائيًا. الملفات الشخصية الأحادية وثنائية اللغة مستقلة. في الوضع ثنائي اللغة، استخدم نمطًا مشتركًا أو خصص الأساسي والثانوي بشكل منفصل؛ يظل التباعد وترتيب العرض مشتركين.
 
-اضبط الحجم، الخط، الألوان، العتامة، حواف النص والخلفيات. يختار العرض التلقائي عرضًا قابلاً للقراءة لكتل Stable المدعومة؛ بينما يحدد العرض اليدوي الحد الأقصى. يحافظ الموضع التلقائي على وضعية المشغل. ينقل الموضع اليدوي الترجمات التوضيحية العادية ضمن المنطقة الآمنة للمشغل، بما في ذلك الأشرطة السوداء في وضع ملء الشاشة. يؤدي إيقاف تشغيل التحكم التلقائي إلى استعادة آخر قيمة يدوية.
+اضبط الحجم، الخط، الألوان، العتامة، حواف النص والخلفيات. يختار العرض التلقائي عرضًا قابلًا للقراءة للمجموعات المستقرة المدعومة؛ بينما يحدد العرض اليدوي الحد الأقصى. يحافظ الموضع التلقائي على وضع المشغل. ينقل الموضع اليدوي الترجمات العادية ضمن المنطقة الآمنة للمشغل، بما في ذلك الأشرطة السوداء في وضع ملء الشاشة. يؤدي إيقاف تشغيل أي تحكم تلقائي إلى استعادة آخر قيمة يدوية له.
 
-هذه الملفات الشخصية مستقلة عن تفضيلات الشرح في Android. قد تكون الأولوية لموضع الناشر. تتيح لك إعادة الضبط اختيار النطاق المناسب لملفك الشخصي"</string>
+يمكنك استخدام نمط ترجمات Android لكلتا اللغتين بدلًا من ذلك. تظل ملفات Morphe الشخصية محفوظة. قد تكون الأولوية لوضع الناشر. تتيح لك ميزة إعادة الضبط اختيار النطاق المناسب لملفك الشخصي"</string>
   <string name="morphe_captions_about_publisher_title">تنسيق الناشر</string>
   <string name="morphe_captions_about_publisher_summary">"تحافظ الترجمات التوضيحية المرفوعة المدعومة على الخطوط وأحجام النصوص النسبية والألوان والشفافية والخلفيات وحواف النص والموضع، بما في ذلك الاختلافات داخل السطر الواحد. يتم الحفاظ على قراءات روبي والنصوص العمودية والأحرف المدوّرة والنصوص المكدسة للمجموعات المدعومة.
 
@@ -903,6 +907,10 @@ Second \"item\" text"</string>
   <string name="morphe_caption_scale_title">حجم الترجمة</string>
   <string name="morphe_caption_scale_summary">ينطبق على الترجمات الأحادية والثنائية اللغة</string>
   <string name="morphe_caption_appearance_group_title">المظهر والسلوك</string>
+  <string name="morphe_caption_appearance_use_android_style">استخدام نمط ترجمات Android</string>
+  <string name="morphe_caption_appearance_android_summary">تستخدم كلتا اللغتين نمط الترجمة الخاص بجهازك</string>
+  <string name="morphe_caption_appearance_android_settings">إعدادات ترجمات Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">تعذر فتح إعدادات ترجمات Android</string>
   <string name="morphe_caption_appearance_editor_title">تخصيص الترجمات التوضيحية</string>
   <string name="morphe_caption_width_title">العرض</string>
   <string name="morphe_caption_size_slider_title">الحجم</string>
@@ -1506,10 +1514,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">يخفي زر القائمة ذي النقاط الثلاث لكل تعليق</string>
   <string name="morphe_hide_comments_none_yet_title">إخفاء عرض \'ليس هناك أي تعليقات حتى الآن\'</string>
   <string name="morphe_hide_comments_preview_comment_title">إخفاء تعليق المعاينة</string>
-  <string name="morphe_hide_comments_preview_comment_summary">يخفي عرض التعليق أسفل الفيديو قبل فتح قسم التعليقات</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">إخفاء بطاقات عرض التعليق</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">يخفي البطاقات المنزلقة ومؤشر الصفحات المعروض على زر التعليقات</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">تم إخفاء التعليق بواسطة Morphe...</string>
   <string name="morphe_hide_comments_section_title">إخفاء قسم التعليقات</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">إخفاء قسم التعليقات في خلاصة الصفحة الرئيسية</string>
   <string name="morphe_hide_comments_topics_title">إخفاء \'المواضيع\'</string>
@@ -1773,7 +1779,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_green_screen_button_title">إخفاء زر \'الشاشة الخضراء\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">إخفاء زر هاشتاغ</string>
   <string name="morphe_hide_shorts_header_title">إخفاء الرأس</string>
-  <string name="morphe_hide_shorts_header_summary">يخفي زر الرجوع والعنوان وزر البحث وأزرار القائمة الموجودة في أعلى مشغل Shorts. وبذلك لن يتوفر البحث والقائمة في Shorts، وسيعود المستخدم للخلف فقط من خلال إيماءة الرجوع الخاصة بالنظام أو الزر</string>
+  <string name="morphe_hide_shorts_header_summary">يخفي زر الرجوع، العنوان، زر البحث وأزرار القائمة الموجودة في أعلى مشغل Shorts. وبذلك لن يتوفر البحث والقائمة في Shorts، وسيعود المستخدم للخلف فقط من خلال إيماءة الرجوع الخاصة بالنظام أو الزر</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">إخفاء في خلاصة الصفحة الرئيسية &amp; الفيديوهات ذات الصلة</string>
   <string name="morphe_hide_shorts_info_panel_title">إخفاء لوحة المعلومات</string>

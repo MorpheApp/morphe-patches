@@ -201,6 +201,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_library_liked_music_summary">在“音乐库”标签页中隐藏“喜欢的音乐”</string>
   <string name="morphe_music_hide_library_artists_title">隐藏艺术家</string>
   <string name="morphe_music_hide_library_artists_summary">在“音乐库”标签页中隐藏艺术家</string>
+  <string name="morphe_music_hide_no_connection_bar_title">隐藏“无网络连接”栏</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">隐藏屏幕底部的连接状态栏和离线提示</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">移除显示“无网络连接”、“连接质量差”或“已恢复在线”的底部栏，以及链接至下载内容的离线提示</string>
   <string name="morphe_music_hide_list_shelves_title">隐藏列表展示区域</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">从首页和浏览 Feed 中移除垂直的歌曲和播放列表行</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">歌词面板</string>
@@ -485,6 +488,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_library_button_title">隐藏媒体库按钮</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">隐藏升级按钮</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">恢复“采样”标签页</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">恢复被 YouTube Music 移除的、位于“首页”和“搜索”之间的“采样”标签页</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">在底部栏中恢复短音乐片段标签页</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">显示下载按钮</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">启用时，点击打开 Morphe 设置，长按打开 YouTube Music 设置；禁用以交换两者</string>
@@ -778,6 +785,20 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_confirm_offset">删除保存在此设备上的 %2$s 个已保存的曲目偏移量？</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">临时偏移已清除</string>
   <string name="morphe_music_lyrics_cache_confirm_all">删除保存在此设备上的 %1$s MB (%2$s 项) 所有缓存歌词数据？</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">下载时自动获取歌词</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">为下载的歌曲和播放列表单独保存歌词，并在删除下载内容时将其移除</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">自动翻译下载的歌词</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">在下载歌曲和播放列表时，优先使用缓存的翻译或获取翻译</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">下载翻译源</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">遵循翻译优先级</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">已下载的歌词</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">清除已下载的歌词</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s 首歌曲)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">删除已下载曲目保存的 %1$s MB (%2$s 首歌曲) 歌词？您的音频下载内容将不会被删除。</string>
+  <string name="morphe_music_lyrics_download_notif_title">离线歌词</string>
+  <string name="morphe_music_lyrics_download_notif_finding">正在寻找离线歌词的歌曲……</string>
+  <string name="morphe_music_lyrics_download_notif_progress">正在保存离线歌词 (%1$s/%2$s)……</string>
+  <string name="morphe_music_lyrics_download_notif_done">已保存离线歌词 (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">获取令牌</string>
   <string name="morphe_music_token_dialog_log_in">登录</string>
   <string name="morphe_music_cookie_login_continue">继续</string>

@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">সবচেয়ে পুরনো</string>
   <string name="morphe_channel_search_sort_relevance">প্রাসঙ্গিকতা</string>
   <string name="morphe_channel_search_sort_shortest">সবচেয়ে ছোট</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">আরও দেখান</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">কমেন্ট অনুসন্ধান করুন</string>
   <string name="morphe_comment_search_summary">শুধুমাত্র লোড করা কমেন্টগুলোর মধ্যে অনুসন্ধান করা শব্দগুলো দেখানোর জন্য কমেন্ট সেকশনে থাকা সার্চ বাটনে ট্যাপ করুন। কোনো নির্দিষ্ট শব্দগুচ্ছ অনুসন্ধান করতে শব্দগুলোকে উদ্ধৃতি চিহ্নের মধ্যে লিখুন</string>
@@ -873,11 +875,6 @@ CC বোতামটি বর্তমান ভিডিওর দৃশ্�
 
 যেখানে টাইমিং অনুমতি দেয়, ব্লকগুলি টেক্সট না সরিয়ে বা আপনার পছন্দের ফন্ট সাইজ না কমিয়ে দুই লাইনের মধ্যে ধরে রাখে। আপলোড করা ক্যাপশনগুলি তাদের মূল লেআউট বজায় রাখে।"</string>
   <string name="morphe_captions_about_appearance_title">চেহারা এবং লেআউট</string>
-  <string name="morphe_captions_about_appearance_summary">"প্লেয়ার মেনু থেকে Customize captions অথবা Size and style ওপেন করুন। পরিবর্তনগুলো স্বয়ংক্রিয়ভাবে সেভ হয়। Single এবং Bilingual প্রোফাইলগুলো স্বাধীন। Bilingual-এ, একটি শেয়ারড স্টাইল ব্যবহার করুন অথবা Primary এবং Secondary আলাদাভাবে কাস্টমাইজ করুন; স্পেসিং এবং ডিসপ্লে অর্ডার শেয়ারড থাকে।
-
-সাইজ, ফন্ট, রঙ, অপাসিটি, টেক্সট এজ এবং ব্যাকগ্রাউন্ড অ্যাডজাস্ট করুন। Automatic width সমর্থিত Stable ব্লকের জন্য একটি পাঠযোগ্য প্রস্থ বেছে নেয়; manual width একটি সর্বোচ্চ সীমা সেট করে। Automatic position প্লেয়ারের প্লেসমেন্ট বজায় রাখে। Manual position সাধারণ ক্যাপশনগুলোকে প্লেয়ারের সেফ এরিয়ার মধ্যে মুভ করে, যার মধ্যে ফুলস্ক্রিন ব্ল্যাক বারগুলোও অন্তর্ভুক্ত। কোনো অটোমেটিক কন্ট্রোল বন্ধ করলে তার শেষ ম্যানুয়াল ভ্যালু ফিরে আসে।
-
-এই প্রোফাইলগুলো Android ক্যাপশন প্রেফারেন্স থেকে স্বাধীন। পাবলিশারের প্লেসমেন্ট অগ্রাধিকার পেতে পারে। Reset আপনাকে আপনার প্রোফাইলের জন্য উপযুক্ত স্কোপ বেছে নিতে দেয়।"</string>
   <string name="morphe_captions_about_publisher_title">পাবলিশার ফরম্যাটিং</string>
   <string name="morphe_captions_about_publisher_summary">"সমর্থিত আপলোড করা ক্যাপশনগুলোর ফন্ট, আপেক্ষিক টেক্সট সাইজ, রঙ, ট্রান্সপারেন্সি, ব্যাকগ্রাউন্ড, টেক্সট এজ এবং প্লেসমেন্ট বজায় থাকে, যার মধ্যে একটি লাইনের ভেতরের পার্থক্যগুলোও অন্তর্ভুক্ত। সমর্থিত কম্বিনেশনের জন্য রুবি রিডিং, ভার্টিকাল টেক্সট, রোটেটেড ক্যারেক্টার এবং প্যাকড টেক্সট সংরক্ষিত থাকে।
 
@@ -1505,10 +1502,8 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_hide_comments_menu_button_summary">প্রতিটি মন্তব্যের 3-ডট মেনু বোতাম লুকিয়ে রাখে</string>
   <string name="morphe_hide_comments_none_yet_title">\'এখনও কোনো মন্তব্য নেই\' প্রিভিউ লুকান</string>
   <string name="morphe_hide_comments_preview_comment_title">মন্তব্যের পূর্বরূপ লুকান</string>
-  <string name="morphe_hide_comments_preview_comment_summary">মন্তব্য সেকশন খোলার আগে ভিডিওর নিচে মন্তব্যের পূর্বরূপটি লুকিয়ে রাখে</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">পূর্বরূপ মন্তব্য কার্ডগুলো লুকান</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">মন্তব্য বাটনে প্রদর্শিত স্লাইডিং কার্ড এবং পেজ ইন্ডিকেটর লুকিয়ে রাখে</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe দ্বারা মন্তব্য লুকানো…</string>
   <string name="morphe_hide_comments_section_title">মন্তব্য বিভাগ লুকান</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">হোম ফিডে মন্তব্য বিভাগ লুকান</string>
   <string name="morphe_hide_comments_topics_title">\'টপিকস\' লুকান</string>

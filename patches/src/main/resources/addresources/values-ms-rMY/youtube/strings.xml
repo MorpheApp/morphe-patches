@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Terlama</string>
   <string name="morphe_channel_search_sort_relevance">Relevan</string>
   <string name="morphe_channel_search_sort_shortest">Short terpendek</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Tunjuk lebih banyak</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Cari komen</string>
   <string name="morphe_comment_search_summary">Ketik butang carian dalam komen untuk memaparkan hanya komen yang dimuatkan yang mengandungi semua perkataan yang dicari. Letakkan perkataan dalam tanda petik untuk mencari frasa</string>
@@ -824,6 +826,8 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
 'Kuki sarikata' mesti disediakan"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Sarikata</string>
+  <string name="morphe_captions_enabled_title">Gunakan sari kata Morphe</string>
+  <string name="morphe_captions_enabled_summary">Matikan untuk menggunakan kawalan sari kata dan transkrip terbina dalam YouTube. Tetapan anda disimpan</string>
   <string name="morphe_captions_advanced_title">Lanjutan</string>
   <string name="morphe_captions_advanced_summary">Pilihan kuki dan transkrip</string>
   <string name="morphe_captions_languages_title">Bahasa dan terjemahan</string>
@@ -873,11 +877,11 @@ Mesej status memberitahu anda apabila bahasa kedua sedang disediakan atau tidak 
 
 Jika masa mengizinkan, blok akan dimuatkan dalam dua baris tanpa membuang teks atau mengurangkan saiz fon pilihan anda. Sari kata yang dimuat naik mengekalkan susun atur asalnya."</string>
   <string name="morphe_captions_about_appearance_title">Rupa dan susun atur</string>
-  <string name="morphe_captions_about_appearance_summary">"Buka Sesuaikan sari kata, atau Saiz dan gaya dalam menu pemain. Perubahan disimpan secara automatik. Profil Tunggal dan Dwibahasa adalah bebas. Dalam Dwibahasa, gunakan gaya kongsi atau sesuaikan Utama dan Sekunder secara berasingan; jarak dan urutan paparan tetap dikongsi.
+  <string name="morphe_captions_about_appearance_summary">"Buka Sesuaikan sari kata, atau Saiz dan gaya dalam menu pemain. Perubahan disimpan secara automatik. Profil Tunggal dan Dwibahasa adalah bebas. Dalam Dwibahasa, gunakan gaya dikongsi atau sesuaikan Utama dan Sekunder secara berasingan; jarak dan urutan paparan kekal dikongsi.
 
-Laraskan saiz, fon, warna, kelegapan, tepi teks dan latar belakang. Lebar automatik memilih lebar yang boleh dibaca untuk blok Stabil yang disokong; lebar manual menetapkan maksimum. Kedudukan automatik mengekalkan penempatan pemain. Kedudukan manual menggerakkan sari kata biasa dalam kawasan pemain yang selamat, termasuk bar hitam skrin penuh. Menutup kawalan automatik akan memulihkan nilai manual terakhirnya.
+Laraskan saiz, fon, warna, kelegapan, tepi teks dan latar belakang. Lebar automatik memilih lebar yang boleh dibaca untuk blok Stabil yang disokong; lebar manual menetapkan had maksimum. Kedudukan automatik mengekalkan penempatan pemain. Kedudukan manual mengalih sari kata biasa dalam kawasan selamat pemain, termasuk bar hitam skrin penuh. Mematikan kawalan automatik akan mengembalikan nilai manual terakhirnya.
 
-Profil ini adalah bebas daripada pilihan sari kata Android. Penempatan penerbit mungkin diberi keutamaan. Set semula membolehkan anda memilih skop yang sesuai untuk profil anda"</string>
+Anda boleh menggunakan gaya sari kata Android untuk kedua-dua bahasa sebagai ganti. Profil Morphe anda kekal disimpan. Penempatan penerbit mungkin diberi keutamaan. Tetapkan semula membolehkan anda memilih skop yang sesuai untuk profil anda"</string>
   <string name="morphe_captions_about_publisher_title">Pemformatan penerbit</string>
   <string name="morphe_captions_about_publisher_summary">"Sarikata yang dimuat naik yang disokong mengekalkan fon, saiz teks relatif, warna, ketelusan, latar belakang, tepi teks dan penempatannya, termasuk perbezaan dalam satu baris. Bacaan Ruby, teks menegak, aksara diputar dan teks padat dipelihara untuk kombinasi yang disokong.
 
@@ -902,6 +906,10 @@ Pencarian menghantar ID video, bukan kuki atau kredensial akaun YouTube. Kandung
   <string name="morphe_caption_scale_title">Saiz sari kata</string>
   <string name="morphe_caption_scale_summary">Terpakai untuk sari kata satu bahasa dan dwibahasa</string>
   <string name="morphe_caption_appearance_group_title">Rupa dan kelakuan</string>
+  <string name="morphe_caption_appearance_use_android_style">Gunakan gaya sari kata Android</string>
+  <string name="morphe_caption_appearance_android_summary">Kedua-dua bahasa menggunakan gaya sari kata peranti anda</string>
+  <string name="morphe_caption_appearance_android_settings">Tetapan kapsyen Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Tidak dapat membuka tetapan kapsyen Android</string>
   <string name="morphe_caption_appearance_editor_title">Sesuaikan sari kata</string>
   <string name="morphe_caption_width_title">Lebar</string>
   <string name="morphe_caption_size_slider_title">Saiz</string>
@@ -1505,10 +1513,8 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_comments_menu_button_summary">Menyembunyikan butang menu 3-titik bagi setiap komen</string>
   <string name="morphe_hide_comments_none_yet_title">Sembunyikan pratonton \'Tiada komen lagi\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Sorokkan pratonton komen</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Menyembunyikan pratonton komen di bawah video sebelum membuka bahagian komen</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sembunyikan kad pratonton komen</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Menyembunyikan kad lungsur dan penunjuk halaman yang dipaparkan pada butang komen</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komen disembunyikan oleh Morphe…</string>
   <string name="morphe_hide_comments_section_title">Sorokkan bahagian komen</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Sembunyikan bahagian komen dalam suapan Utama</string>
   <string name="morphe_hide_comments_topics_title">Sembunyikan \'Topik\'</string>

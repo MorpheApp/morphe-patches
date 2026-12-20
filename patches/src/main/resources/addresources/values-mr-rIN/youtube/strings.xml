@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">सर्वात जुने</string>
   <string name="morphe_channel_search_sort_relevance">सुसंगतता</string>
   <string name="morphe_channel_search_sort_shortest">सर्वात लहान Short</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">अधिक दाखवा</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">कमेंट्स शोधा</string>
   <string name="morphe_comment_search_summary">केवळ शोधलेले सर्व शब्द असलेले लोड केलेले कमेंट्स दाखवण्यासाठी कमेंट्समधील सर्च बटण दाबा. एखादा वाक्यांश शोधण्यासाठी शब्द अवतरण चिन्हांमध्ये ठेवा</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 'कॅप्शन कुकीज' प्रदान करणे आवश्यक आहे"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">कॅप्शन्स</string>
+  <string name="morphe_captions_enabled_title">Morphe कॅप्शन्स वापरा</string>
+  <string name="morphe_captions_enabled_summary">YouTube चे अंगभूत कॅप्शन्स आणि ट्रान्सक्रिप्ट नियंत्रणे वापरण्यासाठी हे बंद करा. तुमच्या सेटिंग्ज जतन केल्या आहेत</string>
   <string name="morphe_captions_advanced_title">प्रगत</string>
   <string name="morphe_captions_advanced_summary">कुकी आणि ट्रान्सक्रिप्ट पर्याय</string>
   <string name="morphe_captions_languages_title">भाषा आणि भाषांतर</string>
@@ -873,11 +877,11 @@ CC बटण सध्याच्या व्हिडिओची दृश�
 
 जेथे वेळ उपलब्ध असेल, तेथे मजकूर न काढता किंवा तुम्ही निवडलेला फॉन्ट आकार कमी न करता ब्लॉक्स दोन ओळींमध्ये बसतात. अपलोड केलेले कॅप्शन्स त्यांची मूळ मांडणी कायम ठेवतात."</string>
   <string name="morphe_captions_about_appearance_title">देखावा आणि मांडणी</string>
-  <string name="morphe_captions_about_appearance_summary">"प्लेयर मेनूमध्ये 'कॅप्शन्स कस्टमाइझ करा' किंवा 'आकार आणि स्टाईल' उघडा. बदल आपोआप सेव्ह होतात. सिंगल आणि द्विभाषिक प्रोफाइल्स स्वतंत्र असतात. द्विभाषिकमध्ये, सामायिक स्टाईल वापरा किंवा प्राथमिक आणि दुय्यम स्वतंत्रपणे कस्टमाइझ करा; स्पेसिंग आणि डिस्प्ले ऑर्डर सामायिक राहतात.
+  <string name="morphe_captions_about_appearance_summary">"प्लेयर मेनूमध्ये 'Customize captions' किंवा 'Size and style' उघडा. बदल आपोआप जतन होतात. सिंगल आणि बायलिंगुअल प्रोफाइल स्वतंत्र असतात. बायलिंगुअलमध्ये, सामायिक शैली वापरा किंवा प्रायमरी आणि सेकेंडरी स्वतंत्रपणे कस्टमाइझ करा; स्पेसिंग आणि डिस्प्ले ऑर्डर सामायिक राहतात.
 
-आकार, फॉन्ट, रंग, ओपॅसिटी, मजकूर कडा आणि बॅकग्राउंड समायोजित करा. ऑटोमॅटिक विड्थ समर्थित स्टेबल ब्लॉक्ससाठी वाचनीय विड्थ निवडते; मॅन्युअल विड्थ कमाल मर्यादा सेट करते. ऑटोमॅटिक पोझिशन प्लेयरची प्लेसमेंट राखते. मॅन्युअल पोझिशन सामान्य कॅप्शन्सना फुलस्क्रीन ब्लॅक बारसह सुरक्षित प्लेयर एरियामध्ये हलवते. ऑटोमॅटिक कंट्रोल बंद केल्यावर त्याची शेवटची मॅन्युअल व्हॅल्यू पुनर्संचयित होते.
+आकार, फॉन्ट, रंग, अपॅसिटी, टेक्स्ट एजेस आणि बॅकग्राउंड समायोजित करा. ऑटोमॅटिक विड्थ समर्थित स्टेबल ब्लॉक्ससाठी वाचनीय विड्थ निवडते; मॅन्युअल विड्थ कमाल मर्यादा सेट करते. ऑटोमॅटिक पोझिशन प्लेयरची प्लेसमेंट कायम ठेवते. मॅन्युअल पोझिशन फुलस्क्रीन ब्लॅक बारसह सुरक्षित प्लेयर एरियामध्ये सामान्य कॅप्शन्स हलवते. ऑटोमॅटिक कंट्रोल बंद केल्यावर त्याची शेवटची मॅन्युअल व्हॅल्यू पुनर्स्थापित होते.
 
-हे प्रोफाइल्स अँड्रॉइड कॅप्शन पसंतींपेक्षा स्वतंत्र आहेत. पब्लिशर प्लेसमेंटला प्राधान्य दिले जाऊ शकते. रिसेट तुम्हाला तुमच्या प्रोफाइलसाठी योग्य व्याप्ती निवडण्याची परवानगी देते"</string>
+त्याऐवजी तुम्ही दोन्ही भाषांसाठी अँड्रॉइड कॅप्शन शैली वापरू शकता. तुमचे Morphe प्रोफाइल जतन राहतील. पब्लिशर प्लेसमेंटला प्राधान्य मिळू शकते. रिसेट तुम्हाला तुमच्या प्रोफाइलसाठी योग्य व्याप्ती निवडू देते"</string>
   <string name="morphe_captions_about_publisher_title">प्रकाशकाचे फॉरमॅटिंग</string>
   <string name="morphe_captions_about_publisher_summary">"समर्थित अपलोड केलेल्या कॅप्शन्स त्यांचे फॉन्ट, सापेक्ष मजकूर आकार, रंग, पारदर्शकता, बॅकग्राउंड, मजकूर कडा आणि प्लेसमेंट, एकाच ओळीतील फरकांसह कायम ठेवतात. समर्थित कॉम्बिनेशन्ससाठी रुबी रीडिंग, व्हर्टिकल मजकूर, रोटेटेड कॅरेक्टर्स आणि पॅक्ड मजकूर जतन केले जातात.
 
@@ -902,6 +906,10 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_caption_scale_title">कॅप्शनचा आकार</string>
   <string name="morphe_caption_scale_summary">एकेरी-भाषा आणि द्विभाषिक कॅप्शन्ससाठी लागू होते</string>
   <string name="morphe_caption_appearance_group_title">दिसणे आणि वर्तन</string>
+  <string name="morphe_caption_appearance_use_android_style">अँड्रॉइड कॅप्शन शैली वापरा</string>
+  <string name="morphe_caption_appearance_android_summary">दोन्ही भाषा तुमच्या डिव्हाइसची कॅप्शन शैली वापरतात</string>
+  <string name="morphe_caption_appearance_android_settings">Android कॅप्शन सेटिंग्ज</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android कॅप्शन सेटिंग्ज उघडता आल्या नाहीत</string>
   <string name="morphe_caption_appearance_editor_title">कॅप्शन्स कस्टमाइझ करा</string>
   <string name="morphe_caption_width_title">रुंदी</string>
   <string name="morphe_caption_size_slider_title">आकार</string>
@@ -1505,10 +1513,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_comments_menu_button_summary">प्रत्येक कमेंटचे ३-बिंदूंचे मेनू बटण लपवते</string>
   <string name="morphe_hide_comments_none_yet_title">\'अद्याप कोणतीही टिप्पणी नाही\' प्रिव्ह्यू लपवा</string>
   <string name="morphe_hide_comments_preview_comment_title">पूर्वावलोकन टिप्पणी लपवा</string>
-  <string name="morphe_hide_comments_preview_comment_summary">कमेंट्स विभाग उघडण्यापूर्वी व्हिडिओच्या खाली कमेंट प्रिव्ह्यू लपवते</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">प्रिव्ह्यू कमेंट कार्ड्स लपवा</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">कमेंट बटणावर दिसणारे स्लायडिंग कार्ड्स आणि पेज इंडिकेटर लपवते</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe कडून लपवलेली टिप्पणी...</string>
   <string name="morphe_hide_comments_section_title">टिप्पणी विभाग लपवा</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">होम फीडमध्ये कमेंट सेक्शन लपवा</string>
   <string name="morphe_hide_comments_topics_title">\'विषय\' लपवा</string>

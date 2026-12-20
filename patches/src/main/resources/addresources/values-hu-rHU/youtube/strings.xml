@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Legrégebbi</string>
   <string name="morphe_channel_search_sort_relevance">Relevancia</string>
   <string name="morphe_channel_search_sort_shortest">Legrövidebb</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Mutass többet</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Hozzászólások keresése</string>
   <string name="morphe_comment_search_summary">Koppintson a kereső gombra a kommentekben, hogy csak a betöltött kommentek közül azok jelenjenek meg, amelyek tartalmazzák az összes keresett szót. A kifejezések kereséséhez tegye a szavakat idézőjelbe</string>
@@ -824,6 +826,8 @@ A Beállítások eléréséhez engedélyezze a Beállítások gombot itt:
 „Felirat cookie-k” megadása szükséges"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Feliratok</string>
+  <string name="morphe_captions_enabled_title">Morphe feliratok használata</string>
+  <string name="morphe_captions_enabled_summary">Kapcsolja ki a YouTube beépített feliratainak és szöveges átiratainak vezérlése érdekében. A beállításai mentve vannak</string>
   <string name="morphe_captions_advanced_title">Haladó</string>
   <string name="morphe_captions_advanced_summary">Süti- és átirat-beállítások</string>
   <string name="morphe_captions_languages_title">Nyelv és fordítás</string>
@@ -873,11 +877,11 @@ Az állapotüzenetek tájékoztatják Önt, amikor a második nyelv előkészít
 
 Ahol az időzítés lehetővé teszi, a szigetek két sorba férnek szöveg törlése vagy a választott betűméret csökkentése nélkül. A feltöltött feliratok megőrzik az eredeti elrendezésüket."</string>
   <string name="morphe_captions_about_appearance_title">Megjelenés és elrendezés</string>
-  <string name="morphe_captions_about_appearance_summary">"Nyissa meg a Feliratok testreszabása vagy a Méret és stílus menüpontot a lejátszó menüben. A módosítások automatikusan mentésre kerülnek. Az egynyelvű és a kétnyelvű profilok függetlenek. A kétnyelvűi módban használjon egy közös stílust, vagy szabja testreszab a elsődleges és a másodlagos nyelvet külön; a távolság és a megjelenítési sorrend közös marad.
+  <string name="morphe_captions_about_appearance_summary">"Nyissa meg a Feliratok testreszabása vagy a Méret és stílus menüt a lejátszó menüjében. A módosítások automatikusan mentésre kerülnek. Az Egynyelvű és Kétszáraz profilok függetlenek. A Kétszáraz profilnál használjon közös stílust, vagy szabja testreszab a Elsődleges és Másodlagos feliratokat külön; a térközök és a megjelenítési sorrend közös marad.
 
-Állítsa be a méretet, a betűkészletet, a színeket, az átlátszóságot, a szövegéleket és a hátteret. Az automatikus szélesség egy olvasható szélességet választ a támogatott stabil blokkokhoz; a manuális szélesség egy maximumot határoz meg. Az automatikus helyezés megőrzi a lejátszó elhelyezését. A manuális helyezéssel a feliratokat a lejátszó biztonságos területén belül lehet mozgatni, beleértve a teljes képernyős fekete sávokat is. Egy automatikus vezérlés kikapcsolása visszaállítja az utolsó manuális értéket.
+Állítsa be a méretet, a betűtípust, a színeket, az áttetszőséget, a szövegéleket és a háttereket. Az Automatikus szélesség olvasható szélességet választ a támogatott Stable blokkok számára; a kézi szélesség maximumot határoz meg. Az Automatikus pozíció megőrzi a lejátszó elhelyezését. A kézi pozíció mozgatja a szokványos feliratokat a lejátszó biztonságos területén belül, beleértve a teljes képernyős fekete sávokat is. Egy automatikus vezérlés kikapcsolása visszaállítja az utolsó kézi értéket.
 
-Ezek a profilok függetlenek az Android feliratbeállításaitól. A kiadó által meghatározott elhelyezés prioritást élvezhet. A visszaállítás lehetővé teszi a profiljához megfelelő hatáskör kiválasztását"</string>
+Ehelyett az Android feliratstílusát is használhatja mindkét nyelvhez. A Morphe profiljai mentve maradnak. A kiadó elhelyezése előnyben lehet. A Visszaállítás lehetővé teszi a profiljához megfelelő hatókör kiválasztását"</string>
   <string name="morphe_captions_about_publisher_title">Kiadói formázás</string>
   <string name="morphe_captions_about_publisher_summary">"A támogatott feltöltött feliratok megőrzik a betűtípusokat, a relatív szövegméreteket, a színeket, az áttetszőséget, a háttereket, a szövegéleket és az elhelyezést, beleértve egy soron belüli különbségeket is. A Ruby-olvasások, a függőleges szövegek, a forgatott karakterek és a tömörített szövegek a támogatott kombinációk esetén megmaradnak.
 
@@ -902,6 +906,10 @@ A keresés csak a videó azonosítóját küldi el, nem a YouTube sütiket vagy 
   <string name="morphe_caption_scale_title">Feliratméret</string>
   <string name="morphe_caption_scale_summary">Egynyelvű és kétnyelvű feliratokra is vonatkozik</string>
   <string name="morphe_caption_appearance_group_title">Megjelenés és viselkedés</string>
+  <string name="morphe_caption_appearance_use_android_style">Android feliratstílus használata</string>
+  <string name="morphe_caption_appearance_android_summary">Mindkét nyelv az eszközének feliratstílusát használja</string>
+  <string name="morphe_caption_appearance_android_settings">Android feliratos beállítások</string>
+  <string name="morphe_caption_appearance_android_unavailable">Nem sikerült megnyitni az Android feliratos beállításokat</string>
   <string name="morphe_caption_appearance_editor_title">Feliratok testreszabása</string>
   <string name="morphe_caption_width_title">Szélesség</string>
   <string name="morphe_caption_size_slider_title">Méret</string>
@@ -1505,10 +1513,8 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_comments_menu_button_summary">Elrejti minden hozzászólás 3-pontos menü gombját</string>
   <string name="morphe_hide_comments_none_yet_title">„Még nincsenek hozzászólások” előnézet elrejtése</string>
   <string name="morphe_hide_comments_preview_comment_title">Megjegyzés előnézet elrejtése</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Elrejti a megjegyzések előnézetét a videó alatt a megjegyzések szekció megnyitása előtt</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Előnézeti megjegyzéskártyák elrejtése</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Elrejti a megjegyzések gombon megjelenő csúszó kártyákat és az oldaljelzőt</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">A megjegyzést Morphe… elrejtette</string>
   <string name="morphe_hide_comments_section_title">Megjegyzések elrejtése</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Megjegyzések szekció elrejtése a Kezdőlapon</string>
   <string name="morphe_hide_comments_topics_title">\'Témák\' elrejtése</string>

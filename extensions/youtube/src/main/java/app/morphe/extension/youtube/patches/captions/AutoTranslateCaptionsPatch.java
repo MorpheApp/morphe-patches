@@ -56,7 +56,7 @@ public final class AutoTranslateCaptionsPatch {
 
     /** Gate the repair before native lookups, including count-only calls. */
     public static boolean expandTranslations() {
-        return Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES.get();
+        return CaptionsActive.captions() && Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES.get();
     }
 
     static List<CaptionTrackInterface> addTranslationLanguages(List<CaptionTrackInterface> tracks,
@@ -210,6 +210,7 @@ public final class AutoTranslateCaptionsPatch {
     /** Injection point for the Auto-translate menu. */
     @Nullable
     public static List<CaptionTrackInterface> prioritizeMenuTracks(@Nullable List<CaptionTrackInterface> tracks) {
+        if (!CaptionsActive.captions()) return tracks;
         if (tracks == null || tracks.size() < 2) return tracks;
         try {
             List<String> favorites = CaptionLanguageChoices.favorites();

@@ -50,6 +50,7 @@ public final class CaptionOriginalLanguage {
     /** Observes already loaded format metadata and leaves the catalog unchanged. */
     public static List<VideoFormat.FormatInterface> onFormats(
             String videoId, List<VideoFormat.FormatInterface> formats) {
+        if (!CaptionsActive.captions()) return formats;
         final boolean originalSecondary = CaptionLanguage.isVideoLanguage(Settings.SECONDARY_CAPTION_LANGUAGE.get());
         // The player menu can enable bilingual captions after the formats have been read.
         final boolean usedForSelection = CaptionLanguageChoices.wantsOriginalLanguage() || originalSecondary;

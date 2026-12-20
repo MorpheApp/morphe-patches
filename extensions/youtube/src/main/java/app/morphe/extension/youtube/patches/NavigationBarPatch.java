@@ -50,7 +50,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import com.google.android.apps.youtube.app.application.Shell_SettingsActivity;
-import com.google.protobuf.ExtensionRegistryLite;
 import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
@@ -2479,16 +2478,8 @@ public final class NavigationBarPatch {
      *
      * @param message Message of the class to parse.
      */
-    @SuppressWarnings("SameReturnValue")
-    private static MessageLite parseWithRegistry(MessageLite message, byte[] bytes, ExtensionRegistryLite registry) {
-        return null; // Modified during patching.
-    }
-
-    /**
-     * @return The extension registry of the app.
-     */
-    @SuppressWarnings("SameReturnValue")
-    private static ExtensionRegistryLite getGeneratedRegistry() {
+    @SuppressWarnings({"SameReturnValue", "unused"})
+    private static MessageLite parseWithRegistry(MessageLite message, byte[] bytes) {
         return null; // Modified during patching.
     }
 
@@ -2564,8 +2555,7 @@ public final class NavigationBarPatch {
                                 .build();
                         buttonRenderer = parseWithRegistry(buttonRenderer, renderer.toBuilder()
                                         .setNavigationEndpoint(endpoint.toBuilder().setCreationEntrySheetEndpoint(creationModesSheetEndpoint))
-                                        .build().toByteArray(),
-                                getGeneratedRegistry());
+                                        .build().toByteArray());
                         Logger.printDebug(() -> "Toolbar create button opens the upload in the creation modes");
                     }
                 }

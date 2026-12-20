@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">En eski</string>
   <string name="morphe_channel_search_sort_relevance">Alaka</string>
   <string name="morphe_channel_search_sort_shortest">En kısa</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Daha fazla göster</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Yorumları ara</string>
   <string name="morphe_comment_search_summary">Aranan tüm kelimeleri içeren yalnızca yüklü yorumları görüntülemek için yorumlardaki arama düğmesine dokunun. Bir ifadeyi aramak için kelimeleri tırnak içine alın</string>
@@ -824,6 +826,8 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
 'Altyazı çerezleri' sağlanmalıdır"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Altyazılar</string>
+  <string name="morphe_captions_enabled_title">Morphe altyazılarını kullan</string>
+  <string name="morphe_captions_enabled_summary">YouTube\'un yerleşik altyazı ve transkript kontrollerini kullanmak için kapatın. Ayarlarınız kaydedildi</string>
   <string name="morphe_captions_advanced_title">Gelişmiş</string>
   <string name="morphe_captions_advanced_summary">Çerez ve transkript seçenekleri</string>
   <string name="morphe_captions_languages_title">Dil ve çeviri</string>
@@ -873,11 +877,11 @@ Durum mesajları, ikinci dilin hazırlandığını veya mevcut olmadığını bi
 
 Zamanlamanın izin verdiği yerlerde bloklar, metni kaldırmadan veya seçtiğiniz yazı tipi boyutunu küçültmeden iki satıra sığar. Yüklenen altyazılar orijinal düzenlerini korur."</string>
   <string name="morphe_captions_about_appearance_title">Görünüm ve düzen</string>
-  <string name="morphe_captions_about_appearance_summary">"Oynatıcı menüsünden Altyazıları Özelleştir veya Boyut ve stil seçeneğini açın. Değişiklikler otomatik olarak kaydedilir. Tek Dil ve Çift Dilli profiller birbirinden bağımsızdır. Çift Dilli modda, ortak bir stil kullanın veya Birincil ve İkincil stilleri ayrı ayrı özelleştirin; boşluklar ve görüntüleme sırası ortak kalır.
+  <string name="morphe_captions_about_appearance_summary">"Oynatıcı menüsünden Altyazıları Özelleştir veya Boyut ve Stil'i açın. Değişiklikler otomatik olarak kaydedilir. Tek Dilli ve Çift Dilli profiller birbirinden bağımsızdır. Çift Dilli modda, ortak bir stil kullanın veya Birincil ve İkincil stilleri ayrı ayrı özelleştirin; boşluklandırma ve görüntüleme sırası ortak kalır.
 
 Boyutu, yazı tipini, renkleri, opaklığı, metin kenarlarını ve arka planları ayarlayın. Otomatik genişlik, desteklenen Sabit bloklar için okunabilir bir genişlik seçer; manuel genişlik ise maksimum bir değer belirler. Otomatik konum, oynatıcının yerleşimini korur. Manuel konum, standart altyazıları tam ekran siyah çubuklar da dahil olmak üzere güvenli oynatıcı alanı içinde taşır. Otomatik bir kontrolü kapatmak, son manuel değeri geri yükler.
 
-Bu profiller Android altyazı tercihlerinden bağımsızdır. Yayıncı yerleşimi öncelikli olabilir. Sıfırla seçeneği, profiliniz için uygun kapsamı seçmenize olanak tanır"</string>
+Bunun yerine her iki dil için de Android altyazı stilini kullanabilirsiniz. Morphe profilleriniz kayıtlı kalır. Yayıncı yerleşimi öncelikli olabilir. Sıfırla, profiliniz için uygun kapsamı seçmenizi sağlar"</string>
   <string name="morphe_captions_about_publisher_title">Yayıncı biçimlendirmesi</string>
   <string name="morphe_captions_about_publisher_summary">"Desteklenen yüklenen altyazılar; yazı tiplerini, göreceli metin boyutlarını, renklerini, şeffaflıklarını, arka planlarını, metin kenarlarını ve yerleşimlerini, bir satır içindeki farklılıklar dahil korur. Desteklenen kombinasyonlar için Ruby okumaları, dikey metin, döndürülmüş karakterler ve sıkıştırılmış metinler korunur.
 
@@ -902,6 +906,10 @@ Keşif; YouTube çerezlerini veya hesap kimlik bilgilerini değil, video kimliğ
   <string name="morphe_caption_scale_title">Altyazı boyutu</string>
   <string name="morphe_caption_scale_summary">Tek ve iki dilli altyazılara uygulanır</string>
   <string name="morphe_caption_appearance_group_title">Görünüm ve davranış</string>
+  <string name="morphe_caption_appearance_use_android_style">Android altyazı stilini kullan</string>
+  <string name="morphe_caption_appearance_android_summary">Her iki dil de cihazınızın altyazı stilini kullanır</string>
+  <string name="morphe_caption_appearance_android_settings">Android altyazı ayarları</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android altyazı ayarları açılamadı</string>
   <string name="morphe_caption_appearance_editor_title">Altyazıları özelleştir</string>
   <string name="morphe_caption_width_title">Genişlik</string>
   <string name="morphe_caption_size_slider_title">Boyut</string>
@@ -1505,10 +1513,8 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_hide_comments_menu_button_summary">Her yorumun 3 noktalı menü düğmesini gizler</string>
   <string name="morphe_hide_comments_none_yet_title">\'Henüz yorum yok\' önizlemesini gizle</string>
   <string name="morphe_hide_comments_preview_comment_title">Ön izlenen yorumu gizle</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Yorumlar bölümünü açmadan önce videonun altındaki yorum ön izlemesini gizler</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ön izleme yorum kartlarını gizle</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Yorumlar butonunda görüntülenen kaydırılabilir kartları ve sayfa göstergesini gizler</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Yorum Morphe tarafından gizlendi…</string>
   <string name="morphe_hide_comments_section_title">Yorumlar kısmını gizle</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ana sayfa akışında yorumlar bölümünü gizle</string>
   <string name="morphe_hide_comments_topics_title">\'Konular\'ı gizle</string>

@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">오래된순</string>
   <string name="morphe_channel_search_sort_relevance">관련성순</string>
   <string name="morphe_channel_search_sort_shortest">짧은순</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">자세히 보기</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">댓글 검색</string>
   <string name="morphe_comment_search_summary">댓글에서 검색 버튼을 탭하면 현재 불러온 댓글 중 검색한 단어가 모두 포함된 댓글만 표시됩니다. 구문을 검색하려면 단어를 따옴표로 묶으세요</string>
@@ -826,6 +828,8 @@ Second \"item\" text"</string>
 '자막 쿠키'를 반드시 설정해야 합니다"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">자막</string>
+  <string name="morphe_captions_enabled_title">Morphe 자막 사용</string>
+  <string name="morphe_captions_enabled_summary">YouTube 기본 자막 및 스크립트 컨트롤을 사용하려면 설정을 끄십시오. 설정이 저장되었습니다</string>
   <string name="morphe_captions_advanced_title">고급</string>
   <string name="morphe_captions_advanced_summary">쿠키 및 자막 옵션</string>
   <string name="morphe_captions_languages_title">언어 및 번역</string>
@@ -875,11 +879,11 @@ CC 버튼은 현재 동영상의 표시 여부를 변경합니다. 다음 동영
 
 타이밍이 허용하는 경우, 텍스트를 제거하거나 선택한 글꼴 크기를 줄이지 않고 두 줄 이내에 블록을 맞춥니다. 업로드된 자막은 원래 레이아웃을 유지합니다."</string>
   <string name="morphe_captions_about_appearance_title">디자인 및 레이아웃</string>
-  <string name="morphe_captions_about_appearance_summary">"플레이어 메뉴에서 자막 맞춤설정 또는 크기 및 스타일을 여세요. 변경 사항은 자동으로 저장됩니다. 단일 및 이중 언어 프로필은 서로 독립적입니다. 이중 언어 설정에서는 공통 스타일을 사용하거나 기본 및 보조 언어를 각각 맞춤설정할 수 있으며, 간격과 표시 순서는 공통으로 유지됩니다.
+  <string name="morphe_captions_about_appearance_summary">"플레이어 메뉴에서 자막 맞춤설정 또는 크기 및 스타일을 여십시오. 변경 사항은 자동으로 저장됩니다. 단일 및 이중 언어 프로필은 독립적입니다. 이중 언어 설정에서는 공유 스타일을 사용하거나 기본 및 보조 스타일을 별도로 맞춤설정할 수 있으며, 간격과 표시 순서는 공유됩니다
 
-크기, 글꼴, 색상, 불투명도, 텍스트 가장자리 및 배경을 조정하세요. 자동 너비는 지원되는 안정적인 블록에 대해 읽기 쉬운 너비를 선택하고, 수동 너비는 최대치를 설정합니다. 자동 위치는 플레이어의 배치를 유지합니다. 수동 위치는 전체 화면 검은색 바를 포함하여 안전한 플레이어 영역 내에서 일반 자막을 이동시킵니다. 자동 제어를 끄면 마지막 수동 값으로 복원됩니다.
+크기, 글꼴, 색상, 불투명도, 텍스트 테두리 및 배경을 조정하십시오. 자동 너비는 지원되는 Stable 블록에 대해 읽기 쉬운 너비를 선택하며, 수동 너비는 최대 너비를 설정합니다. 자동 위치는 플레이어의 배치를 유지합니다. 수동 위치는 전체 화면 검은색 바를 포함하여 안전한 플레이어 영역 내에서 일반 자막을 이동시킵니다. 자동 컨트롤을 끄면 마지막 수동 값으로 복원됩니다
 
-이 프로필은 Android 자막 설정과 독립적입니다. 게시자의 배치가 우선 적용될 수 있습니다. 초기화를 통해 프로필에 적절한 범위를 선택할 수 있습니다"</string>
+대신 두 언어 모두에 Android 자막 스타일을 사용할 수 있습니다. Morphe 프로필은 저장됩니다. 게시자 배치가 우선 적용될 수 있습니다. 초기화를 통해 프로필에 적절한 범위를 선택할 수 있습니다"</string>
   <string name="morphe_captions_about_publisher_title">게시자 서식</string>
   <string name="morphe_captions_about_publisher_summary">"지원되는 업로드 자막은 글꼴, 상대적 텍스트 크기, 색상, 투명도, 배경, 텍스트 가장자리 및 배치를 유지하며, 한 줄 내의 차이점도 포함됩니다. 루비 문자, 세로 텍스트, 회전된 문자 및 팩트 텍스트는 지원되는 조합에 대해 보존됩니다.
 
@@ -904,6 +908,10 @@ CC 버튼은 현재 동영상의 표시 여부를 변경합니다. 다음 동영
   <string name="morphe_caption_scale_title">자막 크기</string>
   <string name="morphe_caption_scale_summary">단일 언어 자막과 이중 언어 자막 모두에 적용됩니다</string>
   <string name="morphe_caption_appearance_group_title">디자인 및 동작</string>
+  <string name="morphe_caption_appearance_use_android_style">Android 자막 스타일 사용</string>
+  <string name="morphe_caption_appearance_android_summary">두 언어 모두 기기의 자막 스타일을 사용합니다</string>
+  <string name="morphe_caption_appearance_android_settings">Android 자막 설정</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android 자막 설정을 열 수 없습니다</string>
   <string name="morphe_caption_appearance_editor_title">자막 사용자 정의</string>
   <string name="morphe_caption_width_title">너비</string>
   <string name="morphe_caption_size_slider_title">크기</string>
@@ -1506,10 +1514,8 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_hide_comments_menu_button_summary">각 댓글의 3점 메뉴 버튼을 숨깁니다</string>
   <string name="morphe_hide_comments_none_yet_title">\'아직 댓글이 없습니다\' 미리보기 숨기기</string>
   <string name="morphe_hide_comments_preview_comment_title">댓글 미리보기 숨기기</string>
-  <string name="morphe_hide_comments_preview_comment_summary">전체 댓글 섹션을 열기 전에 동영상 아래에 있는 댓글 미리보기를 숨깁니다</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">댓글 미리보기 카드 숨기기</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">댓글 버튼에 표시되는 슬라이딩 카드와 페이지 표시기를 숨깁니다</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe에 의해 댓글이 숨겨졌습니다</string>
   <string name="morphe_hide_comments_section_title">댓글 섹션 숨기기</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">홈 피드에서 댓글 섹션 숨기기</string>
   <string name="morphe_hide_comments_topics_title">\'주제\' 숨기기</string>

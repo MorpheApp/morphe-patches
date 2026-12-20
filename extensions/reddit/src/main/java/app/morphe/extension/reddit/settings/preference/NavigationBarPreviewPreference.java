@@ -7,66 +7,32 @@
 
 package app.morphe.extension.reddit.settings.preference;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
-import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.patches.GlassNavigationBarPreview;
-import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
  * Row with a live {@link GlassNavigationBarPreview}, which follows the saved settings.
  */
-@SuppressWarnings("deprecation")
-public final class NavigationBarPreviewPreference extends Preference {
+public final class NavigationBarPreviewPreference extends SettingsPreviewPreference {
 
     @Nullable
     private GlassNavigationBarPreview preview;
-    private final Runnable refreshPreview = () -> {
-        if (preview != null) {
-            preview.refresh();
-        }
-    };
-    private final SettingsChangeListener listener = new SettingsChangeListener(() -> {
-        if (preview != null) {
-            // A preset changes many settings at once.
-            preview.removeCallbacks(refreshPreview);
-            preview.post(refreshPreview);
-        }
-    });
 
     public NavigationBarPreviewPreference(Context context) {
-        super(context);
-        setKey("morphe_navigation_bar_preview");
-        setPersistent(false);
-        setSelectable(false);
+        super(context, "morphe_navigation_bar_preview");
     }
 
     @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        listener.register();
-    }
+    protected View createView(Context context) {
+        preview = new GlassNavigationBarPreview(context);
 
-    @Override
-    protected void onPrepareForRemoval() {
-        super.onPrepareForRemoval();
-        listener.unregister();
-    }
-
-    @SuppressLint("MissingSuperCall")
-    @Override
-    protected View onCreateView(ViewGroup parent) {
-        preview = new GlassNavigationBarPreview(getContext());
-
-        FrameLayout container = new FrameLayout(getContext());
+        FrameLayout container = new FrameLayout(context);
         container.setPaddingRelative(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp12);
         container.addView(preview, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
@@ -75,8 +41,9 @@ public final class NavigationBarPreviewPreference extends Preference {
     }
 
     @Override
-    protected void onBindView(View view) {
-        super.onBindView(view);
-        refreshPreview.run();
+    protected void refresh() {
+        if (preview != null) {
+            preview.refresh();
+        }
     }
 }

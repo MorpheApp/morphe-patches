@@ -219,6 +219,9 @@ Export folder: %s"</string>
     <string name="morphe_music_hide_library_liked_music_summary">Hides \'Liked music\' in the Library tab</string>
     <string name="morphe_music_hide_library_artists_title">Hide artists</string>
     <string name="morphe_music_hide_library_artists_summary">Hides artists in the Library tab</string>
+    <string name="morphe_music_hide_no_connection_bar_title">Hide \'No connection\' bar</string>
+    <string name="morphe_music_hide_no_connection_bar_summary">Hides the connection status bar and the offline prompt at the bottom of the screen</string>
+    <string name="morphe_music_hide_no_connection_bar_ai_hint">Removes the bottom bar that shows No connection, Bad connection or Back online, and the offline prompt that links to downloads</string>
     <string name="morphe_music_hide_list_shelves_title">Hide list shelves</string>
     <string name="morphe_music_hide_list_shelves_ai_hint">Removes vertical song and playlist rows from the home and browse feeds</string>
     <string name="morphe_music_hide_lyrics_panel_category_title">Lyrics panel</string>
@@ -536,6 +539,10 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
     <string name="morphe_music_hide_navigation_bar_library_button_title">Hide Library button</string>
     <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
     <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Hide Upgrade button</string>
+    <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+    <string name="morphe_music_restore_navigation_bar_samples_tab_title">Restore Samples tab</string>
+    <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Brings back the Samples tab that YouTube Music removed, between Home and Search</string>
+    <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Brings back the short music clips tab in the bottom bar</string>
     <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
     <string name="morphe_music_show_navigation_bar_downloads_button_title">Show Downloads button</string>
     <string name="morphe_music_show_navigation_bar_settings_button_type_summary">When enabled, tap opens Morphe settings and long press opens YouTube Music settings, disable to swap</string>
@@ -846,6 +853,23 @@ The first column is the word, the second its reading; extra columns and lines wi
     <string name="morphe_music_lyrics_cache_confirm_offset">Delete %2$s saved track offsets kept on this device?</string>
     <string name="morphe_music_lyrics_cache_offsets_cleared">Temporary offsets cleared</string>
     <string name="morphe_music_lyrics_cache_confirm_all">Delete %1$s MB (%2$s items) of all cached lyrics data kept on this device?</string>
+    <string name="morphe_music_lyrics_auto_fetch_downloads_title">Auto-fetch lyrics on download</string>
+    <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Save lyrics separately for downloaded songs and playlists, and remove them when a download is deleted</string>
+    <string name="morphe_music_lyrics_auto_translate_downloads_title">Auto-translate downloaded lyrics</string>
+    <string name="morphe_music_lyrics_auto_translate_downloads_summary">Promote cached translations or fetch translations when downloading songs and playlists</string>
+    <string name="morphe_music_lyrics_download_translation_source_title">Download translation source</string>
+    <string name="morphe_music_lyrics_download_translation_source_entry_follow">Follow translation priority</string>
+    <string name="morphe_music_lyrics_download_translation_source_entry_google" translatable="false">Google Translate</string>
+    <string name="morphe_music_lyrics_download_translation_source_entry_deepl" translatable="false">DeepL</string>
+    <string name="morphe_music_lyrics_download_translation_source_entry_gemini_nano" translatable="false">Gemini Nano</string>
+    <string name="morphe_music_lyrics_cache_downloaded_category_title">Downloaded Lyrics</string>
+    <string name="morphe_music_lyrics_cache_clear_downloaded_title">Clear Downloaded Lyrics</string>
+    <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s songs)</string>
+    <string name="morphe_music_lyrics_cache_confirm_downloaded">Delete %1$s MB (%2$s songs) of lyrics saved for downloaded tracks? Your audio downloads will not be removed.</string>
+    <string name="morphe_music_lyrics_download_notif_title">Offline lyrics</string>
+    <string name="morphe_music_lyrics_download_notif_finding">Finding songs for offline lyrics...</string>
+    <string name="morphe_music_lyrics_download_notif_progress">Saving offline lyrics (%1$s/%2$s)...</string>
+    <string name="morphe_music_lyrics_download_notif_done">Saved offline lyrics (%1$s/%2$s)</string>
     <string name="morphe_music_token_dialog_get_token">Get token</string>
     <string name="morphe_music_token_dialog_log_in">Log in</string>
     <string name="morphe_music_cookie_login_continue">Continue</string>

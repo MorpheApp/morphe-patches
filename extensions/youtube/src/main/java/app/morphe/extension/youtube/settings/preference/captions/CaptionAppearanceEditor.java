@@ -13,11 +13,19 @@ import static app.morphe.extension.youtube.settings.preference.captions.CaptionE
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -70,6 +78,8 @@ import app.morphe.extension.youtube.settings.preference.YouTubePreferenceFragmen
 @SuppressWarnings("deprecation")
 public final class CaptionAppearanceEditor {
     private static final String PREFIX = "morphe_caption_appearance_";
+    private static final int PREVIEW_VERTICAL_INSETS_DP = 132;
+    private static final int STYLE_SWITCH_HEIGHT_DP = 48;
     private static final int EDGE_CARD_HEIGHT_DP = 64;
     private static final int EDGE_SAMPLE_HEIGHT_DP = 28;
     private static final int ADD_FONT = -2;
@@ -106,8 +116,16 @@ public final class CaptionAppearanceEditor {
      * Shows the editor over the activity of the context.
      */
     public static boolean show(Context context) {
+        // Changing the style from the player must not restart an active video.
+        return show(context, () -> Utils.showToastLong(str("morphe_settings_restart_dialog_message")));
+    }
+
+    static boolean show(Context context, Runnable restartNeeded) {
         try {
-            return CaptionDialogs.show(new CaptionAppearanceEditor(context).dialog);
+            boolean initial = Settings.USE_ANDROID_CAPTION_STYLE.get();
+            return CaptionDialogs.show(new CaptionAppearanceEditor(context).dialog, () -> {
+                if (initial != Settings.USE_ANDROID_CAPTION_STYLE.get()) restartNeeded.run();
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "show failure", ex);
             return false;
@@ -158,48 +176,86 @@ public final class CaptionAppearanceEditor {
     }
 
     private void build(Configuration configuration) {
-        headerState = -1;
-        controlWidth = 0;
         LinearLayout root = column(context);
         LanguageDirection.apply(root);
         root.setBackgroundColor(ThemeUtils.getAppBackgroundColor());
         Toolbar toolbar = new Toolbar(context);
         toolbar.setTitle(str(PREFIX + "editor_title"));
-        toolbar.setSubtitle(str(PREFIX + "auto_save"));
         toolbar.setSubtitleTextColor(tone(.69f));
         toolbar.setTitleTextColor(ThemeUtils.getAppForegroundColor());
         toolbar.setNavigationIcon(YouTubePreferenceFragment.getBackButtonDrawable());
         toolbar.setNavigationContentDescription(str(PREFIX + "back"));
         toolbar.setNavigationOnClickListener(view -> dialog.dismiss());
+        root.addView(toolbar);
+        LinearLayout panel = column(context);
+        if (styling) {
+            var toggle = CustomDialog.createSwitch(context, str(PREFIX + "use_android_style"),
+                    Settings.USE_ANDROID_CAPTION_STYLE.get());
+            toggle.setPaddingRelative(Dim.dp16, 0, Dim.dp16, 0);
+            toggle.setOnCheckedChangeListener((button, checked) -> {
+                Settings.USE_ANDROID_CAPTION_STYLE.save(checked);
+                buildPanel(panel, toolbar, configuration);
+            });
+            root.addView(toggle);
+        }
+        root.addView(panel, new LinearLayout.LayoutParams(-1, 0, 1));
+        container.removeAllViews();
+        container.addView(root);
+        buildPanel(panel, toolbar, configuration);
+    }
+
+    private void buildPanel(LinearLayout root, Toolbar toolbar, Configuration configuration) {
+        root.removeAllViews();
+        toolbar.getMenu().clear();
+        final boolean androidStyle = styling && Settings.USE_ANDROID_CAPTION_STYLE.get();
+        final boolean wide = configuration.screenWidthDp >= 480
+                && configuration.orientation == Configuration.ORIENTATION_LANDSCAPE;
+        LinearLayout body = new LinearLayout(context);
+        body.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        var example = new CaptionAppearancePreview(context, androidStyle);
+        example.setBackground(surface(Color.BLACK, 12, Color.TRANSPARENT));
+        example.setClipToOutline(true);
+        final int previewHeight = configuration.screenHeightDp - PREVIEW_VERTICAL_INSETS_DP
+                - (styling ? STYLE_SWITCH_HEIGHT_DP : 0);
+        final int width = wide ? Math.min(configuration.screenWidthDp * 4 / 10, previewHeight * 16 / 9)
+                : Math.min(configuration.screenWidthDp - 32, Math.min(560, configuration.screenHeightDp * 4 / 7));
+        LinearLayout sample = column(context);
+        sample.setGravity(Gravity.CENTER_HORIZONTAL);
+        sample.setPadding(Dim.dp16, Dim.dp12, Dim.dp16, Dim.dp12);
+        final int previewWidth = Dim.dp(Math.max(128, width));
+        sample.addView(example, new LinearLayout.LayoutParams(previewWidth, -2));
+        body.addView(sample, new LinearLayout.LayoutParams(wide ? previewWidth + Dim.dp32 : -1, -2));
+
+        if (androidStyle) {
+            toolbar.setSubtitle(null);
+            LinearLayout options = column(context);
+            options.setPaddingRelative(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+            if (!wide) divider(options);
+            options.addView(androidSettings());
+            body.addView(options, wide ? new LinearLayout.LayoutParams(0, -2, 1)
+                    : new LinearLayout.LayoutParams(-1, -2));
+            ScrollView page = new ScrollView(context);
+            page.addView(body);
+            root.addView(page);
+            return;
+        }
+
+        toolbar.setSubtitle(str(PREFIX + "auto_save"));
+        headerState = -1;
+        controlWidth = 0;
         ToolbarButtons.addToolbarButton(toolbar, "morphe_settings_reset", str("morphe_settings_reset"),
                 this::chooseReset);
-        root.addView(toolbar);
         profiles = segments(context);
         LinearLayout.LayoutParams profileParams = new LinearLayout.LayoutParams(-1, -2);
         profileParams.setMarginStart(Dim.dp16);
         profileParams.setMarginEnd(Dim.dp16);
         if (full) root.addView(profiles, profileParams);
-
-        boolean wide = configuration.screenWidthDp >= 480
-                && configuration.orientation == Configuration.ORIENTATION_LANDSCAPE;
-        LinearLayout body = new LinearLayout(context);
-        body.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
-        preview = new CaptionAppearancePreview(context);
-        preview.setBackground(surface(Color.BLACK, 12, Color.TRANSPARENT));
-        preview.setClipToOutline(true);
+        preview = example;
         preview.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            String hint = str(PREFIX + (preview.companionHiddenForSpace() ? "preview_primary_only" : "auto_save"));
+            String hint = str(PREFIX + (example.companionHiddenForSpace() ? "preview_primary_only" : "auto_save"));
             if (!hint.contentEquals(toolbar.getSubtitle())) toolbar.setSubtitle(hint);
         });
-        int width = wide ? Math.min(configuration.screenWidthDp * 4 / 10, Math.max(128, (configuration.screenHeightDp - 132) * 16 / 9))
-                : Math.min(configuration.screenWidthDp - 32, Math.min(560, configuration.screenHeightDp * 4 / 7));
-        LinearLayout sample = column(context);
-        sample.setGravity(Gravity.CENTER_HORIZONTAL);
-        sample.setPadding(Dim.dp16, Dim.dp12, Dim.dp16, Dim.dp12);
-        int previewWidth = Dim.dp(Math.max(128, width));
-        sample.addView(preview, new LinearLayout.LayoutParams(previewWidth, -2));
-        body.addView(sample, new LinearLayout.LayoutParams(wide ? previewWidth + Dim.dp32 : -1, -2));
 
         LinearLayout editor = column(context);
         body.addView(editor, wide ? new LinearLayout.LayoutParams(0, -1, 1)
@@ -231,9 +287,32 @@ public final class CaptionAppearanceEditor {
             }
         });
         editor.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        container.removeAllViews();
-        container.addView(root);
         render(true);
+    }
+
+    private TextView androidSettings() {
+        var summary = new SpannableString(str(PREFIX + "android_summary"));
+        summary.setSpan(new RelativeSizeSpan(.82f), 0, summary.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        summary.setSpan(new ForegroundColorSpan(tone(.69f)), 0, summary.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        var label = TextUtils.concat(str(PREFIX + "android_settings"), "\n", summary);
+        TextView link = action(context, label, false, () -> {
+            try {
+                // MainActivity routes caption settings intents back to this editor.
+                context.getApplicationContext().startActivity(new Intent(android.provider.Settings.ACTION_CAPTIONING_SETTINGS)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (ActivityNotFoundException | SecurityException ex) {
+                Logger.printInfo(() -> "Could not open Android caption settings", ex);
+                Utils.showToastLong(str(PREFIX + "android_unavailable"));
+            }
+        });
+        link.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        link.setPaddingRelative(0, Dim.dp12, 0, Dim.dp12);
+        link.setCompoundDrawablePadding(Dim.dp12);
+        link.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                ResourceUtils.getIdentifier(context, ResourceType.DRAWABLE, "yt_outline_closed_caption_black_24"), 0,
+                ResourceUtils.getIdentifier(context, ResourceType.DRAWABLE, "quantum_ic_open_in_new_white_18"), 0);
+        link.setCompoundDrawableTintList(ColorStateList.valueOf(ThemeUtils.getAppForegroundColor()));
+        return link;
     }
 
     private boolean independent() { return dual && styling && Settings.BILINGUAL_CAPTION_INDEPENDENT.get(); }
