@@ -17,6 +17,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
@@ -474,11 +475,13 @@ private fun Fingerprint.browseItemFields() = matchAll()
 private fun patchPhoneBrowseItem(): MethodReference {
     val (artworkContainerField, thumbnailDetailsField) = PhoneBrowseItemArtworkFingerprint.browseItemFields()
     val (titleField, subtitleField) = PhoneBrowseItemTextFingerprint.browseItemFields()
-    if (titleField == subtitleField || titleField.type != subtitleField.type) {
-        throw PatchException("Expected separate Library title and subtitle fields of the same type")
-    }
-    if (titleField.type == artworkContainerField.type) {
-        throw PatchException("Expected different types for Library text and artwork")
+    if (validate) {
+        check(titleField != subtitleField && titleField.type == subtitleField.type) {
+            "Expected separate Library title and subtitle fields of the same type"
+        }
+        check(titleField.type != artworkContainerField.type) {
+            "Expected different types for Library text and artwork"
+        }
     }
 
     val browseIdField = CreatePhoneBrowseRequestFingerprint.instructionMatches.first().fieldReference

@@ -9,6 +9,7 @@ package app.morphe.patches.music.misc.androidauto
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
@@ -39,6 +40,12 @@ internal fun patchSearch() {
     val responseConverter = searchResponseConverterFingerprint(submitMethod)
         .instructionMatches.single().fieldReference
     val searchMethod = searchWithFutureFingerprint(submitMethod, responseConverter.type).originalMethod
+    if (validate) {
+        check(getSearchPolicy.methodReference.returnType == submitMethod.parameterTypes.last().toString()) {
+            "Unexpected phone search policy getter"
+        }
+        check(senderField.definingClass == clientClass.type) { "Unexpected phone search sender field" }
+    }
 
     val (queryField, paramsField, requestTypeField) = PhoneSearchRequestFingerprint.instructionMatches
         .mapNotNull { it.instruction.getReference<FieldReference>() }

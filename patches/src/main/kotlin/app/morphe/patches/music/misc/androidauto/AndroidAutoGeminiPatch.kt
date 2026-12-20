@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6601
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -24,7 +25,7 @@ private const val MEDIA_SESSION_CALLBACK =
 @Suppress("unused")
 val androidAutoGeminiPatch = patch(
     name = "Gemini support for Android Auto",
-    description = "Adds Gemini support when connected to Auto. Say \"Hey Google, play ... on Morphe Music\"",
+    description = "Adds support for Gemini voice requests in Android Auto, such as \"Hey Google, play ... on Morphe Music\".",
 ) {
     dependsOn(androidAutoPatch)
 

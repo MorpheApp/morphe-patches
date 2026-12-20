@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6601
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -259,7 +260,7 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
         if (remainingLength < 0) return MatchRank.NONE;
         if (hasNameFromExtras && !matchesText(title)) return MatchRank.NONE;
 
-        // Check the artist in "Song • [artist] • [duration]" to avoid covers.
+        // The subtitle lists the type, artist and duration. Check the artist to avoid covers.
         String[] details = subtitle.split(" • ");
         boolean artistIsTitle = result.category() == ResultCategory.ARTISTS && artist.equalsIgnoreCase(title);
         if (!artistIsTitle && !matchesDetail(artist, details)) return MatchRank.NONE;
