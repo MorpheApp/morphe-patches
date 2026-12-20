@@ -52,6 +52,7 @@ import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportCanceledEx
 import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportNotification;
 import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportResult;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -306,7 +307,11 @@ public final class ExportVideoDownloader {
             }
 
             PlayerResponse response = PlayerResponse.parseFrom(data.streamingData());
-            Video video = create(videoId, response.getVideoDetails(), data.client().getUserAgent());
+            VideoDetails details = response.getVideoDetails();
+            if (details.getTitle().isEmpty()) {
+                details = fetchTitledDetails(videoId, data.client(), details);
+            }
+            Video video = create(videoId, details, data.client().getUserAgent());
 
             List<Track> tracks = new ArrayList<>();
             Set<String> trackIds = new HashSet<>();
@@ -360,6 +365,41 @@ public final class ExportVideoDownloader {
                     .thenComparing(Quality::hdr, Comparator.reverseOrder())
                     .reversed());
             return video;
+        }
+
+        /**
+         * The TV clients answer without the title and channel of the video, which name the file
+         * and tag the audio, so they are taken from another download client.
+         *
+         * @return The video details of the first other download client that answers with a title,
+         *         or the given details if none does.
+         */
+        private static VideoDetails fetchTitledDetails(String videoId, ClientType streamsClient,
+                                                       VideoDetails details) {
+            for (ClientType client : BaseInAppDownloadsPatch.DOWNLOAD_CLIENTS) {
+                if (client == streamsClient) {
+                    continue;
+                }
+
+                try {
+                    StreamingDataRequest.StreamData data = StreamingDataRequest.fetchRequestForDownload(
+                            videoId, List.of(client), client).getStream();
+                    if (data == null) {
+                        continue;
+                    }
+
+                    VideoDetails clientDetails = PlayerResponse.parseFrom(data.streamingData()).getVideoDetails();
+                    if (!clientDetails.getTitle().isEmpty()) {
+                        Logger.printDebug(() -> "Using the video details of: " + client + " for: " + videoId);
+                        return clientDetails;
+                    }
+                } catch (Exception ex) {
+                    Logger.printException(() -> "fetchTitledDetails failure: " + client, ex);
+                }
+            }
+
+            Logger.printDebug(() -> "No video details with a title for: " + videoId);
+            return details;
         }
 
         /**
