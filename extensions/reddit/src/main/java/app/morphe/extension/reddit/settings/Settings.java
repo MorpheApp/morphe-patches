@@ -246,6 +246,9 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting SHARE_POST_CONTENT = new BooleanSetting("morphe_share_post_content", FALSE);
 
     // Navigation bar
+    public static final StringSetting CHANGE_START_PAGE = new StringSetting("morphe_change_start_page", "Home");
+    public static final StringSetting CHANGE_START_PAGE_LISTED_FEED = new StringSetting("morphe_change_start_page_listed_feed", "", false, ImportExport.EXCLUDE);
+    public static final StringSetting CHANGE_START_PAGE_UNAVAILABLE_FEED = new StringSetting("morphe_change_start_page_unavailable_feed", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting DISABLE_BOTTOM_BAR_AUTO_HIDE = new BooleanSetting("morphe_disable_bottom_bar_auto_hide", FALSE);
     public static final BooleanSetting SWIPE_BOTTOM_BAR = new BooleanSetting("morphe_swipe_bottom_bar", TRUE, true);
     public static final BooleanSetting GLASS_NAVIGATION_BAR = new BooleanSetting("morphe_glass_navigation_bar", FALSE, true);
