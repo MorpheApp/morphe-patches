@@ -34,21 +34,14 @@ public final class FixPagePaddingPatch {
     private static final int APP_ENGAGEMENT_PANEL_ID = ResourceUtils.getIdIdentifier("app_engagement_panel");
 
     /**
-     * The query text field of the search results toolbar. Used to keep treating the closing search
-     * page as search while it is still shown during its exit animation.
+     * The query text field of the search results toolbar.
      */
     private static final int SEARCH_QUERY_ID = ResourceUtils.getIdIdentifier("search_query");
 
     /**
-     * The text field of the search input page, where the query is typed before it is submitted.
+     * Feed list scrolls deferred until the window of the list is visible. Accessed on the main thread only.
      */
-    private static final int SEARCH_EDIT_TEXT_ID = ResourceUtils.getIdIdentifier("search_edit_text");
-
-    /**
-     * Padding compensations deferred until the list of a starting activity is shown.
-     * Accessed on the main thread only.
-     */
-    private static final Map<View, PendingFeedScroll> pendingFeedScrolls = new WeakHashMap<>();
+    private static final Map<View, DeferredFeedScroll> deferredFeedScrolls = new WeakHashMap<>();
 
     private static volatile boolean keyboardMarginRemoved;
 
@@ -125,27 +118,18 @@ public final class FixPagePaddingPatch {
      * @return If the search page (input or results) is shown, including while it is closing.
      */
     private static boolean isSearchShown(Activity activity) {
-        if (NavigationBar.isSearchBarActive()) {
-            return true;
-        }
-        // During the in-app back button close animation the search bar is already marked as
-        // closing, but the search page and its text field are still shown until it detaches.
-        if (activity == null) {
+        // The search bar is set as closing before the exit animation, while its page is still shown.
+        return NavigationBar.isSearchBarActive()
+                || isViewShown(activity, SEARCH_QUERY_ID)
+                || isViewShown(activity, NavigationBarPatch.SEARCH_EDIT_TEXT);
+    }
+
+    private static boolean isViewShown(Activity activity, int id) {
+        if (id == 0) {
             return false;
         }
-        if (SEARCH_QUERY_ID != 0) {
-            View searchQuery = activity.findViewById(SEARCH_QUERY_ID);
-            if (searchQuery != null && searchQuery.isShown()) {
-                return true;
-            }
-        }
-        if (SEARCH_EDIT_TEXT_ID != 0) {
-            View searchEditText = activity.findViewById(SEARCH_EDIT_TEXT_ID);
-            if (searchEditText != null && searchEditText.isShown()) {
-                return true;
-            }
-        }
-        return false;
+        View view = activity.findViewById(id);
+        return view != null && view.isShown();
     }
 
     /**
@@ -202,152 +186,98 @@ public final class FixPagePaddingPatch {
      * the list back by the filter bar height, but it does so before the padding is set, while the list
      * is still at the top, so the scroll does nothing and the first row stays under the filter bar.
      * The list is scrolled back by the growth of the top padding when it is at the top, as the app does
-     * when it sets that padding itself.
+     * when it sets that padding itself. If the window is not visible yet, such as on cold start,
+     * the scroll is done before the window is first drawn.
      *
      * @param view The RecyclerView of the feed/browse list.
      */
     public static void setFeedListPadding(View view, int left, int top, int right, int bottom) {
         final int previousTop = view.getPaddingTop();
         final int topPaddingGrowth = top - previousTop;
-        final boolean onScreen = view.isShown() && view.getWindowVisibility() == View.VISIBLE;
 
-        PendingFeedScroll pending = pendingFeedScrolls.get(view);
-        if (pending != null && (pending.expectedTopPadding != previousTop || topPaddingGrowth <= 0)) {
-            // The padding changed on another path, or shrank, so forget the earlier compensation.
-            pending.cancel();
-            pending = null;
+        DeferredFeedScroll deferred = deferredFeedScrolls.get(view);
+        if (deferred != null && (topPaddingGrowth <= 0 || deferred.topPadding != previousTop)) {
+            // The padding shrank or was set elsewhere, so the deferred scroll no longer applies.
+            deferred.cancel();
+            deferred = null;
         }
 
-        final boolean scrollToTop = topPaddingGrowth > 0 && !view.canScrollVertically(-1);
+        // A list with a deferred scroll is no longer at the top because of the padding that grew,
+        // but it was at the top before, and it cannot be scrolled before it is shown.
+        final boolean scrollToTop = topPaddingGrowth > 0
+                && (deferred != null || !view.canScrollVertically(-1));
 
         view.setPadding(left, top, right, bottom);
 
         if (!scrollToTop) {
-            if (pending != null) {
-                pending.cancel();
-            }
             return;
         }
 
-        if (onScreen) {
+        final int scrollPixels = deferred == null
+                ? topPaddingGrowth
+                : deferred.scrollPixels + topPaddingGrowth;
+
+        if (view.getWindowVisibility() == View.VISIBLE) {
+            if (deferred != null) {
+                deferred.cancel();
+            }
             // A list of a tab that is not on screen keeps its padding, and scrolling it moves the
             // first row of that other feed, so only the feed on screen is scrolled.
-            final int scrollPixels = pending == null
-                    ? topPaddingGrowth
-                    : pending.scrollPixels + topPaddingGrowth;
-            if (pending != null) {
-                pending.cancel();
+            if (view.isShown()) {
+                view.scrollBy(0, -scrollPixels);
             }
-            view.scrollBy(0, -scrollPixels);
-            return;
-        }
-
-        if (pending != null) {
-            pending.expectedTopPadding = top;
-            pending.scrollPixels += topPaddingGrowth;
-            return;
-        }
-
-        if (view.isAttachedToWindow() && view.getWindowVisibility() == View.VISIBLE) {
-            // The window is already visible but this list is hidden, such as a list of another
-            // tab, so do not scroll it now or when that tab is opened.
-            return;
-        }
-
-        // On cold start the list gets its padding before it is shown or the window is visible.
-        // Defer the same scroll until the list is shown, then verify it is still at the top.
-        pending = new PendingFeedScroll(view, top, topPaddingGrowth);
-        pendingFeedScrolls.put(view, pending);
-        view.addOnAttachStateChangeListener(pending);
-        if (view.isAttachedToWindow()) {
-            pending.attachPreDraw();
+        } else if (deferred != null) {
+            deferred.topPadding = top;
+            deferred.scrollPixels = scrollPixels;
+        } else if (view.isAttachedToWindow()) {
+            // On cold start the padding can grow before the window is visible,
+            // so the scroll is done before the list is first drawn on screen.
+            deferredFeedScrolls.put(view, new DeferredFeedScroll(view, top, scrollPixels));
         }
     }
 
     /**
-     * Applies a feed list scroll compensation deferred from before the list was shown.
+     * Scroll of a feed list deferred until the window of the list is visible.
      */
-    private static final class PendingFeedScroll implements ViewTreeObserver.OnPreDrawListener,
-            View.OnAttachStateChangeListener {
-
+    private static final class DeferredFeedScroll implements ViewTreeObserver.OnPreDrawListener {
         private final WeakReference<View> viewRef;
-        private ViewTreeObserver observer;
-        private int expectedTopPadding;
+        private final ViewTreeObserver observer;
+        private int topPadding;
         private int scrollPixels;
-        private boolean cancelled;
 
-        PendingFeedScroll(View view, int expectedTopPadding, int scrollPixels) {
+        DeferredFeedScroll(View view, int topPadding, int scrollPixels) {
             this.viewRef = new WeakReference<>(view);
-            this.expectedTopPadding = expectedTopPadding;
+            this.topPadding = topPadding;
             this.scrollPixels = scrollPixels;
-        }
-
-        void attachPreDraw() {
-            View view = viewRef.get();
-            if (view == null || cancelled) {
-                cancel();
-                return;
-            }
             observer = view.getViewTreeObserver();
             observer.addOnPreDrawListener(this);
         }
 
         @Override
         public boolean onPreDraw() {
-            final View view = viewRef.get();
-            if (view == null) {
-                cancel();
-                return true;
-            }
-            if (view.getPaddingTop() != expectedTopPadding) {
-                cancel();
-                return true;
-            }
-            if (view.getWindowVisibility() != View.VISIBLE) {
-                // The window is not visible yet. Try again before the next draw.
-                return true;
-            }
-            if (!view.isShown() || !view.isAttachedToWindow()) {
-                // The window is visible but this list is not, such as a list of another tab.
-                cancel();
-                return true;
-            }
-            if (view.canScrollVertically(-1)) {
-                // The list is no longer at the top.
-                cancel();
-                return true;
-            }
+            try {
+                View view = viewRef.get();
+                final boolean attached = view != null && view.isAttachedToWindow();
+                if (attached && view.getWindowVisibility() != View.VISIBLE) {
+                    return true;
+                }
 
-            final int pixels = scrollPixels;
-            cancel();
-            view.scrollBy(0, -pixels);
+                cancel();
+                if (attached && view.isShown() && view.getPaddingTop() == topPadding) {
+                    view.scrollBy(0, -scrollPixels);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "onPreDraw failure", ex);
+            }
             return true;
         }
 
-        @Override
-        public void onViewAttachedToWindow(View view) {
-            attachPreDraw();
-        }
-
-        @Override
-        public void onViewDetachedFromWindow(View view) {
-            cancel();
-        }
-
         void cancel() {
-            if (cancelled) {
-                return;
-            }
-            cancelled = true;
-
-            final View view = viewRef.get();
+            View view = viewRef.get();
             if (view != null) {
-                view.removeOnAttachStateChangeListener(this);
-                if (pendingFeedScrolls.get(view) == this) {
-                    pendingFeedScrolls.remove(view);
-                }
+                deferredFeedScrolls.remove(view);
             }
-            if (observer != null && observer.isAlive()) {
+            if (observer.isAlive()) {
                 observer.removeOnPreDrawListener(this);
             }
         }
