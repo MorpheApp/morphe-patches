@@ -483,4 +483,17 @@
         <item>unlisted</item>
         <item>public</item>
     </string-array>
+    <!-- layout.lyrics.lyricsPatch -->
+    <string-array name="morphe_music_lyrics_download_translation_source_entries">
+        <item>@string/morphe_music_lyrics_download_translation_source_entry_follow</item>
+        <item>@string/morphe_music_lyrics_download_translation_source_entry_google</item>
+        <item>@string/morphe_music_lyrics_download_translation_source_entry_deepl</item>
+        <item>@string/morphe_music_lyrics_download_translation_source_entry_gemini_nano</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_download_translation_source_entry_values" translatable="false">
+        <item>follow</item>
+        <item>google</item>
+        <item>deepl</item>
+        <item>gemini_nano</item>
+    </string-array>
 </resources>

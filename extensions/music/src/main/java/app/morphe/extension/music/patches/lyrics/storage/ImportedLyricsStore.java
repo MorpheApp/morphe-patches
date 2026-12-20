@@ -76,7 +76,7 @@ public final class ImportedLyricsStore {
                 Logger.printInfo(() -> "The imported lyrics directory is not available");
                 return null;
             }
-            writeAtomically(file, ttml);
+            writeAtomically(file, ttml.getBytes(StandardCharsets.UTF_8));
             return parsed;
         } catch (Exception ex) {
             Logger.printException(() -> "importFile failure", ex);
@@ -154,11 +154,14 @@ public final class ImportedLyricsStore {
         return out.toString(StandardCharsets.UTF_8.name());
     }
 
-    private static void writeAtomically(File target, String ttml) throws IOException {
+    /**
+     * Writes a file through a temporary file, so a failed write leaves the old file as it is.
+     */
+    static void writeAtomically(File target, byte[] data) throws IOException {
         File temporary = new File(target.getParentFile(), target.getName() + ".tmp");
         try {
             try (FileOutputStream out = new FileOutputStream(temporary)) {
-                out.write(ttml.getBytes(StandardCharsets.UTF_8));
+                out.write(data);
             }
             try {
                 Files.move(temporary.toPath(), target.toPath(),

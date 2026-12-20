@@ -142,6 +142,9 @@ public class Settings extends SharedYouTubeSettings {
 
     // Lyrics
     public static final BooleanSetting LYRICS_ENABLED = new BooleanSetting("morphe_music_lyrics_enabled", TRUE, false);
+    public static final BooleanSetting LYRICS_AUTO_FETCH_DOWNLOADS = new BooleanSetting("morphe_music_lyrics_auto_fetch_downloads", FALSE, false, parent(LYRICS_ENABLED));
+    public static final BooleanSetting LYRICS_AUTO_TRANSLATE_DOWNLOADS = new BooleanSetting("morphe_music_lyrics_auto_translate_downloads", FALSE, false, parent(LYRICS_AUTO_FETCH_DOWNLOADS));
+    public static final StringSetting LYRICS_DOWNLOAD_TRANSLATION_SOURCE = new StringSetting("morphe_music_lyrics_download_translation_source", "follow", false, parent(LYRICS_AUTO_TRANSLATE_DOWNLOADS));
     public static final BooleanSetting LYRICS_KEEP_SCREEN_ON = new BooleanSetting("morphe_music_lyrics_keep_screen_on", FALSE, false, parent(LYRICS_ENABLED));
     public static final String DEFAULT_LYRICS_ORDER =
             "YTMusic,-Captions,Apple,LRCLIB,QQ,NetEase,KuGou,-Luna,-Kuwo,-SpicyLyrics,-PetitLyrics,-bLyrics,-LyricsPlus,-LrcRed,-Unison,-SimpMusic,-AMLL,-LunaBeat,-Lyricify,-Musixmatch,-Spotify,-Deezer,-Genius,";

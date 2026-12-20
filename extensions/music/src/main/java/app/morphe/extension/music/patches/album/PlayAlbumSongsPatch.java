@@ -18,6 +18,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.BiFunction;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -107,7 +108,7 @@ public final class PlayAlbumSongsPatch {
      */
     private static final int BROWSE_ENDPOINT_FIELD = 48687626;
     private static final int BROWSE_ENDPOINT_BROWSE_ID_FIELD = 2;
-    private static final String ALBUM_BROWSE_ID_PREFIX = "MPREb_";
+    static final String ALBUM_BROWSE_ID_PREFIX = "MPREb_";
 
     /**
      * Field numbers of the WatchEndpoint.
@@ -183,11 +184,12 @@ public final class PlayAlbumSongsPatch {
     }
 
     /**
-     * @param songVideoIds The video ids of the songs of the music videos of the page.
-     * @param next         The track to request the album queue at for the tracks after the page,
-     *                     or null if there are none.
+     * @param videoIds The video ids of the page: the songs of the music videos of an album
+     *                 queue, or the videos of a playlist queue.
+     * @param next     The track to request the queue at for the tracks after the page,
+     *                 or null if there are none.
      */
-    record AlbumQueuePage(List<String> songVideoIds, @Nullable QueueTrack next) {
+    record AlbumQueuePage(List<String> videoIds, @Nullable QueueTrack next) {
     }
 
     private static final AlbumQueuePage NO_ALBUM_QUEUE_PAGE = new AlbumQueuePage(
@@ -301,6 +303,23 @@ public final class PlayAlbumSongsPatch {
         return page[0];
     }
 
+    /**
+     * Reads the videos of a playlist queue page, from a watch next response.
+     */
+    static AlbumQueuePage readPlaylistPage(byte[] response, String playlistId) {
+        AlbumQueuePage[] page = {NO_ALBUM_QUEUE_PAGE};
+        AlbumProto.rewritePath(response, PLAYLIST_PANEL_PATH, panel -> {
+            if (playlistId.equals(AlbumProto.stringField(panel, PLAYLIST_PANEL_PLAYLIST_ID_FIELD))) {
+                List<AlbumProto.Field> fields = AlbumProto.parse(panel);
+                page[0] = readQueuePage(fields, readEntries(panel, fields),
+                        (entry, track) -> track.videoId().isEmpty() ? null : track.videoId());
+            }
+            // Only read.
+            return null;
+        });
+        return page[0];
+    }
+
     @Nullable
     private static byte[] rewriteResponse(byte[] response) {
         // The response names the track that is about to play, by its entry in the album queue.
@@ -375,7 +394,7 @@ public final class PlayAlbumSongsPatch {
         String selectedEntryId = index == NO_INDEX ? null : currentEntryId;
 
         List<String> songVideoIds = rememberTrackSongs(playlistId, panel, fields, entries,
-                false).songVideoIds();
+                false).videoIds();
         if (songVideoIds.isEmpty() && selectedEntryId == null) return null;
 
         final long startTime = System.currentTimeMillis();
@@ -467,30 +486,10 @@ public final class PlayAlbumSongsPatch {
     private static AlbumQueuePage rememberTrackSongs(String playlistId, byte[] panel,
                                                      List<AlbumProto.Field> fields,
                                                      List<QueueEntry> entries, boolean isFirstPage) {
-        boolean hasMore = false;
-        for (AlbumProto.Field field : fields) {
-            if (field.number == PLAYLIST_PANEL_CONTINUATIONS_FIELD) {
-                hasMore = true;
-                break;
-            }
-        }
-
-        List<String> songVideoIds = new ArrayList<>();
-        QueueTrack lastTrack = null;
-        for (QueueEntry queueEntry : entries) {
-            byte[] watchEndpoint = queueEntry.watchEndpoint();
-            if (watchEndpoint == null) continue;
-
-            QueueTrack track = new QueueTrack(
-                    AlbumProto.stringField(watchEndpoint, WATCH_ENDPOINT_VIDEO_ID_FIELD),
-                    AlbumProto.varintField(watchEndpoint, WATCH_ENDPOINT_INDEX_FIELD),
-                    queueEntry.entryId());
-            lastTrack = track;
-
+        return readQueuePage(fields, entries, (queueEntry, track) -> {
             String songVideoId = queueEntry.songVideoId();
-            if (songVideoId == null) continue;
+            if (songVideoId == null) return null;
 
-            songVideoIds.add(songVideoId);
             trackSongs.put(new AlbumTrack(playlistId, track.index()),
                     new TrackSong(track.videoId(), songVideoId, track.entryId()));
 
@@ -502,8 +501,42 @@ public final class PlayAlbumSongsPatch {
                 // the entry keeps the most tracks before it.
                 savedQueues.putIfAbsent(entry, panel);
             }
+            return songVideoId;
+        });
+    }
+
+    /**
+     * @param trackReader Reads a track of the queue, and returns the video id the page lists
+     *                    for it, or null to list none.
+     */
+    private static AlbumQueuePage readQueuePage(List<AlbumProto.Field> fields, List<QueueEntry> entries,
+                                                BiFunction<QueueEntry, QueueTrack, String> trackReader) {
+        boolean hasMore = false;
+        for (AlbumProto.Field field : fields) {
+            if (field.number == PLAYLIST_PANEL_CONTINUATIONS_FIELD) {
+                hasMore = true;
+                break;
+            }
         }
-        return new AlbumQueuePage(songVideoIds, hasMore ? lastTrack : null);
+
+        List<String> videoIds = new ArrayList<>();
+        QueueTrack lastTrack = null;
+        for (QueueEntry queueEntry : entries) {
+            byte[] watchEndpoint = queueEntry.watchEndpoint();
+            if (watchEndpoint == null) continue;
+
+            QueueTrack track = new QueueTrack(
+                    AlbumProto.stringField(watchEndpoint, WATCH_ENDPOINT_VIDEO_ID_FIELD),
+                    AlbumProto.varintField(watchEndpoint, WATCH_ENDPOINT_INDEX_FIELD),
+                    queueEntry.entryId());
+            lastTrack = track;
+
+            String videoId = trackReader.apply(queueEntry, track);
+            if (videoId != null) {
+                videoIds.add(videoId);
+            }
+        }
+        return new AlbumQueuePage(videoIds, hasMore ? lastTrack : null);
     }
 
     /**
