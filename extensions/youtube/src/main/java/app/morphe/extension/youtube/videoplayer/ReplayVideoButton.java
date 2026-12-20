@@ -89,7 +89,7 @@ public final class ReplayVideoButton {
                     controlsView,
                     PlayerButton.REPLAY_VIDEO,
                     PlayerIcons.name(getIconBaseName()),
-                    () -> Settings.REPLAY_VIDEO_BUTTON.get() && isAvailable(),
+                    ReplayVideoButton::isAvailable,
                     view -> toggleReplay(),
                     null
             );
@@ -121,8 +121,7 @@ public final class ReplayVideoButton {
     }
 
     /**
-     * @return If a replay can run on this video, by the button or by swiping.
-     *         The button setting only decides if the button is shown.
+     * @return If a replay can run on this video, from the button or a swipe.
      */
     private static boolean isAvailable() {
         return !VideoInformation.lastVideoIdIsShort()

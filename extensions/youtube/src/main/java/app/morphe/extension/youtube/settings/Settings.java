@@ -939,9 +939,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DO_NOT_REMEMBER_LOOP_VIDEO = new BooleanSetting("morphe_do_not_remember_loop_video", FALSE, parent(LOOP_VIDEO_BUTTON));
     public static final BooleanSetting MUTE_VIDEO_BUTTON = new BooleanSetting("morphe_mute_video_button", FALSE, true);
     public static final BooleanSetting REPLAY_VIDEO_BUTTON = new BooleanSetting("morphe_replay_video_button", FALSE, true);
-    // The swipe works without the button, so it is not a child of the button setting.
     public static final BooleanSetting REPLAY_VIDEO_SWIPE = new BooleanSetting("morphe_replay_video_swipe", FALSE);
-    // Only the button rewinds by this duration; the swipe rewind comes from the gesture length.
     public static final IntegerSetting REPLAY_VIDEO_SECONDS = new IntegerSetting("morphe_replay_video_seconds", 4, parent(REPLAY_VIDEO_BUTTON));
     public static final IntegerSetting REPLAY_VIDEO_SLOW_SECONDS = new IntegerSetting("morphe_replay_video_slow_seconds", 3, parentsAny(REPLAY_VIDEO_BUTTON, REPLAY_VIDEO_SWIPE));
     public static final FloatSetting REPLAY_VIDEO_SPEED = new FloatSetting("morphe_replay_video_speed", 0.5f, parentsAny(REPLAY_VIDEO_BUTTON, REPLAY_VIDEO_SWIPE));
@@ -1274,7 +1272,7 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting LIVE_CHAT_BUTTONS_MIGRATED = new BooleanSetting("morphe_live_chat_buttons_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting ENHANCED_AMBIENT_MODE_DEFAULTS_MIGRATED = new BooleanSetting("morphe_enhanced_ambient_mode_defaults_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting ENHANCED_AMBIENT_MODE_PLACEMENT_MIGRATED = new BooleanSetting("morphe_enhanced_ambient_mode_placement_migrated", FALSE, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting REPLAY_VIDEO_SWIPE_MIGRATED = new BooleanSetting("morphe_replay_video_swipe_migrated", FALSE, false, ImportExport.EXCLUDE);
+    private static final BooleanSetting REPLAY_VIDEO_SWIPE_WITHOUT_BUTTON_MIGRATED = new BooleanSetting("morphe_replay_video_swipe_without_button_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_HOME = new EnumSetting<>("morphe_alt_thumbnail_home", ThumbnailOption.ORIGINAL);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_SUBSCRIPTIONS = new EnumSetting<>("morphe_alt_thumbnail_subscription", ThumbnailOption.ORIGINAL);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_LIBRARY = new EnumSetting<>("morphe_alt_thumbnail_library", ThumbnailOption.ORIGINAL);
@@ -1460,7 +1458,7 @@ public class Settings extends SharedYouTubeSettings {
         migrateLiveChatButtons();
         migrateEnhancedAmbientModeDefaults();
         migrateEnhancedAmbientModePlacement();
-        migrateReplayVideoSwipe();
+        migrateReplayVideoSwipeWithoutButton();
 
         // SponsorBlock key namespace unification (sb_* -> morphe_sb_*).
         migrateOldSettingToNew(DEPRECATED_SB_PRIVATE_USER_ID, SB_PRIVATE_USER_ID);
@@ -1804,26 +1802,18 @@ public class Settings extends SharedYouTubeSettings {
     }
 
     /**
-     * The replay swipe was a child of the button setting and on by default, so it only
-     * worked while the button was on. The swipe is now its own switch and off by default.
-     * Preserve the effective behavior: with the button on, an untouched swipe stays on
-     * (a value equal to the old default is not stored), and with the button off, a stored
-     * swipe value must not turn the gesture on by itself. The button and swipe settings
-     * stay in use, so a marker is the only way to tell this already ran.
+     * The replay swipe was a child of the button setting and on by default. It is now independent
+     * of the button and off by default. Keep the swipe on for users who had the button on and
+     * never turned the swipe off (the old default value was not stored).
      */
-    private static void migrateReplayVideoSwipe() {
-        if (REPLAY_VIDEO_SWIPE_MIGRATED.get()) {
+    private static void migrateReplayVideoSwipeWithoutButton() {
+        if (REPLAY_VIDEO_SWIPE_WITHOUT_BUTTON_MIGRATED.get()) {
             return;
         }
-        if (REPLAY_VIDEO_BUTTON.get()) {
-            // Check the raw key so the migration never overwrites an explicit choice.
-            if (!Setting.preferences.preferences.contains(REPLAY_VIDEO_SWIPE.key)) {
-                REPLAY_VIDEO_SWIPE.save(true);
-            }
-        } else if (REPLAY_VIDEO_SWIPE.get()) {
-            REPLAY_VIDEO_SWIPE.save(false);
+        if (REPLAY_VIDEO_BUTTON.get() && !Setting.preferences.preferences.contains(REPLAY_VIDEO_SWIPE.key)) {
+            REPLAY_VIDEO_SWIPE.save(true);
         }
-        REPLAY_VIDEO_SWIPE_MIGRATED.save(true);
+        REPLAY_VIDEO_SWIPE_WITHOUT_BUTTON_MIGRATED.save(true);
     }
 
     /**
