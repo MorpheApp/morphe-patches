@@ -244,6 +244,9 @@ public final class NativePlaylistQueuePatch {
     private static MixChoice pendingMixChoice;
     private static volatile MixChoice pendingMixAddition;
     private static WeakReference<NativePlayback> nativePlaybackRef = new WeakReference<>(null);
+    // Playback wrapper holding the synthetic queue attached by startLocalQueueVideo.
+    // Tracked separately so it can be cleared without claiming native queue ownership.
+    private static WeakReference<NativePlayback> syntheticLocalPlaybackRef = new WeakReference<>(null);
     private static Object originalModel;
     private static Object publishedModel;
     private record TitleWidth(int original, int applied) {}
@@ -296,6 +299,9 @@ public final class NativePlaylistQueuePatch {
                     // Let the setting cache update before checking the chosen provider.
                     Utils.runOnMainThread(() -> {
                         try {
+                            if (Settings.QUEUE_TYPE.key.equals(key) && !LocalQueuePatch.isEnabled()) {
+                                clearLocalQueuePlayback();
+                            }
                             if (!AddToQueuePatch.isNativeQueueEnabled()) {
                                 releaseNativeQueue();
                             } else if (Settings.NATIVE_QUEUE_FETCH_ON_SCROLL.key.equals(key)) {
@@ -2254,6 +2260,7 @@ public final class NativePlaylistQueuePatch {
             if (!playback.patch_attachQueue(renderer(candidate), currentQueueCommand(candidate))) {
                 return false;
             }
+            syntheticLocalPlaybackRef = new WeakReference<>(playback);
             playback.patch_restoreQueueRepeat(PlaylistQueue.REPEAT_OFF);
 
             LocalQueuePatch.setInternalNavigation(true);
@@ -2266,6 +2273,26 @@ public final class NativePlaylistQueuePatch {
         } catch (Exception ex) {
             Logger.printException(() -> "startLocalQueueVideo failure", ex);
             return false;
+        }
+    }
+
+    /**
+     * Clears the synthetic queue attached by {@link #startLocalQueueVideo}, if any.
+     * Called when leaving the Local Queue so the playback wrapper does not keep
+     * operating on the stale snapshot.
+     */
+    public static void clearLocalQueuePlayback() {
+        NativePlayback playback = syntheticLocalPlaybackRef.get();
+        syntheticLocalPlaybackRef = new WeakReference<>(null);
+        if (playback == null) {
+            return;
+        }
+        try {
+            if (!clearNativeQueue(playback)) {
+                Logger.printException(() -> "Could not clear synthetic local queue");
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "clearLocalQueuePlayback failure", ex);
         }
     }
 

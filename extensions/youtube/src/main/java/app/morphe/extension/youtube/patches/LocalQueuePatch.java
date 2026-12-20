@@ -295,6 +295,7 @@ public final class LocalQueuePatch {
             notificationPlaybackDispatched = false;
             save();
         }
+        NativePlaylistQueuePatch.clearLocalQueuePlayback();
         notifyChanged();
     }
 
