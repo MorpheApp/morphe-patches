@@ -34,9 +34,8 @@ import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.misc.toolbar.addToolbarButton
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
-import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
+import app.morphe.patches.shared.misc.fix.proto.addParseWithRegistryMethod
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
-import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
 import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -286,28 +285,8 @@ val navigationBarPatch = patch(
             """
         )
 
-        // The Samples button is parsed with the registry, to keep the reel watch endpoint extension of its command.
-        // The methods have only their parameter registers.
-        Fingerprint(definingClass = EXTENSION_CLASS, name = "getGeneratedRegistry").method.addInstructions(
-            0,
-            """
-                invoke-static { }, $GET_GENERATED_REGISTRY
-                move-result-object v0
-                return-object v0
-            """
-        )
-        parseByteArrayWithRegistryMethodRef.get()!!.let { parseMethod ->
-            Fingerprint(definingClass = EXTENSION_CLASS, name = "parseWithRegistry").method.addInstructions(
-                0,
-                """
-                    check-cast p0, ${parseMethod.parameterTypes.first()}
-                    invoke-static { p0, p1, p2 }, $parseMethod
-                    move-result-object p0
-                    check-cast p0, Lcom/google/protobuf/MessageLite;
-                    return-object p0
-                """
-            )
-        }
+        // The endpoint of the Samples button is an extension of its command, which is kept only with the registry.
+        addParseWithRegistryMethod(EXTENSION_CLASS)
 
         NavigationButtonsListFingerprint.let {
             it.method.apply {

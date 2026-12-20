@@ -31,7 +31,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.google.protobuf.ExtensionRegistryLite;
 import com.google.protobuf.MessageLite;
 
 import java.util.ArrayList;
@@ -231,9 +230,8 @@ public class NavigationBarPatch {
             }
         }
 
-        Object button = createNavigationButton(buttonFactory, SAMPLES_BUTTON_BROWSE_ID,
+        MessageLite button = (MessageLite) createNavigationButton(buttonFactory, SAMPLES_BUTTON_BROWSE_ID,
                 str(SAMPLES_LABEL_STRING_NAME), YTIconType.TAB_SAMPLES_VALUE);
-        if (!(button instanceof MessageLite message)) return;
 
         NavigationEndpoint endpoint = NavigationEndpoint.newBuilder()
                 .setReelWatchEndpoint(ReelWatchEndpoint.newBuilder()
@@ -248,29 +246,22 @@ public class NavigationBarPatch {
                         .setExperienceConfig(ReelExperienceConfig.newBuilder()
                                 .setExperienceType(SAMPLES_REEL_EXPERIENCE_TYPE)))
                 .build();
-        byte[] renderer = PivotBarItemRendererBytes.parseFrom(message.toByteArray()).toBuilder()
+        byte[] renderer = PivotBarItemRendererBytes.parseFrom(button.toByteArray()).toBuilder()
                 .setNavigationEndpoint(endpoint.toByteString())
                 .build().toByteArray();
 
-        buttons.add(homeIndex + 1, parseWithRegistry(message, renderer, getGeneratedRegistry()));
+        buttons.add(homeIndex + 1, parseWithRegistry(button, renderer));
     }
 
     /**
-     * Method is modified during patching to parse the bytes as a message of the class of the message,
-     * with the extension registry. The endpoints are extensions of the command,
+     * Parses a message with the extension registry. The endpoints are extensions of the command,
      * which are lost if the message is parsed without the registry.
+     *
+     * @param message Message of the class to parse.
      */
     @SuppressWarnings({"SameReturnValue", "unused"})
-    private static MessageLite parseWithRegistry(MessageLite message, byte[] bytes, ExtensionRegistryLite registry) {
-        return null;
-    }
-
-    /**
-     * Method is modified during patching to return the extension registry of the app.
-     */
-    @SuppressWarnings("SameReturnValue")
-    private static ExtensionRegistryLite getGeneratedRegistry() {
-        return null;
+    private static MessageLite parseWithRegistry(MessageLite message, byte[] bytes) {
+        return null; // Modified during patching.
     }
 
     /**
