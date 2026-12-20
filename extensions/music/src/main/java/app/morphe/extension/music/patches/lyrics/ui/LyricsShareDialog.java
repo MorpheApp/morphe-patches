@@ -66,6 +66,8 @@ import app.morphe.extension.music.patches.lyrics.romanizers.StopwordsIsoStore;
 import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.StoryFactFetcher;
+import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
+import app.morphe.extension.music.patches.lyrics.storage.DownloadedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.BackgroundMode;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.CardMode;
@@ -1009,8 +1011,12 @@ final class LyricsShareDialog {
                             .append('|').append(word.weight()).append('\n');
                 }
                 shown = buildHashtagLine(weighted, MAX_CARD_KEYWORDS);
-                LyricsCache.putCardAi(track, fromOnDevice ? "keyword_gemini_nano" : "keyword",
+                final String cardKind = fromOnDevice ? "keyword_gemini_nano" : "keyword";
+                LyricsCache.putCardAi(track, cardKind,
                         language, promptTemplate, cappedLines, sb.toString());
+                if (DownloadLyricsSync.isEnabled()) {
+                    DownloadedLyricsStore.saveCardAi(videoId, cardKind, sb.toString());
+                }
             }
         } catch (Throwable ex) {
             Logger.printException(() -> "Failed to extract share-card keywords", ex);
@@ -1178,8 +1184,12 @@ final class LyricsShareDialog {
                             facts.verified(), result.oneLineHook(),
                             result.background(), result.lyricStory(),
                             result.keyMetaphor(), result.moodTags(), label);
-                    LyricsCache.putCardAi(track, fromOnDevice ? "story_gemini_nano" : "story",
+                    final String cardKind = fromOnDevice ? "story_gemini_nano" : "story";
+                    LyricsCache.putCardAi(track, cardKind,
                             language, promptTemplate, cappedLines, result.toJson());
+                    if (DownloadLyricsSync.isEnabled()) {
+                        DownloadedLyricsStore.saveCardAi(videoId, cardKind, result.toJson());
+                    }
                 }
             }
         } catch (Throwable ex) {

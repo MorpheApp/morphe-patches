@@ -205,8 +205,6 @@ val lyricsPatch = patch(
                     ),
                     SwitchPreference("morphe_music_lyrics_allow_transliteration", summary = true),
                     SwitchPreference("morphe_music_lyrics_auto_fetch_downloads", summary = true),
-                    SwitchPreference("morphe_music_lyrics_auto_translate_downloads", summary = true),
-                    ListPreference("morphe_music_lyrics_download_translation_source"),
                     NonInteractivePreference(
                         key = "morphe_music_lyrics_clear_cache",
                         summaryKey = "morphe_music_lyrics_cache_loading_summary",

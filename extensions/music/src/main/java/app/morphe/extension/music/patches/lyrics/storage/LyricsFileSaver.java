@@ -30,8 +30,10 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.patches.lyrics.parsers.LRCGenerator;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLGenerator;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 
@@ -77,11 +79,20 @@ public final class LyricsFileSaver {
             return null;
         }
 
-        String ttmlContent = TTMLGenerator.generate(lyrics, track, creditInfo,
-                translatedLines, romanizedLines, translatedLang, romanizedLang,
-                lyricOffsetMs, segs);
-        if (ttmlContent != null && !ttmlContent.isEmpty()) {
-            writeFile(context, track, lyrics, ttmlContent, "ttml", true);
+        if (Settings.LYRICS_SAVE_LRC.get()) {
+            String lrcContent = LRCGenerator.generate(lyrics, lyricOffsetMs, segs);
+            if (lrcContent != null && !lrcContent.isEmpty()) {
+                writeFile(context, track, lyrics, lrcContent, "lrc", true);
+            } else {
+                writeFile(context, track, lyrics, rebuildPlainText(lyrics.lines()), "txt", true);
+            }
+        } else {
+            String ttmlContent = TTMLGenerator.generate(lyrics, track, creditInfo,
+                    translatedLines, romanizedLines, translatedLang, romanizedLang,
+                    lyricOffsetMs, segs);
+            if (ttmlContent != null && !ttmlContent.isEmpty()) {
+                writeFile(context, track, lyrics, ttmlContent, "ttml", true);
+            }
         }
 
         return primaryPath;
@@ -279,7 +290,8 @@ public final class LyricsFileSaver {
     private static String fileName(TrackInfo track, Lyrics lyrics, String formatType, boolean isGenerated) {
         String name = sanitizeFileName(track.artist() + " - " + track.title());
         String provider;
-        if (isGenerated && "ttml".equals(formatType)) {
+        if (isGenerated && ("ttml".equals(formatType) || "lrc".equals(formatType)
+                || "txt".equals(formatType))) {
             provider = "Morphe";
         } else {
             provider = sanitizeFileName(lyrics.providerName());
@@ -295,7 +307,7 @@ public final class LyricsFileSaver {
             case "ttml" -> "application/ttml+xml";
             case "lyricsfile.yaml" -> "text/yaml";
             case "json", "mxm.json", "sp.json", "dzr.json", "ytm.json" -> "application/json";
-            case "plain", "txt" -> "text/plain";
+            case "plain", "txt", "lrc" -> "text/plain";
             default -> "application/octet-stream";
         };
     }

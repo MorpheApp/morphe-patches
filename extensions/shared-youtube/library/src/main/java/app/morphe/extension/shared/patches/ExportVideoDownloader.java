@@ -778,8 +778,10 @@ public final class ExportVideoDownloader {
                 return read;
             });
 
+            ExportLyricsTags lyrics = ExportLyricsTags.forVideo(video.videoId);
             ExportResult result = OfflineVideoExporter.writeStreams(sources, extractors, formats, video.title,
-                    null, () -> new AudioTagWriter.Tags(video.title, video.author, null, getArtwork(video)),
+                    null, () -> new AudioTagWriter.Tags(video.title, video.author, null, getArtwork(video),
+                            lyrics == null ? null : lyrics.ttml(), lyrics == null ? null : lyrics.lrc()),
                     video.videoId.hashCode(), notification);
             String text = str("morphe_export_download_saved", result.location());
             notification.showResult(text, result.uri(), result.mimeType());

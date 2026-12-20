@@ -108,6 +108,8 @@ import app.morphe.extension.music.patches.lyrics.romanizers.RubyGenerator;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.patches.lyrics.session.LockScreenLyrics;
 import app.morphe.extension.music.patches.lyrics.session.MiniplayerLyrics;
+import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
+import app.morphe.extension.music.patches.lyrics.storage.DownloadedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsFileSaver;
 import app.morphe.extension.music.settings.preference.LyricsDuetPaletteSheet;
 import app.morphe.extension.music.patches.lyrics.ui.GapLineView.GapInterval;
@@ -4811,6 +4813,14 @@ public final class LyricsPanelView extends FrameLayout
                                     @Nullable String localDictionary, boolean fromEmbedded) {
         final boolean romaOk = LyricsMerge.hasText(lines);
         romanizedLines = romaOk ? lines : null;
+        // Keep downloaded lyrics complete: the reading follows the panel's state.
+        if (romaOk && DownloadLyricsSync.isEnabled()) {
+            final String videoId = LyricsManager.getInstance().getActiveVideoId();
+            final Lyrics active = lyrics != null ? lyrics : LyricsManager.getInstance().getCurrentLyrics();
+            if (videoId != null && active != null) {
+                DownloadedLyricsStore.saveRomanization(videoId, lines, active.lines().size());
+            }
+        }
         romanizedFromGoogle = romaOk && fromGoogle;
         romanizedFromAI = romaOk && fromAI;
         romanizedFromEmbedded = romaOk && fromEmbedded;

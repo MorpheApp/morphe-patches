@@ -197,20 +197,6 @@ public final class LyricsTranslator {
         });
     }
 
-    /**
-     * Translates lyrics synchronously using one provider for background download prefetching.
-     * Reuses the same cache and validation rules as playback translation.
-     */
-    @Nullable
-    public static List<String> translateWithProviderForDownload(
-            String provider, TrackInfo track, String source, String language, List<String> lines) {
-        ProviderTranslation result = translateWithProvider(provider, track, source, language, lines);
-        if (result == null || result == UNCHANGED || !hasTranslation(result.lines(), lines)) {
-            return null;
-        }
-        return result.lines();
-    }
-
     @Nullable
     private static ProviderTranslation translateWithProvider(
             String provider, TrackInfo track, String source, String language,

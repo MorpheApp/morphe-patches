@@ -21,9 +21,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.music.patches.album.AlbumRequests;
 import app.morphe.extension.music.patches.album.PlaylistRequest;
-import app.morphe.extension.music.patches.lyrics.derive.LyricsLanguageDetector;
-import app.morphe.extension.music.patches.lyrics.derive.LyricsTranslator;
-import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
@@ -41,22 +38,15 @@ import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
 
 /**
  * Keeps {@link DownloadedLyricsStore} synchronized with in-app and native offline downloads:
- * promotes existing cached lyrics (including embedded sidecars, derived translations, and AI
- * section tags) first, otherwise fetches base lyrics (and optionally translates) in the
- * background, and removes saved offline files when a download is deleted.
+ * promotes existing cached lyrics (including embedded sidecars, cached translations and AI
+ * section tags) first, otherwise fetches base lyrics in the background, and removes saved
+ * offline files when a download is deleted.
  */
 @SuppressWarnings("unused")
 public final class DownloadLyricsSync {
 
     private static final long SONG_METADATA_TIMEOUT_MS = 5_000L;
     private static final long PLAYLIST_TRACK_DELAY_MS = 300L;
-
-    private static final String TRANSLATION_SOURCE_FOLLOW = "follow";
-    private static final Set<String> ALLOWED_DOWNLOAD_TRANSLATORS = Set.of(
-            ProcessingProviders.GOOGLE,
-            ProcessingProviders.DEEPL,
-            ProcessingProviders.GEMINI_NANO
-    );
 
     private static final ExecutorService executor = Executors.newSingleThreadExecutor(
             runnable -> {
@@ -192,10 +182,6 @@ public final class DownloadLyricsSync {
         return Settings.LYRICS_ENABLED.get() && Settings.LYRICS_AUTO_FETCH_DOWNLOADS.get();
     }
 
-    private static boolean isAutoTranslateEnabled() {
-        return Settings.LYRICS_AUTO_TRANSLATE_DOWNLOADS.get();
-    }
-
     private static void enqueuePlaylistBatch(List<String> videoIds, int batchGen) {
         if (batchGeneration.get() != batchGen || videoIds.isEmpty()) {
             return;
@@ -319,9 +305,8 @@ public final class DownloadLyricsSync {
     }
 
     /**
-     * Promotes cached lyrics (and embedded/derived sidecars + AI sections) if present;
-     * otherwise fetches base lyrics. When auto-translate is enabled and the target language
-     * is still missing, promotes cached translation or fetches from the configured source.
+     * Promotes cached lyrics (and embedded/derived sidecars, cached translations and AI sections)
+     * if present; otherwise fetches base lyrics from the network.
      *
      * @return {@code true} if a network fetch was attempted.
      */
@@ -349,13 +334,6 @@ public final class DownloadLyricsSync {
             }
         }
 
-        if (saved == null || isStale(videoId, batchGen)) {
-            return didNetwork;
-        }
-
-        if (isAutoTranslateEnabled() && ensureTranslationSaved(videoId, track, saved, batchGen)) {
-            didNetwork = true;
-        }
         return didNetwork;
     }
 
@@ -490,82 +468,6 @@ public final class DownloadLyricsSync {
             saveIfCurrent(videoId, batchGen, () ->
                     DownloadedLyricsStore.saveSections(videoId, cachedSections));
         }
-    }
-
-    /**
-     * Ensures the target translation is stored for {@code videoId}. Checks embedded and cached
-     * translations first, then fetches from the configured download translation source.
-     *
-     * @return {@code true} if a provider fetch was attempted.
-     */
-    private static boolean ensureTranslationSaved(String videoId, TrackInfo track,
-                                                  Lyrics lyrics, int batchGen) {
-        String language = LyricsAvailability.translationLanguage();
-        List<String> sourceLines = textLines(lyrics);
-        if (sourceLines.isEmpty()
-                || hasLanguageTranslation(lyrics, language, sourceLines.size())
-                || !LyricsLanguageDetector.needsTranslation(lyrics.lines(), language)) {
-            return false;
-        }
-
-        String source = lyrics.providerName();
-        List<String> cached =
-                LyricsCache.findCachedTranslation(track, source, language, sourceLines);
-        if (cached != null) {
-            saveIfCurrent(videoId, batchGen, () ->
-                    DownloadedLyricsStore.saveTranslation(videoId, language, cached));
-            return false;
-        }
-
-        List<String> providers = resolveDownloadTranslationProviders();
-        if (providers.isEmpty()) {
-            return false;
-        }
-
-        boolean attempted = false;
-        for (String provider : providers) {
-            if (isStale(videoId, batchGen) || Thread.currentThread().isInterrupted()) {
-                return attempted;
-            }
-            boolean needsNetwork = !ProcessingProviders.isOnDevice(provider);
-            if (needsNetwork && !Utils.isNetworkConnected()) {
-                continue;
-            }
-            attempted = true;
-            try {
-                List<String> translated = LyricsTranslator.translateWithProviderForDownload(
-                        provider, track, source, language, sourceLines);
-                if (translated != null && translated.size() == sourceLines.size()) {
-                    if (saveIfCurrent(videoId, batchGen, () ->
-                            DownloadedLyricsStore.saveTranslation(videoId, language, translated))) {
-                        Logger.printDebug(() -> "Saved offline translation for " + videoId
-                                + " (" + language + ") via " + provider);
-                    }
-                    return true;
-                }
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Offline translation failed via "
-                        + provider + " for " + videoId, ex);
-            }
-        }
-        return attempted;
-    }
-
-    private static List<String> resolveDownloadTranslationProviders() {
-        String mode = Settings.LYRICS_DOWNLOAD_TRANSLATION_SOURCE.get();
-        if (mode == null || mode.isEmpty() || TRANSLATION_SOURCE_FOLLOW.equals(mode)) {
-            List<String> enabled = ProcessingProviders.enabledProviders(
-                    Settings.LYRICS_TRANSLATION_PROVIDERS.get(),
-                    ProcessingProviders.TRANSLATION_ORDER);
-            List<String> allowed = new ArrayList<>();
-            for (String provider : enabled) {
-                if (ALLOWED_DOWNLOAD_TRANSLATORS.contains(provider)) {
-                    allowed.add(provider);
-                }
-            }
-            return allowed;
-        }
-        return ALLOWED_DOWNLOAD_TRANSLATORS.contains(mode) ? List.of(mode) : List.of();
     }
 
     private static boolean hasLanguageTranslation(Lyrics lyrics, String target, int lineCount) {

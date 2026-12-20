@@ -107,8 +107,6 @@ public class LyricsMatchTest {
         assertFalse(LyricsMatch.isValidLyrics(lyrics, track));
     }
 
-    // ---- formatProviderName ----
-
     @Test
     public void formatProviderName_nullAndIdBecomeDisplayName() {
         assertEquals("Spicy Lyrics", LyricsMatch.formatProviderName(null));
