@@ -140,6 +140,8 @@ private val navigationBarResourcePatch = patch {
             ResourceGroup(
                 "drawable",
                 "morphe_watch_later_selected.xml",
+                "morphe_downloads_selected.xml",
+                "morphe_history_selected.xml",
                 "morphe_outline_video_library_24.xml",
                 "morphe_fill_video_library_24.xml"
             )
@@ -370,7 +372,7 @@ val navigationBarPatch = patch(
         // Hook navigation button created, in order to hide them.
         hookNavigationButtonCreated(EXTENSION_CLASS)
 
-        // The app has no selected icon for the Watch later icon, which the Watch later button uses.
+        // Reuse the Watch later enum to access YouTube's selected navigation icon map.
         val watchLaterIcon = WatchLaterIconEnumFingerprint.instructionMatches.last().getFieldAccessed()
         SetEnumMapFingerprint.let {
             // The navigation bar hook patch adds the notification icon fix to the same method.
@@ -385,7 +387,7 @@ val navigationBarPatch = patch(
                     insertIndex,
                     """
                         sget-object t0, $watchLaterIcon
-                        invoke-static { v$mapRegister, t0 }, $EXTENSION_CLASS->setWatchLaterSelectedIcon(Ljava/util/EnumMap;Ljava/lang/Enum;)V
+                        invoke-static { v$mapRegister, t0 }, $EXTENSION_CLASS->setSelectedNavigationIcons(Ljava/util/EnumMap;Ljava/lang/Enum;)V
                     """
                 )
             }
