@@ -222,21 +222,33 @@ public final class CaptionChannelMemory {
         Map<String, ChannelMemory> channels = new LinkedHashMap<>();
         if (json.isEmpty()) return new Stored(null, channels);
         try {
-            JSONObject root = new JSONObject(json);
-            JSONArray array = root.getJSONArray(KEY_CHANNELS);
+            // Data saved before the style was stored is a bare array of channels.
+            // Its visibility choices have no style, so they are forgotten on load
+            // (see channels()), while bilingual choices carry over.
+            JSONObject root = json.trim().startsWith("[") ? null : new JSONObject(json);
+            JSONArray array = root == null ? new JSONArray(json) : root.getJSONArray(KEY_CHANNELS);
             for (int i = 0, length = array.length(); i < length; i++) {
-                JSONObject entry = array.getJSONObject(i);
+                JSONObject entry = array.optJSONObject(i);
+                if (entry == null) continue;
                 ChannelMemory memory = new ChannelMemory(
-                        entry.has(KEY_VISIBILITY) ? entry.getBoolean(KEY_VISIBILITY) : null,
-                        entry.has(KEY_BILINGUAL) ? entry.getBoolean(KEY_BILINGUAL) : null);
-                String id = entry.getString(KEY_ID);
+                        choice(entry, KEY_VISIBILITY), choice(entry, KEY_BILINGUAL));
+                String id = entry.optString(KEY_ID);
                 if (!id.isEmpty() && !memory.isEmpty()) channels.put(id, memory);
             }
-            return new Stored(root.optString(KEY_STYLE, null), capped(channels));
+            String style = root == null ? null : root.optString(KEY_STYLE, null);
+            return new Stored(style, capped(channels));
         } catch (JSONException ex) {
-            Logger.printException(() -> "Could not parse caption channel memory", ex);
+            // Malformed data cannot address a channel. Ignore it instead of
+            // reporting an exception on every start until the next save.
+            Logger.printInfo(() -> "Could not parse caption channel memory", ex);
             return new Stored(null, new LinkedHashMap<>());
         }
+    }
+
+    @Nullable
+    private static Boolean choice(JSONObject entry, String key) {
+        Object value = entry.opt(key);
+        return value instanceof Boolean choice ? choice : null;
     }
 
     static String encode(Stored stored) {
