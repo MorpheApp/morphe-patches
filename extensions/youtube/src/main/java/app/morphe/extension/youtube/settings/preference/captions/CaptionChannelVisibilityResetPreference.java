@@ -14,6 +14,8 @@ import android.preference.Preference;
 import android.util.AttributeSet;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory;
 
 @SuppressWarnings({"unused", "deprecation"})
@@ -38,8 +40,24 @@ public final class CaptionChannelVisibilityResetPreference extends Preference {
     @Override
     protected void onClick() {
         if (!CaptionChannelMemory.hasVisibilityChoices()) return;
-        CaptionChannelMemory.clearVisibility();
-        notifyChanged();
-        Utils.showToastShort(str("morphe_caption_channel_memory_reset_done"));
+        String channelId = VideoInformation.getChannelId();
+        boolean currentChannel = CaptionChannelMemory.hasVisibilityChoiceForChannel(channelId);
+        var builder = new CustomDialog.Builder(getContext())
+                .setTitle(getTitle().toString())
+                .setMessage(str("morphe_caption_channel_memory_reset_message"))
+                .setOkButton(str("morphe_caption_channel_memory_reset_all"), () -> {
+                    CaptionChannelMemory.clearVisibility();
+                    notifyChanged();
+                    Utils.showToastShort(str("morphe_caption_channel_memory_reset_done"));
+                })
+                .setCancelButton();
+        if (currentChannel) {
+            builder.setNeutralButton(str("morphe_caption_channel_memory_reset_current"), () -> {
+                CaptionChannelMemory.clearVisibilityForChannel(channelId);
+                notifyChanged();
+                Utils.showToastShort(str("morphe_caption_channel_memory_reset_current_done"));
+            });
+        }
+        builder.show();
     }
 }
