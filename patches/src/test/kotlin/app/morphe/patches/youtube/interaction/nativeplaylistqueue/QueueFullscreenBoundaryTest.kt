@@ -46,13 +46,24 @@ class QueueFullscreenBoundaryTest {
                     public interface PlaybackController {}
                     public static String videoId = "";
                     public static String getVideoId() { return videoId; }
+                    public static boolean lastVideoIdIsShort() { return false; }
                 }
             """,
             "PlayerType" to """
                 package app.morphe.extension.youtube.shared;
                 public enum PlayerType {
-                    WATCH_WHILE_FULLSCREEN, WATCH_WHILE_MINIMIZED;
+                    NONE, HIDDEN, WATCH_WHILE_MINIMIZED, WATCH_WHILE_FULLSCREEN,
+                    WATCH_WHILE_SLIDING_MINIMIZED_DISMISSED, INLINE_MINIMAL;
                     public static PlayerType getCurrent() { return WATCH_WHILE_MINIMIZED; }
+                    public boolean isNoneHiddenOrSlidingMinimized() {
+                        return this == NONE || this == HIDDEN || this == WATCH_WHILE_SLIDING_MINIMIZED_DISMISSED;
+                    }
+                }
+            """,
+            "ShortsPlayerState" to """
+                package app.morphe.extension.youtube.shared;
+                public class ShortsPlayerState {
+                    public static boolean isOpen() { return false; }
                 }
             """,
             "Settings" to """

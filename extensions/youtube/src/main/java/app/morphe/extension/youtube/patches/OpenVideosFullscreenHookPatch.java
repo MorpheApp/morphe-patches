@@ -149,7 +149,7 @@ public class OpenVideosFullscreenHookPatch {
             final boolean lastVideoIdIsShort = VideoInformation.lastVideoIdIsShort();
             if (shortsPlayerOpen
                     || lastVideoIdIsShort
-                    || playerType.isNoneHiddenOrMinimized()
+                    || playerType.isNoneHiddenOrSlidingMinimized()
                     || playerType == PlayerType.INLINE_MINIMAL) {
                 shouldEnterFullscreen = false;
                 Logger.printDebug(() -> "Not opening video fullscreen (PlayerType: " + playerType
