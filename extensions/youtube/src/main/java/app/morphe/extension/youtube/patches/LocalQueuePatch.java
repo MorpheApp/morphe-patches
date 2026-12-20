@@ -67,6 +67,8 @@ public final class LocalQueuePatch {
     private static final long ADVANCE_GUARD_MILLISECONDS = 5000;
 
     private static final long END_OF_VIDEO_TOLERANCE_MILLISECONDS = 5000;
+    private static final long PLAYBACK_LOAD_TIMEOUT_MILLISECONDS = 45000;
+    private static final long NOTIFICATION_PLAYBACK_TIMEOUT_MILLISECONDS = 45000;
 
     public static final int CONNECTION_TIMEOUT_MILLISECONDS = 5000;
 
@@ -86,9 +88,16 @@ public final class LocalQueuePatch {
      */
     @GuardedBy("LOCK")
     private static final Set<String> metadataLoading = new HashSet<>();
+    @GuardedBy("LOCK")
+    @Nullable
+    private static String pendingPlaybackVideoId;
+    @GuardedBy("LOCK")
+    private static long playbackAttemptGeneration;
     private static volatile long lastAdvanceTime;
     @Nullable
     private static volatile String pendingNotificationVideoId;
+    @GuardedBy("LOCK")
+    private static long notificationPlaybackGeneration;
     private static volatile boolean notificationPlaybackDispatched;
     private static volatile boolean notificationPlaybackLifecycleCallbacksRegistered;
 
@@ -168,7 +177,8 @@ public final class LocalQueuePatch {
 
     /** Whether the Local Queue has an item in the requested direction from the current video. */
     public static boolean canNavigate(boolean next) {
-        if (!isEnabled()) return false;
+        if (!isEnabled() || ShortsPlayerState.isOpen()
+                || PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) return false;
 
         synchronized (LOCK) {
             load();
@@ -185,7 +195,8 @@ public final class LocalQueuePatch {
      * The controls stay available in the player, but a missing adjacent queue item is a no-op.
      */
     public static boolean onPlayerControlPressed(boolean next) {
-        if (!isEnabled()) return false;
+        if (!isEnabled() || ShortsPlayerState.isOpen()
+                || PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) return false;
 
         if (!isAdvanceGuardActive() && canNavigate(next)) {
             if (next) {
@@ -233,7 +244,7 @@ public final class LocalQueuePatch {
             notifyChanged();
             // Queue the item before starting it so onVideoChanged can retain it in history.
             if (playNow) {
-                if (startPlayback(videoId)) {
+                if (startPlayback(videoId, true)) {
                     lastAdvanceTime = System.currentTimeMillis();
                 } else {
                     Utils.showSnackbarShort(str("morphe_local_queue_play_failed"));
@@ -254,6 +265,11 @@ public final class LocalQueuePatch {
             if (videoId.equals(pendingNotificationVideoId)) {
                 pendingNotificationVideoId = null;
                 notificationPlaybackDispatched = false;
+                notificationPlaybackGeneration++;
+            }
+            if (videoId.equals(pendingPlaybackVideoId)) {
+                pendingPlaybackVideoId = null;
+                playbackAttemptGeneration++;
             }
             save();
         }
@@ -281,8 +297,11 @@ public final class LocalQueuePatch {
             if (items.isEmpty() && played.isEmpty()) return;
             items.clear();
             played.clear();
+            pendingPlaybackVideoId = null;
+            playbackAttemptGeneration++;
             pendingNotificationVideoId = null;
             notificationPlaybackDispatched = false;
+            notificationPlaybackGeneration++;
             save();
         }
         notifyChanged();
@@ -297,6 +316,7 @@ public final class LocalQueuePatch {
         synchronized (LOCK) {
             pendingNotificationVideoId = null;
             notificationPlaybackDispatched = false;
+            notificationPlaybackGeneration++;
         }
         notifyChanged();
         if (!startPlayback(videoId)) {
@@ -329,6 +349,7 @@ public final class LocalQueuePatch {
             if (index < 0) return false;
             pendingNotificationVideoId = null;
             notificationPlaybackDispatched = false;
+            notificationPlaybackGeneration++;
 
             requeued = new ArrayList<>(played.subList(index, played.size()));
             played.subList(index, played.size()).clear();
@@ -336,7 +357,6 @@ public final class LocalQueuePatch {
             for (Item item : requeued) requeuedIds.add(item.videoId);
             items.removeIf(item -> requeuedIds.contains(item.videoId));
             items.addAll(0, requeued);
-            while (items.size() > MAX_ITEMS) items.remove(items.size() - 1);
             save();
         }
 
@@ -366,28 +386,30 @@ public final class LocalQueuePatch {
      */
     public static boolean shouldCancelNavigation(Enum<?> navigationIntent) {
         try {
-            if (!isEnabled()) {
+            if (!isEnabled() || ShortsPlayerState.isOpen()
+                    || PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) {
                 return false;
             }
 
             final String name = navigationIntent.name();
             Logger.printDebug(() -> "Navigation intent: " + name);
             if ("PREVIOUS".equals(name)) {
-                navigatePrevious();
-                return true;
+                return navigatePrevious();
             }
             if (!"NEXT".equals(name) && !"AUTOPLAY".equals(name) && !"AUTONAV".equals(name)) {
                 return false;
             }
 
-            if (!isAdvanceGuardActive()) {
-                advance();
+            if (size() == 0) {
+                return false;
             }
-            // In Local Queue mode, an empty queue must not fall through to YouTube's mix or suggestions.
-            return true;
+            if (pendingNotificationVideoId != null || isAdvanceGuardActive()) {
+                return true;
+            }
+            return advance();
         } catch (Exception ex) {
             Logger.printException(() -> "shouldCancelNavigation failure", ex);
-            return isEnabled();
+            return false;
         }
     }
 
@@ -397,11 +419,12 @@ public final class LocalQueuePatch {
      */
     public static boolean onNotificationNext(MediaControls controls) {
         try {
-            if (!isEnabled()) {
+            if (!isEnabled() || ShortsPlayerState.isOpen()) {
                 return false;
             }
 
             final String videoId;
+            final long generation;
             synchronized (LOCK) {
                 load();
                 if (pendingNotificationVideoId != null) {
@@ -413,18 +436,16 @@ public final class LocalQueuePatch {
                 videoId = items.get(0).videoId;
                 pendingNotificationVideoId = videoId;
                 notificationPlaybackDispatched = false;
+                generation = ++notificationPlaybackGeneration;
             }
             notifyChanged();
 
             Activity activity = Utils.getActivity();
             if (isActivityVisible(activity)) {
-                synchronized (LOCK) {
-                    notificationPlaybackDispatched = true;
-                }
                 if (Utils.isCurrentlyOnMainThread()) {
-                    startNotificationPlayback(videoId);
+                    dispatchNotificationPlayback(activity, videoId, generation);
                 } else {
-                    Utils.runOnMainThread(() -> startNotificationPlayback(videoId));
+                    Utils.runOnMainThread(() -> dispatchNotificationPlayback(activity, videoId, generation));
                 }
             } else {
                 registerNotificationPlaybackLifecycleCallbacks();
@@ -433,8 +454,40 @@ public final class LocalQueuePatch {
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "onNotificationNext failure", ex);
-            return pendingNotificationVideoId != null || isEnabled();
+            synchronized (LOCK) {
+                pendingNotificationVideoId = null;
+                notificationPlaybackDispatched = false;
+                notificationPlaybackGeneration++;
+            }
+            notifyChanged();
+            return false;
         }
+    }
+
+    /** Routes notification Previous to Local Queue history when Local Queue is active. */
+    public static boolean onNotificationPrevious(MediaControls controls) {
+        if (!isEnabled() || ShortsPlayerState.isOpen()) return false;
+        return onPlayerControlPressed(false);
+    }
+
+    private static void dispatchNotificationPlayback(Activity activity, String videoId, long generation) {
+        if (!isActivityVisible(activity)) {
+            synchronized (LOCK) {
+                if (generation == notificationPlaybackGeneration
+                        && videoId.equals(pendingNotificationVideoId)) {
+                    notificationPlaybackDispatched = false;
+                }
+            }
+            registerNotificationPlaybackLifecycleCallbacks();
+            return;
+        }
+
+        synchronized (LOCK) {
+            if (generation != notificationPlaybackGeneration
+                    || !videoId.equals(pendingNotificationVideoId)) return;
+            notificationPlaybackDispatched = true;
+        }
+        startNotificationPlayback(videoId, generation);
     }
 
     private static void registerNotificationPlaybackLifecycleCallbacks() {
@@ -458,25 +511,29 @@ public final class LocalQueuePatch {
         if (!isActivityVisible(activity)) return;
 
         final String videoId;
+        final long generation;
         synchronized (LOCK) {
             if (pendingNotificationVideoId == null || notificationPlaybackDispatched) return;
             videoId = pendingNotificationVideoId;
+            generation = notificationPlaybackGeneration;
             notificationPlaybackDispatched = true;
         }
 
         Utils.runOnMainThreadDelayed(() -> {
             boolean stillPending;
             synchronized (LOCK) {
-                stillPending = videoId.equals(pendingNotificationVideoId);
+                stillPending = generation == notificationPlaybackGeneration
+                        && videoId.equals(pendingNotificationVideoId);
             }
             if (!stillPending) {
                 return;
             }
             if (isActivityVisible(activity)) {
-                startNotificationPlayback(videoId);
+                startNotificationPlayback(videoId, generation);
             } else {
                 synchronized (LOCK) {
-                    if (videoId.equals(pendingNotificationVideoId)) {
+                    if (generation == notificationPlaybackGeneration
+                            && videoId.equals(pendingNotificationVideoId)) {
                         notificationPlaybackDispatched = false;
                     }
                 }
@@ -484,14 +541,17 @@ public final class LocalQueuePatch {
         }, 100);
     }
 
-    private static void startNotificationPlayback(String videoId) {
+    private static void startNotificationPlayback(String videoId, long generation) {
         try {
             if (LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false)) {
                 synchronized (LOCK) {
-                    if (videoId.equals(pendingNotificationVideoId)) {
+                    if (generation == notificationPlaybackGeneration
+                            && videoId.equals(pendingNotificationVideoId)) {
                         notificationPlaybackDispatched = true;
                     }
                 }
+                Utils.runOnMainThreadDelayed(() -> clearTimedOutNotificationPlayback(videoId, generation),
+                        NOTIFICATION_PLAYBACK_TIMEOUT_MILLISECONDS);
                 return;
             }
         } catch (Exception ex) {
@@ -499,12 +559,28 @@ public final class LocalQueuePatch {
         }
 
         synchronized (LOCK) {
-            if (videoId.equals(pendingNotificationVideoId)) {
+            if (generation == notificationPlaybackGeneration
+                    && videoId.equals(pendingNotificationVideoId)) {
                 pendingNotificationVideoId = null;
                 notificationPlaybackDispatched = false;
+                notificationPlaybackGeneration++;
             }
         }
         notifyChanged();
+    }
+
+    private static void clearTimedOutNotificationPlayback(String videoId, long generation) {
+        boolean cleared = false;
+        synchronized (LOCK) {
+            if (generation == notificationPlaybackGeneration
+                    && videoId.equals(pendingNotificationVideoId)) {
+                pendingNotificationVideoId = null;
+                notificationPlaybackDispatched = false;
+                notificationPlaybackGeneration++;
+                cleared = true;
+            }
+        }
+        if (cleared) notifyChanged();
     }
 
     /**
@@ -540,9 +616,7 @@ public final class LocalQueuePatch {
                 return true;
             }
 
-            advance();
-            // Stop YouTube from starting a suggested or mix video after the Local Queue ends.
-            return true;
+            return advance();
         } catch (Exception ex) {
             Logger.printException(() -> "shouldCancelEndOfVideo failure", ex);
             return false;
@@ -557,6 +631,11 @@ public final class LocalQueuePatch {
         final Item next;
         synchronized (LOCK) {
             load();
+            // Notification Next already owns the queue head. Do not let an ENDED or
+            // navigation callback launch the same video while its dispatch is pending.
+            if (pendingNotificationVideoId != null) {
+                return true;
+            }
             if (items.isEmpty()) {
                 return false;
             }
@@ -580,9 +659,21 @@ public final class LocalQueuePatch {
     }
 
     private static boolean startNext(Item next) {
-        final boolean started = startPlayback(next.videoId);
+        final boolean started = startPlayback(next.videoId, true);
         if (!started) {
             lastAdvanceTime = 0;
+            if (!canStartPlayback()) return false;
+            synchronized (LOCK) {
+                final int index = indexOf(items, next.videoId);
+                if (index >= 0) {
+                    items.remove(index);
+                    save();
+                }
+            }
+            notifyChanged();
+            if (size() > 0) {
+                return advance();
+            }
         }
         return started;
     }
@@ -597,9 +688,18 @@ public final class LocalQueuePatch {
     }
 
     private static boolean startPlayback(String videoId) {
+        return startPlayback(videoId, false);
+    }
+
+    private static boolean startPlayback(String videoId, boolean advanceOnLoadTimeout) {
         if (!canStartPlayback()) {
             Logger.printDebug(() -> "Cannot start queued video, no running activity");
             return false;
+        }
+
+        synchronized (LOCK) {
+            pendingPlaybackVideoId = null;
+            playbackAttemptGeneration++;
         }
 
         Logger.printDebug(() -> "Starting queued video: " + videoId);
@@ -607,13 +707,57 @@ public final class LocalQueuePatch {
             return false;
         }
 
-        // Keep the queued item until the actual video ID changes. If this is already the
-        // current video, the player may not emit another ID change, so move it now.
-        if (LoadVideoPatch.isAppShown() && videoId.equals(VideoInformation.getVideoId())) {
-            moveToPlayed(videoId);
-            notifyChanged();
+        if (LoadVideoPatch.isAppShown()) {
+            if (videoId.equals(VideoInformation.getVideoId())) {
+                synchronized (LOCK) {
+                    pendingPlaybackVideoId = null;
+                    playbackAttemptGeneration++;
+                    moveToPlayed(videoId);
+                }
+                notifyChanged();
+            } else if (advanceOnLoadTimeout) {
+                final long attempt;
+                synchronized (LOCK) {
+                    pendingPlaybackVideoId = videoId;
+                    attempt = ++playbackAttemptGeneration;
+                }
+                Utils.runOnMainThreadDelayed(
+                        () -> handlePlaybackLoadTimeout(videoId, attempt), PLAYBACK_LOAD_TIMEOUT_MILLISECONDS);
+            }
         }
         return true;
+    }
+
+    private static void handlePlaybackLoadTimeout(String videoId, long attempt) {
+        boolean advanceAfterFailure = false;
+        boolean changed = false;
+        if (PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) {
+            synchronized (LOCK) {
+                if (attempt == playbackAttemptGeneration && videoId.equals(pendingPlaybackVideoId)) {
+                    pendingPlaybackVideoId = null;
+                    playbackAttemptGeneration++;
+                }
+            }
+            return;
+        }
+        synchronized (LOCK) {
+            if (attempt != playbackAttemptGeneration || !videoId.equals(pendingPlaybackVideoId)) return;
+            pendingPlaybackVideoId = null;
+            playbackAttemptGeneration++;
+
+            if (videoId.equals(VideoInformation.getVideoId())) {
+                moveToPlayed(videoId);
+                changed = true;
+            } else if (!items.isEmpty() && items.get(0).videoId.equals(videoId)) {
+                items.remove(0);
+                save();
+                changed = true;
+                advanceAfterFailure = !items.isEmpty();
+            }
+        }
+
+        if (changed) notifyChanged();
+        if (advanceAfterFailure) advance();
     }
 
     private static int previousPlayedIndex(String currentVideoId) {
@@ -673,19 +817,31 @@ public final class LocalQueuePatch {
     }
 
     public static void onVideoChanged(String videoId) {
-        synchronized (LOCK) {
-            if (isEnabled()) {
-                if (pendingNotificationVideoId == null || videoId.equals(pendingNotificationVideoId)) {
+        try {
+            if (videoId == null || PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) {
+                return;
+            }
+
+            synchronized (LOCK) {
+                pendingPlaybackVideoId = null;
+                playbackAttemptGeneration++;
+                if (isEnabled()
+                        && (pendingNotificationVideoId == null || videoId.equals(pendingNotificationVideoId))) {
                     moveToPlayed(videoId);
                 }
+                // A different video becoming active means the notification target was
+                // abandoned. Clear it so future notification Next presses are not blocked.
+                if (pendingNotificationVideoId != null) {
+                    pendingNotificationVideoId = null;
+                    notificationPlaybackDispatched = false;
+                    notificationPlaybackGeneration++;
+                }
             }
-            if (videoId != null && videoId.equals(pendingNotificationVideoId)) {
-                pendingNotificationVideoId = null;
-                notificationPlaybackDispatched = false;
-            }
+            lastAdvanceTime = 0;
+            notifyChanged();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onVideoChanged failure", ex);
         }
-        lastAdvanceTime = 0;
-        notifyChanged();
     }
 
     /**
