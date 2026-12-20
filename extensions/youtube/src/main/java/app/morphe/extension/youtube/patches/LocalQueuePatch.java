@@ -442,6 +442,9 @@ public final class LocalQueuePatch {
             } else {
                 // Dispatch through the playback service so the video starts in
                 // the background; fall back to dispatching once shown again.
+                // Marking the advance guard keeps a racing end-of-video from
+                // starting the same queued video a second time.
+                lastAdvanceTime = System.currentTimeMillis();
                 Utils.runOnMainThreadNowOrLater(() -> dispatchNotificationPlaybackInBackground(videoId));
             }
             // Do not let YouTube advance its unrelated native/mix queue while the target waits.
@@ -523,6 +526,11 @@ public final class LocalQueuePatch {
     }
 
     private static void dispatchNotificationPlaybackInBackground(String videoId) {
+        synchronized (LOCK) {
+            if (!videoId.equals(pendingNotificationVideoId)) {
+                return;
+            }
+        }
         if (!startPlaybackInBackground(videoId)) {
             registerNotificationPlaybackLifecycleCallbacks();
             return;
