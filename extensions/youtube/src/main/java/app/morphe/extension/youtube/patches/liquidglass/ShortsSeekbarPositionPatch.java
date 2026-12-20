@@ -38,6 +38,7 @@ public final class ShortsSeekbarPositionPatch {
     private static final int pageContainerId = ResourceUtils.getIdIdentifier("reel_player_page_container");
 
     private static final Map<ViewGroup, Boolean> trackedWrappers = new WeakHashMap<>();
+    private static final Map<View, int[]> originalMargins = new WeakHashMap<>();
     private static final int[] LOCATION = new int[2];
 
     private ShortsSeekbarPositionPatch() {
@@ -64,15 +65,17 @@ public final class ShortsSeekbarPositionPatch {
             if (trackedWrappers.containsKey(wrapper)) {
                 return;
             }
-            if (!ShortsSeekbarSettings.isSeekbarChanged() || !isShortsWrapper(wrapper)) {
+            if (!isShortsWrapper(wrapper)) {
                 return;
             }
 
             trackedWrappers.put(wrapper, Boolean.TRUE);
-            // The seekbar is moved outside the bounds of its parents.
-            disableAncestorClipping(wrapper);
             wrapper.addOnAttachStateChangeListener(new WrapperEnforcer(wrapper));
-            applyShortsPositioning(wrapper);
+            if (ShortsSeekbarSettings.isSeekbarChanged()) {
+                // The seekbar is moved outside the bounds of its parents.
+                disableAncestorClipping(wrapper);
+                applyShortsPositioning(wrapper);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "onInlineTimeBarWrapperLayout failure", ex);
         }
@@ -147,14 +150,24 @@ public final class ShortsSeekbarPositionPatch {
                 child.setTranslationY(0f);
             }
 
+            if (ShortsSeekbarSettings.isSeekbarChanged()) {
+                disableAncestorClipping(wrapper);
+            }
+
             final int sideMarginDp = ShortsSeekbarSettings.sideMarginDp;
-            if (sideMarginDp > 0 && timeBarReferenceId != 0) {
+            if (timeBarReferenceId != 0) {
                 View reference = root.findViewById(timeBarReferenceId);
                 if (reference != null && reference.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params) {
-                    final int sidePx = Dim.dp(sideMarginDp);
-                    if (params.leftMargin != sidePx || params.rightMargin != sidePx) {
-                        params.leftMargin = sidePx;
-                        params.rightMargin = sidePx;
+                    int[] orig = originalMargins.get(reference);
+                    if (orig == null) {
+                        orig = new int[]{params.leftMargin, params.rightMargin};
+                        originalMargins.put(reference, orig);
+                    }
+                    final int targetLeft = sideMarginDp > 0 ? Dim.dp(sideMarginDp) : orig[0];
+                    final int targetRight = sideMarginDp > 0 ? Dim.dp(sideMarginDp) : orig[1];
+                    if (params.leftMargin != targetLeft || params.rightMargin != targetRight) {
+                        params.leftMargin = targetLeft;
+                        params.rightMargin = targetRight;
                         reference.setLayoutParams(params);
                     }
                 }
@@ -182,12 +195,17 @@ public final class ShortsSeekbarPositionPatch {
 
         @Override
         public void onViewDetachedFromWindow(View view) {
-            view.getViewTreeObserver().removeOnPreDrawListener(this);
+            ViewTreeObserver vto = view.getViewTreeObserver();
+            if (vto != null && vto.isAlive()) {
+                vto.removeOnPreDrawListener(this);
+            }
         }
 
         @Override
         public boolean onPreDraw() {
-            applyShortsPositioning(wrapper);
+            if (ShortsSeekbarSettings.isSeekbarChanged()) {
+                applyShortsPositioning(wrapper);
+            }
             return true;
         }
     }

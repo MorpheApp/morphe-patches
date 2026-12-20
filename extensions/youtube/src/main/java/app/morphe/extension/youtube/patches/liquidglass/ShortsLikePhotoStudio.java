@@ -285,13 +285,19 @@ public final class ShortsLikePhotoStudio {
         scrollLp.topMargin = Math.round(dp(density, 4));
         root.addView(scroll, scrollLp);
 
-        pickBtn.setOnClickListener(v -> ShortsLikePhotoSettings.launchPicker(() -> {
-            pickBtn.setText(str("morphe_shorts_like_photo_studio_change"));
-            clearBtn.setVisibility(View.VISIBLE);
-            enabledSw.setChecked(true);
-            preview.liked = true;
-            preview.invalidate();
-        }));
+        Runnable[] activePickCb = new Runnable[1];
+        pickBtn.setOnClickListener(v -> {
+            Runnable cb = () -> {
+                if (!dialog.isShowing() || activity.isFinishing() || activity.isDestroyed()) return;
+                pickBtn.setText(str("morphe_shorts_like_photo_studio_change"));
+                clearBtn.setVisibility(View.VISIBLE);
+                enabledSw.setChecked(true);
+                preview.liked = true;
+                preview.invalidate();
+            };
+            activePickCb[0] = cb;
+            ShortsLikePhotoSettings.launchPicker(cb);
+        });
         clearBtn.setOnClickListener(v -> {
             ShortsLikePhotoSettings.clearPhoto();
             pickBtn.setText(str("morphe_shorts_like_photo_studio_pick"));
@@ -323,6 +329,8 @@ public final class ShortsLikePhotoStudio {
 
         dialog.setContentView(root);
         dialog.setOnDismissListener(d -> {
+            activePickCb[0] = null;
+            ShortsLikePhotoSettings.clearPendingPickCallback();
             ShortsLikePhotoSettings.saveAll();
             ShortsCustomLikePatch.invalidateAll();
             if (onDismissCallback != null) onDismissCallback.run();

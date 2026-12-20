@@ -22,6 +22,7 @@ import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
+import android.media.ExifInterface;
 import android.net.Uri;
 
 import androidx.annotation.Nullable;
@@ -30,6 +31,10 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -67,7 +72,9 @@ public final class ShortsLikePhotoSettings {
     private static volatile boolean renderBorderState;
     private static volatile boolean bitmapLoaded;
     @Nullable
-    private static volatile Runnable pendingPickCallback;
+    private static volatile WeakReference<Runnable> pendingPickCallbackRef;
+    private static final AtomicLong PHOTO_GENERATION = new AtomicLong(0);
+    private static final ExecutorService PHOTO_IO_EXECUTOR = Executors.newSingleThreadExecutor();
 
     static {
         load();
@@ -130,10 +137,19 @@ public final class ShortsLikePhotoSettings {
         ShortsCustomLikePatch.invalidateAll();
     }
 
+    public static void clearPendingPickCallback() {
+        pendingPickCallbackRef = null;
+    }
+
     public static void clearPhoto() {
+        PHOTO_GENERATION.incrementAndGet();
         File file = photoFile();
         if (file.exists() && !file.delete()) {
             Logger.printException(() -> "Could not delete the Shorts like photo");
+        }
+        File tmp = tempPhotoFile();
+        if (tmp.exists() && !tmp.delete()) {
+            Logger.printException(() -> "Could not delete temporary Shorts like photo");
         }
         synchronized (ShortsLikePhotoSettings.class) {
             rawBitmap = null;
@@ -160,11 +176,55 @@ public final class ShortsLikePhotoSettings {
         return new File(Utils.getContext().getFilesDir(), FILE_NAME);
     }
 
+    private static File tempPhotoFile() {
+        return new File(Utils.getContext().getFilesDir(), FILE_NAME + ".tmp");
+    }
+
+    private static Bitmap applyExifOrientation(Context context, Uri uri, Bitmap decoded) {
+        try (InputStream is = context.getContentResolver().openInputStream(uri)) {
+            if (is == null) return decoded;
+            ExifInterface exif = new ExifInterface(is);
+            final int orientation = exif.getAttributeInt(
+                    ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+            Matrix matrix = new Matrix();
+            switch (orientation) {
+                case ExifInterface.ORIENTATION_ROTATE_90 -> matrix.setRotate(90f);
+                case ExifInterface.ORIENTATION_ROTATE_180 -> matrix.setRotate(180f);
+                case ExifInterface.ORIENTATION_ROTATE_270 -> matrix.setRotate(270f);
+                case ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.setScale(-1f, 1f);
+                case ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.setScale(1f, -1f);
+                case ExifInterface.ORIENTATION_TRANSPOSE -> {
+                    matrix.setRotate(90f);
+                    matrix.postScale(-1f, 1f);
+                }
+                case ExifInterface.ORIENTATION_TRANSVERSE -> {
+                    matrix.setRotate(270f);
+                    matrix.postScale(-1f, 1f);
+                }
+                default -> {
+                    return decoded;
+                }
+            }
+            Bitmap oriented = Bitmap.createBitmap(
+                    decoded, 0, 0, decoded.getWidth(), decoded.getHeight(), matrix, true);
+            if (oriented != decoded) {
+                decoded.recycle();
+            }
+            return oriented;
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Could not read EXIF orientation: " + ex.getMessage());
+            return decoded;
+        }
+    }
+
     /**
-     * Decodes, scales and saves the picked photo. Called off the main thread.
+     * Decodes, orients, scales and atomically saves the picked photo. Called on a serial background executor.
      */
     @Nullable
-    private static Bitmap savePickedUri(Context context, Uri uri) throws IOException {
+    private static Bitmap savePickedUri(Context context, Uri uri, long generation) throws IOException {
+        if (PHOTO_GENERATION.get() != generation) {
+            return null;
+        }
         BitmapFactory.Options bounds = new BitmapFactory.Options();
         bounds.inJustDecodeBounds = true;
         try (InputStream is = context.getContentResolver().openInputStream(uri)) {
@@ -187,11 +247,53 @@ public final class ShortsLikePhotoSettings {
             if (is == null) return null;
             decoded = BitmapFactory.decodeStream(is, null, opts);
         }
-        if (decoded == null) return null;
+        if (decoded == null || PHOTO_GENERATION.get() != generation) {
+            return null;
+        }
 
+        decoded = applyExifOrientation(context, uri, decoded);
         Bitmap scaled = scaleDownToFit(decoded, MAX_DIM_PX);
-        try (FileOutputStream fos = new FileOutputStream(photoFile())) {
-            scaled.compress(Bitmap.CompressFormat.PNG, 100, fos);
+
+        File tmp = tempPhotoFile();
+        boolean compressed;
+        try (FileOutputStream fos = new FileOutputStream(tmp)) {
+            compressed = scaled.compress(Bitmap.CompressFormat.PNG, 100, fos);
+            fos.flush();
+        }
+        if (!compressed || tmp.length() == 0) {
+            //noinspection ResultOfMethodCallIgnored
+            tmp.delete();
+            return null;
+        }
+        synchronized (ShortsLikePhotoSettings.class) {
+            if (PHOTO_GENERATION.get() != generation) {
+                //noinspection ResultOfMethodCallIgnored
+                tmp.delete();
+                return null;
+            }
+            File out = photoFile();
+            if (!tmp.renameTo(out)) {
+                File backup = new File(Utils.getContext().getFilesDir(), FILE_NAME + ".bak");
+                boolean hadOut = out.exists();
+                if (hadOut && backup.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    backup.delete();
+                }
+                boolean backedUp = !hadOut || out.renameTo(backup);
+                if (!backedUp || !tmp.renameTo(out)) {
+                    if (backedUp && backup.exists() && !out.exists()) {
+                        //noinspection ResultOfMethodCallIgnored
+                        backup.renameTo(out);
+                    }
+                    //noinspection ResultOfMethodCallIgnored
+                    tmp.delete();
+                    return null;
+                }
+                if (backup.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    backup.delete();
+                }
+            }
         }
         return scaled;
     }
@@ -294,14 +396,14 @@ public final class ShortsLikePhotoSettings {
             return;
         }
 
-        pendingPickCallback = onPicked;
+        pendingPickCallbackRef = new WeakReference<>(onPicked);
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("image/*");
         try {
             fragment.startActivityForResult(intent, PICK_PHOTO_REQUEST_CODE);
         } catch (ActivityNotFoundException ex) {
-            pendingPickCallback = null;
+            pendingPickCallbackRef = null;
             Logger.printException(() -> "No photo picker found", ex);
         }
     }
@@ -311,19 +413,20 @@ public final class ShortsLikePhotoSettings {
      */
     public static void handleActivityResult(Context context, int resultCode, @Nullable Intent data) {
         try {
-            Runnable callback = pendingPickCallback;
-            pendingPickCallback = null;
+            WeakReference<Runnable> callbackRef = pendingPickCallbackRef;
+            pendingPickCallbackRef = null;
             if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
                 return;
             }
 
             Uri uri = data.getData();
             Context appContext = context.getApplicationContext();
-            // Read off the main thread, because the document provider can download the file first.
-            Utils.runOnBackgroundThread(() -> {
+            final long generation = PHOTO_GENERATION.incrementAndGet();
+            // Serial executor guarantees newer picks and Remove never race older writes.
+            PHOTO_IO_EXECUTOR.execute(() -> {
                 Bitmap saved = null;
                 try {
-                    saved = savePickedUri(appContext, uri);
+                    saved = savePickedUri(appContext, uri, generation);
                 } catch (Exception ex) {
                     Logger.printException(() -> "Could not save the picked photo", ex);
                 }
@@ -331,11 +434,17 @@ public final class ShortsLikePhotoSettings {
 
                 Utils.runOnMainThread(() -> {
                     try {
+                        if (PHOTO_GENERATION.get() != generation) {
+                            return;
+                        }
                         if (picked == null) {
                             Utils.showToastShort(str("morphe_shorts_like_photo_toast_invalid"));
                             return;
                         }
                         synchronized (ShortsLikePhotoSettings.class) {
+                            if (PHOTO_GENERATION.get() != generation) {
+                                return;
+                            }
                             rawBitmap = picked;
                             renderBitmap = null;
                             bitmapLoaded = true;
@@ -344,6 +453,7 @@ public final class ShortsLikePhotoSettings {
                         saveAll();
                         ShortsCustomLikePatch.invalidateAll();
                         Utils.showToastShort(str("morphe_shorts_like_photo_toast_updated"));
+                        Runnable callback = callbackRef != null ? callbackRef.get() : null;
                         if (callback != null) callback.run();
                     } catch (Exception ex) {
                         Logger.printException(() -> "handleActivityResult picked failure", ex);

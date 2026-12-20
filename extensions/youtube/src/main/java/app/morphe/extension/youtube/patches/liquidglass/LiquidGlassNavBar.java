@@ -70,6 +70,10 @@ public final class LiquidGlassNavBar {
         final LiquidGlassEngine.Surface surface;
         final LiquidGlassEngine.Surface searchSurface;
         boolean listenerAttached;
+        ViewTreeObserver.OnScrollChangedListener scrollListener;
+        ViewTreeObserver.OnPreDrawListener preDrawListener;
+        View.OnAttachStateChangeListener attachListener;
+        WeakReference<ViewTreeObserver> observedVtoRef = new WeakReference<>(null);
         int lastSourceScrollHash;
         int lastBarWinX = Integer.MIN_VALUE;
         int lastBarWinY = Integer.MIN_VALUE;
@@ -103,7 +107,7 @@ public final class LiquidGlassNavBar {
     private static WeakReference<View> blurSourceRef = new WeakReference<>(null);
     private static WeakReference<View> activeBarRef = new WeakReference<>(null);
     private static WeakReference<View> activeMiniRef = new WeakReference<>(null);
-    private static GlassState activeBarState;
+    private static WeakReference<GlassState> activeBarStateRef = new WeakReference<>(null);
     private static boolean recordingOwnBackdrop;
 
     // Hold and drag state, with a lifted magnifying lens.
@@ -114,6 +118,8 @@ public final class LiquidGlassNavBar {
     private static boolean sentCancelToBar;
     private static float touchDownX;
     private static float touchDownY;
+    private static float lastTouchX;
+    private static float lastTouchY;
     private static float lensFingerX;
     private static float lensCurrentX;
     private static float lensLiftProgress; // 0 = seated, 1 = lifted above/below capsule
@@ -123,13 +129,24 @@ public final class LiquidGlassNavBar {
     private static WeakReference<View> lensOverlayRootRef = new WeakReference<>(null);
     private static FloatingLensOverlay lensOverlay;
     private static long lensLastFrameMs;
+    @Nullable
+    private static MotionEvent pendingRecycleCancel;
+
+    private static final Runnable RECYCLE_CANCEL_RUNNABLE = () -> {
+        MotionEvent ev = pendingRecycleCancel;
+        pendingRecycleCancel = null;
+        if (ev != null) {
+            ev.recycle();
+        }
+    };
 
     private static final Runnable HOLD_RUNNABLE = () -> {
-        if (touchActive && !touchInSearch && !draggingLens && LiquidGlassSettings.holdDragTabs) {
-            View bar = activeBarRef.get();
-            if (bar != null && activeBarState != null) {
-                startDragLens(bar, activeBarState, touchDownX);
-            }
+        View bar = activeBarRef.get();
+        GlassState state = activeBarStateRef.get();
+        if (touchActive && !touchInSearch && !draggingLens && LiquidGlassSettings.holdDragTabs
+                && bar != null && state != null && bar.isAttachedToWindow() && bar.isShown()
+                && state.lastMainCapsule.contains(lastTouchX, lastTouchY)) {
+            startDragLens(bar, state, lastTouchX);
         }
     };
 
@@ -211,7 +228,7 @@ public final class LiquidGlassNavBar {
         if (event == null) {
             return null;
         }
-        GlassState state = activeBarState;
+        GlassState state = activeBarStateRef.get();
         if (bar == null || state == null || bar != activeBarRef.get()
                 || !bar.isShown() || !LiquidGlassSettings.isNavbarActive()) {
             return event;
@@ -228,6 +245,8 @@ public final class LiquidGlassNavBar {
             switch (action) {
                 case MotionEvent.ACTION_DOWN -> {
                     MAIN_HANDLER.removeCallbacks(HOLD_RUNNABLE);
+                    dragTabs.clear();
+                    hoveredTabIndex = -1;
                     touchActive = false;
                     touchInSearch = false;
                     draggingLens = false;
@@ -250,6 +269,8 @@ public final class LiquidGlassNavBar {
                         touchActive = true;
                         touchDownX = lx;
                         touchDownY = ly;
+                        lastTouchX = lx;
+                        lastTouchY = ly;
                         lensFingerX = lx;
                         MAIN_HANDLER.postDelayed(HOLD_RUNNABLE, HOLD_ACTIVATE_MS);
                     }
@@ -258,6 +279,8 @@ public final class LiquidGlassNavBar {
                     if (!touchActive) {
                         return event;
                     }
+                    lastTouchX = lx;
+                    lastTouchY = ly;
                     if (touchInSearch) {
                         boolean inside = expandContains(state.lastSearchCircle, lx, ly, 16f * density);
                         if (inside != state.searchPressed) {
@@ -270,9 +293,21 @@ public final class LiquidGlassNavBar {
                     if (LiquidGlassSettings.holdDragTabs) {
                         float dx = Math.abs(lx - touchDownX);
                         float dy = Math.abs(ly - touchDownY);
-                        if (!draggingLens && dx > touchSlop && dx > dy * 0.9f) {
-                            MAIN_HANDLER.removeCallbacks(HOLD_RUNNABLE);
-                            startDragLens(bar, state, lx);
+                        if (!draggingLens) {
+                            if (dy > touchSlop && dy >= dx) {
+                                MAIN_HANDLER.removeCallbacks(HOLD_RUNNABLE);
+                                touchActive = false;
+                                return event;
+                            }
+                            if (!state.lastMainCapsule.contains(lx, ly) && dy > touchSlop) {
+                                MAIN_HANDLER.removeCallbacks(HOLD_RUNNABLE);
+                                touchActive = false;
+                                return event;
+                            }
+                            if (dx > touchSlop && dx > dy * 0.9f) {
+                                MAIN_HANDLER.removeCallbacks(HOLD_RUNNABLE);
+                                startDragLens(bar, state, lx);
+                            }
                         }
                         if (draggingLens) {
                             lensFingerX = lx;
@@ -302,18 +337,23 @@ public final class LiquidGlassNavBar {
                         return null;
                     }
                     if (draggingLens) {
-                        View target = (hoveredTabIndex >= 0 && hoveredTabIndex < dragTabs.size())
+                        boolean validRelease = expandContains(state.lastMainCapsule, lx, ly, 40f * density);
+                        View target = (validRelease && hoveredTabIndex >= 0 && hoveredTabIndex < dragTabs.size())
                                 ? dragTabs.get(hoveredTabIndex) : null;
                         dismissDragLens();
+                        dragTabs.clear();
+                        hoveredTabIndex = -1;
                         touchActive = false;
                         draggingLens = false;
                         boolean alreadyCancelled = sentCancelToBar;
                         sentCancelToBar = false;
-                        if (target != null) {
+                        if (target != null && target.isAttachedToWindow() && target.isShown()) {
                             target.post(target::performClick);
                         }
                         return alreadyCancelled ? null : cancelCopy(event);
                     }
+                    dragTabs.clear();
+                    hoveredTabIndex = -1;
                     touchActive = false;
                     sentCancelToBar = false;
                 }
@@ -327,6 +367,8 @@ public final class LiquidGlassNavBar {
                     if (draggingLens) {
                         dismissDragLens();
                     }
+                    dragTabs.clear();
+                    hoveredTabIndex = -1;
                     touchActive = false;
                     touchInSearch = false;
                     draggingLens = false;
@@ -340,8 +382,15 @@ public final class LiquidGlassNavBar {
     }
 
     private static MotionEvent cancelCopy(MotionEvent original) {
+        MAIN_HANDLER.removeCallbacks(RECYCLE_CANCEL_RUNNABLE);
+        if (pendingRecycleCancel != null) {
+            pendingRecycleCancel.recycle();
+            pendingRecycleCancel = null;
+        }
         MotionEvent cancel = MotionEvent.obtain(original);
         cancel.setAction(MotionEvent.ACTION_CANCEL);
+        pendingRecycleCancel = cancel;
+        MAIN_HANDLER.post(RECYCLE_CANCEL_RUNNABLE);
         return cancel;
     }
 
@@ -413,6 +462,10 @@ public final class LiquidGlassNavBar {
         }
         lensOverlay = null;
         lensOverlayRootRef = new WeakReference<>(null);
+        if (!draggingLens) {
+            dragTabs.clear();
+            hoveredTabIndex = -1;
+        }
     }
 
     private static void collectVisibleTabs(View bar, List<View> out) {
@@ -469,7 +522,7 @@ public final class LiquidGlassNavBar {
             GlassState state = getOrCreateState(drawable, hostView, isNavbar);
             if (state.isNavbar) {
                 activeBarRef = new WeakReference<>(hostView);
-                activeBarState = state;
+                activeBarStateRef = new WeakReference<>(state);
             } else {
                 activeMiniRef = new WeakReference<>(hostView);
             }
@@ -520,10 +573,17 @@ public final class LiquidGlassNavBar {
                     state.lastSearchCircle.set(SCRATCH_SEARCH);
                     state.hasDetachedSearch = true;
                     alignTabsInsideCapsule(hostView, SCRATCH_MAIN);
+                } else {
+                    resetTabsAlignment(hostView);
+                    state.lastSearchCircle.setEmpty();
+                    state.searchPressed = false;
+                    state.searchPressScale = 1f;
                 }
             } else if (state.isNavbar) {
                 resetTabsAlignment(hostView);
                 state.lastSearchCircle.setEmpty();
+                state.searchPressed = false;
+                state.searchPressScale = 1f;
             }
             state.lastMainCapsule.set(SCRATCH_MAIN);
 
@@ -785,7 +845,7 @@ public final class LiquidGlassNavBar {
      */
     private static final class FloatingLensOverlay extends Drawable {
         private WeakReference<View> barRef;
-        private GlassState state;
+        private WeakReference<GlassState> stateRef;
         private final LiquidGlassEngine.Surface lensSurface = new LiquidGlassEngine.Surface("lg_drag_lens");
         private final LiquidGlassEngine.Params lp = new LiquidGlassEngine.Params();
         private final RectF lensRect = new RectF();
@@ -797,12 +857,12 @@ public final class LiquidGlassNavBar {
 
         FloatingLensOverlay(View bar, GlassState state) {
             this.barRef = new WeakReference<>(bar);
-            this.state = state;
+            this.stateRef = new WeakReference<>(state);
         }
 
         void attach(View bar, GlassState state) {
             this.barRef = new WeakReference<>(bar);
-            this.state = state;
+            this.stateRef = new WeakReference<>(state);
         }
 
         @Override
@@ -816,6 +876,7 @@ public final class LiquidGlassNavBar {
 
         private void drawLens(Canvas canvas) {
             View bar = barRef.get();
+            GlassState state = stateRef.get();
             if (bar == null || state == null || !bar.isAttachedToWindow() || (!draggingLens && !lensDismissing)) {
                 MAIN_HANDLER.post(LiquidGlassNavBar::removeLensOverlay);
                 return;
@@ -998,6 +1059,78 @@ public final class LiquidGlassNavBar {
     }
 
     private static void ensureViewObservers(View hostView, GlassState state) {
+        if (state.attachListener == null) {
+            WeakReference<GlassState> stateWeak = new WeakReference<>(state);
+            state.scrollListener = () -> {
+                GlassState s = stateWeak.get();
+                if (s == null) return;
+                View v = s.viewRef.get();
+                if (v != null && v.isShown() && v.getVisibility() == View.VISIBLE) {
+                    v.invalidate();
+                }
+            };
+            state.preDrawListener = () -> {
+                try {
+                    GlassState s = stateWeak.get();
+                    if (s == null) return true;
+                    View v = s.viewRef.get();
+                    if (v == null || !v.isAttachedToWindow() || !v.isShown() || v.getAlpha() <= 0f) {
+                        return true;
+                    }
+                    v.getLocationInWindow(BAR_LOC);
+                    boolean moved = BAR_LOC[0] != s.lastBarWinX || BAR_LOC[1] != s.lastBarWinY;
+                    View src = blurSourceRef.get();
+                    int hash = src != null ? quickStateHash(src) : 0;
+                    if (moved || hash != s.lastSourceScrollHash) {
+                        s.lastBarWinX = BAR_LOC[0];
+                        s.lastBarWinY = BAR_LOC[1];
+                        s.lastSourceScrollHash = hash;
+                        v.invalidate();
+                    }
+                } catch (Exception ex) {
+                    Logger.printException(() -> "onPreDraw failure", ex);
+                }
+                return true;
+            };
+            state.attachListener = new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(View v) {
+                    GlassState s = stateWeak.get();
+                    if (s != null) {
+                        attachVtoListeners(v, s);
+                    }
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(View v) {
+                    GlassState s = stateWeak.get();
+                    if (s != null) {
+                        detachVtoListeners(v, s);
+                        if (s.isNavbar && activeBarRef.get() == v) {
+                            MAIN_HANDLER.removeCallbacks(HOLD_RUNNABLE);
+                            touchActive = false;
+                            touchInSearch = false;
+                            draggingLens = false;
+                            sentCancelToBar = false;
+                            dragTabs.clear();
+                            hoveredTabIndex = -1;
+                            removeLensOverlay();
+                            activeBarStateRef = new WeakReference<>(null);
+                            activeBarRef = new WeakReference<>(null);
+                        } else if (s.isMiniplayer && activeMiniRef.get() == v) {
+                            activeMiniRef = new WeakReference<>(null);
+                        }
+                    }
+                }
+            };
+            hostView.addOnAttachStateChangeListener(state.attachListener);
+        }
+        if (hostView.isAttachedToWindow()) {
+            attachVtoListeners(hostView, state);
+        }
+    }
+
+    private static void attachVtoListeners(View hostView, GlassState state) {
         if (state.listenerAttached) {
             return;
         }
@@ -1006,33 +1139,30 @@ public final class LiquidGlassNavBar {
             return;
         }
         state.listenerAttached = true;
-        vto.addOnScrollChangedListener(() -> {
-            View v = state.viewRef.get();
-            if (v != null && v.isShown() && v.getVisibility() == View.VISIBLE) {
-                v.invalidate();
+        state.observedVtoRef = new WeakReference<>(vto);
+        if (state.scrollListener != null) {
+            vto.addOnScrollChangedListener(state.scrollListener);
+        }
+        if (state.preDrawListener != null) {
+            vto.addOnPreDrawListener(state.preDrawListener);
+        }
+    }
+
+    private static void detachVtoListeners(View hostView, GlassState state) {
+        ViewTreeObserver vto = state.observedVtoRef.get();
+        if (vto == null || !vto.isAlive()) {
+            vto = hostView.getViewTreeObserver();
+        }
+        if (vto != null && vto.isAlive()) {
+            if (state.scrollListener != null) {
+                vto.removeOnScrollChangedListener(state.scrollListener);
             }
-        });
-        vto.addOnPreDrawListener(() -> {
-            try {
-                View v = state.viewRef.get();
-                if (v == null || !v.isAttachedToWindow() || !v.isShown() || v.getAlpha() <= 0f) {
-                    return true;
-                }
-                v.getLocationInWindow(BAR_LOC);
-                boolean moved = BAR_LOC[0] != state.lastBarWinX || BAR_LOC[1] != state.lastBarWinY;
-                View src = blurSourceRef.get();
-                int hash = src != null ? quickStateHash(src) : 0;
-                if (moved || hash != state.lastSourceScrollHash) {
-                    state.lastBarWinX = BAR_LOC[0];
-                    state.lastBarWinY = BAR_LOC[1];
-                    state.lastSourceScrollHash = hash;
-                    v.invalidate();
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "onPreDraw failure", ex);
+            if (state.preDrawListener != null) {
+                vto.removeOnPreDrawListener(state.preDrawListener);
             }
-            return true;
-        });
+        }
+        state.observedVtoRef = new WeakReference<>(null);
+        state.listenerAttached = false;
     }
 
     private static int quickStateHash(View root) {

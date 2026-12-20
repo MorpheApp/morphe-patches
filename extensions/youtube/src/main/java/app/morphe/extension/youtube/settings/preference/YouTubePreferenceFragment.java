@@ -88,4 +88,10 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
             ShortsLikePhotoSettings.handleActivityResult(getContext(), resultCode, data);
         }
     }
+
+    @Override
+    public void onDestroy() {
+        ShortsLikePhotoSettings.clearPendingPickCallback();
+        super.onDestroy();
+    }
 }

@@ -22,9 +22,11 @@ import android.widget.TextView;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
 import androidx.annotation.Nullable;
@@ -66,7 +68,7 @@ public final class ShortsCustomLikePatch {
             "reel_player_overlay_tap_feedback_stub"
     );
     private static final Map<ViewGroup, Boolean> trackedRoots = new WeakHashMap<>();
-    private static final List<OverlayTracker> activeTrackers = new ArrayList<>();
+    private static final Set<OverlayTracker> activeTrackers = Collections.newSetFromMap(new WeakHashMap<>());
     private static final int[] BIG_LOC = new int[2];
     private static final int[] ROOT_LOC = new int[2];
 
@@ -90,7 +92,7 @@ public final class ShortsCustomLikePatch {
             if (!isPatchIncluded() || !(view instanceof ViewGroup root) || trackedRoots.containsKey(root)) {
                 return;
             }
-            if (overlayContainerId == 0 || !ShortsLikePhotoSettings.isActive()) {
+            if (overlayContainerId == 0) {
                 return;
             }
             trackedRoots.put(root, Boolean.TRUE);
@@ -112,12 +114,9 @@ public final class ShortsCustomLikePatch {
     }
 
     public static void invalidateAll() {
-        for (int i = activeTrackers.size() - 1; i >= 0; i--) {
-            OverlayTracker t = activeTrackers.get(i);
+        for (OverlayTracker t : new ArrayList<>(activeTrackers)) {
             ViewGroup ov = t.overlayRef.get();
-            if (ov == null) {
-                activeTrackers.remove(i);
-            } else {
+            if (ov != null) {
                 t.forceRescan = true;
                 ov.postInvalidate();
             }
@@ -139,6 +138,7 @@ public final class ShortsCustomLikePatch {
         private float lockedBigSizeFrac = 0.85f;
         private long lastBigScanMs;
         private boolean layoutDirty = true;
+        private boolean wasInactive = true;
         private long lastOverlayFindMs;
 
         RootListener(ViewGroup root) {
@@ -151,42 +151,60 @@ public final class ShortsCustomLikePatch {
         @Override
         public void onViewAttachedToWindow(View v) {
             ViewTreeObserver vto = v.getViewTreeObserver();
-            vto.addOnGlobalLayoutListener(this);
-            vto.addOnPreDrawListener(this);
+            if (vto != null && vto.isAlive()) {
+                vto.addOnGlobalLayoutListener(this);
+                vto.addOnPreDrawListener(this);
+            }
             layoutDirty = true;
         }
 
         @Override
         public void onViewDetachedFromWindow(View v) {
             ViewTreeObserver vto = v.getViewTreeObserver();
-            vto.removeOnGlobalLayoutListener(this);
-            vto.removeOnPreDrawListener(this);
-            for (OverlayTracker t : trackers.values()) {
-                t.restoreAndHide();
+            if (vto != null && vto.isAlive()) {
+                vto.removeOnGlobalLayoutListener(this);
+                vto.removeOnPreDrawListener(this);
             }
-            hideBigHeart();
+            for (OverlayTracker t : trackers.values()) {
+                t.release();
+                activeTrackers.remove(t);
+            }
+            trackers.clear();
+            bigHeartTargets.clear();
+            genericTapTargets.clear();
+            hideBigHeart(true);
+            wasInactive = true;
         }
 
-        private void hideBigHeart() {
+        private void hideBigHeart(boolean releaseView) {
             ImageView muted = mutedBigTargetRef.get();
             if (muted != null && muted.getImageAlpha() == 0) {
                 muted.setImageAlpha(255);
             }
             mutedBigTargetRef = new WeakReference<>(null);
             lockedBigViewRef = new WeakReference<>(null);
-            if (bigHeartOverlay != null && bigHeartOverlay.getVisibility() != View.GONE) {
-                bigHeartOverlay.setVisibility(View.GONE);
+            if (bigHeartOverlay != null) {
+                if (bigHeartOverlay.getVisibility() != View.GONE) {
+                    bigHeartOverlay.setVisibility(View.GONE);
+                }
+                if (releaseView) {
+                    if (bigHeartOverlay.getParent() instanceof ViewGroup pg) {
+                        pg.removeView(bigHeartOverlay);
+                    }
+                    bigHeartOverlay = null;
+                    lastBigBitmap = null;
+                }
             }
         }
 
         private void updateBigHeart(long now) {
             if (!ShortsLikePhotoSettings.bigHeartEnabled || (bigHeartIds.length == 0 && bigHeartContainerIds.length == 0)) {
-                hideBigHeart();
+                hideBigHeart(false);
                 return;
             }
             Bitmap custom = ShortsLikePhotoSettings.getRenderBitmap();
             if (custom == null) {
-                hideBigHeart();
+                hideBigHeart(false);
                 return;
             }
 
@@ -203,12 +221,11 @@ public final class ShortsCustomLikePatch {
             View inner = null;
             boolean needRedCheck = false;
 
-            // 1) Keep tracking an already-locked big heart smoothly without re-sampling while muted.
+            // 1) Keep tracking an already-locked big heart while validating ancestor visibility/alpha.
             View locked = lockedBigViewRef.get();
             if (locked != null && locked.isAttachedToWindow()
-                    && locked.getVisibility() == View.VISIBLE
                     && locked.getWidth() > 0 && locked.getHeight() > 0
-                    && locked.getAlpha() > 0.02f) {
+                    && getEffectiveAlphaUpToRoot(locked) > 0.02f) {
                 activeTarget = locked;
                 inner = locked;
             } else {
@@ -242,7 +259,7 @@ public final class ShortsCustomLikePatch {
             }
 
             if (activeTarget == null || inner == null) {
-                hideBigHeart();
+                hideBigHeart(false);
                 return;
             }
 
@@ -282,7 +299,7 @@ public final class ShortsCustomLikePatch {
             int tw = inner.getWidth();
             int th = inner.getHeight();
             if (tw <= 0 || th <= 0) {
-                hideBigHeart();
+                hideBigHeart(false);
                 return;
             }
 
@@ -297,14 +314,18 @@ public final class ShortsCustomLikePatch {
                 bigHeartOverlay.setLayoutParams(lp);
             }
 
-            // Mirror exact screen center, scale, rotation, and alpha animation.
+            // Mirror exact screen center, scale, rotation, and ancestor-aware alpha animation.
             root.getLocationOnScreen(ROOT_LOC);
             inner.getLocationOnScreen(BIG_LOC);
             float sx = inner.getScaleX();
             float sy = inner.getScaleY();
             float cx = (BIG_LOC[0] - ROOT_LOC[0]) + tw * sx * lockedBigCxFrac;
             float cy = (BIG_LOC[1] - ROOT_LOC[1]) + th * sy * lockedBigCyFrac;
-            float effAlpha = inner.getAlpha() * (activeTarget != inner ? activeTarget.getAlpha() : 1f);
+            float effAlpha = getEffectiveAlphaUpToRoot(inner);
+            if (effAlpha <= 0.02f) {
+                hideBigHeart(false);
+                return;
+            }
 
             bigHeartOverlay.setPivotX(drawSize * 0.5f);
             bigHeartOverlay.setPivotY(drawSize * 0.5f);
@@ -353,9 +374,28 @@ public final class ShortsCustomLikePatch {
         private boolean isVisibleLarge(View v) {
             return v != bigHeartOverlay
                     && v.isAttachedToWindow()
-                    && v.getVisibility() == View.VISIBLE
                     && v.getWidth() > 0 && v.getHeight() > 0
-                    && v.getAlpha() > 0.02f;
+                    && getEffectiveAlphaUpToRoot(v) > 0.02f;
+        }
+
+        private static float getEffectiveAlphaUpToRoot(View v) {
+            float alpha = 1f;
+            View cur = v;
+            while (cur != null) {
+                if (cur.getVisibility() != View.VISIBLE) {
+                    return 0f;
+                }
+                alpha *= cur.getAlpha();
+                if (alpha <= 0.02f) {
+                    return 0f;
+                }
+                if (cur.getParent() instanceof View pv) {
+                    cur = pv;
+                } else {
+                    break;
+                }
+            }
+            return alpha;
         }
 
         private View findBigInnerImage(View candidate) {
@@ -397,8 +437,13 @@ public final class ShortsCustomLikePatch {
                 for (OverlayTracker t : trackers.values()) {
                     t.restoreAndHide();
                 }
-                hideBigHeart();
+                hideBigHeart(false);
+                wasInactive = true;
                 return;
+            }
+            if (wasInactive) {
+                wasInactive = false;
+                layoutDirty = true;
             }
             if (layoutDirty || now - lastOverlayFindMs >= 260L) {
                 layoutDirty = false;
@@ -487,6 +532,19 @@ public final class ShortsCustomLikePatch {
                 heartOverlayView.setVisibility(View.GONE);
             }
             liked = false;
+        }
+
+        void release() {
+            restoreAndHide();
+            if (heartOverlayView != null) {
+                if (heartOverlayView.getParent() instanceof ViewGroup pg) {
+                    pg.removeView(heartOverlayView);
+                }
+                heartOverlayView = null;
+                lastBoundBitmap = null;
+            }
+            likeButtonRef = new WeakReference<>(null);
+            iconViewRef = new WeakReference<>(null);
         }
 
         void update(long now) {
