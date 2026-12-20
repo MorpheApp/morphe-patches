@@ -16,6 +16,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.VideoInformation.PlaybackController;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 @SuppressWarnings("unused")
 public class OpenVideosFullscreenHookPatch {
@@ -143,7 +144,21 @@ public class OpenVideosFullscreenHookPatch {
             videoToKeepMinimized = null;
             if (!shouldEnterFullscreen) return;
 
-            if (PlayerType.getCurrent() == PlayerType.WATCH_WHILE_FULLSCREEN) {
+            final PlayerType playerType = PlayerType.getCurrent();
+            final boolean shortsPlayerOpen = ShortsPlayerState.isOpen();
+            final boolean lastVideoIdIsShort = VideoInformation.lastVideoIdIsShort();
+            if (shortsPlayerOpen
+                    || lastVideoIdIsShort
+                    || playerType.isNoneHiddenOrMinimized()
+                    || playerType == PlayerType.INLINE_MINIMAL) {
+                shouldEnterFullscreen = false;
+                Logger.printDebug(() -> "Not opening video fullscreen (PlayerType: " + playerType
+                        + ", ShortsPlayerState: " + shortsPlayerOpen
+                        + ", lastVideoIdIsShort: " + lastVideoIdIsShort + ')');
+                return;
+            }
+
+            if (playerType == PlayerType.WATCH_WHILE_FULLSCREEN) {
                 shouldEnterFullscreen = false;
                 return;
             }
