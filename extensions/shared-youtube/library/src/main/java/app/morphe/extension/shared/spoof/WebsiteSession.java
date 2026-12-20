@@ -1637,9 +1637,9 @@ public final class WebsiteSession {
         volatile boolean loadedInPage;
 
         /**
-         * If the player of the reused page was started for the pending video. Main thread only.
+         * If {@link #checkPlayer()} has started the player for the pending video. Main thread only.
          */
-        boolean playerStartTried;
+        boolean playerStarted;
 
         /**
          * If the player of the page has shown an ad for the pending video.
@@ -1857,8 +1857,9 @@ public final class WebsiteSession {
          * A page hidden for minutes, as with the screen off, can make no request for it at all,
          * also when its player is started, while a new page still makes the session
          * (<a href="https://github.com/MorpheApp/morphe-patches/issues/6523">issue 6523</a>).
-         * A visible page reused after a long idle time can also make no request for the video loaded in it,
-         * so it is started once and given a short grace before it is given up too.
+         * A visible page that was idle for a long time can also make no request for it, so its player is started
+         * once and given {@link #REUSED_PAGE_START_GRACE_MILLISECONDS}
+         * (<a href="https://github.com/MorpheApp/morphe-patches/issues/6698">issue 6698</a>).
          * The page is then given up, so the video opens in a new page, see {@link #REUSED_PAGE_MAX_MILLISECONDS}.
          */
         private void checkPlayer() {
@@ -1869,31 +1870,22 @@ public final class WebsiteSession {
             }
             final long now = SystemClock.elapsedRealtime();
             if (!sabrRequestSeen) {
-                final boolean reusedPage = loadedInPage && madeSession && !adShown;
-                if (reusedPage) {
-                    if (now - openTime >= START_PLAYER_DELAY_MILLISECONDS) {
-                        if (webView.getWindowVisibility() != View.VISIBLE) {
-                            Logger.printDebug(() -> "Website session: " + logName()
-                                    + ": the player of the hidden page made no request for the video loaded in it");
-                            future.completeExceptionally(new PageFailedException(
-                                    "The player of the hidden page made no request", true));
-                            return;
-                        }
-                        if (!playerStartTried) {
-                            // The player of a visible page normally starts by itself. Start it once,
-                            // as an idle page can stay silent, then give it a grace to make a request.
-                            playerStartTried = true;
-                            openTime = now;
-                            webView.evaluateJavascript(START_PLAYER_SCRIPT, null);
-                        } else if (now - openTime >= REUSED_PAGE_START_GRACE_MILLISECONDS) {
-                            Logger.printDebug(() -> "Website session: " + logName()
-                                    + ": the player of the reused page made no request for the video loaded in it");
-                            future.completeExceptionally(new PageFailedException(
-                                    "The player of the reused page made no request", true));
-                            return;
-                        }
+                final long waited = now - openTime;
+                if (loadedInPage && madeSession && !adShown) {
+                    // A hidden page is given up instead of started, and a visible page after it was started.
+                    final boolean started = playerStarted;
+                    if (started ? waited >= REUSED_PAGE_START_GRACE_MILLISECONDS
+                            : (waited >= START_PLAYER_DELAY_MILLISECONDS
+                            && webView.getWindowVisibility() != View.VISIBLE)) {
+                        Logger.printDebug(() -> "Website session: " + logName() + ": the player of the "
+                                + (started ? "started" : "hidden") + " page made no request for the video loaded in it");
+                        future.completeExceptionally(new PageFailedException("The player of the "
+                                + (started ? "started" : "hidden") + " page made no request", true));
+                        return;
                     }
-                } else if (now - openTime >= START_PLAYER_DELAY_MILLISECONDS) {
+                }
+                if (waited >= START_PLAYER_DELAY_MILLISECONDS) {
+                    playerStarted = true;
                     openTime = now;
                     webView.evaluateJavascript(START_PLAYER_SCRIPT, null);
                 }
@@ -1933,7 +1925,6 @@ public final class WebsiteSession {
             sabrRequestSeen = false;
             loggedErrors.set(0);
             openTime = SystemClock.elapsedRealtime();
-            playerStartTried = false;
             mainHandler.removeCallbacks(watchdog);
             mainHandler.postDelayed(watchdog, WATCHDOG_INTERVAL_MILLISECONDS);
 
@@ -1964,7 +1955,7 @@ public final class WebsiteSession {
             loadedInPage = true;
             sabrRequestSeen = false;
             openTime = SystemClock.elapsedRealtime();
-            playerStartTried = false;
+            playerStarted = false;
             webView.evaluateJavascript(String.format(LOAD_IN_PAGE_SCRIPT, videoId, videoId), result -> {
                 if (!LOAD_IN_PAGE_RESULT_OK.equals(result) && pending == future) {
                     Logger.printDebug(() -> "Website session: the video cannot be loaded in the page: " + result);
@@ -1985,7 +1976,7 @@ public final class WebsiteSession {
             loadedInPage = false;
             sabrRequestSeen = false;
             openTime = SystemClock.elapsedRealtime();
-            playerStartTried = false;
+            playerStarted = false;
             // All cookies of YouTube are always rejected in the cookie consent.
             String origin = client.getWebsiteOrigin();
             CookieManager cookieManager = WebViewProfiles.getCookieManager(client);
