@@ -128,8 +128,20 @@ public class AutoCaptionsPatch {
         if (!CaptionChannelMemory.isVisibilityMemoryEnabled() || !isRegularForeground(manager)) {
             return ManualVisibility.UNSET;
         }
-        return chooseVisibility(true, CaptionChannelMemory.getVisibility(VideoInformation.getChannelId()),
-                ManualVisibility.UNSET);
+        // The channel ID belongs to the foreground player. During autoplay transitions
+        // (and on pre-21.30 targets without a caption scope) the manager may still be
+        // loading another video, so only apply the saved choice when the manager's
+        // selected track, if any, belongs to the foreground video, and the foreground
+        // video does not change while reading it.
+        String videoId = VideoInformation.getVideoId();
+        if (videoId == null || videoId.isEmpty()) return ManualVisibility.UNSET;
+        var track = manager.patch_getSelectedCaptionTrack();
+        String trackVideo = track == null ? null : track.patch_getCaptionTrackVideoId();
+        if (trackVideo == null && track != null) trackVideo = CaptionOriginalLanguage.videoId(track);
+        if (trackVideo != null && !trackVideo.equals(videoId)) return ManualVisibility.UNSET;
+        Boolean saved = CaptionChannelMemory.getVisibility(VideoInformation.getChannelId());
+        if (!videoId.equals(VideoInformation.getVideoId())) return ManualVisibility.UNSET;
+        return chooseVisibility(true, saved, ManualVisibility.UNSET);
     }
 
     static ManualVisibility chooseVisibility(boolean memoryEnabled, @Nullable Boolean channelChoice,

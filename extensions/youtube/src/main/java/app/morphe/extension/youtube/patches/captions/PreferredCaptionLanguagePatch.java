@@ -214,8 +214,7 @@ public class PreferredCaptionLanguagePatch {
             if (CaptionChannelMemory.isVisibilityMemoryEnabled() && isVideoId(video)
                     && AutoCaptionsPatch.isRegularForeground(manager)
                     && video.equals(VideoInformation.getVideoId())) {
-                CaptionChannelMemory.setVisibility(VideoInformation.getChannelId(),
-                        VideoInformation.getChannelName(), enabled);
+                CaptionChannelMemory.setVisibility(VideoInformation.getChannelId(), enabled);
             }
             if (!enabled) {
                 CaptionTracks.onSelectionCleared(manager);

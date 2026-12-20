@@ -670,9 +670,9 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting CAPTION_KNOWN_AUDIO_LANGUAGES =
             new StringSetting("morphe_caption_known_audio_languages", "", false);
     public static final BooleanSetting CAPTION_CHANNEL_MEMORY =
-            new BooleanSetting("morphe_caption_channel_memory", TRUE);
+            new BooleanSetting("morphe_caption_channel_memory", FALSE);
     public static final BooleanSetting BILINGUAL_CAPTION_CHANNEL_MEMORY =
-            new BooleanSetting("morphe_bilingual_caption_channel_memory", TRUE);
+            new BooleanSetting("morphe_bilingual_caption_channel_memory", FALSE);
     public static final StringSetting CAPTION_CHANNEL_MEMORY_DATA =
             new StringSetting("morphe_caption_channel_memory_data", "", false, ImportExport.EXCLUDE);
     public static final StringSetting PREFERRED_CAPTION_LANGUAGE = new StringSetting("morphe_preferred_caption_language", "off", true);

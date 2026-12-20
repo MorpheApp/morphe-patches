@@ -25,6 +25,7 @@ import java.util.Locale;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
+import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory;
 import app.morphe.extension.youtube.patches.captions.CaptionOriginalLanguage;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -97,7 +98,7 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         clearHighlightedEntriesForDialog();
         String selected = findIndexOfValue(getValue()) >= 0 ? getValue() : "off";
         String message = str("morphe_caption_provider_disclosure");
-        if (Settings.DUAL_CAPTIONS_ENABLED.get()) {
+        if (CaptionChannelMemory.isBilingualEnabledForCurrentChannel()) {
             message = str("morphe_caption_secondary_menu_on") + "\n" + message;
         }
         CaptionDialogs.show(new MultiChoiceDialog.Builder(getContext(), getTitle(), choices, List.of(selected))
@@ -118,7 +119,7 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         if (!configured) {
             return str("morphe_preferred_caption_language_entry_off") + "\n" + str("morphe_caption_secondary_choose");
         }
-        if (!Settings.DUAL_CAPTIONS_ENABLED.get()) {
+        if (!CaptionChannelMemory.isBilingualEnabledForCurrentChannel()) {
             return selected + "\n" + str("morphe_caption_secondary_menu_hint");
         }
         return selected + "\n" + str("morphe_caption_secondary_menu_on")

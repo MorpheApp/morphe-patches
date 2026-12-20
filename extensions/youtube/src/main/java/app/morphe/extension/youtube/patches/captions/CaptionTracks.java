@@ -571,13 +571,19 @@ public final class CaptionTracks {
             if (CaptionChannelMemory.isBilingualMemoryEnabled()) {
                 String video = installedSelection == null
                         ? VideoInformation.getVideoId() : installedSelection.descriptor.video;
-                if (VideoInformation.getVideoId().equals(video)) {
-                    CaptionChannelMemory.setBilingual(VideoInformation.getChannelId(),
-                            VideoInformation.getChannelName(), enabled);
+                if (VideoInformation.getVideoId().equals(video)
+                        && !VideoInformation.isShortsPlayerInFront()) {
+                    CaptionChannelMemory.setBilingual(VideoInformation.getChannelId(), enabled);
                 }
+                // Channel memory is on: the choice belongs to this channel only and
+                // must not change the global default for other channels.
+            } else {
+                // Keep the last manual choice as the default for channels without a saved choice.
+                Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
+                // A global change while memory is off supersedes saved channel choices,
+                // so turning memory back on cannot restore a stale choice.
+                CaptionChannelMemory.clearBilingual();
             }
-            // Keep the last manual choice as the default for channels without a saved choice.
-            Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
             previous = acceptedSource;
             // Revoke external work before native reselection, which may be delayed or reentrant.
             if (!enabled && installedSelection != null) {
