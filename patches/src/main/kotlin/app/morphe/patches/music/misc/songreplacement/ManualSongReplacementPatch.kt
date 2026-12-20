@@ -15,7 +15,9 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.cloneParameters
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
@@ -386,9 +388,18 @@ private fun hookPlaylistShelf() {
             )
         }
 
+        // The constructor reuses p0 as a local on some exits (in 9.50.51 the "LM"
+        // branch stores its disposable in p0 before returning), and branches can
+        // jump straight to a return. Preserve the receiver with cloned parameters
+        // and hook the return label, so every exit registers the shelf itself.
         owner.methods.filter { method -> method.name == "<init>" }.forEach { constructor ->
-            constructor.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
-                constructor.addInstructions(index, "invoke-static/range { p0 .. p0 }, $SHELF->register($SHELF_OWNER)V")
+            constructor.cloneParameters().apply {
+                findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
+                    addInstructionsAtControlFlowLabel(
+                        index,
+                        "invoke-static { p0 }, $SHELF->register($SHELF_OWNER)V"
+                    )
+                }
             }
         }
     }
