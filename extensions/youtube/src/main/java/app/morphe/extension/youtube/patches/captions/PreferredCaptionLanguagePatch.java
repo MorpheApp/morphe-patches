@@ -24,6 +24,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Choice;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -215,9 +216,8 @@ public class PreferredCaptionLanguagePatch {
                         enabled ? ManualVisibility.ON : ManualVisibility.OFF, isVideoId(video) ? video : null));
             }
             if (CaptionChannelMemory.isVisibilityMemoryEnabled() && isVideoId(video)
-                    && AutoCaptionsPatch.isRegularForeground(manager)
-                    && video.equals(VideoInformation.getVideoId())) {
-                CaptionChannelMemory.setVisibility(VideoInformation.getChannelId(), enabled);
+                    && AutoCaptionsPatch.isRegularForeground(manager)) {
+                CaptionChannelMemory.set(Choice.VISIBILITY, VideoInformation.getChannelId(), enabled);
             }
             if (!enabled) {
                 CaptionTracks.onSelectionCleared(manager);
@@ -575,7 +575,7 @@ public class PreferredCaptionLanguagePatch {
     }
 
     @Nullable
-    private static String trackVideo(@Nullable CaptionTrackInterface track) {
+    static String trackVideo(@Nullable CaptionTrackInterface track) {
         if (track == null) return null;
         String id = track.patch_getCaptionTrackVideoId();
         return isVideoId(id) ? id : CaptionOriginalLanguage.videoId(track);

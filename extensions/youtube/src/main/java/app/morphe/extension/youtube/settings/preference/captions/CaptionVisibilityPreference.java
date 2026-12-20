@@ -23,6 +23,7 @@ import app.morphe.extension.shared.settings.preference.CustomDialogListPreferenc
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory;
+import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Choice;
 import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
 import app.morphe.extension.youtube.settings.Settings;
@@ -122,13 +123,13 @@ public final class CaptionVisibilityPreference extends CustomDialogListPreferenc
 
         private void save() {
             String value = regular.name();
-            boolean regularChanged = !value.equals(getValue());
-            if (regularChanged) {
+            if (!value.equals(getValue())) {
                 if (!callChangeListener(value)) return;
                 setValue(value);
+                // Forget saved channel choices now, so changing the mode back does not restore them.
+                CaptionChannelMemory.clear(Choice.VISIBILITY);
             }
             Settings.SHORTS_AUTO_CAPTIONS_STYLE.save(linked.isChecked() ? AutoCaptionsStyle.INHERIT : shorts);
-            if (regularChanged) CaptionChannelMemory.clearVisibility();
             notifyChanged();
         }
     }
