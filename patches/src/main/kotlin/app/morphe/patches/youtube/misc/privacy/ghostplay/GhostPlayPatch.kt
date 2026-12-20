@@ -33,6 +33,8 @@ import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.auth.authHookPatch
+import app.morphe.patches.youtube.misc.commandrouter.CommandRouterExecuteCommandFingerprint
+import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
@@ -107,6 +109,7 @@ val ghostPlayPatch = patch(
         settingsPatch,
         // Save-to-history requests are sent with the signed-in account.
         authHookPatch,
+        commandRouterHookPatch,
         buildRequestPatch,
         mediaRequestPatch,
         flyoutPatch,
@@ -298,6 +301,20 @@ val ghostPlayPatch = patch(
 
         // The watch page loaded without the account has a Save button that signs in.
         hookElement("$EXTENSION_CLASS->restoreSaveButton")
+
+        // Menus loaded without the account (related videos, playlist panel, search results)
+        // wrap Save to playlist in a sign-in command whose next command opens the save sheet directly.
+        CommandRouterExecuteCommandFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p1 }, $EXTENSION_CLASS->onCommand(Lcom/google/protobuf/MessageLite;)Z
+                move-result t0
+                if-eqz t0, :run_command
+                return-void
+                :run_command
+                nop
+            """
+        )
 
         // Anonymized /next and /get_watch responses return the signed-out default autoplay state (on).
         // Ignore the server autoplay state for those responses so the user's autoplay setting stays intact.
