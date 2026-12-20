@@ -19,6 +19,8 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -200,6 +202,27 @@ internal object DeliverBrowseItemsFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/util/List;", "L"),
     filters = listOf(string("MBS: LoadChildrenResult.logCompletion() called before sentTime was set."))
+)
+
+/** Returns the message for a media session error code, such as the Premium account requirement. */
+internal object SessionErrorMessageFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Ljava/lang/String;",
+    parameters = listOf("Landroid/content/Context;", "I"),
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "free_user_media_browse")
+    )
+)
+
+/** Sets a media session error from its code. The last call also receives errors with a server message. */
+internal object SetSessionErrorFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        methodCall(reference = { SessionErrorMessageFingerprint.originalMethod }),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        opcode(Opcode.INVOKE_VIRTUAL, MatchAfterImmediately())
+    )
 )
 
 /** YTM reads the requested folder ID through these two fields when it logs an invalid media ID. */

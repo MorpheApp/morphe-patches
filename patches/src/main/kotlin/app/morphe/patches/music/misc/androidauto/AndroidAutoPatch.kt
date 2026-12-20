@@ -72,6 +72,9 @@ private const val MUSIC_BROWSER_SERVICE_CLASS =
 private const val MEDIA_DESCRIPTION_MEDIA_ID_REGISTER_OFFSET = 1
 private const val MEDIA_DESCRIPTION_TITLE_REGISTER_OFFSET = 2
 
+// PlaybackStateCompat.ERROR_CODE_PREMIUM_ACCOUNT_REQUIRED
+private const val ERROR_CODE_PREMIUM_ACCOUNT_REQUIRED = 4
+
 // YTM uses the same data type for playlists and songs.
 private const val TITLE_FIELD_NAME = "g"
 private const val SUBTITLE_FIELD_NAME = "h"
@@ -130,6 +133,8 @@ val androidAutoPatch = patch(
             )
         }
 
+        ignorePremiumSessionError()
+
         hookPlaylistsTitleMediaIds()
         patchPhoneBrowseClient()
         patchPhoneBrowseResponses()
@@ -142,6 +147,28 @@ val androidAutoPatch = patch(
         patchSettingsTab()
     }
 }
+
+// region Premium account error
+
+/**
+ * The server can refuse a client's library request with "Premium account required", such as the
+ * request of Android's Bluetooth service in a car. YTM sets that error on the media session all
+ * clients share, so it replaces the player in Android Auto. Other errors are still set.
+ */
+private fun ignorePremiumSessionError() {
+    SetSessionErrorFingerprint.instructionMatches.last().getMethodCalled().addInstructions(
+        0,
+        """
+            const/4 t0, $ERROR_CODE_PREMIUM_ACCOUNT_REQUIRED
+            if-ne p1, t0, :set_error
+            return-void
+            :set_error
+            nop
+        """
+    )
+}
+
+// endregion
 
 // region Identify the Playlists folder in Android Auto's Library
 
