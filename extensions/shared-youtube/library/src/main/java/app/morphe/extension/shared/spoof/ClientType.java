@@ -319,8 +319,8 @@ public enum ClientType {
             "TV Wii U"
     ),
     /**
-     * Same as {@code TV_SABR} but supports dash streams.
-     * This client cannot be selected in the settings and is used only for live streams.
+     * Same as {@code TV_SABR} but supports dash streams instead of SABR streams.
+     * Also used as the live-stream fallback for {@code TV_SABR} and for downloads.
      */
     TV_DASH(
             TV_SABR.id,
