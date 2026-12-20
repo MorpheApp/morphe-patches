@@ -77,6 +77,43 @@ internal object ShortsPlayerViewCreatedFingerprint : Fingerprint(
 )
 
 /**
+ * Looks up the Shorts header with the back button, title, search and menu buttons,
+ * which the app then sets up and shows.
+ */
+internal object ShortsStaticHeaderFingerprint : Fingerprint(
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "reel_static_header_group"),
+        methodCall(
+            smali = "Landroid/view/View;->findViewById(I)Landroid/view/View;",
+            location = MatchAfterWithin(5)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            type = "Landroid/view/View;",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Looks up the top bar of the Shorts player in the Shorts fragment, which the app fills with an element
+ * such as the header with the back button, title, search and menu buttons, and then shows.
+ */
+internal object ShortsElementsTopBarFingerprint : Fingerprint(
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "elements_top_bar_container"),
+        methodCall(
+            smali = "Landroid/view/View;->findViewById(I)Landroid/view/View;",
+            location = MatchAfterWithin(5)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
  * Reads the height of the navigation bar, the bottom bar container, for the room below the Shorts player.
  * 21.48 and older read it in the method of [ShortsPlayerViewCreatedFingerprint].
  */

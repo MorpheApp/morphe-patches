@@ -4,7 +4,6 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
-import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 @SuppressWarnings("unused")
 public class ExitFullscreenPatch {
@@ -26,10 +25,6 @@ public class ExitFullscreenPatch {
             }
             FullscreenMode mode = Settings.EXIT_FULLSCREEN.get();
             if (mode == FullscreenMode.DISABLED) {
-                return;
-            }
-
-            if (ShortsPlayerState.isOpen()) {
                 return;
             }
 

@@ -143,26 +143,18 @@ public class OpenVideosFullscreenHookPatch {
             }
             videoToKeepMinimized = null;
             if (!shouldEnterFullscreen) return;
+            shouldEnterFullscreen = false;
 
             final PlayerType playerType = PlayerType.getCurrent();
-            final boolean shortsPlayerOpen = ShortsPlayerState.isOpen();
-            final boolean lastVideoIdIsShort = VideoInformation.lastVideoIdIsShort();
-            if (shortsPlayerOpen
-                    || lastVideoIdIsShort
-                    || playerType.isNoneHiddenOrSlidingMinimized()
-                    || playerType == PlayerType.INLINE_MINIMAL) {
-                shouldEnterFullscreen = false;
-                Logger.printDebug(() -> "Not opening video fullscreen (PlayerType: " + playerType
-                        + ", ShortsPlayerState: " + shortsPlayerOpen
-                        + ", lastVideoIdIsShort: " + lastVideoIdIsShort + ')');
-                return;
-            }
+            if (playerType == PlayerType.WATCH_WHILE_FULLSCREEN) return;
 
-            if (playerType == PlayerType.WATCH_WHILE_FULLSCREEN) {
-                shouldEnterFullscreen = false;
+            // A Short, or a video that plays in the feed, such as the inline video of the
+            // home feed that keeps playing or starts again while the Shorts player is open.
+            if (ShortsPlayerState.isOpen() || VideoInformation.lastVideoIdIsShort()
+                    || playerType == PlayerType.INLINE_MINIMAL || playerType.isNoneHiddenOrSlidingMinimized()) {
+                Logger.printDebug(() -> "Not opening video fullscreen, player type: " + playerType);
                 return;
             }
-            shouldEnterFullscreen = false;
 
             FullscreenInterface screenInterface = fullscreenInterfaceRef.get();
             if (screenInterface == null) {

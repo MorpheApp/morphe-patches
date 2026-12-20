@@ -33,11 +33,9 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
@@ -1106,164 +1104,72 @@ public final class ShortsFilter extends Filter {
                 }
                 return true;
             };
-            WindowListeners.addWhileAttached(container,
-                    observer -> observer.addOnPreDrawListener(listener),
-                    observer -> observer.removeOnPreDrawListener(listener));
+            addPreDrawListenerWhileAttached(container, listener);
         } catch (Exception ex) {
             Logger.printException(() -> "hideEmptyBottomActionBar failure", ex);
         }
     }
 
-    private static final int REEL_STATIC_HEADER_GROUP_ID =
-            ResourceUtils.getIdIdentifier("reel_static_header_group");
-    private static final int ELEMENTS_TOP_BAR_CONTAINER_ID =
-            ResourceUtils.getIdIdentifier("elements_top_bar_container");
+    /**
+     * Adds the listener to the window of the view whenever the view is attached to one.
+     */
+    private static void addPreDrawListenerWhileAttached(View view, ViewTreeObserver.OnPreDrawListener listener) {
+        view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(@NonNull View attached) {
+                attached.getViewTreeObserver().addOnPreDrawListener(listener);
+            }
 
-    /** Shorts headers kept hidden by a pre-draw check. Used only on the main thread. */
-    private static final Map<View, Boolean> hiddenShortsHeaders = new WeakHashMap<>();
-    /** Layouts checked for a Shorts header before they are drawn. Used only on the main thread. */
-    private static final Map<View, Boolean> shortsHeaderLayouts = new WeakHashMap<>();
+            @Override
+            public void onViewDetachedFromWindow(@NonNull View detached) {
+                detached.getViewTreeObserver().removeOnPreDrawListener(listener);
+            }
+        });
+        if (view.isAttachedToWindow()) {
+            view.getViewTreeObserver().addOnPreDrawListener(listener);
+        }
+    }
 
     /**
      * Injection point.
      * <p>
      * The header with the back button, title, search and menu buttons is hidden in the layout
-     * until the app shows it.
+     * until the app shows it. Without the header view the app does not set it up or show it.
+     *
+     * @return The header, or null if it's hidden.
      */
-    public static void hideShortsHeader(@Nullable View header) {
+    @Nullable
+    public static View hideShortsHeader(@Nullable View header) {
         if (header != null && Settings.HIDE_SHORTS_HEADER.get()) {
             header.setVisibility(View.GONE);
-            keepShortsHeaderHidden(header);
+            return null;
         }
+        return header;
     }
 
     /**
      * Injection point.
-     * Fallback for layouts that look up the header in another way, or add it later.
+     * <p>
+     * The top bar of the Shorts player that the app fills with an element, such as a header
+     * with the back button, title, search and menu buttons. The app shows it after filling it,
+     * so it is hidden again before it is drawn.
      */
-    public static void hideShortsHeaderInLayout(@Nullable View layout) {
-        if (layout == null || !Settings.HIDE_SHORTS_HEADER.get()
-                || (REEL_STATIC_HEADER_GROUP_ID == 0 && ELEMENTS_TOP_BAR_CONTAINER_ID == 0)
-                || shortsHeaderLayouts.put(layout, Boolean.TRUE) != null) {
-            return;
-        }
-        // Global layout fires when views are added or visibility changes, so this also catches
-        // re-created header instances and headers on other pages after the first find.
-        ViewTreeObserver.OnGlobalLayoutListener listener =
-                () -> scanShortsHeadersInLayout(layout);
-        layout.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-            @Override
-            public void onViewAttachedToWindow(@NonNull View view) {
-                view.getViewTreeObserver().addOnGlobalLayoutListener(listener);
-                scanShortsHeadersInLayout(view);
-            }
-
-            @Override
-            public void onViewDetachedFromWindow(@NonNull View view) {
-                removeOnGlobalLayout(view, listener);
-            }
-        });
-        if (layout.isAttachedToWindow()) {
-            layout.getViewTreeObserver().addOnGlobalLayoutListener(listener);
-            scanShortsHeadersInLayout(layout);
-        }
-    }
-
-    private static void scanShortsHeadersInLayout(View layout) {
+    public static void hideShortsElementsTopBar(@Nullable View topBar) {
         try {
-            if (!Settings.HIDE_SHORTS_HEADER.get()) {
+            if (topBar == null || !Settings.HIDE_SHORTS_HEADER.get()) {
                 return;
             }
-            if (REEL_STATIC_HEADER_GROUP_ID != 0) {
-                View root = layout.isAttachedToWindow() ? layout.getRootView() : layout;
-                ArrayDeque<View> views = new ArrayDeque<>();
-                views.add(root);
-                while (!views.isEmpty()) {
-                    View view = views.poll();
-                    if (view == null) {
-                        continue;
-                    }
-                    if (view.getId() == REEL_STATIC_HEADER_GROUP_ID) {
-                        if (!hiddenShortsHeaders.containsKey(view)) {
-                            Logger.printDebug(() -> "Hidden Shorts header from layout");
-                        }
-                        hideShortsHeader(view);
-                    }
-                    if (view instanceof ViewGroup group) {
-                        for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                            views.add(group.getChildAt(i));
-                        }
-                    }
-                }
-            }
-            if (ELEMENTS_TOP_BAR_CONTAINER_ID != 0) {
-                // Scoped to the Shorts layout, since the resource name is generic.
-                ArrayDeque<View> views = new ArrayDeque<>();
-                views.add(layout);
-                while (!views.isEmpty()) {
-                    View view = views.poll();
-                    if (view == null) {
-                        continue;
-                    }
-                    if (view.getId() == ELEMENTS_TOP_BAR_CONTAINER_ID) {
-                        boolean newlyHidden = !hiddenShortsHeaders.containsKey(view);
-                        hideShortsHeader(view);
-                        if (newlyHidden) {
-                            Logger.printDebug(() -> "Hidden Shorts elements top bar");
-                        }
-                    }
-                    if (view instanceof ViewGroup group) {
-                        for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                            views.add(group.getChildAt(i));
-                        }
-                    }
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "Shorts header layout check failure", ex);
-        }
-    }
-
-    private static void removeOnGlobalLayout(View view, ViewTreeObserver.OnGlobalLayoutListener listener) {
-        ViewTreeObserver observer = view.getViewTreeObserver();
-        if (observer.isAlive()) {
-            observer.removeOnGlobalLayoutListener(listener);
-        }
-    }
-
-    /**
-     * Hides the header again if the app shows it after a lookup that was not hooked.
-     */
-    private static void keepShortsHeaderHidden(View header) {
-        if (hiddenShortsHeaders.put(header, Boolean.TRUE) != null) {
-            return;
-        }
-        Logger.printDebug(() -> "Hidden Shorts header");
-        ViewTreeObserver.OnPreDrawListener listener = () -> {
-            try {
-                if (!Settings.HIDE_SHORTS_HEADER.get() || header.getVisibility() == View.GONE) {
+            topBar.setVisibility(View.GONE);
+            addPreDrawListenerWhileAttached(topBar, () -> {
+                if (topBar.getVisibility() == View.GONE || !Settings.HIDE_SHORTS_HEADER.get()) {
                     return true;
                 }
-                header.setVisibility(View.GONE);
+                topBar.setVisibility(View.GONE);
+                // Not drawn with the top bar.
                 return false;
-            } catch (Exception ex) {
-                Logger.printException(() -> "Shorts header visibility check failure", ex);
-                return true;
-            }
-        };
-        header.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-            @Override
-            public void onViewAttachedToWindow(@NonNull View view) {
-                view.getViewTreeObserver().addOnPreDrawListener(listener);
-            }
-
-            @Override
-            public void onViewDetachedFromWindow(@NonNull View view) {
-                view.getViewTreeObserver().removeOnPreDrawListener(listener);
-            }
-        });
-        if (header.isAttachedToWindow()) {
-            header.getViewTreeObserver().addOnPreDrawListener(listener);
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideShortsElementsTopBar failure", ex);
         }
     }
 

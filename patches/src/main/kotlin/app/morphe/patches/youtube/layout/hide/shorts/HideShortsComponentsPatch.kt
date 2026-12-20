@@ -224,30 +224,34 @@ val hideShortsComponentsPatch = patch(
         // region Hide the Shorts header.
 
         // The header is hidden in the layout, and the app shows it after looking it up.
-        resourceLiteral(
-            ResourceType.ID, "reel_static_header_group"
-        ).matchAllMethodIndicesForEach { literalInstructionIndex ->
-            val viewIndex = indexOfFirstInstruction(
-                literalInstructionIndex,
-                methodCall(name = "findViewById")
-            ) + 1
-            if (viewIndex <= 0 || getInstruction(viewIndex).opcode != Opcode.MOVE_RESULT_OBJECT) {
-                return@matchAllMethodIndicesForEach
+        ShortsStaticHeaderFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches[2].index
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
 
+
+                addInstructions(
+                    index + 1,
+                    """
+                        invoke-static/range { v$register .. v$register }, $EXTENSION_FILTER->hideShortsHeader(Landroid/view/View;)Landroid/view/View;
+                        move-result-object v$register
+                    """
+                )
             }
-            val viewRegister = getInstruction<OneRegisterInstruction>(viewIndex).registerA
-
-            addInstruction(
-                viewIndex + 1,
-                "invoke-static { v$viewRegister }, $EXTENSION_FILTER->hideShortsHeader(Landroid/view/View;)V"
-            )
         }
 
-        // Fallback for layouts that look up the header in another way.
-        ShortsPlayerViewCreatedFingerprint.method.addInstruction(
-            0,
-            "invoke-static { p1 }, $EXTENSION_FILTER->hideShortsHeaderInLayout(Landroid/view/View;)V"
-        )
+        // The app can instead show the header as an element in the top bar of the Shorts player.
+        ShortsElementsTopBarFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                addInstruction(
+                    index + 1,
+                    "invoke-static { v$register }, $EXTENSION_FILTER->hideShortsElementsTopBar(Landroid/view/View;)V"
+                )
+            }
+        }
 
         // endregion
 

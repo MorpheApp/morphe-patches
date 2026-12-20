@@ -1036,7 +1036,7 @@ public final class FeedEngagementCountsPatch {
             }
             Rect bounds = getBounds();
             final float radius = px(compact ? COMPACT_CORNER_RADIUS_DP : CORNER_RADIUS_DP);
-            // The background and counts fade in.
+            // The background was shown with the loading spinner, so only the counts fade in.
             countPaint.setAlpha(alpha);
             ratioPaint.setAlpha(alpha);
             rect.set(bounds);
@@ -1149,8 +1149,8 @@ public final class FeedEngagementCountsPatch {
         }
 
         /**
-         * Draws the background, {@link #rect} with the corners of {@link #radii}, as glass or dark,
-         * with the alpha of the badge.
+         * Draws the background, {@link #rect} with the corners of {@link #radii}, as glass or dark.
+         * Shown with the loading spinner, so it does not fade in.
          */
         private static void drawLikeIcon(Canvas canvas, float left, float centerY, int size) {
             Drawable icon = getLikeIcon();
@@ -1172,8 +1172,7 @@ public final class FeedEngagementCountsPatch {
 
         private void drawBackground(Canvas canvas) {
             View host = hostRef.get();
-            if (host == null || !glass.draw(canvas, host, rect, radii, 0, 0, alpha)) {
-                backgroundPaint.setAlpha(Math.round((BACKGROUND_COLOR >>> 24) * alpha / 255f));
+            if (host == null || !glass.draw(canvas, host, rect, radii, 0, 0, 255)) {
                 backgroundPath.reset();
                 backgroundPath.addRoundRect(rect, radii, Path.Direction.CW);
                 canvas.drawPath(backgroundPath, backgroundPaint);
