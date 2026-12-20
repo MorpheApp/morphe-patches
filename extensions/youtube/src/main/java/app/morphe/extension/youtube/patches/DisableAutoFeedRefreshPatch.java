@@ -582,10 +582,10 @@ public class DisableAutoFeedRefreshPatch {
 
             final boolean shownPageAdded = shownPage != null && transaction.patch_isAddedToManager(shownPage);
             final boolean keepShownPage = entry != null && shownPageEntry != null && shownPageAdded
+                    && !(page instanceof ShortsPaneFragment)
                     && (isKeptBrowsePage(shownPage, HOME_BROWSE_ID)
                     || isKeptBrowsePage(shownPage, SUBSCRIPTIONS_BROWSE_ID)
-                    || shownPage instanceof NavigationBar.SearchResultsPage
-                    || (page instanceof ShortsPaneFragment && isKeptBrowsePage(shownPage, HISTORY_BROWSE_ID)));
+                    || shownPage instanceof NavigationBar.SearchResultsPage);
 
             if (hiddenIndex < 0) {
                 // The back button the toolbar shows is the one of the page opened, even if the toolbar
