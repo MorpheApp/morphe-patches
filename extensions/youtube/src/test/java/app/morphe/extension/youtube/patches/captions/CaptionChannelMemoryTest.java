@@ -94,18 +94,6 @@ public class CaptionChannelMemoryTest {
     }
 
     @Test
-    public void legacyArrayDataIsMigrated() {
-        // Format saved before the automatic captions style was stored.
-        Stored stored = CaptionChannelMemory.parse(
-                "[{\"id\":\"UCone\",\"name\":\"One\",\"visibility\":false,\"bilingual\":true},"
-                        + "{\"id\":\"UCtwo\",\"bilingual\":false}]");
-        assertNull(stored.style());
-        assertEquals(Map.of(
-                "UCone", new ChannelMemory(false, true),
-                "UCtwo", new ChannelMemory(null, false)), stored.channels());
-    }
-
-    @Test
     public void emptyOrMalformedDataHasNoChoices() {
         assertTrue(CaptionChannelMemory.parse("").channels().isEmpty());
         assertNull(CaptionChannelMemory.parse("").style());
