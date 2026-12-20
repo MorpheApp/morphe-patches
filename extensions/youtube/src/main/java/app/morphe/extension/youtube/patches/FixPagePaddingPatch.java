@@ -40,6 +40,11 @@ public final class FixPagePaddingPatch {
     private static final int SEARCH_QUERY_ID = ResourceUtils.getIdIdentifier("search_query");
 
     /**
+     * The text field of the search input page, where the query is typed before it is submitted.
+     */
+    private static final int SEARCH_EDIT_TEXT_ID = ResourceUtils.getIdIdentifier("search_edit_text");
+
+    /**
      * Padding compensations deferred until the list of a starting activity is shown.
      * Accessed on the main thread only.
      */
@@ -70,8 +75,9 @@ public final class FixPagePaddingPatch {
      * The original margin is also kept while the page hides the navigation bar, such as a conversation
      * of the direct messages, as there is no navigation bar to keep behind the keyboard, and the text
      * fields at the bottom of such a page rely on the margin to stay above the keyboard.
-     * Except for the search page, which also hides the navigation bar but has no bottom text field,
-     * and must keep the full height so its closing animation is not clipped at the keyboard height.
+     * Except for the search page (input or results), which also hides the navigation bar but has
+     * no bottom text field, and must keep the full height so its closing animation is not clipped
+     * at the keyboard height.
      * And except for the text fields of a panel shown above the page, as above.
      *
      * @param original The keyboard height the app computed for the margin.
@@ -116,19 +122,30 @@ public final class FixPagePaddingPatch {
     }
 
     /**
-     * @return If the search results page is shown, including while it is closing.
+     * @return If the search page (input or results) is shown, including while it is closing.
      */
     private static boolean isSearchShown(Activity activity) {
         if (NavigationBar.isSearchBarActive()) {
             return true;
         }
         // During the in-app back button close animation the search bar is already marked as
-        // closing, but the search page and its query field are still shown until it detaches.
-        if (activity == null || SEARCH_QUERY_ID == 0) {
+        // closing, but the search page and its text field are still shown until it detaches.
+        if (activity == null) {
             return false;
         }
-        View searchQuery = activity.findViewById(SEARCH_QUERY_ID);
-        return searchQuery != null && searchQuery.isShown();
+        if (SEARCH_QUERY_ID != 0) {
+            View searchQuery = activity.findViewById(SEARCH_QUERY_ID);
+            if (searchQuery != null && searchQuery.isShown()) {
+                return true;
+            }
+        }
+        if (SEARCH_EDIT_TEXT_ID != 0) {
+            View searchEditText = activity.findViewById(SEARCH_EDIT_TEXT_ID);
+            if (searchEditText != null && searchEditText.isShown()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
