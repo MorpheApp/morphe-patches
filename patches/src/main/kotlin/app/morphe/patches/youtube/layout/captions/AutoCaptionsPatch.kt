@@ -48,7 +48,10 @@ internal val autoCaptionsPatch = patch(
             "morphe_auto_captions_style",
             tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionVisibilityPreference",
         ))
-        settingsMenuCaptionGroup.add(SwitchPreference("morphe_caption_channel_memory", summary = true))
+        settingsMenuCaptionGroup.addAll(listOf(
+            SwitchPreference("morphe_caption_channel_memory", summary = true),
+            captionChannelMemoryResetPreference("morphe_caption_channel_memory_reset"),
+        ))
 
         // Known languages use the audio accepted for playback, which is hooked in 21.30+.
         if (is_21_30_or_greater) {
@@ -125,3 +128,12 @@ internal val autoCaptionsPatch = patch(
         }
     }
 }
+
+/**
+ * Forgets saved caption choices of channels. The key selects the choice.
+ */
+internal fun captionChannelMemoryResetPreference(key: String) = NonInteractivePreference(
+    key = key,
+    tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionChannelMemoryResetPreference",
+    selectable = true,
+)

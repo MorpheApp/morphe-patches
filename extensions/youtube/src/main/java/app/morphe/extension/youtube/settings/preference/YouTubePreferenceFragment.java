@@ -19,10 +19,7 @@ import android.widget.Toolbar;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
-import org.json.JSONObject;
-
 import app.morphe.extension.youtube.patches.HideStatusBarPatch;
-import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory;
 import app.morphe.extension.youtube.patches.captions.CaptionSettingsMigration;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
@@ -35,26 +32,8 @@ import app.morphe.extension.youtube.settings.search.YouTubeSearchViewController;
 public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
     @Override
     protected String prepareImportedSettings(String replacementSettings) {
-        String prepared = CaptionSettingsMigration.prepareBackup(replacementSettings,
+        return CaptionSettingsMigration.prepareBackup(replacementSettings,
                 Settings.CAPTION_STYLE.get(), Settings.BILINGUAL_CAPTION_STYLE.get());
-        // Changing the automatic captions mode in the preference dialog forgets saved
-        // channel choices; an imported mode change must do the same instead of
-        // bypassing that reset.
-        try {
-            String text = prepared.trim();
-            if (text.endsWith(",")) text = text.substring(0, text.length() - 1);
-            if (!text.startsWith("{")) text = "{" + text + "}";
-            JSONObject values = new JSONObject(text);
-            if (values.has("auto_captions_style")
-                    && !values.optString("auto_captions_style")
-                            .equals(Settings.AUTO_CAPTIONS_STYLE.get().name())) {
-                CaptionChannelMemory.clearVisibility();
-            }
-        } catch (Exception ex) {
-            // The shared importer reports malformed input.
-            Logger.printDebug(() -> "Imported captions mode left for the shared importer");
-        }
-        return prepared;
     }
 
     /**

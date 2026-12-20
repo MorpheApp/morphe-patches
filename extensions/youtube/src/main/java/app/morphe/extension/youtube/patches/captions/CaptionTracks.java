@@ -32,6 +32,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Choice;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.VideoState;
 
@@ -569,20 +570,17 @@ public final class CaptionTracks {
             owner = installedSelection == null ? null : installedSelection.owner;
             if (!enabled) rememberPrimary();
             if (CaptionChannelMemory.isBilingualMemoryEnabled()) {
-                String video = installedSelection == null
-                        ? VideoInformation.getVideoId() : installedSelection.descriptor.video;
-                if (VideoInformation.getVideoId().equals(video)
-                        && !VideoInformation.isShortsPlayerInFront()) {
-                    CaptionChannelMemory.setBilingual(VideoInformation.getChannelId(), enabled);
+                // Save the choice only for the channel of the video in front, and keep the default
+                // of other channels. Shorts and unknown channels have no saved choice, so change
+                // the default for them, otherwise the switch would do nothing.
+                if (VideoInformation.isShortsPlayerInFront()
+                        || !CaptionChannelMemory.set(Choice.BILINGUAL, VideoInformation.getChannelId(), enabled)) {
+                    Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
                 }
-                // Channel memory is on: the choice belongs to this channel only and
-                // must not change the global default for other channels.
             } else {
-                // Keep the last manual choice as the default for channels without a saved choice.
                 Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
-                // A global change while memory is off supersedes saved channel choices,
-                // so turning memory back on cannot restore a stale choice.
-                CaptionChannelMemory.clearBilingual();
+                // Turning on channel memory again must not restore choices older than this one.
+                CaptionChannelMemory.clear(Choice.BILINGUAL);
             }
             previous = acceptedSource;
             // Revoke external work before native reselection, which may be delayed or reentrant.

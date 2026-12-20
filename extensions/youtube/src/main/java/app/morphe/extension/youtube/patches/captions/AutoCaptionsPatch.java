@@ -11,6 +11,7 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId;
 import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.SELECTION_REASON_TRACKS_LOADED;
 
 import android.os.SystemClock;
@@ -22,6 +23,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Choice;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.SubtitleManagerInterface;
@@ -117,6 +119,9 @@ public class AutoCaptionsPatch {
         return captionScope(captionPlayer(manager));
     }
 
+    /**
+     * @return If the manager belongs to the regular player, and that player is in front.
+     */
     static boolean isRegularForeground(SubtitleManagerInterface manager) {
         if (!hasCaptionScope(manager)) return !shortsInFront();
         VideoInformation.PlaybackController controller = captionPlayer(manager);
@@ -124,32 +129,23 @@ public class AutoCaptionsPatch {
                 && captionScope(controller) == CaptionScope.REGULAR;
     }
 
+    /**
+     * @return The saved choice of the channel of the regular video in front.
+     */
     static ManualVisibility channelVisibility(SubtitleManagerInterface manager) {
         if (!CaptionChannelMemory.isVisibilityMemoryEnabled() || !isRegularForeground(manager)) {
             return ManualVisibility.UNSET;
         }
-        // The channel ID belongs to the foreground player. During autoplay transitions
-        // (and on pre-21.30 targets without a caption scope) the manager may still be
-        // loading another video, so only apply the saved choice when the manager's
-        // selected track, if any, belongs to the foreground video, and the foreground
-        // video does not change while reading it.
-        String videoId = VideoInformation.getVideoId();
-        if (videoId == null || videoId.isEmpty()) return ManualVisibility.UNSET;
-        var track = manager.patch_getSelectedCaptionTrack();
-        String trackVideo = track == null ? null : track.patch_getCaptionTrackVideoId();
-        if (trackVideo == null && track != null) trackVideo = CaptionOriginalLanguage.videoId(track);
-        if (trackVideo != null && !trackVideo.equals(videoId)) return ManualVisibility.UNSET;
-        Boolean saved = CaptionChannelMemory.getVisibility(VideoInformation.getChannelId());
-        if (!videoId.equals(VideoInformation.getVideoId())) return ManualVisibility.UNSET;
-        return chooseVisibility(true, saved, ManualVisibility.UNSET);
-    }
-
-    static ManualVisibility chooseVisibility(boolean memoryEnabled, @Nullable Boolean channelChoice,
-                                             ManualVisibility fallback) {
-        if (memoryEnabled && channelChoice != null) {
-            return channelChoice ? ManualVisibility.ON : ManualVisibility.OFF;
+        // The channel ID belongs to the video in front. During autoplay transitions, and before
+        // 21.30 without a caption scope, the manager can still be loading another video.
+        String video = VideoInformation.getVideoId();
+        String trackVideo = PreferredCaptionLanguagePatch.trackVideo(manager.patch_getSelectedCaptionTrack());
+        if (!isVideoId(video) || (trackVideo != null && !trackVideo.equals(video))) {
+            return ManualVisibility.UNSET;
         }
-        return fallback;
+        Boolean saved = CaptionChannelMemory.get(Choice.VISIBILITY, VideoInformation.getChannelId());
+        if (saved == null) return ManualVisibility.UNSET;
+        return saved ? ManualVisibility.ON : ManualVisibility.OFF;
     }
 
     private static CaptionScope captionScope(@Nullable VideoInformation.PlaybackController controller) {

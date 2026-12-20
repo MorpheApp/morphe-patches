@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6750
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches.captions;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.Collections;
@@ -25,13 +26,50 @@ import app.morphe.extension.youtube.settings.Settings;
  * Channels without a saved choice use the automatic settings.
  */
 public final class CaptionChannelMemory {
-    private static final int MAX_CHANNEL_ID_LENGTH = 128;
-    /** Cap stored channels; least recently updated entries are evicted first. */
+    public enum Choice {
+        /** Captions on or off. Only valid for the automatic captions mode it was saved in. */
+        VISIBILITY,
+        /** The Bilingual captions switch. */
+        BILINGUAL
+    }
+
+    record ChannelMemory(@Nullable Boolean visibility, @Nullable Boolean bilingual) {
+        static final ChannelMemory EMPTY = new ChannelMemory(null, null);
+
+        @Nullable
+        Boolean get(Choice choice) {
+            return choice == Choice.VISIBILITY ? visibility : bilingual;
+        }
+
+        ChannelMemory with(Choice choice, @Nullable Boolean value) {
+            return choice == Choice.VISIBILITY
+                    ? new ChannelMemory(value, bilingual)
+                    : new ChannelMemory(visibility, value);
+        }
+
+        boolean isEmpty() {
+            return visibility == null && bilingual == null;
+        }
+    }
+
+    /**
+     * @param style Automatic captions mode the visibility choices were saved in.
+     */
+    record Stored(@Nullable String style, Map<String, ChannelMemory> channels) {}
+
+    /** Least recently updated channels are removed first. */
     static final int MAX_CHANNELS = 200;
 
-    record ChannelMemory(@Nullable Boolean visibility, @Nullable Boolean bilingual) {}
+    private static final String KEY_STYLE = "style";
+    private static final String KEY_CHANNELS = "channels";
+    private static final String KEY_ID = "id";
+    private static final String KEY_VISIBILITY = "visibility";
+    private static final String KEY_BILINGUAL = "bilingual";
 
+    @Nullable
     private static String cachedJson;
+    @Nullable
+    private static String cachedStyle;
     private static Map<String, ChannelMemory> cached = Collections.emptyMap();
 
     private CaptionChannelMemory() {}
@@ -45,258 +83,180 @@ public final class CaptionChannelMemory {
     }
 
     /**
-     * Uses the saved choice only for the current video, because the channel ID belongs
-     * to the foreground player.
+     * Saved choices apply only to the regular video in front, because the channel ID belongs to it.
      */
     static boolean isBilingualEnabledForVideo(@Nullable String videoId) {
         boolean fallback = Settings.DUAL_CAPTIONS_ENABLED.get();
-        if (!isBilingualMemoryEnabled()) return fallback;
-        // Same scope as visibility memory: channel choices do not apply to Shorts.
-        if (VideoInformation.isShortsPlayerInFront()) return fallback;
-        if (videoId == null || !videoId.equals(VideoInformation.getVideoId())) return fallback;
-        return chooseBilingual(true, getBilingual(VideoInformation.getChannelId()), fallback);
+        if (!isBilingualMemoryEnabled() || VideoInformation.isShortsPlayerInFront()
+                || videoId == null || !videoId.equals(VideoInformation.getVideoId())) {
+            return fallback;
+        }
+        Boolean saved = get(Choice.BILINGUAL, VideoInformation.getChannelId());
+        return saved != null ? saved : fallback;
     }
 
     /**
-     * Effective bilingual switch for the current channel, for settings UI that must
-     * agree with the player instead of reading the global default alone.
+     * Bilingual switch of the video in front, so the settings agree with the player.
      */
     public static boolean isBilingualEnabledForCurrentChannel() {
         return isBilingualEnabledForVideo(VideoInformation.getVideoId());
     }
 
-    static boolean chooseBilingual(boolean memoryEnabled, @Nullable Boolean saved, boolean fallback) {
-        return memoryEnabled && saved != null ? saved : fallback;
+    @Nullable
+    static synchronized Boolean get(Choice choice, @Nullable String channelId) {
+        if (channelId == null || channelId.isEmpty()) return null;
+        ChannelMemory memory = channels().get(channelId);
+        return memory == null ? null : memory.get(choice);
     }
 
-    @Nullable
-    static synchronized Boolean getVisibility(@Nullable String channelId) {
-        ChannelMemory memory = getMemory(channelId);
-        return memory == null ? null : memory.visibility();
+    public static boolean hasChoice(Choice choice, @Nullable String channelId) {
+        return get(choice, channelId) != null;
     }
 
-    @Nullable
-    static synchronized Boolean getBilingual(@Nullable String channelId) {
-        ChannelMemory memory = getMemory(channelId);
-        return memory == null ? null : memory.bilingual();
+    public static synchronized boolean hasChoices(Choice choice) {
+        for (ChannelMemory memory : channels().values()) {
+            if (memory.get(choice) != null) return true;
+        }
+        return false;
     }
 
     /**
-     * @return If the choice can be saved for the channel.
+     * @return If the choice was saved. Fails if the channel is not known.
      */
-    static synchronized boolean setVisibility(@Nullable String channelId, boolean enabled) {
-        if (!isValidChannelId(channelId)) return false;
-        Map<String, ChannelMemory> current = channels();
-        Map<String, ChannelMemory> updated = withVisibility(current, channelId, enabled);
-        if (updated != current) save(updated);
+    static synchronized boolean set(Choice choice, @Nullable String channelId, boolean enabled) {
+        if (channelId == null || channelId.isEmpty()) return false;
+        update(with(channels(), channelId, choice, enabled));
         return true;
     }
 
     /**
-     * @return If the choice can be saved for the channel.
+     * Forget the choice of one channel, so it follows the automatic settings again.
      */
-    public static synchronized boolean setBilingual(@Nullable String channelId, boolean enabled) {
-        if (!isValidChannelId(channelId)) return false;
-        Map<String, ChannelMemory> current = channels();
-        Map<String, ChannelMemory> updated = withBilingual(current, channelId, enabled);
-        if (updated != current) save(updated);
-        return true;
+    public static synchronized void clear(Choice choice, @Nullable String channelId) {
+        if (channelId == null || channelId.isEmpty()) return;
+        update(with(channels(), channelId, choice, null));
     }
 
-    static Map<String, ChannelMemory> withVisibility(Map<String, ChannelMemory> current, String channelId,
-                                                      boolean enabled) {
+    /**
+     * Forget the choice of all channels.
+     */
+    public static synchronized void clear(Choice choice) {
+        update(without(channels(), choice));
+    }
+
+    private static void update(Map<String, ChannelMemory> updated) {
+        if (updated != cached) save(updated);
+    }
+
+    /**
+     * Sets or removes a choice. A changed channel becomes the most recently updated one.
+     *
+     * @return The same map if nothing changed.
+     */
+    static Map<String, ChannelMemory> with(Map<String, ChannelMemory> current, String channelId,
+                                           Choice choice, @Nullable Boolean value) {
         ChannelMemory previous = current.get(channelId);
-        ChannelMemory next = new ChannelMemory(enabled, previous == null ? null : previous.bilingual());
-        return withEntry(current, channelId, previous, next);
-    }
-
-    static Map<String, ChannelMemory> withBilingual(Map<String, ChannelMemory> current, String channelId,
-                                                    boolean enabled) {
-        ChannelMemory previous = current.get(channelId);
-        ChannelMemory next = new ChannelMemory(previous == null ? null : previous.visibility(), enabled);
-        return withEntry(current, channelId, previous, next);
-    }
-
-    /** Insert/update as most recent, evicting least recently updated beyond the cap. */
-    private static Map<String, ChannelMemory> withEntry(Map<String, ChannelMemory> current, String channelId,
-                                                          @Nullable ChannelMemory previous, ChannelMemory next) {
+        if (previous == null) previous = ChannelMemory.EMPTY;
+        ChannelMemory next = previous.with(choice, value);
         if (next.equals(previous)) return current;
+
         Map<String, ChannelMemory> updated = new LinkedHashMap<>(current);
         updated.remove(channelId);
-        updated.put(channelId, next);
+        if (!next.isEmpty()) updated.put(channelId, next);
         return capped(updated);
     }
 
-    static Map<String, ChannelMemory> capped(Map<String, ChannelMemory> memory) {
-        if (memory.size() <= MAX_CHANNELS) return memory;
-        Map<String, ChannelMemory> updated = new LinkedHashMap<>(memory);
-        var iterator = updated.keySet().iterator();
-        while (updated.size() > MAX_CHANNELS && iterator.hasNext()) {
+    /**
+     * @return The same map if no channel has the choice.
+     */
+    static Map<String, ChannelMemory> without(Map<String, ChannelMemory> current, Choice choice) {
+        Map<String, ChannelMemory> updated = new LinkedHashMap<>();
+        boolean changed = false;
+        for (Map.Entry<String, ChannelMemory> entry : current.entrySet()) {
+            ChannelMemory memory = entry.getValue();
+            if (memory.get(choice) != null) {
+                changed = true;
+                memory = memory.with(choice, null);
+            }
+            if (!memory.isEmpty()) updated.put(entry.getKey(), memory);
+        }
+        return changed ? updated : current;
+    }
+
+    private static Map<String, ChannelMemory> capped(Map<String, ChannelMemory> memory) {
+        var iterator = memory.keySet().iterator();
+        while (memory.size() > MAX_CHANNELS) {
             iterator.next();
             iterator.remove();
         }
-        return updated;
-    }
-
-    /** Forget one channel's visibility choice so it follows automatic settings again. */
-    public static synchronized boolean clearVisibilityForChannel(@Nullable String channelId) {
-        return clearForChannel(channelId, true);
-    }
-
-    /** Forget one channel's bilingual choice so it follows the default switch again. */
-    public static synchronized boolean clearBilingualForChannel(@Nullable String channelId) {
-        return clearForChannel(channelId, false);
-    }
-
-    private static boolean clearForChannel(@Nullable String channelId, boolean visibility) {
-        if (!isValidChannelId(channelId)) return false;
-        Map<String, ChannelMemory> current = channels();
-        Map<String, ChannelMemory> updated = withoutChannelChoice(current, channelId, visibility);
-        if (updated == current) return false;
-        save(updated);
-        return true;
-    }
-
-    static Map<String, ChannelMemory> withoutChannelChoice(Map<String, ChannelMemory> current,
-                                                             String channelId, boolean visibility) {
-        ChannelMemory previous = current.get(channelId);
-        if (previous == null || (visibility ? previous.visibility() : previous.bilingual()) == null) {
-            return current;
-        }
-        ChannelMemory next = visibility
-                ? new ChannelMemory(null, previous.bilingual())
-                : new ChannelMemory(previous.visibility(), null);
-        Map<String, ChannelMemory> updated = new LinkedHashMap<>(current);
-        if (next.visibility() == null && next.bilingual() == null) updated.remove(channelId);
-        else updated.put(channelId, next);
-        return updated;
-    }
-
-    public static synchronized boolean hasVisibilityChoiceForChannel(@Nullable String channelId) {
-        return getVisibility(channelId) != null;
-    }
-
-    public static synchronized boolean hasBilingualChoiceForChannel(@Nullable String channelId) {
-        return getBilingual(channelId) != null;
-    }
-
-    public static synchronized boolean hasVisibilityChoices() {
-        for (ChannelMemory memory : channels().values()) {
-            if (memory.visibility() != null) return true;
-        }
-        return false;
-    }
-
-    public static synchronized boolean hasBilingualChoices() {
-        for (ChannelMemory memory : channels().values()) {
-            if (memory.bilingual() != null) return true;
-        }
-        return false;
-    }
-
-    public static synchronized void clearVisibility() {
-        Map<String, ChannelMemory> current = channels();
-        Map<String, ChannelMemory> updated = withoutVisibility(current);
-        if (updated != current) save(updated);
-    }
-
-    public static synchronized void clearBilingual() {
-        Map<String, ChannelMemory> current = channels();
-        Map<String, ChannelMemory> updated = withoutBilingual(current);
-        if (updated != current) save(updated);
-    }
-
-    static Map<String, ChannelMemory> withoutVisibility(Map<String, ChannelMemory> current) {
-        Map<String, ChannelMemory> updated = new LinkedHashMap<>();
-        for (Map.Entry<String, ChannelMemory> entry : current.entrySet()) {
-            ChannelMemory memory = entry.getValue();
-            if (memory.bilingual() != null) {
-                updated.put(entry.getKey(), new ChannelMemory(null, memory.bilingual()));
-            }
-        }
-        return updated.equals(current) ? current : updated;
-    }
-
-    static Map<String, ChannelMemory> withoutBilingual(Map<String, ChannelMemory> current) {
-        Map<String, ChannelMemory> updated = new LinkedHashMap<>();
-        for (Map.Entry<String, ChannelMemory> entry : current.entrySet()) {
-            ChannelMemory memory = entry.getValue();
-            if (memory.visibility() != null) {
-                updated.put(entry.getKey(), new ChannelMemory(memory.visibility(), null));
-            }
-        }
-        return updated.equals(current) ? current : updated;
-    }
-
-    @Nullable
-    private static ChannelMemory getMemory(@Nullable String channelId) {
-        if (channelId == null || channelId.isEmpty()) return null;
-        return channels().get(channelId);
-    }
-
-    private static boolean isValidChannelId(@Nullable String channelId) {
-        return channelId != null && !channelId.isEmpty() && channelId.length() <= MAX_CHANNEL_ID_LENGTH;
+        return memory;
     }
 
     private static Map<String, ChannelMemory> channels() {
         String json = Settings.CAPTION_CHANNEL_MEMORY_DATA.get();
-        if (json == null) json = "";
         if (!json.equals(cachedJson)) {
+            Stored stored = parse(json);
             cachedJson = json;
-            cached = Collections.unmodifiableMap(parse(json));
+            cachedStyle = stored.style();
+            cached = Collections.unmodifiableMap(stored.channels());
+        }
+
+        // Saved visibility choices override the automatic captions mode they were made in.
+        // Forget them when the mode changes, including when settings are imported.
+        String style = Settings.AUTO_CAPTIONS_STYLE.get().name();
+        if (!style.equals(cachedStyle)) {
+            cachedStyle = style;
+            update(without(cached, Choice.VISIBILITY));
         }
         return cached;
     }
 
     private static void save(Map<String, ChannelMemory> memory) {
-        String json = encode(memory);
+        String json = encode(new Stored(cachedStyle, memory));
         cachedJson = json;
-        cached = Collections.unmodifiableMap(new LinkedHashMap<>(memory));
+        cached = Collections.unmodifiableMap(memory);
         Settings.CAPTION_CHANNEL_MEMORY_DATA.save(json);
     }
 
-    static Map<String, ChannelMemory> parse(String json) {
-        Map<String, ChannelMemory> result = new LinkedHashMap<>();
-        if (json == null || json.isEmpty()) return result;
+    static Stored parse(String json) {
+        Map<String, ChannelMemory> channels = new LinkedHashMap<>();
+        if (json.isEmpty()) return new Stored(null, channels);
         try {
-            JSONArray array = new JSONArray(json);
-            for (int i = 0; i < array.length(); i++) {
-                JSONObject entry = array.optJSONObject(i);
-                if (entry == null) continue;
-                String id = entry.optString("id");
-                if (!isValidChannelId(id)) continue;
-                Boolean visibility = entry.isNull("visibility")
-                        ? null : Boolean.valueOf(entry.optBoolean("visibility"));
-                Boolean bilingual = entry.isNull("bilingual")
-                        ? null : Boolean.valueOf(entry.optBoolean("bilingual"));
-                if (visibility == null && bilingual == null) continue;
-                // Channel names are no longer stored; ignore any in older data.
-                result.remove(id);
-                result.put(id, new ChannelMemory(visibility, bilingual));
+            JSONObject root = new JSONObject(json);
+            JSONArray array = root.getJSONArray(KEY_CHANNELS);
+            for (int i = 0, length = array.length(); i < length; i++) {
+                JSONObject entry = array.getJSONObject(i);
+                ChannelMemory memory = new ChannelMemory(
+                        entry.has(KEY_VISIBILITY) ? entry.getBoolean(KEY_VISIBILITY) : null,
+                        entry.has(KEY_BILINGUAL) ? entry.getBoolean(KEY_BILINGUAL) : null);
+                String id = entry.getString(KEY_ID);
+                if (!id.isEmpty() && !memory.isEmpty()) channels.put(id, memory);
             }
-        } catch (Exception ex) {
-            // A malformed stored value cannot address a channel, so ignore it until the next save.
-            Logger.printInfo(() -> "Caption channel memory parse error", ex);
+            return new Stored(root.optString(KEY_STYLE, null), capped(channels));
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Could not parse caption channel memory", ex);
+            return new Stored(null, new LinkedHashMap<>());
         }
-        return capped(result);
     }
 
-    static String encode(Map<String, ChannelMemory> memory) {
-        if (memory.isEmpty()) return "";
+    static String encode(Stored stored) {
+        if (stored.channels().isEmpty()) return "";
         try {
             JSONArray array = new JSONArray();
-            for (Map.Entry<String, ChannelMemory> channel : memory.entrySet()) {
-                ChannelMemory value = channel.getValue();
-                if (value.visibility() == null && value.bilingual() == null) continue;
+            for (Map.Entry<String, ChannelMemory> channel : stored.channels().entrySet()) {
+                ChannelMemory memory = channel.getValue();
                 JSONObject entry = new JSONObject();
-                entry.put("id", channel.getKey());
-                if (value.visibility() != null) entry.put("visibility", value.visibility());
-                if (value.bilingual() != null) entry.put("bilingual", value.bilingual());
+                entry.put(KEY_ID, channel.getKey());
+                if (memory.visibility() != null) entry.put(KEY_VISIBILITY, memory.visibility());
+                if (memory.bilingual() != null) entry.put(KEY_BILINGUAL, memory.bilingual());
                 array.put(entry);
             }
-            return array.length() == 0 ? "" : array.toString();
-        } catch (Exception ex) {
-            Logger.printException(() -> "Caption channel memory encode failure", ex);
+            JSONObject root = new JSONObject();
+            if (stored.style() != null) root.put(KEY_STYLE, stored.style());
+            root.put(KEY_CHANNELS, array);
+            return root.toString();
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Could not encode caption channel memory", ex);
             return "";
         }
     }

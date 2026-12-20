@@ -89,16 +89,18 @@ val captionsPatch = patch(
         val visibility = take(
             "morphe_auto_captions_style",
             "morphe_caption_channel_memory",
+            "morphe_caption_channel_memory_reset",
             "morphe_caption_known_audio_languages",
-        ) + custom("morphe_caption_channel_memory_reset", "CaptionChannelVisibilityResetPreference")
-        val bilingual = if (is_21_15_or_greater) setOf(
-            custom("morphe_bilingual_channel_memory_reset", "CaptionChannelBilingualResetPreference"),
-            SwitchPreference("morphe_community_captions", summary = true),
-        ) else emptySet()
+        )
         val languages = setOf(custom("morphe_caption_language_order", "CaptionLanguageOrderPreference")) +
-                take("morphe_secondary_caption_language", "morphe_bilingual_caption_channel_memory") +
+                take(
+                    "morphe_secondary_caption_language",
+                    "morphe_bilingual_caption_channel_memory",
+                    "morphe_bilingual_caption_channel_memory_reset",
+                ) +
                 custom("morphe_caption_translation_menu", "CaptionLanguageOrderPreference", summary = true) +
-                bilingual
+                if (is_21_15_or_greater) setOf(SwitchPreference("morphe_community_captions", summary = true))
+                else emptySet()
         val presentation = take(
             "morphe_caption_appearance_editor",
             "morphe_stable_caption_blocks",

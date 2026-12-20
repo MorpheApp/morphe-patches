@@ -104,6 +104,7 @@ internal val stableCaptionBlocksPatch = patch(
                 entryValuesKey = null,
             ),
             SwitchPreference("morphe_bilingual_caption_channel_memory", summary = true),
+            captionChannelMemoryResetPreference("morphe_bilingual_caption_channel_memory_reset"),
         ))
 
         // Bilingual captions toggle of the old captions bottom sheet.
