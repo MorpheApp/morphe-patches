@@ -34,6 +34,7 @@ import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHook
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.commandrouter.CommandRouterExecuteCommandFingerprint
+import app.morphe.patches.youtube.misc.commandrouter.EXTENSION_COMMAND_ROUTER_INTERFACE
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
@@ -302,12 +303,11 @@ val ghostPlayPatch = patch(
         // The watch page loaded without the account has a Save button that signs in.
         hookElement("$EXTENSION_CLASS->restoreSaveButton")
 
-        // Menus loaded without the account (related videos, playlist panel, search results)
-        // wrap Save to playlist in a sign-in command whose next command opens the save sheet directly.
+        // Menus loaded without the account have a Save to playlist item that signs in.
         CommandRouterExecuteCommandFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p1 }, $EXTENSION_CLASS->onCommand(Lcom/google/protobuf/MessageLite;)Z
+                invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onCommand(${EXTENSION_COMMAND_ROUTER_INTERFACE}Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Z
                 move-result t0
                 if-eqz t0, :run_command
                 return-void

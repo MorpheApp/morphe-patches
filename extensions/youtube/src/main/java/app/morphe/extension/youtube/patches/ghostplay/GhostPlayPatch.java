@@ -75,6 +75,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Subscribe
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.SubscribeButtonViewModelHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ToggleButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarData;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarDataHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItem;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItemContent;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarLikeDislike;
@@ -182,10 +183,14 @@ public final class GhostPlayPatch {
     private static final AtomicInteger anonymousShortsWithoutVideoId = new AtomicInteger();
 
     /**
-     * Whether a signed-in search request was sent without the account during this session.
+     * If a search was sent without the signed in account. The menus of its results have
+     * a Save to playlist item that signs in.
      */
     private static volatile boolean hasAnonymousSearch;
 
+    /**
+     * Panel of the Save to playlist sheet.
+     */
     private static final String ADD_TO_PLAYLIST_PANEL_ID = "PAadd_to_playlist";
 
     /**
@@ -920,7 +925,7 @@ public final class GhostPlayPatch {
 
         String nextContinuation = isNext ? readNextContinuation(body) : "";
         // Comments loaded without the account cannot be written, replied to, or liked.
-        if (!nextContinuation.isEmpty() && isCommentsContinuation(nextContinuation)) {
+        if (isCommentsContinuation(nextContinuation)) {
             Logger.printDebug(() -> "Comments with the account in Ghost mode");
             return headers;
         }
@@ -1040,35 +1045,47 @@ public final class GhostPlayPatch {
     /**
      * Injection point.
      * <p>
-     * Menus loaded without the account (related videos, playlist panel, search results) wrap
-     * Save to playlist in a sign-in command whose next command opens the save sheet directly.
+     * The menus loaded without the account (related videos, playlist panel, search results) have
+     * a Save to playlist item that signs in, which opens the account switcher because an account
+     * is signed in. The command after signing in, which opens the Save to playlist sheet, is run instead.
      *
-     * @return If the command was handled and the sign-in command must not run.
+     * @return If the command was replaced and must not run.
      */
-    public static boolean onCommand(@Nullable MessageLite command) {
+    public static boolean onCommand(CommandRouterPatch.CommandRouter router,
+                                    @Nullable MessageLite command,
+                                    Map<String, Object> context) {
         if (command == null || !hasAnonymousActivity() || !isEnabled() || AuthUtils.isNotLoggedIn()) {
             return false;
         }
         try {
-            byte[] nextCommand = unwrapSignInSaveCommand(command.toByteArray());
-            if (nextCommand == null) {
+            byte[] saveCommand = unwrapSignInSaveCommand(command.toByteArray());
+            if (saveCommand == null) {
                 return false;
             }
-            Logger.printDebug(() -> "Opening Save to playlist sheet directly in Ghost mode");
-            return CommandRouterPatch.executeCommand(nextCommand, new HashMap<>());
+            Logger.printDebug(() -> "Opening Save to playlist sheet with the account in Ghost mode");
+            router.patch_executeCommand(saveCommand, context);
+            return true;
         } catch (Exception ex) {
-            Logger.printException(() -> "GhostPlayPatch.onCommand failure", ex);
+            Logger.printException(() -> "onCommand failure", ex);
             return false;
         }
     }
 
+    /**
+     * @return The command that opens the Save to playlist sheet after signing in,
+     *         or null if the command does not sign in to save a video.
+     */
     @Nullable
     static byte[] unwrapSignInSaveCommand(byte[] commandBytes) throws InvalidProtocolBufferException {
-        if (!hasAnonymousActivity()
-                || !new String(commandBytes, StandardCharsets.ISO_8859_1).contains(ADD_TO_PLAYLIST_PANEL_ID)) {
+        // Most commands are not parsed.
+        if (!new String(commandBytes, StandardCharsets.ISO_8859_1).contains(ADD_TO_PLAYLIST_PANEL_ID)) {
             return null;
         }
-        InnertubeCommand next = InnertubeCommand.parseFrom(commandBytes).getSignInEndpoint().getNextEndpoint();
+        InnertubeCommand command = InnertubeCommand.parseFrom(commandBytes);
+        if (!command.hasSignInEndpoint()) {
+            return null;
+        }
+        InnertubeCommand next = command.getSignInEndpoint().getNextEndpoint();
         if (!ADD_TO_PLAYLIST_PANEL_ID.equals(
                 next.getShowSheetCommand().getPanelLoadingStrategy().getRequestTemplate().getPanelId())) {
             return null;
@@ -1076,7 +1093,10 @@ public final class GhostPlayPatch {
         return next.toByteArray();
     }
 
-    private static boolean hasAnonymousActivity() {
+    /**
+     * @return If a watch page, Short or search was loaded without the account.
+     */
+    static boolean hasAnonymousActivity() {
         return hasAnonymousResponses() || hasAnonymousSearch;
     }
 
@@ -1105,23 +1125,23 @@ public final class GhostPlayPatch {
         if (model.hasVideoActionBarModel()) {
             // Action bar that is not collapsed, such as on tablets and non-compactify watch pages.
             VideoActionBarModel actionBarModel = model.getVideoActionBarModel();
-            VideoActionBarModel.Builder builder = null;
-            if (actionBarModel.hasVideoActionBarData()) {
-                VideoActionBarData newData = withActionBarData(actionBarModel.getVideoActionBarData());
-                if (newData != null) {
-                    builder = actionBarModel.toBuilder().setVideoActionBarData(newData);
-                }
+            VideoActionBarDataHolder holder = actionBarModel.getVideoActionBarDataHolder();
+            // Newer responses have the items in the holder.
+            boolean inHolder = holder.hasVideoActionBarData();
+            VideoActionBarData data = inHolder
+                    ? holder.getVideoActionBarData()
+                    : actionBarModel.getVideoActionBarData();
+            List<VideoActionBarItem> actions = withActionCommands(data.getActionsList());
+            if (actions == null) {
+                return null;
             }
-            if (actionBarModel.getVideoActionBarDataHolder().hasVideoActionBarData()) {
-                VideoActionBarData newData = withActionBarData(
-                        actionBarModel.getVideoActionBarDataHolder().getVideoActionBarData());
-                if (newData != null) {
-                    if (builder == null) builder = actionBarModel.toBuilder();
-                    builder.setVideoActionBarDataHolder(actionBarModel.getVideoActionBarDataHolder().toBuilder()
-                            .setVideoActionBarData(newData));
-                }
-            }
-            return builder == null ? null : model.toBuilder().setVideoActionBarModel(builder).build();
+            VideoActionBarData newData = data.toBuilder().clearActions().addAllActions(actions).build();
+            return model.toBuilder()
+                    .setVideoActionBarModel(inHolder
+                            ? actionBarModel.toBuilder().setVideoActionBarDataHolder(
+                                    holder.toBuilder().setVideoActionBarData(newData))
+                            : actionBarModel.toBuilder().setVideoActionBarData(newData))
+                    .build();
         }
 
         if (model.hasCompactChannelBarModel()) {
@@ -1191,16 +1211,6 @@ public final class GhostPlayPatch {
         if (actions != null) builder.clearActions().addAllActions(actions);
         if (subscribeChanged) builder.setSubscribeButton(subscribeButton);
         return viewModel.toBuilder().setVideoActionBarViewModel(builder).build();
-    }
-
-    @Nullable
-    private static VideoActionBarData withActionBarData(VideoActionBarData data)
-            throws InvalidProtocolBufferException {
-        List<VideoActionBarItem> actions = withActionCommands(data.getActionsList());
-        return actions == null ? null : data.toBuilder()
-                .clearActions()
-                .addAllActions(actions)
-                .build();
     }
 
     /**

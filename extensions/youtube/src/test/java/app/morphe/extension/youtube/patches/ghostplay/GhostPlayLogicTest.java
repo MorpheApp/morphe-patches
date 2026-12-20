@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches.ghostplay;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -1141,25 +1142,26 @@ public class GhostPlayLogicTest {
         byte[] signInEndpointBytes = lengthDelimitedField(2, nextEndpointBytes);
         byte[] wrappedCommandBytes = lengthDelimitedField(49706687, signInEndpointBytes);
 
-        // Untouched before any anonymous watch page or search request.
-        assertNull(GhostPlayPatch.unwrapSignInSaveCommand(wrappedCommandBytes));
+        // No menu is loaded without the account before any anonymous watch page or search request.
+        assertFalse(GhostPlayPatch.hasAnonymousActivity());
 
-        // Inactive Ghost search or already signed-out search does not enable unwrapping.
+        // Inactive Ghost search or already signed-out search is not loaded without the account.
         Map<String, String> authed = sampleAuthHeaders();
         assertSame(authed, GhostPlayPatch.processSearchHeaders(authed, false));
-        assertNull(GhostPlayPatch.unwrapSignInSaveCommand(wrappedCommandBytes));
+        assertFalse(GhostPlayPatch.hasAnonymousActivity());
 
         Map<String, String> signedOutHeaders = new LinkedHashMap<>();
         signedOutHeaders.put("Content-Type", "application/x-protobuf");
         GhostPlayPatch.processSearchHeaders(signedOutHeaders, true);
-        assertNull(GhostPlayPatch.unwrapSignInSaveCommand(wrappedCommandBytes));
+        assertFalse(GhostPlayPatch.hasAnonymousActivity());
 
-        // Signed-in search anonymized by Ghost mode enables unwrapping even with no watch page loaded.
+        // Signed-in search anonymized by Ghost mode, even with no watch page loaded.
         Map<String, String> strippedSearch = GhostPlayPatch.processSearchHeaders(authed, true);
         assertFalse(strippedSearch.containsKey("Authorization"));
+        assertTrue(GhostPlayPatch.hasAnonymousActivity());
 
         byte[] unwrapped = GhostPlayPatch.unwrapSignInSaveCommand(wrappedCommandBytes);
-        assertNotSame(wrappedCommandBytes, unwrapped);
+        assertNotNull(unwrapped);
         InnertubeCommand parsedUnwrapped = InnertubeCommand.parseFrom(unwrapped);
         assertFalse(parsedUnwrapped.hasSignInEndpoint());
         assertEquals("PAadd_to_playlist", parsedUnwrapped.getShowSheetCommand()
@@ -1169,13 +1171,13 @@ public class GhostPlayLogicTest {
         assertTrue(unwrappedAscii.contains(params));
         assertTrue(unwrappedAscii.contains("track-token"));
 
-        // Also enabled by an anonymized watch page alone (without any search).
+        // Also an anonymized watch page alone (without any search).
         GhostPlayPatch.resetForTests();
         byte[] nextBody = lengthDelimitedField(2, "YE7VzlLtp-4".getBytes(StandardCharsets.UTF_8));
         GhostPlayPatch.processRequestHeaders(
                 "https://youtubei.googleapis.com/youtubei/v1/next",
                 authed, nextBody, true, false, false, false, false);
-        assertArrayEquals(unwrapped, GhostPlayPatch.unwrapSignInSaveCommand(wrappedCommandBytes));
+        assertTrue(GhostPlayPatch.hasAnonymousActivity());
 
         // Direct (already unwrapped) PAadd_to_playlist command is untouched so execution does not recurse.
         assertNull(GhostPlayPatch.unwrapSignInSaveCommand(unwrapped));
