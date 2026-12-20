@@ -1284,12 +1284,18 @@ public final class GlassThumbnailBadgesPatch {
                 return;
             }
             View root = rootRef.get();
+            if (root == null) {
+                return;
+            }
+            if (root instanceof ViewGroup card && ElementHostsPatch.isElementHost(card)
+                    && FeedVideoCardsPatch.isCardPlayingInline(card)) {
+                // Keep YouTube's native inline countdown badge visible instead of drawing the static duration.
+                showPlayerBadge(root);
+                return;
+            }
             DurationBadge shown = badge;
-            if (root == null || shown == null || !isShown(root, shown)) {
-                if (root != null && !(root instanceof ViewGroup card && ElementHostsPatch.isElementHost(card)
-                        && FeedVideoCardsPatch.isCardPlayingInline(card))) {
-                    showPlayerBadge(root);
-                }
+            if (shown == null || !isShown(root, shown)) {
+                showPlayerBadge(root);
                 return;
             }
             View host = shown.host;
