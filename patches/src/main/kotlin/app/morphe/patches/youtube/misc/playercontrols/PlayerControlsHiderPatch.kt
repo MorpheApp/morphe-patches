@@ -43,7 +43,7 @@ internal val playerControlsHiderPatch = bytecodePatch {
         // leave the same way they would have on their own.
         PlayerControlsHideFingerprint.classDef.addPatchInterface(
             EXTENSION_OVERLAY_INTERFACE,
-            "patch_hideControls",
+            "patch_hideControlsOverlay",
             PlayerControlsHideFingerprint.method
         )
     }

@@ -37,7 +37,7 @@ public final class PlayerControlsHider {
      * The player's own controls, reached through a method added to it while patching.
      */
     public interface Overlay {
-        void patch_hideControls();
+        void patch_hideControlsOverlay();
     }
 
     /**
@@ -131,7 +131,7 @@ public final class PlayerControlsHider {
 
         Utils.runOnMainThreadNowOrLater(() -> {
             try {
-                overlay.patch_hideControls();
+                overlay.patch_hideControlsOverlay();
             } catch (Exception ex) {
                 Logger.printException(() -> "Hiding the player controls failed", ex);
             }
