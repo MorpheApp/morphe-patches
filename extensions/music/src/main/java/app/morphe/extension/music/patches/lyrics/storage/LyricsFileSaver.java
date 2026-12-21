@@ -55,10 +55,26 @@ public final class LyricsFileSaver {
                               @Nullable String romanizedLang,
                               int lyricOffsetMs,
                               @Nullable List<SkipSegments.Seg> segs) {
+        return save(context, track, lyrics, creditInfo, translatedLines, romanizedLines,
+                translatedLang, romanizedLang, lyricOffsetMs, segs, false,
+                Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.get(),
+                app.morphe.extension.music.patches.lyrics.LyricsPresentation.hanMode());
+    }
+
+    @Nullable
+    public static String save(Context context, TrackInfo track, Lyrics lyrics,
+                              @Nullable CreditInfo creditInfo,
+                              @Nullable List<String> translatedLines,
+                              @Nullable List<LyricsLine> romanizedLines,
+                              @Nullable String translatedLang,
+                              @Nullable String romanizedLang,
+                              int lyricOffsetMs,
+                              @Nullable List<SkipSegments.Seg> segs,
+                              boolean capitalize, boolean stripPunctuation, int hanMode) {
         try {
             return saveUnchecked(context, track, lyrics, creditInfo,
                     translatedLines, romanizedLines, translatedLang, romanizedLang,
-                    lyricOffsetMs, segs);
+                    lyricOffsetMs, segs, capitalize, stripPunctuation, hanMode);
         } catch (Exception ex) {
             Logger.printException(() -> "save failure", ex);
             return null;
@@ -72,15 +88,17 @@ public final class LyricsFileSaver {
                                         @Nullable List<LyricsLine> romanizedLines,
                                         @Nullable String translatedLang,
                                         @Nullable String romanizedLang,
-                                        int lyricOffsetMs,
-                                        @Nullable List<SkipSegments.Seg> segs) {
+                                         int lyricOffsetMs,
+                                         @Nullable List<SkipSegments.Seg> segs,
+                                         boolean capitalize, boolean stripPunctuation, int hanMode) {
         String primaryPath = saveSource(context, track, lyrics);
         if (primaryPath == null) {
             return null;
         }
 
         if (Settings.LYRICS_SAVE_LRC.get()) {
-            String lrcContent = LRCGenerator.generate(lyrics, lyricOffsetMs, segs);
+            String lrcContent = LRCGenerator.generate(lyrics, lyricOffsetMs, segs,
+                    capitalize, stripPunctuation, hanMode);
             if (lrcContent != null && !lrcContent.isEmpty()) {
                 writeFile(context, track, lyrics, lrcContent, "lrc", true);
             } else {
@@ -89,7 +107,7 @@ public final class LyricsFileSaver {
         } else {
             String ttmlContent = TTMLGenerator.generate(lyrics, track, creditInfo,
                     translatedLines, romanizedLines, translatedLang, romanizedLang,
-                    lyricOffsetMs, segs);
+                    lyricOffsetMs, segs, capitalize, stripPunctuation, hanMode);
             if (ttmlContent != null && !ttmlContent.isEmpty()) {
                 writeFile(context, track, lyrics, ttmlContent, "ttml", true);
             }

@@ -124,17 +124,6 @@ public final class LyricsPresentation {
         artistCycle.reset();
     }
 
-    /**
-     * Records the panel's current only/dual mode for the shared devices.
-     */
-    public static void setMainLineOnlyState(boolean translationOnly, boolean romanizeOnly,
-                                            @Nullable List<String> translatedLines,
-                                            @Nullable List<LyricsLine> romanizedLines) {
-        setRenderState(
-                translationOnly && romanizeOnly ? "BOTH" : translationOnly ? "TRANS" : romanizeOnly ? "ROMA" : "NONE",
-                translationOnly, romanizeOnly, Settings.LYRICS_SWAP_TRANS_ROMA.get(), translatedLines, romanizedLines);
-    }
-
     /** Full panel rendering state for outputs that can carry more than the mirrored main line. */
     public static void setRenderState(@Nullable String onlyMode, boolean translationShown, boolean romanizationShown,
                                       boolean swapTransRoma, @Nullable List<String> translatedLines,

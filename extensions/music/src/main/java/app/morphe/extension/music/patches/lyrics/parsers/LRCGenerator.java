@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/6790
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -21,21 +21,29 @@ import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.settings.Settings;
 
 /**
- * Writes synced lyrics as an enhanced LRC file with only the cleaned original text. Unlike
- * {@link TTMLGenerator}, no translations or romanizations are written. The lines are written
- * in the form {@link LRCParser} reads back, including sections, agents and word timings.
+ * Writes lyrics as an enhanced LRC file with only the cleaned original text. Unlike
+ * {@link TTMLGenerator}, no derived content is written; line structure is preserved in the form
+ * {@link LRCParser} reads back. Unsynced lyrics return {@code null}.
  */
 public final class LRCGenerator {
 
+    private final List<LyricsLine> lines;
     private final int lyricOffsetMs;
     @Nullable
     private final List<SkipSegments.Seg> segs;
-    private final boolean stripPunctuation = Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.get();
-    private final int hanMode = LyricsPresentation.hanMode();
+    private final boolean capitalize;
+    private final boolean stripPunctuation;
+    private final int hanMode;
 
-    private LRCGenerator(int lyricOffsetMs, @Nullable List<SkipSegments.Seg> segs) {
+    private LRCGenerator(Lyrics lyrics, int lyricOffsetMs,
+                         @Nullable List<SkipSegments.Seg> segs,
+                         boolean capitalize, boolean stripPunctuation, int hanMode) {
+        this.lines = lyrics.lines();
         this.lyricOffsetMs = lyricOffsetMs;
         this.segs = segs;
+        this.capitalize = capitalize;
+        this.stripPunctuation = stripPunctuation;
+        this.hanMode = hanMode;
     }
 
     /**
@@ -49,34 +57,108 @@ public final class LRCGenerator {
         if (lyrics == null || lyrics.isEmpty() || !lyrics.synced()) {
             return null;
         }
-        final LRCGenerator generator = new LRCGenerator(lyricOffsetMs, segs);
-        final StringBuilder sb = new StringBuilder(50 * lyrics.lines().size());
-        for (LyricsLine line : lyrics.lines()) {
-            sb.append(LRCParser.formatLine(generator.exportLine(line))).append('\n');
+        return new LRCGenerator(lyrics, lyricOffsetMs, segs, false,
+                Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.get(), LyricsPresentation.hanMode()).build();
+    }
+
+    @Nullable
+    public static String generate(@Nullable Lyrics lyrics, int lyricOffsetMs,
+                                  @Nullable List<SkipSegments.Seg> segs,
+                                  boolean capitalize, boolean stripPunctuation, int hanMode) {
+        if (lyrics == null || lyrics.isEmpty() || !lyrics.synced()) {
+            return null;
+        }
+        return new LRCGenerator(lyrics, lyricOffsetMs, segs,
+                capitalize, stripPunctuation, hanMode).build();
+    }
+
+    private String build() {
+        final StringBuilder sb = new StringBuilder(50 * lines.size());
+        for (LyricsLine line : lines) {
+            // Write the timestamp, [bg:1], [section], agent/duet markers and word timings in the
+            // exact form LRCParser reads back; only the text needs cleaning and the times need
+            // remapping first.
+            sb.append('[').append(LRCParser.formatMilliseconds(videoTime(line.startTimeMs())))
+                    .append(']');
+            sb.append(markers(line));
+            final List<Word> words = line.words();
+            if (words != null && !words.isEmpty()) {
+                final List<String> texts = new ArrayList<>(words.size());
+                for (Word word : words) {
+                    texts.add(word.text() == null ? "" : word.text());
+                }
+                final List<String> formatted = LyricsTextFormatter.formatWordTexts(
+                        texts, capitalize, hanMode);
+                final List<Word> cleaned = new ArrayList<>(words.size());
+                for (int i = 0; i < words.size(); i++) {
+                    final Word word = words.get(i);
+                    cleaned.add(new Word(videoTime(word.startMs()), videoTime(word.endMs()),
+                            formatted.get(i).trim(), word.romaji(), word.endsWithSpace(), word.ruby()));
+                }
+                sb.append(formatWordTimes(cleaned));
+            } else {
+                sb.append(clean(line.text()));
+            }
+            sb.append('\n');
         }
         return sb.toString();
     }
 
-    /**
-     * The line with cleaned text and its times moved to the video timeline.
-     */
-    private LyricsLine exportLine(LyricsLine line) {
-        final List<Word> words = line.words();
-        final List<Word> cleaned = new ArrayList<>(words.size());
-        for (Word word : words) {
-            cleaned.add(new Word(videoTime(word.startMs()), videoTime(word.endMs()),
-                    clean(word.text()), word.romaji(), word.endsWithSpace(), word.ruby()));
+    /** Writes the structural markers in the same form {@link LRCParser} reads them back. */
+    private String markers(LyricsLine line) {
+        final StringBuilder sb = new StringBuilder();
+        if (line.isBG()) {
+            sb.append("[bg:1]");
         }
-        return new LyricsLine(videoTime(line.startTimeMs()), videoTime(line.endTimeMs()),
-                clean(line.text()), cleaned, line.agentId(), line.isDuet(), line.isBG(),
-                line.songPart());
+        final String songPart = line.songPart();
+        if (songPart != null && !songPart.isEmpty()) {
+            sb.append('[').append(songPart).append(']');
+        }
+        final String agent = agentMarker(line.agentId() == null ? null : line.agentId() + ":");
+        if (agent != null) {
+            sb.append(agent);
+        } else if (line.isDuet()) {
+            sb.append("[duet]");
+        }
+        return sb.toString();
+    }
+
+    /** Writes enhanced-LRC word timings, preserving inter-word spaces. */
+    private String formatWordTimes(List<Word> words) {
+        final StringBuilder sb = new StringBuilder();
+        for (Word word : words) {
+            sb.append('<').append(LRCParser.formatMilliseconds(word.startMs())).append('>')
+                    .append(word.text());
+            if (word.endsWithSpace()) {
+                sb.append(' ');
+            }
+        }
+        final Word last = words.get(words.size() - 1);
+        if (last.endMs() > last.startMs()) {
+            sb.append('<').append(LRCParser.formatMilliseconds(last.endMs())).append('>');
+        }
+        return sb.toString();
+    }
+
+    /** {@code v1:}-style marker from an agent id, or null when it is not an enhanced-LRC agent. */
+    @Nullable
+    private static String agentMarker(@Nullable String agentId) {
+        if (agentId == null || !agentId.startsWith("v")) {
+            return null;
+        }
+        int index = 1;
+        while (index < agentId.length() && Character.isDigit(agentId.charAt(index))) {
+            index++;
+        }
+        return index > 1 && index < agentId.length() && agentId.charAt(index) == ':'
+                ? agentId.substring(0, index + 1) : null;
     }
 
     private String clean(@Nullable String text) {
         if (text == null) {
             return "";
         }
-        return LyricsTextFormatter.format(text, false, stripPunctuation, hanMode).text().trim();
+        return LyricsTextFormatter.format(text, capitalize, stripPunctuation, hanMode).text().trim();
     }
 
     private long videoTime(long lyricMs) {

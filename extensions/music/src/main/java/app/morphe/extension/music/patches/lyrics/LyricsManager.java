@@ -83,6 +83,7 @@ import app.morphe.extension.shared.theme.ThemeFilterPatch;
 public final class LyricsManager {
 
     private static final LyricsManager INSTANCE = new LyricsManager();
+    private static final LyricsDisplayState DISPLAY_STATE = new LyricsDisplayState();
     private static final long PENDING_COMMIT_MS = 1500;
     private static final long REBINDING_CONFIRM_MS = 1500;
     /** Shorter tracks are too short for where the lyrics end to say anything. */
@@ -259,6 +260,10 @@ public final class LyricsManager {
 
     public static LyricsManager getInstance() {
         return INSTANCE;
+    }
+
+    public static LyricsDisplayState displayState() {
+        return DISPLAY_STATE;
     }
 
     private <T> Future<T> submitFetch(int id, CompletionService<T> service,

@@ -39,7 +39,7 @@ public class LRCGeneratorTest {
 
         String lrc = LRCGenerator.generate(lyrics, 0, null);
         assertNotNull(lrc);
-        assertTrue(lrc.contains("[00:01.00][Verse]Hello world"));
+        assertTrue(lrc.contains("[00:01.000][Verse]Hello world"));
     }
 
     @Test
@@ -54,8 +54,8 @@ public class LRCGeneratorTest {
 
         String lrc = LRCGenerator.generate(lyrics, 0, null);
         assertNotNull(lrc);
-        assertTrue(lrc.contains("<00:01.00>Hello"));
-        assertTrue(lrc.contains("<00:01.50>world"));
+        assertTrue(lrc.contains("<00:01.000>Hello"));
+        assertTrue(lrc.contains("<00:01.500>world"));
     }
 
     @Test
@@ -84,10 +84,10 @@ public class LRCGeneratorTest {
 
         String lrc = LRCGenerator.generate(lyrics, 0, null);
         assertNotNull(lrc);
-        assertTrue(lrc.contains("[00:01.00][Verse 1]Verse line"));
-        assertTrue(lrc.contains("[00:03.00][bg:1]Background line"));
-        assertTrue(lrc.contains("[00:05.00][duet]Duet line"));
-        assertTrue(lrc.contains("[00:07.00]v2:Agent two line"));
+        assertTrue(lrc.contains("[00:01.000][Verse 1]Verse line"));
+        assertTrue(lrc.contains("[00:03.000][bg:1]Background line"));
+        assertTrue(lrc.contains("[00:05.000][duet]Duet line"));
+        assertTrue(lrc.contains("[00:07.000]v2:Agent two line"));
 
         List<LyricsLine> parsed = LRCParser.parseSynced(lrc, false);
         assertEquals(4, parsed.size());
@@ -100,6 +100,31 @@ public class LRCGeneratorTest {
         assertTrue(parsed.get(2).isDuet());
         assertEquals("Agent two line", parsed.get(3).text());
         assertEquals("v2", parsed.get(3).agentId());
+    }
+
+    @Test
+    public void writesMillisecondPrecisionAndRoundTrips() {
+        List<Word> words = List.of(
+                new Word(1234, 1567, "Hello", null, true, null),
+                new Word(1567, 2001, "world", null, false, null));
+        List<LyricsLine> original = List.of(
+                new LyricsLine(1234, 2001, "Hello world", words, null, false, false, null));
+        Lyrics lyrics = new Lyrics(original, "TestProvider", true,
+                null, null, null, null, null, "lrc", null, null, null);
+
+        String lrc = LRCGenerator.generate(lyrics, 0, null);
+        assertNotNull(lrc);
+        assertTrue(lrc.contains("[00:01.234]"));
+        assertTrue(lrc.contains("<00:01.234>Hello"));
+        assertTrue(lrc.contains("<00:01.567>world"));
+        assertTrue(lrc.contains("<00:02.001>"));
+
+        List<LyricsLine> parsed = LRCParser.parseSynced(lrc, false);
+        assertEquals(1, parsed.size());
+        assertEquals(1234, parsed.get(0).startTimeMs());
+        assertEquals(2, parsed.get(0).words().size());
+        assertEquals(1234, parsed.get(0).words().get(0).startMs());
+        assertEquals(1567, parsed.get(0).words().get(1).startMs());
     }
 
     @Test

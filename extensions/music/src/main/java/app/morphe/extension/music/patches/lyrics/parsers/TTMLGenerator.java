@@ -70,15 +70,17 @@ public final class TTMLGenerator {
     private final int lyricOffsetMs;
     @Nullable
     private final List<SkipSegments.Seg> segs;
-    private final boolean stripPunctuation = Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.get();
-    private final int hanMode = LyricsPresentation.hanMode();
+    private final boolean capitalize;
+    private final boolean stripPunctuation;
+    private final int hanMode;
 
     private TTMLGenerator(Lyrics lyrics, @Nullable TrackInfo track, @Nullable CreditInfo creditInfo,
                           @Nullable List<String> translatedLines,
                           @Nullable List<LyricsLine> romanizedLines,
                           @Nullable String translatedLang, @Nullable String romanizedLang,
-                          int lyricOffsetMs,
-                          @Nullable List<SkipSegments.Seg> segs) {
+                           int lyricOffsetMs,
+                           @Nullable List<SkipSegments.Seg> segs,
+                           boolean capitalize, boolean stripPunctuation, int hanMode) {
         this.lyrics = lyrics;
         this.lines = lyrics.lines();
         this.track = track;
@@ -89,6 +91,9 @@ public final class TTMLGenerator {
         this.romanizedLang = romanizedLang != null ? romanizedLang : ROMAJI_LANGUAGE;
         this.lyricOffsetMs = lyricOffsetMs;
         this.segs = segs;
+        this.capitalize = capitalize;
+        this.stripPunctuation = stripPunctuation;
+        this.hanMode = hanMode;
     }
 
     @Nullable
@@ -126,7 +131,24 @@ public final class TTMLGenerator {
             return null;
         }
         return new TTMLGenerator(lyrics, track, creditInfo, translatedLines, romanizedLines,
-                translatedLang, romanizedLang, lyricOffsetMs, segs).build();
+                translatedLang, romanizedLang, lyricOffsetMs, segs, false,
+                Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.get(), LyricsPresentation.hanMode()).build();
+    }
+
+    @Nullable
+    public static String generate(@Nullable Lyrics lyrics, @Nullable TrackInfo track,
+                                  @Nullable CreditInfo creditInfo,
+                                  @Nullable List<String> translatedLines,
+                                  @Nullable List<LyricsLine> romanizedLines,
+                                  @Nullable String translatedLang, @Nullable String romanizedLang,
+                                  int lyricOffsetMs, @Nullable List<SkipSegments.Seg> segs,
+                                  boolean capitalize, boolean stripPunctuation, int hanMode) {
+        if (lyrics == null || lyrics.isEmpty()) {
+            return null;
+        }
+        return new TTMLGenerator(lyrics, track, creditInfo, translatedLines, romanizedLines,
+                translatedLang, romanizedLang, lyricOffsetMs, segs,
+                capitalize, stripPunctuation, hanMode).build();
     }
 
     private String build() {
@@ -316,14 +338,20 @@ public final class TTMLGenerator {
 
     private void appendTimedRomaji(int key, List<Word> words) {
         sb.append("<text for=\"L").append(key).append("\">");
-        boolean first = true;
+        final List<String> raw = new ArrayList<>(words.size());
         for (Word word : words) {
             final String romaji = romajiOf(word);
-            if (romaji != null) {
+            raw.add(romaji == null ? "" : romaji);
+        }
+        final List<String> formatted = LyricsTextFormatter.formatWordTexts(raw, capitalize, hanMode);
+        boolean first = true;
+        for (int i = 0; i < words.size(); i++) {
+            final String romaji = raw.get(i);
+            if (!romaji.isEmpty()) {
                 if (!first) sb.append(' ');
                 first = false;
-                sb.append("<span").append(timing(word.startMs(), word.endMs())).append('>')
-                        .append(escapeText(convertHan(romaji))).append("</span>");
+                sb.append("<span").append(timing(words.get(i).startMs(), words.get(i).endMs())).append('>')
+                        .append(escapeText(formatted.get(i).trim())).append("</span>");
             }
         }
         sb.append("</text>");
@@ -498,18 +526,23 @@ public final class TTMLGenerator {
 
     private void appendWordsOrText(List<Word> words, @Nullable String text) {
         if (!words.isEmpty()) {
+            final List<String> raw = new ArrayList<>(words.size());
             for (Word word : words) {
-                buildWordSpan(word);
+                raw.add(word.text() == null ? "" : word.text());
+            }
+            final List<String> formatted = LyricsTextFormatter.formatWordTexts(
+                    raw, capitalize, hanMode);
+            for (int i = 0; i < words.size(); i++) {
+                buildWordSpan(words.get(i), formatted.get(i).trim());
             }
         } else if (hasText(text)) {
             sb.append(escapeText(formatLine(text.trim())));
         }
     }
 
-    private void buildWordSpan(Word word) {
+    private void buildWordSpan(Word word, String text) {
         final String timing = timing(word.startMs(), word.endMs());
         final String rawText = word.text() != null ? word.text() : "";
-        final String text = convertHan(rawText.trim());
         final String ruby = word.ruby() != null ? convertHan(word.ruby().trim()) : "";
 
         if (ruby.isEmpty()) {
@@ -623,7 +656,7 @@ public final class TTMLGenerator {
 
     /** Line-level text goes through the same filters the panel shows it with. */
     private String formatLine(String text) {
-        return LyricsTextFormatter.format(text, false, stripPunctuation, hanMode).text();
+        return LyricsTextFormatter.format(text, capitalize, stripPunctuation, hanMode).text();
     }
 
     /** A word keeps its punctuation, which only the end of a line can lose. */

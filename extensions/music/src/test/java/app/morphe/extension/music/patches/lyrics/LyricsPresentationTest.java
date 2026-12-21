@@ -30,7 +30,7 @@ public class LyricsPresentationTest {
     public void setUp() {
         LyricsTestEnv.bootstrap();
         LyricsPresentation.resetTrackCycle();
-        LyricsPresentation.setMainLineOnlyState(false, false, null, null);
+        LyricsPresentation.setRenderState("NONE", false, false, false, null, null);
         // Pin the settings these tests touch so shared JVM state from other test classes cannot leak in.
         Settings.LYRICS_FORCE_CAPITALIZE.save(false);
         Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.save(false);
@@ -203,23 +203,23 @@ public class LyricsPresentationTest {
         assertNull(LyricsPresentation.miniLine(empty, 10000, 1000, "Song", "Artist"));
     }
 
-    // -- setMainLineOnlyState --
+    // -- setRenderState --
 
     @Test
-    public void setMainLineOnlyStateShowsTranslation() {
+    public void renderStateShowsTranslation() {
         Lyrics lyrics = LyricsFixtures.synced(new LyricsLine(0, 5000, "hello", List.of()));
         List<String> translatedLines = List.of("translated text");
-        LyricsPresentation.setMainLineOnlyState(true, false, translatedLines, null);
+        LyricsPresentation.setRenderState("TRANS", true, false, false, translatedLines, null);
         // Translation replaces the text; hidden :(x{n}): leaves a trailing space.
         assertEquals("translated text ",
                 LyricsPresentation.miniLine(lyrics, 10000, 1000, "Song", "Artist"));
     }
 
     @Test
-    public void setMainLineOnlyStateFallsBackToOriginalWithoutTranslation() {
+    public void renderStateFallsBackToOriginalWithoutTranslation() {
         Lyrics lyrics = LyricsFixtures.synced(new LyricsLine(0, 5000, "hello", List.of()));
-        // translationOnly is true but the translation list is null -> original text is shown.
-        LyricsPresentation.setMainLineOnlyState(true, false, null, null);
+        // translationShown is true but the translation list is null -> original text is shown.
+        LyricsPresentation.setRenderState("TRANS", true, false, false, null, null);
         assertEquals("hello ", LyricsPresentation.miniLine(lyrics, 10000, 1000, "Song", "Artist"));
     }
 }

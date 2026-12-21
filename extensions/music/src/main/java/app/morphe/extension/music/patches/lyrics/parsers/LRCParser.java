@@ -870,6 +870,13 @@ public final class LRCParser {
         return String.format(Locale.US, "%02d:%02d.%02d", minutes, seconds, hundredths);
     }
 
+    public static String formatMilliseconds(long timeMs) {
+        final long clamped = Math.max(timeMs, 0);
+        final long minutes = clamped / 60_000;
+        final long seconds = (clamped / 1000) % 60;
+        return String.format(Locale.US, "%02d:%02d.%03d", minutes, seconds, clamped % 1000);
+    }
+
     /** Fills missing word end times: end = next start, last word = start + {@code lastFallbackMs}. */
     public static void inferMissingWordEnds(List<Word> words, long lastFallbackMs) {
         for (int i = 0; i < words.size() - 1; i++) {

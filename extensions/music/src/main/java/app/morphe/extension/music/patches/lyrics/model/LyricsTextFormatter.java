@@ -233,6 +233,27 @@ public final class LyricsTextFormatter {
                 || (end < text.length() && text.codePointAt(end) == cp);
     }
 
+    public static List<String> formatWordTexts(List<String> words, boolean capitalize, int hanMode) {
+        final List<String> result = new ArrayList<>(words.size());
+        final StringBuilder joined = new StringBuilder();
+        final int[] starts = new int[words.size()];
+        for (int i = 0; i < words.size(); i++) {
+            starts[i] = joined.length();
+            joined.append(words.get(i) == null ? "" : words.get(i));
+            joined.append('\u0001');
+        }
+        final String text = joined.length() == 0 ? "" : joined.substring(0, joined.length() - 1);
+        final Result formatted = format(text, capitalize, false, hanMode);
+        for (int i = 0; i < words.size(); i++) {
+            final int end = i + 1 < starts.length ? starts[i + 1] - 1 : text.length();
+            final int from = formatted.offset(starts[i]);
+            final int to = formatted.offset(end);
+            result.add(from <= to && to <= formatted.text().length()
+                    ? formatted.text().substring(from, to) : "");
+        }
+        return result;
+    }
+
     public record Result(String text, int[] offsets) {
         public int offset(int original) {
             return original < 0 ? original : offsets[Math.min(original, offsets.length - 1)];

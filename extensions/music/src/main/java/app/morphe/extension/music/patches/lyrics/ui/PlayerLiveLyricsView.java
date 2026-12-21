@@ -46,8 +46,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.music.patches.lyrics.LyricsDisplayState;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
+import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsRomanizer;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTranslator;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -194,6 +196,7 @@ public final class PlayerLiveLyricsView extends View
     private List<String> liveTranslatedLines;
     @Nullable
     private List<LyricsLine> liveRomanizedLines;
+    private final LyricsDisplayState.Listener displayStateListener = this::syncDerivedFromState;
     private List<GapInterval> gapIntervals = Collections.emptyList();
     private String fetchingText = "";
     private String[] gapIntroOptions = new String[0];
@@ -496,6 +499,7 @@ public final class PlayerLiveLyricsView extends View
             applyTypography();
             updateLaunchAvailability();
             LyricsManager.getInstance().addListener(this);
+            LyricsManager.displayState().addListener(displayStateListener);
             syncVisibilityAndLoop();
         } catch (Exception ex) {
             Logger.printException(() -> "PlayerLiveLyricsView attach failure", ex);
@@ -522,6 +526,7 @@ public final class PlayerLiveLyricsView extends View
         resetRevealState();
         try {
             LyricsManager.getInstance().removeListener(this);
+            LyricsManager.displayState().removeListener(displayStateListener);
         } catch (Exception ex) {
             Logger.printException(() -> "PlayerLiveLyricsView detach failure", ex);
         }
@@ -739,6 +744,35 @@ public final class PlayerLiveLyricsView extends View
         liveRomanizedLines = null;
     }
 
+    private void syncDerivedFromState() {
+        final Lyrics lyrics = currentLyrics;
+        if (lyrics == null) {
+            return;
+        }
+        final LyricsDisplayState.Snapshot snapshot = LyricsManager.displayState().snapshot();
+        if (snapshot.displayLyrics() != lyrics && snapshot.exportLyrics() != lyrics) {
+            return;
+        }
+        final boolean translationNeeded = currentTextPlan().uses(LiveTextSource.TRANSLATED);
+        final boolean romanizationNeeded = currentTextPlan().uses(LiveTextSource.ROMANIZED);
+        if (!translationNeeded && !romanizationNeeded) {
+            return;
+        }
+        liveTranslatedLines = snapshot.translatedLines();
+        liveRomanizedLines = snapshot.romanizedLines();
+        if (translationNeeded) {
+            requestedTranslation = liveTranslatedLines != null;
+        }
+        if (romanizationNeeded) {
+            requestedRomanization = liveRomanizedLines != null;
+        }
+        derivedForLyrics = lyrics;
+        cachedLineIndex = -2;
+        textLayout = null;
+        releaseMaskCache();
+        invalidate();
+    }
+
     private void requestDerivedLyricsIfNeeded(boolean force) {
         final Lyrics lyrics = currentLyrics;
         final LiveTextPlan plan = currentTextPlan();
@@ -751,6 +785,7 @@ public final class PlayerLiveLyricsView extends View
         if (force || lyrics != derivedForLyrics) {
             clearDerivedLyrics();
         }
+        syncDerivedFromState();
         final boolean fetchTranslation = needTranslation && !requestedTranslation;
         final boolean fetchRomanization = needRomanization && !requestedRomanization;
         if (!fetchTranslation && !fetchRomanization) {
@@ -782,6 +817,8 @@ public final class PlayerLiveLyricsView extends View
                         return;
                     }
                     if (!skipped && translatedLines != null && hasAnyNonEmptyLine(translatedLines)) {
+                        LyricsManager.displayState().setTranslation(translatedLines, fromGoogle,
+                                fromAI, aiModel, lyrics, LyricsRequests.translationLanguage());
                         applyDerivedResult(translatedLines, liveRomanizedLines);
                     }
                 });
@@ -796,6 +833,9 @@ public final class PlayerLiveLyricsView extends View
                         return;
                     }
                     if (!skipped && hasAnyNonEmptyLyricsLine(romanizedLines)) {
+                        LyricsManager.displayState().setRomanization(romanizedLines, fromGoogle,
+                                fromAI, aiModel, perWord, localDict, fromEmbedded,
+                                LyricsRequests.romanizationLanguage());
                         applyDerivedResult(liveTranslatedLines, romanizedLines);
                     }
                 });
